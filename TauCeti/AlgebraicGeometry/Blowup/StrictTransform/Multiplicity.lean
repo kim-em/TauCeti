@@ -35,7 +35,8 @@ The comparison is made on the blowup of the local spectrum and on the exceptiona
 strict transform is itself effective Cartier, since it is a factor of the effective Cartier total
 transform.
 
-The chart calculation adapts `QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Multiplicity.lean`
+The chart calculation adapts
+[QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Multiplicity.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Multiplicity.lean)
 from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 

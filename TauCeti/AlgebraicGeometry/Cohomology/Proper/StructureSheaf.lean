@@ -13,40 +13,47 @@ import TauCeti.AlgebraicGeometry.Cohomology.Proper.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `f_* 𝒪_X = 𝒪_S` for proper flat families with geometrically reduced connected fibres
+# $`f_* \mathcal{O}_X = \mathcal{O}_S` for proper flat families with geometrically reduced connected
+fibres
 
-Let `f : X ⟶ S` be proper and flat, with geometrically reduced and geometrically connected
-fibres, over a locally Noetherian scheme `S`. This file proves that `f_* 𝒪_X = 𝒪_S`: every map
-`f.app V : Γ(S, V) ⟶ Γ(X, f⁻¹ V)` is an isomorphism, in the namespace
-`AlgebraicGeometry.Scheme.Hom`
-(`isIso_app_of_flat_of_geometricallyReduced_of_geometricallyConnected`). Over a field this is the
-statement that such a scheme has only constant global functions
-(`AlgebraicGeometry.Scheme.appTop_bijective_of_geometricallyReduced_of_geometricallyConnected`);
-here the base may have positive dimension and need not be reduced. Geometrically integral fibres
-are a special case, which covers abelian schemes and the families of the seesaw principle.
+Let $`f : X \longrightarrow S` be proper and flat, with geometrically reduced and geometrically
+connected fibres, over a locally Noetherian scheme $`S`. This file proves that
+$`f_* \mathcal{O}_X = \mathcal{O}_S`: every map
+$`\operatorname{app}(f, V) : \Gamma(S, V) \longrightarrow \Gamma(X, f^{-1} V)` is an isomorphism, in
+the namespace {name}`AlgebraicGeometry.Scheme.Hom`
+({forward (full := AlgebraicGeometry.Scheme.Hom.isIso_app_of_flat_of_geometricallyReduced_of_geometricallyConnected)}`isIso_app_of_flat_of_geometricallyReduced_of_geometricallyConnected`).
+Over a field this is the statement that such a scheme has only constant global functions
+({name}`AlgebraicGeometry.Scheme.appTop_bijective_of_geometricallyReduced_of_geometricallyConnected`);
+here the base may have positive dimension and need not be reduced. Geometrically integral fibres are
+a special case, which covers abelian schemes and the families of the seesaw principle.
 
-Over an affine base `Spec R`, the statement is that `R ⟶ Γ(X, 𝒪_X)` is bijective, in the
-namespace `AlgebraicGeometry.Scheme`
-(`baseRingToGlobalSections_bijective_of_flat_of_geometricallyReduced_of_geometricallyConnected`).
-Each fibre `X_p` over a prime `p` has only constant global functions, so `H⁰(X_p, 𝒪)` is the line
-spanned by the restriction of the unit section of `𝒪_X`, and the base change map
-`κ(p) ⊗_R H⁰(X, 𝒪_X) ⟶ H⁰(X_p, 𝒪)` is surjective
-(`surjective_cohomologyBaseChange_zero_trivial_of_geometricallyReduced_of_geometricallyConnected`,
-which only needs `X` to be universally closed over `R`). By cohomology and base change in degree
-zero
-(`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_forall_surjective`,
-`TauCeti.AlgebraicGeometry.projective_cohomology_zero_of_forall_surjective`), the base change map
-is then bijective along every ring map `R → R'`, and `Γ(X, 𝒪_X)` is a finite projective
-`R`-module whose rank at `p` is `dim_{κ(p)} H⁰(X_p, 𝒪) = 1`. A finite flat `R`-algebra of
-constant rank one is `R` itself (`Module.algebraMap_bijective_of_rankAtStalk`). The general case
-is glued from affine opens of `S` by `Scheme.Hom.isIso_app_of_isBasis`.
+Over an affine base $`\operatorname{Spec} R`, the statement is that
+$`R \longrightarrow \Gamma(X, \mathcal{O}_X)` is bijective, in the namespace
+{name}`AlgebraicGeometry.Scheme`
+({forward (full := AlgebraicGeometry.Scheme.baseRingToGlobalSections_bijective_of_flat_of_geometricallyReduced_of_geometricallyConnected)}`baseRingToGlobalSections_bijective_of_flat_of_geometricallyReduced_of_geometricallyConnected`).
+Each fibre $`X_p` over a prime $`p` has only constant global functions, so $`H^0(X_p, \mathcal{O})`
+is the line spanned by the restriction of the unit section of $`\mathcal{O}_X`, and the base change
+map $`\kappa(p) \otimes_R H^0(X, \mathcal{O}_X) \longrightarrow H^0(X_p, \mathcal{O})` is surjective
+({forward (full := AlgebraicGeometry.Scheme.surjective_cohomologyBaseChange_zero_trivial_of_geometricallyReduced_of_geometricallyConnected)}`surjective_cohomologyBaseChange_zero_trivial_of_geometricallyReduced_of_geometricallyConnected`,
+which only needs $`X` to be universally closed over $`R`). By cohomology and base change in degree
+zero ({name}`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_forall_surjective`,
+{name}`TauCeti.AlgebraicGeometry.projective_cohomology_zero_of_forall_surjective`), the base change
+map is then bijective along every ring map $`R \to R'`, and $`\Gamma(X, \mathcal{O}_X)` is a finite
+projective $`R`-module whose rank at $`p` is $`\dim_{\kappa(p)} H^0(X_p, \mathcal{O}) = 1`. A finite
+flat $`R`-algebra of constant rank one is $`R` itself
+({name}`Module.algebraMap_bijective_of_rankAtStalk`). The general case is glued from affine opens of
+$`S` by
+{name (full := AlgebraicGeometry.Scheme.Hom.isIso_app_of_isBasis)}`Scheme.Hom.isIso_app_of_isBasis`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5, Corollary 2, and §6, the rigidity lemma over a base.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem III.12.11.
+* D. Mumford, _Abelian Varieties_, §5, Corollary 2, and §6, the rigidity lemma over a base.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem III.12.11.
 -/
 
 public section
@@ -62,10 +69,11 @@ open Modules TauCeti.AlgebraicGeometry TauCeti.AlgebraicGeometry.Scheme.Modules
 variable (R : Type u) [CommRing R] (X : Scheme.{u}) [X.Over (Spec (.of R))]
 
 variable {R X} in
-/-- The fibre `X ×_R κ(p)` of `X` over a prime `p`, as a scheme over `Spec κ(p)`, inherits every
-property of morphisms stable under base change from `X ↘ Spec R`. The structure morphism of the
-`Over` instance on the pullback is by definition the second projection `pullback.snd`, which is
-the base change of `X ↘ Spec R`. -/
+/-- The fibre $`X \times_R \kappa(p)` of {lean}`X` over a prime {lean}`p`, as a scheme over
+$`\operatorname{Spec} \kappa(p)`, inherits every property of morphisms stable under base change from
+{lean}`X ↘ Spec (.of R)`. The structure morphism of the {name}`Over` instance on the pullback is by
+definition the second projection {name}`pullback.snd`, which is the base change of
+{lean}`X ↘ Spec (.of R)`. -/
 private lemma fiber_over_of_isStableUnderBaseChange (P : MorphismProperty Scheme.{u})
     [P.IsStableUnderBaseChange] (h : P (X ↘ Spec (.of R))) (p : PrimeSpectrum R) :
     P (pullback (X ↘ Spec (.of R))
@@ -109,11 +117,12 @@ private lemma finrank_cohomology_zero_trivial_fiber [UniversallyClosed (X ↘ Sp
     (F.baseRingToGlobalSections_bijective_of_geometricallyReduced_of_geometricallyConnected
       K).surjective
 
-/-- **Surjectivity of base change for global functions.** For a universally closed scheme `X`
-over `R` with geometrically reduced and geometrically connected fibres, for instance a proper one,
-the base change map `κ(p) ⊗_R H⁰(X, 𝒪_X) ⟶ H⁰(X_p, 𝒪)` to the fibre over any prime `p` is
-surjective: its target is one-dimensional and contains the restriction of the unit section, which
-vanishes nowhere. -/
+/-- *Surjectivity of base change for global functions.* For a universally closed scheme {lean}`X`
+over {lean}`R` with geometrically reduced and geometrically connected fibres, for instance a proper
+one, the base change map
+$`\kappa(p) \otimes_R H^0(X, \mathcal{O}_X) \longrightarrow H^0(X_p, \mathcal{O})` to the fibre over
+any prime {lean}`p` is surjective: its target is one-dimensional and contains the restriction of the
+unit section, which vanishes nowhere. -/
 theorem
     surjective_cohomologyBaseChange_zero_trivial_of_geometricallyReduced_of_geometricallyConnected
     [UniversallyClosed (X ↘ Spec (.of R))]
@@ -140,9 +149,9 @@ theorem
     map_zero] at h₂
   exact h₂
 
-/-- **Global functions on a proper flat family over a Noetherian ring.** Let `R` be a Noetherian
-ring and `X` a proper flat scheme over `R` with geometrically reduced and geometrically connected
-fibres. Then `R ⟶ Γ(X, 𝒪_X)` is bijective. -/
+/-- *Global functions on a proper flat family over a Noetherian ring.* Let {lean}`R` be a Noetherian
+ring and {lean}`X` a proper flat scheme over {lean}`R` with geometrically reduced and geometrically
+connected fibres. Then $`R \longrightarrow \Gamma(X, \mathcal{O}_X)` is bijective. -/
 theorem
     baseRingToGlobalSections_bijective_of_flat_of_geometricallyReduced_of_geometricallyConnected
     [IsNoetherianRing R] [IsProper (X ↘ Spec (.of R))] [Flat (X ↘ Spec (.of R))]
@@ -183,9 +192,10 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 open Modules
 
-/-- **`f_* 𝒪_X = 𝒪_S`.** Let `f : X ⟶ S` be a proper flat morphism with geometrically reduced
-and geometrically connected fibres over a locally Noetherian scheme. Then
-`f.app V : Γ(S, V) ⟶ Γ(X, f⁻¹ V)` is an isomorphism for every open `V` of `S`. -/
+/-- *$`f_* \mathcal{O}_X = \mathcal{O}_S`.* Let $`f : X \longrightarrow S` be a proper flat morphism
+with geometrically reduced and geometrically connected fibres over a locally Noetherian scheme. Then
+$`\operatorname{app}(f, V) : \Gamma(S, V) \longrightarrow \Gamma(X, f^{-1} V)` is an isomorphism for
+every open {lean}`V` of {lean}`S`. -/
 theorem isIso_app_of_flat_of_geometricallyReduced_of_geometricallyConnected
     {X S : Scheme.{u}} [IsLocallyNoetherian S]
     (f : X ⟶ S) [IsProper f] [Flat f] [GeometricallyReduced f] [GeometricallyConnected f]

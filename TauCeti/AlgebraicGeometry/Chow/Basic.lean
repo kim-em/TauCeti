@@ -14,48 +14,63 @@ public import TauCeti.Topology.LocallyFinsupp.LocallyFiniteSum
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
 import TauCeti.RingTheory.KrullDimension.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cycles of dimension `k`, rational equivalence and Chow groups
+# Cycles of dimension $`k`, rational equivalence and Chow groups
 
-This file defines the Chow groups `CH_k(X)` of a locally Noetherian scheme `X` as quotients of
-Mathlib's algebraic cycles by rational equivalence, following
-[Stacks, Section 42.19](https://stacks.math.columbia.edu/tag/02RV) and Fulton, *Intersection
-Theory*, §1.3.
+This file defines the Chow groups $`\operatorname{CH}_k(X)` of a locally Noetherian scheme $`X` as
+quotients of Mathlib's algebraic cycles by rational equivalence, following [Stacks, Section
+42.19](https://stacks.math.columbia.edu/tag/02RV) and Fulton, *Intersection Theory*, §1.3.
 
-* `Chow.pointsOfDimension X k`: the points `x` of `X` whose closure has dimension `k`, that is,
-  whose height for the specialization order (`x ≤ y ↔ y ⤳ x`) is the natural number `k`.
-* `Chow.cyclesOfDimension X k`: the group `Z_k(X)` of `k`-cycles, the subgroup of
-  `AlgebraicCycle X ℤ` of cycles supported on points of dimension `k`
-  ([Stacks, Definition 42.8.1](https://stacks.math.columbia.edu/tag/02QR)). It vanishes for
-  `k < 0`. A point `x` of dimension `k` gives the `k`-cycle `n [x]`
-  (`Chow.single_mem_cyclesOfDimension`); a closed point has dimension `0`
-  (`Chow.single_mem_cyclesOfDimension_zero`).
-* `Chow.RatEquivFamily X k`: a family of integral closed subschemes `i_j : W_j ⟶ X` of dimension
-  `k + 1`, with nonzero rational functions `r_j ∈ κ(W_j)ˣ`, whose closed supports `i_j(W_j)` form
-  a locally finite family. Its cycle `Σ_j (i_j)_* div(r_j)`, with `div` the principal cycle
-  `AlgebraicCycle.div`, is a locally finite sum; each pushforward is Mathlib's
-  `AlgebraicCycle.map` with height weights, which along a closed immersion simply transports
-  coefficients (`AlgebraicCycle.map_height_apply_of_isClosedImmersion`).
-* `Chow.RatEquiv X k`: the subgroup of `Z_k(X)` of cycles rationally equivalent to zero, those of
-  the form `Σ_j (i_j)_* div(r_j)` for such a family (`Chow.mem_ratEquiv_iff`)
-  ([Stacks, Definition 42.19.1 and Remark 42.19.6](https://stacks.math.columbia.edu/tag/02RV)).
-  In particular a single pushforward `i_* div(r)`, the cycle of the one-member family
-  `Chow.RatEquivFamily.single`, is rationally equivalent to zero
-  (`Chow.mem_ratEquiv_of_coe_eq_map_div`).
-  Local finiteness is imposed on the supports `|W_j|`, not merely on the principal cycles: an
-  infinite family of copies of one subscheme with `r_j = 1` is not allowed.
-* `Chow.ChowGroup X k`: the Chow group `CH_k(X) = Z_k(X) / RatEquiv X k`, with the class map
-  `Chow.cycleClass` and its universal property `Chow.ChowGroup.lift`.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily)}`Chow.pointsOfDimension X k`:
+  the points $`x` of $`X` whose closure has dimension $`k`, that is, whose height for the
+  specialization order ($`x \le y \iff y \rightsquigarrow x`) is the natural number $`k`.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily)}`Chow.cyclesOfDimension X k`:
+  the group $`Z_k(X)` of $`k`-cycles, the subgroup of
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily)}`AlgebraicGeometry.AlgebraicCycle X ℤ`
+  of cycles supported on points of dimension $`k` ([Stacks, Definition 42.8.1](https://stacks.math.columbia.edu/tag/02QR)).
+  It vanishes for $`k < 0`. A point $`x` of dimension $`k` gives the $`k`-cycle $`n[x]`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.single_mem_cyclesOfDimension)}`Chow.single_mem_cyclesOfDimension`);
+  a closed point has dimension $`0`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.single_mem_cyclesOfDimension_zero)}`Chow.single_mem_cyclesOfDimension_zero`).
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily)}`Chow.RatEquivFamily X k`: a
+  family of integral closed subschemes $`i_j : W_j \longrightarrow X` of dimension $`k + 1`, with
+  nonzero rational functions $`r_j \in \kappa(W_j)^x`, whose closed supports $`i_j(W_j)` form a
+  locally finite family. Its cycle $`\sum_j (i_j)_* \operatorname{div}(r_j)`, with
+  $`\operatorname{div}` the principal cycle
+  {name (full := TauCeti.AlgebraicGeometry.AlgebraicCycle.div)}`AlgebraicCycle.div`, is a locally
+  finite sum; each pushforward is Mathlib's
+  {name (full := AlgebraicGeometry.AlgebraicCycle.map)}`AlgebraicCycle.map` with height weights,
+  which along a closed immersion simply transports coefficients
+  ({name (full := AlgebraicGeometry.AlgebraicCycle.map_height_apply_of_isClosedImmersion)}`AlgebraicCycle.map_height_apply_of_isClosedImmersion`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.RatEquiv)}`Chow.RatEquiv` of $`X` and $`k`: the
+  subgroup of $`Z_k(X)` of cycles rationally equivalent to zero, those of the form
+  $`\sum_j (i_j)_* \operatorname{div}(r_j)` for such a family
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.mem_ratEquiv_iff)}`Chow.mem_ratEquiv_iff`)
+  ([Stacks, Definition 42.19.1 and Remark 42.19.6](https://stacks.math.columbia.edu/tag/02RV)). In
+  particular a single pushforward $`i_* \operatorname{div}(r)`, the cycle of the one-member family
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily.single)}`Chow.RatEquivFamily.single`,
+  is rationally equivalent to zero
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.mem_ratEquiv_of_coe_eq_map_div)}`Chow.mem_ratEquiv_of_coe_eq_map_div`).
+  Local finiteness is imposed on the supports $`|W_j|`, not merely on the principal cycles: an
+  infinite family of copies of one subscheme with $`r_j = 1` is not allowed.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup)}`Chow.ChowGroup` of $`X` and $`k`: the
+  Chow group $`\operatorname{CH}_k(X) = Z_k(X) / \operatorname{RatEquiv}(X, k)`, with the class map
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.cycleClass)}`Chow.cycleClass` and its universal
+  property {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.lift)}`Chow.ChowGroup.lift`.
 
-No quasi-compactness or separation is imposed. For `X` locally of finite type over a field the
-dimension formula shows that every sum `Σ_j (i_j)_* div(r_j)` as above is itself a `k`-cycle, so
-the condition that a rationally trivial cycle lies in `Z_k(X)` is then automatic; it is part of the
-definition here.
+No quasi-compactness or separation is imposed. For $`X` locally of finite type over a field the
+dimension formula shows that every sum $`\sum_j (i_j)_* \operatorname{div}(r_j)` as above is itself
+a $`k`-cycle, so the condition that a rationally trivial cycle lies in $`Z_k(X)` is then automatic;
+it is part of the definition here.
 
-We also record the basic computations of Fulton, §1.3: `CH_k(X) = 0` for `k < 0` and for empty `X`,
-`RatEquiv X k = 0` when `X` has no point of dimension `k + 1`, and `CH_0(X) ≃ ℤ` for a scheme with
-exactly one point, such as the spectrum of a field.
+We also record the basic computations of Fulton, §1.3: $`\operatorname{CH}_k(X) = 0` for $`k < 0`
+and for empty $`X`, $`\operatorname{RatEquiv}(X, k) = 0` when $`X` has no point of dimension
+$`k + 1`, and $`\operatorname{CH}_0(X) \simeq \mathbb{Z}` for a scheme with exactly one point, such
+as the spectrum of a field.
 -/
 
 public section
@@ -70,20 +85,20 @@ section Cycles
 
 variable (X : Scheme.{u})
 
-/-- The points of dimension `k` of a scheme: the points `x` whose height for the specialization
-order is the natural number `k`. Since `x ≤ y ↔ y ⤳ x`, the height of `x` is the Krull dimension of
-the closure of `x`. -/
+/-- The points of dimension {lean}`k` of a scheme: the points $`x` whose height for the
+specialization order is the natural number {lean}`k`. Since $`x \le y \iff y \rightsquigarrow x`,
+the height of $`x` is the Krull dimension of the closure of $`x`. -/
 def pointsOfDimension (k : ℤ) : Set X :=
   {x | ∃ n : ℕ, height x = n ∧ (n : ℤ) = k}
 
 variable {X} in
-/-- A point has dimension `k` exactly when its height is the natural number `k`. -/
+/-- A point has dimension {lean}`k` exactly when its height is the natural number {lean}`k`. -/
 @[simp]
 lemma mem_pointsOfDimension {k : ℤ} {x : X} :
     x ∈ pointsOfDimension X k ↔ ∃ n : ℕ, height x = n ∧ (n : ℤ) = k :=
   Iff.rfl
 
-/-- A point of an affine scheme has dimension `d` exactly when its prime quotient does. -/
+/-- A point of an affine scheme has dimension {lean}`d` exactly when its prime quotient does. -/
 theorem mem_pointsOfDimension_spec_iff {R : Type*} [CommRing R] {d : ℕ} {p : PrimeSpectrum R} :
     (p : Spec (.of R)) ∈ pointsOfDimension (Spec (.of R)) d ↔ ringKrullDim (R ⧸ p.asIdeal) = d := by
   have h : Order.height (α := Spec (.of R)) p = Order.coheight p :=
@@ -101,20 +116,21 @@ theorem mem_pointsOfDimension_spec_iff {R : Type*} [CommRing R] {d : ℕ} {p : P
 lemma pointsOfDimension_eq_empty_of_neg {k : ℤ} (hk : k < 0) : pointsOfDimension X k = ∅ :=
   Set.eq_empty_iff_forall_notMem.mpr fun _ ⟨n, _, hn⟩ ↦ by omega
 
-/-- The group `Z_k(X)` of `k`-cycles: algebraic cycles all of whose points with nonzero coefficient
-have dimension `k`. -/
+/-- The group $`Z_k(X)` of {lean}`k`-cycles: algebraic cycles all of whose points with nonzero
+coefficient have dimension {lean}`k`. -/
 def cyclesOfDimension (k : ℤ) : AddSubgroup (AlgebraicCycle X ℤ) :=
   Function.locallyFinsuppWithin.supported ℤ Set.univ (pointsOfDimension X k)
 
 variable {X} in
-/-- A cycle is a `k`-cycle exactly when its support consists of points of dimension `k`. -/
+/-- A cycle is a {lean}`k`-cycle exactly when its support consists of points of dimension {lean}`k`.
+-/
 @[simp]
 lemma mem_cyclesOfDimension_iff {k : ℤ} {α : AlgebraicCycle X ℤ} :
     α ∈ cyclesOfDimension X k ↔ α.support ⊆ pointsOfDimension X k :=
   Iff.rfl
 
 variable {X} in
-/-- For a point `x` of dimension `k`, the cycle `n [x]` is a `k`-cycle. -/
+/-- For a point {lean}`x` of dimension {lean}`k`, the cycle $`n[x]` is a {lean}`k`-cycle. -/
 lemma single_mem_cyclesOfDimension [DecidableEq X] {k : ℤ} {x : X}
     (hx : x ∈ pointsOfDimension X k) (n : ℤ) :
     Function.locallyFinsuppWithin.single x n ∈ cyclesOfDimension X k := by
@@ -127,7 +143,7 @@ lemma single_mem_cyclesOfDimension [DecidableEq X] {k : ℤ} {x : X}
   exact hx
 
 variable {X} in
-/-- For a closed point `x`, the cycle `n [x]` is a zero-cycle. -/
+/-- For a closed point {lean}`x`, the cycle $`n[x]` is a zero-cycle. -/
 lemma single_mem_cyclesOfDimension_zero [DecidableEq X] {x : X}
     (hx : IsClosed ({x} : Set X)) (n : ℤ) :
     Function.locallyFinsuppWithin.single x n ∈ cyclesOfDimension X 0 :=
@@ -135,7 +151,7 @@ lemma single_mem_cyclesOfDimension_zero [DecidableEq X] {x : X}
     (mem_pointsOfDimension.2 ⟨0, by simp [Scheme.height_of_isClosed hx]⟩) n
 
 variable {X} in
-/-- A `k`-cycle has coefficient zero at every point that is not of dimension `k`. -/
+/-- A {lean}`k`-cycle has coefficient zero at every point that is not of dimension {lean}`k`. -/
 lemma apply_eq_zero_of_notMem_pointsOfDimension {k : ℤ} {α : AlgebraicCycle X ℤ}
     (hα : α ∈ cyclesOfDimension X k) {x : X} (hx : x ∉ pointsOfDimension X k) : α x = 0 :=
   Function.notMem_support.mp fun h ↦ hx (mem_cyclesOfDimension_iff.mp hα h)
@@ -152,22 +168,25 @@ end Cycles
 
 section RatEquiv
 
-/-- The data of a rational equivalence to zero in dimension `k` on `X`: integral closed subschemes
-`i j : W j ⟶ X` of dimension `k + 1` with nonzero rational functions `r j`, such that the closed
-supports `i j (W j)` form a locally finite family. Its cycle is `Σ_j (i j)_* div (r j)`
-(`RatEquivFamily.cycle`). -/
+/-- The data of a rational equivalence to zero in dimension {lean}`k` on {lean}`X`: integral closed
+subschemes $`i j : W j \longrightarrow X` of dimension $`k + 1` with nonzero rational functions
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily)}`r j`, such that the closed
+supports $`i_j(W_j)` form a locally finite family. Its cycle is
+$`\sum_j (i_j)_* \operatorname{div}(r_j)` ({forward}`RatEquivFamily.cycle`). -/
 structure RatEquivFamily (X : Scheme.{u}) (k : ℤ) where
   /-- The index type of the family. -/
   ι : Type u
   /-- The integral closed subschemes. -/
   W : ι → Scheme.{u}
-  /-- The closed immersions of the subschemes into `X`. -/
+  /-- The closed immersions of the subschemes into {lean}`X`. -/
   i (j : ι) : W j ⟶ X
-  /-- Each `i j` is a closed immersion. -/
+  /-- Each {forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily)}`i j` is a closed
+  immersion. -/
   [isClosedImmersion (j : ι) : IsClosedImmersion (i j)]
-  /-- Each `W j` is integral. -/
+  /-- Each {forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily)}`W j` is integral. -/
   [isIntegral (j : ι) : IsIntegral (W j)]
-  /-- Each `W j` has dimension `k + 1`: its generic point has height `k + 1`. -/
+  /-- Each {forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily)}`W j` has dimension
+  $`k + 1`: its generic point has height $`k + 1`. -/
   genericPoint_mem (j : ι) : genericPoint (W j) ∈ pointsOfDimension (W j) (k + 1)
   /-- The nonzero rational functions on the subschemes. -/
   r (j : ι) : (W j).functionFieldˣ
@@ -187,28 +206,29 @@ instance isLocallyNoetherian [IsLocallyNoetherian X] (F : RatEquivFamily X k) (j
 
 variable [IsLocallyNoetherian X] (F : RatEquivFamily X k)
 
-/-- The `j`-th summand `(i j)_* div (r j)` of the cycle of a family, Mathlib's pushforward of cycles
-with height weights. -/
+/-- The {lean}`j`-th summand $`(i_j)_* \operatorname{div}(r_j)` of the cycle of a family, Mathlib's
+pushforward of cycles with height weights. -/
 noncomputable def component (j : F.ι) : AlgebraicCycle X ℤ :=
   AlgebraicCycle.map (F.i j) height height (AlgebraicCycle.div (F.r j))
 
-/-- The `j`-th summand is the pushforward `(i j)_* div (r j)`. -/
+/-- The {lean}`j`-th summand is the pushforward $`(i_j)_* \operatorname{div}(r_j)`. -/
 lemma component_def (j : F.ι) :
     F.component j = AlgebraicCycle.map (F.i j) height height (AlgebraicCycle.div (F.r j)) := by
   rw [component]
 
-/-- At a point of `W j`, the `j`-th summand is the order of vanishing of `r j`. -/
+/-- At a point of {forward_lean}`W j`, the {lean}`j`-th summand is the order of vanishing of
+{forward_lean}`r j`. -/
 @[simp]
 lemma component_apply (j : F.ι) (y : F.W j) :
     F.component j (F.i j y) = (F.W j).ord (F.r j : (F.W j).functionField) y := by
   rw [component, AlgebraicCycle.map_height_apply_of_isClosedImmersion, AlgebraicCycle.div_apply]
 
-/-- Away from `W j`, the `j`-th summand vanishes. -/
+/-- Away from {forward_lean}`W j`, the {lean}`j`-th summand vanishes. -/
 lemma component_apply_eq_zero_of_notMem_range (j : F.ι) {x : X} (hx : x ∉ Set.range (F.i j)) :
     F.component j x = 0 :=
   AlgebraicCycle.map_apply_eq_zero_of_notMem_range _ _ _ _ hx
 
-/-- The `j`-th summand is supported on `W j`. -/
+/-- The {lean}`j`-th summand is supported on {forward_lean}`W j`. -/
 lemma support_component_subset (j : F.ι) : (F.component j).support ⊆ Set.range (F.i j) :=
   AlgebraicCycle.support_map_subset_range _ _ _ _
 
@@ -216,7 +236,7 @@ lemma support_component_subset (j : F.ι) : (F.component j).support ⊆ Set.rang
 lemma locallyFinite_support_component : LocallyFinite fun j ↦ (F.component j).support :=
   F.locallyFinite.subset F.support_component_subset
 
-/-- The cycle `Σ_j (i j)_* div (r j)` of a family, a locally finite sum. -/
+/-- The cycle $`\sum_j (i_j)_* \operatorname{div}(r_j)` of a family, a locally finite sum. -/
 noncomputable def cycle : AlgebraicCycle X ℤ :=
   Function.locallyFinsupp.locallyFiniteSum F.component F.locallyFinite_support_component
 
@@ -226,9 +246,9 @@ summands. -/
 lemma cycle_apply (x : X) : F.cycle x = ∑ᶠ j, F.component j x :=
   Function.locallyFinsupp.locallyFiniteSum_apply _ _ x
 
-/-- The family with the single member `(W, r)`, for an integral closed subscheme `i : W ⟶ X` of
-dimension `k + 1` and a nonzero rational function `r` on it. Its cycle is `i_* div r`
-(`RatEquivFamily.cycle_single`). -/
+/-- The family with the single member $`(W, r)`, for an integral closed subscheme
+$`i : W \longrightarrow X` of dimension $`k + 1` and a nonzero rational function {name}`r` on it.
+Its cycle is $`i_* \operatorname{div}(r)` ({forward}`RatEquivFamily.cycle_single`). -/
 def single {W : Scheme.{u}} [IsIntegral W] (i : W ⟶ X) [IsClosedImmersion i]
     (hW : genericPoint W ∈ pointsOfDimension W (k + 1)) (r : W.functionFieldˣ) :
     RatEquivFamily X k where
@@ -239,8 +259,8 @@ def single {W : Scheme.{u}} [IsIntegral W] (i : W ⟶ X) [IsClosedImmersion i]
   r _ := r
   locallyFinite := locallyFinite_of_finite _
 
-/-- The only summand of the family with the single member `(W, r)` is the pushforward
-`i_* div r`. -/
+/-- The only summand of the family with the single member $`(W, r)` is the pushforward
+$`i_* \operatorname{div}(r)`. -/
 @[simp]
 lemma component_single {W : Scheme.{u}} [IsIntegral W] [IsLocallyNoetherian W] (i : W ⟶ X)
     [IsClosedImmersion i] (hW : genericPoint W ∈ pointsOfDimension W (k + 1))
@@ -251,7 +271,8 @@ lemma component_single {W : Scheme.{u}} [IsIntegral W] [IsLocallyNoetherian W] (
   -- The fields `i` and `r` of `single i hW r` are by definition the constant families `i` and `r`.
   rfl
 
-/-- The cycle of the family with the single member `(W, r)` is the pushforward `i_* div r`. -/
+/-- The cycle of the family with the single member $`(W, r)` is the pushforward
+$`i_* \operatorname{div}(r)`. -/
 @[simp]
 lemma cycle_single {W : Scheme.{u}} [IsIntegral W] [IsLocallyNoetherian W] (i : W ⟶ X)
     [IsClosedImmersion i] (hW : genericPoint W ∈ pointsOfDimension W (k + 1))
@@ -339,9 +360,11 @@ end RatEquivFamily
 
 variable (X : Scheme.{u}) [IsLocallyNoetherian X]
 
-/-- The subgroup `RatEquiv X k` of `k`-cycles rationally equivalent to zero: the cycles of the form
-`Σ_j (i j)_* div (r j)` for a locally finite family of integral closed subschemes `W j` of
-dimension `k + 1` and nonzero rational functions `r j` on them. -/
+/-- The subgroup {lean}`RatEquiv X k` of {lean}`k`-cycles rationally equivalent to zero: the cycles
+of the form $`\sum_j (i_j)_* \operatorname{div}(r_j)` for a locally finite family of integral closed
+subschemes {forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily)}`W j` of dimension
+$`k + 1` and nonzero rational functions
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily)}`r j` on them. -/
 def RatEquiv (k : ℤ) : AddSubgroup (cyclesOfDimension X k) where
   carrier := {α | ∃ F : RatEquivFamily X k, F.cycle = α}
   zero_mem' := ⟨RatEquivFamily.empty X k, RatEquivFamily.cycle_empty⟩
@@ -353,16 +376,17 @@ def RatEquiv (k : ℤ) : AddSubgroup (cyclesOfDimension X k) where
     exact ⟨F.inv, by rw [RatEquivFamily.cycle_inv, hF, AddSubgroup.coe_neg]⟩
 
 variable {X} in
-/-- A `k`-cycle is rationally equivalent to zero exactly when it is the cycle
-`Σ_j (i j)_* div (r j)` of a locally finite family of integral closed subschemes of dimension
-`k + 1` with nonzero rational functions. -/
+/-- A {lean}`k`-cycle is rationally equivalent to zero exactly when it is the cycle
+$`\sum_j (i_j)_* \operatorname{div}(r_j)` of a locally finite family of integral closed subschemes
+of dimension $`k + 1` with nonzero rational functions. -/
 lemma mem_ratEquiv_iff {k : ℤ} {α : cyclesOfDimension X k} :
     α ∈ RatEquiv X k ↔ ∃ F : RatEquivFamily X k, F.cycle = α :=
   Iff.rfl
 
 variable {X} in
-/-- The pushforward `i_* div r` of the principal cycle of a nonzero rational function `r` on an
-integral closed subscheme `i : W ⟶ X` of dimension `k + 1` is rationally equivalent to zero. -/
+/-- The pushforward $`i_* \operatorname{div}(r)` of the principal cycle of a nonzero rational
+function {lean}`r` on an integral closed subscheme $`i : W \longrightarrow X` of dimension $`k + 1`
+is rationally equivalent to zero. -/
 lemma mem_ratEquiv_of_coe_eq_map_div {k : ℤ} {W : Scheme.{u}} [IsIntegral W]
     [IsLocallyNoetherian W] (i : W ⟶ X)
     [IsClosedImmersion i] (hW : genericPoint W ∈ pointsOfDimension W (k + 1))
@@ -371,8 +395,8 @@ lemma mem_ratEquiv_of_coe_eq_map_div {k : ℤ} {W : Scheme.{u}} [IsIntegral W]
     α ∈ RatEquiv X k :=
   ⟨RatEquivFamily.single i hW r, (RatEquivFamily.cycle_single i hW r).trans hα.symm⟩
 
-/-- If `X` has no points of dimension `k + 1`, then no nonzero `k`-cycle is rationally equivalent
-to zero. -/
+/-- If {lean}`X` has no points of dimension $`k + 1`, then no nonzero {lean}`k`-cycle is rationally
+equivalent to zero. -/
 lemma ratEquiv_eq_bot_of_pointsOfDimension_eq_empty {k : ℤ}
     (h : pointsOfDimension X (k + 1) = ∅) : RatEquiv X k = ⊥ := by
   rw [eq_bot_iff]
@@ -390,7 +414,7 @@ section ChowGroup
 
 variable (X : Scheme.{u}) [IsLocallyNoetherian X]
 
-/-- The Chow group `CH_k(X)` of `k`-cycles modulo rational equivalence. -/
+/-- The Chow group $`\operatorname{CH}_k(X)` of {lean}`k`-cycles modulo rational equivalence. -/
 def ChowGroup (k : ℤ) : Type u :=
   cyclesOfDimension X k ⧸ RatEquiv X k
 
@@ -399,7 +423,7 @@ instance (k : ℤ) : AddCommGroup (ChowGroup X k) :=
 
 variable {X}
 
-/-- The class in the Chow group of a `k`-cycle. -/
+/-- The class in the Chow group of a {lean}`k`-cycle. -/
 noncomputable def cycleClass {k : ℤ} : cyclesOfDimension X k →+ ChowGroup X k :=
   QuotientAddGroup.mk' (RatEquiv X k)
 
@@ -422,8 +446,8 @@ lemma cycleClass_eq_cycleClass_iff {k : ℤ} {α β : cyclesOfDimension X k} :
 
 namespace ChowGroup
 
-/-- An additive map out of the `k`-cycles which vanishes on cycles rationally equivalent to zero
-descends to the Chow group. -/
+/-- An additive map out of the {lean}`k`-cycles which vanishes on cycles rationally equivalent to
+zero descends to the Chow group. -/
 noncomputable def lift {k : ℤ} {A : Type*} [AddMonoid A] (f : cyclesOfDimension X k →+ A)
     (hf : RatEquiv X k ≤ f.ker) : ChowGroup X k →+ A :=
   QuotientAddGroup.lift (RatEquiv X k) f hf
@@ -462,8 +486,8 @@ instance [IsEmpty X] (k : ℤ) : Subsingleton (ChowGroup X k) := by
   ext x
   exact isEmptyElim x
 
-/-- On a scheme with exactly one point, evaluation of cycles at that point identifies the Chow
-group of zero-cycles with `ℤ`: the point has dimension zero, and there are no subschemes of
+/-- On a scheme with exactly one point, evaluation of cycles at that point identifies the Chow group
+of zero-cycles with $`\mathbb{Z}`: the point has dimension zero, and there are no subschemes of
 dimension one to produce rational equivalences. -/
 noncomputable def equivIntOfUnique [Unique X] : ChowGroup X 0 ≃+ ℤ :=
   have hdim (x : X) : height x = 0 :=
@@ -490,8 +514,8 @@ noncomputable def equivIntOfUnique [Unique X] : ChowGroup X 0 ≃+ ℤ :=
   ((QuotientAddGroup.quotientAddEquivOfEq hbot).trans QuotientAddGroup.quotientBot).trans <|
     ((AddEquiv.addSubgroupCongr htop).trans AddSubgroup.topEquiv).trans eval
 
-/-- The identification `CH_0(X) ≃ ℤ` for a one-point scheme sends the class of a zero-cycle to its
-coefficient at the point. -/
+/-- The identification $`\operatorname{CH}_0(X) \simeq \mathbb{Z}` for a one-point scheme sends the
+class of a zero-cycle to its coefficient at the point. -/
 @[simp]
 lemma equivIntOfUnique_cycleClass [Unique X] (α : cyclesOfDimension X 0) :
     equivIntOfUnique X (cycleClass α) = (α : AlgebraicCycle X ℤ) default :=

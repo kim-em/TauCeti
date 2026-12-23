@@ -10,17 +10,19 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Pushforward.Basic
 public import TauCeti.Topology.Sheaves.Cohomology.Basic
 
+set_option doc.verso true
+
 /-!
 # Cohomology and direct image along a closed immersion
 
-For a closed immersion `f : X ⟶ Y` and a sheaf of modules `M` on `X`,
-`Hⁿ(Y, f_* M) ≅ Hⁿ(X, M)`, naturally in `M`. This allows cohomology computations
+For a closed immersion $`f : X \longrightarrow Y` and a sheaf of modules $`M` on $`X`,
+$`H^n(Y, f_* M) \cong H^n(X, M)`, naturally in $`M`. This allows cohomology computations
 on a closed subscheme to be performed on the ambient scheme. No quasi-coherence,
 Noetherianity or properness assumption is needed for this additive comparison.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Lemma 2.10.
+* R. Hartshorne, _Algebraic Geometry_, III, Lemma 2.10.
 -/
 
 public section

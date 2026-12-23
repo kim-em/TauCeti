@@ -13,47 +13,56 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.BasicOp
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Quasicoherent
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First cohomology of the negative twisting sheaves on the projective line
 
-Let `ℙ¹_R = Proj R[X₀, X₁]` be the projective line over a commutative ring `R`
-(`TauCeti.AlgebraicGeometry.projectiveLine`) and `𝒪(n)` its twisting sheaves
-(`AlgebraicGeometry.Proj.twistingSheaf`). This file computes `H¹(ℙ¹_R, 𝒪(n))` for `n ≤ -2`, over
-any ring: writing `n = -(m + 2)`, it is isomorphic to the module `A_m` of forms of degree `m`, so it
-is free of rank `-n - 1`. This is the nonvanishing half of Hartshorne, Theorem III.5.1(b), on the
-projective line.
+Let $`\mathbb{P}^1_R = \operatorname{Proj} R[X_0, X_1]` be the projective line over a commutative
+ring $`R` ({name}`TauCeti.AlgebraicGeometry.projectiveLine`) and $`\mathcal{O}(n)` its twisting
+sheaves ({name}`AlgebraicGeometry.Proj.twistingSheaf`). This file computes
+$`H^1(\mathbb{P}^1_R, \mathcal{O}(n))` for $`n \le -2`, over any ring: writing $`n = -(m + 2)`, it
+is isomorphic to the module $`A_m` of forms of degree $`m`, so it is free of rank $`-n - 1`. This is
+the nonvanishing half of Hartshorne, Theorem III.5.1(b), on the projective line.
 
 The twisting sheaves are quasi-coherent, so they have no higher cohomology on the affine charts
-`D₊(X₀)` and `D₊(X₁)`, and the Mayer–Vietoris boundary identifies `H¹(ℙ¹_R, 𝒪(n))` with the sections
-over the overlap `D₊(X₀X₁)` modulo the differences of restrictions of sections over the two charts
-(`TauCeti.AlgebraicGeometry.mayerVietorisBoundaryLinear`,
-`TauCeti.AlgebraicGeometry.ker_mayerVietorisBoundaryLinear`). Send a form `c` of degree `m` to the
-class of the section `c / (X₀X₁)ᵐ⁺¹` over the overlap.
+$`D_+(X_0)` and $`D_+(X_1)`, and the Mayer–Vietoris boundary identifies
+$`H^1(\mathbb{P}^1_R, \mathcal{O}(n))` with the sections over the overlap $`D_+(X_0X_1)` modulo the
+differences of restrictions of sections over the two charts
+({name}`TauCeti.AlgebraicGeometry.mayerVietorisBoundaryLinear`,
+{name}`TauCeti.AlgebraicGeometry.ker_mayerVietorisBoundaryLinear`). Send a form $`c` of degree $`m`
+to the class of the section $`c / (X_0X_1)^{m+1}` over the overlap.
 
-* *Surjectivity.* A section over the overlap is a fraction `r / (X₀X₁)ᵏ` with `r` of degree
-  `2k - m - 2`; after multiplying numerator and denominator by `(X₀X₁)ᵐ⁺²` we may assume that
-  `r` has degree `k + l` with `k = l + m + 2`. Every monomial `X₀ᵅ X₁ᵝ` of that degree has
-  `α ≥ k`, or `β ≥ k`, or else both `α, β ≥ l + 1`. Hence `r = X₀ᵏ a + X₁ᵏ b + (X₀X₁)ˡ⁺¹ c` with
-  `c` of degree `m`, and `r / (X₀X₁)ᵏ = a / X₁ᵏ + b / X₀ᵏ + c / (X₀X₁)ᵐ⁺¹`.
-* *Injectivity.* If `c / (X₀X₁)ᵐ⁺¹ = a / X₀ᵏ - b / X₁ᵏ'` on the overlap, then
-  `X₀ᵏ X₁ᵏ' c = (X₀X₁)ᵐ⁺¹ (X₁ᵏ' a - X₀ᵏ b)`, since the coordinates are nonzerodivisors. Setting
-  `X₀ = 1` and `X₁ = X`, the coefficients of `X^{k' + i}`, `i ≤ m`, on the right vanish, by
-  comparing degrees, so the dehomogenization of `c` vanishes, and so does `c`.
+* _Surjectivity._ A section over the overlap is a fraction $`r / (X_0X_1)^k` with $`r` of degree
+  $`2k - m - 2`; after multiplying numerator and denominator by $`(X_0X_1)^{m+2}` we may assume that
+  $`r` has degree $`k + l` with $`k = l + m + 2`. Every monomial $`X_0^\alpha X_1^\beta` of that
+  degree has $`\alpha \ge k`, or $`\beta \ge k`, or else both $`\alpha, \beta \ge l + 1`. Hence
+  $`r = X_0^k a + X_1^k b + (X_0X_1)^{l+1} c` with $`c` of degree $`m`, and
+  $`r / (X_0X_1)^k = a / X_1^k + b / X_0^k + c / (X_0X_1)^{m+1}`.
+* _Injectivity._ If $`c / (X_0X_1)^{m+1} = a / X_0^k - b / X_1^{k'}` on the overlap, then
+  $`X_0^k X_1^{k'} c = (X_0X_1)^{m+1} (X_1^{k'} a - X_0^k b)`, since the coordinates are
+  nonzerodivisors. Setting $`X_0 = 1` and $`X_1 = X`, the coefficients of $`X^{k' + i}`, $`i \le m`,
+  on the right vanish, by comparing degrees, so the dehomogenization of $`c` vanishes, and so does
+  $`c`.
 
 ## Main results
 
-All in the namespace `TauCeti.AlgebraicGeometry.projectiveLine`:
+All in the namespace {name}`TauCeti.AlgebraicGeometry.projectiveLine`:
 
-* `cohomologyOneTwistingSheafLinearEquiv`: `H¹(ℙ¹_R, 𝒪(-(m + 2))) ≃ₗ[R] A_m`, whose inverse
-  sends `c` to the class of `c / (X₀X₁)ᵐ⁺¹`
-  (`cohomologyOneTwistingSheafLinearEquiv_symm_apply`).
-* `free_cohomology_one_twistingSheaf` and `finrank_cohomology_one_twistingSheaf`: for `n ≤ -2`,
-  `H¹(ℙ¹_R, 𝒪(n))` is a free `R`-module of rank `-n - 1`.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.cohomologyOneTwistingSheafLinearEquiv)}`cohomologyOneTwistingSheafLinearEquiv`:
+  $`H^1(\mathbb{P}^1_R, \mathcal{O}(-(m + 2))) \simeq_{R} A_m`, whose inverse sends $`c` to the
+  class of $`c / (X_0X_1)^{m+1}`
+  ({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.cohomologyOneTwistingSheafLinearEquiv_symm_apply)}`cohomologyOneTwistingSheafLinearEquiv_symm_apply`).
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.free_cohomology_one_twistingSheaf)}`free_cohomology_one_twistingSheaf`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.finrank_cohomology_one_twistingSheaf)}`finrank_cohomology_one_twistingSheaf`:
+  for $`n \le -2`, $`H^1(\mathbb{P}^1_R, \mathcal{O}(n))` is a free $`R`-module of rank $`-n - 1`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem III.5.1.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem III.5.1.
 * [Stacks, Lemma 30.8.1 (01XS)](https://stacks.math.columbia.edu/tag/01XS)
 -/
 
@@ -72,7 +81,8 @@ local notation "𝒜" => SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R)
 
 /-! ### The comparison map -/
 
-/-- The section `c / (X₀X₁)ᵐ⁺¹` of `𝒪(-(m + 2))` over the overlap of the standard charts. -/
+/-- The section $`c / (X_0X_1)^{m+1}` of $`\mathcal{O}(-(m + 2))` over the overlap of the standard
+charts. -/
 private noncomputable def overlapSection (m : ℕ) (c : 𝒜 m) :
     Γ(Proj.twistingSheaf 𝒜 (-((m : ℤ) + 2)),
       Proj.basicOpen 𝒜 (coord R 0) ⊓ Proj.basicOpen 𝒜 (coord R 1)) :=
@@ -94,7 +104,8 @@ private theorem subsingleton_cohomologyOn_basicOpen_coord (n : ℤ) (i : Fin 2) 
   subsingleton_cohomologyOn_succ_of_isAffineOpen _
     (Proj.isAffineOpen_basicOpen 𝒜 _ (coord_mem R i) one_pos) 0
 
-/-- The map `A_m → H¹(ℙ¹_R, 𝒪(-(m + 2)))` sending `c` to the class of `c / (X₀X₁)ᵐ⁺¹`. -/
+/-- The map $`A_m \to H^1(\mathbb{P}^1_R, \mathcal{O}(-(m + 2)))` sending $`c` to the class of
+$`c / (X_0X_1)^{m+1}`. -/
 private noncomputable def toCohomologyOne (m : ℕ) :
     𝒜 m →ₗ[R] Cohomology (Proj.twistingSheaf 𝒜 (-((m : ℤ) + 2))) 1 where
   toFun c := mayerVietorisBoundaryLinear _ _ _ (basicOpen_coord_sup_eq_top R)
@@ -104,8 +115,8 @@ private noncomputable def toCohomologyOne (m : ℕ) :
   map_smul' r c :=
     (congrArg _ (smul_overlapSection R m r c).symm).trans (LinearMap.map_smul _ _ _)
 
-/-- Every section of `𝒪(-(m + 2))` over the overlap of the standard charts is `c / (X₀X₁)ᵐ⁺¹`
-up to a difference of restrictions of sections over the two charts. -/
+/-- Every section of $`\mathcal{O}(-(m + 2))` over the overlap of the standard charts is
+$`c / (X_0X_1)^{m+1}` up to a difference of restrictions of sections over the two charts. -/
 private theorem exists_sub_overlapSection_mem_range (m : ℕ)
     (s : Γ(Proj.twistingSheaf 𝒜 (-((m : ℤ) + 2)),
       Proj.basicOpen 𝒜 (coord R 0) ⊓ Proj.basicOpen 𝒜 (coord R 1))) :
@@ -150,8 +161,8 @@ private theorem exists_sub_overlapSection_mem_range (m : ℕ)
   refine (Proj.twistingSheaf.const_sub_const ..).trans (Proj.twistingSheaf.const_ext ?_)
   linear_combination (coord R 0 * coord R 1) ^ (k + m + 1) * habc
 
-/-- The section `c / (X₀X₁)ᵐ⁺¹` is a difference of restrictions of sections over the two
-standard charts only for `c = 0`. -/
+/-- The section $`c / (X_0X_1)^{m+1}` is a difference of restrictions of sections over the two
+standard charts only for $`c = 0`. -/
 private theorem eq_zero_of_overlapSection_mem_range (m : ℕ) {c : 𝒜 m}
     (hc : overlapSection R m c ∈ LinearMap.range (mayerVietorisSectionsDifferenceLinear
       (Proj.twistingSheaf 𝒜 (-((m : ℤ) + 2))) (Proj.basicOpen 𝒜 (coord R 0))
@@ -194,12 +205,13 @@ private theorem eq_zero_of_overlapSection_mem_range (m : ℕ) {c : 𝒜 m}
   exact Subtype.ext (eq_zero_of_coord_pow_mul_eq R (k := k) (k' := k') (a := a)
     (by push_cast at h'; omega) hb c.property (by linear_combination -hE))
 
-/-! ### First cohomology of `𝒪(n)` for `n ≤ -2` -/
+/-! ### First cohomology of $`\mathcal{O}(n)` for $`n \le -2` -/
 
-/-- **The first cohomology of `𝒪(-(m + 2))` on the projective line is the module of forms of
-degree `m`**, over any commutative ring `R`: `H¹(ℙ¹_R, 𝒪(-(m + 2))) ≃ₗ[R] A_m`. The inverse sends a
-form `c` of degree `m` to the class of the section `c / (X₀X₁)ᵐ⁺¹` over the overlap of the
-standard charts (`cohomologyOneTwistingSheafLinearEquiv_symm_apply`). -/
+/-- *The first cohomology of $`\mathcal{O}(-(m + 2))` on the projective line is the module of forms
+of degree {lean}`m`*, over any commutative ring {lean}`R`:
+$`H^1(\mathbb{P}^1_R, \mathcal{O}(-(m + 2))) \simeq_{R} A_m`. The inverse sends a form $`c` of
+degree {lean}`m` to the class of the section $`c / (X_0X_1)^{m+1}` over the overlap of the standard
+charts ({forward}`cohomologyOneTwistingSheafLinearEquiv_symm_apply`). -/
 noncomputable def cohomologyOneTwistingSheafLinearEquiv (m : ℕ) :
     Cohomology (Proj.twistingSheaf 𝒜 (-((m : ℤ) + 2))) 1 ≃ₗ[R] 𝒜 m := by
   refine (LinearEquiv.ofBijective (toCohomologyOne R m) ⟨?_, fun y ↦ ?_⟩).symm
@@ -215,8 +227,9 @@ noncomputable def cohomologyOneTwistingSheafLinearEquiv (m : ℕ) :
     rw [← ker_mayerVietorisBoundaryLinear _ _ _ (basicOpen_coord_sup_eq_top R)] at hc
     exact (map_sub _ _ _).symm.trans hc
 
-/-- The inverse of `cohomologyOneTwistingSheafLinearEquiv` sends a form `c` of degree `m` to the
-Mayer–Vietoris boundary of the section `c / (X₀X₁)ᵐ⁺¹` over the overlap of the standard charts. -/
+/-- The inverse of {name}`cohomologyOneTwistingSheafLinearEquiv` sends a form {lean}`c` of degree
+{lean}`m` to the Mayer–Vietoris boundary of the section $`c / (X_0X_1)^{m+1}` over the overlap of
+the standard charts. -/
 theorem cohomologyOneTwistingSheafLinearEquiv_symm_apply (m : ℕ) (c : 𝒜 m) :
     (cohomologyOneTwistingSheafLinearEquiv R m).symm c =
       mayerVietorisBoundaryLinear _ _ _ (basicOpen_coord_sup_eq_top R)
@@ -225,15 +238,15 @@ theorem cohomologyOneTwistingSheafLinearEquiv_symm_apply (m : ℕ) (c : 𝒜 m) 
           (inf_le_basicOpen_coord_mul_coord_pow R)) :=
   (rfl)
 
-/-- **For `n ≤ -2`, the first cohomology of `𝒪(n)` on the projective line is a free module**,
-over any commutative ring `R`. -/
+/-- *For $`n \le -2`, the first cohomology of $`\mathcal{O}(n)` on the projective line is a free
+module*, over any commutative ring {lean}`R`. -/
 theorem free_cohomology_one_twistingSheaf {n : ℤ} (hn : n ≤ -2) :
     Module.Free R (Cohomology (Proj.twistingSheaf 𝒜 n) 1) := by
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = -((m : ℤ) + 2) := ⟨(-n - 2).toNat, by omega⟩
   exact .of_equiv (cohomologyOneTwistingSheafLinearEquiv R m).symm
 
-/-- **For `n ≤ -2`, the first cohomology of `𝒪(n)` on the projective line has rank `-n - 1`**,
-over any nontrivial commutative ring `R`. -/
+/-- *For $`n \le -2`, the first cohomology of $`\mathcal{O}(n)` on the projective line has rank
+$`-n - 1`*, over any nontrivial commutative ring {lean}`R`. -/
 theorem finrank_cohomology_one_twistingSheaf [Nontrivial R] {n : ℤ} (hn : n ≤ -2) :
     (Module.finrank R (Cohomology (Proj.twistingSheaf 𝒜 n) 1) : ℤ) = -n - 1 := by
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = -((m : ℤ) + 2) := ⟨(-n - 2).toNat, by omega⟩

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Flat
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Flat
 
+set_option doc.verso true
+
 /-!
 # Flat Čech complexes from flat stalks
 
@@ -24,8 +26,8 @@ cohomology is asserted.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Proposition 12.2.
-* D. Mumford, *Abelian Varieties*, Section 5.
+* R. Hartshorne, _Algebraic Geometry_, III, Proposition 12.2.
+* D. Mumford, _Abelian Varieties_, Section 5.
 -/
 
 public section

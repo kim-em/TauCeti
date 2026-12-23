@@ -10,32 +10,37 @@ public import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 public import Mathlib.CategoryTheory.Category.Factorisation
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme compactifications
 
-A compactification of a scheme morphism is a factorization through a quasi-compact open
-immersion followed by a proper morphism. Morphisms fix the source and lie over the base.
-We realize this category as a full subcategory of Mathlib's `CategoryTheory.Factorisation`,
-so its morphisms and category laws are inherited rather than reconstructed.
-As in the Stacks Project's category of compactifications, density is not required.
-These definitions impose no quasi-compactness or quasi-separatedness condition on the base.
-For proper `f`, `Compactification.identity_obj_eq_initial` identifies the underlying
-factorisation of `Compactification.identity` with Mathlib's `Factorisation.initial`.
+A compactification of a scheme morphism is a factorization through a quasi-compact open immersion
+followed by a proper morphism. Morphisms fix the source and lie over the base. We realize this
+category as a full subcategory of Mathlib's {name}`CategoryTheory.Factorisation`, so its morphisms
+and category laws are inherited rather than reconstructed. As in the Stacks Project's category of
+compactifications, density is not required. These definitions impose no quasi-compactness or
+quasi-separatedness condition on the base. For proper $`f`,
+{forward (full := TauCeti.Compactification.identity_obj_eq_initial)}`Compactification.identity_obj_eq_initial`
+identifies the underlying factorisation of
+{forward (full := TauCeti.Compactification.identity)}`Compactification.identity` with Mathlib's
+{name (full := CategoryTheory.Factorisation.initial)}`Factorisation.initial`.
 
 Being a compactification is invariant under isomorphism of factorizations, and an isomorphism
 of ambient schemes compatible with both maps is an isomorphism of compactifications
-(`Compactification.isoMk`).
+({forward (full := TauCeti.Compactification.isoMk)}`Compactification.isoMk`).
 
 The dense compactifications form the further full subcategory where the open immersion is
-scheme-theoretically dominant. This condition retains the scheme structure, including
-nilpotents. No existence theorem or reducedness assumption is part of these definitions.
-Every map from a dense compactification lifts along a closed immersion of compactifications
-(`Compactification.liftOfIsClosedImmersion`).
+scheme-theoretically dominant. This condition retains the scheme structure, including nilpotents. No
+existence theorem or reducedness assumption is part of these definitions. Every map from a dense
+compactification lifts along a closed immersion of compactifications
+({forward (full := TauCeti.Compactification.liftOfIsClosedImmersion)}`Compactification.liftOfIsClosedImmersion`).
 
 ## References
 
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section
@@ -57,7 +62,7 @@ theorem compactificationProperty_iff (C : Factorisation f) :
     compactificationProperty f C ↔ IsOpenImmersion C.ι ∧ QuasiCompact C.ι ∧ IsProper C.π :=
   (Iff.rfl)
 
-/-- Compactifications of `f`, with maps fixing `X` and lying over `S`. -/
+/-- Compactifications of {lean}`f`, with maps fixing {lean}`X` and lying over {lean}`S`. -/
 abbrev Compactification := (compactificationProperty f).FullSubcategory
 
 namespace Compactification
@@ -177,11 +182,11 @@ theorem quasiCompact (C : Compactification f) : QuasiCompact f := by
 
 variable (f)
 
-/-- The identity compactification of a proper morphism `f`. -/
+/-- The identity compactification of a proper morphism {lean}`f`. -/
 abbrev identity [IsProper f] : Compactification f :=
   ofHom (𝟙 X) f (by simp)
 
-/-- The factorisation underlying `identity f` is Mathlib’s `Factorisation.initial`. -/
+/-- The factorisation underlying {lean}`identity f` is Mathlib’s {name}`Factorisation.initial`. -/
 @[simp↓]
 theorem identity_obj_eq_initial [IsProper f] :
     (identity f).obj = Factorisation.initial := (rfl)
@@ -248,9 +253,9 @@ namespace Compactification
 
 variable {f}
 
-/-- A map out of a dense compactification into `C` lifts along a closed immersion `φ : D ⟶ C`
-of compactifications: the interior of `E` is scheme-theoretically dense and lands in the
-closed subscheme `D.Xbar` of `C.Xbar`. -/
+/-- A map out of a dense compactification into {lean}`C` lifts along a closed immersion
+$`\varphi : D \longrightarrow C` of compactifications: the interior of {lean}`E` is
+scheme-theoretically dense and lands in the closed subscheme {lean}`D.Xbar` of {lean}`C.Xbar`. -/
 noncomputable def liftOfIsClosedImmersion {C D : Compactification f} (φ : D ⟶ C)
     [IsClosedImmersion φ.hom.h] (E : DenseCompactification f) (h : E.obj ⟶ C) : E.obj ⟶ D :=
   have H : φ.hom.h.ker ≤ h.hom.h.ker := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Sheaf
 
+set_option doc.verso true
+
 /-!
 # Effective Cartier divisors on integral schemes
 
@@ -16,12 +18,13 @@ divisor construction supports the divisor and line-bundle dictionary and, later,
 effective Cartier divisors in families of curves.
 
 Effectivity can be checked using one local equation at each point. Equivalently, the constant
-section `1` of the rational-function sheaf belongs to `𝒪_X(D)` globally. For a principal
+section $`1` of the rational-function sheaf belongs to $`\mathcal{O}_X(D)` globally. For a principal
 Cartier divisor, effectivity says that its defining rational function is a global regular
 function. The zero divisor is effective, and sums of effective divisors are effective.
 
-The local-equation definition follows the Stacks Project, *Divisors*, Tag 01WQ. The sheaf
-criterion uses the construction of `𝒪_X(D)` in `CartierDivisor/Sheaf`.
+The local-equation definition follows the Stacks Project, _Divisors_, Tag 01WQ. The sheaf criterion
+uses the construction of $`\mathcal{O}_X(D)` in
+{module}`TauCeti.AlgebraicGeometry.CartierDivisor.Sheaf`.
 -/
 
 public section
@@ -40,8 +43,8 @@ namespace Scheme.CartierDivisor
 
 variable {X : Scheme.{u}} [IsIntegral X]
 
-/-- A Cartier divisor is effective if each of its local equations is regular at the point
-where it is an equation. Since `X` is integral, these nonzero equations are nonzerodivisors. -/
+/-- A Cartier divisor is effective if each of its local equations is regular at the point where it
+is an equation. Since {lean}`X` is integral, these nonzero equations are nonzerodivisors. -/
 def IsEffective (D : CartierDivisor X) : Prop :=
   ∀ (x : X) (f : X.functionFieldˣ), D.IsLocalEquationAt x f →
     (f : X.functionField) ∈ (algebraMap (X.presheaf.stalk x) X.functionField).range
@@ -90,7 +93,7 @@ theorem mem_effectiveSubmonoid (D : CartierDivisor X) :
     D ∈ effectiveSubmonoid X ↔ D.IsEffective :=
   Iff.rfl
 
-/-- Effectivity can be tested by the single global section `1` of `𝒪_X`. -/
+/-- Effectivity can be tested by the single global section $`1` of $`\mathcal{O}_X`. -/
 theorem isEffective_iff_one_mem_sections {D : CartierDivisor X} :
     D.IsEffective ↔
       Scheme.Modules.Hom.app (Scheme.toRationalFunctions X) ⊤
@@ -100,7 +103,7 @@ theorem isEffective_iff_one_mem_sections {D : CartierDivisor X} :
   simp
 
 /-- A Cartier divisor is effective exactly when the regular functions are sections of
-`𝒪_X(D)` under the canonical inclusion into rational functions. -/
+$`\mathcal{O}_X(D)` under the canonical inclusion into rational functions. -/
 theorem isEffective_iff_toRationalFunctions_mem_sections {D : CartierDivisor X} :
     D.IsEffective ↔ ∀ (U : X.Opens) (s : Γ(X, U)),
       Scheme.Modules.Hom.app (Scheme.toRationalFunctions X) U s ∈ D.sections U := by
@@ -115,16 +118,17 @@ theorem isEffective_iff_toRationalFunctions_mem_sections {D : CartierDivisor X} 
   · intro h
     exact isEffective_iff_one_mem_sections.mpr (h ⊤ 1)
 
-/-- An effective Cartier divisor has the canonical inclusion `𝒪_X ⟶ 𝒪_X(D)`.
-Its composite with `𝒪_X(D) ⟶ 𝒦_X` is the usual inclusion of regular functions into rational
-functions. -/
+/-- An effective Cartier divisor has the canonical inclusion
+$`\mathcal{O}_X \longrightarrow \mathcal{O}_X(D)`. Its composite with
+$`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X` is the usual inclusion of regular functions into
+rational functions. -/
 def unitToSheaf (D : CartierDivisor X) (hD : D.IsEffective) :
     SheafOfModules.unit X.ringCatSheaf ⟶ D.sheaf :=
   D.sheafLift (Scheme.toRationalFunctions X)
     (isEffective_iff_toRationalFunctions_mem_sections.mp hD)
 
-/-- The inclusion `𝒪_X ⟶ 𝒪_X(D)` of an effective Cartier divisor agrees with the usual
-inclusion after embedding both sheaves in rational functions. -/
+/-- The inclusion $`\mathcal{O}_X \longrightarrow \mathcal{O}_X(D)` of an effective Cartier divisor
+agrees with the usual inclusion after embedding both sheaves in rational functions. -/
 @[simp, reassoc]
 theorem unitToSheaf_ι (D : CartierDivisor X) (hD : D.IsEffective) :
     D.unitToSheaf hD ≫ D.sheafι = Scheme.toRationalFunctions X :=
@@ -136,8 +140,9 @@ instance (D : CartierDivisor X) (hD : D.IsEffective) : Mono (D.unitToSheaf hD) :
   exact @mono_of_mono_fac _ _ _ _ _ _ _ _
     (Scheme.instMonoModulesToRationalFunctions (X := X)) (D.unitToSheaf_ι hD)
 
-/-- Effectivity is equivalent to the existence of a map `𝒪_X ⟶ 𝒪_X(D)` whose composite
-with the inclusion into rational functions is the usual inclusion of regular functions. -/
+/-- Effectivity is equivalent to the existence of a map
+$`\mathcal{O}_X \longrightarrow \mathcal{O}_X(D)` whose composite with the inclusion into rational
+functions is the usual inclusion of regular functions. -/
 theorem isEffective_iff_exists_unitToSheaf {D : CartierDivisor X} :
     D.IsEffective ↔ ∃ φ : SheafOfModules.unit X.ringCatSheaf ⟶ D.sheaf,
       φ ≫ D.sheafι = Scheme.toRationalFunctions X := by
@@ -151,7 +156,7 @@ theorem isEffective_iff_exists_unitToSheaf {D : CartierDivisor X} :
     rw [← hφ]
     exact h
 
-/-- The map from regular functions to `𝒪_X(D)` is determined by its composite with the
+/-- The map from regular functions to $`\mathcal{O}_X(D)` is determined by its composite with the
 inclusion into rational functions. -/
 theorem eq_unitToSheaf (D : CartierDivisor X) (hD : D.IsEffective)
     (φ : SheafOfModules.unit X.ringCatSheaf ⟶ D.sheaf)
@@ -174,7 +179,7 @@ theorem isEffective_principalCartierDivisor_iff (f : X.functionFieldˣ) :
 
 variable {D : CartierDivisor X}
 
-/-- For an effective Cartier divisor, `𝒪_X(-D)` is contained in `𝒪_X(0)`. -/
+/-- For an effective Cartier divisor, $`\mathcal{O}_X(-D)` is contained in $`\mathcal{O}_X(0)`. -/
 lemma IsEffective.sections_neg_le_zero (hD : D.IsEffective) (U : X.Opens) :
     (-D).sections U ≤ (0 : CartierDivisor X).sections U := by
   intro s hs
@@ -185,7 +190,8 @@ lemma IsEffective.sections_neg_le_zero (hD : D.IsEffective) (U : X.Opens) :
   refine ⟨1, isLocalEquationAt_zero x, ?_⟩
   simpa using Subring.mul_mem _ hfr ((mem_sections.mp hs) x hx f⁻¹ hf.inv)
 
-/-- The inclusion of `𝒪_X(-D)` in the structure sheaf for an effective Cartier divisor. -/
+/-- The inclusion of $`\mathcal{O}_X(-D)` in the structure sheaf for an effective Cartier divisor.
+-/
 def IsEffective.sheafToUnit (hD : D.IsEffective) :
     (-D).sheaf ⟶ SheafOfModules.unit X.ringCatSheaf :=
   (0 : CartierDivisor X).sheafLift (-D).sheafι
@@ -193,7 +199,7 @@ def IsEffective.sheafToUnit (hD : D.IsEffective) :
       (eqToIso (congrArg sheaf (principalCartierDivisor_one X))).inv ≫
         (unitIsoSheafPrincipalCartierDivisor X 1).inv
 
-/-- The inclusion of `𝒪_X(-D)` in the structure sheaf preserves its rational section. -/
+/-- The inclusion of $`\mathcal{O}_X(-D)` in the structure sheaf preserves its rational section. -/
 @[simp, reassoc]
 lemma IsEffective.sheafToUnit_toRationalFunctions (hD : D.IsEffective) :
     hD.sheafToUnit ≫ Scheme.toRationalFunctions X = (-D).sheafι := by
@@ -216,7 +222,8 @@ lemma IsEffective.sheafToUnit_toRationalFunctions (hD : D.IsEffective) :
       (congrArg (β ≫ ·) hp).trans (he _ _ (principalCartierDivisor_one X))).trans
         (sheafLift_ι _ _ _)
 
-/-- Including a section of `𝒪_X(-D)` in the structure sheaf preserves its rational section. -/
+/-- Including a section of $`\mathcal{O}_X(-D)` in the structure sheaf preserves its rational
+section. -/
 @[simp]
 lemma IsEffective.toRationalFunctions_app_sheafToUnit_app (hD : D.IsEffective)
     (U : X.Opens) (t : Γ((-D).sheaf, U)) :

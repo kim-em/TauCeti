@@ -7,33 +7,37 @@ module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.FlatBaseChange
 import TauCeti.AlgebraicGeometry.Modules.Pullback.FieldBase
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of a product with a scheme over a field, over affine opens
 
-Let `K` be a field, `f : X ⟶ Spec K` quasi-compact and quasi-separated, `b : B ⟶ Spec K` any
-scheme over `K`, and `P = X ×_K B` with projections `pX : P ⟶ X` and `π : P ⟶ B`. For a
-quasi-coherent module `M` on `X`, flat base change identifies `Rⁿ π_* pX^* M` with the pullback
-along `b` of the `K`-vector space `Hⁿ(X, M)`. When `b` is surjective on global functions (for
-instance when `B` is geometrically reduced, geometrically connected and proper over `K`), every
-global section of such a pullback comes from `Hⁿ(X, M)`, so every class on `P` is, over each
-affine open `V` of `B`, the pullback of one class on `X`:
+Let $`K` be a field, $`f : X \longrightarrow \operatorname{Spec} K` quasi-compact and
+quasi-separated, $`b : B \longrightarrow \operatorname{Spec} K` any scheme over $`K`, and
+$`P = X \times_K B` with projections $`pX : P \longrightarrow X` and $`\pi : P \longrightarrow B`.
+For a quasi-coherent module $`M` on $`X`, flat base change identifies $`R^n \pi_* pX^* M` with the
+pullback along $`b` of the $`K`-vector space $`H^n(X, M)`. When $`b` is surjective on global
+functions (for instance when $`B` is geometrically reduced, geometrically connected and proper over
+$`K`), every global section of such a pullback comes from $`H^n(X, M)`, so every class on $`P` is,
+over each affine open $`V` of $`B`, the pullback of one class on $`X`:
 
-* `CategoryTheory.IsPullback.exists_cohomologyOnRes_eq_cohomologyOnPullback`: for every
-  `c ∈ Hⁿ(P, pX^* M)` there is `w ∈ Hⁿ(X, M)` with `c|_{π⁻¹ V} = (pX^* w)|_{π⁻¹ V}` for every
-  affine open `V` of `B`.
-* `CategoryTheory.IsPullback.cohomologyOnRes_eq_zero_of_cohomologyOnPullback_eq_zero`: if moreover
-  `c` vanishes along a section `X ⟶ P` of `pX` lying over a `K`-point of `B`, then `c` vanishes on
-  `π⁻¹ V` for every affine open `V` of `B`.
+* {forward}`CategoryTheory.IsPullback.exists_cohomologyOnRes_eq_cohomologyOnPullback`: for every
+  $`c \in H^n(P, pX^* M)` there is $`w \in H^n(X, M)` with
+  $`c|_{\pi^{-1} V} = (pX^* w)|_{\pi^{-1} V}` for every affine open $`V` of $`B`.
+* {forward}`CategoryTheory.IsPullback.cohomologyOnRes_eq_zero_of_cohomologyOnPullback_eq_zero`: if
+  moreover $`c` vanishes along a section $`X \longrightarrow P` of $`pX` lying over a $`K`-point of
+  $`B`, then $`c` vanishes on $`\pi^{-1} V` for every affine open $`V` of $`B`.
 
 The second statement supplies part of the Künneth input of the openness step in the theorem of the
 cube, the vanishing over each affine open of the base: a class which is trivial on one slice
-`X × {b₀}` is trivial over every affine open of the base.
+$`X \times \{b_0\}` is trivial over every affine open of the base.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition III.9.3.
-* D. Mumford, *Abelian Varieties*, §5 and §10.
+* R. Hartshorne, _Algebraic Geometry_, Proposition III.9.3.
+* D. Mumford, _Abelian Varieties_, §5 and §10.
 * [The Stacks Project, Tag 0BED](https://stacks.math.columbia.edu/tag/0BED).
 -/
 
@@ -52,10 +56,11 @@ variable {K : Type u} [Field K] {X B P : Scheme.{u}} {f : X ⟶ Spec (.of K)}
   [QuasiCompact f] [QuasiSeparated f] (M : X.Modules) [M.IsQuasicoherent] (n : ℕ)
 
 include H in
-/-- **Cohomology of a product over a field, over affine opens.** Let `P = X ×_K B` with
-projections `pX` and `π`, where `X` is quasi-compact and quasi-separated over the field `K` and
-`B ⟶ Spec K` is surjective on global functions. Every class `c ∈ Hⁿ(P, pX^* M)` agrees, over the
-inverse image of every affine open `V` of `B`, with the pullback of one class `w ∈ Hⁿ(X, M)`. -/
+/-- *Cohomology of a product over a field, over affine opens.* Let $`P = X \times_K B` with
+projections {lean}`pX` and {lean}`π`, where {lean}`X` is quasi-compact and quasi-separated over the
+field {lean}`K` and $`B \longrightarrow \operatorname{Spec} K` is surjective on global functions.
+Every class $`c \in H^n(P, pX^* M)` agrees, over the inverse image of every affine open $`V` of
+{lean}`B`, with the pullback of one class $`w \in H^n(X, M)`. -/
 theorem _root_.CategoryTheory.IsPullback.exists_cohomologyOnRes_eq_cohomologyOnPullback
     (hb : Function.Surjective b.appTop) (c : cohomologyOn ((pullback pX).obj M) n ⊤) :
     ∃ w : cohomologyOn M n ⊤, ∀ V : B.Opens, IsAffineOpen V →
@@ -93,11 +98,12 @@ theorem _root_.CategoryTheory.IsPullback.exists_cohomologyOnRes_eq_cohomologyOnP
     (PresheafOfModules.naturality_apply β.val (homOfLE hVU).op _).symm
 
 include H in
-/-- **Vanishing on a slice forces vanishing over affine opens.** Let `P = X ×_K B` as in
-`CategoryTheory.IsPullback.exists_cohomologyOnRes_eq_cohomologyOnPullback`, and let `s : X ⟶ P` be
-a section of `pX` lying over a `K`-point `b₀` of `B`, that is, the slice `X × {b₀}`. A class
-`c ∈ Hⁿ(P, pX^* M)` whose pullback along `s` vanishes restricts to zero over the inverse image of
-every affine open of `B`. -/
+/-- *Vanishing on a slice forces vanishing over affine opens.* Let $`P = X \times_K B` as in
+{name}`CategoryTheory.IsPullback.exists_cohomologyOnRes_eq_cohomologyOnPullback`, and let
+$`s : X \longrightarrow P` be a section of {lean}`pX` lying over a {lean}`K`-point {lean}`b₀` of
+{lean}`B`, that is, the slice $`X \times \{b_0\}`. A class $`c \in H^n(P, pX^* M)` whose pullback
+along {lean}`s` vanishes restricts to zero over the inverse image of every affine open of {lean}`B`.
+-/
 theorem _root_.CategoryTheory.IsPullback.cohomologyOnRes_eq_zero_of_cohomologyOnPullback_eq_zero
     (hb : Function.Surjective b.appTop) {s : X ⟶ P} (hs : s ≫ pX = 𝟙 X)
     {b₀ : Spec (.of K) ⟶ B} (hsb : s ≫ π = f ≫ b₀) {c : cohomologyOn ((pullback pX).obj M) n ⊤}

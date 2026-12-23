@@ -7,24 +7,27 @@ module
 
 public import TauCeti.AlgebraicGeometry.Compactification.Dynamical
 public import TauCeti.AlgebraicGeometry.Compactification.Correspondence.Projections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity dynamical compactification
 
 A point of the compactified space of a dynamical compactification lies in the interior exactly
-when it lies on neither boundary. The identity correspondence of `X`, compactified by the identity
-of a compactification `K` of `X`, is dynamical for any two ideal sheaves on `K` whose supports
+when it lies on neither boundary. The identity correspondence of $`X`, compactified by the identity
+of a compactification $`K` of $`X`, is dynamical for any two ideal sheaves on $`K` whose supports
 together form the boundary.
 
 ## Main definitions
 
-* `TauCeti.DynamicalCompactification.identity`: the identity correspondence, which is dynamical for
-  all boundaries.
+* {forward}`TauCeti.DynamicalCompactification.identity`: the identity correspondence, which is
+  dynamical for all boundaries.
 
 ## Main results
 
-* `TauCeti.DynamicalCompactification.mem_opensRange_space_j_iff`: a point of the compactified space
-  lies in the interior exactly when it lies on neither boundary.
+* {forward}`TauCeti.DynamicalCompactification.mem_opensRange_space_j_iff`: a point of the
+  compactified space lies in the interior exactly when it lies on neither boundary.
 -/
 
 public section
@@ -50,8 +53,9 @@ section Identity
 variable (K : Compactification f) (I J : K.Xbar.IdealSheafData)
   (h : (I * J).support.compl = K.j.opensRange)
 
-/-- The identity correspondence of `X`, compactified by the identity of a compactification `K` of
-`X`. It is dynamical for any two ideal sheaves on `K` whose supports together form the boundary. -/
+/-- The identity correspondence of {lean}`X`, compactified by the identity of a compactification
+{lean}`K` of {lean}`X`. It is dynamical for any two ideal sheaves on {lean}`K` whose supports
+together form the boundary. -/
 -- The space and the ambient scheme must compute in the types of the projections.
 @[expose, implicit_reducible]
 noncomputable def identity : DynamicalCompactification (f := f) (𝟙 X) (𝟙 X) rfl where

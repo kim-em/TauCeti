@@ -11,48 +11,54 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Cech.Basic
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
 public import TauCeti.AlgebraicGeometry.Modules.Sections
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of quasi-coherent sheaves as modules over the base ring
 
-Let `X` be a scheme over a commutative ring `S` and let `M` be a sheaf of modules on `X`. Its
-sections over every open are `S`-modules, through the global functions `Γ(X, ⊤)`, and the
-restriction maps are `S`-linear; this is the presheaf of `S`-modules
-`(Scheme.Modules.sectionsBasePresheafFunctor S).obj M` of
-`TauCeti.AlgebraicGeometry.Modules.Sections`. Its Čech complex for a family of opens is
-therefore a complex of `S`-modules, and so is its cohomology.
+Let $`X` be a scheme over a commutative ring $`S` and let $`M` be a sheaf of modules on $`X`. Its
+sections over every open are $`S`-modules, through the global functions $`\Gamma(X, \top)`, and the
+restriction maps are $`S`-linear; this is the presheaf of $`S`-modules obtained by applying
+{name}`AlgebraicGeometry.Scheme.Modules.sectionsBasePresheafFunctor` $`S` to $`M`, of
+{module}`TauCeti.AlgebraicGeometry.Modules.Sections`. Its Čech complex for a family of opens is
+therefore a complex of $`S`-modules, and so is its cohomology.
 
-Let `X` be a scheme, `M` quasi-coherent and `U` a family of opens covering `X` whose
-nonempty finite intersections are affine. Leray's theorem identifies the Čech cohomology of
-`M` for `U` with the cohomology `Hⁿ(X, M)` as abelian groups
-(`Scheme.Modules.homologyCechComplexIsoCohomology`). This file shows that the identification is
-`S`-linear (`Scheme.Modules.homologyCechComplexLinearEquiv`): the Čech complex of the presheaf of
-`S`-modules computes `Hⁿ(X, M)` as an `S`-module. Linear-algebraic operations on the Čech complex,
-such as extension of scalars along a flat ring map, thus become available for cohomology.
+Let $`X` be a scheme, $`M` quasi-coherent and $`U` a family of opens covering $`X` whose nonempty
+finite intersections are affine. Leray's theorem identifies the Čech cohomology of $`M` for $`U`
+with the cohomology $`H^n(X, M)` as abelian groups
+({name (full := AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology)}`Scheme.Modules.homologyCechComplexIsoCohomology`).
+This file shows that the identification is $`S`-linear
+({forward (full := AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv)}`Scheme.Modules.homologyCechComplexLinearEquiv`):
+the Čech complex of the presheaf of $`S`-modules computes $`H^n(X, M)` as an $`S`-module.
+Linear-algebraic operations on the Čech complex, such as extension of scalars along a flat ring map,
+thus become available for cohomology.
 
 The underlying complex of abelian groups of the Čech complex of a presheaf of modules is the Čech
 complex of the underlying presheaf of abelian groups
-(`TauCeti.CategoryTheory.cechComplexFunctorMapIso`), and forgetting the module structure preserves
-homology. The action of `s : S` on the Čech cohomology is induced by multiplication by `s` on the
-presheaf, which is the endomorphism of `M` given by multiplication by the global function `s`, and
-Leray's comparison is natural in the coefficient sheaf.
+({name}`TauCeti.CategoryTheory.cechComplexFunctorMapIso`), and forgetting the module structure
+preserves homology. The action of $`s : S` on the Čech cohomology is induced by multiplication by
+$`s` on the presheaf, which is the endomorphism of $`M` given by multiplication by the global
+function $`s`, and Leray's comparison is natural in the coefficient sheaf.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv`: the `S`-linear equivalence
-  between the Čech cohomology of this presheaf for a cover with affine intersections and
-  `Hⁿ(X, M)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv`: the $`S`-linear
+  equivalence between the Čech cohomology of this presheaf for a cover with affine intersections and
+  $`H^n(X, M)`.
 
 ## Main statements
 
-* `AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv_apply`: its underlying map is
-  Leray's comparison `homologyCechComplexIsoCohomology`.
-* `AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv_naturality`: it is natural in
-  the quasi-coherent sheaf.
+* {forward}`AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv_apply`: its underlying
+  map is Leray's comparison
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`homologyCechComplexIsoCohomology`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv_naturality`: it is
+  natural in the quasi-coherent sheaf.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Theorem III.4.5.
+* R. Hartshorne, _Algebraic Geometry_, Theorem III.4.5.
 -/
 
 public section
@@ -88,7 +94,7 @@ private def homologyCechIso₂ (M : X.Modules) (n : ℕ) :
     ((cechComplexFunctorMapIso U (forget₂ (ModuleCat.{u} S) Ab)).app _ ≪≫
       (cechComplexFunctor U).mapIso (sectionsBasePresheafCompForget₂Iso S M)) n
 
-/-- `homologyCechIso₁` is natural. -/
+/-- {name}`homologyCechIso₁` is natural. -/
 @[reassoc]
 private lemma homologyCechIso₁_hom_naturality {M N : X.Modules} (f : M ⟶ N) (n : ℕ) :
     (forget₂ (ModuleCat.{u} S) Ab).map (HomologicalComplex.homologyMap
@@ -99,7 +105,7 @@ private lemma homologyCechIso₁_hom_naturality {M N : X.Modules} (f : M ⟶ N) 
           ((cechComplexFunctor U).map ((sectionsBasePresheafFunctor S).map f))) n :=
   ShortComplex.mapHomologyIso_inv_naturality _ _
 
-/-- `homologyCechIso₂` is natural. -/
+/-- {name}`homologyCechIso₂` is natural. -/
 @[reassoc]
 private lemma homologyCechIso₂_hom_naturality {M N : X.Modules} (f : M ⟶ N) (n : ℕ) :
     HomologicalComplex.homologyMap
@@ -129,9 +135,10 @@ private lemma homologyCechIso₂_hom_naturality {M N : X.Modules} (f : M ⟶ N) 
   simp only [homologyCechIso₂, HomologicalComplex.homologyMapIso_hom]
   rw [← HomologicalComplex.homologyMap_comp, h, HomologicalComplex.homologyMap_comp]
 
-/-- Leray's comparison of the Čech cohomology of the presheaf of `S`-modules of sections with the
-cohomology of `M`, as abelian groups: forget the module structure, which commutes with taking
-homology and with forming Čech complexes, and apply `homologyCechComplexIsoCohomology`. -/
+/-- Leray's comparison of the Čech cohomology of the presheaf of {lean}`S`-modules of sections with
+the cohomology of {lean}`M`, as abelian groups: forget the module structure, which commutes with
+taking homology and with forming Čech complexes, and apply {name}`homologyCechComplexIsoCohomology`.
+-/
 private def homologyCechComplexAddIso (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
     (forget₂ (ModuleCat.{u} S) Ab).obj
         (((cechComplexFunctor U).obj ((sectionsBasePresheafFunctor S).obj M)).homology n) ≅
@@ -139,14 +146,14 @@ private def homologyCechComplexAddIso (M : X.Modules) [M.IsQuasicoherent] (n : �
   homologyCechIso₁ U M n ≪≫ homologyCechIso₂ U M n ≪≫
     homologyCechComplexIsoCohomology U hU hcover M n
 
-/-- `homologyCechComplexAddIso` is the composite of its three steps. -/
+/-- {name}`homologyCechComplexAddIso` is the composite of its three steps. -/
 private lemma homologyCechComplexAddIso_hom (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
     (homologyCechComplexAddIso (S := S) U hU hcover M n).hom =
       (homologyCechIso₁ (S := S) U M n).hom ≫ (homologyCechIso₂ (S := S) U M n).hom ≫
         (homologyCechComplexIsoCohomology U hU hcover M n).hom :=
   rfl
 
-/-- `homologyCechComplexAddIso` is natural in the quasi-coherent sheaf. -/
+/-- {name}`homologyCechComplexAddIso` is natural in the quasi-coherent sheaf. -/
 private lemma homologyCechComplexAddIso_hom_naturality {M N : X.Modules} [M.IsQuasicoherent]
     [N.IsQuasicoherent] (f : M ⟶ N) (n : ℕ) :
     (forget₂ (ModuleCat.{u} S) Ab).map (HomologicalComplex.homologyMap
@@ -161,12 +168,12 @@ private lemma homologyCechComplexAddIso_hom_naturality {M N : X.Modules} [M.IsQu
       (homologyMap_comp_homologyCechComplexIsoCohomology_hom U hU hcover f n))))).trans
     ((congrArg (_ ≫ ·) (Category.assoc _ _ _).symm).trans (Category.assoc _ _ _).symm)
 
-/-- **Čech cohomology computes cohomology, linearly over the base ring.** Let `X` be a scheme over
-`S`, `M` a quasi-coherent sheaf of modules on `X` and `U` a family of opens covering `X`
-whose nonempty finite intersections are affine. Then the cohomology of the Čech
-complex of the presheaf of `S`-modules of sections of `M` for `U` is `S`-linearly equivalent to
-`Hⁿ(X, M)`, for every `n`. The underlying additive equivalence is Leray's comparison
-`homologyCechComplexIsoCohomology`. -/
+/-- *Čech cohomology computes cohomology, linearly over the base ring.* Let {lean}`X` be a scheme
+over {lean}`S`, {lean}`M` a quasi-coherent sheaf of modules on {lean}`X` and {lean}`U` a family of
+opens covering {lean}`X` whose nonempty finite intersections are affine. Then the cohomology of the
+Čech complex of the presheaf of {lean}`S`-modules of sections of {lean}`M` for {lean}`U` is
+{lean}`S`-linearly equivalent to $`H^n(X, M)`, for every {lean}`n`. The underlying additive
+equivalence is Leray's comparison {name}`homologyCechComplexIsoCohomology`. -/
 def homologyCechComplexLinearEquiv (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
     ((cechComplexFunctor U).obj ((sectionsBasePresheafFunctor S).obj M)).homology n ≃ₗ[S]
       Cohomology M n where
@@ -187,8 +194,8 @@ def homologyCechComplexLinearEquiv (M : X.Modules) [M.IsQuasicoherent] (n : ℕ)
     rw [base_smul_cohomology, cohomology_smul, ← hx]
     exact h
 
-/-- The underlying map of `homologyCechComplexLinearEquiv` is Leray's comparison
-`homologyCechComplexIsoCohomology`, after forgetting the module structure, which commutes with
+/-- The underlying map of {name}`homologyCechComplexLinearEquiv` is Leray's comparison
+{name}`homologyCechComplexIsoCohomology`, after forgetting the module structure, which commutes with
 taking homology and with forming Čech complexes. -/
 lemma homologyCechComplexLinearEquiv_apply (M : X.Modules) [M.IsQuasicoherent] (n : ℕ)
     (x : ((cechComplexFunctor U).obj ((sectionsBasePresheafFunctor S).obj M)).homology n) :
@@ -202,7 +209,7 @@ lemma homologyCechComplexLinearEquiv_apply (M : X.Modules) [M.IsQuasicoherent] (
   unfold homologyCechComplexLinearEquiv
   rfl
 
-/-- `homologyCechComplexLinearEquiv` is natural in the quasi-coherent sheaf. -/
+/-- {name}`homologyCechComplexLinearEquiv` is natural in the quasi-coherent sheaf. -/
 lemma homologyCechComplexLinearEquiv_naturality {M N : X.Modules} [M.IsQuasicoherent]
     [N.IsQuasicoherent] (f : M ⟶ N) (n : ℕ)
     (x : ((cechComplexFunctor U).obj ((sectionsBasePresheafFunctor S).obj M)).homology n) :

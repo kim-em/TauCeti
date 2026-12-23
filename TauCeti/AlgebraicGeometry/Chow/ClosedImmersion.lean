@@ -9,34 +9,50 @@ public import TauCeti.AlgebraicGeometry.Chow.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.Topology.LocallyFinite.Basic
 import TauCeti.Topology.LocallyFinsupp.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of Chow groups along closed immersions
 
-For a closed immersion `i : Z ⟶ X` of locally Noetherian schemes, Mathlib's pushforward of
-algebraic cycles with height weights sends `k`-cycles on `Z` to `k`-cycles on `X` by transporting
-coefficients, and sends cycles rationally equivalent to zero on `Z` to cycles rationally
-equivalent to zero on `X`. It therefore induces a pushforward `i_* : CH_k(Z) → CH_k(X)`
-([Stacks, Lemma 42.19.3](https://stacks.math.columbia.edu/tag/02RX); Fulton, *Intersection
-Theory*, Proposition 1.8). This construction needs only local Noetherianity. For schemes locally
-of finite type over a field, where restriction to the open complement `X \ Z` preserves the
-dimension grading, it is the first map of the localization sequence
-`CH_k(Z) → CH_k(X) → CH_k(X \ Z) → 0`; in general restriction to an open subscheme need not
-preserve the grading by `Order.height`, and that sequence is not constructed here.
+For a closed immersion $`i : Z \longrightarrow X` of locally Noetherian schemes, Mathlib's
+pushforward of algebraic cycles with height weights sends $`k`-cycles on $`Z` to $`k`-cycles on $`X`
+by transporting coefficients, and sends cycles rationally equivalent to zero on $`Z` to cycles
+rationally equivalent to zero on $`X`. It therefore induces a pushforward
+$`i_* : \operatorname{CH}_k(Z) \to \operatorname{CH}_k(X)` ([Stacks, Lemma
+42.19.3](https://stacks.math.columbia.edu/tag/02RX); Fulton, *Intersection Theory*, Proposition
+1.8). This construction needs only local Noetherianity. For schemes locally of finite type over a
+field, where restriction to the open complement $`X \setminus Z` preserves the dimension grading, it
+is the first map of the localization sequence
+$`\operatorname{CH}_k(Z) \to \operatorname{CH}_k(X) \to \operatorname{CH}_k(X \setminus Z) \to 0`;
+in general restriction to an open subscheme need not preserve the grading by {name}`Order.height`,
+and that sequence is not constructed here.
 
-* `Chow.cyclesPushforward i`: the pushforward `Z_k(Z) →+ Z_k(X)` of `k`-cycles. It is injective
-  (`Chow.cyclesPushforward_injective`), and its image consists of the `k`-cycles supported on
-  the image of `i` (`Chow.mem_range_cyclesPushforward_iff`).
-* `Chow.RatEquivFamily.pushforward i F`: a family of integral closed subschemes of `Z` with
-  rational functions, viewed on `X`. It keeps the indices, subschemes and rational functions of
-  `F` and composes the embeddings with `i` (`Chow.RatEquivFamily.pushforward_ι`,
-  `Chow.RatEquivFamily.pushforward_W`, `Chow.RatEquivFamily.pushforward_i`,
-  `Chow.RatEquivFamily.pushforward_r`). Its cycle is the pushforward of the cycle of `F`
-  (`Chow.RatEquivFamily.cycle_pushforward`).
-* `Chow.ChowGroup.pushforward i`: the induced map `CH_k(Z) →+ CH_k(X)`, functorial in `i`
-  (`Chow.ChowGroup.pushforward_id`, `Chow.ChowGroup.pushforward_comp`).
-* `Chow.ChowGroup.equivOfIso e`: an isomorphism of schemes `Z ≅ X` induces an isomorphism
-  `CH_k(Z) ≃+ CH_k(X)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesPushforward)}`Chow.cyclesPushforward` of
+  $`i`: the pushforward additive group homomorphism from $`Z_k(Z)` to $`Z_k(X)` of $`k`-cycles. It
+  is injective
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesPushforward_injective)}`Chow.cyclesPushforward_injective`),
+  and its image consists of the $`k`-cycles supported on the image of $`i`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.mem_range_cyclesPushforward_iff)}`Chow.mem_range_cyclesPushforward_iff`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily.pushforward)}`Chow.RatEquivFamily.pushforward`
+  of $`i` and $`F`: a family of integral closed subschemes of $`Z` with rational functions, viewed
+  on $`X`. It keeps the indices, subschemes and rational functions of $`F` and composes the
+  embeddings with $`i`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily.pushforward_ι)}`Chow.RatEquivFamily.pushforward_ι`,
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily.pushforward_W)}`Chow.RatEquivFamily.pushforward_W`,
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily.pushforward_i)}`Chow.RatEquivFamily.pushforward_i`,
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily.pushforward_r)}`Chow.RatEquivFamily.pushforward_r`).
+  Its cycle is the pushforward of the cycle of $`F`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily.cycle_pushforward)}`Chow.RatEquivFamily.cycle_pushforward`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.pushforward)}`Chow.ChowGroup.pushforward`
+  of $`i`: the induced map additive group homomorphism from $`\operatorname{CH}_k(Z)` to
+  $`\operatorname{CH}_k(X)`, functorial in $`i`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.pushforward_id)}`Chow.ChowGroup.pushforward_id`,
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.pushforward_comp)}`Chow.ChowGroup.pushforward_comp`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.equivOfIso)}`Chow.ChowGroup.equivOfIso`
+  of $`e`: an isomorphism of schemes $`Z \cong X` induces an isomorphism
+  $`\operatorname{CH}_k(Z) \simeq_{+} \operatorname{CH}_k(X)`.
 -/
 
 public section
@@ -51,8 +67,8 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
 
 section Cycles
 
-/-- The pushforward of `k`-cycles along a closed immersion: Mathlib's pushforward of cycles with
-height weights, which transports coefficients. -/
+/-- The pushforward of {lean}`k`-cycles along a closed immersion: Mathlib's pushforward of cycles
+with height weights, which transports coefficients. -/
 noncomputable def cyclesPushforward {k : ℤ} : cyclesOfDimension Z k →+ cyclesOfDimension X k :=
   AddMonoidHom.mk' (fun α ↦ ⟨AlgebraicCycle.map i height height (α : AlgebraicCycle Z ℤ), by
       rw [mem_cyclesOfDimension_iff, AlgebraicCycle.support_map_height_of_isClosedImmersion]
@@ -87,8 +103,8 @@ lemma cyclesPushforward_injective {k : ℤ} :
   fun _ _ h ↦ Subtype.ext
     (AlgebraicCycle.map_height_injective_of_isClosedImmersion i congr(($h).val))
 
-/-- A `k`-cycle on `X` is a pushforward along the closed immersion `i` exactly when it is supported
-on the image of `i`. -/
+/-- A {lean}`k`-cycle on {lean}`X` is a pushforward along the closed immersion {lean}`i` exactly
+when it is supported on the image of {lean}`i`. -/
 lemma mem_range_cyclesPushforward_iff {k : ℤ} {α : cyclesOfDimension X k} :
     α ∈ (cyclesPushforward i).range ↔ (α : AlgebraicCycle X ℤ).support ⊆ Set.range i := by
   refine ⟨?_, fun h ↦ ?_⟩
@@ -118,10 +134,10 @@ namespace RatEquivFamily
 
 variable {k : ℤ}
 
-/-- A family of integral closed subschemes of `Z` with rational functions, viewed as a family on
-`X` by composing with the closed immersion `i`. It is exposed because the data of the family
-depends on its index type: the lemmas `pushforward_W`, `pushforward_i` and `pushforward_r` below
-are stated over `F.ι`. -/
+/-- A family of integral closed subschemes of {lean}`Z` with rational functions, viewed as a family
+on {lean}`X` by composing with the closed immersion {name}`i`. It is exposed because the data of the
+family depends on its index type: the lemmas {forward}`pushforward_W`, {forward}`pushforward_i` and
+{forward}`pushforward_r` below are stated over {lean}`F.ι`. -/
 @[expose] noncomputable def pushforward (F : RatEquivFamily Z k) : RatEquivFamily X k where
   ι := F.ι
   W := F.W
@@ -142,7 +158,7 @@ lemma pushforward_ι (F : RatEquivFamily Z k) : (F.pushforward i).ι = F.ι :=
 lemma pushforward_W (F : RatEquivFamily Z k) (j : F.ι) : (F.pushforward i).W j = F.W j :=
   rfl
 
-/-- The embeddings of the pushforward of a family are those of the family followed by `i`. -/
+/-- The embeddings of the pushforward of a family are those of the family followed by {name}`i`. -/
 @[simp]
 lemma pushforward_i (F : RatEquivFamily Z k) (j : F.ι) : (F.pushforward i).i j = F.i j ≫ i :=
   rfl
@@ -202,7 +218,8 @@ namespace ChowGroup
 
 variable [IsLocallyNoetherian Z] [IsLocallyNoetherian X]
 
-/-- The pushforward `i_* : CH_k(Z) →+ CH_k(X)` of Chow groups along a closed immersion. -/
+/-- The pushforward $`i_*`, an additive group homomorphism from $`\operatorname{CH}_k(Z)` to
+$`\operatorname{CH}_k(X)`, of Chow groups along a closed immersion. -/
 noncomputable def pushforward {k : ℤ} : ChowGroup Z k →+ ChowGroup X k :=
   lift (cycleClass.comp (cyclesPushforward i)) fun _ hα ↦
     cycleClass_eq_zero_iff.mpr (cyclesPushforward_mem_ratEquiv i hα)
@@ -240,13 +257,14 @@ noncomputable def equivOfIso (e : Z ≅ X) {k : ℤ} : ChowGroup Z k ≃+ ChowGr
     (by simp only [← pushforward_comp, Iso.hom_inv_id, pushforward_id])
     (by simp only [← pushforward_comp, Iso.inv_hom_id, pushforward_id])
 
-/-- The isomorphism of Chow groups induced by `e` is pushforward along `e.hom`. -/
+/-- The isomorphism of Chow groups induced by {lean}`e` is pushforward along {lean}`e.hom`. -/
 @[simp]
 lemma equivOfIso_apply (e : Z ≅ X) {k : ℤ} (a : ChowGroup Z k) :
     equivOfIso e a = pushforward e.hom a :=
   (rfl)
 
-/-- The inverse of the isomorphism of Chow groups induced by `e` is pushforward along `e.inv`. -/
+/-- The inverse of the isomorphism of Chow groups induced by {lean}`e` is pushforward along
+{lean}`e.inv`. -/
 @[simp]
 lemma equivOfIso_symm_apply (e : Z ≅ X) {k : ℤ} (a : ChowGroup X k) :
     (equivOfIso e).symm a = pushforward e.inv a :=

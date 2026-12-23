@@ -13,33 +13,42 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.FinitePresentation
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Subtraction
 import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.AlgebraicGeometry.Morphisms.IsoLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Controlled transforms under base change, Cartier centres and cosupport
 
-Let `b : Bl_P X ⟶ X` be the blowup of a scheme `X` along an ideal sheaf `P`, with exceptional
-divisor `E = P 𝒪_{Bl}`. For an ideal sheaf `I ≤ Pʳ`, the transform
-`P.blowupTransform I r = (I 𝒪_{Bl} : Eʳ)` is the unique ideal sheaf `I'` with
-`I 𝒪_{Bl} = Eʳ · I'` (`IdealSheafData.comap_blowupToBase_eq_pow_mul_blowupTransform`). When `I`
-carries the mark `r`, this is the *controlled transform* of the marked ideal `(I, r)` of
-Bierstone and Milman, which keeps the mark `r`. This file proves three properties of it.
+Let $`b : \operatorname{Bl}_P X \longrightarrow X` be the blowup of a scheme $`X` along an ideal
+sheaf $`P`, with exceptional divisor $`E = P \mathcal{O}_{\mathrm{Bl}}`. For an ideal sheaf
+$`I \le P^r`, the transform
+$`\operatorname{blowupTransform}(P, I, r) = (I \mathcal{O}_{\mathrm{Bl}} : E^r)` is the unique ideal
+sheaf $`I'` with $`I \mathcal{O}_{\mathrm{Bl}} = E^r \cdot I'`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_blowupToBase_eq_pow_mul_blowupTransform)}`IdealSheafData.comap_blowupToBase_eq_pow_mul_blowupTransform`).
+When $`I` carries the mark $`r`, this is the _controlled transform_ of the marked ideal $`(I, r)` of
+Bierstone and Milman, which keeps the mark $`r`. This file proves three properties of it.
 
-* **Base change.** For any morphism `g : X' ⟶ X`, the controlled transform of `(I 𝒪_{X'}, r)` in
-  the blowup of `X'` along `P 𝒪_{X'}` is the inverse image of the controlled transform of `(I, r)`
-  under the morphism of blowups `Bl_{P 𝒪_{X'}} X' ⟶ Bl_P X`
-  (`IdealSheafData.comap_blowupTransform_blowupMap`). No flatness is needed. For flat `g` that
-  morphism is the base change of `b` along `g` (`IdealSheafData.isPullback_blowupMap_of_flat`), so
-  controlled transforms commute with flat base change, in particular with restriction to opens and
-  with taking a product with the affine line.
-* **Cartier centres.** If `P` is an effective Cartier divisor, then `b` is an isomorphism, and the
-  controlled transform is still the inverse image of the colon `(I : Pʳ)`
-  (`IdealSheafData.IsEffectiveCartier.blowupTransform_eq_comap_colon`). Blowing up such a centre
-  changes the space by an isomorphism, yet divides the marked ideal by `r` copies of the centre:
-  for `I = (x³)` and `P = (x)` on the affine line, the transform of `(I, 2)` is `(x)`.
-* **Cosupport.** Off the exceptional divisor the controlled transform has the stalk orders of `I`
-  (`IdealSheafData.stalkOrder_blowupTransform_of_notMem_support`). If `I ≤ Pᵈ`, every point of the
-  centre lies in the cosupport of `(I, d)`, so the cosupport at mark `d` of the transform lies over
-  the cosupport of `(I, d)` (`IdealSheafData.cosupport_blowupTransform_subset`).
+* *Base change.* For any morphism $`g : X' \longrightarrow X`, the controlled transform of
+  $`(I \mathcal{O}_{X'}, r)` in the blowup of $`X'` along $`P \mathcal{O}_{X'}` is the inverse image
+  of the controlled transform of $`(I, r)` under the morphism of blowups
+  $`\operatorname{Bl}_{P \mathcal{O}_{X'}} X' \longrightarrow \operatorname{Bl}_P X`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_blowupTransform_blowupMap)}`IdealSheafData.comap_blowupTransform_blowupMap`).
+  No flatness is needed. For flat $`g` that morphism is the base change of $`b` along $`g`
+  ({name (full := AlgebraicGeometry.Scheme.IdealSheafData.isPullback_blowupMap_of_flat)}`IdealSheafData.isPullback_blowupMap_of_flat`),
+  so controlled transforms commute with flat base change, in particular with restriction to opens
+  and with taking a product with the affine line.
+* *Cartier centres.* If $`P` is an effective Cartier divisor, then $`b` is an isomorphism, and the
+  controlled transform is still the inverse image of the colon $`(I : P^r)`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.blowupTransform_eq_comap_colon)}`IdealSheafData.IsEffectiveCartier.blowupTransform_eq_comap_colon`).
+  Blowing up such a centre changes the space by an isomorphism, yet divides the marked ideal by $`r`
+  copies of the centre: for $`I = (x^3)` and $`P = (x)` on the affine line, the transform of
+  $`(I, 2)` is $`(x)`.
+* *Cosupport.* Off the exceptional divisor the controlled transform has the stalk orders of $`I`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.stalkOrder_blowupTransform_of_notMem_support)}`IdealSheafData.stalkOrder_blowupTransform_of_notMem_support`).
+  If $`I \le P^d`, every point of the centre lies in the cosupport of $`(I, d)`, so the cosupport at
+  mark $`d` of the transform lies over the cosupport of $`(I, d)`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.cosupport_blowupTransform_subset)}`IdealSheafData.cosupport_blowupTransform_subset`).
 
 ## References
 
@@ -58,9 +67,10 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X X' : Scheme.{u}}
 
-/-- **Controlled transforms commute with base change.** If `I ≤ Pʳ`, then for every morphism
-`g : X' ⟶ X` the transform of order `r` of `I 𝒪_{X'}` in the blowup of `X'` along `P 𝒪_{X'}` is
-the inverse image of the transform of order `r` of `I` under the morphism of blowups over `g`. -/
+/-- *Controlled transforms commute with base change.* If $`I \le P^r`, then for every morphism
+$`g : X' \longrightarrow X` the transform of order {lean}`r` of $`I \mathcal{O}_{X'}` in the blowup
+of {lean}`X'` along $`P \mathcal{O}_{X'}` is the inverse image of the transform of order {lean}`r`
+of {lean}`I` under the morphism of blowups over {lean}`g`. -/
 theorem comap_blowupTransform_blowupMap {P I : X.IdealSheafData} {r : ℕ} (h : I ≤ P ^ r)
     (g : X' ⟶ X) :
     (P.blowupTransform I r).comap (P.blowupMap g) =
@@ -74,9 +84,9 @@ theorem comap_blowupTransform_blowupMap {P I : X.IdealSheafData} {r : ℕ} (h : 
     (TauCeti.isEffectiveCartier_pow P.isEffectiveCartier_comap_blowupToBase r).locallyPrincipal
     hle _ hE, comap_pow, comap_comap_blowupMap, comap_comap_blowupMap, blowupTransform_def]
 
-/-- **Controlled transforms along Cartier centres.** If `P` is an effective Cartier divisor, the
-blowup along `P` is an isomorphism, and the transform of order `r` of `I` is the inverse image of
-the colon `(I : Pʳ)`. -/
+/-- *Controlled transforms along Cartier centres.* If {lean}`P` is an effective Cartier divisor, the
+blowup along {lean}`P` is an isomorphism, and the transform of order {lean}`r` of {lean}`I` is the
+inverse image of the colon $`(I : P^r)`. -/
 theorem IsEffectiveCartier.blowupTransform_eq_comap_colon {P : X.IdealSheafData}
     (hP : P.IsEffectiveCartier) (I : X.IdealSheafData) (r : ℕ) :
     P.blowupTransform I r = (I.colon (P ^ r)).comap P.blowupToBase := by
@@ -84,9 +94,9 @@ theorem IsEffectiveCartier.blowupTransform_eq_comap_colon {P : X.IdealSheafData}
   rw [comap_colon_of_isOpenImmersion _ _ (TauCeti.isEffectiveCartier_pow hP r).fg_ideal,
     comap_pow, blowupTransform_def]
 
-/-- **Off the exceptional divisor, the transform has the stalk orders of `I`.** At a point `z` of
-the blowup along `P` whose image lies outside the support of `P`, the transform of `I` has the
-stalk order of `I` at the image of `z`. -/
+/-- *Off the exceptional divisor, the transform has the stalk orders of {lean}`I`.* At a point
+{lean}`z` of the blowup along {lean}`P` whose image lies outside the support of {lean}`P`, the
+transform of {lean}`I` has the stalk order of {lean}`I` at the image of {lean}`z`. -/
 theorem stalkOrder_blowupTransform_of_notMem_support (P I : X.IdealSheafData) (r : ℕ)
     {z : P.blowup} (hz : P.blowupToBase z ∉ P.support) :
     (P.blowupTransform I r).stalkOrder z = I.stalkOrder (P.blowupToBase z) := by
@@ -96,9 +106,10 @@ theorem stalkOrder_blowupTransform_of_notMem_support (P I : X.IdealSheafData) (r
   rw [stalkOrder_def, stalkIdeal_blowupTransform_of_notMem_support P I r hz, ← stalkIdeal_comap,
     ← stalkOrder_def, stalkOrder_comap_of_isIso_stalkMap]
 
-/-- **The cosupport of a controlled transform lies over the cosupport.** If `I ≤ Pᵈ`, then for
-every order `r`, every point of the blowup along `P` at which the transform of order `r` of `I` has
-order at least `d` maps to a point at which `I` has order at least `d`. -/
+/-- *The cosupport of a controlled transform lies over the cosupport.* If $`I \le P^d`, then for
+every order {lean}`r`, every point of the blowup along {lean}`P` at which the transform of order
+{lean}`r` of {lean}`I` has order at least {lean}`d` maps to a point at which {lean}`I` has order at
+least {lean}`d`. -/
 theorem cosupport_blowupTransform_subset {P I : X.IdealSheafData} {d : ℕ} (h : I ≤ P ^ d)
     (r : ℕ) : (P.blowupTransform I r).cosupport d ⊆ P.blowupToBase ⁻¹' I.cosupport d := by
   intro z hz

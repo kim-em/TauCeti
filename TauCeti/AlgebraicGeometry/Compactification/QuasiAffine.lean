@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.Compactification.Basic
 import TauCeti.AlgebraicGeometry.AffineSpace.Immersion
 import TauCeti.AlgebraicGeometry.Compactification.Immersion
 
+set_option doc.verso true
+
 /-!
 # Compactifying quasi-affine schemes
 

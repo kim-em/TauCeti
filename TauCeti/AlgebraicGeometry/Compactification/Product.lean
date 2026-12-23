@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Compactification.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of scheme compactifications over a base
 
-Given compactifications of `f : X ⟶ S` and `g : Y ⟶ S`, their ambient fibre product
-compactifies `X ×_S Y ⟶ S`. The interior is the product of the two quasi-compact open
-immersions. This construction is functorial in refinement maps in both variables, as
-`Compactification.prodFunctor`.
+Given compactifications of $`f : X \longrightarrow S` and $`g : Y \longrightarrow S`, their ambient
+fibre product compactifies $`X \times_S Y \longrightarrow S`. The interior is the product of the two
+quasi-compact open immersions. This construction is functorial in refinement maps in both variables,
+as {forward (full := TauCeti.Compactification.prodFunctor)}`Compactification.prodFunctor`.
 
 These are products of two different morphisms over a common base, not categorical products
 in the category of compactifications of one fixed morphism. Products of closed immersions of
@@ -21,22 +24,22 @@ compactifications are closed immersions, and the product of the identity compact
 two proper morphisms is the identity compactification of their fibre product.
 The construction supplies product compactification diagrams for proper-support functors.
 
-Scheme-theoretic density of the interior is not preserved by products in general, but it is
-when `f` and the structure map of the second compactification are flat
-(`Compactification.prod_isSchemeTheoreticallyDominant`). The interior map factors as the base
-change of one dense open immersion along a flat map followed by the base change of the other,
-and flat base change preserves scheme-theoretic density.
-Over the spectrum of a field every structure morphism to the base is flat, so instance search
-supplies the hypotheses on `f` and the second structure map, and products of dense
-compactifications are dense there.
+Scheme-theoretic density of the interior is not preserved by products in general, but it is when
+$`f` and the structure map of the second compactification are flat
+({forward (full := TauCeti.Compactification.prod_isSchemeTheoreticallyDominant)}`Compactification.prod_isSchemeTheoreticallyDominant`).
+The interior map factors as the base change of one dense open immersion along a flat map followed by
+the base change of the other, and flat base change preserves scheme-theoretic density. Over the
+spectrum of a field every structure morphism to the base is flat, so instance search supplies the
+hypotheses on $`f` and the second structure map, and products of dense compactifications are dense
+there.
 
 ## References
 
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
-* The Stacks Project, Section 29.7, *Scheme theoretic closure and density* (tag 01RB).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
+* The Stacks Project, Section 29.7, _Scheme theoretic closure and density_ (tag 01RB).
 * The constructions use the compactification carrier in
-  `TauCeti.AlgebraicGeometry.Compactification.Basic` and Mathlib's
-  `CategoryTheory.MorphismProperty.pullbackMap`.
+  {module}`TauCeti.AlgebraicGeometry.Compactification.Basic` and Mathlib's
+  {name}`CategoryTheory.MorphismProperty.pullbackMap`.
 -/
 
 public section
@@ -51,8 +54,8 @@ variable {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
 
 noncomputable section
 
-/-- The product over `S` of two compactifications, compactifying `X ×_S Y ⟶ S`.
-No density hypothesis on either compactification is needed. -/
+/-- The product over {lean}`S` of two compactifications, compactifying
+$`X \times_S Y \longrightarrow S`. No density hypothesis on either compactification is needed. -/
 -- The ambient scheme and maps must compute when elaborating the dependent projection formulas.
 @[expose, implicit_reducible]
 def prod (C : Compactification f) (D : Compactification g) :
@@ -191,7 +194,7 @@ theorem identity_prod_identity [IsProper f] [IsProper g] :
   exact pullback.map_id
 
 /-- The product of compactifications with scheme-theoretically dense interiors has dense
-interior when `f` and the structure map of the second compactification are flat. -/
+interior when {lean}`f` and the structure map of the second compactification are flat. -/
 instance prod_isSchemeTheoreticallyDominant (C : Compactification f) (D : Compactification g)
     [IsSchemeTheoreticallyDominant C.j] [IsSchemeTheoreticallyDominant D.j] [Flat f]
     [Flat D.p] : IsSchemeTheoreticallyDominant (C.prod D).j := by

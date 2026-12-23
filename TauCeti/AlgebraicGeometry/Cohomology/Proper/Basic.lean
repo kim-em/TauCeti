@@ -16,14 +16,17 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Comparison
 import TauCeti.AlgebraicGeometry.Cohomology.PushforwardAcyclic.Linear
 import TauCeti.AlgebraicGeometry.Modules.FiniteType
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.LocalTriviality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite coherent cohomology for proper schemes
 
-Let `X` be proper over the spectrum of a Noetherian ring `R`. Then the cohomology of
-every coherent module on `X` is finite over `R` in every degree.
+Let $`X` be proper over the spectrum of a Noetherian ring $`R`. Then the cohomology of
+every coherent module on $`X` is finite over $`R` in every degree.
 
-Chow's lemma gives a modification of `X` by a projective scheme. The direct image of a
+Chow's lemma gives a modification of $`X` by a projective scheme. The direct image of a
 sufficiently positive twist on the projective scheme is coherent and has the same
 cohomology as the twist. A coordinate power gives a comparison that is an isomorphism on
 a nonempty open. Applying this construction on closed subschemes supplies the
@@ -31,19 +34,20 @@ comparisons for Noetherian induction.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProper`: the cohomology of a coherent
-  module on a proper scheme over a Noetherian ring is finite over that ring.
-* `AlgebraicGeometry.Scheme.Modules.finite_cohomology_trivial_of_isProper`: the instance form
-  for the structure sheaf, so that over a field the cohomology `Hⁿ(X, 𝒪_X)` is found to be
-  finite-dimensional, and the arithmetic genus `X.genus K = dim_K H¹(X, 𝒪_X)` is defined.
-* `AlgebraicGeometry.Scheme.Modules.finite_baseRingToGlobalSections_of_isProper`: in degree zero,
-  the ring of global functions of such a scheme is finite over the base ring.
-* `AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_pos_iff_of_isProper`: over a field, a
-  coherent module has a nonzero global section exactly when its zeroth cohomology has positive
-  dimension.
-* `AlgebraicGeometry.Scheme.Hom.finite_app_of_isProper`: for a proper morphism to a locally
-  Noetherian scheme, `Γ(Y, U) ⟶ Γ(X, f⁻¹ U)` is finite on every affine open `U`. This gives the
-  finiteness of the relative normalization of a proper morphism.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProper`: the cohomology of a
+  coherent module on a proper scheme over a Noetherian ring is finite over that ring.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finite_cohomology_trivial_of_isProper`: the instance
+  form for the structure sheaf, so that over a field the cohomology $`H^n(X, \mathcal{O}_X)` is
+  found to be finite-dimensional, and the arithmetic genus
+  $`\operatorname{genus}_K(X) = \dim_K H^1(X, \mathcal{O}_X)` is defined.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finite_baseRingToGlobalSections_of_isProper`: in degree
+  zero, the ring of global functions of such a scheme is finite over the base ring.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_pos_iff_of_isProper`: over a
+  field, a coherent module has a nonzero global section exactly when its zeroth cohomology has
+  positive dimension.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finite_app_of_isProper`: for a proper morphism to a locally
+  Noetherian scheme, $`\Gamma(Y, U) \longrightarrow \Gamma(X, f^{-1} U)` is finite on every affine
+  open $`U`. This gives the finiteness of the relative normalization of a proper morphism.
 
 ## References
 
@@ -105,8 +109,9 @@ theorem finite_cohomology_of_isProper (M : X.Modules) [M.IsFinitePresentation]
   exact exists_finite_cohomology_comparison R F
 
 /-- The cohomology of the structure sheaf of a proper scheme over a Noetherian ring is finite over
-that ring in every degree. Over a field `K` this makes `Hⁿ(X, 𝒪_X)` finite-dimensional, so that the
-arithmetic genus `X.genus K = dim_K H¹(X, 𝒪_X)` is defined. -/
+that ring in every degree. Over a field $`K` this makes $`H^n(X, \mathcal{O}_X)` finite-dimensional,
+so that the arithmetic genus $`\operatorname{genus}_K(X) = \dim_K H^1(X, \mathcal{O}_X)` is defined.
+-/
 instance finite_cohomology_trivial_of_isProper (n : ℕ) :
     Module.Finite R (Cohomology (InvertibleSheaf.trivial X).obj n) :=
   finite_cohomology_of_isProper R _ n
@@ -125,8 +130,8 @@ theorem finite_baseRingToGlobalSections_of_isProper :
   rwa [RingHom.algebraMap_toAlgebra, Scheme.baseRingToStructurePresheaf_app_top,
     CommRingCat.hom_ofHom] at hfin
 
-/-- On a scheme proper over a field `K`, a coherent module has positive-dimensional zeroth
-cohomology over `K` exactly when it has a nonzero global section. -/
+/-- On a scheme proper over a field {lean}`K`, a coherent module has positive-dimensional zeroth
+cohomology over {lean}`K` exactly when it has a nonzero global section. -/
 theorem finrank_cohomology_zero_pos_iff_of_isProper (K : Type u) [Field K] {Y : Scheme.{u}}
     [Y.Over (Spec (.of K))] [IsProper (Y ↘ Spec (.of K))] (M : Y.Modules)
     [M.IsFinitePresentation] :

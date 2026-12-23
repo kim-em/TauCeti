@@ -14,24 +14,29 @@ import TauCeti.AlgebraicGeometry.Blowup.Submodule.Projective
 import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.Finite
 import TauCeti.AlgebraicGeometry.Cohomology.Torsion
 import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of a submodule blowup over a ring of definition
 
-Let `C` be a ring of definition of a Huber ring `A`, and let `F` be a finite subset of `A`
-generating the unit ideal in `A`. The blowup of the `C`-submodule spanned by `F` is projective
-over `C` by `submoduleBlowup.isProjectiveOver`. Its structure morphism is an isomorphism over
-the non-open primes of `C` by `submoduleBlowup.isIso_toSpec_restrict_nonOpenPrimes`.
+Let $`C` be a ring of definition of a Huber ring $`A`, and let $`F` be a finite subset of $`A`
+generating the unit ideal in $`A`. The blowup of the $`C`-submodule spanned by $`F` is projective
+over $`C` by
+{name (full := TauCeti.AlgebraicGeometry.submoduleBlowup.isProjectiveOver)}`submoduleBlowup.isProjectiveOver`.
+Its structure morphism is an isomorphism over the non-open primes of $`C` by
+{name (full := TauCeti.AlgebraicGeometry.submoduleBlowup.isIso_toSpec_restrict_nonOpenPrimes)}`submoduleBlowup.isIso_toSpec_restrict_nonOpenPrimes`.
 
-If `C` is noetherian,
-`TauCeti.Huber.PairOfDefinition.exists_pow_le_annihilator_cohomology_submoduleBlowup` shows that
-a power of the ideal of definition annihilates the positive-degree cohomology of any finite
-type quasi-coherent sheaf on this blowup. This is the torsion bound used in Huber's
-Artin–Rees argument for the Čech complex of the blowup.
+If $`C` is noetherian,
+{forward}`TauCeti.Huber.PairOfDefinition.exists_pow_le_annihilator_cohomology_submoduleBlowup` shows
+that a power of the ideal of definition annihilates the positive-degree cohomology of any finite
+type quasi-coherent sheaf on this blowup. This is the torsion bound used in Huber's Artin–Rees
+argument for the Čech complex of the blowup.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, p. 528, proof of (1.3.1)(i).
 -/
 
@@ -47,7 +52,7 @@ universe u
 
 /-- For a noetherian ring of definition, a power of its ideal of definition annihilates
 positive-degree cohomology of any finite type quasi-coherent sheaf on the blowup of the
-submodule spanned by a finite set `F` generating the unit ideal in the ambient Huber ring
+submodule spanned by a finite set {lean}`F` generating the unit ideal in the ambient Huber ring
 (Huber, proof of (1.3.1)(i)). -/
 theorem exists_pow_le_annihilator_cohomology_submoduleBlowup {A : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] (P : PairOfDefinition A)

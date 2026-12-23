@@ -15,45 +15,52 @@ import TauCeti.CategoryTheory.Abelian.Injective.Resolution.Basic
 import TauCeti.CategoryTheory.Sites.EpiMono
 import TauCeti.CategoryTheory.Sites.ShortExact
 import TauCeti.CategoryTheory.Sites.SheafCohomology.AcyclicResolution.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting degree-one classes by a cover and a pullback
 
-Let `g : Y ⟶ X` be a morphism of schemes, `M` a sheaf of modules on `X` and `W` a family of opens
-of `X` covering an open `U`. Suppose that pulling back sections of `M` along `g`
-(`AlgebraicGeometry.Scheme.Hom.pullbackSections`) is surjective over each `W i` and injective over
-each `W i ⊓ W j`. Then a class `x ∈ H¹(U, M)` vanishes as soon as it vanishes on every `W i` and its
-pullback `g^* x ∈ H¹(g⁻¹ U, g^* M)` vanishes
-(`AlgebraicGeometry.Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_cohomologyOnPullback_eq_zero`).
+Let $`g : Y \longrightarrow X` be a morphism of schemes, $`M` a sheaf of modules on $`X` and $`W` a
+family of opens of $`X` covering an open $`U`. Suppose that pulling back sections of $`M` along $`g`
+({name}`AlgebraicGeometry.Scheme.Hom.pullbackSections`) is surjective over each $`W(i)` and
+injective over each $`W i \sqcap W j`. Then a class $`x \in H^1(U, M)` vanishes as soon as it
+vanishes on every $`W(i)` and its pullback $`g^* x \in H^1(g^{-1} U, g^* M)` vanishes
+({forward}`AlgebraicGeometry.Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_cohomologyOnPullback_eq_zero`).
 
-The main application is to a morphism `π : P ⟶ B` with a section `s : B ⟶ P` and the cover of
-`π⁻¹ U` by the preimages `π⁻¹ V i` of a cover of an open `U` of `B`. Pulling back functions along
-`s` is then automatically surjective, so if every function on `π⁻¹ (V i ⊓ V j)` is pulled back from
-`V i ⊓ V j`, a class in `H¹(π⁻¹ U, 𝒪_P)` which vanishes over every `V i` and along `s` is zero
-(`Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyOnPullback_eq_zero`, and
-`Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyPullback_eq_zero` for
-`H¹(P, 𝒪_P)`, both in the namespace `AlgebraicGeometry`). For a product `P = X ×_k B` over a field,
-with `X` having only constant global functions and a rational point giving the section, this is the
-part of the Künneth decomposition of `H¹(X ×_k B, 𝒪)` that comes from `B`. The remaining step,
-that a class whose restriction to the slices of `X ×_k B` vanishes also vanishes over the affine
-opens of `B`, is not part of this file.
+The main application is to a morphism $`\pi : P \longrightarrow B` with a section
+$`s : B \longrightarrow P` and the cover of $`\pi^{-1} U` by the preimages $`\pi^{-1} V i` of a
+cover of an open $`U` of $`B`. Pulling back functions along $`s` is then automatically surjective,
+so if every function on $`\pi^{-1}(V(i) \sqcap V(j))` is pulled back from $`V i \sqcap V j`, a class
+in $`H^1(\pi^{-1} U, \mathcal{O}_P)` which vanishes over every $`V(i)` and along $`s` is zero
+({forward (full := AlgebraicGeometry.Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyOnPullback_eq_zero)}`Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyOnPullback_eq_zero`,
+and
+{forward (full := AlgebraicGeometry.Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyPullback_eq_zero)}`Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyPullback_eq_zero`
+for $`H^1(P, \mathcal{O}_P)`, both in the namespace AlgebraicGeometry). For a product
+$`P = X \times_k B` over a field, with $`X` having only constant global functions and a rational
+point giving the section, this is the part of the Künneth decomposition of
+$`H^1(X \times_k B, \mathcal{O})` that comes from $`B`. The remaining step, that a class whose
+restriction to the slices of $`X \times_k B` vanishes also vanishes over the affine opens of $`B`,
+is not part of this file.
 
-The proof works with an injective resolution `0 ⟶ F ⟶ I⁰ ⟶ I¹ ⟶ ⋯` of the underlying abelian
-sheaf `F` of `M`. Write `x` as the class of a cocycle `t` of `I¹`. On each `W i` it has a primitive
-`aᵢ ∈ I⁰(W i)`. Pulled back along `g` and mapped to an injective resolution `J` of `g^* M`, the
-cocycle has a global primitive `e`, because `g^* x = 0`. On `g⁻¹ W i` the images of `aᵢ` and `e`
-differ by a section of `g^* M`; by surjectivity it is the pullback of a section `fᵢ` of `M`, and
-correcting `aᵢ` by `fᵢ` makes its image agree with `e`. On `W i ⊓ W j` the corrected primitives
-then differ by a section of `M` whose pullback vanishes, which is zero by injectivity. So they glue
-to a primitive of `t` on `U`, and `x = 0`. For the projection `π` this is the part of the
-low-degree exact sequence of the Leray spectral sequence that is needed, in a form that uses no
-higher direct images.
+The proof works with an injective resolution
+$`0 \longrightarrow F \longrightarrow I^0 \longrightarrow I^1 \longrightarrow \cdots` of the
+underlying abelian sheaf $`F` of $`M`. Write $`x` as the class of a cocycle $`t` of $`I^1`. On each
+$`W(i)` it has a primitive $`a_i \in I^0(W i)`. Pulled back along $`g` and mapped to an injective
+resolution $`J` of $`g^* M`, the cocycle has a global primitive $`e`, because $`g^* x = 0`. On
+$`g^{-1} W i` the images of $`a_i` and $`e` differ by a section of $`g^* M`; by surjectivity it is
+the pullback of a section $`f_i` of $`M`, and correcting $`a_i` by $`f_i` makes its image agree with
+$`e`. On $`W i \sqcap W j` the corrected primitives then differ by a section of $`M` whose pullback
+vanishes, which is zero by injectivity. So they glue to a primitive of $`t` on $`U`, and $`x = 0`.
+For the projection $`\pi` this is the part of the low-degree exact sequence of the Leray spectral
+sequence that is needed, in a form that uses no higher direct images.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, §III.1–III.2.
-* D. Mumford, *Abelian Varieties*, §5, for the use of the Künneth decomposition of `H¹(X × Y, 𝒪)`
-  in the theorem of the cube.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, §III.1–III.2.
+* D. Mumford, _Abelian Varieties_, §5, for the use of the Künneth decomposition of
+  $`H^1(X \times Y, \mathcal{O})` in the theorem of the cube.
 -/
 
 @[expose] public section
@@ -69,12 +76,13 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}} (g : Y ⟶ X) (M : X.Modules)
 
-/-- The inverse image of abelian sheaves along `g`. -/
+/-- The inverse image of abelian sheaves along {lean}`g`. -/
 private abbrev sheafPb :=
   (Opens.map g.base).sheafPullback AddCommGrpCat.{u}
     (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y)
 
-/-- The adjunction between the inverse image and the direct image of abelian sheaves along `g`. -/
+/-- The adjunction between the inverse image and the direct image of abelian sheaves along
+{lean}`g`. -/
 -- The unit `(sheafAdj g).unit.app A` goes from `(𝟭 _).obj A` to `(sheafPb g ⋙ g_*).obj A`, so its
 -- sections are those of `A` over `V` and of `(sheafPb g).obj A` over `g⁻¹ V` only after unfolding
 -- `Functor.id_obj`, `Functor.comp_obj` and the pushforward. Rewrites of its values with `map_sub`,
@@ -87,14 +95,14 @@ section Lift
 
 variable {A A' : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
 
-/-- The unit of `g⁻¹ ⊣ g_*` commutes with restriction of sections. -/
+/-- The unit of $`g^{-1} \dashv g_*` commutes with restriction of sections. -/
 private lemma sheafAdj_unit_map_apply {V V' : X.Opens} (h : V ≤ V') (s : A.obj.obj (op V')) :
     ((sheafAdj g).unit.app A).hom.app (op V) (A.obj.map (homOfLE h).op s) =
       ((sheafPb g).obj A).obj.map (homOfLE (g.preimage_mono h)).op
         (((sheafAdj g).unit.app A).hom.app (op V') s) :=
   NatTrans.naturality_apply ((sheafAdj g).unit.app A).hom (homOfLE h).op s
 
-/-- The unit of `g⁻¹ ⊣ g_*` is natural in the sheaf, on sections. -/
+/-- The unit of $`g^{-1} \dashv g_*` is natural in the sheaf, on sections. -/
 private lemma sheafAdj_unit_naturality_apply (α : A ⟶ A') (V : X.Opens) (s : A.obj.obj (op V)) :
     ((sheafAdj g).unit.app A').hom.app (op V) (α.hom.app (op V) s) =
       ((sheafPb g).map α).hom.app (op (g ⁻¹ᵁ V)) (((sheafAdj g).unit.app A).hom.app (op V) s) :=
@@ -103,7 +111,8 @@ private lemma sheafAdj_unit_naturality_apply (α : A ⟶ A') (V : X.Opens) (s : 
 
 variable {g}
 
-/-- On the image of `F`, the lift `ψ` agrees with `φ` followed by the augmentation of `J`. -/
+/-- On the image of {lean}`F`, the lift {lean}`ψ` agrees with {lean}`φ` followed by the augmentation
+of $`J`. -/
 private lemma lift_unit_ι₀ {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
     {G : Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u}} {φ : (sheafPb g).obj F ⟶ G}
     {R : InjectiveResolution F} {RG : InjectiveResolution G}
@@ -121,7 +130,7 @@ private lemma lift_unit_ι₀ {F : Sheaf (Opens.grothendieckTopology X) AddCommG
   rw [sheafAdj_unit_naturality_apply]
   exact ConcreteCategory.congr_hom h _
 
-/-- The lift `ψ` commutes with the differentials on sections. -/
+/-- The lift {lean}`ψ` commutes with the differentials on sections. -/
 private lemma d_lift_unit {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
     {G : Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u}}
     {R : InjectiveResolution F} {RG : InjectiveResolution G}
@@ -137,9 +146,9 @@ private lemma d_lift_unit {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCa
   exact congrArg ((ψ.f 1).hom.app (op (g ⁻¹ᵁ V)))
     (sheafAdj_unit_naturality_apply g (R.cocomplex.d 0 1) V b).symm
 
-/-- If `φ` is surjective on sections over `V`, a section `b` of `I⁰` over `V` can be corrected by a
-section of `F`, without changing its differential, so that its image in `J⁰(g⁻¹ V)` is any
-prescribed section `e` with the same differential. -/
+/-- If {lean}`φ` is surjective on sections over {lean}`V`, a section {lean}`b` of $`I^0` over
+{lean}`V` can be corrected by a section of {lean}`F`, without changing its differential, so that its
+image in $`J^0(g^{-1} V)` is any prescribed section {lean}`e` with the same differential. -/
 private lemma exists_sub_ι₀_eq {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
     {G : Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u}} {φ : (sheafPb g).obj F ⟶ G}
     {R : InjectiveResolution F} {RG : InjectiveResolution G}
@@ -163,8 +172,8 @@ private lemma exists_sub_ι₀_eq {F : Sheaf (Opens.grothendieckTopology X) AddC
   -- `erw`: `map_sub` for the unit, whose source is `(𝟭 _).obj (R.cocomplex.X 0)` (see `sheafAdj`).
   · erw [map_sub, map_sub, lift_unit_ι₀ ψ hψ V f, hγ, sub_sub_cancel]
 
-/-- If `φ` is injective on sections over `V`, two sections of `I⁰` over `V` with the same
-differential and the same image in `J⁰(g⁻¹ V)` are equal. -/
+/-- If {lean}`φ` is injective on sections over {lean}`V`, two sections of $`I^0` over {lean}`V` with
+the same differential and the same image in $`J^0(g^{-1} V)` are equal. -/
 private lemma eq_of_d_eq_of_lift_unit_eq
     {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
     {G : Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u}} {φ : (sheafPb g).obj F ⟶ G}
@@ -191,9 +200,9 @@ private lemma eq_of_d_eq_of_lift_unit_eq
   refine Sheaf.injective_app_of_mono RG.ι₀ _ ((lift_unit_ι₀ ψ hψ V h).symm.trans ?_)
   erw [hh, map_sub, map_sub, hb, sub_self, map_zero]
 
-/-- Primitives of a cocycle `t` of `I¹` on the members of a cover glue, as soon as their images in
-`J⁰` are restrictions of a single section `e` and `φ` is injective over the pairwise
-intersections. -/
+/-- Primitives of a cocycle {lean}`t` of $`I^1` on the members of a cover glue, as soon as their
+images in $`J^0` are restrictions of a single section {lean}`e` and {lean}`φ` is injective over the
+pairwise intersections. -/
 private lemma exists_d_eq_of_cover {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
     {G : Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u}} {φ : (sheafPb g).obj F ⟶ G}
     {R : InjectiveResolution F} {RG : InjectiveResolution G}
@@ -235,8 +244,8 @@ private lemma exists_d_eq_of_cover {F : Sheaf (Opens.grothendieckTopology X) Add
 
 end Lift
 
-/-- If the pullback of the class of a cocycle `t` vanishes, its image in an injective resolution
-`J` of `g^* M` has a primitive over `g⁻¹ U`. -/
+/-- If the pullback of the class of a cocycle {lean}`t` vanishes, its image in an injective
+resolution $`J` of $`g^* M` has a primitive over $`g^{-1} U`. -/
 private lemma exists_d_eq_of_cohomologyOnPullback_eq_zero
     {R : InjectiveResolution ((toSheaf X).obj M)}
     {RG : InjectiveResolution ((toSheaf Y).obj ((Scheme.Modules.pullback g).obj M))}
@@ -276,10 +285,11 @@ private lemma exists_d_eq_of_cohomologyOnPullback_eq_zero
   -- pushforward; so the lemma is applied through `exact`, not `simp`.
   exact congrArg _ (ConcreteCategory.id_apply _)
 
-/-- **Degree-one classes are detected by a cover and a pullback.** Let `W` be a family of opens of
-`X` covering an open `U`, such that pulling back sections of `M` along `g` is surjective over each
-`W i` and injective over each `W i ⊓ W j`. A class in `H¹(U, M)` which vanishes on every `W i` and
-whose pullback to `H¹(g⁻¹ U, g^* M)` vanishes is zero. -/
+/-- *Degree-one classes are detected by a cover and a pullback.* Let {lean}`W` be a family of opens
+of {lean}`X` covering an open {lean}`U`, such that pulling back sections of {lean}`M` along
+{lean}`g` is surjective over each $`W(i)` and injective over each $`W i \sqcap W j`. A class in
+$`H^1(U, M)` which vanishes on every $`W(i)` and whose pullback to $`H^1(g^{-1} U, g^* M)` vanishes
+is zero. -/
 theorem eq_zero_of_cohomologyOnRes_eq_zero_of_cohomologyOnPullback_eq_zero
     {ι : Type*} {U : X.Opens} (W : ι → X.Opens) (hWU : ∀ i, W i ≤ U) (hU : U ≤ ⨆ i, W i)
     (hsurj : ∀ i, Function.Surjective (g.pullbackSections M (W i)))
@@ -329,10 +339,11 @@ open MonoidalCategory
 
 variable {P B : Scheme.{u}}
 
-/-- **Degree-one classes are detected over a cover of the base and along a section.** Let
-`π : P ⟶ B` have a section `s`, and let `V` be a family of opens of `B` covering an open `U`, such
-that every function on `π⁻¹ (V i ⊓ V j)` is pulled back from `V i ⊓ V j`. A class in
-`H¹(π⁻¹ U, 𝒪_P)` which vanishes on every `π⁻¹ V i` and whose pullback along `s` vanishes is zero. -/
+/-- *Degree-one classes are detected over a cover of the base and along a section.* Let
+$`\pi : P \longrightarrow B` have a section {lean}`s`, and let {lean}`V` be a family of opens of
+{lean}`B` covering an open {lean}`U`, such that every function on $`\pi^{-1}(V(i) \sqcap V(j))` is
+pulled back from $`V i \sqcap V j`. A class in $`H^1(\pi^{-1} U, \mathcal{O}_P)` which vanishes on
+every $`\pi^{-1} V i` and whose pullback along {lean}`s` vanishes is zero. -/
 theorem eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyOnPullback_eq_zero
     (s : B ⟶ P) {π : P ⟶ B} (hs : s ≫ π = 𝟙 B) {ι : Type*} {U : B.Opens} (V : ι → B.Opens)
     (hVU : ∀ i, V i ≤ U) (hU : U ≤ ⨆ i, V i) (hπ : ∀ i j, Function.Surjective (π.app (V i ⊓ V j)))
@@ -359,10 +370,11 @@ theorem eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyOnPullback_eq
       ((congrArg ((Scheme.Modules.pullbackObjUnitIso s).hom.app _) h).trans
         (s.pullbackObjUnitIso_hom_app_pullbackSections _ _))))
 
-/-- **Degree-one classes are detected over a cover of the base and along a section**, for the
-cohomology of the whole scheme: if `π : P ⟶ B` has a section `s`, `V` covers `B` and every function
-on `π⁻¹ (V i ⊓ V j)` is pulled back from `V i ⊓ V j`, a class in `H¹(P, 𝒪_P)` which vanishes on
-every `π⁻¹ V i` and whose pullback along `s` vanishes is zero. -/
+/-- *Degree-one classes are detected over a cover of the base and along a section*, for the
+cohomology of the whole scheme: if $`\pi : P \longrightarrow B` has a section {lean}`s`, {lean}`V`
+covers {lean}`B` and every function on $`\pi^{-1}(V(i) \sqcap V(j))` is pulled back from
+$`V i \sqcap V j`, a class in $`H^1(P, \mathcal{O}_P)` which vanishes on every $`\pi^{-1} V i` and
+whose pullback along {lean}`s` vanishes is zero. -/
 theorem eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyPullback_eq_zero
     (s : B ⟶ P) {π : P ⟶ B} (hs : s ≫ π = 𝟙 B) {ι : Type*} (V : ι → B.Opens) (hV : ⨆ i, V i = ⊤)
     (hπ : ∀ i j, Function.Surjective (π.app (V i ⊓ V j))) (x : Cohomology (𝟙_ P.Modules) 1)

@@ -20,6 +20,8 @@ import TauCeti.AlgebraicGeometry.Modules.SchemeTheoreticSupport
 import TauCeti.AlgebraicGeometry.Modules.Restriction.Pushforward
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 
+set_option doc.verso true
+
 /-!
 # Noetherian induction for coherent cohomology
 

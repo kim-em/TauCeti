@@ -10,66 +10,70 @@ import Mathlib.Tactic.FinCases
 import TauCeti.Data.Fin.Rev
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual graphs of nodal curves
 
-The **dual graph** of a proper nodal curve `X` over an algebraically closed field records how
+The *dual graph* of a proper nodal curve $`X` over an algebraically closed field records how
 the curve is assembled from smooth pieces. Its vertices are the irreducible components of the
-normalization of `X`, its edges are the nodes of `X`, and the two endpoints of an edge are the
+normalization of $`X`, its edges are the nodes of $`X`, and the two endpoints of an edge are the
 components carrying the two branches of the node; when both branches lie on one component the
 edge is a loop. Each vertex is labelled by the genus of its normalized component, and each
 marking of a pointed curve is attached to the component on which it lies.
 
-This file introduces that combinatorial structure, `TauCeti.DualGraph`, together with the
+This file introduces that combinatorial structure, {forward}`TauCeti.DualGraph`, together with the
 numerical invariants through which the geometry of the curve is read off from it:
 
-* the **valence** of a vertex, the number of branches of nodes on the component, so that a loop
+* the *valence* of a vertex, the number of branches of nodes on the component, so that a loop
   counts twice;
-* the **first Betti number** `b₁ = #edges - #vertices + 1` of the connected graph and the
-  **arithmetic genus** `pₐ = ∑ᵥ gᵥ + b₁` encoded by the graph;
-* the **log-canonical degree** `2gᵥ - 2 + val(v) + n(v)` of a vertex carrying `n(v)` markings,
-  which is the degree of `ω_X(s₁ + ⋯ + sₙ)` on the corresponding component.
+* the *first Betti number* $`b_1 = \#\mathrm{edges} - \#\mathrm{vertices} + 1` of the connected
+  graph and the *arithmetic genus* $`p_a = \sum_v g_v + b_1` encoded by the graph;
+* the *log-canonical degree* $`2g_v - 2 + \operatorname{val}(v) + n(v)` of a vertex carrying $`n(v)`
+  markings, which is the degree of $`\omega_X(s_1 + \cdots + s_n)` on the corresponding component.
 
 A pointed nodal curve is stable exactly when every component has positive log-canonical degree,
-and semistable when none has negative degree; `TauCeti.DualGraph.IsStable` and
-`TauCeti.DualGraph.IsSemistable` are these conditions on the graph.
+and semistable when none has negative degree; {forward}`TauCeti.DualGraph.IsStable` and
+{forward}`TauCeti.DualGraph.IsSemistable` are these conditions on the graph.
 
 ## Main results
 
-* `TauCeti.DualGraph.sum_valence`: the handshake identity `∑ᵥ val(v) = 2 · #edges`.
-* `TauCeti.DualGraph.card_vertex_le_card_edge_add_one`: a connected graph has at most one more
-  vertex than it has edges, so the first Betti number is computed without truncation
-  (`TauCeti.DualGraph.firstBetti_add_card_vertex`).
-* `TauCeti.DualGraph.sum_logCanonicalDegree`: the log-canonical degrees add up to
-  `2pₐ - 2 + n`, the total degree of `ω_X(s₁ + ⋯ + sₙ)`.
-* `TauCeti.DualGraph.IsStable.card_vertex_le` and `TauCeti.DualGraph.IsStable.card_edge_le`:
-  a stable graph of genus `g` with `n` markings has at most `2g - 2 + n` vertices and at most
-  `3g - 3 + n` edges.
-* `TauCeti.DualGraph.IsStable.two_mul_genus_add_valence_add_numMarkings_add_card_vertex_le`:
-  in a stable graph of genus `g` with `n` markings, a vertex of genus `g_v` carrying `n_v` special
-  points satisfies `2g_v + n_v + #vertices ≤ 2g + n + 1`.
-* `TauCeti.DualGraph.isStable_iff_forall_not_isRationalTail_and_not_isRationalBridge`: in the
-  stable range `2g - 2 + n > 0`, a graph is stable exactly when no vertex is a rational tail with
-  at most one marking or an unmarked rational bridge; in particular
-  (`TauCeti.DualGraph.isStable_iff_forall_not_isRationalTail_and_not_isRationalBridge_of_isEmpty`)
-  an unmarked graph of arithmetic genus at least two is stable exactly when it has neither
-  rational tails nor rational bridges.
-* `TauCeti.DualGraph.isSemistable_iff_forall_not_isRationalTail`: an unmarked graph of
+* {forward}`TauCeti.DualGraph.sum_valence`: the handshake identity
+  $`\sum_v \operatorname{val}(v) = 2 \cdot \#\mathrm{edges}`.
+* {forward}`TauCeti.DualGraph.card_vertex_le_card_edge_add_one`: a connected graph has at most one
+  more vertex than it has edges, so the first Betti number is computed without truncation
+  ({forward}`TauCeti.DualGraph.firstBetti_add_card_vertex`).
+* {forward}`TauCeti.DualGraph.sum_logCanonicalDegree`: the log-canonical degrees add up to
+  $`2p_a - 2 + n`, the total degree of $`\omega_X(s_1 + \cdots + s_n)`.
+* {forward}`TauCeti.DualGraph.IsStable.card_vertex_le` and
+  {forward}`TauCeti.DualGraph.IsStable.card_edge_le`: a stable graph of genus $`g` with $`n`
+  markings has at most $`2g - 2 + n` vertices and at most $`3g - 3 + n` edges.
+* {forward}`TauCeti.DualGraph.IsStable.two_mul_genus_add_valence_add_numMarkings_add_card_vertex_le`:
+  in a stable graph of genus $`g` with $`n` markings, a vertex of genus $`g_v` carrying $`n_v`
+  special points satisfies $`2g_v + n_v + \#\mathrm{vertices} \le 2g + n + 1`.
+* {forward}`TauCeti.DualGraph.isStable_iff_forall_not_isRationalTail_and_not_isRationalBridge`: in
+  the stable range $`2g - 2 + n > 0`, a graph is stable exactly when no vertex is a rational tail
+  with at most one marking or an unmarked rational bridge; in particular
+  ({forward}`TauCeti.DualGraph.isStable_iff_forall_not_isRationalTail_and_not_isRationalBridge_of_isEmpty`)
+  an unmarked graph of arithmetic genus at least two is stable exactly when it has neither rational
+  tails nor rational bridges.
+* {forward}`TauCeti.DualGraph.isSemistable_iff_forall_not_isRationalTail`: an unmarked graph of
   arithmetic genus at least one is semistable exactly when it has no rational tails.
-* `TauCeti.DualGraph.isRationalTail_or_isRationalBridge_of_logCanonicalDegree_nonpos`: a vertex of
-  nonpositive log-canonical degree other than the only vertex is a rational tail with at most one
-  marking or an unmarked rational bridge.
-  In the stable range `2g - 2 + n > 0`, a vertex of log-canonical degree zero is a rational tail
-  with exactly one marking or an unmarked rational bridge
-  (`TauCeti.DualGraph.isRationalTail_or_isRationalBridge_of_logCanonicalDegree_eq_zero`).
+* {forward}`TauCeti.DualGraph.isRationalTail_or_isRationalBridge_of_logCanonicalDegree_nonpos`: a
+  vertex of nonpositive log-canonical degree other than the only vertex is a rational tail with at
+  most one marking or an unmarked rational bridge. In the stable range $`2g - 2 + n > 0`, a vertex
+  of log-canonical degree zero is a rational tail with exactly one marking or an unmarked rational
+  bridge
+  ({forward}`TauCeti.DualGraph.isRationalTail_or_isRationalBridge_of_logCanonicalDegree_eq_zero`).
 
 ## Reindexing
 
-`TauCeti.DualGraph.reindex` reindexes the markings along a map `e : κ → ι`, keeping the curve and
-taking the `e i`-th marking as the new `i`-th marking. Along an equivalence it reorders the
-markings and preserves log-canonical degrees, stability and semistability; along
-`some : ι → Option ι` it forgets the marking `none`.
+{forward}`TauCeti.DualGraph.reindex` reindexes the markings along a map $`e : \kappa \to \iota`,
+keeping the curve and taking the $`e(i)`-th marking as the new $`i`-th marking. Along an equivalence
+it reorders the markings and preserves log-canonical degrees, stability and semistability; along
+{forward_lean}`(some : ι → Option ι)` it forgets the marking {name}`none`.
 
 ## Implementation notes
 
@@ -86,7 +90,7 @@ unmarked graphs.
 
 * [Stacks, Tag 0E6X](https://stacks.math.columbia.edu/tag/0E6X) (semistable curves) and
   [Stacks, Tag 0E73](https://stacks.math.columbia.edu/tag/0E73) (stable curves).
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*,
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_,
   Chapter X, for dual graphs of pointed nodal curves.
 -/
 
@@ -99,12 +103,15 @@ open Finset
 universe u v
 
 /-- The dual graph of a proper nodal curve over an algebraically closed field, with markings
-indexed by `ι`.
+indexed by {lean}`ι`.
 
-`Vertex` is the finite nonempty set of irreducible components of the normalization, `Edge` is the
-finite set of nodes, `endpoint e 0` and `endpoint e 1` are the components carrying the two
-branches of the node `e`, `genus v` is the genus of the normalized component `v`, and `marking i`
-is the component carrying the `i`-th marking. The curve is connected, so the graph is. -/
+{forward (full := TauCeti.DualGraph.Vertex)}`Vertex` is the finite nonempty set of irreducible
+components of the normalization, {forward (full := TauCeti.DualGraph.Edge)}`Edge` is the finite set
+of nodes, $`\operatorname{endpoint}(e, 0)` and $`\operatorname{endpoint}(e, 1)` are the components
+carrying the two branches of the node $`e`,
+{forward_lean (ns := TauCeti.DualGraph.IsStable)}`genus v` is the genus of the normalized component
+$`v`, and {forward_lean (ns := TauCeti.DualGraph.IsStable)}`marking i` is the component carrying the
+$`i`-th marking. The curve is connected, so the graph is. -/
 structure DualGraph (ι : Type v) where
   /-- The finite nonempty type of vertices: the components of the normalization. -/
   Vertex : Type u
@@ -185,7 +192,7 @@ lemma forall_endpoint_ne_iff {v : G.Vertex} {e : G.Edge} :
   simp
 
 variable {G} in
-/-- An edge avoids `v` when neither of its branches lies there. -/
+/-- An edge avoids {lean}`v` when neither of its branches lies there. -/
 lemma forall_endpoint_ne_of_ne_of_rev_ne {v : G.Vertex} {e : G.Edge} {i : Fin 2}
     (h : G.endpoint e i ≠ v) (h' : G.endpoint e i.rev ≠ v) (j : Fin 2) : G.endpoint e j ≠ v := by
   rcases Fin.fin_two_eq_or_eq_rev i j with rfl | rfl <;> assumption
@@ -202,7 +209,7 @@ private lemma adj_iff_mem_range_ends {v w : G.Vertex} : G.Adj v w ↔ s(v, w) �
   simp only [Adj, ends, Set.mem_range, Sym2.eq_iff]
 
 /-- The simple graph on the vertices joining two distinct vertices when some edge does: its edges
-are the ends of the edges of `G` that are not loops. -/
+are the ends of the edges of {lean}`G` that are not loops. -/
 def toSimpleGraph : SimpleGraph G.Vertex :=
   SimpleGraph.fromEdgeSet (Set.range G.ends)
 
@@ -210,7 +217,7 @@ def toSimpleGraph : SimpleGraph G.Vertex :=
 lemma toSimpleGraph_adj {v w : G.Vertex} : G.toSimpleGraph.Adj v w ↔ v ≠ w ∧ G.Adj v w := by
   rw [toSimpleGraph, SimpleGraph.fromEdgeSet_adj, adj_iff_mem_range_ends, and_comm]
 
-/-- The edges of the underlying simple graph are the ends of the edges of `G` that are not
+/-- The edges of the underlying simple graph are the ends of the edges of {lean}`G` that are not
 loops. -/
 @[simp]
 lemma toSimpleGraph_edgeSet : G.toSimpleGraph.edgeSet = Set.range G.ends \ Sym2.diagSet := by
@@ -224,9 +231,9 @@ theorem toSimpleGraph_connected : G.toSimpleGraph.Connected where
       (Sym2.toRel_prop _ _ _).mpr (adj_iff_mem_range_ends.mp h)) _ _ (G.reflTransGen_adj v w)
 
 variable {G} in
-/-- A connectivity criterion for a graph built on the image of a surjection `φ` from the vertices
-of `G`: it suffices that each edge of `G` is either collapsed by `φ` or carried by `φ` to an edge
-of the new graph, in either orientation. -/
+/-- A connectivity criterion for a graph built on the image of a surjection {lean}`φ` from the
+vertices of {lean}`G`: it suffices that each edge of {lean}`G` is either collapsed by {lean}`φ` or
+carried by {lean}`φ` to an edge of the new graph, in either orientation. -/
 theorem connected_of_surjective {V E : Type*} {f : E → Fin 2 → V} (φ : G.Vertex → V)
     (hφ : Function.Surjective φ)
     (h : ∀ e, φ (G.endpoint e 0) = φ (G.endpoint e 1) ∨
@@ -243,8 +250,8 @@ theorem connected_of_surjective {V E : Type*} {f : E → Fin 2 → V} (φ : G.Ve
   · exact .single ⟨e', h'⟩
   · exact .single ⟨e', h'.symm⟩
 
-/-- If every edge at `v` is a loop, then `v` is the only vertex: no edge leaves it, and the graph
-is connected. -/
+/-- If every edge at {lean}`v` is a loop, then {lean}`v` is the only vertex: no edge leaves it, and
+the graph is connected. -/
 theorem eq_of_forall_endpoint_zero_eq_iff {v : G.Vertex}
     (h : ∀ e, G.endpoint e 0 = v ↔ G.endpoint e 1 = v) (w : G.Vertex) : w = v := by
   induction G.reflTransGen_adj v w with
@@ -318,7 +325,7 @@ lemma numMarkings_of_isEmpty [Fintype ι] [IsEmpty ι] (v : G.Vertex) : G.numMar
 
 /-! ### Betti number and arithmetic genus -/
 
-/-- The first Betti number `#edges - #vertices + 1` of the connected graph. -/
+/-- The first Betti number $`\#\mathrm{edges} - \#\mathrm{vertices} + 1` of the connected graph. -/
 def firstBetti : ℕ :=
   Fintype.card G.Edge + 1 - Fintype.card G.Vertex
 
@@ -359,14 +366,14 @@ theorem arithmeticGenus_add_card_vertex :
   rw [arithmeticGenus]
   omega
 
-/-- A graph of arithmetic genus `g` has at most `g + #vertices - 1` edges. -/
+/-- A graph of arithmetic genus $`g` has at most $`g + \#\mathrm{vertices} - 1` edges. -/
 theorem card_edge_add_one_le_arithmeticGenus_add_card_vertex :
     Fintype.card G.Edge + 1 ≤ G.arithmeticGenus + Fintype.card G.Vertex := by
   have := G.arithmeticGenus_add_card_vertex
   omega
 
-/-- If every edge at `v` is a loop, the graph has the single vertex `v`, and twice its arithmetic
-genus is `2 g(v) + val(v)`. -/
+/-- If every edge at {lean}`v` is a loop, the graph has the single vertex {lean}`v`, and twice its
+arithmetic genus is $`2 g(v) + \operatorname{val}(v)`. -/
 theorem two_mul_arithmeticGenus_of_forall_endpoint_zero_eq_iff {v : G.Vertex}
     (h : ∀ e, G.endpoint e 0 = v ↔ G.endpoint e 1 = v) :
     2 * G.arithmeticGenus = 2 * G.genus v + G.valence v := by
@@ -381,9 +388,9 @@ theorem two_mul_arithmeticGenus_of_forall_endpoint_zero_eq_iff {v : G.Vertex}
 
 /-! ### Log-canonical degree and stability -/
 
-/-- The log-canonical degree `2 g(v) - 2 + val(v) + n(v)` of a vertex carrying `n(v)` markings.
-This is the numerical value that the degree of `ω_X(s₁ + ⋯ + sₙ)` takes on the corresponding
-component of a pointed nodal curve. -/
+/-- The log-canonical degree $`2 g(v) - 2 + \operatorname{val}(v) + n(v)` of a vertex carrying
+$`n(v)` markings. This is the numerical value that the degree of $`\omega_X(s_1 + \cdots + s_n)`
+takes on the corresponding component of a pointed nodal curve. -/
 def logCanonicalDegree [Fintype ι] (v : G.Vertex) : ℤ :=
   2 * G.genus v - 2 + G.valence v + G.numMarkings v
 
@@ -391,7 +398,7 @@ lemma logCanonicalDegree_def [Fintype ι] (v : G.Vertex) :
     G.logCanonicalDegree v = 2 * G.genus v - 2 + G.valence v + G.numMarkings v :=
   (rfl)
 
-/-- The log-canonical degrees add up to `2pₐ - 2 + n`. -/
+/-- The log-canonical degrees add up to $`2p_a - 2 + n`. -/
 theorem sum_logCanonicalDegree [Fintype ι] :
     ∑ v, G.logCanonicalDegree v = 2 * G.arithmeticGenus - 2 + Fintype.card ι := by
   have hval : (∑ v, G.valence v : ℤ) = 2 * Fintype.card G.Edge := by
@@ -405,7 +412,7 @@ theorem sum_logCanonicalDegree [Fintype ι] :
     card_univ, nsmul_eq_mul]
   linarith
 
-/-- The log-canonical degree of the only vertex of a graph is `2pₐ - 2 + n`. -/
+/-- The log-canonical degree of the only vertex of a graph is $`2p_a - 2 + n`. -/
 theorem logCanonicalDegree_eq_of_forall_eq [Fintype ι] {v : G.Vertex} (h : ∀ w, w = v) :
     G.logCanonicalDegree v = 2 * G.arithmeticGenus - 2 + Fintype.card ι := by
   rw [← G.sum_logCanonicalDegree, Fintype.sum_eq_single v fun w hw ↦ absurd (h w) hw]
@@ -445,7 +452,7 @@ variable {G}
 lemma IsStable.isSemistable [Fintype ι] (hG : G.IsStable) : G.IsSemistable :=
   fun v ↦ (hG v).le
 
-/-- A stable graph of genus `g` with `n` markings has at most `2g - 2 + n` vertices. -/
+/-- A stable graph of genus $`g` with $`n` markings has at most $`2g - 2 + n` vertices. -/
 theorem IsStable.card_vertex_le [Fintype ι] (hG : G.IsStable) :
     (Fintype.card G.Vertex : ℤ) ≤ 2 * G.arithmeticGenus - 2 + Fintype.card ι := by
   rw [← G.sum_logCanonicalDegree]
@@ -453,17 +460,17 @@ theorem IsStable.card_vertex_le [Fintype ι] (hG : G.IsStable) :
     sum_le_sum fun v _ ↦ by have := hG v; omega
   simpa using this
 
-/-- A stable graph of genus `g` with `n` markings has at most `3g - 3 + n` edges. -/
+/-- A stable graph of genus $`g` with $`n` markings has at most $`3g - 3 + n` edges. -/
 theorem IsStable.card_edge_le [Fintype ι] (hG : G.IsStable) :
     (Fintype.card G.Edge : ℤ) ≤ 3 * G.arithmeticGenus - 3 + Fintype.card ι := by
   have := hG.card_vertex_le
   have := G.card_edge_add_one_le_arithmeticGenus_add_card_vertex
   omega
 
-/-- In a stable graph of arithmetic genus `g` with `n` markings, a vertex of genus `g_v` carrying
-`n_v = val(v) + n(v)` special points satisfies `2g_v + n_v + #vertices ≤ 2g + n + 1`: each of the
-other vertices has log-canonical degree at least one, and the log-canonical degrees add up to
-`2g - 2 + n`. -/
+/-- In a stable graph of arithmetic genus $`g` with $`n` markings, a vertex of genus $`g_v` carrying
+$`n_v = \operatorname{val}(v) + n(v)` special points satisfies
+$`2g_v + n_v + \#\mathrm{vertices} \le 2g + n + 1`: each of the other vertices has log-canonical
+degree at least one, and the log-canonical degrees add up to $`2g - 2 + n`. -/
 theorem IsStable.two_mul_genus_add_valence_add_numMarkings_add_card_vertex_le [Fintype ι]
     (hG : G.IsStable) (v : G.Vertex) :
     2 * G.genus v + G.valence v + G.numMarkings v + Fintype.card G.Vertex ≤
@@ -477,7 +484,7 @@ theorem IsStable.two_mul_genus_add_valence_add_numMarkings_add_card_vertex_le [F
   rw [logCanonicalDegree_def] at hsum
   omega
 
-/-- The stable range: a stable graph of genus `g` with `n` markings has `2g - 2 + n > 0`. -/
+/-- The stable range: a stable graph of genus $`g` with $`n` markings has $`2g - 2 + n > 0`. -/
 theorem IsStable.two_mul_arithmeticGenus_sub_two_add_card_pos [Fintype ι] (hG : G.IsStable) :
     0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι := by
   have := hG.card_vertex_le
@@ -506,13 +513,13 @@ lemma isRationalBridge_iff {v : G.Vertex} : G.IsRationalBridge v ↔
 
 variable {G}
 
-/-- A rational tail has log-canonical degree `-1 + n(v)`. -/
+/-- A rational tail has log-canonical degree $`-1 + n(v)`. -/
 lemma IsRationalTail.logCanonicalDegree_eq [Fintype ι] {v : G.Vertex}
     (hv : G.IsRationalTail v) : G.logCanonicalDegree v = -1 + G.numMarkings v := by
   rw [logCanonicalDegree, hv.1, hv.2]
   omega
 
-/-- A rational bridge has log-canonical degree `n(v)`. -/
+/-- A rational bridge has log-canonical degree $`n(v)`. -/
 lemma IsRationalBridge.logCanonicalDegree_eq [Fintype ι] {v : G.Vertex}
     (hv : G.IsRationalBridge v) : G.logCanonicalDegree v = G.numMarkings v := by
   rw [logCanonicalDegree, hv.1, hv.2.1]
@@ -525,8 +532,8 @@ private lemma two_mul_arithmeticGenus_of_valence_eq_zero {v : G.Vertex} (hv : G.
     iff_of_false (G.valence_eq_zero_iff.mp hv e 0) (G.valence_eq_zero_iff.mp hv e 1)
   rw [G.two_mul_arithmeticGenus_of_forall_endpoint_zero_eq_iff h, hv, add_zero]
 
-/-- If a vertex of valence two carries a loop `e`, the loop accounts for both half-edges at the
-vertex: an edge has an endpoint there exactly when it is `e`. -/
+/-- If a vertex of valence two carries a loop {lean}`e`, the loop accounts for both half-edges at
+the vertex: an edge has an endpoint there exactly when it is {lean}`e`. -/
 theorem endpoint_eq_iff_eq_of_valence_eq_two {v : G.Vertex} (hv : G.valence v = 2) {e : G.Edge}
     (he₀ : G.endpoint e 0 = v) (he₁ : G.endpoint e 1 = v) (e' : G.Edge) (i : Fin 2) :
     G.endpoint e' i = v ↔ e' = e := by
@@ -567,8 +574,8 @@ theorem isRationalTail_or_isRationalBridge_of_logCanonicalDegree_nonpos [Fintype
         exact .inr ⟨G.isRationalBridge_iff.mpr ⟨hg, h, hloop⟩, hm⟩
   · exact absurd hval hval₀
 
-/-- In the stable range `2g - 2 + n > 0`, a vertex of nonpositive log-canonical degree is not the
-only vertex: the only vertex has log-canonical degree `2g - 2 + n`. -/
+/-- In the stable range $`2g - 2 + n > 0`, a vertex of nonpositive log-canonical degree is not the
+only vertex: the only vertex has log-canonical degree $`2g - 2 + n`. -/
 private lemma exists_ne_of_logCanonicalDegree_nonpos [Fintype ι]
     (hrange : 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι) {v : G.Vertex}
     (hv : G.logCanonicalDegree v ≤ 0) : ∃ w, w ≠ v := by
@@ -576,7 +583,7 @@ private lemma exists_ne_of_logCanonicalDegree_nonpos [Fintype ι]
   have := G.logCanonicalDegree_eq_of_forall_eq h
   omega
 
-/-- In the stable range `2g - 2 + n > 0`, a vertex of log-canonical degree zero is a rational tail
+/-- In the stable range $`2g - 2 + n > 0`, a vertex of log-canonical degree zero is a rational tail
 carrying exactly one marking or an unmarked rational bridge. -/
 theorem isRationalTail_or_isRationalBridge_of_logCanonicalDegree_eq_zero [Fintype ι]
     (hrange : 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι) {v : G.Vertex}
@@ -606,7 +613,7 @@ theorem isSemistable_iff_forall_not_isRationalTail [Fintype ι] [IsEmpty ι]
       omega
     · exact hG v ⟨hgv, hval⟩
 
-/-- In the stable range `2g - 2 + n > 0`, a graph is stable exactly when no vertex is a rational
+/-- In the stable range $`2g - 2 + n > 0`, a graph is stable exactly when no vertex is a rational
 tail with at most one marking or an unmarked rational bridge. -/
 theorem isStable_iff_forall_not_isRationalTail_and_not_isRationalBridge [Fintype ι]
     (hrange : 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι) :
@@ -639,9 +646,9 @@ section Reindex
 
 variable (G) {κ : Type*}
 
-/-- The dual graph with markings reindexed along `e : κ → ι`: the same curve, with the `e i`-th
-marking of `G` as its `i`-th marking. Along an equivalence this reorders the markings, and along
-`some : ι → Option ι` it forgets the marking `none`. -/
+/-- The dual graph with markings reindexed along $`e : \kappa \to \iota`: the same curve, with the
+$`e(i)`-th marking of {lean}`G` as its $`i`-th marking. Along an equivalence this reorders the
+markings, and along {lean}`some : ι → Option ι` it forgets the marking {name}`none`. -/
 abbrev reindex (e : κ → ι) : DualGraph κ where
   Vertex := G.Vertex
   Edge := G.Edge

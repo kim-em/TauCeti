@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.Iso
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.StructureSheaf
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 import TauCeti.Geometry.RingedSpace.PresheafedSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ringed descent of nodal isomorphisms
@@ -23,18 +26,19 @@ branch interchanges. Identity and composition agree with those of normalization 
 This equips actual nodal isomorphisms with their maps on the structure sheaves, in addition to
 their underlying homeomorphisms.
 
-A morphism of these sheafed spaces with local stalk maps whose section maps fix the
-constants acts on sections by evaluation at image points
-(`quotientSheafSectionsEquiv_app_apply`): the kernel of evaluation at a point, a surjection of
-the local stalk onto `ℂ`, is its maximal ideal. Ringed descent fixes the constants
-(`Iso.sheafedSpaceIso_hom_app_algebraMap`).
+A morphism of these sheafed spaces with local stalk maps whose section maps fix the constants acts
+on sections by evaluation at image points
+({forward (full := TauCeti.NodalGluing.quotientSheafSectionsEquiv_app_apply)}`quotientSheafSectionsEquiv_app_apply`):
+the kernel of evaluation at a point, a surjection of the local stalk onto $`\mathbb{C}`, is its
+maximal ideal. Ringed descent fixes the constants
+({forward (full := TauCeti.NodalGluing.Iso.sheafedSpaceIso_hom_app_algebraMap)}`Iso.sheafedSpaceIso_hom_app_algebraMap`).
 
 ## References
 
-* Hans Grauert and Reinhold Remmert, *Coherent Analytic Sheaves* (Grundlehren der
-  mathematischen Wissenschaften 265, Springer, 1984), Chapter 1, §1, for `ℂ`-ringed spaces and
-  the values of pulled-back sections.
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Hans Grauert and Reinhold Remmert, _Coherent Analytic Sheaves_ (Grundlehren der mathematischen
+  Wissenschaften 265, Springer, 1984), Chapter 1, §1, for $`\mathbb{C}`-ringed spaces and the values
+  of pulled-back sections.
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, for normalization and actual nodal isomorphisms.
 -/
 
@@ -124,11 +128,11 @@ variable {I d}
   {ι'' : Type} {Flag'' : Type*} {X'' : ι'' → Type} [∀ i, TopologicalSpace (X'' i)]
   [∀ i, ChartedSpace H (X'' i)] {d'' : FlagPairData ι'' Flag'' X''}
 
-/-- **Section maps of `ℂ`-linear local morphisms are pullbacks.** Let `f` be a morphism of
-nodal sheafed spaces whose stalk maps are local and whose section maps fix the constants. Then
-the section `f` assigns to `g` takes, at a lift of a point `z`, the value of `g` at a lift of the
-image of `z`. Here only the source curve needs finitely many Hausdorff-separated flags, so that
-its stalks are local rings. -/
+/-- *Section maps of $`\mathbb{C}`-linear local morphisms are pullbacks.* Let {lean}`f` be a
+morphism of nodal sheafed spaces whose stalk maps are local and whose section maps fix the
+constants. Then the section {lean}`f` assigns to {lean}`g` takes, at a lift of a point $`z`, the
+value of {lean}`g` at a lift of the image of $`z`. Here only the source curve needs finitely many
+Hausdorff-separated flags, so that its stalks are local rings. -/
 theorem quotientSheafSectionsEquiv_app_apply [∀ i, T2Space (X i)] [Finite Flag]
     (f : sheafedSpace I d ⟶ sheafedSpace I d') [∀ z, IsLocalHom (f.hom.stalkMap z).hom]
     (hf : ∀ (U : Opens (GluedCurve d')) (c : ℂ), (f.hom.c.app (op U)).hom (algebraMap ℂ _ c) =

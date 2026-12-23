@@ -14,58 +14,68 @@ public import TauCeti.Topology.LocallyFinsupp.Indicator
 public import TauCeti.Topology.LocallyFinsupp.LocallyFiniteSum
 import TauCeti.AlgebraicGeometry.Chow.DivisorClass
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Intersection of a `P`-divisor with cycles
+# Intersection of a $`P`-divisor with cycles
 
-Let `D = (U', x)` be a `P`-divisor on an integral locally Noetherian scheme `M`, with support
-`|D| = M ∖ U'` (`TauCeti.AlgebraicGeometry.PDivisor`). Following Kresch, `D` acts on cycles by
-intersection: for an integral closed subscheme `V ⊆ M`,
+Let $`D = (U', x)` be a $`P`-divisor on an integral locally Noetherian scheme $`M`, with support
+$`|D| = M \setminus U'` ({name}`TauCeti.AlgebraicGeometry.PDivisor`). Following Kresch, $`D` acts on
+cycles by intersection: for an integral closed subscheme $`V \subseteq M`,
 
-* if `V ⊆ |D|`, then `D · [V] := 0`;
-* otherwise `D · [V] := [D|_V]` is the Weil divisor on `V` of the Cartier divisor `D|_V`, given by
-  `x|_V` on `U ∩ V` and by `1` on `U' ∩ V`, pushed forward to `M`.
+* if $`V \subseteq |D|`, then $`D \cdot [V] := 0`;
+* otherwise $`D \cdot [V] := [D|_V]` is the Weil divisor on $`V` of the Cartier divisor $`D|_V`,
+  given by $`x|_V` on $`U \cap V` and by $`1` on $`U' \cap V`, pushed forward to $`M`.
 
-In the second case the generic point of `V` lies in `U'`. If it also lies in an open `U` as in the
-definition of `D`, where `x` is a unit, then `x|_V ∈ k(V)ˣ` is the image of the germ of `x`, and
-`[D|_V]` is the part of the principal cycle `div(x|_V)` lying off `U'`. If it does not, `V` misses
-`U` and so lies in `U'`, where `D` is trivial, and `D · [V] = 0`. So `D · [V]` depends only on `D`
-and not on the choice of `U`: it is the part off `U'` of `div(x|_V)` when `x` is a unit at the
-generic point of `V`, and `0` otherwise.
+In the second case the generic point of $`V` lies in $`U'`. If it also lies in an open $`U` as in
+the definition of $`D`, where $`x` is a unit, then $`x|_V \in k(V)^x` is the image of the germ of
+$`x`, and $`[D|_V]` is the part of the principal cycle $`\operatorname{div}(x|_V)` lying off $`U'`.
+If it does not, $`V` misses $`U` and so lies in $`U'`, where $`D` is trivial, and
+$`D \cdot [V] = 0`. So $`D \cdot [V]` depends only on $`D` and not on the choice of $`U`: it is the
+part off $`U'` of $`\operatorname{div}(x|_V)` when $`x` is a unit at the generic point of $`V`, and
+$`0` otherwise.
 
-Cycles are locally finite sums of points, and `D · −` extends linearly
-(`Function.locallyFinsupp.linearCombination`) because `D · [closure {v}]` is supported in
-`closure {v}`. The result is supported in `|D|`, and over a field it lowers dimension by one: it
-maps `Z_{j+1}(M)` to the `j`-cycles supported in `|D|`.
+Cycles are locally finite sums of points, and $`D \cdot -` extends linearly
+({name}`Function.locallyFinsupp.linearCombination`) because
+$`D \cdot [\operatorname{closure}(\{v\})]` is supported in $`\operatorname{closure}(\{v\})`. The
+result is supported in $`|D|`, and over a field it lowers dimension by one: it maps $`Z_{j+1}(M)` to
+the $`j`-cycles supported in $`|D|`.
 
-The operation is defined for every integral closed subscheme `i : V ⟶ M`; on cycles it is applied
-to the closure of each point `v`, with its reduced induced structure
-`(vanishingIdeal (closure {v})).subscheme`, the integral closed subscheme with generic point `v`.
+The operation is defined for every integral closed subscheme $`i : V \longrightarrow M`; on cycles
+it is applied to the closure of each point $`v`, with its reduced induced structure
+$`\operatorname{subscheme}(\operatorname{vanishingIdeal}(\operatorname{closure}(\{v\})))`, the
+integral closed subscheme with generic point $`v`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PDivisor.intersectionWithSubscheme D i`: Kresch's `D · [V]` for an
-  integral closed subscheme `i : V ⟶ M`.
-* `TauCeti.AlgebraicGeometry.PDivisor.intersectionWithClosure D v`: `D · [closure {v}]`.
-* `TauCeti.AlgebraicGeometry.PDivisor.intersection D`: the intersection `D · −` on cycles, as an
-  additive map `AlgebraicCycle M ℤ →+ AlgebraicCycle M ℤ`.
-* `TauCeti.AlgebraicGeometry.PDivisor.cyclesIntersection D k j`: over a field `k`, the
-  intersection `Z_{j+1}(M) →+ Z_j(M)`.
+* {forward}`TauCeti.AlgebraicGeometry.PDivisor.intersectionWithSubscheme` applied to $`D` and $`i`:
+  Kresch's $`D \cdot [V]` for an integral closed subscheme $`i : V \longrightarrow M`.
+* {forward}`TauCeti.AlgebraicGeometry.PDivisor.intersectionWithClosure` applied to $`D` and $`v`:
+  $`D \cdot [\operatorname{closure}(\{v\})]`.
+* {forward}`TauCeti.AlgebraicGeometry.PDivisor.intersection` applied to $`D`: the intersection
+  $`D \cdot -` on cycles, as an additive map
+  $`\operatorname{AlgebraicCycle}(M, \mathbb{Z}) \to \operatorname{AlgebraicCycle}(M, \mathbb{Z})`.
+* {forward}`TauCeti.AlgebraicGeometry.PDivisor.cyclesIntersection` applied to $`D`, $`k` and $`j`:
+  over a field $`k`, the intersection $`Z_{j+1}(M) \to Z_j(M)` (an additive map).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PDivisor.intersectionWithSubscheme_eq` and
-  `TauCeti.AlgebraicGeometry.PDivisor.intersectionWithSubscheme_apply`: the formula for `D · [V]`
-  from any unit germ of `x` at the generic point of `V`, and its coefficients, orders of `x|_V`.
-* `TauCeti.AlgebraicGeometry.PDivisor.intersectionWithClosure_genericPoint`: `D · [M]` is the Weil
-  divisor of `D`, the part of `div(x)` lying off `U'`.
-* `TauCeti.AlgebraicGeometry.PDivisor.support_intersection_subset`: `D · α` is supported in `|D|`.
-* `TauCeti.AlgebraicGeometry.PDivisor.intersection_mem_cyclesOfDimension`: over a field, `D · −`
-  maps `(j + 1)`-cycles to `j`-cycles.
+* {forward}`TauCeti.AlgebraicGeometry.PDivisor.intersectionWithSubscheme_eq` and
+  {forward}`TauCeti.AlgebraicGeometry.PDivisor.intersectionWithSubscheme_apply`: the formula for
+  $`D \cdot [V]` from any unit germ of $`x` at the generic point of $`V`, and its coefficients,
+  orders of $`x|_V`.
+* {forward}`TauCeti.AlgebraicGeometry.PDivisor.intersectionWithClosure_genericPoint`: $`D \cdot [M]`
+  is the Weil divisor of $`D`, the part of $`\operatorname{div}(x)` lying off $`U'`.
+* {forward}`TauCeti.AlgebraicGeometry.PDivisor.support_intersection_subset`: $`D \cdot \alpha` is
+  supported in $`|D|`.
+* {forward}`TauCeti.AlgebraicGeometry.PDivisor.intersection_mem_cyclesOfDimension`: over a field,
+  $`D \cdot -` maps $`(j + 1)`-cycles to $`j`-cycles.
 
 ## References
 
-* A. Kresch, *Canonical rational equivalence of intersections of divisors*, Invent. Math. 136
+* A. Kresch, _Canonical rational equivalence of intersections of divisors_, Invent. Math. 136
   (1999), 483–496, arXiv:alg-geom/9710011: Definition 1.5 (arXiv v2, p. 4).
 -/
 
@@ -86,12 +96,13 @@ section Subscheme
 variable {V : Scheme.{u}} [IsIntegral V] [IsLocallyNoetherian V] (i : V ⟶ M) [IsClosedImmersion i]
 
 open Classical in
-/-- **Intersection of a `P`-divisor with an integral closed subscheme** `i : V ⟶ M` (Kresch,
-Definition 1.5). If the generic point of `V` lies in `U'` and the defining function `x` of `D` is a
-unit `a` in the local ring there, then `D · [V]` is the part off `U'` of the pushforward to `M` of
-the principal cycle of the image `x|_V` of `a` in the function field of `V`: the Weil divisor of
-the restriction of `D` to `V`. Otherwise `D · [V] = 0`: then `V` lies in the support of `D`, or
-misses every open on which `D` is cut out by `x`. -/
+/-- *Intersection of a $`P`-divisor with an integral closed subscheme* $`i : V \longrightarrow M`
+(Kresch, Definition 1.5). If the generic point of {lean}`V` lies in {name}`U'` and the defining
+function $`x` of {lean}`D` is a unit $`a` in the local ring there, then $`D \cdot [V]` is the part
+off {name}`U'` of the pushforward to {lean}`M` of the principal cycle of the image $`x|_V` of $`a`
+in the function field of {lean}`V`: the Weil divisor of the restriction of {lean}`D` to {lean}`V`.
+Otherwise $`D \cdot [V] = 0`: then {lean}`V` lies in the support of {lean}`D`, or misses every open
+on which {lean}`D` is cut out by $`x`. -/
 noncomputable def intersectionWithSubscheme : AlgebraicCycle M ℤ :=
   if h : i (genericPoint V) ∈ D.U' ∧ ∃ a : M.presheaf.stalk (i (genericPoint V)),
       IsUnit a ∧ algebraMap _ M.functionField a = D.definingFunction then
@@ -99,23 +110,24 @@ noncomputable def intersectionWithSubscheme : AlgebraicCycle M ℤ :=
       (Units.map (i.stalkMap _).hom.toMonoidHom h.2.choose_spec.1.unit))).indicator (D.U' : Set M)ᶜ
   else 0
 
-/-- `D · [V] = 0` when `V` lies in the support of `D`, that is, when its generic point lies off
-`U'`. -/
+/-- $`D \cdot [V] = 0` when {lean}`V` lies in the support of {lean}`D`, that is, when its generic
+point lies off {name}`U'`. -/
 theorem intersectionWithSubscheme_eq_zero_of_notMem (h : i (genericPoint V) ∉ D.U') :
     D.intersectionWithSubscheme i = 0 :=
   dite_eq_right fun h' ↦ h h'.1
 
-/-- `D · [V] = 0` when the defining function of `D` is not a unit at the generic point of `V`. -/
+/-- $`D \cdot [V] = 0` when the defining function of {lean}`D` is not a unit at the generic point of
+{lean}`V`. -/
 theorem intersectionWithSubscheme_eq_zero_of_not_isUnit
     (h : ∀ a : M.presheaf.stalk (i (genericPoint V)),
       algebraMap _ M.functionField a = D.definingFunction → ¬IsUnit a) :
     D.intersectionWithSubscheme i = 0 :=
   dite_eq_right fun ⟨_, a, ha, hax⟩ ↦ h a hax ha
 
-/-- **The formula for `D · [V]`.** If the generic point of `V` lies in `U'` and `a` is a unit germ
-there of the defining function of `D`, then `D · [V]` is the part off `U'` of the pushforward of the
-principal cycle of the image of `a` in the function field of `V`. The germ is unique, since `M` is
-integral. -/
+/-- *The formula for $`D \cdot [V]`.* If the generic point of {lean}`V` lies in {name}`U'` and
+{lean}`a` is a unit germ there of the defining function of {lean}`D`, then $`D \cdot [V]` is the
+part off {name}`U'` of the pushforward of the principal cycle of the image of {lean}`a` in the
+function field of {lean}`V`. The germ is unique, since {lean}`M` is integral. -/
 theorem intersectionWithSubscheme_eq (hV : i (genericPoint V) ∈ D.U')
     {a : M.presheaf.stalk (i (genericPoint V))} (ha : IsUnit a)
     (hax : algebraMap _ M.functionField a = D.definingFunction) :
@@ -131,8 +143,9 @@ theorem intersectionWithSubscheme_eq (hV : i (genericPoint V) ∈ D.U')
   -- The units `h.2.choose_spec.1.unit` and `ha.unit` now agree by proof irrelevance.
   rfl
 
-/-- The coefficients of `D · [V]`: at the image of a point `w` of `V` lying in the support of `D`,
-it is the order at `w` of the restriction to `V` of the defining function. -/
+/-- The coefficients of $`D \cdot [V]`: at the image of a point {lean}`w` of {lean}`V` lying in the
+support of {lean}`D`, it is the order at {lean}`w` of the restriction to {lean}`V` of the defining
+function. -/
 theorem intersectionWithSubscheme_apply (hV : i (genericPoint V) ∈ D.U')
     {a : M.presheaf.stalk (i (genericPoint V))} (ha : IsUnit a)
     (hax : algebraMap _ M.functionField a = D.definingFunction) {w : V} (hw : i w ∉ D.U') :
@@ -144,7 +157,7 @@ theorem intersectionWithSubscheme_apply (hV : i (genericPoint V) ∈ D.U')
   -- `ConcreteCategory.hom`.
   rfl
 
-/-- `D · [V]` is supported on the part of `V` lying in the support of `D`. -/
+/-- $`D \cdot [V]` is supported on the part of {lean}`V` lying in the support of {lean}`D`. -/
 theorem support_intersectionWithSubscheme_subset :
     (D.intersectionWithSubscheme i).support ⊆ Set.range i ∩ D.support := by
   rw [intersectionWithSubscheme]
@@ -154,8 +167,9 @@ theorem support_intersectionWithSubscheme_subset :
     rwa [mem_support_iff]
   · simp
 
-/-- **`D · [M]` is the Weil divisor of `D`.** For an isomorphism `i : V ⟶ M`, `D · [V]` is the part
-off `U'` of the principal cycle of the defining function. -/
+/-- *$`D \cdot [M]` is the Weil divisor of {lean}`D`.* For an isomorphism
+$`i : V \longrightarrow M`, $`D \cdot [V]` is the part off {name}`U'` of the principal cycle of the
+defining function. -/
 theorem intersectionWithSubscheme_of_isIso [IsLocallyNoetherian M] [IsIso i] :
     D.intersectionWithSubscheme i =
       (AlgebraicCycle.div D.definingFunction).indicator (D.U' : Set M)ᶜ := by
@@ -188,8 +202,9 @@ theorem intersectionWithSubscheme_of_isIso [IsLocallyNoetherian M] [IsIso i] :
     ← Scheme.Hom.functionFieldMap_comp]
   simp only [IsIso.inv_hom_id, Scheme.Hom.functionFieldMap_id, CommRingCat.id_apply]
 
-/-- Over a field, `D · [V]` is a cycle of dimension one less than `V`: its points are images of
-codimension-one points of `V`, which by the dimension formula have dimension one less. -/
+/-- Over a field, $`D \cdot [V]` is a cycle of dimension one less than {lean}`V`: its points are
+images of codimension-one points of {lean}`V`, which by the dimension formula have dimension one
+less. -/
 theorem intersectionWithSubscheme_mem_cyclesOfDimension [IsLocallyNoetherian M] (k : Type u)
     [Field k] [M.Over (Spec (.of k))] [LocallyOfFiniteType (M ↘ Spec (.of k))] {j : ℤ}
     (hV : genericPoint V ∈ Chow.pointsOfDimension V (j + 1)) :
@@ -208,34 +223,37 @@ end Subscheme
 
 variable [IsLocallyNoetherian M]
 
-/-- Kresch's `D · [closure {v}]`: the intersection of `D` with the closure of the point `v`, with
-its reduced induced structure as an integral closed subscheme. -/
+/-- Kresch's $`D \cdot [\operatorname{closure}(\{v\})]`: the intersection of {lean}`D` with the
+closure of the point {lean}`v`, with its reduced induced structure as an integral closed subscheme.
+-/
 noncomputable def intersectionWithClosure (v : M) : AlgebraicCycle M ℤ :=
   D.intersectionWithSubscheme (vanishingIdeal ⟨closure {v}, isClosed_closure⟩).subschemeι
 
-/-- `D · [closure {v}]` is `D · [V]` for the reduced closure `V` of `v`, so
-`TauCeti.AlgebraicGeometry.PDivisor.intersectionWithSubscheme_eq` and
-`TauCeti.AlgebraicGeometry.PDivisor.intersectionWithSubscheme_apply` compute it. -/
+/-- $`D \cdot [\operatorname{closure}(\{v\})]` is $`D \cdot [V]` for the reduced closure $`V` of
+{lean}`v`, so {name}`TauCeti.AlgebraicGeometry.PDivisor.intersectionWithSubscheme_eq` and
+{name}`TauCeti.AlgebraicGeometry.PDivisor.intersectionWithSubscheme_apply` compute it. -/
 theorem intersectionWithClosure_def (v : M) :
     D.intersectionWithClosure v =
       D.intersectionWithSubscheme (vanishingIdeal ⟨closure {v}, isClosed_closure⟩).subschemeι :=
   (rfl)
 
-/-- `D · [closure {v}]` is supported on the part of `closure {v}` lying in the support of `D`. -/
+/-- $`D \cdot [\operatorname{closure}(\{v\})]` is supported on the part of {lean}`closure {v}` lying
+in the support of {lean}`D`. -/
 theorem support_intersectionWithClosure_subset (v : M) :
     (D.intersectionWithClosure v).support ⊆ closure {v} ∩ D.support := by
   have h := D.support_intersectionWithSubscheme_subset
     (vanishingIdeal ⟨closure {v}, isClosed_closure⟩).subschemeι
   rwa [range_subschemeι, coe_support_vanishingIdeal] at h
 
-/-- `D · [closure {v}] = 0` when `v` lies in the support of `D`. -/
+/-- $`D \cdot [\operatorname{closure}(\{v\})] = 0` when {lean}`v` lies in the support of {lean}`D`.
+-/
 theorem intersectionWithClosure_eq_zero_of_notMem {v : M} (hv : v ∉ D.U') :
     D.intersectionWithClosure v = 0 :=
   D.intersectionWithSubscheme_eq_zero_of_notMem _ <| by
     rwa [subschemeι_genericPoint_vanishingIdeal_closure_singleton]
 
-/-- **`D · [M]` is the Weil divisor of `D`**: the intersection with the closure of the generic
-point is the part off `U'` of the principal cycle of the defining function. -/
+/-- *$`D \cdot [M]` is the Weil divisor of {lean}`D`*: the intersection with the closure of the
+generic point is the part off {name}`U'` of the principal cycle of the defining function. -/
 theorem intersectionWithClosure_genericPoint :
     D.intersectionWithClosure (genericPoint M) =
       (AlgebraicCycle.div D.definingFunction).indicator (D.U' : Set M)ᶜ := by
@@ -248,7 +266,8 @@ theorem intersectionWithClosure_genericPoint :
       Scheme.nilradical_eq_bot]
   exact D.intersectionWithSubscheme_of_isIso _
 
-/-- Over a field, `D · [closure {v}]` is a `j`-cycle when `v` is a point of dimension `j + 1`. -/
+/-- Over a field, $`D \cdot [\operatorname{closure}(\{v\})]` is a {lean}`j`-cycle when {lean}`v` is
+a point of dimension $`j + 1`. -/
 theorem intersectionWithClosure_mem_cyclesOfDimension (k : Type u) [Field k]
     [M.Over (Spec (.of k))] [LocallyOfFiniteType (M ↘ Spec (.of k))] {j : ℤ} {v : M}
     (hv : v ∈ Chow.pointsOfDimension M (j + 1)) :
@@ -259,31 +278,34 @@ theorem intersectionWithClosure_mem_cyclesOfDimension (k : Type u) [Field k]
   rw [← (vanishingIdeal ⟨closure {v}, isClosed_closure⟩).subschemeι.height_apply_eq_height,
     subschemeι_genericPoint_vanishingIdeal_closure_singleton, hn]
 
-/-- **Intersection of a `P`-divisor with cycles** (Kresch, Definition 1.5): the additive map
-`α ↦ D · α` on cycles of `M`, the linear extension of `[closure {v}] ↦ D · [closure {v}]`. -/
+/-- *Intersection of a $`P`-divisor with cycles* (Kresch, Definition 1.5): the additive map
+$`\alpha \mapsto D \cdot \alpha` on cycles of {lean}`M`, the linear extension of
+$`[\operatorname{closure}(\{v\})] \mapsto D \cdot [\operatorname{closure}(\{v\})]`. -/
 noncomputable def intersection : AlgebraicCycle M ℤ →+ AlgebraicCycle M ℤ :=
   Function.locallyFinsupp.linearCombination D.intersectionWithClosure fun v ↦
     (D.support_intersectionWithClosure_subset v).trans Set.inter_subset_left
 
-/-- The coefficients of `D · α`. -/
+/-- The coefficients of $`D \cdot \alpha`. -/
 theorem intersection_apply (α : AlgebraicCycle M ℤ) (m : M) :
     D.intersection α m = ∑ᶠ v, α v • D.intersectionWithClosure v m :=
   Function.locallyFinsupp.linearCombination_apply _ _ α m
 
-/-- `D · (n [closure {v}]) = n • D · [closure {v}]`. -/
+/--
+$`D \cdot (n [\operatorname{closure}(\{v\})]) = n \bullet D \cdot [\operatorname{closure}(\{v\})]`.
+-/
 @[simp]
 theorem intersection_single [DecidableEq M] (v : M) (n : ℤ) :
     D.intersection (Function.locallyFinsuppWithin.single v n) = n • D.intersectionWithClosure v :=
   Function.locallyFinsupp.linearCombination_single _ _ v n
 
-/-- `D · α` is supported in the support of `D`. -/
+/-- $`D \cdot \alpha` is supported in the support of {lean}`D`. -/
 theorem support_intersection_subset (α : AlgebraicCycle M ℤ) :
     (D.intersection α).support ⊆ D.support :=
   (Function.locallyFinsupp.support_linearCombination_subset _ _ α).trans <|
     Set.iUnion₂_subset fun v _ ↦
       (D.support_intersectionWithClosure_subset v).trans Set.inter_subset_right
 
-/-- Over a field, `D · −` maps `(j + 1)`-cycles to `j`-cycles. -/
+/-- Over a field, $`D \cdot -` maps $`(j + 1)`-cycles to {lean}`j`-cycles. -/
 theorem intersection_mem_cyclesOfDimension (k : Type u) [Field k]
     [M.Over (Spec (.of k))] [LocallyOfFiniteType (M ↘ Spec (.of k))] {j : ℤ}
     {α : AlgebraicCycle M ℤ} (hα : α ∈ Chow.cyclesOfDimension M (j + 1)) :
@@ -293,16 +315,16 @@ theorem intersection_mem_cyclesOfDimension (k : Type u) [Field k]
       Set.iUnion₂_subset fun _ hv ↦ Chow.mem_cyclesOfDimension_iff.mp <|
         D.intersectionWithClosure_mem_cyclesOfDimension k (Chow.mem_cyclesOfDimension_iff.mp hα hv)
 
-/-- Over a field, the intersection `Z_{j+1}(M) →+ Z_j(M)` of `D` with `(j + 1)`-cycles. Its values
-are supported in the support of `D`
-(`TauCeti.AlgebraicGeometry.PDivisor.support_intersection_subset`). -/
+/-- Over a field, the intersection $`Z_{j+1}(M) \to Z_j(M)` (an additive map) of {lean}`D` with
+$`(j + 1)`-cycles. Its values are supported in the support of {lean}`D`
+({name}`TauCeti.AlgebraicGeometry.PDivisor.support_intersection_subset`). -/
 noncomputable def cyclesIntersection (k : Type u) [Field k] [M.Over (Spec (.of k))]
     [LocallyOfFiniteType (M ↘ Spec (.of k))] (j : ℤ) :
     Chow.cyclesOfDimension M (j + 1) →+ Chow.cyclesOfDimension M j :=
   (D.intersection.comp (Chow.cyclesOfDimension M (j + 1)).subtype).codRestrict _
     fun α ↦ D.intersection_mem_cyclesOfDimension k α.property
 
-/-- The underlying cycle of `D · α` for a `(j + 1)`-cycle `α`. -/
+/-- The underlying cycle of $`D \cdot \alpha` for a $`(j + 1)`-cycle {lean}`α`. -/
 @[simp]
 theorem coe_cyclesIntersection (k : Type u) [Field k] [M.Over (Spec (.of k))]
     [LocallyOfFiniteType (M ↘ Spec (.of k))] (j : ℤ) (α : Chow.cyclesOfDimension M (j + 1)) :

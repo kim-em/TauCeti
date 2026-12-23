@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.ProjectiveLine
 public import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveLine.NegativeTwist
 
+set_option doc.verso true
+
 /-!
 # The normalized trace on projective-line differentials
 
-For every commutative ring `R`, the standard coordinates identify `H¹(ℙ¹_R, Ω)` with `R`.
-The Mayer–Vietoris class of `dt/t` maps to `1`. This uses the signed comparison
-`Ω ≅ 𝒪(-2)` and the explicit cohomology computation for negative twists.
+For every commutative ring $`R`, the standard coordinates identify $`H^1(\mathbb{P}^1_R, \Omega)`
+with $`R`. The Mayer–Vietoris class of $`dt/t` maps to $`1`. This uses the signed comparison
+$`\Omega \cong \mathcal{O}(-2)` and the explicit cohomology computation for negative twists.
 -/
 
 public section
@@ -30,8 +32,8 @@ variable (R : Type u) [CommRing R]
 
 open _root_.AlgebraicGeometry.Scheme.Modules _root_.TauCeti.AlgebraicGeometry.Scheme.Modules
 
-/-- The coordinate-normalized identification `H¹(ℙ¹_R, Ω) ≃ R`.
-Its inverse sends `1` to the Mayer–Vietoris class of `dt/t`. -/
+/-- The coordinate-normalized identification $`H^1(\mathbb{P}^1_R, \Omega) \simeq R`.
+Its inverse sends $`1` to the Mayer–Vietoris class of $`dt/t`. -/
 def cohomologyOneDifferentialsLinearEquiv :
     Cohomology ((projectiveLine R).relativeDifferentials R) 1 ≃ₗ[R] R :=
   cohomologyBaseLinearEquivOfIso R (relativeDifferentialsIsoTwistingSheaf R) 1 ≪≫ₗ
@@ -42,7 +44,7 @@ private abbrev overlap : (projectiveLine R).Opens :=
   Proj.basicOpen (SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R)) (coord R 0) ⊓
     Proj.basicOpen (SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R)) (coord R 1)
 
-/-- The differential `dt/t` on the overlap of the two standard charts, where `t = X₁/X₀`. -/
+/-- The differential $`dt/t` on the overlap of the two standard charts, where $`t = X_1/X_0`. -/
 def logDifferential : Γ((projectiveLine R).relativeDifferentials R,
     Proj.basicOpen (SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R)) (coord R 0) ⊓
       Proj.basicOpen (SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R)) (coord R 1)) :=
@@ -112,7 +114,7 @@ private lemma differentialIsoTwist_inv_twistOverlapOne :
     (projectiveLine R).presheaf.map (homOfLE (show overlap R ≤ _ from inf_le_right)).op
       (affineCoordinate R 1) • a) h
 
-/-- The inverse of the normalized cohomology comparison sends `1` to the class of `dt/t`. -/
+/-- The inverse of the normalized cohomology comparison sends $`1` to the class of $`dt/t`. -/
 @[simp]
 lemma cohomologyOneDifferentialsLinearEquiv_symm_one :
     (cohomologyOneDifferentialsLinearEquiv R).symm 1 =
@@ -133,7 +135,7 @@ lemma cohomologyOneDifferentialsLinearEquiv_symm_one :
     (mayerVietorisBoundaryLinear _ _ _ (basicOpen_coord_sup_eq_top R) (twistOverlapOne R)) = _
   rw [mayerVietorisBoundaryLinear_naturality, differentialIsoTwist_inv_twistOverlapOne]
 
-/-- The coordinate-normalized trace takes the Mayer–Vietoris class of `dt/t` to `1`. -/
+/-- The coordinate-normalized trace takes the Mayer–Vietoris class of $`dt/t` to $`1`. -/
 @[simp]
 lemma cohomologyOneDifferentialsLinearEquiv_logDifferential :
     cohomologyOneDifferentialsLinearEquiv R

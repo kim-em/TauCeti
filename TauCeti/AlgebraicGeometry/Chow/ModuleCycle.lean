@@ -14,26 +14,33 @@ import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.RingTheory.KrullDimension.Quotient
 import TauCeti.RingTheory.Length.Localization
 import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cycle of a finite module
 
-Let `M` be a finite module over a Noetherian ring `R`, with support of dimension at most `d`.
-Its cycle `moduleCycle M hM` in `Z_d(Spec R)` counts each component of dimension `d` with
-the length of the localization at its generic point. It is effective and additive in short
-exact sequences. For a prime quotient of dimension `d` it is the basis cycle of the prime.
-Along an affine closed immersion its pushforward is the cycle of the same module with
-scalars restricted to the ambient ring.
+Let $`M` be a finite module over a Noetherian ring $`R`, with support of dimension at most $`d`. Its
+cycle {forward (full := TauCeti.AlgebraicGeometry.Chow.moduleCycle)}`moduleCycle` of $`M` and the
+support hypothesis $`hM` in $`Z_d(\operatorname{Spec} R)` counts each component of dimension $`d`
+with the length of the localization at its generic point. It is effective and additive in short
+exact sequences. For a prime quotient of dimension $`d` it is the basis cycle of the prime. Along an
+affine closed immersion its pushforward is the cycle of the same module with scalars restricted to
+the ambient ring.
 
-The grading uses the dimension of the closure of a point in the ambient spectrum,
-`dim (R ⧸ p)`. The module and the ring may have different dimensions.
-`moduleCycle_apply_comap` computes the original cycle's coefficient at the contraction of a prime
-of a localization. It is the localized length when the original dimension is `d`, and zero
-otherwise. The comparison uses `Submonoid.length_localizedModule_under`.
-`moduleCycle_apply_length` computes the zero-dimensional cycle coefficients of a finite-length
-module over a local ring: the module length at the closed point and zero elsewhere.
-`moduleCycle_apply_finrank` gives the coefficient of the zero-dimensional module cycle
-of a finite-dimensional vector space at the unique point: it is the vector space's `finrank`.
+The grading uses the dimension of the closure of a point in the ambient spectrum, $`\dim (R / p)`.
+The module and the ring may have different dimensions.
+{forward (full := TauCeti.AlgebraicGeometry.Chow.moduleCycle_apply_comap)}`moduleCycle_apply_comap`
+computes the original cycle's coefficient at the contraction of a prime of a localization. It is the
+localized length when the original dimension is $`d`, and zero otherwise. The comparison uses
+{name}`Submonoid.length_localizedModule_under`.
+{forward (full := TauCeti.AlgebraicGeometry.Chow.moduleCycle_apply_length)}`moduleCycle_apply_length`
+computes the zero-dimensional cycle coefficients of a finite-length module over a local ring: the
+module length at the closed point and zero elsewhere.
+{forward (full := TauCeti.AlgebraicGeometry.Chow.moduleCycle_apply_finrank)}`moduleCycle_apply_finrank`
+gives the coefficient of the zero-dimensional module cycle of a finite-dimensional vector space at
+the unique point: it is the vector space's {name (full := Module.finrank)}`finrank`.
 
 ## References
 
@@ -56,8 +63,8 @@ section
 
 variable [Module.Finite R M]
 
-/-- The cycle of a finite module of support dimension at most `d`, in the dimension-`d` subgroup
-of the integral algebraic cycles on `Spec R`. -/
+/-- The cycle of a finite module of support dimension at most {lean}`d`, in the dimension-{lean}`d`
+subgroup of the integral algebraic cycles on $`\operatorname{Spec} R`. -/
 noncomputable def moduleCycle (hM : Module.supportDim R M ≤ d) :
     cyclesOfDimension (Spec (.of R)) d := by
   refine (cyclesOfDimensionEquivFinsupp _ _).symm ?_
@@ -75,7 +82,8 @@ noncomputable def moduleCycle (hM : Module.supportDim R M ≤ d) :
   have := Module.notMem_support_iff.mp h
   simp [coeff]
 
-/-- At a point of dimension `d`, the cycle coefficient is the length of the localized module. -/
+/-- At a point of dimension {lean}`d`, the cycle coefficient is the length of the localized module.
+-/
 @[simp]
 theorem moduleCycle_apply (hM : Module.supportDim R M ≤ d) {p : PrimeSpectrum R}
     (hp : ringKrullDim (R ⧸ p.asIdeal) = d) :
@@ -87,10 +95,10 @@ theorem moduleCycle_apply (hM : Module.supportDim R M ≤ d) {p : PrimeSpectrum 
   exact cyclesOfDimensionEquivFinsupp_symm_apply (Spec (.of R)) d _ q
 
 open TensorProduct in
-/-- If `S` is a localization of `R` and `q` is a prime of `S` with contraction `p`, the
-original cycle's coefficient at `p` is the local length of `S ⊗[R] M` at `q` when
-`dim (R ⧸ p) = d`, and zero otherwise.
-See [Stacks, Section 42.10](https://stacks.math.columbia.edu/tag/02QV). -/
+/-- If {lean}`S` is a localization of {lean}`R` and {lean}`q` is a prime of {lean}`S` with
+contraction $`p`, the original cycle's coefficient at $`p` is the local length of $`S \otimes_{R} M`
+at {lean}`q` when $`\dim (R / p) = d`, and zero otherwise. See [Stacks, Section
+42.10](https://stacks.math.columbia.edu/tag/02QV). -/
 theorem moduleCycle_apply_comap {S : Type*} [CommRing S] [Algebra R S]
     (U : Submonoid R) [IsLocalization U S] (hM : Module.supportDim R M ≤ d)
     (q : PrimeSpectrum S) :
@@ -126,9 +134,9 @@ theorem moduleCycle_apply_closedPoint [IsLocalRing R] (hM : Module.supportDim R 
     (S := (IsLocalRing.maximalIdeal R).primeCompl) fun _ hx ↦ IsLocalRing.notMem_maximalIdeal.mp hx)
 
 open Classical in
-/-- The zero-dimensional module cycle of a finite-length module over a local ring has
-coefficient `Module.length R M` at `IsLocalRing.closedPoint R` and zero elsewhere.
-The bound `hM` is equivalent to finite length by `Module.isFiniteLength_iff_supportDim_le_zero`.
+/-- The zero-dimensional module cycle of a finite-length module over a local ring has coefficient
+{lean}`Module.length R M` at {lean}`IsLocalRing.closedPoint R` and zero elsewhere. The bound
+{lean}`hM` is equivalent to finite length by {name}`Module.isFiniteLength_iff_supportDim_le_zero`.
 See [Stacks, Section 42.10](https://stacks.math.columbia.edu/tag/02QV). -/
 theorem moduleCycle_apply_length [IsLocalRing R] (hM : Module.supportDim R M ≤ 0)
     (p : PrimeSpectrum R) :
@@ -157,7 +165,7 @@ theorem moduleCycle_nonneg (hM : Module.supportDim R M ≤ d) : 0 ≤ moduleCycl
       (mt mem_pointsOfDimension_spec_iff.mp hp)).ge
 
 /-- The points with nonzero coefficient are exactly the primes of the support whose closures
-have dimension `d`. -/
+have dimension {lean}`d`. -/
 @[simp]
 theorem mem_support_moduleCycle (hM : Module.supportDim R M ≤ d) {p : PrimeSpectrum R} :
     (p : Spec (.of R)) ∈ (moduleCycle M hM : AlgebraicCycle (Spec (.of R)) ℤ).support ↔
@@ -174,7 +182,7 @@ theorem mem_support_moduleCycle (hM : Module.supportDim R M ≤ d) {p : PrimeSpe
       (mt mem_pointsOfDimension_spec_iff.mp hp)
     simp [hp, hz]
 
-/-- A module of support dimension strictly less than `d` contributes no `d`-cycle. -/
+/-- A module of support dimension strictly less than {lean}`d` contributes no {lean}`d`-cycle. -/
 theorem moduleCycle_eq_zero_of_supportDim_lt (hM : Module.supportDim R M < d) :
     moduleCycle M hM.le = 0 := by
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun p ↦ ?_)
@@ -223,7 +231,8 @@ theorem moduleCycle_eq_add_of_exact (f : N →ₗ[R] M) (g : M →ₗ[R] P)
     (congrArg₂ (· + ·) (moduleCycle_apply N hN hp) (moduleCycle_apply P hP hp)).symm)
   exact_mod_cast hlen
 
-/-- The top-dimensional cycle of `R/p` for a prime `p` is its basis cycle with coefficient one. -/
+/-- The top-dimensional cycle of $`R/p` for a prime {lean}`p` is its basis cycle with coefficient
+one. -/
 @[simp]
 theorem moduleCycle_quotient_prime (p : PrimeSpectrum R) (hd : ringKrullDim (R ⧸ p.asIdeal) = d) :
     moduleCycle (R ⧸ p.asIdeal) ((Module.supportDim_quotient_eq_ringKrullDim _).trans hd).le =
@@ -244,8 +253,8 @@ theorem moduleCycle_quotient_prime (p : PrimeSpectrum R) (hd : ringKrullDim (R �
     rw [Ideal.annihilator_quotient, Ideal.minimalPrimes_eq_subsingleton_self] at hmin
     exact h (PrimeSpectrum.ext hmin)
 
-/-- For an affine closed immersion `Spec S → Spec R`, pushing forward the cycle of a finite
-`S`-module gives its cycle as an `R`-module. -/
+/-- For an affine closed immersion $`\operatorname{Spec} S \to \operatorname{Spec} R`, pushing
+forward the cycle of a finite {lean}`S`-module gives its cycle as an {lean}`R`-module. -/
 theorem cyclesPushforward_moduleCycle {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [IsNoetherianRing R] (hs : Function.Surjective (algebraMap R S))
     (M : Type*) [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
@@ -291,8 +300,8 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Module.Finite K V]
 
-/-- The zero-dimensional module cycle of a finite-dimensional `K`-vector space `V` has
-coefficient `Module.finrank K V` at the unique point of `Spec K`.
+/-- The zero-dimensional module cycle of a finite-dimensional {lean}`K`-vector space {lean}`V` has
+coefficient {lean}`Module.finrank K V` at the unique point of $`\operatorname{Spec} K`.
 See [Stacks, Section 42.10](https://stacks.math.columbia.edu/tag/02QV). -/
 @[simp]
 theorem moduleCycle_apply_finrank {p : PrimeSpectrum K} :

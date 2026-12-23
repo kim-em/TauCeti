@@ -9,22 +9,24 @@ public import TauCeti.AlgebraicGeometry.CartierDivisor.Picard
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Cartier.Inverse
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LineBundle
 
+set_option doc.verso true
+
 /-!
 # Comparing the Cartier and Weil divisor sheaves on a curve
 
 On a Noetherian integral curve with discrete valuation rings at codimension-one points, a
 Cartier divisor and its associated Weil divisor define the same subsheaf of rational functions.
-Locally, a Cartier equation `f` makes a rational function `q` a section precisely when `f q` is
-regular; the Weil condition says that the order of `f q` is nonnegative at every closed point.
+Locally, a Cartier equation $`f` makes a rational function $`q` a section precisely when $`f q` is
+regular; the Weil condition says that the order of $`f q` is nonnegative at every closed point.
 The one-dimensional regularity criterion identifies these conditions.
 
-The resulting isomorphism `𝒪_X(D) ≅ 𝒪_X(D_Weil)` commutes with both inclusions into the rational
-function sheaf. It lets degree and cohomology computations on either presentation be used with the
-other.
+The resulting isomorphism $`\mathcal{O}_X(D) \cong \mathcal{O}_X(D_{\mathrm{Weil}})` commutes with
+both inclusions into the rational function sheaf. It lets degree and cohomology computations on
+either presentation be used with the other.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Proposition 6.11.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Proposition 6.11.
 -/
 
 public section
@@ -40,7 +42,8 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
 
 noncomputable section
 
-/-- A section of the Cartier divisor sheaf of `D` over `U` satisfies the Weil condition. -/
+/-- A section of the Cartier divisor sheaf of {lean}`D` over {lean}`U` satisfies the Weil condition.
+-/
 private lemma sections_subset_toWeilDivisor (D : CartierDivisor X) (U : X.Opens) :
     D.sections U ≤ SchemeWeilDivisor.sections D.toWeilDivisor U := by
   intro s hs
@@ -70,8 +73,8 @@ private lemma sections_subset_toWeilDivisor (D : CartierDivisor X) (U : X.Opens)
   rw [X.ord_mul (Units.ne_zero f) hq, ← hcoeff] at hreg
   omega
 
-/-- On a curve, a section satisfying the Weil condition of `D` over `U` lies in the Cartier
-divisor sheaf of `D`. -/
+/-- On a curve, a section satisfying the Weil condition of {lean}`D` over {lean}`U` lies in the
+Cartier divisor sheaf of {lean}`D`. -/
 private lemma toWeilDivisor_sections_subset (hX : ∀ x : X, coheight x ≤ 1)
     (D : CartierDivisor X) (U : X.Opens) :
     SchemeWeilDivisor.sections D.toWeilDivisor U ≤ D.sections U := by

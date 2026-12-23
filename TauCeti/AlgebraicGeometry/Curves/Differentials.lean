@@ -18,57 +18,64 @@ public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.CanonicalEvaluation
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of differentials of a smooth proper curve
 
-Let `X` be smooth, proper and geometrically connected of relative dimension one over a field `k`,
-with genus `g = dim_k H¹(X, 𝒪_X)`. No rational point and no perfectness of `k` is assumed. This
-file shows that the invertible sheaf of differentials `Ω_{X/k}` has the numerical invariants of
-a canonical bundle:
+Let $`X` be smooth, proper and geometrically connected of relative dimension one over a field $`k`,
+with genus $`g = \dim_k H^1(X, \mathcal{O}_X)`. No rational point and no perfectness of $`k` is
+assumed. This file shows that the invertible sheaf of differentials $`\Omega_{X/k}` has the
+numerical invariants of a canonical bundle:
 
-* `dim_k H⁰(X, Ω_{X/k}) = g` and `dim_k H¹(X, Ω_{X/k}) = 1`;
-* its Euler-characteristic degree is `2g - 2`;
-* for every line bundle `L`, the residue trace of the cup product gives a canonical linear
-  equivalence `H⁰(X, Ω_{X/k} ⊗ L⁻¹) ≃ H¹(X, L)ᵛ`, and Riemann–Roch holds
-  in the form `dim H⁰(X, L) - dim H⁰(X, Ω_{X/k} ⊗ L⁻¹) = deg L + 1 - g`.
+* $`\dim_k H^0(X, \Omega_{X/k}) = g` and $`\dim_k H^1(X, \Omega_{X/k}) = 1`;
+* its Euler-characteristic degree is $`2g - 2`;
+* for every line bundle $`L`, the residue trace of the cup product gives a canonical linear
+  equivalence $`H^0(X, \Omega_{X/k} \otimes L^{-1}) \simeq H^1(X, L)^v`, and Riemann–Roch holds
+  in the form $`\dim H^0(X, L) - \dim H^0(X, \Omega_{X/k} \otimes L^{-1}) = \deg L + 1 - g`.
 
-The numerical results come from `TauCeti.AlgebraicGeometry.Modules.Differentials.Canonical`,
+The numerical results come from {module}`TauCeti.AlgebraicGeometry.Modules.Differentials.Canonical`,
 and the duality equivalence comes from
-`TauCeti.AlgebraicGeometry.Modules.Differentials.SerreDuality.CupProduct`.
-Both apply here because the curve is geometrically integral
-(`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`), hence integral, and `k` is integrally
-closed in its function field
-(`TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_functionField_of_geometricallyIntegral`). It is a
-curve in the sense of `AlgebraicGeometry.Scheme.IsCurveOver`, so it is Noetherian with points of
-coheight at most one, its function field is an algebraic function field of one variable, and its
-structure morphism satisfies the existence part of the valuative criterion. It is separated, its
-codimension-one local rings are discrete valuation rings, and its differentials are invertible.
+{module}`TauCeti.AlgebraicGeometry.Modules.Differentials.SerreDuality.CupProduct`. Both apply here
+because the curve is geometrically integral
+({name}`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`), hence integral, and $`k` is
+integrally closed in its function field
+({name}`TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_functionField_of_geometricallyIntegral`). It
+is a curve in the sense of {name}`AlgebraicGeometry.Scheme.IsCurveOver`, so it is Noetherian with
+points of coheight at most one, its function field is an algebraic function field of one variable,
+and its structure morphism satisfies the existence part of the valuative criterion. It is separated,
+its codimension-one local rings are discrete valuation rings, and its differentials are invertible.
 
 Geometric connectedness cannot be weakened to connectedness. For a separable quadratic extension
-`l/k`, the projective line over `l` regarded over `k` is smooth, proper and connected of genus
-zero, but `H⁰(𝒪) = l`, `dim_k H¹(Ω) = 2` and its differentials have degree `-4`, not `2g - 2`.
+$`l/k`, the projective line over $`l` regarded over $`k` is smooth, proper and connected of genus
+zero, but $`H^0(\mathcal{O}) = l`, $`\dim_k H^1(\Omega) = 2` and its differentials have degree
+$`-4`, not $`2g - 2`.
 
 ## Main results
 
-* `finrank_cohomology_zero_relativeDifferentials_of_smooth`: `dim_k H⁰(X, Ω_{X/k}) = g`;
-* `finrank_cohomology_one_relativeDifferentials_of_smooth`: `dim_k H¹(X, Ω_{X/k}) = 1`;
-* `eulerDegree_relativeDifferentials_of_smooth`: `deg Ω_{X/k} = 2g - 2`;
-* `InvertibleSheaf.residueTraceCupEquivOfSmooth`: the residue cup pairing gives Serre duality
-  for line bundles;
-* `finrank_cohomology_one_eq_finrank_cohomology_zero_differentials_tensor_dual_of_smooth`:
-  `dim H¹(X, L) = dim H⁰(X, Ω_{X/k} ⊗ L⁻¹)`;
-* `finrank_cohomology_zero_sub_finrank_cohomology_zero_differentials_tensor_dual_of_smooth`:
+* {forward (full := TauCeti.AlgebraicGeometry.finrank_cohomology_zero_relativeDifferentials_of_smooth)}`finrank_cohomology_zero_relativeDifferentials_of_smooth`:
+  $`\dim_k H^0(X, \Omega_{X/k}) = g`;
+* {forward (full := TauCeti.AlgebraicGeometry.finrank_cohomology_one_relativeDifferentials_of_smooth)}`finrank_cohomology_one_relativeDifferentials_of_smooth`:
+  $`\dim_k H^1(X, \Omega_{X/k}) = 1`;
+* {forward (full := TauCeti.AlgebraicGeometry.eulerDegree_relativeDifferentials_of_smooth)}`eulerDegree_relativeDifferentials_of_smooth`:
+  $`\deg \Omega_{X/k} = 2g - 2`;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.residueTraceCupEquivOfSmooth)}`InvertibleSheaf.residueTraceCupEquivOfSmooth`:
+  the residue cup pairing gives Serre duality for line bundles;
+* {forward (full := TauCeti.AlgebraicGeometry.finrank_cohomology_one_eq_finrank_cohomology_zero_differentials_tensor_dual_of_smooth)}`finrank_cohomology_one_eq_finrank_cohomology_zero_differentials_tensor_dual_of_smooth`:
+  $`\dim H^1(X, L) = \dim H^0(X, \Omega_{X/k} \otimes L^{-1})`;
+* {forward (full := TauCeti.AlgebraicGeometry.finrank_cohomology_zero_sub_finrank_cohomology_zero_differentials_tensor_dual_of_smooth)}`finrank_cohomology_zero_sub_finrank_cohomology_zero_differentials_tensor_dual_of_smooth`:
   Riemann–Roch with the sheaf of differentials;
 * in positive genus, global differentials surject onto the cotangent fibre at each rational
   point, and the canonical line bundle is globally generated over an algebraically closed field.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, Section 4.
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Section 7 and Chapter IV, Section 1.
+* J. Tate, _Residues of differentials on curves_, Section 4.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Section 7 and Chapter IV, Section 1.
 * The Stacks Project, Tag 0BUG and Tag 0C1A.
-* J. S. Milne, *Jacobian Varieties*, Proposition 2.3.
+* J. S. Milne, _Jacobian Varieties_, Proposition 2.3.
 -/
 
 public section
@@ -169,23 +176,23 @@ theorem InvertibleSheaf.residueTraceCupEquivOfSmooth_apply (L : InvertibleSheaf 
     relativeDifferentialsResidueTraceOfSmooth_eq hF hk hex hdim,
     residueTraceCupEquiv_apply, residueTraceCupPairing_apply_apply]
 
-/-- **The global differentials have dimension the genus.** On a smooth proper geometrically
-connected curve over `k`, `dim_k H⁰(X, Ω_{X/k}) = g`. -/
+/-- *The global differentials have dimension the genus.* On a smooth proper geometrically
+connected curve over {lean}`k`, $`\dim_k H^0(X, \Omega_{X/k}) = g`. -/
 theorem finrank_cohomology_zero_relativeDifferentials_of_smooth :
     finrank k (Scheme.Modules.Cohomology (X.relativeDifferentials k) 0) = X.genus k :=
   of_canonicalCurve fun hF hk hdim hex ↦
     finrank_cohomology_zero_relativeDifferentials hF hk hdim hex
 
-/-- On a smooth proper geometrically connected curve over `k`, `H¹(X, Ω_{X/k})` is
-one-dimensional over `k`, the same dimension as the constants `H⁰(X, 𝒪_X) = k`. -/
+/-- On a smooth proper geometrically connected curve over {lean}`k`, $`H^1(X, \Omega_{X/k})` is
+one-dimensional over {lean}`k`, the same dimension as the constants $`H^0(X, \mathcal{O}_X) = k`. -/
 @[simp]
 theorem finrank_cohomology_one_relativeDifferentials_of_smooth :
     finrank k (Scheme.Modules.Cohomology (X.relativeDifferentials k) 1) = 1 :=
   of_canonicalCurve fun hF hk hdim hex ↦
     finrank_cohomology_one_relativeDifferentials hF hk hdim hex
 
-/-- **The differentials have degree `2g - 2`.** On a smooth proper geometrically connected curve
-over `k`, the Euler-characteristic degree of `Ω_{X/k}` is `2g - 2`. -/
+/-- *The differentials have degree $`2g - 2`.* On a smooth proper geometrically connected curve
+over {lean}`k`, the Euler-characteristic degree of $`\Omega_{X/k}` is $`2g - 2`. -/
 @[simp]
 theorem eulerDegree_relativeDifferentials_of_smooth :
     (InvertibleSheaf.relativeDifferentials k X).eulerDegree k = 2 * X.genus k - 2 :=
@@ -195,8 +202,9 @@ theorem eulerDegree_relativeDifferentials_of_smooth :
       (eulerDegree_relativeDifferentials hF hk hdim hex)
 
 open MonoidalCategory in
-/-- **The dimensions in Serre duality agree.** On a smooth proper geometrically connected curve
-over `k`, every line bundle `L` satisfies `dim H¹(X, L) = dim H⁰(X, Ω_{X/k} ⊗ L⁻¹)`. -/
+/-- *The dimensions in Serre duality agree.* On a smooth proper geometrically connected curve over
+{lean}`k`, every line bundle {lean}`L` satisfies
+$`\dim H^1(X, L) = \dim H^0(X, \Omega_{X/k} \otimes L^{-1})`. -/
 theorem finrank_cohomology_one_eq_finrank_cohomology_zero_differentials_tensor_dual_of_smooth
     (L : InvertibleSheaf X) :
     finrank k (Scheme.Modules.Cohomology L.obj 1) =
@@ -210,9 +218,9 @@ theorem finrank_cohomology_one_eq_finrank_cohomology_zero_differentials_tensor_d
     _ = _ := (L.residueTraceCupEquivOfSmooth (k := k)).finrank_eq.symm.trans
       (Scheme.Modules.cohomologyBaseLinearEquivOfIso k e 0).finrank_eq.symm
 
-/-- **The Riemann–Roch theorem with the sheaf of differentials.** On a smooth proper
-geometrically connected curve over `k`, every line bundle `L` satisfies
-`dim H⁰(X, L) - dim H⁰(X, Ω_{X/k} ⊗ L⁻¹) = deg L + 1 - g`. -/
+/-- *The Riemann–Roch theorem with the sheaf of differentials.* On a smooth proper
+geometrically connected curve over {lean}`k`, every line bundle {lean}`L` satisfies
+$`\dim H^0(X, L) - \dim H^0(X, \Omega_{X/k} \otimes L^{-1}) = \deg L + 1 - g`. -/
 theorem finrank_cohomology_zero_sub_finrank_cohomology_zero_differentials_tensor_dual_of_smooth
     (L : InvertibleSheaf X) :
     (finrank k (Scheme.Modules.Cohomology L.obj 0) : ℤ) -

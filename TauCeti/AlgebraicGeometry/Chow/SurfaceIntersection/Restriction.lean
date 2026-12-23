@@ -16,42 +16,50 @@ import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.Finite
 import TauCeti.AlgebraicGeometry.Morphisms.RelativeDimension
 import TauCeti.AlgebraicGeometry.IdealSheaf.Over
 import TauCeti.AlgebraicGeometry.LineBundle.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surface intersection as the degree on a Cartier curve
 
-For an effective Cartier divisor `D = V(I)` of dimension at most one on a projective scheme, the
-surface pairing of `𝒪_X(D)` with the inverse of a line-bundle class is the negative of the degree
-of the restricted class. When `D` is integral, negating the degree is equivalent to inverting the
-restricted class, giving the comparison for an arbitrary line-bundle class without a sign.
+For an effective Cartier divisor $`D = V(I)` of dimension at most one on a projective scheme, the
+surface pairing of $`\mathcal{O}_X(D)` with the inverse of a line-bundle class is the negative of
+the degree of the restricted class. When $`D` is integral, negating the degree is equivalent to
+inverting the restricted class, giving the comparison for an arbitrary line-bundle class without a
+sign.
 
 When the divisor is an integral proper curve, possibly singular, its degree can be read on the
 normalization of the curve, which is regular.
 
 ## Main results
 
-* `Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_inv`: the surface pairing of
-  `𝒪_X(V(I))` with `a⁻¹` is the negative of the Euler degree of `a` restricted to `V(I)` when
-  `V(I)` has dimension at most one (possibly reducible or nonreduced).
-* `Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf`: the surface intersection of
-  `𝒪_X(V(I))` with a line-bundle class is its degree on `V(I)` when `V(I)` is integral of
-  dimension at most one.
-* `Chow.classIntersectionNumber_inv_mk_ker`: the same comparison for an integral curve given by
-  an arbitrary closed immersion `i : C ⟶ X` whose ideal sheaf `i.ker` is effective Cartier.
-* `Chow.classIntersectionNumber_toLineBundleClass_of_isEffective`: the specialization to an
-  effective Cartier divisor `D` with integral sections subscheme.
-* `Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_eulerDegree_pullback_fromNormalization`:
-  when `V(I)` is an integral proper curve, the pairing is the degree of the pullback to the
-  normalization of `V(I)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_inv)}`Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_inv`:
+  the surface pairing of $`\mathcal{O}_X(V(I))` with $`a^{-1}` is the negative of the Euler degree
+  of $`a` restricted to $`V(I)` when $`V(I)` has dimension at most one (possibly reducible or
+  nonreduced).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf)}`Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf`:
+  the surface intersection of $`\mathcal{O}_X(V(I))` with a line-bundle class is its degree on
+  $`V(I)` when $`V(I)` is integral of dimension at most one.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_inv_mk_ker)}`Chow.classIntersectionNumber_inv_mk_ker`:
+  the same comparison for an integral curve given by an arbitrary closed immersion
+  $`i : C \longrightarrow X` whose ideal sheaf {name}`AlgebraicGeometry.Scheme.Hom.ker` of $`i` is
+  effective Cartier.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_toLineBundleClass_of_isEffective)}`Chow.classIntersectionNumber_toLineBundleClass_of_isEffective`:
+  the specialization to an effective Cartier divisor $`D` with integral sections subscheme.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_eulerDegree_pullback_fromNormalization)}`Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_eulerDegree_pullback_fromNormalization`:
+  when $`V(I)` is an integral proper curve, the pairing is the degree of the pullback to the
+  normalization of $`V(I)`.
 
 ## References
 
 * [The Stacks Project, Lemma 33.45.8, Tag 0BEU](https://stacks.math.columbia.edu/tag/0BEU),
   the comparison in dimension two using the exact sequence of an effective Cartier divisor.
 * The comparison for a curve given by an arbitrary closed immersion
-  (`Chow.classIntersectionNumber_inv_mk_ker`) follows
-  `classIntersectionNumber_eq_intersectionNumber_of_isEffectiveCartier_ker` in
-  [QPainleve's surface intersection theory](https://github.com/q-painleve-lean/QPainleve/blob/4d6e61c9da24bd910dbec159db219d71bb0b5138/QPainleve/AlgebraicGeometry/Chow/SurfaceIntersection.lean)
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_inv_mk_ker)}`Chow.classIntersectionNumber_inv_mk_ker`)
+  follows the source's comparison lemma for closed immersions whose kernel is effective Cartier in
+  [QPainleve's surface intersection
+  theory](https://github.com/q-painleve-lean/QPainleve/blob/4d6e61c9da24bd910dbec159db219d71bb0b5138/QPainleve/AlgebraicGeometry/Chow/SurfaceIntersection.lean)
   (Apache-2.0).
 -/
 
@@ -68,9 +76,9 @@ namespace TauCeti.AlgebraicGeometry.Chow
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   [X.IsProjectiveOver k] (I : X.IdealSheafData) (hI : I.IsEffectiveCartier)
 
-/-- If an effective Cartier divisor `D = V(I)` has dimension at most one, the surface pairing
-of `𝒪_X(D)` with `a⁻¹` is the negative of the Euler degree of `a` restricted to `D`. The divisor
-may be reducible or nonreduced. -/
+/-- If an effective Cartier divisor $`D = V(I)` has dimension at most one, the surface pairing of
+$`\mathcal{O}_X(D)` with $`a^{-1}` is the negative of the Euler degree of {lean}`a` restricted to
+$`D`. The divisor may be reducible or nonreduced. -/
 theorem classIntersectionNumber_inv_mk_toInvertibleSheaf_inv
     (hdim : topologicalKrullDim I.subscheme ≤ 1) (a : LineBundleClass X) :
     classIntersectionNumber k X (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹ a⁻¹ =
@@ -100,11 +108,11 @@ theorem classIntersectionNumber_inv_mk_toInvertibleSheaf [IsIntegral I.subscheme
   simpa only [inv_inv, hinv, neg_neg] using
     classIntersectionNumber_inv_mk_toInvertibleSheaf_inv k I hI hdim a⁻¹
 
-/-- **Intersection with an integral curve is the degree on it.** Let `i : C ⟶ X` be a closed
-immersion over `k` from an integral scheme of dimension at most one into a projective `k`-scheme,
-whose ideal sheaf is an effective Cartier divisor. Then the surface intersection of the class
-`𝒪_X(C)`, the inverse of the class of the ideal sheaf, with a line-bundle class `a` is the degree
-of `a` restricted to `C` along `i`. -/
+/-- *Intersection with an integral curve is the degree on it.* Let $`i : C \longrightarrow X` be a
+closed immersion over {lean}`k` from an integral scheme of dimension at most one into a projective
+{lean}`k`-scheme, whose ideal sheaf is an effective Cartier divisor. Then the surface intersection
+of the class $`\mathcal{O}_X(C)`, the inverse of the class of the ideal sheaf, with a line-bundle
+class {lean}`a` is the degree of {lean}`a` restricted to {lean}`C` along {lean}`i`. -/
 theorem classIntersectionNumber_inv_mk_ker {C : Scheme.{u}} [C.Over (Spec (.of k))]
     [IsIntegral C] (i : C ⟶ X) [IsClosedImmersion i]
     (hi : C ↘ Spec (.of k) = i ≫ X ↘ Spec (.of k)) (hI : i.ker.IsEffectiveCartier)
@@ -139,10 +147,11 @@ theorem classIntersectionNumber_toLineBundleClass_of_isEffective [IsIntegral X]
     classIntersectionNumber_inv_mk_toInvertibleSheaf k hD.sectionsIdealSheaf
       hD.isEffectiveCartier_sectionsIdealSheaf hdim a
 
-/-- **The surface pairing on the normalization of a Cartier curve.** For an effective Cartier
-divisor `C = V(I)` on a projective scheme over `k` which is an integral proper curve over `k`,
-possibly singular, the surface intersection of `𝒪_X(C)` with a line-bundle class is the degree of
-the class pulled back along the normalization `C' ⟶ C ⟶ X`. -/
+/-- *The surface pairing on the normalization of a Cartier curve.* For an effective Cartier divisor
+$`C = V(I)` on a projective scheme over {lean}`k` which is an integral proper curve over {lean}`k`,
+possibly singular, the surface intersection of $`\mathcal{O}_X(C)` with a line-bundle class is the
+degree of the class pulled back along the normalization $`C' \longrightarrow C \longrightarrow X`.
+-/
 theorem classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_eulerDegree_pullback_fromNormalization
     [I.subscheme.IsCurveOver k]
     [(I.subscheme.fromSpecStalk (genericPoint I.subscheme)).normalization.Over (Spec (.of k))]

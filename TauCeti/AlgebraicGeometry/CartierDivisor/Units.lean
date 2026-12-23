@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Principal
 
+set_option doc.verso true
+
 /-!
 # Units on an open subset and boundary Cartier divisors
 
@@ -22,8 +24,8 @@ Noetherian hypothesis is required.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Proposition 6.5.
-* The Stacks Project, *Divisors*, Section 31.27, *The Weil divisor class associated to an
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Proposition 6.5.
+* The Stacks Project, _Divisors_, Section 31.27, *The Weil divisor class associated to an
   invertible module*.
 -/
 
@@ -41,7 +43,7 @@ noncomputable section
 
 variable (X : Scheme.{u}) [IsIntegral X]
 
-/-- The principal Cartier divisor on `X` of a unit on a nonempty open subset `U`. -/
+/-- The principal Cartier divisor on {lean}`X` of a unit on a nonempty open subset {lean}`U`. -/
 def unitDivisor (U : X.Opens) [Nonempty U] :
     Additive Γ(X, U)ˣ →+ CartierDivisor X :=
   (principalCartierDivisorAddHom X).comp (regularUnitToFunctionField X U).toAdditive
@@ -53,7 +55,7 @@ theorem unitDivisor_apply (U : X.Opens) [Nonempty U] (f : Γ(X, U)ˣ) :
       principalCartierDivisor X (regularUnitToFunctionField X U f) := by
   simp [unitDivisor]
 
-/-- Restricting a unit to a smaller nonempty open preserves its divisor on `X`. -/
+/-- Restricting a unit to a smaller nonempty open preserves its divisor on {lean}`X`. -/
 theorem unitDivisor_map {U V : X.Opens} [Nonempty U] [Nonempty V]
     (h : V ≤ U) (f : Γ(X, U)ˣ) :
     unitDivisor X V (Additive.ofMul
@@ -61,7 +63,7 @@ theorem unitDivisor_map {U V : X.Opens} [Nonempty U] [Nonempty V]
       unitDivisor X U (Additive.ofMul f) := by
   simp only [unitDivisor_apply, regularUnitToFunctionField_map]
 
-/-- The divisor of a unit on `U` restricts to zero on `U`. -/
+/-- The divisor of a unit on {lean}`U` restricts to zero on {lean}`U`. -/
 @[simp]
 theorem unitDivisor_restrict_eq_zero (U : X.Opens) [Nonempty U] (f : Additive Γ(X, U)ˣ) :
     unitDivisor X U f |_ U = 0 := by
@@ -69,8 +71,8 @@ theorem unitDivisor_restrict_eq_zero (U : X.Opens) [Nonempty U] (f : Additive Γ
     regularUnitToFunctionField_apply]
   exact rationalUnitClass_germToFunctionField_eq_zero X U f.toMul
 
-/-- A unit on `U` has zero boundary divisor exactly when it is the restriction of a global
-unit on `X`. -/
+/-- A unit on {lean}`U` has zero boundary divisor exactly when it is the restriction of a global
+unit on {lean}`X`. -/
 theorem unitDivisor_eq_zero_iff (U : X.Opens) [Nonempty U] (f : Γ(X, U)ˣ) :
     unitDivisor X U (Additive.ofMul f) = 0 ↔
       ∃ g : Γ(X, ⊤)ˣ,
@@ -107,8 +109,8 @@ noncomputable section
 
 variable (X : Scheme.{u}) [IsIntegral X]
 
-/-- A Cartier divisor supported on the complement of `U` has trivial line-bundle class exactly
-when it is the divisor of a unit on `U`. -/
+/-- A Cartier divisor supported on the complement of {lean}`U` has trivial line-bundle class exactly
+when it is the divisor of a unit on {lean}`U`. -/
 theorem CartierDivisor.toLineBundleClass_eq_one_iff_exists_unitDivisor
     (U : X.Opens) [Nonempty U] (D : CartierDivisor X) (hD : D |_ U = 0) :
     D.toLineBundleClass = 1 ↔ ∃ f : Γ(X, U)ˣ, unitDivisor X U (Additive.ofMul f) = D := by

@@ -8,41 +8,52 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.Iso
 public import TauCeti.Topology.Connected.Basic
 public import Mathlib.Topology.ExtendFrom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting homeomorphisms of glued nodal curves to the normalizations
 
-A homeomorphism of glued curves `h : GluedCurve d ≃ₜ GluedCurve d'` which maps nodes exactly to
-nodes lifts to a unique homeomorphism of the normalizations `(Σ i, X i) ≃ₜ (Σ i, X' i)` covering
-it. Away from the flag points the lift is forced, because there the quotient maps are open
-embeddings. At a flag point `p` the lift has to choose one of the two branch points over the
-image under `h` of the node of `p`. This choice is made by connectedness: if the punctured
-neighbourhoods of `p` are connected, then near `p` the punctured neighbourhood is carried into a
-small neighbourhood of a single branch point, and the lift sends `p` to that branch point.
+A homeomorphism of glued curves
+$`h \colon \operatorname{GluedCurve}(d) \simeq_{t} \operatorname{GluedCurve}(d')` which maps nodes
+exactly to nodes lifts to a unique homeomorphism of the normalizations
+$`(\Sigma_i X_i) \simeq_{t} (\Sigma_i X'_i)` covering it. Away from the flag points the lift is
+forced, because there the quotient maps are open embeddings. At a flag point $`p` the lift has to
+choose one of the two branch points over the image under $`h` of the node of $`p`. This choice is
+made by connectedness: if the punctured neighbourhoods of $`p` are connected, then near $`p` the
+punctured neighbourhood is carried into a small neighbourhood of a single branch point, and the lift
+sends $`p` to that branch point.
 
-The connectedness hypothesis is that every flag point `x` has arbitrarily small neighbourhoods
-`V` with `V \ {x}` connected. It holds on manifolds modelled on a real normed space of dimension
-greater than one, by `TauCeti.exists_mem_nhds_subset_isConnected_sdiff_singleton`, and so for
-complex curves. It fails for real one-dimensional components, where a homeomorphism of the glued
-space may exchange the half-branches of different branches.
+The connectedness hypothesis is that every flag point $`x` has arbitrarily small neighbourhoods $`V`
+with $`V \setminus \{x\}` connected. It holds on manifolds modelled on a real normed space of
+dimension greater than one, by
+{name (scope := "TauCeti.Geometry.Manifold.Connected")}`TauCeti.exists_mem_nhds_subset_isConnected_sdiff_singleton`,
+and so for complex curves. It fails for real one-dimensional components, where a homeomorphism of
+the glued space may exchange the half-branches of different branches.
 
 ## Main definitions
 
-* `NodalGluing.liftHomeomorph`: the homeomorphism of normalizations covering a node-preserving
-  homeomorphism of glued curves.
-* `NodalGluing.Iso.ofGluedCurveHomeomorph`: the isomorphism of nodal curves whose underlying
-  map is that lift, when the lift and its inverse are `C^n`.
+* {forward (full := TauCeti.NodalGluing.liftHomeomorph)}`NodalGluing.liftHomeomorph`: the
+  homeomorphism of normalizations covering a node-preserving homeomorphism of glued curves.
+* {forward (full := TauCeti.NodalGluing.Iso.ofGluedCurveHomeomorph)}`NodalGluing.Iso.ofGluedCurveHomeomorph`:
+  the isomorphism of nodal curves whose underlying map is that lift, when the lift and its inverse
+  are $`C^n`.
 
 ## Main results
 
-* `NodalGluing.mk_liftHomeomorph`: the lift covers `h`.
-* `NodalGluing.eq_liftHomeomorph`: it is the only continuous map covering `h`.
-* `NodalGluing.flagRel_liftHomeomorph_iff`: it carries flag pairs exactly to flag pairs.
-* `NodalGluing.Iso.liftHomeomorph_gluedCurveHomeomorph`: lifting the descent of an isomorphism
-  recovers the isomorphism, and `NodalGluing.Iso.gluedCurveHomeomorph_ofGluedCurveHomeomorph`:
-  descending the lift recovers `h`. So, under the connectedness hypothesis above, descent is a
-  bijection between isomorphisms of nodal curves and node-preserving homeomorphisms of glued
-  curves whose lifts are `C^n` in both directions.
+* {forward (full := TauCeti.NodalGluing.mk_liftHomeomorph)}`NodalGluing.mk_liftHomeomorph`: the lift
+  covers $`h`.
+* {forward (full := TauCeti.NodalGluing.eq_liftHomeomorph)}`NodalGluing.eq_liftHomeomorph`: it is
+  the only continuous map covering $`h`.
+* {forward (full := TauCeti.NodalGluing.flagRel_liftHomeomorph_iff)}`NodalGluing.flagRel_liftHomeomorph_iff`:
+  it carries flag pairs exactly to flag pairs.
+* {forward (full := TauCeti.NodalGluing.Iso.liftHomeomorph_gluedCurveHomeomorph)}`NodalGluing.Iso.liftHomeomorph_gluedCurveHomeomorph`:
+  lifting the descent of an isomorphism recovers the isomorphism, and
+  {forward (full := TauCeti.NodalGluing.Iso.gluedCurveHomeomorph_ofGluedCurveHomeomorph)}`NodalGluing.Iso.gluedCurveHomeomorph_ofGluedCurveHomeomorph`:
+  descending the lift recovers $`h`. So, under the connectedness hypothesis above, descent is a
+  bijection between isomorphisms of nodal curves and node-preserving homeomorphisms of glued curves
+  whose lifts are $`C^n` in both directions.
 
 For complex curves the lift of a homeomorphism which is holomorphic away from the nodes is
 holomorphic at the flag points as well, by Riemann's removable singularity theorem; that
@@ -50,7 +61,7 @@ statement is not part of this file.
 
 ## References
 
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699: an isomorphism of nodal Riemann surfaces is a
   biholomorphism of the normalizations carrying nodal pairs to nodal pairs.
 * Enrico Arbarello, Maurizio Cornalba, Phillip A. Griffiths, *Geometry of Algebraic Curves,
@@ -70,7 +81,8 @@ variable {ι Flag : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
   {ι' Flag' : Type*} {X' : ι' → Type*} [∀ i, TopologicalSpace (X' i)]
   {d : FlagPairData ι Flag X} {d' : FlagPairData ι' Flag' X'}
 
-/-- A choice of a point over the image of `x`; away from the flag points this is the only one. -/
+/-- A choice of a point over the image of {lean}`x`; away from the flag points this is the only one.
+-/
 private def liftAux (h : GluedCurve d ≃ₜ GluedCurve d') (x : Σ i, X i) : Σ i, X' i :=
   (h (Quotient.mk (gluedRelSetoid d) x)).out
 
@@ -78,7 +90,7 @@ private theorem mk_liftAux (h : GluedCurve d ≃ₜ GluedCurve d') (x : Σ i, X 
     Quotient.mk (gluedRelSetoid d') (liftAux h x) = h (Quotient.mk (gluedRelSetoid d) x) :=
   Quotient.out_eq _
 
-/-- A point covering the image of `x` is a flag point exactly when `x` is one. -/
+/-- A point covering the image of {lean}`x` is a flag point exactly when {lean}`x` is one. -/
 private theorem mem_flagPointSet_iff_of_mk_eq {h : GluedCurve d ≃ₜ GluedCurve d'}
     (hN : ∀ z, h z ∈ nodeSet d' ↔ z ∈ nodeSet d) {x : Σ i, X i} {y : Σ i, X' i}
     (hy : Quotient.mk (gluedRelSetoid d') y = h (Quotient.mk (gluedRelSetoid d) x)) :
@@ -120,7 +132,7 @@ private theorem continuousOn_liftAux (h : GluedCurve d ≃ₜ GluedCurve d')
     exact h.continuous.comp (continuous_quotient_mk'.comp continuous_subtypeVal)
   exact continuousOn_iff_continuous_domRestrict.mpr (continuous_subtypeVal.comp hk)
 
-/-- The lift of `h`: the continuous extension of the lift away from the flag points. -/
+/-- The lift of {lean}`h`: the continuous extension of the lift away from the flag points. -/
 private def liftMap (h : GluedCurve d ≃ₜ GluedCurve d') : (Σ i, X i) → Σ i, X' i :=
   extendFrom (flagPointSet d)ᶜ (liftAux h)
 
@@ -133,8 +145,9 @@ variable [∀ i, T2Space (X i)] [Finite Flag]
 
 /-! ### The branch at a flag point -/
 
-/-- **Choice of branch.**  Near a flag point `p` with connected punctured neighbourhoods, the lift
-away from the flag points tends to a single point over the image under `h` of the node of `p`. -/
+/-- *Choice of branch.* Near a flag point {lean}`p` with connected punctured neighbourhoods, the
+lift away from the flag points tends to a single point over the image under {lean}`h` of the node of
+{lean}`p`. -/
 private theorem exists_tendsto_liftAux (h : GluedCurve d ≃ₜ GluedCurve d')
     (hN : ∀ z, h z ∈ nodeSet d' ↔ z ∈ nodeSet d)
     (hX : ∀ x ∈ flagPointSet d, ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x}))
@@ -211,11 +224,11 @@ private theorem continuous_liftMap (h : GluedCurve d ≃ₜ GluedCurve d')
   exact tendsto_sup.mpr ⟨tendsto_pure_nhds _ _,
     (tendsto_liftAux_and_mk_liftMap h hN hX x).1.congr' hfx.symm⟩
 
-/-- **Lifting node-preserving homeomorphisms.**  A homeomorphism `h` of glued curves mapping
+/-- *Lifting node-preserving homeomorphisms.*  A homeomorphism {lean}`h` of glued curves mapping
 nodes exactly to nodes lifts to a homeomorphism of the normalizations, provided the flag points
 on both sides have arbitrarily small neighbourhoods with connected punctured versions. The lift
-covers `h` (`mk_liftHomeomorph`) and is the unique continuous map doing so
-(`eq_liftHomeomorph`). -/
+covers {lean}`h` ({forward}`mk_liftHomeomorph`) and is the unique continuous map doing so
+({forward}`eq_liftHomeomorph`). -/
 def liftHomeomorph (h : GluedCurve d ≃ₜ GluedCurve d')
     (hN : ∀ z, h z ∈ nodeSet d' ↔ z ∈ nodeSet d)
     (hX : ∀ x ∈ flagPointSet d, ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x}))
@@ -240,20 +253,20 @@ variable {h : GluedCurve d ≃ₜ GluedCurve d'} {hN : ∀ z, h z ∈ nodeSet d'
   {hX : ∀ x ∈ flagPointSet d, ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x})}
   {hX' : ∀ x ∈ flagPointSet d', ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x})}
 
-/-- **The lift covers `h`.** -/
+/-- *The lift covers {lean}`h`.* -/
 @[simp] theorem mk_liftHomeomorph (x : Σ i, X i) :
     Quotient.mk (gluedRelSetoid d') (liftHomeomorph h hN hX hX' x) =
       h (Quotient.mk (gluedRelSetoid d) x) :=
   mk_liftMap h hN hX x
 
-/-- The inverse of the lift of `h` is the lift of the inverse of `h`. -/
+/-- The inverse of the lift of {lean}`h` is the lift of the inverse of {lean}`h`. -/
 theorem liftHomeomorph_symm :
     (liftHomeomorph h hN hX hX').symm = liftHomeomorph h.symm
       (fun z ↦ by rw [← hN, Homeomorph.apply_symm_apply]) hX' hX :=
   (rfl)
 
-/-- **Uniqueness of the lift.**  A continuous map of the normalizations covering `h` is the
-lift of `h`. -/
+/-- *Uniqueness of the lift.*  A continuous map of the normalizations covering {lean}`h` is the
+lift of {lean}`h`. -/
 theorem eq_liftHomeomorph {g : (Σ i, X i) → Σ i, X' i} (hg : Continuous g)
     (hgh : ∀ x, Quotient.mk (gluedRelSetoid d') (g x) = h (Quotient.mk (gluedRelSetoid d) x)) :
     g = liftHomeomorph h hN hX hX' :=
@@ -267,7 +280,7 @@ theorem eq_liftHomeomorph {g : (Σ i, X i) → Σ i, X' i} (hg : Continuous g)
     liftHomeomorph h hN hX hX' x ∈ flagPointSet d' ↔ x ∈ flagPointSet d :=
   mem_flagPointSet_iff_of_mk_eq hN (mk_liftHomeomorph x)
 
-/-- **The lift respects flag pairs.**  The lift carries the two points of a flag pair exactly to
+/-- *The lift respects flag pairs.*  The lift carries the two points of a flag pair exactly to
 the two points of a flag pair. -/
 @[simp] theorem flagRel_liftHomeomorph_iff (x y : Σ i, X i) :
     flagRel d' (liftHomeomorph h hN hX hX' x) (liftHomeomorph h hN hX hX' y) ↔ flagRel d x y := by
@@ -286,16 +299,16 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {hX : ∀ x ∈ flagPointSet d, ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x})}
   {hX' : ∀ x ∈ flagPointSet d', ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x})}
 
-/-- **Lifting recovers an isomorphism from its descent.**  The lift of the homeomorphism of glued
+/-- *Lifting recovers an isomorphism from its descent.*  The lift of the homeomorphism of glued
 curves induced by an isomorphism of nodal curves is the isomorphism itself. -/
 @[simp] theorem liftHomeomorph_gluedCurveHomeomorph (e : Iso I n d d') :
     ⇑(liftHomeomorph e.gluedCurveHomeomorph e.gluedCurveHomeomorph_mem_nodeSet_iff hX hX') = e :=
   (eq_liftHomeomorph e.continuous fun _ ↦ (gluedCurveHomeomorph_mk e _).symm).symm
 
 variable (I n) in
-/-- **Lifting an isomorphism of glued curves.**  A homeomorphism of glued curves mapping nodes
-exactly to nodes, whose lift to the normalizations is `C^n` in both directions, is induced by an
-isomorphism of nodal curves (`gluedCurveHomeomorph_ofGluedCurveHomeomorph`). -/
+/-- *Lifting an isomorphism of glued curves.*  A homeomorphism of glued curves mapping nodes
+exactly to nodes, whose lift to the normalizations is $`C^n` in both directions, is induced by an
+isomorphism of nodal curves ({forward}`gluedCurveHomeomorph_ofGluedCurveHomeomorph`). -/
 def ofGluedCurveHomeomorph (h : GluedCurve d ≃ₜ GluedCurve d')
     (hN : ∀ z, h z ∈ nodeSet d' ↔ z ∈ nodeSet d)
     (hX : ∀ x ∈ flagPointSet d, ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x}))
@@ -314,12 +327,13 @@ variable {h : GluedCurve d ≃ₜ GluedCurve d'} {hN : ∀ z, h z ∈ nodeSet d'
   {hφ : ContMDiff I I n (liftHomeomorph h hN hX hX')}
   {hψ : ContMDiff I I n (liftHomeomorph h hN hX hX').symm}
 
-/-- The isomorphism lifting `h` acts as the lift of `h`. -/
+/-- The isomorphism lifting {lean}`h` acts as the lift of {lean}`h`. -/
 @[simp] theorem coe_ofGluedCurveHomeomorph :
     ⇑(ofGluedCurveHomeomorph I n h hN hX hX' hφ hψ) = liftHomeomorph h hN hX hX' :=
   coe_mk _ _
 
-/-- **Descent undoes lifting.**  The isomorphism lifting `h` induces `h` on the glued curves. -/
+/-- *Descent undoes lifting.* The isomorphism lifting {lean}`h` induces {lean}`h` on the glued
+curves. -/
 @[simp] theorem gluedCurveHomeomorph_ofGluedCurveHomeomorph :
     (ofGluedCurveHomeomorph I n h hN hX hX' hφ hψ).gluedCurveHomeomorph = h :=
   Homeomorph.ext fun z ↦ Quotient.inductionOn z fun x ↦ by
@@ -327,7 +341,7 @@ variable {h : GluedCurve d ≃ₜ GluedCurve d'} {hN : ∀ z, h z ∈ nodeSet d'
 
 end ofGluedCurveHomeomorph
 
-/-- **Lifting undoes descent.**  Lifting the homeomorphism of glued curves induced by an
+/-- *Lifting undoes descent.*  Lifting the homeomorphism of glued curves induced by an
 isomorphism of nodal curves recovers the isomorphism. -/
 @[simp] theorem ofGluedCurveHomeomorph_gluedCurveHomeomorph (e : Iso I n d d')
     {hφ : ContMDiff I I n

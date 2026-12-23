@@ -9,47 +9,55 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.CategoryTheory.Adjunction.Reflective
 public import TauCeti.AlgebraicGeometry.Compactification.BaseChange
 public import TauCeti.AlgebraicGeometry.Compactification.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dense replacement of scheme compactifications
 
-The dense replacement of a compactification `X ⟶ Xbar ⟶ S` replaces `Xbar` by the
-scheme-theoretic closure of the interior, that is, the scheme-theoretic image of the open
-immersion `j : X ⟶ Xbar`. The interior map to this closed subscheme is still a quasi-compact
-open immersion (Mathlib's instance for `Scheme.Hom.toImage` of a quasi-compact immersion), so the
-open subscheme `X` is kept with its full scheme structure, including nilpotents. It is
-scheme-theoretically dense by construction.
+The dense replacement of a compactification
+{forward_lean (ns := TauCeti.Compactification)}`X ⟶ Xbar ⟶ S` replaces
+{forward_lean (ns := TauCeti.Compactification)}`Xbar` by the scheme-theoretic closure of the
+interior, that is, the scheme-theoretic image of the open immersion $`j : X \to \mathrm{Xbar}`. The
+interior map to this closed subscheme is still a quasi-compact open immersion (Mathlib's instance
+for {name (full := AlgebraicGeometry.Scheme.Hom.toImage)}`Scheme.Hom.toImage` of a quasi-compact
+immersion), so the open subscheme $`X` is kept with its full scheme structure, including nilpotents.
+It is scheme-theoretically dense by construction.
 
-A closed immersion of compactifications is a monomorphism through which every map out of a
-dense compactification factors (`Compactification.liftOfIsClosedImmersion`). Applied to the
-closed immersion `denseReplacementMap C` from the dense replacement to `C`, this shows that dense
-replacement is right adjoint to the inclusion of dense compactifications, so the dense
-compactifications form a coreflective full subcategory. A compactification is isomorphic to its
-dense replacement exactly when it is already dense.
+A closed immersion of compactifications is a monomorphism through which every map out of a dense
+compactification factors
+({name (full := TauCeti.Compactification.liftOfIsClosedImmersion)}`Compactification.liftOfIsClosedImmersion`).
+Applied to the closed immersion
+{forward_lean (ns := TauCeti.Compactification)}`denseReplacementMap C` from the dense replacement to
+$`C`, this shows that dense replacement is right adjoint to the inclusion of dense
+compactifications, so the dense compactifications form a coreflective full subcategory. A
+compactification is isomorphic to its dense replacement exactly when it is already dense.
 
 Under an arbitrary base change, the dense replacement of the pulled-back compactification maps
-canonically to the base change of the dense replacement (`denseReplacementBaseChange`). For a
-flat base change this comparison is an isomorphism.
+canonically to the base change of the dense replacement
+({forward (full := TauCeti.Compactification.denseReplacementBaseChange)}`denseReplacementBaseChange`).
+For a flat base change this comparison is an isomorphism.
 
 ## Main declarations
 
-* `TauCeti.Compactification.denseReplacement`: the dense compactification given by the
+* {forward}`TauCeti.Compactification.denseReplacement`: the dense compactification given by the
   scheme-theoretic closure of the interior.
-* `TauCeti.Compactification.denseReplacementMap`: its canonical closed immersion back to the
-  original compactification.
-* `TauCeti.Compactification.denseReplacementFunctor` and
-  `TauCeti.Compactification.denseReplacementAdjunction`: dense replacement is right adjoint to
-  the inclusion of dense compactifications.
-* `TauCeti.Compactification.isIso_denseReplacementMap_iff`: the canonical map is an isomorphism
-  exactly for dense compactifications.
-* `TauCeti.Compactification.denseReplacementBaseChange`: the base-change comparison, an
+* {forward}`TauCeti.Compactification.denseReplacementMap`: its canonical closed immersion back to
+  the original compactification.
+* {forward}`TauCeti.Compactification.denseReplacementFunctor` and
+  {forward}`TauCeti.Compactification.denseReplacementAdjunction`: dense replacement is right adjoint
+  to the inclusion of dense compactifications.
+* {forward}`TauCeti.Compactification.isIso_denseReplacementMap_iff`: the canonical map is an
+  isomorphism exactly for dense compactifications.
+* {forward}`TauCeti.Compactification.denseReplacementBaseChange`: the base-change comparison, an
   isomorphism for flat base change.
 
 ## References
 
-* The Stacks Project, Section 29.6, *Scheme theoretic image* (tag 01R5).
-* The Stacks Project, Section 29.7, *Scheme theoretic closure and density* (tag 01RB).
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* The Stacks Project, Section 29.6, _Scheme theoretic image_ (tag 01R5).
+* The Stacks Project, Section 29.7, _Scheme theoretic closure and density_ (tag 01RB).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section
@@ -111,8 +119,8 @@ theorem denseReplacement_hom_ext {C : Compactification f} {E : DenseCompactifica
     (h : a.hom ≫ denseReplacementMap C = b.hom ≫ denseReplacementMap C) : a = b :=
   ObjectProperty.hom_ext _ <| (cancel_mono (denseReplacementMap C)).mp h
 
-/-- The map from a dense compactification to the dense replacement of `C` induced by a map
-to `C`. -/
+/-- The map from a dense compactification to the dense replacement of {lean}`C` induced by a map
+to {lean}`C`. -/
 def liftDenseReplacement {C : Compactification f} {E : DenseCompactification f}
     (h : E.obj ⟶ C) : E ⟶ denseReplacement C :=
   ObjectProperty.homMk (liftOfIsClosedImmersion (denseReplacementMap C) E h)
@@ -156,7 +164,7 @@ theorem denseReplacementFunctor_map_hom_hom_h_comp {C D : Compactification f} (h
 
 variable (f) in
 /-- Dense replacement is right adjoint to the inclusion of dense compactifications; the counit
-is the canonical map `denseReplacementMap`. -/
+is the canonical map {name}`denseReplacementMap`. -/
 def denseReplacementAdjunction :
     (denseCompactificationProperty f).ι ⊣ denseReplacementFunctor f :=
   Adjunction.mkOfHomEquiv

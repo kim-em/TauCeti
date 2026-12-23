@@ -17,28 +17,39 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal.Regular
 import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.LinearAlgebra.Dimension.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Picard groups and intersection forms of regular point blowup towers
 
-For a regular point tower `T : BlowupTower X n Y`:
+For a regular point tower $`T` : {name (full := TauCeti.AlgebraicGeometry.BlowupTower)}`BlowupTower`
+$`X` $`n` $`Y`:
 
-* on a Noetherian regular integral scheme `X`, `IsRegularPointTower.picardEquiv` gives
-  `Pic(X) × ℤⁿ ≃+ Pic(Y)` via `(a, c) ↦ T.toBase^* a + ∑ i, c i • Eᵢ`, preserving freeness,
-  finite generation, and increasing Picard rank by `n` (`moduleFree_picard`, `moduleFinite_picard`,
-  `finrank_picard`);
-* over a field `k` with `X` projective over `k`, `classIntersectionNumber_picardHom` compares the
-  truncated Euler-characteristic expressions on `X` and `Y` without requiring global regularity or
-  integrality. When both schemes have dimension at most two, this identifies the intersection form
-  on `Y` with the orthogonal sum of the form on `X` and `n` diagonal summands `-[κ(pᵢ) : k]`;
-* when every centre has residue degree one (`centreResidueDegree_eq_one_of_isAlgClosed` when `k` is
-  algebraically closed), `Y` stays smooth of relative dimension two,
-  `K_Y = T.toBase^* K_X + ∑ i, Eᵢ`, `K_Y² = K_X² - n`, and
-  `rank Pic(Y) + K_Y² = rank Pic(X) + K_X²`.
+* on a Noetherian regular integral scheme $`X`,
+  {forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.picardEquiv)}`IsRegularPointTower.picardEquiv`
+  gives $`\operatorname{Pic}(X) \times \mathbb{Z}^n \simeq_{+} \operatorname{Pic}(Y)` via
+  $`(a, c) \mapsto \operatorname{toBase}^* a + \sum_i c_i \cdot E_i`, preserving freeness, finite
+  generation, and increasing Picard rank by $`n`
+  ({forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.moduleFree_picard)}`moduleFree_picard`,
+  {forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.moduleFinite_picard)}`moduleFinite_picard`,
+  {forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.finrank_picard)}`finrank_picard`);
+* over a field $`k` with $`X` projective over $`k`,
+  {forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.classIntersectionNumber_picardHom)}`classIntersectionNumber_picardHom`
+  compares the truncated Euler-characteristic expressions on $`X` and $`Y` without requiring global
+  regularity or integrality. When both schemes have dimension at most two, this identifies the
+  intersection form on $`Y` with the orthogonal sum of the form on $`X` and $`n` diagonal summands
+  $`-[\kappa(p_i) : k]`;
+* when every centre has residue degree one
+  ({name (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.centreResidueDegree_eq_one_of_isAlgClosed)}`centreResidueDegree_eq_one_of_isAlgClosed`
+  when $`k` is algebraically closed), $`Y` stays smooth of relative dimension two,
+  $`K_Y = \operatorname{toBase}^* K_X + \sum_i E_i`, $`K_Y^2 = K_X^2 - n`, and
+  $`\operatorname{rank} \operatorname{Pic}(Y) + K_Y^2 = \operatorname{rank} \operatorname{Pic}(X) + K_X^2`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Propositions 3.2 and 3.3.
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Propositions 3.2 and 3.3.
 -/
 
 public section
@@ -54,7 +65,7 @@ namespace TauCeti.AlgebraicGeometry.BlowupTower
 
 variable {X Y : Scheme.{u}} {n : ℕ}
 
-/-- The `i`-th total exceptional class `Eᵢ`, pulled back along subsequent blowups. -/
+/-- The $`i`-th total exceptional class $`E_i`, pulled back along subsequent blowups. -/
 def exceptionalClass : {n : ℕ} → {Y : Scheme.{u}} → BlowupTower X n Y → Fin n →
     LineBundleClass Y
   | _, _, .nil => Fin.elim0
@@ -73,7 +84,9 @@ theorem exceptionalClass_snoc_last (T : BlowupTower X n Y) (I : Y.IdealSheafData
     (T.snoc I).exceptionalClass (Fin.last n) = I.blowupExceptionalClass :=
   Fin.snoc_last _ _
 
-/-- The homomorphism `Pic(X) × ℤⁿ →+ Pic(Y)` sending `(a, c)` to `T.toBase^* a ⊗ ⨂ᵢ Eᵢ^{cᵢ}`. -/
+/-- The homomorphism of additive groups from $`\operatorname{Pic}(X) \times \mathbb{Z}^n` to
+$`\operatorname{Pic}(Y)` sending $`(a, c)` to
+$`\operatorname{toBase}^* a \otimes \bigotimes_i E_i^{c_i}`. -/
 def picardHom {n : ℕ} {Y : Scheme.{u}} (T : BlowupTower X n Y) :
     Additive (LineBundleClass X) × (Fin n → ℤ) →+ Additive (LineBundleClass Y) :=
   (MonoidHom.toAdditive (LineBundleClass.pullbackHom T.toBase)).coprod
@@ -93,8 +106,8 @@ theorem picardHom_nil (a : Additive (LineBundleClass X) × (Fin 0 → ℤ)) :
     (BlowupTower.nil (X := X)).picardHom a = a.1 :=
   Additive.toMul.injective (by simp [toBase_nil])
 
-/-- On a `snoc` tower, `picardHom` pulls back the value of the prefix tower and multiplies by the
-final exceptional power. -/
+/-- On a {name}`snoc` tower, {name}`picardHom` pulls back the value of the prefix tower and
+multiplies by the final exceptional power. -/
 theorem picardHom_snoc_toMul (T : BlowupTower X n Y) (I : Y.IdealSheafData)
     (a : Additive (LineBundleClass X) × (Fin (n + 1) → ℤ)) :
     ((T.snoc I).picardHom a).toMul =
@@ -140,8 +153,10 @@ private theorem bijective_picardHom_snoc_of_ker [IsIntegral Y] [IsNoetherian Y] 
   exact (Y.picardPointBlowupEquiv hp hdim).bijective.comp
     ((ih.prodMap Function.bijective_id).comp e.bijective)
 
-/-- **Picard group decomposition for a regular point tower.** On a Noetherian regular integral
-scheme `X`, `T.picardHom : Pic(X) × ℤⁿ →+ Pic(Y)` is bijective. -/
+/-- *Picard group decomposition for a regular point tower.* On a Noetherian regular integral scheme
+{lean}`X`, the additive homomorphism
+{name (full := TauCeti.AlgebraicGeometry.BlowupTower.picardHom)}`picardHom` of $`T` from
+$`\operatorname{Pic}(X) \times \mathbb{Z}^n` to $`\operatorname{Pic}(Y)` is bijective. -/
 theorem bijective_picardHom [IsIntegral X] [IsNoetherian X] [IsRegular X]
     {T : BlowupTower X n Y} (hT : IsRegularPointTower X T) : Function.Bijective T.picardHom := by
   induction hT with
@@ -154,8 +169,9 @@ theorem bijective_picardHom [IsIntegral X] [IsNoetherian X] [IsRegular X]
     exact bijective_picardHom_snoc_of_ker T ih hp hdim _
       (Scheme.ker_fromSpecResidueField_eq_vanishingIdeal p)
 
-/-- **The Picard equivalence of a regular point tower.** On a Noetherian regular integral
-scheme `X`, `Pic(X) × ℤⁿ ≃+ Pic(Y)` via `(a, c) ↦ T.toBase^* a + ∑ i, c i • Eᵢ`. -/
+/-- *The Picard equivalence of a regular point tower.* On a Noetherian regular integral scheme
+{lean}`X`, $`\operatorname{Pic}(X) \times \mathbb{Z}^n \simeq_{+} \operatorname{Pic}(Y)` via
+$`(a, c) \mapsto \operatorname{toBase}^* a + \sum_i c_i \cdot E_i`. -/
 def picardEquiv [IsIntegral X] [IsNoetherian X] [IsRegular X] {T : BlowupTower X n Y}
     (hT : IsRegularPointTower X T) :
     Additive (LineBundleClass X) × (Fin n → ℤ) ≃+ Additive (LineBundleClass Y) :=
@@ -178,8 +194,8 @@ theorem moduleFinite_picard [IsIntegral X] [IsNoetherian X] [IsRegular X] {T : B
     Module.Finite ℤ (Additive (LineBundleClass Y)) :=
   Module.Finite.equiv hT.picardEquiv.toIntLinearEquiv
 
-/-- A regular point tower of length `n` increases the rank of a finitely generated base Picard
-group by `n`. -/
+/-- A regular point tower of length {lean}`n` increases the rank of a finitely generated base Picard
+group by {lean}`n`. -/
 theorem finrank_picard [IsIntegral X] [IsNoetherian X] [IsRegular X] {T : BlowupTower X n Y}
     (hT : IsRegularPointTower X T) [Module.Finite ℤ (Additive (LineBundleClass X))] :
     Module.finrank ℤ (Additive (LineBundleClass Y)) =
@@ -209,10 +225,10 @@ private theorem classIntersectionNumber_snoc_of_ker [Y.Over (Spec (.of k))]
   subst hI
   exact Chow.classIntersectionNumber_pointBlowup k hp hdim u v c d
 
-/-- The truncated Euler-characteristic expression on `Y` in the coordinates of `T.picardHom`
-is the expression on `X` minus the diagonal contribution weighted by the centre residue degrees.
-When `X` and `Y` have dimension at most two, this gives the orthogonal sum formula for their
-intersection forms. -/
+/-- The truncated Euler-characteristic expression on {lean}`Y` in the coordinates of
+{lean}`T.picardHom` is the expression on {lean}`X` minus the diagonal contribution weighted by the
+centre residue degrees. When {lean}`X` and {lean}`Y` have dimension at most two, this gives the
+orthogonal sum formula for their intersection forms. -/
 theorem classIntersectionNumber_picardHom [X.IsProjectiveOver k]
     {T : BlowupTower X n Y} (hT : IsRegularPointTower X T)
     [hY : Y.Over (Spec (.of k))]
@@ -250,7 +266,7 @@ theorem classIntersectionNumber_exceptionalClass_pullback [X.IsProjectiveOver k]
     Finset.sum_const_zero, sub_zero]
     using hT.classIntersectionNumber_picardHom k (0, Pi.single i 1) (Additive.ofMul a, 0)
 
-/-- The `i`-th total exceptional class has square minus the residue degree of its centre. -/
+/-- The {lean}`i`-th total exceptional class has square minus the residue degree of its centre. -/
 theorem classIntersectionNumber_exceptionalClass_self [X.IsProjectiveOver k]
     {T : BlowupTower X n Y} (hT : IsRegularPointTower X T)
     [Y.Over (Spec (.of k))]
@@ -276,8 +292,8 @@ section Canonical
 
 variable (k : Type u) [Field k] [hX : X.Over (Spec (.of k))]
 
-/-- Canonical class of a smooth surface after blowing up `n` closed `k`-rational points:
-`K_Y = T.toBase^* K_X + ∑ᵢ Eᵢ`. -/
+/-- Canonical class of a smooth surface after blowing up {lean}`n` closed {lean}`k`-rational points:
+$`K_Y = \operatorname{toBase}^* K_X + \sum_i E_i`. -/
 theorem mk_canonicalBundle_of_centreResidueDegree_eq_one
     [SmoothOfRelativeDimension 2 (X ↘ Spec (.of k))] {T : BlowupTower X n Y}
     (hT : IsRegularPointTower X T) [hY : Y.Over (Spec (.of k))]
@@ -305,7 +321,7 @@ theorem mk_canonicalBundle_of_centreResidueDegree_eq_one
       toBase_snoc, ← LineBundleClass.pullback_comp, exceptionalClass_snoc_castSucc,
       exceptionalClass_snoc_last, mul_assoc]
 
-/-- Each blowup of a closed `k`-rational point lowers `K²` by one: `K_Y² = K_X² - n`. -/
+/-- Each blowup of a closed {lean}`k`-rational point lowers $`K^2` by one: $`K_Y^2 = K_X^2 - n`. -/
 theorem classIntersectionNumber_canonicalBundle_self_of_centreResidueDegree_eq_one
     [SmoothOfRelativeDimension 2 (X ↘ Spec (.of k))] [X.IsProjectiveOver k]
     {T : BlowupTower X n Y} (hT : IsRegularPointTower X T)
@@ -324,7 +340,8 @@ theorem classIntersectionNumber_canonicalBundle_self_of_centreResidueDegree_eq_o
     rw [hT.mk_canonicalBundle_of_centreResidueDegree_eq_one k hdeg]; simp
   rw [hK, hT.classIntersectionNumber_picardHom k]; simp [hdeg]
 
-/-- **Invariance of `rank Pic + K²` under rational-centre point blow-ups.** -/
+/-- *Invariance of $`\operatorname{rank} \operatorname{Pic} + K^2` under rational-centre point
+blow-ups.* -/
 theorem
   finrank_picard_add_classIntersectionNumber_canonicalBundle_self_of_centreResidueDegree_eq_one
     [SmoothOfRelativeDimension 2 (X ↘ Spec (.of k))] [X.IsProjectiveOver k] [IsIntegral X]

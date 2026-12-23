@@ -7,49 +7,55 @@ module
 
 public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Boundary
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Affine Dynkin diagrams of boundaries of `(-2)`-curves
+# Affine Dynkin diagrams of boundaries of $`(-2)`-curves
 
-As in `TauCeti.AffineDynkinType`, the names `Aₙ`, `Dₙ`, `E₆`, `E₇` and `E₈` in this file denote the
-affine diagrams, with one node more than the finite diagrams of the same name.
+As in {name}`TauCeti.AffineDynkinType`, the names $`A_n`, $`D_n`, $`E_6`, $`E_7` and $`E_8` in this
+file denote the affine diagrams, with one node more than the finite diagrams of the same name.
 
-Let `S` be an integral projective scheme of dimension at most two over a field `k` with factorial
-local rings, such as a smooth projective surface, and let `Y = Σᵢ mᵢ Dᵢ` be a nonzero effective
-Weil divisor on `S` that meets each of its components trivially, `Y · Dᵢ = 0`, that is whose class
-`δ = [Y]` lies in the orthogonal complement `R_∂^⊥` of its boundary lattice. Suppose that the graph
-joining two components when they meet is connected, and that every component is a
-`(-2)`-curve, `Dᵢ · Dᵢ = -2`. Then the intersection matrix `(Dᵢ · Dⱼ)` is the negative of the
-generalized Cartan matrix of an affine simply-laced Dynkin diagram, `Aₙ`, `Dₙ`, `E₆`, `E₇` or
-`E₈`, under a bijection between the components and the nodes, and the multiplicities `mᵢ` are the
-marks of the diagram times their greatest common divisor. This is the combinatorial part of
-Kodaira's classification of the reducible fibres of a genus-one fibration, and of the
-classification of the anticanonical boundaries of rational surfaces with `K² = 0` whose
-components are `(-2)`-curves (Sakai, Saito–Takebe–Terajima): on a smooth projective rational
-surface, an effective anticanonical divisor `Y` with connected support and at least two components
-that meets each of its components trivially has only smooth rational `(-2)`-curves as components,
+Let $`S` be an integral projective scheme of dimension at most two over a field $`k` with factorial
+local rings, such as a smooth projective surface, and let $`Y = \Sigma_i m_i D_i` be a nonzero
+effective Weil divisor on $`S` that meets each of its components trivially, $`Y \cdot D_i = 0`, that
+is whose class $`\delta = [Y]` lies in the orthogonal complement $`R_\partial^\perp` of its boundary
+lattice. Suppose that the graph joining two components when they meet is connected, and that every
+component is a $`(-2)`-curve, $`D_i \cdot D_i = -2`. Then the intersection matrix $`(D_i \cdot D_j)`
+is the negative of the generalized Cartan matrix of an affine simply-laced Dynkin diagram, $`A_n`,
+$`D_n`, $`E_6`, $`E_7` or $`E_8`, under a bijection between the components and the nodes, and the
+multiplicities $`m_i` are the marks of the diagram times their greatest common divisor. This is the
+combinatorial part of Kodaira's classification of the reducible fibres of a genus-one fibration, and
+of the classification of the anticanonical boundaries of rational surfaces with $`K^2 = 0` whose
+components are $`(-2)`-curves (Sakai, Saito–Takebe–Terajima): on a smooth projective rational
+surface, an effective anticanonical divisor $`Y` with connected support and at least two components
+that meets each of its components trivially has only smooth rational $`(-2)`-curves as components,
 by adjunction.
 
-The diagrams split according to the shape of the boundary. For the cycles `Aₙ` with `n ≥ 2` the
-graph of meeting components has a cycle, and the two components of `A₁` meet with intersection
-number `2`. When distinct components meet with intersection number at most `1` and the graph of
-meeting components has no cycle, so that the dual graph is a tree with simple edges, only `Dₙ`
-(`n ≥ 4`), `E₆`, `E₇` and `E₈` remain. If at most nine components occur, these are the eight
-diagrams `D₄`, `D₅`, `D₆`, `D₇`, `D₈`, `E₆`, `E₇` and `E₈` of the additive Okamoto–Painlevé
-pairs, those of the Painlevé equations `PVI`, `PV`, `PIII` (three types), `PIV`, `PII` and `PI`.
-On a rational surface with `K² = 0`, of Picard rank ten, the bound holds because the boundary
-classes are linearly independent and span a negative semidefinite sublattice, whose rank the Hodge
-index theorem bounds by nine.
+The diagrams split according to the shape of the boundary. For the cycles $`A_n` with $`n \ge 2` the
+graph of meeting components has a cycle, and the two components of $`A_1` meet with intersection
+number $`2`. When distinct components meet with intersection number at most $`1` and the graph of
+meeting components has no cycle, so that the dual graph is a tree with simple edges, only $`D_n`
+($`n \ge 4`), $`E_6`, $`E_7` and $`E_8` remain. If at most nine components occur, these are the
+eight diagrams $`D_4`, $`D_5`, $`D_6`, $`D_7`, $`D_8`, $`E_6`, $`E_7` and $`E_8` of the additive
+Okamoto–Painlevé pairs, those of the Painlevé equations $`P_{\mathrm{VI}}`, $`P_{\mathrm{V}}`,
+$`P_{\mathrm{III}}` (three types), $`P_{\mathrm{IV}}`, $`P_{\mathrm{II}}` and $`P_{\mathrm{I}}`. On
+a rational surface with $`K^2 = 0`, of Picard rank ten, the bound holds because the boundary classes
+are linearly independent and span a negative semidefinite sublattice, whose rank the Hodge index
+theorem bounds by nine.
 
 ## Main results
 
-* `Chow.exists_affineDynkinType_primeIntersectionMatrix`: the boundary intersection matrix of a
-  connected boundary of `(-2)`-curves meeting its components trivially is a negative affine
-  Cartan matrix, with the multiplicities proportional to the marks.
-* `Chow.exists_affineDynkinType_D_or_E_primeIntersectionMatrix`: if moreover the dual graph is a
-  tree with simple edges, the diagram is `Dₙ`, `E₆`, `E₇` or `E₈`.
-* `Chow.exists_affineDynkinType_mem_primeIntersectionMatrix_of_card_le`: with at most nine
-  components, it is one of the eight diagrams `D₄`, …, `D₈`, `E₆`, `E₇`, `E₈`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.exists_affineDynkinType_primeIntersectionMatrix)}`Chow.exists_affineDynkinType_primeIntersectionMatrix`:
+  the boundary intersection matrix of a connected boundary of $`(-2)`-curves meeting its components
+  trivially is a negative affine Cartan matrix, with the multiplicities proportional to the marks.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.exists_affineDynkinType_D_or_E_primeIntersectionMatrix)}`Chow.exists_affineDynkinType_D_or_E_primeIntersectionMatrix`:
+  if moreover the dual graph is a tree with simple edges, the diagram is $`D_n`, $`E_6`, $`E_7` or
+  $`E_8`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.exists_affineDynkinType_mem_primeIntersectionMatrix_of_card_le)}`Chow.exists_affineDynkinType_mem_primeIntersectionMatrix_of_card_le`:
+  with at most nine components, it is one of the eight diagrams $`D_4`, …, $`D_8`, $`E_6`, $`E_7`,
+  $`E_8`.
 
 ## References
 
@@ -57,8 +63,8 @@ index theorem bounds by nine.
   equations*, Comm. Math. Phys. 220 (2001), §2.
 * M.-H. Saito, T. Takebe, H. Terajima, *Deformation of Okamoto–Painlevé pairs and Painlevé
   equations*, J. Algebraic Geom. 11 (2002), Proposition 1.2 and Tables 2–3.
-* K. Kodaira, *On compact analytic surfaces II*, Ann. of Math. 77 (1963).
-* W. Barth, K. Hulek, C. Peters, A. Van de Ven, *Compact Complex Surfaces*, §V.7.
+* K. Kodaira, _On compact analytic surfaces II_, Ann. of Math. 77 (1963).
+* W. Barth, K. Hulek, C. Peters, A. Van de Ven, _Compact Complex Surfaces_, §V.7.
 -/
 
 public section
@@ -72,15 +78,15 @@ namespace TauCeti.AlgebraicGeometry.Chow
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [X.IsProjectiveOver k]
   [IsIntegral X] [IsNoetherian X] [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- **The boundary diagram of a connected boundary of `(-2)`-curves is affine.** Let `Y` be a
+/-- *The boundary diagram of a connected boundary of $`(-2)`-curves is affine.* Let {lean}`Y` be a
 nonzero effective Weil divisor on an integral projective scheme of dimension at most two with
-factorial local rings, meeting each of its components trivially (its class `δ` lies in `R_∂^⊥`),
-whose components form a connected graph for the relation of meeting with positive intersection
-number, and whose components are all `(-2)`-curves. Then the intersection matrix `(Dᵢ · Dⱼ)` of the
-components is the negative of the Cartan matrix of a valid affine simply-laced Dynkin diagram `t`
-under a bijection `e` between the components and the nodes, and each multiplicity of `Y` is the
-mark of the corresponding node times the content `Y.content`, the greatest common divisor of the
-multiplicities. -/
+factorial local rings, meeting each of its components trivially (its class $`\delta` lies in
+$`R_\partial^\perp`), whose components form a connected graph for the relation of meeting with
+positive intersection number, and whose components are all $`(-2)`-curves. Then the intersection
+matrix $`(D_i \cdot D_j)` of the components is the negative of the Cartan matrix of a valid affine
+simply-laced Dynkin diagram $`t` under a bijection $`e` between the components and the nodes, and
+each multiplicity of {lean}`Y` is the mark of the corresponding node times the content
+{lean}`Y.content`, the greatest common divisor of the multiplicities. -/
 theorem exists_affineDynkinType_primeIntersectionMatrix (hdim : topologicalKrullDim X ≤ 2)
     {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y) (hY : Y ≠ 0)
     (hYorth : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -102,11 +108,11 @@ theorem exists_affineDynkinType_primeIntersectionMatrix (hdim : topologicalKrull
     hconn (fun η ↦ (hY₀ η.val).lt_of_ne' (Finsupp.mem_support_iff.mp η.property))
     (primeIntersectionMatrix_mulVec_eq_zero k hdim hYorth)
 
-/-- **Tree-shaped boundaries of `(-2)`-curves are of type `D` or `E`.** In the situation of
-`Chow.exists_affineDynkinType_primeIntersectionMatrix`, suppose moreover that distinct components
-meet with intersection number at most `1` and that the diagram of the intersection matrix, the
-graph joining two components when they meet, has no cycle. Then the affine diagram of the boundary
-is `Dₙ` with `n ≥ 4`, `E₆`, `E₇` or `E₈`. -/
+/-- *Tree-shaped boundaries of $`(-2)`-curves are of type $`D` or $`E`.* In the situation of
+{name}`Chow.exists_affineDynkinType_primeIntersectionMatrix`, suppose moreover that distinct
+components meet with intersection number at most $`1` and that the diagram of the intersection
+matrix, the graph joining two components when they meet, has no cycle. Then the affine diagram of
+the boundary is $`D_n` with $`n \ge 4`, $`E_6`, $`E_7` or $`E_8`. -/
 theorem exists_affineDynkinType_D_or_E_primeIntersectionMatrix
     (hdim : topologicalKrullDim X ≤ 2) {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y) (hY : Y ≠ 0)
     (hYorth : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -136,10 +142,10 @@ theorem exists_affineDynkinType_D_or_E_primeIntersectionMatrix
     (fun i j hij ↦ (primeIntersectionMatrix_apply k _ i j).trans_le
       (hle i.val i.property j.val j.property (Subtype.val_injective.ne hij))) hacyc
 
-/-- **The eight affine boundary diagrams.** In the situation of
-`Chow.exists_affineDynkinType_D_or_E_primeIntersectionMatrix`, if `Y` has at most nine components
-then its affine diagram is one of the eight diagrams `D₄`, `D₅`, `D₆`, `D₇`, `D₈`, `E₆`, `E₇`
-and `E₈`. -/
+/-- *The eight affine boundary diagrams.* In the situation of
+{name}`Chow.exists_affineDynkinType_D_or_E_primeIntersectionMatrix`, if {lean}`Y` has at most nine
+components then its affine diagram is one of the eight diagrams $`D_4`, $`D_5`, $`D_6`, $`D_7`,
+$`D_8`, $`E_6`, $`E_7` and $`E_8`. -/
 theorem exists_affineDynkinType_mem_primeIntersectionMatrix_of_card_le
     (hdim : topologicalKrullDim X ≤ 2) {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y) (hY : Y ≠ 0)
     (hYorth : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈

@@ -10,28 +10,39 @@ public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.IntrinsicNodes
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Geometry.Manifold.Connected
 import TauCeti.Geometry.RingedSpace.PresheafedSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting ringed isomorphisms of nodal curves
 
-An analytic isomorphism of normalizations respecting the flag pairs descends to an isomorphism
-of the holomorphic sheafed spaces of the glued curves (`Iso.sheafedSpaceIso`). This file proves
-the converse: an isomorphism of these sheafed spaces whose section maps fix the constants comes
-from a unique analytic nodal isomorphism. Descent and lifting are mutually inverse, so actual
-nodal isomorphisms are exactly the `ℂ`-linear isomorphisms of the ringed glued curves.
-The section maps of such an isomorphism are evaluation at image points
-(`quotientSheafSectionsEquiv_app_apply`, in the ringed descent file).
+An analytic isomorphism of normalizations respecting the flag pairs descends to an isomorphism of
+the holomorphic sheafed spaces of the glued curves
+({name (full := TauCeti.NodalGluing.Iso.sheafedSpaceIso)}`Iso.sheafedSpaceIso`). This file proves
+the converse: an isomorphism of these sheafed spaces whose section maps fix the constants comes from
+a unique analytic nodal isomorphism. Descent and lifting are mutually inverse, so actual nodal
+isomorphisms are exactly the $`\mathbb{C}`-linear isomorphisms of the ringed glued curves. The
+section maps of such an isomorphism are evaluation at image points
+({name (full := TauCeti.NodalGluing.quotientSheafSectionsEquiv_app_apply)}`quotientSheafSectionsEquiv_app_apply`,
+in the ringed descent file).
 
-* `Iso.ofSheafedSpaceIso` constructs the nodal isomorphism. Nodes are preserved because they are
-  recognized by their stalks (`mem_nodeSet_iff_of_isIso_stalkMap`), so the underlying
-  homeomorphism lifts to the normalizations (`liftHomeomorph`). A chart coordinate at an image
-  point off the flags is a section downstairs, and its pullback is the chart written after the
-  lift, so the lift is holomorphic off the flags; `Iso.ofHolomorphicLift` removes the flag
+* {forward (full := TauCeti.NodalGluing.Iso.ofSheafedSpaceIso)}`Iso.ofSheafedSpaceIso` constructs
+  the nodal isomorphism. Nodes are preserved because they are recognized by their stalks
+  ({name (full := TauCeti.NodalGluing.mem_nodeSet_iff_of_isIso_stalkMap)}`mem_nodeSet_iff_of_isIso_stalkMap`),
+  so the underlying homeomorphism lifts to the normalizations
+  ({name (full := TauCeti.NodalGluing.liftHomeomorph)}`liftHomeomorph`). A chart coordinate at an
+  image point off the flags is a section downstairs, and its pullback is the chart written after the
+  lift, so the lift is holomorphic off the flags;
+  {name (full := TauCeti.NodalGluing.Iso.ofHolomorphicLift)}`Iso.ofHolomorphicLift` removes the flag
   singularities.
-* `Iso.sheafedSpaceIso_ofSheafedSpaceIso` and `Iso.ofSheafedSpaceIso_sheafedSpaceIso`: descent
-  and lifting are mutually inverse, including on the maps of sections.
-* `existsUnique_iso_sheafedSpaceIso_eq_iff`: an isomorphism of the sheafed spaces is induced by a
-  unique nodal isomorphism exactly when its section maps fix the constants.
+* {forward (full := TauCeti.NodalGluing.Iso.sheafedSpaceIso_ofSheafedSpaceIso)}`Iso.sheafedSpaceIso_ofSheafedSpaceIso`
+  and
+  {forward (full := TauCeti.NodalGluing.Iso.ofSheafedSpaceIso_sheafedSpaceIso)}`Iso.ofSheafedSpaceIso_sheafedSpaceIso`:
+  descent and lifting are mutually inverse, including on the maps of sections.
+* {forward (full := TauCeti.NodalGluing.existsUnique_iso_sheafedSpaceIso_eq_iff)}`existsUnique_iso_sheafedSpaceIso_eq_iff`:
+  an isomorphism of the sheafed spaces is induced by a unique nodal isomorphism exactly when its
+  section maps fix the constants.
 
 The constants hypothesis cannot be dropped. The sheaves are sheaves of commutative rings, and
 composing with complex conjugation turns an antiholomorphic identification of two curves into an
@@ -42,10 +53,10 @@ interchanges of the two branches of a node are allowed.
 
 ## References
 
-* Hans Grauert and Reinhold Remmert, *Coherent Analytic Sheaves* (Grundlehren der
-  mathematischen Wissenschaften 265, Springer, 1984), Chapter 1, §1, for `ℂ`-ringed spaces and
-  the values of pulled-back sections.
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Hans Grauert and Reinhold Remmert, _Coherent Analytic Sheaves_ (Grundlehren der mathematischen
+  Wissenschaften 265, Springer, 1984), Chapter 1, §1, for $`\mathbb{C}`-ringed spaces and the values
+  of pulled-back sections.
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, for normalization and actual nodal isomorphisms.
 -/
 
@@ -159,10 +170,10 @@ private theorem mdifferentiableOn_liftHomeomorph (φ : sheafedSpace 𝓘(ℂ) d 
 
 namespace Iso
 
-/-- **Lifting ringed isomorphisms of nodal curves.** An isomorphism of the holomorphic sheafed
+/-- *Lifting ringed isomorphisms of nodal curves.* An isomorphism of the holomorphic sheafed
 spaces of two nodal curves whose section maps fix the constants is induced by an analytic
 isomorphism of the normalizations respecting the flag pairs
-(`sheafedSpaceIso_ofSheafedSpaceIso`). -/
+({forward}`sheafedSpaceIso_ofSheafedSpaceIso`). -/
 def ofSheafedSpaceIso (φ : sheafedSpace 𝓘(ℂ) d ≅ sheafedSpace 𝓘(ℂ) d')
     (hφ : ∀ (U : Opens (GluedCurve d')) (c : ℂ),
       (φ.hom.hom.c.app (op U)).hom (algebraMap ℂ _ c) =
@@ -176,20 +187,20 @@ variable {φ : sheafedSpace 𝓘(ℂ) d ≅ sheafedSpace 𝓘(ℂ) d'}
       algebraMap ℂ ((sheafedSpace 𝓘(ℂ) d).presheaf.obj
         (op ((Opens.map φ.hom.hom.base).obj U))) c}
 
-/-- The lifted isomorphism covers the map of glued curves underlying `φ`. -/
+/-- The lifted isomorphism covers the map of glued curves underlying {lean}`φ`. -/
 @[simp]
 theorem mk_ofSheafedSpaceIso (x : Σ i, X i) :
     Quotient.mk (gluedRelSetoid d') (ofSheafedSpaceIso φ hφ x) =
       φ.hom.hom.base (Quotient.mk (gluedRelSetoid d) x) := by
   rw [ofSheafedSpaceIso, coe_ofHolomorphicLift, mk_liftHomeomorph, baseHomeomorph_apply]
 
-/-- The lifted isomorphism descends to the map of glued curves underlying `φ`. -/
+/-- The lifted isomorphism descends to the map of glued curves underlying {lean}`φ`. -/
 @[simp]
 theorem gluedCurveHomeomorph_ofSheafedSpaceIso (z : GluedCurve d) :
     (ofSheafedSpaceIso φ hφ).gluedCurveHomeomorph z = φ.hom.hom.base z := by
   rw [ofSheafedSpaceIso, gluedCurveHomeomorph_ofHolomorphicLift, baseHomeomorph_apply]
 
-/-- **Descent undoes lifting.** The lifted isomorphism induces the forward map of `φ`,
+/-- *Descent undoes lifting.* The lifted isomorphism induces the forward map of {lean}`φ`,
 including its maps on holomorphic sections. -/
 @[simp]
 theorem sheafedSpaceHom_ofSheafedSpaceIso :
@@ -205,13 +216,13 @@ theorem sheafedSpaceHom_ofSheafedSpaceIso :
     rw [quotientSheafSectionsEquiv_app_apply φ.hom hφ U g x _
       (mk_ofSheafedSpaceIso (φ := φ) (hφ := hφ) x.val)]
 
-/-- **Descent undoes lifting.** The lifted isomorphism induces `φ` itself. -/
+/-- *Descent undoes lifting.* The lifted isomorphism induces {lean}`φ` itself. -/
 @[simp]
 theorem sheafedSpaceIso_ofSheafedSpaceIso :
     (ofSheafedSpaceIso φ hφ).sheafedSpaceIso = φ :=
   CategoryTheory.Iso.ext ((sheafedSpaceIso_hom _).trans sheafedSpaceHom_ofSheafedSpaceIso)
 
-/-- **Lifting undoes descent.** Lifting the ringed descent of a nodal isomorphism recovers that
+/-- *Lifting undoes descent.* Lifting the ringed descent of a nodal isomorphism recovers that
 isomorphism. -/
 @[simp]
 theorem ofSheafedSpaceIso_sheafedSpaceIso (e : Iso 𝓘(ℂ) ω d d') :

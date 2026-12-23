@@ -8,31 +8,39 @@ module
 public import Mathlib.AlgebraicGeometry.Cover.Directed
 public import Mathlib.CategoryTheory.Limits.Over
 public import Mathlib.CategoryTheory.Limits.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally directed open covers
 
-Every open cover `𝒰` of a scheme `S` is refined by the open cover of `S` by the opens contained in
-the image of a member of `𝒰`. These opens form a basis of the topology of `S`, so ordering them by
-inclusion makes this refinement locally directed in the sense of
-`AlgebraicGeometry.Scheme.Cover.LocallyDirected`, with a thin index category. Constructions that
-need a locally directed cover, such as gluing along
-`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`, thereby apply over an arbitrary open cover.
+Every open cover $`\mathcal{U}` of a scheme $`S` is refined by the open cover of $`S` by the opens
+contained in the image of a member of $`\mathcal{U}`. These opens form a basis of the topology of
+$`S`, so ordering them by inclusion makes this refinement locally directed in the sense of
+{name}`AlgebraicGeometry.Scheme.Cover.LocallyDirected`, with a thin index category. Constructions
+that need a locally directed cover, such as gluing along
+{name (scope := "Mathlib.AlgebraicGeometry.RelativeGluing")}`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`,
+thereby apply over an arbitrary open cover.
 
-The affine opens of `S` form such a locally directed cover, `S.directedAffineCover`. Pulling it
-back along a scheme `X` over `S` and lifting Mathlib's colimit of a locally directed open cover,
-`AlgebraicGeometry.Scheme.OpenCover.isColimitCoconeOfLocallyDirected`, to `Over S` shows that `X`
-is the colimit, in `Over S`, of its restrictions `X ×_S U` to the affine opens `U` of `S`.
+The affine opens of $`S` form such a locally directed cover,
+{name}`AlgebraicGeometry.Scheme.directedAffineCover` of $`S`. Pulling it back along a scheme $`X`
+over $`S` and lifting Mathlib's colimit of a locally directed open cover,
+{name}`AlgebraicGeometry.Scheme.OpenCover.isColimitCoconeOfLocallyDirected`, to
+$`\operatorname{Over}(S)` shows that $`X` is the colimit, in $`\operatorname{Over}(S)`, of its
+restrictions $`X \times_S U` to the affine opens $`U` of $`S`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.OpenCover.directedRefinement`: the open cover of `S` by the opens
-  contained in the image of a member of `𝒰`, ordered by inclusion and locally directed.
-* `AlgebraicGeometry.Scheme.OpenCover.fromDirectedRefinement`: the refinement morphism to `𝒰`.
-* `AlgebraicGeometry.Scheme.colimitPresentationAffineOpens`: a scheme over `S` is the colimit of
-  its restrictions to the affine opens of `S`.
-* `AlgebraicGeometry.Scheme.hom_ext_of_fromSpec`: morphisms out of a scheme `Y` agree once they
-  agree on `Spec Γ(Y, U)` for every affine open `U` of `Y`.
+* {forward}`AlgebraicGeometry.Scheme.OpenCover.directedRefinement`: the open cover of $`S` by the
+  opens contained in the image of a member of $`\mathcal{U}`, ordered by inclusion and locally
+  directed.
+* {forward}`AlgebraicGeometry.Scheme.OpenCover.fromDirectedRefinement`: the refinement morphism to
+  $`\mathcal{U}`.
+* {forward}`AlgebraicGeometry.Scheme.colimitPresentationAffineOpens`: a scheme over $`S` is the
+  colimit of its restrictions to the affine opens of $`S`.
+* {forward}`AlgebraicGeometry.Scheme.hom_ext_of_fromSpec`: morphisms out of a scheme $`Y` agree once
+  they agree on $`\operatorname{Spec} \Gamma(Y, U)` for every affine open $`U` of $`Y`.
 -/
 
 public section
@@ -45,8 +53,8 @@ namespace AlgebraicGeometry.Scheme.OpenCover
 
 variable {S : Scheme.{u}} (𝒰 : S.OpenCover)
 
-/-- The open cover of `S` by the opens contained in the image of a member of `𝒰`, indexed by these
-opens. -/
+/-- The open cover of {lean}`S` by the opens contained in the image of a member of {lean}`𝒰`,
+indexed by these opens. -/
 @[expose, simps X f]
 def directedRefinement : S.OpenCover where
   I₀ := {V : S.Opens // ∃ i, V ≤ (𝒰.f i).opensRange}
@@ -64,8 +72,8 @@ instance : Preorder 𝒰.directedRefinement.I₀ :=
 theorem directedRefinement_le_iff {V W : 𝒰.directedRefinement.I₀} : V ≤ W ↔ V.val ≤ W.val :=
   Iff.rfl
 
-/-- The opens contained in the image of a member of `𝒰` form a basis of the topology of `S`, so
-the directed refinement is locally directed by inclusion. -/
+/-- The opens contained in the image of a member of {lean}`𝒰` form a basis of the topology of
+{lean}`S`, so the directed refinement is locally directed by inclusion. -/
 noncomputable instance : 𝒰.directedRefinement.LocallyDirected :=
   .ofIsBasisOpensRange (fun {V W} ↦ by
       simp only [directedRefinement, Scheme.Opens.opensRange_ι]
@@ -76,8 +84,8 @@ noncomputable instance : 𝒰.directedRefinement.LocallyDirected :=
     all_goals simp only [directedRefinement, Scheme.Opens.opensRange_ι]
     exacts [⟨hx, 𝒰.covers x⟩, inf_le_left]
 
-/-- Every open of the directed refinement lies over a member of `𝒰`: the directed refinement
-refines `𝒰`. -/
+/-- Every open of the directed refinement lies over a member of {lean}`𝒰`: the directed refinement
+refines {lean}`𝒰`. -/
 noncomputable def fromDirectedRefinement :
     𝒰.directedRefinement.toPreZeroHypercover.Hom 𝒰.toPreZeroHypercover where
   s₀ V := V.property.choose
@@ -92,8 +100,9 @@ namespace AlgebraicGeometry.Scheme
 
 variable (S : Scheme.{u}) (X : Over S)
 
-/-- A scheme `X` over `S` is the colimit, in `Over S`, of its restrictions `X ×_S U` to the affine
-opens `U` of `S`, ordered by inclusion, with the projections `X ×_S U ⟶ X`. -/
+/-- A scheme {lean}`X` over {lean}`S` is the colimit, in {lean}`Over S`, of its restrictions
+$`X \times_S U` to the affine opens $`U` of {lean}`S`, ordered by inclusion, with the projections
+$`X \times_S U \to X`. -/
 @[expose] noncomputable def colimitPresentationAffineOpens : ColimitPresentation S.affineOpens X :=
   let 𝒱 : X.left.OpenCover := S.directedAffineCover.pullback₁ X.hom
   { diag := _
@@ -101,7 +110,8 @@ opens `U` of `S`, ordered by inclusion, with the projections `X ×_S U ⟶ X`. -
     isColimit := Over.isColimitLiftCocone _ X.hom
       (Scheme.OpenCover.isColimitCoconeOfLocallyDirected 𝒱) }
 
-/-- The restriction of `X` to the affine open `U` is `X ×_S U`, lying over `S` through `X`. -/
+/-- The restriction of {lean}`X` to the affine open {lean}`U` is $`X \times_S U`, lying over
+{lean}`S` through {lean}`X`. -/
 @[simp]
 theorem colimitPresentationAffineOpens_diag_obj (U : S.affineOpens) :
     (S.colimitPresentationAffineOpens X).diag.obj U =
@@ -117,14 +127,14 @@ theorem colimitPresentationAffineOpens_diag_map_left {U V : S.affineOpens} (f : 
         (by simp) (by simp) :=
   rfl
 
-/-- The colimit injections of the presentation are the projections `X ×_S U ⟶ X`. -/
+/-- The colimit injections of the presentation are the projections $`X \times_S U \to X`. -/
 @[reassoc (attr := simp)]
 theorem colimitPresentationAffineOpens_ι_app_left (U : S.affineOpens) :
     ((S.colimitPresentationAffineOpens X).ι.app U).left = pullback.fst X.hom U.val.ι :=
   rfl
 
-/-- Morphisms out of a scheme `Y` agree when they agree on `Spec Γ(Y, U)` for every affine open
-`U` of `Y`. -/
+/-- Morphisms out of a scheme {lean}`Y` agree when they agree on $`\operatorname{Spec} \Gamma(Y, U)`
+for every affine open $`U` of {lean}`Y`. -/
 theorem hom_ext_of_fromSpec {Y Z : Scheme.{u}} {f g : Y ⟶ Z}
     (h : ∀ U : Y.affineOpens, U.property.fromSpec ≫ f = U.property.fromSpec ≫ g) : f = g := by
   refine Y.directedAffineCover.hom_ext _ _ fun U ↦ ?_

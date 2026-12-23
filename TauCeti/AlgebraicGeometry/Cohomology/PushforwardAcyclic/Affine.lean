@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicGeometry.Cohomology.PushforwardAcyclic.Linear
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Affine
 public import TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic
 
+set_option doc.verso true
+
 /-!
 # Cohomology along arbitrary affine morphisms
 
-For an affine morphism `f : X ⟶ Y` and a quasi-coherent module `M`, the positive
-higher direct images vanish. Hence `Hⁿ(Y, f_* M) ≅ Hⁿ(X, M)` in every degree,
-naturally in `M` and linearly over any base ring. No finite open cover or separation
-hypothesis on the schemes is required. Over a field `k`, the dimensions of the cohomology
-spaces, and hence the truncated Euler characteristic `χ(X, M)`, are preserved by `f_*`.
+For an affine morphism $`f : X \longrightarrow Y` and a quasi-coherent module $`M`, the positive
+higher direct images vanish. Hence $`H^n(Y, f_* M) \cong H^n(X, M)` in every degree,
+naturally in $`M` and linearly over any base ring. No finite open cover or separation
+hypothesis on the schemes is required. Over a field $`k`, the dimensions of the cohomology
+spaces, and hence the truncated Euler characteristic $`\chi(X, M)`, are preserved by $`f_*`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Exercise 4.1.
+* R. Hartshorne, _Algebraic Geometry_, III, Exercise 4.1.
 -/
 
 public section
@@ -67,7 +69,7 @@ lemma cohomologyPushforwardIsoOfIsAffineHom_hom_smul (M : X.Modules) [M.IsQuasic
 variable (R : Type u) [CommRing R] [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))]
   [f.IsOver (Spec (.of R))]
 
-/-- An affine morphism over `R` preserves quasi-coherent cohomology as an `R`-module. -/
+/-- An affine morphism over {lean}`R` preserves quasi-coherent cohomology as an {lean}`R`-module. -/
 def cohomologyPushforwardBaseLinearEquivOfIsAffineHom (M : X.Modules) [M.IsQuasicoherent]
     (n : ℕ) : Cohomology ((pushforward f).obj M) n ≃ₗ[R] Cohomology M n :=
   f.cohomologyPushforwardBaseLinearEquivOfIsZeroHigherDirectImage R M
@@ -91,15 +93,15 @@ lemma cohomologyPushforwardBaseLinearEquivOfIsAffineHom_symm_apply (M : X.Module
   f.cohomologyPushforwardBaseLinearEquivOfIsZeroHigherDirectImage_symm_apply R M
     (f.isZero_higherDirectImage_succ_of_isAffineHom M) n x
 
-/-- Finiteness of quasi-coherent cohomology transfers through any affine morphism over `R`. -/
+/-- Finiteness of quasi-coherent cohomology transfers through any affine morphism over {lean}`R`. -/
 theorem moduleFinite_cohomology_pushforward_iff_of_isAffineHom (M : X.Modules)
     [M.IsQuasicoherent] (n : ℕ) :
     Module.Finite R (Cohomology ((pushforward f).obj M) n) ↔
       Module.Finite R (Cohomology M n) :=
   Module.Finite.equiv_iff (cohomologyPushforwardBaseLinearEquivOfIsAffineHom f R M n)
 
-/-- Direct image along an affine morphism over `R` preserves the `R`-ranks of quasi-coherent
-cohomology, including the value zero assigned to modules of infinite rank. -/
+/-- Direct image along an affine morphism over {lean}`R` preserves the {lean}`R`-ranks of
+quasi-coherent cohomology, including the value zero assigned to modules of infinite rank. -/
 @[simp]
 theorem finrank_cohomology_pushforward_of_isAffineHom (M : X.Modules) [M.IsQuasicoherent]
     (n : ℕ) :
@@ -107,8 +109,8 @@ theorem finrank_cohomology_pushforward_of_isAffineHom (M : X.Modules) [M.IsQuasi
   f.finrank_cohomology_pushforward_of_isZeroHigherDirectImage R M
     (f.isZero_higherDirectImage_succ_of_isAffineHom M) n
 
-/-- Direct image along an affine morphism over a field `k` preserves the truncated Euler
-characteristic of a quasi-coherent module: `χ(Y, f_* M) = χ(X, M)`. -/
+/-- Direct image along an affine morphism over a field {lean}`k` preserves the truncated Euler
+characteristic of a quasi-coherent module: $`\chi(Y, f_* M) = \chi(X, M)`. -/
 @[simp]
 theorem eulerCharBelow_pushforward_of_isAffineHom (k : Type u) [Field k] [X.Over (Spec (.of k))]
     [Y.Over (Spec (.of k))] [f.IsOver (Spec (.of k))] (M : X.Modules) [M.IsQuasicoherent]

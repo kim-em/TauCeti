@@ -12,18 +12,22 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Finitenes
 import TauCeti.AlgebraicGeometry.Curves.Smooth
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 import TauCeti.AlgebraicGeometry.Pullback.FieldValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree on smooth proper curves
 
-On a proper integral scheme smooth of relative dimension one over a field `k`, principal
-divisors have degree zero and the Euler-characteristic degree `χ(L) - χ(𝒪_X)` of a line bundle
-is the degree of any of its divisors. On a connected smooth proper curve over a field, the
-Euler-characteristic degree of a tensor product is the sum of the degrees. The geometric
-hypotheses suffice: regularity gives integral local rings and discrete valuation rings in
-codimension one, relative dimension one bounds the codimension of every point by one
-(`TauCeti.AlgebraicGeometry.coheight_le_of_relativeDimensionLE_of_field`), and properness gives
-finite-dimensional first cohomology. No rational point or perfectness of the field is required.
+On a proper integral scheme smooth of relative dimension one over a field $`k`, principal divisors
+have degree zero and the Euler-characteristic degree $`\chi(L) - \chi(\mathcal{O}_X)` of a line
+bundle is the degree of any of its divisors. On a connected smooth proper curve over a field, the
+Euler-characteristic degree of a tensor product is the sum of the degrees. The geometric hypotheses
+suffice: regularity gives integral local rings and discrete valuation rings in codimension one,
+relative dimension one bounds the codimension of every point by one
+({name}`TauCeti.AlgebraicGeometry.coheight_le_of_relativeDimensionLE_of_field`), and properness
+gives finite-dimensional first cohomology. No rational point or perfectness of the field is
+required.
 
 The field-valued fibres of a smooth proper geometrically connected family of relative dimension
 one satisfy these hypotheses. Consequently degree is additive on the Picard group of every such
@@ -32,19 +36,21 @@ geometric fibre closed under tensor product.
 
 ## Main results
 
-* `SchemeWeilDivisor.relativeDegree_principalDivisor_of_smooth`: principal divisors on a proper
-  integral smooth curve have degree zero;
-* `InvertibleSheaf.eulerDegree_eq_relativeDegree_of_smooth`: on such a curve, the
-  Euler-characteristic degree of `𝒪_X(D)` is `Σ_y D(y) [κ(y) : k]`;
-* `LineBundleClass.eulerDegree_mul_of_smooth`: additivity on connected smooth proper curves;
-* `LineBundleClass.eulerDegree_mul_fieldValuedBaseChange`: additivity on all field-valued fibres
-  of a smooth proper geometrically connected family of curves.
+* {forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.relativeDegree_principalDivisor_of_smooth)}`SchemeWeilDivisor.relativeDegree_principalDivisor_of_smooth`:
+  principal divisors on a proper integral smooth curve have degree zero;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree_eq_relativeDegree_of_smooth)}`InvertibleSheaf.eulerDegree_eq_relativeDegree_of_smooth`:
+  on such a curve, the Euler-characteristic degree of $`\mathcal{O}_X(D)` is
+  $`\Sigma_y D(y) [\kappa(y) : k]`;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_mul_of_smooth)}`LineBundleClass.eulerDegree_mul_of_smooth`:
+  additivity on connected smooth proper curves;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_mul_fieldValuedBaseChange)}`LineBundleClass.eulerDegree_mul_fieldValuedBaseChange`:
+  additivity on all field-valued fibres of a smooth proper geometrically connected family of curves.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Corollary 6.10, Chapter III,
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Corollary 6.10, Chapter III,
   Proposition 9.3, and Chapter IV, Section 1.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.5.
 -/
 
@@ -63,9 +69,9 @@ namespace SchemeWeilDivisor
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsIntegral X]
   [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
 
-/-- **A principal divisor on a smooth proper curve has degree zero.** On a proper integral scheme
-smooth of relative dimension one over a field `k`, the divisor of a nonzero rational function
-has degree `Σ_y ord_y(f) [κ(y) : k] = 0`. -/
+/-- *A principal divisor on a smooth proper curve has degree zero.* On a proper integral scheme
+smooth of relative dimension one over a field {lean}`k`, the divisor of a nonzero rational function
+has degree $`\Sigma_y \operatorname{ord}_y(f) [\kappa(y) : k] = 0`. -/
 theorem relativeDegree_principalDivisor_of_smooth [IsNoetherian X]
     (f : Additive X.functionFieldˣ) :
     relativeDegree (X ↘ Spec (.of k))
@@ -83,9 +89,9 @@ namespace InvertibleSheaf
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsIntegral X]
   [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
 
-/-- **The degree of a line bundle on a smooth proper curve is the degree of its divisors.** On a
-proper integral scheme smooth of relative dimension one over a field `k`, a line bundle
-`L ≅ 𝒪_X(D)` has `χ(L) - χ(𝒪_X) = Σ_y D(y) [κ(y) : k]`. -/
+/-- *The degree of a line bundle on a smooth proper curve is the degree of its divisors.* On a
+proper integral scheme smooth of relative dimension one over a field {lean}`k`, a line bundle
+$`L \cong \mathcal{O}_X(D)` has $`\chi(L) - \chi(\mathcal{O}_X) = \Sigma_y D(y) [\kappa(y) : k]`. -/
 theorem eulerDegree_eq_relativeDegree_of_smooth [IsLocallyNoetherian X]
     [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
     {L : InvertibleSheaf X} {D : SchemeWeilDivisor X} (e : L.obj ≅ SchemeWeilDivisor.sheaf D) :

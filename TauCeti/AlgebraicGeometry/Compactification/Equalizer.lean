@@ -8,46 +8,55 @@ module
 public import TauCeti.AlgebraicGeometry.Compactification.FinitePresentation
 public import TauCeti.AlgebraicGeometry.Compactification.Strict
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equalizers of scheme compactifications
 
-Let `a b : C ⟶ D` be parallel morphisms of compactifications of `f : X ⟶ S`. Their ambient maps
-`C.Xbar ⟶ D.Xbar` agree after the proper, hence separated, map `D.p`, so their equalizer is a
-closed subscheme `E` of `C.Xbar`: the base change of the diagonal of `D.p` along the map
-`C.Xbar ⟶ D.Xbar ×_S D.Xbar` induced by the two ambient maps. Both ambient maps restrict to `D.j`
-on the interior, so `C.j` factors through `E`, and as `E ⟶ C.Xbar` is a monomorphism, `X` is the
-inverse image of the interior of `C` in `E`. Hence `X ⟶ E` is a quasi-compact open immersion and
-`E` is a compactification of `f` (`TauCeti.Compactification.equalizerFork`). It is the equalizer
-of `a` and `b` in the category of compactifications
-(`TauCeti.Compactification.equalizerForkIsLimit`), so this category has equalizers, and its
-inclusion into `C` is strict (`TauCeti.Compactification.strict_equalizerFork_ι`). The equalizer of
-a morphism with itself is its whole source.
+Let $`a b : C \longrightarrow D` be parallel morphisms of compactifications of
+$`f : X \longrightarrow S`. Their ambient maps
+$`\operatorname{Xbar}(C) \longrightarrow \operatorname{Xbar}(D)` agree after the proper, hence
+separated, map {name}`TauCeti.Compactification.p` of $`D`, so their equalizer is a closed subscheme
+$`E` of $`\operatorname{Xbar}(C)`: the base change of the diagonal of $`p_D` along the map
+$`\operatorname{Xbar}(C) \longrightarrow \operatorname{Xbar}(D) \times_S \operatorname{Xbar}(D)`
+induced by the two ambient maps. Both ambient maps restrict to $`j_D` on the interior, so
+$`j_C` factors through $`E`, and as $`E \longrightarrow \operatorname{Xbar}(C)` is a
+monomorphism, $`X` is the inverse image of the interior of $`C` in $`E`. Hence
+$`X \longrightarrow E` is a quasi-compact open immersion and $`E` is a compactification of $`f`
+({forward}`TauCeti.Compactification.equalizerFork`). It is the equalizer of $`a` and $`b` in the
+category of compactifications ({forward}`TauCeti.Compactification.equalizerForkIsLimit`), so this
+category has equalizers, and its inclusion into $`C` is strict
+({forward}`TauCeti.Compactification.strict_equalizerFork_ι`). The equalizer of a morphism with
+itself is its whole source.
 
-Over a finitely presented `C`, the equalizer is again finitely presented: the diagonal of the
-proper map `D.p` is locally of finite presentation, so `E ⟶ C.Xbar` is a closed immersion of
-finite presentation. Hence the finitely presented compactifications are closed under equalizers,
-so their full subcategory `TauCeti.FPCompactification f` has equalizers too, and any two parallel
-morphisms of finitely presented compactifications are equalized by a strict morphism out of a
-finitely presented compactification
-(`TauCeti.FPCompactification.exists_strict_comp_eq_comp`). Unlike the strict equalizing morphism
-out of a dense common refinement (`TauCeti.Compactification.exists_strict_comp_eq_comp`), this
-construction needs no schematic closure and no hypothesis on `S`; schematic closures need not be
-finitely presented over a non-noetherian base.
+Over a finitely presented $`C`, the equalizer is again finitely presented: the diagonal of the
+proper map $`p_D` is locally of finite presentation, so
+$`E \longrightarrow \operatorname{Xbar}(C)` is a closed immersion of finite presentation. Hence the
+finitely presented compactifications are closed under equalizers, so their full subcategory
+{forward_lean}`TauCeti.FPCompactification f` has equalizers too, and any two parallel morphisms of
+finitely presented compactifications are equalized by a strict morphism out of a finitely presented
+compactification ({forward}`TauCeti.FPCompactification.exists_strict_comp_eq_comp`). Unlike the
+strict equalizing morphism out of a dense common refinement
+({name}`TauCeti.Compactification.exists_strict_comp_eq_comp`), this construction needs no schematic
+closure and no hypothesis on $`S`; schematic closures need not be finitely presented over a
+non-noetherian base.
 
 ## Main declarations
 
-* `TauCeti.Compactification.equalizerFork`, `TauCeti.Compactification.equalizerForkIsLimit`: the
-  equalizer of two parallel morphisms of compactifications.
-* `TauCeti.Compactification.strict_ι_of_isLimit`, `TauCeti.Compactification.strict_equalizer_ι`:
-  equalizer inclusions are strict.
-* `TauCeti.FPCompactification.exists_strict_comp_eq_comp`: parallel morphisms of finitely
+* {forward}`TauCeti.Compactification.equalizerFork`,
+  {forward}`TauCeti.Compactification.equalizerForkIsLimit`: the equalizer of two parallel morphisms
+  of compactifications.
+* {forward}`TauCeti.Compactification.strict_ι_of_isLimit`,
+  {forward}`TauCeti.Compactification.strict_equalizer_ι`: equalizer inclusions are strict.
+* {forward}`TauCeti.FPCompactification.exists_strict_comp_eq_comp`: parallel morphisms of finitely
   presented compactifications are equalized by a strict morphism of finitely presented
   compactifications.
 
 ## References
 
-* B. Zavyalov, *Mod-p Poincaré duality in p-adic analytic geometry*, Ann. of Math. 201 (2025),
+* B. Zavyalov, _Mod-p Poincaré duality in p-adic analytic geometry_, Ann. of Math. 201 (2025),
   arXiv:2111.01830, Corollary 2.1.5 and its proof.
 * The Stacks Project, tag 01KM, for the equalizer of morphisms into a separated scheme, and
   tag 0818, for the finite presentation of the diagonal.
@@ -81,9 +90,9 @@ subscheme of the source ambient scheme. -/
 instance isClosedImmersion_equalizer_ι_hom_h : IsClosedImmersion (equalizer.ι a.hom.h b.hom.h) :=
   isClosedImmersion_equalizer_ι D.p (hom_h_comp_p_eq a b)
 
-/-- The interior `X` is the inverse image of the interior of `C` in the equalizer of the ambient
-maps: the square formed by the factorization of `C.j` through the equalizer, the inclusion of the
-equalizer and the identity of `X` is cartesian. -/
+/-- The interior {lean}`X` is the inverse image of the interior of {lean}`C` in the equalizer of the
+ambient maps: the square formed by the factorization of {lean}`C.j` through the equalizer, the
+inclusion of the equalizer and the identity of {lean}`X` is cartesian. -/
 theorem isPullback_equalizer_lift :
     IsPullback (𝟙 X) (equalizer.lift C.j (j_comp_hom_h_eq a b)) C.j
       (equalizer.ι a.hom.h b.hom.h) :=
@@ -96,8 +105,9 @@ instance isOpenImmersion_equalizer_lift :
 instance quasiCompact_equalizer_lift : QuasiCompact (equalizer.lift C.j (j_comp_hom_h_eq a b)) :=
   MorphismProperty.of_isPullback (isPullback_equalizer_lift a b) inferInstance
 
-/-- The equalizer of two parallel morphisms `a b : C ⟶ D` of compactifications: the closed
-subscheme of `C.Xbar` on which the two ambient maps agree, with the interior of `C`. -/
+/-- The equalizer of two parallel morphisms $`a b : C \longrightarrow D` of compactifications: the
+closed subscheme of {lean}`C.Xbar` on which the two ambient maps agree, with the interior of
+{lean}`C`. -/
 -- The ambient scheme and maps must compute when elaborating the dependent projection formulas.
 @[expose, implicit_reducible]
 noncomputable def equalizerFork : Fork a b :=
@@ -126,14 +136,15 @@ theorem equalizerFork_pt_p : (equalizerFork a b).pt.p = equalizer.ι a.hom.h b.h
 theorem equalizerFork_ι_hom_h : (equalizerFork a b).ι.hom.h = equalizer.ι a.hom.h b.hom.h :=
   (rfl)
 
-/-- The inclusion of the equalizer of `a` and `b` is a closed immersion of ambient schemes. -/
+/-- The inclusion of the equalizer of {lean}`a` and {lean}`b` is a closed immersion of ambient
+schemes. -/
 instance isClosedImmersion_equalizerFork_ι_hom_h :
     IsClosedImmersion (equalizerFork a b).ι.hom.h :=
   isClosedImmersion_equalizer_ι_hom_h a b
 
-/-- `equalizerFork a b` is the equalizer of `a` and `b` in the category of compactifications:
-a morphism `k : E ⟶ C` with `k ≫ a = k ≫ b` factors through it, via the factorization of the
-ambient map of `k` through the equalizer of the ambient maps. -/
+/-- {lean}`equalizerFork a b` is the equalizer of {lean}`a` and {lean}`b` in the category of
+compactifications: a morphism $`k : E \longrightarrow C` with $`k \gg a = k \gg b` factors through
+it, via the factorization of the ambient map of $`k` through the equalizer of the ambient maps. -/
 noncomputable def equalizerForkIsLimit : IsLimit (equalizerFork a b) :=
   Fork.IsLimit.mk' _ fun s ↦
     have hs : s.ι.hom.h ≫ a.hom.h = s.ι.hom.h ≫ b.hom.h := by

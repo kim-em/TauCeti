@@ -10,58 +10,66 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic
 import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveLine.Basic
 import TauCeti.AlgebraicGeometry.Curves.Genus.Zero
 import TauCeti.AlgebraicGeometry.Curves.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth rational curves on surfaces
 
-Let `X` be a smooth projective surface over a field `k`, with canonical class
-`K = [det Ω_{X/k}]`, and let `C ⊆ X` be a smooth geometrically connected curve, given as an
-effective Cartier divisor. The adjunction formula `2g(C) - 2 = C · C + C · K` reads, for a smooth
-rational curve `C ≅ ℙ¹_k`, as `C · C + C · K = -2`.
+Let $`X` be a smooth projective surface over a field $`k`, with canonical class
+$`K = [\det \Omega_{X/k}]`, and let $`C \subseteq X` be a smooth geometrically connected curve,
+given as an effective Cartier divisor. The adjunction formula $`2g(C) - 2 = C \cdot C + C \cdot K`
+reads, for a smooth rational curve $`C \cong \mathbb{P}^1_k`, as $`C \cdot C + C \cdot K = -2`.
 
-When `C` is orthogonal to the canonical class, `C · K = 0`, adjunction says that `C · C = 2g(C) - 2`
-is determined by the genus. This applies to every curve on a surface whose canonical class is
-numerically trivial, such as a K3, abelian or Enriques surface: there `K` is zero or of finite
-order in the Picard group, hence numerically trivial
-(`TauCeti.AlgebraicGeometry.Chow.numericallyEquivalent_one_of_isOfFinOrder`). On such a surface
+When $`C` is orthogonal to the canonical class, $`C \cdot K = 0`, adjunction says that
+$`C \cdot C = 2g(C) - 2` is determined by the genus. This applies to every curve on a surface whose
+canonical class is numerically trivial, such as a K3, abelian or Enriques surface: there $`K` is
+zero or of finite order in the Picard group, hence numerically trivial
+({name}`TauCeti.AlgebraicGeometry.Chow.numericallyEquivalent_one_of_isOfFinOrder`). On such a
+surface
 
-* every smooth geometrically connected curve has `C · C ≥ -2`;
-* such a curve has negative square exactly when it has genus zero, and then `C · C = -2`;
+* every smooth geometrically connected curve has $`C \cdot C \ge -2`;
+* such a curve has negative square exactly when it has genus zero, and then $`C \cdot C = -2`;
 * over an algebraically closed field, the smooth connected curves of negative square are exactly
-  the smooth rational curves `C ≅ ℙ¹_k`, and each of them has square `-2`.
+  the smooth rational curves $`C \cong \mathbb{P}^1_k`, and each of them has square $`-2`.
 
-On an Enriques or K3 surface the smooth rational curves are the *nodal curves*, and their classes
-are roots of the intersection lattice, of square `-2`. Only smooth curves are treated here:
-extending the bound `C · C ≥ -2` to singular integral curves needs the arithmetic-genus form of
-adjunction.
+On an Enriques or K3 surface the smooth rational curves are the _nodal curves_, and their classes
+are roots of the intersection lattice, of square $`-2`. Only smooth curves are treated here:
+extending the bound $`C \cdot C \ge -2` to singular integral curves needs the arithmetic-genus form
+of adjunction.
 
 ## Main results
 
-All in the namespace `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`, for an effective
-Cartier divisor `C` on a smooth projective surface over `k`:
+All in the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`, for an
+effective Cartier divisor $`C` on a smooth projective surface over $`k`:
 
-* `classIntersectionNumber_self_add_classIntersectionNumber_eq_neg_two`: if `C ≅ ℙ¹_k`, then
-  `C · C + C · K = -2`.
-* `classIntersectionNumber_self_eq_neg_two`: if `C ≅ ℙ¹_k` and `C · K = 0`, then `C · C = -2`.
-* `classIntersectionNumber_self_eq_neg_two_of_isOfFinOrder`: if `C ≅ ℙ¹_k` and `K` has finite
-  order in the Picard group of the integral surface, as on an Enriques or K3 surface, then
-  `C · C = -2`.
-* `classIntersectionNumber_self_eq_two_mul_genus_sub_two`: if `C` is smooth and geometrically
-  connected and `C · K = 0`, then `C · C = 2g(C) - 2`.
-* `neg_two_le_classIntersectionNumber_self`,
-  `classIntersectionNumber_self_neg_iff_genus_eq_zero` and
-  `classIntersectionNumber_self_eq_neg_two_iff_genus_eq_zero`: such a curve has `C · C ≥ -2`, and
-  `C · C < 0` exactly when `g(C) = 0`, exactly when `C · C = -2`.
-* `classIntersectionNumber_self_neg_iff_exists_iso_projectiveLine`: over an algebraically closed
-  field, such a curve has negative square exactly when it is isomorphic to `ℙ¹_k`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.classIntersectionNumber_self_add_classIntersectionNumber_eq_neg_two)}`classIntersectionNumber_self_add_classIntersectionNumber_eq_neg_two`:
+  if $`C \cong \mathbb{P}^1_k`, then $`C \cdot C + C \cdot K = -2`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.classIntersectionNumber_self_eq_neg_two)}`classIntersectionNumber_self_eq_neg_two`:
+  if $`C \cong \mathbb{P}^1_k` and $`C \cdot K = 0`, then $`C \cdot C = -2`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.classIntersectionNumber_self_eq_neg_two_of_isOfFinOrder)}`classIntersectionNumber_self_eq_neg_two_of_isOfFinOrder`:
+  if $`C \cong \mathbb{P}^1_k` and $`K` has finite order in the Picard group of the integral
+  surface, as on an Enriques or K3 surface, then $`C \cdot C = -2`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.classIntersectionNumber_self_eq_two_mul_genus_sub_two)}`classIntersectionNumber_self_eq_two_mul_genus_sub_two`:
+  if $`C` is smooth and geometrically connected and $`C \cdot K = 0`, then $`C \cdot C = 2g(C) - 2`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.neg_two_le_classIntersectionNumber_self)}`neg_two_le_classIntersectionNumber_self`,
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.classIntersectionNumber_self_neg_iff_genus_eq_zero)}`classIntersectionNumber_self_neg_iff_genus_eq_zero`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.classIntersectionNumber_self_eq_neg_two_iff_genus_eq_zero)}`classIntersectionNumber_self_eq_neg_two_iff_genus_eq_zero`:
+  such a curve has $`C \cdot C \ge -2`, and $`C \cdot C < 0` exactly when $`g(C) = 0`, exactly when
+  $`C \cdot C = -2`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.classIntersectionNumber_self_neg_iff_exists_iso_projectiveLine)}`classIntersectionNumber_self_neg_iff_exists_iso_projectiveLine`:
+  over an algebraically closed field, such a curve has negative square exactly when it is isomorphic
+  to $`\mathbb{P}^1_k`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Proposition 1.5.
-* I. Dolgachev, *A brief introduction to Enriques surfaces*, §4.
-* The negative-curve case analysis by adjunction follows
-  `classIntersectionNumber_self_neg_iff_of_anticanonical` in
-  [QPainleve's negative-curve file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/NegativeCurve.lean)
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Proposition 1.5.
+* I. Dolgachev, _A brief introduction to Enriques surfaces_, §4.
+* The negative-curve case analysis by adjunction follows the lemma characterizing negative
+  self-intersection of curves off an anticanonical divisor in [QPainleve's negative-curve
+  file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/NegativeCurve.lean)
   (Apache-2.0), which treats curves off an anticanonical divisor on a rational surface.
 -/
 
@@ -86,9 +94,9 @@ local notation "ω" =>
 local notation "B" => classIntersectionNumber k X
 
 include e in
-/-- **Adjunction for a smooth rational curve.** If `C = V(I)` is an effective Cartier divisor on a
-smooth projective surface `X` over `k` and `C ≅ ℙ¹_k` over `k`, then `C · C + C · K = -2`, where
-`K` is the canonical class of `X`. -/
+/-- *Adjunction for a smooth rational curve.* If $`C = V(I)` is an effective Cartier divisor on a
+smooth projective surface {lean}`X` over {lean}`k` and $`C \cong \mathbb{P}^1_k` over {lean}`k`,
+then $`C \cdot C + C \cdot K = -2`, where $`K` is the canonical class of {lean}`X`. -/
 theorem classIntersectionNumber_self_add_classIntersectionNumber_eq_neg_two :
     haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
     let a := (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹
@@ -104,10 +112,10 @@ theorem classIntersectionNumber_self_add_classIntersectionNumber_eq_neg_two :
   exact h.symm
 
 include e in
-/-- **Smooth rational curves orthogonal to the canonical class have square `-2`.** If
-`C ≅ ℙ¹_k` is an effective Cartier divisor on a smooth projective surface over `k` with
-`C · K = 0`, for instance on a surface with numerically trivial canonical class, then
-`C · C = -2`. -/
+/-- *Smooth rational curves orthogonal to the canonical class have square $`-2`.* If
+$`C \cong \mathbb{P}^1_k` is an effective Cartier divisor on a smooth projective surface over
+{lean}`k` with $`C \cdot K = 0`, for instance on a surface with numerically trivial canonical class,
+then $`C \cdot C = -2`. -/
 theorem classIntersectionNumber_self_eq_neg_two :
     haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
     let a := (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹
@@ -119,9 +127,10 @@ theorem classIntersectionNumber_self_eq_neg_two :
   linarith
 
 include e in
-/-- **Nodal curves have square `-2`.** On an integral smooth projective surface over `k` whose
-canonical class `K` has finite order in the Picard group, such as an Enriques surface (`2K = 0`)
-or a K3 surface (`K = 0`), every smooth rational curve `C ≅ ℙ¹_k` has `C · C = -2`. -/
+/-- *Nodal curves have square $`-2`.* On an integral smooth projective surface over {lean}`k` whose
+canonical class $`K` has finite order in the Picard group, such as an Enriques surface ($`2K = 0`)
+or a K3 surface ($`K = 0`), every smooth rational curve $`C \cong \mathbb{P}^1_k` has
+$`C \cdot C = -2`. -/
 theorem classIntersectionNumber_self_eq_neg_two_of_isOfFinOrder [IsIntegral X] :
     haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
     let a := (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹
@@ -148,9 +157,9 @@ local notation "ω" =>
   FiniteLocallyFreeSheaf.det (FiniteLocallyFreeSheaf.relativeDifferentials k X)
 local notation "B" => classIntersectionNumber k X
 
-/-- **Self-intersection of a smooth curve orthogonal to the canonical class.** If `C` is a smooth
-geometrically connected effective Cartier curve on a smooth projective surface over `k` with
-`C · K = 0`, then `C · C = 2g(C) - 2`. -/
+/-- *Self-intersection of a smooth curve orthogonal to the canonical class.* If $`C` is a smooth
+geometrically connected effective Cartier curve on a smooth projective surface over {lean}`k` with
+$`C \cdot K = 0`, then $`C \cdot C = 2g(C) - 2`. -/
 theorem classIntersectionNumber_self_eq_two_mul_genus_sub_two :
     haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
     haveI := Scheme.IsProjectiveOver.of_isClosedImmersion k I.subschemeι
@@ -162,9 +171,9 @@ theorem classIntersectionNumber_self_eq_two_mul_genus_sub_two :
   simp only [a] at hK ⊢
   linarith
 
-/-- **Smooth curves orthogonal to the canonical class have square at least `-2`.** If `C` is a
-smooth geometrically connected effective Cartier curve on a smooth projective surface over `k` with
-`C · K = 0`, then `C · C ≥ -2`. -/
+/-- *Smooth curves orthogonal to the canonical class have square at least $`-2`.* If $`C` is a
+smooth geometrically connected effective Cartier curve on a smooth projective surface over {lean}`k`
+with $`C \cdot K = 0`, then $`C \cdot C \ge -2`. -/
 theorem neg_two_le_classIntersectionNumber_self :
     haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
     let a := (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹
@@ -174,9 +183,9 @@ theorem neg_two_le_classIntersectionNumber_self :
   simp only [a] at h ⊢
   omega
 
-/-- **Negative smooth curves orthogonal to the canonical class have genus zero.** If `C` is a
-smooth geometrically connected effective Cartier curve on a smooth projective surface over `k` with
-`C · K = 0`, then `C · C < 0` exactly when `C` has genus zero. -/
+/-- *Negative smooth curves orthogonal to the canonical class have genus zero.* If $`C` is a smooth
+geometrically connected effective Cartier curve on a smooth projective surface over {lean}`k` with
+$`C \cdot K = 0`, then $`C \cdot C < 0` exactly when $`C` has genus zero. -/
 theorem classIntersectionNumber_self_neg_iff_genus_eq_zero :
     haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
     haveI := Scheme.IsProjectiveOver.of_isClosedImmersion k I.subschemeι
@@ -187,9 +196,9 @@ theorem classIntersectionNumber_self_neg_iff_genus_eq_zero :
   simp only [a] at h ⊢
   omega
 
-/-- **The square `-2` characterizes genus zero.** If `C` is a smooth geometrically connected
-effective Cartier curve on a smooth projective surface over `k` with `C · K = 0`, then
-`C · C = -2` exactly when `C` has genus zero. -/
+/-- *The square $`-2` characterizes genus zero.* If $`C` is a smooth geometrically connected
+effective Cartier curve on a smooth projective surface over {lean}`k` with $`C \cdot K = 0`, then
+$`C \cdot C = -2` exactly when $`C` has genus zero. -/
 theorem classIntersectionNumber_self_eq_neg_two_iff_genus_eq_zero :
     haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
     haveI := Scheme.IsProjectiveOver.of_isClosedImmersion k I.subschemeι
@@ -200,11 +209,11 @@ theorem classIntersectionNumber_self_eq_neg_two_iff_genus_eq_zero :
   simp only [a] at h ⊢
   omega
 
-/-- **Negative smooth curves are the smooth rational curves.** Let `k` be algebraically closed and
-let `C` be a smooth connected effective Cartier curve on a smooth projective surface over `k` with
-`C · K = 0`, for instance on a surface with numerically trivial canonical class. Then `C · C < 0`
-exactly when `C ≅ ℙ¹_k` over `k`, and in that case `C · C = -2`
-(`classIntersectionNumber_self_eq_neg_two`). -/
+/-- *Negative smooth curves are the smooth rational curves.* Let {lean}`k` be algebraically closed
+and let $`C` be a smooth connected effective Cartier curve on a smooth projective surface over
+{lean}`k` with $`C \cdot K = 0`, for instance on a surface with numerically trivial canonical class.
+Then $`C \cdot C < 0` exactly when $`C \cong \mathbb{P}^1_k` over {lean}`k`, and in that case
+$`C \cdot C = -2` ({name}`classIntersectionNumber_self_eq_neg_two`). -/
 theorem classIntersectionNumber_self_neg_iff_exists_iso_projectiveLine [IsAlgClosed k] :
     haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
     let a := (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹

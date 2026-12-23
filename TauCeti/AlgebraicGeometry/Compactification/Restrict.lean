@@ -8,15 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.Compactification.DenseReplacement.Basic
 public import TauCeti.AlgebraicGeometry.Compactification.Uniqueness
 public import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting scheme compactifications over opens of the base
 
-A compactification `X ⟶ Xbar ⟶ S` of `f : X ⟶ S` restricts over an open `U` of `S` to a
-compactification of Mathlib's restriction `f ∣_ U : f ⁻¹ᵁ U ⟶ U`. The ambient scheme is the open
-subscheme `p ⁻¹ᵁ U` of `Xbar`, the proper map is `p ∣_ U`, and the interior map is the
-restriction of `j`. Unlike the base change along the inclusion of `U`, no pullback is formed: the
-restricted compactification lives on the open subschemes themselves.
+A compactification {forward_lean (ns := TauCeti.Compactification.Hom)}`X ⟶ Xbar ⟶ S` of
+$`f : X \longrightarrow S` restricts over an open $`U` of $`S` to a compactification of Mathlib's
+restriction $`f|_U : f^{-1}(U) \longrightarrow U`. The ambient scheme is the open subscheme
+$`p^{-1}(U)` of {forward_lean (ns := TauCeti.Compactification.Hom)}`Xbar`, the proper map is
+{forward_lean}`p ∣_ U`, and the interior map is the restriction of $`j`. Unlike the base change
+along the inclusion of $`U`, no pullback is formed: the restricted compactification lives on the
+open subschemes themselves.
 
 Both squares comparing the restricted and original maps are cartesian, so the restricted interior
 is again a quasi-compact open immersion and restriction preserves scheme-theoretic density (an
@@ -27,16 +32,19 @@ canonically isomorphic to the restriction of the dense replacement.
 
 ## Main declarations
 
-* `TauCeti.Compactification.restrict`: the restriction of a compactification over a base open.
-* `TauCeti.Compactification.restrictFunctor`: restriction as a functor of compactifications.
-* `TauCeti.DenseCompactification.restrictFunctor`: its restriction to dense compactifications.
-* `TauCeti.Compactification.denseReplacementRestrictIso`: restriction commutes with dense
+* {forward}`TauCeti.Compactification.restrict`: the restriction of a compactification over a base
+  open.
+* {forward}`TauCeti.Compactification.restrictFunctor`: restriction as a functor of
+  compactifications.
+* {forward}`TauCeti.DenseCompactification.restrictFunctor`: its restriction to dense
+  compactifications.
+* {forward}`TauCeti.Compactification.denseReplacementRestrictIso`: restriction commutes with dense
   replacement.
 
 ## References
 
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
-* The Stacks Project, Section 29.7, *Scheme theoretic closure and density* (tag 01RB).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
+* The Stacks Project, Section 29.7, _Scheme theoretic closure and density_ (tag 01RB).
 -/
 
 public section
@@ -51,7 +59,8 @@ variable {X S : Scheme.{u}} {f : X ⟶ S} (U : S.Opens)
 
 namespace Compactification
 
-/-- The preimage of a base open under `f` is its preimage under the factorization `j ≫ p`. -/
+/-- The preimage of a base open under {lean}`f` is its preimage under the factorization $`j \gg p`.
+-/
 theorem preimage_eq_j_preimage_p_preimage (C : Compactification f) :
     f ⁻¹ᵁ U = C.j ⁻¹ᵁ C.p ⁻¹ᵁ U := by
   rw [← Scheme.Hom.comp_preimage, C.obj.ι_π]
@@ -70,9 +79,9 @@ private theorem isPullback_restrictJ (C : Compactification f) :
       (f ⁻¹ᵁ U).ι (C.p ⁻¹ᵁ U).ι C.j :=
   C.j.isPullback_resLE_of_eq _ (C.preimage_eq_j_preimage_p_preimage U)
 
-/-- Restrict a compactification of `f` over an open `U` of the base. The compactification of
-`f ∣_ U` has ambient scheme `C.p ⁻¹ᵁ U`, interior map the restriction of `C.j`, and proper map
-`C.p ∣_ U`. -/
+/-- Restrict a compactification of {lean}`f` over an open {lean}`U` of the base. The
+compactification of {lean}`f ∣_ U` has ambient scheme {lean}`C.p ⁻¹ᵁ U`, interior map the
+restriction of {lean}`C.j`, and proper map {lean}`C.p ∣_ U`. -/
 -- Exposure and implicit reducibility keep dependent projection formulas usable across modules.
 -- Keep the exposed data explicit; only proof blocks can refer to the private helper.
 @[expose, implicit_reducible] def restrict (C : Compactification f) :
@@ -139,7 +148,7 @@ instance {C D : Compactification f} (h : C ⟶ D) [IsClosedImmersion h.hom.h] :
     (inferInstance : IsClosedImmersion h.hom.h)
 
 variable (f) in
-/-- Restriction over a base open acts functorially on all compactifications of `f`. -/
+/-- Restriction over a base open acts functorially on all compactifications of {lean}`f`. -/
 -- The object equations must remain available when elaborating dependent morphism formulas.
 @[expose, implicit_reducible, simps obj map]
 def restrictFunctor : Compactification f ⥤ Compactification (f ∣_ U) where

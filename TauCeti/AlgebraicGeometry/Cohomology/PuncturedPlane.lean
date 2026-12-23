@@ -11,34 +11,40 @@ public import TauCeti.AlgebraicGeometry.Cohomology.OpenImmersion
 public import TauCeti.AlgebraicGeometry.PuncturedAffineSpace
 import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 import TauCeti.CategoryTheory.Sites.SheafCohomology.SectionsQuotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The punctured plane has nonzero first cohomology
 
-Let `R` be a nonzero commutative ring. The punctured plane `𝔸²_R ∖ {0}` is covered by the two
-basic opens `D(x)` and `D(y)` of `𝔸²_R = Spec R[x, y]`, with intersection `D(xy)`. Its first
-cohomology with coefficients in the structure sheaf is the cokernel of the difference of the
-restriction maps `R[x, y]_x × R[x, y]_y → R[x, y]_{xy}`, and `1 / (xy)` is not in the image: a
-Laurent polynomial in the image has no monomial with both exponents negative. So
-`H¹(𝔸²_R ∖ {0}, 𝒪) ≠ 0`, and since quasi-coherent sheaves on affine schemes have no higher
-cohomology, `𝔸²_R ∖ {0}` is not affine.
+Let $`R` be a nonzero commutative ring. The punctured plane $`\mathbb{A}^2_R \setminus \{0\}` is
+covered by the two basic opens $`D(x)` and $`D(y)` of
+$`\mathbb{A}^2_R = \operatorname{Spec} R[x, y]`, with intersection $`D(xy)`. Its first cohomology
+with coefficients in the structure sheaf is the cokernel of the difference of the restriction maps
+$`R[x, y]_x \times R[x, y]_y \to R[x, y]_{xy}`, and $`1 / (xy)` is not in the image: a Laurent
+polynomial in the image has no monomial with both exponents negative. So
+$`H^1(\mathbb{A}^2_R \setminus \{0\}, \mathcal{O}) \neq 0`, and since quasi-coherent sheaves on
+affine schemes have no higher cohomology, $`\mathbb{A}^2_R \setminus \{0\}` is not affine.
 
 The input is the degree-zero end of the Mayer-Vietoris sequence of the two opens, which is the
-two-set Čech computation: if `H¹(U ⊔ V, M) = 0`, every section of `M` over `U ⊓ V` is the
-difference of restrictions of sections over `U` and over `V`
-(`TauCeti.CategoryTheory.mayerVietorisSectionClass_eq_zero_iff`).
+two-set Čech computation: if $`H^1(U \sqcup V, M) = 0`, every section of $`M` over $`U \sqcap V` is
+the difference of restrictions of sections over $`U` and over $`V`
+({name}`TauCeti.CategoryTheory.mayerVietorisSectionClass_eq_zero_iff`).
 
 ## Main declarations
 
-* `TauCeti.PuncturedAffineSpace.nontrivial_cohomologyOn_one_puncturedPlane`: on the open subset
-  `𝔸²_R ∖ {0}` of `𝔸²_R`, `H¹(𝔸²_R ∖ {0}, 𝒪) ≠ 0`;
-* `TauCeti.PuncturedAffineSpace.nontrivial_cohomology_one_puncturedPlane`: the same for the
-  structure sheaf of the open subscheme `𝔸²_R ∖ {0}`;
-* `TauCeti.PuncturedAffineSpace.not_isAffine_puncturedPlane`: `𝔸²_R ∖ {0}` is not affine.
+* {forward}`TauCeti.PuncturedAffineSpace.nontrivial_cohomologyOn_one_puncturedPlane`: on the open
+  subset $`\mathbb{A}^2_R \setminus \{0\}` of $`\mathbb{A}^2_R`,
+  $`H^1(\mathbb{A}^2_R \setminus \{0\}, \mathcal{O}) \neq 0`;
+* {forward}`TauCeti.PuncturedAffineSpace.nontrivial_cohomology_one_puncturedPlane`: the same for the
+  structure sheaf of the open subscheme $`\mathbb{A}^2_R \setminus \{0\}`;
+* {forward}`TauCeti.PuncturedAffineSpace.not_isAffine_puncturedPlane`:
+  $`\mathbb{A}^2_R \setminus \{0\}` is not affine.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise III.4.3.
+* R. Hartshorne, _Algebraic Geometry_, Exercise III.4.3.
 -/
 
 public section
@@ -57,8 +63,9 @@ open MvPolynomial
 
 variable {R : Type u} [CommRing R]
 
-/-- In `R[x, y]` over a nonzero ring, `(xy)ᵏ xᵐ yⁿ` is not `(xy)ᵏ (x yⁿ⁺¹ p + xᵐ⁺¹ y q)`: the
-monomial `x^(k + m) y^(k + n)` has coefficient one on the left and zero on the right. -/
+/-- In $`R[x, y]` over a nonzero ring, $`(xy)^k x^m y^n` is not
+$`(xy)^k (x y^{n+1} p + x^{m+1} y q)`: the monomial $`x^{k + m} y^{k + n}` has coefficient one on
+the left and zero on the right. -/
 private theorem pow_mul_ne_pow_mul [Nontrivial R] (k m n : ℕ) (p q : MvPolynomial (Fin 2) R) :
     (X 0 * X 1) ^ k * (X 0 ^ m * X 1 ^ n) ≠
       (X 0 * X 1) ^ k * (X 0 * X 1 ^ (n + 1) * p + X 0 ^ (m + 1) * X 1 * q) := by
@@ -86,10 +93,11 @@ private theorem pow_mul_ne_pow_mul [Nontrivial R] (k m n : ℕ) (p q : MvPolynom
     hzero _ _ _ (.inl (by omega)), hmon] at h
   simp [e] at h
 
-/-- If `1 / (xy)` in a localization `D` of `A` away from `xy` is the difference of the images of
-elements of localizations `B` away from `x` and `C` away from `y`, under maps compatible with the
-maps from `A`, then clearing denominators gives `(xy)ᵏ xᵐ yⁿ = (xy)ᵏ (x yⁿ⁺¹ p + xᵐ⁺¹ y q)` in `A`
-for some `k`, `m`, `n`, `p` and `q`. -/
+/-- If $`1 / (xy)` in a localization {lean}`D` of {lean}`A` away from $`xy` is the difference of the
+images of elements of localizations {lean}`B` away from {lean}`x` and {name}`C` away from {lean}`y`,
+under maps compatible with the maps from {lean}`A`, then clearing denominators gives
+$`(xy)^k x^m y^n = (xy)^k (x y^{n+1} p + x^{m+1} y q)` in {lean}`A` for some $`k`, $`m`, $`n`, $`p`
+and $`q`. -/
 private theorem exists_eq_of_sub_eq_invSelf {A B C D : Type*} [CommRing A] [CommRing B]
     [CommRing C] [CommRing D] [Algebra A B] [Algebra A C] [Algebra A D] {x y : A}
     [IsLocalization.Away x B] [IsLocalization.Away y C] [IsLocalization.Away (x * y) D]
@@ -115,13 +123,14 @@ private theorem exists_eq_of_sub_eq_invSelf {A B C D : Type*} [CommRing A] [Comm
   exact ⟨k, m, n, p, -q, hk⟩
 
 variable (R) in
-/-- The global function `X i` on `𝔸²_R = Spec R[x, y]`. -/
+/-- The global function {lean}`(X i : MvPolynomial (Fin 2) R)` on
+$`\mathbb{A}^2_R = \operatorname{Spec} R[x, y]`. -/
 private abbrev coordinate (i : Fin 2) :
     Γ(Spec (.of (MvPolynomial (Fin 2) R)), ⊤) :=
   (Scheme.ΓSpecIso (.of (MvPolynomial (Fin 2) R))).inv (X i)
 
 variable (R) in
-/-- The punctured plane is the union of the basic opens `D(x)` and `D(y)`. -/
+/-- The punctured plane is the union of the basic opens $`D(x)` and $`D(y)`. -/
 private theorem basicOpen_sup_basicOpen :
     (Spec (.of (MvPolynomial (Fin 2) R))).basicOpen (coordinate R 0) ⊔
         (Spec (.of (MvPolynomial (Fin 2) R))).basicOpen (coordinate R 1) =
@@ -130,8 +139,10 @@ private theorem basicOpen_sup_basicOpen :
   exact le_antisymm (sup_le (le_iSup_of_le 0 le_rfl) (le_iSup_of_le 1 le_rfl))
     (iSup_le (Fin.forall_fin_two.mpr ⟨le_sup_left, le_sup_right⟩))
 
-/-- **The punctured plane is not cohomologically trivial.** Over a nonzero ring `R`, the first
-cohomology of the structure sheaf of `𝔸²_R` on the open subset `𝔸²_R ∖ {0}` is nonzero. -/
+/-- *The punctured plane is not cohomologically trivial.* Over a nonzero ring {lean}`R`, the first
+cohomology of the structure sheaf of $`\mathbb{A}^2_R` on the open subset
+$`\mathbb{A}^2_R \setminus \{0\}` is nonzero.
+-/
 theorem nontrivial_cohomologyOn_one_puncturedPlane [Nontrivial R] :
     Nontrivial (AlgebraicGeometry.Scheme.Modules.cohomologyOn
       (SheafOfModules.unit (Spec (.of (MvPolynomial (Fin 2) R))).ringCatSheaf) 1
@@ -174,8 +185,9 @@ theorem nontrivial_cohomologyOn_one_puncturedPlane [Nontrivial R] :
   simp only [map_mul, map_pow, map_add, x, y, coordinate, Iso.inv_hom_id_apply] at h'
   exact pow_mul_ne_pow_mul k m n _ _ h'
 
-/-- **The punctured plane has nonzero first cohomology.** Over a nonzero ring `R`, the first
-cohomology `H¹(𝔸²_R ∖ {0}, 𝒪)` of the structure sheaf of the punctured plane is nonzero. -/
+/-- *The punctured plane has nonzero first cohomology.* Over a nonzero ring {lean}`R`, the first
+cohomology $`H^1(\mathbb{A}^2_R \setminus \{0\}, \mathcal{O})` of the structure sheaf of the
+punctured plane is nonzero. -/
 theorem nontrivial_cohomology_one_puncturedPlane [Nontrivial R] :
     Nontrivial (AlgebraicGeometry.Scheme.Modules.Cohomology
       (SheafOfModules.unit (puncturedAffineSpace R (Fin 2)).left.ringCatSheaf) 1) := by
@@ -188,8 +200,9 @@ theorem nontrivial_cohomology_one_puncturedPlane [Nontrivial R] :
     (Scheme.Modules.restrictUnitIso W.ι)).symm ≪≫
       e.symm).addCommGroupIsoToAddEquiv.toEquiv.nontrivial
 
-/-- **The punctured plane is not affine.** Over a nonzero ring `R`, `𝔸²_R ∖ {0}` is not an affine
-scheme, since its structure sheaf has nonzero first cohomology. -/
+/-- *The punctured plane is not affine.* Over a nonzero ring {lean}`R`,
+$`\mathbb{A}^2_R \setminus \{0\}` is not an affine scheme, since its structure sheaf has nonzero
+first cohomology. -/
 theorem not_isAffine_puncturedPlane [Nontrivial R] :
     ¬ IsAffine (puncturedAffineSpace R (Fin 2)).left := by
   intro _

@@ -14,40 +14,55 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.Algebra.Category.Grp.AB
 import TauCeti.AlgebraicGeometry.Modules.Sections
 import Mathlib.Algebra.Category.Grp.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of sheaves of modules on a scheme
 
-Mathlib defines the cohomology `CategoryTheory.Sheaf.H` of an abelian sheaf on a site as an
-`Ext` group from the constant sheaf `ℤ`. This file applies that construction to the underlying
-abelian sheaf of an `𝒪_X`-module and packages the result in the scheme-module API.
+Mathlib defines the cohomology {name}`CategoryTheory.Sheaf.H` of an abelian sheaf on a site as an
+$`\operatorname{Ext}` group from the constant sheaf $`\mathbb{Z}`. This file applies that
+construction to the underlying abelian sheaf of an $`\mathcal{O}_X`-module and packages the result
+in the scheme-module API.
 
-For a scheme `X` and `M : X.Modules`, the main declarations are:
+For a scheme $`X` and $`M` an $`\mathcal{O}_X`-module ({name}`AlgebraicGeometry.Scheme.Modules`),
+the main declarations are:
 
-* `Scheme.Modules.Cohomology M i`, the group `Hⁱ(X, M)`;
-* `Scheme.Modules.cohomologyFunctor X i`, functoriality in the coefficient sheaf;
-* `Scheme.Modules.cohomologyZeroEquiv`, the canonical equivalence
-  `H⁰(X, M) ≃+ Γ(M, ⊤)` with global sections;
-* `Scheme.Modules.cohomologyOn M n U`, the cohomology `Hⁿ(U, M)` of an open subset,
-  `Scheme.Modules.cohomologyOnRes` its restriction maps,
-  `Scheme.Modules.cohomologyOnMap` its functoriality in the coefficient sheaf, bundled as the
-  functor `Scheme.Modules.cohomologyOnFunctor X n U`,
-  `Scheme.Modules.cohomologyOnZeroEquiv` the identification of `H⁰(U, M)` with `Γ(M, U)`, and
-  `Scheme.Modules.cohomologyOnTopIso` the identification of `Hⁿ(⊤, M)` with `Hⁿ(X, M)`;
-* `Scheme.Modules.subsingleton_cohomology_of_isEmpty`, the vanishing of all cohomology on the
-  empty scheme;
-* `Scheme.Modules.subsingleton_cohomology_congr`, invariance of cohomology vanishing under
-  isomorphisms of `𝒪_X`-modules.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules.Cohomology M i`,
+  the group $`H^i(X, M)`;
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules.cohomologyFunctor X i`,
+  functoriality in the coefficient sheaf;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyZeroEquiv)}`Scheme.Modules.cohomologyZeroEquiv`,
+  the canonical equivalence $`H^0(X, M) \simeq_{+} \Gamma(M, \top)` with global sections;
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules.cohomologyOn M n U`,
+  the cohomology $`H^n(U, M)` of an open subset,
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyOnRes)}`Scheme.Modules.cohomologyOnRes`
+  its restriction maps,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnMap)}`Scheme.Modules.cohomologyOnMap`
+  its functoriality in the coefficient sheaf, bundled as the functor
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules.cohomologyOnFunctor X n U`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroEquiv)}`Scheme.Modules.cohomologyOnZeroEquiv`
+  the identification of $`H^0(U, M)` with $`\Gamma(M, U)`, and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyOnTopIso)}`Scheme.Modules.cohomologyOnTopIso`
+  the identification of $`H^n(\top, M)` with $`H^n(X, M)`;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isEmpty)}`Scheme.Modules.subsingleton_cohomology_of_isEmpty`,
+  the vanishing of all cohomology on the empty scheme;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_congr)}`Scheme.Modules.subsingleton_cohomology_congr`,
+  invariance of cohomology vanishing under isomorphisms of $`\mathcal{O}_X`-modules.
 
 The construction is stated for every sheaf of modules, which is the natural generality of sheaf
-cohomology. In particular it applies to finitely presented sheaves through their underlying
-objects, and hence supplies the cohomology `Hⁱ(X, ℱ)` of a coherent sheaf. Finite-dimensionality
-for proper schemes, vanishing on curves, and the comparison with Čech cohomology are not treated
-in this file.
+cohomology. In particular it applies to finitely presented sheaves through their underlying objects,
+and hence supplies the cohomology $`H^i(X, \mathcal{F})` of a coherent sheaf. Finite-dimensionality
+for proper schemes, vanishing on curves, and the comparison with Čech cohomology are not treated in
+this file.
 
-No formalization is vendored. The definitions reuse Mathlib's `Sheaf.H`, `Sheaf.functorH`,
-`Sheaf.H.equiv₀` and `Sheaf.H'`, and the comparison at the terminal open subset is
-`TauCeti/CategoryTheory/Sites/SheafCohomology/Terminal.lean`.
+No formalization is vendored. The definitions reuse Mathlib's
+{name (full := CategoryTheory.Sheaf.H)}`Sheaf.H`,
+{name (full := CategoryTheory.Sheaf.functorH)}`Sheaf.functorH`,
+{name (full := CategoryTheory.Sheaf.H.equiv₀)}`Sheaf.H.equiv₀` and
+{name (full := CategoryTheory.Sheaf.H')}`Sheaf.H'`, and the comparison at the terminal open subset
+is {module}`TauCeti.CategoryTheory.Sites.SheafCohomology.Terminal`.
 -/
 
 public section
@@ -59,19 +74,24 @@ universe u
 namespace AlgebraicGeometry.Scheme
 
 /-- Sheafification of presheaves of abelian groups on a scheme, as a named instance of high
-priority. Following the named-instance pattern of `TopCat.hasSheafify_addCommGrpCat` and
-`TopCat.Sheaf.hasExt_addCommGrpCat` in `TauCeti.Topology.Sheaves.Cohomology.Instances`, its only
-argument is the scheme, so the abbreviation `Scheme.Modules.Cohomology` keeps it as it is instead
-of abstracting it into an auxiliary proof, and every declaration about the cohomology of a scheme
-elaborates the same term. -/
+priority. Following the named-instance pattern of
+{name (scope := "TauCeti.Topology.Sheaves.Cohomology.Instances")}`TopCat.hasSheafify_addCommGrpCat`
+and
+{name (scope := "TauCeti.Topology.Sheaves.Cohomology.Instances")}`TopCat.Sheaf.hasExt_addCommGrpCat`
+in {module -checked}`TauCeti.Topology.Sheaves.Cohomology.Instances`, its only argument is the
+scheme, so the abbreviation
+{forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology)}`Scheme.Modules.Cohomology`
+keeps it as it is instead of abstracting it into an auxiliary proof, and every declaration about the
+cohomology of a scheme elaborates the same term. -/
 instance (priority := high) hasSheafify_addCommGrpCat (X : Scheme.{u}) :
     HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
   inferInstance
 
-/-- Sheaves of abelian groups on a scheme have small `Ext` groups, as a named instance of high
-priority, for the reason given at `AlgebraicGeometry.Scheme.hasSheafify_addCommGrpCat`: the kernel
-compares two cohomology groups of a scheme syntactically, instead of unfolding the abbreviation
-`CategoryTheory.Sheaf.H` to reconcile two proofs of this fact. -/
+/-- Sheaves of abelian groups on a scheme have small $`\operatorname{Ext}` groups, as a named
+instance of high priority, for the reason given at
+{name}`AlgebraicGeometry.Scheme.hasSheafify_addCommGrpCat`: the kernel compares two cohomology
+groups of a scheme syntactically, instead of unfolding the abbreviation
+{name}`CategoryTheory.Sheaf.H` to reconcile two proofs of this fact. -/
 instance (priority := high) hasExt_sheaf_addCommGrpCat (X : Scheme.{u}) :
     HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
   inferInstance
@@ -88,15 +108,15 @@ namespace Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- The `i`th cohomology group `Hⁱ(X, M)` of a sheaf of modules on a scheme.
+/-- The {lean}`i`th cohomology group $`H^i(X, M)` of a sheaf of modules on a scheme.
 
-This is sheaf cohomology on the small Zariski site of `X`, obtained by forgetting the
-`𝒪_X`-module structure and applying Mathlib's `CategoryTheory.Sheaf.H`. -/
+This is sheaf cohomology on the small Zariski site of {lean}`X`, obtained by forgetting the
+$`\mathcal{O}_X`-module structure and applying Mathlib's {name}`CategoryTheory.Sheaf.H`. -/
 abbrev Cohomology (M : X.Modules) (i : ℕ) : Type u :=
   CategoryTheory.Sheaf.H.{u}
     ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).obj M) i
 
-/-- Degree-`i` cohomology as an additive functor from sheaves of modules to abelian groups. -/
+/-- Degree-{lean}`i` cohomology as an additive functor from sheaves of modules to abelian groups. -/
 abbrev cohomologyFunctor (X : Scheme.{u}) (i : ℕ) : X.Modules ⥤ AddCommGrpCat.{u} :=
   _root_.SheafOfModules.toSheaf X.ringCatSheaf ⋙
     CategoryTheory.Sheaf.functorH.{u} _ i
@@ -106,7 +126,7 @@ instance (X : Scheme.{u}) (i : ℕ) : (cohomologyFunctor X i).Additive :=
   inferInstanceAs ((_root_.SheafOfModules.toSheaf X.ringCatSheaf ⋙
     CategoryTheory.Sheaf.functorH.{u} _ i).Additive)
 
-/-- A zero module has no cohomology: Mathlib's `CategoryTheory.Sheaf.subsingleton_H_of_isZero`
+/-- A zero module has no cohomology: Mathlib's {name}`CategoryTheory.Sheaf.subsingleton_H_of_isZero`
 applied to the underlying abelian sheaf. -/
 lemma subsingleton_cohomology_of_isZero {M : X.Modules} (hM : IsZero M) (n : ℕ) :
     Subsingleton (Cohomology M n) :=
@@ -115,8 +135,8 @@ lemma subsingleton_cohomology_of_isZero {M : X.Modules} (hM : IsZero M) (n : ℕ
 
 /-- Zeroth cohomology is canonically equivalent to the group of global sections.
 
-Naturality in the coefficient sheaf follows from `CategoryTheory.Sheaf.H.equiv₀_naturality`
-and `CategoryTheory.Sheaf.H.equiv₀_symm_naturality`, applied to `isTerminalTop` and the
+Naturality in the coefficient sheaf follows from {name}`CategoryTheory.Sheaf.H.equiv₀_naturality`
+and {name}`CategoryTheory.Sheaf.H.equiv₀_symm_naturality`, applied to {name}`isTerminalTop` and the
 underlying sheaf morphism. -/
 def cohomologyZeroEquiv (M : X.Modules) :
     Cohomology M 0 ≃+ Γ(M, ⊤) :=
@@ -124,7 +144,7 @@ def cohomologyZeroEquiv (M : X.Modules) :
     ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).obj M) isTerminalTop
 
 /-- The identification of zeroth cohomology with global sections is Mathlib's
-`CategoryTheory.Sheaf.H.equiv₀` at the terminal open. -/
+{name}`CategoryTheory.Sheaf.H.equiv₀` at the terminal open. -/
 lemma cohomologyZeroEquiv_apply {M : X.Modules} (x : Cohomology M 0) :
     cohomologyZeroEquiv M x = CategoryTheory.Sheaf.H.equiv₀
       ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).obj M) isTerminalTop x :=
@@ -150,13 +170,15 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isEmp
     exact AlgebraicGeometry.Scheme.Modules.section_ext_of_isEmpty _ _
   exact (AddCommGrpCat.isZero_iff_subsingleton).mp ((cohomologyFunctor X i).map_isZero hM)
 
-/-- An isomorphism of `𝒪_X`-modules induces an additive equivalence on cohomology. -/
+/-- An isomorphism of $`\mathcal{O}_X`-modules induces an additive equivalence on cohomology. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyAddEquivOfIso
     {M N : X.Modules} (e : M ≅ N) (q : ℕ) :
     Cohomology M q ≃+ Cohomology N q :=
   ((cohomologyFunctor X q).mapIso e).addCommGroupIsoToAddEquiv
 
-/-- Applying `cohomologyAddEquivOfIso` is the map on cohomology induced by `e.hom`. -/
+/-- Applying
+{name (full := AlgebraicGeometry.Scheme.Modules.cohomologyAddEquivOfIso)}`cohomologyAddEquivOfIso`
+is the map on cohomology induced by {lean}`e.hom`. -/
 @[simp]
 lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyAddEquivOfIso_apply
     {M N : X.Modules} (e : M ≅ N) (q : ℕ) (x : Cohomology M q) :
@@ -164,8 +186,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyAddEquivOfIso_apply
       (cohomologyFunctor X q).map e.hom x :=
   (rfl)
 
-/-- Applying the inverse of `cohomologyAddEquivOfIso` is the map on cohomology induced by
-`e.inv`. -/
+/-- Applying the inverse of
+{name (full := AlgebraicGeometry.Scheme.Modules.cohomologyAddEquivOfIso)}`cohomologyAddEquivOfIso`
+is the map on cohomology induced by {lean}`e.inv`. -/
 @[simp]
 lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyAddEquivOfIso_symm_apply
     {M N : X.Modules} (e : M ≅ N) (q : ℕ) (x : Cohomology N q) :
@@ -184,11 +207,12 @@ section Opens
 
 variable (M : X.Modules)
 
-/-- The cohomology `Hⁿ(U, M)` of an open subset `U` of a scheme `X` with coefficients in a sheaf
-of modules `M`, as an abelian group.
+/-- The cohomology $`H^n(U, M)` of an open subset {lean}`U` of a scheme {lean}`X` with coefficients
+in a sheaf of modules {lean}`M`, as an abelian group.
 
-This is `CategoryTheory.Sheaf.H'` applied to the underlying abelian sheaf of `M`. At `U = ⊤` it
-agrees with `Scheme.Modules.Cohomology`, by `Scheme.Modules.cohomologyOnTopIso`. -/
+This is {name}`CategoryTheory.Sheaf.H'` applied to the underlying abelian sheaf of {lean}`M`. At
+$`U = \top` it agrees with {name}`Scheme.Modules.Cohomology`, by
+{forward}`Scheme.Modules.cohomologyOnTopIso`. -/
 abbrev cohomologyOn (n : ℕ) (U : Opens X) : AddCommGrpCat.{u} :=
   CategoryTheory.Sheaf.H'.{u} ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).obj M) n U
 
@@ -218,13 +242,14 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnRes_comp_apply (n : �
       cohomologyOnRes M n (hUV.trans hVW) x := by
   rw [← ConcreteCategory.comp_apply, cohomologyOnRes_comp]
 
-/-- Degree-zero cohomology over an open subset `U` is the group of sections of `M` over `U`. -/
+/-- Degree-zero cohomology over an open subset {lean}`U` is the group of sections of {lean}`M` over
+{lean}`U`. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroEquiv (U : Opens X) :
     cohomologyOn M 0 U ≃+ Γ(M, U) :=
   TauCeti.CategoryTheory.cohomologyZeroSectionsEquiv
     ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).obj M) U
 
-/-- The identification of `H⁰(U, M)` with sections is the degree-zero sections equivalence
+/-- The identification of $`H^0(U, M)` with sections is the degree-zero sections equivalence
 of the underlying abelian sheaf. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroEquiv_apply (U : Opens X)
     (x : cohomologyOn M 0 U) :
@@ -239,7 +264,8 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroEquiv_cohomologyOn
       M.presheaf.map (homOfLE h).op (M.cohomologyOnZeroEquiv V x) :=
   TauCeti.CategoryTheory.cohomologyZeroSectionsEquiv_naturality_left _ (homOfLE h) x
 
-/-- The map `Hⁿ(U, M) ⟶ Hⁿ(U, N)` induced by a morphism `f : M ⟶ N` of sheaves of modules. -/
+/-- The map $`H^n(U, M) \longrightarrow H^n(U, N)` induced by a morphism $`f : M \longrightarrow N`
+of sheaves of modules. -/
 abbrev _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnMap {M N : X.Modules}
     (f : M ⟶ N) (n : ℕ) (U : Opens X) : cohomologyOn M n U ⟶ cohomologyOn N n U :=
   ((CategoryTheory.Sheaf.cohomologyPresheafFunctor _ n).map
@@ -281,10 +307,10 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnRes_comp_cohomologyOnM
     ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).map f)).naturality (homOfLE h).op
 
 variable (X) in
-/-- The cohomology `Hⁿ(U, -)` of an open subset `U`, as a functor from sheaves of modules to
-abelian groups: its value on `M` is `cohomologyOn M n U` and its value on a morphism `f` is
-`Scheme.Modules.cohomologyOnMap f n U`. At `U = ⊤` it is `cohomologyFunctor X n` up to the
-isomorphisms `cohomologyOnTopIso`. -/
+/-- The cohomology $`H^n(U, -)` of an open subset {lean}`U`, as a functor from sheaves of modules to
+abelian groups: its value on $`M` is {forward_lean}`cohomologyOn M n U` and its value on a morphism
+$`f` is {forward_lean}`Scheme.Modules.cohomologyOnMap f n U`. At $`U = \top` it is
+{lean}`cohomologyFunctor X n` up to the isomorphisms {forward}`cohomologyOnTopIso`. -/
 abbrev cohomologyOnFunctor (n : ℕ) (U : Opens X) : X.Modules ⥤ AddCommGrpCat.{u} :=
   _root_.SheafOfModules.toSheaf X.ringCatSheaf ⋙
     CategoryTheory.Sheaf.cohomologyPresheafFunctor _ n ⋙ (evaluation _ _).obj (Opposite.op U)
@@ -303,7 +329,7 @@ noncomputable abbrev cohomologyOnTopIso (n : ℕ) :
   ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).obj M).cohomologyPresheafObjIsoH
     n isTerminalTop
 
-/-- The identification of `Hⁿ(⊤, M)` with `Hⁿ(X, M)` is natural in the coefficient sheaf. -/
+/-- The identification of $`H^n(\top, M)` with $`H^n(X, M)` is natural in the coefficient sheaf. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnTopIso_hom_cohomologyOnMap
     {N : X.Modules} (f : M ⟶ N) (n : ℕ) (x : cohomologyOn M n ⊤) :
     (cohomologyOnTopIso N n).hom (Scheme.Modules.cohomologyOnMap f n ⊤ x) =

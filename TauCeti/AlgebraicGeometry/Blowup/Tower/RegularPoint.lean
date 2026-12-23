@@ -15,50 +15,60 @@ import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Affine
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.Morphisms.Modification.Composition
 import TauCeti.AlgebraicGeometry.VectorBundle.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Towers of blowups at regular points of surfaces
 
-A tower of blowups is a *regular point tower* when each centre is a closed point, with its reduced
+A tower of blowups is a _regular point tower_ when each centre is a closed point, with its reduced
 structure, at which the current scheme is regular of dimension two. Every closed point of a smooth
 surface over a field is such a point, and blowing one up gives a smooth surface again, so the towers
 of closed point blowups through which birational maps of smooth projective surfaces factor, and
 through which a rational surface is compared with the projective plane, are regular point towers.
 
-A single such blowup `π` satisfies `𝒪 ≅ π_* 𝒪` and `Rⁱπ_* 𝒪 = 0` for `i > 0`. This file
-transports the consequences along the whole tower `T.toBase : Y ⟶ X`:
+A single such blowup $`\pi` satisfies $`\mathcal{O} \cong \pi_* \mathcal{O}` and
+$`R^i \pi_* \mathcal{O} = 0` for $`i > 0`. This file transports the consequences along the whole
+tower {name}`TauCeti.AlgebraicGeometry.BlowupTower.toBase` of $`T`, a morphism $`Y \to X`:
 
-* it induces isomorphisms on functions over every open of `X`
-  (`TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.isIso_app_toBase`);
-* pullback along it preserves the cohomology of every finite locally free sheaf, in particular
-  that of the structure sheaf (`IsRegularPointTower.nonempty_cohomologyLinearEquiv_pullback`,
-  `IsRegularPointTower.nonempty_cohomologyLinearEquiv_trivial`);
-* over a field it preserves the Euler characteristics of line bundles and the surface
-  intersection pairing (`IsRegularPointTower.eulerCharBelow_pullback_toBase`,
-  `IsRegularPointTower.classIntersectionNumber_pullback_toBase`).
+* it induces isomorphisms on functions over every open of $`X`
+  ({forward}`TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.isIso_app_toBase`);
+* pullback along it preserves the cohomology of every finite locally free sheaf, in particular that
+  of the structure sheaf
+  ({forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.nonempty_cohomologyLinearEquiv_pullback)}`IsRegularPointTower.nonempty_cohomologyLinearEquiv_pullback`,
+  {forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.nonempty_cohomologyLinearEquiv_trivial)}`IsRegularPointTower.nonempty_cohomologyLinearEquiv_trivial`);
+* over a field it preserves the Euler characteristics of line bundles and the surface intersection
+  pairing
+  ({forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.eulerCharBelow_pullback_toBase)}`IsRegularPointTower.eulerCharBelow_pullback_toBase`,
+  {forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.classIntersectionNumber_pullback_toBase)}`IsRegularPointTower.classIntersectionNumber_pullback_toBase`).
 
-The tower also preserves regularity and integrality (`IsRegularPointTower.isRegular`,
-`IsRegularPointTower.isIntegral`). On an integral locally Noetherian base its projection is a
-modification (`IsRegularPointTower.isModification_toBase`), so it is proper and birational, and the
-top of a tower over a rational scheme is rational (`IsRegularPointTower.isRationalOver`).
+The tower also preserves regularity and integrality
+({forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.isRegular)}`IsRegularPointTower.isRegular`,
+{forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.isIntegral)}`IsRegularPointTower.isIntegral`).
+On an integral locally Noetherian base its projection is a modification
+({forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.isModification_toBase)}`IsRegularPointTower.isModification_toBase`),
+so it is proper and birational, and the top of a tower over a rational scheme is rational
+({forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.isRationalOver)}`IsRegularPointTower.isRationalOver`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower`: every centre of the tower is a closed
-  point at which the current scheme is regular of dimension two.
+* {forward}`TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower`: every centre of the tower is
+  a closed point at which the current scheme is regular of dimension two.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Proposition 3.2, Proposition 3.4 and
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Proposition 3.2, Proposition 3.4 and
   Theorem 5.5.
 * The Stacks Project, [Tag 0AGS](https://stacks.math.columbia.edu/tag/0AGS) and
   [Tag 0C5R](https://stacks.math.columbia.edu/tag/0C5R).
 * The predicate on centres, the stagewise transport of cohomology and the modification and
-  rationality statements follow
-  [QPainleve's closed point towers](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Tower/Point.lean),
-  [QPainleve's tower cohomology](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Tower/Cohomology.lean)
-  and
-  [QPainleve's tower modifications](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Tower/Modification.lean)
+  rationality statements follow [QPainleve's closed point
+  towers](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Tower/Point.lean),
+  [QPainleve's tower
+  cohomology](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Tower/Cohomology.lean)
+  and [QPainleve's tower
+  modifications](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Tower/Modification.lean)
   (Apache-2.0), which state them for smooth surfaces over a perfect field.
 -/
 
@@ -78,8 +88,8 @@ namespace BlowupTower
 
 variable {X Y Z : Scheme.{u}} {m n : ℕ}
 
-/-- A tower of blowups at regular points: every centre is the reduced closed point `p` of the
-current scheme, and the local ring at `p` is regular of dimension two. -/
+/-- A tower of blowups at regular points: every centre is the reduced closed point $`p` of the
+current scheme, and the local ring at $`p` is regular of dimension two. -/
 inductive IsRegularPointTower (X : Scheme.{u}) :
     {n : ℕ} → {Y : Scheme.{u}} → BlowupTower X n Y → Prop
   /-- The empty tower has no centres. -/
@@ -181,7 +191,7 @@ protected theorem rebase {X' : Scheme.{u}} {T : BlowupTower X n Y}
     simpa only [Scheme.inv_hom_apply] using
       Scheme.IdealSheafData.comap_vanishingIdeal_closure_singleton_apply f.hom (f.inv p)
 
-/-- **A regular point tower preserves regularity.** -/
+/-- *A regular point tower preserves regularity.* -/
 theorem isRegular [IsRegular X] {T : BlowupTower X n Y} (hT : IsRegularPointTower X T) :
     IsRegular Y := by
   induction hT with
@@ -190,7 +200,7 @@ theorem isRegular [IsRegular X] {T : BlowupTower X n Y} (hT : IsRegularPointTowe
     have := ih
     exact Scheme.IdealSheafData.isRegular_blowup_vanishingIdeal_closure_singleton hp hdim
 
-/-- **A regular point tower of an integral scheme is integral.** -/
+/-- *A regular point tower of an integral scheme is integral.* -/
 theorem isIntegral [IsIntegral X] {T : BlowupTower X n Y} (hT : IsRegularPointTower X T) :
     IsIntegral Y := by
   induction hT with
@@ -201,7 +211,7 @@ theorem isIntegral [IsIntegral X] {T : BlowupTower X n Y} (hT : IsRegularPointTo
       (Scheme.IdealSheafData.support_vanishingIdeal_closure_singleton_ne_top (p := p)
         (by rw [hdim]; norm_num))
 
-/-- **The projection of a regular point tower is a modification.** Over an integral locally
+/-- *The projection of a regular point tower is a modification.* Over an integral locally
 Noetherian base, the projection of a regular point tower is proper and an isomorphism over a dense
 open subset; in particular it is birational. -/
 theorem isModification_toBase [IsIntegral X] [IsLocallyNoetherian X] {T : BlowupTower X n Y}
@@ -218,9 +228,9 @@ theorem isModification_toBase [IsIntegral X] [IsLocallyNoetherian X] {T : Blowup
     rw [toBase_snoc]
     infer_instance
 
-/-- **A regular point tower of a rational scheme is rational.** If an integral locally Noetherian
-scheme `X` is rational over `S` through `s : X ⟶ S`, then so is the top of every regular point
-tower over `X`, through the projection followed by `s`. -/
+/-- *A regular point tower of a rational scheme is rational.* If an integral locally Noetherian
+scheme {lean}`X` is rational over {lean}`S` through $`s : X \longrightarrow S`, then so is the top
+of every regular point tower over {lean}`X`, through the projection followed by {lean}`s`. -/
 theorem isRationalOver [IsIntegral X] [IsLocallyNoetherian X] {T : BlowupTower X n Y}
     (hT : IsRegularPointTower X T) {S : Scheme.{u}} (s : X ⟶ S) [Scheme.IsRationalOver s] :
     Scheme.IsRationalOver (T.toBase ≫ s) := by
@@ -229,9 +239,9 @@ theorem isRationalOver [IsIntegral X] [IsLocallyNoetherian X] {T : BlowupTower X
   exact Scheme.BirationalOver.isRationalOver (T.toBase ≫ s) s
     ⟨e, by simpa only [Category.comp_id, Category.assoc] using congrArg (· ≫ s) he⟩
 
-/-- **A regular point tower preserves functions.** Over a locally Noetherian base, the projection
+/-- *A regular point tower preserves functions.* Over a locally Noetherian base, the projection
 of a regular point tower induces an isomorphism on functions over every open, that is
-`𝒪_X ≅ (T.toBase)_* 𝒪_Y`. -/
+$`\mathcal{O}_X \cong f_* \mathcal{O}_Y` for $`f` = {lean}`T.toBase`. -/
 theorem isIso_app_toBase [IsLocallyNoetherian X] {T : BlowupTower X n Y}
     (hT : IsRegularPointTower X T) (U : X.Opens) : IsIso (T.toBase.app U) := by
   induction hT with
@@ -246,10 +256,11 @@ theorem isIso_app_toBase [IsLocallyNoetherian X] {T : BlowupTower X n Y}
     rw [toBase_snoc, Scheme.Hom.comp_app]
     exact IsIso.comp_isIso' ih this
 
-/-- **A regular point tower preserves the cohomology of vector bundles.** Let `T` be a regular point
-tower over a locally Noetherian scheme `X` over a commutative ring `R`, with top `Y` over `R`
-through the projection. For every finite locally free sheaf `E` on `X`, pullback along the
-projection gives `Hⁱ(X, E) ≃ Hⁱ(Y, T.toBase^* E)` over `R`. -/
+/-- *A regular point tower preserves the cohomology of vector bundles.* Let {lean}`T` be a regular
+point tower over a locally Noetherian scheme {lean}`X` over a commutative ring {lean}`R`, with top
+{lean}`Y` over {lean}`R` through the projection. For every finite locally free sheaf {lean}`E` on
+{lean}`X`, pullback along the projection gives $`H^i(X, E) \simeq H^i(Y, f^* E)` for $`f` =
+{lean}`T.toBase` over {lean}`R`. -/
 theorem nonempty_cohomologyLinearEquiv_pullback (R : Type u) [CommRing R] [IsLocallyNoetherian X]
     [hX : X.Over (Spec (.of R))] {T : BlowupTower X n Y} (hT : IsRegularPointTower X T)
     [Y.Over (Spec (.of R))] [T.toBase.IsOver (Spec (.of R))] (E : FiniteLocallyFreeSheaf X)
@@ -287,8 +298,9 @@ theorem nonempty_cohomologyLinearEquiv_pullback (R : Type u) [CommRing R] [IsLoc
     rw [toBase_snoc]
     exact ⟨e₁.trans (e₂.trans e₃)⟩
 
-/-- **A regular point tower preserves the cohomology of the structure sheaf.** Over a locally
-Noetherian base `X` over a commutative ring `R`, `Hⁱ(X, 𝒪_X) ≃ Hⁱ(Y, 𝒪_Y)` over `R`. -/
+/-- *A regular point tower preserves the cohomology of the structure sheaf.* Over a locally
+Noetherian base {lean}`X` over a commutative ring {lean}`R`,
+$`H^i(X, \mathcal{O}_X) \simeq H^i(Y, \mathcal{O}_Y)` over {lean}`R`. -/
 theorem nonempty_cohomologyLinearEquiv_trivial (R : Type u) [CommRing R] [IsLocallyNoetherian X]
     [X.Over (Spec (.of R))] {T : BlowupTower X n Y} (hT : IsRegularPointTower X T)
     [Y.Over (Spec (.of R))] [T.toBase.IsOver (Spec (.of R))] (i : ℕ) :
@@ -305,9 +317,9 @@ section Field
 variable (k : Type u) [Field k] [IsLocallyNoetherian X] [X.Over (Spec (.of k))]
   {T : BlowupTower X n Y} [Y.Over (Spec (.of k))] [T.toBase.IsOver (Spec (.of k))]
 
-/-- **A regular point tower preserves Euler characteristics of line bundles.** Over a field `k`,
+/-- *A regular point tower preserves Euler characteristics of line bundles.* Over a field {lean}`k`,
 pullback along the projection of a regular point tower preserves the truncated Euler
-characteristics `Σ_{i<m} (-1)ⁱ dim_k Hⁱ` of line-bundle classes. -/
+characteristics $`\Sigma_{i<m} (-1)^i \dim_k H^i` of line-bundle classes. -/
 theorem eulerCharBelow_pullback_toBase (hT : IsRegularPointTower X T) (a : LineBundleClass X)
     (m : ℕ) :
     LineBundleClass.eulerCharBelow k (LineBundleClass.pullback T.toBase a) m =
@@ -315,9 +327,10 @@ theorem eulerCharBelow_pullback_toBase (hT : IsRegularPointTower X T) (a : LineB
   LineBundleClass.eulerCharBelow_pullback_of_nonempty_linearEquiv k T.toBase
     (hT.nonempty_cohomologyLinearEquiv_pullback k) a m
 
-/-- **A regular point tower is an isometry for the surface intersection pairing.** Over a field
-`k`, pullback along the projection of a regular point tower preserves the intersection pairing
-`a · b = χ(𝒪) − χ(a⁻¹) − χ(b⁻¹) + χ(a⁻¹ ⊗ b⁻¹)` of line-bundle classes. -/
+/-- *A regular point tower is an isometry for the surface intersection pairing.* Over a field
+{lean}`k`, pullback along the projection of a regular point tower preserves the intersection pairing
+$`a \cdot b = \chi(\mathcal{O}) - \chi(a^{-1}) - \chi(b^{-1}) + \chi(a^{-1} \otimes b^{-1})` of
+line-bundle classes. -/
 theorem classIntersectionNumber_pullback_toBase (hT : IsRegularPointTower X T)
     (a b : LineBundleClass X) :
     Chow.classIntersectionNumber k Y (LineBundleClass.pullback T.toBase a)

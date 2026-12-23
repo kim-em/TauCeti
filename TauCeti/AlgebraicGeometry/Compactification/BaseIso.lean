@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Compactification.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Transport of compactifications along a base isomorphism
 
@@ -22,7 +24,7 @@ schemes.
 
 ## References
 
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section

@@ -20,40 +20,46 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.LocalTrivialit
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct
 import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
 import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre vanishing for ample line bundles, and a cohomological criterion for ampleness
 
-Let `X` be proper over a Noetherian ring `R` and `L` an ample line bundle on `X`. Some positive
-power `L^{⊗d}` is pulled back from `𝒪(1)` along a finite morphism to projective space.
-Serre's vanishing theorem for schemes finite over projective space
-(`AlgebraicGeometry.Scheme.Hom.exists_subsingleton_cohomology_tensor_pullback_twistingSheaf`),
-applied to `F ⊗ L^{⊗r}` for each residue `r < d`, shows that every quasi-coherent `𝒪_X`-module
-`F` of finite type has `H^q(X, F ⊗ L^{⊗n}) = 0` for all `q > 0` and all sufficiently large `n`
-(`InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple`).
+Let $`X` be proper over a Noetherian ring $`R` and $`L` an ample line bundle on $`X`. Some positive
+power $`L^{\otimes d}` is pulled back from $`\mathcal{O}(1)` along a finite morphism to projective
+space. Serre's vanishing theorem for schemes finite over projective space
+({name}`AlgebraicGeometry.Scheme.Hom.exists_subsingleton_cohomology_tensor_pullback_twistingSheaf`),
+applied to $`F \otimes L^{\otimes r}` for each residue $`r < d`, shows that every quasi-coherent
+$`\mathcal{O}_X`-module $`F` of finite type has $`H^q(X, F \otimes L^{\otimes n}) = 0` for all
+$`q > 0` and all sufficiently large $`n`
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple)}`InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple`).
 
-Conversely, on a scheme carrying some ample class, a line bundle `L` is ample once, for every
-closed point `x` with ideal sheaf `𝔪ₓ` and every line bundle `P`, some positive power satisfies
-`H¹(X, P ⊗ L^{⊗n} ⊗ 𝔪ₓ) = 0`
-(`LineBundleClass.isAmple_mk_of_subsingleton_cohomology_one_closedPoint`). The vanishing lets a
-section of `P ⊗ L^{⊗n}` not vanishing at `x` be lifted from the point
-(`InvertibleSheaf.exists_mem_nonvanishingLocus_of_subsingleton_cohomology_one`); with `P` the
-inverse of a power of the ample class, its product with a section cutting out an affine
-neighbourhood of `x` cuts out an affine neighbourhood of `x` for a power of `L`.
+Conversely, on a scheme carrying some ample class, a line bundle $`L` is ample once, for every
+closed point $`x` with ideal sheaf $`\mathfrak{m}_x` and every line bundle $`P`, some positive power
+satisfies $`H^1(X, P \otimes L^{\otimes n} \otimes \mathfrak{m}_x) = 0`
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_mk_of_subsingleton_cohomology_one_closedPoint)}`LineBundleClass.isAmple_mk_of_subsingleton_cohomology_one_closedPoint`).
+The vanishing lets a section of $`P \otimes L^{\otimes n}` not vanishing at $`x` be lifted from the
+point
+({name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_mem_nonvanishingLocus_of_subsingleton_cohomology_one)}`InvertibleSheaf.exists_mem_nonvanishingLocus_of_subsingleton_cohomology_one`);
+with $`P` the inverse of a power of the ample class, its product with a section cutting out an
+affine neighbourhood of $`x` cuts out an affine neighbourhood of $`x` for a power of $`L`.
 
 This development is adapted from the QPainleve project
 (https://github.com/q-painleve-lean/QPainleve, Apache-2.0), files
-`QPainleve/AlgebraicGeometry/LineBundle/Ample.lean`,
-`QPainleve/AlgebraicGeometry/Cohomology/ProjectiveSpace/SerreVanishing.lean`,
-`QPainleve/AlgebraicGeometry/Cohomology/SerreVanishing.lean` and
-`QPainleve/AlgebraicGeometry/Cohomology/AmpleCriterion.lean`.
+[QPainleve/AlgebraicGeometry/LineBundle/Ample.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/LineBundle/Ample.lean),
+[QPainleve/AlgebraicGeometry/Cohomology/ProjectiveSpace/SerreVanishing.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Cohomology/ProjectiveSpace/SerreVanishing.lean),
+[QPainleve/AlgebraicGeometry/Cohomology/SerreVanishing.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Cohomology/SerreVanishing.lean)
+and
+[QPainleve/AlgebraicGeometry/Cohomology/AmpleCriterion.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Cohomology/AmpleCriterion.lean).
 
 ## References
 
 * [The Stacks Project, Tag 0B5U](https://stacks.math.columbia.edu/tag/0B5U).
 * [The Stacks Project, Lemma 30.3.3, Tag 0B5P](https://stacks.math.columbia.edu/tag/0B5P), for
   the closed-point argument of the converse.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition III.5.3.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition III.5.3.
 -/
 
 public section
@@ -69,9 +75,10 @@ namespace TauCeti.AlgebraicGeometry.InvertibleSheaf
 
 variable {X : Scheme.{u}} {R : Type u} [CommRing R]
 
-/-- **Serre vanishing for ample line bundles.** Let `X` be proper over a Noetherian ring `R` and
-`L` an ample line bundle on `X`. For every quasi-coherent `𝒪_X`-module `F` of finite type,
-`H^q(X, F ⊗ L^{⊗n}) = 0` for all `q > 0` and all sufficiently large `n`. -/
+/-- *Serre vanishing for ample line bundles.* Let {lean}`X` be proper over a Noetherian ring
+{lean}`R` and {lean}`L` an ample line bundle on {lean}`X`. For every quasi-coherent
+$`\mathcal{O}_X`-module {lean}`F` of finite type, $`H^q(X, F \otimes L^{\otimes n}) = 0` for all
+$`q > 0` and all sufficiently large $`n`. -/
 theorem eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple [IsNoetherianRing R]
     (L : InvertibleSheaf X) (hL : (LineBundleClass.mk L).IsAmple) (f : X ⟶ Spec (.of R))
     [IsProper f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
@@ -118,10 +125,11 @@ namespace TauCeti.AlgebraicGeometry.LineBundleClass
 
 variable {X : Scheme.{u}}
 
-/-- **A cohomological criterion for ampleness.** Let `X` carry an ample class `a`, and let `L` be a
-line bundle. Suppose that for every closed point `x` of `X` and every line bundle `P` some positive
-power of `L` satisfies `H¹(X, P ⊗ L^{⊗n} ⊗ 𝔪ₓ) = 0`, where `𝔪ₓ` is the ideal sheaf of `x`. Then
-`L` is ample. -/
+/-- *A cohomological criterion for ampleness.* Let {lean}`X` carry an ample class {lean}`a`, and let
+{lean}`L` be a line bundle. Suppose that for every closed point $`x` of {lean}`X` and every line
+bundle $`P` some positive power of {lean}`L` satisfies
+$`H^1(X, P \otimes L^{\otimes n} \otimes \mathfrak{m}_x) = 0`, where $`\mathfrak{m}_x` is the ideal
+sheaf of $`x`. Then {lean}`L` is ample. -/
 theorem isAmple_mk_of_subsingleton_cohomology_one_closedPoint (L : InvertibleSheaf X)
     {a : LineBundleClass X} (ha : a.IsAmple)
     (hvan : ∀ x : X, IsClosed ({x} : Set X) → ∀ P : InvertibleSheaf X, ∃ n : ℕ, 0 < n ∧

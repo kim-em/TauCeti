@@ -7,29 +7,35 @@ module
 
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Sheaf
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of Cartier divisor line bundles
 
-Multiplication of rational functions sends sections of `𝒪_X(D)` and `𝒪_X(E)` to sections of
-`𝒪_X(D + E)`. On an integral scheme this gives the tensor product isomorphism
-`𝒪_X(D) ⊗ 𝒪_X(E) ≅ 𝒪_X(D + E)`, and hence makes the Cartier divisor map to line-bundle classes
-additive. A local equation of `E` trivializes the multiplication map: multiplication by the
-equation and its inverse give its local inverse.
+Multiplication of rational functions sends sections of $`\mathcal{O}_X(D)` and $`\mathcal{O}_X(E)`
+to sections of $`\mathcal{O}_X(D + E)`. On an integral scheme this gives the tensor product
+isomorphism $`\mathcal{O}_X(D) \otimes \mathcal{O}_X(E) \cong \mathcal{O}_X(D + E)`, and hence makes
+the Cartier divisor map to line-bundle classes additive. A local equation of $`E` trivializes the
+multiplication map: multiplication by the equation and its inverse give its local inverse.
 
-`CartierDivisor/Picard.lean` uses the isomorphism to prove that this class map is additive
-(`Scheme.CartierDivisor.toLineBundleClass_add`). The group structure on line-bundle classes is
-defined in `LineBundle/Class.lean`.
+{module -checked}`TauCeti.AlgebraicGeometry.CartierDivisor.Picard` uses the isomorphism to prove
+that this class map is additive
+({name (scope := "TauCeti.AlgebraicGeometry.CartierDivisor.Picard")}`AlgebraicGeometry.Scheme.CartierDivisor.toLineBundleClass_add`).
+The group structure on line-bundle classes is defined in
+{module -checked}`TauCeti.AlgebraicGeometry.LineBundle.Class`.
 
 ## Main declarations
 
-* `Scheme.CartierDivisor.tensorProductSheafIso`: `𝒪_X(D) ⊗ 𝒪_X(E) ≅ 𝒪_X(D + E)`;
-* `Scheme.CartierDivisor.tensorProductSheafIso_hom_tmul`: the action of the isomorphism on
-  pure tensors of sections.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.tensorProductSheafIso)}`Scheme.CartierDivisor.tensorProductSheafIso`:
+  $`\mathcal{O}_X(D) \otimes \mathcal{O}_X(E) \cong \mathcal{O}_X(D + E)`;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.tensorProductSheafIso_hom_tmul)}`Scheme.CartierDivisor.tensorProductSheafIso_hom_tmul`:
+  the action of the isomorphism on pure tensors of sections.
 
-This is the Cartier divisor version of Hartshorne, *Algebraic Geometry*, II.6.13. The
+This is the Cartier divisor version of Hartshorne, _Algebraic Geometry_, II.6.13. The
 construction of the multiplication map follows the Weil divisor construction in
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/TensorProduct.lean`.
+{module -checked}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.TensorProduct`.
 -/
 
 public section
@@ -65,7 +71,7 @@ theorem rationalFunctionsMulBilin_mem_sections {D E : CartierDivisor X} {U : X.O
 
 variable (D E : CartierDivisor X) (U : X.Opens)
 
-/-- Multiplication inside the rational functions, as a section of `𝒪_X(D + E)`. -/
+/-- Multiplication inside the rational functions, as a section of $`\mathcal{O}_X(D + E)`. -/
 def sectionsMul (s : Γ(D.sheaf, U)) (t : Γ(E.sheaf, U)) : Γ((D + E).sheaf, U) :=
   sectionMk _ (rationalFunctionsMulBilin_mem_sections (sheafι_app_mem D U s)
     (sheafι_app_mem E U t))
@@ -142,8 +148,8 @@ def tensorPresheafHom :
   naturality f := ModuleCat.MonoidalCategory.tensor_ext fun s t ↦ sectionsMul_map f.unop s t
 
 /-- The morphism on an open subset is the multiplication map on tensor products of sections.
-This is not a `simp` lemma: the two sides are linear maps over syntactically different (but
-defeq) rings, so `simp` could rewrite with it but not close the resulting goal. -/
+This is not a {tactic}`simp` lemma: the two sides are linear maps over syntactically different (but
+defeq) rings, so {tactic}`simp` could rewrite with it but not close the resulting goal. -/
 lemma tensorPresheafHom_app :
     ModuleCat.Hom.hom (R := X.sheaf.obj.obj (op U)) ((tensorPresheafHom D E).app (op U)) =
       sectionsMulLift D E U :=
@@ -156,13 +162,13 @@ variable {E : CartierDivisor X} {V : X.Opens} [Nonempty V] {g : X.functionField�
 
 include hg
 
-/-- The inverse of an equation of `E` is a section of `𝒪_X(E)` on its domain. -/
+/-- The inverse of an equation of {lean}`E` is a section of $`\mathcal{O}_X(E)` on its domain. -/
 lemma inv_localEquation_mem_sections :
     (Scheme.rationalFunctionsEquiv V).symm (g⁻¹ : X.functionField) ∈ E.sections V := by
   refine (mem_sections_iff_of_rationalUnitClass_eq le_rfl hg).mpr ⟨1, ?_⟩
   simp
 
-/-- An equation of `E` is a section of `𝒪_X(-E)` on its domain. -/
+/-- An equation of {lean}`E` is a section of $`\mathcal{O}_X(-E)` on its domain. -/
 lemma localEquation_mem_sections_neg :
     (Scheme.rationalFunctionsEquiv V).symm (g : X.functionField) ∈ (-E).sections V := by
   refine (mem_sections_iff_of_rationalUnitClass_eq le_rfl
@@ -171,8 +177,8 @@ lemma localEquation_mem_sections_neg :
 
 variable (D : CartierDivisor X)
 
-/-- Multiplying a section of `𝒪_X(D+E)` by an equation of `E` produces a section of
-`𝒪_X(D)`. -/
+/-- Multiplying a section of $`\mathcal{O}_X(D+E)` by an equation of {lean}`E` produces a section of
+$`\mathcal{O}_X(D)`. -/
 lemma mul_localEquation_mem_sections (s : Γ((D + E).sheaf, V)) :
     Scheme.rationalFunctionsMulBilin X V
       (Scheme.Modules.Hom.app (sheafι (D + E)) V s)
@@ -189,7 +195,8 @@ theorem exists_sectionsMul_eq (s : Γ((D + E).sheaf, V)) :
   refine sheafι_app_injective _ V ((Scheme.rationalFunctionsEquiv V).injective ?_)
   simp
 
-/-- Multiplication by the local equation `g` gives a linear retraction of section multiplication. -/
+/-- Multiplication by the local equation {lean}`g` gives a linear retraction of section
+multiplication. -/
 private def sectionsMulRetraction :
     Γ((D + E).sheaf, V) →ₗ[Γ(X, V)]
       TensorProduct Γ(X, V) Γ(D.sheaf, V) Γ(E.sheaf, V) where
@@ -204,7 +211,7 @@ private def sectionsMulRetraction :
     congr 1
     exact sheafι_app_injective D V (by simp)
 
-/-- Multiplication by the local equation `g` retracts section multiplication. -/
+/-- Multiplication by the local equation {lean}`g` retracts section multiplication. -/
 private theorem sectionsMulRetraction_sectionsMul (a : Γ(D.sheaf, V)) (b : Γ(E.sheaf, V)) :
     sectionsMulRetraction hg D (sectionsMul D E V a b) = a ⊗ₜ b := by
   -- `b` times the equation `g` of `E` is a regular function `r`
@@ -233,7 +240,7 @@ private theorem sectionsMulRetraction_sectionsMul (a : Γ(D.sheaf, V)) (b : Γ(E
     sectionMk _ (inv_localEquation_mem_sections hg) = a ⊗ₜ b
   rw [h1, TensorProduct.smul_tmul, h2]
 
-/-- Multiplication is injective on a domain with a local equation of `E`. -/
+/-- Multiplication is injective on a domain with a local equation of {lean}`E`. -/
 private theorem sectionsMulLift_injective : Function.Injective (sectionsMulLift D E V) := by
   have key : Function.LeftInverse (sectionsMulRetraction hg D) (sectionsMulLift D E V) := by
     intro w

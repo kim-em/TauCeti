@@ -7,60 +7,65 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.MapGroupoid
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.SerreGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps injective on one component of a tree of components have no automorphisms
 
-Let `u` be a map out of the normalization of a marked nodal curve whose Serre graph
-(`TauCeti.NodalGluing.serreGraph`) is a tree, as for a curve of genus zero with rational
-components. Suppose that `u` is injective on one component `i₀` and constant on every other
+Let $`u` be a map out of the normalization of a marked nodal curve whose Serre graph
+({name}`TauCeti.NodalGluing.serreGraph`) is a tree, as for a curve of genus zero with rational
+components. Suppose that $`u` is injective on one component $`i_0` and constant on every other
 component, and that every other component carries at least three special points and has no
-nontrivial automorphism fixing them. This file proves that the only automorphism of the marked
-curve fixing every mark and intertwining `u` is the identity
-(`NodalGluing.AuxiliaryAut.eq_one_of_mem_ordered_of_mem_isotropy`).
+nontrivial automorphism fixing them. This file proves that the only automorphism of the marked curve
+fixing every mark and intertwining $`u` is the identity
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.eq_one_of_mem_ordered_of_mem_isotropy)}`NodalGluing.AuxiliaryAut.eq_one_of_mem_ordered_of_mem_isotropy`).
 
 This is the situation of a genus-zero stable map in a class of a symplectic manifold that is
 indecomposable into classes of nonconstant pseudoholomorphic spheres, such as the line class of
 complex projective space: one component carries a simple, here injective, sphere and the other
-components are contracted, so stability makes each of them carry at least three special points.
-For components biholomorphic to the Riemann sphere, three special points already leave no
-nontrivial biholomorphism fixing them (`Diffeomorph.fixingSubgroup_eq_bot_of_two_lt_encard`), so
-the label-fixing isotropy group is trivial
-(`NodalGluing.AuxiliaryAut.ordered_inf_isotropy_eq_bot_of_isTree`), and so is the whole isotropy
-group when there are no auxiliary marks (`NodalGluing.AuxiliaryAut.isotropy_eq_bot_of_isTree`).
+components are contracted, so stability makes each of them carry at least three special points. For
+components biholomorphic to the Riemann sphere, three special points already leave no nontrivial
+biholomorphism fixing them ({name}`Diffeomorph.fixingSubgroup_eq_bot_of_two_lt_encard`), so the
+label-fixing isotropy group is trivial
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.ordered_inf_isotropy_eq_bot_of_isTree)}`NodalGluing.AuxiliaryAut.ordered_inf_isotropy_eq_bot_of_isTree`),
+and so is the whole isotropy group when there are no auxiliary marks
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.isotropy_eq_bot_of_isTree)}`NodalGluing.AuxiliaryAut.isotropy_eq_bot_of_isTree`).
 
 The proof has three steps.
 
-* **The injective component is fixed.** An automorphism `e` with `u ∘ e = u` carries the component
-  `i₀` onto a component on which `u` is not constant, since `u` is injective on `i₀`; this is `i₀`
-  itself.
-* **Every component and every branch is fixed.** The components carrying a mark are fixed, since
-  `e` fixes every mark. A component moved by `e` is therefore not `i₀` and carries no mark, so its
-  at least three special points are flag points and it has degree at least three in the Serre
-  graph. In a finite tree, an automorphism fixing a vertex and moving only vertices of degree at
-  least three is the identity (`TauCeti.SerreGraph.IsTree.eq_one_of_three_le_degree`).
-* **Every point is fixed.** On each component, `e` then fixes every special point. On the
-  component `i₀` it is the identity because `u` is injective there, and on the other components
+* *The injective component is fixed.* An automorphism $`e` with $`u \circ e = u` carries the
+  component $`i_0` onto a component on which $`u` is not constant, since $`u` is injective on
+  $`i_0`; this is $`i_0` itself.
+* *Every component and every branch is fixed.* The components carrying a mark are fixed, since $`e`
+  fixes every mark. A component moved by $`e` is therefore not $`i_0` and carries no mark, so its at
+  least three special points are flag points and it has degree at least three in the Serre graph. In
+  a finite tree, an automorphism fixing a vertex and moving only vertices of degree at least three
+  is the identity ({name}`TauCeti.SerreGraph.IsTree.eq_one_of_three_le_degree`).
+* *Every point is fixed.* On each component, $`e` then fixes every special point. On the
+  component $`i_0` it is the identity because $`u` is injective there, and on the other components
   because their automorphisms fixing the special points are trivial.
 
 ## Main results
 
-* `NodalGluing.AuxiliaryAut.eq_one_of_mem_ordered_of_mem_isotropy`: on a tree of components, a
-  label-fixing automorphism intertwining a map injective on one component and constant on the
-  rigid other components is the identity.
-* `NodalGluing.AuxiliaryAut.ordered_inf_isotropy_eq_bot_of_isTree`: the same for components
-  biholomorphic to the Riemann sphere, the other components carrying at least three special points.
-* `NodalGluing.AuxiliaryAut.isotropy_eq_bot_of_isTree`: without auxiliary marks, the isotropy group
-  of such a map is trivial.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.eq_one_of_mem_ordered_of_mem_isotropy)}`NodalGluing.AuxiliaryAut.eq_one_of_mem_ordered_of_mem_isotropy`:
+  on a tree of components, a label-fixing automorphism intertwining a map injective on one component
+  and constant on the rigid other components is the identity.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.ordered_inf_isotropy_eq_bot_of_isTree)}`NodalGluing.AuxiliaryAut.ordered_inf_isotropy_eq_bot_of_isTree`:
+  the same for components biholomorphic to the Riemann sphere, the other components carrying at
+  least three special points.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.isotropy_eq_bot_of_isTree)}`NodalGluing.AuxiliaryAut.isotropy_eq_bot_of_isTree`:
+  without auxiliary marks, the isotropy group of such a map is trivial.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2 (1997), 45–96, §10, for the
   stable maps in the line class of projective space and the absence of their automorphisms.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition, AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition, AMS
   Colloquium Publications 52 (2012), §5.1, for stable maps and their automorphism groups.
-* J.-P. Serre, *Trees*, Chapter I, §2.2 and §6.1, for trees and the fixed points of their
+* J.-P. Serre, _Trees_, Chapter I, §2.2 and §6.1, for trees and the fixed points of their
   automorphisms.
 -/
 
@@ -85,8 +90,8 @@ section Rigid
 
 variable [∀ i, ConnectedSpace (X i)]
 
-/-- An automorphism intertwining a map `u` fixes the component `i₀` on which `u` is injective, when
-`u` is constant on every other component. -/
+/-- An automorphism intertwining a map {lean}`u` fixes the component {lean}`i₀` on which {lean}`u`
+is injective, when {lean}`u` is constant on every other component. -/
 private theorem vertexEquiv_eq_of_mem_isotropy [Nontrivial (X i₀)]
     (hinj : Function.Injective fun x : X i₀ ↦ u ⟨i₀, x⟩)
     (hconst : ∀ i ≠ i₀, ∀ x y : X i, u ⟨i, x⟩ = u ⟨i, y⟩) {e : AuxiliaryAut I n m}
@@ -108,9 +113,9 @@ private theorem vertexEquiv_eq_of_mem_isotropy [Nontrivial (X i₀)]
   obtain rfl : j' = e.toIso.vertexEquiv i₀ := hy
   exact hconst _ hne z z'
 
-/-- On a tree of components, a label-fixing automorphism fixing the component `i₀` acts trivially
-on the components and on the branches, when every other component carries at least three special
-points. -/
+/-- On a tree of components, a label-fixing automorphism fixing the component {lean}`i₀` acts
+trivially on the components and on the branches, when every other component carries at least three
+special points. -/
 private theorem mem_ker_combinatorialAction [Finite ι] (hT : (serreGraph d).IsTree)
     (hstab : ∀ i ≠ i₀, 2 < (m.specialPoints i).encard) {e : AuxiliaryAut I n m}
     (he : e ∈ ordered I n m) (h₀ : e.toIso.vertexEquiv i₀ = i₀) :
@@ -140,11 +145,11 @@ private theorem mem_ker_combinatorialAction [Finite ι] (hT : (serreGraph d).IsT
   rw [MonoidHom.mem_ker, combinatorialAction_apply]
   exact Prod.ext hV hB
 
-/-- **Rigidity of maps injective on one component of a tree of components.** Let the Serre graph
-of a marked nodal curve with finitely many components be a tree, and let `u` be injective on the
-component `i₀` and constant on every other component. If every other component carries at least
-three special points and has no nontrivial diffeomorphism fixing them, then the only automorphism
-of the marked curve fixing every mark and intertwining `u` is the identity. -/
+/-- *Rigidity of maps injective on one component of a tree of components.* Let the Serre graph of a
+marked nodal curve with finitely many components be a tree, and let {lean}`u` be injective on the
+component {lean}`i₀` and constant on every other component. If every other component carries at
+least three special points and has no nontrivial diffeomorphism fixing them, then the only
+automorphism of the marked curve fixing every mark and intertwining {lean}`u` is the identity. -/
 theorem eq_one_of_mem_ordered_of_mem_isotropy [Finite ι] (hT : (serreGraph d).IsTree)
     [Nontrivial (X i₀)] (hinj : Function.Injective fun x : X i₀ ↦ u ⟨i₀, x⟩)
     (hconst : ∀ i ≠ i₀, ∀ x y : X i, u ⟨i, x⟩ = u ⟨i, y⟩)
@@ -177,10 +182,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {H : Type*} [Top
   [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)] {d : FlagPairData ι Flag X}
   {N R : Type*} {m : Marking d (N ⊕ R)} {Y : Type*} {u : (Σ i, X i) → Y} {i₀ : ι}
 
-/-- **Trees of rational components.** Let a marked nodal curve have finitely many components, each
+/-- *Trees of rational components.* Let a marked nodal curve have finitely many components, each
 biholomorphic to the Riemann sphere, and a tree as Serre graph. A map injective on the component
-`i₀` and constant on every other component, each of which carries at least three special points,
-has no nontrivial automorphism fixing every mark. -/
+{lean}`i₀` and constant on every other component, each of which carries at least three special
+points, has no nontrivial automorphism fixing every mark. -/
 theorem ordered_inf_isotropy_eq_bot_of_isTree [Finite ι] (hn : n ≠ 0)
     (φ : ∀ i, X i ≃ₘ^n⟮I, 𝓘(ℂ)⟯ OnePoint ℂ) (hT : (serreGraph d).IsTree)
     (hinj : Function.Injective fun x : X i₀ ↦ u ⟨i₀, x⟩)
@@ -194,9 +199,9 @@ theorem ordered_inf_isotropy_eq_bot_of_isTree [Finite ι] (hn : n ≠ 0)
   exact eq_one_of_mem_ordered_of_mem_isotropy hT hinj hconst hstab
     (fun i hi ↦ (φ i).fixingSubgroup_eq_bot_of_two_lt_encard hn (hstab i hi)) he.1 he.2
 
-/-- **Trees of rational components without auxiliary marks.** Under the hypotheses of
-`NodalGluing.AuxiliaryAut.ordered_inf_isotropy_eq_bot_of_isTree`, if there are no auxiliary marks,
-then the isotropy group of the map is trivial. -/
+/-- *Trees of rational components without auxiliary marks.* Under the hypotheses of
+{name}`NodalGluing.AuxiliaryAut.ordered_inf_isotropy_eq_bot_of_isTree`, if there are no auxiliary
+marks, then the isotropy group of the map is trivial. -/
 theorem isotropy_eq_bot_of_isTree [Finite ι] [IsEmpty R] (hn : n ≠ 0)
     (φ : ∀ i, X i ≃ₘ^n⟮I, 𝓘(ℂ)⟯ OnePoint ℂ) (hT : (serreGraph d).IsTree)
     (hinj : Function.Injective fun x : X i₀ ↦ u ⟨i₀, x⟩)

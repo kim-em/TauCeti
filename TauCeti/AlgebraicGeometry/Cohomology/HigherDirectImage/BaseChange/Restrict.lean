@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.BaseChange.
 import TauCeti.AlgebraicGeometry.Cohomology.Pullback.Opens
 import TauCeti.CategoryTheory.Sites.CoverLifting
 
+set_option doc.verso true
+
 /-!
 # Base change of higher direct images to an open subscheme
 

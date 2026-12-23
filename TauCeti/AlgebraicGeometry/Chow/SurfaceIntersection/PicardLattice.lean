@@ -16,32 +16,38 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RankOne.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.Rationalization
 public import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 public import TauCeti.LinearAlgebra.IntegralLattice.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Picard lattices of the projective plane and point blow-up towers
 
-On an integral projective scheme `X` of dimension at most two over a field `k` with factorial
-local rings whose Picard group `Additive (LineBundleClass X)` is finite and free over `ℤ`, the
-surface intersection pairing defines the **Picard lattice** `picardLattice k hdim`.
+On an integral projective scheme $`X` of dimension at most two over a field $`k` with factorial
+local rings whose Picard group
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Chow)}`Additive (LineBundleClass X)` is finite and
+free over $`\mathbb{Z}`, the surface intersection pairing defines the *Picard lattice*
+{forward}`TauCeti.AlgebraicGeometry.Chow.picardLattice` applied to $`k` and the dimension hypothesis
+hdim.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Chow.picardLattice`,
-  `TauCeti.AlgebraicGeometry.Chow.picardLatticeProjectivePlaneIsometry`,
-  `TauCeti.AlgebraicGeometry.Chow.isUnimodular_picardLattice_projectivePlane`,
-  `TauCeti.AlgebraicGeometry.Chow.signature_picardLattice_projectivePlane`:
-  `Pic(ℙ²) ≅ ⟨1⟩`.
-* `TauCeti.AlgebraicGeometry.Chow.picardLatticeTowerIsometry`,
-  `TauCeti.AlgebraicGeometry.Chow.isUnimodular_picardLatticeTower_iff`,
-  `TauCeti.AlgebraicGeometry.Chow.signature_picardLatticeTower`:
-  rational point blow-ups yield `Pic(Y) ≅ Pic(X) ⊕ -I_n` and preserve unimodularity.
-  For `rank Pic + K²` invariance, see
-  `IsRegularPointTower.finrank_picard_add_classIntersectionNumber_canonicalBundle_self_of_centreResidueDegree_eq_one`.
+* {forward}`TauCeti.AlgebraicGeometry.Chow.picardLattice`,
+  {forward}`TauCeti.AlgebraicGeometry.Chow.picardLatticeProjectivePlaneIsometry`,
+  {forward}`TauCeti.AlgebraicGeometry.Chow.isUnimodular_picardLattice_projectivePlane`,
+  {forward}`TauCeti.AlgebraicGeometry.Chow.signature_picardLattice_projectivePlane`:
+  $`\operatorname{Pic}(\mathbb{P}^2) \cong \langle1\rangle`.
+* {forward}`TauCeti.AlgebraicGeometry.Chow.picardLatticeTowerIsometry`,
+  {forward}`TauCeti.AlgebraicGeometry.Chow.isUnimodular_picardLatticeTower_iff`,
+  {forward}`TauCeti.AlgebraicGeometry.Chow.signature_picardLatticeTower`: rational point blow-ups
+  yield $`\operatorname{Pic}(Y) \cong \operatorname{Pic}(X) \oplus -I_n` and preserve unimodularity.
+  For $`\operatorname{rank} \operatorname{Pic} + K^2` invariance, see
+  {name (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.finrank_picard_add_classIntersectionNumber_canonicalBundle_self_of_centreResidueDegree_eq_one)}`IsRegularPointTower.finrank_picard_add_classIntersectionNumber_canonicalBundle_self_of_centreResidueDegree_eq_one`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Example 1.4.1 and Propositions 3.2 and 3.3.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Chapter I.
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Example 1.4.1 and Propositions 3.2 and 3.3.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Chapter I.
 -/
 
 public section
@@ -67,7 +73,8 @@ noncomputable def picardLattice (hdim : topologicalKrullDim X ≤ 2) :
   IntegralLattice.ofIntegralForm (classIntersectionForm k hdim)
     (classIntersectionForm_isSymm k hdim)
 
-/-- The identification between `Additive (LineBundleClass X)` and `picardLattice k hdim`. -/
+/-- The identification between {lean}`Additive (LineBundleClass X)` and
+{lean}`picardLattice k hdim`. -/
 noncomputable def picardLatticeCarrierEquiv (hdim : topologicalKrullDim X ≤ 2) :
     Additive (LineBundleClass X) ≃ₗ[ℤ] picardLattice k hdim :=
   IntegralLattice.ofIntegralForm.carrierEquiv
@@ -163,7 +170,7 @@ theorem integralForm_picardLatticeProjectivePlaneCarrierEquiv (hV : Module.finra
   let ⟨_, _, _⟩ := projectivePlaneInstances hV
   integralForm_picardLatticeCarrierEquiv k (topologicalKrullDim_proj_le_of_finrank_eq_succ hV) a b
 
-/-- **The Picard lattice of `ℙ²` is `⟨1⟩`.** -/
+/-- *The Picard lattice of $`\mathbb{P}^2` is $`\langle1\rangle`.* -/
 noncomputable def picardLatticeProjectivePlaneIsometry (hV : Module.finrank k V = 3) :
     (picardLatticeProjectivePlane hV).Isometry
       (IntegralLattice.rankOne 1) :=
@@ -185,7 +192,7 @@ theorem picardLatticeProjectivePlaneIsometry_apply (hV : Module.finrank k V = 3)
       IntegralLattice.rankOneCarrierEquiv 1 (picardTwistEquiv (by omega) a) := by
   simp [picardLatticeProjectivePlaneIsometry]
 
-/-- The projective plane isometry sends `𝒪(m)` to the integer coordinate `m`. -/
+/-- The projective plane isometry sends $`\mathcal{O}(m)` to the integer coordinate {lean}`m`. -/
 theorem picardLatticeProjectivePlaneIsometry_apply_twistingSheaf
     (hV : Module.finrank k V = 3) (m : ℤ) :
     (picardLatticeProjectivePlaneIsometry hV).carrierEquiv
@@ -195,13 +202,13 @@ theorem picardLatticeProjectivePlaneIsometry_apply_twistingSheaf
       IntegralLattice.rankOneCarrierEquiv 1 m := by
   rw [picardLatticeProjectivePlaneIsometry_apply, picardTwistEquiv_mk_twistingSheaf]
 
-/-- The Picard lattice of `ℙ²` is unimodular. -/
+/-- The Picard lattice of $`\mathbb{P}^2` is unimodular. -/
 theorem isUnimodular_picardLattice_projectivePlane (hV : Module.finrank k V = 3) :
     (picardLatticeProjectivePlane hV).IsUnimodular :=
   (picardLatticeProjectivePlaneIsometry hV).isUnimodular_iff.mpr
     ((IntegralLattice.isUnimodular_rankOne_iff 1).mpr isUnit_one)
 
-/-- The Picard lattice of `ℙ²` has signature `(1, 0, 0)`. -/
+/-- The Picard lattice of $`\mathbb{P}^2` has signature $`(1, 0, 0)`. -/
 theorem signature_picardLattice_projectivePlane (hV : Module.finrank k V = 3) :
     (picardLatticeProjectivePlane hV).signature =
       (1, 0, 0) :=
@@ -273,8 +280,9 @@ theorem integralForm_picardLatticeTowerCarrierEquiv (hdimY : topologicalKrullDim
   let ⟨_, _, _, _, _⟩ := towerInstances k hT
   integralForm_picardLatticeCarrierEquiv k hdimY a b
 
-/-- **Picard lattice of a rational-centre point blow-up tower.** When every blown-up point has
-residue degree one over `k`, the Picard lattice is isometric to `Pic(X) ⊕ -I_n`. -/
+/-- *Picard lattice of a rational-centre point blow-up tower.* When every blown-up point has residue
+degree one over {lean}`k`, the Picard lattice is isometric to $`\operatorname{Pic}(X) \oplus -I_n`.
+-/
 noncomputable def picardLatticeTowerIsometry
     (hdimX : topologicalKrullDim X ≤ 2) (hdimY : topologicalKrullDim Y ≤ 2)
     (hdeg : ∀ i, hT.centreResidueDegree k i = 1) :
@@ -319,7 +327,8 @@ theorem picardLatticeTowerIsometry_apply
     LinearEquiv.symm_apply_apply, AddEquiv.coe_toIntLinearEquiv, AddEquiv.symm_apply_apply,
     LinearEquiv.prodCongr_apply]
 
-/-- A rational-centre regular point blow-up tower preserves unimodularity of `picardLattice`. -/
+/-- A rational-centre regular point blow-up tower preserves unimodularity of {name}`picardLattice`.
+-/
 theorem isUnimodular_picardLatticeTower_iff
     (hdimX : topologicalKrullDim X ≤ 2) (hdimY : topologicalKrullDim Y ≤ 2)
     (hdeg : ∀ i, hT.centreResidueDegree k i = 1) :
@@ -329,7 +338,7 @@ theorem isUnimodular_picardLatticeTower_iff
     IntegralLattice.isUnimodular_orthogonalSum_iff, IntegralLattice.isUnimodular_neg_iff]
   exact and_iff_left (IntegralLattice.isUnimodular_unitLattice (Fin n))
 
-/-- A rational-centre regular point tower of length `n` adds `(0, 0, n)` to the signature. -/
+/-- A rational-centre regular point tower of length {lean}`n` adds $`(0, 0, n)` to the signature. -/
 theorem signature_picardLatticeTower
     (hdimX : topologicalKrullDim X ≤ 2) (hdimY : topologicalKrullDim Y ≤ 2)
     (hdeg : ∀ i, hT.centreResidueDegree k i = 1) :

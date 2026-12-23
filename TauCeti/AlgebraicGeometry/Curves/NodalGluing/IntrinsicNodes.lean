@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.RingedSpace
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Domain
 
+set_option doc.verso true
+
 /-!
 # Intrinsic recognition of nodes
 
@@ -21,14 +23,17 @@ particular, an isomorphism of the holomorphic sheafed spaces needs no additional
 that it preserve the designated node sets. This supplies the intrinsic node recognition needed
 when lifting ringed isomorphisms to the normalizations.
 
-The proof uses the existing `quotientStalkToNodeEquiv`, `quotientStalkBranchEquiv`,
-`holomorphicStructureSheaf.nodeLocalRing.not_isDomain` and
-`holomorphicStructureSheaf.stalkIsDomain`.
+The proof uses the existing
+{name (full := TauCeti.NodalGluing.quotientStalkToNodeEquiv)}`quotientStalkToNodeEquiv`,
+{name (full := TauCeti.NodalGluing.quotientStalkBranchEquiv)}`quotientStalkBranchEquiv`,
+{name (full := TauCeti.holomorphicStructureSheaf.nodeLocalRing.not_isDomain)}`holomorphicStructureSheaf.nodeLocalRing.not_isDomain`
+and
+{name (full := TauCeti.holomorphicStructureSheaf.stalkIsDomain)}`holomorphicStructureSheaf.stalkIsDomain`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §§1 and 6, for holomorphic local rings.
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Otto Forster, _Lectures on Riemann Surfaces_, §§1 and 6, for holomorphic local rings.
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, for normalization and nodal isomorphisms.
 -/
 

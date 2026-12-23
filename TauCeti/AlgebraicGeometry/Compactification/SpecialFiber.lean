@@ -8,25 +8,28 @@ module
 public import TauCeti.AlgebraicGeometry.Compactification.DenseReplacement.Basic
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 
+set_option doc.verso true
+
 /-!
 # Dense replacement at a special fibre
 
-The open immersion `D(t) ⟶ Spec R[t]` has a compactification with ambient scheme
-`Spec R[t]` and proper structure map the identity. Its interior is schematically dense,
-even when `R` is nonreduced. After base change along `t = 0`, the interior is empty,
-whereas the ambient scheme is `Spec R`. Dense replacement of this special fibre is
-therefore empty. For nonzero `R`, this shows that the canonical dense-replacement
+The open immersion $`D(t) \longrightarrow \operatorname{Spec} R[t]` has a compactification with
+ambient scheme $`\operatorname{Spec} R[t]` and proper structure map the identity. Its interior is
+schematically dense, even when $`R` is nonreduced. After base change along $`t = 0`, the interior is
+empty, whereas the ambient scheme is $`\operatorname{Spec} R`. Dense replacement of this special
+fibre is therefore empty. For nonzero $`R`, this shows that the canonical dense-replacement
 base-change comparison need not be an isomorphism.
 
-We use the principal-open compactification from `Compactification.Basic` and its
-pullback-emptiness theorem from `Compactification.BaseChange`. The special-fibre calculation
-uses the invertibility of the defining element after localization and Mathlib's criterion
-for an empty scheme pullback.
+We use the principal-open compactification from
+{module}`TauCeti.AlgebraicGeometry.Compactification.Basic` and its pullback-emptiness theorem from
+{module}`TauCeti.AlgebraicGeometry.Compactification.BaseChange`. The special-fibre calculation uses
+the invertibility of the defining element after localization and Mathlib's criterion for an empty
+scheme pullback.
 
 ## References
 
-* The Stacks Project, Section 29.7, *Scheme theoretic closure and density* (tag 01RA).
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* The Stacks Project, Section 29.7, _Scheme theoretic closure and density_ (tag 01RA).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section
@@ -41,7 +44,8 @@ noncomputable section
 
 variable {R : CommRingCat.{u}}
 
-/-- Dense replacement of the special fibre at `t = 0` of `D(t) ⟶ Spec R[t]` is empty. -/
+/-- Dense replacement of the special fibre at $`t = 0` of
+$`D(t) \longrightarrow \operatorname{Spec} R[t]` is empty. -/
 theorem denseReplacement_specialFiber_empty :
     IsEmpty (denseReplacement
       ((localizationAway (R := CommRingCat.of (Polynomial R)) Polynomial.X).baseChange
@@ -57,7 +61,7 @@ theorem denseReplacement_specialFiber_empty :
   exact isEmptyElim (denseReplacement C).obj.j.denseRange.nonempty.some
 
 /-- For a nonzero coefficient ring, dense replacement does not commute with the special
-fibre at `t = 0`: its canonical base-change comparison is not an isomorphism. -/
+fibre at $`t = 0`: its canonical base-change comparison is not an isomorphism. -/
 theorem not_isIso_denseReplacementBaseChange_specialFiber [Nontrivial R] :
     ¬ IsIso (denseReplacementBaseChange
       (localizationAway (R := CommRingCat.of (Polynomial R)) Polynomial.X)

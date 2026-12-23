@@ -15,31 +15,36 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.QuotientSequence
 import TauCeti.AlgebraicGeometry.IdealSheaf.Reduced
 import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Ample
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ampleness on a finite closed cover
 
-Let `X` be proper over a Noetherian ring and carry some ample line bundle. A line bundle `L` on `X`
-is ample as soon as its restrictions to finitely many closed subschemes covering `X` are ample
-(`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_forall_isAmple_pullback_subschemeι`). In
-particular, on a scheme projective over a Noetherian ring, ampleness can be tested on the
+Let $`X` be proper over a Noetherian ring and carry some ample line bundle. A line bundle $`L` on
+$`X` is ample as soon as its restrictions to finitely many closed subschemes covering $`X` are ample
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_forall_isAmple_pullback_subschemeι`).
+In particular, on a scheme projective over a Noetherian ring, ampleness can be tested on the
 irreducible components with their reduced structure
-(`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_forall_irreducibleComponents`); this
-applies to reducible and nonreduced schemes, such as nonreduced effective divisors on a surface.
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_forall_irreducibleComponents`);
+this applies to reducible and nonreduced schemes, such as nonreduced effective divisors on a
+surface.
 
 The proof goes through the cohomological criterion
-`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_mk_of_subsingleton_cohomology_one_closedPoint`.
-If the closed subschemes `V(J₁), …, V(Jᵣ)` cover `X`, the product `J₁ ⋯ Jᵣ` vanishes everywhere,
-so a power of it is zero on the Noetherian `X`. The ideal sheaf `I` of a closed point therefore
-has a finite filtration `I ⊇ I K₁ ⊇ I K₁ K₂ ⊇ ⋯ ⊇ 0` whose factors `Kⱼ` are among the `Jᵢ`, and
-each successive quotient is a coherent sheaf on some `V(Jᵢ)`. Serre vanishing on the `V(Jᵢ)`,
-where `L` is ample, kills the higher cohomology of the twists of every quotient by high powers of
-`L`, and hence that of the twists of `I`
-(`Scheme.Hom.eventually_subsingleton_cohomology_tensorPow_ideal_of_mul_prod_eq_bot`).
+{name}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_mk_of_subsingleton_cohomology_one_closedPoint`.
+If the closed subschemes $`V(J_1), \ldots, V(J_r)` cover $`X`, the product $`J_1 \cdots J_r`
+vanishes everywhere, so a power of it is zero on the Noetherian $`X`. The ideal sheaf $`I` of a
+closed point therefore has a finite filtration
+$`I \supseteq I K_1 \supseteq I K_1 K_2 \supseteq \cdots \supseteq 0` whose factors $`K_j` are among
+the $`J_i`, and each successive quotient is a coherent sheaf on some $`V(J_i)`. Serre vanishing on
+the $`V(J_i)`, where $`L` is ample, kills the higher cohomology of the twists of every quotient by
+high powers of $`L`, and hence that of the twists of $`I`
+({forward (full := AlgebraicGeometry.Scheme.Hom.eventually_subsingleton_cohomology_tensorPow_ideal_of_mul_prod_eq_bot)}`Scheme.Hom.eventually_subsingleton_cohomology_tensorPow_ideal_of_mul_prod_eq_bot`).
 
 This development is adapted from the QPainleve project
 (https://github.com/q-painleve-lean/QPainleve, Apache-2.0), file
-`QPainleve/AlgebraicGeometry/Cohomology/ClosedCover.lean`.
+QPainleve/AlgebraicGeometry/Cohomology/ClosedCover.lean.
 
 ## References
 
@@ -48,7 +53,7 @@ This development is adapted from the QPainleve project
   [Lemma 30.17.2, Tag 0B5V](https://stacks.math.columbia.edu/tag/0B5V), descent of ampleness
   along finite surjective morphisms, which contains the closed cover statement for the finite
   surjective map from the disjoint union of the closed subschemes.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Exercise III.5.7.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Exercise III.5.7.
 -/
 
 public section
@@ -65,8 +70,8 @@ variable {R : Type u} [CommRing R] [IsNoetherianRing R] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of R)) [IsProper f]
 
 include f in
-/-- Serre vanishing for a coherent sheaf carried by a closed subscheme on which `L` is ample:
-the twists `P ⊗ L^{⊗n} ⊗ i_* G` have no higher cohomology for large `n`. -/
+/-- Serre vanishing for a coherent sheaf carried by a closed subscheme on which {lean}`L` is ample:
+the twists $`P \otimes L^{\otimes n} \otimes i_* G` have no higher cohomology for large $`n`. -/
 private theorem eventually_subsingleton_cohomology_tensorPow_tensor_pushforward
     {Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i]
     (G : Y.Modules) [G.IsQuasicoherent] [G.IsFiniteType]
@@ -92,10 +97,10 @@ private theorem eventually_subsingleton_cohomology_tensorPow_tensor_pushforward
     ((i.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor G _ epb q).mp h')
 
 include f in
-/-- **Vanishing along a filtration by products.** Let `I` be an ideal sheaf annihilated by a
-product `J₁ ⋯ Jᵣ` of ideal sheaves, and `L` a line bundle ample on each closed subscheme
-`V(Jᵢ)`. For every line bundle `P`, the twists `P ⊗ L^{⊗n} ⊗ I` have no higher cohomology once
-`n` is large. -/
+/-- *Vanishing along a filtration by products.* Let {lean}`I` be an ideal sheaf annihilated by a
+product $`J_1 \cdots J_r` of ideal sheaves, and {lean}`L` a line bundle ample on each closed
+subscheme $`V(J_i)`. For every line bundle {lean}`P`, the twists
+$`P \otimes L^{\otimes n} \otimes I` have no higher cohomology once $`n` is large. -/
 theorem eventually_subsingleton_cohomology_tensorPow_ideal_of_mul_prod_eq_bot
     (L P : InvertibleSheaf X) (I : X.IdealSheafData) (l : List X.IdealSheafData)
     (hl : I * l.prod = ⊥)
@@ -127,7 +132,7 @@ namespace TauCeti.AlgebraicGeometry.LineBundleClass
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R] {X : Scheme.{u}}
 
-/-- **Ampleness on a finite closed cover.** On a scheme proper over a Noetherian ring and carrying
+/-- *Ampleness on a finite closed cover.* On a scheme proper over a Noetherian ring and carrying
 an ample class, a line-bundle class is ample if and only if its restrictions to finitely many
 closed subschemes covering the underlying space are ample. The closed subschemes may carry any
 scheme structure. -/
@@ -161,7 +166,7 @@ theorem isAmple_iff_forall_isAmple_pullback_subschemeι (f : X ⟶ Spec (.of R))
   obtain ⟨n, hn⟩ := (this.and (eventually_gt_atTop 0)).exists
   exact ⟨n, hn.2, hn.1 1 Nat.one_pos⟩
 
-/-- **Ampleness is tested on irreducible components.** A line-bundle class on a scheme projective
+/-- *Ampleness is tested on irreducible components.* A line-bundle class on a scheme projective
 over a Noetherian ring is ample if and only if it is ample on every irreducible component, with
 its reduced structure. This applies to reducible and nonreduced schemes. -/
 theorem isAmple_iff_forall_irreducibleComponents [X.Over (Spec (.of R))] [X.IsProjectiveOver R]

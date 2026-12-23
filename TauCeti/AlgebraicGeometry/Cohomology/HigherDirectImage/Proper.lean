@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Restrict
 import TauCeti.AlgebraicGeometry.Cohomology.Proper.Basic
 import TauCeti.AlgebraicGeometry.Modules.Restriction.FinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Coherent higher direct images for proper morphisms
 

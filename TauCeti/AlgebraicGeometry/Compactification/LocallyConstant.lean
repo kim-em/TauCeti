@@ -15,22 +15,31 @@ import TauCeti.AlgebraicGeometry.Limits.Sigma
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact
 import TauCeti.AlgebraicGeometry.Scheme.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a compactification along a locally constant function
 
-Let `C` be a compactification of `f : X ⟶ S` and let `φ : LocallyConstant X ι` take values in a
-finite type. The fibres of `φ` are open and closed subschemes of `X`, and `X` is their coproduct
-(`LocallyConstant.isIso_sigmaDesc_fiberClopens`). Sending the fibre `φ⁻¹(i)` into the `i`-th copy
-of `C.Xbar` by `C.j` gives a compactification `C.split φ` of `f` with ambient scheme
-`∐_{i : ι} C.Xbar` and a fold map to `C`. The index of the copy containing a point
-(`TauCeti.AlgebraicGeometry.sigmaIndex`) is a locally constant function on `∐_{i : ι} C.Xbar` that
-extends `φ` (`TauCeti.Compactification.sigmaIndex_splitJ`).
+Let $`C` be a compactification of $`f : X \longrightarrow S` and let
+$`\varphi : \operatorname{LocallyConstant}(X, \iota)` take values in a finite type. The fibres of
+$`\varphi` are open and closed subschemes of $`X`, and $`X` is their coproduct
+({name}`LocallyConstant.isIso_sigmaDesc_fiberClopens`). Sending the fibre $`\varphi^{-1}(i)` into
+the $`i`-th copy of {name}`TauCeti.Compactification.Xbar` of $`C` by
+{name}`TauCeti.Compactification.j` of $`C` gives a compactification
+$`\operatorname{split}(C, \varphi)` of $`f` with ambient scheme the coproduct of copies of
+{name}`TauCeti.Compactification.Xbar` of $`C` indexed by $`i : \iota` and a fold map to $`C`. The
+index of the copy containing a point ({name}`TauCeti.AlgebraicGeometry.sigmaIndex`) is a locally
+constant function on the coproduct of copies of {name}`TauCeti.Compactification.Xbar` of $`C`
+indexed by $`i : \iota` that extends $`\varphi`
+({forward}`TauCeti.Compactification.sigmaIndex_splitJ`).
 
-The dense replacement of `C.split φ` is the disjoint union of the scheme-theoretic closures of the
-fibres of `φ` in `C.Xbar`, and `φ` extends to a locally constant function on its ambient scheme.
-The dense-replacement map followed by the fold map is strict, because its source is dense
-(`TauCeti.Compactification.strict_of_isDominant`).
+The dense replacement of $`\operatorname{split}(C, \varphi)` is the disjoint union of the
+scheme-theoretic closures of the fibres of $`\varphi` in {name}`TauCeti.Compactification.Xbar` of
+$`C`, and $`\varphi` extends to a locally constant function on its ambient scheme. The
+dense-replacement map followed by the fold map is strict, because its source is dense
+({name}`TauCeti.Compactification.strict_of_isDominant`).
 
 Boxer–Pilloni prove that the compactifications to which a vector bundle extends are cofinal
 (Lemma 2.1.6) by blowing up a Fitting ideal of a coherent extension of the bundle (Stacks,
@@ -39,27 +48,29 @@ constant rank on it, and their proof arranges neither: compactifications need no
 rank of a bundle need not be constant. Splitting along the rank is an additional step that
 completes their proof: the bundle has constant rank on the dense interior of each piece of the new
 ambient scheme. The extension of the bundle to a finitely presented module, the blowup and the
-cofinality are in `TauCeti.AlgebraicGeometry.Compactification.VectorBundle`.
+cofinality are in {module -checked}`TauCeti.AlgebraicGeometry.Compactification.VectorBundle`.
 
 ## Main definitions
 
-* `TauCeti.Compactification.splitJ`: the open immersion of `X` into `∐_{i : ι} C.Xbar` sending the
-  fibre `φ⁻¹(i)` into the `i`-th copy of `C.Xbar` by `C.j`.
-* `TauCeti.Compactification.split`: the splitting of a compactification along a locally constant
-  function with values in a finite type.
-* `TauCeti.Compactification.splitFold`: its fold map to the original compactification.
+* {forward}`TauCeti.Compactification.splitJ`: the open immersion of $`X` into the coproduct of
+  copies of {name}`TauCeti.Compactification.Xbar` of $`C` indexed by $`i : \iota` sending the fibre
+  $`\varphi^{-1}(i)` into the $`i`-th copy of {name}`TauCeti.Compactification.Xbar` of $`C` by
+  {name}`TauCeti.Compactification.j` of $`C`.
+* {forward}`TauCeti.Compactification.split`: the splitting of a compactification along a locally
+  constant function with values in a finite type.
+* {forward}`TauCeti.Compactification.splitFold`: its fold map to the original compactification.
 
 ## Main results
 
-* `TauCeti.Compactification.exists_strict_extend_locallyConstant`: a locally constant function
-  with finitely many values extends to the ambient scheme of a dense compactification with a
-  strict map to `C`.
-* `TauCeti.Compactification.exists_strict_extend_rank`: the rank of a finite locally free sheaf
-  on a quasi-compact scheme extends in the same way.
+* {forward}`TauCeti.Compactification.exists_strict_extend_locallyConstant`: a locally constant
+  function with finitely many values extends to the ambient scheme of a dense compactification with
+  a strict map to $`C`.
+* {forward}`TauCeti.Compactification.exists_strict_extend_rank`: the rank of a finite locally free
+  sheaf on a quasi-compact scheme extends in the same way.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, Lemma 2.1.6 and its
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, Lemma 2.1.6 and its
   proof.
 * The Stacks Project, Lemma 31.36.3 (tag 0ESN). The splitting arranges its dense open of constant
   rank; the lemma also needs a finitely presented module.
@@ -83,13 +94,15 @@ section Small
 
 variable {ι : Type*} [Small.{u} ι] (C : Compactification f) (φ : LocallyConstant X ι)
 
-/-- The open immersion of `X` into `∐_{i : ι} C.Xbar` that sends the fibre `φ⁻¹(i)` into the
-`i`-th copy of `C.Xbar` by `C.j`. -/
+/-- The open immersion of {lean}`X` into the coproduct of copies of
+{name}`TauCeti.Compactification.Xbar` of $`C` indexed by $`i : \iota` that sends the fibre
+$`\varphi^{-1}(i)` into the $`i`-th copy of {lean}`C.Xbar` by {lean}`C.j`. -/
 def splitJ : X ⟶ ∐ fun _ : ι ↦ C.Xbar :=
   inv (Sigma.desc fun i ↦ Scheme.Opens.ι (φ.fiberClopens i).toOpens) ≫
     Limits.Sigma.map fun i ↦ Scheme.Opens.ι (φ.fiberClopens i).toOpens ≫ C.j
 
-/-- On the fibre `φ⁻¹(i)`, the map `C.splitJ φ` is `C.j` followed by the `i`-th coprojection. -/
+/-- On the fibre $`\varphi^{-1}(i)`, the map {lean}`C.splitJ φ` is {lean}`C.j` followed by the
+{lean}`i`-th coprojection. -/
 @[reassoc (attr := simp)]
 theorem ι_splitJ (i : ι) :
     Scheme.Opens.ι (φ.fiberClopens i).toOpens ≫ C.splitJ φ =
@@ -100,14 +113,15 @@ theorem ι_splitJ (i : ι) :
     rw [IsIso.comp_inv_eq, Sigma.ι_comp_desc]
   rw [splitJ, reassoc_of% h, Sigma.ι_map, Category.assoc]
 
-/-- Folding the copies of `C.Xbar` together turns `C.splitJ φ` into `C.j`. -/
+/-- Folding the copies of {lean}`C.Xbar` together turns {lean}`C.splitJ φ` into {lean}`C.j`. -/
 @[reassoc (attr := simp)]
 theorem splitJ_sigmaDesc : C.splitJ φ ≫ Sigma.desc (fun _ ↦ 𝟙 C.Xbar) = C.j := by
   rw [splitJ, Category.assoc, IsIso.inv_comp_eq]
   ext i : 1
   simp
 
-/-- The map `C.splitJ φ` sends a point `x` of `X` into the copy of `C.Xbar` indexed by `φ x`. -/
+/-- The map {lean}`C.splitJ φ` sends a point {lean}`x` of {lean}`X` into the copy of {lean}`C.Xbar`
+indexed by {lean}`φ x`. -/
 @[simp]
 theorem sigmaIndex_splitJ (x : X) :
     AlgebraicGeometry.sigmaIndex (fun _ : ι ↦ C.Xbar) (C.splitJ φ x) = φ x := by
@@ -117,8 +131,8 @@ theorem sigmaIndex_splitJ (x : X) :
   rw [← Scheme.Hom.comp_apply, ι_splitJ, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
   exact AlgebraicGeometry.sigmaIndex_ι _ _ _
 
-/-- The map `C.splitJ φ` is an open immersion: on each fibre of `φ` it is `C.j` followed by a
-coprojection. -/
+/-- The map {lean}`C.splitJ φ` is an open immersion: on each fibre of {lean}`φ` it is {lean}`C.j`
+followed by a coprojection. -/
 instance : IsOpenImmersion (C.splitJ φ) := by
   have : IsOpenImmersion
       (Limits.Sigma.map fun i ↦ Scheme.Opens.ι (φ.fiberClopens i).toOpens ≫ C.j) :=
@@ -126,8 +140,8 @@ instance : IsOpenImmersion (C.splitJ φ) := by
   rw [splitJ]
   infer_instance
 
-/-- The map `C.splitJ φ` is quasi-compact: on each fibre of `φ`, which is closed, it is `C.j`
-followed by a coprojection. -/
+/-- The map {lean}`C.splitJ φ` is quasi-compact: on each fibre of {lean}`φ`, which is closed, it is
+{lean}`C.j` followed by a coprojection. -/
 instance : QuasiCompact (C.splitJ φ) := by
   have (i : ι) : IsClosedImmersion (Scheme.Opens.ι (φ.fiberClopens i).toOpens) :=
     (Scheme.Opens.isClosedImmersion_ι_iff _).mpr (φ.fiberClopens i).isClosed
@@ -143,9 +157,10 @@ section Finite
 
 variable {ι : Type*} [Finite ι] (C : Compactification f) (φ : LocallyConstant X ι)
 
-/-- The **splitting** of a compactification `C` along a locally constant function `φ` with values
-in a finite type: the ambient scheme is `∐_{i : ι} C.Xbar`, the fibre `φ⁻¹(i)` maps into the
-`i`-th copy by `C.j`, and the proper map is the fold map followed by `C.p`. -/
+/-- The *splitting* of a compactification {lean}`C` along a locally constant function {lean}`φ` with
+values in a finite type: the ambient scheme is {lean}`∐ fun _ : ι => C.Xbar`, the fibre
+$`\varphi^{-1}(i)` maps into the $`i`-th copy by {lean}`C.j`, and the proper map is the fold map
+followed by {lean}`C.p`. -/
 -- Exposure and implicit reducibility let the projection formulas below state its ambient scheme
 -- and maps as the coproduct and its maps.
 @[expose, implicit_reducible]
@@ -167,7 +182,7 @@ theorem split_j : (C.split φ).j = C.splitJ φ :=
 theorem split_p : (C.split φ).p = Sigma.desc (fun _ ↦ 𝟙 C.Xbar) ≫ C.p :=
   (rfl)
 
-/-- The fold map from the splitting of `C` along `φ` to `C`. -/
+/-- The fold map from the splitting of {lean}`C` along {lean}`φ` to {lean}`C`. -/
 def splitFold : C.split φ ⟶ C :=
   ObjectProperty.homMk
     { h := Sigma.desc fun _ ↦ 𝟙 C.Xbar
@@ -179,12 +194,13 @@ theorem splitFold_hom_h : (C.splitFold φ).hom.h = Sigma.desc fun _ ↦ 𝟙 C.X
 
 end Finite
 
-/-- **Locally constant functions extend to a dense strict refinement.** Let `C` be a
-compactification of `f : X ⟶ S` and `φ` a locally constant function on `X` with finitely many
-values. Then some dense compactification `D` of `f` has a strict map to `C` and a locally constant
-function on its ambient scheme extending `φ`. One can take for `D` the dense replacement of the
-splitting of `C` along `φ`, whose ambient scheme is the disjoint union of the scheme-theoretic
-closures of the fibres of `φ` in `C.Xbar`. -/
+/-- *Locally constant functions extend to a dense strict refinement.* Let {lean}`C` be a
+compactification of $`f : X \longrightarrow S` and {lean}`φ` a locally constant function on
+{lean}`X` with finitely many values. Then some dense compactification $`D` of {lean}`f` has a strict
+map to {lean}`C` and a locally constant function on its ambient scheme extending {lean}`φ`. One can
+take for $`D` the dense replacement of the splitting of {lean}`C` along {lean}`φ`, whose ambient
+scheme is the disjoint union of the scheme-theoretic closures of the fibres of {lean}`φ` in
+{lean}`C.Xbar`. -/
 theorem exists_strict_extend_locallyConstant {κ : Type*} (C : Compactification f)
     (φ : LocallyConstant X κ) (hφ : (Set.range φ).Finite) :
     ∃ (D : DenseCompactification f) (h : D.obj ⟶ C) (ψ : LocallyConstant D.obj.Xbar κ),
@@ -201,12 +217,12 @@ theorem exists_strict_extend_locallyConstant {κ : Type*} (C : Compactification 
   rw [← Scheme.Hom.comp_apply, (denseReplacementMap (C.split φ')).hom.ι_h]
   exact congrArg Subtype.val (C.sigmaIndex_splitJ φ' x)
 
-/-- **Splitting a compactification by the rank of a vector bundle.** Let `E` be a finite locally
-free sheaf on a quasi-compact scheme `X` and `C` a compactification of `f : X ⟶ S`. Then some
-dense compactification `D` of `f` has a strict map to `C` and a locally constant function `ρ` on
-its ambient scheme extending the rank of `E`. The interior of each open and closed piece `ρ⁻¹(r)`
-is the locus where `E` has rank `r`, which is scheme-theoretically dense in it because `D` is
-dense. -/
+/-- *Splitting a compactification by the rank of a vector bundle.* Let {lean}`E` be a finite locally
+free sheaf on a quasi-compact scheme {lean}`X` and {lean}`C` a compactification of
+$`f : X \longrightarrow S`. Then some dense compactification $`D` of {lean}`f` has a strict map to
+{lean}`C` and a locally constant function $`\rho` on its ambient scheme extending the rank of
+{lean}`E`. The interior of each open and closed piece $`\rho^{-1}(r)` is the locus where {lean}`E`
+has rank $`r`, which is scheme-theoretically dense in it because $`D` is dense. -/
 theorem exists_strict_extend_rank [CompactSpace X] (C : Compactification f)
     (E : AlgebraicGeometry.FiniteLocallyFreeSheaf X) :
     ∃ (D : DenseCompactification f) (h : D.obj ⟶ C) (ρ : LocallyConstant D.obj.Xbar ℕ),

@@ -8,52 +8,60 @@ module
 public import Mathlib.Data.Fin.VecNotation
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Basic
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clutching dual graphs
 
 Pointed nodal curves are glued along markings by the two clutching operations of Knudsen. In
-**external clutching**, two pointed curves with marking sets `I ⊔ {a}` and `J ⊔ {b}` are glued by
-identifying the points `a` and `b`, which become a new node; the result carries the markings
-`I ⊔ J`. In **self-clutching**, one pointed curve with marking set `I ⊔ {a, b}` is glued to itself
-by identifying `a` with `b`; the result carries the markings `I`.
+*external clutching*, two pointed curves with marking sets $`I \sqcup \{a\}` and $`J \sqcup \{b\}`
+are glued by identifying the points $`a` and $`b`, which become a new node; the result carries the
+markings $`I \sqcup J`. In *self-clutching*, one pointed curve with marking set $`I \sqcup \{a, b\}`
+is glued to itself by identifying $`a` with $`b`; the result carries the markings $`I`.
 
 This file describes the effect of both operations on dual graphs.
 
-* `TauCeti.DualGraph.clutch G₁ G₂`: for dual graphs `G₁` and `G₂` with markings indexed by
-  `Option ι` and `Option κ`, the extra marking being `none`, the disjoint union of `G₁` and `G₂`
-  with one new edge joining the components carrying the two `none` markings; its markings are
-  indexed by `ι ⊕ κ`.
-* `TauCeti.DualGraph.selfClutch G`: for a dual graph `G` with markings indexed by `ι ⊕ Fin 2`, the
-  graph `G` with one new edge joining the components carrying the two markings `Sum.inr 0` and
-  `Sum.inr 1`, a loop when both lie on the same component; its markings are indexed by `ι`.
+* {forward_lean}`TauCeti.DualGraph.clutch G₁ G₂`: for dual graphs $`G_1` and $`G_2` with markings
+  indexed by {forward_lean}`Option ι` and {forward_lean}`Option κ`, the extra marking being
+  {name}`none`, the disjoint union of $`G_1` and $`G_2` with one new edge joining the components
+  carrying the two {name}`none` markings; its markings are indexed by $`\iota \oplus \kappa`.
+* {forward_lean}`TauCeti.DualGraph.selfClutch G`: for a dual graph $`G` with markings indexed by
+  {forward_lean}`ι ⊕ Fin 2`, the graph $`G` with one new edge joining the components carrying the
+  two markings {lean}`Sum.inr 0` and {lean}`Sum.inr 1`, a loop when both lie on the same component;
+  its markings are indexed by $`\iota`.
 
 ## Main results
 
-* `TauCeti.DualGraph.arithmeticGenus_clutch` and `TauCeti.DualGraph.firstBetti_clutch`: external
-  clutching adds the arithmetic genera and the first Betti numbers.
-* `TauCeti.DualGraph.arithmeticGenus_selfClutch` and `TauCeti.DualGraph.firstBetti_selfClutch`:
-  self-clutching raises the arithmetic genus and the first Betti number by one.
-* `TauCeti.DualGraph.logCanonicalDegree_clutch_inl`,
-  `TauCeti.DualGraph.logCanonicalDegree_clutch_inr` and
-  `TauCeti.DualGraph.logCanonicalDegree_selfClutch`: clutching preserves every log-canonical
-  degree, since each glued marking is replaced by a branch of the new node.
-* `TauCeti.DualGraph.isStable_clutch_iff` and `TauCeti.DualGraph.isStable_selfClutch_iff`, with
-  their semistable counterparts: a clutched graph is stable exactly when its inputs are.
+* {forward}`TauCeti.DualGraph.arithmeticGenus_clutch` and
+  {forward}`TauCeti.DualGraph.firstBetti_clutch`: external clutching adds the arithmetic genera and
+  the first Betti numbers.
+* {forward}`TauCeti.DualGraph.arithmeticGenus_selfClutch` and
+  {forward}`TauCeti.DualGraph.firstBetti_selfClutch`: self-clutching raises the arithmetic genus and
+  the first Betti number by one.
+* {forward}`TauCeti.DualGraph.logCanonicalDegree_clutch_inl`,
+  {forward}`TauCeti.DualGraph.logCanonicalDegree_clutch_inr` and
+  {forward}`TauCeti.DualGraph.logCanonicalDegree_selfClutch`: clutching preserves every
+  log-canonical degree, since each glued marking is replaced by a branch of the new node.
+* {forward}`TauCeti.DualGraph.isStable_clutch_iff` and
+  {forward}`TauCeti.DualGraph.isStable_selfClutch_iff`, with their semistable counterparts: a
+  clutched graph is stable exactly when its inputs are.
 
 ## Implementation notes
 
-The glued markings are singled out by the shape of the marking type, `Option ι` for external
-clutching and `ι ⊕ Fin 2` for self-clutching, so that the new edge `none` is determined by them.
-Both constructions are abbreviations, so that their vertex and edge types reduce to
-`G₁.Vertex ⊕ G₂.Vertex` and `Option (G₁.Edge ⊕ G₂.Edge)`, respectively `G.Vertex` and
-`Option G.Edge`, and vertices of an externally clutched graph can be written as `Sum.inl v` and
-`Sum.inr v`.
+The glued markings are singled out by the shape of the marking type, {forward_lean}`Option ι` for
+external clutching and {forward_lean}`ι ⊕ Fin 2` for self-clutching, so that the new edge
+{name}`none` is determined by them. Both constructions are abbreviations, so that their vertex and
+edge types reduce to $`G_1.\mathrm{Vertex} \oplus G_2.\mathrm{Vertex}` and
+$`\operatorname{Option}(G_1.\mathrm{Edge} \oplus G_2.\mathrm{Edge})`, respectively
+$`G.\mathrm{Vertex}` and $`\operatorname{Option}(G.\mathrm{Edge})`, and vertices of an externally
+clutched graph can be written as {forward_lean}`Sum.inl v` and {forward_lean}`Sum.inr v`.
 
 ## References
 
 * F. F. Knudsen, *The projectivity of the moduli space of stable curves, II: The stacks
-  `M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §3, for the clutching morphisms.
+  $`M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §3, for the clutching morphisms.
 -/
 
 public section
@@ -74,8 +82,8 @@ section External
 
 variable (G₁ : DualGraph.{u₁} (Option ι)) (G₂ : DualGraph.{u₂} (Option κ))
 
-/-- A chain in `H` maps to a chain for any edge-endpoint function `f` through which the edges of
-`H` map compatibly with a vertex map `g`. -/
+/-- A chain in {lean}`H` maps to a chain for any edge-endpoint function {lean}`f` through which the
+edges of {lean}`H` map compatibly with a vertex map {lean}`g`. -/
 private lemma reflTransGen_lift {κ' : Type*} (H : DualGraph.{u} κ') {V E : Type*}
     {f : E → Fin 2 → V} (g : H.Vertex → V) (φ : H.Edge → E)
     (hf : ∀ e i, f (φ e) i = g (H.endpoint e i)) (v w : H.Vertex) :
@@ -84,9 +92,9 @@ private lemma reflTransGen_lift {κ' : Type*} (H : DualGraph.{u} κ') {V E : Typ
   (H.connected v w).lift g fun _ _ ⟨e, h⟩ ↦
     ⟨φ e, by obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := h <;> simp [hf]⟩
 
-/-- Connectivity of an externally clutched graph, for any edge-endpoint function `f` taking the
-values of `clutch`: chains in `G₁` and `G₂` lift to the two halves, and the new edge joins the
-halves. -/
+/-- Connectivity of an externally clutched graph, for any edge-endpoint function {lean}`f` taking
+the values of {forward}`clutch`: chains in {lean}`G₁` and {lean}`G₂` lift to the two halves, and the
+new edge joins the halves. -/
 private lemma clutch_connected {f : Option (G₁.Edge ⊕ G₂.Edge) → Fin 2 → G₁.Vertex ⊕ G₂.Vertex}
     (hnone : f none = ![.inl (G₁.marking none), .inr (G₂.marking none)])
     (hinl : ∀ e i, f (some (.inl e)) i = .inl (G₁.endpoint e i))
@@ -103,9 +111,10 @@ private lemma clutch_connected {f : Option (G₁.Edge ⊕ G₂.Edge) → Fin 2 �
   · exact (hr v _).trans (.head ⟨none, Or.inr hnew⟩ (hl _ w))
   · exact hr v w
 
-/-- External clutching: the dual graph obtained by gluing a curve with dual graph `G₁` to a curve
-with dual graph `G₂` along their markings `none`. It is the disjoint union of `G₁` and `G₂` with a
-new edge, the edge `none`, joining the components carrying those two markings. -/
+/-- External clutching: the dual graph obtained by gluing a curve with dual graph {lean}`G₁` to a
+curve with dual graph {lean}`G₂` along their markings {name}`none`. It is the disjoint union of
+{lean}`G₁` and {lean}`G₂` with a new edge, the edge {name}`none`, joining the components carrying
+those two markings. -/
 abbrev clutch : DualGraph.{max u₁ u₂} (ι ⊕ κ) where
   Vertex := G₁.Vertex ⊕ G₂.Vertex
   Edge := Option (G₁.Edge ⊕ G₂.Edge)
@@ -176,7 +185,7 @@ theorem arithmeticGenus_clutch :
   rw [arithmeticGenus_def, arithmeticGenus_def, arithmeticGenus_def, hsum, firstBetti_clutch]
   omega
 
-/-- A component of `G₁` gains one branch of the new node exactly when it carries the glued
+/-- A component of {lean}`G₁` gains one branch of the new node exactly when it carries the glued
 marking. -/
 theorem valence_clutch_inl (v : G₁.Vertex) :
     (G₁.clutch G₂).valence (.inl v) = G₁.valence v + if G₁.marking none = v then 1 else 0 := by
@@ -184,7 +193,7 @@ theorem valence_clutch_inl (v : G₁.Vertex) :
     -sum_boole]
   omega
 
-/-- A component of `G₂` gains one branch of the new node exactly when it carries the glued
+/-- A component of {lean}`G₂` gains one branch of the new node exactly when it carries the glued
 marking. -/
 theorem valence_clutch_inr (v : G₂.Vertex) :
     (G₁.clutch G₂).valence (.inr v) = G₂.valence v + if G₂.marking none = v then 1 else 0 := by
@@ -194,22 +203,22 @@ theorem valence_clutch_inr (v : G₂.Vertex) :
 
 variable [Fintype ι] [Fintype κ]
 
-/-- A component of `G₁` loses the glued marking exactly when it carries it. -/
+/-- A component of {lean}`G₁` loses the glued marking exactly when it carries it. -/
 theorem numMarkings_clutch_inl (v : G₁.Vertex) :
     (G₁.clutch G₂).numMarkings (.inl v) + (if G₁.marking none = v then 1 else 0) =
       G₁.numMarkings v := by
   simp [numMarkings_def, card_filter, Fintype.sum_option, Fintype.sum_sum_type, -sum_boole]
   omega
 
-/-- A component of `G₂` loses the glued marking exactly when it carries it. -/
+/-- A component of {lean}`G₂` loses the glued marking exactly when it carries it. -/
 theorem numMarkings_clutch_inr (v : G₂.Vertex) :
     (G₁.clutch G₂).numMarkings (.inr v) + (if G₂.marking none = v then 1 else 0) =
       G₂.numMarkings v := by
   simp [numMarkings_def, card_filter, Fintype.sum_option, Fintype.sum_sum_type, -sum_boole]
   omega
 
-/-- External clutching preserves the log-canonical degree of every component of `G₁`: the glued
-marking becomes a branch of the new node. -/
+/-- External clutching preserves the log-canonical degree of every component of {lean}`G₁`: the
+glued marking becomes a branch of the new node. -/
 @[simp]
 theorem logCanonicalDegree_clutch_inl (v : G₁.Vertex) :
     (G₁.clutch G₂).logCanonicalDegree (.inl v) = G₁.logCanonicalDegree v := by
@@ -218,8 +227,8 @@ theorem logCanonicalDegree_clutch_inl (v : G₁.Vertex) :
   rw [logCanonicalDegree_def, logCanonicalDegree_def, genus_clutch_inl]
   omega
 
-/-- External clutching preserves the log-canonical degree of every component of `G₂`: the glued
-marking becomes a branch of the new node. -/
+/-- External clutching preserves the log-canonical degree of every component of {lean}`G₂`: the
+glued marking becomes a branch of the new node. -/
 @[simp]
 theorem logCanonicalDegree_clutch_inr (v : G₂.Vertex) :
     (G₁.clutch G₂).logCanonicalDegree (.inr v) = G₂.logCanonicalDegree v := by
@@ -247,9 +256,10 @@ section Self
 
 variable (G : DualGraph.{u} (ι ⊕ Fin 2))
 
-/-- Self-clutching: the dual graph obtained from a curve with dual graph `G` by gluing its
-markings `Sum.inr 0` and `Sum.inr 1`. It is `G` with a new edge, the edge `none`, joining the
-components carrying those two markings; the edge is a loop when they lie on one component. -/
+/-- Self-clutching: the dual graph obtained from a curve with dual graph {lean}`G` by gluing its
+markings {lean}`Sum.inr 0` and {lean}`Sum.inr 1`. It is {lean}`G` with a new edge, the edge
+{name}`none`, joining the components carrying those two markings; the edge is a loop when they lie
+on one component. -/
 abbrev selfClutch : DualGraph.{u} ι where
   Vertex := G.Vertex
   Edge := Option G.Edge

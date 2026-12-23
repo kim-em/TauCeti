@@ -8,46 +8,59 @@ module
 public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Bilinear
 public import TauCeti.AlgebraicGeometry.LineBundle.Power
 public import Mathlib.Order.Filter.AtTopBot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of line bundles on a surface is a numerical polynomial
 
-Let `X` be an integral projective scheme of dimension at most two over a field `k`, with factorial
-local rings, and write `χ(a) = Σ_{i<3} (-1)ⁱ dim_k Hⁱ(X, a)` for a line-bundle class `a`. The
-surface intersection number is defined as the second mixed difference
-`a · b = χ(1) - χ(a⁻¹) - χ(b⁻¹) + χ(a⁻¹b⁻¹)`; since it is bilinear, `χ` is a quadratic function on
-the Picard group whose quadratic part is half the intersection form:
+Let $`X` be an integral projective scheme of dimension at most two over a field $`k`, with factorial
+local rings, and write $`\chi(a) = \Sigma_{i<3} (-1)^i \dim_k H^i(X, a)` for a line-bundle class
+$`a`. The surface intersection number is defined as the second mixed difference
+$`a \cdot b = \chi(1) - \chi(a^{-1}) - \chi(b^{-1}) + \chi(a^{-1}b^{-1})`; since it is bilinear,
+$`\chi` is a quadratic function on the Picard group whose quadratic part is half the intersection
+form:
 
-* `χ(ab) = χ(a) + χ(b) - χ(1) + a · b`, so that `a · b` is also the second mixed difference of
-  `χ` taken in the positive direction;
-* the linear part `λ(a) = χ(a) - χ(a⁻¹)` is additive, and `2χ(a) = 2χ(1) + a · a + λ(a)`;
-* consequently `2χ(aᵐbⁿ) = 2χ(1) + m²(a · a) + 2mn(a · b) + n²(b · b) + mλ(a) + nλ(b)`, the
-  numerical polynomial of total degree at most two of Stacks, Lemma 33.45.1 (0BEM), whose
-  coefficient of `mn` is the intersection number.
+* $`\chi(ab) = \chi(a) + \chi(b) - \chi(1) + a \cdot b`, so that $`a \cdot b` is also the second
+  mixed difference of $`\chi` taken in the positive direction;
+* the linear part $`\lambda(a) = \chi(a) - \chi(a^{-1})` is additive, and
+  $`2\chi(a) = 2\chi(1) + a \cdot a + \lambda(a)`;
+* consequently
+  $`2\chi(a^mb^n) = 2\chi(1) + m^2(a \cdot a) + 2mn(a \cdot b) + n^2(b \cdot b) + m\lambda(a) + n\lambda(b)`,
+  the numerical polynomial of total degree at most two of Stacks, Lemma 33.45.1 (0BEM), whose
+  coefficient of $`mn` is the intersection number.
 
 On a smooth projective surface, surface Riemann–Roch identifies the linear part with
-`λ(a) = -(a · K)` for the canonical class `K` (Hartshorne, *Algebraic Geometry*, V.1.6); the
-statements here are the part of Riemann–Roch that does not involve `K`, and they hold without
-smoothness. In particular, if `a · a > 0` then `χ(aⁿ)` grows quadratically, so
-`dim H⁰(X, aⁿ) + dim H²(X, aⁿ) → ∞`; with Serre duality `H²(X, aⁿ) ≅ H⁰(X, K a⁻ⁿ)^∨` this is the
-first step of the proof of the Hodge index theorem (Hartshorne, *Algebraic Geometry*, V.1.8).
+$`\lambda(a) = -(a \cdot K)` for the canonical class $`K` (Hartshorne, _Algebraic Geometry_, V.1.6);
+the statements here are the part of Riemann–Roch that does not involve $`K`, and they hold without
+smoothness. In particular, if $`a \cdot a > 0` then $`\chi(a^n)` grows quadratically, so
+$`\dim H^0(X, a^n) + \dim H^2(X, a^n) \to \infty`; with Serre duality
+$`H^2(X, a^n) \cong H^0(X, K a^{-n})^\vee` this is the first step of the proof of the Hodge index
+theorem (Hartshorne, _Algebraic Geometry_, V.1.8).
 
 ## Main declarations
 
-* `Chow.eulerCharBelow_mul`: `χ(ab) = χ(a) + χ(b) - χ(1) + a · b`.
-* `Chow.eulerCharLinearForm`: the additive map `a ↦ χ(a) - χ(a⁻¹)` on the Picard group.
-* `Chow.two_mul_eulerCharBelow`: `2χ(a) = 2χ(1) + a · a + λ(a)`.
-* `Chow.two_mul_eulerCharBelow_zpow_mul_zpow` and `Chow.two_mul_eulerCharBelow_zpow`: the
-  numerical polynomials `(m, n) ↦ χ(aᵐbⁿ)` and `n ↦ χ(aⁿ)`.
-* `Chow.tendsto_eulerCharBelow_pow_atTop` and
-  `Chow.tendsto_finrank_cohomology_zero_add_finrank_cohomology_two`: if `a · a > 0` then `χ(aⁿ)`
-  and `dim H⁰(X, Lⁿ) + dim H²(X, Lⁿ)` tend to infinity.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.eulerCharBelow_mul)}`Chow.eulerCharBelow_mul`:
+  $`\chi(ab) = \chi(a) + \chi(b) - \chi(1) + a \cdot b`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.eulerCharLinearForm)}`Chow.eulerCharLinearForm`:
+  the additive map $`a \mapsto \chi(a) - \chi(a^{-1})` on the Picard group.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.two_mul_eulerCharBelow)}`Chow.two_mul_eulerCharBelow`:
+  $`2\chi(a) = 2\chi(1) + a \cdot a + \lambda(a)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.two_mul_eulerCharBelow_zpow_mul_zpow)}`Chow.two_mul_eulerCharBelow_zpow_mul_zpow`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.two_mul_eulerCharBelow_zpow)}`Chow.two_mul_eulerCharBelow_zpow`:
+  the numerical polynomials $`(m, n) \mapsto \chi(a^mb^n)` and $`n \mapsto \chi(a^n)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.tendsto_eulerCharBelow_pow_atTop)}`Chow.tendsto_eulerCharBelow_pow_atTop`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.tendsto_finrank_cohomology_zero_add_finrank_cohomology_two)}`Chow.tendsto_finrank_cohomology_zero_add_finrank_cohomology_two`:
+  if $`a \cdot a > 0` then $`\chi(a^n)` and $`\dim H^0(X, L^n) + \dim H^2(X, L^n)` tend to infinity.
 
 ## References
 
 * [The Stacks Project, Lemma 33.45.1, Tag 0BEM](https://stacks.math.columbia.edu/tag/0BEM) and
   [Definition 33.45.3, Tag 0BEP](https://stacks.math.columbia.edu/tag/0BEP).
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Theorem 1.6 and Corollary 1.8.
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Theorem 1.6 and Corollary 1.8.
 -/
 
 public section
@@ -63,8 +76,9 @@ namespace TauCeti.AlgebraicGeometry.Chow
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   [X.IsProjectiveOver k] [IsIntegral X] [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- **The intersection number is the second mixed difference of the Euler characteristic.**
-`χ(ab) = χ(a) + χ(b) - χ(1) + a · b` for line-bundle classes `a`, `b` on a surface. -/
+/-- *The intersection number is the second mixed difference of the Euler characteristic.*
+$`\chi(ab) = \chi(a) + \chi(b) - \chi(1) + a \cdot b` for line-bundle classes {lean}`a`, {lean}`b`
+on a surface. -/
 theorem eulerCharBelow_mul (hdim : topologicalKrullDim X ≤ 2) (a b : LineBundleClass X) :
     LineBundleClass.eulerCharBelow k (a * b) 3 =
       LineBundleClass.eulerCharBelow k a 3 + LineBundleClass.eulerCharBelow k b 3 -
@@ -76,7 +90,7 @@ theorem eulerCharBelow_mul (hdim : topologicalKrullDim X ≤ 2) (a b : LineBundl
 
 /-- The Euler characteristics of a class and of its inverse add up to twice the Euler
 characteristic of the structure sheaf plus the self-intersection:
-`χ(a) + χ(a⁻¹) = 2χ(1) + a · a`. -/
+$`\chi(a) + \chi(a^{-1}) = 2\chi(1) + a \cdot a`. -/
 theorem eulerCharBelow_add_eulerCharBelow_inv (hdim : topologicalKrullDim X ≤ 2)
     (a : LineBundleClass X) :
     LineBundleClass.eulerCharBelow k a 3 + LineBundleClass.eulerCharBelow k a⁻¹ 3 =
@@ -86,10 +100,11 @@ theorem eulerCharBelow_add_eulerCharBelow_inv (hdim : topologicalKrullDim X ≤ 
   rw [mul_inv_cancel, classIntersectionNumber_inv_right k hdim] at h
   linarith
 
-/-- **The linear part of the Euler characteristic** on a surface: the additive map
-`λ(a) = χ(a) - χ(a⁻¹)` on the Picard group, for which `2χ(a) = 2χ(1) + a · a + λ(a)`
-(`Chow.two_mul_eulerCharBelow`). On a smooth projective surface, Riemann–Roch identifies it with
-`-(a · K)` for the canonical class `K`. -/
+/-- *The linear part of the Euler characteristic* on a surface: the additive map
+$`\lambda(a) = \chi(a) - \chi(a^{-1})` on the Picard group, for which
+$`2\chi(a) = 2\chi(1) + a \cdot a + \lambda(a)` ({forward}`Chow.two_mul_eulerCharBelow`). On a
+smooth projective surface, Riemann–Roch identifies it with $`-(a \cdot K)` for the canonical class
+$`K`. -/
 noncomputable def eulerCharLinearForm (hdim : topologicalKrullDim X ≤ 2) :
     Additive (LineBundleClass X) →+ ℤ where
   toFun a :=
@@ -101,7 +116,8 @@ noncomputable def eulerCharLinearForm (hdim : topologicalKrullDim X ≤ 2) :
       classIntersectionNumber_inv_inv k hdim]
     ring
 
-/-- The linear part of the Euler characteristic of a class `a` is `χ(a) - χ(a⁻¹)`. -/
+/-- The linear part of the Euler characteristic of a class {lean}`a` is $`\chi(a) - \chi(a^{-1})`.
+-/
 @[simp]
 theorem eulerCharLinearForm_apply (hdim : topologicalKrullDim X ≤ 2)
     (a : Additive (LineBundleClass X)) :
@@ -109,9 +125,9 @@ theorem eulerCharLinearForm_apply (hdim : topologicalKrullDim X ≤ 2)
       LineBundleClass.eulerCharBelow k a.toMul 3 - LineBundleClass.eulerCharBelow k a.toMul⁻¹ 3 :=
   (rfl)
 
-/-- **Riemann–Roch without the canonical class.** On a surface, twice the Euler characteristic of
-a line-bundle class is `2χ(a) = 2χ(1) + a · a + λ(a)`, with `λ` the additive linear part
-`Chow.eulerCharLinearForm`. -/
+/-- *Riemann–Roch without the canonical class.* On a surface, twice the Euler characteristic of a
+line-bundle class is $`2\chi(a) = 2\chi(1) + a \cdot a + \lambda(a)`, with $`\lambda` the additive
+linear part {name}`Chow.eulerCharLinearForm`. -/
 theorem two_mul_eulerCharBelow (hdim : topologicalKrullDim X ≤ 2) (a : LineBundleClass X) :
     2 * LineBundleClass.eulerCharBelow k a 3 =
       2 * LineBundleClass.eulerCharBelow k (1 : LineBundleClass X) 3 +
@@ -119,10 +135,12 @@ theorem two_mul_eulerCharBelow (hdim : topologicalKrullDim X ≤ 2) (a : LineBun
   rw [eulerCharLinearForm_apply, toMul_ofMul]
   linarith [eulerCharBelow_add_eulerCharBelow_inv k hdim a]
 
-/-- **The Euler characteristic is a numerical polynomial of degree at most two** (Stacks,
-Lemma 33.45.1 (0BEM)). For line-bundle classes `a`, `b` on a surface and integers `m`, `n`,
-`2χ(aᵐbⁿ) = 2χ(1) + m²(a · a) + 2mn(a · b) + n²(b · b) + mλ(a) + nλ(b)`, with `λ` the linear part
-`Chow.eulerCharLinearForm`. In particular the coefficient of `mn` in `χ(aᵐbⁿ)` is `a · b`. -/
+/-- *The Euler characteristic is a numerical polynomial of degree at most two* (Stacks, Lemma
+33.45.1 (0BEM)). For line-bundle classes {lean}`a`, {lean}`b` on a surface and integers {lean}`m`,
+{lean}`n`,
+$`2\chi(a^mb^n) = 2\chi(1) + m^2(a \cdot a) + 2mn(a \cdot b) + n^2(b \cdot b) + m\lambda(a) + n\lambda(b)`,
+with $`\lambda` the linear part {name}`Chow.eulerCharLinearForm`. In particular the coefficient of
+$`mn` in $`\chi(a^mb^n)` is $`a \cdot b`. -/
 theorem two_mul_eulerCharBelow_zpow_mul_zpow (hdim : topologicalKrullDim X ≤ 2)
     (a b : LineBundleClass X) (m n : ℤ) :
     2 * LineBundleClass.eulerCharBelow k (a ^ m * b ^ n) 3 =
@@ -138,9 +156,9 @@ theorem two_mul_eulerCharBelow_zpow_mul_zpow (hdim : topologicalKrullDim X ≤ 2
     classIntersectionNumber_comm b a]
   ring
 
-/-- **The Euler characteristic of powers of a line bundle on a surface.** For a line-bundle class
-`a` and an integer `n`, `2χ(aⁿ) = 2χ(1) + n²(a · a) + nλ(a)`, with `λ` the linear part
-`Chow.eulerCharLinearForm`. -/
+/-- *The Euler characteristic of powers of a line bundle on a surface.* For a line-bundle class
+{lean}`a` and an integer {lean}`n`, $`2\chi(a^n) = 2\chi(1) + n^2(a \cdot a) + n\lambda(a)`, with
+$`\lambda` the linear part {name}`Chow.eulerCharLinearForm`. -/
 theorem two_mul_eulerCharBelow_zpow (hdim : topologicalKrullDim X ≤ 2) (a : LineBundleClass X)
     (n : ℤ) :
     2 * LineBundleClass.eulerCharBelow k (a ^ n) 3 =
@@ -150,7 +168,7 @@ theorem two_mul_eulerCharBelow_zpow (hdim : topologicalKrullDim X ≤ 2) (a : Li
   simpa using two_mul_eulerCharBelow_zpow_mul_zpow k hdim a 1 n 0
 
 /-- If a line-bundle class on a surface has positive self-intersection, the Euler characteristic
-of its powers tends to infinity: `χ(aⁿ)` grows like `n² (a · a) / 2`. -/
+of its powers tends to infinity: $`\chi(a^n)` grows like $`n^2 (a \cdot a) / 2`. -/
 theorem tendsto_eulerCharBelow_pow_atTop (hdim : topologicalKrullDim X ≤ 2)
     {a : LineBundleClass X} (ha : 0 < classIntersectionNumber k X a a) :
     Tendsto (fun n : ℕ ↦ LineBundleClass.eulerCharBelow k (a ^ n) 3) atTop atTop := by
@@ -166,11 +184,11 @@ theorem tendsto_eulerCharBelow_pow_atTop (hdim : topologicalKrullDim X ≤ 2)
   dsimp only [c, l]
   ring
 
-/-- If a line bundle `L` on a surface has positive self-intersection, then
-`dim H⁰(X, L^{⊗n}) + dim H²(X, L^{⊗n})` tends to infinity: it is at least the Euler
-characteristic `χ(L^{⊗n})`, which grows like `n² (L · L) / 2`. With Serre duality
-`H²(X, L^{⊗n}) ≅ H⁰(X, K ⊗ L^{⊗-n})^∨` this is the first step of the proof of the Hodge index
-theorem (Hartshorne, *Algebraic Geometry*, V.1.8). -/
+/-- If a line bundle {lean}`L` on a surface has positive self-intersection, then
+$`\dim H^0(X, L^{\otimes n}) + \dim H^2(X, L^{\otimes n})` tends to infinity: it is at least the
+Euler characteristic $`\chi(L^{\otimes n})`, which grows like $`n^2 (L \cdot L) / 2`. With Serre
+duality $`H^2(X, L^{\otimes n}) \cong H^0(X, K \otimes L^{\otimes -n})^\vee` this is the first step
+of the proof of the Hodge index theorem (Hartshorne, _Algebraic Geometry_, V.1.8). -/
 theorem tendsto_finrank_cohomology_zero_add_finrank_cohomology_two
     (hdim : topologicalKrullDim X ≤ 2) {L : InvertibleSheaf X}
     (hL : 0 < classIntersectionNumber k X (LineBundleClass.mk L) (LineBundleClass.mk L)) :

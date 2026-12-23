@@ -12,84 +12,108 @@ public import Mathlib.RingTheory.Length
 import TauCeti.RingTheory.Artinian.FiniteLength
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.Length.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of a sheaf of modules on a scheme
 
-For a scheme `X` over a field `k`, the cohomology `Hⁱ(X, M)` of a sheaf of modules is a
-`k`-vector space, so the alternating sum of its dimensions can be formed. This file introduces
-that alternating sum, truncated at a degree `n`, and proves that it is additive on short exact
+For a scheme $`X` over a field $`k`, the cohomology $`H^i(X, M)` of a sheaf of modules is a
+$`k`-vector space, so the alternating sum of its dimensions can be formed. This file introduces
+that alternating sum, truncated at a degree $`n`, and proves that it is additive on short exact
 sequences as soon as the truncation degree is one past the last nonvanishing degree.
 
 ## Main declarations
 
-* `Scheme.Modules.eulerCharBelow k X M n`, the alternating sum
-  `∑_{i < n} (-1)ⁱ dim_k Hⁱ(X, M)`. For a sheaf whose cohomology is finite-dimensional in
-  degrees `< n` and vanishes in degrees `≥ n` this is the Euler characteristic `χ(X, M)`;
-* `Scheme.Modules.eulerCharBelow_sub_sub`, the exact defect of additivity: the failure of
-  `eulerCharBelow` to be additive on a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` is, up to
-  sign, the dimension of the image of the last connecting map that the truncation cuts off;
-* `Scheme.Modules.eulerCharBelow_eq_add_of_cohomologyδ_eq_zero`, the additivity itself,
-  under the vanishing of the connecting map the truncation cuts off, and
-  `Scheme.Modules.eulerCharBelow_eq_add`, the form in which that vanishing comes from the
-  vanishing of `Hⁿ(X, M₁)`;
-* `Scheme.Modules.finrank_cohomology_zero_sub_one_eq_add`, the shape of the additivity on a
-  curve, where cohomology vanishes above degree one so that
-  `χ(X, M) = dim H⁰(X, M) - dim H¹(X, M)`;
-* `Scheme.Modules.eulerCharBelow_congr`, the invariance of the truncated Euler characteristic
-  under isomorphism, and
-  `Scheme.Modules.finrank_cohomology_zero_eq_finrank_globalSections`, the identification of
-  `dim H⁰(X, M)` with the dimension of the space of global sections.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow)}`Scheme.Modules.eulerCharBelow`
+  applied to $`k`, $`X`, $`M` and $`n`, the alternating sum $`\sum_{i < n} (-1)^i \dim_k H^i(X, M)`.
+  For a sheaf whose cohomology is finite-dimensional in degrees $`< n` and vanishes in degrees
+  $`\ge n` this is the Euler characteristic $`\chi(X, M)`;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_sub_sub)}`Scheme.Modules.eulerCharBelow_sub_sub`,
+  the exact defect of additivity: the failure of
+  {forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow)}`eulerCharBelow` to be additive
+  on a short exact sequence
+  $`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` is, up to sign,
+  the dimension of the image of the last connecting map that the truncation cuts off;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_add_of_cohomologyδ_eq_zero)}`Scheme.Modules.eulerCharBelow_eq_add_of_cohomologyδ_eq_zero`,
+  the additivity itself, under the vanishing of the connecting map the truncation cuts off, and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_add)}`Scheme.Modules.eulerCharBelow_eq_add`,
+  the form in which that vanishing comes from the vanishing of $`H^n(X, M_1)`;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_sub_one_eq_add)}`Scheme.Modules.finrank_cohomology_zero_sub_one_eq_add`,
+  the shape of the additivity on a curve, where cohomology vanishes above degree one so that
+  $`\chi(X, M) = \dim H^0(X, M) - \dim H^1(X, M)`;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_congr)}`Scheme.Modules.eulerCharBelow_congr`,
+  the invariance of the truncated Euler characteristic under isomorphism, and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_eq_finrank_globalSections)}`Scheme.Modules.finrank_cohomology_zero_eq_finrank_globalSections`,
+  the identification of $`\dim H^0(X, M)` with the dimension of the space of global sections.
 
-Over a commutative ring `R` that is not a field, the same count works with `R`-lengths in place
-of dimensions, and the defect formula is proved once, for lengths
-(`Scheme.Modules.sum_range_length_cohomology_sub_sub`); over a field, lengths are dimensions, and
-`eulerCharBelow_sub_sub` is derived from it. Exactness gives `Hⁱ(X, M₃)` finite length when
-`Hⁱ(X, M₂)` and `Hⁱ⁺¹(X, M₁)` have it (`Scheme.Modules.isFiniteLength_cohomology_X₃`),
-`Scheme.Modules.length_cohomology_X₂_le_add` bounds the length of `Hⁱ(X, M₂)`, and
-`Scheme.Modules.length_cohomology_add_eq_add` is the additivity of `ℓ H⁰ - ℓ H¹` on a curve,
-written without subtraction and without finiteness hypotheses. When the cohomology groups are
-vector spaces over a quotient field of `R` through which `R` acts, as for sheaves on a closed
-subscheme of the special fibre of a scheme over a local ring, their `R`-lengths are their
-dimensions (`Scheme.Modules.length_cohomology_eq_of_surjective`).
+Over a commutative ring $`R` that is not a field, the same count works with $`R`-lengths in place of
+dimensions, and the defect formula is proved once, for lengths
+({forward (full := AlgebraicGeometry.Scheme.Modules.sum_range_length_cohomology_sub_sub)}`Scheme.Modules.sum_range_length_cohomology_sub_sub`);
+over a field, lengths are dimensions, and
+{forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_sub_sub)}`eulerCharBelow_sub_sub`
+is derived from it. Exactness gives $`H^i(X, M_3)` finite length when $`H^i(X, M_2)` and
+$`H^{i+1}(X, M_1)` have it
+({forward (full := AlgebraicGeometry.Scheme.Modules.isFiniteLength_cohomology_X₃)}`Scheme.Modules.isFiniteLength_cohomology_X₃`),
+{forward (full := AlgebraicGeometry.Scheme.Modules.length_cohomology_X₂_le_add)}`Scheme.Modules.length_cohomology_X₂_le_add`
+bounds the length of $`H^i(X, M_2)`, and
+{forward (full := AlgebraicGeometry.Scheme.Modules.length_cohomology_add_eq_add)}`Scheme.Modules.length_cohomology_add_eq_add`
+is the additivity of $`\mathcal{l} H^0 - \mathcal{l} H^1` on a curve, written without subtraction
+and without finiteness hypotheses. When the cohomology groups are vector spaces over a quotient
+field of $`R` through which $`R` acts, as for sheaves on a closed subscheme of the special fibre of
+a scheme over a local ring, their $`R`-lengths are their dimensions
+({forward (full := AlgebraicGeometry.Scheme.Modules.length_cohomology_eq_of_surjective)}`Scheme.Modules.length_cohomology_eq_of_surjective`).
 
 ## Junk values
 
-No finiteness assumption is built into `eulerCharBelow`, exactly as none is built into
-Mathlib's `HomologicalComplex.eulerChar`: `Module.finrank` is `0` on an infinite-dimensional
-space, so a degree `i < n` in which `Hⁱ(X, M)` is infinite-dimensional contributes `0` to the
-sum instead of making it meaningless. The alternating sum is therefore read as an Euler
-characteristic when the cohomology is finite-dimensional in the degrees `< n` it sums over:
-accordingly the statements that read it that way, `eulerCharBelow_sub_sub`,
-`eulerCharBelow_eq_add_of_cohomologyδ_eq_zero`, `eulerCharBelow_eq_add` and
-`finrank_cohomology_zero_sub_one_eq_add`, assume that finite-dimensionality — but only where
-the dimension count really needs it. For the middle term of the sequence that is the degrees
-below the truncation; for the first term only the positive ones among them, since the
-degree-zero contribution of `M₁` is computed by an injectivity; and for the third term nothing
-at all, since exactness makes `Hⁱ(X, M₃)` finite-dimensional as soon as `Hⁱ(X, M₂)` and
-`Hⁱ⁺¹(X, M₁)` are — only `eulerCharBelow_sub_sub`, whose defect term lives in the top degree
-the truncation reads, still assumes it there. So the curve statement
-`finrank_cohomology_zero_sub_one_eq_add` assumes finite-dimensionality of `Hⁱ(X, M₂)` in
-degrees `0` and `1` and of `H¹(X, M₁)`, and of nothing else — while
-`eulerCharBelow_zero`, `eulerCharBelow_succ`, `eulerCharBelow_two` and `eulerCharBelow_congr`
-are identities of the alternating sum as it stands and need no such hypothesis.
+No finiteness assumption is built into
+{forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow)}`eulerCharBelow`, exactly as none
+is built into Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.EulerCharacteristic")}`HomologicalComplex.eulerChar`:
+{name}`Module.finrank` is $`0` on an infinite-dimensional space, so a degree $`i < n` in which
+$`H^i(X, M)` is infinite-dimensional contributes $`0` to the sum instead of making it meaningless.
+The alternating sum is therefore read as an Euler characteristic when the cohomology is
+finite-dimensional in the degrees $`< n` it sums over: accordingly the statements that read it that
+way,
+{forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_sub_sub)}`eulerCharBelow_sub_sub`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_add_of_cohomologyδ_eq_zero)}`eulerCharBelow_eq_add_of_cohomologyδ_eq_zero`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_add)}`eulerCharBelow_eq_add`
+and
+{forward (full := AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_sub_one_eq_add)}`finrank_cohomology_zero_sub_one_eq_add`,
+assume that finite-dimensionality — but only where the dimension count really needs it. For the
+middle term of the sequence that is the degrees below the truncation; for the first term only the
+positive ones among them, since the degree-zero contribution of $`M_1` is computed by an
+injectivity; and for the third term nothing at all, since exactness makes $`H^i(X, M_3)`
+finite-dimensional as soon as $`H^i(X, M_2)` and $`H^{i+1}(X, M_1)` are — only
+{forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_sub_sub)}`eulerCharBelow_sub_sub`,
+whose defect term lives in the top degree the truncation reads, still assumes it there. So the curve
+statement
+{forward (full := AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_sub_one_eq_add)}`finrank_cohomology_zero_sub_one_eq_add`
+assumes finite-dimensionality of $`H^i(X, M_2)` in degrees $`0` and $`1` and of $`H^1(X, M_1)`, and
+of nothing else — while
+{forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_zero)}`eulerCharBelow_zero`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_succ)}`eulerCharBelow_succ`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_two)}`eulerCharBelow_two` and
+{forward (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow_congr)}`eulerCharBelow_congr` are
+identities of the alternating sum as it stands and need no such hypothesis.
 
 The proof is the usual length count in the long exact cohomology sequence: rank-nullity for
-length turns each of the three cohomology lengths in degree `i` into a sum of the lengths of two
+length turns each of the three cohomology lengths in degree $`i` into a sum of the lengths of two
 images of maps of the sequence, and the alternating sum telescopes down to the single length left
 over at the truncation degree.
 
 Additivity of the Euler characteristic is what makes the degree of a line bundle on a curve,
-`deg L := χ(L) - χ(𝒪_X)`, behave additively, and it is the step from which Riemann-Roch is
-proved by induction on a divisor.
+$`\deg L := \chi(L) - \chi(\mathcal{O}_X)`, behave additively, and it is the step from which
+Riemann-Roch is proved by induction on a divisor.
 
 No formalization is vendored. The alternating-sum bookkeeping reuses
-`LinearMap.length_toNat_eq_length_ker_toNat_add_length_range_toNat` and Mathlib's
-`Function.Exact.linearMap_ker_eq`. Dimensions are turned into lengths by
-`Module.toNat_length_eq_finrank` (`TauCeti/RingTheory/Length/Free.lean`), and the finite length
-of a finite-dimensional cohomology group comes from `TauCeti.isFiniteLength_of_finite`
-(`TauCeti/RingTheory/Artinian/FiniteLength.lean`); the long exact sequence and the linearity of
-its maps are `TauCeti/AlgebraicGeometry/Cohomology/LongExactSequence.lean`.
+{name}`LinearMap.length_toNat_eq_length_ker_toNat_add_length_range_toNat` and Mathlib's
+{name}`Function.Exact.linearMap_ker_eq`. Dimensions are turned into lengths by
+{name}`Module.toNat_length_eq_finrank` ({module}`TauCeti.RingTheory.Length.Free`), and the finite
+length of a finite-dimensional cohomology group comes from {name}`TauCeti.isFiniteLength_of_finite`
+({module}`TauCeti.RingTheory.Artinian.FiniteLength`); the long exact sequence and the linearity of
+its maps are {module}`TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence`.
 -/
 
 public section
@@ -109,16 +133,17 @@ namespace Scheme.Modules
 
 variable (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
 
-/-- The alternating sum `∑_{i < n} (-1)ⁱ dim_k Hⁱ(X, M)` of the dimensions of the cohomology of
-a sheaf of modules on a scheme over a field, truncated at degree `n`.
+/-- The alternating sum $`\sum_{i < n} (-1)^i \dim_k H^i(X, M)` of the dimensions of the cohomology
+of a sheaf of modules on a scheme over a field, truncated at degree {lean}`n`.
 
 No finiteness assumption is imposed, just as none is imposed on Mathlib's
-`HomologicalComplex.eulerChar`: a degree `i < n` in which `Hⁱ(X, M)` is infinite-dimensional
-contributes the junk value `finrank k Hⁱ(X, M) = 0`. For this sum to be the Euler
-characteristic `χ(X, M)` it is enough that the cohomology be finite-dimensional in degrees
-`< n` and vanish in degrees `≥ n`; that is a sufficient condition and not a necessary one,
-since a truncation that cuts off finite-dimensional cohomology whose own alternating sum
-vanishes computes `χ(X, M)` just as well. On a curve, the relevant truncation is `n = 2`. -/
+{name (scope := "Mathlib.Algebra.Homology.EulerCharacteristic")}`HomologicalComplex.eulerChar`: a
+degree $`i < n` in which $`H^i(X, M)` is infinite-dimensional contributes the junk value
+$`\operatorname{finrank}(k, H^i(X, M)) = 0`. For this sum to be the Euler characteristic
+$`\chi(X, M)` it is enough that the cohomology be finite-dimensional in degrees $`< n` and vanish in
+degrees $`\ge n`; that is a sufficient condition and not a necessary one, since a truncation that
+cuts off finite-dimensional cohomology whose own alternating sum vanishes computes $`\chi(X, M)`
+just as well. On a curve, the relevant truncation is $`n = 2`. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.eulerCharBelow (M : X.Modules) (n : ℕ) : ℤ :=
   ∑ i ∈ Finset.range n, (-1) ^ i * (finrank k (Cohomology M i) : ℤ)
 
@@ -146,7 +171,7 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.eulerCharBelow_two (M : X.Modules)
   rw [eulerCharBelow_succ, eulerCharBelow_succ, eulerCharBelow_zero]
   ring
 
-/-- The dimension of `H⁰(X, M)` is the dimension of the space of global sections of `M`. -/
+/-- The dimension of $`H^0(X, M)` is the dimension of the space of global sections of {lean}`M`. -/
 @[simp]
 lemma _root_.AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_eq_finrank_globalSections
     (M : X.Modules) :
@@ -166,9 +191,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.finiteDimensional_cohomology_congr
   ⟨fun _ ↦ Module.Finite.equiv (cohomologyBaseLinearEquivOfIso k e i),
     fun _ ↦ Module.Finite.equiv (cohomologyBaseLinearEquivOfIso k e i).symm⟩
 
-/-- The truncated Euler characteristic only depends on the isomorphism class of the sheaf. This
-is what makes an invariant such as the degree `χ(L) - χ(𝒪_X)` of a line bundle well defined on
-the Picard group. -/
+/-- The truncated Euler characteristic only depends on the isomorphism class of the sheaf. This is
+what makes an invariant such as the degree $`\chi(L) - \chi(\mathcal{O}_X)` of a line bundle well
+defined on the Picard group. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.eulerCharBelow_congr {M N : X.Modules}
     (e : M ≅ N) (n : ℕ) :
     eulerCharBelow k X M n = eulerCharBelow k X N n :=
@@ -181,8 +206,8 @@ variable (R : Type u) [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
 
 include hS
 
-/-- `Hⁿ⁰(X, M₃)` lies between `Hⁿ⁰(X, M₂)` and `Hⁿ¹(X, M₁)` in the long exact sequence, so it
-has finite length over `R` as soon as those two do. -/
+/-- $`H^{n0}(X, M_3)` lies between $`H^{n0}(X, M_2)` and $`H^{n1}(X, M_1)` in the long exact
+sequence, so it has finite length over {lean}`R` as soon as those two do. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLength_cohomology_X₃ (n₀ n₁ : ℕ)
     (h : n₀ + 1 = n₁) (h₂ : IsFiniteLength R (Cohomology S.X₂ n₀))
     (h₁ : IsFiniteLength R (Cohomology S.X₁ n₁)) :
@@ -192,8 +217,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isFiniteLength_cohomology_X₃ (
   exact ne_top_of_le_ne_top (WithTop.add_ne_top.2 ⟨h₂, h₁⟩)
     (length_le_add_of_exact (exact_cohomologyMapBaseLinear_cohomologyδBaseLinear R X hS n₀))
 
-/-- In degree zero, `H⁰(X, M₁) → H⁰(X, M₂)` is injective, so its image has the length of
-`H⁰(X, M₁)`. -/
+/-- In degree zero, $`H^0(X, M_1) \to H^0(X, M_2)` is injective, so its image has the length of
+$`H^0(X, M_1)`. -/
 private lemma length_X₁_zero :
     ((Module.length R (Cohomology S.X₁ 0)).toNat : ℤ) =
       (Module.length R (LinearMap.range (cohomologyMapBaseLinear R X S.f 0))).toNat := by
@@ -204,7 +229,7 @@ private lemma length_X₁_zero :
   rw [(LinearEquiv.ofInjective _ hinj).length_eq]
 
 /-- Rank-nullity in positive degrees for the first term: the kernel of
-`Hⁱ⁺¹(X, M₁) → Hⁱ⁺¹(X, M₂)` is the image of the connecting map out of `Hⁱ(X, M₃)`. -/
+$`H^{i+1}(X, M_1) \to H^{i+1}(X, M_2)` is the image of the connecting map out of $`H^i(X, M_3)`. -/
 private lemma length_X₁_succ (i : ℕ) (h : IsFiniteLength R (Cohomology S.X₁ (i + 1))) :
     ((Module.length R (Cohomology S.X₁ (i + 1))).toNat : ℤ) =
       (Module.length R (LinearMap.range (cohomologyMapBaseLinear R X S.f (i + 1)))).toNat +
@@ -219,8 +244,8 @@ private lemma length_X₁_succ (i : ℕ) (h : IsFiniteLength R (Cohomology S.X�
   push_cast
   ring
 
-/-- Rank-nullity for the middle term: the kernel of `Hⁱ(X, M₂) → Hⁱ(X, M₃)` is the image of
-`Hⁱ(X, M₁) → Hⁱ(X, M₂)`. -/
+/-- Rank-nullity for the middle term: the kernel of $`H^i(X, M_2) \to H^i(X, M_3)` is the image of
+$`H^i(X, M_1) \to H^i(X, M_2)`. -/
 private lemma length_X₂ (i : ℕ) (h : IsFiniteLength R (Cohomology S.X₂ i)) :
     ((Module.length R (Cohomology S.X₂ i)).toNat : ℤ) =
       (Module.length R (LinearMap.range (cohomologyMapBaseLinear R X S.g i))).toNat +
@@ -233,8 +258,8 @@ private lemma length_X₂ (i : ℕ) (h : IsFiniteLength R (Cohomology S.X₂ i))
   push_cast
   ring
 
-/-- Rank-nullity for the last term: the kernel of the connecting map out of `Hⁱ(X, M₃)` is the
-image of `Hⁱ(X, M₂) → Hⁱ(X, M₃)`. -/
+/-- Rank-nullity for the last term: the kernel of the connecting map out of $`H^i(X, M_3)` is the
+image of $`H^i(X, M_2) \to H^i(X, M_3)`. -/
 private lemma length_X₃ (i : ℕ) (h : IsFiniteLength R (Cohomology S.X₃ i)) :
     ((Module.length R (Cohomology S.X₃ i)).toNat : ℤ) =
       (Module.length R (LinearMap.range (cohomologyδBaseLinear R X hS i (i + 1) rfl))).toNat +
@@ -245,16 +270,17 @@ private lemma length_X₃ (i : ℕ) (h : IsFiniteLength R (Cohomology S.X₃ i))
   push_cast
   ring
 
-/-- **The defect of additivity of truncated alternating sums of lengths.** For a short exact
-sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of sheaves of modules on a scheme over a commutative ring `R`,
-the failure of the alternating sums `∑_{i < n + 1} (-1)ⁱ ℓ_R Hⁱ(X, M)` to be additive is, up to
-sign, the length of the image of the connecting map `Hⁿ(X, M₃) → Hⁿ⁺¹(X, M₁)` that the truncation
-cuts off. Over a field this is `Scheme.Modules.eulerCharBelow_sub_sub`.
+/-- *The defect of additivity of truncated alternating sums of lengths.* For a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of sheaves of
+modules on a scheme over a commutative ring {lean}`R`, the failure of the alternating sums
+$`\sum_{i < n + 1} (-1)^i \mathcal{l}_R H^i(X, M)` to be additive is, up to sign, the length of the
+image of the connecting map $`H^n(X, M_3) \to H^{n+1}(X, M_1)` that the truncation cuts off. Over a
+field this is {forward}`Scheme.Modules.eulerCharBelow_sub_sub`.
 
 Finite length is only assumed in the degrees the truncation reads, and for the first term only in
-the positive ones, since the degree-zero contribution of `M₁` is computed by the injectivity of
-`H⁰(X, M₁) → H⁰(X, M₂)`; for the third term it is only assumed in the top degree `n`, since
-exactness supplies it in the lower ones. -/
+the positive ones, since the degree-zero contribution of $`M_1` is computed by the injectivity of
+$`H^0(X, M_1) \to H^0(X, M_2)`; for the third term it is only assumed in the top degree {lean}`n`,
+since exactness supplies it in the lower ones. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.sum_range_length_cohomology_sub_sub (n : ℕ)
     (h₁ : ∀ i < n + 1, 0 < i → IsFiniteLength R (Cohomology S.X₁ i))
     (h₂ : ∀ i < n + 1, IsFiniteLength R (Cohomology S.X₂ i))
@@ -287,8 +313,8 @@ variable {S : ShortComplex X.Modules} (hS : S.ShortExact)
 
 include hS
 
-/-- When the connecting map out of `Hⁿ(X, M₃)` vanishes, `Hⁿ(X, M₂) → Hⁿ(X, M₃)` is onto, so
-`Hⁿ(X, M₃)` is finite-dimensional as soon as `Hⁿ(X, M₂)` is. -/
+/-- When the connecting map out of $`H^n(X, M_3)` vanishes, $`H^n(X, M_2) \to H^n(X, M_3)` is onto,
+so $`H^n(X, M_3)` is finite-dimensional as soon as $`H^n(X, M_2)` is. -/
 private lemma finiteDimensional_X₃_of_cohomologyδ_eq_zero (n : ℕ)
     [FiniteDimensional k (Cohomology S.X₂ n)]
     (hδ : cohomologyδBaseLinear k X hS n (n + 1) rfl = 0) :
@@ -297,14 +323,15 @@ private lemma finiteDimensional_X₃_of_cohomologyδ_eq_zero (n : ℕ)
     (exact_cohomologyMapBaseLinear_cohomologyδBaseLinear k X hS n x).1 (by simp [hδ])
 
 /-- The defect of additivity of the truncated Euler characteristic on a short exact sequence
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` is, up to sign, the dimension of the image of the connecting map
-`Hⁿ(X, M₃) → Hⁿ⁺¹(X, M₁)` that the truncation cuts off.
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` is, up to sign,
+the dimension of the image of the connecting map $`H^n(X, M_3) \to H^{n+1}(X, M_1)` that the
+truncation cuts off.
 
 Finite-dimensionality is only assumed in the degrees the truncation reads, that is in the
-degrees `< n + 1` summed over — and for the first term of the sequence only in the positive
-ones, since the degree-zero contribution of `M₁` is computed by the injectivity of
-`H⁰(X, M₁) → H⁰(X, M₂)` rather than by rank-nullity, and for the third term only in the top
-degree `n`, since exactness supplies it in the lower ones. -/
+degrees $`< n + 1` summed over — and for the first term of the sequence only in the positive
+ones, since the degree-zero contribution of $`M_1` is computed by the injectivity of
+$`H^0(X, M_1) \to H^0(X, M_2)` rather than by rank-nullity, and for the third term only in the top
+degree {lean}`n`, since exactness supplies it in the lower ones. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.eulerCharBelow_sub_sub (n : ℕ)
     (h₁ : ∀ i < n + 1, 0 < i → FiniteDimensional k (Cohomology S.X₁ i))
     (h₂ : ∀ i < n + 1, FiniteDimensional k (Cohomology S.X₂ i))
@@ -318,16 +345,17 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.eulerCharBelow_sub_sub (n : ℕ)
       (fun i hi hi₀ ↦ have := h₁ i hi hi₀; isFiniteLength_of_finite k _)
       (fun i hi ↦ have := h₂ i hi; isFiniteLength_of_finite k _) (isFiniteLength_of_finite k _)
 
-/-- **Additivity of the Euler characteristic.** If `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` is a short exact
+/-- *Additivity of the Euler characteristic.* If
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` is a short exact
 sequence of sheaves of modules whose first two terms have finite-dimensional cohomology in the
-degrees `< n + 1` that the truncation reads, and the connecting map `Hⁿ(X, M₃) → Hⁿ⁺¹(X, M₁)`
-that the truncation cuts off vanishes, then the Euler characteristics truncated at `n + 1` add
-up. The third term needs no hypothesis: exactness makes its cohomology finite-dimensional in
-those degrees too.
+degrees $`< n + 1` that the truncation reads, and the connecting map
+$`H^n(X, M_3) \to H^{n+1}(X, M_1)` that the truncation cuts off vanishes, then the Euler
+characteristics truncated at $`n + 1` add up. The third term needs no hypothesis: exactness makes
+its cohomology finite-dimensional in those degrees too.
 
-This is the exact hypothesis the defect formula `eulerCharBelow_sub_sub` asks for; the usual
-sufficient condition, the vanishing of the whole target `Hⁿ⁺¹(X, M₁)`, is
-`eulerCharBelow_eq_add`. -/
+This is the exact hypothesis the defect formula {name}`eulerCharBelow_sub_sub` asks for; the usual
+sufficient condition, the vanishing of the whole target $`H^{n+1}(X, M_1)`, is
+{forward}`eulerCharBelow_eq_add`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_add_of_cohomologyδ_eq_zero
     (n : ℕ)
     (h₁ : ∀ i < n + 1, 0 < i → FiniteDimensional k (Cohomology S.X₁ i))
@@ -341,10 +369,11 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_add_of_cohomol
   rw [hδ, LinearMap.range_zero, finrank_bot, Nat.cast_zero, mul_zero] at h
   linarith
 
-/-- **Additivity of the Euler characteristic under a vanishing target.** If
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` is a short exact sequence of sheaves of modules whose first two terms
-have finite-dimensional cohomology in the degrees `< n` that the truncation reads, and
-`Hⁿ(X, M₁)` vanishes, then the Euler characteristics truncated at `n` add up. -/
+/-- *Additivity of the Euler characteristic under a vanishing target.* If
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` is a short exact
+sequence of sheaves of modules whose first two terms have finite-dimensional cohomology in the
+degrees $`< n` that the truncation reads, and $`H^n(X, M_1)` vanishes, then the Euler
+characteristics truncated at {lean}`n` add up. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_add (n : ℕ)
     (h₁ : ∀ i < n, 0 < i → FiniteDimensional k (Cohomology S.X₁ i))
     (h₂ : ∀ i < n, FiniteDimensional k (Cohomology S.X₂ i))
@@ -356,10 +385,10 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_add (n : ℕ)
     exact eulerCharBelow_eq_add_of_cohomologyδ_eq_zero k hS n h₁ h₂
       (LinearMap.ext fun _ ↦ Subsingleton.elim _ _)
 
-/-- **Additivity of the Euler characteristic on a curve.** For a short exact sequence of sheaves
-of modules whose first two terms have finite-dimensional cohomology in degrees `0` and `1` and
-with `H²(X, M₁)` vanishing, as it does on a curve, the Euler characteristics
-`χ(X, M) = dim H⁰(X, M) - dim H¹(X, M)` add up. -/
+/-- *Additivity of the Euler characteristic on a curve.* For a short exact sequence of sheaves
+of modules whose first two terms have finite-dimensional cohomology in degrees $`0` and $`1` and
+with $`H^2(X, M_1)` vanishing, as it does on a curve, the Euler characteristics
+$`\chi(X, M) = \dim H^0(X, M) - \dim H^1(X, M)` add up. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_sub_one_eq_add
     (h₁ : ∀ i < 2, 0 < i → FiniteDimensional k (Cohomology S.X₁ i))
     (h₂ : ∀ i < 2, FiniteDimensional k (Cohomology S.X₂ i))
@@ -373,11 +402,11 @@ end ShortExact
 
 section Length
 
-/-- **Lengths over a quotient of the base ring.** If a scheme lies over `Spec S` and over
-`Spec R` compatibly with a surjective ring map `R → S`, then `R` acts on cohomology through `S`,
-so the `R`-length and the `S`-length of the cohomology of a sheaf of modules agree. This applies to
-a closed subscheme of the special fibre of a scheme over a local ring, which lies over the residue
-field. -/
+/-- *Lengths over a quotient of the base ring.* If a scheme lies over $`\operatorname{Spec} S` and
+over $`\operatorname{Spec} R` compatibly with a surjective ring map $`R \to S`, then {lean}`R` acts
+on cohomology through {lean}`S`, so the {lean}`R`-length and the {lean}`S`-length of the cohomology
+of a sheaf of modules agree. This applies to a closed subscheme of the special fibre of a scheme
+over a local ring, which lies over the residue field. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.length_cohomology_eq_of_surjective
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] {X : Scheme.{u}}
     [X.Over (Spec (.of R))] [X.Over (Spec (.of S))]
@@ -392,9 +421,10 @@ variable (R : Type u) [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
 
 include hS
 
-/-- In a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of sheaves of modules on a scheme over a
-commutative ring `R`, the `R`-length of `Hⁱ(X, M₂)` is at most the sum of the `R`-lengths of
-`Hⁱ(X, M₁)` and `Hⁱ(X, M₃)`. -/
+/-- In a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of sheaves of
+modules on a scheme over a commutative ring {lean}`R`, the {lean}`R`-length of $`H^i(X, M_2)` is at
+most the sum of the {lean}`R`-lengths of $`H^i(X, M_1)` and $`H^i(X, M_3)`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.length_cohomology_X₂_le_add (i : ℕ) :
     Module.length R (Cohomology S.X₂ i) ≤
       Module.length R (Cohomology S.X₁ i) + Module.length R (Cohomology S.X₃ i) :=
@@ -402,14 +432,17 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.length_cohomology_X₂_le_add (i
     (g := cohomologyMapBaseLinear R X S.g i)
     (by simpa only [coe_cohomologyMapBaseLinear] using exact_cohomologyMap_cohomologyMap hS i)
 
-/-- **Additivity of the length Euler characteristic on a curve.** For a short exact sequence
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of sheaves of modules on a scheme over a commutative ring `R` with
-`H²(X, M₁) = 0`, as on a curve, the `R`-lengths of the cohomology groups satisfy
-`ℓ H⁰(M₁) + ℓ H⁰(M₃) + ℓ H¹(M₂) = ℓ H⁰(M₂) + ℓ H¹(M₁) + ℓ H¹(M₃)`, so that
-`χ = ℓ H⁰ - ℓ H¹` is additive when these lengths are finite. No finiteness is assumed. Over a
-field `k` this is `Scheme.Modules.finrank_cohomology_zero_sub_one_eq_add`; lengths over `R` also
-apply when the cohomology groups are vector spaces over a residue field of `R` that `X` itself does
-not lie over, such as for sheaves supported on the special fibre of a scheme over a local ring. -/
+/-- *Additivity of the length Euler characteristic on a curve.* For a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of sheaves of
+modules on a scheme over a commutative ring {lean}`R` with $`H^2(X, M_1) = 0`, as on a curve, the
+{lean}`R`-lengths of the cohomology groups satisfy
+$`\mathcal{l} H^0(M_1) + \mathcal{l} H^0(M_3) + \mathcal{l} H^1(M_2) = \mathcal{l} H^0(M_2) + \mathcal{l} H^1(M_1) + \mathcal{l} H^1(M_3)`,
+so that $`\chi = \mathcal{l} H^0 - \mathcal{l} H^1` is additive when these lengths are finite. No
+finiteness is assumed. Over a field $`k` this is
+{name}`Scheme.Modules.finrank_cohomology_zero_sub_one_eq_add`; lengths over {lean}`R` also apply
+when the cohomology groups are vector spaces over a residue field of {lean}`R` that {lean}`X` itself
+does not lie over, such as for sheaves supported on the special fibre of a scheme over a local ring.
+-/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.length_cohomology_add_eq_add
     (hvan : Subsingleton (Cohomology S.X₁ 2)) :
     Module.length R (Cohomology S.X₁ 0) + Module.length R (Cohomology S.X₃ 0) +

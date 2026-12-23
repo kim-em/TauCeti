@@ -8,29 +8,41 @@ module
 public import TauCeti.AlgebraicGeometry.Chow.PointCycle
 public import TauCeti.AlgebraicGeometry.Morphisms.Proper
 import TauCeti.AlgebraicGeometry.AlgebraicCycle.Principal.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree on the Chow group of zero-cycles
 
-For a scheme `X` proper over a field `k`, the degree of zero-cycles vanishes on rational
-equivalences. Thus `ChowGroup.degree k X : ChowGroup X 0 →+ ℤ` sends the class of
-`Σ n_x [x]` to `Σ n_x [κ(x) : k]`. No smoothness, reducedness, irreducibility or rational
-point is required.
+For a scheme $`X` proper over a field $`k`, the degree of zero-cycles vanishes on rational
+equivalences. Thus the additive homomorphism
+{forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree)}`ChowGroup.degree` from the Chow
+group $`\operatorname{CH}_0(X)` of zero-cycle classes to $`\mathbb{Z}` sends the class of
+$`\Sigma n_x [x]` to $`\Sigma n_x [\kappa(x) : k]`. No smoothness, reducedness, irreducibility or
+rational point is required.
 
-The supporting integral curves of a rational equivalence on `X` are proper. Each principal
-cycle has degree zero by `AlgebraicCycle.degree_div`, and only finitely many supporting
-curves occur, since their supports are locally finite and `X` is quasi-compact.
+The supporting integral curves of a rational equivalence on $`X` are proper. Each principal cycle
+has degree zero by
+{name (full := TauCeti.AlgebraicGeometry.AlgebraicCycle.degree_div)}`AlgebraicCycle.degree_div`, and
+only finitely many supporting curves occur, since their supports are locally finite and $`X` is
+quasi-compact.
 
-The degree agrees with `Chow.cyclesDegree` on representatives (`ChowGroup.degree_cycleClass`),
-so a closed point `x` has degree `[κ(x) : k]` by `Chow.cyclesDegree_single`. It evaluates `n`
-times a rational point to `n` (`ChowGroup.degree_cycleClass_single_of_section`), and is preserved
-by the closed-immersion pushforward on Chow groups (`ChowGroup.degree_pushforward`).
+The degree agrees with
+{name (full := TauCeti.AlgebraicGeometry.Chow.cyclesDegree)}`Chow.cyclesDegree` on representatives
+({forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree_cycleClass)}`ChowGroup.degree_cycleClass`),
+so a closed point $`x` has degree $`[\kappa(x) : k]` by
+{name (full := TauCeti.AlgebraicGeometry.Chow.cyclesDegree_single)}`Chow.cyclesDegree_single`. It
+evaluates $`n` times a rational point to $`n`
+({forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree_cycleClass_single_of_section)}`ChowGroup.degree_cycleClass_single_of_section`),
+and is preserved by the closed-immersion pushforward on Chow groups
+({forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.degree_pushforward)}`ChowGroup.degree_pushforward`).
 Properness is needed: on the affine line the degree does not descend to the Chow group
-(`TauCeti.AlgebraicGeometry.Chow.AffineLinePushforwardExample.not_exists_degree_affineLine`).
+({name (scope := "TauCeti.Examples.AlgebraicGeometry.Chow.AffineLinePushforward")}`TauCeti.AlgebraicGeometry.Chow.AffineLinePushforwardExample.not_exists_degree_affineLine`).
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed. (1998), §1.4.
+* W. Fulton, _Intersection Theory_, 2nd ed. (1998), §1.4.
 * The Stacks Project, Section 42.41, [Tag 0AZ0](https://stacks.math.columbia.edu/tag/0AZ0).
 -/
 
@@ -87,7 +99,7 @@ lemma cyclesDegree_eq_zero_of_mem_ratEquiv {α : cyclesOfDimension X 0}
 namespace ChowGroup
 
 /-- The degree of a zero-cycle class on a proper scheme over a field:
-`Σ n_x [x] ↦ Σ n_x [κ(x) : k]`. -/
+$`\Sigma n_x [x] \mapsto \Sigma n_x [\kappa(x) : k]`. -/
 noncomputable def degree (X : Scheme.{u}) [X.Over (Spec (.of k))]
     [IsLocallyNoetherian X] [IsProper (X ↘ Spec (.of k))] : ChowGroup X 0 →+ ℤ :=
   haveI := QuasiCompact.compactSpace_of_compactSpace (X ↘ Spec (.of k))
@@ -100,7 +112,8 @@ lemma degree_cycleClass (α : cyclesOfDimension X 0) :
     degree k X (cycleClass α) = cyclesDegree k X α :=
   lift_cycleClass _ _ _
 
-/-- At a rational point of a proper scheme, the class of `n` times the point has degree `n`. -/
+/-- At a rational point of a proper scheme, the class of {lean}`n` times the point has degree
+{lean}`n`. -/
 lemma degree_cycleClass_single_of_section [DecidableEq X] {s : Spec (.of k) ⟶ X}
     (hs : s ≫ (X ↘ Spec (.of k)) = 𝟙 _) (n : ℤ) :
     degree k X (cycleClass ⟨_, single_mem_cyclesOfDimension_zero
@@ -109,7 +122,7 @@ lemma degree_cycleClass_single_of_section [DecidableEq X] {s : Spec (.of k) ⟶ 
   rw [degree_cycleClass, cyclesDegree_single_of_section k hs]
 
 omit [IsProper (X ↘ Spec (.of k))] in
-/-- Closed-immersion pushforward into a proper scheme over `k` preserves degree. -/
+/-- Closed-immersion pushforward into a proper scheme over {lean}`k` preserves degree. -/
 @[simp]
 lemma degree_pushforward {Y : Scheme.{u}} [Y.Over (Spec (.of k))]
     [IsLocallyNoetherian Y] [IsProper (Y ↘ Spec (.of k))] (i : X ⟶ Y) [i.IsOver (Spec (.of k))]

@@ -16,52 +16,57 @@ import TauCeti.AlgebraicGeometry.Normalization.Modification
 import TauCeti.AlgebraicGeometry.Normalization.Regular
 import TauCeti.AlgebraicGeometry.Scheme.FunctionField
 import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A curve is affine or proper
 
-Let `X` be a curve over a field `k`: an integral scheme, separated and locally of finite type over
-`k`, of dimension one. Then `X` is either affine and not proper over `k`, or proper over `k` and
-not affine (`AlgebraicGeometry.Scheme.isAffine_or_isProper`). The two cases exclude each other
-because a proper affine integral scheme over a field is a point
-(`AlgebraicGeometry.Scheme.IsCurveOver.not_isAffine`); the content is that a curve which is not
-proper is affine (`AlgebraicGeometry.Scheme.isAffine_of_not_isProper`, which allows dimension at
-most one, a point being affine). Quasi-compactness need not be assumed: it follows, since an affine
-scheme is quasi-compact.
+Let $`X` be a curve over a field $`k`: an integral scheme, separated and locally of finite type over
+$`k`, of dimension one. Then $`X` is either affine and not proper over $`k`, or proper over $`k` and
+not affine ({forward}`AlgebraicGeometry.Scheme.isAffine_or_isProper`). The two cases exclude each
+other because a proper affine integral scheme over a field is a point
+({name}`AlgebraicGeometry.Scheme.IsCurveOver.not_isAffine`); the content is that a curve which is
+not proper is affine ({forward}`AlgebraicGeometry.Scheme.isAffine_of_not_isProper`, which allows
+dimension at most one, a point being affine). Quasi-compactness need not be assumed: it follows,
+since an affine scheme is quasi-compact.
 
 The proof has two steps.
 
-* **The normal case.** A normal curve `X` is an open subscheme of the two-chart model `X_F` of its
-  function field `F`, the regular proper curve obtained by normalizing the projective line in `F`
-  (`AlgebraicGeometry.Scheme.exists_isOpenImmersion_twoChartModel`). If `X` is not proper, it is
-  not all of `X_F`, so it is affine
-  (`TauCeti.AlgebraicGeometry.twoChartModel.isAffineOpen_of_ne_top`).
-* **Reduction to the normal case.** The normalization `X^ν` of `X` in its function field is a
-  finite modification of `X`, normal and again a curve over `k`. It is affine exactly when `X` is
-  (`AlgebraicGeometry.Scheme.isAffine_iff_isAffine_normalization`, Chevalley's theorem for finite
-  modifications in dimension at most one), and it is not proper when `X` is not: `X^ν ⟶ X` is
-  surjective, so universal closedness of `X^ν` over `k` descends to `X`.
+* *The normal case.* A normal curve $`X` is an open subscheme of the two-chart model $`X_F` of its
+  function field $`F`, the regular proper curve obtained by normalizing the projective line in $`F`
+  ({name}`AlgebraicGeometry.Scheme.exists_isOpenImmersion_twoChartModel`). If $`X` is not proper, it
+  is not all of $`X_F`, so it is affine
+  ({name}`TauCeti.AlgebraicGeometry.twoChartModel.isAffineOpen_of_ne_top`).
+* *Reduction to the normal case.* The normalization $`X^{\nu}` of $`X` in its function field is a
+  finite modification of $`X`, normal and again a curve over $`k`. It is affine exactly when $`X` is
+  ({name}`AlgebraicGeometry.Scheme.isAffine_iff_isAffine_normalization`, Chevalley's theorem for
+  finite modifications in dimension at most one), and it is not proper when $`X` is not:
+  $`X^{\nu} \longrightarrow X` is surjective, so universal closedness of $`X^{\nu}` over $`k`
+  descends to $`X`.
 
 As a consequence, every open subset other than the whole curve is affine
-(`AlgebraicGeometry.Scheme.isAffineOpen_of_ne_top_of_topologicalKrullDim_le_one`): it is a curve
-which is not proper, since its inclusion would otherwise have closed image. On a proper curve,
+({forward}`AlgebraicGeometry.Scheme.isAffineOpen_of_ne_top_of_topologicalKrullDim_le_one`): it is a
+curve which is not proper, since its inclusion would otherwise have closed image. On a proper curve,
 possibly singular, this says that the complement of a nonempty finite set of closed points is
 affine.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.isAffine_of_not_isProper`: a curve which is not proper is affine.
-* `AlgebraicGeometry.Scheme.isAffine_or_isProper`: **a curve is affine and not proper, or proper
-  and not affine**.
-* `AlgebraicGeometry.Scheme.isAffineOpen_of_ne_top_of_topologicalKrullDim_le_one`: an open subset
-  of a curve other than the whole curve is affine.
+* {forward}`AlgebraicGeometry.Scheme.isAffine_of_not_isProper`: a curve which is not proper is
+  affine.
+* {forward}`AlgebraicGeometry.Scheme.isAffine_or_isProper`: *a curve is affine and not proper, or
+  proper and not affine*.
+* {forward}`AlgebraicGeometry.Scheme.isAffineOpen_of_ne_top_of_topologicalKrullDim_le_one`: an open
+  subset of a curve other than the whole curve is affine.
 
 ## References
 
 * [Stacks Project, Lemma 33.43.4](https://stacks.math.columbia.edu/tag/0A26) (a curve with no
   proper component is affine, by reduction to the normal case) and
   [Lemma 33.43.10](https://stacks.math.columbia.edu/tag/0A27).
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Exercises III.3.5 and IV.1.3.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Exercises III.3.5 and IV.1.3.
 -/
 
 public section
@@ -77,7 +82,7 @@ variable (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsInte
 
 /-- A normal curve which is not proper is affine: it is an open subscheme of the two-chart model of
 its function field other than the whole model. This is the normal case of
-`isAffine_of_not_isProper`. -/
+{forward}`isAffine_of_not_isProper`. -/
 private theorem isAffine_of_isNormalScheme_of_not_isProper [IsNormalScheme X]
     (hX : topologicalKrullDim X = 1) (hP : ¬ IsProper (X ↘ Spec (.of k))) : IsAffine X := by
   obtain ⟨x, hxt, φ, _, _⟩ :=
@@ -89,8 +94,8 @@ private theorem isAffine_of_isNormalScheme_of_not_isProper [IsNormalScheme X]
   have : IsAffine φ.opensRange := twoChartModel.isAffineOpen_of_ne_top hxt hne
   exact .of_isIso φ.isoOpensRange.hom
 
-/-- **A curve which is not proper is affine**: an integral scheme of dimension at most one,
-separated and locally of finite type over a field `k`, which is not proper over `k`, is affine.
+/-- *A curve which is not proper is affine*: an integral scheme of dimension at most one, separated
+and locally of finite type over a field {lean}`k`, which is not proper over {lean}`k`, is affine.
 Stacks, Lemma 33.43.4 (0A26). -/
 theorem isAffine_of_not_isProper (hX : topologicalKrullDim X ≤ 1)
     (hP : ¬ IsProper (X ↘ Spec (.of k))) : IsAffine X := by
@@ -126,9 +131,9 @@ theorem isAffine_of_not_isProper (hX : topologicalKrullDim X ≤ 1)
   have := UniversallyClosed.of_comp_surjective ν (X ↘ Spec (.of k))
   exact {}
 
-/-- **A curve is affine or proper, and not both**: an integral scheme of dimension one, separated
-and locally of finite type over a field `k`, is either affine and not proper over `k`, or proper
-over `k` and not affine. Stacks, Lemmas 33.43.4 (0A26) and 33.43.10 (0A27). -/
+/-- *A curve is affine or proper, and not both*: an integral scheme of dimension one, separated and
+locally of finite type over a field {lean}`k`, is either affine and not proper over {lean}`k`, or
+proper over {lean}`k` and not affine. Stacks, Lemmas 33.43.4 (0A26) and 33.43.10 (0A27). -/
 theorem isAffine_or_isProper (hX : topologicalKrullDim X = 1) :
     (IsAffine X ∧ ¬ IsProper (X ↘ Spec (.of k))) ∨
       (¬ IsAffine X ∧ IsProper (X ↘ Spec (.of k))) := by
@@ -138,10 +143,10 @@ theorem isAffine_or_isProper (hX : topologicalKrullDim X = 1) :
   · exact .inl ⟨isAffine_of_not_isProper k X hX.le hP, hP⟩
 
 include k in
-/-- **An open subset other than the whole curve is affine**: on an integral scheme of dimension at
-most one, separated and locally of finite type over a field `k`, every open subset other than the
-whole scheme is affine. For a proper curve, possibly singular, this says that the complement of a
-nonempty finite set of closed points is affine. -/
+/-- *An open subset other than the whole curve is affine*: on an integral scheme of dimension at
+most one, separated and locally of finite type over a field {lean}`k`, every open subset other than
+the whole scheme is affine. For a proper curve, possibly singular, this says that the complement of
+a nonempty finite set of closed points is affine. -/
 theorem isAffineOpen_of_ne_top_of_topologicalKrullDim_le_one
     (hX : topologicalKrullDim X ≤ 1) {W : X.Opens} (hW : W ≠ ⊤) : IsAffineOpen W := by
   by_cases hW0 : (W : Set X).Nonempty

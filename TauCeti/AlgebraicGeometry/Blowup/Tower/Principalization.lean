@@ -17,15 +17,19 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.AlgebraicGeometry.IdealSheaf.Noetherian
 import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
 import TauCeti.RingTheory.Length.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principalization at regular surface points
 
-Let `X` be a locally Noetherian scheme and `I` an ideal sheaf on `X` whose support is a finite set
-of points at each of which `𝒪_X` is regular of dimension two. Then a finite sequence of blowups in
-closed points, each regular of dimension two, makes `I` invertible: there is a regular point tower
-`T` over `X` such that the total transform of `I` on its top is an effective Cartier divisor
-(`AlgebraicGeometry.Scheme.IdealSheafData.exists_isRegularPointTower_isEffectiveCartier_comap`).
+Let $`X` be a locally Noetherian scheme and $`I` an ideal sheaf on $`X` whose support is a finite
+set of points at each of which $`\mathcal{O}_X` is regular of dimension two. Then a finite sequence
+of blowups in closed points, each regular of dimension two, makes $`I` invertible: there is a
+regular point tower $`T` over $`X` such that the total transform of $`I` on its top is an effective
+Cartier divisor
+({forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_isRegularPointTower_isEffectiveCartier_comap`).
 
 This is Zariski's principalization of ideals on a regular surface by quadratic transformations.
 On a regular Noetherian integral scheme of dimension at most two, a nonzero ideal sheaf is the
@@ -37,39 +41,40 @@ blowup along the original ideal, as needed in constructing common resolutions of
 ## Implementation notes
 
 The points of the support are closed, since a proper specialization would have larger local
-dimension (`TauCeti.AlgebraicGeometry.Scheme.isClosed_singleton_of_ringKrullDim_stalk_eq`), so
-`I` has finite colength `ℓ(𝒪_{X,x} ⧸ I_x)` at each of them
-(`AlgebraicGeometry.Scheme.IdealSheafData.length_stalkIdeal_lt_top_of_forall_isClosed_singleton`).
-Blow up a point `p` of the support, where `I` has order `r ≥ 1`. The total transform factors as
-`I 𝒪 = Eʳ · I'` through the exceptional divisor `E`
-(`AlgebraicGeometry.Scheme.IdealSheafData.comap_blowupToBase_eq_pow_mul_blowupTransform`). Over the
-other points of the support the blowup is an isomorphism, and at every point over `p` the transform
-`I'` has strictly smaller colength than `I` at `p`
-(`AlgebraicGeometry.Scheme.IdealSheafData.length_quotient_stalkIdeal_blowupTransform_lt`). The
-points over `p` in the support of `I'` are closed and regular of dimension two, so `I'` satisfies
-the same hypotheses. The induction runs on the largest colength `N` at a point of the support, and
+dimension ({name}`TauCeti.AlgebraicGeometry.Scheme.isClosed_singleton_of_ringKrullDim_stalk_eq`), so
+$`I` has finite colength $`\mathcal{l}(\mathcal{O}_{X,x} / I_x)` at each of them
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.length_stalkIdeal_lt_top_of_forall_isClosed_singleton`).
+Blow up a point $`p` of the support, where $`I` has order $`r \ge 1`. The total transform factors as
+$`I \mathcal{O} = E^r \cdot I'` through the exceptional divisor $`E`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.comap_blowupToBase_eq_pow_mul_blowupTransform`).
+Over the other points of the support the blowup is an isomorphism, and at every point over $`p` the
+transform $`I'` has strictly smaller colength than $`I` at $`p`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.length_quotient_stalkIdeal_blowupTransform_lt`). The
+points over $`p` in the support of $`I'` are closed and regular of dimension two, so $`I'` satisfies
+the same hypotheses. The induction runs on the largest colength $`N` at a point of the support, and
 then on the number of points where it is attained; the blowup of one of these points lowers that
-number by one. Pulling back the effective Cartier divisor `Eʳ` along the rest of the tower keeps it
-effective Cartier (`TauCeti.AlgebraicGeometry.BlowupTower.isEffectiveCartier_comap_toBase`).
+number by one. Pulling back the effective Cartier divisor $`E^r` along the rest of the tower keeps
+it effective Cartier
+({name}`TauCeti.AlgebraicGeometry.BlowupTower.isEffectiveCartier_comap_toBase`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.exists_isRegularPointTower_isEffectiveCartier_comap`:
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_isRegularPointTower_isEffectiveCartier_comap`:
   finitely many blowups at regular surface points make an ideal cosupported at finitely many such
   points invertible.
-* `exists_isRegularPointTower_isEffectiveCartier_comap_of_topologicalKrullDim_le_two`:
-  principalization of nonzero ideal sheaves on regular Noetherian integral schemes of dimension
-  at most two.
-* `AlgebraicGeometry.Scheme.IdealSheafData.exists_isRegularPointTower_factor_blowup`:
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.exists_isRegularPointTower_isEffectiveCartier_comap_of_topologicalKrullDim_le_two)}`exists_isRegularPointTower_isEffectiveCartier_comap_of_topologicalKrullDim_le_two`:
+  principalization of nonzero ideal sheaves on regular Noetherian integral schemes of dimension at
+  most two.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exists_isRegularPointTower_factor_blowup`:
   the blowup along such an ideal is dominated by a finite tower of regular point blowups.
 
 ## References
 
-* O. Zariski, *Polynomial ideals defined by infinitely near base points*, Amer. J. Math. 60
+* O. Zariski, _Polynomial ideals defined by infinitely near base points_, Amer. J. Math. 60
   (1938), 151–204.
 * J. Lipman, *Rational singularities with applications to algebraic surfaces and unique
   factorization*, Publ. Math. IHÉS 36 (1969), Lemma 21.2.
-* C. Huneke, I. Swanson, *Integral Closure of Ideals, Rings, and Modules*, London Math. Soc.
+* C. Huneke, I. Swanson, _Integral Closure of Ideals, Rings, and Modules_, London Math. Soc.
   Lecture Note Ser. 336, Cambridge University Press, 2006, Chapter 14.
 * [The Stacks Project, Lemma 54.4.3](https://stacks.math.columbia.edu/tag/0C5H), principalization
   on regular surfaces.
@@ -89,7 +94,7 @@ open TauCeti.AlgebraicGeometry
 
 variable {X : Scheme.{u}}
 
-/-- The colength `ℓ(𝒪_{X,x} ⧸ I_x)` of an ideal sheaf at a point. -/
+/-- The colength $`\mathcal{l}(\mathcal{O}_{X,x} / I_x)` of an ideal sheaf at a point. -/
 private noncomputable def colength (I : X.IdealSheafData) (x : X) : ℕ∞ :=
   Module.length (X.presheaf.stalk x) (X.presheaf.stalk x ⧸ I.stalkIdeal x)
 
@@ -106,8 +111,8 @@ private theorem one_le_colength {I : X.IdealSheafData} {x : X} (hx : x ∈ I.sup
     Ideal.Quotient.nontrivial_iff.mpr ((I.mem_support_iff_stalkIdeal_ne_top x).mp hx)
   exact Order.one_le_iff_pos.mpr Module.length_pos
 
-/-- Over a closed point `p`, the stalk of the transform of `I` at a point off the centre is the
-image of the stalk of `I` under a ring isomorphism of local rings. -/
+/-- Over a closed point {lean}`p`, the stalk of the transform of {lean}`I` at a point off the centre
+is the image of the stalk of {lean}`I` under a ring isomorphism of local rings. -/
 private theorem exists_ringEquiv_stalkIdeal_blowupTransform {p : X} (hp : IsClosed ({p} : Set X))
     {P : X.IdealSheafData} (hP : P = vanishingIdeal ⟨closure {p}, isClosed_closure⟩)
     (I : X.IdealSheafData) (r : ℕ) {z : P.blowup} (hz : P.blowupToBase z ≠ p) :
@@ -126,9 +131,9 @@ private theorem exists_ringEquiv_stalkIdeal_blowupTransform {p : X} (hp : IsClos
   rw [Iso.commRingCatIsoToRingEquiv_toRingHom, asIso_hom]
   exact stalkIdeal_blowupTransform_of_notMem_support P I r hz'
 
-/-- Over a closed point `p` of the support at which the ideal has order `r`, the points of the
-support of the transform over `p` have smaller colength, and the other points have the colength,
-regularity and dimension of their images. -/
+/-- Over a closed point {lean}`p` of the support at which the ideal has order {lean}`r`, the points
+of the support of the transform over {lean}`p` have smaller colength, and the other points have the
+colength, regularity and dimension of their images. -/
 private theorem blowupTransform_step {I : X.IdealSheafData}
     (hI : IsRegularSurfaceCosupported I) {p : X} (hp : p ∈ I.support) {r : ℕ} (hr0 : r ≠ 0)
     (hr : I.stalkIdeal p ≤ maximalIdeal (X.presheaf.stalk p) ^ r)
@@ -153,8 +158,8 @@ private theorem blowupTransform_step {I : X.IdealSheafData}
   obtain ⟨hreg, hdim, -⟩ := hI.2 _ hzI
   exact ⟨.of_ringEquiv e, (ringKrullDim_eq_of_ringEquiv e).symm.trans hdim⟩
 
-/-- **The induction step.** Blowing up a point of the support at which the ideal has order `r`
-keeps the hypotheses for the transform of order `r`. -/
+/-- *The induction step.* Blowing up a point of the support at which the ideal has order {lean}`r`
+keeps the hypotheses for the transform of order {lean}`r`. -/
 private theorem isRegularSurfaceCosupported_blowupTransform [IsLocallyNoetherian X]
     {I : X.IdealSheafData} (hI : IsRegularSurfaceCosupported I) {p : X} (hp : p ∈ I.support)
     {r : ℕ} (hr0 : r ≠ 0) (hr : I.stalkIdeal p ≤ maximalIdeal (X.presheaf.stalk p) ^ r)
@@ -184,8 +189,8 @@ private theorem isRegularSurfaceCosupported_blowupTransform [IsLocallyNoetherian
   · exact ⟨(((hstep).2 hzp).2.2 (P.support_blowupTransform_le I r hz)).1,
       (((hstep).2 hzp).2.2 (P.support_blowupTransform_le I r hz)).2, hJ z hz⟩
 
-/-- **The induction measure drops.** Blowing up a point of the support at which the colength
-attains its maximum `N` lowers the number of points of colength `N`, without creating points of
+/-- *The induction measure drops.* Blowing up a point of the support at which the colength attains
+its maximum {lean}`N` lowers the number of points of colength {lean}`N`, without creating points of
 larger colength. -/
 private theorem ncard_lt_of_blowupTransform {I : X.IdealSheafData}
     (hI : IsRegularSurfaceCosupported I) {N : ℕ} (hN : ∀ x ∈ I.support, colength I x ≤ N)
@@ -217,8 +222,8 @@ private theorem ncard_lt_of_blowupTransform {I : X.IdealSheafData}
     _ < {x | x ∈ I.support ∧ colength I x = N}.ncard :=
         Set.ncard_sdiff_singleton_lt_of_mem ⟨hp, hpN⟩ hS
 
-/-- Blowing up along `P` first: if the transform of order `r` of an ideal `I ≤ Pʳ` becomes an
-effective Cartier divisor on the top of a tower over the blowup, so does `I`. -/
+/-- Blowing up along {lean}`P` first: if the transform of order {lean}`r` of an ideal $`I \le P^r`
+becomes an effective Cartier divisor on the top of a tower over the blowup, so does {lean}`I`. -/
 private theorem isEffectiveCartier_comap_toBase_append {P I : X.IdealSheafData} {r : ℕ}
     (h : I ≤ P ^ r) {n : ℕ} {Y : Scheme.{u}} (T : BlowupTower P.blowup n Y)
     (hT : ((P.blowupTransform I r).comap T.toBase).IsEffectiveCartier) :
@@ -235,8 +240,8 @@ private def IsPrincipalizable (I : X.IdealSheafData) : Prop :=
   ∃ (n : ℕ) (Y : Scheme.{u}) (T : BlowupTower X n Y),
     BlowupTower.IsRegularPointTower X T ∧ (I.comap T.toBase).IsEffectiveCartier
 
-/-- **One quadratic transformation.** If the transform of `I` at a point of its support, of order
-the order of `I` there, can be principalized, then so can `I`. -/
+/-- *One quadratic transformation.* If the transform of {lean}`I` at a point of its support, of
+order the order of {lean}`I` there, can be principalized, then so can {lean}`I`. -/
 private theorem isPrincipalizable_of_blowupTransform
     {I : X.IdealSheafData} (hI : IsRegularSurfaceCosupported I) {p : X} (hp : p ∈ I.support)
     {r : ℕ} (hr : I.stalkIdeal p ≤ maximalIdeal (X.presheaf.stalk p) ^ r)
@@ -250,8 +255,8 @@ private theorem isPrincipalizable_of_blowupTransform
     isEffectiveCartier_comap_toBase_append
       ((le_vanishingIdeal_closure_singleton_pow_iff hpcl).mpr hr) T hTI⟩
 
-/-- Principalization by induction on the largest colength `N` and on the number `c` of points of
-the support where it is attained. -/
+/-- Principalization by induction on the largest colength {lean}`N` and on the number {lean}`c` of
+points of the support where it is attained. -/
 private theorem isPrincipalizable_of_ncard_le (N : ℕ) : ∀ (c : ℕ) {X : Scheme.{u}}
     [IsLocallyNoetherian X] (I : X.IdealSheafData), IsRegularSurfaceCosupported I →
     (∀ x ∈ I.support, colength I x ≤ N) →
@@ -296,11 +301,11 @@ private theorem isPrincipalizable_of_ncard_le (N : ℕ) : ∀ (c : ℕ) {X : Sch
           lt_of_le_of_ne (hN x hx) fun h ↦ hp ⟨x, hx, h⟩
         exact Order.le_of_lt_add_one (by simpa only [Nat.cast_add, Nat.cast_one] using hlt)
 
-/-- **Principalization at regular surface points** (Zariski). Let `X` be locally Noetherian and
-let `I` be an ideal sheaf with finite support, such that at each point `x` of the support the local
-ring `𝒪_{X,x}` is regular of dimension two. Then there is a tower of blowups `T` of `X`, each at a
-closed point at which the current scheme is regular of dimension two, such that the total transform
-of `I` on the top of `T` is an effective Cartier divisor. -/
+/-- *Principalization at regular surface points* (Zariski). Let {lean}`X` be locally Noetherian and
+let {lean}`I` be an ideal sheaf with finite support, such that at each point $`x` of the support the
+local ring $`\mathcal{O}_{X,x}` is regular of dimension two. Then there is a tower of blowups $`T`
+of {lean}`X`, each at a closed point at which the current scheme is regular of dimension two, such
+that the total transform of {lean}`I` on the top of $`T` is an effective Cartier divisor. -/
 theorem exists_isRegularPointTower_isEffectiveCartier_comap [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (hfin : (I.support : Set X).Finite)
     (hreg : ∀ x ∈ I.support, IsRegularLocalRing (X.presheaf.stalk x))

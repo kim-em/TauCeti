@@ -9,41 +9,49 @@ public import TauCeti.AlgebraicGeometry.CartierDivisor.Sheaf
 public import TauCeti.AlgebraicGeometry.LineBundle.Class
 public import TauCeti.AlgebraicGeometry.LineBundle.RationalTrivialization
 public import TauCeti.AlgebraicGeometry.Modules.RationalEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representation of line bundles by Cartier divisor sheaves
 
-Let `X` be an integral scheme. This file proves that every line bundle `L` on `X` is isomorphic
-to the sheaf `𝒪_X(D)` of a Cartier divisor `D`, so that `D ↦ 𝒪_X(D)` maps the Cartier divisors
-onto the isomorphism classes of line bundles. This is the surjectivity half of the dictionary
-`CaCl(X) ≅ Pic(X)` between Cartier divisors modulo principal divisors and line bundles; unlike its
-Weil-divisor counterpart on curves, it needs no regularity or dimension hypothesis.
+Let $`X` be an integral scheme. This file proves that every line bundle $`L` on $`X` is isomorphic
+to the sheaf $`\mathcal{O}_X(D)` of a Cartier divisor $`D`, so that $`D \mapsto \mathcal{O}_X(D)`
+maps the Cartier divisors onto the isomorphism classes of line bundles. This is the surjectivity
+half of the dictionary $`\operatorname{CaCl}(X) \cong \operatorname{Pic}(X)` between Cartier
+divisors modulo principal divisors and line bundles; unlike its Weil-divisor counterpart on curves,
+it needs no regularity or dimension hypothesis.
 
-The divisor is read off from the rational embedding of `L`. A rank-one trivialization of `L` on a
-dense open subset realizes `L` inside the sheaf `𝒦_X` of rational functions
-(`Scheme.Modules.rationalTrivializationHom`), and over the domain `V` of any local rank-one
-trivialization the image consists of the regular multiples of one nonzero rational function
-`f_V`. On overlaps these functions differ by regular units, so the classes of the `f_V⁻¹` glue to a
-Cartier divisor `D`. Since `f_V⁻¹` is an equation of `D` over `V`, the sections of `𝒪_X(D)` over
-an open subset of `V` are the rational functions `g` for which `g / f_V` is regular, which are
-exactly the rational functions of the sections of `L` there.
+The divisor is read off from the rational embedding of $`L`. A rank-one trivialization of $`L` on a
+dense open subset realizes $`L` inside the sheaf $`\mathcal{K}_X` of rational functions
+({name (full := AlgebraicGeometry.Scheme.Modules.rationalTrivializationHom)}`Scheme.Modules.rationalTrivializationHom`),
+and over the domain $`V` of any local rank-one trivialization the image consists of the regular
+multiples of one nonzero rational function $`f_V`. On overlaps these functions differ by regular
+units, so the classes of the $`f_V^{-1}` glue to a Cartier divisor $`D`. Since $`f_V^{-1}` is an
+equation of $`D` over $`V`, the sections of $`\mathcal{O}_X(D)` over an open subset of $`V` are the
+rational functions $`g` for which $`g / f_V` is regular, which are exactly the rational functions of
+the sections of $`L` there.
 
 ## Main declarations
 
-* `Scheme.Modules.exists_cartierDivisor_restrict_eq`: the local basis functions of a rationally
-  trivialized line bundle glue to a Cartier divisor;
-* `Scheme.CartierDivisor.isoSheafOfRestrictEq`: for such a divisor `D`, the isomorphism
-  `L ≅ 𝒪_X(D)` through which the rational embedding of `L` factors
-  (`Scheme.CartierDivisor.isoSheafOfRestrictEq_hom_sheafι`);
-* `Scheme.CartierDivisor.exists_nonempty_iso_sheaf`: every line bundle is isomorphic to the sheaf
-  of a Cartier divisor;
-* `Scheme.CartierDivisor.toLineBundleClass`, the class of `𝒪_X(D)`, which is trivial for
-  principal divisors (`Scheme.CartierDivisor.toLineBundleClass_principalCartierDivisor`) and
-  surjective onto the line-bundle classes (`Scheme.CartierDivisor.toLineBundleClass_surjective`).
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_cartierDivisor_restrict_eq)}`Scheme.Modules.exists_cartierDivisor_restrict_eq`:
+  the local basis functions of a rationally trivialized line bundle glue to a Cartier divisor;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.isoSheafOfRestrictEq)}`Scheme.CartierDivisor.isoSheafOfRestrictEq`:
+  for such a divisor $`D`, the isomorphism $`L \cong \mathcal{O}_X(D)` through which the rational
+  embedding of $`L` factors
+  ({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.isoSheafOfRestrictEq_hom_sheafι)}`Scheme.CartierDivisor.isoSheafOfRestrictEq_hom_sheafι`);
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_nonempty_iso_sheaf)}`Scheme.CartierDivisor.exists_nonempty_iso_sheaf`:
+  every line bundle is isomorphic to the sheaf of a Cartier divisor;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toLineBundleClass)}`Scheme.CartierDivisor.toLineBundleClass`,
+  the class of $`\mathcal{O}_X(D)`, which is trivial for principal divisors
+  ({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toLineBundleClass_principalCartierDivisor)}`Scheme.CartierDivisor.toLineBundleClass_principalCartierDivisor`)
+  and surjective onto the line-bundle classes
+  ({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toLineBundleClass_surjective)}`Scheme.CartierDivisor.toLineBundleClass_surjective`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.6.15.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.6.15.
 -/
 
 public section
@@ -59,9 +67,9 @@ universe u
 noncomputable section
 
 open _root_.AlgebraicGeometry.Scheme.Modules in
-/-- On a nonempty open subset `W` of the domains of two rank-one trivializations of a sheaf of
+/-- On a nonempty open subset {lean}`W` of the domains of two rank-one trivializations of a sheaf of
 modules, the rational functions of their basis sections have the same Cartier-divisor class: they
-differ by a regular unit on `W`. -/
+differ by a regular unit on {lean}`W`. -/
 theorem
     _root_.AlgebraicGeometry.Scheme.Modules.rationalUnitClass_trivializationGeneratorRationalUnit_eq
     {X : Scheme.{u}}
@@ -83,10 +91,10 @@ theorem
   rw [h, ofMul_mul, map_add, Scheme.rationalUnitClass_germToFunctionField_eq_zero, zero_add]
 
 open _root_.AlgebraicGeometry.Scheme.Modules in
-/-- **The Cartier divisor of a rationally trivialized line bundle.** Let `M` be a line bundle on
+/-- *The Cartier divisor of a rationally trivialized line bundle.* Let {lean}`M` be a line bundle on
 an integral scheme, with a chosen rank-one trivialization on a dense open subset. There is a
-Cartier divisor whose restriction to the domain `V` of every nonempty rank-one trivialization `t`
-is the class of the inverse of the rational function of the basis section of `t`. -/
+Cartier divisor whose restriction to the domain $`V` of every nonempty rank-one trivialization $`t`
+is the class of the inverse of the rational function of the basis section of $`t`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_cartierDivisor_restrict_eq
     {X : Scheme.{u}} [IsIntegral X] (M : X.Modules)
     [SheafOfModules.isInvertible X M] {U : X.Opens}
@@ -133,8 +141,8 @@ variable {X : Scheme.{u}} [IsIntegral X] {M : X.Modules} [SheafOfModules.isInver
   {hU : Dense (U : Set X)} {D : CartierDivisor X}
 
 omit [SheafOfModules.isInvertible X M] in
-/-- If `D` is the class of the inverse of the rational basis function over the domain of every
-rank-one trivialization of `M`, then that inverse is an equation of `D` there. -/
+/-- If {lean}`D` is the class of the inverse of the rational basis function over the domain of every
+rank-one trivialization of {lean}`M`, then that inverse is an equation of {lean}`D` there. -/
 private lemma rationalUnitClass_inv_eq
     (hD : ∀ (V : X.Opens) [Nonempty V]
       (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V),
@@ -146,9 +154,9 @@ private lemma rationalUnitClass_inv_eq
       D |_ V := by
   rw [hD V t, ofMul_inv]
 
-/-- If `D` is the class of the inverse of the rational basis function over the domain of every
-rank-one trivialization of `M`, then the rational function of every section of `M` is a section of
-`𝒪_X(D)`. -/
+/-- If {lean}`D` is the class of the inverse of the rational basis function over the domain of every
+rank-one trivialization of {lean}`M`, then the rational function of every section of {lean}`M` is a
+section of $`\mathcal{O}_X(D)`. -/
 private lemma rationalTrivializationHom_app_mem_sections
     (hD : ∀ (V : X.Opens) [Nonempty V]
       (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V),
@@ -172,9 +180,9 @@ private lemma rationalTrivializationHom_app_mem_sections
       hxWV]
   exact RingHom.mem_range_self _ _
 
-/-- If `D` is the class of the inverse of the rational basis function over the domain of every
-rank-one trivialization of `M`, then every section of `𝒪_X(D)` is, near each point, the rational
-function of a section of `M`. -/
+/-- If {lean}`D` is the class of the inverse of the rational basis function over the domain of every
+rank-one trivialization of {lean}`M`, then every section of $`\mathcal{O}_X(D)` is, near each point,
+the rational function of a section of {lean}`M`. -/
 private lemma exists_rationalTrivializationHom_app_eq_map
     (hD : ∀ (V : X.Opens) [Nonempty V]
       (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V),
@@ -197,9 +205,9 @@ private lemma exists_rationalTrivializationHom_app_eq_map
     rationalFunction_map, ← coe_trivializationGeneratorRationalUnit, ha, mul_right_comm,
     Units.inv_mul, one_mul]
 
-/-- If `D` is the class of the inverse of the rational basis function over the domain of every
-rank-one trivialization of `M`, then the factorization of the rational embedding of `M` through
-`𝒪_X(D)` is an isomorphism. -/
+/-- If {lean}`D` is the class of the inverse of the rational basis function over the domain of every
+rank-one trivialization of {lean}`M`, then the factorization of the rational embedding of {lean}`M`
+through $`\mathcal{O}_X(D)` is an isomorphism. -/
 private lemma isIso_sheafLift_rationalTrivializationHom
     (hD : ∀ (V : X.Opens) [Nonempty V]
       (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V),
@@ -233,9 +241,9 @@ private lemma isIso_sheafLift_rationalTrivializationHom
   exact ⟨s, by rw [← sheafι_app_sheafLift D φ (rationalTrivializationHom_app_mem_sections hD) V s,
     hs, sheafι_app_sectionMk]⟩
 
-/-- If `D` is the class of the inverse of the rational basis function over the domain of every
-rank-one trivialization of `M`, then the rational embedding of `M` factors through an isomorphism
-`M ≅ 𝒪_X(D)`. -/
+/-- If {lean}`D` is the class of the inverse of the rational basis function over the domain of every
+rank-one trivialization of {lean}`M`, then the rational embedding of {lean}`M` factors through an
+isomorphism $`M \cong \mathcal{O}_X(D)`. -/
 def isoSheafOfRestrictEq
     (hD : ∀ (V : X.Opens) [Nonempty V]
       (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V),
@@ -245,8 +253,8 @@ def isoSheafOfRestrictEq
   have := isIso_sheafLift_rationalTrivializationHom hD
   asIso (D.sheafLift _ (rationalTrivializationHom_app_mem_sections hD))
 
-/-- The isomorphism `isoSheafOfRestrictEq`, followed by the inclusion `𝒪_X(D) ⟶ 𝒦_X`, is the
-rational embedding of the line bundle. -/
+/-- The isomorphism {name}`isoSheafOfRestrictEq`, followed by the inclusion
+$`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X`, is the rational embedding of the line bundle. -/
 @[reassoc (attr := simp)]
 lemma isoSheafOfRestrictEq_hom_sheafι
     (hD : ∀ (V : X.Opens) [Nonempty V]
@@ -257,7 +265,7 @@ lemma isoSheafOfRestrictEq_hom_sheafι
   sheafLift_ι _ _ _
 
 omit [SheafOfModules.isInvertible X M] in
-/-- **Every line bundle on an integral scheme is the sheaf of a Cartier divisor.** -/
+/-- *Every line bundle on an integral scheme is the sheaf of a Cartier divisor.* -/
 theorem exists_nonempty_iso_sheaf (L : InvertibleSheaf X) :
     ∃ D : CartierDivisor X, Nonempty (L.obj ≅ D.sheaf) := by
   obtain ⟨U, -, hU, ⟨e⟩⟩ := TauCeti.SheafOfModules.exists_dense_open_trivialization L.obj
@@ -265,16 +273,17 @@ theorem exists_nonempty_iso_sheaf (L : InvertibleSheaf X) :
   exact ⟨D, ⟨isoSheafOfRestrictEq hD⟩⟩
 
 variable (D) in
-/-- The isomorphism class of the line bundle `𝒪_X(D)` of a Cartier divisor. -/
+/-- The isomorphism class of the line bundle $`\mathcal{O}_X(D)` of a Cartier divisor. -/
 def toLineBundleClass : LineBundleClass X :=
   LineBundleClass.mk D.toInvertibleSheaf
 
-/-- The line-bundle class of `D` is the class of `L` exactly when `𝒪_X(D) ≅ L`. -/
+/-- The line-bundle class of {lean}`D` is the class of {lean}`L` exactly when
+$`\mathcal{O}_X(D) \cong L`. -/
 lemma toLineBundleClass_eq_mk_iff {L : InvertibleSheaf X} :
     D.toLineBundleClass = LineBundleClass.mk L ↔ Nonempty (D.sheaf ≅ L.obj) := by
   rw [toLineBundleClass, LineBundleClass.mk_eq_mk_iff, toInvertibleSheaf_obj]
 
-/-- **The sheaf of a principal Cartier divisor is trivial as a line bundle.** -/
+/-- *The sheaf of a principal Cartier divisor is trivial as a line bundle.* -/
 @[simp]
 lemma toLineBundleClass_principalCartierDivisor (f : X.functionFieldˣ) :
     (principalCartierDivisor X f).toLineBundleClass = 1 := by
@@ -286,7 +295,7 @@ lemma toLineBundleClass_principalCartierDivisor (f : X.functionFieldˣ) :
 lemma toLineBundleClass_zero : (0 : CartierDivisor X).toLineBundleClass = 1 := by
   rw [← principalCartierDivisor_one X, toLineBundleClass_principalCartierDivisor]
 
-/-- **Every line-bundle class on an integral scheme is the class of a Cartier divisor.** -/
+/-- *Every line-bundle class on an integral scheme is the class of a Cartier divisor.* -/
 theorem toLineBundleClass_surjective :
     Function.Surjective (toLineBundleClass : CartierDivisor X → LineBundleClass X) := by
   intro a

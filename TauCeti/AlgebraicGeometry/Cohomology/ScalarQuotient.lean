@@ -10,31 +10,34 @@ public import TauCeti.AlgebraicGeometry.Modules.ScalarQuotient
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of quotients by global functions
 
-For a sheaf of modules `M` and a global function `f`, the cokernel `M/fM` and its reduction
-maps are defined in `Modules.ScalarQuotient`. When multiplication by `f` on `M` is a
-monomorphism, the coefficient sequence gives connecting maps
-`Hⁱ(X, M/fM) → Hⁱ⁺¹(X, M)`.
-Their kernels are the images of `Hⁱ(X, M)` and their images are exactly the classes killed by
-`f`. A factorization `g = f * c` makes reduction `M/gM → M/fM` multiply the connecting class
-by `c`. In particular, reduction from exponent `n` to exponent `m ≤ n` multiplies it by
-`f ^ (n - m)`, rather than leaving it unchanged.
+For a sheaf of modules $`M` and a global function $`f`, the cokernel $`M/fM` and its reduction maps
+are defined in {module}`TauCeti.AlgebraicGeometry.Modules.ScalarQuotient`. When multiplication by
+$`f` on $`M` is a monomorphism, the coefficient sequence gives connecting maps
+$`H^i(X, M/fM) \to H^{i+1}(X, M)`. Their kernels are the images of $`H^i(X, M)` and their images are
+exactly the classes killed by $`f`. A factorization $`g = f \cdot c` makes reduction
+$`M/gM \to M/fM` multiply the connecting class by $`c`. In particular, reduction from exponent $`n`
+to exponent $`m \le n` multiplies it by $`f^{n - m}`, rather than leaving it unchanged.
 
-These equations identify the obstruction to lifting sections of the infinitesimal quotients
-with a scalar-multiplication inverse system in first cohomology. This is the cohomological
-input to comparison of sections with formal sections. No coherence, Noetherianity, or
-acyclicity assumption is needed. If a power of `f` annihilates the `f`-power torsion in the
-next cohomology group, every member of a compatible family of quotient classes lifts to a
-class on `M`. If `Hⁱ(X, M)` is also `(f)`-adically complete, there is a unique class inducing
-the whole family (`existsUnique_cohomologyMapLinear_eq_of_isAdicComplete`). For `i = 0`,
-this is the formal-section comparison with completeness of the section module as input.
+These equations identify the obstruction to lifting sections of the infinitesimal quotients with a
+scalar-multiplication inverse system in first cohomology. This is the cohomological input to
+comparison of sections with formal sections. No coherence, Noetherianity, or acyclicity assumption
+is needed. If a power of $`f` annihilates the $`f`-power torsion in the next cohomology group, every
+member of a compatible family of quotient classes lifts to a class on $`M`. If $`H^i(X, M)` is also
+$`(f)`-adically complete, there is a unique class inducing the whole family
+({forward (full := AlgebraicGeometry.Scheme.Modules.existsUnique_cohomologyMapLinear_eq_of_isAdicComplete)}`existsUnique_cohomologyMapLinear_eq_of_isAdicComplete`).
+For $`i = 0`, this is the formal-section comparison with completeness of the section module as
+input.
 
-Multiplication by `f` is zero on every `Hⁱ(X, M/fM)`, with no hypothesis on `f`. For a scheme
-over a ring `R` and `a ∈ R`, the cohomology of `M/aM` is therefore a module over `R ⧸ (a)`,
-compatibly with its `R`-module structure; these are the coefficient rings of cohomology with
+Multiplication by $`f` is zero on every $`H^i(X, M/fM)`, with no hypothesis on $`f`. For a scheme
+over a ring $`R` and $`a \in R`, the cohomology of $`M/aM` is therefore a module over $`R / (a)`,
+compatibly with its $`R`-module structure; these are the coefficient rings of cohomology with
 finite coefficients.
 
 ## References
@@ -56,7 +59,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}} (M : X.Modules) (f : Γ(X, ⊤))
 variable [Mono (M.globalSectionsSmul f)]
 
-/-- The connecting map for `0 → M → M → M/fM → 0`, linear over global functions. -/
+/-- The connecting map for $`0 \to M \to M \to M/fM \to 0`, linear over global functions. -/
 def scalarδ (i : ℕ) :
     Cohomology (M.scalarQuotient f) i →ₗ[Γ(X, ⊤)] Cohomology M (i + 1) :=
   cohomologyδLinear (TauCeti.cokernelSequence_shortExact (M.globalSectionsSmul f))
@@ -70,7 +73,7 @@ lemma scalarδ_apply (i : ℕ) (x : Cohomology (M.scalarQuotient f) i) :
   exact cohomologyδLinear_apply
     (TauCeti.cokernelSequence_shortExact (M.globalSectionsSmul f)) i (i + 1) rfl x
 
-/-- The kernel of reduction to `M/fM` on cohomology is the image of multiplication by `f`. -/
+/-- The kernel of reduction to $`M/fM` on cohomology is the image of multiplication by {lean}`f`. -/
 theorem exact_smul_cohomologyMapLinear (i : ℕ) :
     Function.Exact (f • LinearMap.id : Cohomology M i →ₗ[Γ(X, ⊤)] Cohomology M i)
       (cohomologyMapLinear (cokernel.π (M.globalSectionsSmul f)) i) := by
@@ -81,7 +84,7 @@ theorem exact_smul_cohomologyMapLinear (i : ℕ) :
   exact exact_cohomologyMap_cohomologyMap
     (TauCeti.cokernelSequence_shortExact (M.globalSectionsSmul f)) i
 
-/-- A class on `M/fM` has zero boundary exactly when it lifts to a class on `M`. -/
+/-- A class on $`M/fM` has zero boundary exactly when it lifts to a class on {lean}`M`. -/
 theorem exact_cohomologyMapLinear_scalarδ (i : ℕ) :
     Function.Exact (cohomologyMapLinear (cokernel.π (M.globalSectionsSmul f)) i)
       (M.scalarδ f i) := by
@@ -91,7 +94,7 @@ theorem exact_cohomologyMapLinear_scalarδ (i : ℕ) :
   exact exact_cohomologyMap_cohomologyδ
     (TauCeti.cokernelSequence_shortExact (M.globalSectionsSmul f)) i (i + 1) rfl
 
-/-- The image of the connecting map consists exactly of the classes annihilated by `f`. -/
+/-- The image of the connecting map consists exactly of the classes annihilated by {lean}`f`. -/
 theorem exact_scalarδ_smul (i : ℕ) :
     Function.Exact (M.scalarδ f i)
       (f • LinearMap.id : Cohomology M (i + 1) →ₗ[Γ(X, ⊤)] Cohomology M (i + 1)) := by
@@ -105,7 +108,8 @@ theorem exact_scalarδ_smul (i : ℕ) :
 
 variable {f} {g c : Γ(X, ⊤)} [Mono (M.globalSectionsSmul g)]
 
-/-- Under reduction from `M/gM` to `M/fM` for `g = f * c`, the boundary is multiplied by `c`. -/
+/-- Under reduction from $`M/gM` to $`M/fM` for $`g = f \cdot c`, the boundary is multiplied by
+{lean}`c`. -/
 theorem scalarδ_scalarQuotientTransition (h : g = f * c) (i : ℕ)
     (x : Cohomology (M.scalarQuotient g) i) :
     M.scalarδ f i (cohomologyMapLinear (M.scalarQuotientTransition ⟨c, h⟩) i x) =
@@ -119,8 +123,8 @@ theorem scalarδ_scalarQuotientTransition (h : g = f * c) (i : ℕ)
   exact hδ.symm.trans (cohomologyMap_globalSectionsSmul_apply M (i + 1) c _)
 
 omit [Mono (M.globalSectionsSmul f)] in
-/-- A class on `M/gM` lifts after reduction to `M/fM` if the factor `c` kills the
-`g`-torsion in the next cohomology group. -/
+/-- A class on $`M/gM` lifts after reduction to $`M/fM` if the factor {lean}`c` kills the
+{lean}`g`-torsion in the next cohomology group. -/
 theorem exists_cohomologyMapLinear_eq_of_smul_eq_zero (h : g = f * c)
     (i : ℕ) (x : Cohomology (M.scalarQuotient g) i)
     (hk : ∀ y : Cohomology M (i + 1), g • y = 0 → c • y = 0) :
@@ -137,7 +141,8 @@ theorem exists_cohomologyMapLinear_eq_of_smul_eq_zero (h : g = f * c)
 
 variable (f)
 
-/-- Under reduction from exponent `n` to `m`, the boundary is multiplied by `f ^ (n - m)`. -/
+/-- Under reduction from exponent {lean}`n` to {lean}`m`, the boundary is multiplied by
+$`f^{n - m}`. -/
 theorem scalarδ_scalarPowerQuotientTransition {m n : ℕ} (h : m ≤ n) (i : ℕ)
     (x : Cohomology (M.scalarPowerQuotient f n) i) :
     M.scalarδ (f ^ m) i
@@ -145,8 +150,8 @@ theorem scalarδ_scalarPowerQuotientTransition {m n : ℕ} (h : m ≤ n) (i : �
       f ^ (n - m) • M.scalarδ (f ^ n) i x :=
   M.scalarδ_scalarQuotientTransition (by rw [← pow_add, Nat.add_sub_of_le h]) i x
 
-/-- A class at level `n` lifts after reduction to level `m` if `f ^ (n - m)` kills the
-`fⁿ`-torsion in the next cohomology group. -/
+/-- A class at level {lean}`n` lifts after reduction to level {lean}`m` if $`f^{n - m}` kills the
+$`f^n`-torsion in the next cohomology group. -/
 theorem exists_cohomologyMapLinear_eq_of_pow_smul_eq_zero {m n : ℕ} (h : m ≤ n)
     (i : ℕ) (x : Cohomology (M.scalarPowerQuotient f n) i)
     (hk : ∀ y : Cohomology M (i + 1), f ^ n • y = 0 → f ^ (n - m) • y = 0) :
@@ -156,8 +161,9 @@ theorem exists_cohomologyMapLinear_eq_of_pow_smul_eq_zero {m n : ℕ} (h : m ≤
   M.exists_cohomologyMapLinear_eq_of_smul_eq_zero
     (by rw [← pow_add, Nat.add_sub_of_le h]) i x hk
 
-/-- If a power of `f` annihilates the `f`-power torsion in the next cohomology group, every
-class in a compatible quotient family lifts at each level. The lifts need not be compatible. -/
+/-- If a power of {lean}`f` annihilates the {lean}`f`-power torsion in the next cohomology group,
+every class in a compatible quotient family lifts at each level. The lifts need not be compatible.
+-/
 theorem exists_cohomologyMapLinear_eq_of_scalarPowerQuotientTransition_of_pow_smul_eq_zero
     (i : ℕ) (x : ∀ n, Cohomology (M.scalarPowerQuotient f n) i)
     (hx : ∀ n, cohomologyMapLinear (M.scalarPowerQuotientTransition f n.le_succ) i
@@ -181,9 +187,9 @@ theorem exists_cohomologyMapLinear_eq_of_scalarPowerQuotientTransition_of_pow_sm
     M.exists_cohomologyMapLinear_eq_of_pow_smul_eq_zero f (Nat.le_add_right n k) i
       (x (n + k)) hk'
 
-/-- If `Hⁱ(X, M)` is `(f)`-adically complete and the `f`-power torsion in `Hⁱ⁺¹(X, M)`
-is killed by a uniform power of `f`, every compatible family on `M/fⁿM` comes from a unique
-class on `M`. For `i = 0` this compares sections with formal sections. -/
+/-- If $`H^i(X, M)` is $`(f)`-adically complete and the {lean}`f`-power torsion in $`H^{i+1}(X, M)`
+is killed by a uniform power of {lean}`f`, every compatible family on $`M/f^nM` comes from a unique
+class on {lean}`M`. For $`i = 0` this compares sections with formal sections. -/
 theorem existsUnique_cohomologyMapLinear_eq_of_isAdicComplete
     (i : ℕ) [IsAdicComplete (Ideal.span {f}) (Cohomology M i)]
     (x : ∀ n, Cohomology (M.scalarPowerQuotient f n) i)
@@ -227,7 +233,7 @@ section Torsion
 
 omit [Mono (M.globalSectionsSmul f)]
 
-/-- Multiplication by `f` is zero on the cohomology of `M/fM`. -/
+/-- Multiplication by {lean}`f` is zero on the cohomology of $`M/fM`. -/
 theorem smul_cohomology_scalarQuotient_self (i : ℕ) (x : Cohomology (M.scalarQuotient f) i) :
     f • x = 0 := by
   rw [← cohomologyMap_globalSectionsSmul_apply, ← coe_cohomologyMapLinear,
@@ -235,24 +241,25 @@ theorem smul_cohomology_scalarQuotient_self (i : ℕ) (x : Cohomology (M.scalarQ
 
 variable (R : Type u) [CommRing R] [X.Over (Spec (.of R))] (a : R)
 
-/-- For a scheme over `R` and `a ∈ R`, the cohomology of `M/aM` is killed by `a`. -/
+/-- For a scheme over {lean}`R` and $`a \in R`, the cohomology of $`M/aM` is killed by {lean}`a`. -/
 theorem isTorsionBy_cohomology_scalarQuotient (i : ℕ) :
     Module.IsTorsionBy R (Cohomology (M.scalarQuotient (baseRingToGlobalSections R X a)) i) a :=
   fun x ↦ by rw [base_smul_cohomology, smul_cohomology_scalarQuotient_self]
 
-/-- For a scheme over `R` and `a ∈ R`, the cohomology of `M/aM` is a module over `R ⧸ (a)`. -/
+/-- For a scheme over {lean}`R` and $`a \in R`, the cohomology of $`M/aM` is a module over
+$`R / (a)`. -/
 instance cohomologyScalarQuotientModule (i : ℕ) :
     Module (R ⧸ Ideal.span {a})
       (Cohomology (M.scalarQuotient (baseRingToGlobalSections R X a)) i) :=
   (isTorsionBy_cohomology_scalarQuotient M R a i).module
 
-/-- A residue class acts on the cohomology of `M/aM` through any of its representatives. -/
+/-- A residue class acts on the cohomology of $`M/aM` through any of its representatives. -/
 lemma mk_smul_cohomology_scalarQuotient (i : ℕ) (r : R)
     (x : Cohomology (M.scalarQuotient (baseRingToGlobalSections R X a)) i) :
     Ideal.Quotient.mk (Ideal.span {a}) r • x = r • x :=
   Module.IsTorsionBy.mk_smul (isTorsionBy_cohomology_scalarQuotient M R a i) r x
 
-/-- The actions of `R` and of `R ⧸ (a)` on the cohomology of `M/aM` are compatible. -/
+/-- The actions of {lean}`R` and of $`R / (a)` on the cohomology of $`M/aM` are compatible. -/
 instance isScalarTower_cohomology_scalarQuotient (i : ℕ) :
     IsScalarTower R (R ⧸ Ideal.span {a})
       (Cohomology (M.scalarQuotient (baseRingToGlobalSections R X a)) i) :=

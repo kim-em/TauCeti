@@ -11,11 +11,14 @@ import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.ProperIntersection
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Dimension
 import TauCeti.AlgebraicGeometry.RationalPoint.AlgClosed
 
+set_option doc.verso true
+
 /-!
 # Intersection weights of a strict normal crossings boundary
 
 For an indexed family of prime divisors forming a strict normal crossings boundary on a
-locally factorial projective surface, the off-diagonal entries of `Chow.primeIntersectionMatrix`
+locally factorial projective surface, the off-diagonal entries of
+{name (full := TauCeti.AlgebraicGeometry.Chow.primeIntersectionMatrix)}`Chow.primeIntersectionMatrix`
 are the sums of residue degrees of the crossing points. Over an algebraically closed field they
 count the crossing points, so two components meeting at several points give the corresponding
 edge multiplicity in the boundary graph. The diagonal entries record the self-intersections.

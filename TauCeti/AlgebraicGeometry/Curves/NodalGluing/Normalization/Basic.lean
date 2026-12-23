@@ -8,44 +8,52 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.RingedSpace
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.RingedSpace
 public import Mathlib.Geometry.RingedSpace.OpenImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalization map of a glued nodal curve
 
-Let `d` be flag-pair gluing data whose normalization components `X i` are charted spaces on a
-common complex model. The normalization `Σ i, X i`, with its sheaf of holomorphic functions, maps
-to the glued curve `NodalGluing.GluedCurve d`, with its sheaf of holomorphic functions agreeing at
-the two points of each flag pair. On points this map is the quotient map, and on sections it
-reads a matching function on the glued curve as a holomorphic function upstairs.
+Let $`d` be flag-pair gluing data whose normalization components $`X(i)` are charted spaces on a
+common complex model. The normalization $`\Sigma i, X i`, with its sheaf of holomorphic functions,
+maps to the glued curve {forward_lean (ns := TauCeti.NodalGluing)}`NodalGluing.GluedCurve d`, with
+its sheaf of holomorphic functions agreeing at the two points of each flag pair. On points this map
+is the quotient map, and on sections it reads a matching function on the glued curve as a
+holomorphic function upstairs.
 
-* `NodalGluing.normalizationSheafedSpaceHom`: the normalization map as a morphism of sheafed
-  spaces. Its stalk map at a point of the normalization is restriction of germs to that branch
-  (`NodalGluing.stalkMap_normalizationSheafedSpaceHom`).
-* `NodalGluing.normalizationLocallyRingedSpaceHom`: the same map as a morphism of locally ringed
-  spaces, for finitely many flag pairs on Hausdorff components; its stalk maps are local also at
-  the flag points.
+* {forward (full := TauCeti.NodalGluing.normalizationSheafedSpaceHom)}`NodalGluing.normalizationSheafedSpaceHom`:
+  the normalization map as a morphism of sheafed spaces. Its stalk map at a point of the
+  normalization is restriction of germs to that branch
+  ({forward (full := TauCeti.NodalGluing.stalkMap_normalizationSheafedSpaceHom)}`NodalGluing.stalkMap_normalizationSheafedSpaceHom`).
+* {forward (full := TauCeti.NodalGluing.normalizationLocallyRingedSpaceHom)}`NodalGluing.normalizationLocallyRingedSpaceHom`:
+  the same map as a morphism of locally ringed spaces, for finitely many flag pairs on Hausdorff
+  components; its stalk maps are local also at the flag points.
 
-The main result is that, away from the finitely many flag points, the normalization map is an
-open immersion of ringed spaces onto the complement of the nodes. It combines the homeomorphism
-`NodalGluing.quotientMapOnComplNodeSetHomeomorph` of the two complements with the identification
-`NodalGluing.quotientStalkBranchEquiv` of the stalks there.
+The main result is that, away from the finitely many flag points, the normalization map is an open
+immersion of ringed spaces onto the complement of the nodes. It combines the homeomorphism
+{name (full := TauCeti.NodalGluing.quotientMapOnComplNodeSetHomeomorph)}`NodalGluing.quotientMapOnComplNodeSetHomeomorph`
+of the two complements with the identification
+{name (full := TauCeti.NodalGluing.quotientStalkBranchEquiv)}`NodalGluing.quotientStalkBranchEquiv`
+of the stalks there.
 
-* `NodalGluing.isOpenImmersion_ofRestrict_comp_normalizationSheafedSpaceHom` and its locally
-  ringed version: the restriction of the normalization map to the complement of the flag points
-  is an open immersion, with range the complement of the nodes
-  (`NodalGluing.range_ofRestrict_comp_normalizationSheafedSpaceHom`).
-* `NodalGluing.restrictComplFlagPointSetIso`: the normalization restricted to the complement of
-  the flag points is isomorphic, as a sheafed space, to the glued curve restricted to the
-  complement of its nodes, compatibly with the normalization map
-  (`NodalGluing.restrictComplFlagPointSetIso_hom_ofRestrict`).
+* {forward (full := TauCeti.NodalGluing.isOpenImmersion_ofRestrict_comp_normalizationSheafedSpaceHom)}`NodalGluing.isOpenImmersion_ofRestrict_comp_normalizationSheafedSpaceHom`
+  and its locally ringed version: the restriction of the normalization map to the complement of the
+  flag points is an open immersion, with range the complement of the nodes
+  ({forward (full := TauCeti.NodalGluing.range_ofRestrict_comp_normalizationSheafedSpaceHom)}`NodalGluing.range_ofRestrict_comp_normalizationSheafedSpaceHom`).
+* {forward (full := TauCeti.NodalGluing.restrictComplFlagPointSetIso)}`NodalGluing.restrictComplFlagPointSetIso`:
+  the normalization restricted to the complement of the flag points is isomorphic, as a sheafed
+  space, to the glued curve restricted to the complement of its nodes, compatibly with the
+  normalization map
+  ({forward (full := TauCeti.NodalGluing.restrictComplFlagPointSetIso_hom_ofRestrict)}`NodalGluing.restrictComplFlagPointSetIso_hom_ofRestrict`).
 
 The open immersion is proved by Mathlib's criterion
-`AlgebraicGeometry.SheafedSpace.IsOpenImmersion.of_stalk_iso`: an open embedding with
+{name}`AlgebraicGeometry.SheafedSpace.IsOpenImmersion.of_stalk_iso`: an open embedding with
 isomorphisms on all stalks.
 
 ## References
 
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, for the normalization description of nodal Riemann
   surfaces.
 -/
@@ -77,8 +85,8 @@ functions on the normalization. -/
 theorem normalizationSheafedSpaceHom_hom_base_apply (x : Σ i, X i) :
     (normalizationSheafedSpaceHom I d).hom.base x = Quotient.mk (gluedRelSetoid d) x := (rfl)
 
-/-- On sections, the normalization map is the inclusion `quotientSheafι` of matching holomorphic
-functions into holomorphic functions on the normalization. -/
+/-- On sections, the normalization map is the inclusion {name}`quotientSheafι` of matching
+holomorphic functions into holomorphic functions on the normalization. -/
 @[simp]
 theorem normalizationSheafedSpaceHom_hom_c_app (U : (Opens (GluedCurve d))ᵒᵖ) :
     (normalizationSheafedSpaceHom I d).hom.c.app U =
@@ -130,9 +138,9 @@ theorem ofRestrict_comp_normalizationSheafedSpaceHom_hom_base_apply [∀ i, T1Sp
         (complFlagPointSet d).isOpenEmbedding ≫ normalizationSheafedSpaceHom I d).hom.base x =
       Quotient.mk (gluedRelSetoid d) (x : Σ i, X i) := (rfl)
 
-/-- **The normalization map is an open immersion off the flag points.** Restricted to the
+/-- *The normalization map is an open immersion off the flag points.* Restricted to the
 complement of the flag points, the normalization map of a glued curve with finitely many flag
-pairs on `T1` components is an open immersion of sheafed spaces. -/
+pairs on $`T_1` components is an open immersion of sheafed spaces. -/
 instance isOpenImmersion_ofRestrict_comp_normalizationSheafedSpaceHom [∀ i, T1Space (X i)] :
     SheafedSpace.IsOpenImmersion
       ((holomorphicStructureSheaf.sheafedSpace I (Σ i, X i)).ofRestrict
@@ -158,7 +166,7 @@ theorem range_ofRestrict_comp_normalizationSheafedSpaceHom [∀ i, T1Space (X i)
   -- An open set and its underlying set give the same subtype.
   rfl
 
-/-- **The complement of the nodes is the normalization off the flag points.** The
+/-- *The complement of the nodes is the normalization off the flag points.* The
 normalization restricted to the complement of the flag points and the glued curve restricted to
 the complement of its nodes are isomorphic sheafed spaces, through the normalization map. -/
 def restrictComplFlagPointSetIso [∀ i, T1Space (X i)] :
@@ -238,8 +246,8 @@ def normalizationLocallyRingedSpaceHom [∀ i, T2Space (X i)] :
 theorem normalizationLocallyRingedSpaceHom_toShHom [∀ i, T2Space (X i)] :
     (normalizationLocallyRingedSpaceHom I d).toShHom = normalizationSheafedSpaceHom I d := (rfl)
 
-/-- **The normalization map is an open immersion of locally ringed spaces off the flag
-points.** -/
+/-- *The normalization map is an open immersion of locally ringed spaces off the flag
+points.* -/
 instance isOpenImmersion_ofRestrict_comp_normalizationLocallyRingedSpaceHom
     [∀ i, T2Space (X i)] :
     LocallyRingedSpace.IsOpenImmersion

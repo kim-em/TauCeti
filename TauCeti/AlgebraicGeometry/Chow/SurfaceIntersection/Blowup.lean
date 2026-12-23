@@ -15,6 +15,8 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.Noetherian
 
+set_option doc.verso true
+
 /-!
 # The exceptional summand of the surface intersection pairing
 
@@ -25,9 +27,9 @@ coordinates, including over fields where the centre need not be rational.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Proposition 3.2.
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Proposition 3.2.
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/Blowup/Intersection.lean`.
+  [QPainleve/AlgebraicGeometry/Blowup/Intersection.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Blowup/Intersection.lean).
 -/
 
 public section

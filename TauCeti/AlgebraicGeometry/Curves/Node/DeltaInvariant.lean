@@ -15,38 +15,44 @@ import TauCeti.AlgebraicGeometry.Curves.Node.Reduced
 import TauCeti.AlgebraicGeometry.Curves.SingularLocus.Smooth
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `δ`-invariant of a nodal curve
+# The $`\delta`-invariant of a nodal curve
 
-Let `X` be a proper nodal curve over a field `K`, with singular subscheme `Σ`, and let
-`ν : X^ν ⟶ X` be the blowup of `Σ`, the finite modification separating the branches at every
-node. The **`δ`-invariant** of `X` is `δ = dim_K Γ(X, Q)` for the cokernel `Q` of
-`𝒪_X ⟶ ν_* 𝒪_{X^ν}`; it is the correction term `χ(𝒪_{X^ν}) = χ(𝒪_X) + δ` comparing the Euler
-characteristics of `X` and of `X^ν`
-(`AlgebraicGeometry.Scheme.Modules.eulerCharBelow_trivial_eq_add_of_isModification`), used in the
-genus formula `AlgebraicGeometry.Scheme.genus_add_card_vertex_dualGraph`.
+Let $`X` be a proper nodal curve over a field $`K`, with singular subscheme $`\Sigma`, and let
+$`\nu : X^{\nu} \longrightarrow X` be the blowup of $`\Sigma`, the finite modification separating
+the branches at every node. The *$`\delta`-invariant* of $`X` is $`\delta = \dim_K \Gamma(X, Q)` for
+the cokernel $`Q` of `𝒪_X ⟶ ν_* 𝒪_{X^ν}`; it is the correction term
+$`\chi(\mathcal{O}_{X^{\nu}}) = \chi(\mathcal{O}_X) + \delta` comparing the Euler characteristics of
+$`X` and of $`X^{\nu}`
+({name}`AlgebraicGeometry.Scheme.Modules.eulerCharBelow_trivial_eq_add_of_isModification`), used in
+the genus formula `AlgebraicGeometry.Scheme.genus_add_card_vertex_dualGraph`.
 
-This file proves that `δ` is the degree `dim_K Γ(Σ, 𝒪_Σ)` of the singular subscheme
-(`AlgebraicGeometry.Scheme.finrank_globalSections_cokernel_blowupToBase_singularLocus`): every
-node contributes the degree of its residue field. The conductor of `ν` is the ideal of `Σ`
-(`AlgebraicGeometry.Scheme.conductor_blowupToBase_singularLocus`), and its inverse image cuts
-out the branch scheme of `X`, which is finite étale of rank two over `Σ`
-(`AlgebraicGeometry.Scheme.finrank_branchSchemeToSingularLocus`). The conductor count
+This file proves that $`\delta` is the degree $`\dim_K \Gamma(\Sigma, \mathcal{O}_{\Sigma})` of the
+singular subscheme
+({forward}`AlgebraicGeometry.Scheme.finrank_globalSections_cokernel_blowupToBase_singularLocus`):
+every node contributes the degree of its residue field. The conductor of $`\nu` is the ideal of
+$`\Sigma` ({name}`AlgebraicGeometry.Scheme.conductor_blowupToBase_singularLocus`), and its inverse
+image cuts out the branch scheme of $`X`, which is finite étale of rank two over $`\Sigma`
+({name}`AlgebraicGeometry.Scheme.finrank_branchSchemeToSingularLocus`). The conductor count
 `δ + dim_K Γ(Σ, 𝒪_Σ) = dim_K Γ(branches)`
-(`AlgebraicGeometry.Scheme.Hom.finrank_globalSections_cokernel_add_finrank_conductor`) then reads
-`δ + deg Σ = 2 deg Σ`. Over a separably closed field every node is a rational point, and `δ` is
-the number of nodes
-(`AlgebraicGeometry.Scheme.finrank_globalSections_cokernel_blowupToBase_singularLocus_eq_natCard`).
+({name}`AlgebraicGeometry.Scheme.Hom.finrank_globalSections_cokernel_add_finrank_conductor`) then
+reads $`\delta + \deg \Sigma = 2 \deg \Sigma`. Over a separably closed field every node is a
+rational point, and $`\delta` is the number of nodes
+({forward}`AlgebraicGeometry.Scheme.finrank_globalSections_cokernel_blowupToBase_singularLocus_eq_natCard`).
 
 The proof uses that a nodal curve over a field has dimension at most one
-(`AlgebraicGeometry.Scheme.topologicalKrullDim_le_one_of_atWorstNodal`), and that the blowup
-`X^ν`, made a scheme over `K` through `ν` (`AlgebraicGeometry.Scheme.singularLocusBlowupOver`), is
-proper over `K` when `X` is (`AlgebraicGeometry.Scheme.isProper_blowup_singularLocus`).
+({name}`AlgebraicGeometry.Scheme.topologicalKrullDim_le_one_of_atWorstNodal`), and that the blowup
+$`X^{\nu}`, made a scheme over $`K` through $`\nu`
+({name}`AlgebraicGeometry.Scheme.singularLocusBlowupOver`), is proper over $`K` when $`X` is
+({name}`AlgebraicGeometry.Scheme.isProper_blowup_singularLocus`).
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, GTM 117, Chapter IV, §1.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, GTM 117, Chapter IV, §1.
 * [The Stacks Project, Section 53.19, Tag 0C46](https://stacks.math.columbia.edu/tag/0C46): nodal
   curves.
 -/
@@ -66,10 +72,12 @@ variable {K : Type u} [Field K] (X : Scheme.{u}) [X.Over (Spec (.of K))]
 
 variable [IsProper (X ↘ Spec (.of K))]
 
-/-- **The `δ`-invariant of a proper nodal curve is the degree of its singular subscheme.** Let `X`
-be a proper nodal curve over a field `K`, with singular subscheme `Σ`, and let `Q` be the
-cokernel of `𝒪_X ⟶ ν_* 𝒪` for the blowup `ν` of `Σ`. Then `dim_K Γ(X, Q) = dim_K Γ(Σ, 𝒪_Σ)`,
-the dimension of `Γ(Σ, 𝒪_Σ)` written as the rank of `Σ` over `Spec K` at its point `s`. -/
+/-- *The $`\delta`-invariant of a proper nodal curve is the degree of its singular subscheme.* Let
+{lean}`X` be a proper nodal curve over a field {lean}`K`, with singular subscheme $`\Sigma`, and let
+$`Q` be the cokernel of `𝒪_X ⟶ ν_* 𝒪` for the blowup $`\nu` of $`\Sigma`. Then
+$`\dim_K \Gamma(X, Q) = \dim_K \Gamma(\Sigma, \mathcal{O}_{\Sigma})`, the dimension of
+$`\Gamma(\Sigma, \mathcal{O}_{\Sigma})` written as the rank of $`\Sigma` over
+$`\operatorname{Spec} K` at its point {lean}`s`. -/
 theorem finrank_globalSections_cokernel_blowupToBase_singularLocus
     (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of K))) (s : Spec (.of K)) :
     letI := hnodal.syntomic
@@ -109,11 +117,11 @@ theorem finrank_globalSections_cokernel_blowupToBase_singularLocus
       (X.finrank_branchSchemeToSingularLocus hnodal)] at h
   omega
 
-/-- **Over a separably closed field, the `δ`-invariant counts the nodes.** For a proper nodal
-curve `X` over a separably closed field `K`, with `Q` as in
-`AlgebraicGeometry.Scheme.finrank_globalSections_cokernel_blowupToBase_singularLocus`,
-`dim_K Γ(X, Q)` is the number of points of `X` outside its smooth locus: each node contributes
-one. -/
+/-- *Over a separably closed field, the $`\delta`-invariant counts the nodes.* For a proper nodal
+curve {lean}`X` over a separably closed field {lean}`K`, with $`Q` as in
+{name}`AlgebraicGeometry.Scheme.finrank_globalSections_cokernel_blowupToBase_singularLocus`,
+$`\dim_K \Gamma(X, Q)` is the number of points of {lean}`X` outside its smooth locus: each node
+contributes one. -/
 theorem finrank_globalSections_cokernel_blowupToBase_singularLocus_eq_natCard [IsSepClosed K]
     (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of K))) :
     letI := hnodal.syntomic

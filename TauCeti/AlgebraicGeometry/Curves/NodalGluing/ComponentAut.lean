@@ -8,47 +8,55 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.AuxiliaryMarks
 public import TauCeti.Geometry.Diffeomorphism.FixingSubgroup.Basic
 public import TauCeti.Geometry.Manifold.Diffeomorph.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Componentwise automorphisms of a marked nodal curve
 
-A marked nodal curve is presented by its normalization components `X i`, its flag pairs and its
+A marked nodal curve is presented by its normalization components $`X(i)`, its flag pairs and its
 marks. A family of diffeomorphisms of the components, each fixing the special points of its
-component (`Marking.specialPoints`: the flag points and marks lying on it), acts on the
-normalization componentwise, and this is an automorphism of the marked curve fixing every label.
-These automorphisms form an injective group homomorphism `AuxiliaryAut.ofComponents` from the
-product of the groups of diffeomorphisms of the components fixing their special points to the
-ordered automorphisms of the marked curve. Restricting to families supported on a single
-component `i` gives the automorphisms extending a diffeomorphism of `X i` fixing its special points
-by the identity on the other components (`AuxiliaryAut.ofComponent`), so a component with
-infinitely many such diffeomorphisms makes the ordered automorphism group infinite
-(`AuxiliaryAut.infinite_ordered_of_infinite_fixingSubgroup`).
+component ({name (full := TauCeti.NodalGluing.Marking.specialPoints)}`Marking.specialPoints`: the
+flag points and marks lying on it), acts on the normalization componentwise, and this is an
+automorphism of the marked curve fixing every label. These automorphisms form an injective group
+homomorphism
+{forward (full := TauCeti.NodalGluing.AuxiliaryAut.ofComponents)}`AuxiliaryAut.ofComponents` from
+the product of the groups of diffeomorphisms of the components fixing their special points to the
+ordered automorphisms of the marked curve. Restricting to families supported on a single component
+$`i` gives the automorphisms extending a diffeomorphism of $`X(i)` fixing its special points by the
+identity on the other components
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.ofComponent)}`AuxiliaryAut.ofComponent`), so a
+component with infinitely many such diffeomorphisms makes the ordered automorphism group infinite
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.infinite_ordered_of_infinite_fixingSubgroup)}`AuxiliaryAut.infinite_ordered_of_infinite_fixingSubgroup`).
 
-The results here hold for any regularity `n` and need no compactness. They are used for the
+The results here hold for any regularity $`n` and need no compactness. They are used for the
 componentwise finiteness criterion in
-`TauCeti.AlgebraicGeometry.Curves.NodalGluing.FiniteAutomorphisms` and for the unstable rational
-and elliptic components in `TauCeti.AlgebraicGeometry.Curves.NodalGluing.UnstableComponent`.
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.NodalGluing.FiniteAutomorphisms` and for the
+unstable rational and elliptic components in
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.NodalGluing.UnstableComponent`.
 
 ## Main definitions
 
-* `NodalGluing.AuxiliaryAut.ofComponents`: the ordered automorphism acting componentwise by a
-  family of diffeomorphisms of the components fixing their special points, as a group
-  homomorphism.
-* `NodalGluing.AuxiliaryAut.ofComponent`: its restriction to a diffeomorphism of a single component,
-  extended by the identity on the other components.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.ofComponents)}`NodalGluing.AuxiliaryAut.ofComponents`:
+  the ordered automorphism acting componentwise by a family of diffeomorphisms of the components
+  fixing their special points, as a group homomorphism.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.ofComponent)}`NodalGluing.AuxiliaryAut.ofComponent`:
+  its restriction to a diffeomorphism of a single component, extended by the identity on the other
+  components.
 
 ## Main results
 
-* `NodalGluing.AuxiliaryAut.ofComponents_injective`,
-  `NodalGluing.AuxiliaryAut.ofComponent_injective`: the componentwise action and its
-  single-component restriction are injective.
-* `NodalGluing.AuxiliaryAut.infinite_ordered_of_infinite_fixingSubgroup`: a component with
-  infinitely many diffeomorphisms fixing its special points gives infinitely many ordered
-  automorphisms.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.ofComponents_injective)}`NodalGluing.AuxiliaryAut.ofComponents_injective`,
+  {forward (full := TauCeti.NodalGluing.AuxiliaryAut.ofComponent_injective)}`NodalGluing.AuxiliaryAut.ofComponent_injective`:
+  the componentwise action and its single-component restriction are injective.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.infinite_ordered_of_infinite_fixingSubgroup)}`NodalGluing.AuxiliaryAut.infinite_ordered_of_infinite_fixingSubgroup`:
+  a component with infinitely many diffeomorphisms fixing its special points gives infinitely many
+  ordered automorphisms.
 
 ## References
 
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, §3, for automorphisms of marked nodal curves.
 -/
 
@@ -94,7 +102,7 @@ private theorem sigmaCongrRight_apply_of_mem
     Diffeomorph.apply_eq_of_mem_fixingSubgroup (φ i).property (Marking.mem_specialPoints_iff.mpr
         hx)]
 
-/-- The ordered automorphism acting componentwise by `φ`. -/
+/-- The ordered automorphism acting componentwise by {lean}`φ`. -/
 private noncomputable def toOrdered
     (φ : ∀ i, Diffeomorph.fixingSubgroup (I := I) (n := n) (m.specialPoints i)) :
     ordered I n m :=
@@ -113,8 +121,8 @@ private theorem toOrdered_apply
   (rfl)
 
 variable (I n m) in
-/-- **Componentwise automorphisms.** A family of diffeomorphisms of the components, each fixing
-the special points of its component (`Marking.specialPoints`), acting componentwise on the
+/-- *Componentwise automorphisms.* A family of diffeomorphisms of the components, each fixing
+the special points of its component ({name}`Marking.specialPoints`), acting componentwise on the
 normalization, is an automorphism of the marked curve fixing every label. This is a group
 homomorphism into the ordered automorphisms. -/
 noncomputable def ofComponents :
@@ -123,7 +131,7 @@ noncomputable def ofComponents :
   map_one' := Subtype.ext <| AuxiliaryIso.ext fun x ↦ by simp [toOrdered_apply]
   map_mul' _ _ := Subtype.ext <| AuxiliaryIso.ext fun x ↦ by simp [toOrdered_apply]
 
-/-- The componentwise automorphism acts on the component `i` by the diffeomorphism `φ i`. -/
+/-- The componentwise automorphism acts on the component $`i` by the diffeomorphism $`\varphi i`. -/
 @[simp]
 theorem ofComponents_apply
     (φ : ∀ i, Diffeomorph.fixingSubgroup (I := I) (n := n) (m.specialPoints i)) (x : Σ i, X i) :
@@ -139,17 +147,17 @@ theorem ofComponents_injective : Function.Injective (ofComponents I n m) := by
   have := congrArg (fun g : ordered I n m ↦ (g : AuxiliaryAut I n m) ⟨i, x⟩) h
   simpa only [ofComponents_apply] using this
 
-/-- **Automorphisms supported on one component.** A diffeomorphism of the component `i` fixing
-every special point of `i` (`Marking.specialPoints`), extended by the identity on the other
-components, is an automorphism of the marked curve fixing every label. The extension is a group
-homomorphism into the ordered automorphisms. -/
+/-- *Automorphisms supported on one component.* A diffeomorphism of the component {lean}`i` fixing
+every special point of {lean}`i` ({name}`Marking.specialPoints`), extended by the identity on the
+other components, is an automorphism of the marked curve fixing every label. The extension is a
+group homomorphism into the ordered automorphisms. -/
 noncomputable def ofComponent (i : ι) :
     Diffeomorph.fixingSubgroup (I := I) (n := n) (m.specialPoints i) →* ordered I n m :=
   open scoped Classical in
   (ofComponents I n m).comp <| MonoidHom.mulSingle
     (fun j ↦ Diffeomorph.fixingSubgroup (I := I) (n := n) (m.specialPoints j)) i
 
-/-- On the component `i`, the extension acts by the given diffeomorphism. -/
+/-- On the component {lean}`i`, the extension acts by the given diffeomorphism. -/
 @[simp]
 theorem ofComponent_apply_mk_self (i : ι)
     (φ : Diffeomorph.fixingSubgroup (I := I) (n := n) (m.specialPoints i)) (x : X i) :
@@ -157,7 +165,7 @@ theorem ofComponent_apply_mk_self (i : ι)
   classical
   simp [ofComponent, Pi.mulSingle_eq_same]
 
-/-- Off the component `i`, the extension is the identity. -/
+/-- Off the component {lean}`i`, the extension is the identity. -/
 @[simp]
 theorem ofComponent_apply_mk_of_ne {i j : ι} (hj : j ≠ i)
     (φ : Diffeomorph.fixingSubgroup (I := I) (n := n) (m.specialPoints i)) (x : X j) :
@@ -172,8 +180,8 @@ theorem ofComponent_injective (i : ι) :
   refine Subtype.ext <| Diffeomorph.ext fun x ↦ sigma_mk_injective (i := i) ?_
   rw [← ofComponent_apply_mk_self, ← ofComponent_apply_mk_self, h]
 
-/-- **Infinitely many automorphisms from one component.** If the component `i` has infinitely many
-diffeomorphisms fixing its special points, the marked curve has infinitely many automorphisms
+/-- *Infinitely many automorphisms from one component.* If the component {lean}`i` has infinitely
+many diffeomorphisms fixing its special points, the marked curve has infinitely many automorphisms
 fixing every label. -/
 theorem infinite_ordered_of_infinite_fixingSubgroup (i : ι)
     [Infinite (Diffeomorph.fixingSubgroup (I := I) (n := n) (m.specialPoints i))] :

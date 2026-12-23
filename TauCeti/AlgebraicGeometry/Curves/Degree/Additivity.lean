@@ -14,46 +14,49 @@ import TauCeti.AlgebraicGeometry.Morphisms.RelativeDimension
 import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Basic
 import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.Topology.KrullDimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a line bundle is the sum of its degrees on the components
 
-Let `X` be a reduced scheme, proper over a field `k`, of dimension at most one; for instance a
-proper nodal curve over `k`. The degree of a line bundle `L` on `X` is the sum of its degrees on
-the irreducible components of `X`, each taken with its reduced structure:
+Let $`X` be a reduced scheme, proper over a field $`k`, of dimension at most one; for instance a
+proper nodal curve over $`k`. The degree of a line bundle $`L` on $`X` is the sum of its degrees on
+the irreducible components of $`X`, each taken with its reduced structure:
 
-`deg L = Σ_E deg (L|_E)`
+$`\deg L = \Sigma_E \deg (L|_E)`
 
-(`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_eq_finsum_intersectionNumber`). Here the
-degree is the Euler-characteristic degree `χ(L) - χ(𝒪_X)`, and the degree on a component `E` is
-the intersection number `(L · E)`, the Euler-characteristic degree of the pullback of `L` to the
-reduced closed subscheme on `E`.
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_eq_finsum_intersectionNumber`).
+Here the degree is the Euler-characteristic degree $`\chi(L) - \chi(\mathcal{O}_X)`, and the degree
+on a component $`E` is the intersection number $`(L \cdot E)`, the Euler-characteristic degree of
+the pullback of $`L` to the reduced closed subscheme on $`E`.
 
 This is the additivity of degrees over a closed cover
-(`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_eq_sum_intersectionNumber_vanishingIdeal`),
-applied to the cover of `X` by its irreducible components, with its hypotheses discharged: a
-proper scheme over `k` is Noetherian, so it has finitely many irreducible components; distinct
-components of a Noetherian space of dimension at most one meet in finitely many points
-(`TauCeti.finite_inter_of_mem_irreducibleComponents`); and the components are proper over `k`, so
-line bundles on them have finite-dimensional cohomology
-(`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProper`).
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_eq_sum_intersectionNumber_vanishingIdeal`),
+applied to the cover of $`X` by its irreducible components, with its hypotheses discharged: a proper
+scheme over $`k` is Noetherian, so it has finitely many irreducible components; distinct components
+of a Noetherian space of dimension at most one meet in finitely many points
+({name}`TauCeti.finite_inter_of_mem_irreducibleComponents`); and the components are proper over
+$`k`, so line bundles on them have finite-dimensional cohomology
+({name}`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProper`).
 
-A nodal curve over a field is reduced and of dimension at most one, so the formula holds for
-every proper at-worst-nodal curve over `k`
-(`AtWorstNodalOfRelativeDimensionOne.eulerDegree_eq_finsum_intersectionNumber`).
-On two lines meeting in a node, for example, a line bundle of degrees `1` and `0` on the two
-lines has degree `1`.
+A nodal curve over a field is reduced and of dimension at most one, so the formula holds for every
+proper at-worst-nodal curve over $`k`
+({forward (full := TauCeti.AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne.eulerDegree_eq_finsum_intersectionNumber)}`AtWorstNodalOfRelativeDimensionOne.eulerDegree_eq_finsum_intersectionNumber`).
+On two lines meeting in a node, for example, a line bundle of degrees $`1` and $`0` on the two lines
+has degree $`1`.
 
 Reducedness cannot be dropped: on a nonreduced curve the degree also counts the multiplicities of
 the components, which the reduced components do not see.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_eq_finsum_intersectionNumber`: on a
-  reduced proper scheme of dimension at most one over a field, the degree of a line bundle is the
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_eq_finsum_intersectionNumber`: on
+  a reduced proper scheme of dimension at most one over a field, the degree of a line bundle is the
   sum of its degrees on the irreducible components.
-* `AtWorstNodalOfRelativeDimensionOne.eulerDegree_eq_finsum_intersectionNumber`: the same formula
-  on a proper at-worst-nodal curve over a field.
+* {forward (full := TauCeti.AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne.eulerDegree_eq_finsum_intersectionNumber)}`AtWorstNodalOfRelativeDimensionOne.eulerDegree_eq_finsum_intersectionNumber`:
+  the same formula on a proper at-worst-nodal curve over a field.
 
 ## References
 
@@ -76,9 +79,9 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
 namespace LineBundleClass
 
-/-- **The degree is the sum of the degrees on the components.** On a reduced scheme `X`, proper
-over a field `k` and of dimension at most one, the degree of a line-bundle class is the sum of its
-degrees on the irreducible components of `X`, each taken with its reduced structure. -/
+/-- *The degree is the sum of the degrees on the components.* On a reduced scheme {lean}`X`, proper
+over a field {lean}`k` and of dimension at most one, the degree of a line-bundle class is the sum of
+its degrees on the irreducible components of {lean}`X`, each taken with its reduced structure. -/
 theorem eulerDegree_eq_finsum_intersectionNumber [IsReduced X] (hX : topologicalKrullDim X ≤ 1)
     (a : LineBundleClass X) :
     eulerDegree k a = ∑ᶠ Z ∈ {Z : Closeds X | (Z : Set X) ∈ irreducibleComponents X},
@@ -118,9 +121,9 @@ end LineBundleClass
 
 namespace AtWorstNodalOfRelativeDimensionOne
 
-/-- **The degree on a nodal curve is the sum of the degrees on the components.** On a proper
-at-worst-nodal curve `X` over a field `k`, the degree of a line-bundle class is the sum of its
-degrees on the irreducible components of `X`, each taken with its reduced structure. -/
+/-- *The degree on a nodal curve is the sum of the degrees on the components.* On a proper
+at-worst-nodal curve {lean}`X` over a field {lean}`k`, the degree of a line-bundle class is the sum
+of its degrees on the irreducible components of {lean}`X`, each taken with its reduced structure. -/
 theorem eulerDegree_eq_finsum_intersectionNumber
     (h : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k))) (a : LineBundleClass X) :
     LineBundleClass.eulerDegree k a =

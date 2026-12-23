@@ -10,39 +10,45 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.Rank
 import TauCeti.AlgebraicGeometry.Compactification.LocallyConstant
 import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.StrictTransform
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Extension.FinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactifications to which a vector bundle extends
 
-Let `f : X ⟶ S` be a separated morphism of finite type to a quasi-compact quasi-separated scheme and
-`E` a finite locally free sheaf on `X`, whose rank may differ between the open and closed pieces of
-`X`. This file proves that the compactifications of `f` to which `E` extends as a finite locally
-free sheaf form an initial full subcategory of all compactifications, and that the refinements into
-it can be taken strict. Boxer–Pilloni prove this over a noetherian affine base.
+Let $`f : X \longrightarrow S` be a separated morphism of finite type to a quasi-compact
+quasi-separated scheme and $`E` a finite locally free sheaf on $`X`, whose rank may differ between
+the open and closed pieces of $`X`. This file proves that the compactifications of $`f` to which
+$`E` extends as a finite locally free sheaf form an initial full subcategory of all
+compactifications, and that the refinements into it can be taken strict. Boxer–Pilloni prove this
+over a noetherian affine base.
 
-Let `C` be a compactification of `f`. After a strict refinement, the interior of `C` is
-scheme-theoretically dense and the rank of `E` extends to a locally constant function `ρ` on the
-ambient scheme (`TauCeti.Compactification.exists_strict_extend_rank`). Extend `E` to a finitely
-presented module `M` on the ambient scheme, and let `I` be the ideal sheaf that is the `r`-th
-Fitting ideal of `M` on `ρ⁻¹(r)`. It is of finite type and it is the unit ideal on the interior, so
-the blowup of `C` along `I` is again a compactification and its map to `C` is strict. The strict
-transform of `M` is finite locally free and agrees with `E` on the interior.
+Let $`C` be a compactification of $`f`. After a strict refinement, the interior of $`C` is
+scheme-theoretically dense and the rank of $`E` extends to a locally constant function $`\rho` on
+the ambient scheme ({name}`TauCeti.Compactification.exists_strict_extend_rank`). Extend $`E` to a
+finitely presented module $`M` on the ambient scheme, and let $`I` be the ideal sheaf that is the
+$`r`-th Fitting ideal of $`M` on $`\rho^{-1}(r)`. It is of finite type and it is the unit ideal on
+the interior, so the blowup of $`C` along $`I` is again a compactification and its map to $`C` is
+strict. The strict transform of $`M` is finite locally free and agrees with $`E` on the interior.
 
 ## Main declarations
 
-* `TauCeti.Compactification.vectorBundleExtensionProperty`: the compactifications to which `E`
-  extends as a finite locally free sheaf.
-* `TauCeti.Compactification.exists_vectorBundleExtensionProperty_blowup`: if the interior of `C` is
-  dense and the rank of `E` extends to the ambient scheme, `E` extends to a blowup of `C` with
-  centre in the boundary.
-* `TauCeti.Compactification.exists_strict_vectorBundleExtension`: every compactification with
-  quasi-compact quasi-separated ambient scheme is strictly refined by one to which `E` extends.
-* `TauCeti.Compactification.initial_ι_vectorBundleExtensionProperty`: over a quasi-compact
-  quasi-separated base, the compactifications to which `E` extends form an initial full subcategory.
+* {forward}`TauCeti.Compactification.vectorBundleExtensionProperty`: the compactifications to which
+  $`E` extends as a finite locally free sheaf.
+* {forward}`TauCeti.Compactification.exists_vectorBundleExtensionProperty_blowup`: if the interior
+  of $`C` is dense and the rank of $`E` extends to the ambient scheme, $`E` extends to a blowup of
+  $`C` with centre in the boundary.
+* {forward}`TauCeti.Compactification.exists_strict_vectorBundleExtension`: every compactification
+  with quasi-compact quasi-separated ambient scheme is strictly refined by one to which $`E`
+  extends.
+* {forward}`TauCeti.Compactification.initial_ι_vectorBundleExtensionProperty`: over a quasi-compact
+  quasi-separated base, the compactifications to which $`E` extends form an initial full
+  subcategory.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, Lemma 2.1.6.
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, Lemma 2.1.6.
 * [The Stacks Project, Tag 0ESN](https://stacks.math.columbia.edu/tag/0ESN): the blowup of a
   Fitting ideal makes the strict transform locally free.
 * [The Stacks Project, Tag 0G41](https://stacks.math.columbia.edu/tag/0G41): finitely presented
@@ -64,8 +70,8 @@ open Scheme.Modules TauCeti.AlgebraicGeometry
 variable {X S : Scheme.{u}} {f : X ⟶ S} (E : FiniteLocallyFreeSheaf X)
 
 variable (f) in
-/-- The compactifications of `f : X ⟶ S` to which a finite locally free sheaf `E` on `X` extends as
-a finite locally free sheaf. -/
+/-- The compactifications of $`f : X \longrightarrow S` to which a finite locally free sheaf
+{lean}`E` on {lean}`X` extends as a finite locally free sheaf. -/
 def vectorBundleExtensionProperty : ObjectProperty (Compactification f) :=
   fun C ↦ ∃ F : FiniteLocallyFreeSheaf C.Xbar,
     Nonempty ((Scheme.Modules.pullback C.j).obj F.obj ≅ E.obj)
@@ -76,7 +82,8 @@ theorem vectorBundleExtensionProperty_iff (C : Compactification f) :
       Nonempty ((Scheme.Modules.pullback C.j).obj F.obj ≅ E.obj) :=
   (Iff.rfl)
 
-/-- If `E` extends to `C`, it extends to every compactification that maps to `C`. -/
+/-- If {lean}`E` extends to {lean}`C`, it extends to every compactification that maps to {lean}`C`.
+-/
 theorem vectorBundleExtensionProperty_of_hom {C D : Compactification f} (g : D ⟶ C)
     (hC : vectorBundleExtensionProperty f E C) : vectorBundleExtensionProperty f E D := by
   obtain ⟨F, ⟨e⟩⟩ := hC
@@ -93,13 +100,14 @@ theorem vectorBundleExtensionProperty_identity [IsProper f] :
     vectorBundleExtensionProperty f E (identity f) :=
   ⟨E, ⟨(pullbackId X).app E.obj⟩⟩
 
-/-- **A vector bundle extends after a blowup with centre in the boundary.** Let `C` be a
-compactification of `f : X ⟶ S` with scheme-theoretically dense interior and quasi-compact
-quasi-separated ambient scheme, and suppose that the rank of `E` extends to a locally constant
-function `ρ` on the ambient scheme. Then there is an ideal sheaf `I` of finite type on the ambient
-scheme that is the unit ideal on the interior and such that `E` extends to the blowup of `C` along
-`I` as a finite locally free sheaf. One can take for `I` the ideal sheaf that is, on `ρ⁻¹(r)`, the
-`r`-th Fitting ideal of a finitely presented extension of `E`. -/
+/-- *A vector bundle extends after a blowup with centre in the boundary.* Let {lean}`C` be a
+compactification of $`f : X \longrightarrow S` with scheme-theoretically dense interior and
+quasi-compact quasi-separated ambient scheme, and suppose that the rank of {lean}`E` extends to a
+locally constant function {lean}`ρ` on the ambient scheme. Then there is an ideal sheaf $`I` of
+finite type on the ambient scheme that is the unit ideal on the interior and such that {lean}`E`
+extends to the blowup of {lean}`C` along $`I` as a finite locally free sheaf. One can take for $`I`
+the ideal sheaf that is, on $`\rho^{-1}(r)`, the $`r`-th Fitting ideal of a finitely presented
+extension of {lean}`E`. -/
 theorem exists_vectorBundleExtensionProperty_blowup (C : Compactification f)
     [IsSchemeTheoreticallyDominant C.j] [CompactSpace C.Xbar] [QuasiSeparatedSpace C.Xbar]
     (ρ : LocallyConstant C.Xbar ℕ) (hρ : ∀ x, ρ (C.j x) = E.rank x) :
@@ -139,10 +147,10 @@ theorem exists_vectorBundleExtensionProperty_blowup (C : Compactification f)
       (pullbackComp (I.blowupLift C.j hI) I.blowupToBase).app M ≪≫
         (pullbackCongr hj).app M ≪≫ e'
 
-/-- **Compactifications to which a vector bundle extends are cofinal.** Let `E` be a finite locally
-free sheaf on `X`, whose rank may vary. Every compactification of `f : X ⟶ S` with quasi-compact
-quasi-separated ambient scheme is strictly refined by one to which `E` extends as a finite locally
-free sheaf. -/
+/-- *Compactifications to which a vector bundle extends are cofinal.* Let {lean}`E` be a finite
+locally free sheaf on {lean}`X`, whose rank may vary. Every compactification of
+$`f : X \longrightarrow S` with quasi-compact quasi-separated ambient scheme is strictly refined by
+one to which {lean}`E` extends as a finite locally free sheaf. -/
 theorem exists_strict_vectorBundleExtension (C : Compactification f)
     [CompactSpace C.Xbar] [QuasiSeparatedSpace C.Xbar] :
     ∃ (D : Compactification f) (g : D ⟶ C), strict f g ∧ vectorBundleExtensionProperty f E D := by
@@ -155,9 +163,9 @@ theorem exists_strict_vectorBundleExtension (C : Compactification f)
   exact ⟨_, C'.obj.blowupHom I hI hfg ≫ g,
     (strict f).comp_mem _ _ (C'.obj.strict_blowupHom I hI hfg) hg, hD⟩
 
-/-- **Compactifications to which a vector bundle extends form an initial subcategory.** Over a
+/-- *Compactifications to which a vector bundle extends form an initial subcategory.* Over a
 quasi-compact quasi-separated base, the inclusion of the full subcategory of compactifications to
-which `E` extends as a finite locally free sheaf is an initial functor. -/
+which {lean}`E` extends as a finite locally free sheaf is an initial functor. -/
 instance initial_ι_vectorBundleExtensionProperty [CompactSpace S] [QuasiSeparatedSpace S] :
     (vectorBundleExtensionProperty f E).ι.Initial :=
   Functor.initial_of_exists_of_isCofiltered_of_fullyFaithful _ fun C ↦ by

@@ -12,75 +12,89 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 public import TauCeti.AlgebraicGeometry.Scheme.Opens
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Functor
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.DegreeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change for the Čech cohomology of quasi-coherent sheaves
 
-Let `X` be a scheme over a commutative ring `R`, let `R → R'` be a ring map and let
-`Y = X ×_R R'` be the base change, given as a pullback square `H` with projection `g : Y ⟶ X`.
-Let `M` be a quasi-coherent sheaf on `X` and `U` a finite family of opens covering `X` whose
-nonempty finite intersections are affine; for instance an affine open cover of a quasi-compact
-scheme with affine diagonal. This file shows that the Čech complex `Č(U, M)` of `R`-modules of
-sections computes the cohomology of every base change: `Hⁿ(Y, g^* M)` is the `n`-th cohomology of
-`R' ⊗_R Č(U, M)`, with no flatness of `R → R'`. When the sections of `M` over the finite
-intersections of `U` are flat `R`-modules, for instance when its sections over affine opens are,
-every term of `Č(U, M)` is flat (`TauCeti.CategoryTheory.flat_cechComplexFunctor_obj_X`).
-Together, for such `M`, these are the first step of the theory of cohomology and base change: the
-cohomology of all the base changes of `M`, in particular of all its fibres `X ×_R κ(p)`, is
-computed by a single complex of flat `R`-modules.
+Let $`X` be a scheme over a commutative ring $`R`, let $`R \to R'` be a ring map and let
+$`Y = X \times_R R'` be the base change, given as a pullback square $`H` with projection
+$`g : Y \longrightarrow X`. Let $`M` be a quasi-coherent sheaf on $`X` and $`U` a finite family of
+opens covering $`X` whose nonempty finite intersections are affine; for instance an affine open
+cover of a quasi-compact scheme with affine diagonal. This file shows that the Čech complex
+$`\check{C}(U, M)` of $`R`-modules of sections computes the cohomology of every base change:
+$`H^n(Y, g^* M)` is the $`n`-th cohomology of $`R' \otimes_R \check{C}(U, M)`, with no flatness of
+$`R \to R'`. When the sections of $`M` over the finite intersections of $`U` are flat $`R`-modules,
+for instance when its sections over affine opens are, every term of $`\check{C}(U, M)` is flat
+({name (scope := "TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Flat")}`TauCeti.CategoryTheory.flat_cechComplexFunctor_obj_X`).
+Together, for such $`M`, these are the first step of the theory of cohomology and base change: the
+cohomology of all the base changes of $`M`, in particular of all its fibres $`X \times_R \kappa(p)`,
+is computed by a single complex of flat $`R`-modules.
 
-When `R → R'` is flat, extension of scalars commutes with taking cohomology, which gives flat base
-change `Hⁿ(Y, g^* M) ≅ R' ⊗_R Hⁿ(X, M)` in every degree `n`.
+When $`R \to R'` is flat, extension of scalars commutes with taking cohomology, which gives flat
+base change $`H^n(Y, g^* M) \cong R' \otimes_R H^n(X, M)` in every degree $`n`.
 
-The proof computes both sides by Čech complexes. The inverse images `g⁻¹ U` form a cover of `Y` of
-the same kind, because `g` is affine. By Leray's theorem, `Hⁿ(X, M)` is the cohomology of
-`Č(U, M)`, and likewise on `Y` (`AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv`).
-On an affine open `W` of `X`, the sections of `g^* M` over `g⁻¹ W` are the base change of the
-sections of `M` over `W` (`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSections`), with no
-flatness hypothesis. As the finite intersections of `U` are affine, `R' ⊗_R Č(U, M)` is therefore
-the Čech complex of `g^* M` for `g⁻¹ U`.
+The proof computes both sides by Čech complexes. The inverse images $`g^{-1} U` form a cover of $`Y`
+of the same kind, because $`g` is affine. By Leray's theorem, $`H^n(X, M)` is the cohomology of
+$`\check{C}(U, M)`, and likewise on $`Y`
+({name}`AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv`). On an affine open $`W` of
+$`X`, the sections of $`g^* M` over $`g^{-1} W` are the base change of the sections of $`M` over
+$`W` ({name}`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSections`), with no flatness
+hypothesis. As the finite intersections of $`U` are affine, $`R' \otimes_R \check{C}(U, M)` is
+therefore the Čech complex of $`g^* M` for $`g^{-1} U`.
 
 The base change of the Čech complex is an explicit isomorphism of complexes
-(`TauCeti.AlgebraicGeometry.cechComplexBaseChangeIso`), while the isomorphisms on cohomology are
-stated as `Nonempty` linear equivalences: their construction depends on the chosen cover, and no
-naturality is claimed. For a quasi-compact scheme with affine diagonal, the
-canonical map `R' ⊗_R Hⁿ(X, M) ⟶ Hⁿ(Y, g^* M)` induced by pullback is an isomorphism when `R → R'`
-is flat (`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange`); its proof uses flat base
-change here to see that `g^*` preserves the vanishing of higher cohomology. Flat base change in
-degrees zero and one on a two-affine cover, along any base-ring map in degree one, is in
-`TauCeti.AlgebraicGeometry.Cohomology.BaseChange`.
+({forward}`TauCeti.AlgebraicGeometry.cechComplexBaseChangeIso`), while the isomorphisms on
+cohomology are stated as {name}`Nonempty` linear equivalences: their construction depends on the
+chosen cover, and no naturality is claimed. For a quasi-compact scheme with affine diagonal, the
+canonical map $`R' \otimes_R H^n(X, M) \longrightarrow H^n(Y, g^* M)` induced by pullback is an
+isomorphism when $`R \to R'` is flat
+({name (scope := "TauCeti.AlgebraicGeometry.Cohomology.FlatBaseChange")}`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange`);
+its proof uses flat base change here to see that $`g^*` preserves the vanishing of higher
+cohomology. Flat base change in degrees zero and one on a two-affine cover, along any base-ring map
+in degree one, is in {module -checked}`TauCeti.AlgebraicGeometry.Cohomology.BaseChange`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.cechComplexBaseChangeIso`: the isomorphism of complexes
-  `R' ⊗_R Č(U, M) ≅ Č(g⁻¹ U, g^* M)`, along any ring map `R → R'`. Its factors are the components
-  of the map of presheaves `TauCeti.AlgebraicGeometry.sectionsPullbackExtend`
-  `R' ⊗_R Γ(M, -) ⟶ Γ(g^* M, g⁻¹ -)` from
-  `TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange` (`cechComplexBaseChangeIso_hom_f_π`).
+* {forward}`TauCeti.AlgebraicGeometry.cechComplexBaseChangeIso`: the isomorphism of complexes
+  $`R' \otimes_R \check{C}(U, M) \cong \check{C}(g^{-1} U, g^* M)`, along any ring map $`R \to R'`.
+  Its factors are the components of the map of presheaves
+  {name}`TauCeti.AlgebraicGeometry.sectionsPullbackExtend`
+  $`R' \otimes_R \Gamma(M, -) \longrightarrow \Gamma(g^* M, g^{-1} -)` from
+  {module}`TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange`
+  ({forward (full := TauCeti.AlgebraicGeometry.cechComplexBaseChangeIso_hom_f_π)}`cechComplexBaseChangeIso_hom_f_π`).
 
 ## Main results
 
-All in the namespace `TauCeti.AlgebraicGeometry`:
+All in the namespace TauCeti.AlgebraicGeometry:
 
-* `nonempty_linearEquiv_homology_extendScalars_cechComplex_cohomology_pullback_of_iSup_eq_top`:
-  `Hⁿ(Y, g^* M)` is the cohomology of `R' ⊗_R Č(U, M)`, along any ring map `R → R'`.
-* `nonempty_linearEquiv_tensor_cohomology_pullback_of_iSup_eq_top`:
+* {forward (full := TauCeti.AlgebraicGeometry.nonempty_linearEquiv_homology_extendScalars_cechComplex_cohomology_pullback_of_iSup_eq_top)}`nonempty_linearEquiv_homology_extendScalars_cechComplex_cohomology_pullback_of_iSup_eq_top`:
+  $`H^n(Y, g^* M)` is the cohomology of $`R' \otimes_R \check{C}(U, M)`, along any ring map
+  $`R \to R'`.
+* {forward (full := TauCeti.AlgebraicGeometry.nonempty_linearEquiv_tensor_cohomology_pullback_of_iSup_eq_top)}`nonempty_linearEquiv_tensor_cohomology_pullback_of_iSup_eq_top`:
   flat base change for a finite cover with affine intersections.
-* `map_cechAugmentation₀_comp_cechComplexBaseChangeIso_hom_f_zero`: `cechComplexBaseChangeIso`
-  is compatible with the degree-zero augmentations, through pulling back global sections;
-  on elements, `cechComplexBaseChangeIso_hom_f_zero_oneTmul` sends `1 ⊗ ε(s)` to `ε(g^* s)`.
-* `isIso_sectionsPullbackExtend_app_top_of_isIso_kernelComparison`: if extension of scalars
-  preserves the kernel of the Čech differential from degree zero to degree one, then pulling back
-  global sections identifies `R' ⊗_R Γ(X, M)` with `Γ(Y, g^* M)`.
-* `epi_kernelComparison_of_epi_sectionsPullbackExtend_app_top`: if the map from
-  `R' ⊗_R Γ(X, M)` onto `Γ(Y, g^* M)` given by pulling back global sections is surjective, then
-  the comparison map of extension of scalars on that kernel is an epimorphism.
+* {forward (full := TauCeti.AlgebraicGeometry.map_cechAugmentation₀_comp_cechComplexBaseChangeIso_hom_f_zero)}`map_cechAugmentation₀_comp_cechComplexBaseChangeIso_hom_f_zero`:
+  {forward (full := TauCeti.AlgebraicGeometry.cechComplexBaseChangeIso)}`cechComplexBaseChangeIso`
+  is compatible with the degree-zero augmentations, through pulling back global sections; on
+  elements,
+  {forward (full := TauCeti.AlgebraicGeometry.cechComplexBaseChangeIso_hom_f_zero_oneTmul)}`cechComplexBaseChangeIso_hom_f_zero_oneTmul`
+  sends $`1 \otimes \varepsilon(s)` to $`\varepsilon(g^* s)`.
+* {forward (full := TauCeti.AlgebraicGeometry.isIso_sectionsPullbackExtend_app_top_of_isIso_kernelComparison)}`isIso_sectionsPullbackExtend_app_top_of_isIso_kernelComparison`:
+  if extension of scalars preserves the kernel of the Čech differential from degree zero to degree
+  one, then pulling back global sections identifies $`R' \otimes_R \Gamma(X, M)` with
+  $`\Gamma(Y, g^* M)`.
+* {forward (full := TauCeti.AlgebraicGeometry.epi_kernelComparison_of_epi_sectionsPullbackExtend_app_top)}`epi_kernelComparison_of_epi_sectionsPullbackExtend_app_top`:
+  if the map from $`R' \otimes_R \Gamma(X, M)` onto $`\Gamma(Y, g^* M)` given by pulling back global
+  sections is surjective, then the comparison map of extension of scalars on that kernel is an
+  epimorphism.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition III.9.3 (flat base change), and the Čech
+* R. Hartshorne, _Algebraic Geometry_, Proposition III.9.3 (flat base change), and the Čech
   complex in the proof of Proposition III.12.2 (cohomology of all base changes).
-* D. Mumford, *Abelian Varieties*, Section 5 (the Čech complex in the proof of the main lemma).
+* D. Mumford, _Abelian Varieties_, Section 5 (the Čech complex in the proof of the main lemma).
 * [The Stacks Project, Lemma 30.5.2](https://stacks.math.columbia.edu/tag/02KH), flat base change.
 -/
 
@@ -108,9 +122,9 @@ section CechComplex
 
 variable {ι : Type u}
 
-/-- On the finite intersections of `U`, which are affine, sections of `g^* M` are the base change
-of sections of `M`, so the map of Čech complexes induced by `sectionsPullbackExtend` is an
-isomorphism. -/
+/-- On the finite intersections of {lean}`U`, which are affine, sections of $`g^* M` are the base
+change of sections of {lean}`M`, so the map of Čech complexes induced by
+{name}`sectionsPullbackExtend` is an isomorphism. -/
 private lemma isIso_cechComplexFunctor_map_sectionsPullbackExtend (U : ι → X.Opens)
     (M : X.Modules) [M.IsQuasicoherent]
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) :
@@ -130,9 +144,10 @@ private lemma isIso_cechComplexFunctor_map_sectionsPullbackExtend (U : ι → X.
     exact Pi.map_isIso φ
   exact HomologicalComplex.Hom.isIso_of_components _
 
-/-- **The Čech complex commutes with base change.** Extending scalars from `R` to `R'` in the
-Čech complex of the sections of `M` for `U` gives the Čech complex of the sections of `g^* M` for
-`g⁻¹ U`. No flatness of `R → R'` is needed, as `U` has affine finite intersections. -/
+/-- *The Čech complex commutes with base change.* Extending scalars from {lean}`R` to {lean}`R'` in
+the Čech complex of the sections of {lean}`M` for {lean}`U` gives the Čech complex of the sections
+of $`g^* M` for $`g^{-1} U`. No flatness of $`R \to R'` is needed, as {lean}`U` has affine finite
+intersections. -/
 def cechComplexBaseChangeIso [Finite ι] (U : ι → X.Opens) (M : X.Modules)
     [M.IsQuasicoherent]
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) :
@@ -146,10 +161,11 @@ def cechComplexBaseChangeIso [Finite ι] (U : ι → X.Opens) (M : X.Modules)
     (cechComplexCompIso (Opens.map g.base) U _
       fun _ _ ↦ inferInstance).symm
 
-/-- The factor indexed by `a` of the degree `n` component of `cechComplexBaseChangeIso` is the
-component `R' ⊗_R Γ(M, W) ⟶ Γ(g^* M, g⁻¹ W)` of `sectionsPullbackExtend` at the intersection
-`W = U (a 0) ∩ ⋯ ∩ U (a n)`, followed by the identification of `g⁻¹ W` with the intersection of
-the `g⁻¹ U (a j)`. -/
+/-- The factor indexed by {lean}`a` of the degree {lean}`n` component of
+{name}`cechComplexBaseChangeIso` is the component
+$`R' \otimes_R \Gamma(M, W) \longrightarrow \Gamma(g^* M, g^{-1} W)` of
+{name}`sectionsPullbackExtend` at the intersection $`W = U(a(0)) \cap \cdots \cap U(a(n))`, followed
+by the identification of $`g^{-1} W` with the intersection of the $`g^{-1} U(a(j))`. -/
 @[reassoc]
 theorem cechComplexBaseChangeIso_hom_f_π [Finite ι] (U : ι → X.Opens) (M : X.Modules)
     [M.IsQuasicoherent] (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) (n : ℕ)
@@ -194,8 +210,9 @@ theorem cechComplexBaseChangeIso_hom_f_π [Finite ι] (U : ι → X.Opens) (M : 
         (ModuleCat.extendScalars (algebraMap R R')) ((sectionsBasePresheafFunctor R).obj M) n a _)
 
 /-- The degree-zero Čech augmentation commutes with base change: extending scalars in the
-augmentation of `M` for `U` and then applying `cechComplexBaseChangeIso` is the same as pulling
-back global sections along `g` and then taking the augmentation of `g^* M` for `g⁻¹ U`. -/
+augmentation of {lean}`M` for {lean}`U` and then applying {name}`cechComplexBaseChangeIso` is the
+same as pulling back global sections along {lean}`g` and then taking the augmentation of $`g^* M`
+for $`g^{-1} U`. -/
 @[reassoc]
 theorem map_cechAugmentation₀_comp_cechComplexBaseChangeIso_hom_f_zero [Finite ι]
     (U : ι → X.Opens) (M : X.Modules) [M.IsQuasicoherent]
@@ -223,9 +240,10 @@ theorem map_cechAugmentation₀_comp_cechComplexBaseChangeIso_hom_f_zero [Finite
   exact (A.naturality_assoc _ _).trans <| congrArg (A.app (op ⊤) ≫ ·) <|
     (Q.map_comp _ _).symm.trans (Q.congr_map (Subsingleton.elim _ _))
 
-/-- **The augmentation of a global section under base change.** `cechComplexBaseChangeIso`
-sends the reduction `1 ⊗ ε(s)` of the degree-zero Čech augmentation of a global section `s` of
-`M` for `U` to the augmentation of its pullback `g^* s` for `g⁻¹ U`. -/
+/-- *The augmentation of a global section under base change.* {name}`cechComplexBaseChangeIso` sends
+the reduction $`1 \otimes \varepsilon(s)` of the degree-zero Čech augmentation of a global section
+{lean}`s` of {lean}`M` for {lean}`U` to the augmentation of its pullback $`g^* s` for $`g^{-1} U`.
+-/
 theorem cechComplexBaseChangeIso_hom_f_zero_oneTmul [Finite ι] (U : ι → X.Opens)
     (M : X.Modules) [M.IsQuasicoherent]
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) (s : Γ(M, ⊤)) :
@@ -260,10 +278,10 @@ theorem cechComplexBaseChangeIso_hom_f_zero_oneTmul [Finite ι] (U : ι → X.Op
     _ = ε (A.app (op ⊤) t) := ConcreteCategory.comp_apply (A.app (op ⊤)) ε t
     _ = ε (g.pullbackSectionsLE M ⊤ ⊤ g.preimage_top.ge s) := congrArg ε hA
 
-/-- Pulling back global sections along the base change, extended to `R' ⊗_R Γ(X, M)`, is
+/-- Pulling back global sections along the base change, extended to $`R' \otimes_R \Gamma(X, M)`, is
 isomorphic as an arrow to the comparison map of extension of scalars on the kernel of the Čech
-differential of `M` from degree zero to degree one. Both global sections are identified with these
-kernels by the degree-zero augmentations, compatibly with `cechComplexBaseChangeIso`. -/
+differential of {lean}`M` from degree zero to degree one. Both global sections are identified with
+these kernels by the degree-zero augmentations, compatibly with {name}`cechComplexBaseChangeIso`. -/
 private noncomputable def sectionsPullbackExtendAppTopArrowIso [Finite ι] (U : ι → X.Opens)
     (M : X.Modules) [M.IsQuasicoherent]
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) (hcover : ⨆ i, U i = ⊤) :
@@ -303,10 +321,11 @@ private noncomputable def sectionsPullbackExtendAppTopArrowIso [Finite ι] (U : 
   -- `Functor.mapIso_hom`, `asIso_hom`, `Iso.trans_hom` and `Iso.symm_hom`.
   exact Arrow.isoMk (F.mapIso (@asIso _ _ _ _ i hi)) (@asIso _ _ _ _ j hj ≪≫ k.symm) hsq
 
-/-- If extension of scalars along `R → R'` preserves the kernel of the Čech differential of `M`
-from degree zero to degree one, then global sections commute with the base change: the component
-at `⊤` of `sectionsPullbackExtend` is an isomorphism. Both global sections are identified with
-these kernels by the degree-zero augmentations, compatibly with `cechComplexBaseChangeIso`. -/
+/-- If extension of scalars along $`R \to R'` preserves the kernel of the Čech differential of
+{lean}`M` from degree zero to degree one, then global sections commute with the base change: the
+component at {lean}`(⊤ : X.Opens)` of {name}`sectionsPullbackExtend` is an isomorphism. Both global
+sections are identified with these kernels by the degree-zero augmentations, compatibly with
+{name}`cechComplexBaseChangeIso`. -/
 theorem isIso_sectionsPullbackExtend_app_top_of_isIso_kernelComparison [Finite ι]
     (U : ι → X.Opens) (M : X.Modules) [M.IsQuasicoherent]
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) (hcover : ⨆ i, U i = ⊤)
@@ -317,9 +336,9 @@ theorem isIso_sectionsPullbackExtend_app_top_of_isIso_kernelComparison [Finite �
   ((MorphismProperty.isomorphisms _).arrow_mk_iso_iff
     (sectionsPullbackExtendAppTopArrowIso H U M hU hcover)).2 ‹_›
 
-/-- If pulling back global sections along the base change, extended to `R' ⊗_R Γ(X, M)`, is
-surjective onto `Γ(Y, g^* M)`, then extension of scalars along `R → R'` preserves the kernel of
-the Čech differential of `M` from degree zero to degree one up to an epimorphism. -/
+/-- If pulling back global sections along the base change, extended to $`R' \otimes_R \Gamma(X, M)`,
+is surjective onto $`\Gamma(Y, g^* M)`, then extension of scalars along $`R \to R'` preserves the
+kernel of the Čech differential of {lean}`M` from degree zero to degree one up to an epimorphism. -/
 theorem epi_kernelComparison_of_epi_sectionsPullbackExtend_app_top [Finite ι]
     (U : ι → X.Opens) (M : X.Modules) [M.IsQuasicoherent]
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) (hcover : ⨆ i, U i = ⊤)
@@ -331,12 +350,13 @@ theorem epi_kernelComparison_of_epi_sectionsPullbackExtend_app_top [Finite ι]
     (sectionsPullbackExtendAppTopArrowIso H U M hU hcover)).1 ‹_›
 
 include H in
-/-- **The Čech complex computes the cohomology of every base change.** Let `X` be a scheme over
-`R`, let `R → R'` be any ring map and let `Y = X ×_R R'`, given as a pullback square. Let `M` be a
-quasi-coherent sheaf on `X` and `U` a finite family of opens covering `X` whose nonempty finite
-intersections are affine. Then `Hⁿ(Y, g^* M)` is the `n`-th cohomology of the complex
-`R' ⊗_R Č(U, M)` obtained by extending scalars in the Čech complex of the sections of `M`, through
-the isomorphism of complexes `cechComplexBaseChangeIso`. -/
+/-- *The Čech complex computes the cohomology of every base change.* Let {lean}`X` be a scheme over
+{lean}`R`, let $`R \to R'` be any ring map and let $`Y = X \times_R R'`, given as a pullback square.
+Let {lean}`M` be a quasi-coherent sheaf on {lean}`X` and {lean}`U` a finite family of opens covering
+{lean}`X` whose nonempty finite intersections are affine. Then $`H^n(Y, g^* M)` is the {lean}`n`-th
+cohomology of the complex $`R' \otimes_R \check{C}(U, M)` obtained by extending scalars in the Čech
+complex of the sections of {lean}`M`, through the isomorphism of complexes
+{name}`cechComplexBaseChangeIso`. -/
 theorem nonempty_linearEquiv_homology_extendScalars_cechComplex_cohomology_pullback_of_iSup_eq_top
     (M : X.Modules) [M.IsQuasicoherent] [Finite ι] (U : ι → X.Opens)
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) (hcover : ⨆ i, U i = ⊤) (n : ℕ) :
@@ -351,11 +371,11 @@ theorem nonempty_linearEquiv_homology_extendScalars_cechComplex_cohomology_pullb
     homologyCechComplexLinearEquiv _ (g.isAffineOpen_finset_inf_preimage hU) hcoverV _ n⟩
 
 include H in
-/-- **Flat base change for the cohomology of quasi-coherent sheaves**, for a finite cover with
-affine intersections. Let `X` be a scheme over `R`, let `R → R'` be a flat ring map and let
-`Y = X ×_R R'`, given as a pullback square. Let `M` be a
-quasi-coherent sheaf on `X` and suppose that `X` is covered by finitely many opens whose nonempty
-finite intersections are affine. Then `Hⁿ(Y, g^* M) ≅ R' ⊗_R Hⁿ(X, M)` for every `n`. -/
+/-- *Flat base change for the cohomology of quasi-coherent sheaves*, for a finite cover with affine
+intersections. Let {lean}`X` be a scheme over {lean}`R`, let $`R \to R'` be a flat ring map and let
+$`Y = X \times_R R'`, given as a pullback square. Let {lean}`M` be a quasi-coherent sheaf on
+{lean}`X` and suppose that {lean}`X` is covered by finitely many opens whose nonempty finite
+intersections are affine. Then $`H^n(Y, g^* M) \cong R' \otimes_R H^n(X, M)` for every {lean}`n`. -/
 theorem nonempty_linearEquiv_tensor_cohomology_pullback_of_iSup_eq_top [Module.Flat R R']
     (M : X.Modules) [M.IsQuasicoherent] [Finite ι] (U : ι → X.Opens)
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) (hcover : ⨆ i, U i = ⊤) (n : ℕ) :

@@ -9,69 +9,80 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import TauCeti.AlgebraicGeometry.Compactification.Product
 public import TauCeti.AlgebraicGeometry.Compactification.Strict
 import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactifications of scheme correspondences
 
-A correspondence on `X` over `S` is a scheme `C` with two maps `p₁ p₂ : C ⟶ X` over `S`, so with
-a pair map `C ⟶ X ×_S X`. A compactification of it consists of a compactification `Xbar` of
-`X`, and a scheme `Cbar` with a proper pair map `Cbar ⟶ Xbar ×_S Xbar` and an inclusion of `C`,
-such that `C`, with its scheme structure, is the inverse image of `X ×_S X`. Then `Cbar`
-compactifies `C`, its two projections to `Xbar` extend `p₁` and `p₂`, and a point of `Cbar` lies in
-`C` exactly when both of its projections lie in `X`.
+A correspondence on $`X` over $`S` is a scheme $`C` with two maps $`p_1 p_2 : C \longrightarrow X`
+over $`S`, so with a pair map $`C \longrightarrow X \times_S X`. A compactification of it consists
+of a compactification $`\overline{X}` of $`X`, and a scheme $`\overline{C}` with a proper pair map
+$`\overline{C} \longrightarrow \overline{X} \times_S \overline{X}` and an inclusion of $`C`, such
+that $`C`, with its scheme structure, is the inverse image of $`X \times_S X`. Then $`\overline{C}`
+compactifies $`C`, its two projections to $`\overline{X}` extend $`p_1` and $`p_2`, and a point of
+$`\overline{C}` lies in $`C` exactly when both of its projections lie in $`X`.
 
 The compactifications of a correspondence form a category: a map is a pair of refinements, of
-`Xbar` and of `Cbar`, commuting with the pair maps. A refinement of `Xbar` lifts to the
-correspondence, the new `Cbar` being the pullback of the pair map along the square of the
-refinement, and a strict refinement of `Cbar` gives a compactification with the same `Xbar`.
-Exchanging the two factors of the pair map transposes a compactified correspondence, and
-transposing twice gives it back.
+$`\overline{X}` and of $`\overline{C}`, commuting with the pair maps. A refinement of
+$`\overline{X}` lifts to the correspondence, the new $`\overline{C}` being the pullback of the pair
+map along the square of the refinement, and a strict refinement of $`\overline{C}` gives a
+compactification with the same $`\overline{X}`. Exchanging the two factors of the pair map
+transposes a compactified correspondence, and transposing twice gives it back.
 
-Two compactified correspondences have a common refinement: its `Xbar` is the common refinement
-of the two, and its `Cbar` is the closure of `C` in the fibre product over `S` of the two lifted
-`Cbar`. In it `X` and `C` are scheme-theoretically dense, so maps out of it are unique. Hence the
-compactifications of a correspondence form a cofiltered category, possibly empty.
+Two compactified correspondences have a common refinement: its $`\overline{X}` is the common
+refinement of the two, and its $`\overline{C}` is the closure of $`C` in the fibre product over $`S`
+of the two lifted $`\overline{C}`. In it $`X` and $`C` are scheme-theoretically dense, so maps out
+of it are unique. Hence the compactifications of a correspondence form a cofiltered category,
+possibly empty.
 
 ## Main definitions
 
-* `TauCeti.CorrespondenceCompactification p₁ p₂ hp`: the compactifications of the
-  correspondence `(p₁, p₂)`, with their category structure.
-* `TauCeti.CorrespondenceCompactification.source`: the compactification of `C` by `Cbar`.
-* `TauCeti.CorrespondenceCompactification.refineSpace`,
-  `TauCeti.CorrespondenceCompactification.refineSpaceHom`: the lift of a refinement of `Xbar`.
-* `TauCeti.CorrespondenceCompactification.refineSource`,
-  `TauCeti.CorrespondenceCompactification.refineSourceHom`: the compactification given by a
-  strict refinement of `Cbar`.
-* `TauCeti.CorrespondenceCompactification.transpose`: the transposed compactification of the
-  transposed correspondence `(p₂, p₁)`.
-* `TauCeti.CorrespondenceCompactification.homMk`: a map out of a compactified correspondence in
-  which `C` is scheme-theoretically dense, from maps of `Xbar` and of `Cbar`.
-* `TauCeti.CorrespondenceCompactification.commonRefinement`,
-  `TauCeti.CorrespondenceCompactification.commonRefinementFst`,
-  `TauCeti.CorrespondenceCompactification.commonRefinementSnd`: the common refinement of two
-  compactified correspondences, with its maps to both.
+* {forward}`TauCeti.CorrespondenceCompactification` p₁ p₂ hp: the compactifications of the
+  correspondence $`(p_1, p_2)`, with their category structure.
+* {forward}`TauCeti.CorrespondenceCompactification.source`: the compactification of $`C` by
+  $`\overline{C}`.
+* {forward}`TauCeti.CorrespondenceCompactification.refineSpace`,
+  {forward}`TauCeti.CorrespondenceCompactification.refineSpaceHom`: the lift of a refinement of
+  $`\overline{X}`.
+* {forward}`TauCeti.CorrespondenceCompactification.refineSource`,
+  {forward}`TauCeti.CorrespondenceCompactification.refineSourceHom`: the compactification given by a
+  strict refinement of $`\overline{C}`.
+* {forward}`TauCeti.CorrespondenceCompactification.transpose`: the transposed compactification of
+  the transposed correspondence $`(p_2, p_1)`.
+* {forward}`TauCeti.CorrespondenceCompactification.homMk`: a map out of a compactified
+  correspondence in which $`C` is scheme-theoretically dense, from maps of $`\overline{X}` and of
+  $`\overline{C}`.
+* {forward}`TauCeti.CorrespondenceCompactification.commonRefinement`,
+  {forward}`TauCeti.CorrespondenceCompactification.commonRefinementFst`,
+  {forward}`TauCeti.CorrespondenceCompactification.commonRefinementSnd`: the common refinement of
+  two compactified correspondences, with its maps to both.
 
 ## Main results
 
-* `TauCeti.CorrespondenceCompactification.opensRange_j`: the interior of `Cbar` is the locus where
-  both projections lie in `X`.
-* `TauCeti.CorrespondenceCompactification.Hom.strict_source`: a map that is strict on `Xbar` is
-  strict on `Cbar`.
-* `TauCeti.CorrespondenceCompactification.isPullback_refineSpaceHom`: the lifted `Cbar` is the
-  pullback of `Cbar` along the square of the refinement of `Xbar`.
-* `TauCeti.CorrespondenceCompactification.transpose_transpose`: transposition is involutive.
-* `TauCeti.CorrespondenceCompactification.hom_unique`: maps out of a compactified correspondence
-  in which `X` and `C` are scheme-theoretically dense are unique.
-* The instance `IsCofilteredOrEmpty (TauCeti.CorrespondenceCompactification p₁ p₂ hp)`: the
-  compactifications of a correspondence form a cofiltered category, possibly empty.
+* {forward}`TauCeti.CorrespondenceCompactification.opensRange_j`: the interior of $`\overline{C}` is
+  the locus where both projections lie in $`X`.
+* {forward}`TauCeti.CorrespondenceCompactification.Hom.strict_source`: a map that is strict on
+  $`\overline{X}` is strict on $`\overline{C}`.
+* {forward}`TauCeti.CorrespondenceCompactification.isPullback_refineSpaceHom`: the lifted
+  $`\overline{C}` is the pullback of $`\overline{C}` along the square of the refinement of
+  $`\overline{X}`.
+* {forward}`TauCeti.CorrespondenceCompactification.transpose_transpose`: transposition is
+  involutive.
+* {forward}`TauCeti.CorrespondenceCompactification.hom_unique`: maps out of a compactified
+  correspondence in which $`X` and $`C` are scheme-theoretically dense are unique.
+* The instance {name}`CategoryTheory.IsCofilteredOrEmpty` of
+  {forward}`TauCeti.CorrespondenceCompactification` p₁ p₂ hp: the compactifications of a
+  correspondence form a cofiltered category, possibly empty.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, Definition 2.1.9 and
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, Definition 2.1.9 and
   Lemmas 2.1.12–2.1.13.
 * The formalization in
   [TauCetiProject/TauCeti#55709](https://github.com/TauCetiProject/TauCeti/pull/55709)
-  (commit `4c5550e`), which this file adapts.
+  (commit 4c5550e), which this file adapts.
 -/
 
 public section
@@ -82,11 +93,12 @@ universe u
 
 namespace TauCeti
 
-/-- A compactification of the correspondence `(p₁, p₂)` from `C` to `X` over `S`, whose pair map
-`C ⟶ X ×_S X` is `pullback.lift p₁ p₂ hp`. It consists of a compactification of `X`, and an
-ambient scheme with a proper pair map to the fibre square of that compactification and an
-inclusion of `C`, such that the square over the product compactification of `X ×_S X` is
-cartesian: `C`, with its scheme structure, is the inverse image of `X ×_S X`. -/
+/-- A compactification of the correspondence $`(p_1, p_2)` from {lean}`C` to {lean}`X` over
+{lean}`S`, whose pair map $`C \longrightarrow X \times_S X` is {lean}`pullback.lift p₁ p₂ hp`. It
+consists of a compactification of {lean}`X`, and an ambient scheme with a proper pair map to the
+fibre square of that compactification and an inclusion of {lean}`C`, such that the square over the
+product compactification of $`X \times_S X` is cartesian: {lean}`C`, with its scheme structure, is
+the inverse image of $`X \times_S X`. -/
 @[ext]
 structure CorrespondenceCompactification {C X S : Scheme.{u}} {f : X ⟶ S}
     (p₁ p₂ : C ⟶ X) (hp : p₁ ≫ f = p₂ ≫ f) where
@@ -98,7 +110,7 @@ structure CorrespondenceCompactification {C X S : Scheme.{u}} {f : X ⟶ S}
   pairMap : ambient ⟶ pullback space.p space.p
   /-- The inclusion of the correspondence. -/
   j : C ⟶ ambient
-  /-- The correspondence is the inverse image of `X ×_S X` under the pair map. -/
+  /-- The correspondence is the inverse image of $`X \times_S X` under the pair map. -/
   isPullback : IsPullback (pullback.lift p₁ p₂ hp) j (space.prod space).j pairMap
   /-- The pair map is proper. -/
   isProper_pairMap : IsProper pairMap
@@ -113,11 +125,11 @@ section Basic
 
 variable (A : CorrespondenceCompactification p₁ p₂ hp)
 
-/-- The first projection of a compactified correspondence, which extends `p₁`. -/
+/-- The first projection of a compactified correspondence, which extends {lean}`p₁`. -/
 noncomputable def fst : A.ambient ⟶ A.space.Xbar :=
   A.pairMap ≫ pullback.fst A.space.p A.space.p
 
-/-- The second projection of a compactified correspondence, which extends `p₂`. -/
+/-- The second projection of a compactified correspondence, which extends {lean}`p₂`. -/
 noncomputable def snd : A.ambient ⟶ A.space.Xbar :=
   A.pairMap ≫ pullback.snd A.space.p A.space.p
 
@@ -129,7 +141,7 @@ theorem pairMap_fst : A.pairMap ≫ pullback.fst A.space.p A.space.p = A.fst :=
 theorem pairMap_snd : A.pairMap ≫ pullback.snd A.space.p A.space.p = A.snd :=
   (rfl)
 
-/-- The two projections agree over `S`. -/
+/-- The two projections agree over {lean}`S`. -/
 @[reassoc]
 theorem snd_p : A.snd ≫ A.space.p = A.fst ≫ A.space.p := by
   rw [← pairMap_snd, ← pairMap_fst, Category.assoc, Category.assoc, pullback.condition]
@@ -148,19 +160,19 @@ instance : IsOpenImmersion A.j :=
 instance : QuasiCompact A.j :=
   MorphismProperty.of_isPullback A.isPullback inferInstance
 
-/-- The first projection extends `p₁`. -/
+/-- The first projection extends {lean}`p₁`. -/
 @[reassoc (attr := simp)]
 theorem j_fst : A.j ≫ A.fst = p₁ ≫ A.space.j := by
   rw [← pairMap_fst, ← Category.assoc, ← A.isPullback.w, Category.assoc,
     Compactification.prod_j_fst, pullback.lift_fst_assoc]
 
-/-- The second projection extends `p₂`. -/
+/-- The second projection extends {lean}`p₂`. -/
 @[reassoc (attr := simp)]
 theorem j_snd : A.j ≫ A.snd = p₂ ≫ A.space.j := by
   rw [← pairMap_snd, ← Category.assoc, ← A.isPullback.w, Category.assoc,
     Compactification.prod_j_snd, pullback.lift_snd_assoc]
 
-/-- The compactification of `C` by the ambient scheme, over `S` through `p₁`. -/
+/-- The compactification of {lean}`C` by the ambient scheme, over {lean}`S` through {lean}`p₁`. -/
 -- The ambient scheme must compute to `A.ambient` in the types of maps of sources.
 @[expose, implicit_reducible]
 noncomputable def source : Compactification (p₁ ≫ f) :=
@@ -188,7 +200,8 @@ theorem opensRange_j :
 
 end Basic
 
-/-- The pair map `C ⟶ X ×_S X` of a correspondence that has a compactification is proper. -/
+/-- The pair map $`C \longrightarrow X \times_S X` of a correspondence that has a compactification
+is proper. -/
 theorem isProper_lift (A : CorrespondenceCompactification p₁ p₂ hp) :
     IsProper (pullback.lift p₁ p₂ hp) :=
   MorphismProperty.of_isPullback A.isPullback.flip inferInstance
@@ -348,8 +361,8 @@ theorem refineSourceHom_space : (A.refineSourceHom g hg).space = 𝟙 A.space :=
 theorem refineSourceHom_source_h : (A.refineSourceHom g hg).source.hom.h = g.hom.h :=
   (rfl)
 
-/-- The source of the source refinement along `g : D ⟶ A.source` is `D`, by the identity of the
-ambient scheme. -/
+/-- The source of the source refinement along {lean}`g : D ⟶ A.source` is {lean}`D`, by the identity
+of the ambient scheme. -/
 noncomputable def refineSourceSourceIso : (A.refineSource g hg).source ≅ D :=
   Compactification.isoMk (Iso.refl _) (Category.comp_id _) (by
     rw [Iso.refl_hom, Category.id_comp, source_p, refineSource_fst, Category.assoc]
@@ -371,8 +384,8 @@ variable (A : CorrespondenceCompactification p₁ p₂ hp) {D : Compactification
   (g : D ⟶ A.space)
 
 /-- The inclusion of the correspondence followed by the pair map factors through the square of a
-refinement `g` of the space, through the pair map of the correspondence to the fibre square of the
-refined compactification. -/
+refinement {lean}`g` of the space, through the pair map of the correspondence to the fibre square of
+the refined compactification. -/
 theorem j_pairMap_eq_lift_comp_prodMap : A.j ≫ A.pairMap =
     (pullback.lift p₁ p₂ hp ≫ (D.prod D).j) ≫ (Compactification.prodMap g g).hom.h := by
   rw [← A.isPullback.w, Category.assoc, (Compactification.prodMap g g).hom.ι_h]
@@ -420,7 +433,8 @@ theorem refineSpace_snd : (A.refineSpace g).snd =
     pullback.snd A.pairMap (Compactification.prodMap g g).hom.h ≫ pullback.snd D.p D.p :=
   (rfl)
 
-/-- The map from the lift of a refinement `g` of the space, which is `g` on the space. -/
+/-- The map from the lift of a refinement {lean}`g` of the space, which is {lean}`g` on the space.
+-/
 noncomputable def refineSpaceHom : A.refineSpace g ⟶ A where
   space := g
   source := ObjectProperty.homMk
@@ -442,8 +456,8 @@ theorem refineSpaceHom_source_h :
       pullback.fst A.pairMap (Compactification.prodMap g g).hom.h :=
   (rfl)
 
-/-- The ambient scheme of the lift of a refinement `g` of the space is the pullback of the ambient
-scheme along the square of `g`. -/
+/-- The ambient scheme of the lift of a refinement {lean}`g` of the space is the pullback of the
+ambient scheme along the square of {lean}`g`. -/
 theorem isPullback_refineSpaceHom :
     IsPullback (A.refineSpaceHom g).source.hom.h (A.refineSpace g).pairMap
       A.pairMap (Compactification.prodMap g g).hom.h := by
@@ -457,7 +471,7 @@ section Transpose
 variable (A : CorrespondenceCompactification p₁ p₂ hp)
 
 /-- The transpose of a compactified correspondence: the same compactifications with the two
-factors of the pair map exchanged, compactifying the transposed correspondence `(p₂, p₁)`. -/
+factors of the pair map exchanged, compactifying the transposed correspondence $`(p_2, p_1)`. -/
 -- The space and the ambient scheme must compute in the types of the transposed projections.
 @[expose, implicit_reducible]
 noncomputable def transpose : CorrespondenceCompactification p₂ p₁ hp.symm where
@@ -519,8 +533,8 @@ instance [IsSchemeTheoreticallyDominant A.j] : IsSchemeTheoreticallyDominant A.s
   rw [source_j]
   infer_instance
 
-/-- When `C` is scheme-theoretically dense in the ambient scheme of `A`, a map of the spaces and a
-map of the sources form a map of compactified correspondences. -/
+/-- When {lean}`C` is scheme-theoretically dense in the ambient scheme of {lean}`A`, a map of the
+spaces and a map of the sources form a map of compactified correspondences. -/
 noncomputable def homMk [IsSchemeTheoreticallyDominant A.j] (t : A.space ⟶ B.space)
     (s : A.source ⟶ B.source) : A ⟶ B where
   space := t
@@ -561,7 +575,7 @@ section CommonRefinement
 variable (A₁ A₂ : CorrespondenceCompactification p₁ p₂ hp)
 
 /-- The common refinement of two compactified correspondences. Its space is the common refinement
-of the two spaces, to which both compactified correspondences are lifted by `refineSpace`. Its
+of the two spaces, to which both compactified correspondences are lifted by {name}`refineSpace`. Its
 ambient scheme is the common refinement of the sources of the two lifts, with the pair map of the
 first lift. -/
 -- The space and the ambient scheme must compute in the types of the maps below.
@@ -627,7 +641,7 @@ instance : IsSchemeTheoreticallyDominant (A₁.commonRefinement A₂).j := by
 /-- The map from the common refinement to the first compactified correspondence. On the spaces it
 is the first projection of the common refinement of the spaces; on the ambient schemes it is the
 first projection of the common refinement of the sources of the two lifts, followed by the lift
-of `A₁`. -/
+of {lean}`A₁`. -/
 noncomputable def commonRefinementFst : A₁.commonRefinement A₂ ⟶ A₁ :=
   homMk (Compactification.commonRefinementFst A₁.space A₂.space)
     ((refineSourceSourceIso _ _ _).hom ≫
@@ -639,7 +653,7 @@ noncomputable def commonRefinementFst : A₁.commonRefinement A₂ ⟶ A₁ :=
 /-- The map from the common refinement to the second compactified correspondence. On the spaces
 it is the second projection of the common refinement of the spaces; on the ambient schemes it is
 the second projection of the common refinement of the sources of the two lifts, followed by the
-lift of `A₂`. -/
+lift of {lean}`A₂`. -/
 noncomputable def commonRefinementSnd : A₁.commonRefinement A₂ ⟶ A₂ :=
   homMk (Compactification.commonRefinementSnd A₁.space A₂.space)
     ((refineSourceSourceIso _ _ _).hom ≫

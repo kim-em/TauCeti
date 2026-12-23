@@ -7,49 +7,75 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.EulerCharacteristic
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intersection pairing of line bundles on a surface, and numerical equivalence
 
-For invertible sheaves `L`, `M` on a scheme `S` over a field `k`, the intersection number is
-`L · M := χ(𝒪_S) − χ(L⁻¹) − χ(M⁻¹) + χ(L⁻¹ ⊗ M⁻¹)`, with `χ = Σ_{i<3} (−1)ⁱ dim_k Hⁱ` the
-truncated Euler characteristic `Scheme.Modules.eulerCharBelow k S _ 3`. For `S` proper over `k`
-of dimension at most two the cohomology of a coherent sheaf is finite-dimensional and vanishes in
-degrees `≥ 3`, so `χ` is the Euler characteristic, and `L · M` is the coefficient of `n₁n₂` in
-the numerical polynomial `χ(S, L^{⊗n₁} ⊗ M^{⊗n₂})`: the intersection number `(L · M · S)` of
-Stacks, Definition 33.45.3 (0BEP), see also Hartshorne, *Algebraic Geometry*, V.1, Exercise 1.1.
+For invertible sheaves $`L`, $`M` on a scheme $`S` over a field $`k`, the intersection number is
+$`L \cdot M := \chi(\mathcal{O}_S) - \chi(L^{-1}) - \chi(M^{-1}) + \chi(L^{-1} \otimes M^{-1})`,
+with $`\chi = \Sigma_{i<3} (-1)^i \dim_k H^i` the truncated Euler characteristic
+{name (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow)}`Scheme.Modules.eulerCharBelow`
+applied to $`k`, $`S`, the sheaf and the bound $`3`. For $`S` proper over $`k` of dimension at
+most two the cohomology of a coherent sheaf is finite-dimensional and vanishes in degrees
+$`\ge 3`, so $`\chi` is the Euler characteristic, and $`L \cdot M` is the coefficient of
+$`n_1n_2` in the numerical polynomial $`\chi(S, L^{\otimes n_1} \otimes M^{\otimes n_2})`: the
+intersection number $`(L \cdot M \cdot S)` of Stacks, Definition 33.45.3 (0BEP), see also
+Hartshorne, _Algebraic Geometry_, V.1, Exercise 1.1.
 
-Two line-bundle classes are numerically equivalent when they have the same intersection number
-with every class for this surface pairing, and `Num` is the quotient of the line-bundle classes by
-numerical equivalence, with the descended pairing (Hartshorne, *Algebraic Geometry*, §V.1). On a
-smooth proper surface of pure dimension two, where the classes of curves generate the Picard group,
-this is numerical equivalence of divisors in the sense of Fulton, *Intersection Theory*, §19.1.
+Two line-bundle classes are numerically equivalent when they have the same intersection number with
+every class for this surface pairing, and
+{forward (full := TauCeti.AlgebraicGeometry.Chow.Num)}`Num` is the quotient of the line-bundle
+classes by numerical equivalence, with the descended pairing (Hartshorne, _Algebraic Geometry_,
+§V.1). On a smooth proper surface of pure dimension two, where the classes of curves generate the
+Picard group, this is numerical equivalence of divisors in the sense of Fulton, _Intersection
+Theory_, §19.1.
 
 ## Main declarations
 
-* `Chow.intersectionNumber k S L M`: the intersection number of two invertible sheaves;
-  `Chow.intersectionNumber_comm` (symmetry), `Chow.intersectionNumber_congr` (invariance under
-  isomorphism) and `Chow.intersectionNumber_trivial_left` (the trivial line bundle pairs to
-  zero).
-* `Chow.classIntersectionNumber k S a b`: the descended pairing on `LineBundleClass S`, given by
-  `LineBundleClass.eulerCharBelow` in `Chow.classIntersectionNumber_eq`.
-* `Chow.NumericallyEquivalent k S a b`: `a · c = b · c` for every class `c`, an equivalence
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.intersectionNumber)}`Chow.intersectionNumber`
+  applied to $`k`, $`S`, $`L`, $`M`: the intersection number of two invertible sheaves;
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.intersectionNumber_comm)}`Chow.intersectionNumber_comm`
+  (symmetry),
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.intersectionNumber_congr)}`Chow.intersectionNumber_congr`
+  (invariance under isomorphism) and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.intersectionNumber_trivial_left)}`Chow.intersectionNumber_trivial_left`
+  (the trivial line bundle pairs to zero).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber)}`Chow.classIntersectionNumber`
+  applied to $`k`, $`S`, $`a`, $`b`: the descended pairing on
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.Num)}`LineBundleClass S`, given by
+  {name (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerCharBelow)}`LineBundleClass.eulerCharBelow`
+  in
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_eq)}`Chow.classIntersectionNumber_eq`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.NumericallyEquivalent)}`Chow.NumericallyEquivalent`
+  applied to $`k`, $`S`, $`a`, $`b`: $`a \cdot c = b \cdot c` for every class $`c`, an equivalence
   relation.
-* `Chow.Num k S`: line-bundle classes modulo numerical equivalence, with the descents
-  `Chow.Num.lift` and `Chow.Num.lift₂` of functions invariant under numerical equivalence and
-  `Chow.Num.intersectionNumber`, the descended pairing, which separates points
-  (`Chow.Num.ext_intersectionNumber`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.Num)}`Chow.Num` applied to $`k` and $`S`:
+  line-bundle classes modulo numerical equivalence, with the descents
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.Num.lift)}`Chow.Num.lift` and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.Num.lift₂)}`Chow.Num.lift₂` of functions
+  invariant under numerical equivalence and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.Num.intersectionNumber)}`Chow.Num.intersectionNumber`,
+  the descended pairing, which separates points
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.Num.ext_intersectionNumber)}`Chow.Num.ext_intersectionNumber`).
 
 ## Implementation notes
 
-The definitions impose no hypothesis on `S`; outside the case of a scheme proper over `k` of
-dimension at most two, `χ` has the junk values of `Scheme.Modules.eulerCharBelow`. The pairing is
-the surface (degree two) pairing: on a proper scheme of dimension at most one, `χ(L)` is affine in
-the degree of `L`, so the pairing vanishes identically and `Num` is a single point. So
-`NumericallyEquivalent` and `Num` are only meaningful on surfaces. The
-bilinearity of the pairing, and with it the group structure on `Num`, rest on the numerical
-polynomial of Stacks, Lemma 33.45.1 (0BEM), and are not part of this file; so `Num` is the
-quotient type of the setoid of numerical equivalence.
+The definitions impose no hypothesis on $`S`; outside the case of a scheme proper over $`k` of
+dimension at most two, $`\chi` has the junk values of
+{name (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow)}`Scheme.Modules.eulerCharBelow`. The
+pairing is the surface (degree two) pairing: on a proper scheme of dimension at most one, $`\chi(L)`
+is affine in the degree of $`L`, so the pairing vanishes identically and
+{forward (full := TauCeti.AlgebraicGeometry.Chow.Num)}`Num` is a single point. So
+{forward (full := TauCeti.AlgebraicGeometry.Chow.NumericallyEquivalent)}`NumericallyEquivalent` and
+{forward (full := TauCeti.AlgebraicGeometry.Chow.Num)}`Num` are only meaningful on surfaces. The
+bilinearity of the pairing, and with it the group structure on
+{forward (full := TauCeti.AlgebraicGeometry.Chow.Num)}`Num`, rest on the numerical polynomial of
+Stacks, Lemma 33.45.1 (0BEM), and are not part of this file; so
+{forward (full := TauCeti.AlgebraicGeometry.Chow.Num)}`Num` is the quotient type of the setoid of
+numerical equivalence.
 -/
 
 public section
@@ -64,11 +90,12 @@ namespace TauCeti.AlgebraicGeometry.Chow
 
 variable (k : Type u) [Field k] (S : Scheme.{u}) [S.Over (Spec (.of k))]
 
-/-- The intersection number `L · M := χ(𝒪_S) − χ(L⁻¹) − χ(M⁻¹) + χ(L⁻¹ ⊗ M⁻¹)` of invertible
-sheaves on a scheme over a field, with `χ = Σ_{i<3} (−1)ⁱ dim_k Hⁱ`. For `S` proper over `k` of
-dimension at most two it is the coefficient of `n₁n₂` in the numerical polynomial
-`χ(S, L^{⊗n₁} ⊗ M^{⊗n₂})`, the intersection number `(L · M · S)` of Stacks, Definition 33.45.3
-(0BEP), with Lemma 33.45.1 (0BEM). -/
+/-- The intersection number
+$`L \cdot M := \chi(\mathcal{O}_S) - \chi(L^{-1}) - \chi(M^{-1}) + \chi(L^{-1} \otimes M^{-1})` of
+invertible sheaves on a scheme over a field, with $`\chi = \Sigma_{i<3} (-1)^i \dim_k H^i`. For
+{lean}`S` proper over {lean}`k` of dimension at most two it is the coefficient of $`n_1n_2` in the
+numerical polynomial $`\chi(S, L^{\otimes n_1} \otimes M^{\otimes n_2})`, the intersection number
+$`(L \cdot M \cdot S)` of Stacks, Definition 33.45.3 (0BEP), with Lemma 33.45.1 (0BEM). -/
 @[stacks 0BEP "for d = 2 and F = 𝒪_S, via the second difference of χ"]
 def intersectionNumber (L M : InvertibleSheaf S) : ℤ :=
   Scheme.Modules.eulerCharBelow k S (InvertibleSheaf.trivial S).obj 3 -
@@ -136,8 +163,8 @@ lemma intersectionNumber_trivial_right (L : InvertibleSheaf S) :
 
 variable (k S)
 
-/-- The surface intersection pairing on the Picard group `LineBundleClass S`, descended from
-`Chow.intersectionNumber`. -/
+/-- The surface intersection pairing on the Picard group {lean}`LineBundleClass S`, descended from
+{name}`Chow.intersectionNumber`. -/
 def classIntersectionNumber (a b : LineBundleClass S) : ℤ :=
   LineBundleClass.lift
     (fun L ↦ LineBundleClass.lift (intersectionNumber k S L)
@@ -177,8 +204,8 @@ lemma classIntersectionNumber_one_right (a : LineBundleClass S) :
     classIntersectionNumber k S a 1 = 0 := by
   rw [classIntersectionNumber_comm, classIntersectionNumber_one_left]
 
-/-- The intersection pairing on the Picard group in terms of the truncated Euler characteristic
-of line-bundle classes: `a · b = χ(1) − χ(a⁻¹) − χ(b⁻¹) + χ(a⁻¹ b⁻¹)`. -/
+/-- The intersection pairing on the Picard group in terms of the truncated Euler characteristic of
+line-bundle classes: $`a \cdot b = \chi(1) - \chi(a^{-1}) - \chi(b^{-1}) + \chi(a^{-1} b^{-1})`. -/
 lemma classIntersectionNumber_eq (a b : LineBundleClass S) :
     classIntersectionNumber k S a b =
       LineBundleClass.eulerCharBelow k (1 : LineBundleClass S) 3 -
@@ -209,9 +236,9 @@ theorem classIntersectionNumber_pullback_of_eulerCharBelow {T : Scheme.{u}} [T.O
 variable (k S)
 
 /-- Two line-bundle classes are numerically equivalent when they have the same surface
-intersection number `Chow.classIntersectionNumber` with every line-bundle class (Hartshorne,
-*Algebraic Geometry*, §V.1). On a smooth proper surface of pure dimension two this agrees with
-numerical equivalence in the sense of Fulton, *Intersection Theory*, §19.1. -/
+intersection number {name}`Chow.classIntersectionNumber` with every line-bundle class (Hartshorne,
+_Algebraic Geometry_, §V.1). On a smooth proper surface of pure dimension two this agrees with
+numerical equivalence in the sense of Fulton, _Intersection Theory_, §19.1. -/
 def NumericallyEquivalent (a b : LineBundleClass S) : Prop :=
   ∀ c, classIntersectionNumber k S a c = classIntersectionNumber k S b c
 
@@ -278,8 +305,8 @@ private def numericalSetoid : Setoid (LineBundleClass S) where
   iseqv := numericallyEquivalent_equivalence
 
 /-- Line-bundle classes modulo numerical equivalence for the surface pairing
-`Chow.classIntersectionNumber` (Hartshorne, *Algebraic Geometry*, §V.1); on a smooth proper
-surface of pure dimension two this is the group of Fulton, *Intersection Theory*, §19.1. -/
+{name}`Chow.classIntersectionNumber` (Hartshorne, _Algebraic Geometry_, §V.1); on a smooth proper
+surface of pure dimension two this is the group of Fulton, _Intersection Theory_, §19.1. -/
 def Num : Type _ :=
   Quotient (numericalSetoid k S)
 

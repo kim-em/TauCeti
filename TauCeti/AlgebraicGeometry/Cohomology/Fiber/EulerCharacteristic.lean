@@ -11,58 +11,64 @@ public import TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic
 import Mathlib.AlgebraicGeometry.Morphisms.Affine
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.AlgebraicGeometry.Cohomology.QuasiSeparated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local constancy of the Euler characteristic on the fibres
 
-Let `R` be a Noetherian ring, `X` a scheme over `R` and `M` a quasi-coherent sheaf on `X` which
-is flat over `R` and whose cohomology modules `Hⁿ(X, M)` are finitely generated, as for a
-coherent sheaf flat over `R` on a proper scheme. For a prime `p` of `R`, write
-`X_p = X ×_R κ(p)` for the fibre and `M_p` for the pullback of `M` to it. Then the Euler
-characteristic `p ↦ χ(X_p, M_p) = ∑ᵢ (-1)ⁱ dim_{κ(p)} Hⁱ(X_p, M_p)` is a locally constant
-function on `Spec R`, although the individual dimensions `dim_{κ(p)} Hⁱ(X_p, M_p)` are in general
-only upper semicontinuous
-(`TauCeti.AlgebraicGeometry.upperSemicontinuous_finrank_cohomology_fiber`).
-In particular it is constant when `Spec R` is connected.
+Let $`R` be a Noetherian ring, $`X` a scheme over $`R` and $`M` a quasi-coherent sheaf on $`X` which
+is flat over $`R` and whose cohomology modules $`H^n(X, M)` are finitely generated, as for a
+coherent sheaf flat over $`R` on a proper scheme. For a prime $`p` of $`R`, write
+$`X_p = X \times_R \kappa(p)` for the fibre and $`M_p` for the pullback of $`M` to it. Then the
+Euler characteristic $`p \mapsto \chi(X_p, M_p) = \sum_i (-1)^i \dim_{\kappa(p)} H^i(X_p, M_p)` is a
+locally constant function on $`\operatorname{Spec} R`, although the individual dimensions
+$`\dim_{\kappa(p)} H^i(X_p, M_p)` are in general only upper semicontinuous
+({name (scope := "TauCeti.AlgebraicGeometry.Cohomology.Semicontinuity")}`TauCeti.AlgebraicGeometry.upperSemicontinuous_finrank_cohomology_fiber`).
+In particular it is constant when $`\operatorname{Spec} R` is connected.
 
-The cohomology of every fibre is computed by a single bounded complex `P` of finite projective
-`R`-modules, `Hⁱ(X_p, M_p) ≅ Hⁱ(κ(p) ⊗_R P)`
-(`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`). By
-Euler–Poincaré over `κ(p)`, the Euler characteristic of `κ(p) ⊗_R P` is the alternating sum of the
-ranks of the terms of `P` at `p`, which are locally constant
-(`CochainComplex.isLocallyConstant_homologyEulerChar_fiber`).
+The cohomology of every fibre is computed by a single bounded complex $`P` of finite projective
+$`R`-modules, $`H^i(X_p, M_p) \cong H^i(\kappa(p) \otimes_R P)`
+({name}`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`). By
+Euler–Poincaré over $`\kappa(p)`, the Euler characteristic of $`\kappa(p) \otimes_R P` is the
+alternating sum of the ranks of the terms of $`P` at $`p`, which are locally constant
+({name}`CochainComplex.isLocallyConstant_homologyEulerChar_fiber`).
 
 The Euler characteristic is read as the truncated alternating sum
-`Scheme.Modules.eulerCharBelow κ(p) X_p M_p n = ∑_{i < n} (-1)ⁱ dim_{κ(p)} Hⁱ(X_p, M_p)`. This is
-the whole Euler characteristic as soon as the fibre cohomology vanishes in degrees `≥ n`: for
-instance when `X` is covered by `N ≤ n` opens with affine nonempty finite intersections, as in
-`isLocallyConstant_eulerCharBelow_fiber_of_card_le`, or when the fibres are curves and
-`n = 2`. The truncated sum is not locally constant without such a vanishing: for `n = 1` it is
-`dim H⁰(X_p, M_p)`, which jumps in general.
+$`\operatorname{eulerCharBelow}(\kappa(p), X_p, M_p, n) = \sum_{i < n} (-1)^i \dim_{\kappa(p)} H^i(X_p, M_p)`.
+This is the whole Euler characteristic as soon as the fibre cohomology vanishes in degrees $`\ge n`:
+for instance when $`X` is covered by $`N \le n` opens with affine nonempty finite intersections, as
+in
+{forward (full := TauCeti.AlgebraicGeometry.isLocallyConstant_eulerCharBelow_fiber_of_card_le)}`isLocallyConstant_eulerCharBelow_fiber_of_card_le`,
+or when the fibres are curves and $`n = 2`. The truncated sum is not locally constant without such a
+vanishing: for $`n = 1` it is $`\dim H^0(X_p, M_p)`, which jumps in general.
 
-If `X` is quasi-compact with affine diagonal, the full alternating sum is locally constant
+If $`X` is quasi-compact with affine diagonal, the full alternating sum is locally constant
 without specifying a cutoff. Vanishing in a common range follows from quasi-compactness and
 quasi-separatedness; the finite projective comparison used for local constancy requires
 the affine diagonal.
 
-The fibres are the concrete pullbacks `pullback (X ↘ Spec R) (Spec κ(p) ⟶ Spec R)`, as in
-`TauCeti.AlgebraicGeometry.upperSemicontinuous_finrank_cohomology_fiber`.
+The fibres are the concrete pullbacks of $`X \to \operatorname{Spec} R` along
+$`\operatorname{Spec} \kappa(p) \to \operatorname{Spec} R`, as in
+{name (scope := "TauCeti.AlgebraicGeometry.Cohomology.Semicontinuity")}`TauCeti.AlgebraicGeometry.upperSemicontinuous_finrank_cohomology_fiber`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isLocallyConstant_eulerCharBelow_fiber_of_card_le`: for a
-  cover of `X` by `N` opens with affine nonempty finite intersections and `N ≤ n`, the Euler
-  characteristic `p ↦ ∑_{i < n} (-1)ⁱ dim_{κ(p)} Hⁱ(X_p, M_p)` is locally constant on `Spec R`.
-* `TauCeti.AlgebraicGeometry.isLocallyConstant_eulerCharBelow_fiber`: for `X`
-  quasi-compact with affine diagonal, the same holds for every `n` beyond which the cohomology of
+* {forward}`TauCeti.AlgebraicGeometry.isLocallyConstant_eulerCharBelow_fiber_of_card_le`: for a
+  cover of $`X` by $`N` opens with affine nonempty finite intersections and $`N \le n`, the Euler
+  characteristic $`p \mapsto \sum_{i < n} (-1)^i \dim_{\kappa(p)} H^i(X_p, M_p)` is locally constant
+  on $`\operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.isLocallyConstant_eulerCharBelow_fiber`: for $`X`
+  quasi-compact with affine diagonal, the same holds for every $`n` beyond which the cohomology of
   every fibre vanishes.
-* `AlgebraicGeometry.Scheme.Modules.isLocallyConstant_finsum_cohomology_fiber`: for `X`
+* {forward}`AlgebraicGeometry.Scheme.Modules.isLocallyConstant_finsum_cohomology_fiber`: for $`X`
   quasi-compact with affine diagonal, the full alternating sum on the fibres is locally constant.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5, Corollary (b).
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem III.12.8 and its proof.
+* D. Mumford, _Abelian Varieties_, §5, Corollary (b).
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem III.12.8 and its proof.
 * [The Stacks Project, Lemma 0B9T](https://stacks.math.columbia.edu/tag/0B9T).
 -/
 
@@ -80,10 +86,11 @@ namespace TauCeti.AlgebraicGeometry
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
   (M : X.Modules) [M.IsQuasicoherent]
 
-/-- For a finite cover `U` of `X` by `N` opens with affine nonempty finite intersections, the
-truncated alternating sum `∑_{i < n} (-1)ⁱ dim Hⁱ(X_p, M_p)` is locally constant in `p` as soon as
-the fibre cohomology vanishes in the degrees `n ≤ m < N`. Beyond `N` it vanishes automatically,
-since the cohomology of every fibre is computed by a complex concentrated in degrees `< N`. -/
+/-- For a finite cover {lean}`U` of {lean}`X` by $`N` opens with affine nonempty finite
+intersections, the truncated alternating sum $`\sum_{i < n} (-1)^i \dim H^i(X_p, M_p)` is locally
+constant in $`p` as soon as the fibre cohomology vanishes in the degrees $`n \le m < N`. Beyond $`N`
+it vanishes automatically, since the cohomology of every fibre is computed by a complex concentrated
+in degrees $`< N`. -/
 private lemma isLocallyConstant_eulerCharBelow_fiber_aux [IsNoetherianRing R]
     {ι : Type u} [Finite ι] (U : ι → X.Opens)
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) (hcover : ⨆ i, U i = ⊤)
@@ -138,12 +145,12 @@ private lemma isLocallyConstant_eulerCharBelow_fiber_aux [IsNoetherianRing R]
   · rw [← hfinrank]
     rfl
 
-/-- **Local constancy of the Euler characteristic on the fibres.** Let `R` be a Noetherian ring,
-`X` a scheme over `R` covered by `N` opens with affine nonempty finite intersections, and `M` a
-quasi-coherent sheaf on `X` with stalks flat over `R` and finitely generated cohomology modules.
-Then for every `n ≥ N` the Euler characteristic
-`p ↦ χ(X_p, M_p) = ∑_{i < n} (-1)ⁱ dim_{κ(p)} Hⁱ(X_p, M_p)` of the fibres `X_p = X ×_R κ(p)` is a
-locally constant function on `Spec R`. -/
+/-- *Local constancy of the Euler characteristic on the fibres.* Let {lean}`R` be a Noetherian ring,
+{lean}`X` a scheme over {lean}`R` covered by $`N` opens with affine nonempty finite intersections,
+and {lean}`M` a quasi-coherent sheaf on {lean}`X` with stalks flat over {lean}`R` and finitely
+generated cohomology modules. Then for every $`n \ge N` the Euler characteristic
+$`p \mapsto \chi(X_p, M_p) = \sum_{i < n} (-1)^i \dim_{\kappa(p)} H^i(X_p, M_p)` of the fibres
+$`X_p = X \times_R \kappa(p)` is a locally constant function on $`\operatorname{Spec} R`. -/
 theorem isLocallyConstant_eulerCharBelow_fiber_of_card_le [IsNoetherianRing R]
     {ι : Type u} [Finite ι] (U : ι → X.Opens)
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) (hcover : ⨆ i, U i = ⊤)
@@ -157,12 +164,13 @@ theorem isLocallyConstant_eulerCharBelow_fiber_of_card_le [IsNoetherianRing R]
   isLocallyConstant_eulerCharBelow_fiber_aux M U hU hcover hM hfin n
     fun _ _ h₁ h₂ ↦ absurd (h₂.trans_le hn) (not_lt.mpr h₁)
 
-/-- **Local constancy of the Euler characteristic on the fibres.** Let `R` be a Noetherian ring,
-`X` a quasi-compact scheme over `R` with affine diagonal, for instance a separated one, and `M` a
-quasi-coherent sheaf on `X` with stalks flat over `R` and finitely generated cohomology modules.
-If the cohomology of every fibre `X_p = X ×_R κ(p)` vanishes in degrees `≥ n`, then its Euler
-characteristic `p ↦ χ(X_p, M_p) = ∑_{i < n} (-1)ⁱ dim_{κ(p)} Hⁱ(X_p, M_p)` is a locally constant
-function on `Spec R`. -/
+/-- *Local constancy of the Euler characteristic on the fibres.* Let {lean}`R` be a Noetherian ring,
+{lean}`X` a quasi-compact scheme over {lean}`R` with affine diagonal, for instance a separated one,
+and {lean}`M` a quasi-coherent sheaf on {lean}`X` with stalks flat over {lean}`R` and finitely
+generated cohomology modules. If the cohomology of every fibre $`X_p = X \times_R \kappa(p)`
+vanishes in degrees $`\ge n`, then its Euler characteristic
+$`p \mapsto \chi(X_p, M_p) = \sum_{i < n} (-1)^i \dim_{\kappa(p)} H^i(X_p, M_p)` is a locally
+constant function on $`\operatorname{Spec} R`. -/
 theorem isLocallyConstant_eulerCharBelow_fiber [IsNoetherianRing R] [CompactSpace X]
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     (hM : ∀ x : X, Module.Flat R (M.presheaf.stalk x))
@@ -179,7 +187,7 @@ theorem isLocallyConstant_eulerCharBelow_fiber [IsNoetherianRing R] [CompactSpac
   exact isLocallyConstant_eulerCharBelow_fiber_aux M U hU hcover hM hfin n
     fun p m h _ ↦ hn p m h
 
-/-- Let `X` be quasi-compact with affine diagonal over a Noetherian affine base. For a
+/-- Let {lean}`X` be quasi-compact with affine diagonal over a Noetherian affine base. For a
 relatively flat quasi-coherent sheaf with finitely generated cohomology, the full alternating
 sum of the fibre cohomology dimensions is locally constant. A common bound for all fibres
 ensures that this sum is finite at each point. -/

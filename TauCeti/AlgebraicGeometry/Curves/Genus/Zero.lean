@@ -25,77 +25,82 @@ import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 import TauCeti.AlgebraicGeometry.RationalPoint.Image
 import TauCeti.AlgebraicGeometry.Scheme.Place.Proper
 import TauCeti.FieldTheory.FunctionField.Consequences.SeparablePlace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves of genus zero and the projective line
 
-Let `X` be a regular proper curve over a field `k`, that is, a curve over `k` whose local rings at
-its codimension-one points are discrete valuation rings, and suppose that `k` is integrally closed
-in the function field `k(X)`. If `X` has genus zero, `dim_k H¹(X, 𝒪_X) = 0`, and carries a divisor
-of degree one, for instance the prime divisor of a `k`-rational point, then **`X` is the projective
-line**: there is an isomorphism `X ≅ ℙ¹_k` over `k`. For a `k`-rational point the hypothesis on `k`
-is automatic: a rational point forces `k` to be integrally closed in `k(X)`
-(`AlgebraicGeometry.Scheme.isIntegrallyClosedIn_functionField_of_section`).
+Let $`X` be a regular proper curve over a field $`k`, that is, a curve over $`k` whose local rings
+at its codimension-one points are discrete valuation rings, and suppose that $`k` is integrally
+closed in the function field $`k(X)`. If $`X` has genus zero, $`\dim_k H^1(X, \mathcal{O}_X) = 0`,
+and carries a divisor of degree one, for instance the prime divisor of a $`k`-rational point, then
+*$`X` is the projective line*: there is an isomorphism $`X \cong \mathbb{P}^1_k` over $`k`. For a
+$`k`-rational point the hypothesis on $`k` is automatic: a rational point forces $`k` to be
+integrally closed in $`k(X)`
+({name}`AlgebraicGeometry.Scheme.isIntegrallyClosedIn_functionField_of_section`).
 
-This is the geometric form of Stichtenoth's Proposition 1.6.3. The genus of `X` is the genus of
-`k(X)` (`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.genus_eq_genus_functionField`), and a divisor
-of degree one on `X` is a divisor of degree one of `k(X)`, so the function field is rational
-(`TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`). A `k`-isomorphism
-`k(t) ≃ k(X)` then induces an isomorphism `X ≅ ℙ¹_k` over `k`
-(`AlgebraicGeometry.Scheme.isoProjectiveLine`).
+This is the geometric form of Stichtenoth's Proposition 1.6.3. The genus of $`X` is the genus of
+$`k(X)` ({name}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.genus_eq_genus_functionField`), and a
+divisor of degree one on $`X` is a divisor of degree one of $`k(X)`, so the function field is
+rational ({name}`TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`). A
+$`k`-isomorphism $`k(t) \simeq k(X)` then induces an isomorphism $`X \cong \mathbb{P}^1_k` over $`k`
+({name}`AlgebraicGeometry.Scheme.isoProjectiveLine`).
 
 Over an algebraically closed field no regularity hypothesis is needed: a curve of arithmetic genus
 zero is regular, because normalization cannot lower its genus
-(`AlgebraicGeometry.Scheme.isRegular_of_genus_eq_zero`), and it has a rational point. So a curve
-over an algebraically closed field has genus zero exactly when it is the projective line.
+({name}`AlgebraicGeometry.Scheme.isRegular_of_genus_eq_zero`), and it has a rational point. So a
+curve over an algebraically closed field has genus zero exactly when it is the projective line.
 
 Over an arbitrary field, genus zero alone does not suffice: the function field of a conic without
 rational points has genus zero but no divisor of degree one
-(`TauCeti.not_exists_divisor_degree_eq_one_of_sq_add_sq_add_one_eq_zero`).
+({name (scope := "TauCeti.FieldTheory.FunctionField.Consequences.Conic")}`TauCeti.not_exists_divisor_degree_eq_one_of_sq_add_sq_add_one_eq_zero`).
 
-It does suffice after a separable extension of degree at most two, for smooth curves. Let `X` be a
-smooth proper geometrically integral curve of genus zero over `k`. Its function field has exact
-constant field `k` and a separating element, since the differentials `Ω_{k(X)/k}` are the generic
-stalk of the invertible sheaf `Ω_{X/k}`, so it has a place of degree at most two whose residue field
-is separable over `k` (`TauCeti.exists_place_degree_le_two_and_isSeparable_of_genus_eq_zero`). That
-place is the place of a closed point `x` of `X`, with the same residue field. Over any extension
-`K` of `k` into which `κ(x)` embeds, the base change `X_K` is again smooth, proper, geometrically
-integral and of genus zero, and it has a `K`-rational point, so it is `ℙ¹_K`. Taking `K = κ(x)`,
-`X` becomes the projective line over a separable extension of degree at most two.
+It does suffice after a separable extension of degree at most two, for smooth curves. Let $`X` be a
+smooth proper geometrically integral curve of genus zero over $`k`. Its function field has exact
+constant field $`k` and a separating element, since the differentials $`\Omega_{k(X)/k}` are the
+generic stalk of the invertible sheaf $`\Omega_{X/k}`, so it has a place of degree at most two whose
+residue field is separable over $`k`
+({name}`TauCeti.exists_place_degree_le_two_and_isSeparable_of_genus_eq_zero`). That place is the
+place of a closed point $`x` of $`X`, with the same residue field. Over any extension $`K` of $`k`
+into which $`\kappa(x)` embeds, the base change $`X_K` is again smooth, proper, geometrically
+integral and of genus zero, and it has a $`K`-rational point, so it is $`\mathbb{P}^1_K`. Taking
+$`K = \kappa(x)`, $`X` becomes the projective line over a separable extension of degree at most two.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`:
+* {forward}`AlgebraicGeometry.Scheme.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`:
   a regular proper curve of genus zero with a divisor of degree one has rational function field.
-* `AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_divisor_degree_eq_one`:
-  such a curve is isomorphic to `ℙ¹_k` over `k`.
-* `AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_section`: a regular
-  proper curve of genus zero with a `k`-rational point is isomorphic to `ℙ¹_k`, with no hypothesis
-  on the constants.
-* `AlgebraicGeometry.Scheme.finrank_cohomology_one_trivial_eq_zero_iff_exists_iso_projectiveLine`:
+* {forward}`AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_divisor_degree_eq_one`:
+  such a curve is isomorphic to $`\mathbb{P}^1_k` over $`k`.
+* {forward}`AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_genus_eq_zero_of_section`: a
+  regular proper curve of genus zero with a $`k`-rational point is isomorphic to $`\mathbb{P}^1_k`,
+  with no hypothesis on the constants.
+* {forward}`AlgebraicGeometry.Scheme.finrank_cohomology_one_trivial_eq_zero_iff_exists_iso_projectiveLine`:
   over an algebraically closed field, a curve has genus zero if and only if it is isomorphic to
-  `ℙ¹_k` over `k`.
-* `AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_isPullback_of_genus_eq_zero`: a smooth
-  proper geometrically integral curve of genus zero becomes `ℙ¹_K` over every extension `K` in which
-  it has a point.
-* `AlgebraicGeometry.Scheme.exists_finrank_residueField_le_two_and_isSeparable_of_genus_eq_zero`:
-  such a curve has a point whose residue field is separable of degree at most two over `k`.
-* `AlgebraicGeometry.Scheme.exists_finrank_le_two_and_iso_projectiveLine_of_genus_eq_zero`: such a
-  curve becomes `ℙ¹_K` over a separable extension `K / k` of degree at most two.
+  $`\mathbb{P}^1_k` over $`k`.
+* {forward}`AlgebraicGeometry.Scheme.exists_iso_projectiveLine_of_isPullback_of_genus_eq_zero`: a
+  smooth proper geometrically integral curve of genus zero becomes $`\mathbb{P}^1_K` over every
+  extension $`K` in which it has a point.
+* {forward}`AlgebraicGeometry.Scheme.exists_finrank_residueField_le_two_and_isSeparable_of_genus_eq_zero`:
+  such a curve has a point whose residue field is separable of degree at most two over $`k`.
+* {forward}`AlgebraicGeometry.Scheme.exists_finrank_le_two_and_iso_projectiveLine_of_genus_eq_zero`:
+  such a curve becomes $`\mathbb{P}^1_K` over a separable extension $`K / k` of degree at most two.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 1.6.3 and Remark 1.6.4.
 * [The Stacks Project, Chapter 55, Semistable Reduction](https://stacks.math.columbia.edu/tag/0C2P),
   the case of genus zero.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Corollary I.6.12 and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Corollary I.6.12 and
   Example IV.1.3.5.
 * [The Stacks Project, Section 53.10](https://stacks.math.columbia.edu/tag/0C6L), curves of genus
   zero.
 * The case of an algebraically closed field is adapted from
   [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/Curves/GenusZero.lean`.
+  the file QPainleve/AlgebraicGeometry/Curves/GenusZero.lean.
 -/
 
 public section
@@ -112,10 +117,10 @@ variable {k : Type u} [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))] [X.IsCu
 
 /-! ### Curves of genus zero -/
 
-/-- **A curve of genus zero with a divisor of degree one has rational function field.** Let `X` be
-a regular proper curve over `k`, with `k` integrally closed in `k(X)`. If `dim_k H¹(X, 𝒪_X) = 0`
-and some divisor on `X` has degree one, then `k(X)` is `k`-isomorphic to the rational function
-field `k(t)`. -/
+/-- *A curve of genus zero with a divisor of degree one has rational function field.* Let {lean}`X`
+be a regular proper curve over {lean}`k`, with {lean}`k` integrally closed in $`k(X)`. If
+$`\dim_k H^1(X, \mathcal{O}_X) = 0` and some divisor on {lean}`X` has degree one, then $`k(X)` is
+{lean}`k`-isomorphic to the rational function field $`k(t)`. -/
 theorem nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one
     (hk : IsIntegrallyClosedIn k X.functionField)
     (hg : finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0)
@@ -134,10 +139,11 @@ theorem nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one
     ⟨SchemeWeilDivisor.equivFunctionFieldDivisor hex hdim D, by
       rw [SchemeWeilDivisor.degree_equivFunctionFieldDivisor, hD]⟩
 
-/-- **A curve of genus zero with a divisor of degree one is the projective line.** Let `X` be a
-regular proper curve over `k`, with `k` integrally closed in `k(X)`. If `dim_k H¹(X, 𝒪_X) = 0` and
-some divisor on `X` has degree one, for instance the prime divisor of a `k`-rational point, then
-`X` is isomorphic to `ℙ¹_k` over `k`. -/
+/-- *A curve of genus zero with a divisor of degree one is the projective line.* Let {lean}`X` be a
+regular proper curve over {lean}`k`, with {lean}`k` integrally closed in $`k(X)`. If
+$`\dim_k H^1(X, \mathcal{O}_X) = 0` and some divisor on {lean}`X` has degree one, for instance the
+prime divisor of a {lean}`k`-rational point, then {lean}`X` is isomorphic to $`\mathbb{P}^1_k` over
+{lean}`k`. -/
 theorem exists_iso_projectiveLine_of_genus_eq_zero_of_divisor_degree_eq_one
     (hk : IsIntegrallyClosedIn k X.functionField)
     (hg : finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0)
@@ -146,10 +152,11 @@ theorem exists_iso_projectiveLine_of_genus_eq_zero_of_divisor_degree_eq_one
   obtain ⟨e⟩ := X.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one hk hg hD
   exact ⟨X.isoProjectiveLine e.symm, inferInstance⟩
 
-/-- **A curve of genus zero with a rational point is the projective line.** Let `X` be a regular
-proper curve over `k`. If `dim_k H¹(X, 𝒪_X) = 0` and `X` has a `k`-rational point, then `X` is
-isomorphic to `ℙ¹_k` over `k`. No hypothesis on the constants is needed: the rational point forces
-`k` to be integrally closed in `k(X)` (`Scheme.isIntegrallyClosedIn_functionField_of_section`). -/
+/-- *A curve of genus zero with a rational point is the projective line.* Let {lean}`X` be a regular
+proper curve over {lean}`k`. If $`\dim_k H^1(X, \mathcal{O}_X) = 0` and {lean}`X` has a
+{lean}`k`-rational point, then {lean}`X` is isomorphic to $`\mathbb{P}^1_k` over {lean}`k`. No
+hypothesis on the constants is needed: the rational point forces {lean}`k` to be integrally closed
+in $`k(X)` ({name}`Scheme.isIntegrallyClosedIn_functionField_of_section`). -/
 theorem exists_iso_projectiveLine_of_genus_eq_zero_of_section
     (hg : finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0)
     {s : Spec (.of k) ⟶ X} (hs : s ≫ (X ↘ Spec (.of k)) = 𝟙 _) :
@@ -170,10 +177,10 @@ universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   [X.IsCurveOver k]
 
-/-- **Curves of genus zero over an algebraically closed field.** A curve `X` over an algebraically
-closed field `k` has arithmetic genus zero, `dim_k H¹(X, 𝒪_X) = 0`, if and only if it is
-isomorphic to `ℙ¹_k` over `k`. No regularity is assumed: a curve of genus zero is regular
-(`AlgebraicGeometry.Scheme.isRegular_of_genus_eq_zero`). -/
+/-- *Curves of genus zero over an algebraically closed field.* A curve {lean}`X` over an
+algebraically closed field {lean}`k` has arithmetic genus zero, $`\dim_k H^1(X, \mathcal{O}_X) = 0`,
+if and only if it is isomorphic to $`\mathbb{P}^1_k` over {lean}`k`. No regularity is assumed: a
+curve of genus zero is regular ({name}`AlgebraicGeometry.Scheme.isRegular_of_genus_eq_zero`). -/
 theorem finrank_cohomology_one_trivial_eq_zero_iff_exists_iso_projectiveLine :
     finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0 ↔
       ∃ e : X ≅ projectiveLine k, e.hom.IsOver (Spec (.of k)) := by
@@ -198,11 +205,12 @@ variable {k : Type u} [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
   [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
   [GeometricallyIntegral (X ↘ Spec (.of k))]
 
-/-- **A smooth curve of genus zero is the projective line over every field in which it has a
-point.** Let `X` be a smooth proper geometrically integral curve over `k` with
-`dim_k H¹(X, 𝒪_X) = 0`, let `K / k` be a field extension and `Y = X ×_k K`. If some point `x` of
-`X` has residue field `κ(x)` embedding into `K` over `k`, that is, if `X` has a `K`-valued point,
-then `Y` is isomorphic to `ℙ¹_K` over `K`. -/
+/-- *A smooth curve of genus zero is the projective line over every field in which it has a point.*
+Let {lean}`X` be a smooth proper geometrically integral curve over {lean}`k` with
+$`\dim_k H^1(X, \mathcal{O}_X) = 0`, let $`K / k` be a field extension and $`Y = X \times_k K`. If
+some point {lean}`x` of {lean}`X` has residue field $`\kappa(x)` embedding into {lean}`K` over
+{lean}`k`, that is, if {lean}`X` has a {lean}`K`-valued point, then {lean}`Y` is isomorphic to
+$`\mathbb{P}^1_K` over {lean}`K`. -/
 theorem exists_iso_projectiveLine_of_isPullback_of_genus_eq_zero {K : Type u} [Field K]
     [Algebra k K] {Y : Scheme.{u}} [Y.Over (Spec (.of K))] {g : Y ⟶ X}
     (H : IsPullback g (Y ↘ Spec (.of K)) (X ↘ Spec (.of k))
@@ -231,10 +239,10 @@ theorem exists_iso_projectiveLine_of_isPullback_of_genus_eq_zero {K : Type u} [F
     (H.lift_snd _ (𝟙 _) (by rw [hp, Category.id_comp]))
   rw [finrank_cohomology_one_trivial_eq_of_isPullback_of_smooth H, hg]
 
-/-- **A smooth curve of genus zero has a point of degree at most two with separable residue
-field.** Let `X` be a smooth proper geometrically integral curve over `k` with
-`dim_k H¹(X, 𝒪_X) = 0`. Then some point `x` of `X` has residue field `κ(x)` a separable extension of
-`k` of degree at most two. -/
+/-- *A smooth curve of genus zero has a point of degree at most two with separable residue field.*
+Let {lean}`X` be a smooth proper geometrically integral curve over {lean}`k` with
+$`\dim_k H^1(X, \mathcal{O}_X) = 0`. Then some point $`x` of {lean}`X` has residue field
+$`\kappa(x)` a separable extension of {lean}`k` of degree at most two. -/
 theorem exists_finrank_residueField_le_two_and_isSeparable_of_genus_eq_zero
     (hg : finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0) :
     ∃ x : X, FiniteDimensional k (X.residueField x) ∧ finrank k (X.residueField x) ≤ 2 ∧
@@ -256,10 +264,10 @@ theorem exists_finrank_residueField_le_two_and_isSeparable_of_genus_eq_zero
   obtain ⟨x, h₁, h₂, h₃⟩ := X.exists_finrank_residueField_eq_degree_and_isSeparable P
   exact ⟨x, h₁, h₂ ▸ hP, h₃⟩
 
-/-- **A smooth curve of genus zero becomes the projective line over a separable extension of
-degree at most two.** Let `X` be a smooth proper geometrically integral curve over `k` with
-`dim_k H¹(X, 𝒪_X) = 0`. Then there is a separable extension `K / k` of degree at most two such that
-`X ×_k K` is isomorphic to `ℙ¹_K` over `K`. -/
+/-- *A smooth curve of genus zero becomes the projective line over a separable extension of degree
+at most two.* Let {lean}`X` be a smooth proper geometrically integral curve over {lean}`k` with
+$`\dim_k H^1(X, \mathcal{O}_X) = 0`. Then there is a separable extension $`K / k` of degree at most
+two such that $`X \times_k K` is isomorphic to $`\mathbb{P}^1_K` over $`K`. -/
 theorem exists_finrank_le_two_and_iso_projectiveLine_of_genus_eq_zero
     (hg : finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K), FiniteDimensional k K ∧ finrank k K ≤ 2 ∧

@@ -7,20 +7,22 @@ module
 
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Picard
 
+set_option doc.verso true
+
 /-!
 # Cartier divisors with trivial line bundle
 
-On an integral scheme, `𝒪_X(D)` is trivial if and only if `D` is principal.
+On an integral scheme, $`\mathcal{O}_X(D)` is trivial if and only if $`D` is principal.
 This identifies the kernel of the Cartier-divisor-to-line-bundle-class map, the
 injectivity input to the Cartier class group–Picard group dictionary.
 
-A global basis of `𝒪_X(D)` gives a nonzero rational function `q`. On an open set
-with local equation `f`, both `q` and `f⁻¹` generate the same free rank-one module,
-so `f q` is a regular unit. Thus `D` is the principal divisor of `q⁻¹`.
+A global basis of $`\mathcal{O}_X(D)` gives a nonzero rational function $`q`. On an open set
+with local equation $`f`, both $`q` and $`f^{-1}` generate the same free rank-one module,
+so $`f q` is a regular unit. Thus $`D` is the principal divisor of $`q^{-1}`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.6.15.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.6.15.
 -/
 
 public section
@@ -37,7 +39,7 @@ variable {X : Scheme.{u}} [IsIntegral X] {D : CartierDivisor X}
 
 open _root_.AlgebraicGeometry.Scheme.Modules
 
-/-- A local equation times a global basis of `𝒪_X(D)`, viewed as a rational function,
+/-- A local equation times a global basis of $`\mathcal{O}_X(D)`, viewed as a rational function,
 is a regular unit. -/
 private lemma exists_unit_of_unitIsoSheaf
     (e : (𝟙_ X.Modules) ≅ D.sheaf)
@@ -75,7 +77,7 @@ private lemma exists_unit_of_unitIsoSheaf
         simp
   exact ⟨Units.mkOfMulEqOne a b hab, ha⟩
 
-/-- **A Cartier divisor with trivial associated line bundle is principal.**
+/-- *A Cartier divisor with trivial associated line bundle is principal.*
 No Noetherian, dimension, or regularity hypothesis is needed. -/
 theorem exists_principalCartierDivisor_eq_of_nonempty_iso
     (h : Nonempty ((𝟙_ X.Modules) ≅ D.sheaf)) :
@@ -113,8 +115,8 @@ theorem exists_principalCartierDivisor_eq_of_nonempty_iso
   rw [hr]
   exact mul_inv_cancel_right₀ hq _
 
-/-- **The kernel of the Cartier-divisor-to-line-bundle-class map consists of principal
-Cartier divisors.** -/
+/-- *The kernel of the Cartier-divisor-to-line-bundle-class map consists of principal
+Cartier divisors.* -/
 theorem toLineBundleClass_eq_one_iff :
     D.toLineBundleClass = 1 ↔ ∃ f : X.functionFieldˣ, principalCartierDivisor X f = D := by
   constructor

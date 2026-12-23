@@ -10,6 +10,8 @@ public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Topology.Maps.Basic
 
+set_option doc.verso true
+
 /-!
 # Descent of fibre cohomology loci
 

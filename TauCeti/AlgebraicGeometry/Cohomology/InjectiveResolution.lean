@@ -11,17 +11,20 @@ public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.CategoryTheory.Abelian.Injective.Resolution.Basic
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.AcyclicResolution
 import TauCeti.AlgebraicGeometry.Cohomology.Flasque
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module-injective resolutions and cohomology presheaves
 
 The underlying abelian sheaves of an injective resolution of scheme modules are flasque.
-Consequently, the homology of its complex of abelian presheaves computes the cohomology
-presheaf of the coefficient module. The comparison is natural in maps of resolutions, and sends
-the homology class of a cycle to its class `CategoryTheory.Sheaf.H'.resolutionClass`
-(`CategoryTheory.InjectiveResolution.cohomologyPresheafIso_hom_app_homologyπ_apply`). After an exact
-functor, global functions act on these classes by multiplication of sections
-(`AlgebraicGeometry.Scheme.Modules.cohomologyOnMap_globalSectionsSmul_resolutionClass`).
+Consequently, the homology of its complex of abelian presheaves computes the cohomology presheaf of
+the coefficient module. The comparison is natural in maps of resolutions, and sends the homology
+class of a cycle to its class {name}`CategoryTheory.Sheaf.H'.resolutionClass`
+({forward}`CategoryTheory.InjectiveResolution.cohomologyPresheafIso_hom_app_homologyπ_apply`). After
+an exact functor, global functions act on these classes by multiplication of sections
+({forward}`AlgebraicGeometry.Scheme.Modules.cohomologyOnMap_globalSectionsSmul_resolutionClass`).
 -/
 
 public section
@@ -90,8 +93,8 @@ lemma cohomologyPresheafIso_naturality
       exact (toSheaf X).map_comp _ _ |>.symm.trans
         ((congrArg (toSheaf X).map hψ).trans ((toSheaf X).map_comp _ _)))
 
-/-- Under `cohomologyPresheafIso`, the homology class of a cycle `s ∈ Pⁿ(U)` is its class
-`CategoryTheory.Sheaf.H'.resolutionClass` in `Hⁿ(U, M)`. -/
+/-- Under {name}`cohomologyPresheafIso`, the homology class of a cycle $`s \in P^n(U)` is its class
+{name}`CategoryTheory.Sheaf.H'.resolutionClass` in $`H^n(U, M)`. -/
 lemma cohomologyPresheafIso_hom_app_homologyπ_apply (P : InjectiveResolution M) (n : ℕ)
     (U : X.Opensᵒᵖ)
     (z : ((((sheafToPresheaf _ AddCommGrpCat.{u}).mapHomologicalComplex _).obj
@@ -116,10 +119,10 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X Z : Scheme.{u}} (G : X.Modules ⥤ Z.Modules) [G.Additive] [PreservesFiniteLimits G]
   [PreservesFiniteColimits G] {M : X.Modules} (P : InjectiveResolution M)
 
-/-- **Global functions act on classes of sections.** Let `G` be an exact functor from modules on
-`X` to modules on `Z` and `P` an injective resolution of `M`. Multiplication by a global function
-`c` on `Z` sends the class in `Hⁿ(V, G(M))` of a section `u` of `G(Pⁿ)` over `V` to the class of
-`c • u`. -/
+/-- *Global functions act on classes of sections.* Let {lean}`G` be an exact functor from modules on
+{lean}`X` to modules on {lean}`Z` and {lean}`P` an injective resolution of {lean}`M`. Multiplication
+by a global function {lean}`c` on {lean}`Z` sends the class in $`H^n(V, G(M))` of a section
+{lean}`u` of $`G(P^n)` over {lean}`V` to the class of $`c \cdot u`. -/
 lemma cohomologyOnMap_globalSectionsSmul_resolutionClass {n : ℕ} (V : Z.Opens) (c : Γ(Z, ⊤))
     (u : Γ(G.obj (P.cocomplex.X n), V)) (hu : (G.map (P.cocomplex.d n (n + 1))).app V u = 0) :
     cohomologyOnMap ((G.obj M).globalSectionsSmul c) n V

@@ -14,36 +14,42 @@ public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
 import TauCeti.RingTheory.Flat.Extensions
 import TauCeti.RingTheory.Flat.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear two-open computation of first cohomology
 
-For a cover `X = U ∪ V`, the Mayer–Vietoris boundary from sections on `U ∩ V` to
-`H¹(X, M)` is linear over global functions. If first cohomology vanishes on both
-members, it identifies `H¹(X, M)` with the module cokernel of the difference of
+For a cover $`X = U \cup V`, the Mayer–Vietoris boundary from sections on $`U \cap V` to
+$`H^1(X, M)` is linear over global functions. If first cohomology vanishes on both
+members, it identifies $`H^1(X, M)` with the module cokernel of the difference of
 restrictions from the two members, whose range is the sum of the ranges of the two
 restrictions. No acyclicity on the overlap is needed.
 
-This upgrades the additive computation in `SectionsQuotient.Basic` to a linear one,
-so it can be used for dimensions and extension of scalars. For quasi-coherent coefficients,
-affine acyclicity supplies the hypotheses on any two affine opens of any scheme. The
-quotient uses the sign `s| - t|` of the Mayer–Vietoris sequence.
+This upgrades the additive computation in
+{module}`TauCeti.AlgebraicGeometry.Cohomology.SectionsQuotient.Basic` to a linear one, so it can be
+used for dimensions and extension of scalars. For quasi-coherent coefficients, affine acyclicity
+supplies the hypotheses on any two affine opens of any scheme. The quotient uses the sign $`s| - t|`
+of the Mayer–Vietoris sequence.
 
 The restriction and difference maps commute with morphisms of coefficient sheaves
-by `PresheafOfModules.naturality_apply`.
+by {name}`PresheafOfModules.naturality_apply`.
 
-The construction reuses `mayerVietorisSectionClass`, its kernel calculation and
-surjectivity, and Mathlib's linear first isomorphism theorem. It does not assert a comparison of
-Čech complexes or flat base change.
+The construction reuses {name}`TauCeti.CategoryTheory.mayerVietorisSectionClass`, its kernel
+calculation and surjectivity, and Mathlib's linear first isomorphism theorem. It does not assert a
+comparison of Čech complexes or flat base change.
 
-If `H¹(X, M)` itself vanishes, the difference of restrictions is surjective, so the global
-sections `H⁰(X, M)` are the kernel of a surjection `Γ(M, U) × Γ(M, V) → Γ(M, U ∩ V)`. For a scheme
-over a commutative ring `R` whose sections over `U`, `V` and `U ∩ V` are flat `R`-modules, this
-makes `H⁰(X, M)` flat over `R` (`flat_cohomology_zero_of_subsingleton_cohomology_one`).
+If $`H^1(X, M)` itself vanishes, the difference of restrictions is surjective, so the global
+sections $`H^0(X, M)` are the kernel of a surjection
+$`\Gamma(M, U) \times \Gamma(M, V) \to \Gamma(M, U \cap V)`. For a scheme over a commutative ring
+$`R` whose sections over $`U`, $`V` and $`U \cap V` are flat $`R`-modules, this makes $`H^0(X, M)`
+flat over $`R`
+({forward (full := TauCeti.AlgebraicGeometry.flat_cohomology_zero_of_subsingleton_cohomology_one)}`flat_cohomology_zero_of_subsingleton_cohomology_one`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Section 4.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Section 4.
 -/
 
 public section
@@ -108,7 +114,7 @@ lemma mayerVietorisSectionsRestrictionLinear_apply (s : Γ(M, ⊤)) :
   (rfl)
 
 variable {M} in
-/-- The two-chart restriction map `mayerVietorisSectionsRestrictionLinear` commutes
+/-- The two-chart restriction map {name}`mayerVietorisSectionsRestrictionLinear` commutes
 with a morphism of coefficient sheaves. -/
 lemma mayerVietorisSectionsRestrictionLinear_naturality {N : X.Modules} (f : M ⟶ N)
     (s : Γ(M, ⊤)) :
@@ -125,7 +131,7 @@ lemma mayerVietorisSectionsRestrictionLinear_naturality {N : X.Modules} (f : M �
   exact Prod.ext hU hV
 
 variable {M} in
-/-- The two-chart difference map `mayerVietorisSectionsDifferenceLinear` commutes
+/-- The two-chart difference map {name}`mayerVietorisSectionsDifferenceLinear` commutes
 with a morphism of coefficient sheaves. -/
 lemma mayerVietorisSectionsDifferenceLinear_naturality {N : X.Modules} (f : M ⟶ N)
     (s : Γ(M, U)) (t : Γ(M, V)) :
@@ -184,8 +190,9 @@ lemma exact_mayerVietorisSectionsRestrictionLinear (hUV : U ⊔ V = ⊤) :
       exact sub_self _
     exact hz ▸ hzero
 
-/-- On a two-open cover `X = U ∪ V`, global sections, through `H⁰(X, M) ≅ Γ(M, ⊤)`, are the pairs
-of sections over `U` and `V` that agree on `U ∩ V`. -/
+/-- On a two-open cover $`X = U \cup V`, global sections, through
+$`H^0(X, M) \cong \Gamma(M, \top)`, are the pairs of sections over {lean}`U` and {lean}`V` that
+agree on $`U \cap V`. -/
 lemma exact_mayerVietorisSectionsRestrictionLinear_comp_cohomologyZeroLinearEquiv
     (hUV : U ⊔ V = ⊤) :
     Function.Exact ((mayerVietorisSectionsRestrictionLinear M U V).comp
@@ -288,7 +295,7 @@ lemma ker_mayerVietorisBoundaryLinear :
   rfl
 
 include hUV in
-/-- If `H¹(X, M)` vanishes, every section over the overlap of a two-open cover is a difference of
+/-- If $`H^1(X, M)` vanishes, every section over the overlap of a two-open cover is a difference of
 restrictions of sections over the two members. -/
 lemma mayerVietorisSectionsDifferenceLinear_surjective [Subsingleton (Cohomology M 1)] :
     Function.Surjective (mayerVietorisSectionsDifferenceLinear M U V) := fun s ↦ by
@@ -339,10 +346,11 @@ section Flat
 variable {R : Type u} [CommRing R] [X.Over (Spec (.of R))]
 
 include hUV in
-/-- **Flatness of `H⁰` when `H¹` vanishes.** Let `X` be a scheme over `R` covered by two opens `U`
-and `V` such that the sections of `M` over `U`, `V` and `U ∩ V` are flat `R`-modules. If
-`H¹(X, M) = 0`, then `H⁰(X, M)` is a flat `R`-module: it is the kernel of the surjective
-difference of restrictions `Γ(M, U) × Γ(M, V) → Γ(M, U ∩ V)`. -/
+/-- *Flatness of $`H^0` when $`H^1` vanishes.* Let {lean}`X` be a scheme over {lean}`R` covered by
+two opens {lean}`U` and {lean}`V` such that the sections of {lean}`M` over {lean}`U`, {lean}`V` and
+$`U \cap V` are flat {lean}`R`-modules. If $`H^1(X, M) = 0`, then $`H^0(X, M)` is a flat
+{lean}`R`-module: it is the kernel of the surjective difference of restrictions
+$`\Gamma(M, U) \times \Gamma(M, V) \to \Gamma(M, U \cap V)`. -/
 theorem flat_cohomology_zero_of_subsingleton_cohomology_one
     [Module.Flat R (((Scheme.Modules.sectionsBasePresheafFunctor R).obj M).obj (op U))]
     [Module.Flat R (((Scheme.Modules.sectionsBasePresheafFunctor R).obj M).obj (op V))]

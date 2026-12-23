@@ -12,74 +12,84 @@ import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 import Mathlib.RingTheory.Flat.EquationalCriterion
 import TauCeti.RingTheory.Flat.IsBaseChange
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology and base change in degree zero on a two-affine cover
 
-Let `X` be a scheme over a commutative ring `R`, covered by two affine opens `U` and `V` whose
-intersection is affine, and let `M` be a quasi-coherent sheaf on `X`. For every ring map
-`R → R'`, with base change `Y = X ×_R R'` and projection `g : Y ⟶ X`, this file proves that if
-`H¹(X, M) = 0` and the sections `Γ(M, U ∩ V)` are flat over `R`, then the canonical map
+Let $`X` be a scheme over a commutative ring $`R`, covered by two affine opens $`U` and $`V` whose
+intersection is affine, and let $`M` be a quasi-coherent sheaf on $`X`. For every ring map
+$`R \to R'`, with base change $`Y = X \times_R R'` and projection $`g : Y \longrightarrow X`, this
+file proves that if $`H^1(X, M) = 0` and the sections $`\Gamma(M, U \cap V)` are flat over $`R`,
+then the canonical map
 
-`R' ⊗_R H⁰(X, M) ⟶ H⁰(Y, g^* M)`
+$`R' \otimes_R H^0(X, M) \longrightarrow H^0(Y, g^* M)`
 
-is bijective. No flatness of `R → R'` is assumed. If moreover `Γ(M, U)` and `Γ(M, V)` are flat
-over `R`, then `H⁰(X, M)` is a flat `R`-module
-(`TauCeti.AlgebraicGeometry.flat_cohomology_zero_of_subsingleton_cohomology_one`), and the
-vanishing of `H¹` itself persists after every base change
-(`TauCeti.AlgebraicGeometry.subsingleton_cohomology_one_pullback`). This is the degree-zero case
-of cohomology and base change when the cohomology above it vanishes: for a family `X → Spec R`
-with such a cover, coefficients with flat sections and vanishing `H¹` have a flat module of global
-sections, whose formation commutes with every base change. Flatness of the sections over an open
-`W` is stated for the `R`-module `((sectionsBasePresheafFunctor R).obj M).obj (op W)`, whose
-carrier is `Γ(M, W)` with `R` acting through `Scheme.baseRingToStructurePresheaf`.
+is bijective. No flatness of $`R \to R'` is assumed. If moreover $`\Gamma(M, U)` and $`\Gamma(M, V)`
+are flat over $`R`, then $`H^0(X, M)` is a flat $`R`-module
+({name}`TauCeti.AlgebraicGeometry.flat_cohomology_zero_of_subsingleton_cohomology_one`), and the
+vanishing of $`H^1` itself persists after every base change
+({name}`TauCeti.AlgebraicGeometry.subsingleton_cohomology_one_pullback`). This is the degree-zero
+case of cohomology and base change when the cohomology above it vanishes: for a family
+$`X \to \operatorname{Spec} R` with such a cover, coefficients with flat sections and vanishing
+$`H^1` have a flat module of global sections, whose formation commutes with every base change.
+Flatness of the sections over an open $`W` is stated for the $`R`-module
+$`\operatorname{sectionsBasePresheafFunctor}(R)(M)(W)`, whose carrier is $`\Gamma(M, W)` with $`R`
+acting through
+{name (full := AlgebraicGeometry.Scheme.baseRingToStructurePresheaf)}`Scheme.baseRingToStructurePresheaf`.
 
-Combined with the semicontinuity of `H¹` on the fibres
-(`TauCeti.AlgebraicGeometry.Cohomology.Semicontinuity`), this gives the relative-dimension-one form
-of cohomology and base change. Suppose that the sections of `M` over `U`, `V` and `U ∩ V` are flat
-over `R` and that `H¹(X, M)` is a finite `R`-module. If `H¹` of `M` vanishes on every closed fibre
-`X ×_R κ(p)`, then `H¹(X, M) = 0`, so `H⁰(X, M)` is flat and commutes with every base change. It is
-projective when it is finitely presented, so it is the module of sections of a locally free sheaf
-on `Spec R`, and the dimension of `H⁰` on the fibres is locally constant. If `H¹` vanishes on a
-single fibre `X ×_R κ(p)`, then after base change to `R_f` for some `f ∉ p`, that is over a basic
-open neighbourhood `D(f)` of `p`, the first cohomology vanishes and `H⁰` is flat over `R_f`.
-Flatness of the sections over the two charts and their overlap persists after base change
-(`AlgebraicGeometry.Scheme.Hom.flat_sectionsBase_pullback`), so the base change theorem above also
-applies over `D(f)`.
+Combined with the semicontinuity of $`H^1` on the fibres
+({module}`TauCeti.AlgebraicGeometry.Cohomology.Semicontinuity`), this gives the
+relative-dimension-one form of cohomology and base change. Suppose that the sections of $`M` over
+$`U`, $`V` and $`U \cap V` are flat over $`R` and that $`H^1(X, M)` is a finite $`R`-module. If
+$`H^1` of $`M` vanishes on every closed fibre $`X \times_R \kappa(p)`, then $`H^1(X, M) = 0`, so
+$`H^0(X, M)` is flat and commutes with every base change. It is projective when it is finitely
+presented, so it is the module of sections of a locally free sheaf on $`\operatorname{Spec} R`, and
+the dimension of $`H^0` on the fibres is locally constant. If $`H^1` vanishes on a single fibre
+$`X \times_R \kappa(p)`, then after base change to $`R_f` for some $`f \notin p`, that is over a
+basic open neighbourhood $`D(f)` of $`p`, the first cohomology vanishes and $`H^0` is flat over
+$`R_f`. Flatness of the sections over the two charts and their overlap persists after base change
+({name}`AlgebraicGeometry.Scheme.Hom.flat_sectionsBase_pullback`), so the base change theorem above
+also applies over $`D(f)`.
 
-The proof uses the Mayer–Vietoris sequence of the cover. Since `H¹(X, M) = 0`, it gives a short
-exact sequence of `R`-modules
+The proof uses the Mayer–Vietoris sequence of the cover. Since $`H^1(X, M) = 0`, it gives a short
+exact sequence of $`R`-modules
 
-`0 → H⁰(X, M) → Γ(M, U) × Γ(M, V) → Γ(M, U ∩ V) → 0`,
+$`0 \to H^0(X, M) \to \Gamma(M, U) \times \Gamma(M, V) \to \Gamma(M, U \cap V) \to 0`,
 
-and over `Y` a left exact sequence `0 → H⁰(Y, g^* M) → Γ(g^* M, g⁻¹ U) × Γ(g^* M, g⁻¹ V) →
-Γ(g^* M, g⁻¹ (U ∩ V))`. On affine opens, sections of `g^* M` are the base change of sections of
-`M` (`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSections`), with no flatness hypothesis.
-Since `Γ(M, U ∩ V)` is flat, tensoring the first sequence with `R'` keeps it exact, and the five
-lemma identifies `R' ⊗_R H⁰(X, M)` with `H⁰(Y, g^* M)`
-(`IsBaseChange.of_left_exact_of_surjective`).
+and over $`Y` a left exact sequence
+$`0 \to H^0(Y, g^* M) \to \Gamma(g^* M, g^{-1} U) \times \Gamma(g^* M, g^{-1} V) \to \Gamma(g^* M, g^{-1}(U \cap V))`.
+On affine opens, sections of $`g^* M` are the base change of sections of $`M`
+({name}`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSections`), with no flatness hypothesis.
+Since $`\Gamma(M, U \cap V)` is flat, tensoring the first sequence with $`R'` keeps it exact, and
+the five lemma identifies $`R' \otimes_R H^0(X, M)` with $`H^0(Y, g^* M)`
+({name}`IsBaseChange.of_left_exact_of_surjective`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_subsingleton_cohomology_one`:
-  the base change map on `H⁰` is bijective along every ring map when `H¹(X, M) = 0` and
-  `Γ(M, U ∩ V)` is flat.
-* `TauCeti.AlgebraicGeometry.finrank_cohomology_zero_pullback_eq_finrank_fiber`: when
-  `H¹(X, M) = 0`, the dimension of `H⁰` on the fibre at `p` is the dimension of `κ(p) ⊗_R H⁰(X, M)`.
-* `TauCeti.AlgebraicGeometry.flat_cohomology_zero_of_forall_isMaximal`: if `H¹` vanishes on
-  every closed fibre, then `H¹(X, M) = 0` and `H⁰(X, M)` is flat.
-* `TauCeti.AlgebraicGeometry.projective_cohomology_zero_of_forall_isMaximal`: if `H¹` vanishes on
-  every closed fibre, then the finitely presented module `H⁰(X, M)` is projective.
-* `TauCeti.AlgebraicGeometry.isLocallyConstant_finrank_cohomology_zero_fiber`: under the same
-  hypotheses, the dimension of `H⁰` on the fibres is a locally constant function on `Spec R`.
-* `TauCeti.AlgebraicGeometry.exists_notMem_flat_cohomology_zero_away`: if `H¹` vanishes on the
-  fibre at `p`, then over some basic open neighbourhood `D(f)` of `p` the first cohomology vanishes
-  and `H⁰` is flat over `R_f`.
+* {forward}`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_subsingleton_cohomology_one`:
+  the base change map on $`H^0` is bijective along every ring map when $`H^1(X, M) = 0` and
+  $`\Gamma(M, U \cap V)` is flat.
+* {forward}`TauCeti.AlgebraicGeometry.finrank_cohomology_zero_pullback_eq_finrank_fiber`: when
+  $`H^1(X, M) = 0`, the dimension of $`H^0` on the fibre at $`p` is the dimension of
+  $`\kappa(p) \otimes_R H^0(X, M)`.
+* {forward}`TauCeti.AlgebraicGeometry.flat_cohomology_zero_of_forall_isMaximal`: if $`H^1` vanishes
+  on every closed fibre, then $`H^1(X, M) = 0` and $`H^0(X, M)` is flat.
+* {forward}`TauCeti.AlgebraicGeometry.projective_cohomology_zero_of_forall_isMaximal`: if $`H^1`
+  vanishes on every closed fibre, then the finitely presented module $`H^0(X, M)` is projective.
+* {forward}`TauCeti.AlgebraicGeometry.isLocallyConstant_finrank_cohomology_zero_fiber`: under the
+  same hypotheses, the dimension of $`H^0` on the fibres is a locally constant function on
+  $`\operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.exists_notMem_flat_cohomology_zero_away`: if $`H^1` vanishes
+  on the fibre at $`p`, then over some basic open neighbourhood $`D(f)` of $`p` the first cohomology
+  vanishes and $`H^0` is flat over $`R_f`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Theorem III.12.11 (cohomology and base change).
-* D. Mumford, *Abelian Varieties*, Section 5.
+* R. Hartshorne, _Algebraic Geometry_, Theorem III.12.11 (cohomology and base change).
+* D. Mumford, _Abelian Varieties_, Section 5.
 -/
 
 public section
@@ -103,14 +113,16 @@ variable {R' : Type u} [CommRing R'] [Algebra R R'] {Y : Scheme.{u}} [Y.Over (Sp
     (Spec.map (CommRingCat.ofHom (algebraMap R R'))))
 
 include H in
-/-- **Cohomology and base change in degree zero.** Let `X` be a scheme over `R` covered by affine
-opens `U` and `V` with affine intersection, let `M` be a quasi-coherent sheaf on `X` whose
-sections over `U ∩ V` are a flat `R`-module, and let `Y = X ×_R R'` be the base change along any
-ring map `R → R'`. If `H¹(X, M) = 0`, then the canonical map
-`R' ⊗_R H⁰(X, M) ⟶ H⁰(Y, g^* M)`, `r' ⊗ x ↦ r' • g^* x`, is bijective.
+/-- *Cohomology and base change in degree zero.* Let {lean}`X` be a scheme over {lean}`R` covered by
+affine opens {lean}`U` and {lean}`V` with affine intersection, let {lean}`M` be a quasi-coherent
+sheaf on {lean}`X` whose sections over $`U \cap V` are a flat {lean}`R`-module, and let
+$`Y = X \times_R R'` be the base change along any ring map $`R \to R'`. If $`H^1(X, M) = 0`, then
+the canonical map $`R' \otimes_R H^0(X, M) \longrightarrow H^0(Y, g^* M)`,
+$`r' \otimes x \mapsto r' \cdot g^* x`, is bijective.
 
-No flatness of `R → R'` is assumed: flatness of the coefficients over `U ∩ V` and the vanishing of
-`H¹` make the Mayer–Vietoris sequence computing `H⁰` stay exact after every base change. -/
+No flatness of $`R \to R'` is assumed: flatness of the coefficients over $`U \cap V` and the
+vanishing of $`H^1` make the Mayer–Vietoris sequence computing $`H^0` stay exact after every base
+change. -/
 theorem bijective_cohomologyBaseChange_zero_of_subsingleton_cohomology_one (M : X.Modules)
     [M.IsQuasicoherent] {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (hInter : IsAffineOpen (U ⊓ V)) (hUV : U ⊔ V = ⊤)
@@ -183,9 +195,10 @@ variable (p : PrimeSpectrum R) {Y : Scheme.{u}} [Y.Over (Spec (.of p.asIdeal.Res
     (Spec.map (CommRingCat.ofHom (algebraMap R p.asIdeal.ResidueField))))
 
 include H in
-/-- On a two-affine cover with affine intersection, if `H¹(X, M) = 0` and the sections of `M`
-over `U ∩ V` are flat over `R`, then the dimension of `H⁰` of `M` on the fibre `Y = X ×_R κ(p)`
-is the dimension of the fibre `κ(p) ⊗_R H⁰(X, M)` of `H⁰(X, M)` at `p`. -/
+/-- On a two-affine cover with affine intersection, if $`H^1(X, M) = 0` and the sections of
+{lean}`M` over $`U \cap V` are flat over {lean}`R`, then the dimension of $`H^0` of {lean}`M` on the
+fibre $`Y = X \times_R \kappa(p)` is the dimension of the fibre $`\kappa(p) \otimes_R H^0(X, M)` of
+$`H^0(X, M)` at {lean}`p`. -/
 theorem finrank_cohomology_zero_pullback_eq_finrank_fiber (M : X.Modules) [M.IsQuasicoherent]
     {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hInter : IsAffineOpen (U ⊓ V))
     (hUV : U ⊔ V = ⊤) [Module.Flat R (((sectionsBasePresheafFunctor R).obj M).obj (op (U ⊓ V)))]
@@ -207,12 +220,13 @@ variable (M : X.Modules) [M.IsQuasicoherent] {U V : X.Opens} (hU : IsAffineOpen 
   [Module.Finite R (Cohomology M 1)]
 
 include hU hV hInter hUV in
-/-- **`H⁰` is flat when `H¹` vanishes on the closed fibres.** Let `X` be a scheme over `R`
-covered by affine opens `U` and `V` with affine intersection, and let `M` be a quasi-coherent
-sheaf on `X` whose sections over `U`, `V` and `U ∩ V` are flat over `R`, with `H¹(X, M)` a finite
-`R`-module. If `H¹` of `M` vanishes on the fibre `X ×_R κ(p)` at every maximal ideal `p` of `R`,
-then `H¹(X, M) = 0` (`subsingleton_cohomology_one_iff_forall_isMaximal`), so `H⁰(X, M)` is a flat
-`R`-module. -/
+/-- *$`H^0` is flat when $`H^1` vanishes on the closed fibres.* Let {lean}`X` be a scheme over
+{lean}`R` covered by affine opens {lean}`U` and {lean}`V` with affine intersection, and let
+{lean}`M` be a quasi-coherent sheaf on {lean}`X` whose sections over {lean}`U`, {lean}`V` and
+$`U \cap V` are flat over {lean}`R`, with $`H^1(X, M)` a finite {lean}`R`-module. If $`H^1` of
+{lean}`M` vanishes on the fibre $`X \times_R \kappa(p)` at every maximal ideal $`p` of {lean}`R`,
+then $`H^1(X, M) = 0` ({name}`subsingleton_cohomology_one_iff_forall_isMaximal`), so $`H^0(X, M)` is
+a flat {lean}`R`-module. -/
 theorem flat_cohomology_zero_of_forall_isMaximal
     (h : ∀ p : PrimeSpectrum R, p.asIdeal.IsMaximal →
       Subsingleton (Cohomology ((Scheme.Modules.pullback (pullback.fst (X ↘ Spec (.of R))
@@ -222,15 +236,16 @@ theorem flat_cohomology_zero_of_forall_isMaximal
   flat_cohomology_zero_of_subsingleton_cohomology_one M U V hUV
 
 include hU hV hInter hUV in
-/-- **`H⁰` is locally free when `H¹` vanishes on the closed fibres.** Let `X` be a scheme over
-`R` covered by affine opens `U` and `V` with affine intersection, and let `M` be a quasi-coherent
-sheaf on `X` whose sections over `U`, `V` and `U ∩ V` are flat over `R`, with `H¹(X, M)` a finite
-`R`-module. If `H¹` of `M` vanishes on the fibre `X ×_R κ(p)` at every maximal ideal `p` of `R`
-and `H⁰(X, M)` is finitely presented, then `H⁰(X, M)` is a projective `R`-module.
+/-- *$`H^0` is locally free when $`H^1` vanishes on the closed fibres.* Let {lean}`X` be a scheme
+over {lean}`R` covered by affine opens {lean}`U` and {lean}`V` with affine intersection, and let
+{lean}`M` be a quasi-coherent sheaf on {lean}`X` whose sections over {lean}`U`, {lean}`V` and
+$`U \cap V` are flat over {lean}`R`, with $`H^1(X, M)` a finite {lean}`R`-module. If $`H^1` of
+{lean}`M` vanishes on the fibre $`X \times_R \kappa(p)` at every maximal ideal $`p` of {lean}`R` and
+$`H^0(X, M)` is finitely presented, then $`H^0(X, M)` is a projective {lean}`R`-module.
 
-In this situation `H¹(X, M) = 0` (`subsingleton_cohomology_one_iff_forall_isMaximal`), so the
-formation of `H⁰(X, M)` also commutes with every base change of `R`
-(`bijective_cohomologyBaseChange_zero_of_subsingleton_cohomology_one`). -/
+In this situation $`H^1(X, M) = 0` ({name}`subsingleton_cohomology_one_iff_forall_isMaximal`), so
+the formation of $`H^0(X, M)` also commutes with every base change of {lean}`R`
+({name}`bijective_cohomologyBaseChange_zero_of_subsingleton_cohomology_one`). -/
 theorem projective_cohomology_zero_of_forall_isMaximal
     [Module.FinitePresentation R (Cohomology M 0)]
     (h : ∀ p : PrimeSpectrum R, p.asIdeal.IsMaximal →
@@ -241,10 +256,10 @@ theorem projective_cohomology_zero_of_forall_isMaximal
   exact Module.Flat.projective_of_finitePresentation
 
 include hU hV hInter hUV in
-/-- **The fibre dimension of `H⁰` is locally constant when `H¹` vanishes on the closed fibres.**
-Under the hypotheses of `projective_cohomology_zero_of_forall_isMaximal`, the dimension of `H⁰`
-of `M` on the fibre `X ×_R κ(p)` is a locally constant function of `p ∈ Spec R`: it is the rank
-of the projective module `H⁰(X, M)` at `p`. -/
+/-- *The fibre dimension of $`H^0` is locally constant when $`H^1` vanishes on the closed fibres.*
+Under the hypotheses of {name}`projective_cohomology_zero_of_forall_isMaximal`, the dimension of
+$`H^0` of {lean}`M` on the fibre $`X \times_R \kappa(p)` is a locally constant function of
+$`p \in \operatorname{Spec} R`: it is the rank of the projective module $`H^0(X, M)` at $`p`. -/
 theorem isLocallyConstant_finrank_cohomology_zero_fiber
     [Module.FinitePresentation R (Cohomology M 0)]
     (h : ∀ p : PrimeSpectrum R, p.asIdeal.IsMaximal →
@@ -262,16 +277,18 @@ theorem isLocallyConstant_finrank_cohomology_zero_fiber
     hInter hUV, Ideal.finrank_fiber_eq_rankAtStalk]
 
 include hU hV hInter hUV in
-/-- **`H⁰` is flat near a point where `H¹` vanishes on the fibre.** Let `X` be a scheme over `R`
-covered by affine opens `U` and `V` with affine intersection, and let `M` be a quasi-coherent
-sheaf on `X` whose sections over `U`, `V` and `U ∩ V` are flat over `R`, with `H¹(X, M)` a finite
-`R`-module. If `H¹` of `M` vanishes on the fibre `X ×_R κ(p)`, then there is `f ∉ p` such that,
-over the basic open neighbourhood `D(f)` of `p`, that is after base change to `R_f`, `H¹` of `M`
-vanishes and `H⁰` of `M` is a flat `R_f`-module.
+/-- *$`H^0` is flat near a point where $`H^1` vanishes on the fibre.* Let {lean}`X` be a scheme over
+{lean}`R` covered by affine opens {lean}`U` and {lean}`V` with affine intersection, and let
+{lean}`M` be a quasi-coherent sheaf on {lean}`X` whose sections over {lean}`U`, {lean}`V` and
+$`U \cap V` are flat over {lean}`R`, with $`H^1(X, M)` a finite {lean}`R`-module. If $`H^1` of
+{lean}`M` vanishes on the fibre $`X \times_R \kappa(p)`, then there is $`f \notin p` such that, over
+the basic open neighbourhood $`D(f)` of {lean}`p`, that is after base change to $`R_f`, $`H^1` of
+{lean}`M` vanishes and $`H^0` of {lean}`M` is a flat $`R_f`-module.
 
-The sections of the pullback of `M` over the preimages of `U`, `V` and `U ∩ V` remain flat over
-`R_f` (`Scheme.Hom.flat_sectionsBase_pullback`), so the formation of this `H⁰` commutes with
-every base change of `R_f` (`bijective_cohomologyBaseChange_zero_of_subsingleton_cohomology_one`).
+The sections of the pullback of {lean}`M` over the preimages of {lean}`U`, {lean}`V` and $`U \cap V`
+remain flat over $`R_f` ({name}`Scheme.Hom.flat_sectionsBase_pullback`), so the formation of this
+$`H^0` commutes with every base change of $`R_f`
+({name}`bijective_cohomologyBaseChange_zero_of_subsingleton_cohomology_one`).
 -/
 theorem exists_notMem_flat_cohomology_zero_away (p : PrimeSpectrum R) {Y : Scheme.{u}}
     [Y.Over (Spec (.of p.asIdeal.ResidueField))] {g : Y ⟶ X}

@@ -15,72 +15,91 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Ample
 import TauCeti.LinearAlgebra.Matrix.NegSemidef
 import TauCeti.LinearAlgebra.Span.Primitive
 import TauCeti.Topology.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary lattice of a divisor on a surface
 
-Let `S` be an integral projective scheme of dimension at most two over a field `k` with factorial
-local rings, such as a smooth projective surface, and let `Y = Σᵢ mᵢ Dᵢ` be a Weil divisor on `S`
-with prime components `Dᵢ`. This file studies the sublattices of the Picard group that the
-surface intersection pairing attaches to `Y`, as they appear in the theory of rational surfaces
-with an anticanonical boundary (Okamoto–Painlevé pairs, where `Y` is an effective anticanonical
-divisor and `δ = [Y] = -K_S`).
+Let $`S` be an integral projective scheme of dimension at most two over a field $`k` with factorial
+local rings, such as a smooth projective surface, and let $`Y = \Sigma_i m_i D_i` be a Weil divisor
+on $`S` with prime components $`D_i`. This file studies the sublattices of the Picard group that the
+surface intersection pairing attaches to $`Y`, as they appear in the theory of rational surfaces
+with an anticanonical boundary (Okamoto–Painlevé pairs, where $`Y` is an effective anticanonical
+divisor and $`\delta = [Y] = -K_S`).
 
-* The **boundary lattice** `R_∂ = Σᵢ ℤ[Dᵢ] ⊆ Pic(S)`, spanned by the classes of the components
-  of `Y`. It contains the class `δ = [Y]` of `Y`.
-* Its **orthogonal complement** `R_∂^⊥ = {x ∈ Pic(S) : x · [Dᵢ] = 0 for every i}` for the
-  intersection form, Mathlib's `LinearMap.BilinForm.orthogonal`.
-* The **intersection matrix** `(Dᵢ · Dⱼ)` of an indexed family of prime divisors, which is
-  symmetric with nonnegative off-diagonal entries; for the components of `Y` it computes the
-  intersection form on `R_∂`.
+* The *boundary lattice* $`R_\partial = \Sigma_i \mathbb{Z}[D_i] \subseteq \operatorname{Pic}(S)`,
+  spanned by the classes of the components of $`Y`. It contains the class $`\delta = [Y]` of $`Y`.
+* Its *orthogonal complement*
+  $`R_\partial^\perp = \{x \in \operatorname{Pic}(S) : x \cdot [D_i] = 0 \text{ for every } i\}` for
+  the intersection form, Mathlib's {name}`LinearMap.BilinForm.orthogonal`.
+* The *intersection matrix* $`(D_i \cdot D_j)` of an indexed family of prime divisors, which is
+  symmetric with nonnegative off-diagonal entries; for the components of $`Y` it computes the
+  intersection form on $`R_\partial`.
 
-When `Y` meets each of its components trivially, `Y · Dᵢ = 0`, that is when `δ ∈ R_∂^⊥`, the class
-`δ` lies in `R_∂ ∩ R_∂^⊥`, so `δ · δ = 0`. If moreover `Y` is effective, the intersection form is
-negative semidefinite on `R_∂`: the vector of multiplicities `(mᵢ)` is a positive vector in the
+When $`Y` meets each of its components trivially, $`Y \cdot D_i = 0`, that is when
+$`\delta \in R_\partial^\perp`, the class $`\delta` lies in $`R_\partial \cap R_\partial^\perp`, so
+$`\delta \cdot \delta = 0`. If moreover $`Y` is effective, the intersection form is negative
+semidefinite on $`R_\partial`: the vector of multiplicities $`(m_i)` is a positive vector in the
 kernel of the intersection matrix, whose off-diagonal entries are nonnegative. This is Zariski's
-lemma for the components of `Y`. When the support of `Y` is moreover connected, as for the
+lemma for the components of $`Y`. When the support of $`Y` is moreover connected, as for the
 anticanonical boundary of an Okamoto–Painlevé pair, the kernel consists of the integer vectors
 proportional to the multiplicity vector, that is of the multiples of the primitive vector
-`(mᵢ / g)` for `g` the greatest common divisor of the multiplicities. Hence the radical
-`R_∂ ∩ R_∂^⊥` of the intersection form on `R_∂` is cyclic, spanned by the class
-`δ / g = Σᵢ (mᵢ / g) Dᵢ`, and by `δ` when the multiplicities are coprime. On a projective surface
-the classes of the components moreover form a basis of `R_∂`, so that the radical has rank one
-when `Y` is nonzero.
+$`(m_i / g)` for $`g` the greatest common divisor of the multiplicities. Hence the radical
+$`R_\partial \cap R_\partial^\perp` of the intersection form on $`R_\partial` is cyclic, spanned by
+the class $`\delta / g = \Sigma_i (m_i / g) D_i`, and by $`\delta` when the multiplicities are
+coprime. On a projective surface the classes of the components moreover form a basis of
+$`R_\partial`, so that the radical has rank one when $`Y` is nonzero.
 
 ## Main declarations
 
-* `Chow.primeIntersectionMatrix k p`: the matrix `(Dᵢ · Dⱼ)` of a family `p` of prime divisors,
-  symmetric (`Chow.primeIntersectionMatrix_isSymm`), with nonnegative off-diagonal entries for an
-  injective family (`Chow.primeIntersectionMatrix_nonneg_of_ne`), and computing the intersection
-  form on integer combinations of the `Dᵢ` (`Chow.dotProduct_mulVec_primeIntersectionMatrix`).
-* `Chow.boundaryLattice Y`: the span of the classes of the components of `Y`, containing the class
-  of `Y` (`Chow.weilToLineBundleClassHom_mem_boundaryLattice`).
-* `Chow.boundaryLattice_pullback`: restriction along an open immersion maps the boundary lattice
-  onto that of the restricted divisor.
-* `Chow.mem_orthogonal_boundaryLattice_iff`: membership in `R_∂^⊥` is orthogonality to every
-  component of `Y`.
-* `Chow.classIntersectionNumber_weilToLineBundleClassHom_self_eq_zero`: `δ · δ = 0` when
-  `δ ∈ R_∂^⊥`.
-* `Chow.classIntersectionForm_self_nonpos_of_mem_boundaryLattice`: Zariski's lemma, the
-  intersection form is negative semidefinite on `R_∂` when `Y` is effective and `δ ∈ R_∂^⊥`.
-* `Chow.classIntersectionNumber_primeDivisorClass_self_eq_zero_iff_of_mem_support`: in that
-  situation a component of `Y` has square zero exactly when it meets every other component
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.primeIntersectionMatrix)}`Chow.primeIntersectionMatrix`
+  applied to $`k` and $`p`: the matrix $`(D_i \cdot D_j)` of a family $`p` of prime divisors,
+  symmetric
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.primeIntersectionMatrix_isSymm)}`Chow.primeIntersectionMatrix_isSymm`),
+  with nonnegative off-diagonal entries for an injective family
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.primeIntersectionMatrix_nonneg_of_ne)}`Chow.primeIntersectionMatrix_nonneg_of_ne`),
+  and computing the intersection form on integer combinations of the $`D_i`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.dotProduct_mulVec_primeIntersectionMatrix)}`Chow.dotProduct_mulVec_primeIntersectionMatrix`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.boundaryLattice)}`Chow.boundaryLattice` of $`Y`:
+  the span of the classes of the components of $`Y`, containing the class of $`Y`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.weilToLineBundleClassHom_mem_boundaryLattice)}`Chow.weilToLineBundleClassHom_mem_boundaryLattice`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.boundaryLattice_pullback)}`Chow.boundaryLattice_pullback`:
+  restriction along an open immersion maps the boundary lattice onto that of the restricted divisor.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.mem_orthogonal_boundaryLattice_iff)}`Chow.mem_orthogonal_boundaryLattice_iff`:
+  membership in $`R_\partial^\perp` is orthogonality to every component of $`Y`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_weilToLineBundleClassHom_self_eq_zero)}`Chow.classIntersectionNumber_weilToLineBundleClassHom_self_eq_zero`:
+  $`\delta \cdot \delta = 0` when $`\delta \in R_\partial^\perp`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionForm_self_nonpos_of_mem_boundaryLattice)}`Chow.classIntersectionForm_self_nonpos_of_mem_boundaryLattice`:
+  Zariski's lemma, the intersection form is negative semidefinite on $`R_\partial` when $`Y` is
+  effective and $`\delta \in R_\partial^\perp`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_primeDivisorClass_self_eq_zero_iff_of_mem_support)}`Chow.classIntersectionNumber_primeDivisorClass_self_eq_zero_iff_of_mem_support`:
+  in that situation a component of $`Y` has square zero exactly when it meets every other component
   trivially.
-* `Chow.isPreconnected_biUnion_closure_iff_reflTransGen`: the support of `Y` is connected exactly
-  when the graph of positive intersections between its components is.
-* `Chow.primeIntersectionMatrix_mulVec_eq_zero_iff` and
-  `Chow.sum_mem_orthogonal_boundaryLattice_iff`: for a connected effective `Y` with `δ ∈ R_∂^⊥`,
-  the kernel of the intersection matrix, and the integral relations `Σᵢ cᵢ Dᵢ ∈ R_∂^⊥`, are the
-  vectors proportional to the multiplicities of `Y`.
-* `Chow.classIntersectionForm_self_eq_zero_iff_mem_orthogonal`: the isotropic vectors of `R_∂` are
-  then those of its radical `R_∂ ∩ R_∂^⊥`.
-* `Chow.boundaryLattice_inf_orthogonal_eq_span` and
-  `Chow.boundaryLattice_inf_orthogonal_eq_span_weilToLineBundleClassHom`: the radical
-  `R_∂ ∩ R_∂^⊥` is spanned by the primitive class `δ / g`, for `g` the greatest common divisor of
-  the multiplicities, and so by `δ` when they are coprime.
-* `Chow.linearIndependent_primeDivisorClass` and `Chow.finrank_boundaryLattice`: on a projective
-  surface the classes of the components of such a `Y` are linearly independent, so `R_∂` is free
-  on them.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.isPreconnected_biUnion_closure_iff_reflTransGen)}`Chow.isPreconnected_biUnion_closure_iff_reflTransGen`:
+  the support of $`Y` is connected exactly when the graph of positive intersections between its
+  components is.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.primeIntersectionMatrix_mulVec_eq_zero_iff)}`Chow.primeIntersectionMatrix_mulVec_eq_zero_iff`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.sum_mem_orthogonal_boundaryLattice_iff)}`Chow.sum_mem_orthogonal_boundaryLattice_iff`:
+  for a connected effective $`Y` with $`\delta \in R_\partial^\perp`, the kernel of the intersection
+  matrix, and the integral relations $`\Sigma_i c_i D_i \in R_\partial^\perp`, are the vectors
+  proportional to the multiplicities of $`Y`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionForm_self_eq_zero_iff_mem_orthogonal)}`Chow.classIntersectionForm_self_eq_zero_iff_mem_orthogonal`:
+  the isotropic vectors of $`R_\partial` are then those of its radical
+  $`R_\partial \cap R_\partial^\perp`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.boundaryLattice_inf_orthogonal_eq_span)}`Chow.boundaryLattice_inf_orthogonal_eq_span`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.boundaryLattice_inf_orthogonal_eq_span_weilToLineBundleClassHom)}`Chow.boundaryLattice_inf_orthogonal_eq_span_weilToLineBundleClassHom`:
+  the radical $`R_\partial \cap R_\partial^\perp` is spanned by the primitive class $`\delta / g`,
+  for $`g` the greatest common divisor of the multiplicities, and so by $`\delta` when they are
+  coprime.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.linearIndependent_primeDivisorClass)}`Chow.linearIndependent_primeDivisorClass`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.finrank_boundaryLattice)}`Chow.finrank_boundaryLattice`:
+  on a projective surface the classes of the components of such a $`Y` are linearly independent, so
+  $`R_\partial` is free on them.
 
 ## References
 
@@ -88,17 +107,19 @@ when `Y` is nonzero.
   equations*, Comm. Math. Phys. 220 (2001), §2.
 * M.-H. Saito, T. Takebe, H. Terajima, *Deformation of Okamoto–Painlevé pairs and Painlevé
   equations*, J. Algebraic Geom. 11 (2002), Definition 1.1 and Proposition 1.2.
-* W. Barth, K. Hulek, C. Peters, A. Van de Ven, *Compact Complex Surfaces*, Lemma III.8.2
+* W. Barth, K. Hulek, C. Peters, A. Van de Ven, _Compact Complex Surfaces_, Lemma III.8.2
   (Zariski's lemma).
 * The boundary lattice, its orthogonal complement, and the intersection matrix are adapted from
-  [QPainleve's surface intersection theory](https://github.com/q-painleve-lean/QPainleve/blob/4699729cb2fef744c02c7a4af1414badd4ad43cb/QPainleve/AlgebraicGeometry/Chow/SurfaceIntersection.lean).
-  The multiplicity-vector kernel argument for Zariski's lemma follows
-  [QPainleve's boundary multiplicity results](https://github.com/q-painleve-lean/QPainleve/blob/4699729cb2fef744c02c7a4af1414badd4ad43cb/QPainleve/AlgebraicGeometry/Chow/BoundaryMultiplicity.lean)
-  (Apache-2.0).
-  The passage from a connected support to a connected intersection graph and the description of
-  the kernel of the intersection matrix by the multiplicities are adapted from
-  `intersection_connected` and `ker_primeIntersectionMatrix_eq_span_of_nef_square_zero` in
-  [the same QPainleve file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/BoundaryMultiplicity.lean)
+  [QPainleve's surface intersection
+  theory](https://github.com/q-painleve-lean/QPainleve/blob/4699729cb2fef744c02c7a4af1414badd4ad43cb/QPainleve/AlgebraicGeometry/Chow/SurfaceIntersection.lean).
+  The multiplicity-vector kernel argument for Zariski's lemma follows [QPainleve's boundary
+  multiplicity
+  results](https://github.com/q-painleve-lean/QPainleve/blob/4699729cb2fef744c02c7a4af1414badd4ad43cb/QPainleve/AlgebraicGeometry/Chow/BoundaryMultiplicity.lean)
+  (Apache-2.0). The passage from a connected support to a connected intersection graph and the
+  description of the kernel of the intersection matrix by the multiplicities are adapted from the
+  source's connectivity lemma for the intersection graph and the source's description of the kernel
+  of the intersection matrix for a nef divisor of square zero in [the same QPainleve
+  file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/BoundaryMultiplicity.lean)
   (Apache-2.0).
 * [The Stacks Project, Lemma 55.2.3, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X).
 -/
@@ -122,13 +143,13 @@ variable [IsLocallyNoetherian X] [∀ x : X, IsDomain (X.presheaf.stalk x)]
   [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
   {ι : Type*} (p : ι → CodimensionOnePoint X)
 
-/-- The **intersection matrix** `(Dᵢ · Dⱼ)` of an indexed family of prime divisors
-`Dᵢ = closure {p i}`, for the surface intersection pairing. -/
+/-- The *intersection matrix* $`(D_i \cdot D_j)` of an indexed family of prime divisors
+$`D_i = \operatorname{closure}\{p(i)\}`, for the surface intersection pairing. -/
 def primeIntersectionMatrix : Matrix ι ι ℤ :=
   Matrix.of fun i j ↦ classIntersectionNumber k X (LineBundleClass.primeDivisorClass (p i))
     (LineBundleClass.primeDivisorClass (p j))
 
-/-- The entry of the intersection matrix at `(i, j)` is `Dᵢ · Dⱼ`. -/
+/-- The entry of the intersection matrix at $`(i, j)` is $`D_i \cdot D_j`. -/
 @[simp]
 theorem primeIntersectionMatrix_apply (i j : ι) :
     primeIntersectionMatrix k p i j = classIntersectionNumber k X
@@ -154,8 +175,8 @@ theorem primeIntersectionMatrix_nonneg_of_ne (hdim : topologicalKrullDim X ≤ 2
     0 ≤ primeIntersectionMatrix k p i j :=
   classIntersectionNumber_primeDivisorClass_nonneg_of_ne k hdim (hp.ne hij)
 
-/-- The intersection matrix computes the intersection form: for integer vectors `x` and `y`,
-`xᵀ A y = (Σᵢ xᵢ Dᵢ) · (Σⱼ yⱼ Dⱼ)`. -/
+/-- The intersection matrix computes the intersection form: for integer vectors {lean}`x` and
+{lean}`y`, $`x^T A y = (\Sigma_i x_i D_i) \cdot (\Sigma_j y_j D_j)`. -/
 theorem dotProduct_mulVec_primeIntersectionMatrix [Fintype ι] (hdim : topologicalKrullDim X ≤ 2)
     (x y : ι → ℤ) :
     x ⬝ᵥ primeIntersectionMatrix k p *ᵥ y = classIntersectionForm k hdim
@@ -167,8 +188,8 @@ theorem dotProduct_mulVec_primeIntersectionMatrix [Fintype ι] (hdim : topologic
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- The intersection matrix applied to an integer vector `c` computes the intersection numbers of
-the components with the corresponding combination: `(A c)ᵢ = Dᵢ · (Σⱼ cⱼ Dⱼ)`. -/
+/-- The intersection matrix applied to an integer vector {lean}`c` computes the intersection numbers
+of the components with the corresponding combination: $`(A c)_i = D_i \cdot (\Sigma_j c_j D_j)`. -/
 theorem primeIntersectionMatrix_mulVec_apply [Fintype ι] (hdim : topologicalKrullDim X ≤ 2)
     (c : ι → ℤ) (i : ι) :
     (primeIntersectionMatrix k p *ᵥ c) i = classIntersectionForm k hdim
@@ -187,13 +208,15 @@ section Boundary
 variable [IsLocallyNoetherian X] [∀ x : X, IsDomain (X.presheaf.stalk x)]
   [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- The **boundary lattice** `R_∂ = Σᵢ ℤ[Dᵢ]` of a Weil divisor `Y = Σᵢ mᵢ Dᵢ`: the sublattice of
-the additive Picard group spanned by the classes of the prime components of `Y`. -/
+/-- The *boundary lattice* $`R_\partial = \Sigma_i \mathbb{Z}[D_i]` of a Weil divisor
+$`Y = \Sigma_i m_i D_i`: the sublattice of the additive Picard group spanned by the classes of the
+prime components of {lean}`Y`.
+-/
 def boundaryLattice (Y : SchemeWeilDivisor X) : Submodule ℤ (Additive (LineBundleClass X)) :=
   Submodule.span ℤ
     (Set.range fun η : Y.support ↦ Additive.ofMul (LineBundleClass.primeDivisorClass η.val))
 
-/-- The class of a component of `Y` lies in the boundary lattice of `Y`. -/
+/-- The class of a component of {lean}`Y` lies in the boundary lattice of {lean}`Y`. -/
 theorem ofMul_primeDivisorClass_mem_boundaryLattice {Y : SchemeWeilDivisor X}
     {η : CodimensionOnePoint X} (hη : η ∈ Y.support) :
     Additive.ofMul (LineBundleClass.primeDivisorClass η) ∈ boundaryLattice Y :=
@@ -206,8 +229,8 @@ theorem mem_boundaryLattice_iff {Y : SchemeWeilDivisor X} {x : Additive (LineBun
       ∑ η, c η • Additive.ofMul (LineBundleClass.primeDivisorClass η.val) = x :=
   Submodule.mem_span_range_iff_exists_fun ℤ
 
-/-- The boundary lattice of `Y` lies in a submodule exactly when the classes of all components of
-`Y` do. -/
+/-- The boundary lattice of {lean}`Y` lies in a submodule exactly when the classes of all components
+of {lean}`Y` do. -/
 theorem boundaryLattice_le_iff {Y : SchemeWeilDivisor X}
     {N : Submodule ℤ (Additive (LineBundleClass X))} :
     boundaryLattice Y ≤ N ↔
@@ -218,10 +241,10 @@ theorem boundaryLattice_le_iff {Y : SchemeWeilDivisor X}
 variable {U : Scheme.{u}} [IsLocallyNoetherian U] [∀ x : U, IsDomain (U.presheaf.stalk x)]
   [∀ x : U, UniqueFactorizationMonoid (U.presheaf.stalk x)] (j : U ⟶ X) [IsOpenImmersion j]
 
-/-- Restriction along an open immersion `j : U ⟶ X` maps the boundary lattice of a Weil divisor
-`Y` on `X` onto the boundary lattice of the restriction of `Y` to `U`: the classes of the
-components of `Y` meeting `U` restrict to the classes of the components of the restriction, and
-those of the other components restrict to zero. -/
+/-- Restriction along an open immersion $`j : U \longrightarrow X` maps the boundary lattice of a
+Weil divisor {lean}`Y` on {lean}`X` onto the boundary lattice of the restriction of {lean}`Y` to
+{lean}`U`: the classes of the components of {lean}`Y` meeting {lean}`U` restrict to the classes of
+the components of the restriction, and those of the other components restrict to zero. -/
 theorem boundaryLattice_pullback (Y : SchemeWeilDivisor X) :
     boundaryLattice
         (WeilDivisor.pullback (CodimensionOnePoint.mapOfIsOpenImmersion_injective j) Y) =
@@ -248,7 +271,7 @@ section BoundaryIntegral
 
 variable [IsIntegral X] [IsNoetherian X] [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- The class `δ = [Y]` of a Weil divisor lies in its boundary lattice. -/
+/-- The class $`\delta = [Y]` of a Weil divisor lies in its boundary lattice. -/
 theorem weilToLineBundleClassHom_mem_boundaryLattice (Y : SchemeWeilDivisor X) :
     Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈ boundaryLattice Y :=
   mem_boundaryLattice_iff.mpr
@@ -256,8 +279,8 @@ theorem weilToLineBundleClassHom_mem_boundaryLattice (Y : SchemeWeilDivisor X) :
 
 variable [X.IsProjectiveOver k]
 
-/-- Membership in the orthogonal complement `R_∂^⊥` of the boundary lattice is orthogonality to
-the class of every component of `Y`. -/
+/-- Membership in the orthogonal complement $`R_\partial^\perp` of the boundary lattice is
+orthogonality to the class of every component of {lean}`Y`. -/
 theorem mem_orthogonal_boundaryLattice_iff (hdim : topologicalKrullDim X ≤ 2)
     {Y : SchemeWeilDivisor X} {x : Additive (LineBundleClass X)} :
     x ∈ (classIntersectionForm k hdim).orthogonal (boundaryLattice Y) ↔
@@ -271,8 +294,9 @@ theorem mem_orthogonal_boundaryLattice_iff (hdim : topologicalKrullDim X ≤ 2)
       boundaryLattice_le_iff.mpr fun η hη ↦ by simpa using hx η hη
     exact fun n hn ↦ by simpa using hle hn
 
-/-- If a Weil divisor `Y` meets each of its components trivially, `Y · Dᵢ = 0`, that is if its
-class `δ` lies in `R_∂^⊥`, then `δ · δ = 0`, since also `δ ∈ R_∂`. -/
+/-- If a Weil divisor {lean}`Y` meets each of its components trivially, $`Y \cdot D_i = 0`, that is
+if its class $`\delta` lies in $`R_\partial^\perp`, then $`\delta \cdot \delta = 0`, since also
+$`\delta \in R_\partial`. -/
 theorem classIntersectionNumber_weilToLineBundleClassHom_self_eq_zero
     (hdim : topologicalKrullDim X ≤ 2) {Y : SchemeWeilDivisor X}
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -281,9 +305,10 @@ theorem classIntersectionNumber_weilToLineBundleClassHom_self_eq_zero
       (Scheme.CartierDivisor.weilToLineBundleClassHom X Y).toMul = 0 := by
   simpa using hY _ (weilToLineBundleClassHom_mem_boundaryLattice Y)
 
-/-- If a Weil divisor `Y = Σᵢ mᵢ Dᵢ` meets each of its components trivially, `Y · Dᵢ = 0`, that is
-if its class lies in `R_∂^⊥`, then its vector of multiplicities `(mᵢ)` lies in the kernel of the
-intersection matrix `(Dᵢ · Dⱼ)` of its components. -/
+/-- If a Weil divisor $`Y = \Sigma_i m_i D_i` meets each of its components trivially,
+$`Y \cdot D_i = 0`, that is if its class lies in $`R_\partial^\perp`, then its vector of
+multiplicities $`(m_i)` lies in the kernel of the intersection matrix $`(D_i \cdot D_j)` of its
+components. -/
 theorem primeIntersectionMatrix_mulVec_eq_zero (hdim : topologicalKrullDim X ≤ 2)
     {Y : SchemeWeilDivisor X}
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -295,7 +320,7 @@ theorem primeIntersectionMatrix_mulVec_eq_zero (hdim : topologicalKrullDim X ≤
     ← LineBundleClass.weilToLineBundleClassHom_eq_sum, classIntersectionForm_apply, toMul_ofMul]
   exact (mem_orthogonal_boundaryLattice_iff k hdim).mp hY i.val i.property
 
-/-- The kernel condition of `primeIntersectionMatrix_mulVec_eq_zero`, on the left. -/
+/-- The kernel condition of {name}`primeIntersectionMatrix_mulVec_eq_zero`, on the left. -/
 private theorem vecMul_primeIntersectionMatrix_eq_zero (hdim : topologicalKrullDim X ≤ 2)
     {Y : SchemeWeilDivisor X}
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -305,10 +330,11 @@ private theorem vecMul_primeIntersectionMatrix_eq_zero (hdim : topologicalKrullD
   rw [← (primeIntersectionMatrix_isSymm k _).eq, Matrix.vecMul_transpose,
     primeIntersectionMatrix_mulVec_eq_zero k hdim hY]
 
-/-- **Zariski's lemma for the boundary.** Let `Y = Σᵢ mᵢ Dᵢ` be an effective Weil divisor on an
-integral projective scheme of dimension at most two with factorial local rings, and suppose that
-`Y` meets each of its components trivially, `Y · Dᵢ = 0`, that is that its class lies in
-`R_∂^⊥`. Then the intersection form is negative semidefinite on the boundary lattice `R_∂`. -/
+/-- *Zariski's lemma for the boundary.* Let $`Y = \Sigma_i m_i D_i` be an effective Weil divisor on
+an integral projective scheme of dimension at most two with factorial local rings, and suppose that
+{lean}`Y` meets each of its components trivially, $`Y \cdot D_i = 0`, that is that its class lies in
+$`R_\partial^\perp`. Then the intersection form is negative semidefinite on the boundary lattice
+$`R_\partial`. -/
 theorem classIntersectionForm_self_nonpos_of_mem_boundaryLattice
     (hdim : topologicalKrullDim X ≤ 2) {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -323,11 +349,12 @@ theorem classIntersectionForm_self_nonpos_of_mem_boundaryLattice
     (primeIntersectionMatrix_mulVec_eq_zero k hdim hY)
     (vecMul_primeIntersectionMatrix_eq_zero k hdim hY) c
 
-/-- **Components of square zero.** Let `Y = Σᵢ mᵢ Dᵢ` be an effective Weil divisor on an integral
-projective scheme of dimension at most two with factorial local rings, and suppose that `Y` meets
-each of its components trivially, that is that its class lies in `R_∂^⊥`. Then a component
-`D` of `Y` has `D · D = 0` exactly when it meets every other component of `Y` trivially. Otherwise
-`D · D < 0`, by `classIntersectionForm_self_nonpos_of_mem_boundaryLattice`. -/
+/-- *Components of square zero.* Let $`Y = \Sigma_i m_i D_i` be an effective Weil divisor on an
+integral projective scheme of dimension at most two with factorial local rings, and suppose that
+{lean}`Y` meets each of its components trivially, that is that its class lies in
+$`R_\partial^\perp`. Then a component $`D` of {lean}`Y` has $`D \cdot D = 0` exactly when it meets
+every other component of {lean}`Y` trivially. Otherwise $`D \cdot D < 0`, by
+{name}`classIntersectionForm_self_nonpos_of_mem_boundaryLattice`. -/
 theorem classIntersectionNumber_primeDivisorClass_self_eq_zero_iff_of_mem_support
     (hdim : topologicalKrullDim X ≤ 2) {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -356,12 +383,12 @@ theorem classIntersectionNumber_primeDivisorClass_self_eq_zero_iff_of_mem_suppor
       add_zero] at h
     exact (mul_eq_zero.mp h).resolve_left (Finsupp.mem_support_iff.mp hη)
 
-/-- **Zariski's lemma for a connected boundary, equality case.** In the situation of
-`classIntersectionForm_self_nonpos_of_mem_boundaryLattice`, suppose moreover that the graph on
-the components of `Y` with an edge between `Dᵢ ≠ Dⱼ` whenever `Dᵢ · Dⱼ > 0` is connected. Then an
-integer combination `x = Σᵢ cᵢ Dᵢ` of the components has `x · x = 0` exactly when the coefficient
-vector `(cᵢ)` is proportional to the vector of multiplicities `(mᵢ)` of `Y`, that is
-`mⱼ cᵢ = mᵢ cⱼ` for all `i` and `j`. -/
+/-- *Zariski's lemma for a connected boundary, equality case.* In the situation of
+{name}`classIntersectionForm_self_nonpos_of_mem_boundaryLattice`, suppose moreover that the graph on
+the components of {lean}`Y` with an edge between $`D_i \ne D_j` whenever $`D_i \cdot D_j > 0` is
+connected. Then an integer combination $`x = \Sigma_i c_i D_i` of the components has
+$`x \cdot x = 0` exactly when the coefficient vector $`(c_i)` is proportional to the vector of
+multiplicities $`(m_i)` of {lean}`Y`, that is $`m_j c_i = m_i c_j` for all $`i` and $`j`. -/
 theorem classIntersectionForm_sum_self_eq_zero_iff (hdim : topologicalKrullDim X ≤ 2)
     {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -386,26 +413,27 @@ section BoundaryConnected
 
 /-! ### Connected boundaries
 
-Suppose that the support `⋃ᵢ Dᵢ` of `Y = Σᵢ mᵢ Dᵢ` is connected, as is the case for the
-anticanonical boundary of an Okamoto–Painlevé pair. Then the graph on the components of `Y` with an
-edge between `Dᵢ ≠ Dⱼ` whenever `Dᵢ · Dⱼ > 0` is connected. If moreover `Y` is effective and meets
-each of its components trivially, Zariski's lemma becomes sharp: the integral relations
-`Σᵢ cᵢ Dᵢ ∈ R_∂^⊥` are exactly the vectors `(cᵢ)` proportional to `(mᵢ)`. Consequently the radical
-`R_∂ ∩ R_∂^⊥` of the intersection form on `R_∂` is the cyclic lattice spanned by `Σᵢ (mᵢ / g) Dᵢ`,
-for `g` the greatest common divisor of the multiplicities, that is by `δ = [Y]` when they are
-coprime. On a projective surface the classes of the components are moreover linearly independent
-in the Picard group, so that `R_∂` is free on them. -/
+Suppose that the support $`\bigcup_i D_i` of $`Y = \Sigma_i m_i D_i` is connected, as is the case
+for the anticanonical boundary of an Okamoto–Painlevé pair. Then the graph on the components of $`Y`
+with an edge between $`D_i \ne D_j` whenever $`D_i \cdot D_j > 0` is connected. If moreover $`Y` is
+effective and meets each of its components trivially, Zariski's lemma becomes sharp: the integral
+relations $`\Sigma_i c_i D_i \in R_\partial^\perp` are exactly the vectors $`(c_i)` proportional to
+$`(m_i)`. Consequently the radical $`R_\partial \cap R_\partial^\perp` of the intersection form on
+$`R_\partial` is the cyclic lattice spanned by $`\Sigma_i (m_i / g) D_i`, for $`g` the greatest
+common divisor of the multiplicities, that is by $`\delta = [Y]` when they are coprime. On a
+projective surface the classes of the components are moreover linearly independent in the Picard
+group, so that $`R_\partial` is free on them. -/
 
 section Support
 
 variable [IsLocallyNoetherian X] [∀ x : X, IsDomain (X.presheaf.stalk x)]
   [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)] [X.IsProjectiveOver k]
 
-/-- **A Weil divisor has connected support exactly when its intersection graph is connected.**
-On a projective scheme of dimension at most two with factorial local rings, the support
-`⋃ᵢ Dᵢ` of a Weil divisor `Y = Σᵢ mᵢ Dᵢ` is preconnected if and only if any two components of `Y`
-are joined by a chain of components in which consecutive components are distinct with positive
-intersection number. -/
+/-- *A Weil divisor has connected support exactly when its intersection graph is connected.* On a
+projective scheme of dimension at most two with factorial local rings, the support $`\bigcup_i D_i`
+of a Weil divisor $`Y = \Sigma_i m_i D_i` is preconnected if and only if any two components of
+{lean}`Y` are joined by a chain of components in which consecutive components are distinct with
+positive intersection number. -/
 theorem isPreconnected_biUnion_closure_iff_reflTransGen (hdim : topologicalKrullDim X ≤ 2)
     {Y : SchemeWeilDivisor X} :
     _root_.IsPreconnected (⋃ η ∈ Y.support, closure {(η : X)}) ↔
@@ -428,12 +456,12 @@ end Support
 variable [IsIntegral X] [IsNoetherian X] [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
   [X.IsProjectiveOver k]
 
-/-- **The kernel of the intersection matrix of a connected boundary.** Let `Y = Σᵢ mᵢ Dᵢ` be an
-effective Weil divisor with preconnected support on an integral projective scheme of dimension at
-most two with factorial local rings, and suppose that `Y` meets each of its components trivially,
-`Y · Dᵢ = 0`, that is that its class lies in `R_∂^⊥`. Then the kernel of the intersection matrix
-`(Dᵢ · Dⱼ)` consists of the integer vectors `(cᵢ)` proportional to the multiplicities `(mᵢ)`, that
-is with `mⱼ cᵢ = mᵢ cⱼ` for all `i` and `j`. -/
+/-- *The kernel of the intersection matrix of a connected boundary.* Let $`Y = \Sigma_i m_i D_i` be
+an effective Weil divisor with preconnected support on an integral projective scheme of dimension at
+most two with factorial local rings, and suppose that {lean}`Y` meets each of its components
+trivially, $`Y \cdot D_i = 0`, that is that its class lies in $`R_\partial^\perp`. Then the kernel
+of the intersection matrix $`(D_i \cdot D_j)` consists of the integer vectors $`(c_i)` proportional
+to the multiplicities $`(m_i)`, that is with $`m_j c_i = m_i c_j` for all $`i` and $`j`. -/
 theorem primeIntersectionMatrix_mulVec_eq_zero_iff (hdim : topologicalKrullDim X ≤ 2)
     {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -448,12 +476,13 @@ theorem primeIntersectionMatrix_mulVec_eq_zero_iff (hdim : topologicalKrullDim X
     (primeIntersectionMatrix_mulVec_eq_zero k hdim hY)
     (vecMul_primeIntersectionMatrix_eq_zero k hdim hY) c
 
-/-- **The integral relations orthogonal to a connected boundary.** Let `Y = Σᵢ mᵢ Dᵢ` be an
+/-- *The integral relations orthogonal to a connected boundary.* Let $`Y = \Sigma_i m_i D_i` be an
 effective Weil divisor with preconnected support on an integral projective scheme of dimension at
-most two with factorial local rings, and suppose that `Y` meets each of its components trivially,
-`Y · Dᵢ = 0`, that is that its class lies in `R_∂^⊥`. Then an integer combination `Σᵢ cᵢ Dᵢ` of the
-components lies in `R_∂^⊥` exactly when `(cᵢ)` is proportional to the multiplicities `(mᵢ)`, that is
-`mⱼ cᵢ = mᵢ cⱼ` for all `i` and `j`. -/
+most two with factorial local rings, and suppose that {lean}`Y` meets each of its components
+trivially, $`Y \cdot D_i = 0`, that is that its class lies in $`R_\partial^\perp`. Then an integer
+combination $`\Sigma_i c_i D_i` of the components lies in $`R_\partial^\perp` exactly when $`(c_i)`
+is proportional to the multiplicities $`(m_i)`, that is $`m_j c_i = m_i c_j` for all $`i` and $`j`.
+-/
 theorem sum_mem_orthogonal_boundaryLattice_iff (hdim : topologicalKrullDim X ≤ 2)
     {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -471,9 +500,9 @@ theorem sum_mem_orthogonal_boundaryLattice_iff (hdim : topologicalKrullDim X ≤
       toMul_ofMul, Pi.zero_apply]
       using congrFun h ⟨η, hη⟩
 
-/-- **The isotropic vectors of a connected boundary lattice form its radical.** In the situation of
-`Chow.sum_mem_orthogonal_boundaryLattice_iff`, an element `x` of the boundary lattice `R_∂` has
-`x · x = 0` exactly when it lies in `R_∂^⊥`. -/
+/-- *The isotropic vectors of a connected boundary lattice form its radical.* In the situation of
+{name}`Chow.sum_mem_orthogonal_boundaryLattice_iff`, an element {lean}`x` of the boundary lattice
+$`R_\partial` has $`x \cdot x = 0` exactly when it lies in $`R_\partial^\perp`. -/
 theorem classIntersectionForm_self_eq_zero_iff_mem_orthogonal (hdim : topologicalKrullDim X ≤ 2)
     {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -487,10 +516,11 @@ theorem classIntersectionForm_self_eq_zero_iff_mem_orthogonal (hdim : topologica
   exact classIntersectionForm_sum_self_eq_zero_iff k hdim hY₀ hY
     ((isPreconnected_biUnion_closure_iff_reflTransGen k hdim).mp hconn) c
 
-/-- **The radical of a connected boundary lattice.** In the situation of
-`Chow.sum_mem_orthogonal_boundaryLattice_iff`, let `g` be the greatest common divisor of the
-multiplicities of `Y`. Then `R_∂ ∩ R_∂^⊥` is the lattice spanned by `Σᵢ (mᵢ / g) Dᵢ`, the class of
-the primitive divisor of which `Y` is the `g`-th multiple. -/
+/-- *The radical of a connected boundary lattice.* In the situation of
+{name}`Chow.sum_mem_orthogonal_boundaryLattice_iff`, let $`g` be the greatest common divisor of the
+multiplicities of {lean}`Y`. Then $`R_\partial \cap R_\partial^\perp` is the lattice spanned by
+$`\Sigma_i (m_i / g) D_i`, the class of the primitive divisor of which {lean}`Y` is the $`g`-th
+multiple. -/
 theorem boundaryLattice_inf_orthogonal_eq_span (hdim : topologicalKrullDim X ≤ 2)
     {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -515,9 +545,11 @@ theorem boundaryLattice_inf_orthogonal_eq_span (hdim : topologicalKrullDim X ≤
   obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.mp ((hspan c).mp hx₂)
   exact Submodule.mem_span_singleton.mpr ⟨t, by simp [Finset.smul_sum, smul_smul]⟩
 
-/-- **The radical of a connected boundary lattice is spanned by `δ`.** In the situation of
-`Chow.sum_mem_orthogonal_boundaryLattice_iff`, if the multiplicities of `Y` are coprime, as when
-some component has multiplicity one, then `R_∂ ∩ R_∂^⊥ = ℤ δ` for the class `δ = [Y]`. -/
+/-- *The radical of a connected boundary lattice is spanned by $`\delta`.* In the situation of
+{name}`Chow.sum_mem_orthogonal_boundaryLattice_iff`, if the multiplicities of {lean}`Y` are coprime,
+as when some component has multiplicity one, then
+$`R_\partial \cap R_\partial^\perp = \mathbb{Z} \delta` for the class $`\delta = [Y]`.
+-/
 theorem boundaryLattice_inf_orthogonal_eq_span_weilToLineBundleClassHom
     (hdim : topologicalKrullDim X ≤ 2) {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -530,10 +562,11 @@ theorem boundaryLattice_inf_orthogonal_eq_span_weilToLineBundleClassHom
     LineBundleClass.weilToLineBundleClassHom_eq_sum]
   simp only [WeilDivisor.primPart_apply, hgcd, Int.ediv_one]
 
-/-- **The components of a connected boundary are linearly independent in the Picard group.** Let
-`Y` be an effective Weil divisor with preconnected support on an integral projective surface over
-`k` with factorial local rings, and suppose that `Y` meets each of its components trivially. Then
-the classes of the components of `Y` are linearly independent over `ℤ`. -/
+/-- *The components of a connected boundary are linearly independent in the Picard group.* Let
+{lean}`Y` be an effective Weil divisor with preconnected support on an integral projective surface
+over {lean}`k` with factorial local rings, and suppose that {lean}`Y` meets each of its components
+trivially. Then the classes of the components of {lean}`Y` are linearly independent over
+$`\mathbb{Z}`. -/
 theorem linearIndependent_primeDivisorClass (hX : topologicalKrullDim X = 2)
     {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -566,9 +599,9 @@ theorem linearIndependent_primeDivisorClass (hX : topologicalKrullDim X = 2)
     classIntersectionForm_apply, toMul_ofMul, smul_eq_mul] at h
   exact (mul_eq_zero.mp h).resolve_right hpos.ne'
 
-/-- **The boundary lattice of a connected boundary is free on its components.** In the situation
-of `Chow.linearIndependent_primeDivisorClass`, the boundary lattice `R_∂` has rank the number of
-components of `Y`. -/
+/-- *The boundary lattice of a connected boundary is free on its components.* In the situation of
+{name}`Chow.linearIndependent_primeDivisorClass`, the boundary lattice $`R_\partial` has rank the
+number of components of {lean}`Y`. -/
 theorem finrank_boundaryLattice (hX : topologicalKrullDim X = 2) {Y : SchemeWeilDivisor X}
     (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈

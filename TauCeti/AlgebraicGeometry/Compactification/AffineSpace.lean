@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Compactification.Basic
 import TauCeti.AlgebraicGeometry.Compactification.BaseChange
 import TauCeti.AlgebraicGeometry.Compactification.ProjectiveClosure
 
+set_option doc.verso true
+
 /-!
 # Compactifying affine space
 

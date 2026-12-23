@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 import TauCeti.AlgebraicGeometry.Cohomology.Proper.Basic
 import TauCeti.AlgebraicGeometry.Curves.Cohomology.Disconnected.Basic
 
+set_option doc.verso true
+
 /-!
 # Euler characteristics on smooth proper curve fibres
 

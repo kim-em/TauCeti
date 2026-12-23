@@ -8,15 +8,17 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.Cohomology.HighDegree.Family
 public import TauCeti.AlgebraicGeometry.Curves.Degree.Twist
 
+set_option doc.verso true
+
 /-!
 # Positive twists of line-bundle families
 
-For a family `L` obtained from a fixed smooth proper geometrically connected curve
-over a Noetherian affine base, twisting by the pullback of `A^⊗n` gives fibre degree
-`deg(Lₚ) + n * deg(A)`. If this exceeds `2g - 2` on the closed fibres, first
+For a family $`L` obtained from a fixed smooth proper geometrically connected curve
+over a Noetherian affine base, twisting by the pullback of $`A^{\otimes n}` gives fibre degree
+$`\deg(L_p) + n \cdot \deg(A)`. If this exceeds $`2g - 2` on the closed fibres, first
 cohomology vanishes and zeroth cohomology is finite projective.
-For a family of degree zero on the closed fibres and a bundle `A` of degree one,
-the twist with exponent `2g + 1` has constant section rank `g + 2`.
+For a family of degree zero on the closed fibres and a bundle $`A` of degree one,
+the twist with exponent $`2g + 1` has constant section rank $`g + 2`.
 -/
 
 public section
@@ -40,7 +42,7 @@ variable {k R : Type u} [Field k] [CommRing R] [Algebra k R]
     [IsNoetherianRing R]
 
 /-- For a family obtained from a smooth proper geometrically connected curve over a
-Noetherian affine base, a power twist of closed-fibre degree greater than `2g - 2` has
+Noetherian affine base, a power twist of closed-fibre degree greater than $`2g - 2` has
 vanishing first cohomology and finite projective zeroth cohomology. -/
 theorem subsingleton_cohomology_one_and_finite_and_projective_cohomology_zero_twist
     (L : InvertibleSheaf X)
@@ -62,8 +64,8 @@ theorem subsingleton_cohomology_one_and_finite_and_projective_cohomology_zero_tw
 
 /-- For a degree-zero family from a smooth proper geometrically connected curve over a
 Noetherian affine base,
-the twist by a degree-one bundle to the power `2g + 1` has finite projective
-zeroth cohomology of constant rank `g + 2`, with vanishing first cohomology.
+the twist by a degree-one bundle to the power $`2g + 1` has finite projective
+zeroth cohomology of constant rank $`g + 2`, with vanishing first cohomology.
 The degree-zero condition is imposed on the closed fibres. -/
 theorem
     subsingleton_cohomology_one_and_rankAtStalk_cohomology_zero_twist_eq_of_eulerDegree_eq_zero

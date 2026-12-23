@@ -7,43 +7,53 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.Iso
 public import TauCeti.Combinatorics.Graph.Serre.Aut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Serre graph of a nodal curve
 
-A nodal curve presented by flag-pair data `d : FlagPairData ι Flag X` has a dual graph whose
-vertices are the normalization components and whose edges are the nodes. As a Serre graph
-(`TauCeti.SerreGraph`), it has the components `ι` as vertices and the *branches* `Flag × Bool` as
-darts: the branch `(f, b)` is the flag point `flagPoint d (f, b)`, its source is the component
-carrying that point, and its reverse is the other branch `(f, !b)` of the same node
-(`NodalGluing.serreGraph d`). A self-node gives a loop, and two nodes joining the same pair of
-components give parallel darts; the darts issuing from a component are the flag points on it, so
-the degree of a component in this graph is its number of flag points.
+A nodal curve presented by flag-pair data $`d`, a {name}`TauCeti.NodalGluing.FlagPairData` over the
+components $`\iota` with flags $`\mathrm{Flag}` and spaces $`X` has a dual graph whose vertices are
+the normalization components and whose edges are the nodes. As a Serre graph
+({name}`TauCeti.SerreGraph`), it has the components $`\iota` as vertices and the _branches_
+$`\mathrm{Flag} \times \mathrm{Bool}` as darts: the branch $`(f, b)` is the flag point
+{forward_lean (ns := TauCeti.NodalGluing.Aut)}`flagPoint d (f, b)`, its source is the component
+carrying that point, and its reverse is the other branch {forward_lean}`(f, !b)` of the same node
+({forward_lean (ns := TauCeti.NodalGluing.Aut)}`NodalGluing.serreGraph d`). A self-node gives a
+loop, and two nodes joining the same pair of components give parallel darts; the darts issuing from
+a component are the flag points on it, so the degree of a component in this graph is its number of
+flag points.
 
 An isomorphism of nodal curves with connected components permutes the components and the branches
 compatibly with sources and with the exchange of the two branches of a node, so every automorphism
-of the curve acts on its Serre graph (`NodalGluing.Aut.toSerreGraphAut`). This makes the
-combinatorics of trees of Serre graphs available for curves, such as genus-zero curves with
-rational components, whose dual graph is a tree.
+of the curve acts on its Serre graph
+({forward (full := TauCeti.NodalGluing.Aut.toSerreGraphAut)}`NodalGluing.Aut.toSerreGraphAut`). This
+makes the combinatorics of trees of Serre graphs available for curves, such as genus-zero curves
+with rational components, whose dual graph is a tree.
 
 ## Main definitions
 
-* `NodalGluing.serreGraph d`: the Serre graph of the curve presented by `d`, with the components as
-  vertices and the branches of the nodes as darts.
-* `NodalGluing.Aut.toSerreGraphAut`: the action of the automorphisms of the curve on its Serre
-  graph, through the component map `Iso.vertexEquiv` and the branch map `Iso.branchEquiv`.
+* {forward_lean (ns := TauCeti.NodalGluing.Aut)}`NodalGluing.serreGraph d`: the Serre graph of the
+  curve presented by $`d`, with the components as vertices and the branches of the nodes as darts.
+* {forward (full := TauCeti.NodalGluing.Aut.toSerreGraphAut)}`NodalGluing.Aut.toSerreGraphAut`: the
+  action of the automorphisms of the curve on its Serre graph, through the component map
+  {name (full := TauCeti.NodalGluing.Iso.vertexEquiv)}`Iso.vertexEquiv` and the branch map
+  {name (full := TauCeti.NodalGluing.Iso.branchEquiv)}`Iso.branchEquiv`.
 
 ## Main results
 
-* `NodalGluing.Marking.encard_specialPoints_le_degree_add`: a component has at most as many special
-  points as its degree in the Serre graph plus the number of marks on it.
-* `NodalGluing.Marking.encard_specialPoints_le_degree`: a component carrying no mark has at most as
-  many special points as its degree in the Serre graph.
+* {forward (full := TauCeti.NodalGluing.Marking.encard_specialPoints_le_degree_add)}`NodalGluing.Marking.encard_specialPoints_le_degree_add`:
+  a component has at most as many special points as its degree in the Serre graph plus the number of
+  marks on it.
+* {forward (full := TauCeti.NodalGluing.Marking.encard_specialPoints_le_degree)}`NodalGluing.Marking.encard_specialPoints_le_degree`:
+  a component carrying no mark has at most as many special points as its degree in the Serre graph.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §2.1, for graphs with darts and reversal.
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*
+* J.-P. Serre, _Trees_, Chapter I, §2.1, for graphs with darts and reversal.
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_
   (Grundlehren der mathematischen Wissenschaften 331, Springer, 2011), Chapter X, §2, for the dual
   graph of a nodal curve, whose edges carry two half-edges.
 -/
@@ -62,7 +72,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {ι Flag : Type*} {X : ι → Type*}
 
 variable (d : FlagPairData ι Flag X) in
-/-- **The Serre graph of a nodal curve.** Its vertices are the normalization components, its darts
+/-- *The Serre graph of a nodal curve.* Its vertices are the normalization components, its darts
 are the branches of the nodes, the source of a branch is the component carrying its flag point,
 and the reverse of a branch is the other branch of the same node. -/
 @[expose] def serreGraph : SerreGraph where
@@ -94,14 +104,14 @@ theorem serreGraph_degree (i : ι) :
     (serreGraph d).degree i = {p : Flag × Bool | (flagPoint d p).1 = i}.encard :=
   (SerreGraph.degree_def (serreGraph d) i).trans (rfl)
 
-/-- **Curves without nodes.** The Serre graph of a curve without flag pairs has no darts, so it is
+/-- *Curves without nodes.* The Serre graph of a curve without flag pairs has no darts, so it is
 a tree exactly when the curve has exactly one component. -/
 theorem isTree_serreGraph_iff_of_isEmpty [IsEmpty Flag] :
     (serreGraph d).IsTree ↔ Nonempty ι ∧ Subsingleton ι :=
   haveI : IsEmpty (serreGraph d).E := inferInstanceAs (IsEmpty (Flag × Bool))
   SerreGraph.isTree_iff_of_isEmpty_dart _
 
-/-- **Marked components.** A component has at most as many special points as darts issuing from
+/-- *Marked components.* A component has at most as many special points as darts issuing from
 it in the Serre graph plus marks on it: its special points are flag points, each the flag point of
 one branch, and marks. -/
 theorem Marking.encard_specialPoints_le_degree_add {L : Type*} (m : Marking d L) (i : ι) :
@@ -123,7 +133,7 @@ theorem Marking.encard_specialPoints_le_degree_add {L : Type*} (m : Marking d L)
       rw [(flagPoint_injective d).encard_image, m.point_injective.encard_image]
       exact congrArg (· + _) (SerreGraph.degree_def (serreGraph d) i).symm
 
-/-- **Unmarked components.** A component carrying no mark has at most as many special points as
+/-- *Unmarked components.* A component carrying no mark has at most as many special points as
 darts issuing from it in the Serre graph: its special points are flag points, and each flag point
 is the flag point of one branch. -/
 theorem Marking.encard_specialPoints_le_degree {L : Type*} {m : Marking d L} {i : ι}
@@ -138,7 +148,7 @@ namespace Aut
 variable [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)] [∀ i, ConnectedSpace (X i)]
 
 variable (I n d) in
-/-- **Automorphisms of a curve act on its Serre graph**, by the component map on the vertices and
+/-- *Automorphisms of a curve act on its Serre graph*, by the component map on the vertices and
 the branch map on the darts. -/
 def toSerreGraphAut : Aut I n d →* (serreGraph d).Aut where
   toFun e :=

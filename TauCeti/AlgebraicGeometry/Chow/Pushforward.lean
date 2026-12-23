@@ -7,28 +7,41 @@ module
 
 public import TauCeti.AlgebraicGeometry.AlgebraicCycle.OverField
 public import TauCeti.AlgebraicGeometry.Chow.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of cycles over a field
 
-Let `k` be a field and `f : X ⟶ Y` a quasi-compact morphism of schemes locally of finite type over
-`k`, over `Spec k`. Mathlib's pushforward of algebraic cycles `AlgebraicCycle.map f height height`
-sends the cycle `[V]` of an integral closed subscheme `V ⊆ X` to `[κ(V) : κ(f(V))] [f(V)]` when
-`f(V)` has the dimension of `V`, and to `0` otherwise. Over a field the dimension condition is
-automatic: when `κ(V)` is finite over `κ(f(V))`, both have the same transcendence degree over `k`
-(`TauCeti.AlgebraicGeometry.height_apply_eq_height_of_residueDegree_ne_zero`), so the
-multiplicity is just the residue degree (`AlgebraicCycle.mapCoeff_height_eq_residueDegree`), and
-the pushforward sends `n`-cycles to `n`-cycles (`Chow.map_height_mem_cyclesOfDimension`). This
-makes the pushforward of `k`-cycles functorial, and compatible with degrees of zero-cycles
+Let $`k` be a field and $`f : X \longrightarrow Y` a quasi-compact morphism of schemes locally of
+finite type over $`k`, over $`\operatorname{Spec} k`. Mathlib's pushforward of algebraic cycles
+{name (full := AlgebraicGeometry.AlgebraicCycle.map)}`AlgebraicCycle.map` applied to $`f` and to
+{name (full := Order.height)}`height` as both height functions sends the cycle $`[V]` of an integral
+closed subscheme $`V \subseteq X` to $`[\kappa(V) : \kappa(f(V))] [f(V)]` when $`f(V)` has the
+dimension of $`V`, and to $`0` otherwise. Over a field the dimension condition is automatic: when
+$`\kappa(V)` is finite over $`\kappa(f(V))`, both have the same transcendence degree over $`k`
+({name}`TauCeti.AlgebraicGeometry.height_apply_eq_height_of_residueDegree_ne_zero`), so the
+multiplicity is just the residue degree
+({name (full := AlgebraicGeometry.AlgebraicCycle.mapCoeff_height_eq_residueDegree)}`AlgebraicCycle.mapCoeff_height_eq_residueDegree`),
+and the pushforward sends $`n`-cycles to $`n`-cycles
+({forward (full := TauCeti.AlgebraicGeometry.Chow.map_height_mem_cyclesOfDimension)}`Chow.map_height_mem_cyclesOfDimension`).
+This makes the pushforward of $`k`-cycles functorial, and compatible with degrees of zero-cycles
 ([Stacks, Sections 42.12 and 42.41](https://stacks.math.columbia.edu/tag/02R3); Fulton,
-*Intersection Theory*, §1.4).
+_Intersection Theory_, §1.4).
 
-* `Chow.cyclesMap k f`: the pushforward `Z_n(X) →+ Z_n(Y)` of `n`-cycles, with
-  `Chow.cyclesMap_id` and `Chow.cyclesMap_comp`.
-* `Chow.cyclesDegree k X`: the degree `Z_0(X) →+ ℤ`, `Σ n_x [x] ↦ Σ n_x [κ(x) : k]`, of
-  zero-cycles on a quasi-compact `X` (Mathlib's `AlgebraicCycle.degree` of the structure
-  morphism), with `Chow.cyclesDegree_cyclesMap`: `deg f_* α = deg α`, the case of zero-cycles of
-  `AlgebraicCycle.degree_map_height`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesMap)}`Chow.cyclesMap` of $`k` and $`f`: the
+  pushforward (an additive map from $`Z_n(X)` to $`Z_n(Y)`) of $`n`-cycles, with
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesMap_id)}`Chow.cyclesMap_id` and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesMap_comp)}`Chow.cyclesMap_comp`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesDegree)}`Chow.cyclesDegree` of $`k` and
+  $`X`: the degree (an additive map from $`Z_0(X)` to $`\mathbb{Z}`),
+  $`\Sigma n_x [x] \mapsto \Sigma n_x [\kappa(x) : k]`, of zero-cycles on a quasi-compact $`X`
+  (Mathlib's {name (full := AlgebraicGeometry.AlgebraicCycle.degree)}`AlgebraicCycle.degree` of the
+  structure morphism), with
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesDegree_cyclesMap)}`Chow.cyclesDegree_cyclesMap`:
+  $`\deg f_* \alpha = \deg \alpha`, the case of zero-cycles of
+  {name (full := AlgebraicGeometry.AlgebraicCycle.degree_map_height)}`AlgebraicCycle.degree_map_height`.
 -/
 
 public section
@@ -44,8 +57,8 @@ variable (k : Type u) [Field k] {X Y Z : Scheme.{u}}
   [LocallyOfFiniteType (X ↘ Spec (.of k))] [LocallyOfFiniteType (Y ↘ Spec (.of k))]
   [LocallyOfFiniteType (Z ↘ Spec (.of k))]
 
-/-- Over a field, Mathlib's pushforward of cycles with height weights sends `n`-cycles to
-`n`-cycles: a point with finite residue extension has the dimension of its image. -/
+/-- Over a field, Mathlib's pushforward of cycles with height weights sends {lean}`n`-cycles to
+{lean}`n`-cycles: a point with finite residue extension has the dimension of its image. -/
 lemma map_height_mem_cyclesOfDimension (f : X ⟶ Y) [f.IsOver (Spec (.of k))] [QuasiCompact f]
     {n : ℤ} {α : AlgebraicCycle X ℤ} (hα : α ∈ cyclesOfDimension X n) :
     AlgebraicCycle.map f height height α ∈ cyclesOfDimension Y n := by
@@ -60,8 +73,8 @@ lemma map_height_mem_cyclesOfDimension (f : X ⟶ Y) [f.IsOver (Spec (.of k))] [
   simpa only [mem_pointsOfDimension,
     height_apply_eq_height_of_residueDegree_ne_zero k f hd] using hx'
 
-/-- The pushforward of `n`-cycles along a quasi-compact morphism over a field: Mathlib's
-pushforward of cycles with height weights, `[V] ↦ [κ(V) : κ(f(V))] [f(V)]`. -/
+/-- The pushforward of {lean}`n`-cycles along a quasi-compact morphism over a field: Mathlib's
+pushforward of cycles with height weights, $`[V] \mapsto [\kappa(V) : \kappa(f(V))] [f(V)]`. -/
 noncomputable def cyclesMap (f : X ⟶ Y) [f.IsOver (Spec (.of k))] [QuasiCompact f] {n : ℤ} :
     cyclesOfDimension X n →+ cyclesOfDimension Y n :=
   AddMonoidHom.mk' (fun α ↦ ⟨AlgebraicCycle.map f height height (α : AlgebraicCycle X ℤ),
@@ -77,8 +90,8 @@ lemma coe_cyclesMap (f : X ⟶ Y) [f.IsOver (Spec (.of k))] [QuasiCompact f] {n 
       AlgebraicCycle.map f height height (α : AlgebraicCycle X ℤ) :=
   (rfl)
 
-/-- The coefficient of a pushforward at `y` is the sum of the coefficients at the points over `y`,
-weighted by the residue degrees. -/
+/-- The coefficient of a pushforward at {lean}`y` is the sum of the coefficients at the points over
+{lean}`y`, weighted by the residue degrees. -/
 lemma cyclesMap_apply (f : X ⟶ Y) [f.IsOver (Spec (.of k))] [QuasiCompact f] {n : ℤ}
     (α : cyclesOfDimension X n) (y : Y) :
     (cyclesMap k f α : AlgebraicCycle Y ℤ) y =
@@ -94,15 +107,15 @@ lemma cyclesMap_id {n : ℤ} :
   ext α : 2
   exact AlgebraicCycle.map_id _ _
 
-/-- The pushforward of cycles is functorial: `(g ∘ f)_* = g_* f_*`. -/
+/-- The pushforward of cycles is functorial: $`(g \circ f)_* = g_* f_*`. -/
 lemma cyclesMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) [f.IsOver (Spec (.of k))]
     [g.IsOver (Spec (.of k))] [QuasiCompact f] [QuasiCompact g] {n : ℤ} :
     cyclesMap k (f ≫ g) (n := n) = (cyclesMap k g).comp (cyclesMap k f) := by
   ext α : 2
   exact AlgebraicCycle.map_height_comp k f g _
 
-/-- Along a closed immersion over `k`, the pushforward of cycles is the closed-immersion
-pushforward `Chow.cyclesPushforward`, which transports coefficients. -/
+/-- Along a closed immersion over {lean}`k`, the pushforward of cycles is the closed-immersion
+pushforward {name}`Chow.cyclesPushforward`, which transports coefficients. -/
 lemma cyclesMap_eq_cyclesPushforward (i : X ⟶ Y) [i.IsOver (Spec (.of k))] [IsClosedImmersion i]
     {n : ℤ} : cyclesMap k i (n := n) = cyclesPushforward i := by
   ext α : 2
@@ -113,8 +126,9 @@ section Degree
 variable (X) [CompactSpace X]
 
 omit [LocallyOfFiniteType (X ↘ Spec (.of k))] in
-/-- The degree `Σ n_x [x] ↦ Σ n_x [κ(x) : k]` of zero-cycles on a quasi-compact scheme over a field
-`k`: Mathlib's degree of cycles along the structure morphism. -/
+/-- The degree $`\Sigma n_x [x] \mapsto \Sigma n_x [\kappa(x) : k]` of zero-cycles on a
+quasi-compact scheme over a field {lean}`k`: Mathlib's degree of cycles along the structure
+morphism. -/
 noncomputable def cyclesDegree : cyclesOfDimension X 0 →+ ℤ :=
   (AlgebraicCycle.degree (X ↘ Spec (.of k))).comp (cyclesOfDimension X 0).subtype
 
@@ -135,7 +149,7 @@ lemma cyclesDegree_eq_degree (α : cyclesOfDimension X 0) :
     cyclesDegree k X α = AlgebraicCycle.degree (X ↘ Spec (.of k)) (α : AlgebraicCycle X ℤ) :=
   (rfl)
 
-/-- Pushforward along a morphism over `k` of quasi-compact schemes preserves the degree of
+/-- Pushforward along a morphism over {lean}`k` of quasi-compact schemes preserves the degree of
 zero-cycles. -/
 @[simp]
 lemma cyclesDegree_cyclesMap [CompactSpace Y] (f : X ⟶ Y) [f.IsOver (Spec (.of k))]

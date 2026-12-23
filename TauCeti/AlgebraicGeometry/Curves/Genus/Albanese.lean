@@ -14,6 +14,8 @@ import TauCeti.AlgebraicGeometry.Curves.Genus.Zero
 import TauCeti.AlgebraicGeometry.Descent.Morphism
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 
+set_option doc.verso true
+
 /-!
 # The Abel–Jacobi morphism of a curve of genus zero
 

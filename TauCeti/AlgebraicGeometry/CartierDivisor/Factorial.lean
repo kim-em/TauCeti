@@ -12,28 +12,37 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Cartier.Inverse
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Effectivity
 public import TauCeti.AlgebraicGeometry.LineBundle.Affine.Picard
 public import TauCeti.AlgebraicGeometry.StructureSheaf.Stalk.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisors on normal and locally factorial schemes
 
 Algebraic Hartogs' principle, through
-`SchemeWeilDivisor.rationalUnitClass_eq_of_forall_orderAt_eq`, implies that
-`CartierDivisor X →+ SchemeWeilDivisor X` is injective (`CartierDivisor.toWeilDivisorHom_injective`)
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.rationalUnitClass_eq_of_forall_orderAt_eq)}`SchemeWeilDivisor.rationalUnitClass_eq_of_forall_orderAt_eq`,
+implies that the additive homomorphism from Cartier divisors on $`X` to Weil divisors on $`X` is
+injective
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorHom_injective)}`CartierDivisor.toWeilDivisorHom_injective`)
 on any Noetherian normal integral scheme.
 
-When `X` is additionally locally factorial (e.g. regular), every prime divisor `closure {η}` is an
-effective Cartier ideal sheaf whose Cartier divisor `CartierDivisor.ofEffectiveCartier` has Weil
-divisor `Finsupp.single η 1`, giving canonical equivalences
-`CartierDivisor.toWeilDivisorAddEquiv : CartierDivisor X ≃+ SchemeWeilDivisor X` and
-`CartierDivisor.weilClassGroupAddEquivLineBundleClass : Cl(X) ≃+ Additive (LineBundleClass X)`
-via `CartierDivisor.weilToLineBundleClassHom` in arbitrary dimension. Open-immersion Picard
-excision built on this equivalence is in `TauCeti.AlgebraicGeometry.CartierDivisor.Excision`.
-Since the Picard group of a unique factorization domain is trivial, so is the divisor class group
-of its spectrum (`SchemeWeilDivisor.subsingleton_classGroup_of_uniqueFactorizationMonoid`).
+When $`X` is additionally locally factorial (e.g. regular), every prime divisor
+$`\operatorname{closure}(\{\eta\})` is an effective Cartier ideal sheaf whose Cartier divisor
+{name (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.ofEffectiveCartier)}`CartierDivisor.ofEffectiveCartier`
+has Weil divisor {forward_lean}`Finsupp.single η 1`, giving canonical equivalences
+{forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorAddEquiv)}`CartierDivisor.toWeilDivisorAddEquiv`:
+$`\operatorname{CartierDivisor}(X) \simeq_{+} \operatorname{SchemeWeilDivisor}(X)` and
+{forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.weilClassGroupAddEquivLineBundleClass)}`CartierDivisor.weilClassGroupAddEquivLineBundleClass`:
+$`\operatorname{Cl}(X) \simeq_{+} \operatorname{Additive}(\operatorname{LineBundleClass}(X))` via
+{forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.weilToLineBundleClassHom)}`CartierDivisor.weilToLineBundleClassHom`
+in arbitrary dimension. Open-immersion Picard excision built on this equivalence is in
+{module -checked}`TauCeti.AlgebraicGeometry.CartierDivisor.Excision`. Since the Picard group of a
+unique factorization domain is trivial, so is the divisor class group of its spectrum
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.subsingleton_classGroup_of_uniqueFactorizationMonoid)}`SchemeWeilDivisor.subsingleton_classGroup_of_uniqueFactorizationMonoid`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Proposition 6.2, Proposition 6.3A,
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Proposition 6.2, Proposition 6.3A,
   Proposition 6.11, and Corollary 6.16.
 * [The Stacks Project, Tag 0BE9](https://stacks.math.columbia.edu/tag/0BE9).
 -/
@@ -50,13 +59,13 @@ noncomputable section
 
 namespace CartierDivisor
 
-/-! ### Injectivity of `toWeilDivisorHom` on Noetherian normal schemes -/
+/-! # Injectivity of {name}`toWeilDivisorHom` on Noetherian normal schemes -/
 
 section NormalNoetherian
 
 variable {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X] [IsNormalScheme X]
 
-/-- **Cartier divisors embed into Weil divisors on a Noetherian normal scheme.** Two Cartier
+/-- *Cartier divisors embed into Weil divisors on a Noetherian normal scheme.* Two Cartier
 divisors with the same associated Weil divisor are equal: locally their equations have the same
 orders at every codimension-one point, hence differ by a regular unit. -/
 theorem toWeilDivisorHom_injective : Function.Injective (toWeilDivisorHom (X := X)) := by
@@ -80,7 +89,7 @@ theorem toWeilDivisorHom_injective : Function.Injective (toWeilDivisorHom (X := 
   simpa only [TopCat.Presheaf.restrictOpen, TopCat.Presheaf.restrict, map_zero] using hres
 
 /-- On a Noetherian normal integral scheme, a Cartier divisor with zero Weil divisor is zero.
-Hartshorne, *Algebraic Geometry*, Remark II.6.11.2. -/
+Hartshorne, _Algebraic Geometry_, Remark II.6.11.2. -/
 @[simp]
 theorem toWeilDivisor_eq_zero_iff {D : CartierDivisor X} : D.toWeilDivisor = 0 ↔ D = 0 := by
   rw [← toWeilDivisorHom_apply, map_eq_zero_iff _ toWeilDivisorHom_injective]
@@ -99,7 +108,7 @@ theorem mem_principalSubgroup_iff_toWeilDivisor_mem {D : CartierDivisor X} :
 
 end NormalNoetherian
 
-/-! ### Weil–Cartier–Picard equivalence on Noetherian locally factorial schemes -/
+/-! # Weil–Cartier–Picard equivalence on Noetherian locally factorial schemes -/
 
 section Factorial
 
@@ -111,8 +120,9 @@ open _root_.AlgebraicGeometry.Scheme.IdealSheafData (vanishingIdeal
 variable {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
   [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- **The Weil divisor of a prime effective Cartier divisor.** On a Noetherian locally factorial
-integral scheme, the Cartier divisor of `closure {η}` has associated Weil divisor `1 · [η]`. -/
+/-- *The Weil divisor of a prime effective Cartier divisor.* On a Noetherian locally factorial
+integral scheme, the Cartier divisor of {lean}`closure {η}` has associated Weil divisor
+$`1 \cdot [\eta]`. -/
 @[simp]
 theorem toWeilDivisor_ofEffectiveCartier_vanishingIdeal_closure_singleton
     (η : CodimensionOnePoint X) :
@@ -144,8 +154,8 @@ theorem toWeilDivisor_ofEffectiveCartier_vanishingIdeal_closure_singleton
       (Ideal.comap_isPrime _ _).ne_top
         (Ideal.eq_top_of_isUnit_mem _ hmem (Ideal.span_singleton_eq_top.mp hmap.symm))
 
-/-- **Every Weil divisor on a Noetherian locally factorial integral scheme comes from a Cartier
-divisor.** -/
+/-- *Every Weil divisor on a Noetherian locally factorial integral scheme comes from a Cartier
+divisor.* -/
 theorem toWeilDivisorHom_surjective : Function.Surjective (toWeilDivisorHom (X := X)) := fun D ↦ by
   induction D using Finsupp.induction_linear with
   | zero => exact ⟨0, map_zero _⟩
@@ -159,7 +169,7 @@ theorem toWeilDivisorHom_surjective : Function.Surjective (toWeilDivisorHom (X :
         toWeilDivisor_ofEffectiveCartier_vanishingIdeal_closure_singleton, Finsupp.smul_single,
         smul_eq_mul, mul_one]⟩
 
-/-- **The Weil–Cartier divisor equivalence (Hartshorne, Proposition II.6.11).** On a Noetherian
+/-- *The Weil–Cartier divisor equivalence (Hartshorne, Proposition II.6.11).* On a Noetherian
 integral scheme with factorial local rings, Cartier and Weil divisors are canonically isomorphic,
 in arbitrary dimension. -/
 def toWeilDivisorAddEquiv (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X]
@@ -169,20 +179,21 @@ def toWeilDivisorAddEquiv (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X]
   AddEquiv.ofBijective (toWeilDivisorHom (X := X))
     ⟨toWeilDivisorHom_injective, toWeilDivisorHom_surjective⟩
 
-/-- Applying `toWeilDivisorAddEquiv` gives `D.toWeilDivisor`. -/
+/-- Applying {name}`toWeilDivisorAddEquiv` gives {lean}`D.toWeilDivisor`. -/
 @[simp]
 lemma toWeilDivisorAddEquiv_apply (D : CartierDivisor X) :
     toWeilDivisorAddEquiv X D = D.toWeilDivisor :=
   toWeilDivisorHom_apply D
 
-/-- Applying `toWeilDivisorAddEquiv.symm` to `D.toWeilDivisor` recovers `D`. -/
+/-- Applying {lean}`(toWeilDivisorAddEquiv X).symm` to {lean}`D.toWeilDivisor` recovers {lean}`D`.
+-/
 @[simp]
 lemma toWeilDivisorAddEquiv_symm_toWeilDivisor (D : CartierDivisor X) :
     (toWeilDivisorAddEquiv X).symm D.toWeilDivisor = D := by
   rw [← toWeilDivisorAddEquiv_apply, AddEquiv.symm_apply_apply]
 
-/-- Applying `toWeilDivisorAddEquiv.symm` to `n · [η]` gives `n` times the Cartier divisor of
-`closure {η}`. -/
+/-- Applying {lean}`(toWeilDivisorAddEquiv X).symm` to $`n \cdot [\eta]` gives {lean}`n` times the
+Cartier divisor of {lean}`closure {η}`. -/
 @[simp]
 lemma toWeilDivisorAddEquiv_symm_single (η : CodimensionOnePoint X) (n : ℤ) :
     (toWeilDivisorAddEquiv X).symm (Finsupp.single η n) =
@@ -193,15 +204,15 @@ lemma toWeilDivisorAddEquiv_symm_single (η : CodimensionOnePoint X) (n : ℤ) :
       toWeilDivisor_ofEffectiveCartier_vanishingIdeal_closure_singleton, Finsupp.smul_single,
       smul_eq_mul, mul_one]
 
-/-- Applying `toWeilDivisorAddEquiv.symm` to `1 · [η]` gives the Cartier divisor of
-`closure {η}`. -/
+/-- Applying {lean}`(toWeilDivisorAddEquiv X).symm` to $`1 \cdot [\eta]` gives the Cartier divisor
+of {lean}`closure {η}`. -/
 lemma toWeilDivisorAddEquiv_symm_single_one (η : CodimensionOnePoint X) :
     (toWeilDivisorAddEquiv X).symm (Finsupp.single η 1) =
       ofEffectiveCartier (isEffectiveCartier_vanishingIdeal_closure_singleton η.property) := by
   rw [toWeilDivisorAddEquiv_symm_single, one_zsmul]
 
-/-- Applying `toWeilDivisorAddEquiv.symm` to a principal Weil divisor gives the corresponding
-principal Cartier divisor. -/
+/-- Applying {lean}`(toWeilDivisorAddEquiv X).symm` to a principal Weil divisor gives the
+corresponding principal Cartier divisor. -/
 @[simp]
 lemma toWeilDivisorAddEquiv_symm_principalDivisor (g : Additive X.functionFieldˣ) :
     (toWeilDivisorAddEquiv X).symm ((WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) =
@@ -210,15 +221,15 @@ lemma toWeilDivisorAddEquiv_symm_principalDivisor (g : Additive X.functionField�
     rw [AddEquiv.apply_symm_apply, toWeilDivisorAddEquiv_apply,
       toWeilDivisor_principalCartierDivisor]
 
-/-- The homomorphism `SchemeWeilDivisor X →+ Additive (LineBundleClass X)` sending a Weil divisor
-to the class of its associated Cartier line bundle on a Noetherian locally factorial integral
-scheme. -/
+/-- The homomorphism {lean}`SchemeWeilDivisor X →+ Additive (LineBundleClass X)` sending a Weil
+divisor to the class of its associated Cartier line bundle on a Noetherian locally factorial
+integral scheme. -/
 def weilToLineBundleClassHom (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X]
     [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)] :
     SchemeWeilDivisor X →+ Additive (LineBundleClass X) :=
   (toLineBundleClassHom (X := X)).comp (toWeilDivisorAddEquiv X).symm.toAddMonoidHom
 
-/-- Unfolding `weilToLineBundleClassHom` through `toWeilDivisorAddEquiv.symm`. -/
+/-- Unfolding {name}`weilToLineBundleClassHom` through {lean}`(toWeilDivisorAddEquiv X).symm`. -/
 lemma weilToLineBundleClassHom_apply (D : SchemeWeilDivisor X) :
     weilToLineBundleClassHom X D =
       Additive.ofMul ((toWeilDivisorAddEquiv X).symm D).toLineBundleClass := by
@@ -230,21 +241,22 @@ lemma toMul_weilToLineBundleClassHom_zsmul (n : ℤ) (D : SchemeWeilDivisor X) :
     (weilToLineBundleClassHom X (n • D)).toMul = (weilToLineBundleClassHom X D).toMul ^ n := by
   rw [map_zsmul, toMul_zsmul]
 
-/-- Evaluating `weilToLineBundleClassHom` on `D.toWeilDivisor` gives the line-bundle class of
-`D`. -/
+/-- Evaluating {name}`weilToLineBundleClassHom` on {lean}`D.toWeilDivisor` gives the line-bundle
+class of {lean}`D`. -/
 @[simp]
 lemma weilToLineBundleClassHom_toWeilDivisor (D : CartierDivisor X) :
     weilToLineBundleClassHom X D.toWeilDivisor = Additive.ofMul D.toLineBundleClass := by
   rw [weilToLineBundleClassHom_apply, toWeilDivisorAddEquiv_symm_toWeilDivisor]
 
-/-- Principal Weil divisors map to `0` under `weilToLineBundleClassHom`. -/
+/-- Principal Weil divisors map to $`0` under {name}`weilToLineBundleClassHom`. -/
 @[simp]
 lemma weilToLineBundleClassHom_principalDivisor (g : Additive X.functionFieldˣ) :
     weilToLineBundleClassHom X ((WeilDivisor.OrderSystem.ofScheme X).principalDivisor g) = 0 := by
   rw [weilToLineBundleClassHom_apply, toWeilDivisorAddEquiv_symm_principalDivisor,
     toLineBundleClass_principalCartierDivisor, ofMul_one]
 
-/-- `weilToLineBundleClassHom` sends `n · [η]` to `n • [𝒪_X(closure {η})]`. -/
+/-- {name}`weilToLineBundleClassHom` sends $`n \cdot [\eta]` to
+$`n \cdot [\mathcal{O}_X(\operatorname{closure}(\{\eta\}))]`. -/
 @[simp]
 theorem weilToLineBundleClassHom_single (η : CodimensionOnePoint X) (n : ℤ) :
     weilToLineBundleClassHom X (Finsupp.single η n) =
@@ -254,13 +266,13 @@ theorem weilToLineBundleClassHom_single (η : CodimensionOnePoint X) (n : ℤ) :
     ← toLineBundleClassHom_apply, map_zsmul, toLineBundleClassHom_apply,
     toLineBundleClass_ofEffectiveCartier]
 
-/-- `weilToLineBundleClassHom` is surjective onto `Additive (LineBundleClass X)`. -/
+/-- {name}`weilToLineBundleClassHom` is surjective onto {lean}`Additive (LineBundleClass X)`. -/
 theorem weilToLineBundleClassHom_surjective :
     Function.Surjective (weilToLineBundleClassHom X) := fun a ↦ by
   obtain ⟨D, hD⟩ := toLineBundleClass_surjective a.toMul
   exact ⟨D.toWeilDivisor, by rw [weilToLineBundleClassHom_toWeilDivisor, hD, ofMul_toMul]⟩
 
-/-- The kernel of `weilToLineBundleClassHom` is the subgroup of principal Weil divisors. -/
+/-- The kernel of {name}`weilToLineBundleClassHom` is the subgroup of principal Weil divisors. -/
 theorem ker_weilToLineBundleClassHom :
     (weilToLineBundleClassHom X).ker = (WeilDivisor.OrderSystem.ofScheme X).principalSubgroup := by
   have := IsNormalScheme.of_uniqueFactorizationMonoid_stalk (X := X)
@@ -269,8 +281,9 @@ theorem ker_weilToLineBundleClassHom :
     ← AddMonoidHom.mem_ker, ← principalSubgroup_eq_ker, mem_principalSubgroup_iff_toWeilDivisor_mem,
     AddEquiv.coe_toAddMonoidHom, ← toWeilDivisorAddEquiv_apply, AddEquiv.apply_symm_apply]
 
-/-- **The Weil divisor class group is the Picard group (Hartshorne, Corollary II.6.16).** On any
-Noetherian integral scheme with factorial local rings, `Cl(X) ≃+ Additive (LineBundleClass X)` in
+/-- *The Weil divisor class group is the Picard group (Hartshorne, Corollary II.6.16).* On any
+Noetherian integral scheme with factorial local rings,
+$`\operatorname{Cl}(X) \simeq_{+} \operatorname{Additive}(\operatorname{LineBundleClass}(X))` in
 arbitrary dimension. -/
 def weilClassGroupAddEquivLineBundleClass (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X]
     [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)] :
@@ -278,8 +291,8 @@ def weilClassGroupAddEquivLineBundleClass (X : Scheme.{u}) [IsIntegral X] [IsNoe
   QuotientAddGroup.liftEquiv _ weilToLineBundleClassHom_surjective
     ker_weilToLineBundleClassHom.symm
 
-/-- `weilClassGroupAddEquivLineBundleClass` evaluates on `divisorClass D` as
-`weilToLineBundleClassHom X D`. -/
+/-- {name}`weilClassGroupAddEquivLineBundleClass` evaluates on $`\operatorname{divisorClass}(D)` as
+{lean}`weilToLineBundleClassHom X D`. -/
 @[simp]
 lemma weilClassGroupAddEquivLineBundleClass_divisorClass (D : SchemeWeilDivisor X) :
     weilClassGroupAddEquivLineBundleClass X
@@ -289,8 +302,8 @@ lemma weilClassGroupAddEquivLineBundleClass_divisorClass (D : SchemeWeilDivisor 
   exact QuotientAddGroup.liftEquiv_mk _ weilToLineBundleClassHom_surjective
     ker_weilToLineBundleClassHom.symm D
 
-/-- Evaluating `weilClassGroupAddEquivLineBundleClass.symm` on `weilToLineBundleClassHom X D`
-returns the divisor class of `D`. -/
+/-- Evaluating {lean}`(weilClassGroupAddEquivLineBundleClass X).symm` on
+{lean}`weilToLineBundleClassHom X D` returns the divisor class of {lean}`D`. -/
 @[simp]
 lemma weilClassGroupAddEquivLineBundleClass_symm_weilToLineBundleClassHom
     (D : SchemeWeilDivisor X) :
@@ -298,8 +311,8 @@ lemma weilClassGroupAddEquivLineBundleClass_symm_weilToLineBundleClassHom
       (WeilDivisor.OrderSystem.ofScheme X).divisorClass D := by
   rw [← weilClassGroupAddEquivLineBundleClass_divisorClass, AddEquiv.symm_apply_apply]
 
-/-- Evaluating `weilClassGroupAddEquivLineBundleClass.symm` on the line-bundle class of `D` returns
-the divisor class of `D.toWeilDivisor`. -/
+/-- Evaluating {lean}`(weilClassGroupAddEquivLineBundleClass X).symm` on the line-bundle class of
+{lean}`D` returns the divisor class of {lean}`D.toWeilDivisor`. -/
 @[simp]
 lemma weilClassGroupAddEquivLineBundleClass_symm_toLineBundleClass (D : CartierDivisor X) :
     (weilClassGroupAddEquivLineBundleClass X).symm (Additive.ofMul D.toLineBundleClass) =
@@ -315,7 +328,7 @@ end
 
 end TauCeti.AlgebraicGeometry.Scheme
 
-/-! ### Further results -/
+/-! # Further results -/
 
 public section
 
@@ -334,9 +347,9 @@ variable {X : Scheme.{u}} [IsIntegral X]
 
 attribute [local instance] IsNormalScheme.of_uniqueFactorizationMonoid_stalk
 
-/-- **The Weil divisor of a prime effective Cartier divisor.** On a Noetherian integral scheme with
-factorial local rings, the Cartier divisor of the prime closed subscheme `closure {η}` has Weil
-divisor `ofPoint η`. -/
+/-- *The Weil divisor of a prime effective Cartier divisor.* On a Noetherian integral scheme with
+factorial local rings, the Cartier divisor of the prime closed subscheme {lean}`closure {η}` has
+Weil divisor $`\operatorname{ofPoint}(\eta)`. -/
 @[simp]
 theorem toWeilDivisor_toCartierDivisor_vanishingIdeal_closure_singleton [IsNoetherian X]
     (η : CodimensionOnePoint X) :
@@ -386,7 +399,7 @@ private lemma toWeilDivisor_toCartierDivisorOfUniqueFactorizationMonoid (D : Sch
   simpa only [AddMonoidHom.comp_apply, Scheme.CartierDivisor.toWeilDivisorHom_apply,
     AddMonoidHom.id_apply] using DFunLike.congr_fun hcomp D
 
-/-- **The Weil–Cartier equivalence on locally factorial schemes.** On a Noetherian integral scheme
+/-- *The Weil–Cartier equivalence on locally factorial schemes.* On a Noetherian integral scheme
 whose local rings are unique factorization domains, Weil divisors and Cartier divisors are
 additively equivalent. Hartshorne, Proposition II.6.11. -/
 def equivCartierDivisorOfUniqueFactorizationMonoid :
@@ -398,8 +411,8 @@ def equivCartierDivisorOfUniqueFactorizationMonoid :
     (toWeilDivisor_toCartierDivisorOfUniqueFactorizationMonoid D.toWeilDivisor)
   map_add' := map_add toCartierDivisorOfUniqueFactorizationMonoid
 
-/-- Evaluating the Weil–Cartier equivalence on `ofPoint η` gives the Cartier divisor of
-`closure {η}`. -/
+/-- Evaluating the Weil–Cartier equivalence on $`\operatorname{ofPoint}(\eta)` gives the Cartier
+divisor of {lean}`closure {η}`. -/
 @[simp]
 theorem equivCartierDivisorOfUniqueFactorizationMonoid_ofPoint (η : CodimensionOnePoint X) :
     equivCartierDivisorOfUniqueFactorizationMonoid (WeilDivisor.ofPoint η) =
@@ -413,14 +426,15 @@ theorem equivCartierDivisorOfUniqueFactorizationMonoid_symm_apply (D : Scheme.Ca
     equivCartierDivisorOfUniqueFactorizationMonoid.symm D = D.toWeilDivisor :=
   (rfl)
 
-/-- Taking the Weil divisor of `equivCartierDivisorOfUniqueFactorizationMonoid D` recovers `D`. -/
+/-- Taking the Weil divisor of {lean}`equivCartierDivisorOfUniqueFactorizationMonoid D` recovers
+{lean}`D`. -/
 @[simp]
 theorem toWeilDivisor_equivCartierDivisorOfUniqueFactorizationMonoid (D : SchemeWeilDivisor X) :
     (equivCartierDivisorOfUniqueFactorizationMonoid D).toWeilDivisor = D :=
   toWeilDivisor_toCartierDivisorOfUniqueFactorizationMonoid D
 
-/-- Applying `equivCartierDivisorOfUniqueFactorizationMonoid` to the Weil divisor of `D` recovers
-`D`. -/
+/-- Applying {name}`equivCartierDivisorOfUniqueFactorizationMonoid` to the Weil divisor of {lean}`D`
+recovers {lean}`D`. -/
 @[simp]
 theorem equivCartierDivisorOfUniqueFactorizationMonoid_toWeilDivisor (D : Scheme.CartierDivisor X) :
     equivCartierDivisorOfUniqueFactorizationMonoid D.toWeilDivisor = D :=
@@ -446,10 +460,10 @@ theorem equivCartierDivisorOfUniqueFactorizationMonoid_principalDivisor
     Scheme.CartierDivisor.toWeilDivisor_principalCartierDivisor]
 
 variable (X) in
-/-- **`Cl(X) ≃+ Pic(X)` on locally factorial schemes.** On a Noetherian integral scheme whose local
-rings are unique factorization domains, the Weil divisor class group is additively equivalent to
-the Picard group of line-bundle classes. Stacks, Lemma 31.28.7 (0BE9); Hartshorne, Corollary
-II.6.16. -/
+/-- *$`\operatorname{Cl}(X) \simeq_{+} \operatorname{Pic}(X)` on locally factorial schemes.* On a
+Noetherian integral scheme whose local rings are unique factorization domains, the Weil divisor
+class group is additively equivalent to the Picard group of line-bundle classes. Stacks, Lemma
+31.28.7 (0BE9); Hartshorne, Corollary II.6.16. -/
 @[stacks 0BE9]
 def classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid :
     (WeilDivisor.OrderSystem.ofScheme X).ClassGroup ≃+ Additive (LineBundleClass X) :=
@@ -467,8 +481,9 @@ def classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid :
           (equivCartierDivisorOfUniqueFactorizationMonoid_principalDivisor _).trans hf⟩)).trans
     (Scheme.CartierDivisor.classGroupAddEquivLineBundleClass X)
 
-/-- On the class of a Weil divisor `D`, the `Cl(X) ≃+ Pic(X)` equivalence sends `[D]` to the
-line-bundle class of the corresponding Cartier divisor. -/
+/-- On the class of a Weil divisor {lean}`D`, the
+$`\operatorname{Cl}(X) \simeq_{+} \operatorname{Pic}(X)` equivalence sends $`[D]` to the line-bundle
+class of the corresponding Cartier divisor. -/
 @[simp]
 theorem classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_divisorClass
     (D : SchemeWeilDivisor X) :
@@ -485,8 +500,8 @@ theorem classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_divisorClas
   rw [← Scheme.CartierDivisor.divisorClass_eq_mk',
     Scheme.CartierDivisor.classGroupAddEquivLineBundleClass_divisorClass]
 
-/-- The inverse of the `Cl(X) ≃+ Pic(X)` equivalence sends `[𝒪_X(D)]` to the Weil divisor class of
-`D.toWeilDivisor`. -/
+/-- The inverse of the $`\operatorname{Cl}(X) \simeq_{+} \operatorname{Pic}(X)` equivalence sends
+$`[\mathcal{O}_X(D)]` to the Weil divisor class of {lean}`D.toWeilDivisor`. -/
 @[simp]
 theorem classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_symm_toLineBundleClass
     (D : Scheme.CartierDivisor X) :
@@ -498,9 +513,9 @@ theorem classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_symm_toLine
   rw [equivCartierDivisorOfUniqueFactorizationMonoid_toWeilDivisor] at h
   rw [← h, AddEquiv.symm_apply_apply]
 
-/-- The `Cl(X) ≃+ Pic(X)` equivalence sends the class of a prime divisor `ofPoint η` to the
-inverse of the line-bundle class of the ideal sheaf of `closure {η}`, namely
-`[𝒪_X(closure {η})]`. -/
+/-- The $`\operatorname{Cl}(X) \simeq_{+} \operatorname{Pic}(X)` equivalence sends the class of a
+prime divisor $`\operatorname{ofPoint}(\eta)` to the inverse of the line-bundle class of the ideal
+sheaf of {lean}`closure {η}`, namely $`[\mathcal{O}_X(\operatorname{closure}(\{\eta\}))]`. -/
 theorem classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_divisorClass_ofPoint
     (η : CodimensionOnePoint X) :
     classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid X
@@ -513,8 +528,8 @@ theorem classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_divisorClas
     Scheme.IdealSheafData.IsEffectiveCartier.toLineBundleClass_toCartierDivisor]
 
 /-- On a Noetherian integral scheme of dimension at most one whose codimension-one local rings are
-discrete valuation rings, the one-dimensional Weil–Cartier equivalence `equivCartierDivisor` agrees
-with `equivCartierDivisorOfUniqueFactorizationMonoid`. -/
+discrete valuation rings, the one-dimensional Weil–Cartier equivalence {name}`equivCartierDivisor`
+agrees with {name}`equivCartierDivisorOfUniqueFactorizationMonoid`. -/
 theorem equivCartierDivisor_eq_equivCartierDivisorOfUniqueFactorizationMonoid
     [∀ x : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (x : X))]
     (hX : ∀ x : X, coheight x ≤ 1) :
@@ -532,9 +547,11 @@ section UniqueFactorizationDomain
 
 variable {R : CommRingCat.{u}} [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R]
 
-/-- **The divisor class group of a unique factorization domain is trivial.** On the spectrum of a
-Noetherian unique factorization domain `R`, `Cl(Spec R) ≃ Pic(Spec R) ≃ Pic R` is trivial, as the
-Picard group of a unique factorization domain is. Hartshorne, Proposition II.6.2. -/
+/-- *The divisor class group of a unique factorization domain is trivial.* On the spectrum of a
+Noetherian unique factorization domain {lean}`R`,
+$`\operatorname{Cl}(\operatorname{Spec} R) \simeq \operatorname{Pic}(\operatorname{Spec} R) \simeq \operatorname{Pic} R`
+is trivial, as the Picard group of a unique factorization domain is. Hartshorne, Proposition II.6.2.
+-/
 instance SchemeWeilDivisor.subsingleton_classGroup_of_uniqueFactorizationMonoid :
     Subsingleton (WeilDivisor.OrderSystem.ofScheme (Spec R)).ClassGroup :=
   have : Subsingleton (LineBundleClass (Spec R)) := LineBundleClass.subsingleton_spec (R := R)

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Compactification.BaseChange
 public import TauCeti.AlgebraicGeometry.Compactification.Refinement
 public import TauCeti.AlgebraicGeometry.Compactification.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Base change of schematic common refinements
 
@@ -23,8 +25,8 @@ original product through the original schematic closure.
 
 ## References
 
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
-* The Stacks Project, Section 29.7, *Scheme theoretic closure and density* (tag 01RA).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
+* The Stacks Project, Section 29.7, _Scheme theoretic closure and density_ (tag 01RA).
 -/
 
 public section

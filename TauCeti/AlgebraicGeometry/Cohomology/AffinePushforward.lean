@@ -13,18 +13,20 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import TauCeti.AlgebraicGeometry.Scheme.Opens
 public import TauCeti.LinearAlgebra.Submodule.Quotient
 
+set_option doc.verso true
+
 /-!
 # Cohomology comparison through an affine morphism
 
-For a morphism `f : X ⟶ Y` over a ring `R`, zeroth cohomology of `f_* M` is finite
-exactly when that of `M` is finite. If `f` is affine and `Y` has a cover by two affine opens, the
-same holds in degree one for quasicoherent `M`. Both first cohomology groups are computed by the
+For a morphism $`f : X \longrightarrow Y` over a ring $`R`, zeroth cohomology of $`f_* M` is finite
+exactly when that of $`M` is finite. If $`f` is affine and $`Y` has a cover by two affine opens, the
+same holds in degree one for quasicoherent $`M`. Both first cohomology groups are computed by the
 same sections on the overlap modulo differences of restrictions. These results allow
 cohomological finiteness on the projective line to be transported to finite covers.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Proposition 8.1 and Section 4.
+* R. Hartshorne, _Algebraic Geometry_, III, Proposition 8.1 and Section 4.
 -/
 
 public section
@@ -55,8 +57,8 @@ lemma mayerVietorisSectionsDifferenceLinear_pushforward {X Y : Scheme.{u}} (f : 
   rfl
 
 /-- An overlap section has zero boundary for a pushforward exactly when it has zero boundary
-on the preimage cover. Pushforward sections over `U ⊓ V` are definitionally sections over
-`f ⁻¹ᵁ (U ⊓ V)`, which is definitionally `f ⁻¹ᵁ U ⊓ f ⁻¹ᵁ V` by `f.preimage_inf`.
+on the preimage cover. Pushforward sections over $`U \sqcap V` are definitionally sections over
+{lean}`f ⁻¹ᵁ (U ⊓ V)`, which is definitionally {lean}`f ⁻¹ᵁ U ⊓ f ⁻¹ᵁ V` by {lean}`f.preimage_inf`.
 No affineness or acyclicity is needed for this kernel comparison. -/
 lemma mayerVietorisBoundaryLinear_pushforward_eq_zero_iff {X Y : Scheme.{u}} (f : X ⟶ Y)
     (M : X.Modules) (U V : Y.Opens) (hUV : U ⊔ V = ⊤)
@@ -174,8 +176,8 @@ def cohomologyOnePushforwardBaseLinearEquiv [IsAffineHom f]
   -- Both cohomology modules are the quotient of the common overlap by this kernel.
   exact bY.equivOfSurjectiveOfKerEq bX hbY hbX hker
 
-/-- The degree-one comparison carries the boundary of an overlap section to its boundary
-on the preimage cover. The section types are identified by pushforward and `f.preimage_inf`. -/
+/-- The degree-one comparison carries the boundary of an overlap section to its boundary on the
+preimage cover. The section types are identified by pushforward and {lean}`f.preimage_inf`. -/
 @[simp]
 lemma cohomologyOnePushforwardBaseLinearEquiv_boundary [IsAffineHom f]
     (M : X.Modules) [M.IsQuasicoherent]

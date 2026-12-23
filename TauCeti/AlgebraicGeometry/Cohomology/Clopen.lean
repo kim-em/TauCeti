@@ -11,13 +11,16 @@ public import TauCeti.AlgebraicGeometry.Modules.Clopen
 public import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.AlgebraicGeometry.Modules.Biprod
 
+set_option doc.verso true
+
 /-!
 # Cohomology of a finite clopen partition
 
-For a finite disjoint clopen cover `U` of a scheme `X`, the restriction units identify a module
-`M` with the finite direct sum of the pushforwards of `M|U i`. Finite-biproduct cohomology and
-the closed-immersion comparison therefore identify `Hⁿ(X, M)` with `∏ i, Hⁿ(U i, M|U i)`,
-linearly over any base ring and naturally in `M`. No coherence or properness assumption is needed.
+For a finite disjoint clopen cover $`U` of a scheme $`X`, the restriction units identify a module
+$`M` with the finite direct sum of the pushforwards of $`M|_{U(i)}`. Finite-biproduct cohomology and
+the closed-immersion comparison therefore identify $`H^n(X, M)` with
+$`\prod_i H^n(U(i), M|_{U(i)})`, linearly over any base ring and naturally in $`M`. No coherence or
+properness assumption is needed.
 
 This comparison reduces cohomology computations to the members of a finite clopen partition.
 When the cohomologies are finite-dimensional, their dimensions and truncated Euler

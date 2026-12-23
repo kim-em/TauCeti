@@ -9,15 +9,19 @@ public import Mathlib.Data.ZMod.Defs
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual graph of a cycle of rational curves
 
-For `r ≥ 1`, glue `r` smooth rational curves in a ring, each one meeting the next in a node and
-the last meeting the first. The dual graph of the resulting curve is `TauCeti.DualGraph.cycle r`:
-its vertices and edges are both indexed by `ZMod r`, and the edge `e` joins the vertices `e` and
-`e + 1`. For `r = 1` it is the dual graph of the irreducible rational curve with one node, whose
-single edge is a loop. These are the configurations of Kodaira type `Iᵣ`.
+For $`r \ge 1`, glue $`r` smooth rational curves in a ring, each one meeting the next in a node and
+the last meeting the first. The dual graph of the resulting curve is
+{forward}`TauCeti.DualGraph.cycle` of $`r`: its vertices and edges are both indexed by
+{forward_lean}`ZMod r`, and the edge $`e` joins the vertices $`e` and $`e + 1`. For $`r = 1` it is
+the dual graph of the irreducible rational curve with one node, whose single edge is a loop. These
+are the configurations of Kodaira type $`I_r`.
 
 Every vertex has genus zero and valence two, so the graph has arithmetic genus one and every
 log-canonical degree vanishes: the cycle is semistable but not stable, the standard example
@@ -34,8 +38,8 @@ open Finset
 
 variable (r : ℕ) [NeZero r]
 
-/-- The dual graph of a cycle of `r` smooth rational curves, the edge `e` joining the vertices `e`
-and `e + 1` of `ZMod r`; for `r = 1` its single edge is a loop. -/
+/-- The dual graph of a cycle of {lean}`r` smooth rational curves, the edge $`e` joining the
+vertices $`e` and $`e + 1` of {lean}`ZMod r`; for $`r = 1` its single edge is a loop. -/
 abbrev cycle : DualGraph.{0, 0} Empty where
   Vertex := ZMod r
   Edge := ZMod r
@@ -56,7 +60,7 @@ abbrev cycle : DualGraph.{0, 0} Empty where
 variable {r}
 
 /-- Every vertex of a cycle has valence two: it carries one branch of the edge before it and one
-of the edge after it, or both branches of the loop when `r = 1`. -/
+of the edge after it, or both branches of the loop when $`r = 1`. -/
 @[simp]
 theorem valence_cycle (v : ZMod r) : (cycle r).valence v = 2 := by
   rw [valence_def, card_eq_two]

@@ -8,50 +8,60 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.ComponentAut
 public import TauCeti.Geometry.Diffeomorphism.RelativeCongr
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.FixingSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unstable rational and elliptic components
 
-A marked nodal curve is presented by its normalization components `X i`, its flag pairs and its
-marks. A component with infinitely many diffeomorphisms fixing its special points (every flag
-point and every mark lying on it, `Marking.specialPoints`) makes the ordered automorphism group
-infinite (`AuxiliaryAut.infinite_ordered_of_infinite_fixingSubgroup`, in
-`TauCeti.AlgebraicGeometry.Curves.NodalGluing.ComponentAut`). This happens for a component
-diffeomorphic to the projective line carrying at most two special points, where the Möbius
+A marked nodal curve is presented by its normalization components $`X(i)`, its flag pairs and its
+marks. A component with infinitely many diffeomorphisms fixing its special points (every flag point
+and every mark lying on it,
+{name (full := TauCeti.NodalGluing.Marking.specialPoints)}`Marking.specialPoints`) makes the ordered
+automorphism group infinite
+({name (full := TauCeti.NodalGluing.AuxiliaryAut.infinite_ordered_of_infinite_fixingSubgroup)}`AuxiliaryAut.infinite_ordered_of_infinite_fixingSubgroup`,
+in {module}`TauCeti.AlgebraicGeometry.Curves.NodalGluing.ComponentAut`). This happens for a
+component diffeomorphic to the projective line carrying at most two special points, where the Möbius
 dilations fixing those points give infinitely many
-(`AuxiliaryAut.infinite_ordered_of_encard_specialPoints_le_two`). Contrapositively, when the
-ordered automorphism group is finite, every component diffeomorphic to the projective line carries
-at least three special points (`AuxiliaryAut.two_lt_encard_specialPoints`). Over `ℂ` this says that
-in a marked nodal curve with finitely many automorphisms fixing every label, every component
-biholomorphic to the Riemann sphere satisfies the stability condition `2 g_i - 2 + n_i > 0`.
-Applying this to every genus-zero component requires identifying such a component with the
-Riemann sphere, which is not done here.
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.infinite_ordered_of_encard_specialPoints_le_two)}`AuxiliaryAut.infinite_ordered_of_encard_specialPoints_le_two`).
+Contrapositively, when the ordered automorphism group is finite, every component diffeomorphic to
+the projective line carries at least three special points
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.two_lt_encard_specialPoints)}`AuxiliaryAut.two_lt_encard_specialPoints`).
+Over $`\mathbb{C}` this says that in a marked nodal curve with finitely many automorphisms fixing
+every label, every component biholomorphic to the Riemann sphere satisfies the stability condition
+$`2 g_i - 2 + n_i > 0`. Applying this to every genus-zero component requires identifying such a
+component with the Riemann sphere, which is not done here.
 
 Likewise a component without special points that is diffeomorphic to an infinite additive group
-acting on itself by `C^n` translations, such as a complex torus `E / L` of positive dimension
-(`Submodule.instInfiniteOrbitRelQuotient`), has infinitely many diffeomorphisms, namely the
-translations, so the marked curve has infinitely many automorphisms fixing every label
-(`AuxiliaryAut.infinite_ordered_of_specialPoints_eq_empty`). Contrapositively, when the ordered
-automorphism group is finite, every component diffeomorphic to such a group carries a special point
-(`AuxiliaryAut.nonempty_specialPoints`). Over `ℂ` this is the stability condition
-`2 g_i - 2 + n_i > 0` for a component biholomorphic to a complex torus `ℂ / Λ`, of genus one.
+acting on itself by $`C^n` translations, such as a complex torus $`E / L` of positive dimension
+({name (scope := "TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup")}`Submodule.instInfiniteOrbitRelQuotient`),
+has infinitely many diffeomorphisms, namely the translations, so the marked curve has infinitely
+many automorphisms fixing every label
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.infinite_ordered_of_specialPoints_eq_empty)}`AuxiliaryAut.infinite_ordered_of_specialPoints_eq_empty`).
+Contrapositively, when the ordered automorphism group is finite, every component diffeomorphic to
+such a group carries a special point
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.nonempty_specialPoints)}`AuxiliaryAut.nonempty_specialPoints`).
+Over $`\mathbb{C}` this is the stability condition $`2 g_i - 2 + n_i > 0` for a component
+biholomorphic to a complex torus $`\mathbb{C} / \Lambda`, of genus one.
 
 ## Main results
 
-* `NodalGluing.AuxiliaryAut.infinite_ordered_of_encard_specialPoints_le_two`: a component
-  diffeomorphic to the projective line with at most two special points gives infinitely many
-  ordered automorphisms.
-* `NodalGluing.AuxiliaryAut.two_lt_encard_specialPoints`: if the ordered automorphism group is
-  finite, every component diffeomorphic to the projective line has at least three special points.
-* `NodalGluing.AuxiliaryAut.infinite_ordered_of_specialPoints_eq_empty`: a component without
-  special points diffeomorphic to an infinite group with `C^n` translations, such as a complex
-  torus, gives infinitely many ordered automorphisms.
-* `NodalGluing.AuxiliaryAut.nonempty_specialPoints`: if the ordered automorphism group is finite,
-  every such component carries a special point.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.infinite_ordered_of_encard_specialPoints_le_two)}`NodalGluing.AuxiliaryAut.infinite_ordered_of_encard_specialPoints_le_two`:
+  a component diffeomorphic to the projective line with at most two special points gives infinitely
+  many ordered automorphisms.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.two_lt_encard_specialPoints)}`NodalGluing.AuxiliaryAut.two_lt_encard_specialPoints`:
+  if the ordered automorphism group is finite, every component diffeomorphic to the projective line
+  has at least three special points.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.infinite_ordered_of_specialPoints_eq_empty)}`NodalGluing.AuxiliaryAut.infinite_ordered_of_specialPoints_eq_empty`:
+  a component without special points diffeomorphic to an infinite group with $`C^n` translations,
+  such as a complex torus, gives infinitely many ordered automorphisms.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut.nonempty_specialPoints)}`NodalGluing.AuxiliaryAut.nonempty_specialPoints`:
+  if the ordered automorphism group is finite, every such component carries a special point.
 
 ## References
 
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, §3, for stable marked nodal curves and the finiteness of
   their automorphism groups.
 * Enrico Arbarello, Maurizio Cornalba, Phillip A. Griffiths, *Geometry of Algebraic Curves,
@@ -74,8 +84,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
 
 namespace AuxiliaryAut
 
-/-- **An unstable rational component.** If the component `i` is diffeomorphic to the projective
-line `OnePoint 𝕜` and carries at most two special points, the marked curve has infinitely many
+/-- *An unstable rational component.* If the component {lean}`i` is diffeomorphic to the projective
+line {lean}`OnePoint 𝕜` and carries at most two special points, the marked curve has infinitely many
 automorphisms fixing every label: Möbius transformations fixing those points act on the
 component. -/
 theorem infinite_ordered_of_encard_specialPoints_le_two [ProperSpace 𝕜] (i : ι)
@@ -84,7 +94,7 @@ theorem infinite_ordered_of_encard_specialPoints_le_two [ProperSpace 𝕜] (i : 
   have := e.infinite_fixingSubgroup_of_encard_le_two h
   infinite_ordered_of_infinite_fixingSubgroup i
 
-/-- **Projective-line components of a curve with finite automorphism group are stable.** If
+/-- *Projective-line components of a curve with finite automorphism group are stable.* If
 the marked curve has finitely many automorphisms fixing every label, every component diffeomorphic
 to the projective line carries at least three special points. -/
 theorem two_lt_encard_specialPoints [ProperSpace 𝕜] [Finite (ordered I n m)] (i : ι)
@@ -96,19 +106,19 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type*}
   {I' : ModelWithCorners 𝕜 E' H'} {G : Type*} [AddGroup G] [TopologicalSpace G] [ChartedSpace H' G]
   [ContMDiffConstVAdd I' n G G] [Infinite G]
 
-/-- **An unstable elliptic component.** If the component `i` carries no special points and is
-diffeomorphic to an infinite additive group `G` whose translations are `C^n`, such as a complex
-torus `E / L` of positive dimension, the marked curve has infinitely many automorphisms fixing
-every label: the translations of `G` act on the component. -/
+/-- *An unstable elliptic component.* If the component {lean}`i` carries no special points and is
+diffeomorphic to an infinite additive group {lean}`G` whose translations are $`C^n`, such as a
+complex torus $`E / L` of positive dimension, the marked curve has infinitely many automorphisms
+fixing every label: the translations of {lean}`G` act on the component. -/
 theorem infinite_ordered_of_specialPoints_eq_empty (i : ι) (e : X i ≃ₘ^n⟮I, I'⟯ G)
     (h : m.specialPoints i = ∅) : Infinite (ordered I n m) := by
   have : Infinite (Diffeomorph.fixingSubgroup (I := I) (n := n) (m.specialPoints i)) :=
     h ▸ e.infinite_fixingSubgroup_empty
   exact infinite_ordered_of_infinite_fixingSubgroup i
 
-/-- **Elliptic components of a curve with finite automorphism group are stable.** If the marked
+/-- *Elliptic components of a curve with finite automorphism group are stable.* If the marked
 curve has finitely many automorphisms fixing every label, every component diffeomorphic to an
-infinite additive group with `C^n` translations, such as a complex torus `E / L` of positive
+infinite additive group with $`C^n` translations, such as a complex torus $`E / L` of positive
 dimension, carries a special point. -/
 theorem nonempty_specialPoints [Finite (ordered I n m)] (i : ι) (e : X i ≃ₘ^n⟮I, I'⟯ G) :
     (m.specialPoints i).Nonempty :=

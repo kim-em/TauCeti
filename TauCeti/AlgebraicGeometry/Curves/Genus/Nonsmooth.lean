@@ -9,11 +9,13 @@ public import TauCeti.AlgebraicGeometry.Curves.Genus.ConstantExtension
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Genus drop forces a closed nonsmooth point
 
-Let `F / k` have exact constants. If its genus drops after an algebraic extension of constants,
-every proper integral curve with function field `F` has a
+Let $`F / k` have exact constants. If its genus drops after an algebraic extension of constants,
+every proper integral curve with function field $`F` has a
 closed nonsmooth point. The point is supplied as a codimension-one point, so it can be passed
 to the point–place dictionary of a regular model. No perfectness or rationality assumption
 is imposed.
@@ -25,9 +27,9 @@ a field ensures that failure of smoothness occurs at a closed point.
 
 ## References
 
-* M. Rosenlicht, *Automorphisms of function fields*, Trans. Amer. Math. Soc. 79 (1955),
+* M. Rosenlicht, _Automorphisms of function fields_, Trans. Amer. Math. Soc. 79 (1955),
   1–11, §3, p. 5.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section 3.6.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section 3.6.
 -/
 
 public section

@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting a marking of a stable dual graph
 
-Forgetting the marking `none` of a dual graph with markings indexed by `Option ι` is reindexing
-its markings along `some : ι → Option ι`, `TauCeti.DualGraph.reindex`.
+Forgetting the marking {name}`none` of a dual graph with markings indexed by
+{forward_lean}`Option ι` is reindexing its markings along {forward_lean}`(some : ι → Option ι)`,
+{name}`TauCeti.DualGraph.reindex`.
 
-Forgetting one marking of a stable `(n + 1)`-pointed curve of genus `g` is the input of Knudsen's
-single-marking contraction. Write `B = ω(s₁ + ⋯ + sₙ)` for the log-canonical sheaf of the curve
-with the remaining markings. Its degree on a component is the log-canonical degree of the
-corresponding vertex after forgetting, which drops by one on the component carrying the
-forgotten marking and is unchanged elsewhere. This file proves the dual-graph form of the
-fibrewise facts behind the contraction:
+Forgetting one marking of a stable $`(n + 1)`-pointed curve of genus $`g` is the input of Knudsen's
+single-marking contraction. Write $`B = \omega(s_1 + \cdots + s_n)` for the log-canonical sheaf of
+the curve with the remaining markings. Its degree on a component is the log-canonical degree of the
+corresponding vertex after forgetting, which drops by one on the component carrying the forgotten
+marking and is unchanged elsewhere. This file proves the dual-graph form of the fibrewise facts
+behind the contraction:
 
-* `B` is nef: the graph with the marking forgotten is semistable;
+* $`B` is nef: the graph with the marking forgotten is semistable;
 * at most one component has degree zero, and it carries the forgotten marking;
-* in the stable range `2g - 2 + n > 0` that component is a rational tail with exactly one
-  remaining marking or a rational bridge with no remaining marking, by
-  `TauCeti.DualGraph.isRationalTail_or_isRationalBridge_of_logCanonicalDegree_eq_zero`, so it is
-  contracted by a single stabilization step;
+* in the stable range $`2g - 2 + n > 0` that component is a rational tail with exactly one remaining
+  marking or a rational bridge with no remaining marking, by
+  {name}`TauCeti.DualGraph.isRationalTail_or_isRationalBridge_of_logCanonicalDegree_eq_zero`, so it
+  is contracted by a single stabilization step;
 * that step yields a stable graph, and when it contracts a tail the log-canonical degrees of the
-  remaining vertices are those of `B`, by
-  `TauCeti.DualGraph.IsSemistable.logCanonicalDegree_contractTail`. This is the numerical
-  dual-graph analogue of `B` being the pullback of the log-canonical sheaf of the contracted
+  remaining vertices are those of $`B`, by
+  {name}`TauCeti.DualGraph.IsSemistable.logCanonicalDegree_contractTail`. This is the numerical
+  dual-graph analogue of $`B` being the pullback of the log-canonical sheaf of the contracted
   curve; it does not prove the sheaf-level formula.
 
 In particular, after forgetting one marking of a stable graph in the stable range, stabilization
@@ -37,21 +41,21 @@ takes at most one step.
 
 ## Main results
 
-* `TauCeti.DualGraph.logCanonicalDegree_reindex_some`: forgetting the marking `none` lowers the
-  log-canonical degree of the vertex carrying it by one.
-* `TauCeti.DualGraph.IsStable.isSemistable_reindex_some`: forgetting a marking of a stable graph
-  leaves a semistable graph.
-* `TauCeti.DualGraph.IsStable.subsingleton_logCanonicalDegree_reindex_some_eq_zero`: at most one
-  vertex then has log-canonical degree zero.
-* `TauCeti.DualGraph.IsStable.isStable_of_stabilizationStep_reindex_some`: a stabilization step
-  then yields a stable graph.
-* `TauCeti.DualGraph.IsStable.exists_reflGen_stabilizationStep_reindex_some_isStable`: in the
-  stable range, at most one stabilization step makes the graph stable again.
+* {forward}`TauCeti.DualGraph.logCanonicalDegree_reindex_some`: forgetting the marking {name}`none`
+  lowers the log-canonical degree of the vertex carrying it by one.
+* {forward}`TauCeti.DualGraph.IsStable.isSemistable_reindex_some`: forgetting a marking of a stable
+  graph leaves a semistable graph.
+* {forward}`TauCeti.DualGraph.IsStable.subsingleton_logCanonicalDegree_reindex_some_eq_zero`: at
+  most one vertex then has log-canonical degree zero.
+* {forward}`TauCeti.DualGraph.IsStable.isStable_of_stabilizationStep_reindex_some`: a stabilization
+  step then yields a stable graph.
+* {forward}`TauCeti.DualGraph.IsStable.exists_reflGen_stabilizationStep_reindex_some_isStable`: in
+  the stable range, at most one stabilization step makes the graph stable again.
 
 ## References
 
 * F. F. Knudsen, *The projectivity of the moduli space of stable curves, II: The stacks
-  `M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §1, for the contraction forgetting one marking.
+  $`M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §1, for the contraction forgetting one marking.
 * [Stacks, Tag 0E7N](https://stacks.math.columbia.edu/tag/0E7N), contracting rational tails and
   rational bridges.
 -/
@@ -74,14 +78,14 @@ section Forget
 
 variable [Fintype ι] (G : DualGraph.{u} (Option ι))
 
-/-- Forgetting the marking `none` removes it from the vertex carrying it. -/
+/-- Forgetting the marking {name}`none` removes it from the vertex carrying it. -/
 theorem numMarkings_reindex_some (x : G.Vertex) :
     (G.reindex some).numMarkings x + (if G.marking none = x then 1 else 0) = G.numMarkings x := by
   simp only [numMarkings_def, card_filter, Fintype.sum_option]
   omega
 
-/-- Forgetting the marking `none` lowers the log-canonical degree of the vertex carrying it by one
-and leaves the other log-canonical degrees unchanged. -/
+/-- Forgetting the marking {name}`none` lowers the log-canonical degree of the vertex carrying it by
+one and leaves the other log-canonical degrees unchanged. -/
 @[simp]
 theorem logCanonicalDegree_reindex_some (x : G.Vertex) :
     (G.reindex some).logCanonicalDegree x =
@@ -92,7 +96,7 @@ theorem logCanonicalDegree_reindex_some (x : G.Vertex) :
 
 variable {G}
 
-/-- **Forgetting a marking keeps the log-canonical sheaf nef.** Forgetting one marking of a stable
+/-- *Forgetting a marking keeps the log-canonical sheaf nef.* Forgetting one marking of a stable
 graph leaves a semistable graph. -/
 theorem IsStable.isSemistable_reindex_some (hG : G.IsStable) : (G.reindex some).IsSemistable :=
   (isSemistable_iff _).mpr fun x ↦ by
@@ -143,8 +147,8 @@ theorem IsStable.isStable_of_stabilizationStep_reindex_some (hG : G.IsStable)
     rw [logCanonicalDegree_contractBridge]
     exact hG.logCanonicalDegree_reindex_some_pos_of_ne (by omega) hy
 
-/-- **Stabilization after forgetting a marking takes at most one step.** In the stable range
-`2g - 2 + n > 0` for the remaining `n` markings, forgetting one marking of a stable graph gives a
+/-- *Stabilization after forgetting a marking takes at most one step.* In the stable range
+$`2g - 2 + n > 0` for the remaining $`n` markings, forgetting one marking of a stable graph gives a
 graph which is either stable or becomes stable after a single stabilization step. -/
 theorem IsStable.exists_reflGen_stabilizationStep_reindex_some_isStable (hG : G.IsStable)
     (hrange : 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι) :

@@ -16,17 +16,18 @@ import TauCeti.AlgebraicGeometry.Curves.AffineCover
 import TauCeti.AlgebraicGeometry.LineBundle.Stalk
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Flat
 
+set_option doc.verso true
+
 /-!
 # High-degree line bundles in families on a fixed curve
 
-Let `C` be a smooth proper geometrically connected curve over a field `k`, and let
-`L` be a line bundle on `C ×ₖ Spec R`. If `R` is Noetherian and the degree of `L`
-on every closed fibre is greater than `2g - 2`, then first cohomology vanishes.
-Zeroth cohomology is finite projective and its formation commutes with arbitrary
-affine base change. The rank of zeroth cohomology is `d + 1 - g` at a prime where
-the fibre degree is `d > 2g - 2`; this pointwise formula needs the bound only at
-the chosen prime. If the closed-fibre degrees all equal `d > 2g - 2`, then zeroth
-cohomology has constant rank `d + 1 - g`.
+Let $`C` be a smooth proper geometrically connected curve over a field $`k`, and let $`L` be a line
+bundle on $`C \times_k \operatorname{Spec} R`. If $`R` is Noetherian and the degree of $`L` on every
+closed fibre is greater than $`2g - 2`, then first cohomology vanishes. Zeroth cohomology is finite
+projective and its formation commutes with arbitrary affine base change. The rank of zeroth
+cohomology is $`d + 1 - g` at a prime where the fibre degree is $`d > 2g - 2`; this pointwise
+formula needs the bound only at the chosen prime. If the closed-fibre degrees all equal
+$`d > 2g - 2`, then zeroth cohomology has constant rank $`d + 1 - g`.
 -/
 
 public section
@@ -52,8 +53,8 @@ variable {k : Type u} [Field k] [Algebra k R] {C : Scheme.{u}} [C.Over (Spec (.o
     [GeometricallyConnected (C ↘ Spec (.of k))]
     {g : X ⟶ C}
 
-/-- Above degree `2g - 2`, the first cohomology on the residue fibre vanishes and
-the zeroth cohomology has dimension `deg(L) + 1 - g`. Here `g` is the genus of
+/-- Above degree $`2g - 2`, the first cohomology on the residue fibre vanishes and
+the zeroth cohomology has dimension $`\deg(L) + 1 - g`. Here {lean}`g` is the genus of
 the fixed curve over the ground field. -/
 theorem InvertibleSheaf.subsingleton_cohomology_one_and_finrank_cohomology_zero_residueFiber
     (L : InvertibleSheaf X)
@@ -128,7 +129,7 @@ private theorem cohomology_of_highDegree_closedFibers
 namespace InvertibleSheaf
 
 /-- If a line bundle on the base change of a fixed curve to a Noetherian affine base has
-degree greater than `2g - 2` on each closed fibre, first cohomology vanishes and zeroth
+degree greater than $`2g - 2` on each closed fibre, first cohomology vanishes and zeroth
 cohomology is finite projective. -/
 theorem subsingleton_cohomology_one_and_finite_and_projective_cohomology_zero_of_curve_baseChange
     (L : InvertibleSheaf X)
@@ -158,7 +159,7 @@ theorem InvertibleSheaf.bijective_cohomologyBaseChange_zero_of_curve_baseChange
   (cohomology_of_highDegree_closedFibers hX L hL).2.2.2 A Y hY
 
 /-- If the chosen fibre has nonzero zeroth cohomology, a line bundle of degree greater than
-`2g - 2` on every closed fibre admits a global section nonzero on that fibre. -/
+$`2g - 2` on every closed fibre admits a global section nonzero on that fibre. -/
 theorem InvertibleSheaf.exists_section_fiberι_ne_zero (L : InvertibleSheaf X)
     (hX : IsPullback g (X ↘ Spec (.of R)) (C ↘ Spec (.of k)) (Spec.algebraMap k R))
     (p : PrimeSpectrum R)
@@ -215,7 +216,7 @@ theorem
   rw [← InvertibleSheaf.residueFiber_obj]
   exact hr
 
-/-- Constant degree `d > 2g - 2` on the closed fibres gives constant rank `d + 1 - g`. -/
+/-- Constant degree $`d > 2g - 2` on the closed fibres gives constant rank $`d + 1 - g`. -/
 theorem InvertibleSheaf.rankAtStalk_cohomology_zero_eq_of_forall_eulerDegree_residueFiber_eq
     (L : InvertibleSheaf X)
     (hX : IsPullback g (X ↘ Spec (.of R)) (C ↘ Spec (.of k)) (Spec.algebraMap k R))

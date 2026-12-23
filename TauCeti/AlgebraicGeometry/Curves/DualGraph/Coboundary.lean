@@ -12,79 +12,86 @@ import Mathlib.Combinatorics.SimpleGraph.Metric
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Data.Fin.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coboundary of a dual graph
 
-Let `G` be the dual graph of a nodal curve and `W` an additive group. A function `c` assigning
-an element of `W` to every component determines, at every node `e`, the difference
-`c (endpoint e 0) - c (endpoint e 1)` of its values on the two branches. This is the
-**coboundary** `δ : (Vertex → W) → (Edge → W)` of the graph (`TauCeti.DualGraph.coboundary`): its
-kernel is the zeroth cohomology of the graph with coefficients in `W`, and its cokernel the first.
+Let $`G` be the dual graph of a nodal curve and $`W` an additive group. A function $`c` assigning an
+element of $`W` to every component determines, at every node $`e`, the difference
+$`c(\operatorname{endpoint}(e, 0)) - c(\operatorname{endpoint}(e, 1))` of its values on the two
+branches. This is the *coboundary*
+$`\delta : (\operatorname{Vertex} \to W) \to (\operatorname{Edge} \to W)` of the graph
+({forward}`TauCeti.DualGraph.coboundary`): its kernel is the zeroth cohomology of the graph with
+coefficients in $`W`, and its cokernel the first.
 
-For a nodal curve `C` with normalization `ν : C' → C` and a vector bundle `E` on `C`, the
-normalization sequence `0 ⟶ E ⟶ ν_* ν^* E ⟶ ⊕ₚ Eₚ ⟶ 0`, the last sum over the nodes, shows that
-`H¹(C, E)` is the sum of the `H¹` of the components as soon as sections of `ν^* E` on the
-components take arbitrary differences at the nodes. Suppose that the fibres of `E` at the nodes
-are all identified with one group `W`, and that `ν^* E` is trivial with fibre `W` on every
-component but one, `v₀`, as `u^* TX` is on the components contracted by a map `u` when `TX` is the
-tangent bundle of a manifold modelled on `W`. A section vanishing on `v₀` and constant on the
-other components has, as its differences at the nodes, the coboundary of its values. So such
-sections take arbitrary differences at the nodes as soon as `δ c = b` has a solution vanishing at
-`v₀` for every `b`, which is the case for trees.
+For a nodal curve $`C` with normalization $`\nu : C' \to C` and a vector bundle $`E` on $`C`, the
+normalization sequence $`0 \to E \to \nu_* \nu^* E \to \bigoplus_p E_p \to 0`, the last sum over the
+nodes, shows that $`H^1(C, E)` is the sum of the $`H^1` of the components as soon as sections of
+$`\nu^* E` on the components take arbitrary differences at the nodes. Suppose that the fibres of
+$`E` at the nodes are all identified with one group $`W`, and that $`\nu^* E` is trivial with fibre
+$`W` on every component but one, $`v_0`, as $`u^* TX` is on the components contracted by a map $`u`
+when $`TX` is the tangent bundle of a manifold modelled on $`W`. A section vanishing on $`v_0` and
+constant on the other components has, as its differences at the nodes, the coboundary of its values.
+So such sections take arbitrary differences at the nodes as soon as $`\delta c = b` has a solution
+vanishing at $`v_0` for every $`b`, which is the case for trees.
 
-* **Kernel.** The graph is connected, so `δ c = 0` exactly when `c` is constant
-  (`TauCeti.DualGraph.coboundary_eq_zero_iff`).
-* **Trees.** A graph is a tree, that is, its first Betti number `#edges + 1 - #vertices`
-  vanishes, exactly when every node is separating: cutting it leaves its two branches on different
-  pieces (`TauCeti.DualGraph.firstBetti_eq_zero_iff_forall_smoothingVertex_ne`). For a separating
-  node `e`, the function equal to `w` on the piece of the first branch and to `0` elsewhere has
-  coboundary `w` at `e` and `0` at every other node. Summing these, the coboundary of a tree is
-  surjective for every coefficient group (`TauCeti.DualGraph.coboundary_surjective`), and its
-  solutions are unique once their value at one component is fixed
-  (`TauCeti.DualGraph.existsUnique_coboundary_eq`).
-* **Converse.** For a nonzero coefficient group the coboundary is surjective only for trees
-  (`TauCeti.DualGraph.coboundary_surjective_iff`). A solution of `δ c = Pi.single e w` with `w ≠ 0`
-  takes equal values on the two branches of every node but `e`, so `e` is separating. Conversely, if
-  every node is separating, the construction above makes the coboundary with rational
-  coefficients surjective, and its kernel contains the constants, so `#edges ≤ #vertices - 1`.
+* *Kernel.* The graph is connected, so $`\delta c = 0` exactly when $`c` is constant
+  ({forward}`TauCeti.DualGraph.coboundary_eq_zero_iff`).
+* *Trees.* A graph is a tree, that is, its first Betti number
+  $`\#\operatorname{edges} + 1 - \#\operatorname{vertices}` vanishes, exactly when every node is
+  separating: cutting it leaves its two branches on different pieces
+  ({forward}`TauCeti.DualGraph.firstBetti_eq_zero_iff_forall_smoothingVertex_ne`). For a separating
+  node $`e`, the function equal to $`w` on the piece of the first branch and to $`0` elsewhere has
+  coboundary $`w` at $`e` and $`0` at every other node. Summing these, the coboundary of a tree is
+  surjective for every coefficient group ({forward}`TauCeti.DualGraph.coboundary_surjective`), and
+  its solutions are unique once their value at one component is fixed
+  ({forward}`TauCeti.DualGraph.existsUnique_coboundary_eq`).
+* *Converse.* For a nonzero coefficient group the coboundary is surjective only for trees
+  ({forward}`TauCeti.DualGraph.coboundary_surjective_iff`). A solution of $`\delta c` equal to
+  {name}`Pi.single` applied to $`e` and $`w` with $`w \ne 0` takes equal values on the two branches
+  of every node but $`e`, so $`e` is separating. Conversely, if every node is separating, the
+  construction above makes the coboundary with rational coefficients surjective, and its kernel
+  contains the constants, so $`\#\operatorname{edges} \le \#\operatorname{vertices} - 1`.
 
 ## Coefficients varying over the graph
 
-More generally, let `A v` be a module at every component (the sections on the component `Cᵥ`
-of `ν^* F` for a vector bundle `F` on `C`), `T e` a module at every node (the fibre `Fₑ`) and
-`ev e i : A (endpoint e i) → T e` linear evaluations at the two branches. The
-**twisted coboundary** (`TauCeti.DualGraph.twistedCoboundary`)
+More generally, let $`A(v)` be a module at every component (the sections on the component $`C_v` of
+$`\nu^* F` for a vector bundle $`F` on $`C`), $`T(e)` a module at every node (the fibre $`F_e`) and
+$`ev(e, i) : A(\operatorname{endpoint}(e, i)) \to T(e)` linear evaluations at the two branches. The
+*twisted coboundary* ({forward}`TauCeti.DualGraph.twistedCoboundary`)
 
-`δ x e = ev e 0 (x (endpoint e 0)) - ev e 1 (x (endpoint e 1))`
+$`\delta(x, e) = ev(e, 0, x(\operatorname{endpoint}(e, 0))) - ev(e, 1, x(\operatorname{endpoint}(e, 1)))`
 
-is then the map `⊕ᵥ H⁰(Cᵥ, F) → ⊕ₑ Fₑ` in the long exact sequence
+is then the map $`\bigoplus_v H^0(C_v, F) \to \bigoplus_e F_e` in the long exact sequence
 
-`0 → H⁰(C, F) → ⊕ᵥ H⁰(Cᵥ, F) → ⊕ₑ Fₑ → H¹(C, F) → ⊕ᵥ H¹(Cᵥ, F) → 0`
+$`0 \to H^0(C, F) \to \bigoplus_v H^0(C_v, F) \to \bigoplus_e F_e \to H^1(C, F) \to \bigoplus_v H^1(C_v, F) \to 0`
 
-of the normalization sequence, so `H¹(C, F)` vanishes as soon as each component has
-`H¹(Cᵥ, F) = 0` and `δ` is onto. The same map appears in the analytic definition of a regular
-stable map, where the evaluation of the kernels of the component operators at the nodes must be
-transverse to the diagonal. Its kernel consists of the families agreeing at every node
-(`TauCeti.DualGraph.mem_ker_twistedCoboundary_iff`).
+of the normalization sequence, so $`H^1(C, F)` vanishes as soon as each component has
+$`H^1(C_v, F) = 0` and $`\delta` is onto. The same map appears in the analytic definition of a
+regular stable map, where the evaluation of the kernels of the component operators at the nodes must
+be transverse to the diagonal. Its kernel consists of the families agreeing at every node
+({forward}`TauCeti.DualGraph.mem_ker_twistedCoboundary_iff`).
 
-* **Trees.** The twisted coboundary is onto when the dual graph is a tree and every evaluation is
-  onto (`TauCeti.DualGraph.twistedCoboundary_surjective_of_firstBetti_eq_zero`). The proof roots
-  the tree at a vertex and orders it by the distance to the root. Every edge then has a *child*
-  endpoint, one step farther from the root than the other endpoint, and distinct edges have
-  distinct children (`TauCeti.DualGraph.exists_level_of_firstBetti_eq_zero`). The equation
-  `δ x e = y e` is solved for the value of `x` at the child of `e`, one level at a time, using
-  only that the evaluations at the children are onto
-  (`TauCeti.DualGraph.twistedCoboundary_surjective_of_level`).
+* *Trees.* The twisted coboundary is onto when the dual graph is a tree and every evaluation is onto
+  ({forward}`TauCeti.DualGraph.twistedCoboundary_surjective_of_firstBetti_eq_zero`). The proof roots
+  the tree at a vertex and orders it by the distance to the root. Every edge then has a _child_
+  endpoint, one step farther from the root than the other endpoint, and distinct edges have distinct
+  children ({forward}`TauCeti.DualGraph.exists_level_of_firstBetti_eq_zero`). The equation
+  $`\delta x e = y e` is solved for the value of $`x` at the child of $`e`, one level at a time,
+  using only that the evaluations at the children are onto
+  ({forward}`TauCeti.DualGraph.twistedCoboundary_surjective_of_level`).
 
 ## References
 
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press, 1993, Chapter 4, for
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press, 1993, Chapter 4, for
   the coboundary of a graph and the rank of its incidence matrix.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, Proc. Sympos.
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, Proc. Sympos.
   Pure Math. 62, Part 2, AMS, 1997 (arXiv:alg-geom/9608011), proof of Lemma 10, for the
   normalization sequence of a tree of rational curves.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 6.2, for the evaluation at the nodes in the
   definition of a regular stable map.
 -/
@@ -105,9 +112,10 @@ section Constant
 
 /-! ### The coboundary -/
 
-/-- The **coboundary** of a dual graph with coefficients in `W`: it sends a function `c` on the
-components to the function on the nodes whose value at `e` is `c (endpoint e 0) - c (endpoint e 1)`,
-the difference of the values of `c` on the two branches of the node. -/
+/-- The *coboundary* of a dual graph with coefficients in {lean}`W`: it sends a function $`c` on the
+components to the function on the nodes whose value at $`e` is
+$`c(\operatorname{endpoint}(e, 0)) - c(\operatorname{endpoint}(e, 1))`, the difference of the values
+of $`c` on the two branches of the node. -/
 def coboundary (R W : Type*) [Semiring R] [AddCommGroup W] [Module R W] :
     (G.Vertex → W) →ₗ[R] (G.Edge → W) where
   toFun c e := c (G.endpoint e 0) - c (G.endpoint e 1)
@@ -128,7 +136,7 @@ theorem coboundary_const (w : W) : G.coboundary R W (Function.const G.Vertex w) 
   ext e
   simp
 
-/-- **The kernel of the coboundary consists of the constant functions**, since the graph is
+/-- *The kernel of the coboundary consists of the constant functions*, since the graph is
 connected. -/
 theorem coboundary_eq_zero_iff {c : G.Vertex → W} :
     G.coboundary R W c = 0 ↔ ∃ w, c = Function.const G.Vertex w := by
@@ -143,8 +151,8 @@ theorem coboundary_eq_zero_iff {c : G.Vertex → W} :
 
 /-! ### Trees -/
 
-/-- The function equal to `w` on the piece of the first branch of a separating node `e`, and to
-`0` elsewhere, has coboundary `w` at `e` and `0` at every other node. -/
+/-- The function equal to {lean}`w` on the piece of the first branch of a separating node {lean}`e`,
+and to $`0` elsewhere, has coboundary {lean}`w` at {lean}`e` and $`0` at every other node. -/
 private theorem coboundary_ite_smoothingVertex {e : G.Edge}
     (he : G.smoothingVertex {e}ᶜ (G.endpoint e 0) ≠ G.smoothingVertex {e}ᶜ (G.endpoint e 1))
     (w : W) :
@@ -157,9 +165,9 @@ private theorem coboundary_ite_smoothingVertex {e : G.Edge}
   · rw [coboundary_apply, Pi.single_eq_of_ne he',
       G.smoothingVertex_endpoint {e}ᶜ (by simpa using he') 0 1, sub_self]
 
-/-- If every node is separating, the coboundary is surjective: the values `b` at the nodes are the
-coboundary of the sum over `e` of the functions equal to `b e` on the piece of the first branch
-of `e` and to `0` elsewhere. -/
+/-- If every node is separating, the coboundary is surjective: the values {lean}`b` at the nodes are
+the coboundary of the sum over $`e` of the functions equal to $`b(e)` on the piece of the first
+branch of $`e` and to $`0` elsewhere. -/
 private theorem coboundary_surjective_of_forall_ne
     (h : ∀ e, G.smoothingVertex {e}ᶜ (G.endpoint e 0) ≠ G.smoothingVertex {e}ᶜ (G.endpoint e 1)) :
     Function.Surjective (G.coboundary R W) := fun b ↦
@@ -167,8 +175,9 @@ private theorem coboundary_surjective_of_forall_ne
     then b e else 0, by simp only [map_sum, G.coboundary_ite_smoothingVertex (h _),
       Finset.univ_sum_single]⟩
 
-/-- If the coboundary with coefficients in a division ring is surjective, the graph is a tree:
-the kernel contains the nonzero constants, so the range has dimension below `#vertices`. -/
+/-- If the coboundary with coefficients in a division ring is surjective, the graph is a tree: the
+kernel contains the nonzero constants, so the range has dimension below
+$`\#\operatorname{vertices}`. -/
 private theorem firstBetti_eq_zero_of_coboundary_surjective {K : Type*} [DivisionRing K]
     (hs : Function.Surjective (G.coboundary K K)) : G.firstBetti = 0 := by
   have hrank := LinearMap.finrank_range_add_finrank_ker (G.coboundary K K)
@@ -184,21 +193,21 @@ private theorem firstBetti_eq_zero_of_coboundary_surjective {K : Type*} [Divisio
   have hB := G.firstBetti_add_card_vertex
   omega
 
-/-- **A graph is a tree exactly when every node is separating**: its first Betti number vanishes
-if and only if cutting any node `e` leaves the two branches of `e` on different pieces. -/
+/-- *A graph is a tree exactly when every node is separating*: its first Betti number vanishes
+if and only if cutting any node $`e` leaves the two branches of $`e` on different pieces. -/
 theorem firstBetti_eq_zero_iff_forall_smoothingVertex_ne :
     G.firstBetti = 0 ↔
       ∀ e, G.smoothingVertex {e}ᶜ (G.endpoint e 0) ≠ G.smoothingVertex {e}ᶜ (G.endpoint e 1) :=
   ⟨G.smoothingVertex_compl_singleton_endpoint_ne, fun h ↦
     G.firstBetti_eq_zero_of_coboundary_surjective (K := ℚ) (G.coboundary_surjective_of_forall_ne h)⟩
 
-/-- **The coboundary of a tree is surjective**, for every coefficient group: any values at the
+/-- *The coboundary of a tree is surjective*, for every coefficient group: any values at the
 nodes are the differences at the nodes of values on the components. -/
 theorem coboundary_surjective (h : G.firstBetti = 0) : Function.Surjective (G.coboundary R W) :=
   G.coboundary_surjective_of_forall_ne (G.smoothingVertex_compl_singleton_endpoint_ne h)
 
-/-- **Only trees have surjective coboundary.** For a nonzero coefficient group `W`, the coboundary
-of `G` is surjective exactly when the first Betti number of `G` vanishes. -/
+/-- *Only trees have surjective coboundary.* For a nonzero coefficient group {lean}`W`, the
+coboundary of {lean}`G` is surjective exactly when the first Betti number of {lean}`G` vanishes. -/
 theorem coboundary_surjective_iff [Nontrivial W] :
     Function.Surjective (G.coboundary R W) ↔ G.firstBetti = 0 := by
   refine ⟨fun hs ↦ ?_, G.coboundary_surjective⟩
@@ -217,9 +226,9 @@ theorem coboundary_surjective_iff [Nontrivial W] :
     apply_eq_apply_of_smoothingVertex_eq c hc' he, sub_self] at hce
   exact hw hce.symm
 
-/-- **Solutions of `δ c = b` on a tree**, normalized at a component. If the first Betti number
-vanishes, then for all values `b` at the nodes and every component `v₀` there is exactly one
-function `c` on the components which vanishes at `v₀` and has coboundary `b`. -/
+/-- *Solutions of $`\delta c = b` on a tree*, normalized at a component. If the first Betti number
+vanishes, then for all values {lean}`b` at the nodes and every component {lean}`v₀` there is exactly
+one function $`c` on the components which vanishes at {lean}`v₀` and has coboundary {lean}`b`. -/
 theorem existsUnique_coboundary_eq (h : G.firstBetti = 0) (v₀ : G.Vertex) (b : G.Edge → W) :
     ∃! c : G.Vertex → W, c v₀ = 0 ∧ G.coboundary R W c = b := by
   obtain ⟨c, hc⟩ := G.coboundary_surjective (R := R) h b
@@ -242,12 +251,13 @@ variable {R : Type*} [Semiring R]
   {A : G.Vertex → Type*} [∀ v, AddCommGroup (A v)] [∀ v, Module R (A v)]
   {T : G.Edge → Type*} [∀ e, AddCommGroup (T e)] [∀ e, Module R (T e)]
 
-/-- The **twisted coboundary** of a dual graph with coefficients: for modules `A v` at the vertices,
-modules `T e` at the edges and linear evaluations `ev e i : A (endpoint e i) → T e` at the two
-branches of every edge, the map `∏ᵥ A v → ∏ₑ T e` sending `x` to the differences
-`ev e 0 (x (endpoint e 0)) - ev e 1 (x (endpoint e 1))`. For the sections on the components of a
-nodal curve and their values at the nodes, it is the map of global sections in the normalization
-sequence. -/
+/-- The *twisted coboundary* of a dual graph with coefficients: for modules $`A(v)` at the vertices,
+modules $`T(e)` at the edges and linear evaluations
+$`ev(e, i) : A(\operatorname{endpoint}(e, i)) \to T(e)` at the two branches of every edge, the map
+$`\prod_v A(v) \to \prod_e T(e)` sending $`x` to the differences
+$`\operatorname{ev}(e, 0, x(\operatorname{endpoint}(e, 0))) - \operatorname{ev}(e, 1, x(\operatorname{endpoint}(e, 1)))`.
+For the sections on the components of a nodal curve and their values at the nodes, it is the map of
+global sections in the normalization sequence. -/
 def twistedCoboundary (ev : ∀ e i, A (G.endpoint e i) →ₗ[R] T e) : (∀ v, A v) →ₗ[R] ∀ e, T e :=
   LinearMap.pi fun e ↦
     ev e 0 ∘ₗ LinearMap.proj (G.endpoint e 0) - ev e 1 ∘ₗ LinearMap.proj (G.endpoint e 1)
@@ -268,8 +278,8 @@ theorem mem_ker_twistedCoboundary_iff {ev : ∀ e i, A (G.endpoint e i) →ₗ[R
       ∀ e, ev e 0 (x (G.endpoint e 0)) = ev e 1 (x (G.endpoint e 1)) := by
   simp [funext_iff, sub_eq_zero]
 
-/-- The twisted coboundary read from either branch of an edge: up to the sign `(-1)^i`, it is
-the value at the branch `i` minus the value at the other branch. -/
+/-- The twisted coboundary read from either branch of an edge: up to the sign $`(-1)^i`, it is
+the value at the branch {lean}`i` minus the value at the other branch. -/
 private theorem twistedCoboundary_apply_eq_negOnePow_smul
     (ev : ∀ e i, A (G.endpoint e i) →ₗ[R] T e) (x : ∀ v, A v) (e : G.Edge) (i : Fin 2) :
     G.twistedCoboundary ev x e =
@@ -285,10 +295,10 @@ private theorem twistedCoboundary_update_apply_of_forall_ne
     G.twistedCoboundary ev (Function.update x w a) e = G.twistedCoboundary ev x e := by
   simp [Function.update_of_ne (he _)]
 
-/-- **The twisted coboundary is onto along a level function.** Suppose every edge `e` has a chosen
-*child* endpoint `endpoint e (c e)`, at a strictly higher level than its other endpoint for a
-function `h : G.Vertex → ℕ`, and that distinct edges have distinct children. If the evaluation
-of every edge at its child is onto, then so is the twisted coboundary. -/
+/-- *The twisted coboundary is onto along a level function.* Suppose every edge $`e` has a chosen
+_child_ endpoint $`\operatorname{endpoint}(e, c(e))`, at a strictly higher level than its other
+endpoint for a function {lean}`h : G.Vertex → ℕ`, and that distinct edges have distinct children. If
+the evaluation of every edge at its child is onto, then so is the twisted coboundary. -/
 theorem twistedCoboundary_surjective_of_level (ev : ∀ e i, A (G.endpoint e i) →ₗ[R] T e)
     (c : G.Edge → Fin 2) (h : G.Vertex → ℕ)
     (hc : ∀ e, h (G.endpoint e (c e).rev) < h (G.endpoint e (c e)))
@@ -342,8 +352,8 @@ theorem twistedCoboundary_surjective_of_level (ev : ∀ e i, A (G.endpoint e i) 
             omega)]
         exact hx' e (by grind)
 
-/-- In a dual graph, every vertex other than a root `r` has a neighbour one step closer to `r`,
-joined to it by an edge. -/
+/-- In a dual graph, every vertex other than a root {lean}`r` has a neighbour one step closer to
+{lean}`r`, joined to it by an edge. -/
 private theorem exists_endpoint_rev_dist_add_one {r w : G.Vertex} (hw : w ≠ r) :
     ∃ e i, G.endpoint e i = w ∧
       G.toSimpleGraph.dist w r = G.toSimpleGraph.dist (G.endpoint e i.rev) r + 1 := by
@@ -360,9 +370,9 @@ private theorem exists_endpoint_rev_dist_add_one {r w : G.Vertex} (hw : w ≠ r)
   · exact ⟨e, 1, he₁, by simp only [Fin.isValue, Fin.reduceRev, he₀]; omega⟩
 
 variable (G) in
-/-- **A dual graph of first Betti number zero is a rooted tree.** There are a level function
-`h` and a choice of child endpoint `endpoint e (c e)` of every edge, one level above the other
-endpoint, such that distinct edges have distinct children. The level is the distance to a root
+/-- *A dual graph of first Betti number zero is a rooted tree.* There are a level function $`h` and
+a choice of child endpoint $`\operatorname{endpoint}(e, c(e))` of every edge, one level above the
+other endpoint, such that distinct edges have distinct children. The level is the distance to a root
 in the underlying simple graph. -/
 theorem exists_level_of_firstBetti_eq_zero (hG : G.firstBetti = 0) :
     ∃ (c : G.Edge → Fin 2) (h : G.Vertex → ℕ),
@@ -408,12 +418,11 @@ theorem exists_level_of_firstBetti_eq_zero (hG : G.firstBetti = 0) :
     rw [h₁, h₂] at hee'
     exact q.symm.injective (Subtype.ext hee')
 
-/-- **The twisted coboundary of a tree is onto.** On a dual graph of first Betti number `0`, such
-as the dual graph of a nodal curve of arithmetic genus `0`, the twisted coboundary
-`∏ᵥ A v → ∏ₑ T e` is onto as soon as the evaluation of every edge at each of its two branches is
-onto. For the sections on the
-components of a nodal curve, this is the vanishing of the connecting map into `H¹` in the
-normalization sequence. -/
+/-- *The twisted coboundary of a tree is onto.* On a dual graph of first Betti number $`0`, such as
+the dual graph of a nodal curve of arithmetic genus $`0`, the twisted coboundary
+$`\prod_v A(v) \to \prod_e T(e)` is onto as soon as the evaluation of every edge at each of its two
+branches is onto. For the sections on the components of a nodal curve, this is the vanishing of the
+connecting map into $`H^1` in the normalization sequence. -/
 theorem twistedCoboundary_surjective_of_firstBetti_eq_zero (hG : G.firstBetti = 0)
     (ev : ∀ e i, A (G.endpoint e i) →ₗ[R] T e) (hev : ∀ e i, Function.Surjective (ev e i)) :
     Function.Surjective (G.twistedCoboundary ev) := by

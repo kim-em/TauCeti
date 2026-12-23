@@ -16,38 +16,49 @@ import TauCeti.Algebra.Group.UniqueProds.TorsionFree
 import TauCeti.Algebra.Module.Torsion.Hom
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite-ray blowup atlas for elementary transformations
 
-Let `v` be a primitive vector in an integral lattice `i : N →+ V`, let `m : N →+ ℤ` satisfy
-`m v = 0`, and let `c : Rˣ` be a unit of a commutative ring `R`. Let `P = X_{Φ,R}` be the toric
-scheme of the fan `Φ = {0, ℝ≥0 v, ℝ≥0 (-v)}` over `R`, with boundary divisor ideal sheaves `D_v`
-(`TauCeti.ElementaryTransformation.boundaryIdealPos`) and `D_{-v}`
-(`TauCeti.ElementaryTransformation.boundaryIdealNeg`), the binomial zero subscheme
-`H = V(1 + c z^m)` (`TauCeti.ElementaryTransformation.binomialIdeal`), and opposite blowup centers
-`Z = D_v ∩ H` (`TauCeti.ElementaryTransformation.centerIdealPos`) and `Z' = D_{-v} ∩ H`
-(`TauCeti.ElementaryTransformation.centerIdealNeg`).
+Let $`v` be a primitive vector in an integral lattice $`i`, an additive homomorphism from $`N` to
+$`V`, let $`m`, an additive homomorphism from $`N` to $`\mathbb{Z}`, satisfy $`m(v) = 0`, and let
+$`c : R^x` be a unit of a commutative ring $`R`. Let $`P = X_{\Phi,R}` be the toric scheme of the
+fan $`\Phi = \{0, \mathbb{R}_{\ge 0} v, \mathbb{R}_{\ge 0} (-v)\}` over $`R`, with boundary divisor
+ideal sheaves $`D_v` ({forward}`TauCeti.ElementaryTransformation.boundaryIdealPos`) and $`D_{-v}`
+({forward}`TauCeti.ElementaryTransformation.boundaryIdealNeg`), the binomial zero subscheme
+$`H = V(1 + c z^m)` ({forward}`TauCeti.ElementaryTransformation.binomialIdeal`), and opposite blowup
+centers $`Z = D_v \cap H` ({forward}`TauCeti.ElementaryTransformation.centerIdealPos`) and
+$`Z' = D_{-v} \cap H` ({forward}`TauCeti.ElementaryTransformation.centerIdealNeg`).
 
-Under these general hypotheses, `m = 0` is permitted: when `m = 0` and `c = -1` (for example over
-`ℚ`), `1 + c z^m = 0`, so `H = P`, both centers degenerate to the codimension-one boundary divisors
-`D_v` and `D_{-v}`, and `chartH` is empty; when `m = 0` and `1 + c` is a unit, `H` is empty. When
-`m ≠ 0`, `1 + c z^m` is a nonzerodivisor on every affine chart
-(`TauCeti.ElementaryTransformation.isSMulRegular_binomial`) and `binomialIdeal` cuts out an
-effective Cartier divisor (`TauCeti.ElementaryTransformation.isEffectiveCartier_binomialIdeal`).
-When `R` is a field and `m ∈ v^⊥` is primitive (hence `m ≠ 0`), `P` is a toric `ℙ¹`-bundle over
-`(N / ℤv) ⊗ 𝔾_m`, `H` is a hypersurface (the closure of `{1 + c z^m = 0}` in the dense torus),
-and `Z = D_v ∩ H` and `Z' = D_{-v} ∩ H` have codimension two in `P`.
+Under these general hypotheses, $`m = 0` is permitted: when $`m = 0` and $`c = -1` (for example over
+$`\mathbb{Q}`), $`1 + c z^m = 0`, so $`H = P`, both centers degenerate to the codimension-one
+boundary divisors $`D_v` and $`D_{-v}`, and
+{forward (full := TauCeti.ElementaryTransformation.chartH)}`chartH` is empty; when $`m = 0` and
+$`1 + c` is a unit, $`H` is empty. When $`m \ne 0`, $`1 + c z^m` is a nonzerodivisor on every affine
+chart ({forward}`TauCeti.ElementaryTransformation.isSMulRegular_binomial`) and
+{forward (full := TauCeti.ElementaryTransformation.binomialIdeal)}`binomialIdeal` cuts out an
+effective Cartier divisor
+({forward}`TauCeti.ElementaryTransformation.isEffectiveCartier_binomialIdeal`). When $`R` is a field
+and $`m \in v^\perp` is primitive (hence $`m \ne 0`), $`P` is a toric $`\mathbb{P}^1`-bundle over
+$`(N / \mathbb{Z}v) \otimes \mathbb{G}_m`, $`H` is a hypersurface (the closure of
+$`\{1 + c z^m = 0\}` in the dense torus), and $`Z = D_v \cap H` and $`Z' = D_{-v} \cap H` have
+codimension two in $`P`.
 
-This file sets up the blowup `X = Bl_Z P`. Given a character `e : N →+ ℤ` with `e v = 1`, it
-constructs the affine open cover `TauCeti.ElementaryTransformation.elemTransCover` by the two
-positive-ray blowup charts
-(`chartH` and `chartX`) and the negative-ray chart (`chartNeg`), together with the structure
-morphism compatibilities and the opposite-ray blowup symmetry `blowupNegIsoPosNeg`.
+This file sets up the blowup $`X = \operatorname{Bl}_Z P`. Given a character $`e`, an additive
+homomorphism from $`N` to $`\mathbb{Z}`, with $`e(v) = 1`, it constructs the affine open cover
+{forward}`TauCeti.ElementaryTransformation.elemTransCover` by the two positive-ray blowup charts
+({forward (full := TauCeti.ElementaryTransformation.chartH)}`chartH` and
+{forward (full := TauCeti.ElementaryTransformation.chartX)}`chartX`) and the negative-ray chart
+({forward (full := TauCeti.ElementaryTransformation.chartNeg)}`chartNeg`), together with the
+structure morphism compatibilities and the opposite-ray blowup symmetry
+{forward (full := TauCeti.ElementaryTransformation.blowupNegIsoPosNeg)}`blowupNegIsoPosNeg`.
 
 ## References
 
-* P. Hacking and S. Keel, *Mirror symmetry and cluster algebras*, Proc. ICM 2018, Vol. 2, §3.2.
+* P. Hacking and S. Keel, _Mirror symmetry and cluster algebras_, Proc. ICM 2018, Vol. 2, §3.2.
 -/
 
 public section
@@ -65,14 +76,14 @@ variable (R : Type u) [CommRing R] {N : Type u} {V : Type*}
   [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V} (hi : IsIntegralLattice i)
   {v : N} (hv : IsPrimitive v)
 
-/-- The canonical isomorphism between the toric schemes of `oppositeRays hi hv.neg` and
-`oppositeRays hi hv`. -/
+/-- The canonical isomorphism between the toric schemes of {lean}`oppositeRays hi hv.neg` and
+{lean}`oppositeRays hi hv`. -/
 noncomputable def finiteFanSchemeOppositeRaysNegIso :
     (oppositeRays hi hv.neg).finiteFanScheme R ≅ (oppositeRays hi hv).finiteFanScheme R :=
   eqToIso (congrArg (fun Φ ↦ Φ.finiteFanScheme R) (oppositeRays_neg hi hv))
 
-/-- Composing a chart inclusion with `finiteFanSchemeOppositeRaysNegIso.inv` gives the
-corresponding chart inclusion for the fan with the generator reversed. -/
+/-- Composing a chart inclusion with {lean}`(finiteFanSchemeOppositeRaysNegIso R hi hv).inv` gives
+the corresponding chart inclusion for the fan with the generator reversed. -/
 @[simp]
 theorem affineChartι_finiteFanSchemeOppositeRaysNegIso_inv (σ : (oppositeRays hi hv).cones) :
     (oppositeRays hi hv).affineChartι R σ ≫ (finiteFanSchemeOppositeRaysNegIso R hi hv).inv =
@@ -84,7 +95,8 @@ theorem affineChartι_finiteFanSchemeOppositeRaysNegIso_inv (σ : (oppositeRays 
     rintro Φ₁ _ rfl τ; simp
   exact this (oppositeRays_neg hi hv) σ
 
-/-- A chart of the fan for `-v` maps to the chart of the fan for `v` indexed by the same cone. -/
+/-- A chart of the fan for $`-v` maps to the chart of the fan for {lean}`v` indexed by the same
+cone. -/
 @[simp]
 theorem affineChartι_finiteFanSchemeOppositeRaysNegIso_hom (σ : (oppositeRays hi hv.neg).cones) :
     (oppositeRays hi hv.neg).affineChartι R σ ≫ (finiteFanSchemeOppositeRaysNegIso R hi hv).hom =
@@ -93,7 +105,7 @@ theorem affineChartι_finiteFanSchemeOppositeRaysNegIso_hom (σ : (oppositeRays 
   simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id,
     affineChartι_finiteFanSchemeOppositeRaysNegIso_inv]
 
-/-! ### Ideal sheaves on `P = X_{Φ,R}` -/
+/-! ### Ideal sheaves on $`P = X_{\Phi,R}` -/
 
 section Ideals
 
@@ -106,12 +118,12 @@ private theorem comap_ofIdealSpec_face {τ σ : (oppositeRays hi hv).cones} (h :
           ((oppositeRays hi hv).isFaceOf_of_le σ.property τ.property h)).toRingHom) := by
   rw [faceAffineChartMap_def, Scheme.IdealSheafData.comap_ofIdealSpec, CommRingCat.hom_ofHom]
 
-/-- The binomial `1 + c z^m` on a cone `σ` of `oppositeRays hi hv`. -/
+/-- The binomial $`1 + c z^m` on a cone {lean}`σ` of {lean}`oppositeRays hi hv`. -/
 noncomputable def binomial (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (σ : (oppositeRays hi hv).cones) : affineChartRing R hi σ.val :=
   1 + single ⟨m, mem_dualSemigroup_oppositeRays_of_eval_eq_zero hi hv σ.property hmv⟩ (c : R)
 
-/-- Unfolding `binomial` into `1 + single ⟨m, _⟩ c`. -/
+/-- Unfolding {name}`binomial` into $`1` plus {name}`single` applied to $`m` and $`c`. -/
 theorem binomial_def (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (σ : (oppositeRays hi hv).cones) :
     binomial R hi hv m hmv c σ =
@@ -119,7 +131,7 @@ theorem binomial_def (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
         (c : R) := by
   rw [binomial]
 
-/-- Restricting `binomial` along a face inclusion preserves `1 + c z^m`. -/
+/-- Restricting {name}`binomial` along a face inclusion preserves $`1 + c z^m`. -/
 @[simp]
 theorem faceAffineChartRingMap_binomial (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     {τ σ : (oppositeRays hi hv).cones} (h : τ ≤ σ) :
@@ -143,9 +155,9 @@ private theorem binomialIdeal_trans (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (congrArg (fun a ↦ Ideal.span {a})
       (faceAffineChartRingMap_binomial R hi hv m hmv c (leOfHom f)))
 
-/-- The ideal sheaf of the binomial zero subscheme `H = V(1 + c z^m)` on `X_{Φ,R}`. When `R` is a
-field and `m` is primitive in `v^⊥`, this cuts out a hypersurface (the closure of `{1 + c z^m = 0}`
-in the dense torus). -/
+/-- The ideal sheaf of the binomial zero subscheme $`H = V(1 + c z^m)` on $`X_{\Phi,R}`. When
+{lean}`R` is a field and {lean}`m` is primitive in $`v^\perp`, this cuts out a hypersurface (the
+closure of $`\{1 + c z^m = 0\}` in the dense torus). -/
 noncomputable def binomialIdeal (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     ((oppositeRays hi hv).finiteFanScheme R).IdealSheafData :=
   Scheme.IdealSheafData.glueOfLocallyDirected ((oppositeRays hi hv).affineChartOpenCover R)
@@ -153,7 +165,7 @@ noncomputable def binomialIdeal (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
       (Ideal.span {binomial R hi hv m hmv c σ}))
     (binomialIdeal_trans R hi hv m hmv c)
 
-/-- Restriction of `binomialIdeal` to any affine chart `U_σ`. -/
+/-- Restriction of {name}`binomialIdeal` to any affine chart $`U_{\sigma}`. -/
 @[simp]
 theorem comap_binomialIdeal (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (σ : (oppositeRays hi hv).cones) :
@@ -180,8 +192,8 @@ theorem comap_binomialIdeal_finiteFanSchemeOppositeRaysNegIso_inv (m : N →+ �
   · rw [← Scheme.IdealSheafData.comap_comp, affineChartι_finiteFanSchemeOppositeRaysNegIso_inv,
       comap_binomialIdeal, comap_binomialIdeal, binomial_def, binomial_def]
 
-/-- For `m ≠ 0`, the binomial `1 + c z^m` is a nonzerodivisor on every affine chart of
-`oppositeRays hi hv`. -/
+/-- For $`m \ne 0`, the binomial $`1 + c z^m` is a nonzerodivisor on every affine chart of
+{lean}`oppositeRays hi hv`. -/
 theorem isSMulRegular_binomial (m : N →+ ℤ) (hmv : m v = 0) (hm : m ≠ 0) (c : Rˣ)
     (σ : (oppositeRays hi hv).cones) :
     IsSMulRegular (affineChartRing R hi σ.val) (binomial R hi hv m hmv c σ) := by
@@ -189,9 +201,9 @@ theorem isSMulRegular_binomial (m : N →+ ℤ) (hmv : m v = 0) (hm : m ≠ 0) (
   exact TauCeti.AddMonoidAlgebra.isSMulRegular_one_add_single_of_uniqueSums
     (fun h ↦ hm (congrArg Subtype.val h))
 
-/-- For `m ≠ 0`, `binomialIdeal` cuts out an effective Cartier divisor on `X_{Φ,R}`. In
-particular, when `R` is a field and `m` is primitive in `v^⊥` (so `m ≠ 0`), `H = V(1 + c z^m)` is
-a hypersurface. -/
+/-- For $`m \ne 0`, {name}`binomialIdeal` cuts out an effective Cartier divisor on $`X_{\Phi,R}`. In
+particular, when {lean}`R` is a field and {lean}`m` is primitive in $`v^\perp` (so $`m \ne 0`),
+$`H = V(1 + c z^m)` is a hypersurface. -/
 theorem isEffectiveCartier_binomialIdeal (m : N →+ ℤ) (hmv : m v = 0) (hm : m ≠ 0) (c : Rˣ) :
     (binomialIdeal R hi hv m hmv c).IsEffectiveCartier := by
   refine Scheme.IdealSheafData.isEffectiveCartier_of_forall_exists_isOpenImmersion _ fun x ↦ ?_
@@ -278,8 +290,8 @@ private theorem boundaryIdealPos_trans {τ σ : ((oppositeRays hi hv).affineChar
   · rw [boundaryIdealPosPiece_of_ne R hi hv hσ, boundaryIdealPosPiece_of_ne R hi hv hτ]
     exact Scheme.IdealSheafData.comap_top _
 
-/-- The ideal sheaf of the boundary divisor `D_v` on `X_{Φ,R}`: the ray ideal on `rayCone i v`,
-and `⊤` elsewhere. -/
+/-- The ideal sheaf of the boundary divisor $`D_v` on $`X_{\Phi,R}`: the ray ideal on
+{lean}`rayCone i v`, and $`\top` elsewhere. -/
 noncomputable def boundaryIdealPos :
     ((oppositeRays hi hv).finiteFanScheme R).IdealSheafData :=
   Scheme.IdealSheafData.glueOfLocallyDirected ((oppositeRays hi hv).affineChartOpenCover R)
@@ -291,7 +303,7 @@ private theorem comap_boundaryIdealPos (σ : (oppositeRays hi hv).cones) :
   Scheme.IdealSheafData.comap_glueOfLocallyDirected ((oppositeRays hi hv).affineChartOpenCover R)
     (boundaryIdealPosPiece R hi hv) (boundaryIdealPos_trans R hi hv) σ
 
-/-- Restriction of `boundaryIdealPos` to the positive ray chart `U_+`. -/
+/-- Restriction of {name}`boundaryIdealPos` to the positive ray chart $`U_+`. -/
 @[simp]
 theorem comap_boundaryIdealPos_pos :
     (boundaryIdealPos R hi hv).comap
@@ -301,7 +313,8 @@ theorem comap_boundaryIdealPos_pos :
           (rayConeRay (hv.map_ne_zero hi.injective))) := by
   rw [comap_boundaryIdealPos, boundaryIdealPosPiece_pos]
 
-/-- Restriction of `boundaryIdealPos` to the dense torus chart `U_⊥` is trivial (`⊤`). -/
+/-- Restriction of {name}`boundaryIdealPos` to the dense torus chart $`U_\bot` is trivial ($`\top`).
+-/
 @[simp]
 theorem comap_boundaryIdealPos_bot :
     (boundaryIdealPos R hi hv).comap
@@ -310,7 +323,8 @@ theorem comap_boundaryIdealPos_bot :
   exact boundaryIdealPosPiece_of_ne R hi hv
     (rayCone_ne_bot (hv.map_ne_zero hi.injective)).symm
 
-/-- Restriction of `boundaryIdealPos` to the negative ray chart `U_-` is trivial (`⊤`). -/
+/-- Restriction of {name}`boundaryIdealPos` to the negative ray chart $`U_-` is trivial ($`\top`).
+-/
 @[simp]
 theorem comap_boundaryIdealPos_neg :
     (boundaryIdealPos R hi hv).comap ((oppositeRays hi hv).affineChartι R
@@ -319,12 +333,13 @@ theorem comap_boundaryIdealPos_neg :
   exact boundaryIdealPosPiece_of_ne R hi hv
     (rayCone_neg_ne_rayCone (hv.map_ne_zero hi.injective))
 
-/-- The ideal sheaf of the boundary divisor `D_{-v}` on `X_{Φ,R}`. -/
+/-- The ideal sheaf of the boundary divisor $`D_{-v}` on $`X_{\Phi,R}`. -/
 noncomputable def boundaryIdealNeg :
     ((oppositeRays hi hv).finiteFanScheme R).IdealSheafData :=
   (boundaryIdealPos R hi hv.neg).comap (finiteFanSchemeOppositeRaysNegIso R hi hv).inv
 
-/-- Restriction of `boundaryIdealNeg` to the positive ray chart `U_+` is trivial (`⊤`). -/
+/-- Restriction of {name}`boundaryIdealNeg` to the positive ray chart $`U_+` is trivial ($`\top`).
+-/
 @[simp]
 theorem comap_boundaryIdealNeg_pos :
     (boundaryIdealNeg R hi hv).comap
@@ -335,7 +350,8 @@ theorem comap_boundaryIdealNeg_pos :
   exact boundaryIdealPosPiece_of_ne R hi hv.neg
     (rayCone_neg_ne_rayCone (hv.map_ne_zero hi.injective)).symm
 
-/-- Restriction of `boundaryIdealNeg` to the dense torus chart `U_⊥` is trivial (`⊤`). -/
+/-- Restriction of {name}`boundaryIdealNeg` to the dense torus chart $`U_\bot` is trivial ($`\top`).
+-/
 @[simp]
 theorem comap_boundaryIdealNeg_bot :
     (boundaryIdealNeg R hi hv).comap
@@ -344,7 +360,7 @@ theorem comap_boundaryIdealNeg_bot :
     affineChartι_finiteFanSchemeOppositeRaysNegIso_inv]
   exact comap_boundaryIdealPos_bot R hi hv.neg
 
-/-- Restriction of `boundaryIdealNeg` to the negative ray chart `U_-`. -/
+/-- Restriction of {name}`boundaryIdealNeg` to the negative ray chart $`U_-`. -/
 @[simp]
 theorem comap_boundaryIdealNeg_neg :
     (boundaryIdealNeg R hi hv).comap ((oppositeRays hi hv).affineChartι R
@@ -356,8 +372,8 @@ theorem comap_boundaryIdealNeg_neg :
     affineChartι_finiteFanSchemeOppositeRaysNegIso_inv]
   exact comap_boundaryIdealPos_pos R hi hv.neg
 
-/-- The ideal sheaf of the blowup center `Z = D_v ∩ H` on `X_{Φ,R}` (of codimension two when `R`
-is a field and `m` is primitive in `v^⊥`). -/
+/-- The ideal sheaf of the blowup center $`Z = D_v \cap H` on $`X_{\Phi,R}` (of codimension two when
+{lean}`R` is a field and {lean}`m` is primitive in $`v^\perp`). -/
 noncomputable def centerIdealPos (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     ((oppositeRays hi hv).finiteFanScheme R).IdealSheafData :=
   boundaryIdealPos R hi hv ⊔ binomialIdeal R hi hv m hmv c
@@ -367,8 +383,8 @@ theorem centerIdealPos_def (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     centerIdealPos R hi hv m hmv c = boundaryIdealPos R hi hv ⊔ binomialIdeal R hi hv m hmv c :=
   (rfl)
 
-/-- The ideal sheaf of the opposite blowup center `Z' = D_{-v} ∩ H` on `X_{Φ,R}` (of codimension
-two when `R` is a field and `m` is primitive in `v^⊥`). -/
+/-- The ideal sheaf of the opposite blowup center $`Z' = D_{-v} \cap H` on $`X_{\Phi,R}` (of
+codimension two when {lean}`R` is a field and {lean}`m` is primitive in $`v^\perp`). -/
 noncomputable def centerIdealNeg (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     ((oppositeRays hi hv).finiteFanScheme R).IdealSheafData :=
   boundaryIdealNeg R hi hv ⊔ binomialIdeal R hi hv m hmv c
@@ -378,8 +394,8 @@ theorem centerIdealNeg_def (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     centerIdealNeg R hi hv m hmv c = boundaryIdealNeg R hi hv ⊔ binomialIdeal R hi hv m hmv c :=
   (rfl)
 
-/-- Pulling back `centerIdealPos` for `-v` along
-`finiteFanSchemeOppositeRaysNegIso.inv` gives `centerIdealNeg`. -/
+/-- Pulling back {name}`centerIdealPos` for $`-v` along
+{lean}`(finiteFanSchemeOppositeRaysNegIso R hi hv).inv` gives {name}`centerIdealNeg`. -/
 theorem comap_centerIdealPos_finiteFanSchemeOppositeRaysNegIso_inv (m : N →+ ℤ)
     (hmv : m v = 0) (c : Rˣ) :
     (centerIdealPos R hi hv.neg m (by simp [hmv]) c).comap
@@ -387,7 +403,7 @@ theorem comap_centerIdealPos_finiteFanSchemeOppositeRaysNegIso_inv (m : N →+ �
   rw [centerIdealPos, Scheme.IdealSheafData.comap_sup, ← boundaryIdealNeg,
     comap_binomialIdeal_finiteFanSchemeOppositeRaysNegIso_inv, centerIdealNeg]
 
-/-- Restriction of `centerIdealNeg` to the positive ray chart `U_+` is trivial (`⊤`). -/
+/-- Restriction of {name}`centerIdealNeg` to the positive ray chart $`U_+` is trivial ($`\top`). -/
 @[simp]
 theorem comap_centerIdealNeg_pos (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     (centerIdealNeg R hi hv m hmv c).comap
@@ -395,15 +411,15 @@ theorem comap_centerIdealNeg_pos (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
       ⊤ := by
   simp [centerIdealNeg]
 
-/-- The canonical isomorphism `Bl_{Z'} P ≅ Bl_{Z(-v)} P(-v)` induced by
-`finiteFanSchemeOppositeRaysNegIso`. -/
+/-- The canonical isomorphism $`\operatorname{Bl}_{Z'} P \cong \operatorname{Bl}_{Z(-v)} P(-v)`
+induced by {name}`finiteFanSchemeOppositeRaysNegIso`. -/
 noncomputable def blowupNegIsoPosNeg (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     (centerIdealNeg R hi hv m hmv c).blowup ≅
       (centerIdealPos R hi hv.neg m (by simp [hmv]) c).blowup :=
   Scheme.IdealSheafData.blowupIso (finiteFanSchemeOppositeRaysNegIso R hi hv).symm
     (comap_centerIdealPos_finiteFanSchemeOppositeRaysNegIso_inv R hi hv m hmv c).symm
 
-/-- Compatibility of `blowupNegIsoPosNeg` with the structure morphisms to `P`. -/
+/-- Compatibility of {name}`blowupNegIsoPosNeg` with the structure morphisms to $`P`. -/
 @[reassoc (attr := simp)]
 theorem blowupNegIsoPosNeg_hom_blowupToBase (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     (blowupNegIsoPosNeg R hi hv m hmv c).hom ≫
@@ -413,7 +429,8 @@ theorem blowupNegIsoPosNeg_hom_blowupToBase (m : N →+ ℤ) (hmv : m v = 0) (c 
   Scheme.IdealSheafData.blowupIso_hom_blowupToBase (finiteFanSchemeOppositeRaysNegIso R hi hv).symm
     (comap_centerIdealPos_finiteFanSchemeOppositeRaysNegIso_inv R hi hv m hmv c).symm
 
-/-- The inverse blowup isomorphism lies over `finiteFanSchemeOppositeRaysNegIso.hom`. -/
+/-- The inverse blowup isomorphism lies over
+{lean}`(finiteFanSchemeOppositeRaysNegIso R hi hv).hom`. -/
 @[reassoc (attr := simp)]
 theorem blowupNegIsoPosNeg_inv_blowupToBase (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     (blowupNegIsoPosNeg R hi hv m hmv c).inv ≫ (centerIdealNeg R hi hv m hmv c).blowupToBase =
@@ -424,18 +441,18 @@ theorem blowupNegIsoPosNeg_inv_blowupToBase (m : N →+ ℤ) (hmv : m v = 0) (c 
 
 end Ideals
 
-/-! ### Affine blowup atlas for `Bl_Z P` -/
+/-! ### Affine blowup atlas for $`\operatorname{Bl}_Z P` -/
 
 section Atlas
 
-/-- The center ideal on the positive ray chart: `I_Z = (x, h_+)`. -/
+/-- The center ideal on the positive ray chart: $`I_Z = (x, h_+)`. -/
 noncomputable abbrev centerChartIdeal (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (e : N →+ ℤ) (he : e v = 1) :
     Ideal (affineChartRing R hi (rayCone i v)) :=
   Ideal.span {rayMonomial R hi e he,
     binomial R hi hv m hmv c ⟨rayCone i v, rayCone_mem_oppositeRays hi hv⟩}
 
-/-- Restriction of `centerIdealPos` to the positive ray chart `U_+`. -/
+/-- Restriction of {name}`centerIdealPos` to the positive ray chart $`U_+`. -/
 theorem comap_centerIdealPos_pos (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (e : N →+ ℤ) (he : e v = 1) :
     (centerIdealPos R hi hv m hmv c).comap ((oppositeRays hi hv).affineChartι R
@@ -448,7 +465,7 @@ theorem comap_centerIdealPos_pos (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     comap_binomialIdeal, hray, ← Scheme.IdealSheafData.ofIdealSpec_sup, centerChartIdeal,
     Ideal.span_insert, sup_comm]
 
-/-- Restriction of `centerIdealPos` to the negative ray chart `U_-` is trivial (`⊤`). -/
+/-- Restriction of {name}`centerIdealPos` to the negative ray chart $`U_-` is trivial ($`\top`). -/
 @[simp]
 theorem comap_centerIdealPos_neg (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     (centerIdealPos R hi hv m hmv c).comap
@@ -456,7 +473,7 @@ theorem comap_centerIdealPos_neg (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
           ⟨rayCone i (-v), rayCone_neg_mem_oppositeRays hi hv⟩) = ⊤ := by
   simp [centerIdealPos]
 
-/-- Restriction of `centerIdealNeg` to the negative ray chart `U_-`. -/
+/-- Restriction of {name}`centerIdealNeg` to the negative ray chart $`U_-`. -/
 theorem comap_centerIdealNeg_neg (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (e : N →+ ℤ) (he : e (-v) = 1) :
     (centerIdealNeg R hi hv m hmv c).comap ((oppositeRays hi hv).affineChartι R
@@ -476,10 +493,12 @@ private noncomputable abbrev posChartProjToBlowup (m : N →+ ℤ) (hmv : m v = 
     ((oppositeRays hi hv).affineChartι R ⟨rayCone i v, rayCone_mem_oppositeRays hi hv⟩)
     (comap_centerIdealPos_pos R hi hv m hmv c e he)
 
-/-- The `h`-chart of `X = (centerIdealPos ...).blowup`: the affine blowup chart over `U_+` where
-`h_+ = 1 + c z^m` (`binomial R hi hv m hmv c ⟨rayCone i v, _⟩`) generates the pulled-back center
-ideal `(x, h_+)` (`centerChartIdeal`). It is `Spec` of the affine blowup algebra inside `A_+[1/h_+]`
-mapping to the open set `D₊(h_+ t)` of `Bl_Z P` over `U_+`. -/
+/-- The $`h`-chart of $`X` = {lean}`(centerIdealPos R hi hv m hmv c).blowup`:
+the affine blowup chart over $`U_+` where
+$`h_+ = 1 + c z^m` ({lean}`binomial R hi hv m hmv c ⟨rayCone i v, _⟩`) generates the pulled-back
+center ideal $`(x, h_+)` ({name}`centerChartIdeal`). It is {name}`Spec` of the affine blowup algebra
+inside $`A_+[1/h_+]` mapping to the open set $`D_+(h_+ t)` of $`\operatorname{Bl}_Z P` over $`U_+`.
+-/
 noncomputable def chartH (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N →+ ℤ) (he : e v = 1) :
     Spec (.of ((centerChartIdeal R hi hv m hmv c e he).affineBlowup
       (binomial R hi hv m hmv c ⟨rayCone i v, rayCone_mem_oppositeRays hi hv⟩)
@@ -492,7 +511,7 @@ noncomputable def chartH (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N →+ 
     (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)) ≫
     posChartProjToBlowup R hi hv m hmv c e he
 
-/-- The `h`-chart inclusion factors through the restriction of the blowup over `U_+`. -/
+/-- The $`h`-chart inclusion factors through the restriction of the blowup over $`U_+`. -/
 theorem chartH_def (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N →+ ℤ) (he : e v = 1) :
     chartH R hi hv m hmv c e he =
       affineBlowupι (I := centerChartIdeal R hi hv m hmv c e he)
@@ -509,7 +528,8 @@ instance (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N →+ ℤ) (he : e v =
   dsimp only [chartH]
   infer_instance
 
-/-- Structure morphism compatibility of `chartH` with `blowupToBase`. -/
+/-- Structure morphism compatibility of {name}`chartH` with
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase)}`blowupToBase`. -/
 @[reassoc (attr := simp)]
 theorem chartH_blowupToBase (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N →+ ℤ) (he : e v = 1) :
     chartH R hi hv m hmv c e he ≫ (centerIdealPos R hi hv m hmv c).blowupToBase =
@@ -523,7 +543,8 @@ theorem chartH_blowupToBase (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N �
   rw [chartH_def, Category.assoc, Scheme.IdealSheafData.blowupChartSpec_blowupToBase,
     affineBlowupι_toSpecCoeff_assoc]
 
-/-- The affine coordinate ring of the `x`-chart of `X = (centerIdealPos ...).blowup`. -/
+/-- The affine coordinate ring of the $`x`-chart of
+$`X` = {lean}`(centerIdealPos R hi hv m hmv c).blowup`. -/
 noncomputable abbrev chartXRing (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (e : N →+ ℤ) (he : e v = 1) :
     Subalgebra (affineChartRing R hi (rayCone i v))
@@ -531,8 +552,8 @@ noncomputable abbrev chartXRing (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
   (centerChartIdeal R hi hv m hmv c e he).affineBlowup
     (rayMonomial R hi e he) (affineChartRing R hi (⊥ : PointedCone ℝ V))
 
-/-- The `x`-chart of `X = (centerIdealPos ...).blowup`, using `A_⊥` as the localization of `A_+`
-away from `x`. -/
+/-- The $`x`-chart of $`X` = {lean}`(centerIdealPos R hi hv m hmv c).blowup`, using $`A_\bot` as
+the localization of $`A_+` away from $`x`. -/
 noncomputable def chartX (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N →+ ℤ) (he : e v = 1) :
     Spec (.of (chartXRing R hi hv m hmv c e he)) ⟶
       (centerIdealPos R hi hv m hmv c).blowup :=
@@ -541,7 +562,7 @@ noncomputable def chartX (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N →+ 
     (Ideal.subset_span (Set.mem_insert _ _)) ≫
     posChartProjToBlowup R hi hv m hmv c e he
 
-/-- The `x`-chart inclusion factors through the restriction of the blowup over `U_+`. -/
+/-- The $`x`-chart inclusion factors through the restriction of the blowup over $`U_+`. -/
 theorem chartX_def (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N →+ ℤ) (he : e v = 1) :
     chartX R hi hv m hmv c e he =
       affineBlowupι (I := centerChartIdeal R hi hv m hmv c e he)
@@ -557,7 +578,8 @@ instance (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N →+ ℤ) (he : e v =
   dsimp only [chartX]
   infer_instance
 
-/-- Structure morphism compatibility of `chartX` with `blowupToBase`. -/
+/-- Structure morphism compatibility of {name}`chartX` with
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase)}`blowupToBase`. -/
 @[reassoc (attr := simp)]
 theorem chartX_blowupToBase (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N →+ ℤ) (he : e v = 1) :
     chartX R hi hv m hmv c e he ≫ (centerIdealPos R hi hv m hmv c).blowupToBase =
@@ -568,7 +590,8 @@ theorem chartX_blowupToBase (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) (e : N �
   rw [chartX_def, Category.assoc, Scheme.IdealSheafData.blowupChartSpec_blowupToBase,
     affineBlowupι_toSpecCoeff_assoc]
 
-/-- The negative-ray chart of `X = (centerIdealPos ...).blowup`, isomorphic to `U_-`. -/
+/-- The negative-ray chart of $`X` = {lean}`(centerIdealPos R hi hv m hmv c).blowup`, isomorphic to
+$`U_-`. -/
 noncomputable def chartNeg (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     affineChart R hi (rayCone i (-v)) ⟶ (centerIdealPos R hi hv m hmv c).blowup :=
   (centerIdealPos R hi hv m hmv c).blowupLift
@@ -582,7 +605,8 @@ instance (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     IsOpenImmersion (chartNeg R hi hv m hmv c) :=
   Scheme.IdealSheafData.isOpenImmersion_blowupLift _ _ _
 
-/-- Structure morphism compatibility of `chartNeg` with `blowupToBase`. -/
+/-- Structure morphism compatibility of {name}`chartNeg` with
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.blowupToBase)}`blowupToBase`. -/
 @[reassoc (attr := simp)]
 theorem chartNeg_blowupToBase (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     chartNeg R hi hv m hmv c ≫ (centerIdealPos R hi hv m hmv c).blowupToBase =
@@ -590,7 +614,7 @@ theorem chartNeg_blowupToBase (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
         ⟨rayCone i (-v), rayCone_neg_mem_oppositeRays hi hv⟩ :=
   (centerIdealPos R hi hv m hmv c).blowupLift_blowupToBase _ _
 
-/-- Open range of `chartNeg` inside `Bl_Z P`. -/
+/-- Open range of {name}`chartNeg` inside $`\operatorname{Bl}_Z P`. -/
 theorem opensRange_chartNeg (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ) :
     (chartNeg R hi hv m hmv c).opensRange =
       (centerIdealPos R hi hv m hmv c).blowupToBase ⁻¹ᵁ
@@ -622,8 +646,8 @@ private theorem exists_chartH_or_chartX_of_blowupToBase_pos (m : N →+ ℤ) (hm
   · exact Or.inl ⟨q, by rw [chartH, Scheme.Hom.comp_apply, hq]⟩
   · exact Or.inr ⟨q, by rw [chartX, Scheme.Hom.comp_apply, hq]⟩
 
-/-- The affine open cover of `X = (centerIdealPos ...).blowup` by `chartH`, `chartX`, and
-`chartNeg`. -/
+/-- The affine open cover of $`X` = {lean}`(centerIdealPos R hi hv m hmv c).blowup` by
+{name}`chartH`, {name}`chartX`, and {name}`chartNeg`. -/
 -- Expose the cover so that its index type `Fin 3` and chart schemes are visible in public
 -- signatures (such as `elemTransCover_f_zero`).
 @[expose]
@@ -671,21 +695,21 @@ noncomputable def elemTransCover (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
         · exact ⟨0, q, hq⟩
         · exact ⟨1, q, hq⟩)
 
-/-- The `0`-th chart of `elemTransCover` is `chartH`. -/
+/-- The $`0`-th chart of {name}`elemTransCover` is {name}`chartH`. -/
 @[simp]
 theorem elemTransCover_f_zero (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (e : N →+ ℤ) (he : e v = 1) :
     (elemTransCover R hi hv m hmv c e he).f (0 : Fin 3) = chartH R hi hv m hmv c e he :=
   (rfl)
 
-/-- The `1`-st chart of `elemTransCover` is `chartX`. -/
+/-- The $`1`-st chart of {name}`elemTransCover` is {name}`chartX`. -/
 @[simp]
 theorem elemTransCover_f_one (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (e : N →+ ℤ) (he : e v = 1) :
     (elemTransCover R hi hv m hmv c e he).f (1 : Fin 3) = chartX R hi hv m hmv c e he :=
   (rfl)
 
-/-- The `2`-nd chart of `elemTransCover` is `chartNeg`. -/
+/-- The $`2`-nd chart of {name}`elemTransCover` is {name}`chartNeg`. -/
 @[simp]
 theorem elemTransCover_f_two (m : N →+ ℤ) (hmv : m v = 0) (c : Rˣ)
     (e : N →+ ℤ) (he : e v = 1) :

@@ -9,22 +9,26 @@ public import TauCeti.AlgebraicGeometry.CartierDivisor.IdealSheaf
 public import TauCeti.AlgebraicGeometry.LineBundle.Ample
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive powers of ample classes are effective
 
-Let `X` be an integral scheme with more than one point, universally closed over a field `k`
-(for instance proper over `k`). For every ample line-bundle class `a` on `X`, some positive power
-`a ^ n` is the line-bundle class of a nonzero effective Cartier divisor
-(`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.exists_isEffective_toLineBundleClass_eq_pow`).
+Let $`X` be an integral scheme with more than one point, universally closed over a field $`k` (for
+instance proper over $`k`). For every ample line-bundle class $`a` on $`X`, some positive power
+$`a^n` is the line-bundle class of a nonzero effective Cartier divisor
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.exists_isEffective_toLineBundleClass_eq_pow`).
 
-By ampleness some power `a ^ n` is the class of a line bundle `L` with a global section `s` whose
-nonvanishing locus is affine and nonempty. The zero locus of `s` is an effective Cartier divisor
-of class `a ^ n` (`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_isEffectiveCartier_of_ne_zero`).
-If that divisor were zero, then `L` would be trivial, so `s` would vanish nowhere, because the
-global functions on `X` form a field. Then `X` itself would be affine, which is impossible for a
+By ampleness some power $`a^n` is the class of a line bundle $`L` with a global section $`s` whose
+nonvanishing locus is affine and nonempty. The zero locus of $`s` is an effective Cartier divisor of
+class $`a^n`
+({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_isEffectiveCartier_of_ne_zero`). If that
+divisor were zero, then $`L` would be trivial, so $`s` would vanish nowhere, because the global
+functions on $`X` form a field. Then $`X` itself would be affine, which is impossible for a
 connected scheme with more than one point universally closed over a field
-(`AlgebraicGeometry.IsAffineOpen.ne_top_of_universallyClosed`).
+({name}`AlgebraicGeometry.IsAffineOpen.ne_top_of_universallyClosed`).
 
 This supplies effective representatives for intersection-theoretic positivity of ample classes,
 for instance on surfaces.
@@ -33,8 +37,10 @@ for instance on surfaces.
 
 * [The Stacks Project, Lemma 33.44.14, Tag 0B5X](https://stacks.math.columbia.edu/tag/0B5X),
   whose proof uses the same affine nonvanishing locus argument on a proper curve.
-* The effective representative construction follows `exists_effectiveCartier_pow_ne_top` in
-  [QPainleve's LineBundle/Ample.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/LineBundle/Ample.lean)
+* The effective representative construction follows the source's lemma that some power of the line
+  bundle has an effective Cartier divisor representative not equal to the whole space in
+  [QPainleve's
+  LineBundle/Ample.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/LineBundle/Ample.lean)
   (Apache 2.0).
 -/
 
@@ -48,9 +54,10 @@ universe u
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X] [Nontrivial X]
 
-/-- **Some positive power of an ample class is the class of a nonzero effective Cartier divisor.**
-Here `X` is an integral scheme with more than one point, universally closed over a field `k`, such
-as an integral proper scheme of positive dimension over `k`, with structure morphism `f`. -/
+/-- *Some positive power of an ample class is the class of a nonzero effective Cartier divisor.*
+Here {lean}`X` is an integral scheme with more than one point, universally closed over a field
+{lean}`k`, such as an integral proper scheme of positive dimension over {lean}`k`, with structure
+morphism {lean}`f`. -/
 theorem IsAmple.exists_isEffective_toLineBundleClass_eq_pow {a : LineBundleClass X}
     (ha : a.IsAmple) (f : X ⟶ Spec (.of k)) [UniversallyClosed f] :
     ∃ n : ℕ, 0 < n ∧ ∃ D : Scheme.CartierDivisor X,

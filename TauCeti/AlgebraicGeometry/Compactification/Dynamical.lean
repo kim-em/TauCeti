@@ -12,87 +12,97 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.FinitePresentation
 import TauCeti.AlgebraicGeometry.IdealSheaf.Power
 import TauCeti.AlgebraicGeometry.IdealSheaf.Product
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.FinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dynamical compactifications
 
-A dynamical compactification of a correspondence `(p₁, p₂)` on `X` is a compactification of the
-correspondence together with two closed subschemes `D⁺ = V(I⁺)` and `D⁻ = V(I⁻)` of `Xbar`, which
-may meet and together cover the boundary: `X = Xbar ∖ (D⁺ ∪ D⁻)`. The positive boundary is expanded
-and the negative boundary is contracted by the correspondence: `p₂*D⁺ ⊆ p₁*D⁺` and
-`p₁*D⁻ ⊆ p₂*D⁻` on underlying sets. Then `C = Cbar ∖ (p₁*D⁺ ∪ p₂*D⁻)`.
+A dynamical compactification of a correspondence $`(p_1, p_2)` on $`X` is a compactification of the
+correspondence together with two closed subschemes $`D^+ = V(I^+)` and $`D^- = V(I^-)` of
+{name}`TauCeti.Compactification.Xbar`, which may meet and together cover the boundary:
+$`X = \mathrm{Xbar} \setminus (D^+ \cup D^-)`. The positive boundary is expanded and the negative
+boundary is contracted by the correspondence: $`p_2\cdot D^+ \subseteq p_1\cdot D^+` and
+$`p_1\cdot D^- \subseteq p_2\cdot D^-` on underlying sets. Then
+$`C = \mathrm{Cbar} \setminus (p_1\cdot D^+ \cup p_2\cdot D^-)`.
 
-Strict dynamics strengthens the two inclusions to ideal-power inequalities: `p₂*D⁺ ≤ s p₁*D⁺` and
-`p₁*D⁻ ≤ s p₂*D⁻` for one rational `0 < s < 1`, where `V(I) ≤ s V(I')` means that there exist
-positive integers `a` and `b` with `s = a/b` and `I' ^ a ≤ I ^ b`. Compact dynamics instead asks
-that `p₂*D⁺` lie in the interior of `p₁*D⁺`, and `p₁*D⁻` in the interior of `p₂*D⁻`, interiors
-taken in the underlying topological space of `Cbar`.
+Strict dynamics strengthens the two inclusions to ideal-power inequalities:
+$`p_2\cdot D^+ \le s(p_1)\cdot D^+` and $`p_1\cdot D^- \le s(p_2)\cdot D^-` for one rational
+$`0 < s < 1`, where $`V(I) \le s V(I')` means that there exist positive integers $`a` and $`b` with
+$`s = a/b` and $`I'^a \le I^b`. Compact dynamics instead asks that $`p_2\cdot D^+` lie in the
+interior of $`p_1\cdot D^+`, and $`p_1\cdot D^-` in the interior of $`p_2\cdot D^-`, interiors taken
+in the underlying topological space of $`\mathrm{Cbar}`.
 
-Pulling back both boundaries along a refinement that is strict on `Xbar` gives a dynamical
-compactification of the same kind. Every dynamical compactification whose total boundary
-`V(I⁺ * I⁻)` is locally of finite presentation, for instance every one over a locally noetherian
-base, has such a refinement on which `D⁺`, `D⁻` and their four inverse images on `Cbar` are
-effective Cartier divisors. Over a quasi-compact quasi-separated base, the refinement can be chosen
-such that moreover a given finite locally free sheaf on `X` extends to a finite locally free sheaf
-on its space. Transposition exchanges the two projections and the two boundaries, is involutive, and
-preserves strict and compact dynamics and Cartier boundaries.
+Pulling back both boundaries along a refinement that is strict on
+{name}`TauCeti.Compactification.Xbar` gives a dynamical compactification of the same kind. Every
+dynamical compactification whose total boundary $`V(I^+ \cdot I^-)` is locally of finite
+presentation, for instance every one over a locally noetherian base, has such a refinement on which
+$`D^+`, $`D^-` and their four inverse images on $`\mathrm{Cbar}` are effective Cartier divisors.
+Over a quasi-compact quasi-separated base, the refinement can be chosen such that moreover a given
+finite locally free sheaf on $`X` extends to a finite locally free sheaf on its space. Transposition
+exchanges the two projections and the two boundaries, is involutive, and preserves strict and
+compact dynamics and Cartier boundaries.
 
-A map of dynamical compactifications is a map of the compactified correspondences along which
-the inverse images of the boundaries lie in the boundaries of the source, `ξ*D± ⊆ D′±`; it need
-not be strict. Two dynamical compactifications are refined by the common refinement of the
-compactified correspondences, carrying the unions of the pulled-back boundaries, and maps out of
-it are unique. Hence the dynamical, the strict dynamical and the compact dynamical
-compactifications of a correspondence each form a cofiltered category, possibly empty.
+A map of dynamical compactifications is a map of the compactified correspondences along which the
+inverse images of the boundaries lie in the boundaries of the source,
+$`\xi\cdot D\pm \subseteq D'\pm`; it need not be strict. Two dynamical compactifications are refined
+by the common refinement of the compactified correspondences, carrying the unions of the pulled-back
+boundaries, and maps out of it are unique. Hence the dynamical, the strict dynamical and the compact
+dynamical compactifications of a correspondence each form a cofiltered category, possibly empty.
 
 ## Main definitions
 
-* `TauCeti.DynamicalCompactification`: the dynamical compactifications of a correspondence.
-* `TauCeti.DynamicalCompactification.IsStrictDynamical`,
-  `TauCeti.DynamicalCompactification.IsCompactDynamical`: strict and compact dynamics.
-* `TauCeti.DynamicalCompactification.refine`: the boundaries pulled back along a refinement that
-  is strict on the space.
-* `TauCeti.DynamicalCompactification.transpose`: the transposed dynamical compactification.
-* `TauCeti.DynamicalCompactification.HasCartierBoundary`: both boundaries and their four inverse
-  images are effective Cartier divisors.
-* `TauCeti.DynamicalCompactification.Hom`: the maps of dynamical compactifications.
-* `TauCeti.DynamicalCompactification.refine₂`: the unions of the boundaries of two dynamical
-  compactifications, pulled back along two refinements that are strict on the space.
-* `TauCeti.DynamicalCompactification.commonRefinement`: the common refinement of two dynamical
-  compactifications.
+* {forward}`TauCeti.DynamicalCompactification`: the dynamical compactifications of a correspondence.
+* {forward}`TauCeti.DynamicalCompactification.IsStrictDynamical`,
+  {forward}`TauCeti.DynamicalCompactification.IsCompactDynamical`: strict and compact dynamics.
+* {forward}`TauCeti.DynamicalCompactification.refine`: the boundaries pulled back along a refinement
+  that is strict on the space.
+* {forward}`TauCeti.DynamicalCompactification.transpose`: the transposed dynamical compactification.
+* {forward}`TauCeti.DynamicalCompactification.HasCartierBoundary`: both boundaries and their four
+  inverse images are effective Cartier divisors.
+* {forward}`TauCeti.DynamicalCompactification.Hom`: the maps of dynamical compactifications.
+* {forward}`TauCeti.DynamicalCompactification.refine₂`: the unions of the boundaries of two
+  dynamical compactifications, pulled back along two refinements that are strict on the space.
+* {forward}`TauCeti.DynamicalCompactification.commonRefinement`: the common refinement of two
+  dynamical compactifications.
 
 ## Main results
 
-* `TauCeti.DynamicalCompactification.source_boundary`: the interior of `Cbar` is the complement of
-  `p₁*D⁺ ∪ p₂*D⁻`.
-* `TauCeti.DynamicalCompactification.IsStrictDynamical.refine`,
-  `TauCeti.DynamicalCompactification.IsCompactDynamical.refine`: strict refinements preserve
-  strict and compact dynamics.
-* `TauCeti.DynamicalCompactification.exists_cartierRefinement`,
-  `TauCeti.DynamicalCompactification.exists_cartierRefinement_of_isLocallyNoetherian`: strict
-  refinements with effective Cartier boundaries.
-* `TauCeti.DynamicalCompactification.exists_cartierRefinement_vectorBundleExtension` and its
-  variant over a noetherian base: strict refinements with effective Cartier boundaries to which a
-  vector bundle extends.
-* `TauCeti.DynamicalCompactification.transpose_transpose`,
-  `TauCeti.DynamicalCompactification.isStrictDynamical_transpose_iff`,
-  `TauCeti.DynamicalCompactification.isCompactDynamical_transpose_iff`,
-  `TauCeti.DynamicalCompactification.hasCartierBoundary_transpose_iff`: transposition is
+* {forward}`TauCeti.DynamicalCompactification.source_boundary`: the interior of $`\mathrm{Cbar}` is
+  the complement of $`p_1\cdot D^+ \cup p_2\cdot D^-`.
+* {forward}`TauCeti.DynamicalCompactification.IsStrictDynamical.refine`,
+  {forward}`TauCeti.DynamicalCompactification.IsCompactDynamical.refine`: strict refinements
+  preserve strict and compact dynamics.
+* {forward}`TauCeti.DynamicalCompactification.exists_cartierRefinement`,
+  {forward}`TauCeti.DynamicalCompactification.exists_cartierRefinement_of_isLocallyNoetherian`:
+  strict refinements with effective Cartier boundaries.
+* {forward}`TauCeti.DynamicalCompactification.exists_cartierRefinement_vectorBundleExtension` and
+  its variant over a noetherian base: strict refinements with effective Cartier boundaries to which
+  a vector bundle extends.
+* {forward}`TauCeti.DynamicalCompactification.transpose_transpose`,
+  {forward}`TauCeti.DynamicalCompactification.isStrictDynamical_transpose_iff`,
+  {forward}`TauCeti.DynamicalCompactification.isCompactDynamical_transpose_iff`,
+  {forward}`TauCeti.DynamicalCompactification.hasCartierBoundary_transpose_iff`: transposition is
   involutive and preserves strict and compact dynamics and Cartier boundaries.
-* `TauCeti.DynamicalCompactification.IsStrictDynamical.refine₂`,
-  `TauCeti.DynamicalCompactification.IsCompactDynamical.refine₂`: pulling back the unions of the
-  boundaries preserves strict and compact dynamics.
-* The instances `IsCofilteredOrEmpty (TauCeti.DynamicalCompactification p₁ p₂ hp)`, and the same
-  for its full subcategories of strict and of compact dynamical compactifications: each of the
-  three categories is cofiltered or empty.
+* {forward}`TauCeti.DynamicalCompactification.IsStrictDynamical.refine₂`,
+  {forward}`TauCeti.DynamicalCompactification.IsCompactDynamical.refine₂`: pulling back the unions
+  of the boundaries preserves strict and compact dynamics.
+* The instances
+  {forward_lean}`CategoryTheory.IsCofilteredOrEmpty (TauCeti.DynamicalCompactification p₁ p₂ h)`,
+  and the same for its full subcategories of strict and of compact dynamical compactifications:
+  each of the three categories is cofiltered or empty.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*,
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_,
   Definitions 2.1.15, 2.1.19 and 2.1.24–2.1.26, and Lemmas 2.1.29–2.1.32. The extension of a vector
   bundle to a strict refinement is part of the proof of Theorem 2.7.4.
 * The formalization in
   [TauCetiProject/TauCeti#55709](https://github.com/TauCetiProject/TauCeti/pull/55709)
-  (commit `4c5550e`), which this file adapts.
+  (commit [4c5550e][TauCeti-4c5550e]), which this file adapts.
+
+[TauCeti-4c5550e]: https://github.com/TauCetiProject/TauCeti/commit/4c5550e
 -/
 
 public section
@@ -104,7 +114,7 @@ universe u
 
 namespace TauCeti
 
-/-- A dynamical compactification of the correspondence `(p₁, p₂)`: a compactification of the
+/-- A dynamical compactification of the correspondence $`(p_1, p_2)`: a compactification of the
 correspondence with ideal sheaves on the compactified space defining the positive and the
 negative boundary. Their supports may meet and together form the complement of the space. The
 positive boundary is expanded, its inverse image under the second projection lying in its inverse
@@ -118,10 +128,12 @@ structure DynamicalCompactification {C X S : Scheme.{u}} {f : X ⟶ S}
   negative : space.Xbar.IdealSheafData
   /-- The two boundaries together form the complement of the space. -/
   boundary : (positive * negative).support.compl = space.j.opensRange
-  /-- The positive boundary is expanded: `p₂*D⁺ ⊆ p₁*D⁺` on underlying sets. -/
+  /-- The positive boundary is expanded: $`p_2\cdot D^+ \subseteq p_1\cdot D^+` on underlying sets.
+-/
   expanded : (positive.comap toCorrespondenceCompactification.snd).support ≤
     (positive.comap toCorrespondenceCompactification.fst).support
-  /-- The negative boundary is contracted: `p₁*D⁻ ⊆ p₂*D⁻` on underlying sets. -/
+  /-- The negative boundary is contracted: $`p_1\cdot D^- \subseteq p_2\cdot D^-` on underlying
+  sets. -/
   contracted : (negative.comap toCorrespondenceCompactification.fst).support ≤
     (negative.comap toCorrespondenceCompactification.snd).support
 
@@ -149,9 +161,10 @@ section Dynamics
 
 variable (A : DynamicalCompactification p₁ p₂ hp)
 
-/-- Strict dynamics: for some positive integers `a < b`, the inverse images of the boundary ideals
-satisfy `(p₁*I⁺) ^ a ≤ (p₂*I⁺) ^ b` and `(p₂*I⁻) ^ a ≤ (p₁*I⁻) ^ b`, that is
-`p₂*D⁺ ≤ s p₁*D⁺` and `p₁*D⁻ ≤ s p₂*D⁻` for the ratio `s = a/b < 1`. -/
+/-- Strict dynamics: for some positive integers $`a < b`, the inverse images of the boundary ideals
+satisfy $`(p_1\cdot I^+)^a \le (p_2\cdot I^+)^b` and $`(p_2\cdot I^-)^a \le (p_1\cdot I^-)^b`, that
+is $`p_2\cdot D^+ \le s(p_1)\cdot D^+` and $`p_1\cdot D^- \le s(p_2)\cdot D^-` for the ratio
+$`s = a/b < 1`. -/
 def IsStrictDynamical : Prop :=
   ∃ a b : ℕ, 0 < a ∧ a < b ∧
     A.positive.comap A.fst ^ a ≤ A.positive.comap A.snd ^ b ∧
@@ -163,8 +176,9 @@ theorem isStrictDynamical_iff :
       A.negative.comap A.snd ^ a ≤ A.negative.comap A.fst ^ b :=
   Iff.rfl
 
-/-- Compact dynamics: `p₂*D⁺` lies in the interior of `p₁*D⁺` and `p₁*D⁻` lies in the interior of
-`p₂*D⁻`, interiors taken in the underlying topological space of the ambient scheme. -/
+/-- Compact dynamics: $`p_2\cdot D^+` lies in the interior of $`p_1\cdot D^+` and $`p_1\cdot D^-`
+lies in the interior of $`p_2\cdot D^-`, interiors taken in the underlying topological space of the
+ambient scheme. -/
 def IsCompactDynamical : Prop :=
   ((A.positive.comap A.snd).support : Set A.ambient) ⊆
     interior ((A.positive.comap A.fst).support : Set A.ambient) ∧
@@ -255,17 +269,17 @@ variable (A : DynamicalCompactification p₁ p₂ hp) {B : CorrespondenceCompact
   (g : B ⟶ A.toCorrespondenceCompactification) (hg : Compactification.strict f g.space)
 
 include hg in
-/-- Along a refinement `g : B ⟶ A` that is strict on the space, the pulled-back boundary ideals of
-`A` cut out the boundary of the space of `B`: the complement of the support of their product is the
-interior of that space. -/
+/-- Along a refinement $`g : B \longrightarrow A` that is strict on the space, the pulled-back
+boundary ideals of {lean}`A` cut out the boundary of the space of {lean}`B`: the complement of the
+support of their product is the interior of that space. -/
 theorem refine_boundary :
     (A.positive.comap g.space.hom.h * A.negative.comap g.space.hom.h).support.compl =
       B.space.j.opensRange := by
   rw [← comap_mul, compl_support_comap, A.boundary]
   exact (Compactification.strict_iff _).mp hg
 
-/-- The dynamical compactification on `B` whose boundaries are those of `A` pulled back along a
-refinement `g : B ⟶ A` that is strict on the space. -/
+/-- The dynamical compactification on {lean}`B` whose boundaries are those of {lean}`A` pulled back
+along a refinement $`g : B \longrightarrow A` that is strict on the space. -/
 -- The underlying compactified correspondence must compute to `B` in the types of the boundaries.
 @[expose, implicit_reducible]
 noncomputable def refine : DynamicalCompactification p₁ p₂ hp where
@@ -366,8 +380,8 @@ theorem hasCartierBoundary_transpose_iff (A : DynamicalCompactification p₁ p�
     transpose_snd]
   tauto
 
-/-- If the total boundary `V(I⁺ * I⁻)` is locally of finite presentation, some refinement that is
-strict on the space pulls both boundary ideals back to effective Cartier divisors. -/
+/-- If the total boundary $`V(I^+ \cdot I^-)` is locally of finite presentation, some refinement
+that is strict on the space pulls both boundary ideals back to effective Cartier divisors. -/
 private theorem exists_refine_cartierSpace (A : DynamicalCompactification p₁ p₂ hp)
     [LocallyOfFinitePresentation (A.positive * A.negative).subschemeι] :
     ∃ (B : CorrespondenceCompactification p₁ p₂ hp) (g : B ⟶ A.toCorrespondenceCompactification)
@@ -413,7 +427,7 @@ private theorem exists_refine_cartierSource (A : DynamicalCompactification p₁ 
     Factorisation.id_h, comap_id, comap_comp, e, Compactification.blowupHom_hom_h]
   exact ⟨hpos, hneg, hpos₁, hpos₂, hneg₁, hneg₂⟩
 
-/-- Every dynamical compactification whose total boundary `V(I⁺ * I⁻)` is locally of finite
+/-- Every dynamical compactification whose total boundary $`V(I^+ \cdot I^-)` is locally of finite
 presentation has a strict refinement on which both boundary ideals of the space, and their
 inverse images under both projections, are effective Cartier divisors. -/
 theorem exists_cartierRefinement (A : DynamicalCompactification p₁ p₂ hp)
@@ -436,12 +450,12 @@ theorem exists_cartierRefinement_of_isLocallyNoetherian [IsLocallyNoetherian S]
   have : IsLocallyNoetherian A.space.Xbar := LocallyOfFiniteType.isLocallyNoetherian A.space.p
   exact A.exists_cartierRefinement
 
-/-- **Vector bundles extend to a strict refinement with Cartier boundary.** Let `E` be a finite
-locally free sheaf on `X`, whose rank may vary. Over a quasi-compact quasi-separated base, every
-dynamical compactification whose total boundary `V(I⁺ * I⁻)` is locally of finite presentation has
-a strict refinement with Cartier boundary to which `E` extends as a finite locally free sheaf. The
-refinement is strict dynamical or compact dynamical if the given compactification is
-(`IsStrictDynamical.refine`, `IsCompactDynamical.refine`). -/
+/-- *Vector bundles extend to a strict refinement with Cartier boundary.* Let {lean}`E` be a finite
+locally free sheaf on {lean}`X`, whose rank may vary. Over a quasi-compact quasi-separated base,
+every dynamical compactification whose total boundary $`V(I^+ \cdot I^-)` is locally of finite
+presentation has a strict refinement with Cartier boundary to which {lean}`E` extends as a finite
+locally free sheaf. The refinement is strict dynamical or compact dynamical if the given
+compactification is ({name}`IsStrictDynamical.refine`, {name}`IsCompactDynamical.refine`). -/
 theorem exists_cartierRefinement_vectorBundleExtension [CompactSpace S] [QuasiSeparatedSpace S]
     (E : AlgebraicGeometry.FiniteLocallyFreeSheaf X) (A : DynamicalCompactification p₁ p₂ hp)
     [LocallyOfFinitePresentation (A.positive * A.negative).subschemeι] :
@@ -464,9 +478,9 @@ theorem exists_cartierRefinement_vectorBundleExtension [CompactSpace S] [QuasiSe
   rw [← A.refine_refine _ hg k hk]
   exact hB
 
-/-- Let `E` be a finite locally free sheaf on `X`, whose rank may vary. Over a noetherian base,
-every dynamical compactification has a strict refinement with Cartier boundary to which `E` extends
-as a finite locally free sheaf. -/
+/-- Let {lean}`E` be a finite locally free sheaf on {lean}`X`, whose rank may vary. Over a
+noetherian base, every dynamical compactification has a strict refinement with Cartier boundary to
+which {lean}`E` extends as a finite locally free sheaf. -/
 theorem exists_cartierRefinement_vectorBundleExtension_of_isNoetherian [IsNoetherian S]
     (E : AlgebraicGeometry.FiniteLocallyFreeSheaf X) (A : DynamicalCompactification p₁ p₂ hp) :
     ∃ (B : CorrespondenceCompactification p₁ p₂ hp) (g : B ⟶ A.toCorrespondenceCompactification)
@@ -479,16 +493,17 @@ end Cartier
 
 section Hom
 
-/-- A map of dynamical compactifications: a map of the compactified correspondences along which
-the inverse images of the boundaries of the target lie in the boundaries of the source,
-`ξ*D± ⊆ D′±`, that is `I′± ≤ ξ*I±` for the ideal sheaves. The map need not be strict. -/
+/-- A map of dynamical compactifications: a map of the compactified correspondences along which the
+inverse images of the boundaries of the target lie in the boundaries of the source,
+$`\xi\cdot D\pm \subseteq D'\pm`, that is $`I'\pm \le \xi\cdot I\pm` for the ideal sheaves. The map
+need not be strict. -/
 @[ext]
 structure Hom (A B : DynamicalCompactification p₁ p₂ hp) where
   /-- The map of compactified correspondences. -/
   hom : A.toCorrespondenceCompactification ⟶ B.toCorrespondenceCompactification
-  /-- The positive boundary of `A` contains the inverse image of that of `B`. -/
+  /-- The positive boundary of {lean}`A` contains the inverse image of that of {lean}`B`. -/
   positive_le : A.positive ≤ B.positive.comap hom.space.hom.h
-  /-- The negative boundary of `A` contains the inverse image of that of `B`. -/
+  /-- The negative boundary of {lean}`A` contains the inverse image of that of {lean}`B`. -/
   negative_le : A.negative ≤ B.negative.comap hom.space.hom.h
 
 noncomputable instance : Category (DynamicalCompactification p₁ p₂ hp) where
@@ -537,9 +552,10 @@ variable (A₁ A₂ : DynamicalCompactification p₁ p₂ hp) {B : Correspondenc
   (g₁ : B ⟶ A₁.toCorrespondenceCompactification) (g₂ : B ⟶ A₂.toCorrespondenceCompactification)
   (hg₁ : Compactification.strict f g₁.space) (hg₂ : Compactification.strict f g₂.space)
 
-/-- The dynamical compactification on `B` whose boundaries are the unions of those of `A₁` and of
-`A₂`, pulled back along two refinements `g₁ : B ⟶ A₁` and `g₂ : B ⟶ A₂` that are strict on the
-space: the boundary ideals are the products of the pulled-back boundary ideals. -/
+/-- The dynamical compactification on {lean}`B` whose boundaries are the unions of those of
+{lean}`A₁` and of {lean}`A₂`, pulled back along two refinements $`g_1 : B \longrightarrow A_1` and
+$`g_2 : B \longrightarrow A_2` that are strict on the space: the boundary ideals are the products of
+the pulled-back boundary ideals. -/
 -- The underlying compactified correspondence must compute to `B` in the types of the boundaries.
 @[expose, implicit_reducible]
 noncomputable def refine₂ : DynamicalCompactification p₁ p₂ hp where
@@ -579,13 +595,15 @@ theorem refine₂_fst : (A₁.refine₂ A₂ g₁ g₂ hg₁ hg₂).fst = B.fst 
 theorem refine₂_snd : (A₁.refine₂ A₂ g₁ g₂ hg₁ hg₂).snd = B.snd :=
   (rfl)
 
-/-- The map from the refinement along `g₁` and `g₂` to `A₁`, given by `g₁`. -/
+/-- The map from the refinement along {lean}`g₁` and {lean}`g₂` to {lean}`A₁`, given by {lean}`g₁`.
+-/
 noncomputable def refine₂Fst : A₁.refine₂ A₂ g₁ g₂ hg₁ hg₂ ⟶ A₁ where
   hom := g₁
   positive_le := mul_le_of_le_one_right' (by simp)
   negative_le := mul_le_of_le_one_right' (by simp)
 
-/-- The map from the refinement along `g₁` and `g₂` to `A₂`, given by `g₂`. -/
+/-- The map from the refinement along {lean}`g₁` and {lean}`g₂` to {lean}`A₂`, given by {lean}`g₂`.
+-/
 noncomputable def refine₂Snd : A₁.refine₂ A₂ g₁ g₂ hg₁ hg₂ ⟶ A₂ where
   hom := g₂
   positive_le := mul_le_of_le_one_left' (by simp)
@@ -650,8 +668,8 @@ section CommonRefinement
 variable (A₁ A₂ : DynamicalCompactification p₁ p₂ hp)
 
 /-- The common refinement of two dynamical compactifications: the common refinement of the
-compactified correspondences, carrying the unions of the boundaries of `A₁` and of `A₂` pulled
-back to it. -/
+compactified correspondences, carrying the unions of the boundaries of {lean}`A₁` and of {lean}`A₂`
+pulled back to it. -/
 -- The underlying compactified correspondence must compute in the types of the boundaries.
 @[expose, implicit_reducible]
 noncomputable def commonRefinement : DynamicalCompactification p₁ p₂ hp :=

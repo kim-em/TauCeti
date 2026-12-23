@@ -15,58 +15,67 @@ import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Restrict
 import TauCeti.AlgebraicGeometry.Cohomology.PushforwardAcyclic.Affine
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.QuasiSeparated
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform vanishing of quasi-coherent cohomology on quasi-compact quasi-separated schemes
 
-On a quasi-compact and quasi-separated scheme `X` there is a bound `N`, depending only on `X`,
-such that `Hⁿ(X, F) = 0` for every quasi-coherent `F` and every `n ≥ N`. Consequently, for a
-quasi-compact and quasi-separated morphism `f : X ⟶ S` to an affine scheme, the cohomology of
-quasi-coherent modules on `X` vanishes in a range depending only on `f`, and the higher direct
-images `Rⁿ f_* F` of quasi-coherent modules vanish in such a range when `S` is quasi-compact.
-Over a base that is not quasi-compact no uniform bound need exist, but the bound is local on the
-base: over every quasi-compact open `U` of an arbitrary base, in particular over every affine open,
-the restrictions `(Rⁿ f_* F)|_U` vanish in a range depending only on `f` and `U`. Indeed `Rⁿ f_*`
-commutes with restriction to `U` (`Scheme.Hom.higherDirectImageRestrictIso`), and the
-restriction `f ∣_ U` of `f` is again quasi-compact and quasi-separated, with quasi-compact target.
-Likewise, for an affine open `U` of an arbitrary base, the preimage `f⁻¹ U` is a quasi-compact
-quasi-separated open (`Scheme.Hom.isCompact_preimage`, `Scheme.Hom.isQuasiSeparated_preimage`), so
-`Scheme.Modules.exists_subsingleton_cohomologyOn_of_isCompact` bounds the cohomology there.
+On a quasi-compact and quasi-separated scheme $`X` there is a bound $`N`, depending only on $`X`,
+such that $`H^n(X, F) = 0` for every quasi-coherent $`F` and every $`n \ge N`. Consequently, for a
+quasi-compact and quasi-separated morphism $`f : X \longrightarrow S` to an affine scheme, the
+cohomology of quasi-coherent modules on $`X` vanishes in a range depending only on $`f`, and the
+higher direct images $`R^n f_* F` of quasi-coherent modules vanish in such a range when $`S` is
+quasi-compact. Over a base that is not quasi-compact no uniform bound need exist, but the bound is
+local on the base: over every quasi-compact open $`U` of an arbitrary base, in particular over every
+affine open, the restrictions $`(R^n f_* F)|_U` vanish in a range depending only on $`f` and $`U`.
+Indeed $`R^n f_*` commutes with restriction to $`U`
+({name (full := AlgebraicGeometry.Scheme.Hom.higherDirectImageRestrictIso)}`Scheme.Hom.higherDirectImageRestrictIso`),
+and the restriction {forward_lean}`f ∣_ U` of $`f` is again quasi-compact and quasi-separated, with
+quasi-compact target. Likewise, for an affine open $`U` of an arbitrary base, the preimage
+$`f^{-1} U` is a quasi-compact quasi-separated open
+({name (full := AlgebraicGeometry.Scheme.Hom.isCompact_preimage)}`Scheme.Hom.isCompact_preimage`,
+{name (full := AlgebraicGeometry.Scheme.Hom.isQuasiSeparated_preimage)}`Scheme.Hom.isQuasiSeparated_preimage`),
+so
+{forward (full := AlgebraicGeometry.Scheme.Modules.exists_subsingleton_cohomologyOn_of_isCompact)}`Scheme.Modules.exists_subsingleton_cohomologyOn_of_isCompact`
+bounds the cohomology there.
 
-The proof follows the Stacks Project. A quasi-compact open `W` of an affine open `U` is a finite
-union of `r` basic opens of `U`; their finite intersections are again basic opens, hence affine,
-so Serre's vanishing theorem and the bound for finite Leray covers give `Hⁿ(W, F) = 0` for
-`n ≥ r`. A quasi-compact open of a quasi-separated scheme is a finite union of affine opens. If
-`Hⁿ(W, F)` vanishes for `n ≥ N₁` and `Hⁿ(W ⊓ U, F)` for `n ≥ N₂`, where `U` is an affine open,
-then the Mayer–Vietoris sequence makes `Hⁿ(W ⊔ U, F)` vanish for `n ≥ max N₁ (N₂ + 1)`.
-Quasi-separation makes `W ⊓ U` a quasi-compact open of the affine open `U`, which is the first
-case. Both steps survive intersecting with the basic open `D(g)` of a section `g` over an open
-containing `W`, so the bounds hold uniformly on `W ⊓ D(g)`. The preimage of a basic open of an
-affine open `U` of the base is such a basic open of `f⁻¹ U`, and when the base is quasi-compact
-finitely many affine opens `U` suffice for their basic opens to form a basis, so this uniformity
-makes the higher direct images vanish.
+The proof follows the Stacks Project. A quasi-compact open $`W` of an affine open $`U` is a finite
+union of $`r` basic opens of $`U`; their finite intersections are again basic opens, hence affine,
+so Serre's vanishing theorem and the bound for finite Leray covers give $`H^n(W, F) = 0` for
+$`n \ge r`. A quasi-compact open of a quasi-separated scheme is a finite union of affine opens. If
+$`H^n(W, F)` vanishes for $`n \ge N_1` and $`H^n(W \sqcap U, F)` for $`n \ge N_2`, where $`U` is an
+affine open, then the Mayer–Vietoris sequence makes $`H^n(W \sqcup U, F)` vanish for
+$`n \ge \max N_1 (N_2 + 1)`. Quasi-separation makes $`W \sqcap U` a quasi-compact open of the affine
+open $`U`, which is the first case. Both steps survive intersecting with the basic open $`D(g)` of a
+section $`g` over an open containing $`W`, so the bounds hold uniformly on $`W \sqcap D(g)`. The
+preimage of a basic open of an affine open $`U` of the base is such a basic open of $`f^{-1} U`, and
+when the base is quasi-compact finitely many affine opens $`U` suffice for their basic opens to form
+a basis, so this uniformity makes the higher direct images vanish.
 
 ## Main declarations
 
-* `Scheme.Modules.exists_subsingleton_cohomologyOn_inf_basicOpen_of_le_isAffineOpen`:
-  a uniform vanishing bound for quasi-coherent cohomology on `W ⊓ D(g)`, for `W` a quasi-compact
-  open contained in an affine open and `g` a section over an open containing `W`;
-* `Scheme.Modules.exists_subsingleton_cohomologyOn_inf_basicOpen_of_isCompact`:
-  a uniform vanishing bound on `W ⊓ D(g)`, for `W` a quasi-compact and quasi-separated open, and
-  its case `g = 1`, `Scheme.Modules.exists_subsingleton_cohomologyOn_of_isCompact`;
-* `Scheme.Modules.exists_subsingleton_cohomology`: a uniform vanishing bound on a quasi-compact
-  quasi-separated scheme;
-* `Scheme.Modules.exists_subsingleton_cohomology_of_isAffineHom`: the same bound works on every
-  scheme affine over a fixed quasi-compact quasi-separated scheme, with arbitrary quasi-coherent
-  coefficients;
-* `Scheme.Hom.exists_subsingleton_cohomology_of_isAffine`: the bound for the source of a
-  quasi-compact quasi-separated morphism to an affine scheme;
-* `Scheme.Hom.exists_isZero_higherDirectImage`: the higher direct images along a quasi-compact
-  quasi-separated morphism to a quasi-compact scheme vanish in a range depending only on the
-  morphism;
-* `Scheme.Hom.exists_isZero_restrict_higherDirectImage_of_isCompact`: over an arbitrary base, the
-  restrictions of these higher direct images to a quasi-compact open `U` vanish in a range
-  depending only on the morphism and `U`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_subsingleton_cohomologyOn_inf_basicOpen_of_le_isAffineOpen)}`Scheme.Modules.exists_subsingleton_cohomologyOn_inf_basicOpen_of_le_isAffineOpen`:
+  a uniform vanishing bound for quasi-coherent cohomology on $`W \sqcap D(g)`, for $`W` a
+  quasi-compact open contained in an affine open and $`g` a section over an open containing $`W`;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_subsingleton_cohomologyOn_inf_basicOpen_of_isCompact)}`Scheme.Modules.exists_subsingleton_cohomologyOn_inf_basicOpen_of_isCompact`:
+  a uniform vanishing bound on $`W \sqcap D(g)`, for $`W` a quasi-compact and quasi-separated open,
+  and its case $`g = 1`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.exists_subsingleton_cohomologyOn_of_isCompact)}`Scheme.Modules.exists_subsingleton_cohomologyOn_of_isCompact`;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_subsingleton_cohomology)}`Scheme.Modules.exists_subsingleton_cohomology`:
+  a uniform vanishing bound on a quasi-compact quasi-separated scheme;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_subsingleton_cohomology_of_isAffineHom)}`Scheme.Modules.exists_subsingleton_cohomology_of_isAffineHom`:
+  the same bound works on every scheme affine over a fixed quasi-compact quasi-separated scheme,
+  with arbitrary quasi-coherent coefficients;
+* {forward (full := AlgebraicGeometry.Scheme.Hom.exists_subsingleton_cohomology_of_isAffine)}`Scheme.Hom.exists_subsingleton_cohomology_of_isAffine`:
+  the bound for the source of a quasi-compact quasi-separated morphism to an affine scheme;
+* {forward (full := AlgebraicGeometry.Scheme.Hom.exists_isZero_higherDirectImage)}`Scheme.Hom.exists_isZero_higherDirectImage`:
+  the higher direct images along a quasi-compact quasi-separated morphism to a quasi-compact scheme
+  vanish in a range depending only on the morphism;
+* {forward (full := AlgebraicGeometry.Scheme.Hom.exists_isZero_restrict_higherDirectImage_of_isCompact)}`Scheme.Hom.exists_isZero_restrict_higherDirectImage_of_isCompact`:
+  over an arbitrary base, the restrictions of these higher direct images to a quasi-compact open
+  $`U` vanish in a range depending only on the morphism and $`U`.
 
 ## References
 
@@ -85,10 +94,11 @@ open TauCeti TauCeti.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- **Uniform vanishing on a quasi-compact open of an affine open.** Let `W` be a quasi-compact
-open contained in an affine open `U` of a scheme `X`. Then there is a bound `N`, independent of
-the coefficients and of the section `g` over an open `V ⊇ W`, such that `Hⁿ(W ∩ D(g), M) = 0` for
-every quasi-coherent `M` and every `n ≥ N`. Stacks, Lemma 30.4.2 (01XD). -/
+/-- *Uniform vanishing on a quasi-compact open of an affine open.* Let {lean}`W` be a quasi-compact
+open contained in an affine open {lean}`U` of a scheme {lean}`X`. Then there is a bound $`N`,
+independent of the coefficients and of the section $`g` over an open $`V \supseteq W`, such that
+$`H^n(W \cap D(g), M) = 0` for every quasi-coherent $`M` and every $`n \ge N`. Stacks, Lemma 30.4.2
+(01XD). -/
 theorem exists_subsingleton_cohomologyOn_inf_basicOpen_of_le_isAffineOpen {U W : X.Opens}
     (hU : IsAffineOpen U) (hW : IsCompact (W : Set X)) (hWU : W ≤ U) :
     ∃ N : ℕ, ∀ (V : X.Opens), W ≤ V → ∀ (g : Γ(X, V)) (M : X.Modules) [M.IsQuasicoherent]
@@ -125,10 +135,10 @@ theorem exists_subsingleton_cohomologyOn_inf_basicOpen_of_le_isAffineOpen {U W :
   rw [hinf, ← show X.basicOpen f = _ from hf, ← Scheme.basicOpen_res X g (homOfLE hfV).op]
   exact subsingleton_cohomologyOn_succ_of_isAffineOpen M ((hU.basicOpen f).basicOpen _) i
 
-/-- **Uniform vanishing on a quasi-compact quasi-separated open.** If `W` is a quasi-compact and
-quasi-separated open of a scheme `X`, there is a bound `N`, independent of the coefficients and
-of the section `g` over an open `V ⊇ W`, such that `Hⁿ(W ∩ D(g), M) = 0` for every
-quasi-coherent `M` and every `n ≥ N`. Stacks, Section 30.4 (01XH). -/
+/-- *Uniform vanishing on a quasi-compact quasi-separated open.* If {lean}`W` is a quasi-compact and
+quasi-separated open of a scheme {lean}`X`, there is a bound $`N`, independent of the coefficients
+and of the section $`g` over an open $`V \supseteq W`, such that $`H^n(W \cap D(g), M) = 0` for
+every quasi-coherent $`M` and every $`n \ge N`. Stacks, Section 30.4 (01XH). -/
 theorem exists_subsingleton_cohomologyOn_inf_basicOpen_of_isCompact {W : X.Opens}
     (hW : IsCompact (W : Set X)) (hW' : IsQuasiSeparated (W : Set X)) :
     ∃ N : ℕ, ∀ (V : X.Opens), W ≤ V → ∀ (g : Γ(X, V)) (M : X.Modules) [M.IsQuasicoherent]
@@ -158,9 +168,9 @@ theorem exists_subsingleton_cohomologyOn_inf_basicOpen_of_isCompact {W : X.Opens
   rw [inf_inf_inf_comm, inf_idem]
   exact hN₂ V (inf_le_left.trans (le_sup_left.trans hV)) g M m (by omega)
 
-/-- **Uniform vanishing on a quasi-compact quasi-separated open.** If `W` is a quasi-compact and
-quasi-separated open of a scheme `X`, there is a bound `N`, independent of the coefficients, such
-that `Hⁿ(W, M) = 0` for every quasi-coherent `M` and every `n ≥ N`. Stacks, Section 30.4
+/-- *Uniform vanishing on a quasi-compact quasi-separated open.* If {lean}`W` is a quasi-compact and
+quasi-separated open of a scheme {lean}`X`, there is a bound $`N`, independent of the coefficients,
+such that $`H^n(W, M) = 0` for every quasi-coherent $`M` and every $`n \ge N`. Stacks, Section 30.4
 (01XH). -/
 theorem exists_subsingleton_cohomologyOn_of_isCompact {W : X.Opens} (hW : IsCompact (W : Set X))
     (hW' : IsQuasiSeparated (W : Set X)) :
@@ -170,9 +180,9 @@ theorem exists_subsingleton_cohomologyOn_of_isCompact {W : X.Opens} (hW : IsComp
   exact ⟨N, fun M _ n hn ↦ by
     simpa only [Scheme.basicOpen_one, inf_top_eq] using hN ⊤ le_top 1 M n hn⟩
 
-/-- **Uniform vanishing on a quasi-compact quasi-separated scheme.** On a quasi-compact and
-quasi-separated scheme `X` there is a bound `N` such that `Hⁿ(X, M) = 0` for every quasi-coherent
-`M` and every `n ≥ N`. Stacks, Section 30.4 (01XH). -/
+/-- *Uniform vanishing on a quasi-compact quasi-separated scheme.* On a quasi-compact and
+quasi-separated scheme {lean}`X` there is a bound $`N` such that $`H^n(X, M) = 0` for every
+quasi-coherent $`M` and every $`n \ge N`. Stacks, Section 30.4 (01XH). -/
 theorem exists_subsingleton_cohomology (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] :
     ∃ N : ℕ, ∀ (M : X.Modules) [M.IsQuasicoherent] (n : ℕ), N ≤ n →
       Subsingleton (Cohomology M n) := by
@@ -181,9 +191,9 @@ theorem exists_subsingleton_cohomology (X : Scheme.{u}) [CompactSpace X] [QuasiS
   exact ⟨N, fun M _ n hn ↦ have := hN M n hn
     (cohomologyOnTopIso M n).symm.addCommGroupIsoToAddEquiv.toEquiv.subsingleton⟩
 
-/-- A quasi-compact quasi-separated scheme `X` gives a single bound on quasi-coherent
-cohomology for all schemes affine over `X`. The bound applies, in particular, to every
-scalar extension of `X` over an affine base. -/
+/-- A quasi-compact quasi-separated scheme {lean}`X` gives a single bound on quasi-coherent
+cohomology for all schemes affine over {lean}`X`. The bound applies, in particular, to every
+scalar extension of {lean}`X` over an affine base. -/
 theorem exists_subsingleton_cohomology_of_isAffineHom (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] :
     ∃ b : ℕ, ∀ {Y : Scheme.{u}} (g : Y ⟶ X) [IsAffineHom g]
@@ -199,9 +209,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 open TauCeti.AlgebraicGeometry.Scheme.Modules
 
-/-- **Uniform vanishing over an affine base.** For a quasi-compact and quasi-separated morphism
-`f : X ⟶ S` to an affine scheme, the cohomology of quasi-coherent modules on `X` vanishes in a
-range depending only on `f`. Stacks, Lemmas 30.4.1–30.4.6 (01XH). -/
+/-- *Uniform vanishing over an affine base.* For a quasi-compact and quasi-separated morphism
+$`f : X \longrightarrow S` to an affine scheme, the cohomology of quasi-coherent modules on
+{lean}`X` vanishes in a range depending only on {lean}`f`. Stacks, Lemmas 30.4.1–30.4.6 (01XH). -/
 theorem exists_subsingleton_cohomology_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S)
     [QuasiCompact f] [QuasiSeparated f] [IsAffine S] :
     ∃ N : ℕ, ∀ (F : X.Modules) [F.IsQuasicoherent] (p : ℕ), N ≤ p →
@@ -210,10 +220,10 @@ theorem exists_subsingleton_cohomology_of_isAffine {X S : Scheme.{u}} (f : X ⟶
   have := quasiSeparatedSpace_of_quasiSeparated f
   exact Modules.exists_subsingleton_cohomology X
 
-/-- **Uniform vanishing of higher direct images over a quasi-compact base.** For a quasi-compact
-and quasi-separated morphism `f : X ⟶ S` to a quasi-compact scheme, the higher direct images
-`Rᵖ f_* F` of quasi-coherent modules vanish in a range depending only on `f`. Stacks, Section 30.4
-(01XH). -/
+/-- *Uniform vanishing of higher direct images over a quasi-compact base.* For a quasi-compact and
+quasi-separated morphism $`f : X \longrightarrow S` to a quasi-compact scheme, the higher direct
+images $`R^p f_* F` of quasi-coherent modules vanish in a range depending only on {lean}`f`. Stacks,
+Section 30.4 (01XH). -/
 theorem exists_isZero_higherDirectImage {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
     [QuasiSeparated f] [CompactSpace S] :
     ∃ N : ℕ, ∀ (F : X.Modules) [F.IsQuasicoherent] (p : ℕ), N ≤ p →
@@ -243,11 +253,12 @@ theorem exists_isZero_higherDirectImage {X S : Scheme.{u}} (f : X ⟶ S) [QuasiC
   rw [Scheme.preimage_basicOpen, ← inf_eq_right.mpr (X.basicOpen_le (f.app U.val r))]
   exact hN U _ le_rfl _ F (q + 1) (by have := hM ⟨U, hU, rfl⟩; omega)
 
-/-- **Uniform vanishing of higher direct images, locally on an arbitrary base.** For a
-quasi-compact and quasi-separated morphism `f : X ⟶ S` and a quasi-compact open `U` of `S`, for
-instance an affine open, the restrictions `(Rᵖ f_* F)|_U` of the higher direct images of
-quasi-coherent modules vanish in a range depending only on `f` and `U`. No uniform bound over all
-of `S` need exist when `S` is not quasi-compact. Stacks, Section 30.4 (01XH). -/
+/-- *Uniform vanishing of higher direct images, locally on an arbitrary base.* For a quasi-compact
+and quasi-separated morphism $`f : X \longrightarrow S` and a quasi-compact open {lean}`U` of
+{lean}`S`, for instance an affine open, the restrictions $`(R^p f_* F)|_U` of the higher direct
+images of quasi-coherent modules vanish in a range depending only on {lean}`f` and {lean}`U`. No
+uniform bound over all of {lean}`S` need exist when {lean}`S` is not quasi-compact. Stacks, Section
+30.4 (01XH). -/
 theorem exists_isZero_restrict_higherDirectImage_of_isCompact {X S : Scheme.{u}} (f : X ⟶ S)
     [QuasiCompact f] [QuasiSeparated f] {U : S.Opens} (hU : IsCompact (U : Set S)) :
     ∃ N : ℕ, ∀ (F : X.Modules) [F.IsQuasicoherent] (p : ℕ), N ≤ p →

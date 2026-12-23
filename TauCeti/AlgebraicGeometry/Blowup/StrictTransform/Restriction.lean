@@ -23,9 +23,11 @@ preserve scheme-theoretic unions. The strict-transform ideal $`S` is saturated w
 the locally principal ideal $`E` of the exceptional divisor, so $`S \sqcap E = S \cdot E`.
 
 The description via restriction of the total transform and the identity $`S \sqcap E = S \cdot E`
-adapt `QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Basic.lean` from
-[QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0). The union formula
-generalizes the reduced case from `QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Reduced.lean`.
+adapt
+[QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Basic.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Basic.lean)
+from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0). The union formula
+generalizes the reduced case from
+[QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Reduced.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Reduced.lean).
 -/
 
 public section

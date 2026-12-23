@@ -16,17 +16,25 @@ import TauCeti.AlgebraicGeometry.Modules.Sections
 import TauCeti.CategoryTheory.Limits.Lattice
 import TauCeti.CategoryTheory.ObjectProperty.Extensions
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech resolution on an affine base
 
-The Čech complex of the modules of sections identifies with the global sections of the direct
-image of the sheaf-valued Čech resolution (`cechSheafComplexSpecSectionsIso`). For quasi-coherent
-coefficients and a finite family whose nonempty intersections are quasi-compact and quasi-separated
-over `Spec R`, the tilde adjunction identifies the sheafification of the sections complex with
-the direct image of the sheaf-valued resolution (`tildeCechComplexIso`). The lemmas
-`tildeCechComplexIso_hom_f` and `tildeCechComplexIso_hom_f_π` describe its maps in each degree
-and on each chart projection, respectively.
+The Čech complex of the modules of sections identifies with the global sections of the direct image
+of the sheaf-valued Čech resolution
+({forward (full := AlgebraicGeometry.Scheme.Modules.cechSheafComplexSpecSectionsIso)}`cechSheafComplexSpecSectionsIso`).
+For quasi-coherent coefficients and a finite family whose nonempty intersections are quasi-compact
+and quasi-separated over $`\operatorname{Spec} R`, the tilde adjunction identifies the
+sheafification of the sections complex with the direct image of the sheaf-valued resolution
+({forward (full := AlgebraicGeometry.Scheme.Modules.tildeCechComplexIso)}`tildeCechComplexIso`). The
+lemmas
+{forward (full := AlgebraicGeometry.Scheme.Modules.tildeCechComplexIso_hom_f)}`tildeCechComplexIso_hom_f`
+and
+{forward (full := AlgebraicGeometry.Scheme.Modules.tildeCechComplexIso_hom_f_π)}`tildeCechComplexIso_hom_f_π`
+describe its maps in each degree and on each chart projection, respectively.
 -/
 
 public section
@@ -154,8 +162,8 @@ private theorem cechChartSectionsNatIso_hom_app (M : X.Modules) (V : X.Opensᵒ�
         (cechChartSectionsIso R M V.unop).hom :=
   restrictPushforwardPresheafNatIso_hom_app M _ _ _ _ V
 
-/-- Over `Spec R`, global sections of the pushed-forward Čech resolution identify with the
-Čech complex of `R`-modules of sections of `M`. -/
+/-- Over $`\operatorname{Spec} R`, global sections of the pushed-forward Čech resolution identify
+with the Čech complex of {lean}`R`-modules of sections of {lean}`M`. -/
 def cechSheafComplexSpecSectionsIso {ι : Type u} (U : ι → X.Opens) (M : X.Modules) :
     (((pushforward (X ↘ Spec (.of R))).mapHomologicalComplex (.up ℕ) ⋙
         (moduleSpecΓFunctor (R := .of R)).mapHomologicalComplex (.up ℕ)).obj
@@ -166,7 +174,7 @@ def cechSheafComplexSpecSectionsIso {ι : Type u} (U : ι → X.Opens) (M : X.Mo
     (cechSheafComplexFunctorMapIso U F).app M ≪≫
     (cechComplexFunctor U).mapIso (cechChartSectionsNatIso R M)
 
-/-- The affine comparison in degree `n` is given on each chart by the map of its projection
+/-- The affine comparison in degree {lean}`n` is given on each chart by the map of its projection
 followed by the chart sections isomorphism. -/
 @[reassoc]
 theorem cechSheafComplexSpecSectionsIso_hom_f_π {ι : Type u}
@@ -225,9 +233,10 @@ private theorem isQuasicoherent_cechSheafComplexPushforward_X {ι : Type u} [Fin
     PreservesProduct.iso (pushforward f) (fun a ↦ (W a).restrictPushforward.obj M)
   exact (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso e.symm hprod
 
-/-- For a quasi-coherent coefficient sheaf, sheafifying the Čech complex of `R`-modules of
-sections gives the direct image of the sheaf-valued Čech resolution over `Spec R` for a finite
-family whose nonempty finite intersections are quasi-compact and quasi-separated over `Spec R`. -/
+/-- For a quasi-coherent coefficient sheaf, sheafifying the Čech complex of {lean}`R`-modules of
+sections gives the direct image of the sheaf-valued Čech resolution over $`\operatorname{Spec} R`
+for a finite family whose nonempty finite intersections are quasi-compact and quasi-separated over
+$`\operatorname{Spec} R`. -/
 def tildeCechComplexIso {ι : Type u} [Finite ι] (U : ι → X.Opens) (M : X.Modules)
     [M.IsQuasicoherent]
     (hU : ∀ s : Finset ι, s.Nonempty → QuasiCompact ((s.inf U).ι ≫ (X ↘ Spec (.of R))) ∧

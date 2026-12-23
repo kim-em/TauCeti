@@ -17,17 +17,20 @@ import TauCeti.AlgebraicGeometry.Geometrically.GlobalSections
 import TauCeti.AlgebraicGeometry.Scheme.Regular
 import Mathlib.RingTheory.Unramified.Field
 
+set_option doc.verso true
+
 /-!
 # The residue trace over the ground field
 
-For a connected smooth proper curve, the global functions form its field of constants.
-The ground-field trace composes `relativeDifferentialsResidueTrace` over the constant field
-with the field trace. The normalization is given by
-`relativeDifferentialsResidueTrace_eq_finsum_residue`.
+For a connected smooth proper curve, the global functions form its field of constants. The
+ground-field trace composes
+{name (full := TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTrace)}`relativeDifferentialsResidueTrace`
+over the constant field with the field trace. The normalization is given by
+{name (full := TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTrace_eq_finsum_residue)}`relativeDifferentialsResidueTrace_eq_finsum_residue`.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, §§3–4.
+* J. Tate, _Residues of differentials on curves_, §§3–4.
 * [Stacks Project, Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2), for the duality trace.
 -/
 

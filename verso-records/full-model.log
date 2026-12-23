@@ -2950,3 +2950,29 @@
 2026-12-23 00:05:32 pause: avail 33 GB, swap free 15 GB, load 398
 2026-12-23 00:05:35 pause: avail 33 GB, swap free 13 GB, load 398
 2026-12-23 00:05:35 pause: avail 32 GB, swap free 13 GB, load 398
+2026-12-23 00:13:37 chunk 1 done in 5335s: 500 files, chunk cost $40.86, escalated 111, errors 0; total 9278 files, $546.20
+2026-12-23 00:13:38 chunk 2: 500 files from TauCeti/Algebra/Homology/Ext/Basic.lean to TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf/Coalgebra.lean
+2026-12-23 00:18:50 pause: avail 35 GB, swap free 18 GB, load 448
+2026-12-23 00:18:51 pause: avail 35 GB, swap free 19 GB, load 448
+2026-12-23 00:18:54 pause: avail 36 GB, swap free 18 GB, load 450
+2026-12-23 00:19:06 pause: avail 34 GB, swap free 18 GB, load 458
+2026-12-23 00:19:08 pause: avail 34 GB, swap free 18 GB, load 453
+2026-12-23 00:19:17 pause: avail 33 GB, swap free 18 GB, load 437
+2026-12-23 00:19:17 pause: avail 33 GB, swap free 18 GB, load 437
+2026-12-23 00:20:11 pause: avail 34 GB, swap free 17 GB, load 465
+2026-12-23 00:21:47 pause: avail 32 GB, swap free 19 GB, load 448
+2026-12-23 00:21:58 pause: avail 33 GB, swap free 16 GB, load 448
+2026-12-23 00:21:58 pause: avail 33 GB, swap free 16 GB, load 448
+2026-12-23 00:22:07 pause: avail 30 GB, swap free 14 GB, load 443
+2026-12-23 00:22:07 pause: avail 30 GB, swap free 14 GB, load 443
+2026-12-23 00:22:07 pause: avail 30 GB, swap free 14 GB, load 443
+2026-12-23 00:22:21 pause: avail 32 GB, swap free 14 GB, load 450
+2026-12-23 00:22:31 pause: avail 32 GB, swap free 16 GB, load 447
+2026-12-23 00:24:12 pause: avail 33 GB, swap free 12 GB, load 407
+2026-12-23 00:24:14 pause: avail 32 GB, swap free 12 GB, load 407
+2026-12-23 00:24:15 pause: avail 33 GB, swap free 12 GB, load 407
+2026-12-23 00:24:28 pause: avail 34 GB, swap free 11 GB, load 395
+2026-12-23 00:24:28 pause: avail 34 GB, swap free 11 GB, load 395
+2026-12-23 00:24:39 pause: avail 37 GB, swap free 16 GB, load 390
+2026-12-23 00:26:24 pause: avail 34 GB, swap free 19 GB, load 390
+2026-12-23 00:26:29 pause: avail 35 GB, swap free 19 GB, load 389

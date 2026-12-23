@@ -6,34 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-chart kernel and cokernel description of cohomology
 
-Let `M` be a sheaf of modules on a scheme `X` and `U`, `V` two open subsets. The ordered
+Let $`M` be a sheaf of modules on a scheme $`X` and $`U`, $`V` two open subsets. The ordered
 difference of restrictions
 
-`d : H⁰(U, M) ⊞ H⁰(V, M) ⟶ H⁰(U ⊓ V, M)`, `d(a, b) = a|_{U ⊓ V} - b|_{U ⊓ V}`
+$`d \colon H^0(U, M) \boxplus H^0(V, M) \longrightarrow H^0(U \sqcap V, M)`,
+$`d(a, b) = a|_{U \sqcap V} - b|_{U \sqcap V}`
 
-(`AlgebraicGeometry.Scheme.Modules.twoChartDifferential`) computes the cohomology of `U ⊔ V` in
-degrees zero and one:
+({forward}`AlgebraicGeometry.Scheme.Modules.twoChartDifferential`) computes the cohomology of
+$`U \sqcup V` in degrees zero and one:
 
-* the pair of restrictions `H⁰(U ⊔ V, M) ⟶ H⁰(U, M) ⊞ H⁰(V, M)` is a kernel of `d`, for every
-  sheaf of modules `M` (`AlgebraicGeometry.Scheme.Modules.isLimitTwoChartRestriction`);
-* if `H¹(U, M)` and `H¹(V, M)` vanish, the Mayer–Vietoris connecting map
-  `H⁰(U ⊓ V, M) ⟶ H¹(U ⊔ V, M)` exhibits `H¹(U ⊔ V, M)` as a cokernel of `d`
-  (`AlgebraicGeometry.Scheme.Modules.twoChartCokernelIso`). For quasi-coherent `M` and affine `U`
-  and `V` this is the isomorphism of `AlgebraicGeometry.Scheme.Modules.twoChart_cohomologyOne`,
-  the unique one compatible with the connecting map. No hypothesis on `U ⊓ V` is needed.
+* the pair of restrictions $`H^0(U \sqcup V, M) \longrightarrow H^0(U, M) \boxplus H^0(V, M)` is a
+  kernel of $`d`, for every sheaf of modules $`M`
+  ({forward}`AlgebraicGeometry.Scheme.Modules.isLimitTwoChartRestriction`);
+* if $`H^1(U, M)` and $`H^1(V, M)` vanish, the Mayer–Vietoris connecting map
+  $`H^0(U \sqcap V, M) \longrightarrow H^1(U \sqcup V, M)` exhibits $`H^1(U \sqcup V, M)` as a
+  cokernel of $`d` ({forward}`AlgebraicGeometry.Scheme.Modules.twoChartCokernelIso`). For
+  quasi-coherent $`M` and affine $`U` and $`V` this is the isomorphism of
+  {forward}`AlgebraicGeometry.Scheme.Modules.twoChart_cohomologyOne`, the unique one compatible with
+  the connecting map. No hypothesis on $`U \sqcap V` is needed.
 
-Both identifications are natural in `M`. Applied to multiplication by a global function, this
-naturality says that they respect the action of `Γ(X, ⊤)`. Exchanging `U` and `V` changes the sign
-of `d` (`AlgebraicGeometry.Scheme.Modules.twoChartDifferential_swap`).
+Both identifications are natural in $`M`. Applied to multiplication by a global function, this
+naturality says that they respect the action of $`\Gamma(X, \top)`. Exchanging $`U` and $`V` changes
+the sign of $`d` ({forward}`AlgebraicGeometry.Scheme.Modules.twoChartDifferential_swap`).
 
-This is the categorical form, in `AddCommGrpCat`, of the module quotient computation
-`TauCeti.AlgebraicGeometry.sectionsQuotientLinearEquivCohomologyOne`, which reads `H⁰` as
-sections. It is the form in which first cohomology of a scheme covered by two affine opens is
-computed from explicit rings of chart functions.
+This is the categorical form, in {name}`AddCommGrpCat`, of the module quotient computation
+{name (scope := "TauCeti.AlgebraicGeometry.Cohomology.SectionsQuotient.Linear")}`TauCeti.AlgebraicGeometry.sectionsQuotientLinearEquivCohomologyOne`,
+which reads $`H^0` as sections. It is the form in which first cohomology of a scheme covered by two
+affine opens is computed from explicit rings of chart functions.
 
 ## References
 
@@ -58,8 +64,9 @@ variable {X : Scheme.{u}} (M : X.Modules) (U V : X.Opens)
 
 /-! ### The differential and the pair of restrictions -/
 
-/-- The ordered difference of restrictions `H⁰(U, M) ⊞ H⁰(V, M) ⟶ H⁰(U ⊓ V, M)`,
-`(a, b) ↦ a|_{U ⊓ V} - b|_{U ⊓ V}`: the second summand carries the minus sign. -/
+/-- The ordered difference of restrictions
+$`H^0(U, M) \boxplus H^0(V, M) \longrightarrow H^0(U \sqcap V, M)`,
+$`(a, b) \mapsto a|_{U \sqcap V} - b|_{U \sqcap V}`: the second summand carries the minus sign. -/
 def twoChartDifferential :
     cohomologyOn M 0 U ⊞ cohomologyOn M 0 V ⟶ cohomologyOn M 0 (U ⊓ V) :=
   biprod.desc (cohomologyOnRes M 0 (inf_le_left : U ⊓ V ≤ U))
@@ -77,26 +84,27 @@ lemma inr_twoChartDifferential :
     biprod.inr ≫ twoChartDifferential M U V = -cohomologyOnRes M 0 inf_le_right :=
   biprod.inr_desc _ _
 
-/-- The pair of restrictions `H⁰(U ⊔ V, M) ⟶ H⁰(U, M) ⊞ H⁰(V, M)` to the two charts: the first
-arrow of the Mayer–Vietoris sequence in degree zero, written with `cohomologyOnRes`. -/
+/-- The pair of restrictions $`H^0(U \sqcup V, M) \longrightarrow H^0(U, M) \boxplus H^0(V, M)` to
+the two charts: the first arrow of the Mayer–Vietoris sequence in degree zero, written with
+{name}`cohomologyOnRes`. -/
 def twoChartRestriction :
     cohomologyOn M 0 (U ⊔ V) ⟶ cohomologyOn M 0 U ⊞ cohomologyOn M 0 V :=
   biprod.lift (cohomologyOnRes M 0 (le_sup_left : U ≤ U ⊔ V))
     (cohomologyOnRes M 0 (le_sup_right : V ≤ U ⊔ V))
 
-/-- The first component of the pair of restrictions is restriction to `U`. -/
+/-- The first component of the pair of restrictions is restriction to {lean}`U`. -/
 @[reassoc (attr := simp)]
 lemma twoChartRestriction_fst :
     twoChartRestriction M U V ≫ biprod.fst = cohomologyOnRes M 0 le_sup_left :=
   biprod.lift_fst _ _
 
-/-- The second component of the pair of restrictions is restriction to `V`. -/
+/-- The second component of the pair of restrictions is restriction to {lean}`V`. -/
 @[reassoc (attr := simp)]
 lemma twoChartRestriction_snd :
     twoChartRestriction M U V ≫ biprod.snd = cohomologyOnRes M 0 le_sup_right :=
   biprod.lift_snd _ _
 
-/-- Restricting a section on `U ⊔ V` to the two charts gives a pair with zero difference. -/
+/-- Restricting a section on $`U \sqcup V` to the two charts gives a pair with zero difference. -/
 @[reassoc (attr := simp)]
 lemma twoChartRestriction_twoChartDifferential :
     twoChartRestriction M U V ≫ twoChartDifferential M U V = 0 :=
@@ -111,22 +119,22 @@ lemma twoChartDifferential_mayerVietorisδ :
   -- (`mayerVietorisSequence_def`).
   (mayerVietorisSequence_exact M U V 0 1 rfl).toIsComplex.zero 1
 
-/-- The Mayer–Vietoris sequence is exact at `H⁰(U, M) ⊞ H⁰(V, M)`: pairs of sections with zero
-difference are restrictions of sections on `U ⊔ V`. -/
+/-- The Mayer–Vietoris sequence is exact at $`H^0(U, M) \boxplus H^0(V, M)`: pairs of sections with
+zero difference are restrictions of sections on $`U \sqcup V`. -/
 lemma exact_twoChartRestriction_twoChartDifferential :
     (ShortComplex.mk _ _ (twoChartRestriction_twoChartDifferential M U V)).Exact :=
   -- The short complex is the one of the sequence at its first object (`mayerVietorisSequence_def`).
   (mayerVietorisSequence_exact M U V 0 1 rfl).exact 0
 
-/-- The Mayer–Vietoris sequence is exact at `H⁰(U ⊓ V, M)`: the sections on the overlap with zero
-connecting class are the differences of restrictions. -/
+/-- The Mayer–Vietoris sequence is exact at $`H^0(U \sqcap V, M)`: the sections on the overlap with
+zero connecting class are the differences of restrictions. -/
 lemma exact_twoChartDifferential_mayerVietorisδ :
     (ShortComplex.mk _ _ (twoChartDifferential_mayerVietorisδ M U V)).Exact :=
   -- The short complex is the one of the sequence at its second object
   -- (`mayerVietorisSequence_def`).
   (mayerVietorisSequence_exact M U V 0 1 rfl).exact 1
 
-/-- A section on `U ⊔ V` is determined by its restrictions to `U` and `V`. -/
+/-- A section on $`U \sqcup V` is determined by its restrictions to {lean}`U` and {lean}`V`. -/
 instance mono_twoChartRestriction : Mono (twoChartRestriction M U V) := by
   refine (AddCommGrpCat.mono_iff_injective _).mpr fun x y h ↦
     mayerVietorisToProdLinear_zero_injective M U V ?_
@@ -141,8 +149,8 @@ instance mono_twoChartRestriction : Mono (twoChartRestriction M U V) := by
 
 /-! ### Degree zero: the kernel -/
 
-/-- **Degree zero.** The pair of restrictions exhibits `H⁰(U ⊔ V, M)` as a kernel of the
-two-chart differential. This holds for every sheaf of modules `M` and every pair of opens. -/
+/-- *Degree zero.* The pair of restrictions exhibits $`H^0(U \sqcup V, M)` as a kernel of the
+two-chart differential. This holds for every sheaf of modules {lean}`M` and every pair of opens. -/
 def isLimitTwoChartRestriction :
     IsLimit (KernelFork.ofι (twoChartRestriction M U V)
       (twoChartRestriction_twoChartDifferential M U V)) :=
@@ -152,9 +160,9 @@ def isLimitTwoChartRestriction :
 
 variable {M U V}
 
-/-- **Degree one.** If `H¹(U, M)` and `H¹(V, M)` vanish, then `H¹(U ⊔ V, M)` is the cokernel of the
-two-chart differential, through the Mayer–Vietoris connecting map
-(`π_twoChartCokernelIso_hom`). -/
+/-- *Degree one.* If $`H^1(U, M)` and $`H^1(V, M)` vanish, then $`H^1(U \sqcup V, M)` is the
+cokernel of the two-chart differential, through the Mayer–Vietoris connecting map
+({forward}`π_twoChartCokernelIso_hom`). -/
 def twoChartCokernelIso (hU : Subsingleton (cohomologyOn M 1 U))
     (hV : Subsingleton (cohomologyOn M 1 V)) :
     cokernel (twoChartDifferential M U V) ≅ cohomologyOn M 1 (U ⊔ V) :=
@@ -162,8 +170,8 @@ def twoChartCokernelIso (hU : Subsingleton (cohomologyOn M 1 U))
   (cokernelIsCokernel _).coconePointUniqueUpToIso
     (exact_twoChartDifferential_mayerVietorisδ M U V).gIsCokernel
 
-/-- The identification of the cokernel of the two-chart differential with `H¹(U ⊔ V, M)` sends the
-class of a section on the overlap to its Mayer–Vietoris connecting class. -/
+/-- The identification of the cokernel of the two-chart differential with $`H^1(U \sqcup V, M)`
+sends the class of a section on the overlap to its Mayer–Vietoris connecting class. -/
 @[reassoc (attr := simp)]
 lemma π_twoChartCokernelIso_hom (hU : Subsingleton (cohomologyOn M 1 U))
     (hV : Subsingleton (cohomologyOn M 1 V)) :
@@ -182,7 +190,7 @@ lemma mayerVietorisδ_twoChartCokernelIso_inv (hU : Subsingleton (cohomologyOn M
   rw [← π_twoChartCokernelIso_hom hU hV, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- An isomorphism out of the cokernel of the two-chart differential that is compatible with the
-Mayer–Vietoris connecting map is `twoChartCokernelIso`. -/
+Mayer–Vietoris connecting map is {name}`twoChartCokernelIso`. -/
 lemma eq_twoChartCokernelIso (hU : Subsingleton (cohomologyOn M 1 U))
     (hV : Subsingleton (cohomologyOn M 1 V))
     (e : cokernel (twoChartDifferential M U V) ≅ cohomologyOn M 1 (U ⊔ V))
@@ -191,11 +199,11 @@ lemma eq_twoChartCokernelIso (hU : Subsingleton (cohomologyOn M 1 U))
   Iso.ext (coequalizer.hom_ext (he.trans (π_twoChartCokernelIso_hom hU hV).symm))
 
 variable (M) in
-/-- **The two-chart description of first cohomology.** For a quasi-coherent sheaf of modules `M`
-and two affine opens `U` and `V`, `H¹(U ⊔ V, M)` is the cokernel of the two-chart differential:
-there is exactly one isomorphism from the cokernel to `H¹(U ⊔ V, M)` whose composite with the
-cokernel projection is the Mayer–Vietoris connecting map. The intersection `U ⊓ V` need not be
-affine. -/
+/-- *The two-chart description of first cohomology.* For a quasi-coherent sheaf of modules {lean}`M`
+and two affine opens {lean}`U` and {lean}`V`, $`H^1(U \sqcup V, M)` is the cokernel of the two-chart
+differential: there is exactly one isomorphism from the cokernel to $`H^1(U \sqcup V, M)` whose
+composite with the cokernel projection is the Mayer–Vietoris connecting map. The intersection
+$`U \sqcap V` need not be affine. -/
 theorem twoChart_cohomologyOne [M.IsQuasicoherent] (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
     ∃! e : cokernel (twoChartDifferential M U V) ≅ cohomologyOn M 1 (U ⊔ V),
       cokernel.π (twoChartDifferential M U V) ≫ e.hom = mayerVietorisδ M U V 0 1 rfl :=
@@ -227,10 +235,11 @@ lemma twoChartRestriction_naturality :
       cohomologyOnMap f 0 (U ⊔ V) ≫ twoChartRestriction N U V := by
   apply biprod.hom_ext <;> simp
 
-/-- The identification of the cokernel of the two-chart differential with `H¹(U ⊔ V, M)` is
-natural in the coefficient sheaf: the map of cokernels induced by `f` corresponds to the map
-induced by `f` on `H¹(U ⊔ V, -)`. For `f` the multiplication by a global function `r`, both maps
-are multiplication by `r`, so the identification is compatible with the action of `Γ(X, ⊤)`. -/
+/-- The identification of the cokernel of the two-chart differential with $`H^1(U \sqcup V, M)` is
+natural in the coefficient sheaf: the map of cokernels induced by {lean}`f` corresponds to the map
+induced by {lean}`f` on $`H^1(U \sqcup V, -)`. For {lean}`f` the multiplication by a global function
+$`r`, both maps are multiplication by $`r`, so the identification is compatible with the action of
+$`\Gamma(X, \top)`. -/
 @[reassoc]
 lemma twoChartCokernelIso_naturality (hUM : Subsingleton (cohomologyOn M 1 U))
     (hVM : Subsingleton (cohomologyOn M 1 V)) (hUN : Subsingleton (cohomologyOn N 1 U))
@@ -250,8 +259,9 @@ end Naturality
 
 variable (M U V) in
 /-- Exchanging the two charts changes the sign of the two-chart differential: reading
-`H⁰(V, M) ⊞ H⁰(U, M)` as `H⁰(U, M) ⊞ H⁰(V, M)` and `V ⊓ U` as `U ⊓ V`, the differential for the
-order `V`, `U` is minus the differential for the order `U`, `V`. -/
+$`H^0(V, M) \boxplus H^0(U, M)` as $`H^0(U, M) \boxplus H^0(V, M)` and $`V \sqcap U` as
+$`U \sqcap V`, the differential for the order {lean}`V`, {lean}`U` is minus the differential for the
+order {lean}`U`, {lean}`V`. -/
 lemma twoChartDifferential_swap :
     (biprod.braiding _ _).hom ≫ twoChartDifferential M V U ≫
         cohomologyOnRes M 0 (inf_comm U V).le =

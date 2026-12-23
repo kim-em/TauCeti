@@ -8,24 +8,32 @@ module
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Effective.Basic
 public import TauCeti.AlgebraicGeometry.CartierDivisor.WeilComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effectivity under the Weil–Cartier correspondence
 
-On a Noetherian normal integral scheme, a Cartier divisor is effective if and only if its
-associated Weil divisor has nonnegative coefficients
-(`Scheme.CartierDivisor.isEffective_iff_toWeilDivisor_nonneg`), proved from algebraic Hartogs'
-principle on local equations. In particular, on a scheme of dimension at most one whose
-codimension-one local rings are discrete valuation rings, `IsNormalScheme.of_forall_coheight_le_one`
-gives `Scheme.CartierDivisor.isEffective_iff_toWeilDivisor`, and restricting
-`SchemeWeilDivisor.equivCartierDivisor` identifies the effective submonoids of Weil and Cartier
-divisors (`SchemeWeilDivisor.effectiveEquivCartierDivisor`), allowing effective divisors in linear
-systems and Abel maps to be viewed as effective Cartier divisors.
+On a Noetherian normal integral scheme, a Cartier divisor is effective if and only if its associated
+Weil divisor has nonnegative coefficients
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.isEffective_iff_toWeilDivisor_nonneg)}`Scheme.CartierDivisor.isEffective_iff_toWeilDivisor_nonneg`),
+proved from algebraic Hartogs' principle on local equations. In particular, on a scheme of dimension
+at most one whose codimension-one local rings are discrete valuation rings,
+{name (full := TauCeti.AlgebraicGeometry.IsNormalScheme.of_forall_coheight_le_one)}`IsNormalScheme.of_forall_coheight_le_one`
+gives
+{forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.isEffective_iff_toWeilDivisor)}`Scheme.CartierDivisor.isEffective_iff_toWeilDivisor`,
+and restricting
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.equivCartierDivisor)}`SchemeWeilDivisor.equivCartierDivisor`
+identifies the effective submonoids of Weil and Cartier divisors
+({forward (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.effectiveEquivCartierDivisor)}`SchemeWeilDivisor.effectiveEquivCartierDivisor`),
+allowing effective divisors in linear systems and Abel maps to be viewed as effective Cartier
+divisors.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II.6.11.
-* The Stacks Project, *Divisors*, Tag 0BE9.
+* R. Hartshorne, _Algebraic Geometry_, II.6.11.
+* The Stacks Project, _Divisors_, Tag 0BE9.
 -/
 
 public section

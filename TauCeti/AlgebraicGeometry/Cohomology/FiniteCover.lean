@@ -7,38 +7,42 @@ module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.MayerVietoris
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of cohomology above the size of a finite cover
 
-Let `M` be a sheaf of modules on a scheme `X`, and let `U₁, …, U_r` be finitely many open
-subsets such that every nonempty finite intersection `U_{i₁} ⊓ ⋯ ⊓ U_{iₖ}` has no cohomology
-with coefficients in `M` in positive degrees (a *Leray cover*). Then `Hⁿ(U₁ ⊔ ⋯ ⊔ U_r, M) = 0`
-for every `n ≥ r`. The proof is by induction on `r` through the Mayer–Vietoris sequence of
-`U₁` and `U₂ ⊔ ⋯ ⊔ U_r`, whose intersection is covered by the `r - 1` opens `U₁ ⊓ Uᵢ`.
+Let $`M` be a sheaf of modules on a scheme $`X`, and let $`U_1, \ldots, U_r` be finitely many open
+subsets such that every nonempty finite intersection $`U_{i_1} \sqcap \cdots \sqcap U_{i_k}` has no
+cohomology with coefficients in $`M` in positive degrees (a _Leray cover_). Then
+$`H^n(U_1 \sqcup \cdots \sqcup U_r, M) = 0` for every $`n \ge r`. The proof is by induction on $`r`
+through the Mayer–Vietoris sequence of $`U_1` and $`U_2 \sqcup \cdots \sqcup U_r`, whose
+intersection is covered by the $`r - 1` opens $`U_1 \sqcap U_i`.
 
-The main application is to quasi-coherent sheaves: on a scheme with affine diagonal (for instance
-a separated one), finite intersections of affine opens are affine, and quasi-coherent sheaves have
-no higher cohomology on affine opens. So if such a scheme is covered by `r` affine opens, every
-quasi-coherent sheaf on it has vanishing cohomology in degrees `n ≥ r`. This is the bound used for
-projective space `ℙᵈ_A` over a ring `A`, which is covered by its `d + 1` standard affine charts.
-The case of two opens is
-`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_two_le_of_isAffineOpen_of_isAffineHom`.
+The main application is to quasi-coherent sheaves: on a scheme with affine diagonal (for instance a
+separated one), finite intersections of affine opens are affine, and quasi-coherent sheaves have no
+higher cohomology on affine opens. So if such a scheme is covered by $`r` affine opens, every
+quasi-coherent sheaf on it has vanishing cohomology in degrees $`n \ge r`. This is the bound used
+for projective space $`\mathbb{P}^d_A` over a ring $`A`, which is covered by its $`d + 1` standard
+affine charts. The case of two opens is
+{name}`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_two_le_of_isAffineOpen_of_isAffineHom`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyOn_sup_of_card_le`: for a finite
-  Leray cover of the open subset `U₁ ⊔ ⋯ ⊔ U_r` by `r` opens, `Hⁿ(U₁ ⊔ ⋯ ⊔ U_r, M) = 0` for
-  every `n ≥ r`;
-* `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_card_le`: the same for a finite
-  Leray cover of `X`;
-* `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isAffineOpen_of_card_le`: a
-  quasi-coherent sheaf on a scheme with affine diagonal covered by `r` affine opens has no
-  cohomology in degrees `n ≥ r`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyOn_sup_of_card_le`: for a finite
+  Leray cover of the open subset $`U_1 \sqcup \cdots \sqcup U_r` by $`r` opens,
+  $`H^n(U_1 \sqcup \cdots \sqcup U_r, M) = 0` for every $`n \ge r`;
+* {forward}`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_card_le`: the same for a
+  finite Leray cover of $`X`;
+* {forward}`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isAffineOpen_of_card_le`: a
+  quasi-coherent sheaf on a scheme with affine diagonal covered by $`r` affine opens has no
+  cohomology in degrees $`n \ge r`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise III.4.8 and the proof of Theorem III.5.2.
+* R. Hartshorne, _Algebraic Geometry_, Exercise III.4.8 and the proof of Theorem III.5.2.
 * The Stacks Project, Lemma 30.4.2 (tag 01XD).
 -/
 
@@ -54,10 +58,10 @@ open TauCeti TauCeti.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (M : X.Modules) {ι : Type*}
 
-/-- **Vanishing above the size of a finite Leray cover.** Let `s` be a nonempty finite set of
-indices of open subsets `U i` such that every nonempty finite intersection of the `U i` with
-`i ∈ s` has no cohomology with coefficients in `M` in positive degrees. Then the union of the
-`U i` with `i ∈ s` has no cohomology in degrees `n ≥ #s`. -/
+/-- *Vanishing above the size of a finite Leray cover.* Let {lean}`s` be a nonempty finite set of
+indices of open subsets $`U(i)` such that every nonempty finite intersection of the $`U(i)` with
+$`i \in s` has no cohomology with coefficients in {lean}`M` in positive degrees. Then the union of
+the $`U(i)` with $`i \in s` has no cohomology in degrees {lean}`n ≥ s.card`. -/
 theorem subsingleton_cohomologyOn_sup_of_card_le {s : Finset ι} (hs : s.Nonempty)
     (U : ι → X.Opens)
     (hU : ∀ t ⊆ s, t.Nonempty → ∀ i, Subsingleton (cohomologyOn M (i + 1) (t.inf U)))
@@ -82,10 +86,10 @@ theorem subsingleton_cohomologyOn_sup_of_card_le {s : Finset ι} (hs : s.Nonempt
     · simpa using hU {a} (by simp) (Finset.singleton_nonempty a) (m + 1)
     · exact ih U (fun t ht ↦ hU t (ht.trans hsub)) (m + 1) (by omega)
 
-/-- **Vanishing above the size of a finite Leray cover of `X`.** If `X` is covered by the open
-subsets `U i` with `i` in a nonempty finite set `s`, and every nonempty finite intersection of
-these has no cohomology with coefficients in `M` in positive degrees, then `Hⁿ(X, M) = 0` for every
-`n ≥ #s`. -/
+/-- *Vanishing above the size of a finite Leray cover of {lean}`X`.* If {lean}`X` is covered by the
+open subsets $`U(i)` with $`i` in a nonempty finite set {lean}`s`, and every nonempty finite
+intersection of these has no cohomology with coefficients in {lean}`M` in positive degrees, then
+$`H^n(X, M) = 0` for every {lean}`n ≥ s.card`. -/
 theorem subsingleton_cohomology_of_card_le {s : Finset ι} (hs : s.Nonempty) (U : ι → X.Opens)
     (hcover : s.sup U = ⊤)
     (hU : ∀ t ⊆ s, t.Nonempty → ∀ i, Subsingleton (cohomologyOn M (i + 1) (t.inf U)))
@@ -94,9 +98,9 @@ theorem subsingleton_cohomology_of_card_le {s : Finset ι} (hs : s.Nonempty) (U 
   rw [hcover] at h
   exact (cohomologyOnTopIso M n).symm.addCommGroupIsoToAddEquiv.toEquiv.subsingleton
 
-/-- **Vanishing above the size of an affine cover.** A quasi-coherent sheaf of modules on a scheme
-with affine diagonal (for instance a separated one) which is covered by `r` affine opens has no
-cohomology in degrees `n ≥ r`. -/
+/-- *Vanishing above the size of an affine cover.* A quasi-coherent sheaf of modules on a scheme
+with affine diagonal (for instance a separated one) which is covered by $`r` affine opens has no
+cohomology in degrees $`n \ge r`. -/
 theorem subsingleton_cohomology_of_isAffineOpen_of_card_le
     [IsAffineHom (pullback.diagonal (terminal.from X))] [M.IsQuasicoherent]
     {s : Finset ι} (hs : s.Nonempty) (U : ι → X.Opens) (hU : ∀ i ∈ s, IsAffineOpen (U i))

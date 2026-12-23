@@ -8,17 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Iso
 import TauCeti.Data.Fin.Rev
 import TauCeti.Logic.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization of dual graphs is independent of the order of contractions
 
-A pointed nodal curve in the stable range `2g - 2 + n > 0` is stabilized by repeatedly contracting
-a rational tail carrying at most one marking or an unmarked rational bridge, recomputing the
-special points after every contraction. On dual graphs these are the stabilization steps
-`TauCeti.DualGraph.StabilizationStep`, and iterating them from any graph reaches a stable graph
-(`TauCeti.DualGraph.exists_reflTransGen_stabilizationStep_isStable`). This file shows that the
-stable graph reached does not depend on the order in which the contractions are performed: any
-two stable graphs obtained from the same graph by stabilization steps are isomorphic.
+A pointed nodal curve in the stable range $`2g - 2 + n > 0` is stabilized by repeatedly contracting
+a rational tail carrying at most one marking or an unmarked rational bridge, recomputing the special
+points after every contraction. On dual graphs these are the stabilization steps
+{name}`TauCeti.DualGraph.StabilizationStep`, and iterating them from any graph reaches a stable
+graph ({name}`TauCeti.DualGraph.exists_reflTransGen_stabilizationStep_isStable`). This file shows
+that the stable graph reached does not depend on the order in which the contractions are performed:
+any two stable graphs obtained from the same graph by stabilization steps are isomorphic.
 
 Since each step removes a vertex, this follows, as in Newman's lemma, from the diamond property
 up to isomorphism: two different steps from the same graph can each be followed by at most one
@@ -34,34 +37,34 @@ gives isomorphic graphs. The cases where they meet are the following.
 * Two tails attached to each other, or two bridges joined by two nodes, would form the whole
   curve, of genus at most one with at most two markings, outside the stable range.
 
-The argument is carried out for labelled graphs (`TauCeti.DualGraph.LabelledStabilizationStep`),
-whose vertices carry labels that are kept by the remaining vertices and of which a predicate `P`
-singles out the contractible ones. Both contractions of a diamond delete the same two vertices, so
-the isomorphisms above preserve the labels. The stable range is only needed when every label
-satisfies `P`, for otherwise some vertex is never contracted and the two contracted components
-cannot form the whole curve. With the degrees of a map on the components as labels, this is the
-order independence of map-aware stabilization; with labels in `Unit`, it is the statement for
-graphs.
+The argument is carried out for labelled graphs
+({name}`TauCeti.DualGraph.LabelledStabilizationStep`), whose vertices carry labels that are kept by
+the remaining vertices and of which a predicate $`P` singles out the contractible ones. Both
+contractions of a diamond delete the same two vertices, so the isomorphisms above preserve the
+labels. The stable range is only needed when every label satisfies $`P`, for otherwise some vertex
+is never contracted and the two contracted components cannot form the whole curve. With the degrees
+of a map on the components as labels, this is the order independence of map-aware stabilization;
+with labels in {name}`Unit`, it is the statement for graphs.
 
 ## Main results
 
-* `TauCeti.DualGraph.LabelledStabilizationStep.exists_reflGen_iso`: the diamond property of
+* {forward}`TauCeti.DualGraph.LabelledStabilizationStep.exists_reflGen_iso`: the diamond property of
   labelled stabilization steps up to isomorphism preserving the labels.
-* `TauCeti.DualGraph.exists_iso_of_reflTransGen_labelledStabilizationStep`: any two labelled
-  graphs reached from the same labelled graph by labelled stabilization steps, and admitting no
-  further step, are isomorphic by an isomorphism preserving the labels.
-* `TauCeti.DualGraph.StabilizationStep.exists_reflGen_iso`: the diamond property of
+* {forward}`TauCeti.DualGraph.exists_iso_of_reflTransGen_labelledStabilizationStep`: any two
+  labelled graphs reached from the same labelled graph by labelled stabilization steps, and
+  admitting no further step, are isomorphic by an isomorphism preserving the labels.
+* {forward}`TauCeti.DualGraph.StabilizationStep.exists_reflGen_iso`: the diamond property of
   stabilization steps up to isomorphism, in the stable range.
-* `TauCeti.DualGraph.nonempty_iso_of_reflTransGen_of_isStable`: any two stable graphs reached
-  from the same graph by stabilization steps are isomorphic.
+* {forward}`TauCeti.DualGraph.nonempty_iso_of_reflTransGen_of_isStable`: any two stable graphs
+  reached from the same graph by stabilization steps are isomorphic.
 
 ## References
 
 * [Stacks, Tag 0E7N](https://stacks.math.columbia.edu/tag/0E7N), contracting rational tails and
   rational bridges.
 * F. F. Knudsen, *The projectivity of the moduli space of stable curves, II: The stacks
-  `M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §2, for stabilization of pointed curves.
-* M. H. A. Newman, *On theories with a combinatorial definition of “equivalence”*, Ann. of Math.
+  $`M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §2, for stabilization of pointed curves.
+* M. H. A. Newman, _On theories with a combinatorial definition of “equivalence”_, Ann. of Math.
   43 (1942), 223–243, for the passage from the diamond property to uniqueness of normal forms.
 -/
 
@@ -94,11 +97,11 @@ variable {v₁ v₂ : G.Vertex} {hne₁ : v₂ ≠ v₁} {hne₂ : v₁ ≠ v₂
   {m₁ : ι → {w : {w : G.Vertex // w ≠ v₁} // w ≠ ⟨v₂, hne₁⟩}}
   {m₂ : ι → {w : {w : G.Vertex // w ≠ v₂} // w ≠ ⟨v₁, hne₂⟩}} {c₁ c₂}
 
-/-- An isomorphism between a graph obtained from `G` by deleting `v₁` and then `v₂` and one
-obtained by deleting `v₂` and then `v₁`, both keeping the genera of the remaining vertices, from a
-bijection of their edges compatible with the ends and the markings in `G`. Contracting tails and
-bridges deletes a vertex in this way, so this applies to any two double contractions of `G`, in
-either order. -/
+/-- An isomorphism between a graph obtained from {lean}`G` by deleting {lean}`v₁` and then
+{lean}`v₂` and one obtained by deleting {lean}`v₂` and then {lean}`v₁`, both keeping the genera of
+the remaining vertices, from a bijection of their edges compatible with the ends and the markings in
+{lean}`G`. Contracting tails and bridges deletes a vertex in this way, so this applies to any two
+double contractions of {lean}`G`, in either order. -/
 private def Iso.ofSubtypeSubtype (τ : E₁ ≃ E₂)
     (hτ : ∀ e, s((f₂ (τ e) 0).val.val, (f₂ (τ e) 1).val.val) = s((f₁ e 0).val.val,
         (f₁ e 1).val.val))
@@ -113,7 +116,7 @@ private def Iso.ofSubtypeSubtype (τ : E₁ ≃ E₂)
     (fun e ↦ by simpa [ends_def] using hτ e)
     (fun _ ↦ congrArg G.genus (Equiv.coe_coe_subtypeSubtypeComm_apply _ _ _)) hm
 
-/-- The isomorphism `Iso.ofSubtypeSubtype` fixes the underlying vertices of `G`. -/
+/-- The isomorphism {name}`Iso.ofSubtypeSubtype` fixes the underlying vertices of {lean}`G`. -/
 private lemma Iso.coe_coe_ofSubtypeSubtype_vertexEquiv_apply (τ : E₁ ≃ E₂)
     (hτ : ∀ e, s((f₂ (τ e) 0).val.val, (f₂ (τ e) 1).val.val) = s((f₁ e 0).val.val,
         (f₁ e 1).val.val))
@@ -132,7 +135,7 @@ variable [Fintype ι]
 
 /-- Two vertices of nonpositive log-canonical degree cannot carry all branches of the nodes
 meeting them when the graph they would make up is in the stable range: its log-canonical degrees
-add up to `2g - 2 + n > 0`. -/
+add up to $`2g - 2 + n > 0`. -/
 private lemma false_of_forall_endpoint_mem_pair {v₁ v₂ : G.Vertex}
     (hrange : (∀ w, w = v₁ ∨ w = v₂) → 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι)
     (hne : v₁ ≠ v₂) (h₁ : G.logCanonicalDegree v₁ ≤ 0) (h₂ : G.logCanonicalDegree v₂ ≤ 0)
@@ -254,8 +257,8 @@ private lemma exists_iso_contractTail_contractTail (c : G.Vertex → α)
   by_cases h₁ : G.marking i = v₁ <;> by_cases h₂ : G.marking i = v₂ <;>
     simp [Subtype.ext_iff, h₁, h₂, hatt₁, hatt₂, ha₁, ha₂, hne, hne.symm]
 
-/-- A rational tail `v₁` with at most one marking and an unmarked rational bridge `v₂` to which it
-is not attached can be contracted in either order, with isomorphic labelled results. -/
+/-- A rational tail {lean}`v₁` with at most one marking and an unmarked rational bridge {lean}`v₂`
+to which it is not attached can be contracted in either order, with isomorphic labelled results. -/
 private lemma exists_iso_contractTail_contractBridge_of_ne (c : G.Vertex → α) {v₁ v₂ : G.Vertex}
     (hne : v₁ ≠ v₂) (hc₁ : P (c v₁)) (hg₁ : G.genus v₁ = 0) (hv₁ : G.valence v₁ = 1)
     (hm₁ : G.numMarkings v₁ ≤ 1) (hc₂ : P (c v₂)) (hg₂ : G.genus v₂ = 0) (hv₂ : G.valence v₂ = 2)
@@ -304,9 +307,9 @@ private lemma exists_iso_contractTail_contractBridge_of_ne (c : G.Vertex → α)
   · by_cases h₁ : G.marking i = v₁ <;>
       simp [Subtype.ext_iff, h₁, ha]
 
-/-- A rational tail `v₁` with at most one marking attached to an unmarked rational bridge `v₂` can
-be contracted together with the bridge in either order: both orders delete the two components and
-move the marking of the tail to the other neighbour of the bridge. -/
+/-- A rational tail {lean}`v₁` with at most one marking attached to an unmarked rational bridge
+{lean}`v₂` can be contracted together with the bridge in either order: both orders delete the two
+components and move the marking of the tail to the other neighbour of the bridge. -/
 private lemma exists_iso_contractTail_contractBridge_of_eq (c : G.Vertex → α) {v₁ v₂ : G.Vertex}
     (hne : v₁ ≠ v₂) (hc₁ : P (c v₁)) (hg₁ : G.genus v₁ = 0) (hv₁ : G.valence v₁ = 1)
     (hm₁ : G.numMarkings v₁ ≤ 1) (hc₂ : P (c v₂)) (hg₂ : G.genus v₂ = 0) (hv₂ : G.valence v₂ = 2)
@@ -505,10 +508,10 @@ private lemma exists_reflGen_iso_of_step_iso {y₁ y₂ z₁ z₂ : Σ G : DualG
       ∃ f : z₁.1.Iso z₂.1, ∀ w, z₂.2 (f.vertexEquiv w) = z₁.2 w :=
   ⟨z₁, z₂, .single hz₁, .single hz₂, f⟩
 
-/-- **The diamond property up to isomorphism.** Two labelled stabilization steps from the same
+/-- *The diamond property up to isomorphism.* Two labelled stabilization steps from the same
 labelled graph can each be followed by at most one further step so that the results are isomorphic
-by an isomorphism preserving the labels. The stable range `2g - 2 + n > 0` is needed only when
-every label satisfies `P`. -/
+by an isomorphism preserving the labels. The stable range $`2g - 2 + n > 0` is needed only when
+every label satisfies {lean}`P`. -/
 theorem LabelledStabilizationStep.exists_reflGen_iso
     {x y₁ y₂ : Σ G : DualGraph.{u} ι, G.Vertex → α}
     (hrange : (∀ v, P (x.2 v)) → 0 < 2 * (x.1.arithmeticGenus : ℤ) - 2 + Fintype.card ι)
@@ -562,7 +565,7 @@ theorem LabelledStabilizationStep.exists_reflGen_iso
           hc₁ hg₁ hv₁ hloop₁ hm₁ hc₂ hg₂ hv₂ hloop₂ hm₂ fun k hk ↦ hadj ⟨k, hk⟩
         exact exists_reflGen_iso_of_step_iso hz₁ hz₂ f
 
-/-- **The diamond property up to isomorphism.** In the stable range, two stabilization steps from
+/-- *The diamond property up to isomorphism.* In the stable range, two stabilization steps from
 the same graph can each be followed by at most one further step so that the results are
 isomorphic. -/
 theorem StabilizationStep.exists_reflGen_iso
@@ -580,10 +583,10 @@ theorem StabilizationStep.exists_reflGen_iso
     | refl => exact .refl
     | single h => exact .single h.fst
 
-/-- **Labelled stabilization is independent of the order of contractions.** Any two labelled
+/-- *Labelled stabilization is independent of the order of contractions.* Any two labelled
 graphs reached from the same labelled graph by labelled stabilization steps, and admitting no
 further step, are isomorphic by an isomorphism preserving the labels. The stable range
-`2g - 2 + n > 0` is needed only when every label satisfies `P`. -/
+$`2g - 2 + n > 0` is needed only when every label satisfies {lean}`P`. -/
 theorem exists_iso_of_reflTransGen_labelledStabilizationStep
     {x y₁ y₂ : Σ G : DualGraph.{u} ι, G.Vertex → α}
     (hrange : (∀ v, P (x.2 v)) → 0 < 2 * (x.1.arithmeticGenus : ℤ) - 2 + Fintype.card ι)
@@ -617,9 +620,9 @@ theorem exists_iso_of_reflTransGen_labelledStabilizationStep
     (hzl₂.to_reflTransGen.trans hl₂s') hy₂ hs' rfl
   exact exists_iso_trans a (exists_iso_trans g (exists_iso_symm b))
 
-/-- **Stabilization is independent of the order of contractions.** Any two stable graphs reached
+/-- *Stabilization is independent of the order of contractions.* Any two stable graphs reached
 from the same graph by stabilization steps are isomorphic. The starting graph is then in the stable
-range `2g - 2 + n > 0`, since the steps preserve `g` and `n`. -/
+range $`2g - 2 + n > 0`, since the steps preserve $`g` and $`n`. -/
 theorem nonempty_iso_of_reflTransGen_of_isStable {H₁ H₂ : DualGraph.{u} ι}
     (h₁ : Relation.ReflTransGen StabilizationStep G H₁)
     (h₂ : Relation.ReflTransGen StabilizationStep G H₂) (hH₁ : H₁.IsStable) (hH₂ : H₂.IsStable) :

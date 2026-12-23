@@ -18,6 +18,8 @@ import TauCeti.AlgebraicGeometry.LineBundle.SectionDegree
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PicZero
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Finiteness
 
+set_option doc.verso true
+
 /-!
 # Degrees of line bundles on curves with a rational point
 

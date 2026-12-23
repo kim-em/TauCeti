@@ -7,41 +7,48 @@ module
 
 public import TauCeti.AlgebraicGeometry.Compactification.BaseChange
 public import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented compactifications
 
-A compactification `(Xbar, j, p)` of a scheme morphism `f` is finitely presented when its proper
-map `p` is locally of finite presentation. Being proper, `p` is also quasi-compact and
-quasi-separated, so `p` is then of finite presentation. These compactifications form the full
-subcategory `TauCeti.FPCompactification f` of `TauCeti.Compactification f`, which is closed under
-isomorphism; its inclusion is `ObjectProperty.ι`.
+A compactification {forward_lean (ns := TauCeti.Compactification.Hom)}`(Xbar, j, p)` of a scheme
+morphism $`f` is finitely presented when its proper map $`p` is locally of finite presentation.
+Being proper, $`p` is also quasi-compact and quasi-separated, so $`p` is then of finite
+presentation. These compactifications form the full subcategory
+{forward_lean}`TauCeti.FPCompactification f` of {forward_lean}`TauCeti.Compactification f`, which is
+closed under isomorphism; its inclusion is
+{name (full := CategoryTheory.ObjectProperty.ι)}`ObjectProperty.ι`.
 
-Finite type does not replace finite presentation here. For an ideal `J` of a ring `A`, the
-closed immersion `Spec (A ⧸ J) ⟶ Spec A` is proper, so it is its own compactification. This
-compactification is finitely presented exactly when `J` is finitely generated
-(`TauCeti.Compactification.fpCompactificationProperty_identity_quotient_iff`).
+Finite type does not replace finite presentation here. For an ideal $`J` of a ring $`A`, the closed
+immersion $`\operatorname{Spec} (A / J) \longrightarrow \operatorname{Spec} A` is proper, so it is
+its own compactification. This compactification is finitely presented exactly when $`J` is finitely
+generated ({forward}`TauCeti.Compactification.fpCompactificationProperty_identity_quotient_iff`).
 
 Only a morphism locally of finite presentation has a finitely presented compactification
-(`TauCeti.FPCompactification.locallyOfFinitePresentation`). Every morphism of compactifications
-out of a finitely presented one has a map of ambient schemes locally of finite presentation,
-whatever its target (`TauCeti.Compactification.Hom.locallyOfFinitePresentation`). Base change
-along any morphism of bases preserves finitely presented compactifications
-(`TauCeti.FPCompactification.baseChangeFunctor`), with the open immersion and proper map of the
-underlying base change.
+({forward}`TauCeti.FPCompactification.locallyOfFinitePresentation`). Every morphism of
+compactifications out of a finitely presented one has a map of ambient schemes locally of finite
+presentation, whatever its target
+({forward}`TauCeti.Compactification.Hom.locallyOfFinitePresentation`). Base change along any
+morphism of bases preserves finitely presented compactifications
+({forward}`TauCeti.FPCompactification.baseChangeFunctor`), with the open immersion and proper map of
+the underlying base change.
 
 ## Main definitions
 
-* `TauCeti.fpCompactificationProperty f`: the compactifications of `f` whose proper map is
-  locally of finite presentation.
-* `TauCeti.FPCompactification f`: the full subcategory of finitely presented compactifications.
-* `TauCeti.FPCompactification.baseChangeFunctor g`: base change along `g` on finitely presented
+* {forward_lean}`TauCeti.fpCompactificationProperty f`: the compactifications of $`f` whose proper
+  map is locally of finite presentation.
+* {forward_lean}`TauCeti.FPCompactification f`: the full subcategory of finitely presented
   compactifications.
+* {forward_lean}`TauCeti.FPCompactification.baseChangeFunctor g`: base change along $`g` on finitely
+  presented compactifications.
 
 ## References
 
-* B. Zavyalov, *Mod-p Poincaré duality in p-adic analytic geometry*, Definition 2.1.1.
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* B. Zavyalov, _Mod-p Poincaré duality in p-adic analytic geometry_, Definition 2.1.1.
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section
@@ -94,10 +101,10 @@ instance baseChange_locallyOfFinitePresentation (C : Compactification f)
   rw [baseChange_p]
   infer_instance
 
-/-- For an ideal `J` of `A`, the proper closed immersion `Spec (A ⧸ J) ⟶ Spec A` is its own
-compactification, and this compactification is finitely presented exactly when `J` is finitely
-generated. So a compactification whose proper map is of finite type need not be finitely
-presented. -/
+/-- For an ideal {lean}`J` of {lean}`A`, the proper closed immersion
+$`\operatorname{Spec} (A / J) \longrightarrow \operatorname{Spec} A` is its own compactification,
+and this compactification is finitely presented exactly when {lean}`J` is finitely generated. So a
+compactification whose proper map is of finite type need not be finitely presented. -/
 theorem fpCompactificationProperty_identity_quotient_iff {A : CommRingCat.{u}} (J : Ideal A) :
     fpCompactificationProperty _
         (identity (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))) ↔ J.FG := by

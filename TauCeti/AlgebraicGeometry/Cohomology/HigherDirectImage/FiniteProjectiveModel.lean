@@ -14,22 +14,24 @@ import TauCeti.Algebra.Homology.Embedding.HomotopyEquiv
 import TauCeti.AlgebraicGeometry.Cohomology.Cech.Resolution.HigherDirectImage
 import TauCeti.AlgebraicGeometry.Cohomology.Proper.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite projective cohomology models for proper families
 
-For a quasi-compact family with affine diagonal over a Noetherian affine base, one bounded
-complex of finite projective modules computes the higher direct images of
-quasi-coherent, base-flat coefficients with finite cohomology after arbitrary
-Cartesian base change. Properness supplies finiteness of cohomology for finitely
-presented coefficients over a Noetherian base.
-The complex comes from `exists_finite_projective_complex_cohomology_pullback`;
-the sheaf-valued Čech comparison upgrades that result to higher direct images.
-The comparison is an existence statement for each square and degree separately.
-It gives no compatibility with canonical base-change maps or their composition.
+For a quasi-compact family with affine diagonal over a Noetherian affine base, one bounded complex
+of finite projective modules computes the higher direct images of quasi-coherent, base-flat
+coefficients with finite cohomology after arbitrary Cartesian base change. Properness supplies
+finiteness of cohomology for finitely presented coefficients over a Noetherian base. The complex
+comes from
+{name (full := TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback)}`exists_finite_projective_complex_cohomology_pullback`;
+the sheaf-valued Čech comparison upgrades that result to higher direct images. The comparison is an
+existence statement for each square and degree separately. It gives no compatibility with canonical
+base-change maps or their composition.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5.
+* D. Mumford, _Abelian Varieties_, §5.
 * [The Stacks Project, Lemma 0B91](https://stacks.math.columbia.edu/tag/0B91).
 -/
 

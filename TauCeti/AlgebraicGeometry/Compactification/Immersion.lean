@@ -9,46 +9,52 @@ public import TauCeti.AlgebraicGeometry.Compactification.BaseChange
 public import TauCeti.AlgebraicGeometry.Compactification.Closure
 public import TauCeti.AlgebraicGeometry.Compactification.Uniqueness
 public import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactifications induced along quasi-compact immersions
 
-The scheme-theoretic closure of a quasi-compact immersion into a proper `S`-scheme is a dense
-compactification (`TauCeti.DenseCompactification.ofImmersion`). Applied to the ambient scheme of
-a compactification `C` of `f' : X' ⟶ S`, this shows that a compactification passes to every
-quasi-compact immersion `i : X ⟶ X'` over `S`, for instance a closed subscheme of `X'`: the
-closure of `X` in `C.Xbar` is a dense compactification of `i ≫ f'`
-(`TauCeti.Compactification.immersionClosure`). The construction is functorial in refinement
-maps of `C` (`TauCeti.Compactification.immersionClosureFunctor`). When `i` is a closed immersion,
-the closure meets the open subscheme `X'` of `C.Xbar` exactly in `X`, as schemes: the square formed
-by the two interiors, `i` and the closed immersion of ambient schemes is cartesian
-(`TauCeti.Compactification.isPullback_immersionClosure`). So the boundary of the induced
-compactification lies over the boundary of `C`.
+The scheme-theoretic closure of a quasi-compact immersion into a proper $`S`-scheme is a dense
+compactification ({name}`TauCeti.DenseCompactification.ofImmersion`). Applied to the ambient scheme
+of a compactification $`C` of $`f' : X' \longrightarrow S`, this shows that a compactification
+passes to every quasi-compact immersion $`i : X \longrightarrow X'` over $`S`, for instance a closed
+subscheme of $`X'`: the closure of $`X` in {name}`TauCeti.Compactification.Xbar` of $`C` is a dense
+compactification of $`i \gg f'` ({forward}`TauCeti.Compactification.immersionClosure`). The
+construction is functorial in refinement maps of $`C`
+({forward}`TauCeti.Compactification.immersionClosureFunctor`). When $`i` is a closed immersion, the
+closure meets the open subscheme $`X'` of {name}`TauCeti.Compactification.Xbar` of $`C` exactly in
+$`X`, as schemes: the square formed by the two interiors, $`i` and the closed immersion of ambient
+schemes is cartesian
+({forward}`TauCeti.Compactification.isPullback_immersionClosure`). So the boundary of the induced
+compactification lies over the boundary of $`C`.
 
-In particular, if `X` is a closed subscheme of a base change `X₀ ×_{S₀} S` of a compactifiable
-morphism `X₀ ⟶ S₀`, then `X ⟶ S` has a dense compactification
-(`TauCeti.nonempty_denseCompactification_of_isImmersion_pullback`). This is how Nagata's
-compactification theorem over a quasi-compact quasi-separated base is deduced from the Noetherian
-case: `X` is a closed subscheme of a finitely presented `S`-scheme, which descends to a Noetherian
-base. Nothing beyond the embedding is assumed of `X ⟶ S`; in particular it need not be of finite
-presentation.
+In particular, if $`X` is a closed subscheme of a base change $`X_0 \times_{S_0} S` of a
+compactifiable morphism $`X_0 \longrightarrow S_0`, then $`X \longrightarrow S` has a dense
+compactification ({forward}`TauCeti.nonempty_denseCompactification_of_isImmersion_pullback`). This
+is how Nagata's compactification theorem over a quasi-compact quasi-separated base is deduced from
+the Noetherian case: $`X` is a closed subscheme of a finitely presented $`S`-scheme, which descends
+to a Noetherian base. Nothing beyond the embedding is assumed of $`X \longrightarrow S`; in
+particular it need not be of finite presentation.
 
 ## Main declarations
 
-* `TauCeti.Compactification.immersionClosure`: the compactification induced along a quasi-compact
-  immersion, and `TauCeti.Compactification.immersionClosureFunctor`, its functoriality.
-* `TauCeti.Compactification.isPullback_immersionClosure`: for a closed immersion, the induced
-  compactification restricts to `X` over the interior of the original one.
-* `TauCeti.nonempty_denseCompactification_of_isImmersion` and
-  `TauCeti.nonempty_denseCompactification_of_isImmersion_pullback`: existence of dense
+* {forward}`TauCeti.Compactification.immersionClosure`: the compactification induced along a
+  quasi-compact immersion, and {forward}`TauCeti.Compactification.immersionClosureFunctor`, its
+  functoriality.
+* {forward}`TauCeti.Compactification.isPullback_immersionClosure`: for a closed immersion, the
+  induced compactification restricts to $`X` over the interior of the original one.
+* {forward}`TauCeti.nonempty_denseCompactification_of_isImmersion` and
+  {forward}`TauCeti.nonempty_denseCompactification_of_isImmersion_pullback`: existence of dense
   compactifications along quasi-compact immersions.
 
 ## References
 
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT), and Section 38.33,
-  *Nagata compactification* (tag 0F41).
-* The Stacks Project, Section 29.6, *Scheme theoretic image* (tag 01R5), and Section 29.7,
-  *Scheme theoretic closure and density* (tag 01RB).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT), and Section 38.33,
+  _Nagata compactification_ (tag 0F41).
+* The Stacks Project, Section 29.6, _Scheme theoretic image_ (tag 01R5), and Section 29.7,
+  _Scheme theoretic closure and density_ (tag 01RB).
 -/
 
 public section
@@ -67,15 +73,16 @@ noncomputable section
 
 variable {f' : X' ⟶ S} (i : X ⟶ X') [IsImmersion i] [QuasiCompact i] (w : i ≫ f' = f)
 
-/-- The compactification of `f` induced by a compactification `C` of `f'` along a quasi-compact
-immersion `i` with `i ≫ f' = f`: the scheme-theoretic closure of `X` in `C.Xbar`. -/
+/-- The compactification of {lean}`f` induced by a compactification {lean}`C` of {lean}`f'` along a
+quasi-compact immersion {lean}`i` with $`i \gg f' = f`: the scheme-theoretic closure of {lean}`X` in
+{lean}`C.Xbar`. -/
 abbrev immersionClosure (C : Compactification f') : DenseCompactification f :=
   DenseCompactification.ofImmersion (i ≫ C.j) C.p (by rw [Category.assoc, C.obj.ι_π, w])
 
 variable {i w}
 
-/-- A refinement map of compactifications of `f'` induces a refinement map of the
-compactifications of `f` induced along `i`. -/
+/-- A refinement map of compactifications of {lean}`f'` induces a refinement map of the
+compactifications of {lean}`f` induced along {lean}`i`. -/
 def immersionClosureMap {C D : Compactification f'} (φ : C ⟶ D) :
     immersionClosure i w C ⟶ immersionClosure i w D :=
   DenseCompactification.ofImmersionLift _ ((i ≫ C.j).imageι ≫ φ.hom.h)
@@ -90,9 +97,9 @@ theorem immersionClosureMap_hom_hom_h_imageι {C D : Compactification f'} (φ : 
 
 variable (i w)
 
-/-- Compactifications induced along a quasi-compact immersion `i` with `i ≫ f' = f`, as a
-functor from compactifications of `f'` to dense compactifications of `f`. Its functor laws hold
-because dense compactifications form a thin category. -/
+/-- Compactifications induced along a quasi-compact immersion {lean}`i` with $`i \gg f' = f`, as a
+functor from compactifications of {lean}`f'` to dense compactifications of {lean}`f`. Its functor
+laws hold because dense compactifications form a thin category. -/
 -- The object equations must remain available when elaborating dependent morphism formulas.
 @[expose, implicit_reducible, simps obj map]
 def immersionClosureFunctor : Compactification f' ⥤ DenseCompactification f where
@@ -101,9 +108,9 @@ def immersionClosureFunctor : Compactification f' ⥤ DenseCompactification f wh
   map_id _ := Subsingleton.elim _ _
   map_comp _ _ := Subsingleton.elim _ _
 
-/-- Along a closed immersion `i`, the compactification induced by `C` meets the interior of `C`
-exactly in `X`: the square formed by `i`, the two open immersions and the closed immersion of
-ambient schemes is cartesian. -/
+/-- Along a closed immersion {lean}`i`, the compactification induced by {lean}`C` meets the interior
+of {lean}`C` exactly in {lean}`X`: the square formed by {lean}`i`, the two open immersions and the
+closed immersion of ambient schemes is cartesian. -/
 theorem isPullback_immersionClosure (i : X ⟶ X') [IsClosedImmersion i] (w : i ≫ f' = f)
     (C : Compactification f') :
     IsPullback i (immersionClosure i w C).obj.j C.j (i ≫ C.j).imageι := by
@@ -116,16 +123,16 @@ end
 
 end Compactification
 
-/-- If `f` factors through a quasi-compact immersion into a compactifiable `S`-scheme, for
-instance as a closed subscheme of it, then `f` has a dense compactification. -/
+/-- If {lean}`f` factors through a quasi-compact immersion into a compactifiable {lean}`S`-scheme,
+for instance as a closed subscheme of it, then {lean}`f` has a dense compactification. -/
 theorem nonempty_denseCompactification_of_isImmersion {f' : X' ⟶ S} (i : X ⟶ X')
     [IsImmersion i] [QuasiCompact i] (w : i ≫ f' = f) (h : Nonempty (Compactification f')) :
     Nonempty (DenseCompactification f) :=
   h.map (Compactification.immersionClosure i w)
 
-/-- If `X` is embedded by a quasi-compact immersion, for instance as a closed subscheme, in the
-base change `X₀ ×_{S₀} S` of a compactifiable morphism `f₀ : X₀ ⟶ S₀`, then `X ⟶ S` has a dense
-compactification. -/
+/-- If {lean}`X` is embedded by a quasi-compact immersion, for instance as a closed subscheme, in
+the base change $`X_0 \times_{S_0} S` of a compactifiable morphism $`f_0 : X_0 \longrightarrow S_0`,
+then $`X \longrightarrow S` has a dense compactification. -/
 theorem nonempty_denseCompactification_of_isImmersion_pullback {X₀ S₀ : Scheme.{u}}
     {f₀ : X₀ ⟶ S₀} (g : S ⟶ S₀) (h : Nonempty (Compactification f₀)) (i : X ⟶ pullback f₀ g)
     [IsImmersion i] [QuasiCompact i] (w : i ≫ pullback.snd f₀ g = f) :

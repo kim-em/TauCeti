@@ -7,24 +7,30 @@ module
 
 public import TauCeti.AlgebraicGeometry.Compactification.Correspondence
 public import TauCeti.CategoryTheory.Bicategory.Span.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactified correspondences and their projections
 
-The pair map `Cbar ⟶ Xbar ×_S Xbar` of a compactified correspondence consists of two projections
-`Cbar ⟶ Xbar`. This file constructs a compactified correspondence from its projections. These are
-two maps over `S`, the first of them proper, with an open immersion of `C` into `Cbar` that extends
-`p₁` and `p₂` and whose image is the locus that both projections send into `X`.
+The pair map $`\overline{C} \to \overline{X} \times_S \overline{X}` of a compactified correspondence
+consists of two projections $`\overline{C} \to \overline{X}`. This file constructs a compactified
+correspondence from its projections. These are two maps over $`S`, the first of them proper, with an
+open immersion of $`C` into $`\overline{C}` that extends $`p_1` and $`p_2` and whose image is the
+locus that both projections send into $`X`.
 
-The correspondence `X ⟵ C ⟶ X` and the two projections `Xbar ⟵ Cbar ⟶ Xbar` are spans of schemes.
-The inclusion of `C` into `Cbar` is a map of spans over the inclusion of `X` into `Xbar`.
+The correspondence $`X \leftarrow C \to X` and the two projections
+$`\overline{X} \leftarrow \overline{C} \to \overline{X}` are spans of schemes. The inclusion of $`C`
+into $`\overline{C}` is a map of spans over the inclusion of $`X` into
+{name (full := TauCeti.Compactification.Xbar)}`Xbar`.
 
 ## Main definitions
 
-* `TauCeti.CorrespondenceCompactification.ofProjections`: the compactified correspondence with two
-  given projections.
-* `TauCeti.CorrespondenceCompactification.spanHom`: the inclusion of a correspondence in its
-  compactification, as a map of spans.
+* {forward}`TauCeti.CorrespondenceCompactification.ofProjections`: the compactified correspondence
+  with two given projections.
+* {forward}`TauCeti.CorrespondenceCompactification.spanHom`: the inclusion of a correspondence in
+  its compactification, as a map of spans.
 -/
 
 public section
@@ -44,9 +50,10 @@ variable (K : Compactification f) {Cbar : Scheme.{u}} {a₁ a₂ : Cbar ⟶ K.Xb
   (h₁ : i ≫ a₁ = p₁ ≫ K.j) (h₂ : i ≫ a₂ = p₂ ≫ K.j)
   (hi : i.opensRange = a₁ ⁻¹ᵁ K.j.opensRange ⊓ a₂ ⁻¹ᵁ K.j.opensRange)
 
-/-- The compactified correspondence with space `K` and projections `a₁` and `a₂`, two maps over `S`
-of which the first is proper. The inclusion of the correspondence is an open immersion that extends
-`p₁` and `p₂` and whose image is the locus that both projections send into `X`. -/
+/-- The compactified correspondence with space {lean}`K` and projections {lean}`a₁` and {lean}`a₂`,
+two maps over {lean}`S` of which the first is proper. The inclusion of the correspondence is an open
+immersion that extends {lean}`p₁` and {lean}`p₂` and whose image is the locus that both projections
+send into {lean}`X`. -/
 -- The space and the ambient scheme must compute in the types of the projections.
 @[expose, implicit_reducible]
 noncomputable def ofProjections : CorrespondenceCompactification p₁ p₂ hp where
@@ -96,8 +103,8 @@ section Span
 
 variable (A : CorrespondenceCompactification p₁ p₂ hp)
 
-/-- The inclusion of a correspondence in its compactification, as a map from the span `(p₁, p₂)` to
-the span of the two projections over the inclusion of `X` in its compactification. -/
+/-- The inclusion of a correspondence in its compactification, as a map from the span $`(p_1, p_2)`
+to the span of the two projections over the inclusion of {lean}`X` in its compactification. -/
 @[expose, implicit_reducible, simps]
 noncomputable def spanHom :
     Span.FramedHom (Span.ofLegs p₁ p₂) (Span.ofLegs A.fst A.snd) A.space.j A.space.j where

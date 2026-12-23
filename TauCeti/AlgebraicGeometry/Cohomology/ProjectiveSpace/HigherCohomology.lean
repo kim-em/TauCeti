@@ -16,56 +16,66 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.BasicOpen
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Quasicoherent
 import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher cohomology of the twisting sheaves on projective space
 
-Let `M` be a free `R`-module with a basis `x₀, …, xₙ` indexed by a finite type `κ`, so that
-`Proj (Sym M) = ℙⁿ_R` is projective space over an arbitrary commutative ring `R`. This file proves
-that the twisting sheaves `𝒪(m)` have no cohomology in the intermediate degrees `0 < q < n`, for
-every `m : ℤ`, and none at all in positive degrees when `m > -n - 1`. For `n ≥ 1` it shows that the
-top cohomology `Hⁿ(ℙⁿ_R, 𝒪(m))` is isomorphic to the free `R`-module on the Laurent monomials `xᵉ`
-of degree `m` all of whose exponents are negative. Together with the computation of `H⁰`
-(`TauCeti.SymmetricAlgebra.free_cohomology_zero_twistingSheaf`) and the vanishing above degree `n`
-(`Module.Basis.subsingleton_cohomology_proj_of_card_le`), this computes the groups
-`Hᵠ(ℙⁿ_R, 𝒪(m))` in every degree, and shows that for `n ≥ 1` they are finitely generated
-`R`-modules. The duality pairing of Hartshorne, Theorem III.5.1(d), is not treated here.
+Let $`M` be a free $`R`-module with a basis $`x_0, \ldots, x_n` indexed by a finite type $`\kappa`,
+so that $`\operatorname{Proj}(\operatorname{Sym} M) = \mathbb{P}^n_R` is projective space over an
+arbitrary commutative ring $`R`. This file proves that the twisting sheaves $`\mathcal{O}(m)` have
+no cohomology in the intermediate degrees $`0 < q < n`, for every $`m : \mathbb{Z}`, and none at all
+in positive degrees when $`m > -n - 1`. For $`n \ge 1` it shows that the top cohomology
+$`H^n(\mathbb{P}^n_R, \mathcal{O}(m))` is isomorphic to the free $`R`-module on the Laurent
+monomials $`x^e` of degree $`m` all of whose exponents are negative. Together with the computation
+of $`H^0` ({name}`TauCeti.SymmetricAlgebra.free_cohomology_zero_twistingSheaf`) and the vanishing
+above degree $`n` ({name}`Module.Basis.subsingleton_cohomology_proj_of_card_le`), this computes the
+groups $`H^q(\mathbb{P}^n_R, \mathcal{O}(m))` in every degree, and shows that for $`n \ge 1` they
+are finitely generated $`R`-modules. The duality pairing of Hartshorne, Theorem III.5.1(d), is not
+treated here.
 
-The proof computes Čech cohomology for the standard affine cover by the charts `D₊(xᵢ)`, following
-the Stacks Project. On the chart `D₊(x_S)` of a nonempty set `S` of coordinates, with
-`x_S = ∏_{i ∈ S} xᵢ`, the sections of `𝒪(m)` are the Laurent polynomials of degree `m` whose
-monomials `xᵉ` have negative exponents `eᵢ < 0` only for `i ∈ S`: every section is a fraction
-`r / x_Sᵏ`, and since the coordinates are nonzerodivisors two fractions agree exactly when they do
-after cross-multiplication. These identifications are compatible with restriction, so the Čech
-complex of `𝒪(m)` is the Čech complex of the presheaf `S ↦ {Laurent polynomials of degree m with
-negative exponents only in S}` on the finite sets of coordinates.
+The proof computes Čech cohomology for the standard affine cover by the charts $`D_+(x_i)`,
+following the Stacks Project. On the chart $`D_+(x_S)` of a nonempty set $`S` of coordinates, with
+$`x_S = \prod_{i \in S} x_i`, the sections of $`\mathcal{O}(m)` are the Laurent polynomials of
+degree $`m` whose monomials $`x^e` have negative exponents $`e_i < 0` only for $`i \in S`: every
+section is a fraction $`r / x_S^k`, and since the coordinates are nonzerodivisors two fractions
+agree exactly when they do after cross-multiplication. These identifications are compatible with
+restriction, so the Čech complex of $`\mathcal{O}(m)` is the Čech complex of the presheaf
+$`S \mapsto \{\text{Laurent polynomials of degree } m \text{ with negative exponents only in } S\}`
+on the finite sets of coordinates.
 
 The vanishing and top-degree calculation for this Laurent complex are proved in
-`TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.LaurentCech`. Here Leray's theorem
-identifies its cohomology with that of `𝒪(m)`, since every nonempty intersection of standard
-charts is affine. The comparison respects scalar multiplication on chart sections.
+{module}`TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.LaurentCech`. Here Leray's theorem
+identifies its cohomology with that of $`\mathcal{O}(m)`, since every nonempty intersection of
+standard charts is affine. The comparison respects scalar multiplication on chart sections.
 
 ## Main results
 
-* `Module.Basis.subsingleton_cohomology_twistingSheaf_of_lt_card`:
-  `Hᵠ(ℙⁿ_R, 𝒪(m)) = 0` for `0 < q < n` and every `m : ℤ`.
-* `Module.Basis.subsingleton_cohomology_twistingSheaf_of_neg_card_lt`:
-  `Hᵠ(ℙⁿ_R, 𝒪(m)) = 0` for every `q > 0` when `m > -n - 1`.
-* `Module.Basis.cohomologyTopBasis`: for `n ≥ 1` and an ordering of the coordinates, the basis
-  of `Hⁿ(ℙⁿ_R, 𝒪(m))` given by the Laurent monomials with all exponents negative.
-* `Module.Basis.nonempty_linearEquiv_cohomology_top_twistingSheaf`: for `n ≥ 1`,
-  `Hⁿ(ℙⁿ_R, 𝒪(m))` is isomorphic to the free `R`-module on `negativeExponents κ m`.
-* `Module.Basis.free_cohomology_top_twistingSheaf`,
-  `Module.Basis.finite_cohomology_top_twistingSheaf`: for `n ≥ 1`, `Hⁿ(ℙⁿ_R, 𝒪(m))` is a free
-  finitely generated `R`-module.
-* `Module.Basis.finrank_cohomology_top_twistingSheaf`: for `n ≥ 1` and `[Nontrivial R]`,
-  `Hⁿ(ℙⁿ_R, 𝒪(m))` has rank `Nat.card (negativeExponents κ m)`.
-* `Module.Basis.finite_cohomology_twistingSheaf`: for `n ≥ 1`, `Hᵠ(ℙⁿ_R, 𝒪(m))` is a finitely
-  generated `R`-module for every `q` and `m`.
+* {forward}`Module.Basis.subsingleton_cohomology_twistingSheaf_of_lt_card`:
+  $`H^q(\mathbb{P}^n_R, \mathcal{O}(m)) = 0` for $`0 < q < n` and every $`m : \mathbb{Z}`.
+* {forward}`Module.Basis.subsingleton_cohomology_twistingSheaf_of_neg_card_lt`:
+  $`H^q(\mathbb{P}^n_R, \mathcal{O}(m)) = 0` for every $`q > 0` when $`m > -n - 1`.
+* {forward}`Module.Basis.cohomologyTopBasis`: for $`n \ge 1` and an ordering of the coordinates, the
+  basis of $`H^n(\mathbb{P}^n_R, \mathcal{O}(m))` given by the Laurent monomials with all exponents
+  negative.
+* {forward}`Module.Basis.nonempty_linearEquiv_cohomology_top_twistingSheaf`: for $`n \ge 1`,
+  $`H^n(\mathbb{P}^n_R, \mathcal{O}(m))` is isomorphic to the free $`R`-module on
+  $`\operatorname{negativeExponents}(\kappa, m)`.
+* {forward}`Module.Basis.free_cohomology_top_twistingSheaf`,
+  {forward}`Module.Basis.finite_cohomology_top_twistingSheaf`: for $`n \ge 1`,
+  $`H^n(\mathbb{P}^n_R, \mathcal{O}(m))` is a free finitely generated $`R`-module.
+* {forward}`Module.Basis.finrank_cohomology_top_twistingSheaf`: for $`n \ge 1` and
+  {forward_lean}`[Nontrivial R]`, $`H^n(\mathbb{P}^n_R, \mathcal{O}(m))` has rank
+  {forward_lean (ns := TauCeti.SymmetricAlgebra)}`Nat.card (negativeExponents κ m)`.
+* {forward}`Module.Basis.finite_cohomology_twistingSheaf`: for $`n \ge 1`,
+  $`H^q(\mathbb{P}^n_R, \mathcal{O}(m))` is a finitely generated $`R`-module for every $`q` and
+  $`m`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem III.5.1(b) and (c).
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem III.5.1(b) and (c).
 * [Stacks, Lemma 30.8.1 (01XS)](https://stacks.math.columbia.edu/tag/01XS), whose proof
   decomposes the Čech complex of the standard cover by the multidegree of Laurent monomials.
 -/
@@ -89,7 +99,7 @@ section Exponents
 
 variable {κ : Type*}
 
-/-- The indicator exponent of `S`. -/
+/-- The indicator exponent of {lean}`S`. -/
 private def indicatorExponent (S : Finset κ) : κ →₀ ℕ := ∑ i ∈ S, Finsupp.single i 1
 
 section Decidable
@@ -100,7 +110,7 @@ private lemma indicatorExponent_apply (S : Finset κ) (i : κ) :
     indicatorExponent S i = if i ∈ S then 1 else 0 := by
   simp [indicatorExponent, Finsupp.single_apply]
 
-/-- The Laurent exponent `d - k 1_S` of the monomial `xᵈ / (∏_{i ∈ S} xᵢ)ᵏ`. -/
+/-- The Laurent exponent $`d - k 1_S` of the monomial $`x^d / (\prod_{i \in S} x_i)^k`. -/
 private def shiftExponent (S : Finset κ) (k : ℕ) (d : κ →₀ ℕ) : κ → ℤ :=
   fun i ↦ d i - if i ∈ S then (k : ℤ) else 0
 
@@ -116,7 +126,7 @@ private lemma nonneg_of_negSupport_subset {S : Finset κ} {e : κ → ℤ}
     (he : negSupport e ⊆ S) {i : κ} (hi : i ∉ S) : 0 ≤ e i :=
   not_lt.1 fun h ↦ hi (he (mem_negSupport.2 h))
 
-/-- A nonnegative bound `j` satisfying `0 ≤ e i + j` for every coordinate `i`. -/
+/-- A nonnegative bound $`j` satisfying $`0 \le e i + j` for every coordinate $`i`. -/
 private def exponentBound (e : κ → ℤ) : ℕ := ∑ i, (-e i).toNat
 
 private lemma le_exponentBound (e : κ → ℤ) (i : κ) : 0 ≤ e i + exponentBound e := by
@@ -126,8 +136,8 @@ private lemma le_exponentBound (e : κ → ℤ) (i : κ) : 0 ≤ e i + exponentB
 
 variable [DecidableEq κ]
 
-/-- The exponent of the numerator of the Laurent monomial `xᵉ` written over the denominator
-`(∏_{i ∈ S} xᵢ)ʲ`. -/
+/-- The exponent of the numerator of the Laurent monomial $`x^e` written over the denominator
+$`(\prod_{i \in S} x_i)^j`. -/
 private def numeratorExponent (e : κ → ℤ) (S : Finset κ) (j : ℕ) : κ →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun i ↦ (e i + if i ∈ S then (j : ℤ) else 0).toNat
 
@@ -185,7 +195,7 @@ variable {R M : Type u} [CommRing R] [AddCommMonoid M] [Module R M] {κ : Type u
 
 local notation "𝒜" => homogeneousSubmodule R M
 
-/-- The product of the coordinates indexed by `S`. -/
+/-- The product of the coordinates indexed by {lean}`S`. -/
 private def coordProd (S : Finset κ) : _root_.SymmetricAlgebra R M := ∏ i ∈ S, ι R M (b i)
 
 private lemma coordProd_mem (S : Finset κ) : coordProd b S ∈ 𝒜 S.card := by
@@ -230,9 +240,9 @@ variable {R M : Type u} [CommRing R] [AddCommMonoid M] [Module R M]
 local notation "𝒜" => homogeneousSubmodule R M
 
 variable (m) in
-/-- The section `c xᵉ` of `𝒪(m)` over the standard open `D₊(∏_{i ∈ S} xᵢ)`, for a Laurent
-exponent `e` of degree `m` that is negative only in coordinates of `S`, written as the fraction
-`c x^{e + j 1_S} / (∏_{i ∈ S} xᵢ)ʲ`. -/
+/-- The section $`c x^e` of $`\mathcal{O}(m)` over the standard open $`D_+(\prod_{i \in S} x_i)`,
+for a Laurent exponent {lean}`e` of degree {lean}`m` that is negative only in coordinates of
+{lean}`S`, written as the fraction $`c x^{e + j 1_S} / (\prod_{i \in S} x_i)^j`. -/
 private def chartSection (S : Finset κ) {e : κ → ℤ} (he : e ∈ chartExponents m S) (j : ℕ)
     (hj : ∀ i ∈ S, 0 ≤ e i + j) (c : R) :
     Γ(Proj.twistingSheaf 𝒜 m, Proj.basicOpen 𝒜 (coordProd b S)) :=
@@ -244,8 +254,8 @@ private def chartSection (S : Finset κ) {e : κ → ℤ} (he : e ∈ chartExpon
     (by simpa [mul_comm] using SetLike.pow_mem_graded j (coordProd_mem b S))
     _ (Proj.le_basicOpen_pow 𝒜 (coordProd b S) j)
 
-/-- The two ways of writing the Laurent monomial `xᵉ` as a fraction with denominators the powers of
-coordinate products agree after cross-multiplication. -/
+/-- The two ways of writing the Laurent monomial $`x^e` as a fraction with denominators the powers
+of coordinate products agree after cross-multiplication. -/
 private lemma coordProd_pow_mul_symmetricAlgebra {S S' : Finset κ} {e : κ → ℤ}
     (he : e ∈ chartExponents m S) (he' : e ∈ chartExponents m S') {j j' : ℕ}
     (hj : ∀ i ∈ S, 0 ≤ e i + j) (hj' : ∀ i ∈ S', 0 ≤ e i + j') (c : R) :
@@ -263,7 +273,7 @@ private lemma coordProd_pow_mul_symmetricAlgebra {S S' : Finset κ} {e : κ → 
     coe_numeratorExponent (mem_chartExponents.mp he').2 hj']
   split_ifs <;> push_cast <;> ring
 
-/-- The restriction of the Laurent monomial `c xᵉ` from one standard open to a smaller one is
+/-- The restriction of the Laurent monomial $`c x^e` from one standard open to a smaller one is
 the same Laurent monomial, whatever denominators are used to write it. -/
 private lemma res_chartSection {S S' : Finset κ}
     (h : Proj.basicOpen 𝒜 (coordProd b S') ≤ Proj.basicOpen 𝒜 (coordProd b S)) {e : κ → ℤ}
@@ -274,7 +284,7 @@ private lemma res_chartSection {S S' : Finset κ}
   rw [chartSection, Proj.twistingSheaf.res_const]
   exact Proj.twistingSheaf.const_ext (coordProd_pow_mul_symmetricAlgebra b he he' hj hj' c)
 
-/-- The Laurent monomial `c xᵉ` does not depend on the power of the coordinate product used as
+/-- The Laurent monomial $`c x^e` does not depend on the power of the coordinate product used as
 its denominator. -/
 private lemma chartSection_congr {S : Finset κ} {e : κ → ℤ} (he : e ∈ chartExponents m S) {j j' : ℕ}
     (hj : ∀ i ∈ S, 0 ≤ e i + j) (hj' : ∀ i ∈ S, 0 ≤ e i + j') (c : R) :
@@ -282,8 +292,9 @@ private lemma chartSection_congr {S : Finset κ} {e : κ → ℤ} (he : e ∈ ch
   Proj.twistingSheaf.const_ext (coordProd_pow_mul_symmetricAlgebra b he he hj hj' c)
 
 variable (m) in
-/-- The additive map `c ↦ c xᵉ` into the sections of `𝒪(m)` over `D₊(∏_{i ∈ S} xᵢ)`, which
-vanishes unless `e` is a Laurent exponent of degree `m` negative only in coordinates of `S`. -/
+/-- The additive map $`c \mapsto c x^e` into the sections of $`\mathcal{O}(m)` over
+$`D_+(\prod_{i \in S} x_i)`, which vanishes unless {lean}`e` is a Laurent exponent of degree
+{lean}`m` negative only in coordinates of {lean}`S`. -/
 private def chartSectionHom (S : Finset κ) (e : κ → ℤ) :
     R →+ Γ(Proj.twistingSheaf 𝒜 m, Proj.basicOpen 𝒜 (coordProd b S)) :=
   if he : e ∈ chartExponents m S then
@@ -301,8 +312,9 @@ private lemma chartSectionHom_apply {S : Finset κ} {e : κ → ℤ} (he : e ∈
   exact chartSection_congr b he _ hj c
 
 variable (m) in
-/-- The additive map from the Laurent polynomials of degree `m` whose monomials are negative only
-in coordinates of `S` to the sections of `𝒪(m)` over `D₊(∏_{i ∈ S} xᵢ)`. -/
+/-- The additive map from the Laurent polynomials of degree {lean}`m` whose monomials are negative
+only in coordinates of {lean}`S` to the sections of $`\mathcal{O}(m)` over
+$`D_+(\prod_{i \in S} x_i)`. -/
 private def chartSectionsHom (S : Finset κ) :
     Finsupp.supported R R (chartExponents m S) →+
       Γ(Proj.twistingSheaf 𝒜 m, Proj.basicOpen 𝒜 (coordProd b S)) :=
@@ -377,7 +389,7 @@ private lemma chartSectionsHom_injective {S : Finset κ} (hS : S.Nonempty) :
     · exact fun h ↦ (h he₀).elim
   · simpa using he₀
 
-/-- On a nonempty chart, every section of `𝒪(m)` is a Laurent polynomial. -/
+/-- On a nonempty chart, every section of $`\mathcal{O}(m)` is a Laurent polynomial. -/
 private lemma chartSectionsHom_surjective {S : Finset κ} (hS : S.Nonempty) :
     Function.Surjective (chartSectionsHom b m S) := by
   intro s
@@ -415,7 +427,8 @@ private lemma chartSectionsHom_surjective {S : Finset κ} (hS : S.Nonempty) :
   rw [numeratorExponent_shiftExponent]
 
 variable (m) in
-/-- The Laurent monomial `(r c) xᵉ` is the multiple of `c xᵉ` by the constant function `r`. -/
+/-- The Laurent monomial $`(r c) x^e` is the multiple of $`c x^e` by the constant function
+{lean}`r`. -/
 private lemma chartSectionHom_mul (S : Finset κ) (e : κ → ℤ) (r c : R) :
     chartSectionHom b m S e (r * c) =
       (Proj 𝒜).presheaf.map (Proj.basicOpen 𝒜 (coordProd b S)).leTop.op
@@ -459,14 +472,15 @@ variable {R M : Type u} [CommRing R] [AddCommMonoid M] [Module R M] {κ : Type u
 
 local notation "𝒜" => homogeneousSubmodule R M
 
-/-- The standard opens `D₊(∏_{i ∈ S} xᵢ)`, as a functor on the finite sets of coordinates ordered
-by reverse inclusion; the empty set goes to the whole space. -/
+/-- The standard opens $`D_+(\prod_{i \in S} x_i)`, as a functor on the finite sets of coordinates
+ordered by reverse inclusion; the empty set goes to the whole space. -/
 private def chartFunctor : (Finset κ)ᵒᵈ ⥤ (Proj 𝒜).Opens :=
   Monotone.functor (f := fun S ↦ Proj.basicOpen 𝒜 (coordProd b (ofDual S))) fun S S' h ↦ by
     simp only [basicOpen_coordProd]
     exact Finset.inf_mono h
 
-/-- The standard affine open cover `{D₊(xᵢ)}_{i ∈ κ}` of `Proj (Sym M)`. -/
+/-- The standard affine open cover $`\{D_+(x_i)\}_{i \in \kappa}` of
+$`\operatorname{Proj}(\operatorname{Sym} M)`. -/
 private abbrev chartCover (i : κ) : (Proj 𝒜).Opens := (chartFunctor b).obj (coordCover κ i)
 
 private lemma chartFunctor_obj (S : (Finset κ)ᵒᵈ) :
@@ -511,15 +525,16 @@ variable {R M : Type u} [CommRing R] [AddCommMonoid M] [Module R M] {κ : Type u
 
 local notation "𝒜" => homogeneousSubmodule R M
 
-/-- The sections of `𝒪(m)` as a presheaf of abelian groups. -/
+/-- The sections of $`\mathcal{O}(m)` as a presheaf of abelian groups. -/
 private abbrev sectionsPresheaf : (Proj 𝒜).Opensᵒᵖ ⥤ AddCommGrpCat.{u} :=
   ((SheafOfModules.toSheaf (Proj 𝒜).ringCatSheaf).obj (Proj.twistingSheaf 𝒜 m)).obj
 
-/-- Multiplication by the constant function `r` on `𝒪(m)`. -/
+/-- Multiplication by the constant function {lean}`r` on $`\mathcal{O}(m)`. -/
 private abbrev twistingSheafSmul (r : R) : Proj.twistingSheaf 𝒜 m ⟶ Proj.twistingSheaf 𝒜 m :=
   (Proj.twistingSheaf 𝒜 m).globalSectionsSmul (baseRingToGlobalSections R (Proj 𝒜) r)
 
-/-- Leray's isomorphism between Čech cohomology for the standard cover and cohomology of `𝒪(m)`. -/
+/-- Leray's isomorphism between Čech cohomology for the standard cover and cohomology of
+$`\mathcal{O}(m)`. -/
 private abbrev lerayIso (q : ℕ) :
     ((cechComplexFunctor (chartCover b)).obj (sectionsPresheaf (R := R) (M := M) m)).homology q ≅
       AddCommGrpCat.of (Cohomology (Proj.twistingSheaf 𝒜 m) q) :=
@@ -527,7 +542,7 @@ private abbrev lerayIso (q : ℕ) :
     (iSup_chartCover b) (Proj.twistingSheaf 𝒜 m) q
 
 open scoped Classical in
-/-- Reindexing the Čech complex from the open cover `chartCover b` to finite sets of
+/-- Reindexing the Čech complex from the open cover {lean}`chartCover b` to finite sets of
 coordinates. -/
 private abbrev cechCompIso :=
   cechComplexCompIso (chartFunctor b) (coordCover κ) (sectionsPresheaf (R := R) (M := M) m)
@@ -535,7 +550,7 @@ private abbrev cechCompIso :=
 
 variable [Fintype κ] [DecidableEq κ]
 
-/-- Laurent polynomials as sections of `𝒪(m)` over the standard opens. -/
+/-- Laurent polynomials as sections of $`\mathcal{O}(m)` over the standard opens. -/
 private def laurentToSections :
     LaurentCech.presheaf (R := R) (κ := κ) m ⟶
       (chartFunctor b).op ⋙ sectionsPresheaf (R := R) (M := M) m where
@@ -572,8 +587,8 @@ private lemma isIso_cechComplexFunctor_map_laurentToSections :
     exact Pi.map_isIso _
   exact HomologicalComplex.Hom.isIso_of_components _
 
-/-- The cohomology of `𝒪(m)` is the Čech cohomology of the Laurent polynomials, by Leray's theorem
-for the standard cover and the description of the sections over the charts. -/
+/-- The cohomology of $`\mathcal{O}(m)` is the Čech cohomology of the Laurent polynomials, by
+Leray's theorem for the standard cover and the description of the sections over the charts. -/
 private def cohomologyIsoHomologyLaurentCech (q : ℕ) :
     AddCommGrpCat.of (Cohomology (Proj.twistingSheaf 𝒜 m) q) ≅
       (LaurentCech.complex (R := R) (κ := κ) m).homology q :=
@@ -599,7 +614,7 @@ private lemma laurentSmul_comp_laurentToSections (r : R) :
     rw [globalSectionsSmul_app]
     rfl)
 
-/-- The comparison of the cohomology of `𝒪(m)` with the Čech cohomology of the Laurent
+/-- The comparison of the cohomology of $`\mathcal{O}(m)` with the Čech cohomology of the Laurent
 polynomials is natural for compatible sheaf and Laurent morphisms. -/
 private lemma cohomologyIsoHomologyLaurentCech_naturality {m' : ℤ}
     (φ : Proj.twistingSheaf 𝒜 m ⟶ Proj.twistingSheaf 𝒜 m')
@@ -656,8 +671,8 @@ private lemma cohomologyIsoHomologyLaurentCech_naturality {m' : ℤ}
   erw [← Category.assoc _ (lerayIso b m' q).inv, h₁, Category.assoc,
     ← Category.assoc (HomologicalComplex.homologyMap _ q), h₂, Category.assoc, h₃]
 
-/-- The comparison of the cohomology of `𝒪(m)` with the Čech cohomology of the Laurent polynomials
-is linear over the base ring. -/
+/-- The comparison of the cohomology of $`\mathcal{O}(m)` with the Čech cohomology of the Laurent
+polynomials is linear over the base ring. -/
 private lemma cohomologyIsoHomologyLaurentCech_hom_smul (q : ℕ) (r : R)
     (x : Cohomology (Proj.twistingSheaf 𝒜 m) q) :
     (cohomologyIsoHomologyLaurentCech b m q).hom (r • x) =
@@ -673,8 +688,8 @@ private lemma cohomologyIsoHomologyLaurentCech_hom_smul (q : ℕ) (r : R)
   simpa only [ConcreteCategory.comp_apply, cohomologyMapBaseLinear_apply, ← cohomology_smul,
     ← base_smul_cohomology] using h
 
-/-- The top cohomology of `𝒪(m)` as an `R`-module, for an index type in the universe of the
-ring. -/
+/-- The top cohomology of $`\mathcal{O}(m)` as an {lean}`R`-module, for an index type in the
+universe of the ring. -/
 private def cohomologyTopLinearEquivAux {n : ℕ} (e : κ ≃ Fin (n + 2)) :
     Cohomology (Proj.twistingSheaf 𝒜 m) (n + 1) ≃ₗ[R] (negativeExponents κ m →₀ R) :=
   { (cohomologyIsoHomologyLaurentCech b m (n + 1) ≪≫
@@ -696,8 +711,8 @@ variable {R M : Type u} [CommRing R] [AddCommMonoid M] [Module R M]
 
 local notation "𝒜" => homogeneousSubmodule R M
 
-/-- The cohomology of `𝒪(m)` in degree `q > 0` vanishes when `q < n` or `m > -n - 1`, for an index
-type in the universe of the ring. -/
+/-- The cohomology of $`\mathcal{O}(m)` in degree $`q > 0` vanishes when $`q < n` or $`m > -n - 1`,
+for an index type in the universe of the ring. -/
 private theorem subsingleton_cohomology_twistingSheaf_aux {κ : Type u} [Fintype κ]
     (b : Module.Basis κ R M) {m : ℤ} {q : ℕ} (hq : 0 < q)
     (h : q + 1 < Fintype.card κ ∨ -(Fintype.card κ : ℤ) < m) :
@@ -707,8 +722,8 @@ private theorem subsingleton_cohomology_twistingSheaf_aux {κ : Type u} [Fintype
     ((isZero_homology (R := R) (κ := κ) m hq h).of_iso
       (cohomologyIsoHomologyLaurentCech b m q))
 
-/-- The cohomology of `𝒪(m)` on projective space vanishes in degree `q > 0` when `q < n` or
-`m > -n - 1`, for a basis indexed by a finite type in any universe. -/
+/-- The cohomology of $`\mathcal{O}(m)` on projective space vanishes in degree $`q > 0` when
+$`q < n` or $`m > -n - 1`, for a basis indexed by a finite type in any universe. -/
 private theorem subsingleton_cohomology_twistingSheaf_of_or {κ : Type*} [Fintype κ]
     (b : Module.Basis κ R M) (m : ℤ) {q : ℕ} (hq : 0 < q)
     (h : q + 1 < Fintype.card κ ∨ -(Fintype.card κ : ℤ) < m) :
@@ -732,32 +747,38 @@ variable {R M : Type u} [CommRing R] [AddCommMonoid M] [Module R M]
 
 local notation "𝒜" => TauCeti.SymmetricAlgebra.homogeneousSubmodule R M
 
-/-- **The intermediate cohomology of the twisting sheaves on projective space vanishes.** Let `M`
-be a free `R`-module with a finite basis indexed by `κ`, so that `Proj (Sym M)` is projective space
-of dimension `n = card κ - 1` over `R`. Then `Hᵠ(Proj (Sym M), 𝒪(m)) = 0` for `0 < q < n` and every
-`m : ℤ`, over any commutative ring `R`. -/
+/-- *The intermediate cohomology of the twisting sheaves on projective space vanishes.* Let
+{lean}`M` be a free {lean}`R`-module with a finite basis indexed by {lean}`κ`, so that
+$`\operatorname{Proj}(\operatorname{Sym} M)` is projective space of dimension
+$`n = \operatorname{card} \kappa - 1` over {lean}`R`. Then
+$`H^q(\operatorname{Proj}(\operatorname{Sym} M), \mathcal{O}(m)) = 0` for $`0 < q < n` and every
+$`m : \mathbb{Z}`, over any commutative ring {lean}`R`. -/
 theorem subsingleton_cohomology_twistingSheaf_of_lt_card {κ : Type*} [Fintype κ]
     (b : Module.Basis κ R M) (m : ℤ) {q : ℕ} (hq : 0 < q) (hqκ : q + 1 < Fintype.card κ) :
     Subsingleton (Cohomology (Proj.twistingSheaf 𝒜 m) q) :=
   subsingleton_cohomology_twistingSheaf_of_or b m hq (.inl hqκ)
 
-/-- **The twisting sheaves `𝒪(m)` with `m ≥ -n` on projective space have no higher cohomology.**
-Let `M` be a free `R`-module with a finite basis indexed by `κ`, so that `Proj (Sym M)` is
-projective space of dimension `n = card κ - 1` over `R`. If `m > -n - 1`, then
-`Hᵠ(Proj (Sym M), 𝒪(m)) = 0` for every `q > 0`, over any commutative ring `R`. -/
+/-- *The twisting sheaves $`\mathcal{O}(m)` with $`m \ge -n` on projective space have no higher
+cohomology.* Let {lean}`M` be a free {lean}`R`-module with a finite basis indexed by {lean}`κ`, so
+that $`\operatorname{Proj}(\operatorname{Sym} M)` is projective space of dimension
+$`n = \operatorname{card} \kappa - 1` over {lean}`R`. If $`m > -n - 1`, then
+$`H^q(\operatorname{Proj}(\operatorname{Sym} M), \mathcal{O}(m)) = 0` for every $`q > 0`, over any
+commutative ring {lean}`R`. -/
 theorem subsingleton_cohomology_twistingSheaf_of_neg_card_lt {κ : Type*} [Fintype κ]
     (b : Module.Basis κ R M) {m : ℤ} (hm : -(Fintype.card κ : ℤ) < m) {q : ℕ} (hq : 0 < q) :
     Subsingleton (Cohomology (Proj.twistingSheaf 𝒜 m) q) :=
   subsingleton_cohomology_twistingSheaf_of_or b m hq (.inr hm)
 
-/-- **The basis of Laurent monomials of the top cohomology of projective space.** Let `M` be a free
-`R`-module with a basis `x₀, …, x_{n+1}` indexed by `κ` and ordered by `e : κ ≃ Fin (n + 2)`, so
-that `Proj (Sym M)` is projective space of dimension `n + 1` over `R`. The top cohomology
-`H^{n+1}(𝒪(m))` is free on the Laurent monomials `xᵉ` of degree `m` all of whose exponents are
-negative: the basis vector indexed by `xᵉ` is the class of the alternating Čech cocycle of the
-standard cover by the charts `D₊(xᵢ)` taking the value `xᵉ` on the intersection of all the charts
-listed in the order `e`. Multiplication by a monomial shifts the exponents
-(`Module.Basis.cohomologyTopBasis_repr_cohomologyMul`). -/
+/-- *The basis of Laurent monomials of the top cohomology of projective space.* Let {lean}`M` be a
+free {lean}`R`-module with a basis $`x_0, \ldots, x_{n+1}` indexed by {lean}`κ` and ordered by
+{lean}`e : κ ≃ Fin (n + 2)`, so that $`\operatorname{Proj}(\operatorname{Sym} M)` is projective
+space of dimension $`n + 1` over {lean}`R`. The top cohomology $`H^{n+1}(\mathcal{O}(m))` is free on
+the Laurent monomials $`x^e` of degree {lean}`m` all of whose exponents are negative: the basis
+vector indexed by $`x^e` is the class of the alternating Čech cocycle of the standard cover by the
+charts $`D_+(x_i)` taking the value $`x^e` on the intersection of all the charts listed in the order
+{lean}`e`. Multiplication by a monomial shifts the exponents
+({name (scope := "TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.Duality")}`Module.Basis.cohomologyTopBasis_repr_cohomologyMul`).
+-/
 def cohomologyTopBasis {κ : Type*} [Fintype κ] (b : Module.Basis κ R M) {n : ℕ}
     (e : κ ≃ Fin (n + 2)) (m : ℤ) :
     Module.Basis (negativeExponents κ m) R (Cohomology (Proj.twistingSheaf 𝒜 m) (n + 1)) :=
@@ -767,7 +788,7 @@ def cohomologyTopBasis {κ : Type*} [Fintype κ] (b : Module.Basis κ R M) {n : 
       (negativeExponentsCongr (e.trans Equiv.ulift.symm) m).symm
 
 /-- The coordinates in the Laurent monomial basis are those of the Čech computation after
-reindexing the coordinates by `ULift (Fin (n + 2))`. -/
+reindexing the coordinates by {lean}`ULift (Fin (n + 2))`. -/
 private lemma cohomologyTopBasis_repr_apply {κ : Type*} [Fintype κ] (b : Module.Basis κ R M)
     {n : ℕ} (e : κ ≃ Fin (n + 2)) (m : ℤ) (x : Cohomology (Proj.twistingSheaf 𝒜 m) (n + 1))
     (p : negativeExponents κ m) :
@@ -776,37 +797,38 @@ private lemma cohomologyTopBasis_repr_apply {κ : Type*} [Fintype κ] (b : Modul
         (negativeExponentsCongr (e.trans Equiv.ulift.symm) m p) := by
   rw [cohomologyTopBasis, repr_reindex_apply, Equiv.symm_symm]
 
-/-- **The top cohomology of the twisting sheaves on projective space.** Let `M` be a free `R`-module
-with a basis `x₀, …, x_{n+1}` indexed by `κ`, so that `Proj (Sym M)` is projective space of
-dimension `n + 1 ≥ 1` over `R`. Then `H^{n+1}(Proj (Sym M), 𝒪(m))` is isomorphic, as an `R`-module,
-to the free `R`-module on the Laurent monomials `xᵉ` of degree `m` all of whose exponents are
-negative, over any commutative ring `R`. No isomorphism is singled out: the one constructed in the
-proof depends on an ordering of the coordinates. -/
+/-- *The top cohomology of the twisting sheaves on projective space.* Let {lean}`M` be a free
+{lean}`R`-module with a basis $`x_0, \ldots, x_{n+1}` indexed by {lean}`κ`, so that
+$`\operatorname{Proj}(\operatorname{Sym} M)` is projective space of dimension $`n + 1 \ge 1` over
+{lean}`R`. Then $`H^{n+1}(\operatorname{Proj}(\operatorname{Sym} M), \mathcal{O}(m))` is isomorphic,
+as an {lean}`R`-module, to the free {lean}`R`-module on the Laurent monomials $`x^e` of degree
+{lean}`m` all of whose exponents are negative, over any commutative ring {lean}`R`. No isomorphism
+is singled out: the one constructed in the proof depends on an ordering of the coordinates. -/
 theorem nonempty_linearEquiv_cohomology_top_twistingSheaf {κ : Type*} [Fintype κ]
     (b : Module.Basis κ R M) (m : ℤ) {n : ℕ} (hn : Fintype.card κ = n + 2) :
     Nonempty (Cohomology (Proj.twistingSheaf 𝒜 m) (n + 1) ≃ₗ[R] (negativeExponents κ m →₀ R)) :=
   ⟨(b.cohomologyTopBasis (Fintype.equivFinOfCardEq hn) m).repr⟩
 
-/-- The top cohomology `H^{n+1}(ℙ^{n+1}_R, 𝒪(m))` of a twisting sheaf on projective space is a
-free `R`-module. -/
+/-- The top cohomology $`H^{n+1}(\mathbb{P}^{n+1}_R, \mathcal{O}(m))` of a twisting sheaf on
+projective space is a free {lean}`R`-module. -/
 theorem free_cohomology_top_twistingSheaf {κ : Type*} [Fintype κ] (b : Module.Basis κ R M)
     (m : ℤ) {n : ℕ} (hn : Fintype.card κ = n + 2) :
     Module.Free R (Cohomology (Proj.twistingSheaf 𝒜 m) (n + 1)) :=
   have ⟨φ⟩ := b.nonempty_linearEquiv_cohomology_top_twistingSheaf m hn
   .of_equiv φ.symm
 
-/-- The top cohomology `H^{n+1}(ℙ^{n+1}_R, 𝒪(m))` of a twisting sheaf on projective space is a
-finitely generated `R`-module, since there are finitely many monomials of degree `m` with all
-exponents negative. -/
+/-- The top cohomology $`H^{n+1}(\mathbb{P}^{n+1}_R, \mathcal{O}(m))` of a twisting sheaf on
+projective space is a finitely generated {lean}`R`-module, since there are finitely many monomials
+of degree {lean}`m` with all exponents negative. -/
 theorem finite_cohomology_top_twistingSheaf {κ : Type*} [Fintype κ] (b : Module.Basis κ R M)
     (m : ℤ) {n : ℕ} (hn : Fintype.card κ = n + 2) :
     Module.Finite R (Cohomology (Proj.twistingSheaf 𝒜 m) (n + 1)) :=
   have ⟨φ⟩ := b.nonempty_linearEquiv_cohomology_top_twistingSheaf m hn
   .equiv φ.symm
 
-/-- Over a nontrivial commutative ring `R`, the rank of the top cohomology
-`H^{n+1}(ℙ^{n+1}_R, 𝒪(m))` of a twisting sheaf on projective space is the number of monomials of
-degree `m` with all exponents negative. -/
+/-- Over a nontrivial commutative ring {lean}`R`, the rank of the top cohomology
+$`H^{n+1}(\mathbb{P}^{n+1}_R, \mathcal{O}(m))` of a twisting sheaf on projective space is the number
+of monomials of degree {lean}`m` with all exponents negative. -/
 theorem finrank_cohomology_top_twistingSheaf [Nontrivial R] {κ : Type*} [Fintype κ]
     (b : Module.Basis κ R M) (m : ℤ) {n : ℕ} (hn : Fintype.card κ = n + 2) :
     Module.finrank R (Cohomology (Proj.twistingSheaf 𝒜 m) (n + 1)) =
@@ -815,10 +837,12 @@ theorem finrank_cohomology_top_twistingSheaf [Nontrivial R] {κ : Type*} [Fintyp
   obtain ⟨φ⟩ := b.nonempty_linearEquiv_cohomology_top_twistingSheaf m hn
   rw [φ.finrank_eq, Module.finrank_finsupp_self, Nat.card_eq_fintype_card]
 
-/-- **The cohomology of the twisting sheaves on projective space is finitely generated.** Let `M`
-be a free `R`-module with a finite basis of at least two elements, so that `Proj (Sym M)` is
-projective space of positive dimension over `R`. Then `Hᵠ(Proj (Sym M), 𝒪(m))` is a finitely
-generated `R`-module for every `q` and every `m : ℤ`, over any commutative ring `R`. -/
+/-- *The cohomology of the twisting sheaves on projective space is finitely generated.* Let
+{lean}`M` be a free {lean}`R`-module with a finite basis of at least two elements, so that
+$`\operatorname{Proj}(\operatorname{Sym} M)` is projective space of positive dimension over
+{lean}`R`. Then $`H^q(\operatorname{Proj}(\operatorname{Sym} M), \mathcal{O}(m))` is a finitely
+generated {lean}`R`-module for every {lean}`q` and every $`m : \mathbb{Z}`, over any commutative
+ring {lean}`R`. -/
 theorem finite_cohomology_twistingSheaf {κ : Type*} [Finite κ] [Nontrivial κ]
     (b : Module.Basis κ R M) (m : ℤ) (q : ℕ) :
     Module.Finite R (Cohomology (Proj.twistingSheaf 𝒜 m) q) := by

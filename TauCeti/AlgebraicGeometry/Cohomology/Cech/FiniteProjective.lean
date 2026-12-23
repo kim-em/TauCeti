@@ -14,75 +14,81 @@ import Mathlib.Algebra.Homology.Embedding.ExtendHomotopy
 import TauCeti.Algebra.Homology.Embedding.Extend
 import TauCeti.Algebra.Homology.HomologicalComplex.QuasiIso
 import TauCeti.CategoryTheory.Limits.Shapes.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite projective complex computing the cohomology of every base change
 
-Let `R` be a Noetherian ring, `X` a scheme over `R` and `M` a quasi-coherent sheaf on `X` which
-is flat over `R`, that is whose stalks are flat `R`-modules. Suppose that `X` is covered by
-finitely many opens `U 0, …, U (N - 1)` whose nonempty finite intersections are affine, for
+Let $`R` be a Noetherian ring, $`X` a scheme over $`R` and $`M` a quasi-coherent sheaf on $`X` which
+is flat over $`R`, that is whose stalks are flat $`R`-modules. Suppose that $`X` is covered by
+finitely many opens $`U 0, \ldots, U (N - 1)` whose nonempty finite intersections are affine, for
 instance a finite affine open cover of a quasi-compact scheme with affine diagonal, and that the
-cohomology modules `Hⁿ(X, M)` are finitely generated over `R`, as they are for a coherent sheaf
-on a proper scheme. This file constructs a complex `P` of finitely generated projective
-`R`-modules, concentrated in degrees `0, …, N - 1`, with a morphism `ψ` from `P` to the ordered
-Čech complex of `M` which remains a quasi-isomorphism after every extension of scalars, so that for
-every ring map `R → R'`, with base change `Y = X ×_R R'` and projection `g : Y ⟶ X`,
+cohomology modules $`H^n(X, M)` are finitely generated over $`R`, as they are for a coherent sheaf
+on a proper scheme. This file constructs a complex $`P` of finitely generated projective
+$`R`-modules, concentrated in degrees $`0, \ldots, N - 1`, with a morphism $`\psi` from $`P` to the
+ordered Čech complex of $`M` which remains a quasi-isomorphism after every extension of scalars, so
+that for every ring map $`R \to R'`, with base change $`Y = X \times_R R'` and projection
+$`g : Y \longrightarrow X`,
 
-`Hⁿ(Y, g^* M) ≅ Hⁿ(R' ⊗_R P)` for every `n`
+$`H^n(Y, g^* M) \cong H^n(R' \otimes_R P)` for every $`n`
 
-(`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`). This is the
-complex of Mumford's *Abelian Varieties*, §5, and of Stacks Lemma 0B91: the cohomology of `M` on
-all base changes of `X`, in particular on all its fibres `X ×_R κ(p)`, is computed by one bounded
-complex of finite projective modules. It is the source of the semicontinuity theorem and of the
-theorem on cohomology and base change.
+({forward}`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`). This is
+the complex of Mumford's _Abelian Varieties_, §5, and of Stacks Lemma 0B91: the cohomology of $`M`
+on all base changes of $`X`, in particular on all its fibres $`X \times_R \kappa(p)`, is computed by
+one bounded complex of finite projective modules. It is the source of the semicontinuity theorem and
+of the theorem on cohomology and base change.
 
-The proof feeds the ordered Čech complex of `M` into the algebraic lemma of Mumford and
-Grothendieck, `CochainComplex.exists_quasiIso_finite_projective`. The Čech complex `Č(U, M)` of
-the `R`-modules of sections of `M` consists of flat modules
-(`AlgebraicGeometry.Scheme.Modules.flat_cechComplexFunctor_obj_X_of_flat_stalk`), computes
-`Hⁿ(X, M)` (`AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv`), and after
-extension of scalars to `R'` computes `Hⁿ(Y, g^* M)`
-(`TauCeti.AlgebraicGeometry.Cohomology.Cech.BaseChange`), but it is unbounded. Ordering the
-cover, the ordered Čech complex `Čₒ(U, M)` of strictly increasing tuples vanishes in degrees
-`≥ N` (`TauCeti.CategoryTheory.isZero_strictMonoCechComplexFunctor_obj_X`) and is homotopy
-equivalent to `Č(U, M)` (`TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv`). The
-homotopy equivalence survives extension of scalars, and the terms of `Čₒ(U, M)` are direct
-summands of those of `Č(U, M)`, hence flat. So `Čₒ(U, M)`, extended from `ℕ` to `ℤ`, is a bounded
-complex of flat modules with finitely generated cohomology which computes the cohomology of every
-base change of `M`, and Mumford's lemma replaces it by a finite projective complex compatibly with
-every base change.
+The proof feeds the ordered Čech complex of $`M` into the algebraic lemma of Mumford and
+Grothendieck, {name}`CochainComplex.exists_quasiIso_finite_projective`. The Čech complex
+$`\check{C}(U, M)` of the $`R`-modules of sections of $`M` consists of flat modules
+({name}`AlgebraicGeometry.Scheme.Modules.flat_cechComplexFunctor_obj_X_of_flat_stalk`), computes
+$`H^n(X, M)` ({name}`AlgebraicGeometry.Scheme.Modules.homologyCechComplexLinearEquiv`), and after
+extension of scalars to $`R'` computes $`H^n(Y, g^* M)`
+({module}`TauCeti.AlgebraicGeometry.Cohomology.Cech.BaseChange`), but it is unbounded. Ordering the
+cover, the ordered Čech complex $`\check{C}_o(U, M)` of strictly increasing tuples vanishes in
+degrees $`\ge N` ({name}`TauCeti.CategoryTheory.isZero_strictMonoCechComplexFunctor_obj_X`) and is
+homotopy equivalent to $`\check{C}(U, M)`
+({name}`TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv`). The homotopy equivalence
+survives extension of scalars, and the terms of $`\check{C}_o(U, M)` are direct summands of those of
+$`\check{C}(U, M)`, hence flat. So $`\check{C}_o(U, M)`, extended from $`\mathbb{N}` to
+$`\mathbb{Z}`, is a bounded complex of flat modules with finitely generated cohomology which
+computes the cohomology of every base change of $`M`, and Mumford's lemma replaces it by a finite
+projective complex compatibly with every base change.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.orderedCechComplex`: the ordered Čech complex `Čₒ(U, M)` of
-  `R`-modules, extended to `ℤ`.
-* `TauCeti.AlgebraicGeometry.orderedCechComplexToExtend`: the homotopy equivalence
-  (`TauCeti.AlgebraicGeometry.homotopyEquivalences_orderedCechComplexToExtend`) from `Čₒ(U, M)` to
-  the Čech complex `Č(U, M)` extended to `ℤ`.
+* {forward}`TauCeti.AlgebraicGeometry.orderedCechComplex`: the ordered Čech complex
+  $`\check{C}_o(U, M)` of $`R`-modules, extended to $`\mathbb{Z}`.
+* {forward}`TauCeti.AlgebraicGeometry.orderedCechComplexToExtend`: the homotopy equivalence
+  ({forward}`TauCeti.AlgebraicGeometry.homotopyEquivalences_orderedCechComplexToExtend`) from
+  $`\check{C}_o(U, M)` to the Čech complex $`\check{C}(U, M)` extended to $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.nonempty_linearEquiv_homology_orderedCechComplex` and
-  `TauCeti.AlgebraicGeometry.nonempty_linearEquiv_homology_extendScalars_orderedCechComplex`:
-  `Čₒ(U, M)` computes the cohomology of `M`, and after extension of scalars to `R'` the
-  cohomology of its pullback to `X ×_R R'`.
-* `TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`: the complex
-  `P` above, with the quasi-isomorphism `ψ : P ⟶ Čₒ(U, M)`.
-* `TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback_of_compactSpace`:
+* {forward}`TauCeti.AlgebraicGeometry.nonempty_linearEquiv_homology_orderedCechComplex` and
+  {forward}`TauCeti.AlgebraicGeometry.nonempty_linearEquiv_homology_extendScalars_orderedCechComplex`:
+  $`\check{C}_o(U, M)` computes the cohomology of $`M`, and after extension of scalars to $`R'` the
+  cohomology of its pullback to $`X \times_R R'`.
+* {forward}`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`: the
+  complex $`P` above, with the quasi-isomorphism $`\psi : P \longrightarrow \check{C}_o(U, M)`.
+* {forward}`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback_of_compactSpace`:
   such a complex for a quasi-compact scheme with affine diagonal, built from a finite affine open
   cover.
-* `TauCeti.AlgebraicGeometry.isIso_kernelComparison_cech_of_isIso_kernelComparison_ordered` and
-  `TauCeti.AlgebraicGeometry.epi_kernelComparison_cech_iff_epi_kernelComparison_ordered`: for a
-  complex with a map to `Čₒ(U, M)` which is an isomorphism on `H⁰` before and after extension of
-  scalars, the comparison map of extension of scalars on the kernel of its first differential is
-  an isomorphism, or an epimorphism, exactly when that of `Č(U, M)` is; the two comparison maps
-  are isomorphic as arrows.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_kernelComparison_cech_of_isIso_kernelComparison_ordered`
+  and
+  {forward}`TauCeti.AlgebraicGeometry.epi_kernelComparison_cech_iff_epi_kernelComparison_ordered`:
+  for a complex with a map to $`\check{C}_o(U, M)` which is an isomorphism on $`H^0` before and
+  after extension of scalars, the comparison map of extension of scalars on the kernel of its first
+  differential is an isomorphism, or an epimorphism, exactly when that of $`\check{C}(U, M)` is; the
+  two comparison maps are isomorphic as arrows.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, Tata Institute, 1970, §5, the lemma on cohomology and base
+* D. Mumford, _Abelian Varieties_, Tata Institute, 1970, §5, the lemma on cohomology and base
   change and its proof.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition III.12.2 and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition III.12.2 and
   Lemma III.12.3.
 * [The Stacks Project, Lemma 0B91](https://stacks.math.columbia.edu/tag/0B91).
 -/
@@ -103,17 +109,17 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))] {ι 
   (U : ι → X.Opens) (M : X.Modules)
 
 variable (R) in
-/-- The ordered Čech complex of the `R`-modules of sections of `M` for an ordered family of opens
-`U`, the complex of strictly increasing tuples of members of `U`, extended from `ℕ` to `ℤ` by zero
-in negative degrees. -/
+/-- The ordered Čech complex of the {lean}`R`-modules of sections of {lean}`M` for an ordered family
+of opens {lean}`U`, the complex of strictly increasing tuples of members of {lean}`U`, extended from
+$`\mathbb{N}` to $`\mathbb{Z}` by zero in negative degrees. -/
 abbrev orderedCechComplex [LinearOrder ι] : CochainComplex (ModuleCat.{u} R) ℤ :=
   ((strictMonoCechComplexFunctor U).obj ((sectionsBasePresheafFunctor R).obj M)).extend
     embeddingUpNat
 
 variable (R) in
-/-- The comparison from the ordered Čech complex `Čₒ(U, M)` to the Čech complex `Č(U, M)`, both
-extended from `ℕ` to `ℤ`: the extension of the inverse of
-`TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv`. -/
+/-- The comparison from the ordered Čech complex $`\check{C}_o(U, M)` to the Čech complex
+$`\check{C}(U, M)`, both extended from $`\mathbb{N}` to $`\mathbb{Z}`: the extension of the inverse
+of {name}`TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv`. -/
 def orderedCechComplexToExtend [LinearOrder ι] :
     orderedCechComplex R U M ⟶
       ((cechComplexFunctor U).obj ((sectionsBasePresheafFunctor R).obj M)).extend
@@ -123,8 +129,8 @@ def orderedCechComplexToExtend [LinearOrder ι] :
     embeddingUpNat
 
 variable (R) in
-/-- `orderedCechComplexToExtend` is the extension from `ℕ` to `ℤ` of the inverse of
-`TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv`. -/
+/-- {name}`orderedCechComplexToExtend` is the extension from $`\mathbb{N}` to $`\mathbb{Z}` of the
+inverse of {name}`TauCeti.CategoryTheory.strictMonoCechComplexHomotopyEquiv`. -/
 lemma orderedCechComplexToExtend_def [LinearOrder ι] :
     orderedCechComplexToExtend R U M = HomologicalComplex.extendMap
       (strictMonoCechComplexHomotopyEquiv U ((sectionsBasePresheafFunctor R).obj M)).inv
@@ -139,9 +145,9 @@ lemma homotopyEquivalences_orderedCechComplexToExtend [LinearOrder ι] :
   (HomologicalComplex.homotopyEquivalences_extendMap_iff _ embeddingUpNat).2
     ⟨(strictMonoCechComplexHomotopyEquiv U _).symm, rfl⟩
 
-/-- The ordered Čech complex of a sheaf whose stalks are flat over `R`, for a finite family of
-opens with affine nonempty finite intersections, consists of flat `R`-modules: its terms are direct
-summands of those of the Čech complex. -/
+/-- The ordered Čech complex of a sheaf whose stalks are flat over {lean}`R`, for a finite family of
+opens with affine nonempty finite intersections, consists of flat {lean}`R`-modules: its terms are
+direct summands of those of the Čech complex. -/
 private lemma flat_orderedCechComplex_X [LinearOrder ι] [Finite ι] [M.IsQuasicoherent]
     (hU : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U))
     (hM : ∀ x : X, Module.Flat R (M.presheaf.stalk x)) (i : ℤ) :
@@ -162,7 +168,7 @@ private lemma flat_orderedCechComplex_X [LinearOrder ι] [Finite ι] [M.IsQuasic
   exact Module.Flat.of_linearEquiv
     (HomologicalComplex.extendXIso _ embeddingUpNat (embeddingUpNat_f n)).toLinearEquiv
 
-/-- In degrees at least the number of members of `U`, the ordered Čech complex is zero. -/
+/-- In degrees at least the number of members of {lean}`U`, the ordered Čech complex is zero. -/
 private lemma isStrictlyLE_orderedCechComplex [LinearOrder ι] [Finite ι] :
     (orderedCechComplex R U M).IsStrictlyLE (Nat.card ι - 1) := by
   rw [CochainComplex.isStrictlyLE_iff]
@@ -187,9 +193,9 @@ lemma nonempty_linearEquiv_homology_orderedCechComplex [LinearOrder ι]
       homologyCechComplexLinearEquiv U hU hcover M n⟩
 
 include hU hcover in
-/-- After extension of scalars along any `R → R'`, the ordered Čech complex of a quasi-coherent
+/-- After extension of scalars along any $`R \to R'`, the ordered Čech complex of a quasi-coherent
 sheaf, for a finite cover with affine nonempty finite intersections, computes the cohomology of
-the pullback of the sheaf to the base change `Y = X ×_R R'`. -/
+the pullback of the sheaf to the base change $`Y = X \times_R R'`. -/
 lemma nonempty_linearEquiv_homology_extendScalars_orderedCechComplex [LinearOrder ι]
     [M.IsQuasicoherent] {R' : Type u} [CommRing R'] [Algebra R R'] {Y : Scheme.{u}}
     [Y.Over (Spec (.of R'))] {g : Y ⟶ X}
@@ -218,16 +224,17 @@ lemma nonempty_linearEquiv_homology_extendScalars_orderedCechComplex [LinearOrde
   exact ⟨(e₁ ≪≫ e₂ ≪≫ e₃).toLinearEquiv ≪≫ₗ e⟩
 
 include hU hcover in
-/-- **A finite projective complex computing the cohomology of every base change.** Let `R` be
-a Noetherian ring, `X` a scheme over `R` and `M` a quasi-coherent sheaf on `X` with stalks flat
-over `R`. Let `U` be a finite ordered family of opens covering `X` whose nonempty finite
-intersections are affine, and suppose that every cohomology module `Hⁿ(X, M)` is finitely
-generated over `R`. Then there is a complex `P` of finitely generated projective `R`-modules,
-concentrated in degrees `0` to `N - 1` where `N` is the number of members of `U`, with a morphism
-`ψ : P ⟶ Čₒ(U, M)` to the ordered Čech complex (`TauCeti.AlgebraicGeometry.orderedCechComplex`)
-which remains a quasi-isomorphism after extension of scalars along every ring map `R → R'`. In
-particular, for every base change `Y = X ×_R R'` given as a pullback square, `Hⁿ(Y, g^* M)` is the
-`n`-th cohomology of the complex `R' ⊗_R P` obtained by extension of scalars. -/
+/-- *A finite projective complex computing the cohomology of every base change.* Let {lean}`R` be a
+Noetherian ring, {lean}`X` a scheme over {lean}`R` and {lean}`M` a quasi-coherent sheaf on {lean}`X`
+with stalks flat over {lean}`R`. Let {lean}`U` be a finite ordered family of opens covering
+{lean}`X` whose nonempty finite intersections are affine, and suppose that every cohomology module
+$`H^n(X, M)` is finitely generated over {lean}`R`. Then there is a complex $`P` of finitely
+generated projective {lean}`R`-modules, concentrated in degrees $`0` to $`N - 1` where $`N` is the
+number of members of {lean}`U`, with a morphism $`\psi : P \longrightarrow \check{C}_o(U, M)` to the
+ordered Čech complex ({name}`TauCeti.AlgebraicGeometry.orderedCechComplex`) which remains a
+quasi-isomorphism after extension of scalars along every ring map $`R \to R'`. In particular, for
+every base change $`Y = X \times_R R'` given as a pullback square, $`H^n(Y, g^* M)` is the $`n`-th
+cohomology of the complex $`R' \otimes_R P` obtained by extension of scalars. -/
 theorem exists_finite_projective_complex_cohomology_pullback [LinearOrder ι] [IsNoetherianRing R]
     [M.IsQuasicoherent] (hM : ∀ x : X, Module.Flat R (M.presheaf.stalk x))
     (hfin : ∀ n, Module.Finite R (Cohomology M n)) :
@@ -261,14 +268,15 @@ theorem exists_finite_projective_complex_cohomology_pullback [LinearOrder ι] [I
       ≪≫ₗ e⟩
 
 
-/-- **A finite projective complex computing the cohomology of every base change**, for a
-quasi-compact scheme. Let `R` be a Noetherian ring, `X` a quasi-compact scheme over `R` with affine
-diagonal and `M` a quasi-coherent sheaf on `X` with stalks flat over `R` and finitely generated
-cohomology. Then there is a complex `P` of finitely generated projective `R`-modules,
-concentrated in nonnegative degrees, with `Hⁿ(P) ≅ Hⁿ(X, M)`, such that for every base change
-`Y = X ×_R R'` given as a pullback square, `Hⁿ(Y, g^* M)` is the `n`-th cohomology of `R' ⊗_R P`.
-It is `exists_finite_projective_complex_cohomology_pullback` for an ordered finite affine open
-cover, whose finite intersections are affine as `X` has affine diagonal. -/
+/-- *A finite projective complex computing the cohomology of every base change*, for a quasi-compact
+scheme. Let {lean}`R` be a Noetherian ring, {lean}`X` a quasi-compact scheme over {lean}`R` with
+affine diagonal and {lean}`M` a quasi-coherent sheaf on {lean}`X` with stalks flat over {lean}`R`
+and finitely generated cohomology. Then there is a complex $`P` of finitely generated projective
+{lean}`R`-modules, concentrated in nonnegative degrees, with $`H^n(P) \cong H^n(X, M)`, such that
+for every base change $`Y = X \times_R R'` given as a pullback square, $`H^n(Y, g^* M)` is the
+$`n`-th cohomology of $`R' \otimes_R P`. It is
+{name}`exists_finite_projective_complex_cohomology_pullback` for an ordered finite affine open
+cover, whose finite intersections are affine as {lean}`X` has affine diagonal. -/
 theorem exists_finite_projective_complex_cohomology_pullback_of_compactSpace [IsNoetherianRing R]
     [CompactSpace X] [IsAffineHom (pullback.diagonal (terminal.from X))] [M.IsQuasicoherent]
     (hM : ∀ x : X, Module.Flat R (M.presheaf.stalk x))
@@ -298,12 +306,12 @@ variable {R' : Type u} [CommRing R'] [Algebra R R'] [LinearOrder ι]
   [QuasiIsoAt (((ModuleCat.extendScalars (algebraMap R R')).mapHomologicalComplex
     (.up ℤ)).map ψ) 0]
 
-/-- A nonnegative complex `P` with a map `ψ` to the ordered Čech complex of `M` for `U`, which
-is an isomorphism on degree-zero cohomology before and after extension of scalars along
-`R → R'`, has the same comparison map of extension of scalars on the kernel of the differential
-from degree zero to degree one as the Čech complex of `M` for `U`, up to isomorphism of arrows.
-So extension of scalars preserves one of these kernels, or preserves it up to an epimorphism,
-exactly when it does so for the other. -/
+/-- A nonnegative complex {lean}`P` with a map {lean}`ψ` to the ordered Čech complex of {lean}`M`
+for {lean}`U`, which is an isomorphism on degree-zero cohomology before and after extension of
+scalars along $`R \to R'`, has the same comparison map of extension of scalars on the kernel of the
+differential from degree zero to degree one as the Čech complex of {lean}`M` for {lean}`U`, up to
+isomorphism of arrows. So extension of scalars preserves one of these kernels, or preserves it up to
+an epimorphism, exactly when it does so for the other. -/
 private noncomputable def kernelComparisonCechArrowIso :
     Arrow.mk (kernelComparison (P.d 0 1) (ModuleCat.extendScalars (algebraMap R R'))) ≅
       Arrow.mk (kernelComparison (((cechComplexFunctor U).obj
@@ -345,8 +353,8 @@ theorem isIso_kernelComparison_cech_of_isIso_kernelComparison_ordered
   ((MorphismProperty.isomorphisms _).arrow_mk_iso_iff (kernelComparisonCechArrowIso U M P ψ)).1 ‹_›
 
 include ψ in
-/-- Extension of scalars preserves the kernel of the first differential of the Čech complex up to
-an epimorphism exactly when it does so for a nonnegative complex `P` mapping to the ordered Čech
+/-- Extension of scalars preserves the kernel of the first differential of the Čech complex up to an
+epimorphism exactly when it does so for a nonnegative complex {lean}`P` mapping to the ordered Čech
 complex by a map which is an isomorphism on degree-zero cohomology before and after extension of
 scalars. -/
 theorem epi_kernelComparison_cech_iff_epi_kernelComparison_ordered :

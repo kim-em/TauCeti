@@ -12,30 +12,35 @@ import TauCeti.AlgebraicGeometry.Curves.Node.Cotangent
 import TauCeti.AlgebraicGeometry.IdealSheaf.Conductor.Cokernel
 import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 import TauCeti.RingTheory.Ideal.AffineBlowup.Conductor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conductor of a nodal curve
 
-Let `X` be a nodal curve over a field `k` and `ν : Bl_Σ X ⟶ X` the blowup of its singular
-subscheme `Σ`, the finite morphism that separates the branches at every node
-(`AlgebraicGeometry.Scheme.isFinite_blowupToBase_singularLocus`). This file proves that the
-conductor of `ν`, the annihilator of `ν_* 𝒪 / 𝒪_X`, is exactly the ideal sheaf of `Σ`
-(`AlgebraicGeometry.Scheme.conductor_blowupToBase_singularLocus`). Thus the conductor closed
-subscheme of `X` is `Σ`, and its inverse image in the blowup is the branch scheme of
-`AlgebraicGeometry.Scheme.isPullback_branchScheme`: these are the two closed corners of the
-conductor square along which `X` is recovered from the blowup. The cokernel `ν_* 𝒪 / 𝒪_X` of the
-normalization exact sequence `0 ⟶ 𝒪_X ⟶ ν_* 𝒪 ⟶ ν_* 𝒪 / 𝒪_X ⟶ 0`, whose global sections are
-the correction term in the arithmetic genus of `X`, is annihilated exactly by the ideal of `Σ`.
+Let $`X` be a nodal curve over a field $`k` and $`\nu : \operatorname{Bl}_\Sigma X \to X` the blowup
+of its singular subscheme $`\Sigma`, the finite morphism that separates the branches at every node
+({name}`AlgebraicGeometry.Scheme.isFinite_blowupToBase_singularLocus`). This file proves that the
+conductor of $`\nu`, the annihilator of $`\nu_* \mathcal{O} / \mathcal{O}_X`, is exactly the ideal
+sheaf of $`\Sigma` ({forward}`AlgebraicGeometry.Scheme.conductor_blowupToBase_singularLocus`). Thus
+the conductor closed subscheme of $`X` is $`\Sigma`, and its inverse image in the blowup is the
+branch scheme of {name}`AlgebraicGeometry.Scheme.isPullback_branchScheme`: these are the two closed
+corners of the conductor square along which $`X` is recovered from the blowup. The cokernel
+$`\nu_* \mathcal{O} / \mathcal{O}_X` of the normalization exact sequence
+$`0 \to \mathcal{O}_X \to \nu_* \mathcal{O} \to \nu_* \mathcal{O} / \mathcal{O}_X \to 0`, whose
+global sections are the correction term in the arithmetic genus of $`X`, is annihilated exactly by
+the ideal of $`\Sigma`.
 
 The identification is an equality of ideal sheaves, not only of supports, over an arbitrary field,
 at nonsplit nodes and at self-nodes. It is checked on stalk ideals
-(`AlgebraicGeometry.Scheme.IdealSheafData.le_iff_forall_stalkIdeal_le`). Away from the nodes, `ν` is
-an isomorphism, so the conductor is the unit ideal there. At a node `x`, the local ring `𝒪_{X,x}`
-has maximal ideal `(a, b)` with `b² ∈ a 𝔪`, so the blowup is the single chart `𝒪_{X,x}[𝔪/a]`, whose
-closed fibre has rank two
-(`Algebra.Presentation.exists_etale_tensor_affineBlowup_of_formallyUnramified`). The conductor of
-that chart is then `𝔪` (`TauCeti.conductor_affineBlowup_eq_maximalIdeal`), which is the stalk of the
-singular ideal because `Σ` is unramified over `k`.
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.le_iff_forall_stalkIdeal_le`). Away from the nodes,
+$`\nu` is an isomorphism, so the conductor is the unit ideal there. At a node $`x`, the local ring
+$`\mathcal{O}_{X,x}` has maximal ideal $`(a, b)` with $`b^2 \in a \mathfrak{m}`, so the blowup is
+the single chart $`\mathcal{O}_{X,x}[\mathfrak{m}/a]`, whose closed fibre has rank two
+({name}`Algebra.Presentation.exists_etale_tensor_affineBlowup_of_formallyUnramified`). The conductor
+of that chart is then $`\mathfrak{m}` ({name}`TauCeti.conductor_affineBlowup_eq_maximalIdeal`),
+which is the stalk of the singular ideal because $`\Sigma` is unramified over $`k`.
 
 ## References
 
@@ -92,10 +97,10 @@ private theorem map_conductor_ideal_eq_of_node
     ((IdealSheafData.comap_SpecMap_fromSpec_le_iff U.property φ).mp h.ge)
 
 variable (X) in
-/-- **The conductor of a nodal curve is its singular ideal.** For a nodal curve `X` over a field
-`k`, the conductor of the finite blowup `Bl_Σ X ⟶ X` along the singular subscheme `Σ`, which
-separates the branches at every node, is the ideal sheaf of `Σ`. This holds over any field,
-including at nonsplit nodes and at self-nodes. -/
+/-- *The conductor of a nodal curve is its singular ideal.* For a nodal curve {lean}`X` over a field
+{lean}`k`, the conductor of the finite blowup $`\operatorname{Bl}_\Sigma X \to X` along the singular
+subscheme $`\Sigma`, which separates the branches at every node, is the ideal sheaf of $`\Sigma`.
+This holds over any field, including at nonsplit nodes and at self-nodes. -/
 theorem conductor_blowupToBase_singularLocus
     (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k))) :
     letI := hnodal.syntomic

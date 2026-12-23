@@ -9,44 +9,52 @@ public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.FieldProduc
 public import TauCeti.AlgebraicGeometry.Cohomology.Pullback.Detection
 public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-one cohomology of a product over a field is detected on two slices
 
-Let `K` be a field and `P = X ×_K B` a product of schemes over `K`, with projections
-`pX : P ⟶ X` and `π : P ⟶ B`. Suppose that `X` is quasi-compact and quasi-separated over `K` and
-that `X` and `B` have only constant global functions, `Γ(X, 𝒪) = K = Γ(B, 𝒪)`. Consider two
-slices of `P`:
+Let $`K` be a field and $`P = X \times_K B` a product of schemes over $`K`, with projections
+$`\mathit{pX} : P \longrightarrow X` and $`\pi : P \longrightarrow B`. Suppose that $`X` is
+quasi-compact and quasi-separated over $`K` and that $`X` and $`B` have only constant global
+functions, $`\Gamma(X, \mathcal{O}) = K = \Gamma(B, \mathcal{O})`. Consider two slices of $`P`:
 
-* a section `sX : X ⟶ P` of `pX` lying over a `K`-point `b₀` of `B`, that is, `X × {b₀}`;
-* a section `sB : B ⟶ P` of `π`, for instance `{x₀} × B` for a `K`-point `x₀` of `X`.
+* a section $`\mathit{sX} : X \longrightarrow P` of $`\mathit{pX}` lying over a $`K`-point $`b_0` of
+  $`B`, that is, $`X \times \{b_0\}`;
+* a section $`\mathit{sB} : B \longrightarrow P` of $`\pi`, for instance $`\{x_0\} \times B` for a
+  $`K`-point $`x_0` of $`X`.
 
-Then a class in `H¹(P, 𝒪_P)` whose pullbacks along `sX` and `sB` both vanish is zero
-(`CategoryTheory.IsPullback.eq_zero_of_cohomologyPullback_eq_zero`). Equivalently, the map
-`H¹(X ×_K B, 𝒪) ⟶ H¹(X, sX^* 𝒪) × H¹(B, sB^* 𝒪)` is injective
-(`CategoryTheory.IsPullback.cohomologyPullback_prod_cohomologyPullback_injective`). Both
-hypotheses on global functions hold for proper geometrically integral schemes over `K`
-(`CategoryTheory.IsPullback.eq_zero_of_cohomologyPullback_eq_zero_of_geometricallyIntegral`).
+Then a class in $`H^1(P, \mathcal{O}_P)` whose pullbacks along $`\mathit{sX}` and $`\mathit{sB}`
+both vanish is zero ({forward}`CategoryTheory.IsPullback.eq_zero_of_cohomologyPullback_eq_zero`).
+Equivalently, the map
+$`H^1(X \times_K B, \mathcal{O}) \longrightarrow H^1(X, \mathit{sX}^* \mathcal{O}) \times H^1(B, \mathit{sB}^* \mathcal{O})`
+is injective
+({forward}`CategoryTheory.IsPullback.cohomologyPullback_prod_cohomologyPullback_injective`). Both
+hypotheses on global functions hold for proper geometrically integral schemes over $`K`
+({forward}`CategoryTheory.IsPullback.eq_zero_of_cohomologyPullback_eq_zero_of_geometricallyIntegral`).
 
 This is the injectivity half of the Künneth decomposition
-`H¹(X ×_K B, 𝒪) ≅ H¹(X, 𝒪) ⊕ H¹(B, 𝒪)`. It is the input of the deformation step in the theorem of
-the cube over a field: the obstruction to extending a trivialization of a line bundle on
-`X ×_K B ×_K Spec R` over a small extension of an Artinian ring `R` is a class in
-`H¹(X ×_K B, 𝒪)`, and it vanishes because it vanishes on the slices through the base points.
+$`H^1(X \times_K B, \mathcal{O}) \cong H^1(X, \mathcal{O}) \oplus H^1(B, \mathcal{O})`. It is the
+input of the deformation step in the theorem of the cube over a field: the obstruction to extending
+a trivialization of a line bundle on $`X \times_K B \times_K \operatorname{Spec} R` over a small
+extension of an Artinian ring $`R` is a class in $`H^1(X \times_K B, \mathcal{O})`, and it vanishes
+because it vanishes on the slices through the base points.
 
-The proof combines two facts. By flat base change, a class which is trivial on the slice `sX`
-restricts to zero over `π⁻¹ V` for every affine open `V` of `B`
-(`CategoryTheory.IsPullback.cohomologyOnRes_eq_zero_of_cohomologyOnPullback_eq_zero`). Since
-`Γ(X, 𝒪) = K`, every function on `π⁻¹ W` is pulled back from `W`
-(`TauCeti.AlgebraicGeometry.isIso_app_of_isPullback_of_isIso_appTop`), so a class trivial over
-the affine opens of `B` and along the section `sB` is zero
-(`Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyPullback_eq_zero`, in
-the namespace `AlgebraicGeometry`).
+The proof combines two facts. By flat base change, a class which is trivial on the slice
+$`\mathit{sX}` restricts to zero over $`\pi^{-1} V` for every affine open $`V` of $`B`
+({name}`CategoryTheory.IsPullback.cohomologyOnRes_eq_zero_of_cohomologyOnPullback_eq_zero`). Since
+$`\Gamma(X, \mathcal{O}) = K`, every function on $`\pi^{-1} W` is pulled back from $`W`
+({name}`TauCeti.AlgebraicGeometry.isIso_app_of_isPullback_of_isIso_appTop`), so a class trivial over
+the affine opens of $`B` and along the section $`\mathit{sB}` is zero
+({name (full := AlgebraicGeometry.Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyPullback_eq_zero)}`Scheme.Hom.eq_zero_of_cohomologyOnRes_eq_zero_of_section_of_cohomologyPullback_eq_zero`,
+in the namespace AlgebraicGeometry).
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5, the Künneth formula for `H¹(X × Y, 𝒪)` and its use in the
-  theorem of the cube.
+* D. Mumford, _Abelian Varieties_, §5, the Künneth formula for $`H^1(X \times Y, \mathcal{O})` and
+  its use in the theorem of the cube.
 * [The Stacks Project, Tag 0BF1](https://stacks.math.columbia.edu/tag/0BF1) and
   [Tag 0BF4](https://stacks.math.columbia.edu/tag/0BF4).
 -/
@@ -63,11 +71,13 @@ namespace CategoryTheory.IsPullback
 variable {K : Type u} [Field K] {X B P : Scheme.{u}} {f : X ⟶ Spec (.of K)}
   {b : B ⟶ Spec (.of K)} {pX : P ⟶ X} {π : P ⟶ B}
 
-/-- **`H¹` of a product over a field is detected on two slices.** Let `P = X ×_K B`, where `X` is
-quasi-compact and quasi-separated over the field `K` and `X` and `B` have only constant global
-functions. Let `sX : X ⟶ P` be a section of the first projection lying over a `K`-point `b₀` of
-`B`, and `sB : B ⟶ P` a section of the second projection. A class in `H¹(P, 𝒪_P)` whose pullbacks
-along `sX` and `sB` vanish is zero. -/
+/-- *$`H^1` of a product over a field is detected on two slices.* Let $`P = X \times_K B`, where
+{lean}`X` is quasi-compact and quasi-separated over the field {lean}`K` and {lean}`X` and {lean}`B`
+have only constant global functions. Let {lean}`sX : X ⟶ P` be a section of the first projection
+lying over a {lean}`K`-point {lean}`b₀` of {lean}`B`, and {lean}`sB : B ⟶ P` a section of the second
+projection. A class in $`H^1(P, \mathcal{O}_P)` whose pullbacks along {lean}`sX` and {lean}`sB`
+vanish is zero.
+-/
 theorem eq_zero_of_cohomologyPullback_eq_zero
     (H : IsPullback pX π f b) [QuasiCompact f] [QuasiSeparated f]
     (hf : Function.Surjective f.appTop) (hb : Function.Surjective b.appTop) {sX : X ⟶ P}
@@ -110,9 +120,11 @@ theorem eq_zero_of_cohomologyPullback_eq_zero
     (fun V : B.affineOpens ↦ (V : B.Opens)) (iSup_affineOpens_eq_top B)
     (fun _ _ ↦ (ConcreteCategory.bijective_of_isIso (π.app _)).2) c hV hcB
 
-/-- **`H¹` of a product over a field injects into the cohomology of two slices.** With `P`, `sX`
-and `sB` as in `CategoryTheory.IsPullback.eq_zero_of_cohomologyPullback_eq_zero`, the pair of
-pullbacks `H¹(P, 𝒪_P) ⟶ H¹(X, sX^* 𝒪_P) × H¹(B, sB^* 𝒪_P)` is injective. -/
+/-- *$`H^1` of a product over a field injects into the cohomology of two slices.* With {lean}`P`,
+{lean}`sX` and {lean}`sB` as in
+{name}`CategoryTheory.IsPullback.eq_zero_of_cohomologyPullback_eq_zero`, the pair of pullbacks
+$`H^1(P, \mathcal{O}_P) \longrightarrow H^1(X, \mathit{sX}^* \mathcal{O}_P) \times H^1(B, \mathit{sB}^* \mathcal{O}_P)`
+is injective. -/
 theorem cohomologyPullback_prod_cohomologyPullback_injective
     (H : IsPullback pX π f b) [QuasiCompact f] [QuasiSeparated f]
     (hf : Function.Surjective f.appTop) (hb : Function.Surjective b.appTop) {sX : X ⟶ P}
@@ -124,11 +136,12 @@ theorem cohomologyPullback_prod_cohomologyPullback_injective
     H.eq_zero_of_cohomologyPullback_eq_zero hf hb hsX hsXb hsB (congrArg (·.1) hc)
       (congrArg (·.2) hc)
 
-/-- **`H¹` of a product of proper geometrically integral schemes is detected on two slices.** Let
-`P = X ×_K B` with `X` and `B` universally closed and geometrically integral over the field `K`
-(for instance proper and geometrically integral) and `X` quasi-separated, `sX : X ⟶ P` a section
-of the first projection lying over a `K`-point of `B`, and `sB : B ⟶ P` a section of the second
-projection. A class in `H¹(P, 𝒪_P)` whose pullbacks along `sX` and `sB` vanish is zero. -/
+/-- *$`H^1` of a product of proper geometrically integral schemes is detected on two slices.* Let
+$`P = X \times_K B` with {lean}`X` and {lean}`B` universally closed and geometrically integral over
+the field {lean}`K` (for instance proper and geometrically integral) and {lean}`X` quasi-separated,
+{lean}`sX : X ⟶ P` a section of the first projection lying over a {lean}`K`-point of {lean}`B`, and
+{lean}`sB : B ⟶ P` a section of the second projection. A class in $`H^1(P, \mathcal{O}_P)` whose
+pullbacks along {lean}`sX` and {lean}`sB` vanish is zero. -/
 theorem eq_zero_of_cohomologyPullback_eq_zero_of_geometricallyIntegral
     (H : IsPullback pX π f b) [UniversallyClosed f] [QuasiSeparated f] [GeometricallyIntegral f]
     [UniversallyClosed b] [GeometricallyIntegral b] {sX : X ⟶ P} (hsX : sX ≫ pX = 𝟙 X)

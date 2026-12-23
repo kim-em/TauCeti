@@ -7,21 +7,25 @@ module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.Genus
 public import TauCeti.AlgebraicGeometry.Geometrically.GlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus and Euler characteristic of geometrically connected schemes
 
-`Scheme.genus_eq_iff_eulerCharBelow_trivial_eq` recovers the genus of a geometrically connected,
-geometrically reduced scheme over a field from the degree-`2` Euler characteristic of its
-structure sheaf, provided `H¹(X, 𝒪_X)` is finite-dimensional. It requires universal closedness
-rather than properness and applies in particular to proper geometric fibres with finite-dimensional
-`H¹`.
+{forward (full := AlgebraicGeometry.Scheme.genus_eq_iff_eulerCharBelow_trivial_eq)}`Scheme.genus_eq_iff_eulerCharBelow_trivial_eq`
+recovers the genus of a geometrically connected, geometrically reduced scheme over a field from the
+degree-$`2` Euler characteristic of its structure sheaf, provided $`H^1(X, \mathcal{O}_X)` is
+finite-dimensional. It requires universal closedness rather than properness and applies in
+particular to proper geometric fibres with finite-dimensional $`H^1`.
 
-This extends the comparison in `eulerCharBelow_trivial_eq_one_sub_genus_of_geometricallyIntegral`.
-`Scheme.baseRingToGlobalSections_bijective_of_geometricallyReduced_of_geometricallyConnected`
-identifies the global functions with the constants. Thus `dim H⁰ = 1`, and
-`eulerCharBelow_trivial_eq_one_sub_genus_of_surjective` gives the truncated Euler characteristic
-`1 - g` when the genus is `g`.
+This extends the comparison in
+{name (scope := "TauCeti.AlgebraicGeometry.Cohomology.Genus.GeometricallyIntegral")}`TauCeti.AlgebraicGeometry.eulerCharBelow_trivial_eq_one_sub_genus_of_geometricallyIntegral`.
+{name (full := AlgebraicGeometry.Scheme.baseRingToGlobalSections_bijective_of_geometricallyReduced_of_geometricallyConnected)}`Scheme.baseRingToGlobalSections_bijective_of_geometricallyReduced_of_geometricallyConnected`
+identifies the global functions with the constants. Thus $`\dim H^0 = 1`, and
+{name (full := TauCeti.AlgebraicGeometry.eulerCharBelow_trivial_eq_one_sub_genus_of_surjective)}`eulerCharBelow_trivial_eq_one_sub_genus_of_surjective`
+gives the truncated Euler characteristic $`1 - g` when the genus is $`g`.
 -/
 
 public section
@@ -32,9 +36,9 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- For a universally closed, geometrically connected and geometrically
-reduced scheme over a field `k` with finite-dimensional `H¹(X, 𝒪_X)`, the genus is `g`
-exactly when the truncated Euler characteristic `dim H⁰ - dim H¹` is `1 - g`. -/
+/-- For a universally closed, geometrically connected and geometrically reduced scheme over a field
+{lean}`k` with finite-dimensional $`H^1(X, \mathcal{O}_X)`, the genus is {lean}`g` exactly when the
+truncated Euler characteristic $`\dim H^0 - \dim H^1` is $`1 - g`. -/
 theorem _root_.AlgebraicGeometry.Scheme.genus_eq_iff_eulerCharBelow_trivial_eq (X : Scheme.{u})
     (k : Type u) [Field k]
     [X.Over (Spec (.of k))] [UniversallyClosed (X ↘ Spec (.of k))]

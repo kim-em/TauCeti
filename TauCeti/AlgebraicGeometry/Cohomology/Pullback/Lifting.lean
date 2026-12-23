@@ -8,45 +8,51 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.Pullback
 public import TauCeti.AlgebraicGeometry.Modules.ScalarQuotient
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting cohomology classes, with the obstruction detected by pullbacks
 
-Let `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` be a short exact sequence of sheaves of modules on a scheme `X`.
-A class `x ∈ Hⁿ(X, M₃)` comes from `Hⁿ(X, M₂)` exactly when its obstruction `δ x ∈ Hⁿ⁺¹(X, M₁)`
-vanishes. This file records the following way of showing that it does. Suppose a family of
-morphisms `gᵢ : Yᵢ ⟶ X` is given, each with a morphism from the pullback of the sequence to a
-short exact sequence on `Yᵢ`, and suppose that these maps detect classes in `Hⁿ⁺¹(X, M₁)`. If
-the image of `x` on every `Yᵢ` lifts, then `x` lifts
-(`TauCeti.AlgebraicGeometry.Scheme.Modules.mem_range_cohomologyMap_of_cohomologyPullback`). The
-input is the compatibility of pullback with connecting maps,
-`AlgebraicGeometry.Scheme.Hom.cohomologyMap_cohomologyPullback_cohomologyδ`, which needs no
+Let $`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` be a short
+exact sequence of sheaves of modules on a scheme $`X`. A class $`x \in H^n(X, M_3)` comes from
+$`H^n(X, M_2)` exactly when its obstruction $`\delta x \in H^{n+1}(X, M_1)` vanishes. This file
+records the following way of showing that it does. Suppose a family of morphisms
+$`g_i : Y_i \longrightarrow X` is given, each with a morphism from the pullback of the sequence to a
+short exact sequence on $`Y_i`, and suppose that these maps detect classes in $`H^{n+1}(X, M_1)`. If
+the image of $`x` on every $`Y_i` lifts, then $`x` lifts
+({forward}`TauCeti.AlgebraicGeometry.Scheme.Modules.mem_range_cohomologyMap_of_cohomologyPullback`).
+The input is the compatibility of pullback with connecting maps,
+{name}`AlgebraicGeometry.Scheme.Hom.cohomologyMap_cohomologyPullback_cohomologyδ`, which needs no
 exactness of the pulled-back sequence.
 
-The main case is the reduction `M ⟶ M/fM` by a global function `f`. On `Yᵢ` the sequence is
-compared with the reduction of `gᵢ^* M` by `gᵢ^♯ f`
-(`AlgebraicGeometry.Scheme.Modules.pullbackScalarQuotientKernelSequenceHom`). If the obstruction
-group `H¹(X, fM)`, the first cohomology of the kernel `fM` of `M ⟶ M/fM`, is detected on the
-`Yᵢ`, a global section of `M/fM` lifts to `M` as soon as its image on every `Yᵢ` lifts
-(`AlgebraicGeometry.Scheme.Modules.mem_range_app_top_cokernel_π_of_cohomologyPullback`), so every
-global section lifts if the reduction is surjective on global sections of every `gᵢ^* M`
-(`AlgebraicGeometry.Scheme.Modules.surjective_app_top_cokernel_π_of_cohomologyPullback`).
+The main case is the reduction $`M \longrightarrow M/fM` by a global function $`f`. On $`Y_i` the
+sequence is compared with the reduction of $`g_i^* M` by $`g_i^\sharp f`
+({name}`AlgebraicGeometry.Scheme.Modules.pullbackScalarQuotientKernelSequenceHom`). If the
+obstruction group $`H^1(X, fM)`, the first cohomology of the kernel $`fM` of
+$`M \longrightarrow M/fM`, is detected on the $`Y_i`, a global section of $`M/fM` lifts to $`M` as
+soon as its image on every $`Y_i` lifts
+({forward}`AlgebraicGeometry.Scheme.Modules.mem_range_app_top_cokernel_π_of_cohomologyPullback`), so
+every global section lifts if the reduction is surjective on global sections of every $`g_i^* M`
+({forward}`AlgebraicGeometry.Scheme.Modules.surjective_app_top_cokernel_π_of_cohomologyPullback`).
 
 This has the shape of the deformation step in the proof of the theorem of the cube, which is not
-formalized here. There `X = U ×_k V ×_k Spec A` for proper geometrically integral schemes `U`
-and `V` over a field `k` with rational points `u₀`, `v₀`, and an Artinian local `k`-algebra `A`
-with residue field `k`; `f ∈ A` is nonzero and killed by the maximal ideal, and the line bundle
-`L` is trivial modulo `f`. The obstruction lies in `H¹(X, fL)`. Because `X` is flat over `A` and
-`fA ≅ k`, the sheaf `fL` is the restriction of `L` to the special fibre `X₀ = U ×_k V`, which is
-trivial since `f` lies in the maximal ideal; so `H¹(X, fL) ≅ H¹(X₀, 𝒪_{X₀})`. By the Künneth
-formula, which uses the hypotheses on `U` and `V`, this is `H¹(U, 𝒪_U) ⊕ H¹(V, 𝒪_V)`, detected
-by restriction to the faces `{u₀} × V` and `U × {v₀}`. If `L` is also trivial on the two faces,
-global functions on each face form `A`, which reduces surjectively modulo `f`, so the lifting
-hypothesis holds there.
+formalized here. There $`X = U \times_k V \times_k \operatorname{Spec} A` for proper geometrically
+integral schemes $`U` and $`V` over a field $`k` with rational points $`u_0`, $`v_0`, and an
+Artinian local $`k`-algebra $`A` with residue field $`k`; $`f \in A` is nonzero and killed by the
+maximal ideal, and the line bundle $`L` is trivial modulo $`f`. The obstruction lies in
+$`H^1(X, fL)`. Because $`X` is flat over $`A` and $`fA \cong k`, the sheaf $`fL` is the restriction
+of $`L` to the special fibre $`X_0 = U \times_k V`, which is trivial since $`f` lies in the maximal
+ideal; so $`H^1(X, fL) \cong H^1(X_0, \mathcal{O}_{X_0})`. By the Künneth formula, which uses the
+hypotheses on $`U` and $`V`, this is $`H^1(U, \mathcal{O}_U) \oplus H^1(V, \mathcal{O}_V)`, detected
+by restriction to the faces $`\{u_0\} \times V` and $`U \times \{v_0\}`. If $`L` is also trivial on
+the two faces, global functions on each face form $`A`, which reduces surjectively modulo $`f`, so
+the lifting hypothesis holds there.
 
 ## References
 
-* D. Mumford, *Abelian varieties*, §10, proof of the theorem of the cube.
+* D. Mumford, _Abelian varieties_, §10, proof of the theorem of the cube.
 * The Stacks Project, Lemma 0BF3 and Theorem 0BF4.
 -/
 
@@ -62,10 +68,11 @@ open _root_.AlgebraicGeometry
 
 variable {X : Scheme.{u}}
 
-/-- A class `x ∈ Hⁿ(X, M₃)` lifts to `Hⁿ(X, M₂)` along a short exact sequence `S` if its images
-on a family of morphisms `gᵢ : Yᵢ ⟶ X` lift along short exact sequences `S'ᵢ` receiving
-morphisms `αᵢ` from the pullbacks of `S`, provided that the maps `Hⁿ⁺¹(X, M₁) ⟶ Hⁿ⁺¹(Yᵢ, S'ᵢ.X₁)`
-jointly detect zero. -/
+/-- A class $`x \in H^n(X, M_3)` lifts to $`H^n(X, M_2)` along a short exact sequence {lean}`S` if
+its images on a family of morphisms $`g_i : Y_i \longrightarrow X` lift along short exact sequences
+$`S'_i` receiving morphisms $`\alpha_i` from the pullbacks of {lean}`S`, provided that the maps
+$`H^{n+1}(X, M_1) \longrightarrow H^{n+1}(Y_i, S'_{i,1})`, with $`S'_{i,1}` the first object of
+$`S'_i`, jointly detect zero. -/
 theorem mem_range_cohomologyMap_of_cohomologyPullback {S : ShortComplex X.Modules}
     (hS : S.ShortExact) {ι : Type*} {Y : ι → Scheme.{u}} (g : ∀ i, Y i ⟶ X)
     {S' : ∀ i, ShortComplex (Y i).Modules} (hS' : ∀ i, (S' i).ShortExact)
@@ -90,10 +97,10 @@ open TauCeti.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- Let `f` be a global function on `X` and `gᵢ : Yᵢ ⟶ X` a family of morphisms whose pullbacks
-jointly detect classes in `H¹(X, fM)`, the first cohomology of the kernel of `M ⟶ M/fM`. A global
-section `s` of `M/fM` lifts to `M` if, for every `i`, the image of `s` in `gᵢ^* M / (gᵢ^♯ f)`
-lifts to `gᵢ^* M`. -/
+/-- Let {lean}`f` be a global function on {lean}`X` and $`g_i : Y_i \longrightarrow X` a family of
+morphisms whose pullbacks jointly detect classes in $`H^1(X, fM)`, the first cohomology of the
+kernel of $`M \longrightarrow M/fM`. A global section {lean}`s` of $`M/fM` lifts to {lean}`M` if,
+for every $`i`, the image of {lean}`s` in $`g_i^* M / (g_i^\sharp f)` lifts to $`g_i^* M`. -/
 theorem mem_range_app_top_cokernel_π_of_cohomologyPullback (M : X.Modules) (f : Γ(X, ⊤))
     {ι : Type*} {Y : ι → Scheme.{u}} (g : ∀ i, Y i ⟶ X)
     (hinj : ∀ c : Cohomology (kernel (cokernel.π (M.globalSectionsSmul f))) 1,
@@ -125,10 +132,10 @@ theorem mem_range_app_top_cokernel_π_of_cohomologyPullback (M : X.Modules) (f :
   rw [hy] at hs
   exact ⟨cohomologyZeroEquiv _ y, (hs.symm.trans (AddEquiv.apply_symm_apply _ s))⟩
 
-/-- Let `f` be a global function on `X` and `gᵢ : Yᵢ ⟶ X` a family of morphisms. If every
-global section of `gᵢ^* M / (gᵢ^♯ f)` lifts to `gᵢ^* M`, and the pullbacks jointly detect classes
-in `H¹(X, fM)`, the first cohomology of the kernel of `M ⟶ M/fM`, then every global section of
-`M/fM` lifts to `M`. -/
+/-- Let {lean}`f` be a global function on {lean}`X` and $`g_i : Y_i \longrightarrow X` a family of
+morphisms. If every global section of $`g_i^* M / (g_i^\sharp f)` lifts to $`g_i^* M`, and the
+pullbacks jointly detect classes in $`H^1(X, fM)`, the first cohomology of the kernel of
+$`M \longrightarrow M/fM`, then every global section of $`M/fM` lifts to {lean}`M`. -/
 theorem surjective_app_top_cokernel_π_of_cohomologyPullback (M : X.Modules) (f : Γ(X, ⊤))
     {ι : Type*} {Y : ι → Scheme.{u}} (g : ∀ i, Y i ⟶ X)
     (hY : ∀ i, Function.Surjective

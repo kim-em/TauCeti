@@ -419,7 +419,7 @@ namespace CategoryTheory.SplitEpi
 open AlgebraicGeometry AlgebraicGeometry.Scheme.Hom
 
 /-- The blowup of $`X \times_S T` along {lean}`(h.pullback g).section_` is the base change of
-`Bl_{h.section_} X`. -/
+{lean}`h.section_.ker.blowup`. -/
 theorem isPullback_blowupMapOfEq_ker_pullback_section {X S T : Scheme.{u}} {f : X ⟶ S}
     (h : SplitEpi f) [IsClosedImmersion h.section_] [Smooth f] (g : T ⟶ S) :
     IsPullback (h.pullback g).section_.ker.blowupToBase
@@ -429,7 +429,8 @@ theorem isPullback_blowupMapOfEq_ker_pullback_section {X S T : Scheme.{u}} {f : 
   h.section_.ker.isPullback_blowupMapOfEq_of_isIso (h.ker_pullback_section g)
 
 /-- Over $`g : T \longrightarrow S`, the blowup of $`X \times_S T` along
-{lean}`(h.pullback g).section_` is the base change of `Bl_{h.section_} X ⟶ S`. -/
+{lean}`(h.pullback g).section_` is the base change of
+{lean}`h.section_.ker.blowupToBase ≫ f`. -/
 theorem isPullback_blowupToBase_comp_ker_pullback_section {X S T : Scheme.{u}} {f : X ⟶ S}
     (h : SplitEpi f) [IsClosedImmersion h.section_] [Smooth f] (g : T ⟶ S) :
     IsPullback ((h.pullback g).section_.ker.blowupToBase ≫ pullback.snd f g)

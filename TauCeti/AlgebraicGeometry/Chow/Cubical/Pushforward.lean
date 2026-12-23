@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Chow.Cubical.Basic
 import TauCeti.AlgebraicGeometry.AlgebraicCycle.Specializing
 public import TauCeti.AlgebraicGeometry.AffineSpace.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Proper pushforward of face-admissible cubical cycles
 
@@ -16,12 +18,11 @@ A proper image of a face-admissible support is face-admissible. Each face of the
 is the image of the corresponding face, and specializing maps do not increase point heights.
 Universal closedness suffices for this argument and for the native height-weighted pushforward.
 
-The resulting homomorphism preserves the dimension grading in each cube degree. For
-equidimensional schemes `X` and `Y` of finite type over a field, pushforward along `X ⟶ Y`
-sends codimension `p` to `p + dim Y − dim X`. Its multiplicities are those of Mathlib's
-`AlgebraicCycle.map`.
-See Burgos Gil and Feliu, [*Higher arithmetic Chow groups*](https://arxiv.org/abs/0907.5169),
-§2.2.
+The resulting homomorphism preserves the dimension grading in each cube degree. For equidimensional
+schemes $`X` and $`Y` of finite type over a field, pushforward along $`X \longrightarrow Y` sends
+codimension $`p` to $`p + \dim Y - \dim X`. Its multiplicities are those of Mathlib's
+{name (full := AlgebraicGeometry.AlgebraicCycle.map)}`AlgebraicCycle.map`. See Burgos Gil and Feliu,
+[_Higher arithmetic Chow groups_](https://arxiv.org/abs/0907.5169), §2.2.
 -/
 
 public section
@@ -82,8 +83,8 @@ lemma map_mem_cubicalCycles (f : X ⟶ Y) [UniversallyClosed f]
     exact mem_pointsOfDimension.mpr ⟨b, he.symm.trans hb, hj⟩
   · simpa only [Set.image_singleton] using g.isClosedMap.closure_image_subset {x}
 
-/-- Pushforward in dimension grading `j` and cube degree `n`. A generator whose image drops
-dimension has coefficient zero, and a dimension-preserving image is weighted by its residue
+/-- Pushforward in dimension grading {lean}`j` and cube degree {lean}`n`. A generator whose image
+drops dimension has coefficient zero, and a dimension-preserving image is weighted by its residue
 degree. -/
 def cubicalCyclesMap (f : X ⟶ Y) [UniversallyClosed f] (j : ℤ) (n : ℕ) :
     cubicalCycles X j n →+ cubicalCycles Y j n :=

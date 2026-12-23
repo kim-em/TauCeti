@@ -17,70 +17,80 @@ public import TauCeti.Topology.Sheaves.SupportedCohomology.Resolution
 public import TauCeti.Topology.Sheaves.SupportedCohomology.UnderlyingAbelian
 
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local cohomology of a module is cohomology with supports on the spectrum
 
-Let `A` be a Noetherian ring, `I` an ideal of `A`, `M` an `A`-module and `Z = V(I)` the closed
-subset of `Spec A` cut out by `I`. Mathlib defines the local cohomology module
-`H^q_I(M) = (localCohomology I q).obj M` as the colimit over `n` of the modules
-`Ext^q(A ⧸ Iⁿ, M)`. This file identifies it with the cohomology of the quasi-coherent sheaf `M~` on
-`Spec A` with supports in `Z`:
+Let $`A` be a Noetherian ring, $`I` an ideal of $`A`, $`M` an $`A`-module and $`Z = V(I)` the closed
+subset of $`\operatorname{Spec} A` cut out by $`I`. Mathlib defines the local cohomology module
+$`H^q_I(M) = \operatorname{localCohomology}(I, q)(M)` as the colimit over $`n` of the modules
+$`\operatorname{Ext}^q(A / I^n, M)`. This file identifies it with the cohomology of the
+quasi-coherent sheaf $`\widetilde{M}` on $`\operatorname{Spec} A` with supports in $`Z`:
 
-`H^q_Z(Spec A, M~) ≅ H^q_I(M)`,
+$`H^q_Z(\operatorname{Spec} A, \widetilde{M}) \cong H^q_I(M)`,
 
-naturally in `M` and linearly over `A`
-(`TauCeti.AlgebraicGeometry.localCohomologyIsoSupportedModuleH`; Stacks, Lemma 51.2.1 (0A6T)).
-Here `H^q_Z(Spec A, M~)` is `CategoryTheory.Sheaf.supportedModuleH`, computed in sheaves of
-`A`-modules on the underlying space of `Spec A`. Forgetting the module structure, the same groups
-are the cohomology with supports `Scheme.Modules.cohomologyWithSupport` of the `𝒪`-module `M~`
-(`TauCeti.AlgebraicGeometry.cohomologyWithSupportTildeAddEquiv`).
+naturally in $`M` and linearly over $`A`
+({forward}`TauCeti.AlgebraicGeometry.localCohomologyIsoSupportedModuleH`; Stacks, Lemma 51.2.1
+(0A6T)). Here $`H^q_Z(\operatorname{Spec} A, \widetilde{M})` is
+{name}`CategoryTheory.Sheaf.supportedModuleH`, computed in sheaves of $`A`-modules on the underlying
+space of $`\operatorname{Spec} A`. Forgetting the module structure, the same groups are the
+cohomology with supports
+{name (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupport)}`Scheme.Modules.cohomologyWithSupport`
+of the $`\mathcal{O}`-module $`\widetilde{M}`
+({forward}`TauCeti.AlgebraicGeometry.cohomologyWithSupportTildeAddEquiv`).
 
 The proof compares two computations of right derived functors.
 
-* Local cohomology is the right derived functor of the `I`-power torsion functor `Γ_I`, for any
-  ring (`localCohomology.isoRightDerivedTorsionFunctor`), and cohomology with supports is the right
-  derived functor of the sections supported in `Z`
-  (`CategoryTheory.Sheaf.rightDerivedSupportedSubmoduleSectionsIso`).
-* The sections of `M~` supported in `V(I)` are `Γ_I(M)` when `I` is finitely generated
-  (`TauCeti.AlgebraicGeometry.torsionFunctorIsoSupportedSections`): a section vanishes on the
-  complement of `V(I)`, which is covered by the basic opens `D(f)` for `f ∈ I`, exactly when it is
-  killed by a power of every `f ∈ I`.
-* The functor `M ↦ M~` is exact (`TauCeti.AlgebraicGeometry.tildeSheafFunctor`), and over a
-  Noetherian ring it sends injective modules to flasque sheaves (Hartshorne, Proposition III.3.4,
-  `TauCeti.AlgebraicGeometry.isFlasque_tilde_of_injective` and
-  `TauCeti.AlgebraicGeometry.isFlasque_modulesSpecToSheaf`), which are acyclic
-  for supported sections. So it sends an injective resolution of `M` to a
-  resolution of `M~` computing its cohomology with supports
-  (`CategoryTheory.Functor.rightDerivedPrecompIsoOfAdapted`).
+* Local cohomology is the right derived functor of the $`I`-power torsion functor $`\Gamma_I`, for
+  any ring ({name}`localCohomology.isoRightDerivedTorsionFunctor`), and cohomology with supports is
+  the right derived functor of the sections supported in $`Z`
+  ({name}`CategoryTheory.Sheaf.rightDerivedSupportedSubmoduleSectionsIso`).
+* The sections of $`\widetilde{M}` supported in $`V(I)` are $`\Gamma_I(M)` when $`I` is finitely
+  generated ({forward}`TauCeti.AlgebraicGeometry.torsionFunctorIsoSupportedSections`): a section
+  vanishes on the complement of $`V(I)`, which is covered by the basic opens $`D(f)` for $`f \in I`,
+  exactly when it is killed by a power of every $`f \in I`.
+* The functor $`M \mapsto \widetilde{M}` is exact
+  ({name}`TauCeti.AlgebraicGeometry.tildeSheafFunctor`), and over a Noetherian ring it sends
+  injective modules to flasque sheaves (Hartshorne, Proposition III.3.4,
+  {name}`TauCeti.AlgebraicGeometry.isFlasque_tilde_of_injective` and
+  {name}`TauCeti.AlgebraicGeometry.isFlasque_modulesSpecToSheaf`), which are acyclic for supported
+  sections. So it sends an injective resolution of $`M` to a resolution of $`\widetilde{M}`
+  computing its cohomology with supports
+  ({name}`CategoryTheory.Functor.rightDerivedPrecompIsoOfAdapted`).
 
 The Noetherian hypothesis cannot be dropped: for the non-Noetherian ring
-`A = k[x₀, x₁, …] ⧸ (x_j ^ (j + 2))` and `I = (x₀, x₁, …)`, the geometric `H⁰` is `A` while
-`H⁰_I(A) = 0` (`TauCeti/Examples/AlgebraicGeometry/Cohomology/Support/WholeSpectrum.lean`).
+$`A = k[x_0, x_1, \ldots] / (x_j^{j + 2})` and $`I = (x_0, x_1, \ldots)`, the geometric $`H^0` is
+$`A` while $`H^0_I(A) = 0`
+({module -checked}`TauCeti.Examples.AlgebraicGeometry.Cohomology.Support.WholeSpectrum`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.mem_supportedSubmodule_tilde_iff`: a global section of `M~` is
-  supported in `V(I)` exactly when the corresponding element of `M` is `I`-power torsion, for `I`
-  finitely generated.
-* `TauCeti.AlgebraicGeometry.torsionFunctorIsoSupportedSections`: `Γ_I(M) ≅ Γ_{V(I)}(Spec A, M~)`,
-  naturally in `M`.
-* `TauCeti.AlgebraicGeometry.rightDerivedTorsionFunctorIsoSupportedSections`: for Noetherian `A`,
-  `RᵠΓ_I(M) ≅ RᵠΓ_{V(I)}(Spec A, M~)`, naturally in `M`; its components are computed through
-  any injective resolution by
-  `TauCeti.AlgebraicGeometry.rightDerivedTorsionFunctorIsoSupportedSections_hom_app_comp`.
-* `TauCeti.AlgebraicGeometry.localCohomologyIsoSupportedModuleH`: for Noetherian `A`,
-  `H^q_I(M) ≅ H^q_{V(I)}(Spec A, M~)`, naturally in `M`; its components are described by
-  `TauCeti.AlgebraicGeometry.localCohomologyIsoSupportedModuleH_hom_app`.
-* `TauCeti.AlgebraicGeometry.cohomologyWithSupportTildeAddEquiv`: the same comparison for the
-  cohomology with supports of the `𝒪_{Spec A}`-module `M~`, natural in `M`
-  (`TauCeti.AlgebraicGeometry.cohomologyWithSupportTildeAddEquiv_cohomologyWithSupportMap`) and
-  `A`-linear (`TauCeti.AlgebraicGeometry.cohomologyWithSupportTildeAddEquiv_smul`).
+* {forward}`TauCeti.AlgebraicGeometry.mem_supportedSubmodule_tilde_iff`: a global section of
+  $`\widetilde{M}` is supported in $`V(I)` exactly when the corresponding element of $`M` is
+  $`I`-power torsion, for $`I` finitely generated.
+* {forward}`TauCeti.AlgebraicGeometry.torsionFunctorIsoSupportedSections`:
+  $`\Gamma_I(M) \cong \Gamma_{V(I)}(\operatorname{Spec} A, \widetilde{M})`, naturally in $`M`.
+* {forward}`TauCeti.AlgebraicGeometry.rightDerivedTorsionFunctorIsoSupportedSections`: for
+  Noetherian $`A`, $`R^q\Gamma_I(M) \cong R^q\Gamma_{V(I)}(\operatorname{Spec} A, \widetilde{M})`,
+  naturally in $`M`; its components are computed through any injective resolution by
+  {forward}`TauCeti.AlgebraicGeometry.rightDerivedTorsionFunctorIsoSupportedSections_hom_app_comp`.
+* {forward}`TauCeti.AlgebraicGeometry.localCohomologyIsoSupportedModuleH`: for Noetherian $`A`,
+  $`H^q_I(M) \cong H^q_{V(I)}(\operatorname{Spec} A, \widetilde{M})`, naturally in $`M`; its
+  components are described by
+  {forward}`TauCeti.AlgebraicGeometry.localCohomologyIsoSupportedModuleH_hom_app`.
+* {forward}`TauCeti.AlgebraicGeometry.cohomologyWithSupportTildeAddEquiv`: the same comparison for
+  the cohomology with supports of the $`\mathcal{O}_{\operatorname{Spec} A}`-module
+  $`\widetilde{M}`, natural in $`M`
+  ({forward}`TauCeti.AlgebraicGeometry.cohomologyWithSupportTildeAddEquiv_cohomologyWithSupportMap`)
+  and $`A`-linear ({forward}`TauCeti.AlgebraicGeometry.cohomologyWithSupportTildeAddEquiv_smul`).
 
 ## References
 
 * [Stacks Project, Lemma 51.2.1](https://stacks.math.columbia.edu/tag/0A6T)
-* R. Hartshorne, *Algebraic Geometry*, Exercise III.3.3 and Proposition III.3.4.
+* R. Hartshorne, _Algebraic Geometry_, Exercise III.3.3 and Proposition III.3.4.
 -/
 
 public section
@@ -101,9 +111,9 @@ variable {A : CommRingCat.{u}}
 
 variable (I : Ideal A) (Z : Closeds (Spec A))
 
-/-- For a finite set `G` of elements of `A` and `Z = V(G)`, the section of `M~` defined by `m`
-vanishes on the complement of `Z`, which is covered by the basic opens `D(g)`, `g ∈ G`, exactly
-when every `g ∈ G` kills `m` by a power. -/
+/-- For a finite set {lean}`G` of elements of {lean}`A` and $`Z = V(G)`, the section of
+$`\widetilde{M}` defined by {lean}`m` vanishes on the complement of {lean}`Z`, which is covered by
+the basic opens $`D(g)`, $`g \in G`, exactly when every $`g \in G` kills {lean}`m` by a power. -/
 private lemma toOpen_compl_eq_zero_iff (G : Finset A)
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus (G : Set A)) {M : ModuleCat.{u} A}
     (m : M) : tilde.toOpen M (⊤ ⊓ Z.compl) m = 0 ↔ ∀ g ∈ G, ∃ n : ℕ, g ^ n • m = 0 := by
@@ -144,9 +154,9 @@ private lemma toOpen_compl_eq_zero_iff (G : Finset A)
     (ModuleCat.mono_iff_injective (tilde.toOpen M ⊤)).mp inferInstance
   simp only [s, ← e.map_smul, e.map_eq_zero_iff hinj]
 
-/-- **Sections of `M~` supported in `V(I)`.** For a finitely generated ideal `I`, a global
-section of `M~` vanishes on the complement of `V(I)` exactly when the corresponding element of `M`
-is killed by a power of `I`. -/
+/-- *Sections of $`\widetilde{M}` supported in $`V(I)`.* For a finitely generated ideal {lean}`I`, a
+global section of $`\widetilde{M}` vanishes on the complement of $`V(I)` exactly when the
+corresponding element of {lean}`M` is killed by a power of {lean}`I`. -/
 theorem mem_supportedSubmodule_tilde_iff (hI : I.FG)
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) {M : ModuleCat.{u} A}
     (s : ((tildeSheafFunctor A).obj M).obj.obj (op ⊤)) :
@@ -167,10 +177,12 @@ theorem mem_supportedSubmodule_tilde_iff (hI : I.FG)
     from congr($(tilde.toOpen_res M ⊤ _ (homOfLE inf_le_left)) m)]
   exact (toOpen_compl_eq_zero_iff Z G hZ m).trans (Ideal.mem_primaryComponent_span_iff G).symm
 
-/-- For a finitely generated ideal `I`, the `A`-linear equivalence between the `I`-power torsion
-`Γ_I(M)` of `M` and the global sections of `M~` supported in `V(I)`, sending `m` to the section it
-defines. The sheaf `(tildeSheafFunctor A).obj M` is written in its `simp`-normal form
-`modulesSpecToSheaf.obj ((tilde.functor A).obj M)`. -/
+/-- For a finitely generated ideal {lean}`I`, the {lean}`A`-linear equivalence between the
+{lean}`I`-power torsion $`\Gamma_I(M)` of {lean}`M` and the global sections of $`\widetilde{M}`
+supported in $`V(I)`, sending $`m` to the section it defines. The sheaf
+{lean}`(tildeSheafFunctor A).obj M` is written in its {tactic}`simp`-normal form
+{lean}`modulesSpecToSheaf.obj ((tilde.functor A).obj M)`.
+-/
 def torsionLinearEquivSupportedSubmodule (hI : I.FG)
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) (M : ModuleCat.{u} A) :
     I.primaryComponent M ≃ₗ[A]
@@ -183,8 +195,8 @@ def torsionLinearEquivSupportedSubmodule (hI : I.FG)
       rw [Submodule.mem_map_equiv]
       exact (mem_supportedSubmodule_tilde_iff I Z hI hZ s).symm)
 
-/-- The equivalence `torsionLinearEquivSupportedSubmodule` sends `m` to the global section of `M~`
-it defines. -/
+/-- The equivalence {name}`torsionLinearEquivSupportedSubmodule` sends {lean}`m` to the global
+section of $`\widetilde{M}` it defines. -/
 @[simp]
 lemma coe_torsionLinearEquivSupportedSubmodule_apply (hI : I.FG)
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) (M : ModuleCat.{u} A)
@@ -192,8 +204,8 @@ lemma coe_torsionLinearEquivSupportedSubmodule_apply (hI : I.FG)
     (torsionLinearEquivSupportedSubmodule I Z hI hZ M m).val = tilde.toOpen M ⊤ m :=
   (rfl)
 
-/-- The inverse of `torsionLinearEquivSupportedSubmodule` sends a supported global section of `M~`
-to the corresponding element of `M`. -/
+/-- The inverse of {name}`torsionLinearEquivSupportedSubmodule` sends a supported global section of
+$`\widetilde{M}` to the corresponding element of {lean}`M`. -/
 @[simp]
 lemma coe_torsionLinearEquivSupportedSubmodule_symm_apply (hI : I.FG)
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) (M : ModuleCat.{u} A)
@@ -202,9 +214,9 @@ lemma coe_torsionLinearEquivSupportedSubmodule_symm_apply (hI : I.FG)
       (tilde.isoTop M).inv s.val :=
   (rfl)
 
-/-- **Torsion is supported sections.** For a finitely generated ideal `I`, the `I`-power torsion
-functor `M ↦ Γ_I(M)` is naturally isomorphic to the functor of global sections of `M~` supported
-in `V(I)`. -/
+/-- *Torsion is supported sections.* For a finitely generated ideal {lean}`I`, the {lean}`I`-power
+torsion functor $`M \mapsto \Gamma_I(M)` is naturally isomorphic to the functor of global sections
+of $`\widetilde{M}` supported in $`V(I)`. -/
 def torsionFunctorIsoSupportedSections (hI : I.FG)
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) :
     localCohomology.torsionFunctor I ≅
@@ -220,8 +232,8 @@ def torsionFunctorIsoSupportedSections (hI : I.FG)
       erw [Sheaf.coe_supportedSubmoduleFunctor_map_hom_app_apply]
       exact congr($(tilde.toOpen_map_app f ⊤) m.val).symm
 
-/-- The component of `torsionFunctorIsoSupportedSections` at `M` sends `m` to the global section of
-`M~` it defines. -/
+/-- The component of {name}`torsionFunctorIsoSupportedSections` at {lean}`M` sends {lean}`m` to the
+global section of $`\widetilde{M}` it defines. -/
 lemma coe_torsionFunctorIsoSupportedSections_hom_app_apply (hI : I.FG)
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) (M : ModuleCat.{u} A)
     (m : I.primaryComponent M) :
@@ -229,24 +241,26 @@ lemma coe_torsionFunctorIsoSupportedSections_hom_app_apply (hI : I.FG)
       ((tildeSheafFunctor A).obj M).supportedSubmodule Z ⊤).val = tilde.toOpen M ⊤ m :=
   (rfl)
 
-/-! The data making flasque sheaves on `Spec A` a class adapted to sections supported in `Z`
-(`Functor.rightDerivedObjIsoOfResolution`), and sending injective modules into it under `M ↦ M~`
-for Noetherian `A`. -/
+/-! The data making flasque sheaves on $`\operatorname{Spec} A` a class adapted to sections
+supported in $`Z` ({name}`Functor.rightDerivedObjIsoOfResolution`), and sending injective modules
+into it under $`M \mapsto \widetilde{M}` for Noetherian $`A`. -/
 
 variable [IsNoetherianRing A]
 
-/-- For Noetherian `A`, `M ↦ M~` sends injective modules to flasque sheaves. -/
+/-- For Noetherian {lean}`A`, $`M \mapsto \widetilde{M}` sends injective modules to flasque sheaves.
+-/
 private lemma isFlasque_tildeSheafFunctor_obj (M : ModuleCat.{u} A) (_ : Injective M) :
     Sheaf.isFlasque _ _ ((tildeSheafFunctor A).obj M) :=
   have : Module.Injective A M := Module.injective_module_of_injective_object A M
   Sheaf.isFlasque_iff.mpr (isFlasque_modulesSpecToSheaf (F := tilde M))
 
-/-- For a Noetherian ring `A`, the right derived functors of `I`-power torsion are the right
-derived functors of the sections supported in `Z = V(I)`, applied to `M~`:
-`RᵠΓ_I(M) ≅ RᵠΓ_Z(Spec A, M~)`, naturally in `M`. This is
-`Functor.rightDerivedPrecompIsoOfAdapted` for `M ↦ M~` and `torsionFunctorIsoSupportedSections`,
-with flasque sheaves as the adapted class: `M ↦ M~` sends injective modules to flasque sheaves
-(`isFlasque_tilde_of_injective` and `isFlasque_modulesSpecToSheaf`). -/
+/-- For a Noetherian ring {lean}`A`, the right derived functors of {lean}`I`-power torsion are the
+right derived functors of the sections supported in $`Z = V(I)`, applied to $`\widetilde{M}`:
+$`R^q\Gamma_I(M) \cong R^q\Gamma_Z(\operatorname{Spec} A, \widetilde{M})`, naturally in $`M`. This
+is {name}`Functor.rightDerivedPrecompIsoOfAdapted` for $`M \mapsto \widetilde{M}` and
+{name}`torsionFunctorIsoSupportedSections`, with flasque sheaves as the adapted class:
+$`M \mapsto \widetilde{M}` sends injective modules to flasque sheaves
+({name}`isFlasque_tilde_of_injective` and {name}`isFlasque_modulesSpecToSheaf`). -/
 def rightDerivedTorsionFunctorIsoSupportedSections
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) (q : ℕ) :
     (localCohomology.torsionFunctor I).rightDerived q ≅
@@ -259,11 +273,13 @@ def rightDerivedTorsionFunctorIsoSupportedSections
       isFlasque_tildeSheafFunctor_obj (localCohomology.torsionFunctor I)
       (torsionFunctorIsoSupportedSections I Z (IsNoetherian.noetherian I) hZ) q
 
-/-- The component of `rightDerivedTorsionFunctorIsoSupportedSections` at `M`, computed through any
-injective resolution `J` of `M`: followed by the computation of `RᵠΓ_Z(Spec A, M~)` by the flasque
-resolution `J~` of `M~` (`Sheaf.rightDerivedSupportedSubmoduleSectionsObjIsoOfIsFlasque`), it is
-the computation of `RᵠΓ_I(M)` by `J` followed by the map induced on `q`-th cohomology by
-`torsionFunctorIsoSupportedSections`, `Γ_I(J) ≅ Γ_Z(Spec A, J~)`. -/
+/-- The component of {name}`rightDerivedTorsionFunctorIsoSupportedSections` at {lean}`M`, computed
+through any injective resolution {lean}`J` of {lean}`M`: followed by the computation of
+$`R^q\Gamma_Z(\operatorname{Spec} A, \widetilde{M})` by the flasque resolution $`\widetilde{J}` of
+$`\widetilde{M}` ({name}`Sheaf.rightDerivedSupportedSubmoduleSectionsObjIsoOfIsFlasque`), it is the
+computation of $`R^q\Gamma_I(M)` by {lean}`J` followed by the map induced on {lean}`q`-th cohomology
+by {name}`torsionFunctorIsoSupportedSections`,
+$`\Gamma_I(J) \cong \Gamma_Z(\operatorname{Spec} A, \widetilde{J})`. -/
 @[reassoc]
 lemma rightDerivedTorsionFunctorIsoSupportedSections_hom_app_comp
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) (q : ℕ) {M : ModuleCat.{u} A}
@@ -294,10 +310,11 @@ lemma rightDerivedTorsionFunctorIsoSupportedSections_hom_app_comp
     isFlasque_tildeSheafFunctor_obj (localCohomology.torsionFunctor I)
     (torsionFunctorIsoSupportedSections I Z (IsNoetherian.noetherian I) hZ) J q
 
-/-- **Local cohomology is cohomology with supports** (Stacks, Lemma 51.2.1 (0A6T)). For a
-Noetherian ring `A`, an ideal `I` and `Z = V(I)`, the local cohomology `H^q_I(M)` of an `A`-module
-`M` is naturally isomorphic to the cohomology `H^q_Z(Spec A, M~)` of the sheaf of `A`-modules `M~`
-on `Spec A` with supports in `Z`. -/
+/-- *Local cohomology is cohomology with supports* (Stacks, Lemma 51.2.1 (0A6T)). For a Noetherian
+ring {lean}`A`, an ideal {lean}`I` and $`Z = V(I)`, the local cohomology $`H^q_I(M)` of an
+{lean}`A`-module $`M` is naturally isomorphic to the cohomology
+$`H^q_Z(\operatorname{Spec} A, \widetilde{M})` of the sheaf of {lean}`A`-modules $`\widetilde{M}` on
+{lean}`Spec A` with supports in {lean}`Z`. -/
 def localCohomologyIsoSupportedModuleH (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I)
     (q : ℕ) :
     localCohomology I q ≅ tildeSheafFunctor A ⋙ Sheaf.supportedModuleHPresheafFunctor Z q ⋙
@@ -306,12 +323,12 @@ def localCohomologyIsoSupportedModuleH (hZ : (Z : Set (Spec A)) = PrimeSpectrum.
     rightDerivedTorsionFunctorIsoSupportedSections I Z hZ q ≪≫
     Functor.isoWhiskerLeft _ (Sheaf.rightDerivedSupportedSubmoduleSectionsIso Z ⊤ q)
 
-/-- The component of `localCohomologyIsoSupportedModuleH` at `M`: the identification of
-`H^q_I(M)` with derived `I`-power torsion (`localCohomology.isoRightDerivedTorsionFunctor`), then
-its identification with derived supported sections of `M~`
-(`rightDerivedTorsionFunctorIsoSupportedSections`), then the identification of derived supported
-sections of `M~` with its cohomology with supports
-(`Sheaf.rightDerivedSupportedSubmoduleSectionsIso`). -/
+/-- The component of {name}`localCohomologyIsoSupportedModuleH` at {lean}`M`: the identification of
+$`H^q_I(M)` with derived {lean}`I`-power torsion
+({name}`localCohomology.isoRightDerivedTorsionFunctor`), then its identification with derived
+supported sections of $`\widetilde{M}` ({name}`rightDerivedTorsionFunctorIsoSupportedSections`),
+then the identification of derived supported sections of $`\widetilde{M}` with its cohomology with
+supports ({name}`Sheaf.rightDerivedSupportedSubmoduleSectionsIso`). -/
 lemma localCohomologyIsoSupportedModuleH_hom_app
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) (q : ℕ) (M : ModuleCat.{u} A) :
     (localCohomologyIsoSupportedModuleH I Z hZ q).hom.app M =
@@ -321,10 +338,11 @@ lemma localCohomologyIsoSupportedModuleH_hom_app
           ((tildeSheafFunctor A).obj M) :=
   (rfl)
 
-/-- **Local cohomology is cohomology with supports**, for the `𝒪_{Spec A}`-module `M~`: for a
-Noetherian ring `A`, an ideal `I` and `Z = V(I)`, the cohomology with supports
-`H^q_Z(Spec A, M~)` of `Scheme.Modules.cohomologyWithSupport` is additively equivalent to the
-local cohomology `H^q_I(M)`. -/
+/-- *Local cohomology is cohomology with supports*, for the
+$`\mathcal{O}_{\operatorname{Spec} A}`-module $`\widetilde{M}`: for a Noetherian ring {lean}`A`, an
+ideal {lean}`I` and $`Z = V(I)`, the cohomology with supports
+$`H^q_Z(\operatorname{Spec} A, \widetilde{M})` of {name}`Scheme.Modules.cohomologyWithSupport` is
+additively equivalent to the local cohomology $`H^q_I(M)`. -/
 def cohomologyWithSupportTildeAddEquiv (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I)
     (M : ModuleCat.{u} A) (q : ℕ) :
     (tilde M).cohomologyWithSupport Z ⊤ q ≃+ (localCohomology I q).obj M :=
@@ -334,8 +352,9 @@ def cohomologyWithSupportTildeAddEquiv (hZ : (Z : Set (Spec A)) = PrimeSpectrum.
   (Sheaf.supportedModuleHForgetAddEquiv ((tildeSheafFunctor A).obj M) Z ⊤ q).symm.trans
     ((localCohomologyIsoSupportedModuleH I Z hZ q).app M).symm.toLinearEquiv.toAddEquiv
 
-/-- The comparison `cohomologyWithSupportTildeAddEquiv` passes to cohomology with supports of the
-sheaf of `A`-modules `M~` and then applies `localCohomologyIsoSupportedModuleH`. -/
+/-- The comparison {name}`cohomologyWithSupportTildeAddEquiv` passes to cohomology with supports of
+the sheaf of {lean}`A`-modules $`\widetilde{M}` and then applies
+{name}`localCohomologyIsoSupportedModuleH`. -/
 lemma cohomologyWithSupportTildeAddEquiv_apply
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) (M : ModuleCat.{u} A) (q : ℕ)
     (x : (tilde M).cohomologyWithSupport Z ⊤ q) :
@@ -344,9 +363,10 @@ lemma cohomologyWithSupportTildeAddEquiv_apply
         ((Sheaf.supportedModuleHForgetAddEquiv ((tildeSheafFunctor A).obj M) Z ⊤ q).symm x) :=
   (rfl)
 
-/-- The comparison `H^q_Z(Spec A, M~) ≃+ H^q_I(M)` is natural in `M`: it carries the map induced
-on cohomology with supports by `f~ : M~ ⟶ N~` to the map induced on local cohomology by
-`f : M ⟶ N`. -/
+/-- The comparison $`H^q_Z(\operatorname{Spec} A, \widetilde{M}) \simeq_{+} H^q_I(M)` is natural in
+{lean}`M`: it carries the map induced on cohomology with supports by
+$`\widetilde{f} : \widetilde{M} \longrightarrow \widetilde{N}` to the map induced on local
+cohomology by $`f : M \longrightarrow N`. -/
 theorem cohomologyWithSupportTildeAddEquiv_cohomologyWithSupportMap
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) {M N : ModuleCat.{u} A} (f : M ⟶ N)
     (q : ℕ) (x : (tilde M).cohomologyWithSupport Z ⊤ q) :
@@ -373,8 +393,9 @@ theorem cohomologyWithSupportTildeAddEquiv_cohomologyWithSupportMap
   exact ConcreteCategory.congr_hom
     ((localCohomologyIsoSupportedModuleH I Z hZ q).inv.naturality f) _
 
-/-- The comparison `H^q_Z(Spec A, M~) ≃+ H^q_I(M)` is `A`-linear, where `a ∈ A` acts on
-cohomology with supports as the global function `a` on `Spec A`. -/
+/-- The comparison $`H^q_Z(\operatorname{Spec} A, \widetilde{M}) \simeq_{+} H^q_I(M)` is
+{lean}`A`-linear, where $`a \in A` acts on cohomology with supports as the global function {lean}`a`
+on {lean}`Spec A`. -/
 theorem cohomologyWithSupportTildeAddEquiv_smul
     (hZ : (Z : Set (Spec A)) = PrimeSpectrum.zeroLocus I) (M : ModuleCat.{u} A) (q : ℕ) (a : A)
     (x : (tilde M).cohomologyWithSupport Z ⊤ q) :

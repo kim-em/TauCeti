@@ -12,16 +12,19 @@ import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.CategoryTheory.Limits.Lattice
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the direct image of a Čech resolution
 
-On each chart of the Čech complex, base change of its direct image is the
-ordinary base change map for the chart over the base.
-The chart maps assemble into `cechSheafComplexPushforwardBaseChange` via the product
-comparisons. The assembled map is an isomorphism when pullback preserves the Čech products
-and the individual chart maps are isomorphisms. In particular, for a finite cover, this applies
-to a Cartesian square with quasi-coherent coefficients and relatively affine nonempty finite
+On each chart of the Čech complex, base change of its direct image is the ordinary base change map
+for the chart over the base. The chart maps assemble into
+{forward (full := AlgebraicGeometry.Scheme.Modules.cechSheafComplexPushforwardBaseChange)}`cechSheafComplexPushforwardBaseChange`
+via the product comparisons. The assembled map is an isomorphism when pullback preserves the Čech
+products and the individual chart maps are isomorphisms. In particular, for a finite cover, this
+applies to a Cartesian square with quasi-coherent coefficients and relatively affine nonempty finite
 intersections.
 -/
 
@@ -39,7 +42,8 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
   {g : S' ⟶ S} {g' : X' ⟶ X}
 
-/-- The base change map for the direct image of the restriction of `M` to a chart `V`. -/
+/-- The base change map for the direct image of the restriction of {lean}`M` to a chart {lean}`V`.
+-/
 def cechChartPushforwardBaseChange (H : CommSq g' f' f g) (M : X.Modules) (V : X.Opens) :
     (pullback g).obj ((pushforward f).obj ((Scheme.Opens.restrictPushforward V).obj M)) ⟶
       (pushforward f').obj ((g' ⁻¹ᵁ V).restrictPushforward.obj ((pullback g').obj M)) :=
@@ -61,7 +65,7 @@ theorem cechChartImagePreimage_le (H : CommSq g' f' f g) (V : X.Opens) (T : S.Op
       g' ⁻¹ᵁ (V.ι ''ᵁ V.ι ⁻¹ᵁ (f ⁻¹ᵁ T)) :=
   (g'.le_resLE_preimage_iff le_rfl _ _).mp (cechChartPreimage_le H V T)
 
-/-- On a pulled-back section the chart comparison pulls the original section back along `g'`
+/-- On a pulled-back section the chart comparison pulls the original section back along {lean}`g'`
 and restricts it to the intersection of the pulled-back chart and test open. -/
 theorem cechChartPushforwardBaseChange_app_pullbackSections (H : CommSq g' f' f g)
     (M : X.Modules) (V : X.Opens) (T : S.Opens)

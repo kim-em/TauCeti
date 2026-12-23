@@ -15,41 +15,54 @@ import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The localization sequence for Chow groups
 
-Let `k` be a field, `X` a scheme locally of finite type over `k`, `j : U ⟶ X` an open immersion
-and `i : Z ⟶ X` a closed immersion whose image is the complement of the image of `j`. This file
-proves that the sequence of Chow groups
+Let $`k` be a field, $`X` a scheme locally of finite type over $`k`, $`j : U \longrightarrow X` an
+open immersion and $`i : Z \longrightarrow X` a closed immersion whose image is the complement of
+the image of $`j`. This file proves that the sequence of Chow groups
 
-`CH_n(Z) → CH_n(X) → CH_n(U) → 0`
+$`\mathrm{CH}_n(Z) \to \mathrm{CH}_n(X) \to \mathrm{CH}_n(U) \to 0`
 
-of pushforward along `i` and restriction along `j` is exact (Fulton, *Intersection Theory*,
+of pushforward along $`i` and restriction along $`j` is exact (Fulton, _Intersection Theory_,
 Proposition 1.8; [Stacks, Lemma 42.19.3](https://stacks.math.columbia.edu/tag/02RX)). The
-cycle-level sequence is `Chow.range_cyclesPushforward_eq_ker_cyclesRestrict`; what is added here is
-the behaviour of rational equivalence under restriction to `U` and under closure in `X`.
+cycle-level sequence is
+{name (full := TauCeti.AlgebraicGeometry.Chow.range_cyclesPushforward_eq_ker_cyclesRestrict)}`Chow.range_cyclesPushforward_eq_ker_cyclesRestrict`;
+what is added here is the behaviour of rational equivalence under restriction to $`U` and under
+closure in $`X`.
 
-* `Chow.cyclesRestrict_mem_ratEquiv`: restriction of cycles to `U` preserves rational
-  equivalence.
-* `Chow.ChowGroup.restrict k j`: the restriction `CH_n(X) →+ CH_n(U)`, with
-  `Chow.ChowGroup.restrict_cycleClass`, `Chow.ChowGroup.restrict_id`,
-  `Chow.ChowGroup.restrict_comp` and `Chow.ChowGroup.restrict_surjective`.
-* `Chow.ChowGroup.exact_pushforward_restrict`: the **localization sequence**: the sequence
-  `CH_n(Z) → CH_n(X) → CH_n(U)` is exact; with `Chow.ChowGroup.restrict_surjective` this is the
-  exactness of `CH_n(Z) → CH_n(X) → CH_n(U) → 0`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesRestrict_mem_ratEquiv)}`Chow.cyclesRestrict_mem_ratEquiv`:
+  restriction of cycles to $`U` preserves rational equivalence.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict)}`Chow.ChowGroup.restrict`
+  $`k` $`j`: the restriction (an additive group homomorphism from $`\mathrm{CH}_n(X)` to
+  $`\mathrm{CH}_n(U)`), with
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict_cycleClass)}`Chow.ChowGroup.restrict_cycleClass`,
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict_id)}`Chow.ChowGroup.restrict_id`,
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict_comp)}`Chow.ChowGroup.restrict_comp`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict_surjective)}`Chow.ChowGroup.restrict_surjective`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.exact_pushforward_restrict)}`Chow.ChowGroup.exact_pushforward_restrict`:
+  the *localization sequence*: the sequence
+  $`\mathrm{CH}_n(Z) \to \mathrm{CH}_n(X) \to \mathrm{CH}_n(U)` is exact; with
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict_surjective)}`Chow.ChowGroup.restrict_surjective`
+  this is the exactness of $`\mathrm{CH}_n(Z) \to \mathrm{CH}_n(X) \to \mathrm{CH}_n(U) \to 0`.
 
 ## Implementation notes
 
 Two private constructions on families of rational functions carry the proofs:
 
-* the restriction `(W_a ∩ U, r_a|_{W_a ∩ U})` to `U` of a family `(W_a, r_a)` on `X`, obtained by
-  intersecting the members with `U` and discarding those disjoint from `U`. Its cycle is the
-  restriction of the cycle of the family, since orders of vanishing are local;
-* the closure in `X` of a family `(W_b, r_b)` on `U`: the scheme-theoretic images
-  `Scheme.Hom.image` of the immersions `W_b ⟶ U ⟶ X`, which contain `W_b` as a dense open
-  subscheme, with the same rational functions. They form a locally finite family because `j` is
-  quasi-compact, and the cycle of this family restricts to the cycle of the original one.
+* the restriction $`(W_a \cap U, r_a|_{W_a \cap U})` to $`U` of a family $`(W_a, r_a)` on $`X`,
+  obtained by intersecting the members with $`U` and discarding those disjoint from $`U`. Its cycle
+  is the restriction of the cycle of the family, since orders of vanishing are local;
+* the closure in $`X` of a family $`(W_b, r_b)` on $`U`: the scheme-theoretic images
+  {name (full := AlgebraicGeometry.Scheme.Hom.image)}`Scheme.Hom.image` of the immersions
+  $`W_b \longrightarrow U \longrightarrow X`, which contain $`W_b` as a dense open subscheme, with
+  the same rational functions. They form a locally finite family because $`j` is quasi-compact, and
+  the cycle of this family restricts to the cycle of the original one.
 -/
 
 public section
@@ -76,9 +89,9 @@ private lemma isIntegral_pullback (a : F.ι) [Nonempty ↥(pullback (F.i a) j)] 
     IsIntegral (pullback (F.i a) j) :=
   isIntegral_of_isOpenImmersion (pullback.fst (F.i a) j)
 
-/-- The restriction of a family to an open subscheme `j : U ⟶ X`: the members `W_a` meeting `U`,
-intersected with `U` (the pullbacks of `i_a` along `j`), with the restrictions of the rational
-functions. -/
+/-- The restriction of a family to an open subscheme $`j : U \longrightarrow X`: the members $`W_a`
+meeting {lean}`U`, intersected with {lean}`U` (the pullbacks of $`i_a` along {lean}`j`), with the
+restrictions of the rational functions. -/
 private noncomputable def restrict : RatEquivFamily U n where
   ι := {a : F.ι // Nonempty ↥(pullback (F.i a) j)}
   W a := pullback (F.i a.val) j
@@ -104,7 +117,7 @@ private noncomputable def restrict : RatEquivFamily U n where
     exact (F.locallyFinite.preimage_continuous j.continuous).comp_injective Subtype.val_injective
 
 variable {j F} in
-/-- On `U`, the summands of the restricted family are the restrictions of the summands. -/
+/-- On {lean}`U`, the summands of the restricted family are the restrictions of the summands. -/
 private lemma component_restrict_apply [IsLocallyNoetherian X] [IsLocallyNoetherian U]
     (a : {a : F.ι // Nonempty ↥(pullback (F.i a) j)}) (u : U) :
     (F.restrict k j).component a u = F.component a.val (j u) := by
@@ -124,9 +137,10 @@ private lemma component_restrict_apply [IsLocallyNoetherian X] [IsLocallyNoether
     rw [Scheme.Pullback.range_snd, Set.mem_preimage] at hu
     exact F.component_apply_eq_zero_of_notMem_range a.val hu
 
-/-- **Restriction of a rational equivalence.** The cycle of the restriction of a family to an open
-subscheme `j : U ⟶ X` is the restriction of its cycle: `(Σ_a (i_a)_* div r_a)|_U` is
-`Σ_a (W_a ∩ U ⟶ U)_* div (r_a|_{W_a ∩ U})`. -/
+/-- *Restriction of a rational equivalence.* The cycle of the restriction of a family to an open
+subscheme $`j : U \longrightarrow X` is the restriction of its cycle:
+$`\left(\sum_a (i_a)_* \operatorname{div} r_a\right)\big|_U` is
+$`\sum_a (W_a \cap U \longrightarrow U)_* \operatorname{div}(r_a|_{W_a \cap U})`. -/
 private lemma cycle_restrict [IsLocallyNoetherian X] [IsLocallyNoetherian U] :
     (F.restrict k j).cycle =
       Function.locallyFinsupp.comap j j.continuous j.isOpenEmbedding.injective F.cycle := by
@@ -148,14 +162,16 @@ section Closure
 
 variable (j : U ⟶ X) [IsOpenImmersion j] (G : RatEquivFamily U n)
 
-/-- The closure in `X` of a member `W_b` of a family on `U` is supported on the closure of `W_b`. -/
+/-- The closure in {lean}`X` of a member $`W_b` of a family on {lean}`U` is supported on the closure
+of $`W_b`. -/
 private lemma range_imageι_comp [IsLocallyNoetherian X] (b : G.ι) :
     Set.range (G.i b ≫ j).imageι = closure (j '' Set.range (G.i b)) := by
   rw [Scheme.Hom.range_imageι, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
 
-/-- The closure in `X` of a family on an open subscheme `j : U ⟶ X`: the scheme-theoretic images
-`V_b` of the immersions `W_b ⟶ U ⟶ X`, which contain `W_b` as a dense open subscheme, with the
-rational functions of the family, transported along the isomorphism `κ(V_b) ≅ κ(W_b)`. -/
+/-- The closure in {lean}`X` of a family on an open subscheme $`j : U \longrightarrow X`: the
+scheme-theoretic images $`V_b` of the immersions $`W_b \longrightarrow U \longrightarrow X`, which
+contain $`W_b` as a dense open subscheme, with the rational functions of the family, transported
+along the isomorphism $`\kappa(V_b) \cong \kappa(W_b)`. -/
 private noncomputable def closure : RatEquivFamily X n :=
   haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   { ι := G.ι
@@ -177,7 +193,7 @@ private noncomputable def closure : RatEquivFamily X n :=
         G.locallyFinite.finite_nonempty_inter_compact hK }
 
 variable {G} in
-/-- On `U`, the summands of the closure of a family are the summands of the family. -/
+/-- On {lean}`U`, the summands of the closure of a family are the summands of the family. -/
 private lemma component_closure_apply [IsLocallyNoetherian X] [IsLocallyNoetherian U] (b : G.ι)
     (u : U) :
     (G.closure k j).component b (j u) = G.component b u := by
@@ -201,8 +217,8 @@ private lemma component_closure_apply [IsLocallyNoetherian X] [IsLocallyNoetheri
       (G.i b).isClosedEmbedding.isClosed_range.closure_eq]
     exact hu
 
-/-- **Closure of a rational equivalence.** The cycle of the closure in `X` of a family on an open
-subscheme `j : U ⟶ X` restricts on `U` to the cycle of the family. -/
+/-- *Closure of a rational equivalence.* The cycle of the closure in {lean}`X` of a family on an
+open subscheme $`j : U \longrightarrow X` restricts on {lean}`U` to the cycle of the family. -/
 private lemma comap_cycle_closure [IsLocallyNoetherian X] [IsLocallyNoetherian U] :
     Function.locallyFinsupp.comap j j.continuous j.isOpenEmbedding.injective
       (G.closure k j).cycle = G.cycle := by
@@ -219,7 +235,7 @@ section ChowGroup
 variable (j : U ⟶ X) [IsOpenImmersion j] [IsLocallyNoetherian X] [IsLocallyNoetherian U] {n : ℤ}
 
 /-- Restriction of cycles to an open subscheme preserves rational equivalence: the restriction of
-`Σ_a (i_a)_* div r_a` is the cycle of the restricted family. -/
+$`\sum_a (i_a)_* \operatorname{div} r_a` is the cycle of the restricted family. -/
 lemma cyclesRestrict_mem_ratEquiv {α : cyclesOfDimension X n} (hα : α ∈ RatEquiv X n) :
     cyclesRestrict k j α ∈ RatEquiv U n := by
   obtain ⟨F, hF⟩ := mem_ratEquiv_iff.mp hα
@@ -228,8 +244,9 @@ lemma cyclesRestrict_mem_ratEquiv {α : cyclesOfDimension X n} (hα : α ∈ Rat
 
 namespace ChowGroup
 
-/-- The restriction `CH_n(X) →+ CH_n(U)` of Chow groups along an open immersion over a field,
-induced by the restriction of cycles `[V] ↦ [V ∩ U]`. -/
+/-- The restriction (an additive group homomorphism from $`\mathrm{CH}_n(X)` to $`\mathrm{CH}_n(U)`)
+of Chow groups along an open immersion over a field, induced by the restriction of cycles
+$`[V] \mapsto [V \cap U]`. -/
 noncomputable def restrict : ChowGroup X n →+ ChowGroup U n :=
   lift (cycleClass.comp (cyclesRestrict k j)) fun _ hα ↦
     cycleClass_eq_zero_iff.mpr (cyclesRestrict_mem_ratEquiv k j hα)
@@ -247,7 +264,7 @@ lemma restrict_id : restrict k (𝟙 X) = AddMonoidHom.id (ChowGroup X n) := by
   ext α
   simp [cyclesRestrict_id]
 
-/-- Restriction of Chow groups is functorial: `(j' ≫ j)^* = j'^* ∘ j^*`. -/
+/-- Restriction of Chow groups is functorial: $`(j' \gg j)^* = j'^* \circ j^*`. -/
 lemma restrict_comp [U.Over (Spec (.of k))] [LocallyOfFiniteType (U ↘ Spec (.of k))]
     [IsLocallyNoetherian V] (j' : V ⟶ U) [IsOpenImmersion j'] :
     restrict k (j' ≫ j) = (restrict k j').comp (restrict k j : ChowGroup X n →+ _) := by
@@ -261,13 +278,15 @@ lemma restrict_surjective : Function.Surjective (restrict k j : ChowGroup X n �
   obtain ⟨α, rfl⟩ := cyclesRestrict_surjective k j β
   exact ⟨cycleClass α, restrict_cycleClass k j α⟩
 
-/-- **The localization sequence for Chow groups.** If the image of a closed immersion `i : Z ⟶ X`
-is the complement of the image of an open immersion `j : U ⟶ X`, of schemes locally of finite type
-over a field, then the sequence `CH_n(Z) → CH_n(X) → CH_n(U)` of pushforward along `i` and
-restriction along `j` is exact; restriction is moreover surjective
-(`Chow.ChowGroup.restrict_surjective`). A cycle on `X` whose restriction to `U` is rationally
-equivalent to zero differs from a cycle supported on `Z` by the closure in `X` of that rational
-equivalence (Fulton, *Intersection Theory*, Proposition 1.8; Stacks, Lemma 42.19.3 (02RX)). -/
+/-- *The localization sequence for Chow groups.* If the image of a closed immersion
+$`i : Z \longrightarrow X` is the complement of the image of an open immersion
+$`j : U \longrightarrow X`, of schemes locally of finite type over a field, then the sequence
+$`\mathrm{CH}_n(Z) \to \mathrm{CH}_n(X) \to \mathrm{CH}_n(U)` of pushforward along {lean}`i` and
+restriction along {lean}`j` is exact; restriction is moreover surjective
+({name}`Chow.ChowGroup.restrict_surjective`). A cycle on {lean}`X` whose restriction to {lean}`U` is
+rationally equivalent to zero differs from a cycle supported on {lean}`Z` by the closure in
+{lean}`X` of that rational equivalence (Fulton, _Intersection Theory_, Proposition 1.8; Stacks,
+Lemma 42.19.3 (02RX)). -/
 @[stacks 02RX]
 theorem exact_pushforward_restrict {Z : Scheme.{u}} [IsLocallyNoetherian Z] (i : Z ⟶ X)
     [IsClosedImmersion i] (hij : Set.range i = (Set.range j)ᶜ) :

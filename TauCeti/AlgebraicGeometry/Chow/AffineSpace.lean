@@ -13,33 +13,47 @@ import Mathlib.RingTheory.KrullDimension.Polynomial
 import TauCeti.AlgebraicGeometry.CartierDivisor.Factorial
 import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
 import TauCeti.AlgebraicGeometry.StructureSheaf.Stalk.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chow groups of affine spaces in codimension one
 
-Let `κ` be a field and `R` a finitely generated `κ`-algebra of Krull dimension `n` which is a
-unique factorization domain. Every Weil divisor on `Spec R` is principal
-(`SchemeWeilDivisor.subsingleton_classGroup_of_uniqueFactorizationMonoid`), so by the divisor class
-comparison `Cl(Spec R) ≃ CH_{n-1}(Spec R)` (`Chow.classGroupEquivChowGroup`) the Chow group of
-codimension-one cycles vanishes:
+Let $`\kappa` be a field and $`R` a finitely generated $`\kappa`-algebra of Krull dimension $`n`
+which is a unique factorization domain. Every Weil divisor on $`\operatorname{Spec} R` is principal
+({name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.subsingleton_classGroup_of_uniqueFactorizationMonoid)}`SchemeWeilDivisor.subsingleton_classGroup_of_uniqueFactorizationMonoid`),
+so by the divisor class comparison
+$`\operatorname{Cl}(\operatorname{Spec} R) \simeq \operatorname{CH}_{n-1}(\operatorname{Spec} R)`
+({name (full := TauCeti.AlgebraicGeometry.Chow.classGroupEquivChowGroup)}`Chow.classGroupEquivChowGroup`)
+the Chow group of codimension-one cycles vanishes:
 
-* `Chow.subsingleton_chowGroup_of_uniqueFactorizationMonoid`: `CH_{n-1}(Spec R) = 0`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.subsingleton_chowGroup_of_uniqueFactorizationMonoid)}`Chow.subsingleton_chowGroup_of_uniqueFactorizationMonoid`:
+  $`\operatorname{CH}_{n-1}(\operatorname{Spec} R) = 0`.
 
-The polynomial rings `κ[X₁, …, Xₙ]` are such algebras, which gives the following computations on
-affine space `𝔸ⁿ_κ = Spec κ[X₁, …, Xₙ]` and the affine line `𝔸¹_κ = Spec κ[X]`.
+The polynomial rings $`\kappa[X_1, \ldots, X_n]` are such algebras, which gives the following
+computations on affine space $`\mathbb{A}^n_{\kappa} = \operatorname{Spec} \kappa[X_1, \ldots, X_n]`
+and the affine line $`\mathbb{A}^1_{\kappa} = \operatorname{Spec} \kappa[X]`.
 
-* `Chow.subsingleton_chowGroup_affineSpace`: `CH_n(𝔸ⁿ⁺¹_κ) = 0`.
-* `Chow.div_X_affineLine`: the principal cycle of the coordinate `t` on `𝔸¹_κ` is the cycle of the
-  origin, `[0] = div(t)`.
-* `Chow.subsingleton_chowGroup_zero_affineLine`: `CH_0(𝔸¹_κ) = 0`; every closed point `x` of `𝔸¹_κ`
-  is the zero locus of a prime polynomial `p`, and `[x] = div(p)`.
-* `Chow.subsingleton_chowGroup_zero_multiplicativeGroup`: on the open complement
-  `𝔾_m = Spec κ[X][X⁻¹]` of the origin, `CH_0(𝔾_m) = 0`, as the image of `CH_0(𝔸¹_κ)` under the
-  surjective restriction `CH_0(𝔸¹_κ) → CH_0(𝔾_m) → 0` of the localization sequence
-  (`Chow.ChowGroup.restrict_surjective`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.subsingleton_chowGroup_affineSpace)}`Chow.subsingleton_chowGroup_affineSpace`:
+  $`\operatorname{CH}_n(\mathbb{A}^{n+1}_{\kappa}) = 0`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.div_X_affineLine)}`Chow.div_X_affineLine`: the
+  principal cycle of the coordinate $`t` on $`\mathbb{A}^1_{\kappa}` is the cycle of the origin,
+  $`[0] = \operatorname{div}(t)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.subsingleton_chowGroup_zero_affineLine)}`Chow.subsingleton_chowGroup_zero_affineLine`:
+  $`\operatorname{CH}_0(\mathbb{A}^1_{\kappa}) = 0`; every closed point $`x` of
+  $`\mathbb{A}^1_{\kappa}` is the zero locus of a prime polynomial $`p`, and
+  $`[x] = \operatorname{div}(p)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.subsingleton_chowGroup_zero_multiplicativeGroup)}`Chow.subsingleton_chowGroup_zero_multiplicativeGroup`:
+  on the open complement $`\mathbb{G}_m = \operatorname{Spec} \kappa[X][X^{-1}]` of the origin,
+  $`\operatorname{CH}_0(\mathbb{G}_m) = 0`, as the image of
+  $`\operatorname{CH}_0(\mathbb{A}^1_{\kappa})` under the surjective restriction
+  $`\operatorname{CH}_0(\mathbb{A}^1_{\kappa}) \to \operatorname{CH}_0(\mathbb{G}_m) \to 0` of the
+  localization sequence
+  ({name (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.restrict_surjective)}`Chow.ChowGroup.restrict_surjective`).
 
-These are the computations on `𝔸¹` and `𝔾_m` that accompany the localization sequence of Fulton,
-*Intersection Theory*, Proposition 1.8.
+These are the computations on $`\mathbb{A}^1` and $`\mathbb{G}_m` that accompany the localization
+sequence of Fulton, _Intersection Theory_, Proposition 1.8.
 -/
 
 public section
@@ -52,9 +66,10 @@ namespace TauCeti.AlgebraicGeometry.Chow
 
 variable (κ : Type u) [Field κ]
 
-/-- **The Chow group of codimension-one cycles of a unique factorization domain vanishes.** For a
-finitely generated algebra `R` of Krull dimension `n` over a field `κ` which is a unique
-factorization domain, `CH_{n-1}(Spec R) = 0`: every Weil divisor on `Spec R` is principal. -/
+/-- *The Chow group of codimension-one cycles of a unique factorization domain vanishes.* For a
+finitely generated algebra {lean}`R` of Krull dimension {lean}`n` over a field {lean}`κ` which is a
+unique factorization domain, $`\operatorname{CH}_{n-1}(\operatorname{Spec} R) = 0`: every Weil
+divisor on $`\operatorname{Spec} R` is principal. -/
 theorem subsingleton_chowGroup_of_uniqueFactorizationMonoid {R : Type u} [CommRing R] [IsDomain R]
     [IsNoetherianRing R] [Algebra κ R] [Algebra.FiniteType κ R] [UniqueFactorizationMonoid R]
     {n : ℕ}
@@ -67,7 +82,8 @@ theorem subsingleton_chowGroup_of_uniqueFactorizationMonoid {R : Type u} [CommRi
     (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (R := R)).trans hn
   exact (classGroupEquivChowGroup κ hdim).symm.subsingleton
 
-/-- The Chow group `CH_n(𝔸ⁿ⁺¹_κ)` of codimension-one cycles on affine space vanishes. -/
+/-- The Chow group $`\operatorname{CH}_n(\mathbb{A}^{n+1}_{\kappa})` of codimension-one cycles on
+affine space vanishes. -/
 theorem subsingleton_chowGroup_affineSpace (n : ℕ) :
     Subsingleton (ChowGroup (Spec (.of (MvPolynomial (Fin (n + 1)) κ))) n) := by
   have := subsingleton_chowGroup_of_uniqueFactorizationMonoid κ
@@ -77,9 +93,10 @@ theorem subsingleton_chowGroup_affineSpace (n : ℕ) :
       simp)
   simpa using this
 
-/-- On the affine line `𝔸¹_κ = Spec κ[X]`, the principal cycle of the coordinate `t`
-is the cycle of the origin `x = (t)`: `[0] = div(t)`. The coordinate is given as the image in the
-function field of the germ of `X` in the local ring at the origin. -/
+/-- On the affine line $`\mathbb{A}^1_{\kappa} = \operatorname{Spec} \kappa[X]`, the principal cycle
+of the coordinate {lean}`t` is the cycle of the origin $`x = (t)`: $`[0] = \operatorname{div}(t)`.
+The coordinate is given as the image in the function field of the germ of {name}`X` in the local
+ring at the origin. -/
 theorem div_X_affineLine [DecidableEq (Spec (.of κ[X]))] {x : Spec (.of κ[X])}
     (hx : x.asIdeal = Ideal.span {X}) {t : (Spec (.of κ[X])).functionFieldˣ}
     (ht : (t : (Spec (.of κ[X])).functionField) =
@@ -88,8 +105,9 @@ theorem div_X_affineLine [DecidableEq (Spec (.of κ[X]))] {x : Spec (.of κ[X])}
   AlgebraicCycle.div_eq_single_of_prime prime_X hx
     (ht.trans (StructureSheaf.algebraMap_functionField_toStalk x X))
 
-/-- The Chow group `CH_0(𝔸¹_κ)` of zero-cycles on the affine line vanishes: every closed
-point is the zero locus of a prime polynomial `p`, and its cycle is `div(p)`. -/
+/-- The Chow group $`\operatorname{CH}_0(\mathbb{A}^1_{\kappa})` of zero-cycles on the affine line
+vanishes: every closed point is the zero locus of a prime polynomial $`p`, and its cycle is
+$`\operatorname{div}(p)`. -/
 theorem subsingleton_chowGroup_zero_affineLine :
     Subsingleton (ChowGroup (Spec (.of κ[X])) 0) := by
   have := subsingleton_chowGroup_of_uniqueFactorizationMonoid κ (R := κ[X]) (n := 1) (by
@@ -97,9 +115,11 @@ theorem subsingleton_chowGroup_zero_affineLine :
     norm_num)
   simpa using this
 
-/-- The Chow group `CH_0(𝔾_m)` of zero-cycles on `𝔾_m = Spec κ[X][X⁻¹]` vanishes: the
-restriction `CH_0(𝔸¹_κ) → CH_0(𝔾_m) → 0` along the open immersion of the complement of the origin
-is surjective, and `CH_0(𝔸¹_κ) = 0`. -/
+/-- The Chow group $`\operatorname{CH}_0(\mathbb{G}_m)` of zero-cycles on
+$`\mathbb{G}_m = \operatorname{Spec} \kappa[X][X^{-1}]` vanishes: the restriction
+$`\operatorname{CH}_0(\mathbb{A}^1_{\kappa}) \to \operatorname{CH}_0(\mathbb{G}_m) \to 0` along the
+open immersion of the complement of the origin is surjective, and
+$`\operatorname{CH}_0(\mathbb{A}^1_{\kappa}) = 0`. -/
 theorem subsingleton_chowGroup_zero_multiplicativeGroup :
     Subsingleton (ChowGroup (Spec (.of (Localization.Away (X : κ[X])))) 0) := by
   let _ : (Spec (.of κ[X])).Over (Spec (.of κ)) := ⟨Spec.algebraMap κ κ[X]⟩

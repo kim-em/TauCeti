@@ -10,45 +10,60 @@ public import TauCeti.Combinatorics.Graph.Serre.Cycle.Basic
 public import TauCeti.Combinatorics.Graph.Serre.OfEnds
 
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed incidence and the edge form of a dual graph
 
-Let `src tgt : E → V` be the two ends of the edges of a multigraph, for instance the dual graph
-of a nodal curve, whose vertices are the components of the normalization, whose edges are the
-nodes, and whose ends are `G.endpoint e 0` and `G.endpoint e 1` for `G : TauCeti.DualGraph ι`.
-Loops and parallel edges are retained, and neither the vertices nor the edges need to be finite.
+Let $`\operatorname{src}, \operatorname{tgt} : E \to V` be the two ends of the edges of a
+multigraph, for instance the dual graph of a nodal curve, whose vertices are the components of the
+normalization, whose edges are the nodes, and whose ends are $`G.\operatorname{endpoint}(e, 0)` and
+$`G.\operatorname{endpoint}(e, 1)` (the field
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.DualGraph.Basic")}`TauCeti.DualGraph.endpoint`)
+for a dual graph $`G` of type
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.DualGraph.Basic")}`TauCeti.DualGraph`. Loops and
+parallel edges are retained, and neither the vertices nor the edges need to be finite.
 
-* The *boundary* `TauCeti.DualGraph.boundary src tgt : (E →₀ ℤ) → (V →₀ ℤ)` is the signed
-  incidence map `δ_e ↦ δ_{tgt e} - δ_{src e}`: the cellular boundary of the graph as a
-  one-dimensional cell complex. It is the difference of the two endpoint pushforwards
-  (`TauCeti.DualGraph.boundary_apply`).
-* The *cycle lattice* `TauCeti.DualGraph.cycleLattice src tgt` is its kernel, the integral first
-  homology `H₁(Γ, ℤ)` of the graph in the coordinates of the actual edges. A chain is a cycle
+* The _boundary_ {forward}`TauCeti.DualGraph.boundary` of $`\operatorname{src}, \operatorname{tgt}`,
+  a map {forward_lean}`(E →₀ ℤ) → (V →₀ ℤ)`, is the signed incidence map
+  $`\delta_e \mapsto \delta_{\operatorname{tgt}(e)} - \delta_{\operatorname{src}(e)}`: the cellular
+  boundary of the graph as a one-dimensional cell complex. It is the difference of the two endpoint
+  pushforwards ({forward}`TauCeti.DualGraph.boundary_apply`).
+* The _cycle lattice_ {forward}`TauCeti.DualGraph.cycleLattice` of
+  $`\operatorname{src}, \operatorname{tgt}` is its kernel, the integral first homology
+  $`H_1(\Gamma, \mathbb{Z})` of the graph in the coordinates of the actual edges. A chain is a cycle
   exactly when its two endpoint pushforwards agree
-  (`TauCeti.DualGraph.mem_cycleLattice_iff_mapDomain_eq`).
-* The *edge form* `TauCeti.DualGraph.edgeForm len` is the diagonal form
-  `(c, d) ↦ ∑ₑ len e · c e · d e` with arbitrary lengths `len : E → ℕ`. It is symmetric, unchanged
-  when the sign of one coordinate is reversed in both arguments, and positive definite when every
-  length is positive (`TauCeti.DualGraph.edgeForm_self_pos`). Unlike the pairing
-  `Graph.edgePairing`, which divides by rational lengths over a field, it is integral, so its
-  restriction to the cycle lattice is an integral lattice pairing.
+  ({forward}`TauCeti.DualGraph.mem_cycleLattice_iff_mapDomain_eq`).
+* The _edge form_ {forward}`TauCeti.DualGraph.edgeForm` of $`\operatorname{len}` is the diagonal
+  form $`(c, d) \mapsto \sum_e \operatorname{len}(e) \cdot c(e) \cdot d(e)` with arbitrary lengths
+  $`\operatorname{len} : E \to \mathbb{N}`. It is symmetric, unchanged when the sign of one
+  coordinate is reversed in both arguments, and positive definite when every length is positive
+  ({forward}`TauCeti.DualGraph.edgeForm_self_pos`). Unlike the pairing
+  {name (scope := "TauCeti.Combinatorics.Graph.HarmonicCochain")}`TauCeti.Graph.edgePairing`, which
+  divides by rational lengths over a field, it is integral, so its restriction to the cycle lattice
+  is an integral lattice pairing.
 
-The Serre graph `TauCeti.SerreGraph.ofEnds src tgt`, with darts `E × Bool`, has as positive darts
-the pairs `(e, true)`. Transported along the bijection of edges with positive darts, its signed
-incidence boundary is `boundary src tgt` (`TauCeti.DualGraph.incidenceBoundary_comp_domLCongr`)
-and its cycle lattice is `cycleLattice src tgt` (`TauCeti.DualGraph.map_cycleLattice`). The
-cycle bases and rank formulas for Serre graphs therefore apply to dual graphs.
+The Serre graph {forward_lean}`TauCeti.SerreGraph.ofEnds src tgt`, with darts
+{forward_lean}`E × Bool`, has as positive darts the pairs {forward_lean}`(e, true)`. Transported
+along the bijection of edges with positive darts, its signed incidence boundary is
+{forward}`TauCeti.DualGraph.boundary` of $`\operatorname{src}, \operatorname{tgt}`
+({forward}`TauCeti.DualGraph.incidenceBoundary_comp_domLCongr`) and its cycle lattice is
+{forward}`TauCeti.DualGraph.cycleLattice` of $`\operatorname{src}, \operatorname{tgt}`
+({forward}`TauCeti.DualGraph.map_cycleLattice`). The cycle bases and rank formulas for Serre graphs
+therefore apply to dual graphs.
 
-For a semistable curve over a discrete valuation ring, with `len e` the thickness of the node
-`e`, the restriction of the edge form to the cycle lattice computes the monodromy pairing of its
-Jacobian, and the cokernel of the resulting Gram map is the component group of the Néron model.
-These lattices are studied in `TauCeti.AlgebraicGeometry.Curves.DualGraph.Weighted`.
+For a semistable curve over a discrete valuation ring, with $`\operatorname{len}(e)` the thickness
+of the node $`e`, the restriction of the edge form to the cycle lattice computes the monodromy
+pairing of its Jacobian, and the cokernel of the resulting Gram map is the component group of the
+Néron model. These lattices are studied in
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.DualGraph.Weighted`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §2.2 (cellular boundaries of a graph).
-* A. Grothendieck, *Modèles de Néron et monodromie*, SGA 7 I, Exposé IX, §12.
+* A. Hatcher, _Algebraic Topology_, §2.2 (cellular boundaries of a graph).
+* A. Grothendieck, _Modèles de Néron et monodromie_, SGA 7 I, Exposé IX, §12.
 -/
 
 public section
@@ -64,8 +79,10 @@ section Boundary
 
 variable (src tgt : E → V)
 
-/-- The signed incidence boundary of a multigraph with ends `src tgt : E → V`: the edge `e`
-is sent to `δ_{tgt e} - δ_{src e}`, so a loop has boundary zero. -/
+/-- The signed incidence boundary of a multigraph with ends
+$`\operatorname{src}, \operatorname{tgt} : E \to V`: the edge $`e` is sent to
+$`\delta_{\operatorname{tgt}(e)} - \delta_{\operatorname{src}(e)}`, so a loop has boundary zero.
+-/
 noncomputable def boundary : (E →₀ ℤ) →ₗ[ℤ] (V →₀ ℤ) :=
   Finsupp.linearCombination ℤ fun e => Finsupp.single (tgt e) 1 - Finsupp.single (src e) 1
 
@@ -82,8 +99,8 @@ theorem boundary_apply (c : E →₀ ℤ) :
     Finsupp.lhom_ext fun e r => by simp [smul_sub]
   rw [this, LinearMap.sub_apply, Finsupp.lmapDomain_apply, Finsupp.lmapDomain_apply]
 
-/-- The integral cycle lattice `H₁(Γ, ℤ)` of a multigraph: the chains on the edges with zero
-signed incidence boundary. -/
+/-- The integral cycle lattice $`H_1(\Gamma, \mathbb{Z})` of a multigraph: the chains on the edges
+with zero signed incidence boundary. -/
 noncomputable def cycleLattice : Submodule ℤ (E →₀ ℤ) :=
   LinearMap.ker (boundary src tgt)
 
@@ -113,7 +130,7 @@ theorem single_sub_single_mem_cycleLattice {e f : E} (hsrc : src e = src f)
   simp [hsrc, htgt]
 
 /-- Transported along the bijection of edges with positive darts, the signed incidence boundary
-of the Serre graph `SerreGraph.ofEnds src tgt` is `boundary src tgt`. -/
+of the Serre graph {lean}`SerreGraph.ofEnds src tgt` is {lean}`boundary src tgt`. -/
 theorem incidenceBoundary_comp_domLCongr :
     (SerreGraph.ofEnds src tgt).integralCycleBoundary SerreGraph.ofEndsPositive ∘ₗ
         (Finsupp.domLCongr SerreGraph.ofEndsPositiveEquiv).toLinearMap =
@@ -123,7 +140,7 @@ theorem incidenceBoundary_comp_domLCongr :
     simp [SerreGraph.incidenceBoundary_single (Γ := SerreGraph.ofEnds src tgt)]
 
 /-- Transported along the bijection of edges with positive darts, the cycle lattice of the Serre
-graph `SerreGraph.ofEnds src tgt` is `cycleLattice src tgt`. -/
+graph {lean}`SerreGraph.ofEnds src tgt` is {lean}`cycleLattice src tgt`. -/
 theorem map_cycleLattice :
     (cycleLattice src tgt).map
         (Finsupp.domLCongr (R := ℤ) SerreGraph.ofEndsPositiveEquiv).toLinearMap =
@@ -137,8 +154,9 @@ section EdgeForm
 
 variable (len : E → ℕ)
 
-/-- The edge form `(c, d) ↦ ∑ₑ len e · c e · d e` on integral chains, with arbitrary lengths
-`len : E → ℕ`; it is positive definite when every length is positive. -/
+/-- The edge form $`(c, d) \mapsto \sum_e \operatorname{len}(e) \cdot c(e) \cdot d(e)` on integral
+chains, with arbitrary lengths {lean}`len : E → ℕ`; it is positive definite when every length is
+positive. -/
 noncomputable def edgeForm : LinearMap.BilinForm ℤ (E →₀ ℤ) :=
   Finsupp.linearCombination ℤ fun e => (len e : ℤ) • FunLike.evalLinearMap ℤ (E →₀ ℤ) e
 

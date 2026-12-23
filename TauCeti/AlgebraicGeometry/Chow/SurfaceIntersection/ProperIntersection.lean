@@ -15,59 +15,65 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Dimension
 import TauCeti.AlgebraicGeometry.IdealSheaf.Noetherian
 import TauCeti.AlgebraicGeometry.Morphisms.RelativeDimension
 import TauCeti.AlgebraicGeometry.RationalPoint.AlgClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local lengths of proper intersections on surfaces
 
-Let `X` be a projective scheme over a field `k`, and let `C = V(I)` and `D = V(J)` be effective
-Cartier divisors on `X` meeting properly: the restriction of `I` to `D` is again an effective
-Cartier divisor, that is, a local equation of `C` is a nonzerodivisor on `D`. Suppose `D` has
-dimension at most one, as it does when `X` is a surface
-(`IsEffectiveCartier.topologicalKrullDim_subscheme_le`). For instance two distinct prime divisors
-on a locally factorial surface meet properly. Then the surface intersection number `C · D` of
-`𝒪_X(C)` and `𝒪_X(D)`, defined by Euler characteristics, is computed locally:
+Let $`X` be a projective scheme over a field $`k`, and let $`C = V(I)` and $`D = V(J)` be effective
+Cartier divisors on $`X` meeting properly: the restriction of $`I` to $`D` is again an effective
+Cartier divisor, that is, a local equation of $`C` is a nonzerodivisor on $`D`. Suppose $`D` has
+dimension at most one, as it does when $`X` is a surface
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.topologicalKrullDim_subscheme_le)}`IsEffectiveCartier.topologicalKrullDim_subscheme_le`).
+For instance two distinct prime divisors on a locally factorial surface meet properly. Then the
+surface intersection number $`C \cdot D` of $`\mathcal{O}_X(C)` and $`\mathcal{O}_X(D)`, defined by
+Euler characteristics, is computed locally:
 
-* `C · D` is the rank over `k` of the scheme-theoretic intersection `C ∩ D = V(I + J)`, which is
-  finite over `k`
-  (`Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finrank_comap_subschemeι`);
-* hence `C · D = Σ_P [κ(P) : k] · length 𝒪_{X,P} ⧸ (I_P + J_P)`, the sum of the local
-  intersection lengths weighted by residue degrees
-  (`Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_residueDegree_mul_length`);
-* where `C` and `D` meet transversally, that is `I_P + J_P` is the maximal ideal at each common
-  point `P`, `C · D = Σ_{P ∈ C ∩ D} [κ(P) : k]`
-  (`classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_of_stalkIdeal_sup_eq_maximalIdeal`).
-  Every common point is closed (`Chow.isClosed_singleton_of_mem_support_sup`), so over an
-  algebraically closed field this counts the common points
-  (`classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_ncard_of_stalkIdeal_sup_eq_maximalIdeal`);
-* in particular `C · D > 0` exactly when `C` and `D` meet
-  (`Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_pos_iff_support_inter_nonempty`).
+* $`C \cdot D` is the rank over $`k` of the scheme-theoretic intersection $`C \cap D = V(I + J)`,
+  which is finite over $`k`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finrank_comap_subschemeι)}`Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finrank_comap_subschemeι`);
+* hence
+  $`C \cdot D = \Sigma_P [\kappa(P) : k] \cdot \operatorname{length} \mathcal{O}_{X,P} / (I_P + J_P)`,
+  the sum of the local intersection lengths weighted by residue degrees
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_residueDegree_mul_length)}`Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_residueDegree_mul_length`);
+* where $`C` and $`D` meet transversally, that is $`I_P + J_P` is the maximal ideal at each common
+  point $`P`, $`C \cdot D = \Sigma_{P \in C \cap D} [\kappa(P) : k]`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_of_stalkIdeal_sup_eq_maximalIdeal)}`classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_of_stalkIdeal_sup_eq_maximalIdeal`).
+  Every common point is closed
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.isClosed_singleton_of_mem_support_sup)}`Chow.isClosed_singleton_of_mem_support_sup`),
+  so over an algebraically closed field this counts the common points
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_ncard_of_stalkIdeal_sup_eq_maximalIdeal)}`classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_ncard_of_stalkIdeal_sup_eq_maximalIdeal`);
+* in particular $`C \cdot D > 0` exactly when $`C` and $`D` meet
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_pos_iff_support_inter_nonempty)}`Chow.classIntersectionNumber_inv_mk_toInvertibleSheaf_pos_iff_support_inter_nonempty`).
 
-Neither divisor need be reduced or irreducible, and `k` is arbitrary: the residue degrees
-`[κ(P) : k]` account for non-rational intersection points. On a locally factorial surface the
+Neither divisor need be reduced or irreducible, and $`k` is arbitrary: the residue degrees
+$`[\kappa(P) : k]` account for non-rational intersection points. On a locally factorial surface the
 formulas apply to the classes of two distinct prime divisors, whose intersection number vanishes
 exactly when their closures are disjoint
-(`Chow.classIntersectionNumber_primeDivisorClass_eq_zero_iff`).
+({forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_primeDivisorClass_eq_zero_iff)}`Chow.classIntersectionNumber_primeDivisorClass_eq_zero_iff`).
 
-The surface pairing is computed by the degree on `D`. The rank, local-length and positivity
+The surface pairing is computed by the degree on $`D`. The rank, local-length and positivity
 formulas then follow from the corresponding formulas for a line bundle intersecting a proper curve.
 
-For signed divisors without a common component, sum the local-length formula over pairs of
-prime components with their integer coefficients
-(`Chow.classIntersectionNumber_weilToLineBundleClassHom_eq_sum_residueDegree_mul_length`).
-An effective Weil divisor `Y` meets a prime divisor that is not one of its components trivially
+For signed divisors without a common component, sum the local-length formula over pairs of prime
+components with their integer coefficients
+({forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_weilToLineBundleClassHom_eq_sum_residueDegree_mul_length)}`Chow.classIntersectionNumber_weilToLineBundleClassHom_eq_sum_residueDegree_mul_length`).
+An effective Weil divisor $`Y` meets a prime divisor that is not one of its components trivially
 exactly when the two are disjoint
-(`Chow.classIntersectionNumber_weilToLineBundleClassHom_primeDivisorClass_eq_zero_iff`).
+({forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_weilToLineBundleClassHom_primeDivisorClass_eq_zero_iff)}`Chow.classIntersectionNumber_weilToLineBundleClassHom_primeDivisorClass_eq_zero_iff`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition V.1.4 and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition V.1.4 and
   Theorem V.1.1.
 * [The Stacks Project, Tag 0B05](https://stacks.math.columbia.edu/tag/0B05):
   the local multiplicity formula for a Cartier divisor and a curve.
 * Adapted from QPainleve (Apache-2.0),
-  [`Chow/ProperIntersection.lean`](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/ProperIntersection.lean)
+  [Chow/ProperIntersection.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/ProperIntersection.lean)
   for local lengths and
-  [`Chow/SurfaceIntersection.lean`](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/SurfaceIntersection.lean)
+  [Chow/SurfaceIntersection.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/SurfaceIntersection.lean)
   for expansion in Weil divisor coefficients.
 -/
 
@@ -84,7 +90,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [X.IsPr
   {I J : X.IdealSheafData}
 
 /-- For properly meeting effective Cartier divisors, the surface pairing agrees with the
-intersection number of `𝒪_X(C)` with the curve `D`. -/
+intersection number of $`\mathcal{O}_X(C)` with the curve $`D`. -/
 private theorem classIntersectionNumber_eq_intersectionNumber
     (hI : I.IsEffectiveCartier) (hJ : J.IsEffectiveCartier)
     (hJdim : topologicalKrullDim J.subscheme ≤ (1 : ℕ))
@@ -101,12 +107,13 @@ private theorem classIntersectionNumber_eq_intersectionNumber
   rw [h, LineBundleClass.intersectionNumber_mk_toInvertibleSheaf k _ hI hIJ default,
     LineBundleClass.intersectionNumber_inv_mk_toInvertibleSheaf k _ hI hIJ default, neg_neg]
 
-/-- **Proper intersections as the rank of the intersection scheme.** Let `C = V(I)` and
-`D = V(J)` be effective Cartier divisors on a projective scheme over a field, with `D` of
-dimension at most one (as on a surface), meeting properly in the sense that `I` restricts to an
-effective Cartier divisor on `D`. Then the intersection number `C · D` of `𝒪_X(C)` and
-`𝒪_X(D)`, the inverses of the classes of the ideals, is the rank over `k` of the intersection
-scheme `V(I + J)`, which is finite over `k`; `s` is the unique point of `Spec k`. -/
+/-- *Proper intersections as the rank of the intersection scheme.* Let $`C = V(I)` and $`D = V(J)`
+be effective Cartier divisors on a projective scheme over a field, with $`D` of dimension at most
+one (as on a surface), meeting properly in the sense that {lean}`I` restricts to an effective
+Cartier divisor on $`D`. Then the intersection number $`C \cdot D` of $`\mathcal{O}_X(C)` and
+$`\mathcal{O}_X(D)`, the inverses of the classes of the ideals, is the rank over {lean}`k` of the
+intersection scheme $`V(I + J)`, which is finite over {lean}`k`; {lean}`s` is the unique point of
+$`\operatorname{Spec} k`. -/
 theorem classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finrank_comap_subschemeι
     (hI : I.IsEffectiveCartier) (hJ : J.IsEffectiveCartier)
     (hJdim : topologicalKrullDim J.subscheme ≤ (1 : ℕ))
@@ -119,11 +126,11 @@ theorem classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finrank_comap_subsch
   rw [classIntersectionNumber_eq_intersectionNumber k hI hJ hJdim hIJ, over_eq_subschemeι_comp]
   exact LineBundleClass.intersectionNumber_inv_mk_toInvertibleSheaf k _ hI hIJ s
 
-/-- **The local-length formula for proper intersections.** For properly meeting effective
-Cartier divisors `C = V(I)` and `D = V(J)` on a projective scheme over a field `k`, with `D` of
+/-- *The local-length formula for proper intersections.* For properly meeting effective Cartier
+divisors $`C = V(I)` and $`D = V(J)` on a projective scheme over a field {lean}`k`, with $`D` of
 dimension at most one (as on a surface),
-`C · D = Σ_P [κ(P) : k] · length 𝒪_{X,P} ⧸ (I_P + J_P)`. Only the finitely many points of
-`C ∩ D` contribute. -/
+$`C \cdot D = \Sigma_P [\kappa(P) : k] \cdot \operatorname{length} \mathcal{O}_{X,P} / (I_P + J_P)`.
+Only the finitely many points of $`C \cap D` contribute. -/
 theorem classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_residueDegree_mul_length
     (hI : I.IsEffectiveCartier) (hJ : J.IsEffectiveCartier)
     (hJdim : topologicalKrullDim J.subscheme ≤ (1 : ℕ))
@@ -143,10 +150,10 @@ theorem classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_residueDegree
     LineBundleClass.intersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_of_residueDegree_eq
       k J.subschemeι (X ↘ Spec (.of k)) hf hI hIJ, J.ker_subschemeι]
 
-/-- **Transversal intersections.** If properly meeting effective Cartier divisors `C = V(I)` and
-`D = V(J)` on a projective scheme over `k`, with `D` of dimension at most one, meet
-transversally, so that `I_P + J_P` is the
-maximal ideal of `𝒪_{X,P}` at every common point `P`, then `C · D = Σ_{P ∈ C ∩ D} [κ(P) : k]`. -/
+/-- *Transversal intersections.* If properly meeting effective Cartier divisors $`C = V(I)` and
+$`D = V(J)` on a projective scheme over {lean}`k`, with $`D` of dimension at most one, meet
+transversally, so that $`I_P + J_P` is the maximal ideal of $`\mathcal{O}_{X,P}` at every common
+point $`P`, then $`C \cdot D = \Sigma_{P \in C \cap D} [\kappa(P) : k]`. -/
 theorem classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_of_stalkIdeal_sup_eq_maximalIdeal
     (hI : I.IsEffectiveCartier) (hJ : J.IsEffectiveCartier)
     (hJdim : topologicalKrullDim J.subscheme ≤ (1 : ℕ))
@@ -171,9 +178,9 @@ theorem classIntersectionNumber_inv_mk_toInvertibleSheaf_eq_finsum_of_stalkIdeal
     rw [htop]
     simp only [hx, ↓reduceIte, Module.length_eq_zero, ENat.toNat_zero, Nat.cast_zero, mul_zero]
 
-/-- Every common point of properly meeting divisors is closed: if `I` restricts to an effective
-Cartier divisor on the closed subscheme `V(J)` of a locally Noetherian scheme, with `V(J)` of
-dimension at most one, then every point of `V(I + J)` is a closed point. -/
+/-- Every common point of properly meeting divisors is closed: if {lean}`I` restricts to an
+effective Cartier divisor on the closed subscheme $`V(J)` of a locally Noetherian scheme, with
+$`V(J)` of dimension at most one, then every point of $`V(I + J)` is a closed point. -/
 theorem isClosed_singleton_of_mem_support_sup [IsLocallyNoetherian X]
     (hJdim : topologicalKrullDim J.subscheme ≤ 1) (hIJ : (I.comap J.subschemeι).IsEffectiveCartier)
     {x : X} (hx : x ∈ (I ⊔ J).support) : IsClosed ({x} : Set X) := by
@@ -223,10 +230,10 @@ section PrimeDivisor
 variable [IsLocallyNoetherian X] [∀ x : X, IsDomain (X.presheaf.stalk x)]
   [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- On a locally factorial projective surface over a field, the intersection number of two
-distinct prime divisors `C` and `D` is
-`Σ_P [κ(P) : k] · length 𝒪_{X,P} ⧸ (I_{C,P} + I_{D,P})`, with `I_C` and `I_D` their reduced
-ideals. -/
+/-- On a locally factorial projective surface over a field, the intersection number of two distinct
+prime divisors $`C` and $`D` is
+$`\Sigma_P [\kappa(P) : k] \cdot \operatorname{length} \mathcal{O}_{X,P} / (I_{C,P} + I_{D,P})`,
+with $`I_C` and $`I_D` their reduced ideals. -/
 theorem classIntersectionNumber_primeDivisorClass_eq_finsum_residueDegree_mul_length
     (hX : topologicalKrullDim X ≤ 2) {p q : CodimensionOnePoint X} (hpq : p ≠ q) :
     classIntersectionNumber k X (LineBundleClass.primeDivisorClass p)
@@ -277,7 +284,7 @@ the intersection of two signed Weil divisors with no common component is the sum
 residue-weighted local intersection lengths of their prime components, multiplied by their
 integer coefficients. Each length is taken in the ambient local ring modulo the sum of the
 two reduced component ideals. For Cartier divisors, use their associated Weil divisors and
-`Scheme.CartierDivisor.weilToLineBundleClassHom_toWeilDivisor`. -/
+{name}`Scheme.CartierDivisor.weilToLineBundleClassHom_toWeilDivisor`. -/
 theorem classIntersectionNumber_weilToLineBundleClassHom_eq_sum_residueDegree_mul_length
     [IsIntegral X] [IsNoetherian X] [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
     (hX : topologicalKrullDim X ≤ 2) (D E : SchemeWeilDivisor X)
@@ -302,10 +309,10 @@ theorem classIntersectionNumber_weilToLineBundleClassHom_eq_sum_residueDegree_mu
     classIntersectionNumber_primeDivisorClass_eq_finsum_residueDegree_mul_length k hX hpq,
     mul_assoc]
 
-/-- **Prime divisors meeting an effective divisor trivially.** On an integral locally factorial
-projective scheme of dimension at most two over a field, let `Y` be an effective Weil divisor and
-`C` a prime divisor that is not a component of `Y`. Then `Y · C = 0` exactly when `C` is disjoint
-from every component of `Y`. Otherwise `Y · C > 0`. -/
+/-- *Prime divisors meeting an effective divisor trivially.* On an integral locally factorial
+projective scheme of dimension at most two over a field, let {lean}`Y` be an effective Weil divisor
+and $`C` a prime divisor that is not a component of {lean}`Y`. Then $`Y \cdot C = 0` exactly when
+$`C` is disjoint from every component of {lean}`Y`. Otherwise $`Y \cdot C > 0`. -/
 theorem classIntersectionNumber_weilToLineBundleClassHom_primeDivisorClass_eq_zero_iff
     [IsIntegral X] [IsNoetherian X] [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
     (hX : topologicalKrullDim X ≤ 2) {Y : SchemeWeilDivisor X} (hY₀ : 0 ≤ Y)

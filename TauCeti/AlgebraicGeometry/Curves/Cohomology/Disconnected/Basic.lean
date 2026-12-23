@@ -11,6 +11,9 @@ import TauCeti.AlgebraicGeometry.Modules.Restriction.FiniteType
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Restrict
 import TauCeti.AlgebraicGeometry.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of disconnected smooth proper curves
@@ -23,10 +26,10 @@ is imposed. The empty curve is covered by the empty component product.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.finiteDimensional_cohomology_of_smooth`: finite-dimensional
-  cohomology of finite-type quasi-coherent modules in every degree;
-* `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_two_le_of_smooth`: vanishing of
-  quasi-coherent cohomology in degrees at least two.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finiteDimensional_cohomology_of_smooth`:
+  finite-dimensional cohomology of finite-type quasi-coherent modules in every degree;
+* {forward}`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_two_le_of_smooth`: vanishing
+  of quasi-coherent cohomology in degrees at least two.
 -/
 
 public section

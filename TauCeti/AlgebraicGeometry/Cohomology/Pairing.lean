@@ -18,6 +18,8 @@ import Mathlib.Algebra.Category.Grp.FilteredColimits
 import Mathlib.CategoryTheory.Abelian.Basic
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 
+set_option doc.verso true
+
 /-!
 # Pairing cohomology with a functional
 
@@ -40,7 +42,7 @@ noncomputable section
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
   {W : X.Modules} {n : ℕ} (τ : Module.Dual R (Scheme.Modules.Cohomology W n))
 
-/-- The pairing of morphisms into `W` with cohomology, through the functional `τ`. -/
+/-- The pairing of morphisms into {lean}`W` with cohomology, through the functional {lean}`τ`. -/
 def cohomologyFunctionalHom (F : X.Modules) :
     (F ⟶ W) →+ Module.Dual R (Scheme.Modules.Cohomology F n) where
   toFun φ := τ.comp (cohomologyMapBaseLinear R X φ n)
@@ -105,9 +107,9 @@ theorem bijective_cohomologyFunctionalHom_biproduct {J : Type v} [Finite J]
       (biproduct.isColimit F).piEquivalenceFunctorDiscrete_homEquiv_apply φ j
   rw [Equiv.ofBijective_apply, hcomponent, cohomologyFunctionalHom_comp, LinearMap.comp_apply]
 
-/-- The cohomology pairing descends along an epimorphism `p : P ⟶ F` if it is bijective on
-`P`, injective on a sheaf mapping epimorphically onto the kernel of `p`, and `Hⁿ(p)` is
-surjective. -/
+/-- The cohomology pairing descends along an epimorphism $`p : P \longrightarrow F` if it is
+bijective on {lean}`P`, injective on a sheaf mapping epimorphically onto the kernel of {lean}`p`,
+and $`H^n(p)` is surjective. -/
 theorem bijective_cohomologyFunctionalHom_of_presentation {P Q F : X.Modules}
     (p : P ⟶ F) [Epi p] (q : Q ⟶ kernel p) [Epi q]
     (hP : Function.Bijective (cohomologyFunctionalHom τ P))

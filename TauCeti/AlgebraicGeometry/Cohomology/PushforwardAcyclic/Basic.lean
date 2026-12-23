@@ -16,26 +16,28 @@ import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Affine
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Pushforward
 
+set_option doc.verso true
+
 /-!
 # Cohomology of an acyclic direct image
 
-For a morphism of schemes `f : X ⟶ Y` and a module sheaf `M` with vanishing positive
-higher direct images, `Hⁿ(Y, f_* M) ≅ Hⁿ(X, M)` in every degree, naturally in `M`.
-The comparison also holds on every open of `Y`, and respects restriction.
+For a morphism of schemes $`f : X \longrightarrow Y` and a module sheaf $`M` with vanishing positive
+higher direct images, $`H^n(Y, f_* M) \cong H^n(X, M)` in every degree, naturally in $`M`.
+The comparison also holds on every open of $`Y`, and respects restriction.
 
-The direct image of a module-injective resolution is a resolution of `f_* M`: vanishing
+The direct image of a module-injective resolution is a resolution of $`f_* M`: vanishing
 higher direct images gives exactness in positive degrees, and left exactness gives exactness
 at degree zero. Its terms are flasque, so its complex of sections computes cohomology.
 This is the acyclic case of the Leray comparison.
 
-For flat `j` followed by `f`, if a module sheaf is acyclic for both `j_*` and
-`(j ≫ f)_*`, then its direct image by `j` is acyclic for `f_*`.
-If `f` has affine diagonal and `V.ι ≫ f` is affine, the direct image along `V.ι` of the
-restriction of a quasi-coherent module to `V` is acyclic for `f_*`.
+For flat $`j` followed by $`f`, if a module sheaf is acyclic for both $`j_*` and $`(j \gg f)_*`,
+then its direct image by $`j` is acyclic for $`f_*`. If $`f` has affine diagonal and
+{name}`AlgebraicGeometry.Scheme.Opens.ι` of $`V` followed by $`f` is affine, the direct image along
+$`\iota_V` of the restriction of a quasi-coherent module to $`V` is acyclic for $`f_*`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Exercise 8.1.
+* R. Hartshorne, _Algebraic Geometry_, III, Exercise 8.1.
 * The Stacks Project, Cohomology on Sites, Section 21.14 (tag 072X).
 -/
 
@@ -104,8 +106,8 @@ private lemma pushforwardResolutionCohomologyIso_naturality {N : X.Modules}
     (φ := G.map φ) (ψ := (G.mapHomologicalComplex _).map ψ)
     ((G.map_comp _ _).symm.trans ((congrArg G.map hψ).trans (G.map_comp _ _)))
 
-/-- If all positive higher direct images of `M` vanish, cohomology of its direct image
-agrees, over every open, with cohomology of `M` on the inverse image. -/
+/-- If all positive higher direct images of {lean}`M` vanish, cohomology of its direct image
+agrees, over every open, with cohomology of {lean}`M` on the inverse image. -/
 def cohomologyPresheafPushforwardIsoOfIsZeroHigherDirectImage (M : X.Modules)
     (hM : ∀ q, IsZero ((f.higherDirectImage (q + 1)).obj M)) (n : ℕ) :
     ((SheafOfModules.toSheaf Y.ringCatSheaf).obj
@@ -165,8 +167,8 @@ lemma cohomologyPresheafPushforwardIsoOfIsZeroHigherDirectImage_naturality
   exact ((CommSq.mk h₁').vert_comp ((CommSq.mk h₂).vert_comp
     ((CommSq.mk h₃).vert_comp (CommSq.mk h₄)))).w
 
-/-- **Cohomology of an acyclic direct image.** If `R^{q+1} f_* M = 0` for every `q`,
-then `Hⁿ(Y, f_* M) ≅ Hⁿ(X, M)` for every `n`. -/
+/-- *Cohomology of an acyclic direct image.* If $`R^{q+1} f_* M = 0` for every $`q`,
+then $`H^n(Y, f_* M) \cong H^n(X, M)` for every {lean}`n`. -/
 def cohomologyPushforwardIsoOfIsZeroHigherDirectImage (M : X.Modules)
     (hM : ∀ q, IsZero ((f.higherDirectImage (q + 1)).obj M)) (n : ℕ) :
     AddCommGrpCat.of (Cohomology ((Scheme.Modules.pushforward f).obj M) n) ≅

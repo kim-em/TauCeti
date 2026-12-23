@@ -15,47 +15,52 @@ import TauCeti.AlgebraicGeometry.Normalization.Modification
 import TauCeti.AlgebraicGeometry.Scheme.DiscreteValuationStalk
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.SerreDuality
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Birational invariance of the genus of a regular curve and of the normalization genus
 
-A regular curve over a field `k` is determined by its function field: two regular curves `X` and
-`Y` over `k` with `k(X) ≃ₐ[k] k(Y)` are isomorphic over `k`
-(`AlgebraicGeometry.Scheme.isoOfFunctionFieldAlgEquiv`). Hence their genera `dim_k H¹(X, 𝒪_X)`
-and `dim_k H¹(Y, 𝒪_Y)` agree.
+A regular curve over a field $`k` is determined by its function field: two regular curves $`X` and
+$`Y` over $`k` with $`k(X) \simeq_{k\text{-alg}} k(Y)` are isomorphic over $`k`
+({name}`AlgebraicGeometry.Scheme.isoOfFunctionFieldAlgEquiv`). Hence their genera
+$`\dim_k H^1(X, \mathcal{O}_X)` and $`\dim_k H^1(Y, \mathcal{O}_Y)` agree.
 
-The normalization `X^ν` of an arbitrary curve `X` over `k` is a regular curve with the function
-field `k(X)`, so the normalization genus `dim_k H¹(X^ν, 𝒪)`
-(`AlgebraicGeometry.Scheme.normalizationGenus`) is the genus of every regular curve birational to
-`X`. In particular curves with `k`-isomorphic function fields have the same normalization genus,
-although their arithmetic genera can differ: the projective nodal cubic and `ℙ¹` share the function
-field `k(t)` and the normalization genus `0`, while the nodal cubic has arithmetic genus `1`.
+The normalization $`X^{\nu}` of an arbitrary curve $`X` over $`k` is a regular curve with the
+function field $`k(X)`, so the normalization genus $`\dim_k H^1(X^{\nu}, \mathcal{O})`
+({name}`AlgebraicGeometry.Scheme.normalizationGenus`) is the genus of every regular curve birational
+to $`X`. In particular curves with $`k`-isomorphic function fields have the same normalization
+genus, although their arithmetic genera can differ: the projective nodal cubic and $`\mathbb{P}^1`
+share the function field $`k(t)` and the normalization genus $`0`, while the nodal cubic has
+arithmetic genus $`1`.
 
-When `k` is integrally closed in `k(X)`, for instance when `k` is algebraically closed, the
-normalization genus is the genus of the function field `k(X)` defined through Riemann's theorem,
-because on the regular curve `X^ν` the two genera agree
-(`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.genus_eq_genus_functionField`).
+When $`k` is integrally closed in $`k(X)`, for instance when $`k` is algebraically closed, the
+normalization genus is the genus of the function field $`k(X)` defined through Riemann's theorem,
+because on the regular curve $`X^{\nu}` the two genera agree
+({name}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.genus_eq_genus_functionField`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.genus_eq_of_algEquiv`: regular curves over `k` with `k`-isomorphic
-  function fields have the same genus.
-* `AlgebraicGeometry.Scheme.normalizationGenus_eq_genus_of_algEquiv`: the normalization genus of a
-  curve is the genus of any regular curve with a `k`-isomorphic function field.
-* `AlgebraicGeometry.Scheme.normalizationGenus_eq_genus`: the normalization genus of a regular
-  curve is its genus.
-* `AlgebraicGeometry.Scheme.normalizationGenus_eq_of_algEquiv`: **the normalization genus is a
-  birational invariant**: curves over `k` with `k`-isomorphic function fields have the same
+* {forward}`AlgebraicGeometry.Scheme.genus_eq_of_algEquiv`: regular curves over $`k` with
+  $`k`-isomorphic function fields have the same genus.
+* {forward}`AlgebraicGeometry.Scheme.normalizationGenus_eq_genus_of_algEquiv`: the normalization
+  genus of a curve is the genus of any regular curve with a $`k`-isomorphic function field.
+* {forward}`AlgebraicGeometry.Scheme.normalizationGenus_eq_genus`: the normalization genus of a
+  regular curve is its genus.
+* {forward}`AlgebraicGeometry.Scheme.normalizationGenus_eq_of_algEquiv`: *the normalization genus is
+  a birational invariant*: curves over $`k` with $`k`-isomorphic function fields have the same
   normalization genus.
-* `AlgebraicGeometry.Scheme.normalizationGenus_eq_genus_functionField`: when `k` is integrally
-  closed in `k(X)`, the normalization genus of `X` is the genus of the function field `k(X)`.
+* {forward}`AlgebraicGeometry.Scheme.normalizationGenus_eq_genus_functionField`: when $`k` is
+  integrally closed in $`k(X)`, the normalization genus of $`X` is the genus of the function field
+  $`k(X)`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Corollary I.6.12 (a regular projective curve is
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Corollary I.6.12 (a regular projective curve is
   determined by its function field) and Exercise IV.1.8 (the arithmetic genus and the genus of the
   normalization).
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Appendix B.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Appendix B.
 -/
 
 public section
@@ -69,10 +74,11 @@ universe u
 variable {k : Type u} [Field k] {X Y : Scheme.{u}} [X.Over (Spec (.of k))] [X.IsCurveOver k]
   [Y.Over (Spec (.of k))] [Y.IsCurveOver k]
 
-/-- **Birational regular curves have the same genus.** If `X` and `Y` are curves over `k` whose
-local rings at the closed points are discrete valuation rings, and `k(X) ≃ₐ[k] k(Y)`, then
-`dim_k H¹(X, 𝒪_X) = dim_k H¹(Y, 𝒪_Y)`: the isomorphism of function fields is induced by an
-isomorphism `X ≅ Y` over `k`. -/
+/-- *Birational regular curves have the same genus.* If {lean}`X` and {lean}`Y` are curves over
+{lean}`k` whose local rings at the closed points are discrete valuation rings, and
+$`k(X) \simeq_{k\text{-alg}} k(Y)`, then
+$`\dim_k H^1(X, \mathcal{O}_X) = \dim_k H^1(Y, \mathcal{O}_Y)`: the isomorphism of function fields
+is induced by an isomorphism $`X \cong Y` over {lean}`k`. -/
 theorem genus_eq_of_algEquiv
     [∀ x : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (x : X))]
     [∀ y : CodimensionOnePoint Y, IsDiscreteValuationRing (Y.presheaf.stalk (y : Y))]
@@ -80,10 +86,10 @@ theorem genus_eq_of_algEquiv
   genus_eq_of_isIso k (isoOfFunctionFieldAlgEquiv (IsCurveOver.valuationRing_stalk k X)
     (IsCurveOver.valuationRing_stalk k Y) e.symm).hom
 
-/-- **The normalization genus is the genus of a regular birational model.** If `X` is a curve over
-`k` and `Y` is a curve over `k` whose local rings at the closed points are discrete valuation
-rings, with `k(X) ≃ₐ[k] k(Y)`, then the normalization genus of `X` is the genus
-`dim_k H¹(Y, 𝒪_Y)` of `Y`. -/
+/-- *The normalization genus is the genus of a regular birational model.* If {lean}`X` is a curve
+over {lean}`k` and {lean}`Y` is a curve over {lean}`k` whose local rings at the closed points are
+discrete valuation rings, with $`k(X) \simeq_{k\text{-alg}} k(Y)`, then the normalization genus of
+{lean}`X` is the genus $`\dim_k H^1(Y, \mathcal{O}_Y)` of {lean}`Y`. -/
 theorem normalizationGenus_eq_genus_of_algEquiv
     [∀ y : CodimensionOnePoint Y, IsDiscreteValuationRing (Y.presheaf.stalk (y : Y))]
     (e : X.functionField ≃ₐ[k] Y.functionField) : X.normalizationGenus k = Y.genus k := by
@@ -94,18 +100,19 @@ theorem normalizationGenus_eq_genus_of_algEquiv
   exact genus_eq_of_algEquiv
     (((X.fromSpecStalk (genericPoint X)).fromNormalization.functionFieldAlgEquiv k).symm.trans e)
 
-/-- **The normalization genus of a regular curve is its genus.** For a curve `X` over `k` whose
-local rings at the closed points are discrete valuation rings, the normalization genus of `X` is
-`dim_k H¹(X, 𝒪_X)`. -/
+/-- *The normalization genus of a regular curve is its genus.* For a curve {lean}`X` over {lean}`k`
+whose local rings at the closed points are discrete valuation rings, the normalization genus of
+{lean}`X` is $`\dim_k H^1(X, \mathcal{O}_X)`. -/
 @[simp]
 theorem normalizationGenus_eq_genus
     [∀ x : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (x : X))] :
     X.normalizationGenus k = X.genus k :=
   normalizationGenus_eq_genus_of_algEquiv AlgEquiv.refl
 
-/-- **The normalization genus is a birational invariant.** Curves `X` and `Y` over `k` with
-`k(X) ≃ₐ[k] k(Y)` have the same normalization genus: their normalizations are regular curves over
-`k` with `k`-isomorphic function fields. The arithmetic genera of `X` and `Y` can differ. -/
+/-- *The normalization genus is a birational invariant.* Curves {lean}`X` and {lean}`Y` over
+{lean}`k` with $`k(X) \simeq_{k\text{-alg}} k(Y)` have the same normalization genus: their
+normalizations are regular curves over {lean}`k` with {lean}`k`-isomorphic function fields. The
+arithmetic genera of {lean}`X` and {lean}`Y` can differ. -/
 theorem normalizationGenus_eq_of_algEquiv (e : X.functionField ≃ₐ[k] Y.functionField) :
     X.normalizationGenus k = Y.normalizationGenus k := by
   have := IsCurveOver.isDiscreteValuationRing_stalk_normalization k (X := Y)
@@ -115,9 +122,10 @@ theorem normalizationGenus_eq_of_algEquiv (e : X.functionField ≃ₐ[k] Y.funct
   exact normalizationGenus_eq_genus_of_algEquiv
     (e.trans ((Y.fromSpecStalk (genericPoint Y)).fromNormalization.functionFieldAlgEquiv k))
 
-/-- **The normalization genus is the genus of the function field.** If `k` is integrally closed in
-the function field `k(X)` of a curve `X` over `k`, for instance if `k` is algebraically closed, then
-the normalization genus of `X` is the genus of `k(X)` defined through Riemann's theorem. -/
+/-- *The normalization genus is the genus of the function field.* If {lean}`k` is integrally closed
+in the function field $`k(X)` of a curve {lean}`X` over {lean}`k`, for instance if {lean}`k` is
+algebraically closed, then the normalization genus of {lean}`X` is the genus of $`k(X)` defined
+through Riemann's theorem. -/
 theorem normalizationGenus_eq_genus_functionField (hk : IsIntegrallyClosedIn k X.functionField) :
     X.normalizationGenus k = TauCeti.genus k X.functionField := by
   let N := (X.fromSpecStalk (genericPoint X)).normalization

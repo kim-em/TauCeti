@@ -8,26 +8,29 @@ module
 public import TauCeti.RingTheory.Node.BranchSequence
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Pushforward
 
+set_option doc.verso true
+
 /-!
 # The normalization sequence of a split node
 
-Write `A = R[x,y]/(xy)`, `B = R[t] × R[t]`, let `ν : Spec B → Spec A` be the
-branch morphism, and let `s : Spec R → Spec A` be the singular section. The branch
-sequence gives a short exact sequence of sheaves of `𝒪_{Spec A}`-modules whose
-terms are canonically identified with `𝒪_{Spec A}`, `ν_*𝒪_{Spec B}`, and
-`s_*𝒪_{Spec R}`. Its maps are induced by the branch inclusion and the difference
-of the values at the two branch origins.
+Write $`A = R[x,y]/(xy)`, $`B = R[t] \times R[t]`, let
+$`\nu : \operatorname{Spec} B \to \operatorname{Spec} A` be the branch morphism, and let
+$`s : \operatorname{Spec} R \to \operatorname{Spec} A` be the singular section. The branch sequence
+gives a short exact sequence of sheaves of $`\mathcal{O}_{\operatorname{Spec} A}`-modules whose
+terms are canonically identified with $`\mathcal{O}_{\operatorname{Spec} A}`,
+$`\nu_*\mathcal{O}_{\operatorname{Spec} B}`, and $`s_*\mathcal{O}_{\operatorname{Spec} R}`. Its maps
+are induced by the branch inclusion and the difference of the values at the two branch origins.
 
 The construction works over any commutative ring. Over an integrally closed domain,
-`NodeAlgebra.isIntegralClosure_branchFractionMap` identifies `B` with the normalization
-of `A` in its total ring of fractions. No normality assumption is needed for the sequence.
-This is the local contribution of a split node to the normalization exact sequence
-and hence to the arithmetic genus of a nodal curve.
+{name (scope := "TauCeti.RingTheory.Node.Normalization")}`TauCeti.NodeAlgebra.isIntegralClosure_branchFractionMap`
+identifies $`B` with the normalization of $`A` in its total ring of fractions. No normality
+assumption is needed for the sequence. This is the local contribution of a split node to the
+normalization exact sequence and hence to the arithmetic genus of a nodal curve.
 
 ## References
 
-* The Stacks Project, Section 53.19, *Nodal curves*, Tag 0C46.
-* R. Hartshorne, *Algebraic Geometry*, Exercise IV.1.8.
+* The Stacks Project, Section 53.19, _Nodal curves_, Tag 0C46.
+* R. Hartshorne, _Algebraic Geometry_, Exercise IV.1.8.
 -/
 
 public section
@@ -102,9 +105,11 @@ theorem branchSheafSequenceRightIso_hom_toOpen (r : R) :
   exact tildeRestrictScalarsIsoPushforward_hom_toOpen
     (CommRingCat.ofHom (nodeValue R).toRingHom) (ModuleCat.of R R) r
 
-/-- The branch sheaf sequence of the split node is short exact as sheaves of modules on the
-node, including over nonreduced base rings. Over an integrally closed domain it is the
-normalization sequence, by `isIntegralClosure_branchFractionMap`. -/
+/-- The branch sheaf sequence of the split node is short exact as sheaves of modules on the node,
+including over nonreduced base rings. Over an integrally closed domain it is the normalization
+sequence, by
+{name (scope := "TauCeti.RingTheory.Node.Normalization")}`TauCeti.NodeAlgebra.isIntegralClosure_branchFractionMap`.
+-/
 theorem branchSheafSequence_shortExact : (branchSheafSequence R).ShortExact := by
   -- Applying `map_of_exact` directly fails to synthesize finite-limit preservation for
   -- this concrete node algebra. Resolve the instances over an abstract ring first.

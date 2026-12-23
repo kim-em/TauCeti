@@ -9,61 +9,71 @@ public import Mathlib.Algebra.Exact.Basic
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Factorial
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Units
 import TauCeti.AlgebraicGeometry.Scheme.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The units–divisors–Picard sequence of an open subscheme
 
-Let `X` be a Noetherian integral scheme whose local rings are factorial (for instance a regular
-Noetherian integral scheme, by `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`), let
-`U ⊆ X` be a nonempty open subscheme, and let
-`D : ι → CodimensionOnePoint X` be an injective family enumerating the codimension-one points of
-`X` outside `U`; equivalently, the generic points of the pairwise distinct prime divisors
-`D₁, …, D_r` making up the codimension-one part of `X ∖ U`. This file proves that
+Let $`X` be a Noetherian integral scheme whose local rings are factorial (for instance a regular
+Noetherian integral scheme, by {name}`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`), let
+$`U \subseteq X` be a nonempty open subscheme, and let
+$`D : \iota \to \operatorname{CodimensionOnePoint}(X)` be an injective family enumerating the
+codimension-one points of $`X` outside $`U`; equivalently, the generic points of the pairwise
+distinct prime divisors $`D_1, \ldots, D_r` making up the codimension-one part of $`X \setminus U`.
+This file proves that
 
-`Γ(X, 𝒪_X)ˣ → Γ(U, 𝒪_X)ˣ → ⊕ᵢ ℤ·[Dᵢ] → Pic(X) → Pic(U) → 0`
+$`\Gamma(X, \mathcal{O}_X)^\times \to \Gamma(U, \mathcal{O}_X)^\times \to \bigoplus_i \mathbb{Z}\cdot[D_i] \to \operatorname{Pic}(X) \to \operatorname{Pic}(U) \to 0`
 
 is exact (Hartshorne, Proposition II.6.5). The first map restricts units, the second records the
-orders of vanishing of a unit on `U` along the boundary divisors
-(`AlgebraicGeometry.Scheme.unitBoundaryDivisor`), the third sends `Σᵢ aᵢ [Dᵢ]` to the class of
-`𝒪_X(Σᵢ aᵢ Dᵢ)`, and the last restricts line bundles to `U`.
+orders of vanishing of a unit on $`U` along the boundary divisors
+({forward}`AlgebraicGeometry.Scheme.unitBoundaryDivisor`), the third sends $`\Sigma_i a_i [D_i]` to
+the class of $`\mathcal{O}_X(\Sigma_i a_i D_i)`, and the last restricts line bundles to $`U`.
 
-The orders of a unit on `U` vanish at the codimension-one points of `U`, so its principal divisor
-on `X` is the push-forward of its boundary divisor
-(`AlgebraicGeometry.Scheme.pushforward_unitBoundaryDivisor`); this identifies the boundary divisor
-with the Weil divisor of the Cartier divisor `AlgebraicGeometry.Scheme.unitDivisor`. Exactness
-at the units holds on normal schemes by injectivity of the Cartier-to-Weil map and the Cartier
-statement `AlgebraicGeometry.Scheme.unitDivisor_eq_zero_iff`. Exactness at the boundary divisors
-is algebraic Hartogs' principle: a rational function whose divisor is supported on the boundary
-has neither zeros nor poles on `U`, so it is a unit on `U` (`TauCeti.AlgebraicGeometry.Scheme`'s
-`exists_unit_germToFunctionField_eq_of_ord_eq_zero_of_isIntegrallyClosed`).
-Exactness at `Pic(X)` and surjectivity onto `Pic(U)` follow from the open-immersion excision
-results
-`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_eq_one_iff_mem_closure_of_isOpenImmersion` and
-`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_surjective_of_isOpenImmersion`.
+The orders of a unit on $`U` vanish at the codimension-one points of $`U`, so its principal divisor
+on $`X` is the push-forward of its boundary divisor
+({forward}`AlgebraicGeometry.Scheme.pushforward_unitBoundaryDivisor`); this identifies the boundary
+divisor with the Weil divisor of the Cartier divisor {name}`AlgebraicGeometry.Scheme.unitDivisor`.
+Exactness at the units holds on normal schemes by injectivity of the Cartier-to-Weil map and the
+Cartier statement {name}`AlgebraicGeometry.Scheme.unitDivisor_eq_zero_iff`. Exactness at the
+boundary divisors is algebraic Hartogs' principle: a rational function whose divisor is supported on
+the boundary has neither zeros nor poles on $`U`, so it is a unit on $`U` (TauCeti's scheme
+namespace's
+{name (full := TauCeti.AlgebraicGeometry.Scheme.exists_unit_germToFunctionField_eq_of_ord_eq_zero_of_isIntegrallyClosed)}`exists_unit_germToFunctionField_eq_of_ord_eq_zero_of_isIntegrallyClosed`).
+Exactness at $`\operatorname{Pic}(X)` and surjectivity onto $`\operatorname{Pic}(U)` follow from the
+open-immersion excision results
+{name (scope := "TauCeti.AlgebraicGeometry.CartierDivisor.Excision")}`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_eq_one_iff_mem_closure_of_isOpenImmersion`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.CartierDivisor.Excision")}`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_surjective_of_isOpenImmersion`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.unitBoundaryDivisor`: the orders `(ord_{Dᵢ} f)ᵢ` of a unit `f` on `U`
-  along the boundary divisors, and `AlgebraicGeometry.Scheme.toWeilDivisor_unitDivisor`, its
-  comparison with the Cartier divisor `AlgebraicGeometry.Scheme.unitDivisor`.
-* `AlgebraicGeometry.Scheme.exact_units_unitBoundaryDivisor`: exactness at `Γ(U, 𝒪_X)ˣ`.
-* `AlgebraicGeometry.Scheme.exact_unitBoundaryDivisor_weilToLineBundleClassHom`: exactness at
-  `⊕ᵢ ℤ·[Dᵢ]`.
+* {forward}`AlgebraicGeometry.Scheme.unitBoundaryDivisor`: the orders
+  $`(\operatorname{ord}_{D_i} f)_i` of a unit $`f` on $`U` along the boundary divisors, and
+  {forward}`AlgebraicGeometry.Scheme.toWeilDivisor_unitDivisor`, its comparison with the Cartier
+  divisor {name}`AlgebraicGeometry.Scheme.unitDivisor`.
+* {forward}`AlgebraicGeometry.Scheme.exact_units_unitBoundaryDivisor`: exactness at
+  $`\Gamma(U, \mathcal{O}_X)^x`.
+* {forward}`AlgebraicGeometry.Scheme.exact_unitBoundaryDivisor_weilToLineBundleClassHom`: exactness
+  at $`\bigoplus_i \mathbb{Z}\cdot[D_i]`.
 
-Exactness at `Pic(X)` and the quotient form `Pic(X) / ⟨[D₁], …, [D_r]⟩ ≃ Pic(U)` are
-`TauCeti.AlgebraicGeometry.LineBundleClass.exact_weilToLineBundleClassHom_pullbackHom` and
-`TauCeti.AlgebraicGeometry.LineBundleClass.quotientRangeWeilToLineBundleClassHomEquiv` in
-`TauCeti.AlgebraicGeometry.CartierDivisor.Excision`.
+Exactness at $`\operatorname{Pic}(X)` and the quotient form
+$`\operatorname{Pic}(X) / \langle[D_1], \ldots, [D_r]\rangle \simeq \operatorname{Pic}(U)` are
+{name (scope := "TauCeti.AlgebraicGeometry.CartierDivisor.Excision")}`TauCeti.AlgebraicGeometry.LineBundleClass.exact_weilToLineBundleClassHom_pullbackHom`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.CartierDivisor.Excision")}`TauCeti.AlgebraicGeometry.LineBundleClass.quotientRangeWeilToLineBundleClassHomEquiv`
+in {module -checked}`TauCeti.AlgebraicGeometry.CartierDivisor.Excision`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Proposition 6.5.
-* W. Fulton, *Intersection Theory*, Proposition 1.8.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Proposition 6.5.
+* W. Fulton, _Intersection Theory_, Proposition 1.8.
 * [The Stacks Project, Tag 02RX](https://stacks.math.columbia.edu/tag/02RX) (Lemma 42.19.3).
 * The exactness at the boundary divisors is adapted from
   [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/CartierDivisor/Excision.lean`
-  (`exact_weilToLineBundleClassHom_of_complement`).
+  the source's file on Cartier divisor excision
+  (the source's lemma on exactness of the Weil-divisor-to-line-bundle-class map on the complement).
 -/
 
 public section
@@ -82,24 +92,26 @@ noncomputable section
 variable (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X] (U : X.Opens) [Nonempty U] {ι : Type*}
   {D : ι → CodimensionOnePoint X} (hD : Function.Injective D)
 
-/-- The **boundary divisor** of a unit `f` on a nonempty open subset `U`: the formal sum
-`Σᵢ ord_{Dᵢ}(f) · [i]` of the orders of vanishing of `f`, viewed as a rational function on `X`,
-along the codimension-one points `Dᵢ`. When the `Dᵢ` are the codimension-one points outside `U`,
-the principal divisor of `f` on `X` is the push-forward of this divisor
-(`AlgebraicGeometry.Scheme.pushforward_unitBoundaryDivisor`). -/
+/-- The *boundary divisor* of a unit $`f` on a nonempty open subset {lean}`U`: the formal sum
+$`\Sigma_i \operatorname{ord}_{D_i}(f) \cdot [i]` of the orders of vanishing of $`f`, viewed as a
+rational function on {lean}`X`, along the codimension-one points $`D_i`. When the $`D_i` are the
+codimension-one points outside {lean}`U`, the principal divisor of $`f` on {lean}`X` is the
+push-forward of this divisor ({forward}`AlgebraicGeometry.Scheme.pushforward_unitBoundaryDivisor`).
+-/
 def unitBoundaryDivisor : Additive Γ(X, U)ˣ →+ WeilDivisor ι :=
   (WeilDivisor.pullback hD).comp ((WeilDivisor.OrderSystem.ofScheme X).principalDivisor.comp
     (regularUnitToFunctionField X U).toAdditive)
 
-/-- The boundary divisor of a unit `f` is the restriction to the `Dᵢ` of the principal Weil
-divisor of `f`. -/
+/-- The boundary divisor of a unit {lean}`f` is the restriction to the $`D_i` of the principal Weil
+divisor of {lean}`f`. -/
 theorem unitBoundaryDivisor_apply (f : Γ(X, U)ˣ) :
     X.unitBoundaryDivisor U hD (Additive.ofMul f) =
       WeilDivisor.pullback hD ((WeilDivisor.OrderSystem.ofScheme X).principalDivisor
         (Additive.ofMul (regularUnitToFunctionField X U f))) := by
   simp [unitBoundaryDivisor]
 
-/-- The coefficient of the boundary divisor of a unit `f` at `i` is the order of `f` along `Dᵢ`. -/
+/-- The coefficient of the boundary divisor of a unit {lean}`f` at {lean}`i` is the order of
+{lean}`f` along $`D_i`. -/
 @[simp]
 theorem coeff_unitBoundaryDivisor (f : Γ(X, U)ˣ) (i : ι) :
     WeilDivisor.coeff (X.unitBoundaryDivisor U hD (Additive.ofMul f)) i =
@@ -110,9 +122,9 @@ theorem coeff_unitBoundaryDivisor (f : Γ(X, U)ˣ) (i : ι) :
 
 variable {U}
 
-/-- If every codimension-one point outside `U` is one of the `Dᵢ`, then the principal Weil divisor
-of a unit `f` on `U` is the push-forward of its boundary divisor: `f` has neither zeros nor poles
-at the codimension-one points of `U`. -/
+/-- If every codimension-one point outside {lean}`U` is one of the $`D_i`, then the principal Weil
+divisor of a unit {lean}`f` on {lean}`U` is the push-forward of its boundary divisor: {lean}`f` has
+neither zeros nor poles at the codimension-one points of {lean}`U`. -/
 theorem pushforward_unitBoundaryDivisor
     (hU : ∀ x : CodimensionOnePoint X, (x : X) ∉ U → x ∈ Set.range D) (f : Γ(X, U)ˣ) :
     WeilDivisor.pushforward D (X.unitBoundaryDivisor U hD (Additive.ofMul f)) =
@@ -124,8 +136,9 @@ theorem pushforward_unitBoundaryDivisor
     WeilDivisor.OrderSystem.coeff_principalDivisor, WeilDivisor.OrderSystem.ofScheme_ord,
     SchemeWeilDivisor.orderAt_regularUnitToFunctionField U f x hxU, ne_self_iff_false] at hx
 
-/-- If every codimension-one point outside `U` is one of the `Dᵢ`, the Weil divisor of the Cartier
-divisor `unitDivisor X U f` of a unit `f` on `U` is the push-forward of its boundary divisor. -/
+/-- If every codimension-one point outside {lean}`U` is one of the $`D_i`, the Weil divisor of the
+Cartier divisor {lean}`unitDivisor X U f` of a unit {lean}`f` on {lean}`U` is the push-forward of
+its boundary divisor. -/
 theorem toWeilDivisor_unitDivisor
     (hU : ∀ x : CodimensionOnePoint X, (x : X) ∉ U → x ∈ Set.range D) (f : Γ(X, U)ˣ) :
     (unitDivisor X U (Additive.ofMul f)).toWeilDivisor =
@@ -133,9 +146,9 @@ theorem toWeilDivisor_unitDivisor
   rw [unitDivisor_apply, ← toMul_ofMul (regularUnitToFunctionField X U f),
     toWeilDivisor_principalCartierDivisor, X.pushforward_unitBoundaryDivisor hD hU]
 
-/-- **Exactness at the units on `U`.** On a normal scheme, if every codimension-one point outside
-`U` is one of the `Dᵢ`, then a unit on `U` has zero boundary divisor exactly when it is the
-restriction of a global unit of `X`. -/
+/-- *Exactness at the units on {lean}`U`.* On a normal scheme, if every codimension-one point
+outside {lean}`U` is one of the $`D_i`, then a unit on {lean}`U` has zero boundary divisor exactly
+when it is the restriction of a global unit of {lean}`X`. -/
 theorem exact_units_unitBoundaryDivisor [IsNormalScheme X]
     (hU : ∀ x : CodimensionOnePoint X, (x : X) ∉ U → x ∈ Set.range D) :
     Function.Exact (Units.map ((X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom :
@@ -154,9 +167,9 @@ theorem exact_units_unitBoundaryDivisor [IsNormalScheme X]
     refine ⟨g.toMul, Additive.ofMul.injective ?_⟩
     rw [← hg, MonoidHom.toAdditive_apply_apply]
 
-/-- **Exactness at the boundary divisors.** If the codimension-one points outside `U` are the
-`Dᵢ`, then a formal sum `Σᵢ aᵢ [Dᵢ]` has trivial line-bundle class on `X` exactly when it is the
-boundary divisor of a unit on `U`. -/
+/-- *Exactness at the boundary divisors.* If the codimension-one points outside {lean}`U` are the
+$`D_i`, then a formal sum $`\Sigma_i a_i [D_i]` has trivial line-bundle class on {lean}`X` exactly
+when it is the boundary divisor of a unit on {lean}`U`. -/
 theorem exact_unitBoundaryDivisor_weilToLineBundleClassHom
     [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
     (hU : ∀ x : CodimensionOnePoint X, (x : X) ∉ U ↔ x ∈ Set.range D) :

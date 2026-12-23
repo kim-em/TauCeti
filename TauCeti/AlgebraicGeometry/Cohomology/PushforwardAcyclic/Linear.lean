@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicGeometry.Cohomology.PushforwardAcyclic.Basic
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Linear cohomology comparison for acyclic direct images
 
-If the positive higher direct images of `M` along `f : X ⟶ Y` vanish, the comparison
-`Hⁿ(Y, f_* M) ≅ Hⁿ(X, M)` sends multiplication by a global function on `Y` to
-multiplication by its pullback. For a morphism over a commutative ring `R`, it is therefore
-an `R`-linear equivalence. In particular, finiteness of cohomology over `R` can be transferred
+If the positive higher direct images of $`M` along $`f : X \longrightarrow Y` vanish, the comparison
+$`H^n(Y, f_* M) \cong H^n(X, M)` sends multiplication by a global function on $`Y` to
+multiplication by its pullback. For a morphism over a commutative ring $`R`, it is therefore
+an $`R`-linear equivalence. In particular, finiteness of cohomology over $`R` can be transferred
 in either direction through an acyclic direct image.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Exercise 8.1.
+* R. Hartshorne, _Algebraic Geometry_, III, Exercise 8.1.
 -/
 
 public section
@@ -54,7 +56,7 @@ lemma cohomologyPushforwardIsoOfIsZeroHigherDirectImage_hom_smul (M : X.Modules)
 variable (R : Type u) [CommRing R] [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))]
   [f.IsOver (Spec (.of R))]
 
-/-- The acyclic direct-image comparison for a morphism over `R` is `R`-linear. -/
+/-- The acyclic direct-image comparison for a morphism over {lean}`R` is {lean}`R`-linear. -/
 def cohomologyPushforwardBaseLinearEquivOfIsZeroHigherDirectImage (M : X.Modules)
     (hM : ∀ q, IsZero ((f.higherDirectImage (q + 1)).obj M)) (n : ℕ) :
     Cohomology ((pushforward f).obj M) n ≃ₗ[R] Cohomology M n where

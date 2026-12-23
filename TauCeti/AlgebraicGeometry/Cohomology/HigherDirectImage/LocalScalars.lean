@@ -9,36 +9,42 @@ public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Quasicohere
 public import TauCeti.AlgebraicGeometry.Cohomology.Pullback.Opens
 import TauCeti.Algebra.Homology.ShortComplex.PreservesHomology
 import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local functions acting on higher direct image presheaves
 
-For a morphism of schemes `f : X ⟶ Y` and a sheaf of modules `M` on `X`, the presheaf of
-`𝒪_Y`-modules `V ↦ Hⁿ(f⁻¹ V, M)` (`AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheaf`) is
-identified with cohomology on preimages by
-`AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafToPresheafIso`. Over an open `V`, a function
-`r` on `V` acts on its sections. The library's `Module` instance on `Hⁿ(f⁻¹ V, M)`
-(`AlgebraicGeometry.Scheme.Modules.cohomologyOnModule`) is over the global functions of `X` only,
-so to compare, we read `Hⁿ(f⁻¹ V, M)` in the cohomology `Hⁿ(f⁻¹ V, M|_{f⁻¹ V})` of the open
-subscheme `f⁻¹ V`, a module over the functions on `f⁻¹ V`, through the injective map
-`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι`. There the action of `r` is the action of
-its pullback `f^* r`
-(`Scheme.Hom.cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_smul`).
-The existing `AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafToPresheafIso_hom_app_smul`
-handles restrictions of global functions of `Y`, acting on `Hⁿ(f⁻¹ U, M)` itself; the lemma here
-handles arbitrary functions on `V`, after applying `cohomologyOnPullbackι`. For quasi-compact
-quasi-separated `f`, quasi-coherent `M` and affine `V`, the same holds for the sections of the
-sheafification `Rⁿ f_* M` over `V`, read in `Hⁿ(f⁻¹ V, M)` through
-`AlgebraicGeometry.Scheme.Hom.higherDirectImageSectionsAddEquiv`
-(`Scheme.Hom.cohomologyOnPullbackι_higherDirectImageSectionsAddEquiv_symm_smul`). Packaged, this
-is a `Γ(Y, V)`-linear equivalence between these sections and the cohomology of the open subscheme
-`f⁻¹ V` (`AlgebraicGeometry.Scheme.Hom.higherDirectImageSectionsLinearEquiv`).
+For a morphism of schemes $`f : X \longrightarrow Y` and a sheaf of modules $`M` on $`X`, the
+presheaf of $`\mathcal{O}_Y`-modules $`V \mapsto H^n(f^{-1} V, M)`
+({name}`AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheaf`) is identified with cohomology on
+preimages by {name}`AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafToPresheafIso`. Over an
+open $`V`, a function $`r` on $`V` acts on its sections. The library's {name}`Module` instance on
+$`H^n(f^{-1} V, M)` ({name}`AlgebraicGeometry.Scheme.Modules.cohomologyOnModule`) is over the global
+functions of $`X` only, so to compare, we read $`H^n(f^{-1} V, M)` in the cohomology
+$`H^n(f^{-1} V, M|_{f^{-1} V})` of the open subscheme $`f^{-1} V`, a module over the functions on
+$`f^{-1} V`, through the injective map {name}`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι`.
+There the action of $`r` is the action of its pullback $`f^* r`
+({forward (full := AlgebraicGeometry.Scheme.Hom.cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_smul)}`Scheme.Hom.cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_smul`).
+The existing
+{name}`AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafToPresheafIso_hom_app_smul` handles
+restrictions of global functions of $`Y`, acting on $`H^n(f^{-1} U, M)` itself; the lemma here
+handles arbitrary functions on $`V`, after applying
+{name (full := AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι)}`cohomologyOnPullbackι`. For
+quasi-compact quasi-separated $`f`, quasi-coherent $`M` and affine $`V`, the same holds for the
+sections of the sheafification $`R^n f_* M` over $`V`, read in $`H^n(f^{-1} V, M)` through
+{name}`AlgebraicGeometry.Scheme.Hom.higherDirectImageSectionsAddEquiv`
+({forward (full := AlgebraicGeometry.Scheme.Hom.cohomologyOnPullbackι_higherDirectImageSectionsAddEquiv_symm_smul)}`Scheme.Hom.cohomologyOnPullbackι_higherDirectImageSectionsAddEquiv_symm_smul`).
+Packaged, this is a $`\Gamma(Y, V)`-linear equivalence between these sections and the cohomology of
+the open subscheme $`f^{-1} V`
+({forward}`AlgebraicGeometry.Scheme.Hom.higherDirectImageSectionsLinearEquiv`).
 
-The proof computes the identification on homology classes of cycles of the injective resolution
-used to build the presheaf: the class of a cycle `s ∈ Γ(f⁻¹ V, Pⁿ)` goes to the class of `s` in
-`Hⁿ(f⁻¹ V, M)`
-(`AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafToPresheafIso_hom_app_homologyπ`),
-and the action of `r` on the cycle is multiplication by `f^* r`.
+The proof computes the identification on homology classes of cycles of the injective resolution used
+to build the presheaf: the class of a cycle $`s \in \Gamma(f^{-1} V, P^n)` goes to the class of $`s`
+in $`H^n(f^{-1} V, M)`
+({forward}`AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafToPresheafIso_hom_app_homologyπ`),
+and the action of $`r` on the cycle is multiplication by $`f^* r`.
 -/
 
 public section
@@ -54,23 +60,23 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- The complex `f_* P` of presheaves of modules on `Y`, for the chosen injective resolution `P` of
-`M`, whose homology is the presheaf `V ↦ Hⁿ(f⁻¹ V, M)`. -/
+/-- The complex $`f_* P` of presheaves of modules on {lean}`Y`, for the chosen injective resolution
+$`P` of {lean}`M`, whose homology is the presheaf $`V \mapsto H^n(f^{-1} V, M)`. -/
 private abbrev modComplex (M : X.Modules) : CochainComplex Y.PresheafOfModules ℕ :=
   ((Modules.pushforward f ⋙ Modules.toPresheafOfModules Y).mapHomologicalComplex _).obj
     (injectiveResolution M).cocomplex
 
-/-- The complex of abelian presheaves underlying the chosen injective resolution of `M`. -/
+/-- The complex of abelian presheaves underlying the chosen injective resolution of {lean}`M`. -/
 private abbrev abComplex (M : X.Modules) : CochainComplex (X.Opensᵒᵖ ⥤ AddCommGrpCat.{u}) ℕ :=
   ((sheafToPresheaf _ AddCommGrpCat.{u}).mapHomologicalComplex _).obj
     (((toSheaf X).mapHomologicalComplex _).obj (injectiveResolution M).cocomplex)
 
-/-- Precomposition with taking preimages under `f`. -/
+/-- Precomposition with taking preimages under {lean}`f`. -/
 private abbrev preimageWhisker :
     (X.Opensᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ (Y.Opensᵒᵖ ⥤ AddCommGrpCat.{u}) :=
   (whiskeringLeft Y.Opensᵒᵖ X.Opensᵒᵖ AddCommGrpCat.{u}).obj (Opens.map f.base).op
 
-/-- The cycles of `f_* P`, without their scalars, are the cycles of `P` on preimages. -/
+/-- The cycles of $`f_* P`, without their scalars, are the cycles of $`P` on preimages. -/
 private abbrev cyclesComparison (M : X.Modules) (n : ℕ) :
     (PresheafOfModules.toPresheaf Y.ringCatSheaf.obj).obj ((modComplex f M).cycles n) ⟶
       (preimageWhisker f).obj ((abComplex M).cycles n) :=
@@ -117,8 +123,8 @@ private lemma homologyπ_comp_higherDirectImagePresheafToPresheafIso_hom (M : X.
   rw [Functor.map_comp]
   rfl
 
-/-- On cycles, the comparison of cycles followed by the inclusion of cycles of `P` is the inclusion
-of cycles of `f_* P`. -/
+/-- On cycles, the comparison of cycles followed by the inclusion of cycles of $`P` is the inclusion
+of cycles of $`f_* P`. -/
 private lemma cyclesComparison_comp_iCycles (M : X.Modules) (n : ℕ) :
     cyclesComparison f M n ≫ (preimageWhisker f).map ((abComplex M).iCycles n) =
       (PresheafOfModules.toPresheaf Y.ringCatSheaf.obj).map ((modComplex f M).iCycles n) := by
@@ -143,10 +149,11 @@ private lemma cyclesComparison_comp_iCycles (M : X.Modules) (n : ℕ) :
   exact (congrArg (((Kmod.sc n).mapCyclesIso t).inv ≫ ·) b2).trans
     (t.mapCyclesIso_inv_comp_iCycles _ n Kmod)
 
-/-- **Classes of cycles.** Let `P` be the injective resolution of `M` used to construct the presheaf
-`V ↦ Hⁿ(f⁻¹ V, M)`, so that its sections over `V` are the homology of the complex `Γ(f⁻¹ V, P)`.
-The comparison with cohomology sends the homology class of a cycle `s ∈ Γ(f⁻¹ V, Pⁿ)` to the class
-of `s` in `Hⁿ(f⁻¹ V, M)` (`CategoryTheory.Sheaf.H'.resolutionClass`). -/
+/-- *Classes of cycles.* Let $`P` be the injective resolution of {lean}`M` used to construct the
+presheaf $`V \mapsto H^n(f^{-1} V, M)`, so that its sections over {lean}`V` are the homology of the
+complex $`\Gamma(f^{-1} V, P)`. The comparison with cohomology sends the homology class of a cycle
+$`s \in \Gamma(f^{-1} V, P^n)` to the class of $`s` in $`H^n(f^{-1} V, M)`
+({name}`CategoryTheory.Sheaf.H'.resolutionClass`). -/
 lemma higherDirectImagePresheafToPresheafIso_hom_app_homologyπ (M : X.Modules) (n : ℕ)
     (V : Y.Opens)
     (z : ((((Modules.pushforward f ⋙ Modules.toPresheafOfModules Y).mapHomologicalComplex
@@ -186,13 +193,15 @@ lemma higherDirectImagePresheafToPresheafIso_hom_app_homologyπ (M : X.Modules) 
   rw [(injectiveResolution M).cohomologyPresheafIso_hom_app_homologyπ_apply]
   congr 1
 
-/-- **Local functions act on `Hⁿ(f⁻¹ V, M)` through the open subscheme.** For an open `V` of `Y`,
-the action of a function `r` on `V` on the sections over `V` of the presheaf of modules
-`V ↦ Hⁿ(f⁻¹ V, M)` is, read in the cohomology `Hⁿ(f⁻¹ V, M|_{f⁻¹ V})` of the open subscheme
-`f⁻¹ V` through `Scheme.Opens.cohomologyOnPullbackι`, the action of its pullback `f^* r`, a global
-function of `f⁻¹ V`. Unlike `higherDirectImagePresheafToPresheafIso_hom_app_smul`, which handles
-restrictions of global functions of `Y` acting on `Hⁿ(f⁻¹ V, M)` itself, `r` is an arbitrary
-function on `V`, and the action is compared after applying `cohomologyOnPullbackι`. -/
+/-- *Local functions act on $`H^n(f^{-1} V, M)` through the open subscheme.* For an open {lean}`V`
+of {lean}`Y`, the action of a function {lean}`r` on {lean}`V` on the sections over {lean}`V` of the
+presheaf of modules $`V \mapsto H^n(f^{-1} V, M)` is, read in the cohomology
+$`H^n(f^{-1} V, M|_{f^{-1} V})` of the open subscheme $`f^{-1} V` through
+{name}`Scheme.Opens.cohomologyOnPullbackι`, the action of its pullback $`f^* r`, a global function
+of $`f^{-1} V`. Unlike {name}`higherDirectImagePresheafToPresheafIso_hom_app_smul`, which handles
+restrictions of global functions of {lean}`Y` acting on $`H^n(f^{-1} V, M)` itself, {lean}`r` is an
+arbitrary function on {lean}`V`, and the action is compared after applying
+{name (full := AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι)}`cohomologyOnPullbackι`. -/
 theorem cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_smul (M : X.Modules)
     (n : ℕ) (V : Y.Opens) (r : Γ(Y, V)) (x : ((f.higherDirectImagePresheaf n).obj M).obj (.op V)) :
     (f ⁻¹ᵁ V).cohomologyOnPullbackι M n ((f.higherDirectImagePresheafToPresheafIso M n).hom.app
@@ -236,12 +245,14 @@ theorem cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_sm
   · exact _root_.map_smul ((Kmod.iCycles n).app (op V)).hom r z
   · exact proof_irrel_heq _ _
 
-/-- **Local functions act on the sections of `Rⁿ f_* M` through the open subscheme.** For a
-quasi-compact quasi-separated `f`, a quasi-coherent `M` and an affine open `V` of `Y`, read the
-sections of `Rⁿ f_* M` over `V` in the cohomology `Hⁿ(f⁻¹ V, M|_{f⁻¹ V})` of the open subscheme
-`f⁻¹ V`, through `higherDirectImageSectionsAddEquiv` and `Scheme.Opens.cohomologyOnPullbackι`.
-There a function `r` on `V` acts as its pullback `f^* r`, a global function of `f⁻¹ V`. This is
-the sheaf form of `cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_smul`. -/
+/-- *Local functions act on the sections of $`R^n f_* M` through the open subscheme.* For a
+quasi-compact quasi-separated {lean}`f`, a quasi-coherent {lean}`M` and an affine open {lean}`V` of
+{lean}`Y`, read the sections of $`R^n f_* M` over {lean}`V` in the cohomology
+$`H^n(f^{-1} V, M|_{f^{-1} V})` of the open subscheme $`f^{-1} V`, through
+{name}`higherDirectImageSectionsAddEquiv` and {name}`Scheme.Opens.cohomologyOnPullbackι`. There a
+function {lean}`r` on {lean}`V` acts as its pullback $`f^* r`, a global function of $`f^{-1} V`.
+This is the sheaf form of
+{name}`cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_smul`. -/
 @[simp]
 theorem cohomologyOnPullbackι_higherDirectImageSectionsAddEquiv_symm_smul [QuasiCompact f]
     [QuasiSeparated f] (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) {V : Y.Opens}
@@ -260,10 +271,12 @@ theorem cohomologyOnPullbackι_higherDirectImageSectionsAddEquiv_symm_smul [Quas
   rw [← LinearEquiv.map_smul, e, e]
   exact cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_smul f M n V r x
 
-/-- The sections of `Rⁿ f_* M` over an affine open `V` of the base, read `Γ(Y, V)`-linearly in the
-cohomology of the open subscheme `f⁻¹ V` with coefficients in the restriction of `M`, on which
-`Γ(Y, V)` acts through `f⁻¹ V ⟶ V ≅ Spec Γ(Y, V)`. This packages
-`cohomologyOnPullbackι_higherDirectImageSectionsAddEquiv_symm_smul` as a linear equivalence. -/
+/-- The sections of $`R^n f_* M` over an affine open {lean}`V` of the base, read
+$`\Gamma(Y, V)`-linearly in the cohomology of the open subscheme $`f^{-1} V` with coefficients in
+the restriction of {lean}`M`, on which $`\Gamma(Y, V)` acts through
+$`f^{-1} V \longrightarrow V \cong \operatorname{Spec} \Gamma(Y, V)`. This packages
+{name}`cohomologyOnPullbackι_higherDirectImageSectionsAddEquiv_symm_smul` as a linear equivalence.
+-/
 def higherDirectImageSectionsLinearEquiv [QuasiCompact f] [QuasiSeparated f] (M : X.Modules)
     [M.IsQuasicoherent] (n : ℕ) {V : Y.Opens} (hV : IsAffineOpen V) :
     letI : (f ⁻¹ᵁ V).toScheme.Over (Spec (.of Γ(Y, V))) :=
@@ -280,8 +293,8 @@ def higherDirectImageSectionsLinearEquiv [QuasiCompact f] [QuasiSeparated f] (M 
     rw [Modules.base_smul_cohomologyOn, baseRingToGlobalSections_preimage]
     exact cohomologyOnPullbackι_higherDirectImageSectionsAddEquiv_symm_smul f M n hV a y
 
-/-- `higherDirectImageSectionsLinearEquiv` sends the section defined by a class `c` in
-`Hⁿ(f⁻¹ V, M)` to `c` read in the cohomology of the open subscheme `f⁻¹ V`. -/
+/-- {name}`higherDirectImageSectionsLinearEquiv` sends the section defined by a class {lean}`c` in
+$`H^n(f^{-1} V, M)` to {lean}`c` read in the cohomology of the open subscheme $`f^{-1} V`. -/
 @[simp]
 lemma higherDirectImageSectionsLinearEquiv_higherDirectImageSectionsAddEquiv [QuasiCompact f]
     [QuasiSeparated f] (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) {V : Y.Opens}

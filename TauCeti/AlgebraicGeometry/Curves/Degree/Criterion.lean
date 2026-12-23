@@ -11,45 +11,49 @@ import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.Ample
 import TauCeti.AlgebraicGeometry.Curves.Normalization
 import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Cohomology
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree criterion for ampleness on integral projective curves
 
-Let `X` be an integral scheme, projective over a field `k`, of dimension at most one; for
-instance an integral projective curve over `k`, singular or not. A line bundle on `X` of positive
+Let $`X` be an integral scheme, projective over a field $`k`, of dimension at most one; for instance
+an integral projective curve over $`k`, singular or not. A line bundle on $`X` of positive
 Euler-characteristic degree is ample
-(`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_of_eulerDegree_pos`). Together with the
-converse `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.eulerDegree_pos`, ampleness of a
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_of_eulerDegree_pos`). Together with the
+converse {name}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.eulerDegree_pos`, ampleness of a
 line bundle on an integral projective curve is equivalent to positivity of its degree
-(`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_eulerDegree_pos`). Over an arbitrary
-field, the degree here is the Euler-characteristic degree `χ(L) - χ(𝒪_X)`, which weights each
-point by its residue degree.
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_eulerDegree_pos`). Over an
+arbitrary field, the degree here is the Euler-characteristic degree
+$`\chi(L) - \chi(\mathcal{O}_X)`, which weights each point by its residue degree.
 
-The proof does not use Serre duality. Pulling back a high twist `𝒪(m)` along a closed
-embedding into projective space gives an ample, globally generated line bundle `B` with
-`H¹(X, B) = 0`. If `a` has positive degree, then for large `n` the class `aⁿ ⊗ B⁻²` has positive
-Euler characteristic, so it has a nonzero section `s`. The section `s` vanishes at finitely many
-points, which lie in a common affine open, so `B ⊗ aⁿ ⊗ B⁻²` is globally generated
-(`InvertibleSheaf.isGloballyGenerated_tensorObj_of_subsingleton_cohomology_one`).
-Hence `aⁿ` is the product of the ample class `B` and a globally generated class, and is ample.
+The proof does not use Serre duality. Pulling back a high twist $`\mathcal{O}(m)` along a closed
+embedding into projective space gives an ample, globally generated line bundle $`B` with
+$`H^1(X, B) = 0`. If $`a` has positive degree, then for large $`n` the class $`a^n \otimes B^{-2}`
+has positive Euler characteristic, so it has a nonzero section $`s`. The section $`s` vanishes at
+finitely many points, which lie in a common affine open, so $`B \otimes a^n \otimes B^{-2}` is
+globally generated
+({name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.isGloballyGenerated_tensorObj_of_subsingleton_cohomology_one)}`InvertibleSheaf.isGloballyGenerated_tensorObj_of_subsingleton_cohomology_one`).
+Hence $`a^n` is the product of the ample class $`B` and a globally generated class, and is ample.
 
 The argument follows the formalization of the same criterion in QPainleve
 (https://github.com/q-painleve-lean/QPainleve, file
-`QPainleve/AlgebraicGeometry/Curves/Degree/Criterion.lean`, Apache 2.0), with the lifting step
-reproved through the Mayer–Vietoris sequence.
+[QPainleve/AlgebraicGeometry/Curves/Degree/Criterion.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Curves/Degree/Criterion.lean),
+Apache 2.0), with the lifting step reproved through the Mayer–Vietoris sequence.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_of_eulerDegree_pos`: a line bundle of
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_of_eulerDegree_pos`: a line bundle of
   positive degree on an integral projective curve is ample.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_eulerDegree_pos`: on an integral
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_eulerDegree_pos`: on an integral
   projective curve with more than one point, a line bundle is ample exactly when its degree is
   positive.
 
 ## References
 
 * [The Stacks Project, Lemma 33.44.14](https://stacks.math.columbia.edu/tag/0B5X).
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Chapter IV, Corollary 3.3.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Chapter IV, Corollary 3.3.
 -/
 
 public section
@@ -64,10 +68,10 @@ namespace TauCeti.AlgebraicGeometry.LineBundleClass
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsIntegral X]
   [X.IsProjectiveOver k] [RelativeDimensionLE 1 (X ↘ Spec (.of k))]
 
-/-- **Positive degree implies ample on an integral projective curve.** Let `X` be an integral
-scheme, projective over a field `k`, with fibres of dimension at most one. Every line-bundle class
-on `X` of positive Euler-characteristic degree is ample. The curve may be singular, and `k` is
-arbitrary. -/
+/-- *Positive degree implies ample on an integral projective curve.* Let {lean}`X` be an integral
+scheme, projective over a field {lean}`k`, with fibres of dimension at most one. Every line-bundle
+class on {lean}`X` of positive Euler-characteristic degree is ample. The curve may be singular, and
+{lean}`k` is arbitrary. -/
 theorem isAmple_of_eulerDegree_pos {a : LineBundleClass X} (ha : 0 < eulerDegree k a) :
     a.IsAmple := by
   have hdim : topologicalKrullDim X ≤ 1 :=
@@ -114,10 +118,10 @@ theorem isAmple_of_eulerDegree_pos {a : LineBundleClass X} (ha : 0 < eulerDegree
   convert hBa.mul_mk_of_isGloballyGenerated hN using 1
   rw [mk_tensorObj, hM, mul_inv_cancel_comm_assoc, mul_inv_cancel_comm_assoc]
 
-/-- **The degree criterion for ampleness on an integral projective curve.** Let `X` be an
-integral scheme with more than one point, projective over a field `k`, with fibres of dimension
-at most one. A line-bundle class on `X` is ample exactly when its Euler-characteristic degree is
-positive. -/
+/-- *The degree criterion for ampleness on an integral projective curve.* Let {lean}`X` be an
+integral scheme with more than one point, projective over a field {lean}`k`, with fibres of
+dimension at most one. A line-bundle class on {lean}`X` is ample exactly when its
+Euler-characteristic degree is positive. -/
 theorem isAmple_iff_eulerDegree_pos [Nontrivial X] (a : LineBundleClass X) :
     a.IsAmple ↔ 0 < eulerDegree k a :=
   ⟨IsAmple.eulerDegree_pos k, isAmple_of_eulerDegree_pos k⟩

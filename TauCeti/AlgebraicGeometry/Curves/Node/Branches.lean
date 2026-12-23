@@ -14,22 +14,25 @@ import Mathlib.RingTheory.Etale.Pi
 import Mathlib.Algebra.Ring.Fin
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
+set_option doc.verso true
+
 /-!
 # The branch scheme of a split node
 
-The inverse image of the singular subscheme of `Spec R[x,y]/(xy)` in its branch algebra
-`Spec (R[t] × R[t])` is `Spec (R × R)`. Its morphism to the actual singular subscheme is
-finite étale of degree two. This calculation retains the singular scheme structure over
-arbitrary commutative bases, including nonreduced rings.
+The inverse image of the singular subscheme of $`\operatorname{Spec} (R[x,y]/(xy))` in its branch algebra
+$`\operatorname{Spec} (R[t] \times R[t])` is $`\operatorname{Spec} (R \times R)`. Its morphism to
+the actual singular subscheme is finite étale of degree two. This calculation retains the singular
+scheme structure over arbitrary commutative bases, including nonreduced rings.
 
 Over an integrally closed domain the branch inclusion is the normalization inclusion, by
-`NodeAlgebra.isIntegralClosure_branchFractionMap` in `TauCeti.RingTheory.Node.Normalization`.
-Thus the pullback also describes the inverse image of the singular subscheme in that
-normalization. Over a general base the theorem concerns the branch inclusion only.
+{name (scope := "TauCeti.RingTheory.Node.Normalization")}`NodeAlgebra.isIntegralClosure_branchFractionMap` in
+{module -checked}`TauCeti.RingTheory.Node.Normalization`. Thus the pullback also describes the
+inverse image of the singular subscheme in that normalization. Over a general base the theorem
+concerns the branch inclusion only.
 
 ## References
 
-* The Stacks Project, Section 53.19, *Nodal curves*, Tag 0C46, especially Lemma 53.19.4.
+* The Stacks Project, Section 53.19, _Nodal curves_, Tag 0C46, especially Lemma 53.19.4.
 -/
 
 public section
@@ -89,7 +92,7 @@ theorem splitSingularLocusIso_inv_subschemeι :
   exact congrArg AlgHom.toRingHom h
 
 /-- The branch scheme over the singular subscheme of the split node. Its source is
-`Spec (R × R)`, with one copy of the base for each branch. -/
+$`\operatorname{Spec} (R \times R)`, with one copy of the base for each branch. -/
 def branchSchemeToSingularLocus :
     Spec (.of (R × R)) ⟶ ((Spec (.of (NodeAlgebra R 0))).singularLocus R).subscheme :=
   Spec.map (CommRingCat.ofHom (algebraMap R (R × R))) ≫ (splitSingularLocusIso R).inv

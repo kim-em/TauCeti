@@ -9,32 +9,37 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Genus
 public import TauCeti.AlgebraicGeometry.Geometrically.GlobalSections
 public import TauCeti.AlgebraicGeometry.LineBundle.Class
 import TauCeti.AlgebraicGeometry.Cohomology.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure sheaf of a geometrically integral scheme
 
-On a scheme `X` universally closed and geometrically integral over a field `k`, every global
-function is constant (`Scheme.baseRingToGlobalSections_bijective_of_geometricallyIntegral`), even
-when `X` has no `k`-rational point. The results of `TauCeti.AlgebraicGeometry.Cohomology.Genus`
-for schemes whose global functions are constants therefore give `dim_k H⁰(X, 𝒪_X) = 1` and
-`χ(𝒪_X) = 1 - g`, where `χ` is the truncation `dim H⁰ - dim H¹` and `g` is the genus.
+On a scheme $`X` universally closed and geometrically integral over a field $`k`, every global
+function is constant
+({name (full := AlgebraicGeometry.Scheme.baseRingToGlobalSections_bijective_of_geometricallyIntegral)}`Scheme.baseRingToGlobalSections_bijective_of_geometricallyIntegral`),
+even when $`X` has no $`k`-rational point. The results of
+{module}`TauCeti.AlgebraicGeometry.Cohomology.Genus` for schemes whose global functions are
+constants therefore give $`\dim_k H^0(X, \mathcal{O}_X) = 1` and $`\chi(\mathcal{O}_X) = 1 - g`,
+where $`\chi` is the truncation $`\dim H^0 - \dim H^1` and $`g` is the genus.
 
-These statements are kept apart from `TauCeti.AlgebraicGeometry.Cohomology.Genus` so that its
-importers do not also import the geometric-integrality theory of global sections.
+These statements are kept apart from {module}`TauCeti.AlgebraicGeometry.Cohomology.Genus` so that
+its importers do not also import the geometric-integrality theory of global sections.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.finrank_cohomology_zero_trivial_eq_one_of_geometricallyIntegral`:
-  `dim_k H⁰(X, 𝒪_X) = 1`;
-* `TauCeti.AlgebraicGeometry.eulerCharBelow_trivial_eq_one_sub_genus_of_geometricallyIntegral`:
-  `χ(𝒪_X) = 1 - g`;
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.finrank_cohomology_zero_eq_one_of_mk_eq_one`:
+* {forward}`TauCeti.AlgebraicGeometry.finrank_cohomology_zero_trivial_eq_one_of_geometricallyIntegral`:
+  $`\dim_k H^0(X, \mathcal{O}_X) = 1`;
+* {forward}`TauCeti.AlgebraicGeometry.eulerCharBelow_trivial_eq_one_sub_genus_of_geometricallyIntegral`:
+  $`\chi(\mathcal{O}_X) = 1 - g`;
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.finrank_cohomology_zero_eq_one_of_mk_eq_one`:
   a line bundle of trivial class has one-dimensional global sections.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise III.5.3 (the arithmetic genus).
-* The Stacks Project, Section 33.9, *Geometrically integral schemes*.
+* R. Hartshorne, _Algebraic Geometry_, Exercise III.5.3 (the arithmetic genus).
+* The Stacks Project, Section 33.9, _Geometrically integral schemes_.
 -/
 
 public section
@@ -49,17 +54,18 @@ universe u
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   [UniversallyClosed (X ↘ Spec (.of k))] [GeometricallyIntegral (X ↘ Spec (.of k))]
 
-/-- **The constants are exact.** On a universally closed geometrically integral scheme over a
-field `k`, `H⁰(X, 𝒪_X)` is one-dimensional over `k`. No rational point is needed. -/
+/-- *The constants are exact.* On a universally closed geometrically integral scheme over a field
+{lean}`k`, $`H^0(X, \mathcal{O}_X)` is one-dimensional over {lean}`k`. No rational point is needed.
+-/
 theorem finrank_cohomology_zero_trivial_eq_one_of_geometricallyIntegral :
     finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 0) = 1 := by
   have := GeometricallyIntegral.isIntegral_of_subsingleton (X ↘ Spec (.of k))
   exact finrank_cohomology_zero_trivial_eq_one_of_surjective k
     (X.baseRingToGlobalSections_bijective_of_geometricallyIntegral k).surjective
 
-/-- On a universally closed geometrically integral scheme over a field `k` with
-finite-dimensional `H¹(X, 𝒪_X)`, `χ(𝒪_X) = 1 - g`, where `χ` is the truncation
-`dim H⁰ - dim H¹` and `g` is the genus. No rational point is needed. -/
+/-- On a universally closed geometrically integral scheme over a field {lean}`k` with
+finite-dimensional $`H^1(X, \mathcal{O}_X)`, $`\chi(\mathcal{O}_X) = 1 - g`, where $`\chi` is the
+truncation $`\dim H^0 - \dim H^1` and $`g` is the genus. No rational point is needed. -/
 theorem eulerCharBelow_trivial_eq_one_sub_genus_of_geometricallyIntegral
     [FiniteDimensional k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)] :
     Scheme.Modules.eulerCharBelow k X (InvertibleSheaf.trivial X).obj 2 = 1 - X.genus k := by

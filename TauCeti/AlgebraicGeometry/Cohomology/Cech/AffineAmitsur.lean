@@ -14,6 +14,8 @@ import Mathlib.AlgebraicGeometry.Group.Affine
 import TauCeti.AlgebraicGeometry.Sites.Etale.Subcanonical
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Functor
 
+set_option doc.verso true
+
 /-!
 # The affine singleton Čech complex and the Amitsur complex
 
@@ -23,8 +25,9 @@ small étale site for surjective affine étale covers.
 
 ## References
 
-* The Stacks Project, [Section 59.16: Faithfully flat descent](https://stacks.math.columbia.edu/tag/03O6),
-  especially Lemma 59.16.3 for positive-degree Amitsur exactness.
+* The Stacks Project, [Section 59.16: Faithfully flat
+  descent](https://stacks.math.columbia.edu/tag/03O6), especially Lemma 59.16.3 for positive-degree
+  Amitsur exactness.
 -/
 
 public noncomputable section
@@ -76,7 +79,7 @@ def singletonGaCechAmitsurIso :
     obtain rfl : n + 1 = k := h
     exact cechAmitsurComponent_comm R B n
 
-/-- In degree `n`, the forward comparison transports an Amitsur cochain to tensor coordinates
+/-- In degree {lean}`n`, the forward comparison transports an Amitsur cochain to tensor coordinates
 and then reads those coordinates as a Čech cochain. -/
 @[simp]
 theorem singletonGaCechAmitsurIso_hom_f (n : ℕ) :
@@ -86,7 +89,7 @@ theorem singletonGaCechAmitsurIso_hom_f (n : ℕ) :
   simp only [singletonGaCechAmitsurIso, HomologicalComplex.Hom.isoOfComponents_hom_f,
     cechAmitsurComponent, Iso.trans_hom, Iso.symm_hom]
 
-/-- In degree `n`, the inverse comparison reads the tensor coordinates of a Čech cochain
+/-- In degree {lean}`n`, the inverse comparison reads the tensor coordinates of a Čech cochain
 and then interprets them as an Amitsur cochain. -/
 @[simp]
 theorem singletonGaCechAmitsurIso_inv_f (n : ℕ) :

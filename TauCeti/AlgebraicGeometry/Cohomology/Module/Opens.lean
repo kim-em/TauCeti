@@ -11,43 +11,62 @@ public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.FreeYoneda
 import TauCeti.CategoryTheory.Sites.SheafCohomology.MayerVietoris
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global functions acting on the cohomology of open subsets
 
-For a sheaf of modules `M` on a scheme `X` and an open subset `U`, this file equips the cohomology
-`Hⁿ(U, M)` (`Scheme.Modules.cohomologyOn M n U`) with its module structure over the ring
-`Γ(X, ⊤)` of global functions: a global function `r` acts through the map on cohomology induced by
-multiplication by `r` on `M`. This is the structure over which the cohomology of a quasi-coherent
-sheaf on an open subset is a localization of the cohomology on a larger one.
+For a sheaf of modules $`M` on a scheme $`X` and an open subset $`U`, this file equips the
+cohomology $`H^n(U, M)` ($`\operatorname{cohomologyOn}(M, n, U)`) with its module structure over the
+ring $`\Gamma(X, \top)` of global functions: a global function $`r` acts through the map on
+cohomology induced by multiplication by $`r` on $`M`. This is the structure over which the
+cohomology of a quasi-coherent sheaf on an open subset is a localization of the cohomology on a
+larger one.
 
-The maps induced by morphisms of coefficient sheaves (`Scheme.Modules.cohomologyOnMapLinear`), the
-restriction maps (`Scheme.Modules.cohomologyOnResLinear`) and the connecting maps of the
-Mayer-Vietoris sequence (`Scheme.Modules.mayerVietorisδLinear`) are linear. In degree zero the
-action is the action of the restriction of `r` to `U` on the sections of `M` over `U`
-(`Scheme.Modules.cohomologyOnZeroEquiv_smul`, bundled as
-`Scheme.Modules.cohomologyOnZeroSemilinearMap`), under the identification
-`Scheme.Modules.cohomologyOnZeroEquiv` of `H⁰(U, M)` with the sections of `M` over `U` from
-`TauCeti.AlgebraicGeometry.Cohomology.Basic`. At `U = ⊤` the module `Hⁿ(⊤, M)` is the module
-`Hⁿ(X, M)` of `TauCeti.AlgebraicGeometry.Cohomology.Module.Basic`
-(`Scheme.Modules.cohomologyOnTopLinearEquiv`). In degree zero, `H⁰(⊤, M)` is the module of global
-sections of `M` (`Scheme.Modules.cohomologyOnZeroTopLinearEquiv`).
+The maps induced by morphisms of coefficient sheaves
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnMapLinear)}`Scheme.Modules.cohomologyOnMapLinear`),
+the restriction maps
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnResLinear)}`Scheme.Modules.cohomologyOnResLinear`)
+and the connecting maps of the Mayer-Vietoris sequence
+({forward (full := AlgebraicGeometry.Scheme.Modules.mayerVietorisδLinear)}`Scheme.Modules.mayerVietorisδLinear`)
+are linear. In degree zero the action is the action of the restriction of $`r` to $`U` on the
+sections of $`M` over $`U`
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroEquiv_smul)}`Scheme.Modules.cohomologyOnZeroEquiv_smul`,
+bundled as
+{forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroSemilinearMap)}`Scheme.Modules.cohomologyOnZeroSemilinearMap`),
+under the identification
+{name (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroEquiv)}`Scheme.Modules.cohomologyOnZeroEquiv`
+of $`H^0(U, M)` with the sections of $`M` over $`U` from
+{module}`TauCeti.AlgebraicGeometry.Cohomology.Basic`. At $`U = \top` the module $`H^n(\top, M)` is
+the module $`H^n(X, M)` of {module}`TauCeti.AlgebraicGeometry.Cohomology.Module.Basic`
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnTopLinearEquiv)}`Scheme.Modules.cohomologyOnTopLinearEquiv`).
+In degree zero, $`H^0(\top, M)` is the module of global sections of $`M`
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroTopLinearEquiv)}`Scheme.Modules.cohomologyOnZeroTopLinearEquiv`).
 
-The construction mirrors the action of `TauCeti.AlgebraicGeometry.Cohomology.Module.Basic` on the
-cohomology of the whole scheme, with the cohomology presheaf `U ↦ Hⁿ(U, M)` in place of the
-cohomology functor.
+The construction mirrors the action of {module}`TauCeti.AlgebraicGeometry.Cohomology.Module.Basic`
+on the cohomology of the whole scheme, with the cohomology presheaf $`U \mapsto H^n(U, M)` in place
+of the cohomology functor.
 
-The pair of restriction maps `Scheme.Modules.mayerVietorisToProdLinear` and their difference
-`Scheme.Modules.mayerVietorisFromProdLinear`, written on products of modules rather than on
-biproducts of abelian groups, make the Mayer-Vietoris sequence an exact sequence of modules
-(`Scheme.Modules.exact_mayerVietorisToProdLinear_mayerVietorisFromProdLinear`,
-`Scheme.Modules.exact_mayerVietorisFromProdLinear_mayerVietorisδLinear` and
-`Scheme.Modules.exact_mayerVietorisδLinear_mayerVietorisToProdLinear`), which starts with the
-injective map `Scheme.Modules.mayerVietorisToProdLinear_zero_injective` in degree zero. Five
-lemmas over this sequence carry module-theoretic properties from affine opens to quasi-compact
-quasi-separated ones. For a scheme over a commutative ring `R`, `Hⁿ(U, M)` is also an `R`-module
-through global functions (`Scheme.Modules.cohomologyOnBaseModule`). The terminal-open comparison
-is also linear over `R` (`Scheme.Modules.cohomologyOnTopBaseLinearEquiv`).
+The pair of restriction maps
+{forward (full := AlgebraicGeometry.Scheme.Modules.mayerVietorisToProdLinear)}`Scheme.Modules.mayerVietorisToProdLinear`
+and their difference
+{forward (full := AlgebraicGeometry.Scheme.Modules.mayerVietorisFromProdLinear)}`Scheme.Modules.mayerVietorisFromProdLinear`,
+written on products of modules rather than on biproducts of abelian groups, make the Mayer-Vietoris
+sequence an exact sequence of modules
+({forward (full := AlgebraicGeometry.Scheme.Modules.exact_mayerVietorisToProdLinear_mayerVietorisFromProdLinear)}`Scheme.Modules.exact_mayerVietorisToProdLinear_mayerVietorisFromProdLinear`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.exact_mayerVietorisFromProdLinear_mayerVietorisδLinear)}`Scheme.Modules.exact_mayerVietorisFromProdLinear_mayerVietorisδLinear`
+and
+{forward (full := AlgebraicGeometry.Scheme.Modules.exact_mayerVietorisδLinear_mayerVietorisToProdLinear)}`Scheme.Modules.exact_mayerVietorisδLinear_mayerVietorisToProdLinear`),
+which starts with the injective map
+{forward (full := AlgebraicGeometry.Scheme.Modules.mayerVietorisToProdLinear_zero_injective)}`Scheme.Modules.mayerVietorisToProdLinear_zero_injective`
+in degree zero. Five lemmas over this sequence carry module-theoretic properties from affine opens
+to quasi-compact quasi-separated ones. For a scheme over a commutative ring $`R`, $`H^n(U, M)` is
+also an $`R`-module through global functions
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnBaseModule)}`Scheme.Modules.cohomologyOnBaseModule`).
+The terminal-open comparison is also linear over $`R`
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnTopBaseLinearEquiv)}`Scheme.Modules.cohomologyOnTopBaseLinearEquiv`).
 -/
 
 public section
@@ -75,9 +94,9 @@ private lemma _root_.AlgebraicGeometry.Scheme.Modules.H'AddEquivExt_cohomologyOn
         (Abelian.Ext.mk₀ ((toSheaf X).map f)) (add_zero n) :=
   _root_.CategoryTheory.Sheaf.cohomologyPresheafFunctor_map_app_apply _ n U x
 
-/-- The action of global functions on the cohomology `Hⁿ(U, M)` of an open subset, bundled as a
-ring homomorphism into additive endomorphisms: a global function `r` acts through the map induced
-by multiplication by `r` on `M`. -/
+/-- The action of global functions on the cohomology $`H^n(U, M)` of an open subset, bundled as a
+ring homomorphism into additive endomorphisms: a global function $`r` acts through the map induced
+by multiplication by $`r` on {lean}`M`. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnAction (n : ℕ) (U : X.Opens) :
     Γ(X, ⊤) →+* AddMonoid.End (cohomologyOn M n U) where
   toFun r := (cohomologyOnMap (M.globalSectionsSmul r) n U).hom
@@ -102,28 +121,28 @@ def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnAction (n : ℕ) (U : X.
     rw [globalSectionsSmul_add, CategoryTheory.Functor.map_add, CategoryTheory.Functor.map_add]
     rfl
 
-/-- A global function `r` acts on `Hⁿ(U, M)` through the map induced by multiplication by `r` on
-`M`. -/
+/-- A global function {lean}`r` acts on $`H^n(U, M)` through the map induced by multiplication by
+{lean}`r` on {lean}`M`. -/
 @[simp]
 lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnAction_apply (n : ℕ) (U : X.Opens)
     (r : Γ(X, ⊤)) (x : cohomologyOn M n U) :
     cohomologyOnAction M n U r x = cohomologyOnMap (M.globalSectionsSmul r) n U x :=
   (rfl)
 
-/-- The cohomology `Hⁿ(U, M)` of an open subset is a module over the ring of global functions. -/
+/-- The cohomology $`H^n(U, M)` of an open subset is a module over the ring of global functions. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnModule (n : ℕ) (U : X.Opens) :
     Module Γ(X, ⊤) (cohomologyOn M n U) :=
   Module.compHom _ (cohomologyOnAction M n U)
 
-/-- A global function `r` acts on `Hⁿ(U, M)` through the map induced by multiplication by `r` on
-`M`. -/
+/-- A global function {lean}`r` acts on $`H^n(U, M)` through the map induced by multiplication by
+{lean}`r` on {lean}`M`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOn_smul_def (n : ℕ) (U : X.Opens)
     (r : Γ(X, ⊤)) (x : cohomologyOn M n U) :
     r • x = cohomologyOnMap (M.globalSectionsSmul r) n U x :=
   (rfl)
 
-/-- On `Hⁿ(U, M)` viewed as an `Ext` group, a global function `r` acts by postcomposition with
-multiplication by `r`. -/
+/-- On $`H^n(U, M)` viewed as an $`\operatorname{Ext}` group, a global function {lean}`r` acts by
+postcomposition with multiplication by {lean}`r`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.H'AddEquivExt_cohomologyOn_smul (n : ℕ)
     (U : X.Opens) (r : Γ(X, ⊤)) (x : cohomologyOn M n U) :
     _root_.CategoryTheory.Sheaf.H'AddEquivExt ((toSheaf X).obj M) n U (r • x) =
@@ -133,8 +152,8 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.H'AddEquivExt_cohomologyOn_smul (n
   H'AddEquivExt_cohomologyOnMap M _ n U x
 
 variable {M} in
-/-- The map `Hⁿ(U, M) ⟶ Hⁿ(U, N)` induced by a morphism of sheaves of modules is linear over
-global functions. -/
+/-- The map $`H^n(U, M) \longrightarrow H^n(U, N)` induced by a morphism of sheaves of modules is
+linear over global functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnMapLinear {N : X.Modules} (f : M ⟶ N)
     (n : ℕ) (U : X.Opens) : cohomologyOn M n U →ₗ[Γ(X, ⊤)] cohomologyOn N n U where
   toFun := cohomologyOnMap f n U
@@ -164,7 +183,7 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnMapLinear_comp {N P : 
       cohomologyOnMapLinear g n U ∘ₗ cohomologyOnMapLinear f n U :=
   LinearMap.ext fun x ↦ ConcreteCategory.congr_hom (cohomologyOnMap_comp M f g n U) x
 
-/-- Restriction in cohomology along an inclusion `U ≤ V` of open subsets, as a linear map over
+/-- Restriction in cohomology along an inclusion $`U \le V` of open subsets, as a linear map over
 global functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnResLinear (n : ℕ) {U V : X.Opens}
     (h : U ≤ V) : cohomologyOn M n V →ₗ[Γ(X, ⊤)] cohomologyOn M n U where
@@ -180,13 +199,13 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnResLinear_apply (n : �
     cohomologyOnResLinear M n h x = cohomologyOnRes M n h x :=
   (rfl)
 
-/-- The underlying function of `cohomologyOnResLinear` is `cohomologyOnRes`. -/
+/-- The underlying function of {name}`cohomologyOnResLinear` is {name}`cohomologyOnRes`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.coe_cohomologyOnResLinear (n : ℕ)
     {U V : X.Opens} (h : U ≤ V) : ⇑(cohomologyOnResLinear M n h) = cohomologyOnRes M n h :=
   (rfl)
 
-/-- The connecting map `Hⁿ⁰(U ⊓ V, M) ⟶ Hⁿ¹(U ⊔ V, M)` of the Mayer-Vietoris sequence, as a linear
-map over global functions. -/
+/-- The connecting map $`H^{n0}(U \sqcap V, M) \longrightarrow H^{n1}(U \sqcup V, M)` of the
+Mayer-Vietoris sequence, as a linear map over global functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.mayerVietorisδLinear (U V : X.Opens) (n₀ n₁ : ℕ)
     (h : n₀ + 1 = n₁) : cohomologyOn M n₀ (U ⊓ V) →ₗ[Γ(X, ⊤)] cohomologyOn M n₁ (U ⊔ V) where
   toFun := mayerVietorisδ M U V n₀ n₁ h
@@ -201,8 +220,8 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.mayerVietorisδLinear_apply (U V :
     mayerVietorisδLinear M U V n₀ n₁ h x = mayerVietorisδ M U V n₀ n₁ h x :=
   (rfl)
 
-/-- In degree zero, a global function `r` acts on `H⁰(U, M)`, identified with the sections of `M`
-over `U`, through its restriction to `U`. -/
+/-- In degree zero, a global function {lean}`r` acts on $`H^0(U, M)`, identified with the sections
+of {lean}`M` over {lean}`U`, through its restriction to {lean}`U`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroEquiv_smul (U : X.Opens)
     (r : Γ(X, ⊤)) (x : cohomologyOn M 0 U) :
     cohomologyOnZeroEquiv M U (r • x) =
@@ -212,8 +231,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroEquiv_smul (U : X.
   rw [globalSectionsSmul_app]
   exact M.smul_apply _ _
 
-/-- In degree zero, the identification `cohomologyOnZeroEquiv` of `H⁰(U, M)` with the sections of
-`M` over `U`, as a map that is semilinear along the restriction `Γ(X, ⊤) ⟶ Γ(X, U)`. -/
+/-- In degree zero, the identification {name}`cohomologyOnZeroEquiv` of $`H^0(U, M)` with the
+sections of {lean}`M` over {lean}`U`, as a map that is semilinear along the restriction
+$`\Gamma(X, \top) \longrightarrow \Gamma(X, U)`. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroSemilinearMap (U : X.Opens) :
     cohomologyOn M 0 U →ₛₗ[(X.presheaf.map U.leTop.op).hom] Γ(M, U) where
   toFun := cohomologyOnZeroEquiv M U
@@ -229,8 +249,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroSemilinearMap_bije
     (U : X.Opens) : Function.Bijective (cohomologyOnZeroSemilinearMap M U) :=
   (cohomologyOnZeroEquiv M U).bijective
 
-/-- The identification `cohomologyOnTopIso` of the cohomology `Hⁿ(⊤, M)` of the open subset `⊤`
-with the cohomology `Hⁿ(X, M)` of the scheme is linear over global functions. -/
+/-- The identification {name}`cohomologyOnTopIso` of the cohomology $`H^n(\top, M)` of the open
+subset {lean}`(⊤ : X.Opens)` with the cohomology $`H^n(X, M)` of the scheme is linear over global
+functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnTopLinearEquiv (n : ℕ) :
     cohomologyOn M n ⊤ ≃ₗ[Γ(X, ⊤)] Cohomology M n where
   __ := (cohomologyOnTopIso M n).addCommGroupIsoToAddEquiv
@@ -244,8 +265,8 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnTopLinearEquiv_apply (
     (x : cohomologyOn M n ⊤) : cohomologyOnTopLinearEquiv M n x = (cohomologyOnTopIso M n).hom x :=
   (rfl)
 
-/-- The degree-zero cohomology `H⁰(⊤, M)` on the whole scheme is the module `Γ(M, ⊤)` of global
-sections of `M`, linearly over global functions. -/
+/-- The degree-zero cohomology $`H^0(\top, M)` on the whole scheme is the module $`\Gamma(M, \top)`
+of global sections of {lean}`M`, linearly over global functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroTopLinearEquiv :
     cohomologyOn M 0 ⊤ ≃ₗ[Γ(X, ⊤)] Γ(M, ⊤) where
   __ := cohomologyOnZeroEquiv M ⊤
@@ -280,8 +301,8 @@ variable {X : Scheme.{u}} (M : X.Modules)
 
 section MayerVietoris
 
-/-- The pair `Hⁿ(U ⊔ V, M) ⟶ Hⁿ(U, M) × Hⁿ(V, M)` of restriction maps in the Mayer-Vietoris
-sequence, as a linear map over global functions. -/
+/-- The pair $`H^n(U \sqcup V, M) \longrightarrow H^n(U, M) \times H^n(V, M)` of restriction maps in
+the Mayer-Vietoris sequence, as a linear map over global functions. -/
 def mayerVietorisToProdLinear (U V : X.Opens) (n : ℕ) :
     cohomologyOn M n (U ⊔ V) →ₗ[Γ(X, ⊤)] cohomologyOn M n U × cohomologyOn M n V :=
   (cohomologyOnResLinear M n le_sup_left).prod (cohomologyOnResLinear M n le_sup_right)
@@ -293,8 +314,8 @@ lemma mayerVietorisToProdLinear_apply (U V : X.Opens)
       (cohomologyOnRes M n le_sup_left x, cohomologyOnRes M n le_sup_right x) :=
   (rfl)
 
-/-- The difference `Hⁿ(U, M) × Hⁿ(V, M) ⟶ Hⁿ(U ⊓ V, M)` of restriction maps in the Mayer-Vietoris
-sequence, as a linear map over global functions. -/
+/-- The difference $`H^n(U, M) \times H^n(V, M) \longrightarrow H^n(U \sqcap V, M)` of restriction
+maps in the Mayer-Vietoris sequence, as a linear map over global functions. -/
 def mayerVietorisFromProdLinear (U V : X.Opens) (n : ℕ) :
     cohomologyOn M n U × cohomologyOn M n V →ₗ[Γ(X, ⊤)] cohomologyOn M n (U ⊓ V) :=
   (cohomologyOnResLinear M n inf_le_left).coprod (-cohomologyOnResLinear M n inf_le_right)
@@ -317,8 +338,8 @@ lemma mayerVietorisFromProdLinear_comp_prodMap (n : ℕ) {U V U' V' : X.Opens}
   simp only [LinearMap.comp_apply, LinearMap.prodMap_apply, mayerVietorisFromProdLinear_apply,
     cohomologyOnResLinear_apply, map_sub, cohomologyOnRes_comp_apply]
 
-/-- In degree zero, a class over `U ⊔ V` is determined by its restrictions to `U` and to `V`,
-by the sheaf condition for the cover of `U ⊔ V` by `U` and `V`. -/
+/-- In degree zero, a class over $`U \sqcup V` is determined by its restrictions to {lean}`U` and to
+{lean}`V`, by the sheaf condition for the cover of $`U \sqcup V` by {lean}`U` and {lean}`V`. -/
 lemma mayerVietorisToProdLinear_zero_injective (U V : X.Opens) :
     Function.Injective (mayerVietorisToProdLinear M U V 0) := by
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_
@@ -350,8 +371,8 @@ lemma mayerVietorisFromProdLinear_prodMap_cohomologyOnMap {N : X.Modules} (f : M
   simp only [mayerVietorisFromProdLinear_apply, Prod.map_fst, Prod.map_snd, map_sub,
     cohomologyOnMap_cohomologyOnRes]
 
-/-- Under `AddCommGrpCat.biprodIsoProd`, the Mayer-Vietoris map out of the biproduct is
-`mayerVietorisFromProdLinear`. -/
+/-- Under {name}`AddCommGrpCat.biprodIsoProd`, the Mayer-Vietoris map out of the biproduct is
+{name}`mayerVietorisFromProdLinear`. -/
 private lemma mayerVietorisFromProdLinear_comp_biprodIsoProd (U V : X.Opens) (n : ℕ) :
     (mayerVietorisFromProdLinear M U V n).toAddMonoidHom.comp
         (AddCommGrpCat.biprodIsoProd _ _).addCommGroupIsoToAddEquiv.toAddMonoidHom =
@@ -361,8 +382,8 @@ private lemma mayerVietorisFromProdLinear_comp_biprodIsoProd (U V : X.Opens) (n 
     (((Opens.mayerVietorisSquare U V).fromBiprod_biprodIsoProd_inv_apply _ _ _).symm.trans
       (congrArg _ (Iso.hom_inv_id_apply (AddCommGrpCat.biprodIsoProd _ _) z)))
 
-/-- Under `AddCommGrpCat.biprodIsoProd`, the Mayer-Vietoris map into the biproduct is
-`mayerVietorisToProdLinear`. -/
+/-- Under {name}`AddCommGrpCat.biprodIsoProd`, the Mayer-Vietoris map into the biproduct is
+{name}`mayerVietorisToProdLinear`. -/
 private lemma mayerVietorisToProdLinear_eq_biprodIsoProd_comp (U V : X.Opens) (n : ℕ) :
     (mayerVietorisToProdLinear M U V n).toAddMonoidHom =
       (AddCommGrpCat.biprodIsoProd _ _).addCommGroupIsoToAddEquiv.toAddMonoidHom.comp
@@ -371,7 +392,7 @@ private lemma mayerVietorisToProdLinear_eq_biprodIsoProd_comp (U V : X.Opens) (n
   AddMonoidHom.ext fun y ↦ (Iso.inv_hom_id_apply (AddCommGrpCat.biprodIsoProd _ _) _).symm.trans
     (congrArg _ ((Opens.mayerVietorisSquare U V).toBiprod_apply _ y).symm)
 
-/-- Exactness of the Mayer-Vietoris sequence at `Hⁿ(U, M) × Hⁿ(V, M)`. -/
+/-- Exactness of the Mayer-Vietoris sequence at $`H^n(U, M) \times H^n(V, M)`. -/
 lemma exact_mayerVietorisToProdLinear_mayerVietorisFromProdLinear
     (U V : X.Opens) (n : ℕ) :
     Function.Exact (mayerVietorisToProdLinear M U V n) (mayerVietorisFromProdLinear M U V n) :=
@@ -385,7 +406,7 @@ lemma exact_mayerVietorisToProdLinear_mayerVietorisFromProdLinear
     ((ShortComplex.ab_exact_iff_function_exact _).mp
       ((mayerVietorisSequence_exact M U V n (n + 1) rfl).exact' 0 1 2))
 
-/-- Exactness of the Mayer-Vietoris sequence at `Hⁿ(U ⊓ V, M)`. -/
+/-- Exactness of the Mayer-Vietoris sequence at $`H^n(U \sqcap V, M)`. -/
 lemma exact_mayerVietorisFromProdLinear_mayerVietorisδLinear
     (U V : X.Opens) (n : ℕ) :
     Function.Exact (mayerVietorisFromProdLinear M U V n)
@@ -399,7 +420,7 @@ lemma exact_mayerVietorisFromProdLinear_mayerVietorisδLinear
     ((ShortComplex.ab_exact_iff_function_exact _).mp
       ((mayerVietorisSequence_exact M U V n (n + 1) rfl).exact' 1 2 3))
 
-/-- Exactness of the Mayer-Vietoris sequence at `Hⁿ⁺¹(U ⊔ V, M)`. -/
+/-- Exactness of the Mayer-Vietoris sequence at $`H^{n+1}(U \sqcup V, M)`. -/
 lemma exact_mayerVietorisδLinear_mayerVietorisToProdLinear
     (U V : X.Opens) (n : ℕ) :
     Function.Exact (mayerVietorisδLinear M U V n (n + 1) rfl)
@@ -419,16 +440,16 @@ section Base
 
 variable (R : Type u) [CommRing R] [X.Over (Spec (.of R))]
 
-/-- The cohomology `Hⁿ(U, M)` of an open subset of a scheme over a commutative ring is a module
-over the base ring, through `Scheme.Modules.baseRingToGlobalSections`. As for
-`Scheme.Modules.cohomologyBaseModule`, the priority is below the default so that
-`Scheme.Modules.cohomologyOnModule`, the action of global functions, is still the one found when
-the base ring is the ring of global functions itself. -/
+/-- The cohomology $`H^n(U, M)` of an open subset of a scheme over a commutative ring is a module
+over the base ring, through {name}`Scheme.Modules.baseRingToGlobalSections`. As for
+{name}`Scheme.Modules.cohomologyBaseModule`, the priority is below the default so that
+{name}`Scheme.Modules.cohomologyOnModule`, the action of global functions, is still the one found
+when the base ring is the ring of global functions itself. -/
 instance (priority := 900) cohomologyOnBaseModule (n : ℕ) (U : X.Opens) :
     Module R (cohomologyOn M n U) :=
   Module.compHom _ (baseRingToGlobalSections R X)
 
-/-- The base ring acts on `Hⁿ(U, M)` through global functions. -/
+/-- The base ring acts on $`H^n(U, M)` through global functions. -/
 @[simp]
 lemma base_smul_cohomologyOn (n : ℕ) (U : X.Opens) (r : R) (x : cohomologyOn M n U) :
     r • x = baseRingToGlobalSections R X r • x :=

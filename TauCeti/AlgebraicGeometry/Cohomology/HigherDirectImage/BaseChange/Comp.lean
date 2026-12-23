@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.FlatBaseChange
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.BaseChange.Restrict
 
+set_option doc.verso true
+
 /-!
 # Composition of base change maps for higher direct images
 

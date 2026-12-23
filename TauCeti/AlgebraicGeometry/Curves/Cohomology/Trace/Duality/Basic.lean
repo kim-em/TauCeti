@@ -11,23 +11,29 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Twisted.CupDuality
 import TauCeti.AlgebraicGeometry.Curves.Cohomology.Disconnected.Basic
 import TauCeti.LinearAlgebra.Dual.Pi
 
+set_option doc.verso true
+
 /-!
 # Serre duality through the ground-field residue trace
 
-Every ground-field-linear form on the first cohomology of a quasi-coherent sheaf on a
-smooth proper curve is represented by a unique morphism into the relative differentials. The
-canonical ground-field trace uses the connected duality theorem
-`bijective_cohomologyFunctionalHom_residueTraceOverGroundFieldOfConnected` on each component.
-`clopenCoverProductIso` and `cohomologyConnectedComponentsLinearEquiv`
+Every ground-field-linear form on the first cohomology of a quasi-coherent sheaf on a smooth proper
+curve is represented by a unique morphism into the relative differentials. The canonical
+ground-field trace uses the connected duality theorem
+{name (full := TauCeti.AlgebraicGeometry.bijective_cohomologyFunctionalHom_residueTraceOverGroundFieldOfConnected)}`bijective_cohomologyFunctionalHom_residueTraceOverGroundFieldOfConnected`
+on each component.
+{name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.clopenCoverProductIso)}`clopenCoverProductIso`
+and
+{name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyConnectedComponentsLinearEquiv)}`cohomologyConnectedComponentsLinearEquiv`
 give the module and cohomology decompositions underlying the assembly.
 
-For an invertible sheaf `L`, the residue cup pairing identifies `H⁰(Ω ⊗ L⁻¹)` with the
-ground-field dual of `H¹(L)`. It uses the same functional cup pairing as
-`InvertibleSheaf.residueTraceCupPairing` and its perfection theorems.
+For an invertible sheaf $`L`, the residue cup pairing identifies $`H^0(\Omega \otimes L^{-1})` with
+the ground-field dual of $`H^1(L)`. It uses the same functional cup pairing as
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Differentials.SerreDuality.CupProduct")}`TauCeti.AlgebraicGeometry.InvertibleSheaf.residueTraceCupPairing`
+and its perfection theorems.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, §§3–4.
+* J. Tate, _Residues of differentials on curves_, §§3–4.
 * The Stacks Project, [Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2).
 -/
 
@@ -197,8 +203,8 @@ theorem groundFieldResidueCupPairing_apply_eq_groundFieldResidueDualityHom
       groundFieldResidueDualityHom L.obj (L.cohomologyZeroTensorDualEquivHom _ s) :=
   L.cohomologyFunctionalCupPairing_apply_eq_cohomologyFunctionalHom _ s
 
-/-- The ground-field residue cup pairing identifies `H⁰(Ω ⊗ L⁻¹)` with the ground-field
-dual of `H¹(L)`. -/
+/-- The ground-field residue cup pairing identifies $`H^0(\Omega \otimes L^{-1})` with the
+ground-field dual of $`H^1(L)`. -/
 def groundFieldResidueCupEquiv (L : InvertibleSheaf X) :
     Cohomology (X.relativeDifferentials k ⊗ L.dual.obj) 0 ≃ₗ[k]
       Module.Dual k (Cohomology L.obj 1) :=

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Whiskering
 public import TauCeti.AlgebraicGeometry.Compactification.DenseReplacement.Basic
 
+set_option doc.verso true
+
 /-!
 # Naturality of dense replacement under base change
 
@@ -22,8 +24,8 @@ the schematic closure. No density preservation is required for its naturality.
 
 ## References
 
-* The Stacks Project, Section 29.7, *Scheme theoretic closure and density* (tag 01RA).
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* The Stacks Project, Section 29.7, _Scheme theoretic closure and density_ (tag 01RA).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section

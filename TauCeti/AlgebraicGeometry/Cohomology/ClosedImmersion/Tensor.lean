@@ -8,18 +8,22 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.ClosedImmersion.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.Monoidal
 import TauCeti.AlgebraicGeometry.VectorBundle.ProjectionFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of twists along a closed immersion
 
-For a closed immersion `i : X ⟶ Y`, the projection formula for an invertible sheaf `L` on `Y`
-identifies `(i_* F) ⊗ L ≅ i_* (F ⊗ i^* L)`. Combined with the closed-immersion cohomology
-comparison (`TauCeti.AlgebraicGeometry.cohomologyPushforwardIso`), this shows that
-`H^q(X, F ⊗ K)` vanishes if and only if `H^q(Y, i_* F ⊗ L)` vanishes for any `K ≅ i^* L`.
+For a closed immersion $`i : X \longrightarrow Y`, the projection formula for an invertible sheaf
+$`L` on $`Y` identifies $`(i_* F) \otimes L \cong i_* (F \otimes i^* L)`. Combined with the
+closed-immersion cohomology comparison ({name}`TauCeti.AlgebraicGeometry.cohomologyPushforwardIso`),
+this shows that $`H^q(X, F \otimes K)` vanishes if and only if $`H^q(Y, i_* F \otimes L)` vanishes
+for any $`K \cong i^* L`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor`:
   cohomology vanishing for twists along a closed immersion.
 -/
 
@@ -35,9 +39,10 @@ universe u
 
 noncomputable section
 
-/-- **Cohomology vanishing for twists along a closed immersion.** For a closed immersion
-`i : X ⟶ Y`, a sheaf `F` on `X`, an invertible sheaf `L` on `Y`, and an identification
-`epb : i^* L ≅ K`, `H^q(X, F ⊗ K)` vanishes if and only if `H^q(Y, i_* F ⊗ L)` vanishes. -/
+/-- *Cohomology vanishing for twists along a closed immersion.* For a closed immersion
+$`i : X \longrightarrow Y`, a sheaf {lean}`F` on {lean}`X`, an invertible sheaf {lean}`L` on
+{lean}`Y`, and an identification {lean}`epb` : $`i^* L \cong K`, $`H^q(X, F \otimes K)` vanishes if
+and only if $`H^q(Y, i_* F \otimes L)` vanishes. -/
 theorem subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor
     {X Y : Scheme.{u}} (i : X ⟶ Y) [IsClosedImmersion i] (F : X.Modules) (L : Y.Modules)
     [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible Y L] {K : X.Modules}

@@ -15,54 +15,57 @@ import TauCeti.AlgebraicGeometry.Modules.Differentials.Rank
 import TauCeti.AlgebraicGeometry.Modules.Differentials.Rational
 import TauCeti.FieldTheory.FunctionField.Consequences.SeparablePlace
 import TauCeti.FieldTheory.FunctionField.Consequences.SeparatingElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separable points of small degree on curves of genus at least two
 
-Let `X` be a smooth proper geometrically integral curve of genus `g ≥ 2` over a field `k`, with no
-assumption on `k`. Then `X` has a closed point `x` whose residue field `κ(x)` is a separable
-extension of `k` of degree at most `2g - 2`. Consequently `X` acquires a rational point over a
-finite separable extension `K / k` of degree at most `2g - 2`, namely `K = κ(x)`: the base change
-`X ×_k K` has a section over `Spec K`.
-Without the degree bound, the same holds in every genus
-(`AlgebraicGeometry.Scheme.exists_finiteDimensional_and_isSeparable_and_section`).
+Let $`X` be a smooth proper geometrically integral curve of genus $`g \ge 2` over a field $`k`, with
+no assumption on $`k`. Then $`X` has a closed point $`x` whose residue field $`\kappa(x)` is a
+separable extension of $`k` of degree at most $`2g - 2`. Consequently $`X` acquires a rational point
+over a finite separable extension $`K / k` of degree at most $`2g - 2`, namely $`K = \kappa(x)`: the
+base change $`X \times_k K` has a section over $`\operatorname{Spec} K`. Without the degree bound,
+the same holds in every genus
+({name}`AlgebraicGeometry.Scheme.exists_finiteDimensional_and_isSeparable_and_section`).
 
-This is the first factor of the degree bound `(2g - 2) · (ℓ^{2g})!` in the Stacks Project's proof of
-semistable reduction: a rational point over a small separable extension is what lets torsion line
-bundles on the curve be described by the points of its Jacobian.
+This is the first factor of the degree bound $`(2g - 2) \cdot (\mathcal{l}^{2g})!` in the Stacks
+Project's proof of semistable reduction: a rational point over a small separable extension is what
+lets torsion line bundles on the curve be described by the points of its Jacobian.
 
-The function field `F = k(X)` has `k` as exact constant field and a separating element, because
-`X` is geometrically integral and smooth. Let `k'` be the algebraic closure of `k` inside an
-algebraic closure of `F`, and `F' = F · k'`. Geometric integrality makes `F ⊗[k] k'` a domain, hence
-a field, so `F` and `k'` are linearly disjoint in `F'`; `k'` is exact in `F'`, being algebraically
-closed; and `F' / k'` keeps the genus `g` because `X` is smooth
-(`TauCeti.AlgebraicGeometry.genus_eq_genus_functionField_of_constantCompositum_eq_top`). These are
-the hypotheses under which an effective canonical divisor `W` of `F` contains a separating element
-`t ∈ L(W)`, so that `[F : k(t)] ≤ deg W = 2g - 2`
-(`exists_transcendental_and_isSeparable_adjoin_and_finrank_le_of_constantCompositum_eq_top`, in
-the namespace `TauCeti.IsFunctionField`).
-A place of `F` above a suitable rational place of `k(t)` then has separable residue field of degree
-at most `[F : k(t)]` (`TauCeti.exists_place_degree_le_finrank_and_isSeparable`), and it is the place
-of a closed point of `X` with the same residue field.
+The function field $`F = k(X)` has $`k` as exact constant field and a separating element, because
+$`X` is geometrically integral and smooth. Let $`k'` be the algebraic closure of $`k` inside an
+algebraic closure of $`F`, and $`F' = F \cdot k'`. Geometric integrality makes $`F \otimes_{k} k'` a
+domain, hence a field, so $`F` and $`k'` are linearly disjoint in $`F'`; $`k'` is exact in $`F'`,
+being algebraically closed; and $`F' / k'` keeps the genus $`g` because $`X` is smooth
+({name}`TauCeti.AlgebraicGeometry.genus_eq_genus_functionField_of_constantCompositum_eq_top`). These
+are the hypotheses under which an effective canonical divisor $`W` of $`F` contains a separating
+element $`t \in L(W)`, so that $`[F : k(t)] \le \deg W = 2g - 2`
+({name (full := TauCeti.IsFunctionField.exists_transcendental_and_isSeparable_adjoin_and_finrank_le_of_constantCompositum_eq_top)}`exists_transcendental_and_isSeparable_adjoin_and_finrank_le_of_constantCompositum_eq_top`,
+in the namespace {name}`TauCeti.IsFunctionField`). A place of $`F` above a suitable rational place
+of $`k(t)` then has separable residue field of degree at most $`[F : k(t)]`
+({name}`TauCeti.exists_place_degree_le_finrank_and_isSeparable`), and it is the place of a closed
+point of $`X` with the same residue field.
 
-Over a perfect field `k` any point in the support of an effective canonical divisor already has
-degree at most `2g - 2`. Over an imperfect field its residue field may be inseparable over `k`,
+Over a perfect field $`k` any point in the support of an effective canonical divisor already has
+degree at most $`2g - 2`. Over an imperfect field its residue field may be inseparable over $`k`,
 which is why the argument goes through a separating element.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_finrank_residueField_le_and_isSeparable_of_two_le_genus`: a
-  smooth proper geometrically integral curve of genus `g ≥ 2` has a point whose residue field is
-  separable of degree at most `2g - 2` over `k`.
-* `AlgebraicGeometry.Scheme.exists_finrank_le_and_section_of_two_le_genus`: such a curve has a
-  rational point over a separable extension `K / k` of degree at most `2g - 2`.
+* {forward}`AlgebraicGeometry.Scheme.exists_finrank_residueField_le_and_isSeparable_of_two_le_genus`:
+  a smooth proper geometrically integral curve of genus $`g \ge 2` has a point whose residue field
+  is separable of degree at most $`2g - 2` over $`k`.
+* {forward}`AlgebraicGeometry.Scheme.exists_finrank_le_and_section_of_two_le_genus`: such a curve
+  has a rational point over a separable extension $`K / k` of degree at most $`2g - 2`.
 
 ## References
 
 * [The Stacks Project, Section 55.18](https://stacks.math.columbia.edu/tag/0CDL), Theorem
   [0CDM](https://stacks.math.columbia.edu/tag/0CDM), whose degree bound uses a point of the curve
-  over a separable extension of degree at most `2g - 2`.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+  over a separable extension of degree at most $`2g - 2`.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.10.2 (separating elements) and Section III.6 (constant field extensions).
 -/
 
@@ -79,10 +82,10 @@ variable {k : Type u} [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
   [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
   [GeometricallyIntegral (X ↘ Spec (.of k))]
 
-/-- **A smooth curve of genus at least two has a separable point of degree at most `2g - 2`.** Let
-`X` be a smooth proper geometrically integral curve over `k` of genus
-`g = dim_k H¹(X, 𝒪_X) ≥ 2`. Then some point `x` of `X` has residue field `κ(x)` a separable
-extension of `k` of degree at most `2g - 2`. -/
+/-- *A smooth curve of genus at least two has a separable point of degree at most $`2g - 2`.* Let
+{lean}`X` be a smooth proper geometrically integral curve over {lean}`k` of genus
+$`g = \dim_k H^1(X, \mathcal{O}_X) \ge 2`. Then some point $`x` of {lean}`X` has residue field
+$`\kappa(x)` a separable extension of {lean}`k` of degree at most $`2g - 2`. -/
 theorem exists_finrank_residueField_le_and_isSeparable_of_two_le_genus
     (hg : 2 ≤ finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)) :
     ∃ x : X, FiniteDimensional k (X.residueField x) ∧
@@ -131,10 +134,11 @@ theorem exists_finrank_residueField_le_and_isSeparable_of_two_le_genus
   obtain ⟨x, h₁, h₂, h₃⟩ := X.exists_finrank_residueField_eq_degree_and_isSeparable P
   exact ⟨x, h₁, h₂ ▸ hgF ▸ hP.trans ht, h₃⟩
 
-/-- **A smooth curve of genus at least two has a rational point over a separable extension of
-degree at most `2g - 2`.** Let `X` be a smooth proper geometrically integral curve over `k` of genus
-`g = dim_k H¹(X, 𝒪_X) ≥ 2`. Then there is a separable extension `K / k` of degree at most `2g - 2`
-such that `X ×_k K` has a `K`-rational point, that is, a section over `Spec K`. -/
+/-- *A smooth curve of genus at least two has a rational point over a separable extension of degree
+at most $`2g - 2`.* Let {lean}`X` be a smooth proper geometrically integral curve over {lean}`k` of
+genus $`g = \dim_k H^1(X, \mathcal{O}_X) \ge 2`. Then there is a separable extension $`K / k` of
+degree at most $`2g - 2` such that $`X \times_k K` has a $`K`-rational point, that is, a section
+over $`\operatorname{Spec} K`. -/
 theorem exists_finrank_le_and_section_of_two_le_genus
     (hg : 2 ≤ finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K), FiniteDimensional k K ∧

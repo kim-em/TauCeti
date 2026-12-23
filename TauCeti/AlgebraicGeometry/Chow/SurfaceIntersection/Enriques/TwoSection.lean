@@ -9,13 +9,15 @@ public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Bilinear
 public import TauCeti.LinearAlgebra.IntegralLattice.Enriques.TwoSection
 import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.ProperIntersection
 
+set_option doc.verso true
+
 /-!
 # Disjointness of a square-zero two-section from the marked curve
 
 In the first ten-curve configuration of Schröer, *There is no Enriques surface over
-the integers*, §12, Proposition 12.2, the marked curve `R` meets the middle component
-of a simple `I₄*` fibre. A square-zero two-section generating the index-two extension
-of the ten numerical classes is disjoint from `R`. This removes `R` from the horizontal
+the integers*, §12, Proposition 12.2, the marked curve $`R` meets the middle component
+of a simple $`I_4^*` fibre. A square-zero two-section generating the index-two extension
+of the ten numerical classes is disjoint from $`R`. This removes $`R` from the horizontal
 curves for the pencil with that two-section as half-fibre.
 
 We work on an integral locally factorial projective surface. The subgroup of numerical
@@ -37,11 +39,11 @@ universe u
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [X.IsProjectiveOver k]
   [IsIntegral X] [IsLocallyNoetherian X] [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- **Disjointness in the first ten-curve configuration.** In the order
-`(C₁, …, C₈, R, F)`, let `b` have Gram matrix `N₁`, with the nine component classes
-represented by prime divisors. If a prime divisor `T` has square zero, meets `F` once,
-and lies outside the numerical span over `ℤ` while a nonzero multiple lies inside, then
-`T` and `R` have disjoint support. All class identifications are numerical. -/
+/-- *Disjointness in the first ten-curve configuration.* In the order
+$`(C_1, \ldots, C_8, R, F)`, let {lean}`b` have Gram matrix $`N_1`, with the nine component classes
+represented by prime divisors. If a prime divisor {lean}`T` has square zero, meets $`F` once,
+and lies outside the numerical span over $`\mathbb{Z}` while a nonzero multiple lies inside, then
+{lean}`T` and {lean}`R` have disjoint support. All class identifications are numerical. -/
 theorem closure_inter_eq_empty_of_firstGram (hX : topologicalKrullDim X ≤ 2)
     (b : Fin 10 → Additive (LineBundleClass X)) (T R : CodimensionOnePoint X)
     (hR : NumericallyEquivalent k X (b 8).toMul (LineBundleClass.primeDivisorClass R))

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite families of dual-graph types
@@ -14,19 +17,20 @@ For a fixed finite marking set and arithmetic genus there are only finitely many
 connected dual graphs up to isomorphism. This is the discrete finiteness needed when sorting
 nodal curves by normalization signature before choosing analytic charts.
 
-`exists_finset_stable_representatives` supplies actual stable graphs, not just a bound on the
-numbers of vertices and edges. Its representatives have vertex and edge types in `Type`,
-while the graph being represented may live in any universe. Labels are preserved individually;
-loops and multiple edges are allowed.
+{forward (full := TauCeti.DualGraph.exists_finset_stable_representatives)}`exists_finset_stable_representatives`
+supplies actual stable graphs, not just a bound on the numbers of vertices and edges. Its
+representatives have vertex and edge types in {lean}`Type`, while the graph being represented may
+live in any universe. Labels are preserved individually; loops and multiple edges are allowed.
 
-The construction uses the vertex and edge bounds in `DualGraph.Basic` and enumerates the
-possible endpoint, genus and marking functions on finite standard carriers. It does not
-choose an ordering of the branches invariant under graph automorphisms: the resulting
-isomorphisms use the existing unordered-endpoint `DualGraph.Iso`.
+The construction uses the vertex and edge bounds in
+{module}`TauCeti.AlgebraicGeometry.Curves.DualGraph.Basic` and enumerates the possible endpoint,
+genus and marking functions on finite standard carriers. It does not choose an ordering of the
+branches invariant under graph automorphisms: the resulting isomorphisms use the existing
+unordered-endpoint {name (full := TauCeti.DualGraph.Iso)}`DualGraph.Iso`.
 
 ## References
 
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*,
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_,
   Chapter X, §2, for stable dual graphs and their finiteness at fixed genus and markings.
 -/
 

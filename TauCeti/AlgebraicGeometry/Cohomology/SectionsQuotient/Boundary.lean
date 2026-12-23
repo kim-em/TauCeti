@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.SectionsQuotient.Boundary
 import TauCeti.CategoryTheory.Thin
 
+set_option doc.verso true
+
 /-!
 # Connecting classes from local lifts of module sections
 

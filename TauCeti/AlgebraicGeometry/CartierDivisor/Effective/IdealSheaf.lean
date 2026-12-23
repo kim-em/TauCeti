@@ -9,52 +9,59 @@ public import TauCeti.AlgebraicGeometry.CartierDivisor.Effective.Basic
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Picard
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Invertible
 public import TauCeti.AlgebraicGeometry.Modules.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal sheaf of an effective Cartier divisor
 
-Let `D` be an effective Cartier divisor on an integral scheme `X`, given by local equations which
-are regular functions. Then `𝒪_X(-D) ⊆ 𝒦_X` lies inside `𝒪_X`, and over an open subset `U` its
-sections are the regular functions `a` with `a / f` regular at every point `x` of `U`, for `f` a
-local equation of `D` at `x`. These sections form an ideal sheaf `I_D ⊆ 𝒪_X`, quasi-coherent
-because `𝒪_X(-D)` is: over a basic open `D(g)` of an affine open `U`, the sections of `𝒪_X(-D)`
-are the localization at `g` of those over `U`. Near each point `I_D` is generated on an affine
-open by a regular local equation `a` of `D`, a nonzerodivisor since `X` is integral, so `I_D` is
-an effective Cartier ideal sheaf in the sense of `Scheme.IdealSheafData.IsEffectiveCartier`, and
-`I_D ≅ 𝒪_X(-D)`.
+Let $`D` be an effective Cartier divisor on an integral scheme $`X`, given by local equations which
+are regular functions. Then $`\mathcal{O}_X(-D) \subseteq \mathcal{K}_X` lies inside
+$`\mathcal{O}_X`, and over an open subset $`U` its sections are the regular functions $`a` with
+$`a / f` regular at every point $`x` of $`U`, for $`f` a local equation of $`D` at $`x`. These
+sections form an ideal sheaf $`I_D \subseteq \mathcal{O}_X`, quasi-coherent because
+$`\mathcal{O}_X(-D)` is: over a basic open $`D(g)` of an affine open $`U`, the sections of
+$`\mathcal{O}_X(-D)` are the localization at $`g` of those over $`U`. Near each point $`I_D` is
+generated on an affine open by a regular local equation $`a` of $`D`, a nonzerodivisor since $`X` is
+integral, so $`I_D` is an effective Cartier ideal sheaf in the sense of
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier)}`Scheme.IdealSheafData.IsEffectiveCartier`,
+and $`I_D \cong \mathcal{O}_X(-D)`.
 
 This identifies the two notions of effective Cartier divisor on an integral scheme, by local
 equations in the function field and by locally principal ideal sheaves, and with it their line
-bundles: the class of the ideal sheaf `I_D` is the inverse of the class of `𝒪_X(D)`. The degree
-and intersection-number formulas proved for effective Cartier ideal sheaves, such as
-`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf`, therefore apply
-to the line bundles `𝒪_X(D)` of effective Cartier divisors.
+bundles: the class of the ideal sheaf $`I_D` is the inverse of the class of $`\mathcal{O}_X(D)`. The
+degree and intersection-number formulas proved for effective Cartier ideal sheaves, such as
+{name (scope := "TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.EulerCharacteristic")}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf`,
+therefore apply to the line bundles $`\mathcal{O}_X(D)` of effective Cartier divisors.
 
 ## Main definitions
 
-* `Scheme.CartierDivisor.IsEffective.sectionsIdealSheaf`: the ideal sheaf `I_D` of an effective
-  Cartier divisor `D`, defined through its sections.
-* `Scheme.CartierDivisor.IsEffective.sectionsIdealSheafIso`: the isomorphism `I_D ≅ 𝒪_X(-D)`,
-  compatible with the inclusions into the sheaf `𝒦_X` of rational functions.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsEffective.sectionsIdealSheaf)}`Scheme.CartierDivisor.IsEffective.sectionsIdealSheaf`:
+  the ideal sheaf $`I_D` of an effective Cartier divisor $`D`, defined through its sections.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsEffective.sectionsIdealSheafIso)}`Scheme.CartierDivisor.IsEffective.sectionsIdealSheafIso`:
+  the isomorphism $`I_D \cong \mathcal{O}_X(-D)`, compatible with the inclusions into the sheaf
+  $`\mathcal{K}_X` of rational functions.
 
 ## Main results
 
-* `Scheme.CartierDivisor.IsEffective.mem_sections_sectionsIdealSheaf_iff`: the sections of `I_D`
-  over an open subset `U` are the regular functions which are sections of `𝒪_X(-D)`.
-* `Scheme.CartierDivisor.IsEffective.isEffectiveCartier_sectionsIdealSheaf`: `I_D` is an effective
-  Cartier ideal sheaf.
-* `Scheme.CartierDivisor.IsEffective.mk_toInvertibleSheaf_sectionsIdealSheaf`: the line-bundle
-  class of `I_D` is the inverse of that of `𝒪_X(D)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsEffective.mem_sections_sectionsIdealSheaf_iff)}`Scheme.CartierDivisor.IsEffective.mem_sections_sectionsIdealSheaf_iff`:
+  the sections of $`I_D` over an open subset $`U` are the regular functions which are sections of
+  $`\mathcal{O}_X(-D)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsEffective.isEffectiveCartier_sectionsIdealSheaf)}`Scheme.CartierDivisor.IsEffective.isEffectiveCartier_sectionsIdealSheaf`:
+  $`I_D` is an effective Cartier ideal sheaf.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsEffective.mk_toInvertibleSheaf_sectionsIdealSheaf)}`Scheme.CartierDivisor.IsEffective.mk_toInvertibleSheaf_sectionsIdealSheaf`:
+  the line-bundle class of $`I_D` is the inverse of that of $`\mathcal{O}_X(D)`.
 
 ## References
 
-* The Stacks Project, *Divisors*, Section *Effective Cartier divisors* (Tag 01WQ), where an
+* The Stacks Project, _Divisors_, Section _Effective Cartier divisors_ (Tag 01WQ), where an
   effective Cartier divisor is a closed subscheme whose ideal sheaf is invertible, and Section
-  *Meromorphic functions and sections*, where it corresponds to a Cartier divisor with regular
+  _Meromorphic functions and sections_, where it corresponds to a Cartier divisor with regular
   local equations.
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Remark 6.17.1 and Proposition 6.18: on an
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Remark 6.17.1 and Proposition 6.18: on an
   integral scheme, Cartier divisors with regular local equations correspond to locally principal
-  closed subschemes, and `𝒪_X(-D)` is the ideal sheaf of `D`.
+  closed subschemes, and $`\mathcal{O}_X(-D)` is the ideal sheaf of $`D`.
 -/
 
 public section
@@ -73,8 +80,8 @@ namespace Scheme.CartierDivisor
 
 variable {X : Scheme.{u}} [IsIntegral X] {D : CartierDivisor X}
 
-/-- **Sections of `𝒪_X(-D)` are regular.** If `D` is effective, every section of `𝒪_X(-D)` over
-an open subset `U` is a regular function on `U`. -/
+/-- *Sections of $`\mathcal{O}_X(-D)` are regular.* If {lean}`D` is effective, every section of
+$`\mathcal{O}_X(-D)` over an open subset {lean}`U` is a regular function on {lean}`U`. -/
 theorem IsEffective.exists_toRationalFunctions_app_eq (hD : D.IsEffective) {U : X.Opens}
     {s : Γ(rationalFunctions X, U)} (hs : s ∈ (-D).sections U) :
     ∃ a : Γ(X, U), Scheme.Modules.Hom.app (toRationalFunctions X) U a = s := by
@@ -92,7 +99,7 @@ theorem IsEffective.exists_toRationalFunctions_app_eq (hD : D.IsEffective) {U : 
     exact ⟨a, (rationalFunctionsEquiv U).injective
       (by rw [rationalFunctionsEquiv_toRationalFunctions_app, ha])⟩
 
-/-- The ideal of the regular functions on `U` which are sections of `𝒪_X(-D)`. -/
+/-- The ideal of the regular functions on {lean}`U` which are sections of $`\mathcal{O}_X(-D)`. -/
 private def sectionsIdeal (D : CartierDivisor X) (U : X.Opens) : Ideal Γ(X, U) where
   carrier := {a | Scheme.Modules.Hom.app (toRationalFunctions X) U a ∈ (-D).sections U}
   -- `rw [map_add]` fails here: the structure sheaf `𝒪_X` appears as `SheafOfModules.unit`, which
@@ -115,8 +122,9 @@ private lemma map_mem_sectionsIdeal {U V : X.Opens} (i : V ⟶ U) {a : Γ(X, U)}
   rw [mem_sectionsIdeal_iff, toRationalFunctions_app_map]
   exact sections_map i ha
 
-/-- Over a basic open `D(g)` of an affine open `U`, the regular sections of `𝒪_X(-D)` are the
-localization at `g` of those over `U`, because `𝒪_X(-D)` is quasi-coherent. -/
+/-- Over a basic open $`D(g)` of an affine open {lean}`U`, the regular sections of
+$`\mathcal{O}_X(-D)` are the localization at {lean}`g` of those over {lean}`U`, because
+$`\mathcal{O}_X(-D)` is quasi-coherent. -/
 private lemma map_sectionsIdeal_basicOpen (hD : D.IsEffective) (U : X.affineOpens)
     (g : Γ(X, U)) :
     (sectionsIdeal D U).map (X.presheaf.map (homOfLE (X.basicOpen_le g)).op).hom =
@@ -151,16 +159,17 @@ private lemma map_sectionsIdeal_basicOpen (hD : D.IsEffective) (U : X.affineOpen
   rw [← Ideal.unit_mul_mem_iff_mem _ hu, hgb]
   exact Ideal.mem_map_of_mem _ ha₀I
 
-/-- **The ideal sheaf of an effective Cartier divisor.** For an effective Cartier divisor `D` on an
-integral scheme, the ideal sheaf `I_D ⊆ 𝒪_X` whose sections over an affine open `U` are the regular
-functions on `U` which are sections of `𝒪_X(-D) ⊆ 𝒦_X`: near a point with regular local equation
-`f`, the multiples of `f`. -/
+/-- *The ideal sheaf of an effective Cartier divisor.* For an effective Cartier divisor {lean}`D` on
+an integral scheme, the ideal sheaf $`I_D \subseteq \mathcal{O}_X` whose sections over an affine
+open $`U` are the regular functions on $`U` which are sections of
+$`\mathcal{O}_X(-D) \subseteq \mathcal{K}_X`: near a point with regular local equation $`f`, the
+multiples of $`f`. -/
 def IsEffective.sectionsIdealSheaf (hD : D.IsEffective) : X.IdealSheafData where
   ideal U := sectionsIdeal D U
   map_ideal_basicOpen U g := map_sectionsIdeal_basicOpen hD U g
 
-/-- Over an affine open `U`, a regular function lies in the ideal sheaf of `D` exactly when it is a
-section of `𝒪_X(-D)`. -/
+/-- Over an affine open {lean}`U`, a regular function lies in the ideal sheaf of {lean}`D` exactly
+when it is a section of $`\mathcal{O}_X(-D)`. -/
 @[simp]
 theorem IsEffective.mem_sectionsIdealSheaf_ideal_iff (hD : D.IsEffective) {U : X.affineOpens}
     {a : Γ(X, U)} :
@@ -168,8 +177,9 @@ theorem IsEffective.mem_sectionsIdealSheaf_ideal_iff (hD : D.IsEffective) {U : X
       Scheme.Modules.Hom.app (toRationalFunctions X) U a ∈ (-D).sections U :=
   Iff.rfl
 
-/-- **The sections of the ideal sheaf of `D`.** Over every open subset `U`, a regular function lies
-in the ideal sheaf of `D` exactly when it is a section of `𝒪_X(-D)`. -/
+/-- *The sections of the ideal sheaf of {lean}`D`.* Over every open subset {lean}`U`, a regular
+function lies in the ideal sheaf of {lean}`D` exactly when it is a section of $`\mathcal{O}_X(-D)`.
+-/
 @[simp]
 theorem IsEffective.mem_sections_sectionsIdealSheaf_iff (hD : D.IsEffective) {U : X.Opens}
     {a : Γ(X, U)} :
@@ -195,9 +205,9 @@ theorem IsEffective.mem_sections_sectionsIdealSheaf_iff (hD : D.IsEffective) {U 
     rw [Scheme.IdealSheafData.sections_eq_ideal (U := ⟨V, hV⟩)]
     exact map_mem_sectionsIdeal (homOfLE hVU) ha
 
-/-- **The ideal sheaf of an effective Cartier divisor is effective Cartier.** Near every point it
-is generated, on an affine open, by a regular local equation of `D`, a nonzerodivisor since `X` is
-integral. -/
+/-- *The ideal sheaf of an effective Cartier divisor is effective Cartier.* Near every point it is
+generated, on an affine open, by a regular local equation of {lean}`D`, a nonzerodivisor since
+{lean}`X` is integral. -/
 theorem IsEffective.isEffectiveCartier_sectionsIdealSheaf (hD : D.IsEffective) :
     hD.sectionsIdealSheaf.IsEffectiveCartier := by
   refine (Scheme.IdealSheafData.isEffectiveCartier_iff _).mpr fun x ↦ ?_
@@ -224,8 +234,8 @@ theorem IsEffective.isEffectiveCartier_sectionsIdealSheaf (hD : D.IsEffective) :
   rw [← (X.germToFunctionField_injective U).eq_iff, map_mul, ha, Units.val_inv_eq_inv_val,
     eq_inv_mul_iff_mul_eq₀ f.ne_zero, mul_comm]
 
-/-- The inclusion `I_D ⟶ 𝒦_X` of the ideal sheaf of `D`, through `𝒪_X`, takes values in
-`𝒪_X(-D)`. -/
+/-- The inclusion $`I_D \longrightarrow \mathcal{K}_X` of the ideal sheaf of {lean}`D`, through
+$`\mathcal{O}_X`, takes values in $`\mathcal{O}_X(-D)`. -/
 private lemma sheafι_comp_toRationalFunctions_app_mem (hD : D.IsEffective) (U : X.Opens)
     (t : Γ(hD.sectionsIdealSheaf.sheaf, U)) :
     Scheme.Modules.Hom.app (hD.sectionsIdealSheaf.sheafι ≫ toRationalFunctions X) U t ∈
@@ -234,9 +244,10 @@ private lemma sheafι_comp_toRationalFunctions_app_mem (hD : D.IsEffective) (U :
     ConcreteCategory.comp_apply]
   exact hD.mem_sections_sectionsIdealSheaf_iff.mp (hD.sectionsIdealSheaf.sheafι_app_mem U t)
 
-/-- **The ideal sheaf of `D` is `𝒪_X(-D)`.** For an effective Cartier divisor `D` on an integral
-scheme, the inclusion of the ideal sheaf `I_D ⊆ 𝒪_X ⊆ 𝒦_X` is an isomorphism onto `𝒪_X(-D)`
-(`IsEffective.sectionsIdealSheafIso_hom_sheafι`). -/
+/-- *The ideal sheaf of {lean}`D` is $`\mathcal{O}_X(-D)`.* For an effective Cartier divisor
+{lean}`D` on an integral scheme, the inclusion of the ideal sheaf
+$`I_D \subseteq \mathcal{O}_X \subseteq \mathcal{K}_X` is an isomorphism onto $`\mathcal{O}_X(-D)`
+({forward}`IsEffective.sectionsIdealSheafIso_hom_sheafι`). -/
 def IsEffective.sectionsIdealSheafIso (hD : D.IsEffective) :
     hD.sectionsIdealSheaf.sheaf ≅ (-D).sheaf :=
   haveI : IsIso ((-D).sheafLift (hD.sectionsIdealSheaf.sheafι ≫ toRationalFunctions X)
@@ -253,16 +264,17 @@ def IsEffective.sectionsIdealSheafIso (hD : D.IsEffective) :
   asIso ((-D).sheafLift (hD.sectionsIdealSheaf.sheafι ≫ toRationalFunctions X)
     (sheafι_comp_toRationalFunctions_app_mem hD))
 
-/-- The isomorphism `I_D ≅ 𝒪_X(-D)` is compatible with the inclusions into `𝒦_X`: the ideal sheaf
-includes into `𝒦_X` through `𝒪_X`. -/
+/-- The isomorphism $`I_D \cong \mathcal{O}_X(-D)` is compatible with the inclusions into
+$`\mathcal{K}_X`: the ideal sheaf includes into $`\mathcal{K}_X` through $`\mathcal{O}_X`. -/
 @[reassoc (attr := simp)]
 lemma IsEffective.sectionsIdealSheafIso_hom_sheafι (hD : D.IsEffective) :
     hD.sectionsIdealSheafIso.hom ≫ (-D).sheafι =
       hD.sectionsIdealSheaf.sheafι ≫ toRationalFunctions X :=
   sheafLift_ι _ _ _
 
-/-- **The line bundle of the ideal sheaf of `D`.** The class of the invertible ideal sheaf
-`I_D = 𝒪_X(-D)` of an effective Cartier divisor `D` is the inverse of the class of `𝒪_X(D)`. -/
+/-- *The line bundle of the ideal sheaf of {lean}`D`.* The class of the invertible ideal sheaf
+$`I_D = \mathcal{O}_X(-D)` of an effective Cartier divisor {lean}`D` is the inverse of the class of
+$`\mathcal{O}_X(D)`. -/
 @[simp]
 theorem IsEffective.mk_toInvertibleSheaf_sectionsIdealSheaf (hD : D.IsEffective) :
     LineBundleClass.mk hD.isEffectiveCartier_sectionsIdealSheaf.toInvertibleSheaf =

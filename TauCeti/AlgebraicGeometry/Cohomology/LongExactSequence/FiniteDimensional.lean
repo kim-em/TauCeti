@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Lifting sections by a cohomology dimension comparison
 
@@ -30,9 +32,9 @@ universe u
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   {S : ShortComplex X.Modules}
 
-/-- Global sections of `M₃` lift to `M₂` in a short exact sequence if the first cohomology groups
-of `M₁` and `M₂` have the same finite dimension over the base field and the induced map on
-first cohomology is surjective. -/
+/-- Global sections of $`M_3` lift to $`M_2` in a short exact sequence if the first cohomology
+groups of $`M_1` and $`M_2` have the same finite dimension over the base field and the induced map
+on first cohomology is surjective. -/
 theorem sections_surjective_of_finrank_cohomology_one_eq
     (hS : S.ShortExact) [FiniteDimensional k (Cohomology S.X₁ 1)]
     (hdim : Module.finrank k (Cohomology S.X₁ 1) = Module.finrank k (Cohomology S.X₂ 1))

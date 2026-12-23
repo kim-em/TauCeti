@@ -9,51 +9,57 @@ public import TauCeti.Algebra.Homology.ModuleCat.FiberVanishing
 public import TauCeti.AlgebraicGeometry.Cohomology.Cech.FiniteProjective
 public import TauCeti.AlgebraicGeometry.Cohomology.FlatBaseChange
 import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology vanishing on every fibre
 
-Let `R` be a Noetherian ring, `X` a quasi-compact scheme over `R` with affine diagonal (for
-instance a separated one), and `M` a quasi-coherent sheaf on `X` with stalks flat over `R` whose
-cohomology modules `Hⁿ(X, M)` are finitely generated, as for a coherent sheaf flat over `R` on a
-proper scheme. For a maximal ideal `m` of `R`, write `X_m = X ×_R κ(m)` for the fibre over the
-closed point `m` and `M_m` for the pullback of `M` to it. Fix a degree `n` and suppose that
-`Hⁿ(X_m, M_m) = 0` for every `m`. Then, with no reducedness hypothesis on `R`:
+Let $`R` be a Noetherian ring, $`X` a quasi-compact scheme over $`R` with affine diagonal (for
+instance a separated one), and $`M` a quasi-coherent sheaf on $`X` with stalks flat over $`R` whose
+cohomology modules $`H^n(X, M)` are finitely generated, as for a coherent sheaf flat over $`R` on a
+proper scheme. For a maximal ideal $`m` of $`R`, write $`X_m = X \times_R \kappa(m)` for the fibre
+over the closed point $`m` and $`M_m` for the pullback of $`M` to it. Fix a degree $`n` and suppose
+that $`H^n(X_m, M_m) = 0` for every $`m`. Then, with no reducedness hypothesis on $`R`:
 
-* `Hⁿ` vanishes after every base change: for every `R`-algebra `R'`, with `Y = X ×_R R'` and
-  projection `g : Y ⟶ X`, `Hⁿ(Y, g^* M) = 0`
-  (`subsingleton_cohomology_pullback_of_forall_subsingleton_cohomology_fiber`), and in
-  particular `Hⁿ(X, M) = 0` (`subsingleton_cohomology_of_forall_subsingleton_cohomology_fiber`);
-* the formation of `Hⁿ⁻¹` commutes with every base change: `Hⁿ⁻¹(Y, g^* M) ≅ R' ⊗_R Hⁿ⁻¹(X, M)`
-  (`nonempty_linearEquiv_tensor_cohomology_pullback_of_forall_subsingleton_cohomology_succ_fiber`);
-* for `n = 1`, the module of global sections `H⁰(X, M)` is finite projective, that is a locally
-  free sheaf on `Spec R`
-  (`projective_cohomology_zero_of_forall_subsingleton_cohomology_one_fiber`), and the canonical
-  comparison on global sections is bijective after arbitrary scalar extension
-  (`bijective_cohomologyBaseChange_zero_of_forall_subsingleton_cohomology_one_fiber`).
+* $`H^n` vanishes after every base change: for every $`R`-algebra $`R'`, with $`Y = X \times_R R'`
+  and projection $`g : Y \longrightarrow X`, $`H^n(Y, g^* M) = 0`
+  ({forward (full := TauCeti.AlgebraicGeometry.subsingleton_cohomology_pullback_of_forall_subsingleton_cohomology_fiber)}`subsingleton_cohomology_pullback_of_forall_subsingleton_cohomology_fiber`),
+  and in particular $`H^n(X, M) = 0`
+  ({forward (full := TauCeti.AlgebraicGeometry.subsingleton_cohomology_of_forall_subsingleton_cohomology_fiber)}`subsingleton_cohomology_of_forall_subsingleton_cohomology_fiber`);
+* the formation of $`H^{n-1}` commutes with every base change:
+  $`H^{n-1}(Y, g^* M) \cong R' \otimes_R H^{n-1}(X, M)`
+  ({forward (full := TauCeti.AlgebraicGeometry.nonempty_linearEquiv_tensor_cohomology_pullback_of_forall_subsingleton_cohomology_succ_fiber)}`nonempty_linearEquiv_tensor_cohomology_pullback_of_forall_subsingleton_cohomology_succ_fiber`);
+* for $`n = 1`, the module of global sections $`H^0(X, M)` is finite projective, that is a locally
+  free sheaf on $`\operatorname{Spec} R`
+  ({forward (full := TauCeti.AlgebraicGeometry.projective_cohomology_zero_of_forall_subsingleton_cohomology_one_fiber)}`projective_cohomology_zero_of_forall_subsingleton_cohomology_one_fiber`),
+  and the canonical comparison on global sections is bijective after arbitrary scalar extension
+  ({forward (full := TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_forall_subsingleton_cohomology_one_fiber)}`bijective_cohomologyBaseChange_zero_of_forall_subsingleton_cohomology_one_fiber`).
   A global section on which a functional takes the value one has nonzero pullback over any
-  nontrivial target ring (`pullbackSections_ne_zero_of_forall_subsingleton_cohomology_one_fiber`).
+  nontrivial target ring
+  ({forward (full := TauCeti.AlgebraicGeometry.pullbackSections_ne_zero_of_forall_subsingleton_cohomology_one_fiber)}`pullbackSections_ne_zero_of_forall_subsingleton_cohomology_one_fiber`).
 
-All declarations are in the namespace `TauCeti.AlgebraicGeometry`.
+All declarations are in the namespace TauCeti.AlgebraicGeometry.
 
-For a family of curves, vanishing of `H¹` on every closed fibre therefore makes `H⁰` locally free
-with formation commuting with every base change, over any Noetherian base. Grauert's theorem
-(`TauCeti.AlgebraicGeometry.nonempty_linearEquiv_tensor_cohomology_pullback_of_succ`) gives the
-same conclusions for any locally constant fibre dimension, but needs `R` reduced.
+For a family of curves, vanishing of $`H^1` on every closed fibre therefore makes $`H^0` locally
+free with formation commuting with every base change, over any Noetherian base. Grauert's theorem
+({name (scope := "TauCeti.AlgebraicGeometry.Cohomology.Grauert")}`TauCeti.AlgebraicGeometry.nonempty_linearEquiv_tensor_cohomology_pullback_of_succ`)
+gives the same conclusions for any locally constant fibre dimension, but needs $`R` reduced.
 
 The proof applies the algebraic fibre-vanishing theorem for complexes
-(`HomologicalComplex.subsingleton_homology_extendScalars_of_forall_subsingleton` and its
-companions) to the bounded complex `P` of finite projective `R`-modules computing the cohomology
-of every base change of `M`
-(`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback_of_compactSpace`).
+({name}`HomologicalComplex.subsingleton_homology_extendScalars_of_forall_subsingleton` and its
+companions) to the bounded complex $`P` of finite projective $`R`-modules computing the cohomology
+of every base change of $`M`
+({name}`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback_of_compactSpace`).
 The fibres in the hypotheses are the concrete pullbacks
-`pullback (X ↘ Spec R) (Spec κ(m) ⟶ Spec R)`; the base change statements accept any pullback
-square.
+$`\operatorname{pullback}(X \searrow \operatorname{Spec} R, \operatorname{Spec} \kappa(m) \longrightarrow \operatorname{Spec} R)`;
+the base change statements accept any pullback square.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, III.12.8–III.12.11.
-* D. Mumford, *Abelian Varieties*, Tata Institute, 1970, §5.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, III.12.8–III.12.11.
+* D. Mumford, _Abelian Varieties_, Tata Institute, 1970, §5.
 -/
 
 public section
@@ -72,7 +78,7 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
   (M : X.Modules) [M.IsQuasicoherent]
 
 omit [M.IsQuasicoherent] in
-/-- The vanishing of the fibre cohomology, read on the complex `P`. -/
+/-- The vanishing of the fibre cohomology, read on the complex {lean}`P`. -/
 private lemma subsingleton_homology_extendScalars_residueField
     (P : CochainComplex (ModuleCat.{u} R) ℤ)
     (hPY : ∀ (R' : Type u) [CommRing R'] [Algebra R R'] (Y : Scheme.{u}) [Y.Over (Spec (.of R'))]
@@ -100,11 +106,12 @@ variable [IsNoetherianRing R] [CompactSpace X]
 
 include hM hfin
 
-/-- **Fibre vanishing: cohomology vanishes after every base change.** Let `R` be a Noetherian ring,
-`X` a quasi-compact scheme over `R` with affine diagonal and `M` a quasi-coherent sheaf on `X` with
-stalks flat over `R` and finitely generated cohomology. If `Hⁿ(X_m, M_m) = 0` for every maximal
-ideal `m` of `R`, then `Hⁿ(Y, g^* M) = 0` for every `R`-algebra `R'` and every base change
-`Y = X ×_R R'` with projection `g : Y ⟶ X`. -/
+/-- *Fibre vanishing: cohomology vanishes after every base change.* Let {lean}`R` be a Noetherian
+ring, {lean}`X` a quasi-compact scheme over {lean}`R` with affine diagonal and {lean}`M` a
+quasi-coherent sheaf on {lean}`X` with stalks flat over {lean}`R` and finitely generated cohomology.
+If $`H^n(X_m, M_m) = 0` for every maximal ideal $`m` of {lean}`R`, then $`H^n(Y, g^* M) = 0` for
+every {lean}`R`-algebra {lean}`R'` and every base change $`Y = X \times_R R'` with projection
+$`g : Y \longrightarrow X`. -/
 theorem subsingleton_cohomology_pullback_of_forall_subsingleton_cohomology_fiber {n : ℕ}
     (h : ∀ (I : Ideal R) [I.IsMaximal], Subsingleton
       (Cohomology ((Scheme.Modules.pullback (pullback.fst (X ↘ Spec (.of R))
@@ -123,10 +130,10 @@ theorem subsingleton_cohomology_pullback_of_forall_subsingleton_cohomology_fiber
     (subsingleton_homology_extendScalars_residueField M P hPY h) R'
   exact e.symm.toEquiv.subsingleton
 
-/-- **Fibre vanishing: cohomology vanishes.** Let `R` be a Noetherian ring, `X` a quasi-compact
-scheme over `R` with affine diagonal and `M` a quasi-coherent sheaf on `X` with stalks flat over
-`R` and finitely generated cohomology. If `Hⁿ(X_m, M_m) = 0` for every maximal ideal `m` of `R`,
-then `Hⁿ(X, M) = 0`. -/
+/-- *Fibre vanishing: cohomology vanishes.* Let {lean}`R` be a Noetherian ring, {lean}`X` a
+quasi-compact scheme over {lean}`R` with affine diagonal and {lean}`M` a quasi-coherent sheaf on
+{lean}`X` with stalks flat over {lean}`R` and finitely generated cohomology. If $`H^n(X_m, M_m) = 0`
+for every maximal ideal $`m` of {lean}`R`, then $`H^n(X, M) = 0`. -/
 theorem subsingleton_cohomology_of_forall_subsingleton_cohomology_fiber {n : ℕ}
     (h : ∀ (I : Ideal R) [I.IsMaximal], Subsingleton
       (Cohomology ((Scheme.Modules.pullback (pullback.fst (X ↘ Spec (.of R))
@@ -142,11 +149,12 @@ theorem subsingleton_cohomology_of_forall_subsingleton_cohomology_fiber {n : ℕ
     (subsingleton_homology_extendScalars_residueField M P hPY h)
   exact e.symm.toEquiv.subsingleton
 
-/-- **Fibre vanishing: the previous cohomology commutes with base change.** Let `R` be a
-Noetherian ring, `X` a quasi-compact scheme over `R` with affine diagonal and `M` a quasi-coherent
-sheaf on `X` with stalks flat over `R` and finitely generated cohomology. If
-`Hⁿ⁺¹(X_m, M_m) = 0` for every maximal ideal `m` of `R`, then for every `R`-algebra `R'` and every
-base change `Y = X ×_R R'` with projection `g : Y ⟶ X`, `Hⁿ(Y, g^* M) ≅ R' ⊗_R Hⁿ(X, M)`. -/
+/-- *Fibre vanishing: the previous cohomology commutes with base change.* Let {lean}`R` be a
+Noetherian ring, {lean}`X` a quasi-compact scheme over {lean}`R` with affine diagonal and {lean}`M`
+a quasi-coherent sheaf on {lean}`X` with stalks flat over {lean}`R` and finitely generated
+cohomology. If $`H^{n+1}(X_m, M_m) = 0` for every maximal ideal $`m` of {lean}`R`, then for every
+{lean}`R`-algebra {lean}`R'` and every base change $`Y = X \times_R R'` with projection
+$`g : Y \longrightarrow X`, $`H^n(Y, g^* M) \cong R' \otimes_R H^n(X, M)`. -/
 theorem nonempty_linearEquiv_tensor_cohomology_pullback_of_forall_subsingleton_cohomology_succ_fiber
     {n : ℕ} (h : ∀ (I : Ideal R) [I.IsMaximal], Subsingleton
       (Cohomology ((Scheme.Modules.pullback (pullback.fst (X ↘ Spec (.of R))
@@ -168,12 +176,13 @@ theorem nonempty_linearEquiv_tensor_cohomology_pullback_of_forall_subsingleton_c
     (CochainComplex.prev ℤ n) (by simp) R'
   exact ⟨(LinearEquiv.baseChange R R' _ _ e).symm ≪≫ₗ LinearEquiv.ofBijective _ hbc ≪≫ₗ e'⟩
 
-/-- **Fibre vanishing in degree one: global sections are locally free.** Let `R` be a Noetherian
-ring, `X` a quasi-compact scheme over `R` with affine diagonal and `M` a quasi-coherent sheaf on
-`X` with stalks flat over `R` and finitely generated cohomology. If `H¹(X_m, M_m) = 0` for every
-maximal ideal `m` of `R`, then `H⁰(X, M)` is a projective `R`-module; its formation commutes with
-every base change by
-`nonempty_linearEquiv_tensor_cohomology_pullback_of_forall_subsingleton_cohomology_succ_fiber`. -/
+/-- *Fibre vanishing in degree one: global sections are locally free.* Let {lean}`R` be a Noetherian
+ring, {lean}`X` a quasi-compact scheme over {lean}`R` with affine diagonal and {lean}`M` a
+quasi-coherent sheaf on {lean}`X` with stalks flat over {lean}`R` and finitely generated cohomology.
+If $`H^1(X_m, M_m) = 0` for every maximal ideal $`m` of {lean}`R`, then $`H^0(X, M)` is a projective
+{lean}`R`-module; its formation commutes with every base change by
+{name}`nonempty_linearEquiv_tensor_cohomology_pullback_of_forall_subsingleton_cohomology_succ_fiber`.
+-/
 theorem projective_cohomology_zero_of_forall_subsingleton_cohomology_one_fiber
     (h : ∀ (I : Ideal R) [I.IsMaximal], Subsingleton
       (Cohomology ((Scheme.Modules.pullback (pullback.fst (X ↘ Spec (.of R))

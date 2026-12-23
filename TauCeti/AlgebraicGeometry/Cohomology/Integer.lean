@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-linear coherent cohomology in integer degrees
 
-In a duality statement with complementary degrees `i` and `d - i`, either index may
+In a duality statement with complementary degrees $`i` and $`d - i`, either index may
 be negative. For a sheaf in degree zero these groups must vanish. We extend
 scheme-module cohomology by the zero functor in negative degrees, keeping the
 base ring action even when the base is a finite coefficient ring.
 
-* `integerCoherentCohomologyFunctor` packages the coefficient maps as an additive
-  functor to modules over the base. Its value `integerCoherentCohomology` at a
-  natural degree reduces to the usual cohomology module.
-* `integerCoherentCohomologyδ` extends the connecting maps. The three exactness
-  results apply uniformly in every degree, including the step from −1 to 0
-  where exactness expresses left exactness of global sections.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.integerCoherentCohomologyFunctor)}`integerCoherentCohomologyFunctor`
+  packages the coefficient maps as an additive functor to modules over the base. Its value
+  {forward (full := AlgebraicGeometry.Scheme.Modules.integerCoherentCohomology)}`integerCoherentCohomology`
+  at a natural degree reduces to the usual cohomology module.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.integerCoherentCohomologyδ)}`integerCoherentCohomologyδ`
+  extends the connecting maps. The three exactness results apply uniformly in every degree,
+  including the step from −1 to 0 where exactness expresses left exactness of global sections.
 
 No coherence, properness or finiteness hypothesis is required.
 -/
@@ -53,7 +57,7 @@ def integerCoherentCohomologyFunctor : ℤ → X.Modules ⥤ ModuleCat.{u} R
         rw [cohomologyMapBaseLinear_comp, ModuleCat.ofHom_comp] }
   | .negSucc _ => 0
 
-/-- The base module of degree-`i` coherent cohomology of a coefficient sheaf. -/
+/-- The base module of degree-{lean}`i` coherent cohomology of a coefficient sheaf. -/
 abbrev _root_.AlgebraicGeometry.Scheme.Modules.integerCoherentCohomology
     (M : X.Modules) (i : ℤ) : ModuleCat.{u} R :=
   (integerCoherentCohomologyFunctor R X i).obj M
@@ -174,7 +178,7 @@ theorem exact_integerCoherentCohomologyFunctor_map_integerCoherentCohomologyδ
     have := subsingleton_integerCoherentCohomology R X S.X₃ (Int.negSucc_lt_zero n)
     exact LinearMap.exact_iff.mpr (Subsingleton.elim _ _)
 
-/-- Exactness at the cohomology of the subobject coefficient. At `i = -1`
+/-- Exactness at the cohomology of the subobject coefficient. At $`i = -1`
 this says that the map on degree-zero cohomology is injective. -/
 theorem exact_integerCoherentCohomologyδ_integerCoherentCohomologyFunctor_map
     (hS : S.ShortExact) (i : ℤ) :

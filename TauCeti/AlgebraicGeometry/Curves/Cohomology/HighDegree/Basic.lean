@@ -12,24 +12,27 @@ public import TauCeti.AlgebraicGeometry.Geometrically.FunctionField
 public import TauCeti.AlgebraicGeometry.LineBundle.HighDegree
 public import TauCeti.AlgebraicGeometry.Curves.Smooth
 
+set_option doc.verso true
+
 /-!
 # High-degree line bundles on smooth proper curves
 
-Let `X` be smooth, proper and geometrically connected of relative dimension one over a field
-`k`. Every line bundle `L` with `deg L > 2g - 2` has vanishing first cohomology and
-`dim H⁰(X, L) = deg L + 1 - g`. These are the numerical inputs for the large-degree Abel maps:
-a divisor class of degree `d > 2g - 2` has a space of sections of dimension `d + 1 - g`.
+Let $`X` be smooth, proper and geometrically connected of relative dimension one over a field
+$`k`. Every line bundle $`L` with $`\deg L > 2g - 2` has vanishing first cohomology and
+$`\dim H^0(X, L) = \deg L + 1 - g`. These are the numerical inputs for the large-degree Abel maps:
+a divisor class of degree $`d > 2g - 2` has a space of sections of dimension $`d + 1 - g`.
 
 The geometric assumptions imply integrality, regularity, discrete valuation stalks, finite
 cohomology, and the constant-field condition used by the function-field comparison. In the
-statements, `g` is written as `finrank k H¹(X, 𝒪_X)` so that no finiteness or regularity instance
-must be supplied by the caller. The proof establishes finiteness from the geometric assumptions.
-Neither a rational point nor a perfectness assumption on `k` is required.
+statements, $`g` is written as $`\operatorname{finrank}_k H^1(X, \mathcal{O}_X)` so that no
+finiteness or regularity instance must be supplied by the caller. The proof establishes finiteness
+from the geometric assumptions. Neither a rational point nor a perfectness assumption on $`k` is
+required.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Example 1.3.4.
-* J. S. Milne, *Jacobian Varieties*, Section 5 (large-degree Abel maps).
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Example 1.3.4.
+* J. S. Milne, _Jacobian Varieties_, Section 5 (large-degree Abel maps).
 -/
 
 public section
@@ -48,7 +51,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 omit [IsProper (X ↘ Spec (.of k))] in
 /-- A smooth geometrically connected curve is integral, has discrete valuation stalks
 at codimension-one points and coheight at most one, and its function field has exact constant
-field `k`. These are the hypotheses used by the high-degree line-bundle criteria. -/
+field {lean}`k`. These are the hypotheses used by the high-degree line-bundle criteria. -/
 theorem high_degree_hypotheses_of_smooth :
     ∃ hI : IsIntegral X,
       have := hI
@@ -105,7 +108,7 @@ theorem smoothCurveInstancesElim_eq {P : Sort*}
         hF hk := (rfl)
 
 /-- On a smooth proper geometrically connected curve over any field, a line bundle of degree
-above `2g - 2` has vanishing first cohomology. All finiteness and regularity hypotheses are
+above $`2g - 2` has vanishing first cohomology. All finiteness and regularity hypotheses are
 consequences of the geometric assumptions. -/
 theorem subsingleton_cohomology_one_of_smooth_of_two_mul_genus_sub_two_lt_eulerDegree
     (L : InvertibleSheaf X)
@@ -119,9 +122,9 @@ theorem subsingleton_cohomology_one_of_smooth_of_two_mul_genus_sub_two_lt_eulerD
   exact subsingleton_cohomology_one_of_two_mul_genus_sub_two_lt_eulerDegree
     hcoheight hF hk L hL
 
-/-- On a smooth proper geometrically connected curve over any field, a line bundle of degree
-above `2g - 2` has exactly `deg L + 1 - g` independent sections. The equality is over the integers
-and does not assume a rational point. -/
+/-- On a smooth proper geometrically connected curve over any field, a line bundle of degree above
+$`2g - 2` has exactly $`\deg L + 1 - g` independent sections. The equality is over the integers and
+does not assume a rational point. -/
 theorem finrank_cohomology_zero_eq_eulerDegree_add_one_sub_genus_of_smooth
     (L : InvertibleSheaf X)
     (hL : 2 * (finrank k (Scheme.Modules.Cohomology (trivial X).obj 1) : ℤ) - 2 <

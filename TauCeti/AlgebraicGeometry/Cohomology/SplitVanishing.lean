@@ -13,22 +13,24 @@ import TauCeti.AlgebraicGeometry.Cohomology.PushforwardAcyclic.Tensor
 import TauCeti.AlgebraicGeometry.LineBundle.Finite.Pullback
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
 
+set_option doc.verso true
+
 /-!
 # Stable splitting and Serre vanishing
 
-Let `X` be proper over a Noetherian affine scheme. Suppose an endomorphism `g` of `X`
-pulls the line bundles `A` and `L` back to their `(d+1)`st powers, and the structure
-sheaf splits off `g_* A`. If `D = A ⊗ L^d` is ample, then `L` has no higher cohomology.
+Let $`X` be proper over a Noetherian affine scheme. Suppose an endomorphism $`g` of $`X`
+pulls the line bundles $`A` and $`L` back to their $`(d+1)`st powers, and the structure
+sheaf splits off $`g_* A`. If $`D = A \otimes L^d` is ample, then $`L` has no higher cohomology.
 For a stable Frobenius splitting along an ample divisor and a nef line bundle,
 these are the inputs to the vanishing argument.
 
-The projection formula embeds the cohomology of `L ⊗ D^n` as a summand of
-that of `L ⊗ D^((d+1)n+1)`. Iterate until Serre vanishing applies.
+The projection formula embeds the cohomology of $`L \otimes D^n` as a summand of
+that of $`L \otimes D^{(d+1)n+1}`. Iterate until Serre vanishing applies.
 
 The affine comparison uses
-`Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor_of_isAffineHom`.
+{name (full := AlgebraicGeometry.Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor_of_isAffineHom)}`Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor_of_isAffineHom`.
 The asymptotic input is
-`InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple`.
+{name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple)}`InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple`.
 
 ## Reference
 
@@ -48,8 +50,8 @@ universe u
 
 variable {X : Scheme.{u}}
 
-/-- If the structure sheaf splits off `g_* A` for an affine morphism `g`, then
-vanishing of the degree `q` cohomology of `C ≅ A ⊗ g^* B` implies the same for `B`. -/
+/-- If the structure sheaf splits off $`g_* A` for an affine morphism {lean}`g`, then vanishing of
+the degree {lean}`q` cohomology of $`C \cong A \otimes g^* B` implies the same for {lean}`B`. -/
 theorem subsingleton_cohomology_of_split_pushforward {Y : Scheme.{u}}
     (B : InvertibleSheaf Y) (g : X ⟶ Y) [IsAffineHom g] (A C : InvertibleSheaf X)
     (split : Retract (𝟙_ Y.Modules) ((Scheme.Modules.pushforward g).obj A.obj))
@@ -68,9 +70,10 @@ theorem subsingleton_cohomology_of_split_pushforward {Y : Scheme.{u}}
     (IsZero.of_mono r.i (AddCommGrpCat.isZero_iff_subsingleton.mpr hp))
 
 open LineBundleClass in
-/-- On a scheme proper over a Noetherian affine base, let `g` pull `L` and `A` back to
-their `(d+1)`st powers. If the structure sheaf splits off `g_* A` and `A ⊗ L^d` is ample,
-then `L` has no positive cohomology. For a stable Frobenius splitting take `d+1 = p^e`. -/
+/-- On a scheme proper over a Noetherian affine base, let {lean}`g` pull {lean}`L` and {lean}`A`
+back to their $`(d+1)`st powers. If the structure sheaf splits off $`g_* A` and $`A \otimes L^d` is
+ample, then {lean}`L` has no positive cohomology. For a stable Frobenius splitting take
+$`d+1 = p^e`. -/
 theorem subsingleton_cohomology_of_split_pushforward_of_isAmple
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     (L : InvertibleSheaf X) (f : X ⟶ Spec (.of R)) [IsProper f]

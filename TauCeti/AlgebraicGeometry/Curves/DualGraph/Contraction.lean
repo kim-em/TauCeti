@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Basic
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting unstable rational components of dual graphs
@@ -15,68 +18,69 @@ A pointed nodal curve is made stable by repeatedly contracting rational componen
 two special points. There are three kinds of such components, and each contraction has a
 combinatorial shadow on the dual graph:
 
-* an unmarked **rational tail** (a rational component meeting the rest of the curve in one point)
+* an unmarked *rational tail* (a rational component meeting the rest of the curve in one point)
   is deleted;
 * a rational tail carrying one marking is deleted, and the marking moves to the point where the
   tail met the rest of the curve, on the neighbouring component;
-* an unmarked **rational bridge** (a smooth rational component meeting the rest of the curve in
+* an unmarked *rational bridge* (a smooth rational component meeting the rest of the curve in
   two points) is replaced by a node joining the two neighbouring branches.
 
-This file constructs both graph operations, `TauCeti.DualGraph.contractTail` and
-`TauCeti.DualGraph.contractBridge`, and computes how they change the numerical invariants. They
-keep the markings and remove one vertex. They lower the arithmetic genus by the genus of the
+This file constructs both graph operations, {forward}`TauCeti.DualGraph.contractTail` and
+{forward}`TauCeti.DualGraph.contractBridge`, and computes how they change the numerical invariants.
+They keep the markings and remove one vertex. They lower the arithmetic genus by the genus of the
 contracted vertex, so they preserve it when that vertex is rational, as in a stabilization step.
 Contracting a bridge changes no log-canonical degree. Contracting a tail changes only the
-log-canonical degree of the neighbouring component, which drops by one when the tail is unmarked.
-So a component of positive log-canonical degree can become unstable once its tails are removed,
-and stabilization has to be iterated, recomputing degrees after each step.
+log-canonical degree of the neighbouring component, which drops by one when the tail is unmarked. So
+a component of positive log-canonical degree can become unstable once its tails are removed, and
+stabilization has to be iterated, recomputing degrees after each step.
 
-`TauCeti.DualGraph.StabilizationStep G H` says that `H` arises from `G` by one such contraction.
-In the stable range `2g - 2 + n > 0`, a graph admits a stabilization step exactly when it is not
-stable, and iterating steps from any graph reaches a stable graph of the same genus with the same
-markings; the number of vertices decreases at every step.
+{forward_lean (ns := TauCeti.DualGraph)}`StabilizationStep G H` says that $`H` arises from $`G` by
+one such contraction. In the stable range $`2g - 2 + n > 0`, a graph admits a stabilization step
+exactly when it is not stable, and iterating steps from any graph reaches a stable graph of the same
+genus with the same markings; the number of vertices decreases at every step.
 
-`TauCeti.DualGraph.LabelledStabilizationStep P` is the variant for graphs whose vertices carry
-labels: it contracts only vertices whose label satisfies `P`, and the remaining vertices keep their
-labels. Labelling the components by the degree of a map and contracting only those of degree zero
-gives map-aware stabilization, which never contracts a component on which the map is not
-constant.
+{forward_lean (ns := TauCeti.DualGraph)}`LabelledStabilizationStep P` is the variant for graphs
+whose vertices carry labels: it contracts only vertices whose label satisfies $`P`, and the
+remaining vertices keep their labels. Labelling the components by the degree of a map and
+contracting only those of degree zero gives map-aware stabilization, which never contracts a
+component on which the map is not constant.
 
 ## Main definitions
 
-* `TauCeti.DualGraph.attachment`: the neighbour of a vertex of valence one.
-* `TauCeti.DualGraph.contractTail`: the graph with a vertex of valence one deleted and its
+* {forward}`TauCeti.DualGraph.attachment`: the neighbour of a vertex of valence one.
+* {forward}`TauCeti.DualGraph.contractTail`: the graph with a vertex of valence one deleted and its
   markings moved to its neighbour.
-* `TauCeti.DualGraph.contractBridge`: the graph with an unmarked loopless vertex of valence two
-  replaced by an edge joining its two neighbours.
-* `TauCeti.DualGraph.StabilizationStep`: contraction of a rational tail with at most one marking
-  or of an unmarked rational bridge.
-* `TauCeti.DualGraph.LabelledStabilizationStep`: the same contractions on labelled graphs,
+* {forward}`TauCeti.DualGraph.contractBridge`: the graph with an unmarked loopless vertex of valence
+  two replaced by an edge joining its two neighbours.
+* {forward}`TauCeti.DualGraph.StabilizationStep`: contraction of a rational tail with at most one
+  marking or of an unmarked rational bridge.
+* {forward}`TauCeti.DualGraph.LabelledStabilizationStep`: the same contractions on labelled graphs,
   restricted to vertices whose label satisfies a predicate.
 
 ## Main results
 
-* `TauCeti.DualGraph.arithmeticGenus_contractTail` and
-  `TauCeti.DualGraph.arithmeticGenus_contractBridge`: the arithmetic genus drops by the genus of
-  the contracted vertex.
-* `TauCeti.DualGraph.logCanonicalDegree_contractTail` and
-  `TauCeti.DualGraph.logCanonicalDegree_contractBridge`: the change of log-canonical degrees.
-* `TauCeti.DualGraph.IsSemistable.logCanonicalDegree_contractTail`: in a semistable graph,
+* {forward}`TauCeti.DualGraph.arithmeticGenus_contractTail` and
+  {forward}`TauCeti.DualGraph.arithmeticGenus_contractBridge`: the arithmetic genus drops by the
+  genus of the contracted vertex.
+* {forward}`TauCeti.DualGraph.logCanonicalDegree_contractTail` and
+  {forward}`TauCeti.DualGraph.logCanonicalDegree_contractBridge`: the change of log-canonical
+  degrees.
+* {forward}`TauCeti.DualGraph.IsSemistable.logCanonicalDegree_contractTail`: in a semistable graph,
   contracting a rational tail with at most one marking leaves the other log-canonical degrees
   unchanged.
-* `TauCeti.DualGraph.isStable_iff_forall_not_stabilizationStep`: in the stable range, a graph is
-  stable exactly when it admits no stabilization step.
-* `TauCeti.DualGraph.exists_reflTransGen_stabilizationStep_isStable`: in the stable range,
+* {forward}`TauCeti.DualGraph.isStable_iff_forall_not_stabilizationStep`: in the stable range, a
+  graph is stable exactly when it admits no stabilization step.
+* {forward}`TauCeti.DualGraph.exists_reflTransGen_stabilizationStep_isStable`: in the stable range,
   iterated stabilization steps reach a stable graph.
-* `TauCeti.DualGraph.exists_reflTransGen_labelledStabilizationStep_forall_not`: iterated labelled
-  stabilization steps reach a labelled graph admitting no further step.
+* {forward}`TauCeti.DualGraph.exists_reflTransGen_labelledStabilizationStep_forall_not`: iterated
+  labelled stabilization steps reach a labelled graph admitting no further step.
 
 ## References
 
 * [Stacks, Tag 0E7N](https://stacks.math.columbia.edu/tag/0E7N), contracting rational tails and
   rational bridges.
 * F. F. Knudsen, *The projectivity of the moduli space of stable curves, II: The stacks
-  `M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §2, for stabilization of pointed curves.
+  $`M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §2, for stabilization of pointed curves.
 -/
 
 public section
@@ -95,7 +99,7 @@ variable {ι : Type v} (G : DualGraph.{u} ι)
 
 variable {G}
 
-/-- A loopless vertex: the other branch of a node at `v` lies on another component. -/
+/-- A loopless vertex: the other branch of a node at {lean}`v` lies on another component. -/
 lemma endpoint_rev_ne {v : G.Vertex} (hloop : ∀ e, G.endpoint e 0 = v → G.endpoint e 1 ≠ v)
     {e : G.Edge} {i : Fin 2} (he : G.endpoint e i = v) : G.endpoint e i.rev ≠ v := by
   fin_cases i
@@ -120,7 +124,7 @@ lemma endpoint_one_ne_of_valence_eq_one {v : G.Vertex} (hv : G.valence v = 1) (e
     (he : G.endpoint e 0 = v) : G.endpoint e 1 ≠ v := fun he' ↦
   absurd (congrArg Prod.snd (eq_of_valence_eq_one hv (e, 0) (e, 1) he he')) Fin.zero_ne_one
 
-/-- The **attachment** of a vertex of valence one: the other endpoint of its unique edge. For a
+/-- The *attachment* of a vertex of valence one: the other endpoint of its unique edge. For a
 rational tail, it is the component that the tail meets. -/
 noncomputable def attachment {v : G.Vertex} (hv : G.valence v = 1) : G.Vertex :=
   G.endpoint (exists_endpoint_eq_of_valence_pos (G := G) (v := v) (by omega)).choose.1
@@ -182,12 +186,12 @@ lemma exists_eq_halfEdgeOfValenceEqTwo {v : G.Vertex} (hv : G.valence v = 2)
     ∃ k, (G.halfEdgeOfValenceEqTwo hv k).val = h :=
   ⟨(G.halfEdgeOfValenceEqTwo hv).symm ⟨h, hh⟩, by simp⟩
 
-/-- The **neighbours** of a loopless vertex of valence two: the components carrying the other
+/-- The *neighbours* of a loopless vertex of valence two: the components carrying the other
 branches of its two nodes. For a rational bridge, these are the two components that it joins. -/
 noncomputable def bridgeNeighbor {v : G.Vertex} (hv : G.valence v = 2) (k : Fin 2) : G.Vertex :=
   G.endpoint (G.halfEdgeOfValenceEqTwo hv k).val.1 (G.halfEdgeOfValenceEqTwo hv k).val.2.rev
 
-/-- The `k`th neighbour carries the other branch of the `k`th half-edge. -/
+/-- The {lean}`k`th neighbour carries the other branch of the {lean}`k`th half-edge. -/
 lemma endpoint_halfEdgeOfValenceEqTwo_rev {v : G.Vertex} (hv : G.valence v = 2) (k : Fin 2) :
     G.endpoint (G.halfEdgeOfValenceEqTwo hv k).val.1 (G.halfEdgeOfValenceEqTwo hv k).val.2.rev =
       G.bridgeNeighbor hv k := by
@@ -222,7 +226,7 @@ lemma attachment_eq_of_attachment_eq {v₁ v₂ : G.Vertex} (hv₁ : G.valence v
   have h' : G.endpoint e i.rev = v₂ := (endpoint_rev_eq_attachment hv₁ he).trans h
   rw [← endpoint_rev_eq_attachment hv₂ h', Fin.rev_rev, he]
 
-/-- The node of a vertex `u` of valence one avoids every vertex other than `u` and its
+/-- The node of a vertex {lean}`u` of valence one avoids every vertex other than {lean}`u` and its
 attachment. -/
 lemma forall_endpoint_ne_of_valence_eq_one {u v : G.Vertex} (hu : G.valence u = 1)
     (huv : u ≠ v) (hatt : G.attachment hu ≠ v) {e : G.Edge} {i : Fin 2}
@@ -230,8 +234,8 @@ lemma forall_endpoint_ne_of_valence_eq_one {u v : G.Vertex} (hu : G.valence u = 
   forall_endpoint_ne_of_ne_of_rev_ne (by rw [he]; exact huv)
     (by rw [endpoint_rev_eq_attachment hu he]; exact hatt)
 
-/-- The `k`th half-edge at a vertex `u` of valence two avoids every vertex other than `u` and its
-`k`th neighbour. -/
+/-- The {lean}`k`th half-edge at a vertex {lean}`u` of valence two avoids every vertex other than
+{lean}`u` and its {lean}`k`th neighbour. -/
 lemma forall_endpoint_halfEdgeOfValenceEqTwo_ne {u v : G.Vertex} (hu : G.valence u = 2)
     (huv : u ≠ v) {k : Fin 2} (hk : G.bridgeNeighbor hu k ≠ v) :
     ∀ i, G.endpoint (G.halfEdgeOfValenceEqTwo hu k).val.1 i ≠ v :=
@@ -239,8 +243,8 @@ lemma forall_endpoint_halfEdgeOfValenceEqTwo_ne {u v : G.Vertex} (hu : G.valence
     (by rw [(G.halfEdgeOfValenceEqTwo hu k).property]; exact huv)
     (by rw [endpoint_halfEdgeOfValenceEqTwo_rev]; exact hk)
 
-/-- If the `k`th neighbour of a vertex `u` of valence two is a vertex `v` of valence two, then `u`
-is a neighbour of `v`. -/
+/-- If the {lean}`k`th neighbour of a vertex {lean}`u` of valence two is a vertex {lean}`v` of
+valence two, then {lean}`u` is a neighbour of {lean}`v`. -/
 lemma exists_bridgeNeighbor_eq {u v : G.Vertex} (hu : G.valence u = 2)
     (hv : G.valence v = 2) {k : Fin 2} (hk : G.bridgeNeighbor hu k = v) :
     ∃ l, G.bridgeNeighbor hv l = u := by
@@ -269,16 +273,16 @@ lemma bridgeNeighbor_rev_ne {u v : G.Vertex} (hu : G.valence u = 2) (hv : G.vale
 
 /-! ### Edges and half-edges away from a vertex -/
 
-/-- For a node `e` with a branch at `v` and a vertex `u ≠ v`, the node has a branch at `u`
-exactly when its other branch lies there. -/
+/-- For a node {lean}`e` with a branch at {lean}`v` and a vertex $`u \ne v`, the node has a branch
+at {lean}`u` exactly when its other branch lies there. -/
 private lemma card_endpoint_eq_of_endpoint_eq {v u : G.Vertex} (hu : u ≠ v) {e : G.Edge}
     {i : Fin 2} (he : G.endpoint e i = v) :
     #{j | G.endpoint e j = u} = if G.endpoint e i.rev = u then 1 else 0 := by
   have hvu : G.endpoint e i ≠ u := he ▸ Ne.symm hu
   fin_cases i <;> simp_all [card_filter, Fin.sum_univ_two, -sum_boole]
 
-/-- The valence of `u` splits into the half-edges on edges avoiding `v` and those on edges
-meeting `v`. -/
+/-- The valence of {lean}`u` splits into the half-edges on edges avoiding {lean}`v` and those on
+edges meeting {lean}`v`. -/
 private lemma valence_eq_sum_add_sum (v u : G.Vertex) :
     G.valence u = ∑ e : {e // ∀ i, G.endpoint e i ≠ v}, #{j | G.endpoint e.val j = u} +
       ∑ e ∈ {e | ∃ i, G.endpoint e i = v}, #{j | G.endpoint e j = u} := by
@@ -287,7 +291,7 @@ private lemma valence_eq_sum_add_sum (v u : G.Vertex) :
   · exact sum_subtype _ (by simp) _
   · exact sum_congr (filter_congr fun e _ ↦ not_forall_not) fun _ _ ↦ rfl
 
-/-- The edges avoiding `v` and the edges meeting `v` together make up all edges. -/
+/-- The edges avoiding {lean}`v` and the edges meeting {lean}`v` together make up all edges. -/
 private lemma card_edge_eq (v : G.Vertex) :
     Fintype.card {e // ∀ i, G.endpoint e i ≠ v} + #{e | ∃ i, G.endpoint e i = v} =
       Fintype.card G.Edge := by
@@ -298,7 +302,7 @@ private lemma card_edge_eq (v : G.Vertex) :
 
 /-! ### Contracting a tail -/
 
-/-- The graph left after deleting a vertex of valence one is connected: chains in `G` collapse
+/-- The graph left after deleting a vertex of valence one is connected: chains in {lean}`G` collapse
 onto it, the unique edge at the vertex being collapsed onto its attachment. -/
 private lemma connected_contractTail {v : G.Vertex} (hv : G.valence v = 1) (x y : {w // w ≠ v}) :
     Relation.ReflTransGen (fun a b ↦ ∃ e : {e // ∀ i, G.endpoint e i ≠ v},
@@ -326,9 +330,9 @@ private lemma connected_contractTail {v : G.Vertex} (hv : G.valence v = 1) (x y 
 
 variable (G)
 
-/-- The **contraction** of a vertex `v` of valence one: `v` and its unique edge are deleted, and
-the markings on `v` move to its attachment. When `v` is a rational tail, this is the dual graph of
-the curve obtained by contracting the tail. -/
+/-- The *contraction* of a vertex {lean}`v` of valence one: {lean}`v` and its unique edge are
+deleted, and the markings on {lean}`v` move to its attachment. When {lean}`v` is a rational tail,
+this is the dual graph of the curve obtained by contracting the tail. -/
 noncomputable abbrev contractTail {v : G.Vertex} (hv : G.valence v = 1) : DualGraph.{u} ι where
   Vertex := {w // w ≠ v}
   vertexNonempty := ⟨⟨G.attachment hv, attachment_ne hv⟩⟩
@@ -365,7 +369,8 @@ lemma card_vertex_contractTail :
     Fintype.card (G.contractTail hv).Vertex + 1 = Fintype.card G.Vertex :=
   Fintype.card_option.symm.trans (Fintype.card_congr (Equiv.optionSubtypeNe v))
 
-/-- A sum over the vertices of the contracted graph is the sum over the vertices other than `v`. -/
+/-- A sum over the vertices of the contracted graph is the sum over the vertices other than
+{lean}`v`. -/
 lemma sum_vertex_contractTail {M : Type*} [AddCommMonoid M] (f : G.Vertex → M) :
     ∑ w : (G.contractTail hv).Vertex, f w.val = ∑ w : {w // w ≠ v}, f w :=
   rfl
@@ -417,8 +422,8 @@ lemma map_val_ends_contractTail (e : (G.contractTail hv).Edge) :
     ((G.contractTail hv).ends e).map Subtype.val = G.ends e.val := by
   rw [ends_def, ends_def, Sym2.map_mk]
 
-/-- After contracting a tail `v`, a vertex that remains of valence one keeps its attachment. A
-neighbour of `v` also survives but loses an incident edge, so it is excluded by the valence
+/-- After contracting a tail {lean}`v`, a vertex that remains of valence one keeps its attachment. A
+neighbour of {lean}`v` also survives but loses an incident edge, so it is excluded by the valence
 hypothesis. -/
 lemma coe_attachment_contractTail {u : G.Vertex} (hu : G.valence u = 1) (huv : u ≠ v)
     (hu' : (G.contractTail hv).valence ⟨u, huv⟩ = 1) :
@@ -428,9 +433,9 @@ lemma coe_attachment_contractTail {u : G.Vertex} (hu : G.valence u = 1) (huv : u
   rw [← endpoint_rev_eq_attachment hu' he,
     ← endpoint_rev_eq_attachment hu (congrArg Subtype.val he)]
 
-/-- After contracting a tail `v`, a vertex that remains of valence two keeps its unordered pair of
-neighbours. A neighbour of `v` also survives but loses an incident edge, so it is excluded by the
-valence hypothesis. -/
+/-- After contracting a tail {lean}`v`, a vertex that remains of valence two keeps its unordered
+pair of neighbours. A neighbour of {lean}`v` also survives but loses an incident edge, so it is
+excluded by the valence hypothesis. -/
 lemma sym2_coe_bridgeNeighbor_contractTail {u : G.Vertex} (hu : G.valence u = 2) (huv : u ≠ v)
     (hu' : (G.contractTail hv).valence ⟨u, huv⟩ = 2) :
     s(((G.contractTail hv).bridgeNeighbor hu' 0 : G.Vertex),
@@ -532,7 +537,7 @@ end Tail
 /-! ### Contracting a bridge -/
 
 /-- The graph left after replacing a loopless vertex of valence two by an edge joining its
-neighbours is connected: chains in `G` collapse onto it, the first edge at the vertex being
+neighbours is connected: chains in {lean}`G` collapse onto it, the first edge at the vertex being
 collapsed onto the first neighbour and the second carried to the new edge. -/
 private lemma connected_contractBridge {v : G.Vertex} (hv : G.valence v = 2)
     (hloop : ∀ e, G.endpoint e 0 = v → G.endpoint e 1 ≠ v) (x y : {w // w ≠ v}) :
@@ -559,9 +564,10 @@ private lemma connected_contractBridge {v : G.Vertex} (hv : G.valence v = 2)
     · exact .inr ⟨none, .inl ⟨by simp_all, by simp_all⟩⟩
     · exact .inr ⟨none, .inr ⟨by simp_all, by simp_all⟩⟩
 
-/-- The **contraction** of an unmarked loopless vertex `v` of valence two: `v` and its two edges are
-deleted, and a new edge, the edge `none`, joins the two neighbours of `v`. When `v` is a rational
-bridge, this is the dual graph of the curve obtained by contracting the bridge. -/
+/-- The *contraction* of an unmarked loopless vertex {lean}`v` of valence two: {lean}`v` and its two
+edges are deleted, and a new edge, the edge {name}`none`, joins the two neighbours of {lean}`v`.
+When {lean}`v` is a rational bridge, this is the dual graph of the curve obtained by contracting the
+bridge. -/
 noncomputable abbrev contractBridge {v : G.Vertex} (hv : G.valence v = 2)
     (hloop : ∀ e, G.endpoint e 0 = v → G.endpoint e 1 ≠ v) (hm : ∀ i, G.marking i ≠ v) :
     DualGraph.{u} ι where
@@ -606,7 +612,8 @@ lemma card_vertex_contractBridge :
     Fintype.card (G.contractBridge hv hloop hm).Vertex + 1 = Fintype.card G.Vertex :=
   Fintype.card_option.symm.trans (Fintype.card_congr (Equiv.optionSubtypeNe v))
 
-/-- A sum over the vertices of the contracted graph is the sum over the vertices other than `v`. -/
+/-- A sum over the vertices of the contracted graph is the sum over the vertices other than
+{lean}`v`. -/
 lemma sum_vertex_contractBridge {M : Type*} [AddCommMonoid M] (f : G.Vertex → M) :
     ∑ w : (G.contractBridge hv hloop hm).Vertex, f w.val = ∑ w : {w // w ≠ v}, f w :=
   rfl
@@ -710,8 +717,8 @@ lemma map_val_ends_contractBridge_some (e : {e // ∀ i, G.endpoint e i ≠ v}) 
     ((G.contractBridge hv hloop hm).ends (some e)).map Subtype.val = G.ends e.val := by
   simp [ends_def]
 
-/-- After contracting a bridge `v`, a vertex of valence one whose node avoids `v` keeps its
-attachment. -/
+/-- After contracting a bridge {lean}`v`, a vertex of valence one whose node avoids {lean}`v` keeps
+its attachment. -/
 lemma coe_attachment_contractBridge {u : G.Vertex} (hu : G.valence u = 1) (huv : u ≠ v)
     (hatt : G.attachment hu ≠ v) (hu' : (G.contractBridge hv hloop hm).valence ⟨u, huv⟩ = 1) :
     ((G.contractBridge hv hloop hm).attachment hu' : G.Vertex) = G.attachment hu := by
@@ -720,8 +727,8 @@ lemma coe_attachment_contractBridge {u : G.Vertex} (hu : G.valence u = 1) (huv :
     (e := some ⟨e, forall_endpoint_ne_of_valence_eq_one hu huv hatt he⟩) (i := i) (Subtype.ext he),
     ← endpoint_rev_eq_attachment hu he, endpoint_contractBridge_some]
 
-/-- After contracting a bridge `v`, a vertex of valence two whose neighbours differ from `v` keeps
-its neighbours. -/
+/-- After contracting a bridge {lean}`v`, a vertex of valence two whose neighbours differ from
+{lean}`v` keeps its neighbours. -/
 lemma sym2_coe_bridgeNeighbor_contractBridge {u : G.Vertex} (hu : G.valence u = 2) (huv : u ≠ v)
     (hnb : ∀ k, G.bridgeNeighbor hu k ≠ v)
     (hu' : (G.contractBridge hv hloop hm).valence ⟨u, huv⟩ = 2) :
@@ -742,8 +749,8 @@ lemma sym2_coe_bridgeNeighbor_contractBridge {u : G.Vertex} (hu : G.valence u = 
   exact congrArg₂ (fun a b ↦ s(a, b)) (endpoint_halfEdgeOfValenceEqTwo_rev hu 0)
     (endpoint_halfEdgeOfValenceEqTwo_rev hu 1)
 
-/-- After contracting a bridge `v` adjacent to a vertex `u` of valence two along a single node,
-the neighbours of `u` are the other neighbours of `v` and of `u`. -/
+/-- After contracting a bridge {lean}`v` adjacent to a vertex {lean}`u` of valence two along a
+single node, the neighbours of {lean}`u` are the other neighbours of {lean}`v` and of {lean}`u`. -/
 lemma sym2_coe_bridgeNeighbor_contractBridge_of_bridgeNeighbor_eq {u : G.Vertex}
     (hu : G.valence u = 2) (hne : v ≠ u) {k l : Fin 2} (hk : G.bridgeNeighbor hv k = u)
     (hl : G.bridgeNeighbor hu l.rev ≠ v)
@@ -767,7 +774,7 @@ end Bridge
 
 variable [Fintype ι]
 
-/-- A **stabilization step**: `H` is obtained from `G` by contracting a rational tail carrying at
+/-- A *stabilization step*: $`H` is obtained from $`G` by contracting a rational tail carrying at
 most one marking or an unmarked rational bridge. These are the contractions of a component of
 nonpositive log-canonical degree that again give the dual graph of a pointed nodal curve. -/
 inductive StabilizationStep : DualGraph.{u} ι → DualGraph.{u} ι → Prop
@@ -836,21 +843,21 @@ section Labelled
 
 variable {α : Type w} (P : α → Prop)
 
-/-- A **labelled stabilization step**. The vertices of the dual graphs carry labels in `α`; the
+/-- A *labelled stabilization step*. The vertices of the dual graphs carry labels in {lean}`α`; the
 step contracts a rational tail carrying at most one marking or an unmarked rational bridge whose
-label satisfies `P`, and the remaining vertices keep their labels. Thus only vertices whose label
-satisfies `P` are ever contracted. With the degree of a map on each component as label and `P`
-saying that the degree is zero, these are the steps of map-aware stabilization; with labels in
-`Unit` and `P` always true, they are the stabilization steps
-(`TauCeti.DualGraph.StabilizationStep.labelledStabilizationStep`). -/
+label satisfies {lean}`P`, and the remaining vertices keep their labels. Thus only vertices whose
+label satisfies {lean}`P` are ever contracted. With the degree of a map on each component as label
+and {lean}`P` saying that the degree is zero, these are the steps of map-aware stabilization; with
+labels in {name}`Unit` and {lean}`P` always true, they are the stabilization steps
+({forward}`TauCeti.DualGraph.StabilizationStep.labelledStabilizationStep`). -/
 inductive LabelledStabilizationStep :
     (Σ G : DualGraph.{u} ι, G.Vertex → α) → (Σ G : DualGraph.{u} ι, G.Vertex → α) → Prop
-  /-- Contract a rational tail carrying at most one marking, whose label satisfies `P`. -/
+  /-- Contract a rational tail carrying at most one marking, whose label satisfies {lean}`P`. -/
   | contractTail {G : DualGraph.{u} ι} (c : G.Vertex → α) {v : G.Vertex}
       (hv : G.IsRationalTail v) (hm : G.numMarkings v ≤ 1) (hc : P (c v)) :
       LabelledStabilizationStep ⟨G, c⟩
         ⟨G.contractTail (G.isRationalTail_iff.mp hv).2, fun w ↦ c w.val⟩
-  /-- Contract an unmarked rational bridge whose label satisfies `P`. -/
+  /-- Contract an unmarked rational bridge whose label satisfies {lean}`P`. -/
   | contractBridge {G : DualGraph.{u} ι} (c : G.Vertex → α) {v : G.Vertex}
       (hv : G.IsRationalBridge v) (hm : ∀ i, G.marking i ≠ v) (hc : P (c v)) :
       LabelledStabilizationStep ⟨G, c⟩
@@ -867,7 +874,7 @@ theorem fst (h : LabelledStabilizationStep P x y) : StabilizationStep x.1 y.1 :=
   | contractTail c hv hm => exact .contractTail _ hv hm
   | contractBridge c hv hm => exact .contractBridge _ hv hm
 
-/-- A labelled stabilization step contracts a vertex whose label satisfies `P` and whose
+/-- A labelled stabilization step contracts a vertex whose label satisfies {lean}`P` and whose
 log-canonical degree is nonpositive. -/
 theorem exists_logCanonicalDegree_nonpos (h : LabelledStabilizationStep P x y) :
     ∃ v, P (x.2 v) ∧ x.1.logCanonicalDegree v ≤ 0 := by
@@ -876,8 +883,9 @@ theorem exists_logCanonicalDegree_nonpos (h : LabelledStabilizationStep P x y) :
   | contractBridge c hv hm hc =>
     exact ⟨_, hc, by rw [hv.logCanonicalDegree_eq, numMarkings_def]; simp [hm]⟩
 
-/-- Since the contracted vertex has a label satisfying `P` and the other vertices keep their
-labels, all labels satisfy `P` after a labelled stabilization step exactly when they did before. -/
+/-- Since the contracted vertex has a label satisfying {lean}`P` and the other vertices keep their
+labels, all labels satisfy {lean}`P` after a labelled stabilization step exactly when they did
+before. -/
 theorem forall_snd_iff (h : LabelledStabilizationStep P x y) :
     (∀ w, P (y.2 w)) ↔ ∀ v, P (x.2 v) := by
   refine ⟨fun hy v ↦ ?_, fun hx w ↦ ?_⟩
@@ -894,7 +902,7 @@ theorem forall_snd_iff (h : LabelledStabilizationStep P x y) :
 
 end LabelledStabilizationStep
 
-/-- The stable range condition `2g - 2 + n > 0`, required only when all labels satisfy `P`,
+/-- The stable range condition $`2g - 2 + n > 0`, required only when all labels satisfy {lean}`P`,
 persists along a labelled stabilization step. -/
 theorem LabelledStabilizationStep.two_mul_arithmeticGenus_sub_two_add_card_pos
     (h : LabelledStabilizationStep P x y)
@@ -903,8 +911,8 @@ theorem LabelledStabilizationStep.two_mul_arithmeticGenus_sub_two_add_card_pos
   rw [h.fst.arithmeticGenus_eq]
   exact hrange (h.forall_snd_iff.mp hy)
 
-/-- A stabilization step is a labelled stabilization step for the constant labelling by `Unit`,
-in which every vertex may be contracted. -/
+/-- A stabilization step is a labelled stabilization step for the constant labelling by
+{name}`Unit`, in which every vertex may be contracted. -/
 theorem StabilizationStep.labelledStabilizationStep (h : StabilizationStep G H) :
     LabelledStabilizationStep (fun _ : Unit ↦ True) ⟨G, fun _ ↦ ()⟩ ⟨H, fun _ ↦ ()⟩ := by
   cases h with
@@ -912,7 +920,7 @@ theorem StabilizationStep.labelledStabilizationStep (h : StabilizationStep G H) 
   | contractBridge hv hm => exact .contractBridge _ hv hm trivial
 
 /-- Iterated stabilization steps are iterated labelled stabilization steps for the constant
-labelling by `Unit`. -/
+labelling by {name}`Unit`. -/
 theorem reflTransGen_labelledStabilizationStep_of_reflTransGen
     (h : Relation.ReflTransGen StabilizationStep G H) :
     Relation.ReflTransGen (LabelledStabilizationStep fun _ : Unit ↦ True)
@@ -920,7 +928,7 @@ theorem reflTransGen_labelledStabilizationStep_of_reflTransGen
   h.lift (fun G : DualGraph.{u} ι ↦ (⟨G, fun _ ↦ ()⟩ : Σ G : DualGraph.{u} ι, G.Vertex → Unit))
     fun _ _ ↦ StabilizationStep.labelledStabilizationStep
 
-/-- **Labelled stabilization terminates.** Iterating labelled stabilization steps from any
+/-- *Labelled stabilization terminates.* Iterating labelled stabilization steps from any
 labelled graph reaches one admitting no further step, since every step removes a vertex. -/
 theorem exists_reflTransGen_labelledStabilizationStep_forall_not
     (x : Σ G : DualGraph.{u} ι, G.Vertex → α) :
@@ -938,10 +946,10 @@ end Labelled
 
 variable (G)
 
-/-- In the stable range `2g - 2 + n > 0`, a graph that is not stable admits a stabilization
+/-- In the stable range $`2g - 2 + n > 0`, a graph that is not stable admits a stabilization
 step. A vertex of nonpositive log-canonical degree is a rational tail with at most one marking, a
 rational bridge without markings, or the only vertex; in the last case its log-canonical degree is
-`2g - 2 + n`. -/
+$`2g - 2 + n`. -/
 theorem exists_stabilizationStep_of_not_isStable
     (hrange : 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι) (hG : ¬ G.IsStable) :
     ∃ H, StabilizationStep G H := by
@@ -956,7 +964,7 @@ theorem exists_stabilizationStep_of_not_isStable
   · exact ⟨_, .contractTail G ht hm⟩
   · exact ⟨_, .contractBridge G hb hm⟩
 
-/-- In the stable range `2g - 2 + n > 0`, a graph is stable exactly when it admits no
+/-- In the stable range $`2g - 2 + n > 0`, a graph is stable exactly when it admits no
 stabilization step. -/
 theorem isStable_iff_forall_not_stabilizationStep
     (hrange : 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι) :
@@ -965,9 +973,9 @@ theorem isStable_iff_forall_not_stabilizationStep
     have ⟨H, hH⟩ := G.exists_stabilizationStep_of_not_isStable hrange hG
     h H hH⟩
 
-/-- **Stabilization terminates.** In the stable range `2g - 2 + n > 0`, iterating stabilization
+/-- *Stabilization terminates.* In the stable range $`2g - 2 + n > 0`, iterating stabilization
 steps from any graph reaches a stable graph, of the same arithmetic genus by
-`TauCeti.DualGraph.arithmeticGenus_eq_of_reflTransGen`. Termination holds because every step
+{name}`TauCeti.DualGraph.arithmeticGenus_eq_of_reflTransGen`. Termination holds because every step
 removes a vertex. -/
 theorem exists_reflTransGen_stabilizationStep_isStable
     (hrange : 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι) :

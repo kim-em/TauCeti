@@ -8,14 +8,17 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.RationalFunctions
 public import TauCeti.AlgebraicGeometry.Scheme.RegularUnits
 public import Mathlib.Topology.Sheaves.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier divisors on an integral scheme
 
-Let `X` be an integral scheme and let `𝒦_X` be its sheaf of rational functions. The Cartier
-divisor sheaf is the quotient
+Let $`X` be an integral scheme and let $`\mathcal{K}_X` be its sheaf of rational functions. The
+Cartier divisor sheaf is the quotient
 
-`𝒦_X^× / 𝒪_X^×`,
+$`\mathcal{K}_X^\times / \mathcal{O}_X^\times`,
 
 and a Cartier divisor is a global section of this quotient sheaf. The quotient is a sheaf
 quotient, not the pointwise quotient of groups of sections: its sections are represented locally
@@ -24,23 +27,31 @@ unit.
 
 ## Main declarations
 
-* `Scheme.rationalUnitSheaf` is the sheaf of units of `𝒦_X`, written additively;
-* `Scheme.toRationalUnitSheaf` is the monomorphism `𝒪_X^× ⟶ 𝒦_X^×`;
-* `Scheme.cartierDivisorSheaf` is its cokernel in sheaves of abelian groups;
-* `Scheme.CartierDivisor` is the additive group of global sections of that cokernel;
-* `Scheme.rationalUnitClass` sends a nonzero rational function to its class in the
-  Cartier-divisor sheaf over a nonempty open subset, its *local equation* there;
-* `Scheme.principalCartierDivisor` sends a nonzero rational function to its principal Cartier
-  divisor, the case of the whole space.
-* `Scheme.CartierDivisor.exists_restrict_eq_and_restrict_eq_zero` extends a local equation on
-  `V` by zero across `W` when `V ⊔ W = X` and the equation is a unit on `V ⊓ W`.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.rationalUnitSheaf)}`Scheme.rationalUnitSheaf`
+  is the sheaf of units of $`\mathcal{K}_X`, written additively;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.toRationalUnitSheaf)}`Scheme.toRationalUnitSheaf`
+  is the monomorphism $`\mathcal{O}_X^\times \to \mathcal{K}_X^\times`;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.cartierDivisorSheaf)}`Scheme.cartierDivisorSheaf`
+  is its cokernel in sheaves of abelian groups;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor)}`Scheme.CartierDivisor` is the
+  additive group of global sections of that cokernel;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.rationalUnitClass)}`Scheme.rationalUnitClass`
+  sends a nonzero rational function to its class in the Cartier-divisor sheaf over a nonempty open
+  subset, its _local equation_ there;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.principalCartierDivisor)}`Scheme.principalCartierDivisor`
+  sends a nonzero rational function to its principal Cartier divisor, the case of the whole space.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_restrict_eq_and_restrict_eq_zero)}`Scheme.CartierDivisor.exists_restrict_eq_and_restrict_eq_zero`
+  extends a local equation on $`V` by zero across $`W` when $`V \sqcup W = X` and the equation is a
+  unit on $`V \sqcap W`.
 
-The sheaf `Scheme.regularUnitSheaf` of units of `𝒪_X` is defined in
-`TauCeti/AlgebraicGeometry/Scheme/RegularUnits.lean`. The rational-function sheaf is constructed in
-`TauCeti/AlgebraicGeometry/Modules/RationalFunctions.lean`; the line bundle `𝒪_X(D)` of a Cartier
-divisor is constructed in `TauCeti/AlgebraicGeometry/CartierDivisor/Sheaf.lean`.
+The sheaf {name (full := AlgebraicGeometry.Scheme.regularUnitSheaf)}`Scheme.regularUnitSheaf` of
+units of $`\mathcal{O}_X` is defined in {module}`TauCeti.AlgebraicGeometry.Scheme.RegularUnits`. The
+rational-function sheaf is constructed in
+{module}`TauCeti.AlgebraicGeometry.Modules.RationalFunctions`; the line bundle $`\mathcal{O}_X(D)`
+of a Cartier divisor is constructed in
+{module -checked}`TauCeti.AlgebraicGeometry.CartierDivisor.Sheaf`.
 
-The definition follows the Stacks Project, *Divisors* (Tag 02AR). No formalization is vendored.
+The definition follows the Stacks Project, _Divisors_ (Tag 02AR). No formalization is vendored.
 The sheaf quotient is Mathlib's categorical cokernel in the abelian category of sheaves of
 abelian groups.
 -/
@@ -61,13 +72,14 @@ namespace Scheme
 
 variable (X : Scheme.{u}) [IsIntegral X]
 
-/-- The sheaf `𝒦_X^×` of nonzero rational functions, regarded as a sheaf of additive
+/-- The sheaf $`\mathcal{K}_X^\times` of nonzero rational functions, regarded as a sheaf of additive
 commutative groups. -/
 noncomputable abbrev rationalUnitSheaf : TopCat.Sheaf AddCommGrpCat.{u} X :=
   (CategoryTheory.Sheaf.additiveUnitsFunctor (Opens.grothendieckTopology X)).obj
     (rationalFunctionsRing X)
 
-/-- The inclusion `𝒪_X^× ⟶ 𝒦_X^×` of regular units into nonzero rational functions. -/
+/-- The inclusion $`\mathcal{O}_X^\times \to \mathcal{K}_X^\times` of regular units into nonzero
+rational functions. -/
 def toRationalUnitSheaf : X.regularUnitSheaf ⟶ rationalUnitSheaf X :=
   (CategoryTheory.Sheaf.additiveUnitsFunctor (Opens.grothendieckTopology X)).map
     (toRationalFunctionsRing X)
@@ -81,23 +93,25 @@ theorem toRationalUnitSheaf_app_injective (U : X.Opens) :
   apply Units.map_injective (toRationalFunctionsRing_app_injective U)
   exact congrArg Additive.toMul h
 
-/-- The inclusion `𝒪_X^× ⟶ 𝒦_X^×` of regular units into rational units is a
-monomorphism. -/
+/-- The inclusion $`\mathcal{O}_X^\times \to \mathcal{K}_X^\times` of regular units into rational
+units is a monomorphism. -/
 instance : Mono (toRationalUnitSheaf X) := by
   have hU : ∀ U : (Opens X)ᵒᵖ, Mono ((toRationalUnitSheaf X).hom.app U) := fun U ↦
     ConcreteCategory.mono_of_injective _ (toRationalUnitSheaf_app_injective X U.unop)
   have : Mono (toRationalUnitSheaf X).hom := NatTrans.mono_of_mono_app _
   exact Sheaf.Hom.mono_of_presheaf_mono _ _ (toRationalUnitSheaf X)
 
-/-- The Cartier-divisor sheaf `𝒦_X^× / 𝒪_X^×`. This is the cokernel in the category of sheaves
-of abelian groups, and hence is the sheafification of the pointwise quotient presheaf.
+/-- The Cartier-divisor sheaf $`\mathcal{K}_X^\times / \mathcal{O}_X^\times`. This is the cokernel
+in the category of sheaves of abelian groups, and hence is the sheafification of the pointwise
+quotient presheaf.
 
-Use Mathlib's generic `cokernel.desc`, `cokernel.π_desc`, and cancellation through
-`cokernel.π` for its universal property. -/
+Use Mathlib's generic {name}`cokernel.desc`, {name}`cokernel.π_desc`, and cancellation through
+{name}`cokernel.π` for its universal property. -/
 def cartierDivisorSheaf : TopCat.Sheaf AddCommGrpCat.{u} X :=
   cokernel (toRationalUnitSheaf X)
 
-/-- The quotient projection `𝒦_X^× ⟶ 𝒦_X^× / 𝒪_X^×`. -/
+/-- The quotient projection $`\mathcal{K}_X^\times \to \mathcal{K}_X^\times / \mathcal{O}_X^\times`.
+-/
 def toCartierDivisorSheaf : rationalUnitSheaf X ⟶ cartierDivisorSheaf X :=
   cokernel.π (toRationalUnitSheaf X)
 
@@ -118,13 +132,14 @@ theorem exact_toRationalUnitSheaf_toCartierDivisorSheaf :
       (toRationalUnitSheaf_comp_toCartierDivisorSheaf X)).Exact :=
   ShortComplex.exact_cokernel (toRationalUnitSheaf X)
 
-/-- The group of Cartier divisors on `X`, defined as the global sections of
-`𝒦_X^× / 𝒪_X^×`. -/
+/-- The group of Cartier divisors on {lean}`X`, defined as the global sections of
+$`\mathcal{K}_X^\times / \mathcal{O}_X^\times`. -/
 abbrev CartierDivisor : Type u :=
   ((cartierDivisorSheaf X).obj.obj (op (⊤ : X.Opens)) : Type u)
 
-/-- The map on global sections induced by the quotient projection from `𝒦_X^×` to the
-Cartier-divisor sheaf. Its source is the group of units of `Γ(X, 𝒦_X)`, written additively. -/
+/-- The map on global sections induced by the quotient projection from $`\mathcal{K}_X^\times` to
+the Cartier-divisor sheaf. Its source is the group of units of $`\Gamma(X, \mathcal{K}_X)`, written
+additively. -/
 def toCartierDivisor :
     Additive (((rationalFunctionsRing X).presheaf.obj (op (⊤ : X.Opens)))ˣ) →+
       CartierDivisor X :=
@@ -161,7 +176,7 @@ lemma rationalUnitSectionsEquiv_apply (U : X.Opens) [Nonempty U]
         (rationalFunctionsRingEquiv U).toMonoidHom f) := by
   rfl
 
-/-- The homomorphism from regular units on `U` to units of the function field induced by the
+/-- The homomorphism from regular units on {lean}`U` to units of the function field induced by the
 germ map at the generic point. -/
 noncomputable def regularUnitToFunctionField (U : X.Opens) [Nonempty U] :
     ((X.presheaf.obj (op U)) : Type u)ˣ →* X.functionFieldˣ := by
@@ -217,9 +232,9 @@ lemma rationalUnitSectionsEquiv_toRationalUnitSheaf_app (U : X.Opens) [Nonempty 
   rw [← toRationalFunctionsRing_app, ← rationalFunctionsEquiv_apply,
     rationalFunctionsEquiv_toRationalFunctions_app]
 
-/-- The class in the Cartier-divisor sheaf over a nonempty open subset `U` of a nonzero rational
-function, regarded as a local equation there. The multiplicative group of the function field is
-written additively in the domain. -/
+/-- The class in the Cartier-divisor sheaf over a nonempty open subset {lean}`U` of a nonzero
+rational function, regarded as a local equation there. The multiplicative group of the function
+field is written additively in the domain. -/
 def rationalUnitClass (U : X.Opens) [Nonempty U] :
     Additive X.functionFieldˣ →+ ((cartierDivisorSheaf X).obj.obj (op U) : Type u) :=
   (((toCartierDivisorSheaf X).hom.app (op U)).hom).comp
@@ -275,7 +290,7 @@ lemma rationalUnitClass_restrict {U V : X.Opens} [Nonempty U] [Nonempty V] (h : 
       (TopCat.Presheaf.map_restrict (toCartierDivisorSheaf X).hom h _).symm
     _ = _ := by rw [rationalUnitSectionsEquiv_symm_restrict, ← rationalUnitClass_apply]
 
-/-- A regular unit on `U` has zero Cartier-divisor class over `U`. -/
+/-- A regular unit on {lean}`U` has zero Cartier-divisor class over {lean}`U`. -/
 @[simp]
 lemma rationalUnitClass_germToFunctionField_eq_zero (U : X.Opens) [Nonempty U]
     (f : ((X.presheaf.obj (op U)) : Type u)ˣ) :
@@ -303,10 +318,10 @@ namespace CartierDivisor
 
 variable {X}
 
-/-- **Extension by zero.** Let `V` and `W` be open subsets covering `X` with `V ⊓ W` nonempty, and
-let `f` be a nonzero rational function whose Cartier class on `V ⊓ W` vanishes, that is, which is a
-unit of `Γ(X, V ⊓ W)`. Then there is a Cartier divisor with equation `f` on `V` and trivial on
-`W`. -/
+/-- *Extension by zero.* Let {lean}`V` and {lean}`W` be open subsets covering {lean}`X` with
+$`V \sqcap W` nonempty, and let {lean}`f` be a nonzero rational function whose Cartier class on
+$`V \sqcap W` vanishes, that is, which is a unit of $`\Gamma(X, V \sqcap W)`. Then there is a
+Cartier divisor with equation {lean}`f` on {lean}`V` and trivial on {lean}`W`. -/
 theorem exists_restrict_eq_and_restrict_eq_zero {V W : X.Opens} [Nonempty V]
     [Nonempty (V ⊓ W : X.Opens)] (hVW : V ⊔ W = ⊤) (f : X.functionFieldˣ)
     (hf : rationalUnitClass X (V ⊓ W) (Additive.ofMul f) = 0) :

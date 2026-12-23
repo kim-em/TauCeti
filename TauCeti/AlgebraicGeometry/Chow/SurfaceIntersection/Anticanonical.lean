@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Boundary
 import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Nef
 import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.ProperIntersection
 
+set_option doc.verso true
+
 /-!
 # Curves on a surface with an anticanonical divisor
 
@@ -24,13 +26,13 @@ Replacing `K` by `-δ` in the adjunction formula `2g(C) - 2 = C · C + C · K` o
 geometrically connected curve `C ⊆ X` gives `2g(C) - 2 = C · C - C · δ`. Its consequences are:
 
 * `K · K = δ · δ = 0` when `δ ∈ R_∂^⊥`.
-* **Boundary components.** If `Y` is effective with `δ ∈ R_∂^⊥`, a smooth geometrically connected
+* *Boundary components.* If `Y` is effective with `δ ∈ R_∂^⊥`, a smooth geometrically connected
   component `D` of `Y` has `D · D = 2g(D) - 2`. By Zariski's lemma `D · D ≤ 0`, so either `D` is a
   smooth rational curve of square `-2`, which happens exactly when `D` meets another component of
   `Y`, or `D` has genus one and square zero and is disjoint from the other components. When the
   support of `Y` is connected and has at least two components, every smooth geometrically
   connected component is a rational `(-2)`-curve.
-* **Negative curves off the boundary.** If `Y` is effective, a smooth geometrically connected curve
+* *Negative curves off the boundary.* If `Y` is effective, a smooth geometrically connected curve
   `C` that is not a component of `Y` meets `Y` nonnegatively. It has negative square exactly when
   it is rational and either has `C · C = -1` and `C · Y = 1`, or has `C · C = -2` and is disjoint
   from `Y`.
@@ -60,13 +62,16 @@ boundary over a perfect field the components are regular, hence smooth, curves.
   equations*, Comm. Math. Phys. 220 (2001), §2.
 * M.-H. Saito, T. Takebe, H. Terajima, *Deformation of Okamoto–Painlevé pairs and Painlevé
   equations*, J. Algebraic Geom. 11 (2002), Definition 1.1 and Proposition 1.2.
-* M. Gross, P. Hacking, S. Keel, *Moduli of surfaces with an anti-canonical cycle*, Compositio
+* M. Gross, P. Hacking, S. Keel, _Moduli of surfaces with an anti-canonical cycle_, Compositio
   Math. 151 (2015), Lemma 2.14, for the negative curves off the boundary.
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Proposition 1.5.
-* The negative-curve calculation follows `classIntersectionNumber_self_neg_iff_of_anticanonical`
-  in [QPainleve's `Chow/NegativeCurve.lean`](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/NegativeCurve.lean)
-  (Apache-2.0), stated there for possibly singular curves on rational surfaces over an
-  algebraically closed field.
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Proposition 1.5.
+* The negative-curve calculation follows
+  [`IsEffectiveCartier.classIntersectionNumber_self_neg_iff_of_anticanonical`][NegativeCurve-53] in
+  [QPainleve's Chow/NegativeCurve.lean][NegativeCurve] (Apache-2.0), stated there for possibly
+  singular curves on rational surfaces over an algebraically closed field.
+
+[NegativeCurve]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/NegativeCurve.lean
+[NegativeCurve-53]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/NegativeCurve.lean#L53
 -/
 
 public section
@@ -91,9 +96,9 @@ local notation "ω" =>
 local notation "B" => classIntersectionNumber k X
 
 include hI in
-/-- **Adjunction with an anticanonical class.** If the canonical class of a smooth projective
-integral surface is `K = d⁻¹`, then a smooth geometrically connected effective Cartier curve `C`
-of class `c = [𝒪_X(C)]` satisfies `2g(C) - 2 = c · c - c · d`. -/
+/-- *Adjunction with an anticanonical class.* If the canonical class of a smooth projective integral
+surface is $`K = d^{-1}`, then a smooth geometrically connected effective Cartier curve $`C` of
+class $`c = [\mathcal{O}_X(C)]` satisfies $`2g(C) - 2 = c \cdot c - c \cdot d`. -/
 theorem two_mul_genus_sub_two_eq_classIntersectionNumber_sub {d : LineBundleClass X}
     (hd : haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
       LineBundleClass.mk ω = d⁻¹) :
@@ -128,9 +133,9 @@ variable (hK : haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
 
 include hK
 
-/-- **The canonical class of an anticanonical boundary has square zero.** If the canonical class of
-a smooth projective integral surface is `K = -[Y]` for a Weil divisor `Y` meeting each of its
-components trivially, that is with `[Y] ∈ R_∂^⊥`, then `K · K = 0`. -/
+/-- *The canonical class of an anticanonical boundary has square zero.* If the canonical class of
+a smooth projective integral surface is $`K = -[Y]` for a Weil divisor {lean}`Y` meeting each of its
+components trivially, that is with $`[Y] \in R_\partial^\perp`, then $`K \cdot K = 0`. -/
 theorem classIntersectionNumber_mk_det_relativeDifferentials_self_eq_zero_of_anticanonical
     (hdim : topologicalKrullDim X ≤ 2)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -140,9 +145,10 @@ theorem classIntersectionNumber_mk_det_relativeDifferentials_self_eq_zero_of_ant
   rw [hK, classIntersectionNumber_inv_inv k hdim]
   exact classIntersectionNumber_weilToLineBundleClassHom_self_eq_zero k hdim hY
 
-/-- **Adjunction on an anticanonical boundary.** Let `Y` be a Weil divisor on a smooth projective
-integral surface whose class is `-K` and which meets each of its components trivially. A component
-`D` of `Y` that is smooth and geometrically connected satisfies `D · D = 2g(D) - 2`. -/
+/-- *Adjunction on an anticanonical boundary.* Let {lean}`Y` be a Weil divisor on a smooth
+projective integral surface whose class is $`-K` and which meets each of its components trivially. A
+component $`D` of {lean}`Y` that is smooth and geometrically connected satisfies
+$`D \cdot D = 2g(D) - 2`. -/
 theorem classIntersectionNumber_primeDivisorClass_self_eq_two_mul_genus_sub_two_of_anticanonical
     (hdim : topologicalKrullDim X ≤ 2)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -179,11 +185,11 @@ private theorem genus_le_one_of_mem_support
   simp only [classIntersectionForm_apply, toMul_ofMul] at hle
   omega
 
-/-- **Rational boundary components.** Let `Y` be an effective Weil divisor on a smooth projective
-integral surface whose class is `-K` and which meets each of its components trivially. A smooth
-geometrically connected component `D` of `Y` is rational exactly when it meets another component
-of `Y`. Then `D` is a `(-2)`-curve by
-`classIntersectionNumber_primeDivisorClass_self_eq_two_mul_genus_sub_two_of_anticanonical`. -/
+/-- *Rational boundary components.* Let {lean}`Y` be an effective Weil divisor on a smooth
+projective integral surface whose class is $`-K` and which meets each of its components trivially. A
+smooth geometrically connected component $`D` of {lean}`Y` is rational exactly when it meets another
+component of {lean}`Y`. Then $`D` is a $`(-2)`-curve by
+{name}`classIntersectionNumber_primeDivisorClass_self_eq_two_mul_genus_sub_two_of_anticanonical`. -/
 theorem genus_eq_zero_iff_exists_inter_nonempty_of_anticanonical
     (hdim : topologicalKrullDim X ≤ 2) (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -209,13 +215,13 @@ theorem genus_eq_zero_iff_exists_inter_nonempty_of_anticanonical
         hη).trans (forall₂_congr fun ξ _ ↦ forall_congr' fun hne ↦
         classIntersectionNumber_primeDivisorClass_eq_zero_iff k hdim hne)
 
-/-- **Elliptic boundary components.** Let `Y` be an effective Weil divisor on a smooth projective
-integral surface whose class is `-K` and which meets each of its components trivially. A smooth
-geometrically connected component `D` of `Y` has genus one exactly when it is disjoint from the
-other components of `Y`. Then `D · D = 0` by
-`classIntersectionNumber_primeDivisorClass_self_eq_two_mul_genus_sub_two_of_anticanonical`.
-Together with `genus_eq_zero_iff_exists_inter_nonempty_of_anticanonical`, every such component has
-genus at most one. -/
+/-- *Elliptic boundary components.* Let {lean}`Y` be an effective Weil divisor on a smooth
+projective integral surface whose class is $`-K` and which meets each of its components trivially. A
+smooth geometrically connected component $`D` of {lean}`Y` has genus one exactly when it is disjoint
+from the other components of {lean}`Y`. Then $`D \cdot D = 0` by
+{name}`classIntersectionNumber_primeDivisorClass_self_eq_two_mul_genus_sub_two_of_anticanonical`.
+Together with {name}`genus_eq_zero_iff_exists_inter_nonempty_of_anticanonical`, every such component
+has genus at most one. -/
 theorem genus_eq_one_iff_forall_inter_eq_empty_of_anticanonical
     (hdim : topologicalKrullDim X ≤ 2) (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -233,10 +239,11 @@ theorem genus_eq_one_iff_forall_inter_eq_empty_of_anticanonical
   rw [← h]
   omega
 
-/-- **Components of a connected anticanonical boundary.** Let `Y` be an effective Weil divisor on a
-smooth projective integral surface whose class is `-K`, which meets each of its components
-trivially, and whose support is connected. If `Y` has at least two components, then every smooth
-geometrically connected component `D` of `Y` is a rational curve with `D · D = -2`. -/
+/-- *Components of a connected anticanonical boundary.* Let {lean}`Y` be an effective Weil divisor
+on a smooth projective integral surface whose class is $`-K`, which meets each of its components
+trivially, and whose support is connected. If {lean}`Y` has at least two components, then every
+smooth geometrically connected component $`D` of {lean}`Y` is a rational curve with
+$`D \cdot D = -2`. -/
 theorem genus_eq_zero_and_classIntersectionNumber_self_eq_neg_two_of_isPreconnected
     (hdim : topologicalKrullDim X ≤ 2) (hY₀ : 0 ≤ Y)
     (hY : Scheme.CartierDivisor.weilToLineBundleClassHom X Y ∈
@@ -264,11 +271,11 @@ theorem genus_eq_zero_and_classIntersectionNumber_self_eq_neg_two_of_isPreconnec
     exact ⟨ξ, ξ.property, hne, (classIntersectionNumber_primeDivisorClass_pos_iff k hdim hne).mp
       (by simpa only [primeIntersectionMatrix_apply] using hξ.2)⟩
 
-/-- **Negative curves off an anticanonical boundary.** Let `Y` be an effective Weil divisor on a
-smooth projective integral surface whose class is `-K`, and let `C` be a smooth geometrically
-connected prime divisor that is not a component of `Y`. Then `C · C < 0` exactly when `C` is
-rational and either `C · C = -1` and `Y · C = 1`, or `C · C = -2` and `C` is disjoint from every
-component of `Y`. -/
+/-- *Negative curves off an anticanonical boundary.* Let {lean}`Y` be an effective Weil divisor on a
+smooth projective integral surface whose class is $`-K`, and let $`C` be a smooth geometrically
+connected prime divisor that is not a component of {lean}`Y`. Then $`C \cdot C < 0` exactly when
+$`C` is rational and either $`C \cdot C = -1` and $`Y \cdot C = 1`, or $`C \cdot C = -2` and $`C` is
+disjoint from every component of {lean}`Y`. -/
 theorem classIntersectionNumber_primeDivisorClass_self_neg_iff_of_anticanonical
     (hY₀ : 0 ≤ Y) {p : CodimensionOnePoint X} (hp : p ∉ Y.support)
     [SmoothOfRelativeDimension 1

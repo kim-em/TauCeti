@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartier class group and the Picard group
 
-For an integral scheme `X`, the Cartier class group `CaCl(X)` is the group of Cartier divisors
-modulo principal divisors. The map `D ↦ [𝒪_X(D)]` induces an additive equivalence
-`CaCl(X) ≃+ Additive (LineBundleClass X)`. Thus two Cartier divisors define isomorphic line
-bundles exactly when their difference is principal.
+For an integral scheme $`X`, the Cartier class group $`\operatorname{CaCl}(X)` is the group of
+Cartier divisors modulo principal divisors. The map $`D \mapsto [\mathcal{O}_X(D)]` induces an
+additive equivalence
+$`\operatorname{CaCl}(X) \simeq_{+} \operatorname{Additive}(\operatorname{LineBundleClass}(X))`.
+Thus two Cartier divisors define isomorphic line bundles exactly when their difference is principal.
 
 The equivalence combines the tensor-product law, representation of every line bundle by a
 Cartier divisor, and the characterization of divisors with trivial associated line bundle.
@@ -21,16 +25,20 @@ No Noetherian, regularity, dimension, or properness hypothesis is needed.
 
 ## Main declarations
 
-* `Scheme.CartierDivisor.ClassGroup`: Cartier divisors modulo principal divisors;
-* `Scheme.CartierDivisor.divisorClass`: the additive quotient map;
-* `Scheme.CartierDivisor.ClassGroup.lift`: descent of homomorphisms vanishing on principal divisors;
-* `Scheme.CartierDivisor.classGroupAddEquivLineBundleClass`: the Cartier–Picard dictionary;
-* `Scheme.CartierDivisor.nonempty_iso_sheaf_iff`: isomorphic divisor sheaves are characterized
-  by a principal difference.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.ClassGroup)}`Scheme.CartierDivisor.ClassGroup`:
+  Cartier divisors modulo principal divisors;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.divisorClass)}`Scheme.CartierDivisor.divisorClass`:
+  the additive quotient map;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.ClassGroup.lift)}`Scheme.CartierDivisor.ClassGroup.lift`:
+  descent of homomorphisms vanishing on principal divisors;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.classGroupAddEquivLineBundleClass)}`Scheme.CartierDivisor.classGroupAddEquivLineBundleClass`:
+  the Cartier–Picard dictionary;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.nonempty_iso_sheaf_iff)}`Scheme.CartierDivisor.nonempty_iso_sheaf_iff`:
+  isomorphic divisor sheaves are characterized by a principal difference.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.6.15.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.6.15.
 -/
 
 public section
@@ -57,14 +65,15 @@ lemma mem_principalSubgroup {D : CartierDivisor X} :
   simp only [principalSubgroup, AddMonoidHom.mem_range, principalCartierDivisorAddHom_apply]
   exact ⟨fun ⟨f, hf⟩ ↦ ⟨f.toMul, hf⟩, fun ⟨f, hf⟩ ↦ ⟨Additive.ofMul f, hf⟩⟩
 
-/-- The principal Cartier divisors are precisely the kernel of `D ↦ [𝒪_X(D)]`. -/
+/-- The principal Cartier divisors are precisely the kernel of $`D \mapsto [\mathcal{O}_X(D)]`. -/
 lemma principalSubgroup_eq_ker :
     principalSubgroup X = (toLineBundleClassHom (X := X)).ker := by
   ext D
   rw [mem_principalSubgroup, AddMonoidHom.mem_ker, toLineBundleClassHom_apply,
     ofMul_eq_zero, toLineBundleClass_eq_one_iff]
 
-/-- The Cartier class group `CaCl(X)`, namely Cartier divisors modulo principal divisors. -/
+/-- The Cartier class group $`\operatorname{CaCl}(X)`, namely Cartier divisors modulo principal
+divisors. -/
 abbrev ClassGroup (X : Scheme.{u}) [IsIntegral X] : Type u :=
   CartierDivisor X ⧸ principalSubgroup X
 
@@ -118,7 +127,7 @@ lemma ClassGroup.lift_divisorClass {H : Type*} [AddMonoid H] (φ : CartierDiviso
   rw [ClassGroup.lift, divisorClass_eq_mk']
   exact QuotientAddGroup.lift_mk' (principalSubgroup X) _ D
 
-/-- **The Cartier–Picard dictionary.** On any integral scheme, Cartier divisors modulo
+/-- *The Cartier–Picard dictionary.* On any integral scheme, Cartier divisors modulo
 principal divisors form the Picard group of line-bundle classes under tensor product. -/
 def classGroupAddEquivLineBundleClass (X : Scheme.{u}) [IsIntegral X] :
     ClassGroup X ≃+ Additive (LineBundleClass X) :=
@@ -129,7 +138,8 @@ def classGroupAddEquivLineBundleClass (X : Scheme.{u}) [IsIntegral X] :
       exact ⟨D, by rw [toLineBundleClassHom_apply, hD, ofMul_toMul]⟩)
     principalSubgroup_eq_ker
 
-/-- The Cartier–Picard equivalence sends the class of `D` to the class of `𝒪_X(D)`. -/
+/-- The Cartier–Picard equivalence sends the class of {lean}`D` to the class of $`\mathcal{O}_X(D)`.
+-/
 @[simp]
 lemma classGroupAddEquivLineBundleClass_divisorClass (D : CartierDivisor X) :
     classGroupAddEquivLineBundleClass X (divisorClass D) = Additive.ofMul D.toLineBundleClass := by
@@ -138,7 +148,8 @@ lemma classGroupAddEquivLineBundleClass_divisorClass (D : CartierDivisor X) :
     (φ := toLineBundleClassHom (X := X)) _ principalSubgroup_eq_ker D).trans
       (toLineBundleClassHom_apply D)
 
-/-- The inverse Cartier–Picard equivalence sends `𝒪_X(D)` back to the class of `D`. -/
+/-- The inverse Cartier–Picard equivalence sends $`\mathcal{O}_X(D)` back to the class of {lean}`D`.
+-/
 @[simp]
 lemma classGroupAddEquivLineBundleClass_symm_toLineBundleClass (D : CartierDivisor X) :
     (classGroupAddEquivLineBundleClass X).symm (Additive.ofMul D.toLineBundleClass) =
@@ -154,7 +165,7 @@ lemma toLineBundleClass_eq_iff {D E : CartierDivisor X} :
   rw [← divisorClass_eq_iff, ← (classGroupAddEquivLineBundleClass X).injective.eq_iff]
   simp only [classGroupAddEquivLineBundleClass_divisorClass, Additive.ofMul.injective.eq_iff]
 
-/-- **Isomorphic Cartier divisor sheaves have a principal difference, and conversely.** -/
+/-- *Isomorphic Cartier divisor sheaves have a principal difference, and conversely.* -/
 theorem nonempty_iso_sheaf_iff {D E : CartierDivisor X} :
     Nonempty (D.sheaf ≅ E.sheaf) ↔
       ∃ f : X.functionFieldˣ, principalCartierDivisor X f = D - E := by

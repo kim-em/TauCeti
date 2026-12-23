@@ -9,49 +9,56 @@ public import TauCeti.AlgebraicGeometry.Compactification.FinitePresentation
 public import TauCeti.AlgebraicGeometry.Compactification.Strict
 public import TauCeti.AlgebraicGeometry.Limits.OpenImmersion
 public import TauCeti.AlgebraicGeometry.Limits.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented compactifications over a cofiltered limit
 
-Let `S = lim Dᵢ` be a cofiltered limit of quasi-compact quasi-separated schemes with affine
-transition maps, and let `f₀ : X₀ ⟶ D₀` be a morphism of finite presentation to a member. A
-compactification of the base change `X₀ ×_{D₀} S ⟶ S` whose proper map is locally of finite
-presentation is, up to isomorphism, the base change of a finitely presented compactification
-of `X₀ ×_{D₀} Dᵢ ⟶ Dᵢ` for some member `Dᵢ` over `D₀`
-(`TauCeti.Compactification.exists_iso_precomp_baseChange_of_isLimit`). The two sources are
-identified by `CategoryTheory.Limits.Cone.pullbackSndOverIso`.
+Let $`S = \lim D_i` be a cofiltered limit of quasi-compact quasi-separated schemes with affine
+transition maps, and let $`f_0 : X_0 \longrightarrow D_0` be a morphism of finite presentation to a
+member. A compactification of the base change $`X_0 \times_{D_0} S \longrightarrow S` whose proper
+map is locally of finite presentation is, up to isomorphism, the base change of a finitely presented
+compactification of $`X_0 \times_{D_0} D_i \longrightarrow D_i` for some member $`D_i` over $`D_0`
+({forward}`TauCeti.Compactification.exists_iso_precomp_baseChange_of_isLimit`). The two sources are
+identified by {name}`CategoryTheory.Limits.Cone.pullbackSndOverIso`.
 
-Morphisms descend as well. For compactifications `C` and `C'` of `f₀` with `C'` finitely
-presented, every morphism between their base changes to `S` is the base change of a morphism
-between their base changes to some `Dᵢ` over `D₀`
-(`TauCeti.Compactification.exists_pullbackMap_comp_eq_of_isLimit`), and two such descents
+Morphisms descend as well. For compactifications $`C` and $`C'` of $`f_0` with $`C'` finitely
+presented, every morphism between their base changes to $`S` is the base change of a morphism
+between their base changes to some $`D_i` over $`D_0`
+({forward}`TauCeti.Compactification.exists_pullbackMap_comp_eq_of_isLimit`), and two such descents
 agree after passing to a later member
-(`TauCeti.Compactification.exists_baseChangeMap_eq_of_pullbackMap_comp_eq`). Two morphisms
-`C ⟶ C'` have equal base changes to `S` exactly when their base changes to some `Dᵢ` agree
-(`TauCeti.Compactification.baseChangeMap_π_app_eq_iff`), and a morphism has a strict base change
-to `S` exactly when its base change to some `Dᵢ` is strict
-(`TauCeti.Compactification.strict_baseChangeMap_π_app_iff`); neither needs finite presentation.
+({forward}`TauCeti.Compactification.exists_baseChangeMap_eq_of_pullbackMap_comp_eq`). Two morphisms
+$`C \longrightarrow C'` have equal base changes to $`S` exactly when their base changes to some
+$`D_i` agree ({forward}`TauCeti.Compactification.baseChangeMap_π_app_eq_iff`), and a morphism has a
+strict base change to $`S` exactly when its base change to some $`D_i` is strict
+({forward}`TauCeti.Compactification.strict_baseChangeMap_π_app_iff`); neither needs finite
+presentation.
 
-Together these say that base change from finitely presented compactifications over the members
-to those over the limit (`TauCeti.FPCompactification.baseChangeFunctor`) is essentially surjective
-and fully faithful in the colimit over the members, and detects strictness at a finite stage; the
-colimit of categories itself is not formed here.
-This allows finitely presented compactifications over a quasi-compact quasi-separated base, and
-finite diagrams of them, to be descended to a Noetherian approximation of the base, where finite
-type and finite presentation agree.
+Together these say that base change from finitely presented compactifications over the members to
+those over the limit ({name}`TauCeti.FPCompactification.baseChangeFunctor`) is essentially
+surjective and fully faithful in the colimit over the members, and detects strictness at a finite
+stage; the colimit of categories itself is not formed here. This allows finitely presented
+compactifications over a quasi-compact quasi-separated base, and finite diagrams of them, to be
+descended to a Noetherian approximation of the base, where finite type and finite presentation
+agree.
 
-The ambient proper scheme descends by `CategoryTheory.Limits.IsLimit.exists_isPullback_of_isProper`,
-and the interior then descends as an open immersion of finitely presented schemes over a later
-member (`CategoryTheory.Limits.IsLimit.exists_isOpenImmersion_pullbackMap_comp_eq`). Maps of
-ambient schemes descend by
-`AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation`, equalities of
-maps by `AlgebraicGeometry.Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType`, and
-strictness through the equality of the two quasi-compact opens `h⁻¹(C'.j(X₀))` and
-`C.j(X₀)` (`CategoryTheory.Limits.IsLimit.exists_pullbackFst_preimage_eq_pullbackFst_preimage`).
+The ambient proper scheme descends by
+{name}`CategoryTheory.Limits.IsLimit.exists_isPullback_of_isProper`, and the interior then descends
+as an open immersion of finitely presented schemes over a later member
+({name}`CategoryTheory.Limits.IsLimit.exists_isOpenImmersion_pullbackMap_comp_eq`). Maps of ambient
+schemes descend by
+{name}`AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation`, equalities of
+maps by {name}`AlgebraicGeometry.Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType`, and
+strictness through the equality of the two quasi-compact opens $`h^{-1}(j'(X_0))` (the preimage
+under $`h` of the image of the open immersion of $`C'`) and $`j(X_0)` (the image of the open
+immersion of $`C`)
+({name}`CategoryTheory.Limits.IsLimit.exists_pullbackFst_preimage_eq_pullbackFst_preimage`).
 
 ## References
 
-* B. Zavyalov, *Mod-p Poincaré duality in p-adic analytic geometry*, Lemma 2.1.4.
+* B. Zavyalov, _Mod-p Poincaré duality in p-adic analytic geometry_, Lemma 2.1.4.
 * The Stacks Project, Tags 01Z4, 01ZC, 01ZM, 0EUU and 081F.
 -/
 
@@ -66,9 +73,9 @@ namespace TauCeti.Compactification
 variable {I : Type u} [SmallCategory I] {D : I ⥤ Scheme.{u}} {c : Cone D} {i₀ : I}
   {X₀ : Scheme.{u}} {f₀ : X₀ ⟶ D.obj i₀}
 
-/-- A compactification `C` over the cone point is the base change of a compactification `C₀`
-over a member `Dₗ` once its ambient scheme is the base change of that of `C₀`, compatibly with
-the interiors. -/
+/-- A compactification {lean}`C` over the cone point is the base change of a compactification
+{lean}`C₀` over a member $`D_l` once its ambient scheme is the base change of that of {lean}`C₀`,
+compatibly with the interiors. -/
 private theorem nonempty_iso_precomp_baseChange {l : I} (t : l ⟶ i₀)
     (C : Compactification (pullback.snd f₀ (c.π.app i₀)))
     (C₀ : Compactification (pullback.snd f₀ (D.map t))) (a₀ : C.Xbar ⟶ C₀.Xbar)
@@ -84,7 +91,7 @@ private theorem nonempty_iso_precomp_baseChange {l : I} (t : l ⟶ i₀)
   · simp [hφ₁, hj]
   · simp [hφ₂]
 
-/-- The projection from `Z ×_{D₀} S` to `Z` factors through `Z ×_{D₀} Dᵢ`. -/
+/-- The projection from $`Z \times_{D_0} S` to {lean}`Z` factors through $`Z \times_{D_0} D_i`. -/
 private theorem pullback_fst_eq_pullbackMap_comp_fst {Z : Scheme.{u}} (q : Z ⟶ D.obj i₀) {i : I}
     (t : i ⟶ i₀) : pullback.fst q (c.π.app i₀) = pullback.map q (c.π.app i₀) q (D.map t) (𝟙 _)
       (c.π.app i) (𝟙 _) (by simp) (by simp) ≫ pullback.fst q (D.map t) := by
@@ -93,8 +100,8 @@ private theorem pullback_fst_eq_pullbackMap_comp_fst {Z : Scheme.{u}} (q : Z ⟶
 variable [IsCofiltered I] [∀ {i j} (a : i ⟶ j), IsAffineHom (D.map a)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
 
-/-- The descent once the ambient scheme of `C` is known to be the base change of a finitely
-presented proper scheme `Z` over a member `Dₖ` over `D₀`. -/
+/-- The descent once the ambient scheme of {lean}`C` is known to be the base change of a finitely
+presented proper scheme {lean}`Z` over a member $`D_k` over $`D_0`. -/
 private theorem exists_iso_precomp_baseChange_of_isPullback (hc : IsLimit c)
     [QuasiCompact f₀] [QuasiSeparated f₀] [LocallyOfFinitePresentation f₀]
     (C : Compactification (pullback.snd f₀ (c.π.app i₀)))
@@ -146,13 +153,15 @@ private theorem exists_iso_precomp_baseChange_of_isPullback (hc : IsLimit c)
     rw [← Iso.inv_hom_id_assoc ψ (C.j ≫ a), key]
     simp [C₀, reassoc_of% hε]
 
-/-- **Descent of finitely presented compactifications along a cofiltered limit.** Let
-`S = lim Dᵢ` be a cofiltered limit of quasi-compact quasi-separated schemes with affine transition
-maps, and `f₀ : X₀ ⟶ D₀` a morphism of finite presentation to a member. Every compactification `C`
-of the base change `X₀ ×_{D₀} S ⟶ S` whose proper map is locally of finite presentation is
-isomorphic to the base change to `S` of a compactification `C₀` of `X₀ ×_{D₀} Dᵢ ⟶ Dᵢ`, for some
-member `Dᵢ` over `D₀`, whose proper map is again locally of finite presentation. The sources are
-identified by `CategoryTheory.Limits.Cone.pullbackSndOverIso`. -/
+/-- *Descent of finitely presented compactifications along a cofiltered limit.* Let $`S = \lim D_i`
+be a cofiltered limit of quasi-compact quasi-separated schemes with affine transition maps, and
+$`f_0 : X_0 \longrightarrow D_0` a morphism of finite presentation to a member. Every
+compactification {lean}`C` of the base change $`X_0 \times_{D_0} S \longrightarrow S` whose proper
+map is locally of finite presentation is isomorphic to the base change to $`S` of a compactification
+$`C_0` of $`X_0 \times_{D_0} D_i \longrightarrow D_i`, for some member $`D_i` over $`D_0`, whose
+proper map is again locally of finite presentation. The sources are identified by
+{name}`CategoryTheory.Limits.Cone.pullbackSndOverIso`.
+-/
 theorem exists_iso_precomp_baseChange_of_isLimit (hc : IsLimit c)
     [QuasiCompact f₀] [QuasiSeparated f₀] [LocallyOfFinitePresentation f₀]
     (C : Compactification (pullback.snd f₀ (c.π.app i₀))) [LocallyOfFinitePresentation C.p] :
@@ -173,10 +182,10 @@ theorem exists_iso_precomp_baseChange_of_isLimit (hc : IsLimit c)
   exact exists_iso_precomp_baseChange_of_isPullback hc C k.hom q a ha
 
 omit [∀ i, QuasiSeparatedSpace (D.obj i)] in
-/-- **Descent of equalities of morphisms of compactifications along a cofiltered limit.** Two
-morphisms `h₁ h₂ : C ⟶ C'` of compactifications of `f₀ : X₀ ⟶ D₀` have equal base changes to the
-limit `S` exactly when they have equal base changes to some member `Dᵢ` over `D₀`. No finite
-presentation is needed. -/
+/-- *Descent of equalities of morphisms of compactifications along a cofiltered limit.* Two
+morphisms $`h_1 h_2 : C \longrightarrow C'` of compactifications of $`f_0 : X_0 \longrightarrow D_0`
+have equal base changes to the limit $`S` exactly when they have equal base changes to some member
+$`D_i` over $`D_0`. No finite presentation is needed. -/
 theorem baseChangeMap_π_app_eq_iff (hc : IsLimit c) {C C' : Compactification f₀}
     (h₁ h₂ : C ⟶ C') :
     baseChangeMap h₁ (c.π.app i₀) = baseChangeMap h₂ (c.π.app i₀) ↔
@@ -192,9 +201,10 @@ theorem baseChangeMap_π_app_eq_iff (hc : IsLimit c) {C C' : Compactification f�
   · rw [pullback_fst_eq_pullbackMap_comp_fst C.p t, Category.assoc, Category.assoc, h]
 
 omit [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
-/-- **Strictness descends along a cofiltered limit.** A morphism `h : C ⟶ C'` of
-compactifications of `f₀ : X₀ ⟶ D₀` has a strict base change to the limit `S` exactly when it has
-a strict base change to some member `Dᵢ` over `D₀`. Only `D₀` needs to be quasi-compact. -/
+/-- *Strictness descends along a cofiltered limit.* A morphism $`h : C \longrightarrow C'` of
+compactifications of $`f_0 : X_0 \longrightarrow D_0` has a strict base change to the limit $`S`
+exactly when it has a strict base change to some member $`D_i` over $`D_0`. Only $`D_0` needs to be
+quasi-compact. -/
 theorem strict_baseChangeMap_π_app_iff [CompactSpace (D.obj i₀)] (hc : IsLimit c)
     {C C' : Compactification f₀} (h : C ⟶ C') :
     strict _ (baseChangeMap h (c.π.app i₀)) ↔
@@ -212,9 +222,9 @@ theorem strict_baseChangeMap_π_app_iff [CompactSpace (D.obj i₀)] (hc : IsLimi
   · rw [pullback_fst_eq_pullbackMap_comp_fst C.p t, Scheme.Hom.comp_preimage,
       Scheme.Hom.comp_preimage, hh]
 
-/-- The ambient map of a morphism `φ` between base changes to the limit, followed by the projection
-to the ambient scheme of `C'`, factors through the base change of `C` to some member `Dᵢ` over
-`D₀`, by a map lying over `D₀` and compatible with the interiors. -/
+/-- The ambient map of a morphism {lean}`φ` between base changes to the limit, followed by the
+projection to the ambient scheme of {lean}`C'`, factors through the base change of {lean}`C` to some
+member $`D_i` over $`D_0`, by a map lying over $`D_0` and compatible with the interiors. -/
 private theorem exists_comp_eq_of_isLimit (hc : IsLimit c) {C C' : Compactification f₀}
     [LocallyOfFinitePresentation C'.p]
     (φ : C.baseChange (c.π.app i₀) ⟶ C'.baseChange (c.π.app i₀)) :
@@ -261,14 +271,19 @@ private theorem exists_comp_eq_of_isLimit (hc : IsLimit c) {C C' : Compactificat
       apply pullback.hom_ext <;> simp
     simp [reassoc_of% hk, hg₁]
 
-/-- **Descent of morphisms of finitely presented compactifications along a cofiltered limit.**
-Let `S = lim Dᵢ` be a cofiltered limit of quasi-compact quasi-separated schemes with affine
-transition maps, and `C`, `C'` compactifications of a morphism `f₀ : X₀ ⟶ D₀` to a member, with `C'`
-finitely presented. Every morphism `φ` between the base changes of `C` and `C'` to `S` is the base
-change of a morphism `ψ` between their base changes to some member `Dᵢ` over `D₀`: the ambient
-map of `φ` followed by the projection `S ×_{D₀} C'.Xbar ⟶ Dᵢ ×_{D₀} C'.Xbar` is the projection
-`S ×_{D₀} C.Xbar ⟶ Dᵢ ×_{D₀} C.Xbar` followed by the ambient map of `ψ`. By
-`exists_baseChangeMap_eq_of_pullbackMap_comp_eq`, `ψ` is unique after passing to a later member. -/
+/-- *Descent of morphisms of finitely presented compactifications along a cofiltered limit.* Let
+$`S = \lim D_i` be a cofiltered limit of quasi-compact quasi-separated schemes with affine
+transition maps, and {lean}`C`, {lean}`C'` compactifications of a morphism
+$`f_0 : X_0 \longrightarrow D_0` to a member, with {lean}`C'` finitely presented. Every morphism
+{lean}`φ` between the base changes of {lean}`C` and {lean}`C'` to $`S` is the base change of a
+morphism $`\psi` between their base changes to some member $`D_i` over $`D_0`: the ambient map of
+{lean}`φ` followed by the projection
+$`S \times_{D_0} \overline{X}' \longrightarrow D_i \times_{D_0} \overline{X}'` (with
+$`\overline{X}'` the ambient scheme {lean}`C'.Xbar`) is the projection
+$`S \times_{D_0} \overline{X} \longrightarrow D_i \times_{D_0} \overline{X}` (with $`\overline{X}`
+the ambient scheme {lean}`C.Xbar`) followed by the ambient map of $`\psi`. By
+{forward}`exists_baseChangeMap_eq_of_pullbackMap_comp_eq`, $`\psi` is unique after passing to a
+later member. -/
 theorem exists_pullbackMap_comp_eq_of_isLimit (hc : IsLimit c) {C C' : Compactification f₀}
     [LocallyOfFinitePresentation C'.p]
     (φ : C.baseChange (c.π.app i₀) ⟶ C'.baseChange (c.π.app i₀)) :
@@ -285,10 +300,11 @@ theorem exists_pullbackMap_comp_eq_of_isLimit (hc : IsLimit c) {C C' : Compactif
   apply pullback.hom_ext <;> simp [ψ, hg₃]
 
 omit [∀ i, QuasiSeparatedSpace (D.obj i)] in
-/-- **Uniqueness of descended morphisms of compactifications.** Two morphisms `ψ₁ ψ₂` between the
-base changes of compactifications `C`, `C'` of `f₀ : X₀ ⟶ D₀` to a member `Dᵢ` over `D₀`, both
-compatible as in `exists_pullbackMap_comp_eq_of_isLimit` with the same morphism `φ` over the limit
-`S`, have equal base changes to some member `Dₖ` over `Dᵢ`. -/
+/-- *Uniqueness of descended morphisms of compactifications.* Two morphisms $`\psi_1 \psi_2` between
+the base changes of compactifications {lean}`C`, {lean}`C'` of $`f_0 : X_0 \longrightarrow D_0` to a
+member $`D_i` over $`D_0`, both compatible as in {name}`exists_pullbackMap_comp_eq_of_isLimit` with
+the same morphism {lean}`φ` over the limit $`S`, have equal base changes to some member $`D_k` over
+$`D_i`. -/
 theorem exists_baseChangeMap_eq_of_pullbackMap_comp_eq (hc : IsLimit c)
     {C C' : Compactification f₀} {φ : C.baseChange (c.π.app i₀) ⟶ C'.baseChange (c.π.app i₀)}
     {i : I} {t : i ⟶ i₀} {ψ₁ ψ₂ : C.baseChange (D.map t) ⟶ C'.baseChange (D.map t)}

@@ -9,50 +9,54 @@ public import TauCeti.AlgebraicGeometry.CartierDivisor.Effective.Basic
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Picard
 public import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 public import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier divisors on curves are differences of effective divisors
 
-Let `X` be an integral scheme whose underlying space is Noetherian and all of whose points have
-codimension at most one, for instance a proper integral curve over a field, possibly singular.
-Every Cartier divisor `D` on `X` is a difference `E - F` of effective Cartier divisors, so every
-line bundle on `X` is `𝒪_X(E) ⊗ 𝒪_X(F)⁻¹` with `E` and `F` effective.
+Let $`X` be an integral scheme whose underlying space is Noetherian and all of whose points have
+codimension at most one, for instance a proper integral curve over a field, possibly singular. Every
+Cartier divisor $`D` on $`X` is a difference $`E - F` of effective Cartier divisors, so every line
+bundle on $`X` is $`\mathcal{O}_X(E) \otimes \mathcal{O}_X(F)^{-1}` with $`E` and $`F` effective.
 
-The proof chooses, near each point, an affine open `A` on which `D` has an equation `g`, and
-writes `g = a / b` with `a` and `b` regular on `A`. The function `b` is the equation on `A` of an
-effective Cartier divisor `G`, which is trivial away from the zero locus of `b`. That zero locus is
-a locally closed set of points other than the generic point. On a scheme of dimension at most one
-such points are closed, so the zero locus is closed in `X`
-(`TauCeti.AlgebraicGeometry.Scheme.isClosed_of_isLocallyClosed_of_genericPoint_notMem`). Hence
-the divisor `G` can be glued from the equation `b` on `A` and the zero divisor on the complement
+The proof chooses, near each point, an affine open $`A` on which $`D` has an equation $`g`, and
+writes $`g = a / b` with $`a` and $`b` regular on $`A`. The function $`b` is the equation on $`A` of
+an effective Cartier divisor $`G`, which is trivial away from the zero locus of $`b`. That zero
+locus is a locally closed set of points other than the generic point. On a scheme of dimension at
+most one such points are closed, so the zero locus is closed in $`X`
+({name}`TauCeti.AlgebraicGeometry.Scheme.isClosed_of_isLocallyClosed_of_genericPoint_notMem`). Hence
+the divisor $`G` can be glued from the equation $`b` on $`A` and the zero divisor on the complement
 of the zero locus
-(`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_restrict_eq_and_restrict_eq_zero`).
-The divisor `D + G` has the regular equation `a` on `A`. Finitely many such opens cover `X`, and
-adding the corresponding divisors `G` to `D` makes it effective.
+({name}`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_restrict_eq_and_restrict_eq_zero`).
+The divisor $`D + G` has the regular equation $`a` on $`A`. Finitely many such opens cover $`X`, and
+adding the corresponding divisors $`G` to $`D` makes it effective.
 
-Without the dimension hypothesis the zero locus of `b` need not be closed in `X`.
+Without the dimension hypothesis the zero locus of $`b` need not be closed in $`X`.
 
-This is the input that reduces additivity of the degree `deg L = χ(L) - χ(𝒪_X)` on a singular
-proper curve to twisting by effective Cartier divisors.
+This is the input that reduces additivity of the degree $`\deg L = \chi(L) - \chi(\mathcal{O}_X)` on
+a singular proper curve to twisting by effective Cartier divisors.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_isEffective_restrict_eq`: a nonzero
-  rational function which is regular on an open subset `V` is the equation on `V` of an effective
-  Cartier divisor.
-* `TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_isEffective_sub_eq`: every Cartier
-  divisor is a difference of two effective Cartier divisors.
-* `TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.closure_effectiveSubmonoid_eq_top`: the effective
-  Cartier divisors generate the group of Cartier divisors.
-* `TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_isEffective_toLineBundleClass_mul_inv_eq`:
-  every line-bundle class is `[𝒪_X(E)] [𝒪_X(F)]⁻¹` with `E` and `F` effective.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_isEffective_restrict_eq`: a
+  nonzero rational function which is regular on an open subset $`V` is the equation on $`V` of an
+  effective Cartier divisor.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_isEffective_sub_eq`: every
+  Cartier divisor is a difference of two effective Cartier divisors.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.closure_effectiveSubmonoid_eq_top`: the
+  effective Cartier divisors generate the group of Cartier divisors.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_isEffective_toLineBundleClass_mul_inv_eq`:
+  every line-bundle class is $`[\mathcal{O}_X(E)] [\mathcal{O}_X(F)]^{-1}` with $`E` and $`F`
+  effective.
 
 ## References
 
-* The Stacks Project, Section 33.44, *Degrees on curves*
+* The Stacks Project, Section 33.44, _Degrees on curves_
   ([Tag 0AYQ](https://stacks.math.columbia.edu/tag/0AYQ)), where the degree of an invertible
   module on a proper curve is computed by writing it in terms of effective Cartier divisors.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 7.1, on Cartier divisors and
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 7.1, on Cartier divisors and
   invertible sheaves.
 -/
 
@@ -91,10 +95,10 @@ theorem isEffective_of_restrict_eq_zero {U W : X.Opens} [Nonempty U]
 variable [NoetherianSpace X] (hX : ∀ x : X, Order.coheight x ≤ 1)
 include hX
 
-/-- **The divisor of zeros of a regular function.** On an integral scheme whose underlying space
-is Noetherian and all of whose points have codimension at most one, a nonzero rational function
-`f` which is regular on an open subset `V`, the image of `b ∈ Γ(X, V)`, is the equation on `V` of
-an effective Cartier divisor. -/
+/-- *The divisor of zeros of a regular function.* On an integral scheme whose underlying space is
+Noetherian and all of whose points have codimension at most one, a nonzero rational function
+{lean}`f` which is regular on an open subset {lean}`V`, the image of $`b \in \Gamma(X, V)`, is the
+equation on {lean}`V` of an effective Cartier divisor. -/
 theorem exists_isEffective_restrict_eq {V : X.Opens} [Nonempty V] (b : Γ(X, V))
     (f : X.functionFieldˣ) (hf : X.germToFunctionField V b = f) :
     ∃ G : CartierDivisor X, G.IsEffective ∧ G |_ V = rationalUnitClass X V (Additive.ofMul f) := by
@@ -133,9 +137,9 @@ theorem exists_isEffective_restrict_eq {V : X.Opens} [Nonempty V] (b : Γ(X, V))
       simp only [TopCat.Presheaf.restrictOpen, TopCat.Presheaf.restrict, map_zero])
   exact ⟨G, isEffective_of_restrict_eq_zero hVW hf hGV hGW, hGV⟩
 
-/-- Near every point, a Cartier divisor `D` becomes effective after adding an effective divisor:
-there are an open neighbourhood `A` of `x` and an effective `G` such that `D + G` has a regular
-local equation at every point of `A`. -/
+/-- Near every point, a Cartier divisor {lean}`D` becomes effective after adding an effective
+divisor: there are an open neighbourhood $`A` of {lean}`x` and an effective $`G` such that $`D + G`
+has a regular local equation at every point of $`A`. -/
 private lemma exists_add_isLocalEquationAt_mem_range (D : CartierDivisor X) (x : X) :
     ∃ A : X.Opens, x ∈ A ∧ ∃ G : CartierDivisor X, G.IsEffective ∧ ∀ y ∈ A,
       ∃ f : X.functionFieldˣ, (D + G).IsLocalEquationAt y f ∧
@@ -161,9 +165,9 @@ private lemma exists_add_isLocalEquationAt_mem_range (D : CartierDivisor X) (x :
   rw [Units.val_mul, Units.val_mk0, hga, ← Scheme.algebraMap_germ_eq_germToFunctionField X hy]
   exact RingHom.mem_range_self _ _
 
-/-- **Cartier divisors on curves are differences of effective divisors.** On an integral scheme
+/-- *Cartier divisors on curves are differences of effective divisors.* On an integral scheme
 whose underlying space is Noetherian and all of whose points have codimension at most one, for
-instance a proper integral curve over a field, every Cartier divisor is `E - F` with `E` and `F`
+instance a proper integral curve over a field, every Cartier divisor is $`E - F` with $`E` and $`F`
 effective. -/
 theorem exists_isEffective_sub_eq (D : CartierDivisor X) :
     ∃ E F : CartierDivisor X, E.IsEffective ∧ F.IsEffective ∧ E - F = D := by
@@ -192,10 +196,10 @@ theorem closure_effectiveSubmonoid_eq_top :
   exact sub_mem (AddSubgroup.subset_closure ((mem_effectiveSubmonoid E).mpr hE))
     (AddSubgroup.subset_closure ((mem_effectiveSubmonoid F).mpr hF))
 
-/-- **Line bundles on curves come from effective divisors.** On an integral scheme whose
-underlying space is Noetherian and all of whose points have codimension at most one, every
-line-bundle class is the class of `𝒪_X(E) ⊗ 𝒪_X(F)⁻¹` for effective Cartier divisors `E` and
-`F`. -/
+/-- *Line bundles on curves come from effective divisors.* On an integral scheme whose underlying
+space is Noetherian and all of whose points have codimension at most one, every line-bundle class is
+the class of $`\mathcal{O}_X(E) \otimes \mathcal{O}_X(F)^{-1}` for effective Cartier divisors $`E`
+and $`F`. -/
 theorem exists_isEffective_toLineBundleClass_mul_inv_eq (a : LineBundleClass X) :
     ∃ E F : CartierDivisor X, E.IsEffective ∧ F.IsEffective ∧
       E.toLineBundleClass * F.toLineBundleClass⁻¹ = a := by

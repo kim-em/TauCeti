@@ -9,19 +9,23 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Opens
 import TauCeti.Algebra.Module.Torsion.Finite
 import TauCeti.AlgebraicGeometry.Cohomology.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion in finite cohomology
 
-`AlgebraicGeometry.Scheme.Modules.exists_pow_le_annihilator_cohomology` turns vanishing on the
-inverse images of principal opens `D(r)` for `r ∈ I` into a uniform torsion bound. For a
-quasi-coherent sheaf on a quasi-compact, quasi-separated scheme over `R`, if its degree-`n`
-cohomology is finite over `R` and `I` is finitely generated, one power of `I` annihilates the
-entire degree-`n` cohomology module. This gives, for example, an ideal-of-definition torsion
-bound on higher coherent cohomology of submodule blowups.
+{forward}`AlgebraicGeometry.Scheme.Modules.exists_pow_le_annihilator_cohomology` turns vanishing on
+the inverse images of principal opens $`D(r)` for $`r \in I` into a uniform torsion bound. For a
+quasi-coherent sheaf on a quasi-compact, quasi-separated scheme over $`R`, if its degree-$`n`
+cohomology is finite over $`R` and $`I` is finitely generated, one power of $`I` annihilates the
+entire degree-$`n` cohomology module. This gives, for example, an ideal-of-definition torsion bound
+on higher coherent cohomology of submodule blowups.
 
 The criterion combines cohomology localization on principal opens with
-`Module.IsTorsion'.exists_isTorsionBy_of_finite` and `Ideal.exists_pow_le_of_le_radical_of_fg`.
+{name}`Module.IsTorsion'.exists_isTorsionBy_of_finite` and
+{name}`Ideal.exists_pow_le_of_le_radical_of_fg`.
 -/
 
 public section
@@ -33,9 +37,9 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 universe u
 
-/-- If the degree-`n` cohomology of a quasi-coherent sheaf on a qcqs scheme over `R` is finite
-over `R` and vanishes on the inverse images of the basic opens of a finitely generated ideal
-`I`, a power of `I` annihilates that cohomology. -/
+/-- If the degree-{lean}`n` cohomology of a quasi-coherent sheaf on a qcqs scheme over {lean}`R` is
+finite over {lean}`R` and vanishes on the inverse images of the basic opens of a finitely generated
+ideal {lean}`I`, a power of {lean}`I` annihilates that cohomology. -/
 theorem exists_pow_le_annihilator_cohomology {R : Type u} [CommRing R] {X : Scheme.{u}}
     [X.Over (Spec (.of R))] [CompactSpace X] [QuasiSeparatedSpace X] (M : X.Modules)
     [M.IsQuasicoherent] (n : ℕ) [Module.Finite R (Cohomology M n)] {I : Ideal R} (hI : I.FG)

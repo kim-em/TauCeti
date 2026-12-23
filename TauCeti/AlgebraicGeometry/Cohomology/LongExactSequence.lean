@@ -11,63 +11,94 @@ public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.LongExactSequence
 public import TauCeti.LinearAlgebra.Exact
 import Mathlib.RingTheory.Noetherian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact cohomology sequence of a short exact sequence of sheaves of modules
 
-`TauCeti/AlgebraicGeometry/Cohomology/Basic.lean` defines the cohomology `Hⁿ(X, M)` of a sheaf
-of modules on a scheme. This file adds the long exact sequence attached to a short exact
-sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of `𝒪_X`-modules,
+{module}`TauCeti.AlgebraicGeometry.Cohomology.Basic` defines the cohomology $`H^n(X, M)` of a sheaf
+of modules on a scheme. This file adds the long exact sequence attached to a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of
+$`\mathcal{O}_X`-modules,
 
-`0 ⟶ H⁰(X, M₁) ⟶ H⁰(X, M₂) ⟶ H⁰(X, M₃) ⟶ H¹(X, M₁) ⟶ H¹(X, M₂) ⟶ ⋯`
+$`0 \longrightarrow H^0(X, M_1) \longrightarrow H^0(X, M_2) \longrightarrow H^0(X, M_3) \longrightarrow H^1(X, M_1) \longrightarrow H^1(X, M_2) \longrightarrow \cdots`
 
 together with its consequences for global sections. Where
-`TauCeti/AlgebraicGeometry/Cohomology/MayerVietoris.lean` varies the open subset, this file
-varies the coefficients.
+{module -checked}`TauCeti.AlgebraicGeometry.Cohomology.MayerVietoris` varies the open subset, this
+file varies the coefficients.
 
 ## Main declarations
 
-* `Scheme.Modules.cohomologyMap`, a morphism of sheaves of modules as a map on cohomology;
-* `Scheme.Modules.cohomologyδ`, the connecting map `Hⁿ⁰(X, M₃) ⟶ Hⁿ¹(X, M₁)`, together with the
-  three exactness statements `Scheme.Modules.exact_cohomologyMap_cohomologyMap`,
-  `Scheme.Modules.exact_cohomologyMap_cohomologyδ` and
-  `Scheme.Modules.exact_cohomologyδ_cohomologyMap`;
-* `Scheme.Modules.cohomologyMap_injective`, the injectivity in degree zero at which the sequence
-  starts, and `Scheme.Modules.cohomologyMap_surjective`, the surjectivity it gives when the next
-  cohomology group of `M₁` vanishes, and `Scheme.Modules.cohomologyMap_f_bijective`, the
-  bijectivity of `Hⁿ(X, M₁) → Hⁿ(X, M₂)` when the adjacent cohomology groups of `M₃` vanish;
-* `Scheme.Modules.subsingleton_cohomology_X₂`, `Scheme.Modules.subsingleton_cohomology_X₃` and
-  `Scheme.Modules.subsingleton_cohomology_X₁`, the vanishing consequences, and
-  `Scheme.Modules.cohomologyδ_surjective` and `Scheme.Modules.cohomologyδ_bijective`, the
-  connecting map is onto, or bijective, when the adjacent cohomology of `M₂` vanishes;
-* `Scheme.Modules.finite_cohomology_X₁`, `Scheme.Modules.finite_cohomology_X₂` and
-  `Scheme.Modules.finite_cohomology_X₃`: in the long exact sequence, a cohomology group is
-  finitely generated when the preceding group is finitely generated and the following group
-  is Noetherian;
-* `Scheme.Modules.finite_cohomology_zero_of_mono` and
-  `Scheme.Modules.finite_cohomology_of_kernel_cokernel`:
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyMap)}`Scheme.Modules.cohomologyMap`,
+  a morphism of sheaves of modules as a map on cohomology;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδ)}`Scheme.Modules.cohomologyδ`,
+  the connecting map $`H^{n0}(X, M_3) \longrightarrow H^{n1}(X, M_1)`, together with the three
+  exactness statements
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.exact_cohomologyMap_cohomologyMap)}`Scheme.Modules.exact_cohomologyMap_cohomologyMap`,
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.exact_cohomologyMap_cohomologyδ)}`Scheme.Modules.exact_cohomologyMap_cohomologyδ`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.exact_cohomologyδ_cohomologyMap)}`Scheme.Modules.exact_cohomologyδ_cohomologyMap`;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyMap_injective)}`Scheme.Modules.cohomologyMap_injective`,
+  the injectivity in degree zero at which the sequence starts, and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyMap_surjective)}`Scheme.Modules.cohomologyMap_surjective`,
+  the surjectivity it gives when the next cohomology group of $`M_1` vanishes, and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyMap_f_bijective)}`Scheme.Modules.cohomologyMap_f_bijective`,
+  the bijectivity of $`H^n(X, M_1) \to H^n(X, M_2)` when the adjacent cohomology groups of $`M_3`
+  vanish;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_X₂)}`Scheme.Modules.subsingleton_cohomology_X₂`,
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_X₃)}`Scheme.Modules.subsingleton_cohomology_X₃`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_X₁)}`Scheme.Modules.subsingleton_cohomology_X₁`,
+  the vanishing consequences, and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδ_surjective)}`Scheme.Modules.cohomologyδ_surjective`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδ_bijective)}`Scheme.Modules.cohomologyδ_bijective`,
+  the connecting map is onto, or bijective, when the adjacent cohomology of $`M_2` vanishes;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.finite_cohomology_X₁)}`Scheme.Modules.finite_cohomology_X₁`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.finite_cohomology_X₂)}`Scheme.Modules.finite_cohomology_X₂`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.finite_cohomology_X₃)}`Scheme.Modules.finite_cohomology_X₃`:
+  in the long exact sequence, a cohomology group is finitely generated when the preceding group is
+  finitely generated and the following group is Noetherian;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.finite_cohomology_zero_of_mono)}`Scheme.Modules.finite_cohomology_zero_of_mono`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_kernel_cokernel)}`Scheme.Modules.finite_cohomology_of_kernel_cokernel`:
   over a Noetherian base, finiteness transfers along a monomorphism in degree zero and along a
   morphism with finite cohomology of its kernel, cokernel and target in all degrees;
-* `Scheme.Modules.exact_sections` and `Scheme.Modules.sections_injective`: global sections are
-  left exact, and `Scheme.Modules.sections_surjective`: they are exact on the right as soon as
-  `H¹(X, M₁)` vanishes. This last statement is the form in which the sequence is normally used;
-* `Scheme.Modules.cohomologyδ_naturality`, the naturality of the connecting map in the short
-  exact sequence, and the linearity it gives: `Scheme.Modules.cohomologyδLinear` over the ring
-  of global functions and `Scheme.Modules.cohomologyδBaseLinear` over the base ring of a scheme
-  over a commutative ring. The maps induced by morphisms of sheaves are already linear, so this
-  makes the whole long exact sequence one of modules; a dimension count in it needs that.
-  `Scheme.Modules.coe_cohomologyMapBaseLinear` and `Scheme.Modules.coe_cohomologyδBaseLinear`
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.exact_sections)}`Scheme.Modules.exact_sections`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.sections_injective)}`Scheme.Modules.sections_injective`:
+  global sections are left exact, and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.sections_surjective)}`Scheme.Modules.sections_surjective`:
+  they are exact on the right as soon as $`H^1(X, M_1)` vanishes. This last statement is the form in
+  which the sequence is normally used;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδ_naturality)}`Scheme.Modules.cohomologyδ_naturality`,
+  the naturality of the connecting map in the short exact sequence, and the linearity it gives:
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδLinear)}`Scheme.Modules.cohomologyδLinear`
+  over the ring of global functions and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδBaseLinear)}`Scheme.Modules.cohomologyδBaseLinear`
+  over the base ring of a scheme over a commutative ring. The maps induced by morphisms of sheaves
+  are already linear, so this makes the whole long exact sequence one of modules; a dimension count
+  in it needs that.
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.coe_cohomologyMapBaseLinear)}`Scheme.Modules.coe_cohomologyMapBaseLinear`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.coe_cohomologyδBaseLinear)}`Scheme.Modules.coe_cohomologyδBaseLinear`
   identify the underlying maps. The base-linear sequence has natural connecting maps
-  (`cohomologyδBaseLinear_naturality`) and is exact at all three terms
-  (`exact_cohomologyMapBaseLinear_cohomologyMapBaseLinear`,
-  `exact_cohomologyMapBaseLinear_cohomologyδBaseLinear` and
-  `exact_cohomologyδBaseLinear_cohomologyMapBaseLinear`).
+  ({forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδBaseLinear_naturality)}`cohomologyδBaseLinear_naturality`)
+  and is exact at all three terms
+  ({forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.exact_cohomologyMapBaseLinear_cohomologyMapBaseLinear)}`exact_cohomologyMapBaseLinear_cohomologyMapBaseLinear`,
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.exact_cohomologyMapBaseLinear_cohomologyδBaseLinear)}`exact_cohomologyMapBaseLinear_cohomologyδBaseLinear`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.exact_cohomologyδBaseLinear_cohomologyMapBaseLinear)}`exact_cohomologyδBaseLinear_cohomologyMapBaseLinear`).
 
 Additivity of the Euler characteristic, and with it Riemann-Roch, rest on this sequence. The
-sequence itself is Mathlib's `CategoryTheory.Sheaf.H.longSequence`, repackaged in
-`TauCeti.CategoryTheory.Sites.SheafCohomology.LongExactSequence`; exactness of forgetting the
-module structures is in `TauCeti.AlgebraicGeometry.Modules.Sheaf`, and the comparison of
-degree-zero cohomology with global sections is `Scheme.Modules.cohomologyZeroEquiv`.
+sequence itself is Mathlib's {name}`CategoryTheory.Sheaf.H.longSequence`, repackaged in
+{module}`TauCeti.CategoryTheory.Sites.SheafCohomology.LongExactSequence`; exactness of forgetting
+the module structures is in {module}`TauCeti.AlgebraicGeometry.Modules.Sheaf`, and the comparison of
+degree-zero cohomology with global sections is
+{name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyZeroEquiv)}`Scheme.Modules.cohomologyZeroEquiv`.
 -/
 
 public section
@@ -86,7 +117,7 @@ namespace Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- A morphism of sheaves of modules on a scheme, as a map on degree-`n` cohomology. -/
+/-- A morphism of sheaves of modules on a scheme, as a map on degree-{lean}`n` cohomology. -/
 def cohomologyMap {M N : X.Modules} (f : M ⟶ N) (n : ℕ) :
     Cohomology M n →+ Cohomology N n :=
   CategoryTheory.Sheaf.H.map ((toSheaf X).map f) n
@@ -171,8 +202,10 @@ variable {S : ShortComplex X.Modules} (hS : S.ShortExact)
 
 include hS
 
-/-- The connecting map `Hⁿ⁰(X, M₃) →+ Hⁿ¹(X, M₁)` of the long exact cohomology sequence of a
-short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of sheaves of modules. -/
+/-- The connecting map $`H^{n_0}(X, M_3) \to_{+} H^{n_1}(X, M_1)` of the long exact
+cohomology sequence of a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of sheaves of
+modules. -/
 def cohomologyδ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Cohomology S.X₃ n₀ →+ Cohomology S.X₁ n₁ :=
   CategoryTheory.Sheaf.H.δ (shortExact_map_toSheaf hS) n₀ n₁ h
@@ -183,28 +216,31 @@ lemma cohomologyδ_eq (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     cohomologyδ hS n₀ n₁ h = CategoryTheory.Sheaf.H.δ (shortExact_map_toSheaf hS) n₀ n₁ h :=
   (rfl)
 
-/-- The long exact cohomology sequence is exact at `Hⁿ(X, M₂)`. -/
+/-- The long exact cohomology sequence is exact at $`H^n(X, M_2)`. -/
 theorem exact_cohomologyMap_cohomologyMap (n : ℕ) :
     Function.Exact (cohomologyMap S.f n) (cohomologyMap S.g n) :=
   CategoryTheory.Sheaf.H.exact_map_map (shortExact_map_toSheaf hS) n
 
-/-- The long exact cohomology sequence is exact at `Hⁿ⁰(X, M₃)`. -/
+/-- The long exact cohomology sequence is exact at $`H^{n0}(X, M_3)`. -/
 theorem exact_cohomologyMap_cohomologyδ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Function.Exact (cohomologyMap S.g n₀) (cohomologyδ hS n₀ n₁ h) :=
   CategoryTheory.Sheaf.H.exact_map_δ (shortExact_map_toSheaf hS) n₀ n₁ h
 
-/-- The long exact cohomology sequence is exact at `Hⁿ¹(X, M₁)`. -/
+/-- The long exact cohomology sequence is exact at $`H^{n1}(X, M_1)`. -/
 theorem exact_cohomologyδ_cohomologyMap (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Function.Exact (cohomologyδ hS n₀ n₁ h) (cohomologyMap S.f n₁) :=
   CategoryTheory.Sheaf.H.exact_δ_map (shortExact_map_toSheaf hS) n₀ n₁ h
 
-/-- If `Hⁿ¹(X, M₁)` vanishes, then `Hⁿ⁰(X, M₂) →+ Hⁿ⁰(X, M₃)` is surjective. -/
+/-- If $`H^{n1}(X, M_1)` vanishes, then the additive map from $`H^{n_0}(X, M_2)` to
+$`H^{n_0}(X, M_3)` is surjective. -/
 theorem cohomologyMap_surjective (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (h₁ : Subsingleton (Cohomology S.X₁ n₁)) :
     Function.Surjective (cohomologyMap S.g n₀) :=
   CategoryTheory.Sheaf.H.map_g_surjective (shortExact_map_toSheaf hS) n₀ n₁ h h₁
 
-/-- If `Hⁿ⁰(X, M₃)` and `Hⁿ¹(X, M₃)` vanish, then `Hⁿ¹(X, M₁) →+ Hⁿ¹(X, M₂)` is bijective. -/
+/-- If $`H^{n0}(X, M_3)` and $`H^{n1}(X, M_3)` vanish, then the additive map from $`H^{n_1}(X, M_1)`
+to $`H^{n_1}(X, M_2)` is bijective.
+-/
 theorem cohomologyMap_f_bijective (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (h₀ : Subsingleton (Cohomology S.X₃ n₀)) (h₁ : Subsingleton (Cohomology S.X₃ n₁)) :
     Function.Bijective (cohomologyMap S.f n₁) := by
@@ -213,45 +249,45 @@ theorem cohomologyMap_f_bijective (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
   obtain ⟨z, rfl⟩ := (exact_cohomologyδ_cohomologyMap hS n₀ n₁ h x).mp hx
   exact (congrArg _ (h₀.elim z 0)).trans (map_zero _)
 
-/-- If `Hⁿ(X, M₁)` and `Hⁿ(X, M₃)` vanish, then so does `Hⁿ(X, M₂)`. -/
+/-- If $`H^n(X, M_1)` and $`H^n(X, M_3)` vanish, then so does $`H^n(X, M_2)`. -/
 theorem subsingleton_cohomology_X₂ (n : ℕ) (h₁ : Subsingleton (Cohomology S.X₁ n))
     (h₃ : Subsingleton (Cohomology S.X₃ n)) : Subsingleton (Cohomology S.X₂ n) :=
   CategoryTheory.Sheaf.H.subsingleton_X₂ (shortExact_map_toSheaf hS) n h₁ h₃
 
-/-- If `Hⁿ⁰(X, M₂)` and `Hⁿ¹(X, M₁)` vanish, then so does `Hⁿ⁰(X, M₃)`. -/
+/-- If $`H^{n0}(X, M_2)` and $`H^{n1}(X, M_1)` vanish, then so does $`H^{n0}(X, M_3)`. -/
 theorem subsingleton_cohomology_X₃ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (h₂ : Subsingleton (Cohomology S.X₂ n₀)) (h₁ : Subsingleton (Cohomology S.X₁ n₁)) :
     Subsingleton (Cohomology S.X₃ n₀) :=
   CategoryTheory.Sheaf.H.subsingleton_X₃ (shortExact_map_toSheaf hS) n₀ n₁ h h₂ h₁
 
-/-- If `Hⁿ⁰(X, M₃)` and `Hⁿ¹(X, M₂)` vanish, then so does `Hⁿ¹(X, M₁)`. -/
+/-- If $`H^{n0}(X, M_3)` and $`H^{n1}(X, M_2)` vanish, then so does $`H^{n1}(X, M_1)`. -/
 theorem subsingleton_cohomology_X₁ (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (h₃ : Subsingleton (Cohomology S.X₃ n₀)) (h₂ : Subsingleton (Cohomology S.X₂ n₁)) :
     Subsingleton (Cohomology S.X₁ n₁) :=
   CategoryTheory.Sheaf.H.subsingleton_X₁ (shortExact_map_toSheaf hS) n₀ n₁ h h₃ h₂
 
-/-- If `Hⁿ¹(X, M₂)` vanishes, then the connecting map `Hⁿ⁰(X, M₃) →+ Hⁿ¹(X, M₁)` is
-surjective. -/
+/-- If $`H^{n1}(X, M_2)` vanishes, then the connecting map
+$`H^{n_0}(X, M_3) \to_{+} H^{n_1}(X, M_1)` is surjective. -/
 theorem cohomologyδ_surjective (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (h₂ : Subsingleton (Cohomology S.X₂ n₁)) : Function.Surjective (cohomologyδ hS n₀ n₁ h) :=
   CategoryTheory.Sheaf.H.δ_surjective (shortExact_map_toSheaf hS) n₀ n₁ h h₂
 
-/-- If `Hⁿ⁰(X, M₂)` and `Hⁿ¹(X, M₂)` vanish, then the connecting map
-`Hⁿ⁰(X, M₃) →+ Hⁿ¹(X, M₁)` is bijective. -/
+/-- If $`H^{n0}(X, M_2)` and $`H^{n1}(X, M_2)` vanish, then the connecting map
+$`H^{n_0}(X, M_3) \to_{+} H^{n_1}(X, M_1)` is bijective. -/
 theorem cohomologyδ_bijective (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (h₂₀ : Subsingleton (Cohomology S.X₂ n₀)) (h₂₁ : Subsingleton (Cohomology S.X₂ n₁)) :
     Function.Bijective (cohomologyδ hS n₀ n₁ h) :=
   CategoryTheory.Sheaf.H.δ_bijective (shortExact_map_toSheaf hS) n₀ n₁ h h₂₀ h₂₁
 
-/-- Global sections are left exact: the sections of `M₁` are exactly the sections of `M₂` that
-die in `M₃`. -/
+/-- Global sections are left exact: the sections of $`M_1` are exactly the sections of $`M_2` that
+die in $`M_3`. -/
 theorem exact_sections : Function.Exact ⇑(S.f.app ⊤) ⇑(S.g.app ⊤) :=
   Function.Exact.of_ladder_addEquiv_of_exact (cohomologyZeroEquiv S.X₁)
     (cohomologyZeroEquiv S.X₂) (cohomologyZeroEquiv S.X₃) (sections_ladder S.f)
     (sections_ladder S.g) (exact_cohomologyMap_cohomologyMap hS 0)
 
-/-- If `H¹(X, M₁)` vanishes, then every global section of `M₃` lifts to a global section of `M₂`.
-This is the form in which the long exact sequence is normally used. -/
+/-- If $`H^1(X, M_1)` vanishes, then every global section of $`M_3` lifts to a global section of
+$`M_2`. This is the form in which the long exact sequence is normally used. -/
 theorem sections_surjective (h₁ : Subsingleton (Cohomology S.X₁ 1)) :
     Function.Surjective ⇑(S.g.app ⊤) := by
   intro y
@@ -262,9 +298,9 @@ theorem sections_surjective (h₁ : Subsingleton (Cohomology S.X₁ 1)) :
 
 end ShortExact
 
-/-- The connecting map is natural in the short exact sequence: a morphism `φ : S₁ ⟶ S₂` of short
-exact sequences of sheaves of modules makes the square formed by the two connecting maps and the
-maps induced by `φ.τ₃` and `φ.τ₁` commute. -/
+/-- The connecting map is natural in the short exact sequence: a morphism
+$`\varphi : S_1 \longrightarrow S_2` of short exact sequences of sheaves of modules makes the square
+formed by the two connecting maps and the maps induced by {lean}`φ.τ₃` and {lean}`φ.τ₁` commute. -/
 theorem cohomologyδ_naturality {S₁ S₂ : ShortComplex X.Modules} (h₁ : S₁.ShortExact)
     (h₂ : S₂.ShortExact) (φ : S₁ ⟶ S₂) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) (x : Cohomology S₁.X₃ n₀) :
     cohomologyMap φ.τ₁ n₁ (cohomologyδ h₁ n₀ n₁ h x) =
@@ -330,7 +366,7 @@ lemma cohomologyδBaseLinear_apply (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n�
   (rfl)
 
 /-- The base-linear map induced on cohomology by a morphism of sheaves of modules has the same
-underlying function as `cohomologyMap`. -/
+underlying function as {name}`cohomologyMap`. -/
 @[simp]
 lemma coe_cohomologyMapBaseLinear {M N : X.Modules} (f : M ⟶ N) (n : ℕ) :
     ⇑(cohomologyMapBaseLinear R X f n) = ⇑(cohomologyMap f n) := by
@@ -338,7 +374,7 @@ lemma coe_cohomologyMapBaseLinear {M N : X.Modules} (f : M ⟶ N) (n : ℕ) :
   rw [cohomologyMapBaseLinear_apply, cohomologyFunctor_map]
   exact AddCommGrpCat.ofHom_apply _ x
 
-/-- The base-linear connecting map has the same underlying function as `cohomologyδ`. -/
+/-- The base-linear connecting map has the same underlying function as {name}`cohomologyδ`. -/
 @[simp]
 lemma coe_cohomologyδBaseLinear (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     ⇑(cohomologyδBaseLinear R X hS n₀ n₁ h) = ⇑(cohomologyδ hS n₀ n₁ h) :=
@@ -353,14 +389,14 @@ theorem cohomologyδBaseLinear_naturality {T : ShortComplex X.Modules}
   simp only [coe_cohomologyMapBaseLinear, coe_cohomologyδBaseLinear]
   exact cohomologyδ_naturality hS hT φ n₀ n₁ h x
 
-/-- The base-linear cohomology sequence is exact at `Hⁱ(X, M₂)`. -/
+/-- The base-linear cohomology sequence is exact at $`H^i(X, M_2)`. -/
 theorem exact_cohomologyMapBaseLinear_cohomologyMapBaseLinear (hS : S.ShortExact) (i : ℕ) :
     Function.Exact (cohomologyMapBaseLinear R X S.f i)
       (cohomologyMapBaseLinear R X S.g i) := by
   rw [coe_cohomologyMapBaseLinear, coe_cohomologyMapBaseLinear]
   exact exact_cohomologyMap_cohomologyMap hS i
 
-/-- The long exact cohomology sequence is exact at `Hⁱ(X, M₃)`, as a sequence of modules over
+/-- The long exact cohomology sequence is exact at $`H^i(X, M_3)`, as a sequence of modules over
 the base ring. -/
 theorem exact_cohomologyMapBaseLinear_cohomologyδBaseLinear (hS : S.ShortExact) (i : ℕ) :
     Function.Exact (cohomologyMapBaseLinear R X S.g i)
@@ -368,7 +404,7 @@ theorem exact_cohomologyMapBaseLinear_cohomologyδBaseLinear (hS : S.ShortExact)
   rw [coe_cohomologyδBaseLinear R X hS, coe_cohomologyMapBaseLinear R X]
   exact exact_cohomologyMap_cohomologyδ hS i (i + 1) rfl
 
-/-- The base-linear cohomology sequence is exact at `Hⁿ¹(X, M₁)` in successor degree. -/
+/-- The base-linear cohomology sequence is exact at $`H^{n1}(X, M_1)` in successor degree. -/
 theorem exact_cohomologyδBaseLinear_cohomologyMapBaseLinear (hS : S.ShortExact)
     (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Function.Exact (cohomologyδBaseLinear R X hS n₀ n₁ h)
@@ -376,25 +412,26 @@ theorem exact_cohomologyδBaseLinear_cohomologyMapBaseLinear (hS : S.ShortExact)
   rw [coe_cohomologyδBaseLinear, coe_cohomologyMapBaseLinear]
   exact exact_cohomologyδ_cohomologyMap hS n₀ n₁ h
 
-/-- In the long exact sequence, `Hⁿ¹(X, M₁)` is finitely generated when `Hⁿ⁰(X, M₃)` is finitely
-generated and `Hⁿ¹(X, M₂)` is Noetherian, where `n₀ + 1 = n₁`. -/
+/-- In the long exact sequence, $`H^{n1}(X, M_1)` is finitely generated when $`H^{n0}(X, M_3)` is
+finitely generated and $`H^{n1}(X, M_2)` is Noetherian, where $`n_0 + 1 = n_1`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.finite_cohomology_X₁
     (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     [Module.Finite R (Cohomology S.X₃ n₀)] [_root_.IsNoetherian R (Cohomology S.X₂ n₁)] :
     Module.Finite R (Cohomology S.X₁ n₁) := by
   exact (exact_cohomologyδBaseLinear_cohomologyMapBaseLinear R X hS n₀ n₁ h).moduleFinite
 
-/-- In the long exact sequence, `Hⁱ(X, M₂)` is finitely generated when `Hⁱ(X, M₁)` is finitely
-generated and `Hⁱ(X, M₃)` is Noetherian. -/
+/-- In the long exact sequence, $`H^i(X, M_2)` is finitely generated when $`H^i(X, M_1)` is finitely
+generated and $`H^i(X, M_3)` is Noetherian. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.finite_cohomology_X₂
     (hS : S.ShortExact) (i : ℕ) [Module.Finite R (Cohomology S.X₁ i)]
     [_root_.IsNoetherian R (Cohomology S.X₃ i)] : Module.Finite R (Cohomology S.X₂ i) := by
   exact (exact_cohomologyMapBaseLinear_cohomologyMapBaseLinear R X hS i).moduleFinite
 
-/-- `Hⁿ⁰(X, M₃)` sits in the exact sequence `Hⁿ⁰(X, M₂) ⟶ Hⁿ⁰(X, M₃) ⟶ Hⁿ¹(X, M₁)`, where
-`n₀ + 1 = n₁`, so it is finitely generated over the base ring as soon as `Hⁿ⁰(X, M₂)` is finitely
-generated and `Hⁿ¹(X, M₁)` is Noetherian; over a Noetherian base ring, as soon as both are finitely
-generated. -/
+/-- $`H^{n0}(X, M_3)` sits in the exact sequence
+$`H^{n0}(X, M_2) \longrightarrow H^{n0}(X, M_3) \longrightarrow H^{n1}(X, M_1)`, where
+$`n_0 + 1 = n_1`, so it is finitely generated over the base ring as soon as $`H^{n0}(X, M_2)` is
+finitely generated and $`H^{n1}(X, M_1)` is Noetherian; over a Noetherian base ring, as soon as both
+are finitely generated. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.finite_cohomology_X₃ (hS : S.ShortExact)
     (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) [Module.Finite R (Cohomology S.X₂ n₀)]
     [_root_.IsNoetherian R (Cohomology S.X₁ n₁)] :
@@ -404,8 +441,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.finite_cohomology_X₃ (hS : S.S
 
 variable {X}
 
-/-- If `H⁰(X, N)` is Noetherian over the base ring, a monomorphism `M ⟶ N` makes
-`H⁰(X, M)` finitely generated. -/
+/-- If $`H^0(X, N)` is Noetherian over the base ring, a monomorphism $`M \longrightarrow N` makes
+$`H^0(X, M)` finitely generated. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.finite_cohomology_zero_of_mono
     {M N : X.Modules} (f : M ⟶ N) [Mono f] [_root_.IsNoetherian R (Cohomology N 0)] :
     Module.Finite R (Cohomology M 0) :=

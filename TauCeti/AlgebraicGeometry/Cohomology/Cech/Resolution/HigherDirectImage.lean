@@ -21,6 +21,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.CategoryTheory.Abelian.RightDerived.Acyclic
 import TauCeti.CategoryTheory.Limits.Lattice
 
+set_option doc.verso true
+
 /-!
 # Higher direct images from Čech resolutions
 
@@ -148,11 +150,11 @@ private theorem isAffineHom_preimageCover {X X' S' : Scheme.{u}} [X.Over (Spec (
     exact h
   exact MorphismProperty.of_isPullback (H.restrictSource (U i)) inferInstance
 
-/-- For a finite affine-intersection cover of a scheme with affine diagonal over `Spec R`,
-the degree-`n` homology of the pulled-back tilde Čech complex identifies with the
-higher direct image of the pulled-back module in the given Cartesian square.
-The comparison uses the tilde Čech comparison, cochain extension, and the higher direct
-image comparison for the pulled-back cover. -/
+/-- For a finite affine-intersection cover of a scheme with affine diagonal over
+$`\operatorname{Spec} R`, the degree-{lean}`n` homology of the pulled-back tilde Čech complex
+identifies with the higher direct image of the pulled-back module in the given Cartesian square. The
+comparison uses the tilde Čech comparison, cochain extension, and the higher direct image comparison
+for the pulled-back cover. -/
 def homologyPullbackTildeCechComplexIsoHigherDirectImage {X X' S' : Scheme.{u}}
     [X.Over (Spec (.of R))]
     [IsAffineHom (pullback.diagonal (X ↘ Spec (.of R)))] (M : X.Modules) [M.IsQuasicoherent]

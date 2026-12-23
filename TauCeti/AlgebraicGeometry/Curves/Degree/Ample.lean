@@ -9,43 +9,47 @@ public import TauCeti.AlgebraicGeometry.Curves.Degree.Power
 public import TauCeti.AlgebraicGeometry.LineBundle.Ample
 public import TauCeti.AlgebraicGeometry.LineBundle.SectionDegree
 import TauCeti.AlgebraicGeometry.Curves.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ample line bundles have positive degree on integral proper curves
 
-Let `X` be an integral scheme, proper over a field `k` with fibres of dimension at most one, and
-with more than one point; for instance an integral proper curve over `k`, singular or not. Then
-every ample line bundle on `X` has positive Euler-characteristic degree
-(`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.eulerDegree_pos`). Finiteness of
-`H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)` is automatic
-(`Scheme.Modules.finiteDimensional_cohomology_trivial_of_topologicalKrullDim_le_one`).
+Let $`X` be an integral scheme, proper over a field $`k` with fibres of dimension at most one, and
+with more than one point; for instance an integral proper curve over $`k`, singular or not. Then
+every ample line bundle on $`X` has positive Euler-characteristic degree
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.eulerDegree_pos`). Finiteness of
+$`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)` is automatic
+({name (full := AlgebraicGeometry.Scheme.Modules.finiteDimensional_cohomology_trivial_of_topologicalKrullDim_le_one)}`Scheme.Modules.finiteDimensional_cohomology_trivial_of_topologicalKrullDim_le_one`).
 
-The argument uses only the definition of ampleness. Some positive power `L^⊗n` has a global section
-`s` whose nonvanishing locus `X_s` is affine and nonempty. Since `X` has more than one point, it is
-not affine (`AlgebraicGeometry.IsAffineOpen.ne_top_of_universallyClosed`), so `s`
-vanishes somewhere. A nonzero section of a line bundle has nonnegative degree, and degree zero only
-when the line bundle is trivial
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree_eq_zero_iff_of_ne_zero`).
-On the trivial line bundle a section vanishes everywhere or nowhere, because the global functions
-on `X` form a field (`AlgebraicGeometry.isField_of_universallyClosed` and
-`InvertibleSheaf.nonvanishingLocus_eq_bot_or_eq_top_of_isField_of_mk_eq_one`).
-Hence `n · deg L = deg L^⊗n > 0`.
+The argument uses only the definition of ampleness. Some positive power $`L^{\otimes n}` has a
+global section $`s` whose nonvanishing locus $`X_s` is affine and nonempty. Since $`X` has more than
+one point, it is not affine ({name}`AlgebraicGeometry.IsAffineOpen.ne_top_of_universallyClosed`), so
+$`s` vanishes somewhere. A nonzero section of a line bundle has nonnegative degree, and degree zero
+only when the line bundle is trivial
+({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree_eq_zero_iff_of_ne_zero`). On the
+trivial line bundle a section vanishes everywhere or nowhere, because the global functions on $`X`
+form a field ({name}`AlgebraicGeometry.isField_of_universallyClosed` and
+{name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.nonvanishingLocus_eq_bot_or_eq_top_of_isField_of_mk_eq_one)}`InvertibleSheaf.nonvanishingLocus_eq_bot_or_eq_top_of_isField_of_mk_eq_one`).
+Hence $`n \cdot \operatorname{deg} L = \operatorname{deg} L^{\otimes n} > 0`.
 
 This is one direction of the ampleness criterion on a proper curve, for an integral curve: an ample
 line bundle has positive degree. The converse, that a line bundle of positive degree is ample, is
-proved for integral projective curves in `TauCeti.AlgebraicGeometry.Curves.Degree.Criterion`.
+proved for integral projective curves in
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.Degree.Criterion`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.eulerDegree_pos`: an ample line bundle on an
-  integral proper curve has positive degree.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.eulerDegree_pos`: an ample line bundle
+  on an integral proper curve has positive degree.
 
 ## References
 
 * [The Stacks Project, Section 33.44](https://stacks.math.columbia.edu/tag/0AYQ), *Degrees on
   curves*, where an invertible module on a proper curve over a field is shown to be ample exactly
   when its degree on every irreducible component is positive.
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Corollary 3.3.
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Corollary 3.3.
 -/
 
 public section
@@ -62,10 +66,10 @@ namespace LineBundleClass
 
 variable [IsProper (X ↘ Spec (.of k))] [RelativeDimensionLE 1 (X ↘ Spec (.of k))]
 
-/-- **An ample line bundle on an integral proper curve has positive degree.** Let `X` be an
-integral scheme with more than one point, proper over `k` with fibres of dimension at most one.
-Then every ample line-bundle class on `X` has positive Euler-characteristic degree. The curve `X`
-may be singular, and `k` is arbitrary. -/
+/-- *An ample line bundle on an integral proper curve has positive degree.* Let {lean}`X` be an
+integral scheme with more than one point, proper over {lean}`k` with fibres of dimension at most
+one. Then every ample line-bundle class on {lean}`X` has positive Euler-characteristic degree. The
+curve {lean}`X` may be singular, and {lean}`k` is arbitrary. -/
 theorem IsAmple.eulerDegree_pos [Nontrivial X] {a : LineBundleClass X} (ha : a.IsAmple) :
     0 < eulerDegree k a := by
   have := Scheme.Modules.finiteDimensional_cohomology_trivial_of_topologicalKrullDim_le_one k

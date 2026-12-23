@@ -10,6 +10,8 @@ import TauCeti.AlgebraicGeometry.Curves.Morphism
 import TauCeti.AlgebraicGeometry.Curves.Normalization
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 
+set_option doc.verso true
+
 /-!
 # Pullback of degree-zero line bundles on smooth proper curves
 

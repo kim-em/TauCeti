@@ -9,58 +9,68 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Flasque
 public import TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence
 public import TauCeti.AlgebraicGeometry.Modules.RationalFunctions
 public import TauCeti.Topology.Sheaves.Flasque.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flasque sheaves of modules and the cohomology of rational functions
 
-A sheaf of modules on a scheme is flasque when its underlying abelian presheaf is, that is, when
-all of its restriction maps are surjective. `TauCeti/Topology/Sheaves/Flasque/Basic.lean` proves
-that a flasque abelian sheaf has no higher cohomology; this file transports that statement to the
-cohomology `Hⁿ(X, M)` of `TauCeti/AlgebraicGeometry/Cohomology/Basic.lean` and applies it to the
-sheaf `𝒦_X` of rational functions on an irreducible scheme.
+A sheaf of modules on a scheme is flasque when its underlying abelian presheaf is, that is, when all
+of its restriction maps are surjective. {module}`TauCeti.Topology.Sheaves.Flasque.Basic` proves that
+a flasque abelian sheaf has no higher cohomology; this file transports that statement to the
+cohomology $`H^n(X, M)` of {module}`TauCeti.AlgebraicGeometry.Cohomology.Basic` and applies it to
+the sheaf $`\mathcal{K}_X` of rational functions on an irreducible scheme.
 
 Injective objects in the category of module sheaves are flasque by
-`SheafOfModules.isFlasque_of_injective`. Thus the vanishing instances here also apply to
+{name}`SheafOfModules.isFlasque_of_injective`. Thus the vanishing instances here also apply to
 module-injective coefficients, including the terms of module-injective resolutions.
 
-The sheaf `𝒦_X` is constant with value the function field on nonempty open subsets and zero on
-the empty one, so it is flasque. Consequently, for every short exact sequence
-`0 ⟶ M ⟶ 𝒦_X ⟶ Q ⟶ 0` — for instance `M = 𝒪_X(D)` with `Q = 𝒦_X / 𝒪_X(D)` the sheaf of
-principal parts — the long exact sequence collapses:
+The sheaf $`\mathcal{K}_X` is constant with value the function field on nonempty open subsets and
+zero on the empty one, so it is flasque. Consequently, for every short exact sequence
+$`0 \longrightarrow M \longrightarrow \mathcal{K}_X \longrightarrow Q \longrightarrow 0` — for
+instance $`M = \mathcal{O}_X(D)` with $`Q = \mathcal{K}_X / \mathcal{O}_X(D)` the sheaf of principal
+parts — the long exact sequence collapses:
 
-* `H¹(X, M)` is the cokernel of `H⁰(X, 𝒦_X) ⟶ H⁰(X, Q)`;
-* `Hⁿ⁺²(X, M) ≅ Hⁿ⁺¹(X, Q)` for every `n`.
+* $`H^1(X, M)` is the cokernel of $`H^0(X, \mathcal{K}_X) \longrightarrow H^0(X, Q)`;
+* $`H^{n+2}(X, M) \cong H^{n+1}(X, Q)` for every $`n`.
 
 Once the divisorial sheaf, its principal-parts quotient, and the required short exact sequence are
 supplied, this gives the principal-parts description of its cohomology on an integral curve:
-vanishing of `H²(X, 𝒪_X(D))` reduces to vanishing of `H¹` of the sheaf of principal parts, and
-`H¹(X, 𝒪_X(D))` is the space of principal parts modulo those of global rational functions, which is
-where the dimension counts behind Riemann–Roch take place.
+vanishing of $`H^2(X, \mathcal{O}_X(D))` reduces to vanishing of $`H^1` of the sheaf of principal
+parts, and $`H^1(X, \mathcal{O}_X(D))` is the space of principal parts modulo those of global
+rational functions, which is where the dimension counts behind Riemann–Roch take place.
 
 ## Main declarations
 
-* `Scheme.Modules.subsingleton_cohomology_succ_of_isFlasque` and
-  `Scheme.Modules.subsingleton_cohomologyOn_succ_of_isFlasque`: a flasque sheaf of modules has
-  vanishing cohomology in every positive degree, over `X` and over every open subset;
-* for a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` with `M₂` flasque:
-  `Scheme.Modules.cohomologyδ_surjective_of_isFlasque`, the connecting map
-  `Hⁿ(X, M₃) ⟶ Hⁿ⁺¹(X, M₁)` is surjective, and
-  `Scheme.Modules.cohomologyδ_injective_of_isFlasque`, it is injective in positive degrees;
-  `Scheme.Modules.cohomologySuccLinearEquivOfIsFlasque` packages the resulting isomorphism
-  `Hⁿ⁺¹(X, M₃) ≃ₗ Hⁿ⁺²(X, M₁)` over the base ring, and
-  `Scheme.Modules.cohomologyOneLinearEquivOfIsFlasque` identifies `H¹(X, M₁)` with the
-  cokernel of `H⁰(X, M₂) ⟶ H⁰(X, M₃)`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isFlasque)}`Scheme.Modules.subsingleton_cohomology_succ_of_isFlasque`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyOn_succ_of_isFlasque)}`Scheme.Modules.subsingleton_cohomologyOn_succ_of_isFlasque`:
+  a flasque sheaf of modules has vanishing cohomology in every positive degree, over $`X` and over
+  every open subset;
+* for a short exact sequence
+  $`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` with $`M_2`
+  flasque:
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδ_surjective_of_isFlasque)}`Scheme.Modules.cohomologyδ_surjective_of_isFlasque`,
+  the connecting map $`H^n(X, M_3) \longrightarrow H^{n+1}(X, M_1)` is surjective, and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδ_injective_of_isFlasque)}`Scheme.Modules.cohomologyδ_injective_of_isFlasque`,
+  it is injective in positive degrees;
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologySuccLinearEquivOfIsFlasque)}`Scheme.Modules.cohomologySuccLinearEquivOfIsFlasque`
+  packages the resulting isomorphism $`H^{n+1}(X, M_3) \simeq_{\ell} H^{n+2}(X, M_1)` over the base
+  ring, and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyOneLinearEquivOfIsFlasque)}`Scheme.Modules.cohomologyOneLinearEquivOfIsFlasque`
+  identifies $`H^1(X, M_1)` with the cokernel of $`H^0(X, M_2) \longrightarrow H^0(X, M_3)`.
 
 No formalization is vendored. The acyclicity of flasque abelian sheaves is
-`TauCeti.Topology.subsingleton_H_succ_of_isFlasque`, and flasqueness is Mathlib's
-`TopCat.Presheaf.IsFlasque`.
+{name}`TauCeti.Topology.subsingleton_H_succ_of_isFlasque`, and flasqueness is Mathlib's
+{name}`TopCat.Presheaf.IsFlasque`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II, Exercise 1.16(a) (a constant sheaf on an irreducible
+* R. Hartshorne, _Algebraic Geometry_, II, Exercise 1.16(a) (a constant sheaf on an irreducible
   space is flasque) and III, Proposition 2.5 (flasque sheaves are acyclic).
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, §5 (the cohomology of `𝒪_X(D)`
-  on a curve through principal parts).
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, §5 (the cohomology of
+  $`\mathcal{O}_X(D)` on a curve through principal parts).
 -/
 
 public section
@@ -118,14 +128,14 @@ variable {S : ShortComplex X.Modules} (hS : S.ShortExact) [S.X₂.presheaf.IsFla
 include hS
 
 /-- If the middle term of a short exact sequence of sheaves of modules is flasque, then every
-connecting map `H^{n₀}(X, M₃) ⟶ H^{n₁}(X, M₁)` is surjective. -/
+connecting map $`H^{n_0}(X, M_3) \longrightarrow H^{n_1}(X, M_1)` is surjective. -/
 theorem cohomologyδ_surjective_of_isFlasque (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Function.Surjective (cohomologyδ hS n₀ n₁ h) := by
   subst h
   exact cohomologyδ_surjective hS n₀ (n₀ + 1) rfl inferInstance
 
 /-- If the middle term of a short exact sequence of sheaves of modules is flasque, then the
-connecting map `Hⁿ⁺¹(X, M₃) ⟶ Hⁿ⁺²(X, M₁)` is injective. -/
+connecting map $`H^{n+1}(X, M_3) \longrightarrow H^{n+2}(X, M_1)` is injective. -/
 theorem cohomologyδ_injective_of_isFlasque (n : ℕ) :
     Function.Injective (cohomologyδ hS (n + 1) (n + 2) rfl) :=
   (cohomologyδ_bijective hS (n + 1) (n + 2) rfl inferInstance inferInstance).1
@@ -137,9 +147,10 @@ section Base
 variable (R : Type u) [CommRing R] [X.Over (Spec (.of R))]
   {S : ShortComplex X.Modules} (hS : S.ShortExact) [S.X₂.presheaf.IsFlasque]
 
-/-- If the middle term of a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of sheaves of modules
-on a scheme over `R` is flasque, the connecting map is an `R`-linear isomorphism
-`Hⁿ⁺¹(X, M₃) ≃ Hⁿ⁺²(X, M₁)`. -/
+/-- If the middle term of a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of sheaves of
+modules on a scheme over {lean}`R` is flasque, the connecting map is an {lean}`R`-linear isomorphism
+$`H^{n+1}(X, M_3) \simeq H^{n+2}(X, M_1)`. -/
 def cohomologySuccLinearEquivOfIsFlasque (n : ℕ) :
     Cohomology S.X₃ (n + 1) ≃ₗ[R] Cohomology S.X₁ (n + 2) :=
   LinearEquiv.ofBijective (cohomologyδBaseLinear R X hS (n + 1) (n + 2) rfl) <| by
@@ -157,9 +168,10 @@ lemma cohomologySuccLinearEquivOfIsFlasque_apply (n : ℕ) (x : Cohomology S.X�
   exact (LinearEquiv.ofBijective_apply _ x).trans
     (cohomologyδBaseLinear_apply R X hS _ _ _ x)
 
-/-- If the middle term of a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of sheaves of modules
-on a scheme over `R` is flasque, the connecting map identifies `H¹(X, M₁)` with the cokernel of
-`H⁰(X, M₂) ⟶ H⁰(X, M₃)`, as `R`-modules. -/
+/-- If the middle term of a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of sheaves of
+modules on a scheme over {lean}`R` is flasque, the connecting map identifies $`H^1(X, M_1)` with the
+cokernel of $`H^0(X, M_2) \longrightarrow H^0(X, M_3)`, as {lean}`R`-modules. -/
 def cohomologyOneLinearEquivOfIsFlasque :
     (Cohomology S.X₃ 0 ⧸ LinearMap.range (Scheme.Modules.cohomologyMapBaseLinear R X S.g 0)) ≃ₗ[R]
       Cohomology S.X₁ 1 :=

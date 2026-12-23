@@ -10,34 +10,53 @@ public import TauCeti.AlgebraicGeometry.CartierDivisor.Picard
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.ZeroLocus
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal sheaf of an effective Cartier divisor
 
-On an integral scheme, an effective Cartier divisor given by rational local equations
-cuts out a closed subscheme with invertible ideal sheaf (`IsEffective.idealSheaf`). Its ideal is
-`𝒪_X(-D)`, and hence its ideal line-bundle class is the inverse of the class of `𝒪_X(D)`.
+On an integral scheme, an effective Cartier divisor given by rational local equations cuts out a
+closed subscheme with invertible ideal sheaf
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsEffective.idealSheaf)}`IsEffective.idealSheaf`).
+Its ideal is $`\mathcal{O}_X(-D)`, and hence its ideal line-bundle class is the inverse of the class
+of $`\mathcal{O}_X(D)`.
 
-Conversely, any effective Cartier ideal sheaf `I` (`I.IsEffectiveCartier`) determines a global
-effective Cartier divisor `hI.toCartierDivisor` by gluing its local nonzerodivisor generators in the
-Cartier-divisor sheaf `𝒦_X^× / 𝒪_X^×`. Taking ideal sheaves and Cartier divisors are mutually
-inverse (`hI.idealSheaf_toCartierDivisor` and `hD.toCartierDivisor_idealSheaf`), compatible with
-the monoid operations on effective Cartier ideal sheaves (`toCartierDivisor_top`,
-`toCartierDivisor_mul`, `toCartierDivisor_pow`, `toCartierDivisor_prod`), and satisfy
-`hI.toCartierDivisor.toLineBundleClass = (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹`.
+Conversely, any effective Cartier ideal sheaf $`I`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier` of $`I`) determines a global
+effective Cartier divisor
+{forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.toCartierDivisor` of $`hI` by
+gluing its local nonzerodivisor generators in the Cartier-divisor sheaf
+$`\mathcal{K}_X^\times / \mathcal{O}_X^\times`. Taking ideal sheaves and Cartier divisors are
+mutually inverse
+({forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.idealSheaf_toCartierDivisor`
+for $`hI` and
+{forward}`TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsEffective.toCartierDivisor_idealSheaf`
+for $`hD`), compatible with the monoid operations on effective Cartier ideal sheaves
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.toCartierDivisor_top)}`toCartierDivisor_top`,
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.toCartierDivisor_mul)}`toCartierDivisor_mul`,
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.toCartierDivisor_pow)}`toCartierDivisor_pow`,
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.toCartierDivisor_prod)}`toCartierDivisor_prod`),
+and send $`hI` to a divisor whose line bundle class is the inverse of the class of the
+invertible sheaf $`I`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.toLineBundleClass_toCartierDivisor)}`toLineBundleClass_toCartierDivisor`).
 
 This comparison allows computations with rational Cartier divisors to be used with the
 closed-subscheme restriction sequences for effective Cartier divisors. No regularity,
 dimension or Noetherian hypothesis is imposed on the integral scheme.
 
-Conversely, `ofEffectiveCartier` glues local regular equations of any effective Cartier ideal
-sheaf `I` into an effective Cartier divisor recovering `I`, with `[ofEffectiveCartier hI] = [I]⁻¹`
-and additivity under ideal-sheaf multiplication (`ofEffectiveCartier_mul`).
+Conversely,
+{forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.ofEffectiveCartier)}`ofEffectiveCartier`
+glues local regular equations of any effective Cartier ideal sheaf $`I` into an effective Cartier
+divisor recovering $`I`, with $`[\operatorname{ofEffectiveCartier}(hI)] = [I]^{-1}` and additivity
+under ideal-sheaf multiplication
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.ofEffectiveCartier_mul)}`ofEffectiveCartier_mul`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Section II.6.
-* The Stacks Project, *Divisors*, Tag 01WQ.
+* R. Hartshorne, _Algebraic Geometry_, Section II.6.
+* The Stacks Project, _Divisors_, Tag 01WQ.
 -/
 
 public section
@@ -53,11 +72,11 @@ noncomputable section
 variable {X : Scheme.{u}} [IsIntegral X] {D : CartierDivisor X}
 
 /-- The closed-subscheme ideal sheaf of an effective Cartier divisor, with ideal module
-`𝒪_X(-D)`. -/
+$`\mathcal{O}_X(-D)`. -/
 def IsEffective.idealSheaf (hD : D.IsEffective) : X.IdealSheafData :=
   hD.sheafToUnit.imageIdealSheaf
 
-/-- The ideal sheaf of an effective Cartier divisor is canonically `𝒪_X(-D)`. -/
+/-- The ideal sheaf of an effective Cartier divisor is canonically $`\mathcal{O}_X(-D)`. -/
 def IsEffective.idealSheafIso (hD : D.IsEffective) : (-D).sheaf ≅ hD.idealSheaf.sheaf :=
   hD.sheafToUnit.imageIdealSheafIso
 
@@ -70,8 +89,8 @@ lemma IsEffective.idealSheafIso_hom_ι (hD : D.IsEffective) :
     (congrArg (· ≫ Scheme.toRationalFunctions X)
       hD.sheafToUnit.imageIdealSheafIso_hom_ι).trans hD.sheafToUnit_toRationalFunctions
 
-/-- A regular function belongs to the ideal of `D` exactly when, as a rational section,
-it belongs to `𝒪_X(-D)`. This holds on arbitrary opens. -/
+/-- A regular function belongs to the ideal of {lean}`D` exactly when, as a rational section,
+it belongs to $`\mathcal{O}_X(-D)`. This holds on arbitrary opens. -/
 @[simp]
 lemma IsEffective.mem_idealSheaf_sections_iff (hD : D.IsEffective) (U : X.Opens)
     (a : Γ(X, U)) :
@@ -87,7 +106,7 @@ lemma IsEffective.mem_idealSheaf_sections_iff (hD : D.IsEffective) (U : X.Opens)
     refine ⟨sectionMk _ ha, Scheme.toRationalFunctions_app_injective U ?_⟩
     exact (hD.toRationalFunctions_app_sheafToUnit_app U _).trans (sheafι_app_sectionMk _ ha)
 
-/-- On an affine open, the ideal is characterized by membership in `𝒪_X(-D)`. -/
+/-- On an affine open, the ideal is characterized by membership in $`\mathcal{O}_X(-D)`. -/
 @[simp]
 lemma IsEffective.mem_idealSheaf_ideal_iff (hD : D.IsEffective) (U : X.affineOpens)
     (a : Γ(X, U)) :
@@ -96,8 +115,8 @@ lemma IsEffective.mem_idealSheaf_ideal_iff (hD : D.IsEffective) (U : X.affineOpe
   (congrArg (a ∈ ·) (hD.idealSheaf.sections_eq_ideal U)).to_iff.symm.trans
     (hD.mem_idealSheaf_sections_iff U.val a)
 
-/-- On an affine open carrying a regular equation `a` of `D`, the ideal of the
-closed subscheme is exactly `(a)`. -/
+/-- On an affine open carrying a regular equation {lean}`a` of {lean}`D`, the ideal of the
+closed subscheme is exactly $`(a)`. -/
 lemma IsEffective.idealSheaf_ideal_eq_span (hD : D.IsEffective) (U : X.affineOpens)
     [Nonempty U.val] {f : X.functionFieldˣ}
     (hf : Scheme.rationalUnitClass X U.val (Additive.ofMul f) = D |_ U.val)
@@ -129,8 +148,9 @@ theorem IsEffective.isEffectiveCartier_idealSheaf (hD : D.IsEffective) :
   InvertibleSheaf.isEffectiveCartier_imageIdealSheaf
     ⟨(-D).sheaf, isInvertible_sheaf (-D)⟩ hD.sheafToUnit
 
-/-- The ideal line bundle of the closed subscheme cut out by `D` has class `[𝒪_X(D)]⁻¹`.
-In particular its dual, the bundle used by the effective-divisor Abel map, has class `[𝒪_X(D)]`. -/
+/-- The ideal line bundle of the closed subscheme cut out by {lean}`D` has class
+$`[\mathcal{O}_X(D)]^{-1}`. In particular its dual, the bundle used by the effective-divisor Abel
+map, has class $`[\mathcal{O}_X(D)]`. -/
 theorem IsEffective.mk_idealSheaf_eq_inv (hD : D.IsEffective) :
     LineBundleClass.mk hD.isEffectiveCartier_idealSheaf.toInvertibleSheaf =
       D.toLineBundleClass⁻¹ := by
@@ -146,7 +166,7 @@ section OfEffectiveCartier
 
 variable {I J : X.IdealSheafData}
 
-/-- Two Cartier divisors that agree on an affine open cover of `X` are equal. -/
+/-- Two Cartier divisors that agree on an affine open cover of {lean}`X` are equal. -/
 private lemma eq_of_locally_eq_affine {D₁ D₂ : CartierDivisor X}
     (h : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧ D₁ |_ U.val = D₂ |_ U.val) : D₁ = D₂ := by
   choose U hxU hU using h
@@ -154,8 +174,9 @@ private lemma eq_of_locally_eq_affine {D₁ D₂ : CartierDivisor X}
     (fun _ ↦ homOfLE le_top) (fun x _ ↦ Opens.mem_iSup.mpr ⟨x, hxU x⟩) _ _ fun x ↦ ?_
   simpa only [TopCat.Presheaf.restrictOpen, TopCat.Presheaf.restrict] using hU x
 
-/-- If `I` is generated on affine opens `U` and `V` by regular sections `a` and `b`, then on any
-nonempty `W ≤ U ⊓ V` their images in the function field have the same Cartier-divisor class. -/
+/-- If {lean}`I` is generated on affine opens {lean}`U` and {lean}`V` by regular sections {lean}`a`
+and {lean}`b`, then on any nonempty $`W \le U \sqcap V` their images in the function field have the
+same Cartier-divisor class. -/
 private lemma rationalUnitClass_eq_of_ideal_eq_span {U V : X.affineOpens} {W : X.Opens}
     [Nonempty U.val] [Nonempty V.val] [Nonempty W] (hWU : W ≤ U.val) (hWV : W ≤ V.val)
     {a : Γ(X, U)} {b : Γ(X, V)} (ha : IsSMulRegular Γ(X, U) a) (hb : IsSMulRegular Γ(X, V) b)
@@ -185,9 +206,10 @@ private lemma rationalUnitClass_eq_of_ideal_eq_span {U V : X.affineOpens} {W : X
     ⟨⟨u, v, huv, (mul_comm v u).trans huv⟩, Units.ext ?_⟩).symm
   rwa [Units.val_mul, Scheme.regularUnitToFunctionField_apply, Units.coe_map]
 
-/-- **Existence and uniqueness of the Cartier divisor of an effective Cartier ideal sheaf.** On an
-integral scheme, an effective Cartier ideal sheaf `I` determines a unique Cartier divisor
-restricting on every affine open `U` with `I(U) = (a)` (regular `a`) to the rational class of `a`.
+/-- *Existence and uniqueness of the Cartier divisor of an effective Cartier ideal sheaf.* On an
+integral scheme, an effective Cartier ideal sheaf {lean}`I` determines a unique Cartier divisor
+restricting on every affine open $`U` with $`I(U) = (a)` (regular $`a`) to the rational class of
+$`a`.
 -/
 theorem existsUnique_ofEffectiveCartier (hI : I.IsEffectiveCartier) :
     ∃! D : CartierDivisor X, ∀ (U : X.affineOpens) [Nonempty U.val] (a : Γ(X, U))
@@ -228,12 +250,13 @@ theorem existsUnique_ofEffectiveCartier (hI : I.IsEffectiveCartier) :
       (f x) g rfl hbg
   simpa only [TopCat.Presheaf.restrictOpen, TopCat.Presheaf.restrict] using hres
 
-/-- The Cartier divisor on an integral scheme attached to an effective Cartier ideal sheaf `I`. -/
+/-- The Cartier divisor on an integral scheme attached to an effective Cartier ideal sheaf
+{lean}`I`. -/
 def ofEffectiveCartier (hI : I.IsEffectiveCartier) : CartierDivisor X :=
   (existsUnique_ofEffectiveCartier hI).choose
 
-/-- Over an affine open `U` where `I(U) = (a)` with `a` regular, `ofEffectiveCartier hI` restricts
-to the class of `a`. -/
+/-- Over an affine open {lean}`U` where $`I(U) = (a)` with {lean}`a` regular,
+{lean}`ofEffectiveCartier hI` restricts to the class of {lean}`a`. -/
 theorem ofEffectiveCartier_restrict (hI : I.IsEffectiveCartier) (U : X.affineOpens) [Nonempty U.val]
     {a : Γ(X, U)} {f : X.functionFieldˣ} (ha : IsSMulRegular Γ(X, U) a)
     (hIa : I.ideal U = Ideal.span {a}) (hf : X.germToFunctionField U.val a = f) :
@@ -252,7 +275,8 @@ theorem isEffective_ofEffectiveCartier (hI : I.IsEffectiveCartier) :
   rw [Units.val_mk0, ← X.algebraMap_germ_eq_germToFunctionField hxU]
   exact RingHom.mem_range_self _ _
 
-/-- Recovering the closed-subscheme ideal sheaf of `ofEffectiveCartier hI` returns `I`. -/
+/-- Recovering the closed-subscheme ideal sheaf of {lean}`ofEffectiveCartier hI` returns {lean}`I`.
+-/
 @[simp]
 theorem idealSheaf_isEffective_ofEffectiveCartier (hI : I.IsEffectiveCartier) :
     (isEffective_ofEffectiveCartier hI).idealSheaf = I := by
@@ -370,8 +394,8 @@ theorem ofEffectiveCartier_prod {ι : Type*} (s : Finset ι) {I : ι → X.Ideal
     · exact fun _ _ _ _ h ↦ Subtype.ext (congrArg Subtype.val h :)
     · simpa using hi
 
-/-- The Cartier divisor of a globally principal effective Cartier ideal sheaf `(a)` is the
-principal Cartier divisor of `a`. -/
+/-- The Cartier divisor of a globally principal effective Cartier ideal sheaf $`(a)` is the
+principal Cartier divisor of {lean}`a`. -/
 theorem ofEffectiveCartier_ofIdealTop_span_singleton {a : Γ(X, ⊤)}
     (h : (Scheme.IdealSheafData.ofIdealTop (Ideal.span {a})).IsEffectiveCartier)
     {f : X.functionFieldˣ} (hf : X.germToFunctionField ⊤ a = f) :
@@ -390,7 +414,7 @@ theorem ofEffectiveCartier_ofIdealTop_span_singleton {a : Γ(X, ⊤)}
     (Scheme.isSMulRegular_iff_germToFunctionField_ne_zero.mpr (ha'f ▸ f.ne_zero)) hIa' ha'f).trans
     (principalCartierDivisor_restrict X f U).symm⟩
 
-/-- **The line-bundle class of `ofEffectiveCartier hI` is `[I]⁻¹`.** -/
+/-- *The line-bundle class of {lean}`ofEffectiveCartier hI` is $`[I]^{-1}`.* -/
 @[simp]
 theorem toLineBundleClass_ofEffectiveCartier (hI : I.IsEffectiveCartier) :
     (ofEffectiveCartier hI).toLineBundleClass = (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹ := by
@@ -453,9 +477,9 @@ private lemma rationalUnitClass_eq_of_ideal_eq_span {I : X.IdealSheafData}
   exact (Scheme.rationalUnitClass_eq_rationalUnitClass_iff X W fa fb).mpr
     ⟨u, Units.ext (by simpa [Scheme.regularUnitToFunctionField_apply, fa, fb] using hca)⟩
 
-/-- **Unique Cartier divisor of an effective Cartier ideal sheaf.** On an integral scheme, an
-effective Cartier ideal sheaf `I` has a unique global Cartier divisor restricting on every nonempty
-affine open where `I = (b)` to the Cartier class of `b`. -/
+/-- *Unique Cartier divisor of an effective Cartier ideal sheaf.* On an integral scheme, an
+effective Cartier ideal sheaf {lean}`I` has a unique global Cartier divisor restricting on every
+nonempty affine open where $`I = (b)` to the Cartier class of $`b`. -/
 theorem IsEffectiveCartier.existsUnique_cartierDivisor {I : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) :
     ∃! D : Scheme.CartierDivisor X,
@@ -500,15 +524,15 @@ theorem IsEffectiveCartier.existsUnique_cartierDivisor {I : X.IdealSheafData}
   exact rationalUnitClass_eq_of_ideal_eq_span (ha0 y.val) (hUa y.val) hb hVb inf_le_right
     inf_le_left
 
-/-- **The Cartier divisor of an effective Cartier ideal sheaf.** On an integral scheme, an effective
-Cartier ideal sheaf `I` determines a global Cartier divisor by gluing the classes of its local
-nonzerodivisor equations in `𝒦_X^× / 𝒪_X^×`. -/
+/-- *The Cartier divisor of an effective Cartier ideal sheaf.* On an integral scheme, an effective
+Cartier ideal sheaf {lean}`I` determines a global Cartier divisor by gluing the classes of its local
+nonzerodivisor equations in $`\mathcal{K}_X^\times / \mathcal{O}_X^\times`. -/
 def IsEffectiveCartier.toCartierDivisor {I : X.IdealSheafData} (hI : I.IsEffectiveCartier) :
     Scheme.CartierDivisor X :=
   hI.existsUnique_cartierDivisor.choose
 
-/-- On any nonempty affine open where `I` is generated by a nonzero section `b`, the Cartier divisor
-`hI.toCartierDivisor` restricts to the Cartier class of `b`. -/
+/-- On any nonempty affine open where {lean}`I` is generated by a nonzero section {lean}`b`, the
+Cartier divisor {lean}`hI.toCartierDivisor` restricts to the Cartier class of {lean}`b`. -/
 theorem IsEffectiveCartier.toCartierDivisor_restrict {I : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) (V : X.affineOpens) [Nonempty V.val]
     {b : Γ(X, V)} (hb : b ≠ 0) (hVb : I.ideal V = Ideal.span {b}) :
@@ -517,8 +541,8 @@ theorem IsEffectiveCartier.toCartierDivisor_restrict {I : X.IdealSheafData}
         ((map_ne_zero_iff _ (X.germToFunctionField_injective V.val)).mpr hb))) :=
   hI.existsUnique_cartierDivisor.choose_spec.1 V hb hVb
 
-/-- A global Cartier divisor restricting on every nonempty affine open where `I = (b)` to the
-Cartier class of `b` equals `hI.toCartierDivisor`. -/
+/-- A global Cartier divisor restricting on every nonempty affine open where $`I = (b)` to the
+Cartier class of $`b` equals {lean}`hI.toCartierDivisor`. -/
 theorem IsEffectiveCartier.eq_toCartierDivisor {I : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) {D : Scheme.CartierDivisor X}
     (hD : ∀ (V : X.affineOpens) [Nonempty V.val] {b : Γ(X, V)} (hb : b ≠ 0),
@@ -543,7 +567,7 @@ theorem IsEffectiveCartier.isEffective_toCartierDivisor {I : X.IdealSheafData}
     X.presheaf.germ U.val x hxU a, ?_⟩
   exact X.algebraMap_germ_eq_germToFunctionField hxU a
 
-/-- Taking the closed-subscheme ideal sheaf of `hI.toCartierDivisor` recovers `I`. -/
+/-- Taking the closed-subscheme ideal sheaf of {lean}`hI.toCartierDivisor` recovers {lean}`I`. -/
 @[simp]
 theorem IsEffectiveCartier.idealSheaf_toCartierDivisor {I : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) :
@@ -570,8 +594,8 @@ theorem IsEffectiveCartier.toCartierDivisor_eq_iff {I J : X.IdealSheafData}
   rw [← hI.idealSheaf_toCartierDivisor, ← hJ.idealSheaf_toCartierDivisor]
   exact hcongr _ _ h
 
-/-- The line-bundle class of `hI.toCartierDivisor` is the inverse of the class of the invertible
-ideal sheaf `I`. -/
+/-- The line-bundle class of {lean}`hI.toCartierDivisor` is the inverse of the class of the
+invertible ideal sheaf {lean}`I`. -/
 @[simp]
 theorem IsEffectiveCartier.toLineBundleClass_toCartierDivisor {I : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) :
@@ -641,8 +665,8 @@ theorem IsEffectiveCartier.toCartierDivisor_mul {I J : X.IdealSheafData}
   exact TopCat.Sheaf.eq_of_locally_eq' (Scheme.cartierDivisorSheaf X) (fun x ↦ (W x).val) ⊤
     (fun _ ↦ homOfLE le_top) hcover _ _ hW
 
-/-- The Cartier divisor of the `n`-th power of an effective Cartier ideal sheaf is `n` times its
-Cartier divisor. -/
+/-- The Cartier divisor of the {lean}`n`-th power of an effective Cartier ideal sheaf is {lean}`n`
+times its Cartier divisor. -/
 @[simp]
 theorem IsEffectiveCartier.toCartierDivisor_pow {I : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) (n : ℕ) :
@@ -699,7 +723,7 @@ noncomputable section
 variable {X : Scheme.{u}} [IsIntegral X] {D : CartierDivisor X}
 
 /-- Taking the Cartier divisor of the closed-subscheme ideal sheaf of an effective Cartier divisor
-recovers `D`. -/
+recovers {lean}`D`. -/
 @[simp]
 theorem IsEffective.toCartierDivisor_idealSheaf (hD : D.IsEffective) :
     hD.isEffectiveCartier_idealSheaf.toCartierDivisor = D := by

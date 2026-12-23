@@ -14,57 +14,69 @@ import TauCeti.AlgebraicGeometry.AlgebraicCycle.Principal
 import TauCeti.AlgebraicGeometry.Normalization.Normal
 import TauCeti.AlgebraicGeometry.Normalization.Order
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.ZeroLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `P`-divisors and supports read on the normalization
+# $`P`-divisors and supports read on the normalization
 
-Let `M` be an integral scheme and `ν : M^ν ⟶ M` its normalization in its function field, along
-`Spec k(M) ⟶ M`, which is integral and birational. Following Kresch, a Cartier divisor `D` on `M`
-whose local equation is a rational function `x` off an open `V` and `1` on `V` has *support* `|D|`
-the image under `ν` of the prime divisors of `M^ν` along which `ν^* D` has nonzero order. These are
-the codimension-one points `w` of `M^ν` with `ν w ∉ V` and `ord_w(ν^* x) ≠ 0`; they are locally
-finite, so `|D|` is closed. Reading the support on the normalization, rather than off the Weil
-divisor of `D` on `M`, keeps the components where orders along different branches cancel: for the
-nodal cubic normalized by `𝔸¹_τ` with node at `τ = ±1`, the function `(τ - 1)/(τ + 1)` has Weil
-divisor zero but support the node.
+Let $`M` be an integral scheme and $`\nu : M^{\nu} \longrightarrow M` its normalization in its
+function field, along $`\operatorname{Spec} k(M) \longrightarrow M`, which is integral and
+birational. Following Kresch, a Cartier divisor $`D` on $`M` whose local equation is a rational
+function $`x` off an open $`V` and $`1` on $`V` has _support_ $`|D|` the image under $`\nu` of the
+prime divisors of $`M^{\nu}` along which $`\nu^* D` has nonzero order. These are the codimension-one
+points $`w` of $`M^{\nu}` with $`\nu w \notin V` and $`\operatorname{ord}_w(\nu^* x) \neq 0`; they
+are locally finite, so $`|D|` is closed. Reading the support on the normalization, rather than off
+the Weil divisor of $`D` on $`M`, keeps the components where orders along different branches cancel:
+for the nodal cubic normalized by $`\mathbb{A}^1_{\tau}` with node at $`\tau = \pm1`, the function
+$`(\tau - 1)/(\tau + 1)` has Weil divisor zero but support the node.
 
-A *`P`-divisor* is a triple `(U, U', x)` of nonempty opens covering `M` and a nonzero rational
-function `x`, invertible on `U ∩ U'`, such that the divisor given by `x` on `U` and by `1` on `U'`
-has support exactly `M ∖ U'`; `x` is its *defining function*. The divisor does not depend on the
-choice of `U`, so `TauCeti.AlgebraicGeometry.PDivisor` stores `U'` and `x` and asks only that some
-such `U` exist. Unlike its Cartier divisor, a `P`-divisor remembers `x`, which the intersection of
-`P`-divisors with rational equivalences uses.
-The basic example is the divisor of zeros of a function `x` regular on `U` whose inverse is regular
-on `U'`, vanishing exactly off `U'`, such as the pullback of the coordinate along a dominant
-morphism `M ⟶ ℙ¹` with `U`, `U'` the preimages of `ℙ¹ ∖ ∞` and `ℙ¹ ∖ 0`.
+A _$`P`-divisor_ is a triple $`(U, U', x)` of nonempty opens covering $`M` and a nonzero rational
+function $`x`, invertible on $`U \cap U'`, such that the divisor given by $`x` on $`U` and by $`1`
+on {forward (full := TauCeti.AlgebraicGeometry.PDivisor.U')}`U'` has support exactly
+$`M \setminus U'`; $`x` is its _defining function_. The divisor does not depend on the choice of
+$`U`, so {forward}`TauCeti.AlgebraicGeometry.PDivisor` stores
+{forward (full := TauCeti.AlgebraicGeometry.PDivisor.U')}`U'` and $`x` and asks only that some such
+$`U` exist. Unlike its Cartier divisor, a $`P`-divisor remembers $`x`, which the intersection of
+$`P`-divisors with rational equivalences uses. The basic example is the divisor of zeros of a
+function $`x` regular on $`U` whose inverse is regular on
+{forward (full := TauCeti.AlgebraicGeometry.PDivisor.U')}`U'`, vanishing exactly off
+{forward (full := TauCeti.AlgebraicGeometry.PDivisor.U')}`U'`, such as the pullback of the
+coordinate along a dominant morphism $`M \longrightarrow \mathbb{P}^1` with $`U`,
+{forward (full := TauCeti.AlgebraicGeometry.PDivisor.U')}`U'` the preimages of
+$`\mathbb{P}^1 \setminus \infty` and $`\mathbb{P}^1 \setminus 0`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.cartierSupport M V x`: the support, read on the normalization, of the
-  divisor with local equation `x` off `V` and `1` on `V`.
-* `TauCeti.AlgebraicGeometry.PDivisor M`: `P`-divisors on `M`, with their support
-  `TauCeti.AlgebraicGeometry.PDivisor.support`.
-* `TauCeti.AlgebraicGeometry.PDivisor.ofZeroLocus`: the `P`-divisor of zeros of a function.
+* {forward}`AlgebraicGeometry.Scheme.cartierSupport` applied to $`M`, $`V` and $`x`: the support,
+  read on the normalization, of the divisor with local equation $`x` off $`V` and $`1` on $`V`.
+* {forward}`TauCeti.AlgebraicGeometry.PDivisor` applied to $`M`: $`P`-divisors on $`M`, with their
+  support {forward}`TauCeti.AlgebraicGeometry.PDivisor.support`.
+* {forward}`TauCeti.AlgebraicGeometry.PDivisor.ofZeroLocus`: the $`P`-divisor of zeros of a
+  function.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.mem_cartierSupport_iff`: a point lies in the support exactly when it
-  specializes from the image of a codimension-one point of `M^ν` off `V` where `ν^* x` has nonzero
-  order; `AlgebraicGeometry.Scheme.isClosed_cartierSupport`: the support is closed.
-* `AlgebraicGeometry.Scheme.cartierSupport_eq_compl_of_mem_maximalIdeal`: if `x⁻¹` is regular on
-  `V` and `x` is regular and vanishes at every point off `V`, the support is `M ∖ V`. By Krull's
-  principal ideal theorem, a nonunit germ of `ν^* x` vanishes along a codimension-one generization.
-* `AlgebraicGeometry.Scheme.cartierSupport_eq_closure` and
-  `AlgebraicGeometry.Scheme.cartierSupport_eq_closure_of_forall_exists_algebraMap_eq`: for normal
-  `M`, or for `x` regular off `V` on `M` locally of finite type over a field, the support is the
-  union of the components of the Weil divisor of `D`, the closure of the points off `V` where `x`
-  has nonzero order. In the second case the orders of `x` on `M` are sums of nonnegative orders
-  on `M^ν`, so `x` has nonzero order where `ν^* x` does over it
-  (`TauCeti.AlgebraicGeometry.Scheme.ord_ne_zero_iff_exists_ord_fromNormalization_ne_zero`).
+* {forward}`AlgebraicGeometry.Scheme.mem_cartierSupport_iff`: a point lies in the support exactly
+  when it specializes from the image of a codimension-one point of $`M^{\nu}` off $`V` where
+  $`\nu^* x` has nonzero order; {forward}`AlgebraicGeometry.Scheme.isClosed_cartierSupport`: the
+  support is closed.
+* {forward}`AlgebraicGeometry.Scheme.cartierSupport_eq_compl_of_mem_maximalIdeal`: if $`x^{-1}` is
+  regular on $`V` and $`x` is regular and vanishes at every point off $`V`, the support is
+  $`M \setminus V`. By Krull's principal ideal theorem, a nonunit germ of $`\nu^* x` vanishes along
+  a codimension-one generization.
+* {forward}`AlgebraicGeometry.Scheme.cartierSupport_eq_closure` and
+  {forward}`AlgebraicGeometry.Scheme.cartierSupport_eq_closure_of_forall_exists_algebraMap_eq`: for
+  normal $`M`, or for $`x` regular off $`V` on $`M` locally of finite type over a field, the support
+  is the union of the components of the Weil divisor of $`D`, the closure of the points off $`V`
+  where $`x` has nonzero order. In the second case the orders of $`x` on $`M` are sums of
+  nonnegative orders on $`M^{\nu}`, so $`x` has nonzero order where $`\nu^* x` does over it
+  ({name}`TauCeti.AlgebraicGeometry.Scheme.ord_ne_zero_iff_exists_ord_fromNormalization_ne_zero`).
 
 ## References
 
-* A. Kresch, *Canonical rational equivalence of intersections of divisors*, Invent. Math. 136
+* A. Kresch, _Canonical rational equivalence of intersections of divisors_, Invent. Math. 136
   (1999), 483–496, arXiv:alg-geom/9710011: Definition 1.1, Remark 1.2 and Definition 1.4, and the
   example on p. 4 of arXiv v2 (page numbers here refer to that version).
 -/
@@ -80,11 +92,12 @@ namespace AlgebraicGeometry.Scheme
 variable (M : Scheme.{u}) [IsIntegral M]
   [IsLocallyNoetherian (M.fromSpecStalk (genericPoint M)).normalization]
 
-/-- The support, read on the normalization `ν : M^ν ⟶ M`, of the divisor with local equation the
-rational function `x` off the open `V` and `1` on `V`: the image under `ν` of the closure of the
-points `w` of `M^ν` with `ν w ∉ V` at which `ν^* x` has nonzero order. These are codimension-one
-points (`AlgebraicGeometry.Scheme.ord` vanishes elsewhere), and the image is the union of the images
-of the prime divisors they define (`AlgebraicGeometry.Scheme.mem_cartierSupport_iff`). -/
+/-- The support, read on the normalization $`\nu : M^{\nu} \longrightarrow M`, of the divisor with
+local equation the rational function {lean}`x` off the open {lean}`V` and $`1` on {lean}`V`: the
+image under $`\nu` of the closure of the points $`w` of $`M^{\nu}` with $`\nu w \notin V` at which
+$`\nu^* x` has nonzero order. These are codimension-one points ({name}`AlgebraicGeometry.Scheme.ord`
+vanishes elsewhere), and the image is the union of the images of the prime divisors they define
+({forward}`AlgebraicGeometry.Scheme.mem_cartierSupport_iff`). -/
 noncomputable def cartierSupport (V : M.Opens) (x : M.functionField) : Set M :=
   (M.fromSpecStalk (genericPoint M)).fromNormalization ''
     closure {w | (M.fromSpecStalk (genericPoint M)).fromNormalization w ∉ V ∧
@@ -93,8 +106,8 @@ noncomputable def cartierSupport (V : M.Opens) (x : M.functionField) : Set M :=
 
 variable {M}
 
-/-- A point lies in the support exactly when it specializes from the image of a point `w` of the
-normalization, off `V`, at which the pullback of `x` has nonzero order. -/
+/-- A point lies in the support exactly when it specializes from the image of a point $`w` of the
+normalization, off {lean}`V`, at which the pullback of {lean}`x` has nonzero order. -/
 theorem mem_cartierSupport_iff {V : M.Opens} {x : M.functionField} {p : M} :
     p ∈ M.cartierSupport V x ↔ ∃ w, (M.fromSpecStalk (genericPoint M)).fromNormalization w ∉ V ∧
       (M.fromSpecStalk (genericPoint M)).normalization.ord
@@ -115,7 +128,7 @@ theorem isClosed_cartierSupport (V : M.Opens) (x : M.functionField) :
     IsClosed (M.cartierSupport V x) :=
   (M.fromSpecStalk (genericPoint M)).fromNormalization.isClosedMap _ isClosed_closure
 
-/-- The support misses `V`, where the divisor is trivial. -/
+/-- The support misses {lean}`V`, where the divisor is trivial. -/
 theorem cartierSupport_subset_compl (V : M.Opens) (x : M.functionField) :
     M.cartierSupport V x ⊆ (V : Set M)ᶜ := by
   rintro p hp hpV
@@ -133,15 +146,16 @@ theorem cartierSupport_inv (V : M.Opens) (x : M.functionField) :
     M.cartierSupport V x⁻¹ = M.cartierSupport V x := by
   simp [cartierSupport, ord_inv]
 
-/-- The trivial divisor, with local equation `1` everywhere, has empty support. -/
+/-- The trivial divisor, with local equation $`1` everywhere, has empty support. -/
 @[simp]
 theorem cartierSupport_top (x : M.functionField) : M.cartierSupport ⊤ x = ∅ :=
   Set.subset_empty_iff.mp ((cartierSupport_subset_compl ⊤ x).trans (by simp))
 
-/-- **The support of a divisor of zeros.** Let `x` be a nonzero rational function whose inverse is
-regular on `V` and which is regular and vanishes at every point off `V`. Then the support of the
-divisor given by `x` off `V` and `1` on `V` is all of `M ∖ V` (Kresch, arXiv v2 p. 4, for the
-fibre over `0` of a dominant morphism to `ℙ¹`). -/
+/-- *The support of a divisor of zeros.* Let {lean}`x` be a nonzero rational function whose inverse
+is regular on {lean}`V` and which is regular and vanishes at every point off {lean}`V`. Then the
+support of the divisor given by {lean}`x` off {lean}`V` and $`1` on {lean}`V` is all of
+$`M \setminus V` (Kresch, arXiv v2 p. 4, for the fibre over $`0` of a dominant morphism to
+$`\mathbb{P}^1`). -/
 theorem cartierSupport_eq_compl_of_mem_maximalIdeal {V : M.Opens} {x : M.functionField}
     (hx : x ≠ 0)
     (hxV : ∀ p ∈ V, ∃ b : M.presheaf.stalk p, algebraMap _ M.functionField b = x⁻¹)
@@ -174,9 +188,9 @@ theorem cartierSupport_eq_compl_of_mem_maximalIdeal {V : M.Opens} {x : M.functio
   rw [← Scheme.Hom.functionFieldMap_algebraMap_stalk, hc, map_inv₀, ord_inv] at hc'
   omega
 
-/-- If, at every point `q` off `V`, the rational function `x` has nonzero order exactly when its
-pullback has nonzero order at some point of the normalization over `q`, then the support is the
-closure of the points off `V` at which `x` has nonzero order. -/
+/-- If, at every point $`q` off {lean}`V`, the rational function {lean}`x` has nonzero order exactly
+when its pullback has nonzero order at some point of the normalization over $`q`, then the support
+is the closure of the points off {lean}`V` at which {lean}`x` has nonzero order. -/
 private theorem cartierSupport_eq_closure_of_forall_ord_ne_zero_iff [IsLocallyNoetherian M]
     {V : M.Opens} {x : M.functionField}
     (h : ∀ q ∉ V, M.ord x q ≠ 0 ↔ ∃ w, (M.fromSpecStalk (genericPoint M)).fromNormalization w = q ∧
@@ -192,8 +206,8 @@ private theorem cartierSupport_eq_closure_of_forall_ord_ne_zero_iff [IsLocallyNo
     obtain ⟨w, rfl, hw0⟩ := (h q hqV).mp hq0
     exact ⟨w, hqV, hw0, hqp⟩
 
-/-- On a normal scheme, which is its own normalization, the support is the union of the
-components of the Weil divisor: the closure of the points off `V` at which `x` has nonzero order
+/-- On a normal scheme, which is its own normalization, the support is the union of the components
+of the Weil divisor: the closure of the points off {lean}`V` at which {lean}`x` has nonzero order
 (Kresch, Remark 1.2). -/
 theorem cartierSupport_eq_closure [IsLocallyNoetherian M]
     [TauCeti.AlgebraicGeometry.IsNormalScheme M] (V : M.Opens) (x : M.functionField) :
@@ -208,9 +222,10 @@ theorem cartierSupport_eq_closure [IsLocallyNoetherian M]
   · rintro ⟨w, rfl, hw0⟩
     exact hw0
 
-/-- **The support of an effective divisor** (Kresch, Remark 1.2). On an integral scheme locally of
-finite type over a field, if `x` is regular at every point off `V`, the support is the union of the
-components of the Weil divisor: the closure of the points off `V` at which `x` has nonzero order. -/
+/-- *The support of an effective divisor* (Kresch, Remark 1.2). On an integral scheme locally of
+finite type over a field, if {lean}`x` is regular at every point off {lean}`V`, the support is the
+union of the components of the Weil divisor: the closure of the points off {lean}`V` at which
+{lean}`x` has nonzero order. -/
 theorem cartierSupport_eq_closure_of_forall_exists_algebraMap_eq [IsLocallyNoetherian M]
     {k : Type u} [Field k] (s : M ⟶ Spec (.of k)) [LocallyOfFiniteType s] {V : M.Opens}
     {x : M.functionField}
@@ -227,11 +242,13 @@ namespace TauCeti.AlgebraicGeometry
 variable (M : Scheme.{u}) [IsIntegral M]
   [IsLocallyNoetherian (M.fromSpecStalk (genericPoint M)).normalization]
 
-/-- A **`P`-divisor** on an integral scheme `M` (Kresch, Definition 1.4): nonempty opens `U`, `U'`
-covering `M` and a nonzero rational function `x`, its *defining function*, invertible on `U ∩ U'`,
-such that the Cartier divisor `D` given by `x` on `U` and by `1` on `U'` has support, read on the
-normalization, exactly `M ∖ U'`. Since `D` does not depend on the choice of `U`, only its existence
-is recorded. Two `P`-divisors with the same Cartier divisor can differ by their defining
+/-- A *$`P`-divisor* on an integral scheme {lean}`M` (Kresch, Definition 1.4): nonempty opens $`U`,
+{forward (full := TauCeti.AlgebraicGeometry.PDivisor.U')}`U'` covering {lean}`M` and a nonzero
+rational function $`x`, its _defining function_, invertible on $`U \cap U'`, such that the Cartier
+divisor $`D` given by $`x` on $`U` and by $`1` on
+{forward (full := TauCeti.AlgebraicGeometry.PDivisor.U')}`U'` has support, read on the
+normalization, exactly $`M \setminus U'`. Since $`D` does not depend on the choice of $`U`, only its
+existence is recorded. Two $`P`-divisors with the same Cartier divisor can differ by their defining
 functions. -/
 @[ext]
 structure PDivisor where
@@ -240,24 +257,26 @@ structure PDivisor where
   nonempty_U' : (U' : Set M).Nonempty
   /-- The defining function. -/
   definingFunction : M.functionFieldˣ
-  /-- Some nonempty open `U`, on which the divisor is cut out by the defining function, covers `M`
-  together with `U'`, and the defining function is invertible at every point of `U ∩ U'`. -/
+  /-- Some nonempty open $`U`, on which the divisor is cut out by the defining function, covers
+  {lean}`M` together with {name (full := TauCeti.AlgebraicGeometry.PDivisor.U')}`U'`, and the
+  defining function is invertible at every point of $`U \cap U'`. -/
   exists_open : ∃ U : M.Opens, (U : Set M).Nonempty ∧ U ⊔ U' = ⊤ ∧
     ∀ p ∈ U ⊓ U', ∃ a : M.presheaf.stalk p, IsUnit a ∧
       algebraMap _ M.functionField a = definingFunction
-  /-- The support of the divisor is the complement of `U'`. -/
+  /-- The support of the divisor is the complement of
+  {name (full := TauCeti.AlgebraicGeometry.PDivisor.U')}`U'`. -/
   cartierSupport_eq : M.cartierSupport U' definingFunction = (U' : Set M)ᶜ
 
 namespace PDivisor
 
 variable {M} (D : PDivisor M)
 
-/-- The support `|D|` of a `P`-divisor, read on the normalization; it is `M ∖ U'`
-(`TauCeti.AlgebraicGeometry.PDivisor.support_eq_compl`). -/
+/-- The support $`|D|` of a $`P`-divisor, read on the normalization; it is $`M \setminus U'`
+({forward}`TauCeti.AlgebraicGeometry.PDivisor.support_eq_compl`). -/
 noncomputable def support : Set M :=
   M.cartierSupport D.U' D.definingFunction
 
-/-- The support of a `P`-divisor is the complement of the open on which it is trivial. -/
+/-- The support of a $`P`-divisor is the complement of the open on which it is trivial. -/
 theorem support_eq_compl : D.support = (D.U' : Set M)ᶜ :=
   D.cartierSupport_eq
 
@@ -265,15 +284,16 @@ theorem support_eq_compl : D.support = (D.U' : Set M)ᶜ :=
 theorem mem_support_iff {p : M} : p ∈ D.support ↔ p ∉ D.U' := by
   rw [support_eq_compl, Set.mem_compl_iff, SetLike.mem_coe]
 
-/-- The support of a `P`-divisor is closed. -/
+/-- The support of a $`P`-divisor is closed. -/
 theorem isClosed_support : IsClosed D.support :=
   M.isClosed_cartierSupport _ _
 
-/-- **The `P`-divisor of zeros of a function** (Kresch, arXiv v2 p. 4). A nonzero rational
-function `x`, regular on `U`, with inverse regular on `U'`, and vanishing at every point off `U'`,
-is the defining function of a `P`-divisor whose support is `M ∖ U'`, its zero locus. For a dominant
-morphism `M ⟶ ℙ¹`, the pullback of the coordinate on the preimages of `ℙ¹ ∖ ∞` and `ℙ¹ ∖ 0` is an
-example, with support the fibre over `0`. -/
+/-- *The $`P`-divisor of zeros of a function* (Kresch, arXiv v2 p. 4). A nonzero rational function
+{lean}`x`, regular on {lean}`U`, with inverse regular on {name}`U'`, and vanishing at every point
+off {name}`U'`, is the defining function of a $`P`-divisor whose support is $`M \setminus U'`, its
+zero locus. For a dominant morphism $`M \longrightarrow \mathbb{P}^1`, the pullback of the
+coordinate on the preimages of $`\mathbb{P}^1 \setminus \infty` and $`\mathbb{P}^1 \setminus 0` is
+an example, with support the fibre over $`0`. -/
 noncomputable def ofZeroLocus (U U' : M.Opens) (hU : (U : Set M).Nonempty)
     (hU' : (U' : Set M).Nonempty) (hsup : U ⊔ U' = ⊤) (x : M.functionFieldˣ)
     (hxU : ∀ p ∈ U, ∃ a : M.presheaf.stalk p, algebraMap _ M.functionField a = x)

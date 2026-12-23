@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.CartierDivisor.WeilComparison
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.EulerCharacteristic
 
+set_option doc.verso true
+
 /-!
 # Degree of Cartier divisors on a curve
 
@@ -23,7 +25,7 @@ with the Euler-characteristic degree of the associated line bundle.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 6 and Chapter IV, Section 1.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 6 and Chapter IV, Section 1.
 -/
 
 public section
@@ -40,7 +42,7 @@ namespace Scheme.CartierDivisor
 
 variable {X Y : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
 
-/-- The degree of a Cartier divisor relative to `f`, obtained by weighting its orders at
+/-- The degree of a Cartier divisor relative to {lean}`f`, obtained by weighting its orders at
 codimension-one points by their residue degrees. -/
 def relativeDegree (f : X ⟶ Y) : CartierDivisor X →+ ℤ :=
   (SchemeWeilDivisor.relativeDegree f).comp (toWeilDivisorHom : CartierDivisor X →+ _)

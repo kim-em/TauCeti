@@ -8,51 +8,64 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic
 public import TauCeti.AlgebraicGeometry.Cohomology.Trivial
 public import TauCeti.AlgebraicGeometry.Geometrically.GlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology over the field of constants
 
-Let `X` be a scheme over a field `k` whose ring of global functions `κ = Γ(X, 𝒪_X)` is a field,
-for instance a reduced connected scheme universally closed over `k`
-(`AlgebraicGeometry.Scheme.isField_globalSections_of_isReduced_of_connectedSpace`), such as an
-irreducible component of the special fibre of a proper model of a curve with its reduced
-structure. Every cohomology group `Hⁱ(X, M)` is a vector space over `κ`
-(`AlgebraicGeometry.Scheme.Modules.cohomologyModule`), and its `k`-structure is the restriction of
-scalars along `k → κ`. Since `H⁰(X, 𝒪_X) = κ` is one-dimensional over `κ`
-(`AlgebraicGeometry.Scheme.Modules.finrank_globalSections_cohomology_zero_trivial_eq_one`), the
-tower law reads
+Let $`X` be a scheme over a field $`k` whose ring of global functions
+$`\kappa = \Gamma(X, \mathcal{O}_X)` is a field, for instance a reduced connected scheme universally
+closed over $`k`
+({name}`AlgebraicGeometry.Scheme.isField_globalSections_of_isReduced_of_connectedSpace`), such as an
+irreducible component of the special fibre of a proper model of a curve with its reduced structure.
+Every cohomology group $`H^i(X, M)` is a vector space over $`\kappa`
+({name}`AlgebraicGeometry.Scheme.Modules.cohomologyModule`), and its $`k`-structure is the
+restriction of scalars along $`k \to \kappa`. Since $`H^0(X, \mathcal{O}_X) = \kappa` is
+one-dimensional over $`\kappa`
+({name}`AlgebraicGeometry.Scheme.Modules.finrank_globalSections_cohomology_zero_trivial_eq_one`),
+the tower law reads
 
-`dim_k Hⁱ(X, M) = dim_k H⁰(X, 𝒪_X) · dim_κ Hⁱ(X, M)`.
+$`\dim_k H^i(X, M) = \dim_k H^0(X, \mathcal{O}_X) \cdot \dim_{\kappa} H^i(X, M)`.
 
-In particular `dim_k H⁰(X, 𝒪_X) = [κ : k]` divides the `k`-dimension of every cohomology group
-and every truncated Euler characteristic over `k`. For the components `Cᵢ` of the special fibre of
-a regular model this is the weight `wᵢ = [κᵢ : k]` of the numerical type, and the genus of `Cᵢ`
-over its constant field is `gᵢ = dim_{κᵢ} H¹(Cᵢ, 𝒪_{Cᵢ})`, with `dim_k H¹(Cᵢ, 𝒪_{Cᵢ}) = wᵢ gᵢ`.
+In particular $`\dim_k H^0(X, \mathcal{O}_X) = [\kappa : k]` divides the $`k`-dimension of every
+cohomology group and every truncated Euler characteristic over $`k`. For the components $`C_i` of
+the special fibre of a regular model this is the weight $`w_i = [\kappa_i : k]` of the numerical
+type, and the genus of $`C_i` over its constant field is
+$`g_i = \dim_{\kappa_i} H^1(C_i, \mathcal{O}_{C_i})`, with
+$`\dim_k H^1(C_i, \mathcal{O}_{C_i}) = w_i g_i`.
 
-Unlike `AlgebraicGeometry.Scheme.Modules.finrank_cohomology_eq_finrank_mul`, which starts from a
-factorization of the structure morphism through `Spec κ` for a separately given field `κ`, the
-statements here use the canonical action of the global functions on cohomology, so that no
-structure morphism to `Spec Γ(X, 𝒪_X)` has to be chosen. No finiteness hypothesis is needed, since
-both sides use Mathlib's `finrank`, which is zero on an infinite-dimensional space.
+Unlike
+{name (scope := "TauCeti.AlgebraicGeometry.Cohomology.FieldTower")}`AlgebraicGeometry.Scheme.Modules.finrank_cohomology_eq_finrank_mul`,
+which starts from a factorization of the structure morphism through $`\operatorname{Spec} \kappa`
+for a separately given field $`\kappa`, the statements here use the canonical action of the global
+functions on cohomology, so that no structure morphism to
+$`\operatorname{Spec} \Gamma(X, \mathcal{O}_X)` has to be chosen. No finiteness hypothesis is
+needed, since both sides use Mathlib's {name (full := Module.finrank)}`finrank`, which is zero on an
+infinite-dimensional space.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.finiteDimensional_cohomology_zero_trivial_of_universallyClosed`:
-  `H⁰(X, 𝒪_X)` is finite-dimensional for integral schemes universally closed and locally of
-  finite type over a field.
-* `AlgebraicGeometry.Scheme.Modules.finrank_cohomology_eq_finrank_cohomology_zero_trivial_mul`:
-  `dim_k Hⁱ(X, M) = dim_k H⁰(X, 𝒪_X) · dim_κ Hⁱ(X, M)` when `κ = Γ(X, 𝒪_X)` is a field.
-* `AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_trivial_dvd_finrank_cohomology` and
-  `AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_trivial_dvd_eulerCharBelow`: the
-  resulting divisibilities.
-* `AlgebraicGeometry.Scheme.Modules.eulerCharBelow_mul_finrank_cohomology_zero_trivial`: for two
-  unrelated structures of `X` over fields `k` and `κ`,
-  `χ_k(M) · dim_κ H⁰(X, 𝒪_X) = dim_k H⁰(X, 𝒪_X) · χ_κ(M)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finiteDimensional_cohomology_zero_trivial_of_universallyClosed`:
+  $`H^0(X, \mathcal{O}_X)` is finite-dimensional for integral schemes universally closed and locally
+  of finite type over a field.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finrank_cohomology_eq_finrank_cohomology_zero_trivial_mul`:
+  $`\dim_k H^i(X, M) = \dim_k H^0(X, \mathcal{O}_X) \cdot \dim_{\kappa} H^i(X, M)` when
+  $`\kappa = \Gamma(X, \mathcal{O}_X)` is a field.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_trivial_dvd_finrank_cohomology`
+  and
+  {forward}`AlgebraicGeometry.Scheme.Modules.finrank_cohomology_zero_trivial_dvd_eulerCharBelow`:
+  the resulting divisibilities.
+* {forward}`AlgebraicGeometry.Scheme.Modules.eulerCharBelow_mul_finrank_cohomology_zero_trivial`:
+  for two unrelated structures of $`X` over fields $`k` and $`\kappa`,
+  $`\chi_k(M) \cdot \dim_{\kappa} H^0(X, \mathcal{O}_X) = \dim_k H^0(X, \mathcal{O}_X) \cdot \chi_{\kappa}(M)`.
 
 ## References
 
 * [The Stacks Project, Section 55.8](https://stacks.math.columbia.edu/tag/0C6Y), for the weights
-  `wᵢ = [κᵢ : k]` and genera `gᵢ = dim_{κᵢ} H¹(Cᵢ, 𝒪_{Cᵢ})` of the components of a numerical type.
+  $`w_i = [\kappa_i : k]` and genera $`g_i = \dim_{\kappa_i} H^1(C_i, \mathcal{O}_{C_i})` of the
+  components of a numerical type.
 -/
 
 public section
@@ -83,9 +96,10 @@ theorem finiteDimensional_cohomology_zero_trivial_of_universallyClosed (X : Sche
   exact Module.Finite.equiv ((trivialCohomologyBaseLinearEquiv k X 0).trans
     (cohomologyZeroBaseLinearEquiv k X M)).symm
 
-/-- **The tower law over the constant field.** If the ring `κ = Γ(X, 𝒪_X)` of global functions of
-a scheme over a field `k` is a field, then `dim_k Hⁱ(X, M) = dim_k H⁰(X, 𝒪_X) · dim_κ Hⁱ(X, M)` for
-every sheaf of modules `M` and every degree `i`. -/
+/-- *The tower law over the constant field.* If the ring $`\kappa = \Gamma(X, \mathcal{O}_X)` of
+global functions of a scheme over a field {lean}`k` is a field, then
+$`\dim_k H^i(X, M) = \dim_k H^0(X, \mathcal{O}_X) \cdot \dim_{\kappa} H^i(X, M)` for every sheaf of
+modules {lean}`M` and every degree {lean}`i`. -/
 theorem finrank_cohomology_eq_finrank_cohomology_zero_trivial_mul
     (hX : IsField Γ(X, ⊤)) (M : X.Modules) (i : ℕ) :
     finrank k (Cohomology M i) =
@@ -101,15 +115,16 @@ theorem finrank_cohomology_eq_finrank_cohomology_zero_trivial_mul
     ← Module.finrank_mul_finrank k Γ(X, ⊤) (Cohomology (InvertibleSheaf.trivial X).obj 0),
     finrank_globalSections_cohomology_zero_trivial_eq_one, mul_one]
 
-/-- If the global functions of a scheme over a field `k` form a field, then `dim_k H⁰(X, 𝒪_X)`
-divides the dimension over `k` of every cohomology group of every sheaf of modules. -/
+/-- If the global functions of a scheme over a field {lean}`k` form a field, then
+$`\dim_k H^0(X, \mathcal{O}_X)` divides the dimension over {lean}`k` of every cohomology group of
+every sheaf of modules. -/
 theorem finrank_cohomology_zero_trivial_dvd_finrank_cohomology
     (hX : IsField Γ(X, ⊤)) (M : X.Modules) (i : ℕ) :
     finrank k (Cohomology (InvertibleSheaf.trivial X).obj 0) ∣ finrank k (Cohomology M i) :=
   ⟨_, finrank_cohomology_eq_finrank_cohomology_zero_trivial_mul k hX M i⟩
 
-/-- If the global functions of a scheme over a field `k` form a field, then `dim_k H⁰(X, 𝒪_X)`
-divides every truncated Euler characteristic over `k`. -/
+/-- If the global functions of a scheme over a field {lean}`k` form a field, then
+$`\dim_k H^0(X, \mathcal{O}_X)` divides every truncated Euler characteristic over {lean}`k`. -/
 theorem finrank_cohomology_zero_trivial_dvd_eulerCharBelow
     (hX : IsField Γ(X, ⊤)) (M : X.Modules) (n : ℕ) :
     (finrank k (Cohomology (InvertibleSheaf.trivial X).obj 0) : ℤ) ∣ eulerCharBelow k X M n := by
@@ -122,11 +137,13 @@ theorem finrank_cohomology_zero_trivial_dvd_eulerCharBelow
 
 variable (κ : Type u) [Field κ] [X.Over (Spec (.of κ))]
 
-/-- **Truncated Euler characteristics over two base fields.** If the global functions of `X` form
-a field, then for two structures of `X` over fields `k` and `κ`, which need not be related,
-`χ_k(M) · dim_κ H⁰(X, 𝒪_X) = dim_k H⁰(X, 𝒪_X) · χ_κ(M)` for every truncation. Both sides are
-`dim_k H⁰(X, 𝒪_X) · dim_κ H⁰(X, 𝒪_X)` times the truncated Euler characteristic over the
-constant field `Γ(X, 𝒪_X)`. -/
+/-- *Truncated Euler characteristics over two base fields.* If the global functions of {lean}`X`
+form a field, then for two structures of {lean}`X` over fields {lean}`k` and {lean}`κ`, which need
+not be related,
+$`\chi_k(M) \cdot \dim_{\kappa} H^0(X, \mathcal{O}_X) = \dim_k H^0(X, \mathcal{O}_X) \cdot \chi_{\kappa}(M)`
+for every truncation. Both sides are
+$`\dim_k H^0(X, \mathcal{O}_X) \cdot \dim_{\kappa} H^0(X, \mathcal{O}_X)` times the truncated Euler
+characteristic over the constant field $`\Gamma(X, \mathcal{O}_X)`. -/
 theorem eulerCharBelow_mul_finrank_cohomology_zero_trivial
     (hX : IsField Γ(X, ⊤)) (M : X.Modules) (n : ℕ) :
     eulerCharBelow k X M n * finrank κ (Cohomology (InvertibleSheaf.trivial X).obj 0) =

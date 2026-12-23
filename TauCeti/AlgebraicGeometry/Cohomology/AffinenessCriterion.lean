@@ -17,46 +17,55 @@ import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.AlgebraicGeometry.VectorBundle.Free.Basic
 import TauCeti.CategoryTheory.Thin
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre's criterion for affineness
 
-A quasi-compact scheme `X` on which every quasi-coherent ideal sheaf has vanishing first
+A quasi-compact scheme $`X` on which every quasi-coherent ideal sheaf has vanishing first
 cohomology is affine: Stacks, Lemma 30.3.1 (01XF), (2) implies (1). The proof has three steps.
 
-* Every closed point `x` of `X` lies in an affine basic open `X_f` of a global function `f`
-  (`AlgebraicGeometry.Scheme.exists_isAffineOpen_basicOpen_mem_of_isClosed`). Choose an affine
-  open `U ∋ x`, and let `Z = (X ∖ U) ∪ {x}`, a closed subset in which `{x}` is open and closed.
-  With `I` the vanishing ideal of `Z`, the sequence `0 ⟶ I ⟶ 𝒪_X ⟶ i_* 𝒪_Z ⟶ 0` and
-  `H¹(X, I) = 0` lift the global function on `Z` that is `1` at `x` and `0` on `X ∖ U` to a global
-  function `f` on `X`. Then `x ∈ X_f ⊆ U`, so `X_f` is a basic open of the affine open `U`.
-* A quasi-coherent submodule `M` of a finite free module `𝒪_X^n` has `H¹(X, M) = 0`
-  (`AlgebraicGeometry.Scheme.subsingleton_cohomology_one_of_idealSheaf_of_comp_eq_zero_imp`,
-  stated for `M` with finitely many jointly injective morphisms to `𝒪_X`). By induction on `n`:
-  the image of `M` under the last coordinate is a quasi-coherent ideal sheaf `I`, the kernel of
-  `M ⟶ I` is a submodule of `𝒪_X^{n-1}`, and the long exact sequence concludes.
-* Since `X` is quasi-compact, finitely many such `X_{fᵢ}` cover `X` (every point specializes to a
-  closed point). Then `(gᵢ) ↦ Σ fᵢ gᵢ` is an epimorphism `⨁ᵢ 𝒪_X ⟶ 𝒪_X` whose kernel is a
-  quasi-coherent submodule of `⨁ᵢ 𝒪_X`, so the vanishing of its first cohomology lifts `1` to
-  global functions `gᵢ` with `Σ fᵢ gᵢ = 1`. A scheme covered by affine basic opens of global
-  functions generating the unit ideal is affine
-  (`AlgebraicGeometry.isAffine_of_isAffineOpen_basicOpen`).
+* Every closed point $`x` of $`X` lies in an affine basic open $`X_f` of a global function $`f`
+  ({forward}`AlgebraicGeometry.Scheme.exists_isAffineOpen_basicOpen_mem_of_isClosed`). Choose an
+  affine open $`U \ni x`, and let $`Z = (X \setminus U) \cup \{x\}`, a closed subset in which
+  $`\{x\}` is open and closed. With $`I` the vanishing ideal of $`Z`, the sequence
+  $`0 \longrightarrow I \longrightarrow \mathcal{O}_X \longrightarrow i_* \mathcal{O}_Z \longrightarrow 0`
+  and $`H^1(X, I) = 0` lift the global function on $`Z` that is $`1` at $`x` and $`0` on
+  $`X \setminus U` to a global function $`f` on $`X`. Then $`x \in X_f \subseteq U`, so $`X_f` is a
+  basic open of the affine open $`U`.
+* A quasi-coherent submodule $`M` of a finite free module $`\mathcal{O}_X^n` has $`H^1(X, M) = 0`
+  ({forward}`AlgebraicGeometry.Scheme.subsingleton_cohomology_one_of_idealSheaf_of_comp_eq_zero_imp`,
+  stated for $`M` with finitely many jointly injective morphisms to $`\mathcal{O}_X`). By induction
+  on $`n`: the image of $`M` under the last coordinate is a quasi-coherent ideal sheaf $`I`, the
+  kernel of $`M \longrightarrow I` is a submodule of $`\mathcal{O}_X^{n-1}`, and the long exact
+  sequence concludes.
+* Since $`X` is quasi-compact, finitely many such $`X_{f_i}` cover $`X` (every point specializes to
+  a closed point). Then $`(g_i) \mapsto \Sigma f_i g_i` is an epimorphism
+  $`\bigoplus_i \mathcal{O}_X \longrightarrow \mathcal{O}_X` whose kernel is a quasi-coherent
+  submodule of $`\bigoplus_i \mathcal{O}_X`, so the vanishing of its first cohomology lifts $`1` to
+  global functions $`g_i` with $`\Sigma f_i g_i = 1`. A scheme covered by affine basic opens of
+  global functions generating the unit ideal is affine
+  ({name}`AlgebraicGeometry.isAffine_of_isAffineOpen_basicOpen`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_isAffineOpen_basicOpen_mem_of_isClosed`: if `H¹(X, I) = 0` for
-  every ideal sheaf `I`, every closed point lies in an affine basic open of a global function.
-* `AlgebraicGeometry.Scheme.isAffine_of_subsingleton_cohomology_one_idealSheaf`: **Serre's
-  criterion**, a quasi-compact scheme with `H¹(X, I) = 0` for every quasi-coherent ideal sheaf `I`
+* {forward}`AlgebraicGeometry.Scheme.exists_isAffineOpen_basicOpen_mem_of_isClosed`: if
+  $`H^1(X, I) = 0` for every ideal sheaf $`I`, every closed point lies in an affine basic open of a
+  global function.
+* {forward}`AlgebraicGeometry.Scheme.isAffine_of_subsingleton_cohomology_one_idealSheaf`: *Serre's
+  criterion*, a quasi-compact scheme with $`H^1(X, I) = 0` for every quasi-coherent ideal sheaf $`I`
   is affine.
-* `AlgebraicGeometry.Scheme.isAffine_tfae`: the three conditions (affine, `H¹` of quasi-coherent
-  ideal sheaves vanishes, higher cohomology of quasi-coherent modules vanishes) are equivalent,
-  using the converse `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine`.
+* {forward}`AlgebraicGeometry.Scheme.isAffine_tfae`: the three conditions (affine, $`H^1` of
+  quasi-coherent ideal sheaves vanishes, higher cohomology of quasi-coherent modules vanishes) are
+  equivalent, using the converse
+  {name}`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine`.
 
 ## References
 
 * The Stacks Project, Lemma 30.3.1 (01XF).
-* R. Hartshorne, *Algebraic Geometry*, Theorem III.3.7.
+* R. Hartshorne, _Algebraic Geometry_, Theorem III.3.7.
 -/
 
 public section
@@ -71,9 +80,9 @@ open Scheme.Modules TauCeti.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- If the first cohomology of every ideal sheaf on `X` vanishes, every closed point `x` of `X`
-lies in the basic open `X_f` of a global function `f` with `X_f` affine. Stacks, proof of
-Lemma 30.3.1 (01XF). -/
+/-- If the first cohomology of every ideal sheaf on {lean}`X` vanishes, every closed point {lean}`x`
+of {lean}`X` lies in the basic open $`X_f` of a global function $`f` with $`X_f` affine. Stacks,
+proof of Lemma 30.3.1 (01XF). -/
 theorem exists_isAffineOpen_basicOpen_mem_of_isClosed (X : Scheme.{u})
     (h : ∀ I : X.IdealSheafData, Subsingleton (Cohomology I.sheaf 1)) {x : X}
     (hx : IsClosed ({x} : Set X)) :
@@ -106,10 +115,10 @@ theorem exists_isAffineOpen_basicOpen_mem_of_isClosed (X : Scheme.{u})
   have := hU.basicOpen (X.presheaf.map (homOfLE le_top : U ⟶ ⊤).op g)
   rwa [basicOpen_res, inf_eq_right.mpr hle] at this
 
-/-- If the first cohomology of every quasi-coherent ideal sheaf on `X` vanishes, so does that of
-every quasi-coherent `𝒪_X`-module `M` with finitely many jointly injective morphisms
-`φ i : M ⟶ 𝒪_X`, that is, of every quasi-coherent submodule of a finite free module. Stacks,
-proof of Lemma 30.3.1 (01XF). -/
+/-- If the first cohomology of every quasi-coherent ideal sheaf on {lean}`X` vanishes, so does that
+of every quasi-coherent $`\mathcal{O}_X`-module {lean}`M` with finitely many jointly injective
+morphisms $`\varphi i : M \longrightarrow \mathcal{O}_X`, that is, of every quasi-coherent submodule
+of a finite free module. Stacks, proof of Lemma 30.3.1 (01XF). -/
 theorem subsingleton_cohomology_one_of_idealSheaf_of_comp_eq_zero_imp
     (h : ∀ I : X.IdealSheafData, Subsingleton (Cohomology I.sheaf 1)) {ι : Type*} [Finite ι]
     (M : X.Modules) [M.IsQuasicoherent] (φ : ι → (M ⟶ Scheme.Modules.unit X))
@@ -143,7 +152,7 @@ theorem subsingleton_cohomology_one_of_idealSheaf_of_comp_eq_zero_imp
       | some i => by rw [Category.assoc]; exact hg i
     exact zero_of_comp_mono _ hg'
 
-/-- **Serre's criterion for affineness.** A quasi-compact scheme on which the first cohomology of
+/-- *Serre's criterion for affineness.* A quasi-compact scheme on which the first cohomology of
 every quasi-coherent ideal sheaf vanishes is affine. Stacks, Lemma 30.3.1 (01XF). -/
 theorem isAffine_of_subsingleton_cohomology_one_idealSheaf (X : Scheme.{u}) [CompactSpace X]
     (h : ∀ I : X.IdealSheafData, Subsingleton (Cohomology I.sheaf 1)) :
@@ -191,10 +200,10 @@ theorem isAffine_of_subsingleton_cohomology_one_idealSheaf (X : Scheme.{u}) [Com
     exact h1
   exact isAffine_of_isAffineOpen_basicOpen _ hspan fun _ ⟨i, hi⟩ ↦ hi ▸ haff i
 
-/-- **Serre's criterion for affineness**, as equivalent conditions on a quasi-compact scheme `X`:
-`X` is affine; the first cohomology of every quasi-coherent ideal sheaf vanishes; all higher
-cohomology of every quasi-coherent `𝒪_X`-module vanishes. Stacks, Lemmas 30.3.1 (01XF) and 30.2.2
-(01XB). -/
+/-- *Serre's criterion for affineness*, as equivalent conditions on a quasi-compact scheme
+{lean}`X`: {lean}`X` is affine; the first cohomology of every quasi-coherent ideal sheaf vanishes;
+all higher cohomology of every quasi-coherent $`\mathcal{O}_X`-module vanishes. Stacks, Lemmas
+30.3.1 (01XF) and 30.2.2 (01XB). -/
 theorem isAffine_tfae (X : Scheme.{u}) [CompactSpace X] :
     List.TFAE [IsAffine X,
       ∀ I : X.IdealSheafData, Subsingleton (Cohomology I.sheaf 1),

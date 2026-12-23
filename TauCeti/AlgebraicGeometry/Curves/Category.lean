@@ -9,48 +9,52 @@ public import TauCeti.AlgebraicGeometry.Curves.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.CodimensionOnePoint
 public import TauCeti.FieldTheory.FunctionField.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of regular proper curves and the function-field functor
 
-A regular proper curve over a field `k` is a curve over `k` (an integral scheme, proper and of
-dimension one over `k`) whose local rings at its codimension-one points, its closed points, are
-discrete valuation rings. With the dominant `k`-morphisms as morphisms these curves form a
+A regular proper curve over a field $`k` is a curve over $`k` (an integral scheme, proper and of
+dimension one over $`k`) whose local rings at its codimension-one points, its closed points, are
+discrete valuation rings. With the dominant $`k`-morphisms as morphisms these curves form a
 category, the geometric side of the anti-equivalence with algebraic function fields of one
-variable over `k`.
+variable over $`k`.
 
 Taking function fields is a contravariant functor from this category to the category
-`TauCeti.FunctionFieldCat k` of algebraic function fields over `k`: a curve goes to its function
-field `k(X)`, an algebraic function field by `AlgebraicGeometry.Scheme.IsCurveOver.isFunctionField`,
-and a dominant `k`-morphism `f : X ⟶ Y` to the pullback of rational functions
-`f^* : k(Y) → k(X)`, a `k`-algebra homomorphism by
-`AlgebraicGeometry.Scheme.Hom.functionFieldAlgHom`.
+{name}`TauCeti.FunctionFieldCat` $`k` of algebraic function fields over $`k`: a curve goes to its
+function field $`k(X)`, an algebraic function field by
+{name}`AlgebraicGeometry.Scheme.IsCurveOver.isFunctionField`, and a dominant $`k`-morphism
+$`f : X \longrightarrow Y` to the pullback of rational functions $`f^* : k(Y) \to k(X)`, a
+$`k`-algebra homomorphism by {name}`AlgebraicGeometry.Scheme.Hom.functionFieldAlgHom`.
 
-A regular projective curve over `k` is an integral scheme of dimension one, projective over `k` in
-the sense of `AlgebraicGeometry.Scheme.IsProjectiveOver`, whose local rings at its codimension-one
-points are discrete valuation rings. A projective scheme is proper, so a regular projective curve
-is a regular proper curve, and the regular projective curves form a full subcategory of the regular
-proper curves. Every regular proper curve is projective
-(`AlgebraicGeometry.Scheme.isProjectiveOver_of_isCurveOver`), so this inclusion is an equivalence
-(`TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat.equivRegularProperCurveCat`).
+A regular projective curve over $`k` is an integral scheme of dimension one, projective over $`k` in
+the sense of {name}`AlgebraicGeometry.Scheme.IsProjectiveOver`, whose local rings at its
+codimension-one points are discrete valuation rings. A projective scheme is proper, so a regular
+projective curve is a regular proper curve, and the regular projective curves form a full
+subcategory of the regular proper curves. Every regular proper curve is projective
+({name (scope := "TauCeti.AlgebraicGeometry.Curves.Projectivity")}`AlgebraicGeometry.Scheme.isProjectiveOver_of_isCurveOver`),
+so this inclusion is an equivalence
+({name (scope := "TauCeti.AlgebraicGeometry.Curves.TwoChartModel.AntiEquivalence")}`TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat.equivRegularProperCurveCat`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat k`: the category of regular proper curves
-  over `k` with dominant `k`-morphisms.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.isoMk`: an isomorphism of regular proper curves
-  from an isomorphism of schemes over `k`.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.functionFieldFunctor`: the contravariant
-  function-field functor `X ↦ k(X)`.
-* `TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat k`: the category of regular projective
-  curves over `k` with dominant `k`-morphisms.
-* `TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat.toRegularProperCurveCat`: the fully faithful
-  functor regarding a regular projective curve as a regular proper curve.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProperCurveCat` $`k`: the category of regular proper
+  curves over $`k` with dominant $`k`-morphisms.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProperCurveCat.isoMk`: an isomorphism of regular proper
+  curves from an isomorphism of schemes over $`k`.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProperCurveCat.functionFieldFunctor`: the contravariant
+  function-field functor $`X \mapsto k(X)`.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat` $`k`: the category of regular
+  projective curves over $`k` with dominant $`k`-morphisms.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat.toRegularProperCurveCat`: the fully
+  faithful functor regarding a regular projective curve as a regular proper curve.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Section I.6.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Section I.6.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Appendix B.
 -/
 
@@ -62,9 +66,9 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- The category of regular proper curves over a field `k`: curves over `k` (integral schemes,
-proper and of dimension one over `k`) whose local rings at the codimension-one points are discrete
-valuation rings, with the dominant `k`-morphisms as morphisms. -/
+/-- The category of regular proper curves over a field {lean}`k`: curves over {lean}`k` (integral
+schemes, proper and of dimension one over {lean}`k`) whose local rings at the codimension-one points
+are discrete valuation rings, with the dominant {lean}`k`-morphisms as morphisms. -/
 structure RegularProperCurveCat (k : Type u) [Field k] where
   /-- The underlying scheme. -/
   toScheme : Scheme.{u}
@@ -80,14 +84,15 @@ namespace RegularProperCurveCat
 
 variable {k : Type u} [Field k]
 
-/-- The object of `RegularProperCurveCat k` given by a curve over `k` whose local rings at the
-codimension-one points are discrete valuation rings. -/
+/-- The object of {lean}`RegularProperCurveCat k` given by a curve over {lean}`k` whose local rings
+at the codimension-one points are discrete valuation rings. -/
 abbrev of (X : Scheme.{u}) [X.Over (Spec (.of k))] [X.IsCurveOver k]
     [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk y.val)] :
     RegularProperCurveCat k :=
   ⟨X⟩
 
-/-- The type of morphisms in `RegularProperCurveCat k`: the dominant `k`-morphisms of schemes. -/
+/-- The type of morphisms in {lean}`RegularProperCurveCat k`: the dominant {lean}`k`-morphisms of
+schemes. -/
 @[ext]
 structure Hom (X Y : RegularProperCurveCat k) where
   /-- The underlying morphism of schemes. -/
@@ -115,8 +120,8 @@ lemma comp_hom {X Y Z : RegularProperCurveCat k} (f : X ⟶ Y) (g : Y ⟶ Z) :
 lemma hom_ext {X Y : RegularProperCurveCat k} {f g : X ⟶ Y} (h : f.hom = g.hom) : f = g :=
   Hom.ext h
 
-/-- An isomorphism of regular proper curves over `k` from an isomorphism of the underlying schemes
-over `k`. -/
+/-- An isomorphism of regular proper curves over {lean}`k` from an isomorphism of the underlying
+schemes over {lean}`k`. -/
 def isoMk {X Y : RegularProperCurveCat k} (e : X.toScheme ≅ Y.toScheme)
     [e.hom.IsOver (Spec (.of k))] : X ≅ Y where
   hom := ⟨e.hom⟩
@@ -135,9 +140,10 @@ lemma isoMk_inv_hom {X Y : RegularProperCurveCat k} (e : X.toScheme ≅ Y.toSche
   (rfl)
 
 variable (k) in
-/-- **The function-field functor**: the contravariant functor from regular proper curves over `k`
-to algebraic function fields over `k` sending a curve `X` to its function field `k(X)` and a
-dominant `k`-morphism `f : X ⟶ Y` to the pullback of rational functions `f^* : k(Y) → k(X)`. -/
+/-- *The function-field functor*: the contravariant functor from regular proper curves over
+{lean}`k` to algebraic function fields over {lean}`k` sending a curve $`X` to its function field
+$`k(X)` and a dominant {lean}`k`-morphism $`f : X \longrightarrow Y` to the pullback of rational
+functions $`f^* : k(Y) \to k(X)`. -/
 @[simps obj]
 noncomputable def functionFieldFunctor : RegularProperCurveCat k ⥤ (FunctionFieldCat k)ᵒᵖ where
   obj X := op (.of X.toScheme.functionField Scheme.IsCurveOver.isFunctionField)
@@ -149,7 +155,7 @@ noncomputable def functionFieldFunctor : RegularProperCurveCat k ⥤ (FunctionFi
     refine Quiver.Hom.unop_inj (FunctionFieldCat.hom_ext ?_)
     simp
 
-/-- The function-field functor sends a dominant `k`-morphism to the pullback of rational
+/-- The function-field functor sends a dominant {lean}`k`-morphism to the pullback of rational
 functions along it. -/
 @[simp]
 lemma functionFieldFunctor_map_unop_hom {X Y : RegularProperCurveCat k} (f : X ⟶ Y) :
@@ -158,9 +164,9 @@ lemma functionFieldFunctor_map_unop_hom {X Y : RegularProperCurveCat k} (f : X �
 
 end RegularProperCurveCat
 
-/-- The category of regular projective curves over a field `k`: integral schemes of dimension one,
-projective over `k`, whose local rings at the codimension-one points are discrete valuation rings,
-with the dominant `k`-morphisms as morphisms. -/
+/-- The category of regular projective curves over a field {lean}`k`: integral schemes of dimension
+one, projective over {lean}`k`, whose local rings at the codimension-one points are discrete
+valuation rings, with the dominant {lean}`k`-morphisms as morphisms. -/
 structure RegularProjectiveCurveCat (k : Type u) [Field k] where
   /-- The underlying scheme. -/
   toScheme : Scheme.{u}
@@ -183,18 +189,19 @@ variable {k : Type u} [Field k]
 instance isCurveOver (X : RegularProjectiveCurveCat k) : X.toScheme.IsCurveOver k :=
   Scheme.isCurveOver_iff.2 ⟨inferInstance, inferInstance, X.topologicalKrullDim_eq_one⟩
 
-/-- Regular projective curves over `k` form a category, with the dominant `k`-morphisms of the
-underlying regular proper curves as morphisms. -/
+/-- Regular projective curves over {lean}`k` form a category, with the dominant {lean}`k`-morphisms
+of the underlying regular proper curves as morphisms. -/
 instance : Category (RegularProjectiveCurveCat k) :=
   inferInstanceAs <| Category <|
     InducedCategory (RegularProperCurveCat k) fun X : RegularProjectiveCurveCat k ↦
       RegularProperCurveCat.of X.toScheme
 
 variable (k) in
-/-- The functor regarding a regular projective curve as a regular proper curve. It is fully
-faithful (`RegularProjectiveCurveCat.fullyFaithfulToRegularProperCurveCat`) and an equivalence,
+/-- The functor regarding a regular projective curve as a regular proper curve. It is fully faithful
+({forward}`RegularProjectiveCurveCat.fullyFaithfulToRegularProperCurveCat`) and an equivalence,
 since every regular proper curve is projective
-(`RegularProjectiveCurveCat.equivRegularProperCurveCat`). -/
+({name (scope := "TauCeti.AlgebraicGeometry.Curves.TwoChartModel.AntiEquivalence") (full := TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat.equivRegularProperCurveCat)}`RegularProjectiveCurveCat.equivRegularProperCurveCat`).
+-/
 def toRegularProperCurveCat : RegularProjectiveCurveCat k ⥤ RegularProperCurveCat k :=
   inducedFunctor fun X : RegularProjectiveCurveCat k ↦ RegularProperCurveCat.of X.toScheme
 

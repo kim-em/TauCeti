@@ -10,64 +10,72 @@ public import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothing nodes of dual graphs
 
-Smoothing a node of a nodal curve replaces the local equation `xy = 0` by `xy = t` with `t ≠ 0`.
-The two branches of the node then become one annulus, so the components carrying them merge into
-one component. Smoothing a set `S` of nodes therefore glues together the components joined by the
-nodes in `S`; the remaining nodes stay nodes, and the markings stay on the component they lay on.
+Smoothing a node of a nodal curve replaces the local equation $`xy = 0` by $`xy = t` with
+$`t \ne 0`. The two branches of the node then become one annulus, so the components carrying them
+merge into one component. Smoothing a set $`S` of nodes therefore glues together the components
+joined by the nodes in $`S`; the remaining nodes stay nodes, and the markings stay on the component
+they lay on.
 
-This file describes the effect on dual graphs. For a finite set `S` of edges of a dual graph `G`:
+This file describes the effect on dual graphs. For a finite set $`S` of edges of a dual graph $`G`:
 
-* `TauCeti.DualGraph.SmoothingRel G S` relates the two endpoints of every edge in `S`, and
-  `TauCeti.DualGraph.smoothingVertex G S` sends a vertex of `G` to its class in the quotient by
-  the equivalence relation it generates.
-* `TauCeti.DualGraph.smoothingComponent G S x` is the part of `G` that is smoothed into the class
-  `x`: the vertices in `x`, the edges of `S` joining them and the markings on them. It is
-  connected, so it is a dual graph.
-* `TauCeti.DualGraph.smoothing G S` is the dual graph of the smoothed curve. Its vertices are the
-  classes, its edges are the edges of `G` outside `S`, and the genus of the class `x` is the
-  arithmetic genus of `smoothingComponent G S x`: a smoothed component is a smoothing of that
-  subcurve, and smoothing preserves arithmetic genus.
+* {forward_lean}`TauCeti.DualGraph.SmoothingRel G S` relates the two endpoints of every edge in
+  $`S`, and {forward_lean}`TauCeti.DualGraph.smoothingVertex G S` sends a vertex of $`G` to its
+  class in the quotient by the equivalence relation it generates.
+* {forward_lean}`TauCeti.DualGraph.smoothingComponent G S x` is the part of $`G` that is smoothed
+  into the class $`x`: the vertices in $`x`, the edges of $`S` joining them and the markings on
+  them. It is connected, so it is a dual graph.
+* {forward_lean}`TauCeti.DualGraph.smoothing G S` is the dual graph of the smoothed curve. Its
+  vertices are the classes, its edges are the edges of $`G` outside $`S`, and the genus of the class
+  $`x` is the arithmetic genus of
+  {forward_lean (ns := TauCeti.DualGraph.IsStable)}`smoothingComponent G S x`: a smoothed component
+  is a smoothing of that subcurve, and smoothing preserves arithmetic genus.
 
 ## Main results
 
-* `TauCeti.DualGraph.genus_smoothing_add_card`: the genus of a smoothed component is
-  `∑ g(v) + #(S-edges in x) + 1 - #(vertices in x)`, summing over the vertices `v` in `x`.
-* `TauCeti.DualGraph.arithmeticGenus_smoothing`: smoothing preserves the arithmetic genus
-  `∑ g(v) + b₁` of the graph.
-* `TauCeti.DualGraph.genus_smoothing_singleton_of_ne` and
-  `TauCeti.DualGraph.genus_smoothing_singleton_of_eq`: smoothing one node joining two different
-  components gives a component whose genus is the sum of theirs, and smoothing a self-node raises
-  the genus of its component by one.
-* `TauCeti.DualGraph.genus_smoothing_of_forall_endpoint_ne`: components meeting no node of `S`
-  are untouched.
-* `TauCeti.DualGraph.genus_smoothing_univ`: smoothing every node gives a smooth curve whose genus
-  is the arithmetic genus of `G`.
-* `TauCeti.DualGraph.smoothingVertex_compl_singleton_endpoint_ne`: if the first Betti number
-  vanishes, every node is separating: smoothing all the other nodes leaves its two branches in
-  different classes.
-* `TauCeti.DualGraph.logCanonicalDegree_smoothing`: the log-canonical degree of a smoothed
+* {forward}`TauCeti.DualGraph.genus_smoothing_add_card`: the genus of a smoothed component is
+  $`\sum g(v) + \#(S\text{-edges in } x) + 1 - \#(\text{vertices in } x)`, summing over the vertices
+  $`v` in $`x`.
+* {forward}`TauCeti.DualGraph.arithmeticGenus_smoothing`: smoothing preserves the arithmetic genus
+  $`\sum g(v) + b_1` of the graph.
+* {forward}`TauCeti.DualGraph.genus_smoothing_singleton_of_ne` and
+  {forward}`TauCeti.DualGraph.genus_smoothing_singleton_of_eq`: smoothing one node joining two
+  different components gives a component whose genus is the sum of theirs, and smoothing a self-node
+  raises the genus of its component by one.
+* {forward}`TauCeti.DualGraph.genus_smoothing_of_forall_endpoint_ne`: components meeting no node of
+  $`S` are untouched.
+* {forward}`TauCeti.DualGraph.genus_smoothing_univ`: smoothing every node gives a smooth curve whose
+  genus is the arithmetic genus of $`G`.
+* {forward}`TauCeti.DualGraph.smoothingVertex_compl_singleton_endpoint_ne`: if the first Betti
+  number vanishes, every node is separating: smoothing all the other nodes leaves its two branches
+  in different classes.
+* {forward}`TauCeti.DualGraph.logCanonicalDegree_smoothing`: the log-canonical degree of a smoothed
   component is the sum of the log-canonical degrees of the components it is made of. Hence
-  smoothing preserves stability and semistability (`TauCeti.DualGraph.IsStable.smoothing`,
-  `TauCeti.DualGraph.IsSemistable.smoothing`).
+  smoothing preserves stability and semistability ({forward}`TauCeti.DualGraph.IsStable.smoothing`,
+  {forward}`TauCeti.DualGraph.IsSemistable.smoothing`).
 
 A different way to remove a node is to cut it open into two markings, which undoes clutching; its
-effect on the invariants is computed in `TauCeti.AlgebraicGeometry.Curves.DualGraph.Clutching`.
+effect on the invariants is computed in
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.DualGraph.Clutching`.
 
 ## Implementation notes
 
-The quotient is `Quot (SmoothingRel G S)`. It is finite because `G.Vertex` is, and it is given the
-classical decidable equality. The edges of the smoothing are the subtype `{e // e ∉ S}`.
+The quotient is {forward_lean (ns := TauCeti.DualGraph.IsStable)}`Quot (SmoothingRel G S)`. It is
+finite because {name}`TauCeti.DualGraph.Vertex` of $`G` is, and it is given the classical decidable
+equality. The edges of the smoothing are the subtype $`\{e \mid e \notin S\}`.
 
 ## References
 
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*,
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_,
   Chapter X, for nodal curves and their dual graphs.
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*, J. Eur.
-  Math. Soc. 8 (2006), 611–699, for nodal Riemann surfaces and the smoothing `xy = t` of their
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_, J. Eur.
+  Math. Soc. 8 (2006), 611–699, for nodal Riemann surfaces and the smoothing $`xy = t` of their
   nodes.
 -/
 
@@ -85,13 +93,14 @@ variable {ι : Type v} (G : DualGraph.{u} ι) (S : Finset G.Edge)
 
 /-! ### The components of a smoothing -/
 
-/-- The relation joining the two endpoints of each edge in `S`. When the nodes in `S` are
-smoothed, the components related by its equivalence closure merge into one component. -/
+/-- The relation joining the two endpoints of each edge in {lean}`S`. When the nodes in {lean}`S`
+are smoothed, the components related by its equivalence closure merge into one component. -/
 def SmoothingRel (v w : G.Vertex) : Prop :=
   ∃ e ∈ S, G.endpoint e 0 = v ∧ G.endpoint e 1 = w
 
-/-- The component of the curve smoothed along `S` that contains the component `v` of `G`: the
-class of `v` for the equivalence relation generated by `SmoothingRel G S`. -/
+/-- The component of the curve smoothed along {lean}`S` that contains the component {lean}`v` of
+{lean}`G`: the class of {lean}`v` for the equivalence relation generated by
+{lean}`SmoothingRel G S`. -/
 def smoothingVertex (v : G.Vertex) : Quot (G.SmoothingRel S) :=
   Quot.mk _ v
 
@@ -108,8 +117,8 @@ lemma smoothingRel_iff {v w : G.Vertex} :
 lemma smoothingVertex_surjective : Function.Surjective (G.smoothingVertex S) :=
   Quot.mk_surjective
 
-/-- Two components of `G` end up on the same component of the smoothing exactly when they are
-related by the equivalence relation generated by the nodes in `S`. -/
+/-- Two components of {lean}`G` end up on the same component of the smoothing exactly when they are
+related by the equivalence relation generated by the nodes in {lean}`S`. -/
 theorem smoothingVertex_eq_smoothingVertex_iff {v w : G.Vertex} :
     G.smoothingVertex S v = G.smoothingVertex S w ↔ Relation.EqvGen (G.SmoothingRel S) v w :=
   ⟨Quot.eqvGen_exact, Quot.eqvGen_sound⟩
@@ -122,8 +131,8 @@ theorem smoothingVertex_endpoint {e : G.Edge} (he : e ∈ S) (i j : Fin 2) :
   fin_cases i <;> fin_cases j <;> simp [h]
 
 variable {G S} in
-/-- A function on the components of `G` that agrees on the two branches of every node in `S`
-descends to the components of the curve smoothed along `S`. -/
+/-- A function on the components of {lean}`G` that agrees on the two branches of every node in
+{lean}`S` descends to the components of the curve smoothed along {lean}`S`. -/
 def smoothingVertexLift {α : Sort*} (f : G.Vertex → α)
     (hf : ∀ e ∈ S, f (G.endpoint e 0) = f (G.endpoint e 1)) : Quot (G.SmoothingRel S) → α :=
   Quot.lift f fun _ _ ⟨e, he, h₀, h₁⟩ ↦ h₀ ▸ h₁ ▸ hf e he
@@ -136,23 +145,24 @@ lemma smoothingVertexLift_smoothingVertex {α : Sort*} (f : G.Vertex → α)
   simp [smoothingVertexLift, smoothingVertex]
 
 variable {G S} in
-/-- A function on the components of `G` that agrees on the two branches of every node in `S`
-takes the same value on components of `G` lying on the same component of the smoothing. -/
+/-- A function on the components of {lean}`G` that agrees on the two branches of every node in
+{lean}`S` takes the same value on components of {lean}`G` lying on the same component of the
+smoothing. -/
 lemma apply_eq_apply_of_smoothingVertex_eq {α : Sort*} (f : G.Vertex → α)
     (hf : ∀ e ∈ S, f (G.endpoint e 0) = f (G.endpoint e 1)) {v w : G.Vertex}
     (h : G.smoothingVertex S v = G.smoothingVertex S w) : f v = f w := by
   simpa using congrArg (smoothingVertexLift f hf) h
 
 /-- To prove a property of every component of the smoothing, it suffices to prove it for the
-component containing each component of `G`. -/
+component containing each component of {lean}`G`. -/
 @[elab_as_elim]
 theorem smoothingVertex_induction_on {p : Quot (G.SmoothingRel S) → Prop}
     (x : Quot (G.SmoothingRel S)) (h : ∀ v, p (G.smoothingVertex S v)) : p x :=
   Quot.ind h x
 
-/-- The part of `G` that is smoothed into the component `x`: the components of `G` in the class
-`x`, the nodes of `S` joining them and the markings on them. It is connected, since `x` is a
-class of the equivalence relation generated by these nodes. -/
+/-- The part of {lean}`G` that is smoothed into the component {lean}`x`: the components of {lean}`G`
+in the class {lean}`x`, the nodes of {lean}`S` joining them and the markings on them. It is
+connected, since {lean}`x` is a class of the equivalence relation generated by these nodes. -/
 noncomputable abbrev smoothingComponent (x : Quot (G.SmoothingRel S)) :
     DualGraph.{u} {i : ι // G.smoothingVertex S (G.marking i) = x} where
   Vertex := {v // G.smoothingVertex S v = x}
@@ -199,10 +209,11 @@ lemma marking_smoothingComponent (x : Quot (G.SmoothingRel S))
 
 /-! ### The smoothed graph -/
 
-/-- The dual graph of the curve obtained from a curve with dual graph `G` by smoothing the nodes
-in `S`. Its vertices are the classes of the vertices of `G` under the equivalence relation
-generated by the edges in `S`, its edges are the edges of `G` outside `S`, and the genus of a
-class `x` is the arithmetic genus of the part `smoothingComponent G S x` smoothed into it. -/
+/-- The dual graph of the curve obtained from a curve with dual graph {lean}`G` by smoothing the
+nodes in {lean}`S`. Its vertices are the classes of the vertices of {lean}`G` under the equivalence
+relation generated by the edges in {lean}`S`, its edges are the edges of {lean}`G` outside
+{lean}`S`, and the genus of a class $`x` is the arithmetic genus of the part
+{forward_lean}`smoothingComponent G S x` smoothed into it. -/
 noncomputable abbrev smoothing : DualGraph.{u} ι where
   Vertex := Quot (G.SmoothingRel S)
   vertexNonempty := by
@@ -247,9 +258,10 @@ theorem card_vertex_smoothing_add_card_le :
   have := G.card_edge_smoothing S
   omega
 
-/-- **Genus of a smoothed component.** The genus of the component `x` of the smoothing, plus the
-number of components of `G` in `x`, is the sum of their genera plus the number of nodes of `S`
-in `x` plus one. That is, it is `∑ g(v) + b₁` of the part of `G` smoothed into `x`. -/
+/-- *Genus of a smoothed component.* The genus of the component {lean}`x` of the smoothing, plus the
+number of components of {lean}`G` in {lean}`x`, is the sum of their genera plus the number of nodes
+of {lean}`S` in {lean}`x` plus one. That is, it is $`\sum g(v) + b_1` of the part of {lean}`G`
+smoothed into {lean}`x`. -/
 theorem genus_smoothing_add_card (x : (G.smoothing S).Vertex) :
     (G.smoothing S).genus x + #{v | G.smoothingVertex S v = x} =
       ∑ v with G.smoothingVertex S v = x, G.genus v +
@@ -267,8 +279,8 @@ theorem genus_smoothing_add_card (x : (G.smoothing S).Vertex) :
   rw [Fintype.card_subtype, hsum, hedge] at h
   rwa [genus_smoothing]
 
-/-- **Smoothing preserves the arithmetic genus.** The first Betti number lost by smoothing the
-nodes in `S` reappears in the genera of the smoothed components. -/
+/-- *Smoothing preserves the arithmetic genus.* The first Betti number lost by smoothing the
+nodes in {lean}`S` reappears in the genera of the smoothed components. -/
 @[simp]
 theorem arithmeticGenus_smoothing : (G.smoothing S).arithmeticGenus = G.arithmeticGenus := by
   have hX := (G.smoothing S).arithmeticGenus_add_card_vertex
@@ -289,13 +301,13 @@ theorem arithmeticGenus_smoothing : (G.smoothing S).arithmeticGenus = G.arithmet
       sum_congr rfl fun x (_ : x ∈ univ) ↦ G.genus_smoothing_add_card S x
   omega
 
-/-- A count of objects lying over components in the class `x`, split over those components. -/
+/-- A count of objects lying over components in the class {lean}`x`, split over those components. -/
 private lemma card_filter_smoothingVertex_eq_sum {α : Type*} [Fintype α] (f : α → G.Vertex)
     (x : Quot (G.SmoothingRel S)) :
     #{a | G.smoothingVertex S (f a) = x} = ∑ v with G.smoothingVertex S v = x, #{a | f a = v} := by
   simpa using (sum_card_fiberwise_eq_card_filter univ {v | G.smoothingVertex S v = x} f).symm
 
-/-- The valence of a smoothed component is the total valence of the components of `G` in it,
+/-- The valence of a smoothed component is the total valence of the components of {lean}`G` in it,
 minus the two branches of each smoothed node joining them. -/
 theorem valence_smoothing_add (x : (G.smoothing S).Vertex) :
     (G.smoothing S).valence x + 2 * #{e ∈ S | G.smoothingVertex S (G.endpoint e 0) = x} =
@@ -319,14 +331,14 @@ theorem valence_smoothing_add (x : (G.smoothing S).Vertex) :
   have h := sum_add_sum_compl S fun e ↦ #{i | G.smoothingVertex S (G.endpoint e i) = x}
   omega
 
-/-- The markings on a smoothed component are those on the components of `G` in it. -/
+/-- The markings on a smoothed component are those on the components of {lean}`G` in it. -/
 theorem numMarkings_smoothing [Fintype ι] (x : (G.smoothing S).Vertex) :
     (G.smoothing S).numMarkings x = ∑ v with G.smoothingVertex S v = x, G.numMarkings v := by
   simp only [numMarkings_def]
   exact G.card_filter_smoothingVertex_eq_sum S G.marking x
 
 /-- The log-canonical degree of a smoothed component is the sum of the log-canonical degrees of
-the components of `G` in it. -/
+the components of {lean}`G` in it. -/
 theorem logCanonicalDegree_smoothing [Fintype ι] (x : (G.smoothing S).Vertex) :
     (G.smoothing S).logCanonicalDegree x =
       ∑ v with G.smoothingVertex S v = x, G.logCanonicalDegree v := by
@@ -358,7 +370,7 @@ theorem IsSemistable.smoothing [Fintype ι] (hG : G.IsSemistable) :
 
 /-! ### Components away from the smoothed nodes -/
 
-/-- A component of `G` carrying no branch of a node of `S` is alone in its class. -/
+/-- A component of {lean}`G` carrying no branch of a node of {lean}`S` is alone in its class. -/
 theorem smoothingVertex_eq_iff_of_forall_endpoint_ne {v w : G.Vertex}
     (hv : ∀ e ∈ S, ∀ i, G.endpoint e i ≠ v) :
     G.smoothingVertex S w = G.smoothingVertex S v ↔ w = v := by
@@ -389,7 +401,7 @@ section Singleton
 
 variable {G} {e : G.Edge}
 
-/-- Smoothing the single node `e` merges exactly the components carrying its two branches. -/
+/-- Smoothing the single node {lean}`e` merges exactly the components carrying its two branches. -/
 theorem smoothingVertex_singleton_eq_iff {w : G.Vertex} :
     G.smoothingVertex {e} w = G.smoothingVertex {e} (G.endpoint e 0) ↔
       w = G.endpoint e 0 ∨ w = G.endpoint e 1 := by
@@ -450,7 +462,7 @@ theorem card_vertex_smoothing_univ : Fintype.card (G.smoothing univ).Vertex = 1 
   obtain ⟨w, rfl⟩ := G.smoothingVertex_surjective univ x
   exact G.smoothingVertex_univ_eq w v
 
-/-- Smoothing every node gives a smooth curve whose genus is the arithmetic genus of `G`. -/
+/-- Smoothing every node gives a smooth curve whose genus is the arithmetic genus of {lean}`G`. -/
 theorem genus_smoothing_univ (x : (G.smoothing univ).Vertex) :
     (G.smoothing univ).genus x = G.arithmeticGenus := by
   have h := G.arithmeticGenus_smoothing univ
@@ -464,9 +476,9 @@ theorem genus_smoothing_univ (x : (G.smoothing univ).Vertex) :
 
 /-! ### Separating nodes of trees -/
 
-/-- **Every node of a tree is separating.** If the first Betti number of `G` vanishes, then
-cutting a node `e` leaves its two branches on different pieces: they lie in different classes for
-the relation generated by the other nodes. -/
+/-- *Every node of a tree is separating.* If the first Betti number of {lean}`G` vanishes, then
+cutting a node {lean}`e` leaves its two branches on different pieces: they lie in different classes
+for the relation generated by the other nodes. -/
 theorem smoothingVertex_compl_singleton_endpoint_ne (h : G.firstBetti = 0) (e : G.Edge) :
     G.smoothingVertex {e}ᶜ (G.endpoint e 0) ≠ G.smoothingVertex {e}ᶜ (G.endpoint e 1) := by
   intro he

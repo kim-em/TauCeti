@@ -15,6 +15,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Restrict
 import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.Scheme.Connected.Component
 
+set_option doc.verso true
+
 /-!
 # Affine neighborhoods of finite subsets of smooth proper curves
 

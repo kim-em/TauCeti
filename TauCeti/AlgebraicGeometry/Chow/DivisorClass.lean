@@ -10,46 +10,57 @@ public import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Principal
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The divisor class comparison: `Cl(X) ≃ CH_{n-1}(X)`
+# The divisor class comparison: $`\operatorname{Cl}(X) \simeq \operatorname{CH}_{n-1}(X)`
 
-Let `X` be an irreducible scheme locally of finite type over a field `κ`, of dimension `n`. By the
-dimension formula `codim x + dim {x}⁻ = n`
-(`TauCeti.AlgebraicGeometry.coheight_add_height_eq_topologicalKrullDim`), the points of
-codimension one of `X` are exactly its points of dimension `n - 1`
-(`Chow.coheight_eq_one_iff_mem_pointsOfDimension`), and the generic point is its only point of
-dimension `n` (`Chow.mem_pointsOfDimension_iff_eq_genericPoint`). If `X` is quasi-compact, every
-cycle has finite support. Hence:
+Let $`X` be an irreducible scheme locally of finite type over a field $`\kappa`, of dimension $`n`.
+By the dimension formula $`\operatorname{codim} x + \dim \overline{\{x\}} = n`
+({name}`TauCeti.AlgebraicGeometry.coheight_add_height_eq_topologicalKrullDim`), the points of
+codimension one of $`X` are exactly its points of dimension $`n - 1`
+({forward (full := TauCeti.AlgebraicGeometry.Chow.coheight_eq_one_iff_mem_pointsOfDimension)}`Chow.coheight_eq_one_iff_mem_pointsOfDimension`),
+and the generic point is its only point of dimension $`n`
+({forward (full := TauCeti.AlgebraicGeometry.Chow.mem_pointsOfDimension_iff_eq_genericPoint)}`Chow.mem_pointsOfDimension_iff_eq_genericPoint`).
+If $`X` is quasi-compact, every cycle has finite support. Hence:
 
-* `Chow.cyclesOfDimension_eq_finiteCodimensionOneCycles`: the `(n - 1)`-cycles are the finite
-  cycles supported in codimension one;
-* `Chow.weilDivisorEquivCyclesOfDimension`: the Weil divisors of `X` are additively equivalent to
-  the `(n - 1)`-cycles `Z_{n-1}(X)`, by extension by zero away from codimension one
-  (`SchemeWeilDivisor.toAlgebraicCycle`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesOfDimension_eq_finiteCodimensionOneCycles)}`Chow.cyclesOfDimension_eq_finiteCodimensionOneCycles`:
+  the $`(n - 1)`-cycles are the finite cycles supported in codimension one;
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.weilDivisorEquivCyclesOfDimension)}`Chow.weilDivisorEquivCyclesOfDimension`:
+  the Weil divisors of $`X` are additively equivalent to the $`(n - 1)`-cycles $`Z_{n-1}(X)`, by
+  extension by zero away from codimension one
+  ({name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.toAlgebraicCycle)}`SchemeWeilDivisor.toAlgebraicCycle`).
 
-The same dimension count shows that over a field the cycle `Σ_a (i_a)_* div(r_a)` of a family of
-integral closed subschemes of dimension `n + 1` with rational functions, on any scheme `X` locally
-of finite type over `κ`, is an `n`-cycle (`Chow.RatEquivFamily.cycle_mem_cyclesOfDimension`): a
-rational function only has zeros and poles in codimension one.
+The same dimension count shows that over a field the cycle $`\sum_a (i_a)_* \operatorname{div}(r_a)`
+of a family of integral closed subschemes of dimension $`n + 1` with rational functions, on any
+scheme $`X` locally of finite type over $`\kappa`, is an $`n`-cycle
+({forward (full := TauCeti.AlgebraicGeometry.Chow.RatEquivFamily.cycle_mem_cyclesOfDimension)}`Chow.RatEquivFamily.cycle_mem_cyclesOfDimension`):
+a rational function only has zeros and poles in codimension one.
 
-If `X` is moreover integral and Noetherian, rational equivalence of `(n - 1)`-cycles is linear
+If $`X` is moreover integral and Noetherian, rational equivalence of $`(n - 1)`-cycles is linear
 equivalence of Weil divisors:
 
-* `Chow.weilDivisorEquivCyclesOfDimension_principalDivisor_mem_ratEquiv`: a principal Weil divisor
-  is rationally equivalent to zero, being the principal cycle `div r` of `X` itself;
-* `Chow.isIso_of_genericPoint_mem_pointsOfDimension`: conversely, an integral closed subscheme of
-  dimension `n` of `X` is `X` itself, so a rational equivalence on `X` in dimension `n - 1` is a
-  finite sum of principal cycles of `X` (orders of vanishing are invariant under isomorphisms,
-  `AlgebraicCycle.map_height_div_of_isIso`);
-* `Chow.classGroupEquivChowGroup`: the **divisor class comparison**, an isomorphism from the divisor
-  class group `Cl(X)` (Weil divisors modulo principal divisors) to the Chow group `CH_{n-1}(X)`,
-  sending the class of a Weil divisor to the class of its `(n - 1)`-cycle
-  (`Chow.classGroupEquivChowGroup_divisorClass`, `Chow.classGroupEquivChowGroup_symm_cycleClass`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.weilDivisorEquivCyclesOfDimension_principalDivisor_mem_ratEquiv)}`Chow.weilDivisorEquivCyclesOfDimension_principalDivisor_mem_ratEquiv`:
+  a principal Weil divisor is rationally equivalent to zero, being the principal cycle
+  $`\operatorname{div}(r)` of $`X` itself;
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.isIso_of_genericPoint_mem_pointsOfDimension)}`Chow.isIso_of_genericPoint_mem_pointsOfDimension`:
+  conversely, an integral closed subscheme of dimension $`n` of $`X` is $`X` itself, so a rational
+  equivalence on $`X` in dimension $`n - 1` is a finite sum of principal cycles of $`X` (orders of
+  vanishing are invariant under isomorphisms,
+  {name (full := TauCeti.AlgebraicGeometry.AlgebraicCycle.map_height_div_of_isIso)}`AlgebraicCycle.map_height_div_of_isIso`);
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classGroupEquivChowGroup)}`Chow.classGroupEquivChowGroup`:
+  the *divisor class comparison*, an isomorphism from the divisor class group
+  $`\operatorname{Cl}(X)` (Weil divisors modulo principal divisors) to the Chow group
+  $`\operatorname{CH}_{n-1}(X)`, sending the class of a Weil divisor to the class of its
+  $`(n - 1)`-cycle
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.classGroupEquivChowGroup_divisorClass)}`Chow.classGroupEquivChowGroup_divisorClass`,
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.classGroupEquivChowGroup_symm_cycleClass)}`Chow.classGroupEquivChowGroup_symm_cycleClass`).
 
-No separation or normality is assumed. This is the identification of `CH_{n-1}(X)` with the Weil
-divisor class group in Fulton, *Intersection Theory*, §1.3 and §2.1; see also
-[Stacks, Section 42.24](https://stacks.math.columbia.edu/tag/02SI).
+No separation or normality is assumed. This is the identification of $`\operatorname{CH}_{n-1}(X)`
+with the Weil divisor class group in Fulton, _Intersection Theory_, §1.3 and §2.1; see also [Stacks,
+Section 42.24](https://stacks.math.columbia.edu/tag/02SI).
 -/
 
 public section
@@ -68,8 +79,8 @@ section Dimension
 variable [IrreducibleSpace X] {n : ℕ}
 
 include κ in
-/-- On an irreducible scheme of dimension `n` locally of finite type over a field, the points of
-codimension one are exactly the points of dimension `n - 1`. -/
+/-- On an irreducible scheme of dimension {lean}`n` locally of finite type over a field, the points
+of codimension one are exactly the points of dimension $`n - 1`. -/
 lemma coheight_eq_one_iff_mem_pointsOfDimension (hn : topologicalKrullDim X = n) {x : X} :
     coheight x = 1 ↔ x ∈ pointsOfDimension X (n - 1) := by
   obtain ⟨c, d, hc, hd, hcd⟩ := exists_coheight_height κ hn x
@@ -77,8 +88,8 @@ lemma coheight_eq_one_iff_mem_pointsOfDimension (hn : topologicalKrullDim X = n)
   omega
 
 include κ in
-/-- On an irreducible scheme of dimension `n` locally of finite type over a field, the generic
-point is the only point of dimension `n`. -/
+/-- On an irreducible scheme of dimension {lean}`n` locally of finite type over a field, the generic
+point is the only point of dimension {lean}`n`. -/
 lemma mem_pointsOfDimension_iff_eq_genericPoint (hn : topologicalKrullDim X = n) {x : X} :
     x ∈ pointsOfDimension X n ↔ x = genericPoint X := by
   obtain ⟨c, d, hc, hd, hcd⟩ := exists_coheight_height κ hn x
@@ -90,9 +101,9 @@ lemma mem_pointsOfDimension_iff_eq_genericPoint (hn : topologicalKrullDim X = n)
 variable [CompactSpace X]
 
 include κ in
-/-- On a quasi-compact irreducible scheme of dimension `n` locally of finite type over a field, the
-`(n - 1)`-cycles are exactly the finite cycles supported in codimension one; the finiteness is
-automatic since the scheme is quasi-compact. -/
+/-- On a quasi-compact irreducible scheme of dimension {lean}`n` locally of finite type over a
+field, the $`(n - 1)`-cycles are exactly the finite cycles supported in codimension one; the
+finiteness is automatic since the scheme is quasi-compact. -/
 lemma cyclesOfDimension_eq_finiteCodimensionOneCycles (hn : topologicalKrullDim X = n) :
     cyclesOfDimension X (n - 1) = SchemeWeilDivisor.finiteCodimensionOneCycles X := by
   ext α
@@ -102,15 +113,15 @@ lemma cyclesOfDimension_eq_finiteCodimensionOneCycles (hn : topologicalKrullDim 
         (coheight_eq_one_iff_mem_pointsOfDimension κ hn).mpr (h hx)⟩,
     fun h x hx ↦ (coheight_eq_one_iff_mem_pointsOfDimension κ hn).mp (h.2.coheight_eq_one hx)⟩
 
-/-- On a quasi-compact irreducible scheme of dimension `n` locally of finite type over a field `κ`,
-the Weil divisors are additively equivalent to the `(n - 1)`-cycles, by extension by zero away from
-codimension one. -/
+/-- On a quasi-compact irreducible scheme of dimension {lean}`n` locally of finite type over a field
+{lean}`κ`, the Weil divisors are additively equivalent to the $`(n - 1)`-cycles, by extension by
+zero away from codimension one. -/
 noncomputable def weilDivisorEquivCyclesOfDimension (hn : topologicalKrullDim X = n) :
     SchemeWeilDivisor X ≃+ cyclesOfDimension X (n - 1) :=
   SchemeWeilDivisor.equivFiniteCodimensionOneCycles.trans
     (AddEquiv.addSubgroupCongr (cyclesOfDimension_eq_finiteCodimensionOneCycles κ hn).symm)
 
-/-- The `(n - 1)`-cycle of a Weil divisor is its extension by zero away from codimension one. -/
+/-- The $`(n - 1)`-cycle of a Weil divisor is its extension by zero away from codimension one. -/
 @[simp]
 lemma coe_weilDivisorEquivCyclesOfDimension_apply (hn : topologicalKrullDim X = n)
     (D : SchemeWeilDivisor X) :
@@ -118,7 +129,7 @@ lemma coe_weilDivisorEquivCyclesOfDimension_apply (hn : topologicalKrullDim X = 
       SchemeWeilDivisor.toAlgebraicCycle D :=
   SchemeWeilDivisor.coe_equivFiniteCodimensionOneCycles_apply D
 
-/-- The Weil divisor of an `(n - 1)`-cycle has, at each codimension-one point, the coefficient of
+/-- The Weil divisor of an $`(n - 1)`-cycle has, at each codimension-one point, the coefficient of
 the cycle. -/
 @[simp]
 lemma weilDivisorEquivCyclesOfDimension_symm_apply_apply (hn : topologicalKrullDim X = n)
@@ -131,10 +142,11 @@ end Dimension
 namespace RatEquivFamily
 
 include κ in
-/-- **Over a field, rational equivalences are `n`-cycles.** For a scheme locally of finite type over
-a field, the cycle `Σ_a (i_a)_* div(r_a)` of a family of integral closed subschemes of dimension
-`n + 1` with nonzero rational functions is an `n`-cycle: a rational function on `W_a` only has zeros
-and poles at points of codimension one, which by the dimension formula have dimension `n`. -/
+/-- *Over a field, rational equivalences are {lean}`n`-cycles.* For a scheme locally of finite type
+over a field, the cycle $`\sum_a (i_a)_* \operatorname{div}(r_a)` of a family of integral closed
+subschemes of dimension $`n + 1` with nonzero rational functions is an {lean}`n`-cycle: a rational
+function on $`W_a` only has zeros and poles at points of codimension one, which by the dimension
+formula have dimension {lean}`n`. -/
 lemma cycle_mem_cyclesOfDimension [IsLocallyNoetherian X] {n : ℤ} (F : RatEquivFamily X n) :
     F.cycle ∈ cyclesOfDimension X n := by
   rw [mem_cyclesOfDimension_iff]
@@ -167,8 +179,9 @@ section ClassGroup
 
 variable [IsIntegral X] [IsNoetherian X] {n : ℕ}
 
-/-- The `(n - 1)`-cycle of a principal Weil divisor `div r` is rationally equivalent to zero: it is
-the principal cycle of `r` on the integral closed subscheme `X` of dimension `n`. -/
+/-- The $`(n - 1)`-cycle of a principal Weil divisor $`\operatorname{div}(r)` is rationally
+equivalent to zero: it is the principal cycle of {lean}`r` on the integral closed subscheme
+{lean}`X` of dimension {lean}`n`. -/
 lemma weilDivisorEquivCyclesOfDimension_principalDivisor_mem_ratEquiv
     (hn : topologicalKrullDim X = n) (r : X.functionFieldˣ) :
     weilDivisorEquivCyclesOfDimension κ hn
@@ -181,9 +194,9 @@ lemma weilDivisorEquivCyclesOfDimension_principalDivisor_mem_ratEquiv
 
 omit [AlgebraicGeometry.IsNoetherian X] in
 include κ in
-/-- An integral closed subscheme of dimension `n` of an integral scheme `X` of dimension `n` locally
-of finite type over a field is all of `X`: the closed immersion is an isomorphism. Its image is a
-closed set containing the generic point of `X`. -/
+/-- An integral closed subscheme of dimension {lean}`n` of an integral scheme {lean}`X` of dimension
+{lean}`n` locally of finite type over a field is all of {lean}`X`: the closed immersion is an
+isomorphism. Its image is a closed set containing the generic point of {lean}`X`. -/
 lemma isIso_of_genericPoint_mem_pointsOfDimension (hn : topologicalKrullDim X = n)
     {W : Scheme.{u}} [IsIntegral W] (i : W ⟶ X) [IsClosedImmersion i]
     (hW : genericPoint W ∈ pointsOfDimension W n) : IsIso i := by
@@ -195,8 +208,9 @@ lemma isIso_of_genericPoint_mem_pointsOfDimension (hn : topologicalKrullDim X = 
     (genericPoint_specializes x).mem_closed i.isClosedEmbedding.isClosed_range ⟨_, hi⟩⟩
   exact isIso_of_isClosedImmersion_of_surjective i
 
-/-- The map from the divisor class group `Cl(X)` to the Chow group `CH_{n-1}(X)`, sending the class
-of a Weil divisor to the class of its `(n - 1)`-cycle. -/
+/-- The map from the divisor class group $`\operatorname{Cl}(X)` to the Chow group
+$`\operatorname{CH}_{n-1}(X)`, sending the class of a Weil divisor to the class of its
+$`(n - 1)`-cycle. -/
 private noncomputable def classGroupToChowGroup (hn : topologicalKrullDim X = n) :
     (WeilDivisor.OrderSystem.ofScheme X).ClassGroup →+ ChowGroup X (n - 1) :=
   WeilDivisor.OrderSystem.ClassGroup.lift _
@@ -204,14 +218,14 @@ private noncomputable def classGroupToChowGroup (hn : topologicalKrullDim X = n)
       cycleClass_eq_zero_iff.mpr <|
         weilDivisorEquivCyclesOfDimension_principalDivisor_mem_ratEquiv κ hn (Additive.toMul g)
 
-/-- The map `Cl(X) →+ CH_{n-1}(X)` on divisor classes. -/
+/-- The additive map $`\operatorname{Cl}(X) \to \operatorname{CH}_{n-1}(X)` on divisor classes. -/
 private lemma classGroupToChowGroup_divisorClass (hn : topologicalKrullDim X = n)
     (D : SchemeWeilDivisor X) :
     classGroupToChowGroup κ hn ((WeilDivisor.OrderSystem.ofScheme X).divisorClass D) =
       cycleClass (weilDivisorEquivCyclesOfDimension κ hn D) :=
   WeilDivisor.OrderSystem.ClassGroup.lift_divisorClass _ _ _ D
 
-/-- Every class in `CH_{n-1}(X)` is the class of a Weil divisor. -/
+/-- Every class in $`\operatorname{CH}_{n-1}(X)` is the class of a Weil divisor. -/
 private lemma classGroupToChowGroup_surjective (hn : topologicalKrullDim X = n) :
     Function.Surjective (classGroupToChowGroup κ hn) := by
   intro a
@@ -220,10 +234,10 @@ private lemma classGroupToChowGroup_surjective (hn : topologicalKrullDim X = n) 
     ((weilDivisorEquivCyclesOfDimension κ hn).symm α), ?_⟩
   rw [classGroupToChowGroup_divisorClass, AddEquiv.apply_symm_apply]
 
-/-- A Weil divisor whose `(n - 1)`-cycle is rationally equivalent to zero is principal. The
-subschemes of a rational equivalence are integral of dimension `n`, hence isomorphic to `X`; there
-are finitely many of them, since they all contain the generic point; and the pushforward of a
-principal cycle along an isomorphism is principal. -/
+/-- A Weil divisor whose $`(n - 1)`-cycle is rationally equivalent to zero is principal. The
+subschemes of a rational equivalence are integral of dimension {lean}`n`, hence isomorphic to
+{lean}`X`; there are finitely many of them, since they all contain the generic point; and the
+pushforward of a principal cycle along an isomorphism is principal. -/
 private lemma classGroupToChowGroup_injective (hn : topologicalKrullDim X = n) :
     Function.Injective (classGroupToChowGroup κ hn) := by
   rw [injective_iff_map_eq_zero]
@@ -257,17 +271,18 @@ private lemma classGroupToChowGroup_injective (hn : topologicalKrullDim X = n) :
     Function.locallyFinsuppWithin.coe_sum, Finset.sum_apply, RatEquivFamily.cycle_apply,
     finsum_eq_sum_of_fintype, hcomp]
 
-/-- **The divisor class comparison.** For an integral Noetherian scheme `X` of dimension `n`
-locally of finite type over a field `κ`, the divisor class group `Cl(X)` (Weil divisors modulo
-principal divisors) is isomorphic to the Chow group `CH_{n-1}(X)`, by sending the class of a Weil
-divisor to the class of its `(n - 1)`-cycle. -/
+/-- *The divisor class comparison.* For an integral Noetherian scheme {lean}`X` of dimension
+{lean}`n` locally of finite type over a field {lean}`κ`, the divisor class group
+$`\operatorname{Cl}(X)` (Weil divisors modulo principal divisors) is isomorphic to the Chow group
+$`\operatorname{CH}_{n-1}(X)`, by sending the class of a Weil divisor to the class of its
+$`(n - 1)`-cycle. -/
 noncomputable def classGroupEquivChowGroup (hn : topologicalKrullDim X = n) :
     (WeilDivisor.OrderSystem.ofScheme X).ClassGroup ≃+ ChowGroup X (n - 1) :=
   AddEquiv.ofBijective (classGroupToChowGroup κ hn)
     ⟨classGroupToChowGroup_injective κ hn, classGroupToChowGroup_surjective κ hn⟩
 
 /-- The divisor class comparison sends the class of a Weil divisor to the class of its
-`(n - 1)`-cycle. -/
+$`(n - 1)`-cycle. -/
 @[simp]
 lemma classGroupEquivChowGroup_divisorClass (hn : topologicalKrullDim X = n)
     (D : SchemeWeilDivisor X) :
@@ -275,7 +290,7 @@ lemma classGroupEquivChowGroup_divisorClass (hn : topologicalKrullDim X = n)
       cycleClass (weilDivisorEquivCyclesOfDimension κ hn D) :=
   classGroupToChowGroup_divisorClass κ hn D
 
-/-- The inverse of the divisor class comparison sends the class of an `(n - 1)`-cycle to the class
+/-- The inverse of the divisor class comparison sends the class of an $`(n - 1)`-cycle to the class
 of its Weil divisor. -/
 @[simp]
 lemma classGroupEquivChowGroup_symm_cycleClass (hn : topologicalKrullDim X = n)

@@ -9,43 +9,51 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Pullback
 public import TauCeti.AlgebraicGeometry.Cohomology.Pullback.Opens
 public import TauCeti.AlgebraicGeometry.Scheme.Opens
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Pullback.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback on the cohomology of opens along a composite
 
-Let `a : Z ⟶ W` and `b : W ⟶ X` be morphisms of schemes and `M` a sheaf of modules on `X`. This
-file proves that pullback on the cohomology of opens
-(`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback`) is functorial: pulling back `Hⁿ(U, M)`
-along `a ≫ b` is pulling back along `b` and then along `a`, followed by the isomorphism
-`a^* b^* M ≅ (a ≫ b)^* M` of `Scheme.Modules.pullbackComp`.
+Let $`a : Z \longrightarrow W` and $`b : W \longrightarrow X` be morphisms of schemes and $`M` a
+sheaf of modules on $`X`. This file proves that pullback on the cohomology of opens
+({name}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback`) is functorial: pulling back $`H^n(U, M)`
+along $`a \gg b` is pulling back along $`b` and then along $`a`, followed by the isomorphism
+$`a^* b^* M \cong (a \gg b)^* M` of
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`Scheme.Modules.pullbackComp`.
 
 At the level of underlying abelian sheaves this is the compatibility of the comparison
-`g⁻¹ M ⟶ g^* M` with composition (`AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison_comp`),
-and the functoriality of pullback of cohomology over objects of a site
-(`CategoryTheory.Sheaf.H'.pullback_comp_pullback_sheafPullback`).
+$`g^{-1} M \longrightarrow g^* M` with composition
+({name}`AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison_comp`), and the functoriality of
+pullback of cohomology over objects of a site
+({name}`CategoryTheory.Sheaf.H'.pullback_comp_pullback_sheafPullback`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_comp`: pullback on cohomology along a
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_comp`: pullback on cohomology along a
   composite;
-* `AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_comp_cohomologyOnPullback_of_comp_eq`:
-  pullback on cohomology around a commutative square `a ≫ b = a' ≫ b'`, with the restriction
-  along `TauCeti.AlgebraicGeometry.preimage_preimage_eq_of_comp_eq`;
-* `AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_cohomologyOnRes_cohomologyOnPullback_ι`:
-  the case of the square `g.resLE U U' hle ≫ U.ι = U'.ι ≫ g` of open subschemes, comparing
-  pullback along `g` with pullback along its restriction `U' ⟶ U`;
-* `AlgebraicGeometry.Scheme.Hom.cohomologyResLETransport`: the bijective identification
-  (`AlgebraicGeometry.Scheme.Hom.bijective_cohomologyResLETransport`, computed by
-  `AlgebraicGeometry.Scheme.Hom.cohomologyResLETransport_apply`) of the cohomology of the open
-  subscheme `U'` with coefficients in `(g.resLE U U' hle)^* (M|_U)` and in `(g^* M)|_{U'}`, and
-  `AlgebraicGeometry.Scheme.Hom.cohomologyOnPullbackι_cohomologyOnRes_cohomologyOnPullback`, the
-  previous square read elementwise through it;
-* `AlgebraicGeometry.Scheme.Hom.cohomologyOnPullbackι_cohomologyOnPullback_smul`: consequently,
-  pullback along `g` respects the action of functions on `U`, which act on `Hⁿ(U, M)` through the
-  open subscheme `U` (`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι`) and on
-  `Hⁿ(U', g^* M)` through `g.resLE U U' hle`;
-* `AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_comp_cohomologyOnPullback_injective`:
-  pulling back along `g` and then along a section `s` of `g` is injective on cohomology.
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_comp_cohomologyOnPullback_of_comp_eq`:
+  pullback on cohomology around a commutative square $`a \gg b = a' \gg b'`, with the restriction
+  along {name}`TauCeti.AlgebraicGeometry.preimage_preimage_eq_of_comp_eq`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_cohomologyOnRes_cohomologyOnPullback_ι`:
+  the case of the square
+  $`\operatorname{resLE}(g, U, U', \mathit{hle}) \gg \iota_U = \iota_{U'} \gg g` of open subschemes,
+  comparing pullback along $`g` with pullback along its restriction $`U' \longrightarrow U`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyResLETransport`: the bijective identification
+  ({forward}`AlgebraicGeometry.Scheme.Hom.bijective_cohomologyResLETransport`, computed by
+  {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyResLETransport_apply`) of the cohomology of the
+  open subscheme $`U'` with coefficients in $`\operatorname{resLE}(g, U, U', \mathit{hle})^* (M|_U)`
+  and in $`(g^* M)|_{U'}`, and
+  {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullbackι_cohomologyOnRes_cohomologyOnPullback`,
+  the previous square read elementwise through it;
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullbackι_cohomologyOnPullback_smul`:
+  consequently, pullback along $`g` respects the action of functions on $`U`, which act on
+  $`H^n(U, M)` through the open subscheme $`U`
+  ({name}`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι`) and on $`H^n(U', g^* M)` through
+  {name}`AlgebraicGeometry.Scheme.Hom.resLE` of $`g`, $`U`, $`U'` and $`\mathit{hle}`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_comp_cohomologyOnPullback_injective`:
+  pulling back along $`g` and then along a section $`s` of $`g` is injective on cohomology.
 -/
 
 public section
@@ -63,9 +71,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X W Z : Scheme.{u}}
 
-/-- **Pullback on cohomology along a composite.** Pulling back the cohomology of an open along
-`a ≫ b` is pulling back along `b` and then along `a`, followed by the isomorphism
-`a^* b^* M ≅ (a ≫ b)^* M` on coefficients. -/
+/-- *Pullback on cohomology along a composite.* Pulling back the cohomology of an open along
+$`a \gg b` is pulling back along {lean}`b` and then along {lean}`a`, followed by the isomorphism
+$`a^* b^* M \cong (a \gg b)^* M` on coefficients. -/
 @[reassoc]
 theorem cohomologyOnPullback_comp (a : Z ⟶ W) (b : W ⟶ X) (M : X.Modules) (n : ℕ)
     (U : X.Opens) :
@@ -108,8 +116,9 @@ theorem cohomologyOnPullback_comp (a : Z ⟶ W) (b : W ⟶ X) (M : X.Modules) (n
     NatTrans.comp_app]
   rfl
 
-/-- Pullback on cohomology along equal morphisms `f = g`: pulling back along `f`, identifying
-`f^* M` with `g^* M` and restricting from `f⁻¹ U` to `g⁻¹ U = f⁻¹ U` is pulling back along `g`. -/
+/-- Pullback on cohomology along equal morphisms $`f = g`: pulling back along {lean}`f`, identifying
+$`f^* M` with $`g^* M` and restricting from $`f^{-1} U` to $`g^{-1} U = f^{-1} U` is pulling back
+along {lean}`g`. -/
 lemma cohomologyOnPullback_congr {f g : Z ⟶ X} (h : f = g) (M : X.Modules) (n : ℕ)
     (U : X.Opens) :
     f.cohomologyOnPullback M n U ≫
@@ -119,9 +128,9 @@ lemma cohomologyOnPullback_congr {f g : Z ⟶ X} (h : f = g) (M : X.Modules) (n 
   subst h
   simp [Scheme.Modules.pullbackCongr, cohomologyOnRes_refl]
 
-/-- **Pullback on cohomology around a commutative square.** For `a ≫ b = a' ≫ b'`, pulling back
-along `b` and then `a`, identifying `a^* b^* M` with `a'^* b'^* M` and restricting to
-`a'⁻¹ b'⁻¹ U = a⁻¹ b⁻¹ U` is pulling back along `b'` and then `a'`. -/
+/-- *Pullback on cohomology around a commutative square.* For $`a \gg b = a' \gg b'`, pulling back
+along {lean}`b` and then {lean}`a`, identifying $`a^* b^* M` with $`{a'}^* {b'}^* M` and restricting
+to $`a'^{-1} b'^{-1} U = a^{-1} b^{-1} U` is pulling back along {lean}`b'` and then {lean}`a'`. -/
 @[reassoc]
 theorem cohomologyOnPullback_comp_cohomologyOnPullback_of_comp_eq {W' : Scheme.{u}}
     {a : Z ⟶ W} {b : W ⟶ X} {a' : Z ⟶ W'} {b' : W' ⟶ X} (h : a ≫ b = a' ≫ b')
@@ -162,11 +171,13 @@ theorem cohomologyOnPullback_comp_cohomologyOnPullback_of_comp_eq {W' : Scheme.{
         -- these opens agree definitionally but not syntactically.
         erw [Category.comp_id]
 
-/-- **Pullback on cohomology and open subschemes.** Let `g : X' ⟶ X`, and let `U'` and `U` be
-opens of `X'` and `X` with `U' ≤ g⁻¹ U`, so that `g` restricts to `g.resLE U U' hle : U' ⟶ U`.
-Pulling back from `U` to `g⁻¹ U` along `g`, restricting to `U'` and pulling back to the open
-subscheme `U'` is pulling back to the open subscheme `U` and then along `g.resLE U U' hle`,
-followed by the identification `(g.resLE U U' hle)^* (M|_U) ≅ (g^* M)|_{U'}`. -/
+/-- *Pullback on cohomology and open subschemes.* Let $`g : X' \longrightarrow X`, and let
+{lean}`U'` and {lean}`U` be opens of {lean}`X'` and {lean}`X` with $`U' \le g^{-1} U`, so that
+{lean}`g` restricts to {lean}`(g.resLE U U' hle : U'.toScheme ⟶ U.toScheme)`. Pulling back from
+{lean}`U` to $`g^{-1} U` along {lean}`g`, restricting to {lean}`U'` and pulling back to the open
+subscheme {lean}`U'` is pulling back to the open subscheme {lean}`U` and then along
+{lean}`g.resLE U U' hle`, followed by the identification
+$`\operatorname{resLE}(g, U, U', \mathit{hle})^* (M|_U) \cong (g^* M)|_{U'}`. -/
 @[reassoc]
 theorem cohomologyOnPullback_cohomologyOnRes_cohomologyOnPullback_ι {X' : Scheme.{u}}
     (g : X' ⟶ X) (M : X.Modules) (n : ℕ) (U : X.Opens) (U' : X'.Opens) (hle : U' ≤ g ⁻¹ᵁ U) :
@@ -190,9 +201,10 @@ section Transport
 variable {X' : Scheme.{u}} (g : X' ⟶ X) (M : X.Modules) (n : ℕ) {U : X.Opens} {U' : X'.Opens}
   (hle : U' ≤ g ⁻¹ᵁ U)
 
-/-- The identification of the cohomology of the open subscheme `U'` with coefficients in
-`(g.resLE U U' hle)^* (M|_U)` with that with coefficients in `(g^* M)|_{U'}`, along the
-isomorphism of coefficients induced by `g.resLE U U' hle ≫ U.ι = U'.ι ≫ g`. -/
+/-- The identification of the cohomology of the open subscheme {lean}`U'` with coefficients in
+$`\operatorname{resLE}(g, U, U', \mathit{hle})^* (M|_U)` with that with coefficients in
+$`(g^* M)|_{U'}`, along the isomorphism of coefficients induced by
+{lean}`g.resLE U U' hle ≫ U.ι = U'.ι ≫ g`. -/
 def cohomologyResLETransport :
     cohomologyOn ((Scheme.Modules.pullback (g.resLE U U' hle)).obj
         ((Scheme.Modules.pullback U.ι).obj M)) n ((g.resLE U U' hle) ⁻¹ᵁ ⊤) →+
@@ -202,8 +214,9 @@ def cohomologyResLETransport :
       (Scheme.Modules.pullbackCongr (g.resLE_comp_ι hle)).hom.app M ≫
         (Scheme.Modules.pullbackComp U'.ι g).inv.app M) n ((g.resLE U U' hle) ⁻¹ᵁ ⊤)).hom
 
-/-- `cohomologyResLETransport` applies the isomorphism of coefficients induced by
-`g.resLE U U' hle ≫ U.ι = U'.ι ≫ g` and then restricts along `(g.resLE U U' hle)⁻¹ ⊤ = ⊤`. -/
+/-- {name}`cohomologyResLETransport` applies the isomorphism of coefficients induced by
+{lean}`g.resLE U U' hle ≫ U.ι = U'.ι ≫ g` and then restricts along
+$`\operatorname{resLE}(g, U, U', \mathit{hle})^{-1} \top = \top`. -/
 lemma cohomologyResLETransport_apply
     (z : cohomologyOn ((Scheme.Modules.pullback (g.resLE U U' hle)).obj
       ((Scheme.Modules.pullback U.ι).obj M)) n ((g.resLE U U' hle) ⁻¹ᵁ ⊤)) :
@@ -214,8 +227,9 @@ lemma cohomologyResLETransport_apply
             (Scheme.Modules.pullbackComp U'.ι g).inv.app M) n ((g.resLE U U' hle) ⁻¹ᵁ ⊤) z) :=
   (rfl)
 
-/-- `cohomologyResLETransport` is bijective: it is induced by an isomorphism of coefficients and
-the restriction between the equal opens `(g.resLE U U' hle)⁻¹ ⊤ = ⊤`. -/
+/-- {name}`cohomologyResLETransport` is bijective: it is induced by an isomorphism of coefficients
+and the restriction between the equal opens
+$`\operatorname{resLE}(g, U, U', \mathit{hle})^{-1} \top = \top`. -/
 lemma bijective_cohomologyResLETransport :
     Function.Bijective (g.cohomologyResLETransport M n hle) := by
   have : IsIso (cohomologyOnRes ((Scheme.Modules.pullback U'.ι).obj
@@ -229,7 +243,7 @@ lemma bijective_cohomologyResLETransport :
         (Scheme.Modules.pullbackCongr (g.resLE_comp_ι hle)).app M ≪≫
           ((Scheme.Modules.pullbackComp U'.ι g).app M).symm)).hom)
 
-/-- `cohomologyResLETransport` is linear over the base ring of `U'`. -/
+/-- {name}`cohomologyResLETransport` is linear over the base ring of {lean}`U'`. -/
 lemma cohomologyResLETransport_smul {R : Type u} [CommRing R]
     [U'.toScheme.Over (Spec (.of R))] (r : R)
     (z : cohomologyOn ((Scheme.Modules.pullback (g.resLE U U' hle)).obj
@@ -240,10 +254,10 @@ lemma cohomologyResLETransport_smul {R : Type u} [CommRing R]
     cohomologyOnMapLinear_apply, ← cohomologyOnResLinear_apply, LinearMap.map_smul,
     cohomologyOnResLinear_apply]
 
-/-- The elementwise form of `cohomologyOnPullback_cohomologyOnRes_cohomologyOnPullback_ι`:
-pulling back a class on `U` along `g`, restricting to `U'` and passing to the open subscheme `U'`
-is passing to the open subscheme `U`, pulling back along `g.resLE U U' hle` and transporting the
-coefficients. -/
+/-- The elementwise form of {name}`cohomologyOnPullback_cohomologyOnRes_cohomologyOnPullback_ι`:
+pulling back a class on {lean}`U` along {lean}`g`, restricting to {lean}`U'` and passing to the open
+subscheme {lean}`U'` is passing to the open subscheme {lean}`U`, pulling back along
+{lean}`g.resLE U U' hle` and transporting the coefficients. -/
 lemma cohomologyOnPullbackι_cohomologyOnRes_cohomologyOnPullback (c : cohomologyOn M n U) :
     U'.cohomologyOnPullbackι _ n (cohomologyOnRes _ n hle (g.cohomologyOnPullback M n U c)) =
       g.cohomologyResLETransport M n hle
@@ -255,11 +269,12 @@ lemma cohomologyOnPullbackι_cohomologyOnRes_cohomologyOnPullback (c : cohomolog
 
 end Transport
 
-/-- **Pullback on cohomology respects functions on opens.** Functions on an open `U` of `X` act on
-`Hⁿ(U, M)` through the cohomology of the open subscheme `U`
-(`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι`). If `x` is `r` times `y` in this sense,
-then the pullbacks of `x` and `y` along `g`, restricted to an open `U' ≤ g⁻¹ U`, differ by the
-function `(g.resLE U U' hle)^* r` on `U'` in the same sense. -/
+/-- *Pullback on cohomology respects functions on opens.* Functions on an open {lean}`U` of
+{lean}`X` act on $`H^n(U, M)` through the cohomology of the open subscheme {lean}`U`
+({name}`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι`). If {lean}`x` is {lean}`r` times
+{lean}`y` in this sense, then the pullbacks of {lean}`x` and {lean}`y` along {lean}`g`, restricted
+to an open $`U' \le g^{-1} U`, differ by the function {lean}`(g.resLE U U' hle).appTop r` on
+{lean}`U'` in the same sense. -/
 theorem cohomologyOnPullbackι_cohomologyOnPullback_smul {X' : Scheme.{u}} (g : X' ⟶ X)
     (M : X.Modules) (n : ℕ) (U : X.Opens) (U' : X'.Opens) (hle : U' ≤ g ⁻¹ᵁ U)
     (r : Γ(U.toScheme, ⊤)) (x y : cohomologyOn M n U)
@@ -274,9 +289,9 @@ theorem cohomologyOnPullbackι_cohomologyOnPullback_smul {X' : Scheme.{u}} (g : 
   rw [← cohomologyOnMapLinear_apply, LinearMap.map_smul, cohomologyOnMapLinear_apply,
     ← cohomologyOnResLinear_apply, LinearMap.map_smul, cohomologyOnResLinear_apply]
 
-/-- **Pullback along a retraction is injective on cohomology.** If `s ≫ g = 𝟙 X`, then pulling
-back the cohomology `Hⁿ(U, M)` of an open `U` of `X` along `g` and then along `s` is injective. In
-particular pullback along `g` is injective. -/
+/-- *Pullback along a retraction is injective on cohomology.* If $`s \gg g = 𝟙 X`, then pulling back
+the cohomology $`H^n(U, M)` of an open {lean}`U` of {lean}`X` along {lean}`g` and then along
+{lean}`s` is injective. In particular pullback along {lean}`g` is injective. -/
 theorem cohomologyOnPullback_comp_cohomologyOnPullback_injective {s : X ⟶ W} {g : W ⟶ X}
     (h : s ≫ g = 𝟙 X) (M : X.Modules) (n : ℕ) (U : X.Opens) :
     Function.Injective (g.cohomologyOnPullback M n U ≫

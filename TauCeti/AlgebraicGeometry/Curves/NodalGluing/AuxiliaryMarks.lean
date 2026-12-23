@@ -10,48 +10,66 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Basic.Finite.Sigma
 public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.Logic.Equiv.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked nodal curves with unordered auxiliary marks
 
-A marked nodal curve carries marks (`NodalGluing.Marking`), labelled by an arbitrary type:
-pairwise distinct points of its normalization, none of them a flag point.  Some of the marks are
-*distinguished* and keep their ordering, labelled by a type `N`; the others are *auxiliary*,
-labelled by a type `R`, and only the set of them matters.  An isomorphism of such curves is an
-isomorphism of nodal curves `f` together with a permutation `π` of the auxiliary labels, such that
-`f` fixes every distinguished label and carries the auxiliary mark `j` to the auxiliary mark
-`π j`.  These arrows form a groupoid, the label-permutation extension of the groupoid of
-isomorphisms preserving every label (a finite extension when `R` is finite): the ordered
-isomorphisms are exactly the arrows with `π = 1`.
+A marked nodal curve carries marks
+({name (full := TauCeti.NodalGluing.Marking)}`NodalGluing.Marking`), labelled by an arbitrary type:
+pairwise distinct points of its normalization, none of them a flag point. Some of the marks are
+_distinguished_ and keep their ordering, labelled by a type $`N`; the others are _auxiliary_,
+labelled by a type $`R`, and only the set of them matters. An isomorphism of such curves is an
+isomorphism of nodal curves $`f` together with a permutation $`\pi` of the auxiliary labels, such
+that $`f` fixes every distinguished label and carries the auxiliary mark $`j` to the auxiliary mark
+$`\pi j`. These arrows form a groupoid, the label-permutation extension of the groupoid of
+isomorphisms preserving every label (a finite extension when $`R` is finite): the ordered
+isomorphisms are exactly the arrows with $`\pi = 1`.
 
 Because the auxiliary marks are pairwise distinct, the permutation is determined by the map of
-curves (`AuxiliaryIso.toIso_injective`), so the arrows carry no data beyond the map.  The arrows
-with a fixed permutation form a torsor for the group of ordered automorphisms of the source
-(`AuxiliaryIso.permFiberEquiv`).  Hence when that group is finite and there are finitely many
-auxiliary labels, every set of arrows is finite (`AuxiliaryIso.finite`).  The finiteness of the
-ordered automorphism group is a hypothesis here: for stable marked curves it is a theorem of the
-analytic theory, which this file does not prove.
+curves
+({forward (full := TauCeti.NodalGluing.AuxiliaryIso.toIso_injective)}`AuxiliaryIso.toIso_injective`),
+so the arrows carry no data beyond the map. The arrows with a fixed permutation form a torsor for
+the group of ordered automorphisms of the source
+({forward (full := TauCeti.NodalGluing.AuxiliaryIso.permFiberEquiv)}`AuxiliaryIso.permFiberEquiv`).
+Hence when that group is finite and there are finitely many auxiliary labels, every set of arrows is
+finite ({forward (full := TauCeti.NodalGluing.AuxiliaryIso.finite)}`AuxiliaryIso.finite`). The
+finiteness of the ordered automorphism group is a hypothesis here: for stable marked curves it is a
+theorem of the analytic theory, which this file does not prove.
 
 ## Main definitions
 
-The marks `NodalGluing.Marking d L` on the nodal curve presented by `d`, labelled by `L`, are
-defined in `TauCeti.AlgebraicGeometry.Curves.NodalGluing.Basic`.
+The marks {forward_lean (ns := TauCeti.NodalGluing.AuxiliaryMarkedCurve)}`NodalGluing.Marking d L`
+on the nodal curve presented by $`d`, labelled by $`L`, are defined in
+{module}`TauCeti.AlgebraicGeometry.Curves.NodalGluing.Basic`.
 
-* `NodalGluing.AuxiliaryIso I n m m'`: the arrows `(π, f)` between curves with marks
-  `m : Marking d (N ⊕ R)` and `m' : Marking d' (N ⊕ R)`, with identity `AuxiliaryIso.refl`,
-  composite `AuxiliaryIso.trans` (`(ρ, h) ∘ (π, f) = (ρ ∘ π, h ∘ f)`) and inverse
-  `AuxiliaryIso.symm`.
-* `NodalGluing.AuxiliaryAut I n m`: the automorphism group of a curve with unordered auxiliary
-  marks, with its permutation action on the auxiliary labels (`AuxiliaryAut.auxiliaryPerm`), its
-  forgetful map to the automorphisms of the nodal curve (`AuxiliaryAut.toAut`) and the subgroup
-  of ordered automorphisms (`AuxiliaryAut.ordered`).
-* `NodalGluing.AuxiliaryMarkedCurve I n N R`: the bundled curves with `N` distinguished and `R`
-  auxiliary marks, with the groupoid structure `unorderedAuxiliaryIsomorphismGroupoid` given by
-  the arrows `(π, f)`.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryIso)}`NodalGluing.AuxiliaryIso` of $`I`, $`n`,
+  $`m`, $`m'`: the arrows $`(\pi, f)` between curves with marks $`m` of type
+  {forward_lean (ns := TauCeti)}`Marking d (N ⊕ R)` and $`m'` of type
+  {forward_lean (ns := TauCeti)}`Marking d' (N ⊕ R)`, with identity
+  {forward (full := TauCeti.NodalGluing.AuxiliaryIso.refl)}`AuxiliaryIso.refl`, composite
+  {forward (full := TauCeti.NodalGluing.AuxiliaryIso.trans)}`AuxiliaryIso.trans`
+  ($`(\rho, h) \circ (\pi, f) = (\rho \circ \pi, h \circ f)`) and inverse
+  {forward (full := TauCeti.NodalGluing.AuxiliaryIso.symm)}`AuxiliaryIso.symm`.
+* {forward (full := TauCeti.NodalGluing.AuxiliaryAut)}`NodalGluing.AuxiliaryAut` of $`I`, $`n`,
+  $`m`: the automorphism group of a curve with unordered auxiliary marks, with its permutation
+  action on the auxiliary labels
+  ({forward (full := TauCeti.NodalGluing.AuxiliaryAut.auxiliaryPerm)}`AuxiliaryAut.auxiliaryPerm`),
+  its forgetful map to the automorphisms of the nodal curve
+  ({forward (full := TauCeti.NodalGluing.AuxiliaryAut.toAut)}`AuxiliaryAut.toAut`) and the subgroup
+  of ordered automorphisms
+  ({forward (full := TauCeti.NodalGluing.AuxiliaryAut.ordered)}`AuxiliaryAut.ordered`).
+* {forward (full := TauCeti.NodalGluing.AuxiliaryMarkedCurve)}`NodalGluing.AuxiliaryMarkedCurve` of
+  $`I`, $`n`, $`N`, $`R`: the bundled curves with $`N` distinguished and $`R` auxiliary marks, with
+  the groupoid structure
+  {forward (full := TauCeti.NodalGluing.AuxiliaryMarkedCurve.unorderedAuxiliaryIsomorphismGroupoid)}`unorderedAuxiliaryIsomorphismGroupoid`
+  given by the arrows $`(\pi, f)`.
 
 ## References
 
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, for marked nodal Riemann surfaces and their isomorphisms
   (Definition 3.2) and for the finiteness of the automorphism group of a stable marked curve.
 * Enrico Arbarello, Maurizio Cornalba, Phillip A. Griffiths, *Geometry of Algebraic Curves,
@@ -83,11 +101,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
 variable {N R : Type*}
 
 variable (I n) in
-/-- **An isomorphism of curves with unordered auxiliary marks.**  The marks are labelled by
-`N ⊕ R`: the labels in `N` are distinguished and ordered, those in `R` are auxiliary.  An arrow
-is a pair `(π, f)` of a permutation `π` of the auxiliary labels and an isomorphism `f` of nodal
-curves which fixes every distinguished label and carries the auxiliary mark `j` to the auxiliary
-mark `π j`. -/
+/-- *An isomorphism of curves with unordered auxiliary marks.* The marks are labelled by
+$`N \oplus R`: the labels in {lean}`N` are distinguished and ordered, those in {lean}`R` are
+auxiliary. An arrow is a pair $`(\pi, f)` of a permutation $`\pi` of the auxiliary labels and an
+isomorphism $`f` of nodal curves which fixes every distinguished label and carries the auxiliary
+mark $`j` to the auxiliary mark $`\pi j`. -/
 structure AuxiliaryIso (m : Marking d (N ⊕ R)) (m' : Marking d' (N ⊕ R)) where
   /-- The isomorphism of nodal curves. -/
   toIso : Iso I n d d'
@@ -95,7 +113,8 @@ structure AuxiliaryIso (m : Marking d (N ⊕ R)) (m' : Marking d' (N ⊕ R)) whe
   perm : Equiv.Perm R
   /-- The isomorphism fixes every distinguished label. -/
   apply_inl' (a : N) : toIso (m.point (.inl a)) = m'.point (.inl a)
-  /-- The isomorphism carries the auxiliary mark `j` to the auxiliary mark `perm j`. -/
+  /-- The isomorphism carries the auxiliary mark {lean}`j` to the auxiliary mark
+  $`\operatorname{perm}(j)`. -/
   apply_inr' (j : R) : toIso (m.point (.inr j)) = m'.point (.inr (perm j))
 
 namespace AuxiliaryIso
@@ -124,13 +143,14 @@ instance : EquivLike (AuxiliaryIso I n m m') (Σ i, X i) (Σ i, X' i) where
     e (m.point (.inl a)) = m'.point (.inl a) :=
   e.apply_inl' a
 
-/-- An arrow carries the auxiliary mark `j` to the auxiliary mark `e.perm j`. -/
+/-- An arrow carries the auxiliary mark {lean}`j` to the auxiliary mark {lean}`e.perm j`. -/
 @[simp] theorem apply_inr (e : AuxiliaryIso I n m m') (j : R) :
     e (m.point (.inr j)) = m'.point (.inr (e.perm j)) :=
   e.apply_inr' j
 
-/-- **The permutation is determined by the map.**  The permutation of an arrow sends `j` to `k`
-exactly when the arrow carries the auxiliary mark `j` to the auxiliary mark `k`. -/
+/-- *The permutation is determined by the map.* The permutation of an arrow sends {lean}`j` to
+{lean}`k` exactly when the arrow carries the auxiliary mark {lean}`j` to the auxiliary mark
+{lean}`k`. -/
 theorem perm_apply_eq_iff (e : AuxiliaryIso I n m m') (j k : R) :
     e.perm j = k ↔ e (m.point (.inr j)) = m'.point (.inr k) := by
   rw [apply_inr, m'.point_injective.eq_iff, Sum.inr.injEq]
@@ -150,8 +170,8 @@ theorem apply_point (e : AuxiliaryIso I n m m') (l : N ⊕ R) :
     e (m.point l) = m'.point (Sum.map id e.perm l) := by
   cases l <;> simp
 
-/-- An arrow carries the auxiliary marks labelled by a set `S` exactly to the auxiliary marks
-labelled by the image of `S` under its permutation. -/
+/-- An arrow carries the auxiliary marks labelled by a set {lean}`S` exactly to the auxiliary marks
+labelled by the image of {lean}`S` under its permutation. -/
 theorem image_image_point_inr (e : AuxiliaryIso I n m m') (S : Set R) :
     e '' ((fun j ↦ m.point (.inr j)) '' S) = (fun j ↦ m'.point (.inr j)) '' (e.perm '' S) := by
   simp only [image_image, apply_inr]
@@ -176,7 +196,7 @@ protected def refl : AuxiliaryIso I n m m where
 @[simp] theorem perm_refl : (AuxiliaryIso.refl I n m).perm = Equiv.refl R :=
   (rfl)
 
-/-- The inverse arrow `(π⁻¹, f⁻¹)`. -/
+/-- The inverse arrow $`(\pi^{-1}, f^{-1})`. -/
 protected def symm (e : AuxiliaryIso I n m m') : AuxiliaryIso I n m' m where
   toIso := e.toIso.symm
   perm := e.perm.symm
@@ -209,7 +229,7 @@ protected def symm (e : AuxiliaryIso I n m m') : AuxiliaryIso I n m' m where
 @[simp] theorem symm_refl : (AuxiliaryIso.refl I n m).symm = AuxiliaryIso.refl I n m :=
   toIso_injective Iso.symm_refl
 
-/-- The composite `(ρ, h) ∘ (π, f) = (ρ ∘ π, h ∘ f)` of two arrows. -/
+/-- The composite $`(\rho, h) \circ (\pi, f) = (\rho \circ \pi, h \circ f)` of two arrows. -/
 protected def trans (e : AuxiliaryIso I n m m') (e' : AuxiliaryIso I n m' m'') :
     AuxiliaryIso I n m m'' where
   toIso := e.toIso.trans e'.toIso
@@ -268,7 +288,7 @@ end AuxiliaryIso
 /-! ### The automorphism group -/
 
 variable (I n) in
-/-- **The automorphism group of a curve with unordered auxiliary marks**: its arrows `(π, f)` to
+/-- *The automorphism group of a curve with unordered auxiliary marks*: its arrows $`(\pi, f)` to
 itself, with composition as multiplication.  These are the isomorphisms of the nodal curve fixing
 the distinguished labels and permuting the auxiliary marks, each with the permutation it
 induces. -/
@@ -314,7 +334,7 @@ theorem inv_def (e : AuxiliaryAut I n m) : e⁻¹ = e.symm :=
 @[simp] theorem inv_apply (e : AuxiliaryAut I n m) (x : Σ i, X i) : e⁻¹ x = e.symm x :=
   (rfl)
 
-/-- **The permutation action** of the automorphism group on the auxiliary labels. -/
+/-- *The permutation action* of the automorphism group on the auxiliary labels. -/
 def auxiliaryPerm : AuxiliaryAut I n m →* Equiv.Perm R where
   toFun e := e.perm
   map_one' := AuxiliaryIso.perm_refl
@@ -340,7 +360,7 @@ theorem toAut_injective : Function.Injective (toAut : AuxiliaryAut I n m →* Au
   AuxiliaryIso.toIso_injective
 
 variable (I n m) in
-/-- **The ordered automorphisms**: the automorphisms fixing every label, distinguished or
+/-- *The ordered automorphisms*: the automorphisms fixing every label, distinguished or
 auxiliary.  They are the kernel of the permutation action on the auxiliary labels. -/
 def ordered : Subgroup (AuxiliaryAut I n m) :=
   auxiliaryPerm.ker
@@ -369,10 +389,10 @@ namespace AuxiliaryIso
 
 variable {m : Marking d (N ⊕ R)} {m' : Marking d' (N ⊕ R)}
 
-/-- **The arrows with a fixed permutation form a torsor for the ordered automorphisms.**  Given
-one arrow `e₀`, an arrow `e` with the same permutation differs from `e₀` by the ordered
-automorphism `e₀⁻¹ ∘ e` of the source, and every ordered automorphism `g` of the source gives the
-arrow `e₀ ∘ g` with the permutation of `e₀`. -/
+/-- *The arrows with a fixed permutation form a torsor for the ordered automorphisms.* Given one
+arrow {lean}`e₀`, an arrow $`e` with the same permutation differs from {lean}`e₀` by the ordered
+automorphism $`e_0^{-1} \circ e` of the source, and every ordered automorphism $`g` of the source
+gives the arrow $`e_0 \circ g` with the permutation of {lean}`e₀`. -/
 def permFiberEquiv (e₀ : AuxiliaryIso I n m m') :
     {e : AuxiliaryIso I n m m' // e.perm = e₀.perm} ≃ AuxiliaryAut.ordered I n m where
   toFun e := ⟨e.val.trans e₀.symm, by
@@ -384,22 +404,22 @@ def permFiberEquiv (e₀ : AuxiliaryIso I n m m') :
   left_inv e := Subtype.ext <| ext fun x ↦ by simp
   right_inv g := Subtype.ext <| ext fun x ↦ by simp
 
-/-- The ordered automorphism attached to an arrow `e` with the permutation of `e₀` is
-`e₀⁻¹ ∘ e`. -/
+/-- The ordered automorphism attached to an arrow {lean}`e` with the permutation of {lean}`e₀` is
+$`e_0^{-1} \circ e`. -/
 @[simp] theorem coe_permFiberEquiv_apply (e₀ : AuxiliaryIso I n m m')
     (e : {e : AuxiliaryIso I n m m' // e.perm = e₀.perm}) :
     (e₀.permFiberEquiv e : AuxiliaryAut I n m) = e.val.trans e₀.symm :=
   (rfl)
 
-/-- The arrow attached to an ordered automorphism `g` is `e₀ ∘ g`. -/
+/-- The arrow attached to an ordered automorphism {lean}`g` is $`e_0 \circ g`. -/
 @[simp] theorem coe_permFiberEquiv_symm_apply (e₀ : AuxiliaryIso I n m m')
     (g : AuxiliaryAut.ordered I n m) :
     (e₀.permFiberEquiv.symm g : AuxiliaryIso I n m m') = (g : AuxiliaryAut I n m).trans e₀ :=
   (rfl)
 
-/-- **Finiteness of the arrows.**  If there are finitely many auxiliary labels and the source has
+/-- *Finiteness of the arrows.*  If there are finitely many auxiliary labels and the source has
 finitely many ordered automorphisms, then there are finitely many arrows between two curves with
-unordered auxiliary marks.  In particular the automorphism group `AuxiliaryAut I n m` is then
+unordered auxiliary marks.  In particular the automorphism group {lean}`AuxiliaryAut I n m` is then
 finite. -/
 instance finite [Finite R] [Finite (AuxiliaryAut.ordered I n m)] :
     Finite (AuxiliaryIso I n m m') := by
@@ -413,10 +433,13 @@ end AuxiliaryIso
 
 /-! ### The groupoid -/
 
-/-- **A nodal curve with `N` distinguished and `R` auxiliary marks**, bundled: normalization
-components `X i` indexed by `ι`, flag pairs indexed by `Flag`, and marks labelled by `N ⊕ R`.
-The model `I` and the smoothness `n` do not enter the data; they select the arrows of the
-groupoid `unorderedAuxiliaryIsomorphismGroupoid`, which are the `C^n` arrows `(π, f)`. -/
+/-- *A nodal curve with {lean}`N` distinguished and {lean}`R` auxiliary marks*, bundled:
+normalization components $`X(i)` indexed by
+{forward (full := TauCeti.NodalGluing.AuxiliaryMarkedCurve.ι)}`ι`, flag pairs indexed by
+{name}`Flag`, and marks labelled by $`N \oplus R`. The model {lean}`I` and the smoothness {lean}`n`
+do not enter the data; they select the arrows of the groupoid
+{forward (full := TauCeti.NodalGluing.AuxiliaryMarkedCurve.unorderedAuxiliaryIsomorphismGroupoid)}`unorderedAuxiliaryIsomorphismGroupoid`,
+which are the $`C^n` arrows $`(\pi, f)`. -/
 structure AuxiliaryMarkedCurve (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (N R : Type*) where
   /-- The index type of the normalization components. -/
   ι : Type u
@@ -437,10 +460,10 @@ attribute [instance] AuxiliaryMarkedCurve.topologicalSpace AuxiliaryMarkedCurve.
 
 namespace AuxiliaryMarkedCurve
 
-/-- **The groupoid of curves with unordered auxiliary marks.**  Its arrows are the pairs `(π, f)`
-of `AuxiliaryIso`, composed by `(ρ, h) ∘ (π, f) = (ρ ∘ π, h ∘ f)`.  Its objects are the same as
-those of the groupoid of isomorphisms preserving every label, of which it is the
-label-permutation extension, a finite extension when `R` is finite. -/
+/-- *The groupoid of curves with unordered auxiliary marks.* Its arrows are the pairs $`(\pi, f)` of
+{name}`AuxiliaryIso`, composed by $`(\rho, h) \circ (\pi, f) = (\rho \circ \pi, h \circ f)`. Its
+objects are the same as those of the groupoid of isomorphisms preserving every label, of which it is
+the label-permutation extension, a finite extension when {lean}`R` is finite. -/
 instance unorderedAuxiliaryIsomorphismGroupoid :
     Groupoid (AuxiliaryMarkedCurve.{u, v, w} I n N R) where
   Hom C C' := AuxiliaryIso I n C.marking C'.marking
@@ -455,17 +478,17 @@ instance unorderedAuxiliaryIsomorphismGroupoid :
 
 variable {C C' C'' : AuxiliaryMarkedCurve.{u, v, w} I n N R}
 
-/-- The identity arrow of the groupoid is the identity arrow `(1, id)`. -/
+/-- The identity arrow of the groupoid is the identity arrow $`(1, \operatorname{id})`. -/
 theorem id_def (C : AuxiliaryMarkedCurve.{u, v, w} I n N R) :
     𝟙 C = AuxiliaryIso.refl I n C.marking :=
   (rfl)
 
-/-- Composition in the groupoid is composition of arrows `(π, f)`. -/
+/-- Composition in the groupoid is composition of arrows $`(\pi, f)`. -/
 theorem comp_def (e : C ⟶ C') (e' : C' ⟶ C'') :
     e ≫ e' = AuxiliaryIso.trans (m' := C'.marking) e e' :=
   (rfl)
 
-/-- The inverse in the groupoid is the inverse arrow `(π⁻¹, f⁻¹)`. -/
+/-- The inverse in the groupoid is the inverse arrow $`(\pi^{-1}, f^{-1})`. -/
 theorem inv_def (e : C ⟶ C') : Groupoid.inv e = AuxiliaryIso.symm (m := C.marking) e :=
   (rfl)
 

@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-ring actions on the cohomology of a sheaf of modules on a scheme
 
 For a scheme over a base commutative ring, restricting the global-functions actions of
-`TauCeti.AlgebraicGeometry.Cohomology.Module.Basic` along the induced map on global functions gives
-the corresponding actions of the base ring: the module structure on cohomology, the linearity
-of the maps induced by morphisms of coefficient sheaves (and the linear equivalences induced by
-isomorphisms), the compatibility of the two actions (`Scheme.Modules.isScalarTower_cohomology`), the
-compatibility of the actions of two base rings `R → S` over which the scheme lies compatibly
-(`Scheme.Modules.isScalarTower_cohomology_of_comp_eq`), and the degree-zero identification with
-global sections.
+{module}`TauCeti.AlgebraicGeometry.Cohomology.Module.Basic` along the induced map on global
+functions gives the corresponding actions of the base ring: the module structure on cohomology, the
+linearity of the maps induced by morphisms of coefficient sheaves (and the linear equivalences
+induced by isomorphisms), the compatibility of the two actions
+({forward (full := AlgebraicGeometry.Scheme.Modules.isScalarTower_cohomology)}`Scheme.Modules.isScalarTower_cohomology`),
+the compatibility of the actions of two base rings $`R \to S` over which the scheme lies compatibly
+({forward (full := AlgebraicGeometry.Scheme.Modules.isScalarTower_cohomology_of_comp_eq)}`Scheme.Modules.isScalarTower_cohomology_of_comp_eq`),
+and the degree-zero identification with global sections.
 
 The base-ring statements live in their own file, rather than alongside the global-functions
 ones, to keep each file's kernel-checking time inside the CI per-file budget: every declaration
-here re-checks the full `CategoryTheory.Sheaf.H` instance terms, which is expensive.
+here re-checks the full {name}`CategoryTheory.Sheaf.H` instance terms, which is expensive.
 -/
 
 public section
@@ -42,9 +46,9 @@ variable (R : Type u) [CommRing R] (X : Scheme.{u}) [X.Over (Spec (.of R))]
 variable {M N : X.Modules}
 
 /-- Cohomology of a scheme over a commutative ring is a module over the base ring. As for
-`globalSectionsBaseModule`, the priority is below the default so that `cohomologyModule`, the
-canonical action of `Γ(X, ⊤)`, is still the one found when the base ring is the ring of global
-functions itself. -/
+{name}`globalSectionsBaseModule`, the priority is below the default so that
+{name}`cohomologyModule`, the canonical action of $`\Gamma(X, \top)`, is still the one found when
+the base ring is the ring of global functions itself. -/
 instance (priority := 900) _root_.AlgebraicGeometry.Scheme.Modules.cohomologyBaseModule
     (M : X.Modules) (i : ℕ) : Module R (Cohomology M i) :=
   Module.compHom (Cohomology M i) (baseRingToGlobalSections R X)
@@ -154,8 +158,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyBaseLinearEquivOfIso_sym
   rfl
 
 /-- Global functions act on cohomology compatibly with the base ring, where the base ring acts on
-global functions through `Scheme.baseRingToStructurePresheaf`, as it does on local sections in
-`Scheme.Modules.isScalarTower_sections`. -/
+global functions through {name}`Scheme.baseRingToStructurePresheaf`, as it does on local sections in
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Sections")}`AlgebraicGeometry.Scheme.Modules.isScalarTower_sections`.
+-/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.isScalarTower_cohomology (M : X.Modules) (i : ℕ) :
     letI : Algebra R Γ(X, ⊤) := ((X.baseRingToStructurePresheaf R).app (op ⊤)).hom.toAlgebra
     IsScalarTower R Γ(X, ⊤) (Cohomology M i) :=
@@ -169,8 +174,9 @@ section ScalarTower
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] {X : Scheme.{u}}
   [X.Over (Spec (.of R))] [X.Over (Spec (.of S))]
 
-/-- If the structure morphism of `X` to `Spec R` factors through `Spec S`, then the action of `R`
-on the cohomology of a sheaf of modules on `X` is the restriction of the action of `S`. -/
+/-- If the structure morphism of {lean}`X` to $`\operatorname{Spec} R` factors through
+$`\operatorname{Spec} S`, then the action of {lean}`R` on the cohomology of a sheaf of modules on
+{lean}`X` is the restriction of the action of {lean}`S`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.isScalarTower_cohomology_of_comp_eq
     (h : (X ↘ Spec (.of S)) ≫ Spec.map (CommRingCat.ofHom (algebraMap R S)) =
       (X ↘ Spec (.of R))) (M : X.Modules) (i : ℕ) :
@@ -211,8 +217,8 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyZeroBaseLinearEquiv_symm
     AddEquiv.apply_symm_apply]
 
 /-- The base-linear identification of degree-zero cohomology with global sections is natural in
-the coefficient sheaf: it carries the degree-zero cohomology map of `f` to the global-sections
-map of `f`. -/
+the coefficient sheaf: it carries the degree-zero cohomology map of {lean}`f` to the global-sections
+map of {lean}`f`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyZeroBaseLinearEquiv_naturality
     (f : M ⟶ N) (x : Cohomology M 0) :
     cohomologyZeroBaseLinearEquiv R X N (cohomologyMapBaseLinear R X f 0 x) =

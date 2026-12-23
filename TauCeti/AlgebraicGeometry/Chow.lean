@@ -12,6 +12,8 @@ public import TauCeti.AlgebraicGeometry.Scheme.DenseAffineCover
 public import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
 
+set_option doc.verso true
+
 /-!
 # Chow's lemma over an affine base
 
@@ -26,7 +28,7 @@ open. No reducedness, integrality or field hypothesis is imposed.
 
 ## References
 
-* The Stacks Project, Section 30.18, *Chow's Lemma* (tag 0200).
+* The Stacks Project, Section 30.18, _Chow's Lemma_ (tag 0200).
 -/
 
 public section
@@ -120,7 +122,7 @@ private theorem exists_chowModification_of_target
     IsClosedImmersion.of_isPreimmersion _
       (pullback.lift p i h).isClosedMap.isClosed_range⟩
 
-/-- **Chow's lemma over an affine base.** A separated scheme of finite type with finitely
+/-- *Chow's lemma over an affine base.* A separated scheme of finite type with finitely
 many irreducible components admits a surjective modification whose source immerses into a
 finite-dimensional projective space over the base. The same immersion gives a closed embedding
 over the original scheme, so the modification morphism is projective. -/

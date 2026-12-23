@@ -13,41 +13,48 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.Finite
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.GlobalGeneration
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.FinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the cohomology of coherent sheaves on projective schemes
 
-Let `R` be a Noetherian ring and `X` a scheme projective over `R`, that is, a closed subscheme over
-`R` of `Proj (Sym_R M)` for a finite `R`-module `M` (`AlgebraicGeometry.Scheme.IsProjectiveOver`).
-This file proves that every quasi-coherent sheaf `F` of finite type on `X` has finitely generated
-cohomology `Hᵠ(X, F)` over `R` in every degree. This is Hartshorne, Theorem III.5.2(a), the
-projective case of the finiteness of the cohomology of coherent sheaves on proper schemes; over a
-field it says that `Hᵠ(X, F)` is finite-dimensional.
+Let $`R` be a Noetherian ring and $`X` a scheme projective over $`R`, that is, a closed subscheme
+over $`R` of $`\operatorname{Proj}(\operatorname{Sym}_R M)` for a finite $`R`-module $`M`
+({name}`AlgebraicGeometry.Scheme.IsProjectiveOver`). This file proves that every quasi-coherent
+sheaf $`F` of finite type on $`X` has finitely generated cohomology $`H^q(X, F)` over $`R` in every
+degree. This is Hartshorne, Theorem III.5.2(a), the projective case of the finiteness of the
+cohomology of coherent sheaves on proper schemes; over a field it says that $`H^q(X, F)` is
+finite-dimensional.
 
-The proof first treats projective space `ℙⁿ_R = Proj (Sym_R R^{n+1})` with `n ≥ 1`, through the
+The proof first treats projective space
+$`\mathbb{P}^n_R = \operatorname{Proj}(\operatorname{Sym}_R R^{n+1})` with $`n \ge 1`, through the
 dimension-shifting criterion
-`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_forall_exists_epi` with three inputs:
+{name}`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_forall_exists_epi` with three inputs:
 
-* quasi-coherent cohomology on `ℙⁿ_R` vanishes in degrees greater than `n`
-  (`Module.Basis.subsingleton_cohomology_proj_of_card_le`);
-* by Serre's theorem every `F` is a quotient of `𝒪^{⊕I} ⊗ 𝒪(-m)` for a finite `I` and some
-  `m ≥ 0` (`AlgebraicGeometry.Proj.eventually_exists_epi_free_tensor_twistingSheaf`);
-* the twisting sheaves `𝒪(m)` have finitely generated cohomology in every degree
-  (`Module.Basis.finite_cohomology_twistingSheaf`), hence so do the finite sums of them.
+* quasi-coherent cohomology on $`\mathbb{P}^n_R` vanishes in degrees greater than $`n`
+  ({name}`Module.Basis.subsingleton_cohomology_proj_of_card_le`);
+* by Serre's theorem every $`F` is a quotient of $`\mathcal{O}^{\oplus I} \otimes \mathcal{O}(-m)`
+  for a finite $`I` and some $`m \ge 0`
+  ({name}`AlgebraicGeometry.Proj.eventually_exists_epi_free_tensor_twistingSheaf`);
+* the twisting sheaves $`\mathcal{O}(m)` have finitely generated cohomology in every degree
+  ({name}`Module.Basis.finite_cohomology_twistingSheaf`), hence so do the finite sums of them.
 
-A scheme projective over `R` is a closed subscheme of such a projective space
-(`AlgebraicGeometry.Scheme.IsProjectiveOver.exists_isClosedImmersion_pi`). For a closed immersion
-`i : X ⟶ ℙⁿ_R`, the direct image `i_* F` is quasi-coherent of finite type and has the same
-cohomology as `F` (`AlgebraicGeometry.Scheme.Hom.moduleFinite_cohomology_pushforward_iff`).
+A scheme projective over $`R` is a closed subscheme of such a projective space
+({name}`AlgebraicGeometry.Scheme.IsProjectiveOver.exists_isClosedImmersion_pi`). For a closed
+immersion $`i : X \longrightarrow \mathbb{P}^n_R`, the direct image $`i_* F` is quasi-coherent of
+finite type and has the same cohomology as $`F`
+({name}`AlgebraicGeometry.Scheme.Hom.moduleFinite_cohomology_pushforward_iff`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProjectiveOver`: for `X` projective over
-  a Noetherian ring `R`, `Hᵠ(X, F)` is a finitely generated `R`-module.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProjectiveOver`: for $`X`
+  projective over a Noetherian ring $`R`, $`H^q(X, F)` is a finitely generated $`R`-module.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem III.5.2.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem III.5.2.
 -/
 
 public section
@@ -63,10 +70,11 @@ namespace Module.Basis
 
 variable {R M : Type u} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- The cohomology of a quasi-coherent sheaf of finite type on projective space `Proj (Sym M)` of
-positive dimension over a Noetherian ring `R`, for `M` free with a finite basis, is finitely
-generated over `R`. This is the case of projective space in
-`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProjectiveOver`. -/
+/-- The cohomology of a quasi-coherent sheaf of finite type on projective space
+$`\operatorname{Proj}(\operatorname{Sym} M)` of positive dimension over a Noetherian ring {lean}`R`,
+for {lean}`M` free with a finite basis, is finitely generated over {lean}`R`. This is the case of
+projective space in
+{forward}`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProjectiveOver`. -/
 private theorem finite_cohomology_proj [IsNoetherianRing R] {κ : Type*} [Finite κ] [Nontrivial κ]
     (b : Module.Basis κ R M) (F : (Proj (homogeneousSubmodule R M)).Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] (q : ℕ) :
@@ -93,10 +101,10 @@ end Module.Basis
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- **The cohomology of a coherent sheaf on a projective scheme is finitely generated**
-(Hartshorne, Theorem III.5.2(a)). Let `R` be a Noetherian ring and `X` a scheme projective over
-`R`. Then for every quasi-coherent sheaf `F` of finite type on `X`, `Hᵠ(X, F)` is a finitely
-generated `R`-module for every `q`. -/
+/-- *The cohomology of a coherent sheaf on a projective scheme is finitely generated* (Hartshorne,
+Theorem III.5.2(a)). Let {lean}`R` be a Noetherian ring and {lean}`X` a scheme projective over
+{lean}`R`. Then for every quasi-coherent sheaf {lean}`F` of finite type on {lean}`X`, $`H^q(X, F)`
+is a finitely generated {lean}`R`-module for every {lean}`q`. -/
 instance finite_cohomology_of_isProjectiveOver (R : Type u) [CommRing R] [IsNoetherianRing R]
     {X : Scheme.{u}} [X.Over (Spec (.of R))] [X.IsProjectiveOver R]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (q : ℕ) :

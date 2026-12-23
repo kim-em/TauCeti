@@ -11,13 +11,17 @@ import TauCeti.AlgebraicGeometry.AlgebraicCycle.Principal.Norm
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 import TauCeti.Topology.LocallyFinite.Basic
 
+set_option doc.verso true
+
 /-!
 # Proper pushforward on Chow groups
 
-For a proper morphism `f : X ⟶ Y` over a field `k`, between schemes locally of finite type,
-the residue-degree-weighted pushforward of cycles preserves rational equivalence. It induces
-`ChowGroup.properPushforward k f : ChowGroup X n →+ ChowGroup Y n`, with identity and
-composition laws, and preserves the degree of zero-cycle classes on proper schemes.
+For a proper morphism $`f : X \longrightarrow Y` over a field $`k`, between schemes locally of
+finite type, the residue-degree-weighted pushforward of cycles preserves rational equivalence. It
+induces {forward}`TauCeti.AlgebraicGeometry.Chow.ChowGroup.properPushforward` applied to $`k` and
+$`f`, an additive group homomorphism from $`\operatorname{ChowGroup}(X, n)` to
+$`\operatorname{ChowGroup}(Y, n)`, with identity and composition laws, and preserves the degree of
+zero-cycle classes on proper schemes.
 
 On each integral supporting subscheme of a rational equivalence, factor the morphism through
 its scheme-theoretic image. When dimensions agree, the pushed principal cycle is the divisor
@@ -26,7 +30,7 @@ are closed and locally finite, including when the schemes are not quasi-compact.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed. (1998), Proposition 1.4 and Theorem 1.4.
+* W. Fulton, _Intersection Theory_, 2nd ed. (1998), Proposition 1.4 and Theorem 1.4.
 * The Stacks Project, Section 42.20, [Tag 02S0](https://stacks.math.columbia.edu/tag/02S0).
 -/
 
@@ -167,8 +171,9 @@ lemma cyclesMap_mem_ratEquiv (f : X ⟶ Y) [f.IsOver (Spec (.of k))] [IsProper f
 
 namespace ChowGroup
 
-/-- Proper pushforward `f_* : CH_n(X) →+ CH_n(Y)` over a field, induced by Mathlib's
-residue-degree-weighted pushforward of cycles. -/
+/-- Proper pushforward $`f_*`, an additive group homomorphism from $`\operatorname{CH}_n(X)` to
+$`\operatorname{CH}_n(Y)` over a field, induced by Mathlib's residue-degree-weighted pushforward of
+cycles. -/
 noncomputable def properPushforward (f : X ⟶ Y) [f.IsOver (Spec (.of k))] [IsProper f] {n : ℤ} :
     ChowGroup X n →+ ChowGroup Y n :=
   lift (cycleClass.comp (cyclesMap k f)) fun _ hα ↦

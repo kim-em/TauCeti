@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Representation
 public import TauCeti.AlgebraicGeometry.CartierDivisor.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier divisors and the Picard group
@@ -16,9 +19,12 @@ divisors corresponds to inversion in the Picard group.
 
 ## Main declarations
 
-* `Scheme.CartierDivisor.toLineBundleClass_add` and `toLineBundleClassHom`: the additive
-  comparison from Cartier divisors to line-bundle classes;
-* `Scheme.CartierDivisor.toLineBundleClass_neg`: negation corresponds to the inverse class.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toLineBundleClass_add)}`Scheme.CartierDivisor.toLineBundleClass_add`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toLineBundleClassHom)}`toLineBundleClassHom`:
+  the additive comparison from Cartier divisors to line-bundle classes;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toLineBundleClass_neg)}`Scheme.CartierDivisor.toLineBundleClass_neg`:
+  negation corresponds to the inverse class.
 -/
 
 public section
@@ -39,7 +45,7 @@ section TensorProduct
 
 variable (D E : CartierDivisor X)
 
-/-- The class of the sheaf of `D + E` is the tensor product of the two divisor classes. -/
+/-- The class of the sheaf of $`D + E` is the tensor product of the two divisor classes. -/
 @[simp]
 theorem toLineBundleClass_add :
     (D + E).toLineBundleClass = D.toLineBundleClass * E.toLineBundleClass := by
@@ -77,7 +83,7 @@ noncomputable def toLineBundleClassHom : CartierDivisor X →+ Additive (LineBun
   map_zero' := congrArg Additive.ofMul toLineBundleClass_zero
   map_add' D E := congrArg Additive.ofMul (toLineBundleClass_add D E)
 
-/-- The bundled Cartier divisor comparison sends `D` to the class of `𝒪_X(D)`. -/
+/-- The bundled Cartier divisor comparison sends {lean}`D` to the class of $`\mathcal{O}_X(D)`. -/
 @[simp]
 lemma toLineBundleClassHom_apply (D : CartierDivisor X) :
     toLineBundleClassHom D = Additive.ofMul D.toLineBundleClass := by

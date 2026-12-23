@@ -9,16 +9,20 @@ public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Contraction
 import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.Data.Fin.Rev
 import TauCeti.Data.Sym.Sym2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of dual graphs
 
 The dual graph of a pointed nodal curve is determined by the curve only up to relabelling its
 components and its nodes, and the two branches of a node come in no preferred order. An
-**isomorphism** of dual graphs `G ≅ H` is therefore a pair of bijections, between the vertices and
-between the edges, which carries the unordered pair of endpoints `TauCeti.DualGraph.ends` of each
-edge to that of its image and preserves the genera of the components and the components carrying
-the markings. An edge may be carried to an edge whose endpoints are listed in the opposite order.
+*isomorphism* of dual graphs $`G \cong H` is therefore a pair of bijections, between the vertices
+and between the edges, which carries the unordered pair of endpoints {name}`TauCeti.DualGraph.ends`
+of each edge to that of its image and preserves the genera of the components and the components
+carrying the markings. An edge may be carried to an edge whose endpoints are listed in the opposite
+order.
 
 All numerical invariants of a dual graph are invariant under isomorphism: valences, numbers of
 markings, log-canonical degrees, the first Betti number and the arithmetic genus, hence stability,
@@ -29,31 +33,35 @@ holds for labelled stabilization steps and isomorphisms preserving the labels.
 
 ## Main definitions
 
-* `TauCeti.DualGraph.Iso G H`: the isomorphisms from `G` to `H`, with `Iso.refl`, `Iso.symm` and
-  `Iso.trans`.
-* `TauCeti.DualGraph.Iso.ofInjective`: an isomorphism from bijections whose compatibility is
-  checked after an injective map of the vertices into a common type, as for two graphs obtained
+* {forward_lean}`TauCeti.DualGraph.Iso G H`: the isomorphisms from $`G` to $`H`, with
+  {forward (full := TauCeti.DualGraph.Iso.refl)}`Iso.refl`,
+  {forward (full := TauCeti.DualGraph.Iso.symm)}`Iso.symm` and
+  {forward (full := TauCeti.DualGraph.Iso.trans)}`Iso.trans`.
+* {forward}`TauCeti.DualGraph.Iso.ofInjective`: an isomorphism from bijections whose compatibility
+  is checked after an injective map of the vertices into a common type, as for two graphs obtained
   from a third by deleting the same vertices.
-* `TauCeti.DualGraph.Iso.contractTail` and `TauCeti.DualGraph.Iso.contractBridge`: the
-  isomorphisms of contractions induced by an isomorphism.
+* {forward}`TauCeti.DualGraph.Iso.contractTail` and {forward}`TauCeti.DualGraph.Iso.contractBridge`:
+  the isomorphisms of contractions induced by an isomorphism.
 
 ## Main results
 
-* `TauCeti.DualGraph.Iso.valence_vertexEquiv`, `TauCeti.DualGraph.Iso.numMarkings_vertexEquiv`
-  and `TauCeti.DualGraph.Iso.logCanonicalDegree_vertexEquiv`: the local invariants are preserved.
-* `TauCeti.DualGraph.Iso.arithmeticGenus_eq` and `TauCeti.DualGraph.Iso.isStable_iff`: so are
-  the arithmetic genus and stability.
-* `TauCeti.DualGraph.StabilizationStep.exists_iso`: a stabilization step transported along an
-  isomorphism, and `TauCeti.DualGraph.exists_reflTransGen_iso`, its iterate.
-* `TauCeti.DualGraph.exists_iso_symm` and `TauCeti.DualGraph.exists_iso_trans`: isomorphisms
-  preserving the labels of labelled graphs are closed under inverses and composition.
-* `TauCeti.DualGraph.LabelledStabilizationStep.exists_iso` and
-  `TauCeti.DualGraph.exists_reflTransGen_labelledStabilizationStep_iso`: the same for labelled
-  stabilization steps and isomorphisms preserving the labels.
+* {forward}`TauCeti.DualGraph.Iso.valence_vertexEquiv`,
+  {forward}`TauCeti.DualGraph.Iso.numMarkings_vertexEquiv` and
+  {forward}`TauCeti.DualGraph.Iso.logCanonicalDegree_vertexEquiv`: the local invariants are
+  preserved.
+* {forward}`TauCeti.DualGraph.Iso.arithmeticGenus_eq` and
+  {forward}`TauCeti.DualGraph.Iso.isStable_iff`: so are the arithmetic genus and stability.
+* {forward}`TauCeti.DualGraph.StabilizationStep.exists_iso`: a stabilization step transported along
+  an isomorphism, and {forward}`TauCeti.DualGraph.exists_reflTransGen_iso`, its iterate.
+* {forward}`TauCeti.DualGraph.exists_iso_symm` and {forward}`TauCeti.DualGraph.exists_iso_trans`:
+  isomorphisms preserving the labels of labelled graphs are closed under inverses and composition.
+* {forward}`TauCeti.DualGraph.LabelledStabilizationStep.exists_iso` and
+  {forward}`TauCeti.DualGraph.exists_reflTransGen_labelledStabilizationStep_iso`: the same for
+  labelled stabilization steps and isomorphisms preserving the labels.
 
 ## References
 
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*,
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_,
   Chapter X, §2, for isomorphisms of dual graphs of pointed nodal curves.
 -/
 
@@ -69,7 +77,7 @@ universe u u' u'' v w
 
 variable {ι : Type v}
 
-/-- An **isomorphism** of dual graphs: bijections of the vertices and of the edges, carrying the
+/-- An *isomorphism* of dual graphs: bijections of the vertices and of the edges, carrying the
 unordered pair of endpoints of each edge to that of its image, and preserving the genera of the
 components and the components carrying the markings. -/
 @[ext]
@@ -147,7 +155,7 @@ theorem trans_edgeEquiv (f : G.Iso H) (g : H.Iso K) :
 
 /-- Build an isomorphism from bijections of vertices and edges whose compatibility with the ends of
 edges and with the markings is checked after mapping the vertices of both graphs into a common
-type `α`, injectively on the target. This applies to two graphs obtained from a third one by
+type {lean}`α`, injectively on the target. This applies to two graphs obtained from a third one by
 deleting the same vertices, both of whose vertices are vertices of the third graph. -/
 def ofInjective {α : Type w} (p : G.Vertex → α) (q : H.Vertex → α) (hq : Injective q)
     (σ : G.Vertex ≃ H.Vertex) (hσ : ∀ v, q (σ v) = p v) (τ : G.Edge ≃ H.Edge)
@@ -169,12 +177,12 @@ variable {α : Type w} (p : G.Vertex → α) (q : H.Vertex → α) (hq : Injecti
   (hτ : ∀ e, (H.ends (τ e)).map q = (G.ends e).map p)
   (hgenus : ∀ v, H.genus (σ v) = G.genus v) (hmarking : ∀ i, q (H.marking i) = p (G.marking i))
 
-/-- The isomorphism `Iso.ofInjective` acts on vertices by the given bijection. -/
+/-- The isomorphism {name}`Iso.ofInjective` acts on vertices by the given bijection. -/
 @[simp]
 theorem ofInjective_vertexEquiv :
     (ofInjective p q hq σ hσ τ hτ hgenus hmarking).vertexEquiv = σ := (rfl)
 
-/-- The isomorphism `Iso.ofInjective` acts on edges by the given bijection. -/
+/-- The isomorphism {name}`Iso.ofInjective` acts on edges by the given bijection. -/
 @[simp]
 theorem ofInjective_edgeEquiv :
     (ofInjective p q hq σ hσ τ hτ hgenus hmarking).edgeEquiv = τ := (rfl)
@@ -425,8 +433,9 @@ section Labelled
 
 variable {α : Type w} {P : α → Prop} {x y z : Σ G : DualGraph.{u} ι, G.Vertex → α}
 
-/-- A labelled stabilization step can be transported along an isomorphism preserving the labels:
-if `x` contracts to `y` and `x ≅ z`, then `z` contracts to a labelled graph isomorphic to `y`. -/
+/-- A labelled stabilization step can be transported along an isomorphism preserving the labels: if
+{lean}`x` contracts to {lean}`y` and $`x \cong z`, then {lean}`z` contracts to a labelled graph
+isomorphic to {lean}`y`. -/
 theorem LabelledStabilizationStep.exists_iso (h : LabelledStabilizationStep P x y)
     (f : x.1.Iso z.1) (hf : ∀ v, z.2 (f.vertexEquiv v) = x.2 v) :
     ∃ z', LabelledStabilizationStep P z z' ∧
@@ -468,8 +477,8 @@ end Labelled
 
 variable {G G' H : DualGraph.{u} ι}
 
-/-- A stabilization step can be transported along an isomorphism: if `G` contracts to `G'` and
-`G ≅ H`, then `H` contracts to a graph isomorphic to `G'`. -/
+/-- A stabilization step can be transported along an isomorphism: if {lean}`G` contracts to
+{lean}`G'` and $`G \cong H`, then {lean}`H` contracts to a graph isomorphic to {lean}`G'`. -/
 theorem StabilizationStep.exists_iso (h : StabilizationStep G G') (f : G.Iso H) :
     ∃ H', StabilizationStep H H' ∧ Nonempty (G'.Iso H') := by
   obtain ⟨⟨H', _⟩, h', g, -⟩ :=

@@ -8,36 +8,40 @@ module
 public import TauCeti.AlgebraicGeometry.Sites.Big.AffineTensorSections
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Singleton
 public import TauCeti.RingTheory.Flat.Amitsur.Indexed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singleton Čech cochains of the additive group on an affine spectrum
 
-Let `B` be an `R`-algebra and consider the singleton family consisting of the affine scheme
-`Spec B → Spec R` over the affine base `Spec R`. The Čech cochains of the big additive structure
-sheaf `𝔾_a` for this family are the additive groups of the indexed tensor powers of `B`, and the
-Čech differential is the Amitsur differential `TauCeti.Amitsur.tensorPowerDifferential`: the
-alternating sum of the maps inserting a unit in one slot. Thus Amitsur exactness, whenever its
-hypotheses hold, computes the Čech cohomology of `𝔾_a` for this family.
+Let $`B` be an $`R`-algebra and consider the singleton family consisting of the affine scheme
+$`\operatorname{Spec} B \to \operatorname{Spec} R` over the affine base $`\operatorname{Spec} R`.
+The Čech cochains of the big additive structure sheaf $`\mathbb{G}_a` for this family are the
+additive groups of the indexed tensor powers of $`B`, and the Čech differential is the Amitsur
+differential {name}`TauCeti.Amitsur.tensorPowerDifferential`: the alternating sum of the maps
+inserting a unit in one slot. Thus Amitsur exactness, whenever its hypotheses hold, computes the
+Čech cohomology of $`\mathbb{G}_a` for this family.
 
 The comparison combines two existing ones:
 
-* `TauCeti.CategoryTheory.singletonCechTermIso` and
-  `TauCeti.CategoryTheory.singletonCech_d_comp_termIso_hom` identify the singleton Čech
-  complex with sections on finite powers of `Spec B`, with differential the alternating sum of
-  restrictions along coordinate-deleting maps;
-* `AlgebraicGeometry.gaTensorSectionIso`, built from the finite product comparison
-  `AlgebraicGeometry.algSpecTensorIsoProduct`, identifies these sections with tensor powers
-  of `B`, turning coordinate deletion into unit insertion.
+* {name}`TauCeti.CategoryTheory.singletonCechTermIso` and
+  {name}`TauCeti.CategoryTheory.singletonCech_d_comp_termIso_hom` identify the singleton Čech
+  complex with sections on finite powers of $`\operatorname{Spec} B`, with differential the
+  alternating sum of restrictions along coordinate-deleting maps;
+* {name}`AlgebraicGeometry.gaTensorSectionIso`, built from the finite product comparison
+  {name}`AlgebraicGeometry.algSpecTensorIsoProduct`, identifies these sections with tensor powers
+  of $`B`, turning coordinate deletion into unit insertion.
 
 This is the affine case of the calculation in Stacks Project, Theorem 59.22.4 (tag 03P2); the
 theorem itself is not proved here.
 
 ## Main declarations
 
-* `AlgebraicGeometry.singletonGaCechTensorIso`: the degree-`n` Čech term is the additive group of
-  the tensor power of `B` indexed by `Fin (n + 1)`.
-* `AlgebraicGeometry.singletonGaCech_d_comp_tensorIso_hom`: under this identification, the Čech
-  differential is the Amitsur differential.
+* {forward}`AlgebraicGeometry.singletonGaCechTensorIso`: the degree-$`n` Čech term is the additive
+  group of the tensor power of $`B` indexed by {forward_lean}`Fin (n + 1)`.
+* {forward}`AlgebraicGeometry.singletonGaCech_d_comp_tensorIso_hom`: under this identification, the
+  Čech differential is the Amitsur differential.
 -/
 
 public noncomputable section
@@ -54,24 +58,25 @@ variable (R : CommRingCat.{u}) (B : CommAlgCat.{u} R)
 local notation "U" => Functor.obj (algSpec R) (op B)
 local notation "P" => ObjectProperty.FullSubcategory.obj (Scheme.Ga (Spec R))
 
-/-- The degree-`n` singleton Čech term of `𝔾_a` for `Spec B → Spec R` is the additive group of the
-tensor power of `B` indexed by `Fin (n + 1)`. -/
+/-- The degree-{lean}`n` singleton Čech term of $`\mathbb{G}_a` for
+$`\operatorname{Spec} B \to \operatorname{Spec} R` is the additive group of the tensor power of
+{lean}`B` indexed by {lean}`Fin (n + 1)`. -/
 def singletonGaCechTensorIso (n : ℕ) :
     ((cechComplexFunctor (fun _ : PUnit.{u + 1} ↦ (U))).obj (P)).X n ≅
       AddCommGrpCat.of (⨂[R] _ : Fin (n + 1), B) :=
   TauCeti.CategoryTheory.singletonCechTermIso (U) (P) n ≪≫
     gaTensorSectionIso R (fun _ : Fin (n + 1) ↦ B)
 
-/-- The comparison reads a Čech cochain as a section on the finite power of `Spec B` and then
-as an element of the tensor power. -/
+/-- The comparison reads a Čech cochain as a section on the finite power of $`\operatorname{Spec} B`
+and then as an element of the tensor power. -/
 theorem singletonGaCechTensorIso_hom (n : ℕ) :
     (singletonGaCechTensorIso R B n).hom =
       (TauCeti.CategoryTheory.singletonCechTermIso (U) (P) n).hom ≫
         (gaTensorSectionIso R (fun _ : Fin (n + 1) ↦ B)).hom :=
   Iso.trans_hom _ _
 
-/-- In tensor coordinates, the singleton Čech differential of `𝔾_a` is the Amitsur differential,
-the alternating sum of unit insertions. -/
+/-- In tensor coordinates, the singleton Čech differential of $`\mathbb{G}_a` is the Amitsur
+differential, the alternating sum of unit insertions. -/
 @[reassoc]
 theorem singletonGaCech_d_comp_tensorIso_hom (n : ℕ) :
     ((cechComplexFunctor (fun _ : PUnit.{u + 1} ↦ (U))).obj (P)).d n (n + 1) ≫

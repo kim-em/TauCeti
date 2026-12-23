@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Fiber
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import TauCeti.AlgebraicGeometry.ResidueField
 
+set_option doc.verso true
+
 /-!
 # Cohomology of fibres under arbitrary base change
 
@@ -21,11 +23,12 @@ need not be flat. Quasi-compactness and quasi-separatedness suffice for the fami
 The comparison uses the existing scheme-module cohomology and its canonical residue-field
 actions. It does not assert the higher-direct-image sheaf base-change theorem.
 
-Two special cases identify the fibre cohomology with more familiar groups. Over the spectrum
-of a field `K`, the fibre at the unique point has the same finrank as the cohomology of the
-family itself over `K`. Over `Spec R`, the fibre at a prime `p` has the same finrank as the
-cohomology of the pullback along `Spec κ(p) ⟶ Spec R`. This is the form used by the affine
-semicontinuity theorems.
+Two special cases identify the fibre cohomology with more familiar groups. Over the spectrum of a
+field $`K`, the fibre at the unique point has the same finrank as the cohomology of the family
+itself over $`K`. Over $`\operatorname{Spec} R`, the fibre at a prime $`p` has the same finrank as
+the cohomology of the pullback along
+$`\operatorname{Spec} \kappa(p) \longrightarrow \operatorname{Spec} R`. This is the form used by the
+affine semicontinuity theorems.
 
 ## References
 
@@ -74,8 +77,8 @@ end AlgebraicGeometry.Scheme.Modules
 
 namespace CategoryTheory.IsPullback
 
-/-- **Fibre cohomology under arbitrary base change.** The canonical scalar extension of
-`Hⁿ(X_s, M_s)` is `Hⁿ(X'_{s'}, (g'^* M)_{s'})`. The base map `g` need not be flat. -/
+/-- *Fibre cohomology under arbitrary base change.* The canonical scalar extension of
+$`H^n(X_s, M_s)` is $`H^n(X'_{s'}, (g'^* M)_{s'})`. The base map {lean}`g` need not be flat. -/
 def fiberCohomologyBaseChangeLinearEquiv (H : IsPullback g' f' f g)
     (M : X.Modules) (n : ℕ) (s' : S')
     [CompactSpace (f.fiber (g s'))] [QuasiSeparatedSpace (f.fiber (g s'))]
@@ -130,7 +133,7 @@ lemma fiberCohomologyBaseChangeLinearEquiv_tmul (H : IsPullback g' f' f g)
 
 /-- Fibre cohomology finranks are invariant under arbitrary base change. When the two cohomology
 modules are finite-dimensional, this is the corresponding equality of dimensions; otherwise
-`Module.finrank` uses its zero convention. -/
+{name}`Module.finrank` uses its zero convention. -/
 theorem fiberCohomologyFinrank_baseChange (H : IsPullback g' f' f g)
     (M : X.Modules) (n : ℕ) (s' : S')
     [CompactSpace (f.fiber (g s'))] [QuasiSeparatedSpace (f.fiber (g s'))]
@@ -172,10 +175,11 @@ section Field
 variable {K : Type u} [Field K] {Y : Scheme.{u}} [Y.Over (Spec (.of K))] (N : Y.Modules)
   (s : Spec (.of K))
 
-/-- Over the spectrum of a field `K`, the fibre of `Y ⟶ Spec K` at its point is the base change of
-`Y` along the isomorphism `Spec κ(s) ≅ Spec K`, written as the spectrum of a ring map `K ⟶ κ(s)`
-whose spectrum is the canonical morphism, such as the one of
-`AlgebraicGeometry.Spec.exists_algebra_residueField`. -/
+/-- Over the spectrum of a field {lean}`K`, the fibre of $`Y \longrightarrow \operatorname{Spec} K`
+at its point is the base change of {lean}`Y` along the isomorphism
+$`\operatorname{Spec} \kappa(s) \cong \operatorname{Spec} K`, written as the spectrum of a ring map
+$`K \longrightarrow \kappa(s)` whose spectrum is the canonical morphism, such as the one of
+{name}`AlgebraicGeometry.Spec.exists_algebra_residueField`. -/
 private lemma isPullback_fiberι_of_field [Algebra K ((Spec (.of K)).residueField s)]
     (he : Spec.map (CommRingCat.ofHom (algebraMap K ((Spec (.of K)).residueField s))) =
       (Spec (.of K)).fromSpecResidueField s) :
@@ -189,9 +193,9 @@ private lemma isPullback_fiberι_of_field [Algebra K ((Spec (.of K)).residueFiel
 
 variable [CompactSpace Y] [QuasiSeparatedSpace Y] [N.IsQuasicoherent]
 
-/-- **Fibre cohomology over a field.** For a quasi-compact quasi-separated scheme `Y` over a field
-`K`, the fibre cohomology finrank of `Y ⟶ Spec K` at the point of `Spec K` is the dimension of
-`Hⁿ(Y, N)` over `K`. -/
+/-- *Fibre cohomology over a field.* For a quasi-compact quasi-separated scheme {lean}`Y` over a
+field {lean}`K`, the fibre cohomology finrank of $`Y \longrightarrow \operatorname{Spec} K` at the
+point of $`\operatorname{Spec} K` is the dimension of $`H^n(Y, N)` over {lean}`K`. -/
 theorem fiberCohomologyFinrank_eq_finrank_cohomology (n : ℕ) :
     fiberCohomologyFinrank N (Y ↘ Spec (.of K)) n s = Module.finrank K (Cohomology N n) := by
   let := (Y ↘ Spec (.of K)).fiberOverSpecResidueField s
@@ -199,9 +203,10 @@ theorem fiberCohomologyFinrank_eq_finrank_cohomology (n : ℕ) :
   rw [fiberCohomologyFinrank_def]
   exact finrank_cohomology_pullback_eq_of_isPullback (isPullback_fiberι_of_field s he) N n
 
-/-- **Fibre cohomology over a field vanishes exactly when `Hⁿ(Y, N)` does.** For a
-quasi-compact quasi-separated scheme `Y` over a field `K`, the cohomology of `N` on the fibre of
-`Y ⟶ Spec K` at the point of `Spec K` vanishes if and only if `Hⁿ(Y, N)` vanishes. -/
+/-- *Fibre cohomology over a field vanishes exactly when $`H^n(Y, N)` does.* For a quasi-compact
+quasi-separated scheme {lean}`Y` over a field {lean}`K`, the cohomology of {lean}`N` on the fibre of
+$`Y \longrightarrow \operatorname{Spec} K` at the point of $`\operatorname{Spec} K` vanishes if and
+only if $`H^n(Y, N)` vanishes. -/
 theorem subsingleton_cohomology_fiber_iff_of_field (n : ℕ) :
     Subsingleton (Cohomology ((Scheme.Modules.pullback ((Y ↘ Spec (.of K)).fiberι s)).obj N) n) ↔
       Subsingleton (Cohomology N n) := by
@@ -217,8 +222,8 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
   [QuasiCompact (X ↘ Spec (.of R))] [QuasiSeparated (X ↘ Spec (.of R))]
   (M : X.Modules) [M.IsQuasicoherent] (p : PrimeSpectrum R)
 
-/-- The base change of a quasi-compact quasi-separated scheme over `Spec R` to the residue field of
-a prime is quasi-compact and quasi-separated. -/
+/-- The base change of a quasi-compact quasi-separated scheme over $`\operatorname{Spec} R` to the
+residue field of a prime is quasi-compact and quasi-separated. -/
 private lemma compactSpace_quasiSeparatedSpace_pullback :
     CompactSpace ↥(Limits.pullback (X ↘ Spec (.of R))
         (Spec.map (CommRingCat.ofHom (algebraMap R p.asIdeal.ResidueField)))) ∧
@@ -228,9 +233,11 @@ private lemma compactSpace_quasiSeparatedSpace_pullback :
   exact ⟨QuasiCompact.compactSpace_of_compactSpace (Limits.pullback.snd (X ↘ Spec (.of R)) ξ),
     quasiSeparatedSpace_of_quasiSeparated (Limits.pullback.snd (X ↘ Spec (.of R)) ξ)⟩
 
-/-- **Fibre cohomology over a prime.** For a quasi-compact quasi-separated scheme `X` over
-`Spec R` and a prime `p` of `R`, the fibre cohomology finrank of `X ⟶ Spec R` at `p` is the
-dimension over `κ(p)` of the cohomology of the base change of `M` along `Spec κ(p) ⟶ Spec R`. -/
+/-- *Fibre cohomology over a prime.* For a quasi-compact quasi-separated scheme {lean}`X` over
+$`\operatorname{Spec} R` and a prime {lean}`p` of {lean}`R`, the fibre cohomology finrank of
+$`X \longrightarrow \operatorname{Spec} R` at {lean}`p` is the dimension over $`\kappa(p)` of the
+cohomology of the base change of {lean}`M` along
+$`\operatorname{Spec} \kappa(p) \longrightarrow \operatorname{Spec} R`. -/
 theorem fiberCohomologyFinrank_eq_finrank_cohomology_pullback (n : ℕ) :
     fiberCohomologyFinrank M (X ↘ Spec (.of R)) n p =
       Module.finrank p.asIdeal.ResidueField
@@ -244,10 +251,11 @@ theorem fiberCohomologyFinrank_eq_finrank_cohomology_pullback (n : ℕ) :
   rw [← h]
   exact fiberCohomologyFinrank_eq_finrank_cohomology _ _ n
 
-/-- **Fibre cohomology over a prime vanishes exactly when that of the concrete fibre does.** For
-a quasi-compact quasi-separated scheme `X` over `Spec R` and a prime `p` of `R`, the cohomology of
-`M` on the fibre of `X ⟶ Spec R` at `p` vanishes if and only if the cohomology of the base change
-of `M` along `Spec κ(p) ⟶ Spec R` does. -/
+/-- *Fibre cohomology over a prime vanishes exactly when that of the concrete fibre does.* For a
+quasi-compact quasi-separated scheme {lean}`X` over $`\operatorname{Spec} R` and a prime {lean}`p`
+of {lean}`R`, the cohomology of {lean}`M` on the fibre of $`X \longrightarrow \operatorname{Spec} R`
+at {lean}`p` vanishes if and only if the cohomology of the base change of {lean}`M` along
+$`\operatorname{Spec} \kappa(p) \longrightarrow \operatorname{Spec} R` does. -/
 theorem subsingleton_cohomology_fiber_iff_cohomology_pullback (n : ℕ) :
     Subsingleton (Cohomology ((Scheme.Modules.pullback ((X ↘ Spec (.of R)).fiberι p)).obj M) n) ↔
       Subsingleton (Cohomology ((Scheme.Modules.pullback (Limits.pullback.fst (X ↘ Spec (.of R))

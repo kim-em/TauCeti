@@ -8,16 +8,18 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Sections
 
+set_option doc.verso true
+
 /-!
 # Cup products with a degree-zero class
 
-A global section of a sheaf `N` defines a morphism `M ⟶ M ⊗ N` by tensoring on the right.
-Applying cohomology and identifying global sections with degree-zero cohomology gives the cup
-product `H⁰(X, N) × Hⁿ(X, M) → Hⁿ(X, M ⊗ N)`.
+A global section of a sheaf $`N` defines a morphism $`M \longrightarrow M \otimes N` by tensoring on
+the right. Applying cohomology and identifying global sections with degree-zero cohomology gives the
+cup product $`H^0(X, N) \times H^n(X, M) \to H^n(X, M \otimes N)`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Section 7.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Section 7.
 -/
 
 public section
@@ -64,7 +66,7 @@ theorem cohomologyCupZeroLeft_map_left (n : ℕ) (f : N ⟶ P) (s : Cohomology N
     cohomologyZeroBaseLinearEquiv_naturality, ← tensorWithSection_comp_whiskerLeft,
     cohomologyMapBaseLinear_comp, LinearMap.comp_apply]
 
-/-- The degree-`n` factor of the cup product is natural in its coefficient sheaf. -/
+/-- The degree-{lean}`n` factor of the cup product is natural in its coefficient sheaf. -/
 theorem cohomologyCupZeroLeft_map_right (n : ℕ) (f : M ⟶ P) (s : Cohomology N 0)
     (x : Cohomology M n) :
     cohomologyCupZeroLeft R N P n s (cohomologyMapBaseLinear R X f n x) =

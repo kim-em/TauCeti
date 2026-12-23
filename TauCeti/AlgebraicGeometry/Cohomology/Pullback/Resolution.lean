@@ -8,16 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.Pullback
 public import TauCeti.CategoryTheory.Abelian.Injective.Resolution.Basic
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.AcyclicResolution.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback on cohomology computed by resolutions
 
-Let `g : Y ⟶ X` be a morphism of schemes whose module pullback `g^*` is exact, for instance an
-open immersion, `M` a sheaf of modules on `X` and `P` an injective resolution of `M`. Then `g^* P`
-is a resolution of `g^* M`, and pullback on the cohomology of an open `U` of `X`
-(`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback`) sends the class in `Hⁿ(U, M)` of a section
-`s` of `Pⁿ` over `U` killed by the differential to the class in `Hⁿ(g⁻¹ U, g^* M)` of its pullback
-`g^* s` (`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_resolutionClass`).
+Let $`g : Y \longrightarrow X` be a morphism of schemes whose module pullback $`g^*` is exact, for
+instance an open immersion, $`M` a sheaf of modules on $`X` and $`P` an injective resolution of
+$`M`. Then $`g^* P` is a resolution of $`g^* M`, and pullback on the cohomology of an open $`U` of
+$`X` ({name}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback`) sends the class in $`H^n(U, M)` of
+a section $`s` of $`P^n` over $`U` killed by the differential to the class in
+$`H^n(g^{-1} U, g^* M)` of its pullback $`g^* s`
+({forward}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_resolutionClass`).
 -/
 
 public section
@@ -34,10 +38,10 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {X Y : Scheme.{u}} (g : Y ⟶ X) [PreservesFiniteLimits (Scheme.Modules.pullback g)]
   {M : X.Modules} (P : InjectiveResolution M)
 
-/-- **Pullback of classes of sections of a resolution.** If the module pullback along `g` is
-exact, pullback on cohomology sends the class in `Hⁿ(U, M)` of a section `s` of the term `Pⁿ` of an
-injective resolution of `M` to the class in `Hⁿ(g⁻¹ U, g^* M)` of the section `g^* s` of the
-resolution `g^* P` of `g^* M`. -/
+/-- *Pullback of classes of sections of a resolution.* If the module pullback along {lean}`g` is
+exact, pullback on cohomology sends the class in $`H^n(U, M)` of a section {lean}`s` of the term
+$`P^n` of an injective resolution of {lean}`M` to the class in $`H^n(g^{-1} U, g^* M)` of the
+section $`g^* s` of the resolution $`g^* P` of $`g^* M`. -/
 theorem cohomologyOnPullback_resolutionClass {n : ℕ} (U : X.Opens)
     (s : (((toSheaf X).mapHomologicalComplex _).obj P.cocomplex |>.X n).obj.obj (op U))
     (hs : ((((toSheaf X).mapHomologicalComplex _).obj P.cocomplex).d n (n + 1)).hom.app (op U) s =

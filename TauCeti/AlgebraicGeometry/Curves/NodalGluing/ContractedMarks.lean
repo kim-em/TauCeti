@@ -7,50 +7,55 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.SerreGraph
 public import TauCeti.Combinatorics.Graph.Serre.Leaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marks on the contracted components of a tree of components
 
-Let `u` be a map out of the normalization of a marked nodal curve that takes the same value at the
+Let $`u` be a map out of the normalization of a marked nodal curve that takes the same value at the
 two points of every node, as a stable map does, and that is constant on every component other than
-`i₀`. These are the contracted components of a stable map whose only nonconstant component is
-`i₀`, as for a genus-zero stable map in a class indecomposable into classes of nonconstant
-spheres, such as the line class of complex projective space. This file locates the values of `u`
+$`i_0`. These are the contracted components of a stable map whose only nonconstant component is
+$`i_0`, as for a genus-zero stable map in a class indecomposable into classes of nonconstant
+spheres, such as the line class of complex projective space. This file locates the values of $`u`
 at the points of the contracted components and at the marks they carry.
 
-* **Contracted components sit at nodes of `i₀`.** If the Serre graph
-  (`TauCeti.NodalGluing.serreGraph`) is preconnected, the value of `u` at a point of a component
-  other than `i₀` is its value at a flag point of `i₀`
-  (`NodalGluing.exists_flagPoint_fst_eq_and_apply_eq`): along a path of components from `i₀`, the
-  value is carried across each node and is constant on each contracted component. So the image of
-  `u` is the image of the component `i₀`.
-* **Marks on contracted components share their image.** If the Serre graph is a finite tree and
-  every component other than `i₀` carries at least three special points, the stability condition
-  of a contracted component, then every mark on a contracted component has the same image as some
-  other mark (`NodalGluing.Marking.exists_ne_apply_eq_of_isTree`). Indeed, among the contracted
-  components on which `u` takes the value of that mark, one farthest from `i₀` is a leaf of the
-  tree, since a further branch would lead to a farther such component. A leaf carries one flag
-  point, so as a stable component it carries at least two marks, both with that image.
+* *Contracted components sit at nodes of $`i_0`.* If the Serre graph
+  ({name}`TauCeti.NodalGluing.serreGraph`) is preconnected, the value of $`u` at a point of a
+  component other than $`i_0` is its value at a flag point of $`i_0`
+  ({forward (full := TauCeti.NodalGluing.exists_flagPoint_fst_eq_and_apply_eq)}`NodalGluing.exists_flagPoint_fst_eq_and_apply_eq`):
+  along a path of components from $`i_0`, the value is carried across each node and is constant on
+  each contracted component. So the image of $`u` is the image of the component $`i_0`.
+* *Marks on contracted components share their image.* If the Serre graph is a finite tree and every
+  component other than $`i_0` carries at least three special points, the stability condition of a
+  contracted component, then every mark on a contracted component has the same image as some other
+  mark
+  ({forward (full := TauCeti.NodalGluing.Marking.exists_ne_apply_eq_of_isTree)}`NodalGluing.Marking.exists_ne_apply_eq_of_isTree`).
+  Indeed, among the contracted components on which $`u` takes the value of that mark, one farthest
+  from $`i_0` is a leaf of the tree, since a further branch would lead to a farther such component.
+  A leaf carries one flag point, so as a stable component it carries at least two marks, both with
+  that image.
 
-For a stable map that is injective on `i₀`, the marks off `i₀` are therefore exactly the marks
-whose image is shared with another mark: a mark on `i₀` is not a flag point, while the other marks
-take values at the marks of `i₀` or at its flag points. This describes the boundary strata of the
+For a stable map that is injective on $`i_0`, the marks off $`i_0` are therefore exactly the marks
+whose image is shared with another mark: a mark on $`i_0` is not a flag point, while the other marks
+take values at the marks of $`i_0` or at its flag points. This describes the boundary strata of the
 spaces of stable maps in the line class of complex projective space, where the marks of shared
 image bubble off on contracted components.
 
 ## Main results
 
-* `NodalGluing.exists_flagPoint_fst_eq_and_apply_eq`: on a preconnected curve, `u` takes its values
-  off `i₀` at flag points of `i₀`.
-* `NodalGluing.Marking.exists_ne_apply_eq_of_isTree`: on a finite tree of components, a mark off
-  `i₀` has the same image as another mark.
+* {forward (full := TauCeti.NodalGluing.exists_flagPoint_fst_eq_and_apply_eq)}`NodalGluing.exists_flagPoint_fst_eq_and_apply_eq`:
+  on a preconnected curve, $`u` takes its values off $`i_0` at flag points of $`i_0`.
+* {forward (full := TauCeti.NodalGluing.Marking.exists_ne_apply_eq_of_isTree)}`NodalGluing.Marking.exists_ne_apply_eq_of_isTree`:
+  on a finite tree of components, a mark off $`i_0` has the same image as another mark.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2 (1997), 45–96, §1, for stable
   maps and their contracted components.
-* J.-P. Serre, *Trees*, Chapter I, §2.2, for trees and their paths without backtracking.
+* J.-P. Serre, _Trees_, Chapter I, §2.2, for trees and their paths without backtracking.
 -/
 
 public section
@@ -68,8 +73,8 @@ private theorem apply_flagPoint_rev (hnode : ∀ f, u (fstPoint d f) = u (sndPoi
     (p : Flag × Bool) : u (flagPoint d ((serreGraph d).rev p)) = u (flagPoint d p) := by
   obtain ⟨f, _ | _⟩ := p <;> simp [hnode]
 
-/-- A map constant on every component other than `i₀` takes the same value at two points of one
-such component. -/
+/-- A map constant on every component other than {lean}`i₀` takes the same value at two points of
+one such component. -/
 private theorem apply_eq_apply_of_fst_eq
     (hconst : ∀ i ≠ i₀, ∀ x y : X i, u ⟨i, x⟩ = u ⟨i, y⟩) {σ τ : Σ i, X i} (h : σ.1 = τ.1)
     (hσ : σ.1 ≠ i₀) : u σ = u τ := by
@@ -79,8 +84,8 @@ private theorem apply_eq_apply_of_fst_eq
   exact hconst i hσ x y
 
 /-- A map taking the same value at the two points of every node and constant on every component
-other than `i₀` takes, at a point of such a component at the far end of a branch `p`, its value at
-the flag point of `p`. -/
+other than {lean}`i₀` takes, at a point of such a component at the far end of a branch {lean}`p`,
+its value at the flag point of {lean}`p`. -/
 private theorem apply_eq_apply_flagPoint_of_fst_eq_tgt
     (hnode : ∀ f, u (fstPoint d f) = u (sndPoint d f))
     (hconst : ∀ i ≠ i₀, ∀ x y : X i, u ⟨i, x⟩ = u ⟨i, y⟩) {σ : Σ i, X i} {p : Flag × Bool}
@@ -89,11 +94,11 @@ private theorem apply_eq_apply_flagPoint_of_fst_eq_tgt
     hσ.trans (((serreGraph d).tgt_def p).trans (serreGraph_src _))
   exact (apply_eq_apply_of_fst_eq hconst hτ hσ₀).trans (apply_flagPoint_rev hnode p)
 
-/-- **Contracted components sit at nodes of the remaining component.** Let `u` be a map out of the
-normalization of a nodal curve with preconnected Serre graph, taking the same value at the two
-points of every node and constant on every component other than `i₀`. Then its value at a point
-`σ` off `i₀` is its value at a flag point of `i₀`. In particular every value of `u` is a value of
-`u` on `i₀`. -/
+/-- *Contracted components sit at nodes of the remaining component.* Let {lean}`u` be a map out of
+the normalization of a nodal curve with preconnected Serre graph, taking the same value at the two
+points of every node and constant on every component other than {lean}`i₀`. Then its value at a
+point {lean}`σ` off {lean}`i₀` is its value at a flag point of {lean}`i₀`. In particular every value
+of {lean}`u` is a value of {lean}`u` on {lean}`i₀`. -/
 theorem exists_flagPoint_fst_eq_and_apply_eq (hΓ : (serreGraph d).Preconnected)
     (hnode : ∀ f, u (fstPoint d f) = u (sndPoint d f))
     (hconst : ∀ i ≠ i₀, ∀ x y : X i, u ⟨i, x⟩ = u ⟨i, y⟩) {σ : Σ i, X i} (hσ : σ.1 ≠ i₀) :
@@ -118,11 +123,11 @@ theorem exists_flagPoint_fst_eq_and_apply_eq (hΓ : (serreGraph d).Preconnected)
   obtain ⟨P⟩ := (serreGraph d).preconnected_iff.1 hΓ i₀ σ.1
   exact key P hσ σ rfl
 
-/-- **Marks on contracted components share their image.** Let `u` be a map out of the
+/-- *Marks on contracted components share their image.* Let {lean}`u` be a map out of the
 normalization of a marked nodal curve whose Serre graph is a finite tree, taking the same value at
-the two points of every node and constant on every component other than `i₀`, each of which
-carries at least three special points. Then every mark `l` off `i₀` has the same image as some
-other mark. -/
+the two points of every node and constant on every component other than {lean}`i₀`, each of which
+carries at least three special points. Then every mark {lean}`l` off {lean}`i₀` has the same image
+as some other mark. -/
 theorem Marking.exists_ne_apply_eq_of_isTree [Finite ι] (hT : (serreGraph d).IsTree)
     (hnode : ∀ f, u (fstPoint d f) = u (sndPoint d f))
     (hconst : ∀ i ≠ i₀, ∀ x y : X i, u ⟨i, x⟩ = u ⟨i, y⟩)

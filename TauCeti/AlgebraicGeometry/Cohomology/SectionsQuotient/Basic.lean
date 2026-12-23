@@ -7,14 +7,17 @@ module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.MayerVietoris
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.SectionsQuotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First cohomology as a quotient of sections on a two-open cover
 
-For a sheaf of modules `M` and a cover `X = U ∪ V` with vanishing `H¹(U, M)` and
-`H¹(V, M)`, this file identifies `H¹(X, M)` additively with
+For a sheaf of modules $`M` and a cover $`X = U \cup V` with vanishing $`H^1(U, M)` and
+$`H^1(V, M)`, this file identifies $`H^1(X, M)` additively with
 
-`Γ(M, U ∩ V) / {s|_{U ∩ V} - t|_{U ∩ V} : s ∈ Γ(M, U), t ∈ Γ(M, V)}`.
+$`\Gamma(M, U \cap V) / \{s|_{U \cap V} - t|_{U \cap V} : s \in \Gamma(M, U), t \in \Gamma(M, V)\}`.
 
 The equivalence is induced by the Mayer–Vietoris connecting map. The coefficients
 need not be quasi-coherent, and no vanishing on the overlap is required. Thus the
@@ -22,17 +25,18 @@ same computation applies whenever acyclicity of the two members is available.
 This computes first cohomology directly from the Mayer–Vietoris sequence; it does
 not identify a Čech complex with derived cohomology.
 
-Use `TauCeti.AlgebraicGeometry.sectionsQuotientEquivCohomologyOne M U V hUV hU hV`
-for the comparison, where `hUV` states that the opens cover and `hU`, `hV` state
-vanishing of first cohomology on the two opens.
+Use {forward}`TauCeti.AlgebraicGeometry.sectionsQuotientEquivCohomologyOne` applied to $`M`, $`U`,
+$`V` and the hypotheses $`\mathit{hUV}`, $`\mathit{hU}`, $`\mathit{hV}` for the comparison, where
+$`\mathit{hUV}` states that the opens cover and $`\mathit{hU}`, $`\mathit{hV}` state vanishing of
+first cohomology on the two opens.
 
-Without any acyclicity of the two opens, vanishing of `H¹(X, M)` alone makes every section over
+Without any acyclicity of the two opens, vanishing of $`H^1(X, M)` alone makes every section over
 the overlap a difference of restrictions
-(`TauCeti.AlgebraicGeometry.exists_sub_eq_of_subsingleton_cohomology_one`).
+({forward}`TauCeti.AlgebraicGeometry.exists_sub_eq_of_subsingleton_cohomology_one`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, §4.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, §4.
 -/
 
 public section
@@ -49,7 +53,7 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {X : Scheme.{u}} (M : X.Modules) (U V : Opens X)
 
-/-- The difference of restrictions to the overlap of two open subsets, with sign `s| - t|`
+/-- The difference of restrictions to the overlap of two open subsets, with sign $`s| - t|`
 matching the Mayer–Vietoris sequence. This is the negative of the standard Čech differential. -/
 def mayerVietorisSectionsDifference : (Γ(M, U) × Γ(M, V)) →+ Γ(M, U ⊓ V) :=
   TauCeti.CategoryTheory.mayerVietorisSectionsDifference (Opens.mayerVietorisSquare U V)
@@ -93,9 +97,10 @@ lemma sectionsQuotientEquivCohomologyOne_mk (hUV : U ⊔ V = ⊤)
       (Opens.mayerVietorisSquare U V) ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).obj M)
       hU hV s)
 
-/-- **Mayer–Vietoris in degree one.** If `H¹(X, M) = 0` and the opens `U` and `V` cover `X`, then
-every section of `M` over `U ∩ V` is the difference of the restrictions of a section over `U`
-and a section over `V`. No acyclicity of `U` or `V` is needed. -/
+/-- *Mayer–Vietoris in degree one.* If $`H^1(X, M) = 0` and the opens {lean}`U` and {lean}`V` cover
+{lean}`X`, then every section of {lean}`M` over $`U \cap V` is the difference of the restrictions of
+a section over {lean}`U` and a section over {lean}`V`. No acyclicity of {lean}`U` or {lean}`V` is
+needed. -/
 theorem exists_sub_eq_of_subsingleton_cohomology_one (hUV : U ⊔ V = ⊤)
     [Subsingleton (Cohomology M 1)] (c : Γ(M, U ⊓ V)) :
     ∃ (a : Γ(M, U)) (b : Γ(M, V)),

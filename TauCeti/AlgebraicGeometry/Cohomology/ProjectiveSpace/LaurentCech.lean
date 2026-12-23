@@ -16,41 +16,46 @@ import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.MayerVietoris
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.TupleSign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of homogeneous Laurent polynomials
 
-On a set of coordinates `S`, take the finitely supported sums of monomials of degree `m`
-whose negative exponents occur only in `S`. Inclusions of coordinate sets give a presheaf.
-This file computes its Čech cohomology for the cover by single coordinates. Write `n + 1` for the
+On a set of coordinates $`S`, take the finitely supported sums of monomials of degree $`m`
+whose negative exponents occur only in $`S`. Inclusions of coordinate sets give a presheaf.
+This file computes its Čech cohomology for the cover by single coordinates. Write $`n + 1` for the
 number of coordinates when the index type is nonempty.
 
-This presheaf is the direct sum, over the sets `T` of coordinates, of the parts spanned by the
-monomials `xᵉ` whose set of negative exponents is exactly `T`. For `T` missing a coordinate `c`,
-the part indexed by `T` does not change when `S` is replaced by `S ∪ {c}`; its Čech complex is
-therefore that of a presheaf restricted to the chart of `c`, which is a member of the cover, and it
-is exact in positive degrees (`TauCeti.CategoryTheory.quasiIso_cechAugmentation_prod_of_hom`). The
-part indexed by `T = κ` is zero on a set `S` of fewer than `n + 1` coordinates, so it contributes
-nothing to the Čech complex in degrees `q < n`, and it vanishes altogether when `m > -n - 1`,
-because a monomial with all exponents negative has degree at most `-n - 1`.
+This presheaf is the direct sum, over the sets $`T` of coordinates, of the parts spanned by the
+monomials $`x^e` whose set of negative exponents is exactly $`T`. For $`T` missing a coordinate
+$`c`, the part indexed by $`T` does not change when $`S` is replaced by $`S \cup \{c\}`; its Čech
+complex is therefore that of a presheaf restricted to the chart of $`c`, which is a member of the
+cover, and it is exact in positive degrees
+({name}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_prod_of_hom`). The part indexed by
+$`T = \kappa` is zero on a set $`S` of fewer than $`n + 1` coordinates, so it contributes nothing to
+the Čech complex in degrees $`q < n`, and it vanishes altogether when $`m > -n - 1`, because a
+monomial with all exponents negative has degree at most $`-n - 1`.
 
-Suppose the top degree `n` is positive, so there are at least two coordinates. Only the part
-indexed by `T = κ` contributes in degree `n`. It vanishes on every tuple of `n + 1` coordinates
-that is not a permutation of all of them.
-Its Čech cohomology in degree `n` consists of its cocycles, which are alternating functions on the
-orderings of the coordinates: the cocycle condition at a tuple repeating one entry two places later
-changes the sign under an adjacent transposition. Such a cocycle is determined by its value at one
-ordering, and conversely every value is attained, by the cocycle `a ↦ det(Pₐ) xᵉ`, where `Pₐ` is
-the matrix of the tuple `a` whose rows are standard basis vectors. Its cocycle condition is the
-expansion along the first column of a matrix whose first column is the sum of the others.
+Suppose the top degree $`n` is positive, so there are at least two coordinates. Only the part
+indexed by $`T = \kappa` contributes in degree $`n`. It vanishes on every tuple of $`n + 1`
+coordinates that is not a permutation of all of them. Its Čech cohomology in degree $`n` consists of
+its cocycles, which are alternating functions on the orderings of the coordinates: the cocycle
+condition at a tuple repeating one entry two places later changes the sign under an adjacent
+transposition. Such a cocycle is determined by its value at one ordering, and conversely every value
+is attained, by the cocycle $`a \mapsto \det(P_a) x^e`, where $`P_a` is the matrix of the tuple $`a`
+whose rows are standard basis vectors. Its cocycle condition is the expansion along the first column
+of a matrix whose first column is the sum of the others.
 
 ## Main results
 
-* `TauCeti.SymmetricAlgebra.LaurentCech.isZero_homology` gives vanishing in
-  intermediate degrees and in positive degrees for twists `m > -card κ`.
-* `TauCeti.SymmetricAlgebra.LaurentCech.topHomologyIso` identifies the top positive cohomology
-  with the free module on `TauCeti.SymmetricAlgebra.negativeExponents` as an additive group.
-  `TauCeti.SymmetricAlgebra.LaurentCech.topHomologyIso_hom_smul` describes its scalar action.
+* {forward}`TauCeti.SymmetricAlgebra.LaurentCech.isZero_homology` gives vanishing in
+  intermediate degrees and in positive degrees for twists $`m > -\operatorname{card} \kappa`.
+* {forward}`TauCeti.SymmetricAlgebra.LaurentCech.topHomologyIso` identifies the top positive
+  cohomology with the free module on {forward}`TauCeti.SymmetricAlgebra.negativeExponents` as an
+  additive group. {forward}`TauCeti.SymmetricAlgebra.LaurentCech.topHomologyIso_hom_smul` describes
+  its scalar action.
 
 ## References
 
@@ -69,10 +74,10 @@ universe u
 
 /-! ### Laurent monomials with all exponents negative -/
 
-/-- The exponents `e : κ → ℤ` of total degree `m` whose entries are all negative. When `κ` has at
-least two elements, the top cohomology of `𝒪(m)` on projective space with homogeneous coordinates
-indexed by `κ` is isomorphic to the free module on the Laurent monomials `xᵉ` with these
-exponents. -/
+/-- The exponents $`e : \kappa \to \mathbb{Z}` of total degree {lean}`m` whose entries are all
+negative. When {lean}`κ` has at least two elements, the top cohomology of $`\mathcal{O}(m)` on
+projective space with homogeneous coordinates indexed by {lean}`κ` is isomorphic to the free module
+on the Laurent monomials $`x^e` with these exponents. -/
 def negativeExponents (κ : Type*) [Fintype κ] (m : ℤ) : Set (κ → ℤ) :=
   {e | ∑ i, e i = m ∧ ∀ i, e i < 0}
 
@@ -82,7 +87,7 @@ theorem mem_negativeExponents {κ : Type*} [Fintype κ] {m : ℤ} {e : κ → �
   Iff.rfl
 
 /-- There are finitely many exponents of a given degree with all entries negative, since each
-entry lies between the degree and `-1`. -/
+entry lies between the degree and $`-1`. -/
 instance (κ : Type*) [Fintype κ] (m : ℤ) : Finite (negativeExponents κ m) := by
   refine Set.Finite.to_subtype ((Set.Finite.pi (t := fun _ : κ ↦ Set.Icc m (-1))
     fun _ ↦ Set.finite_Icc _ _).subset ?_)
@@ -93,7 +98,7 @@ instance (κ : Type*) [Fintype κ] (m : ℤ) : Finite (negativeExponents κ m) :
   rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)] at hsum
   omega
 
-/-- Reindexing the coordinates identifies the exponents of degree `m` with all entries
+/-- Reindexing the coordinates identifies the exponents of degree {lean}`m` with all entries
 negative. -/
 def negativeExponentsCongr {κ κ' : Type*} [Fintype κ] [Fintype κ'] (e : κ ≃ κ') (m : ℤ) :
     negativeExponents κ m ≃ negativeExponents κ' m :=
@@ -101,7 +106,7 @@ def negativeExponentsCongr {κ κ' : Type*} [Fintype κ] [Fintype κ'] (e : κ �
     (by simp [Equiv.sum_comp e.symm x])
     ⟨fun h i ↦ h _, fun h i ↦ by simpa using h (e i)⟩
 
-/-- `negativeExponentsCongr e m` transports coordinates along `e.symm`. -/
+/-- {lean}`negativeExponentsCongr e m` transports coordinates along {lean}`e.symm`. -/
 @[simp]
 theorem coe_negativeExponentsCongr_apply_apply {κ κ' : Type*} [Fintype κ] [Fintype κ']
     (e : κ ≃ κ') (m : ℤ) (x : negativeExponents κ m) (i : κ') :
@@ -109,7 +114,7 @@ theorem coe_negativeExponentsCongr_apply_apply {κ κ' : Type*} [Fintype κ] [Fi
   unfold negativeExponentsCongr
   rfl
 
-/-- The inverse of `negativeExponentsCongr e m` transports coordinates along `e`. -/
+/-- The inverse of {lean}`negativeExponentsCongr e m` transports coordinates along {lean}`e`. -/
 @[simp]
 theorem coe_negativeExponentsCongr_symm_apply_apply {κ κ' : Type*} [Fintype κ] [Fintype κ']
     (e : κ ≃ κ') (m : ℤ) (x : negativeExponents κ' m) (i : κ) :
@@ -130,12 +135,13 @@ def negSupport (e : κ → ℤ) : Finset κ := {i | e i < 0}
 lemma mem_negSupport {e : κ → ℤ} {i : κ} : i ∈ negSupport e ↔ e i < 0 := by
   simp [negSupport]
 
-/-- The Laurent exponents of total degree `m` which are negative only in coordinates of `S`: the
-monomials of degree `m` of the localization at the product of the coordinates in `S`. -/
+/-- The Laurent exponents of total degree {lean}`m` which are negative only in coordinates of
+{lean}`S`: the monomials of degree {lean}`m` of the localization at the product of the coordinates
+in {lean}`S`. -/
 def chartExponents (m : ℤ) (S : Finset κ) : Set (κ → ℤ) :=
   {e | ∑ i, e i = m ∧ negSupport e ⊆ S}
 
-/-- An exponent occurs on a chart exactly when it has degree `m` and every coordinate
+/-- An exponent occurs on a chart exactly when it has degree {lean}`m` and every coordinate
 with negative exponent is inverted on that chart. -/
 @[simp]
 lemma mem_chartExponents {m : ℤ} {S : Finset κ} {e : κ → ℤ} :
@@ -153,8 +159,8 @@ lemma chartExponents_mono {m : ℤ} {S S' : Finset κ} (h : S ⊆ S') :
 
 end Exponents
 
-/-- The singleton coordinate set `{i}`, viewed in `(Finset κ)ᵒᵈ` as the index of the `i`-th
-chart. -/
+/-- The singleton coordinate set {lean}`({i} : Finset κ)`, viewed in {lean}`(Finset κ)ᵒᵈ` as the
+index of the {lean}`i`-th chart. -/
 abbrev coordCover (κ : Type*) (i : κ) : (Finset κ)ᵒᵈ := OrderDual.toDual {i}
 
 /-! ### The Čech complex of Laurent polynomials -/
@@ -165,21 +171,21 @@ open Limits Opposite OrderDual TauCeti.CategoryTheory
 
 variable {R : Type u} [Ring R] {κ : Type u} [Fintype κ] (m : ℤ)
 
-/-- The Laurent polynomials of degree `m` whose monomials are negative only in coordinates of `S`,
-as a presheaf on the finite sets of coordinates ordered by reverse inclusion. -/
+/-- The Laurent polynomials of degree {lean}`m` whose monomials are negative only in coordinates of
+$`S`, as a presheaf on the finite sets of coordinates ordered by reverse inclusion. -/
 @[expose] def presheaf : ((Finset κ)ᵒᵈ)ᵒᵖ ⥤ AddCommGrpCat.{u} where
   obj S := AddCommGrpCat.of (Finsupp.supported R R (chartExponents m (ofDual S.unop)))
   map f := AddCommGrpCat.ofHom (Submodule.inclusion
     (Finsupp.supported_mono (chartExponents_mono (leOfHom f.unop)))).toAddMonoidHom
 
-/-- Restriction in `presheaf` acts as the identity on underlying Laurent polynomials. -/
+/-- Restriction in {name}`presheaf` acts as the identity on underlying Laurent polynomials. -/
 @[simp]
 lemma val_presheaf_map {S S' : ((Finset κ)ᵒᵈ)ᵒᵖ} (f : S ⟶ S')
     (x : (presheaf (R := R) m).obj S) :
     ((presheaf m).map f x).val = x.val :=
   (rfl)
 
-/-- Multiplication by `r` on Laurent polynomials. -/
+/-- Multiplication by {lean}`r` on Laurent polynomials. -/
 def smul (r : R) :
     presheaf (R := R) (κ := κ) m ⟶ presheaf (R := R) m where
   app _ := AddCommGrpCat.ofHom (DistribSMul.toAddMonoidHom _ r)
@@ -201,7 +207,7 @@ variable [DecidableEq κ]
 abbrev complex : CochainComplex AddCommGrpCat.{u} ℕ :=
   (cechComplexFunctor (coordCover κ)).obj (presheaf (R := R) (κ := κ) m)
 
-/-- The factor indexed by `a` of a Čech cochain of Laurent polynomials. -/
+/-- The factor indexed by {lean}`a` of a Čech cochain of Laurent polynomials. -/
 private abbrev cechπ {q : ℕ} (a : Fin (q + 1) → κ) :
     (complex (R := R) (κ := κ) m).X q ⟶
       (presheaf (R := R) m).obj (op (∏ᶜ fun j ↦ coordCover κ (a j))) :=
@@ -232,7 +238,7 @@ private lemma val_cechπ_d (q : ℕ) (k : Fin (q + 2) → κ)
 
 /-! #### Splitting Laurent polynomials by negative support -/
 
-/-- The projection onto the Laurent monomials with negative support exactly `T`. -/
+/-- The projection onto the Laurent monomials with negative support exactly {lean}`T`. -/
 private def negSupportProj (T : Finset κ) :
     presheaf (R := R) (κ := κ) m ⟶ presheaf (R := R) (κ := κ) m where
   app _ := AddCommGrpCat.ofHom
@@ -254,7 +260,7 @@ private lemma sum_negSupportProj :
   rw [map_sum, AddMonoidHom.finsetSum_apply]
   exact Finsupp.sum_filterSupported_eq negSupport f
 
-/-- Restriction of Laurent polynomials to the intersection with the chart of `c`. -/
+/-- Restriction of Laurent polynomials to the intersection with the chart of {lean}`c`. -/
 private def restrictToChart (c : κ) :
     presheaf (R := R) (κ := κ) m ⟶
       (prod.functor.obj (coordCover κ c)).op ⋙ presheaf (R := R) (κ := κ) m where
@@ -263,8 +269,8 @@ private def restrictToChart (c : κ) :
     simp only [Functor.comp_map, Functor.op_map, ← Functor.map_comp]
     exact congrArg (presheaf m).map (Quiver.Hom.op_inj.eq_iff.2 (Subsingleton.elim _ _))
 
-/-- A Laurent monomial with negative support `T` which is negative only in coordinates of
-`{c} ∪ S`, for a coordinate `c ∉ T`, is negative only in coordinates of `S`. -/
+/-- A Laurent monomial with negative support {lean}`T` which is negative only in coordinates of
+{lean}`{c} ∪ S`, for a coordinate $`c \notin T`, is negative only in coordinates of {lean}`S`. -/
 private lemma mem_chartExponents_of_subset_union {c : κ} {T : Finset κ} (hc : c ∉ T)
     {S S' : Finset κ} (h : S' ⊆ {c} ∪ S) :
     ∀ e ∈ chartExponents m S', negSupport e = T → e ∈ chartExponents m S :=
@@ -273,8 +279,8 @@ private lemma mem_chartExponents_of_subset_union {c : κ} {T : Finset κ} (hc : 
     rw [Finset.mem_singleton] at hi'
     exact hi'.resolve_left fun h ↦ hc (h ▸ heT ▸ hi)⟩
 
-/-- On the monomials with negative support `T`, a Laurent polynomial on the intersection with the
-chart of a coordinate `c ∉ T` is already a Laurent polynomial on the original chart. -/
+/-- On the monomials with negative support {lean}`T`, a Laurent polynomial on the intersection with
+the chart of a coordinate $`c \notin T` is already a Laurent polynomial on the original chart. -/
 private def extendFromChart {c : κ} {T : Finset κ} (hc : c ∉ T) :
     (prod.functor.obj (coordCover κ c)).op ⋙ presheaf (R := R) (κ := κ) m ⟶
       presheaf (R := R) (κ := κ) m where
@@ -305,9 +311,9 @@ private lemma restrictToChart_comp_extendFromChart {c : κ} {T : Finset κ} (hc 
 
 /-! #### Vanishing of the Čech cohomology -/
 
-/-- The monomials with negative support `T ∌ c` contribute nothing to Čech cohomology in positive
-degrees: they come from the chart of `c`, on which the cover has a member equal to the whole
-chart. -/
+/-- The monomials with negative support $`T \not\ni c` contribute nothing to Čech cohomology in
+positive degrees: they come from the chart of {lean}`c`, on which the cover has a member equal to
+the whole chart. -/
 private lemma homologyMap_negSupportProj_of_notMem {c : κ} {T : Finset κ} (hc : c ∉ T) (q : ℕ) :
     HomologicalComplex.homologyMap
       ((cechComplexFunctor (coordCover κ)).map (negSupportProj (R := R) m T)) (q + 1) = 0 := by
@@ -318,8 +324,9 @@ private lemma homologyMap_negSupportProj_of_notMem {c : κ} {T : Finset κ} (hc 
     HomologicalComplex.homologyMap_comp, hex.isZero_homology.eq_of_tgt
       (HomologicalComplex.homologyMap _ _) 0, zero_comp]
 
-/-- In positive degrees, every summand with `T ≠ univ` vanishes in Čech cohomology, so the
-projection onto the monomials with all exponents negative induces the identity on `H^{q+1}`. -/
+/-- In positive degrees, every summand with $`T \neq \operatorname{univ}` vanishes in Čech
+cohomology, so the projection onto the monomials with all exponents negative induces the identity on
+$`H^{q+1}`. -/
 private lemma homologyMap_negSupportProj_univ_eq_id (q : ℕ) :
     HomologicalComplex.homologyMap
       ((cechComplexFunctor (coordCover κ)).map (negSupportProj (R := R) m Finset.univ)) (q + 1) =
@@ -335,9 +342,9 @@ private lemma homologyMap_negSupportProj_univ_eq_id (q : ℕ) :
   rw [HomologicalComplex.homologyFunctor_map]
   exact homologyMap_negSupportProj_of_notMem m hc q
 
-/-- The monomials with all exponents negative contribute nothing to Čech cohomology in degree `q`
-when `q + 1` coordinates do not suffice to cover all coordinates, or when there are no such
-monomials of degree `m`. -/
+/-- The monomials with all exponents negative contribute nothing to Čech cohomology in degree
+{lean}`q` when $`q + 1` coordinates do not suffice to cover all coordinates, or when there are no
+such monomials of degree {lean}`m`. -/
 private lemma homologyMap_negSupportProj_univ {q : ℕ}
     (h : q + 1 < Fintype.card κ ∨ -(Fintype.card κ : ℤ) < m) :
     HomologicalComplex.homologyMap
@@ -401,12 +408,12 @@ section Semiring
 
 variable [Semiring R]
 
-/-- The coefficients of a Laurent polynomial at the monomials of degree `m` with all exponents
+/-- The coefficients of a Laurent polynomial at the monomials of degree {lean}`m` with all exponents
 negative. -/
 private abbrev negPart : ((κ → ℤ) →₀ R) →ₗ[R] negativeExponents κ m →₀ R :=
   Finsupp.lsubtypeDomain _
 
-/-- The Laurent polynomial with given coefficients at the monomials of degree `m` with all
+/-- The Laurent polynomial with given coefficients at the monomials of degree {lean}`m` with all
 exponents negative. -/
 private abbrev negEmb : (negativeExponents κ m →₀ R) →ₗ[R] (κ → ℤ) →₀ R :=
   Finsupp.lmapDomain R R Subtype.val
@@ -429,7 +436,7 @@ private lemma negPart_eq_zero {S : Finset κ} (hS : S ≠ Finset.univ) {w : (κ 
     notMem_negativeExponents m hS ((Finsupp.mem_supported R w).1 hw h) he
 
 /-- On Laurent polynomials, restricting to the monomials with all exponents negative and back is
-the projection onto the monomials with negative support `univ`. -/
+the projection onto the monomials with negative support {name (full := Finset.univ)}`univ`. -/
 private lemma negEmb_negPart [DecidableEq κ] {S : Finset κ} {w : (κ → ℤ) →₀ R}
     (hw : w ∈ Finsupp.supported R R (chartExponents m S)) :
     negEmb m (negPart m w) = Finsupp.filter (negSupport · = Finset.univ) w := by
@@ -471,8 +478,8 @@ open Limits Opposite OrderDual TauCeti.CategoryTheory
 variable {R : Type u} [Ring R] {κ : Type u} [Fintype κ] [DecidableEq κ] (m : ℤ) {n : ℕ}
   (e : κ ≃ Fin (n + 2))
 
-/-- The factor indexed by `a` of the alternating cochain of degree `n + 1` with value `f` at the
-ordering `e.symm` of the coordinates. -/
+/-- The factor indexed by {lean}`a` of the alternating cochain of degree $`n + 1` with value $`f` at
+the ordering {lean}`e.symm` of the coordinates. -/
 private def topCochainComponent (a : Fin (n + 2) → κ) :
     (negativeExponents κ m →₀ R) →+
       (presheaf (R := R) m).obj (op (∏ᶜ fun j ↦ coordCover κ (a j))) where
@@ -491,8 +498,8 @@ private def topCochainComponent (a : Fin (n + 2) → κ) :
   map_add' f g := Subtype.ext (show e.tupleSign ℤ a • negEmb m (f + g) =
     e.tupleSign ℤ a • negEmb m f + e.tupleSign ℤ a • negEmb m g by rw [map_add, smul_add])
 
-/-- The alternating Čech cochain of degree `n + 1` taking the value `f` at the ordering `e.symm`
-of the coordinates. -/
+/-- The alternating Čech cochain of degree $`n + 1` taking the value $`f` at the ordering
+{lean}`e.symm` of the coordinates. -/
 private def topCochain :
     AddCommGrpCat.of (negativeExponents κ m →₀ R) ⟶ (complex (R := R) (κ := κ) m).X (n + 1) :=
   Pi.lift fun a ↦ AddCommGrpCat.ofHom (topCochainComponent m e a)
@@ -503,7 +510,7 @@ private lemma val_cechπ_topCochain (a : Fin (n + 2) → κ) (f : negativeExpone
     (Pi.lift_comp_π (fun a ↦ AddCommGrpCat.ofHom (topCochainComponent (R := R) m e a)) a) f)
 
 /-- The coefficients at the monomials with all exponents negative of the factor of a Čech cochain
-of degree `n + 1` indexed by the ordering `e.symm` of the coordinates. -/
+of degree $`n + 1` indexed by the ordering {lean}`e.symm` of the coordinates. -/
 private def topCoefficient :
     (complex (R := R) (κ := κ) m).X (n + 1) ⟶ AddCommGrpCat.of (negativeExponents κ m →₀ R) :=
   cechπ m e.symm ≫ AddCommGrpCat.ofHom
@@ -536,7 +543,7 @@ private lemma topCochain_comp_d :
     _ = 0 := by rw [← Finset.sum_smul, e.sum_neg_one_pow_mul_tupleSign_comp_succAbove ℤ, zero_smul]
 
 /-- Coboundaries have no coefficients at the monomials with all exponents negative: the faces of a
-tuple of `n + 2` coordinates are tuples of `n + 1` coordinates, whose charts miss a coordinate. -/
+tuple of $`n + 2` coordinates are tuples of $`n + 1` coordinates, whose charts miss a coordinate. -/
 private lemma d_comp_topCoefficient :
     (complex (R := R) (κ := κ) m).d n (n + 1) ≫ topCoefficient m e = 0 := by
   refine AddCommGrpCat.ext fun x ↦ ?_
@@ -614,8 +621,8 @@ private lemma negPart_cechπ_comp_perm {z : (complex (R := R) (κ := κ) m).X (n
     simp
 
 /-- A cocycle of top degree is determined, at the monomials with all exponents negative, by its
-factor at the ordering `e.symm`: the factor at a tuple `c` is this one multiplied by the sign of
-`c`. -/
+factor at the ordering {lean}`e.symm`: the factor at a tuple {lean}`c` is this one multiplied by the
+sign of {lean}`c`. -/
 private lemma negPart_cechπ_eq_tupleSign_smul {z : (complex (R := R) (κ := κ) m).X (n + 1)}
     (hz : (complex m).d (n + 1) (n + 2) z = 0) (c : Fin (n + 2) → κ) :
     negPart m (cechπ m c z).val = e.tupleSign ℤ c • negPart m (cechπ m e.symm z).val := by
@@ -629,8 +636,8 @@ private lemma negPart_cechπ_eq_tupleSign_smul {z : (complex (R := R) (κ := κ)
 
 /-! #### The homology in top degree -/
 
-/-- The chain map to the complex concentrated in degree `n + 1` taking the coefficients of the
-factor at the ordering `e.symm` at the monomials with all exponents negative. -/
+/-- The chain map to the complex concentrated in degree $`n + 1` taking the coefficients of the
+factor at the ordering {lean}`e.symm` at the monomials with all exponents negative. -/
 private def toTop : complex (R := R) (κ := κ) m ⟶
     (HomologicalComplex.single _ (ComplexShape.up ℕ) (n + 1)).obj
       (AddCommGrpCat.of (negativeExponents κ m →₀ R)) :=
@@ -638,7 +645,7 @@ private def toTop : complex (R := R) (κ := κ) m ⟶
     obtain rfl : i = n := by simpa using hi
     exact d_comp_topCoefficient m e
 
-/-- The chain map from the complex concentrated in degree `n + 1` given by the alternating
+/-- The chain map from the complex concentrated in degree $`n + 1` given by the alternating
 cocycles. -/
 private def fromTop :
     (HomologicalComplex.single _ (ComplexShape.up ℕ) (n + 1)).obj
@@ -654,7 +661,7 @@ private lemma fromTop_comp_toTop : fromTop (R := R) m e ≫ toTop m e = 𝟙 _ :
   simp [toTop, fromTop, reassoc_of% topCochain_comp_topCoefficient]
 
 /-- On cocycles of top degree, the projection onto the monomials with all exponents negative is
-the alternating cocycle with the same factor at the ordering `e.symm`. -/
+the alternating cocycle with the same factor at the ordering {lean}`e.symm`. -/
 private lemma iCycles_comp_negSupportProj_univ :
     (complex (R := R) (κ := κ) m).iCycles (n + 1) ≫
         ((cechComplexFunctor (coordCover κ)).map (negSupportProj m Finset.univ)).f (n + 1) =

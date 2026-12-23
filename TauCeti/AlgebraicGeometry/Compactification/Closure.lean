@@ -8,35 +8,39 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import TauCeti.AlgebraicGeometry.Compactification.Basic
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme-theoretic closures of quasi-compact immersions as compactifications
 
-Let `i : X ⟶ Y` be a quasi-compact immersion and `q : Y ⟶ S` a proper morphism. Then `X` is a
-quasi-compact open subscheme of the scheme-theoretic image of `i`, and that image is proper over
-`S` as a closed subscheme of `Y`. So the scheme-theoretic closure of `X` in `Y` is a dense
-compactification of `i ≫ q` (`TauCeti.DenseCompactification.ofImmersion`). It keeps the full
-scheme structure of `X`, including nilpotents. Every dense compactification whose ambient scheme
-maps to `Y` compatibly with `i` and `q` maps to it
-(`TauCeti.DenseCompactification.ofImmersionLift`), and such a map is unique because dense
-compactifications form a thin category.
+Let $`i : X \longrightarrow Y` be a quasi-compact immersion and $`q : Y \longrightarrow S` a proper
+morphism. Then $`X` is a quasi-compact open subscheme of the scheme-theoretic image of $`i`, and
+that image is proper over $`S` as a closed subscheme of $`Y`. So the scheme-theoretic closure of
+$`X` in $`Y` is a dense compactification of $`i \gg q`
+({forward}`TauCeti.DenseCompactification.ofImmersion`). It keeps the full scheme structure of $`X`,
+including nilpotents. Every dense compactification whose ambient scheme maps to $`Y` compatibly with
+$`i` and $`q` maps to it ({forward}`TauCeti.DenseCompactification.ofImmersionLift`), and such a map
+is unique because dense compactifications form a thin category.
 
-This construction is shared by the dense replacement of a compactification `C` (the case
-`i = C.j`, `q = C.p`), the common refinement of two compactifications (the immersion of `X` into
-the fibre product of their ambient schemes) and the compactifications induced along quasi-compact
-immersions.
+This construction is shared by the dense replacement of a compactification $`C` (the case where
+$`i` is the open immersion {name}`TauCeti.Compactification.j` of $`C` and $`q` is its proper
+structure map {name}`TauCeti.Compactification.p`), the common refinement of two compactifications
+(the immersion of $`X` into the fibre product of their ambient schemes) and the compactifications
+induced along quasi-compact immersions.
 
 ## Main declarations
 
-* `TauCeti.DenseCompactification.ofImmersion`: the scheme-theoretic image of a quasi-compact
-  immersion into a proper `S`-scheme, as a dense compactification.
-* `TauCeti.DenseCompactification.ofImmersionLift`: its universal property.
+* {forward}`TauCeti.DenseCompactification.ofImmersion`: the scheme-theoretic image of a
+  quasi-compact immersion into a proper $`S`-scheme, as a dense compactification.
+* {forward}`TauCeti.DenseCompactification.ofImmersionLift`: its universal property.
 
 ## References
 
-* The Stacks Project, Section 29.6, *Scheme theoretic image* (tag 01R5), and Section 29.7,
-  *Scheme theoretic closure and density* (tag 01RB).
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* The Stacks Project, Section 29.6, _Scheme theoretic image_ (tag 01R5), and Section 29.7,
+  _Scheme theoretic closure and density_ (tag 01RB).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section
@@ -55,8 +59,8 @@ noncomputable section
 
 variable (i : X ⟶ Y) [IsImmersion i] [QuasiCompact i] (q : Y ⟶ S) [IsProper q] (w : i ≫ q = f)
 
-/-- The scheme-theoretic image of a quasi-compact immersion `i : X ⟶ Y` into a proper `S`-scheme
-`q : Y ⟶ S`, as a dense compactification of `f = i ≫ q`. -/
+/-- The scheme-theoretic image of a quasi-compact immersion $`i : X \longrightarrow Y` into a proper
+{lean}`S`-scheme $`q : Y \longrightarrow S`, as a dense compactification of $`f = i \gg q`. -/
 -- Exposure and implicit reducibility keep the projection formulas of the ambient scheme and its
 -- maps usable for dependent morphism equations in importing modules.
 @[expose, implicit_reducible] def ofImmersion : DenseCompactification f :=
@@ -77,9 +81,10 @@ theorem ofImmersion_obj_p : (ofImmersion i q w).obj.p = i.imageι ≫ q :=
 
 variable {i q w}
 
-/-- A dense compactification `E` of `f` maps to the scheme-theoretic closure of `i`, given a map
-`h` from its ambient scheme to `Y` which restricts to `i` on `X` and lies over `S`. Its interior is
-scheme-theoretically dense, so `h` factors through the closed subscheme. -/
+/-- A dense compactification {lean}`E` of {lean}`f` maps to the scheme-theoretic closure of
+{lean}`i`, given a map {lean}`h` from its ambient scheme to {lean}`Y` which restricts to {lean}`i`
+on {lean}`X` and lies over {lean}`S`. Its interior is scheme-theoretically dense, so {lean}`h`
+factors through the closed subscheme. -/
 def ofImmersionLift (E : DenseCompactification f) (h : E.obj.Xbar ⟶ Y) (hj : E.obj.j ≫ h = i)
     (hp : h ≫ q = E.obj.p) : E ⟶ ofImmersion i q w :=
   have H : i.imageι.ker ≤ h.ker := by
@@ -94,8 +99,8 @@ def ofImmersionLift (E : DenseCompactification f) (h : E.obj.Xbar ⟶ Y) (hj : E
         simp only [ofImmersion_obj_p]
         rw [IsClosedImmersion.lift_fac_assoc, hp] }
 
-/-- On ambient schemes, the map to the closure of `i` followed by the closed immersion into `Y`
-is the given map. -/
+/-- On ambient schemes, the map to the closure of {lean}`i` followed by the closed immersion into
+{lean}`Y` is the given map. -/
 @[reassoc (attr := simp)]
 theorem ofImmersionLift_hom_hom_h_imageι (E : DenseCompactification f) (h : E.obj.Xbar ⟶ Y)
     (hj : E.obj.j ≫ h = i) (hp : h ≫ q = E.obj.p) :

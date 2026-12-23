@@ -10,18 +10,22 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import TauCeti.AlgebraicGeometry.Morphisms.RelativeDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of curves
 
-A morphism of schemes `f : X ⟶ S` is a *family of curves* if it is proper, flat, of finite
-presentation, and of relative dimension at most one, following the Stacks Project's notion of a
-family of curves over a scheme base. Nodal, prestable, semistable, and stable families of curves
-are families of curves satisfying further conditions. Geometric connectedness of the fibres and
-the genus are deliberately not part of the definition.
+A morphism of schemes $`f : X \longrightarrow S` is a _family of curves_ if it is proper, flat, of
+finite presentation, and of relative dimension at most one, following the Stacks Project's notion of
+a family of curves over a scheme base. Nodal, prestable, semistable, and stable families of curves
+are families of curves satisfying further conditions. Geometric connectedness of the fibres and the
+genus are deliberately not part of the definition.
 
-Finite presentation is recorded as `LocallyOfFinitePresentation`: a proper morphism is already
-quasi-compact and separated, hence quasi-separated.
+Finite presentation is recorded as
+{name (full := AlgebraicGeometry.LocallyOfFinitePresentation)}`LocallyOfFinitePresentation`: a
+proper morphism is already quasi-compact and separated, hence quasi-separated.
 
 The notion is invariant under isomorphisms, local on the target, and stable under arbitrary base
 change. Over a field, it says that a proper scheme has dimension at most one. Finite flat
@@ -29,10 +33,11 @@ morphisms of finite presentation are families of curves.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.FamilyOfCurves f`: `f` is a family of curves.
-* `TauCeti.AlgebraicGeometry.FamilyOfCurves.isZariskiLocalAtTarget`: locality on the target.
-* `TauCeti.AlgebraicGeometry.FamilyOfCurves.of_isPullback`: stability under base change.
-* `TauCeti.AlgebraicGeometry.familyOfCurves_iff_of_field`: families of curves over a field.
+* {forward_lean}`TauCeti.AlgebraicGeometry.FamilyOfCurves f`: $`f` is a family of curves.
+* {forward}`TauCeti.AlgebraicGeometry.FamilyOfCurves.isZariskiLocalAtTarget`: locality on the
+  target.
+* {forward}`TauCeti.AlgebraicGeometry.FamilyOfCurves.of_isPullback`: stability under base change.
+* {forward}`TauCeti.AlgebraicGeometry.familyOfCurves_iff_of_field`: families of curves over a field.
 
 ## References
 
@@ -49,9 +54,9 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- A morphism of schemes `f : X ⟶ S` is a family of curves if it is proper, flat, locally of
-finite presentation, and of relative dimension at most one. Being proper, such a morphism is
-quasi-compact and quasi-separated, hence of finite presentation. -/
+/-- A morphism of schemes $`f : X \longrightarrow S` is a family of curves if it is proper, flat,
+locally of finite presentation, and of relative dimension at most one. Being proper, such a morphism
+is quasi-compact and quasi-separated, hence of finite presentation. -/
 @[mk_iff]
 class FamilyOfCurves {X S : Scheme.{u}} (f : X ⟶ S) : Prop
     extends IsProper f, Flat f, LocallyOfFinitePresentation f, RelativeDimensionLE 1 f
@@ -110,12 +115,14 @@ instance isStableUnderBaseChange :
     have := hg
     of_isPullback sq
 
-/-- The base change `pullback.snd f g` of a family of curves `f` is a family of curves. -/
+/-- The base change {lean}`pullback.snd f g` of a family of curves {lean}`f` is a family of curves.
+-/
 instance pullback_snd (f : X ⟶ Z) (g : Y ⟶ Z) [FamilyOfCurves f] :
     FamilyOfCurves (pullback.snd f g) :=
   of_isPullback (.of_hasPullback f g)
 
-/-- The base change `pullback.fst f g` of a family of curves `g` is a family of curves. -/
+/-- The base change {lean}`pullback.fst f g` of a family of curves {lean}`g` is a family of curves.
+-/
 instance pullback_fst (f : X ⟶ Z) (g : Y ⟶ Z) [FamilyOfCurves g] :
     FamilyOfCurves (pullback.fst f g) :=
   of_isPullback (IsPullback.of_hasPullback f g).flip

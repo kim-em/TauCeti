@@ -10,37 +10,40 @@ public import TauCeti.AlgebraicGeometry.Cohomology.PushforwardAcyclic.Linear
 public import TauCeti.AlgebraicGeometry.LineBundle.EulerCharacteristic
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 public import TauCeti.AlgebraicGeometry.VectorBundle.ProjectionFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of pullbacks along morphisms with trivial direct images
 
-Let `f : X ⟶ Y` be a morphism of schemes which induces isomorphisms on functions over every open
-of `Y`, so that `𝒪_Y ≅ f_* 𝒪_X`, and whose positive higher direct images `Rⁿf_* 𝒪_X` vanish. By
-the projection formula, a finite locally free sheaf `E` on `Y` is then the direct image of its
-pullback, and `f^*E` has no positive higher direct images either. The Leray comparison for acyclic
-direct images then identifies `Hⁿ(Y, E)` with `Hⁿ(X, f^*E)` in every degree. In particular `f`
-preserves the truncated Euler characteristics `Σ_{i<n} (−1)ⁱ dim Hⁱ` of line bundles for every
-`n`; these are the ordinary Euler characteristics when the cohomology is finite-dimensional and
-vanishes in degrees `≥ n`. Blowups of regular surfaces at closed points are the motivating
-examples.
+Let $`f : X \longrightarrow Y` be a morphism of schemes which induces isomorphisms on functions over
+every open of $`Y`, so that $`\mathcal{O}_Y \cong f_* \mathcal{O}_X`, and whose positive higher
+direct images $`R^n f_* \mathcal{O}_X` vanish. By the projection formula, a finite locally free
+sheaf $`E` on $`Y` is then the direct image of its pullback, and $`f^*E` has no positive higher
+direct images either. The Leray comparison for acyclic direct images then identifies $`H^n(Y, E)`
+with $`H^n(X, f^*E)` in every degree. In particular $`f` preserves the truncated Euler
+characteristics $`\Sigma_{i<n} (-1)^i \dim H^i` of line bundles for every $`n`; these are the
+ordinary Euler characteristics when the cohomology is finite-dimensional and vanishes in degrees
+$`\ge n`. Blowups of regular surfaces at closed points are the motivating examples.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.cohomologyPullbackLinearEquivOfIsIsoApp`: if `f` induces
-  isomorphisms on functions over every open of `Y` and the positive higher direct images of `𝒪_X`
-  vanish, `Hⁿ(Y, E) ≃ Hⁿ(X, f^*E)` linearly over any base ring, for every finite locally free
-  sheaf `E` on `Y`.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.eulerCharBelow_pullback_of_isIso_app`: such an `f`
-  preserves the truncated Euler characteristics of line-bundle classes.
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyPullbackLinearEquivOfIsIsoApp`: if $`f` induces
+  isomorphisms on functions over every open of $`Y` and the positive higher direct images of
+  $`\mathcal{O}_X` vanish, $`H^n(Y, E) \simeq H^n(X, f^*E)` linearly over any base ring, for every
+  finite locally free sheaf $`E` on $`Y`.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eulerCharBelow_pullback_of_isIso_app`: such an
+  $`f` preserves the truncated Euler characteristics of line-bundle classes.
 
 ## References
 
 * The Stacks Project, [Lemma 20.54.2](https://stacks.math.columbia.edu/tag/01E8), the projection
   formula.
-* R. Hartshorne, *Algebraic Geometry*, III, Exercise 8.1 (acyclic direct images) and
+* R. Hartshorne, _Algebraic Geometry_, III, Exercise 8.1 (acyclic direct images) and
   Exercise 8.3 (the projection formula).
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/Blowup/Point/Cohomology.lean`.
+  [QPainleve/AlgebraicGeometry/Blowup/Point/Cohomology.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/Blowup/Point/Cohomology.lean).
 -/
 
 public section
@@ -60,11 +63,12 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 variable (R : Type u) [CommRing R] [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))]
   [f.IsOver (Spec (.of R))]
 
-/-- **Pullback along a morphism with trivial direct images preserves cohomology.** Let `f : X ⟶ Y`
-be a morphism over a commutative ring `R` which induces isomorphisms on functions over every open
-of `Y` and whose positive higher direct images of `𝒪_X` vanish. For every finite locally free
-sheaf `E` on `Y`, the projection formula and the Leray comparison give this `R`-linear equivalence
-from `Hⁿ(Y, E)` to `Hⁿ(X, f^*E)`. -/
+/-- *Pullback along a morphism with trivial direct images preserves cohomology.* Let
+$`f : X \longrightarrow Y` be a morphism over a commutative ring {lean}`R` which induces
+isomorphisms on functions over every open of {lean}`Y` and whose positive higher direct images of
+$`\mathcal{O}_X` vanish. For every finite locally free sheaf {lean}`E` on {lean}`Y`, the projection
+formula and the Leray comparison give this {lean}`R`-linear equivalence from $`H^n(Y, E)` to
+$`H^n(X, f^*E)`. -/
 def cohomologyPullbackLinearEquivOfIsIsoApp (hf : ∀ U, IsIso (f.app U))
     (hR : ∀ q, IsZero ((f.higherDirectImage (q + 1)).obj (𝟙_ X.Modules)))
     (E : FiniteLocallyFreeSheaf Y) (n : ℕ) :

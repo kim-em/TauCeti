@@ -6,29 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Compactification.SourceIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of scheme compactifications
 
-Pulling back both maps of a compactification gives a compactification over any new base.
-The induced map on interiors is itself a pullback of the original open immersion, and
-maps of compactifications pull back functorially, as pullbacks of the original maps of ambient
-schemes; in particular closed immersions of compactifications pull back to closed immersions.
-Two morphisms have equal base changes exactly when their maps of ambient schemes agree on the
-pulled-back ambient scheme (`baseChangeMap_eq_baseChangeMap_iff`).
-Scheme-theoretic density of the interior is preserved when the base change is flat, using
-Mathlib's `AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isPullback`.
+Pulling back both maps of a compactification gives a compactification over any new base. The induced
+map on interiors is itself a pullback of the original open immersion, and maps of compactifications
+pull back functorially, as pullbacks of the original maps of ambient schemes; in particular closed
+immersions of compactifications pull back to closed immersions. Two morphisms have equal base
+changes exactly when their maps of ambient schemes agree on the pulled-back ambient scheme
+({forward (full := TauCeti.Compactification.baseChangeMap_eq_baseChangeMap_iff)}`baseChangeMap_eq_baseChangeMap_iff`).
+Scheme-theoretic density of the interior is preserved when the base change is flat, using Mathlib's
+{name}`AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isPullback`.
 
-Base change comes with identity and composition isomorphisms in the map of bases: along the
-identity it returns the original compactification, and along a composite `g' ≫ g` it is the
-iterated base change. Both sources are only canonically isomorphic to the expected ones, so
-these identifications (`baseChangeFunctorIdIso`, `baseChangeFunctorCompIso`) relabel the source
-along that isomorphism with `Compactification.precompFunctor`. Their unit and associativity
-laws on ambient maps are proved in `TauCeti.AlgebraicGeometry.Compactification.Coherence`.
+Base change comes with identity and composition isomorphisms in the map of bases: along the identity
+it returns the original compactification, and along a composite $`g' \gg g` it is the iterated base
+change. Both sources are only canonically isomorphic to the expected ones, so these identifications
+({forward (full := TauCeti.Compactification.baseChangeFunctorIdIso)}`baseChangeFunctorIdIso`,
+{forward (full := TauCeti.Compactification.baseChangeFunctorCompIso)}`baseChangeFunctorCompIso`)
+relabel the source along that isomorphism with
+{name (full := TauCeti.Compactification.precompFunctor)}`Compactification.precompFunctor`. Their
+unit and associativity laws on ambient maps are proved in
+{module -checked}`TauCeti.AlgebraicGeometry.Compactification.Coherence`.
 
 ## References
 
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section
@@ -97,8 +103,8 @@ private instance (C : Compactification f) (g : T ⟶ S) :
     (inferInstance : QuasiCompact C.j)
 
 /-- Pull back a compactification along an arbitrary map of bases.
-The compactification of `pullback.snd f g` has ambient scheme `pullback C.p g`,
-open immersion induced by `pullback.lift`, and proper map `pullback.snd C.p g`. -/
+The compactification of {lean}`pullback.snd f g` has ambient scheme {lean}`pullback C.p g`,
+open immersion induced by {name}`pullback.lift`, and proper map {lean}`pullback.snd C.p g`. -/
 -- Exposure and implicit reducibility keep dependent projection formulas usable across modules.
 -- Keep the exposed data explicit; only proof blocks can refer to the private helpers.
 @[expose, implicit_reducible] def baseChange (C : Compactification f) (g : T ⟶ S) :
@@ -210,7 +216,7 @@ def baseChangeFunctor (g : T ⟶ S) :
     apply pullback.hom_ext <;> simp [Category.assoc]
 
 /-- Base change along the identity is the original compactification, with source relabelled
-along the isomorphism `pullback.fst f (𝟙 S)`. -/
+along the isomorphism {lean}`pullback.fst f (𝟙 S)`. -/
 def baseChangeIdIso (C : Compactification f) :
     C.baseChange (𝟙 S) ≅
       C.precomp (pullback.fst f (𝟙 S)) (by simp [pullback.condition]) :=
@@ -228,7 +234,7 @@ theorem baseChangeIdIso_inv_hom_h (C : Compactification f) :
 
 variable (f) in
 /-- Base change along the identity is naturally isomorphic to relabelling the source along
-the isomorphism `pullback.fst f (𝟙 S)`. -/
+the isomorphism {lean}`pullback.fst f (𝟙 S)`. -/
 def baseChangeFunctorIdIso :
     baseChangeFunctor (f := f) (𝟙 S) ≅
       precompFunctor (pullback.fst f (𝟙 S)) (by simp [pullback.condition]) :=
@@ -247,7 +253,7 @@ theorem baseChangeFunctorIdIso_inv_app (C : Compactification f) :
     (baseChangeFunctorIdIso f).inv.app C = C.baseChangeIdIso.inv :=
   (rfl)
 
-/-- Base change along a composite `g' ≫ g` is the iterated base change, with source relabelled
+/-- Base change along a composite $`g' \gg g` is the iterated base change, with source relabelled
 along the canonical isomorphism of iterated fibre products. -/
 def baseChangeCompIso (C : Compactification f) {T' : Scheme.{u}} (g : T ⟶ S) (g' : T' ⟶ T) :
     C.baseChange (g' ≫ g) ≅
@@ -270,7 +276,7 @@ theorem baseChangeCompIso_inv_hom_h (C : Compactification f) {T' : Scheme.{u}} (
     (C.baseChangeCompIso g g').inv.hom.h = (pullbackLeftPullbackSndIso C.p g g').hom :=
   isoMk_inv_hom_h _ _ _
 
-/-- Base change along a composite `g' ≫ g` is naturally isomorphic to the iterated base
+/-- Base change along a composite $`g' \gg g` is naturally isomorphic to the iterated base
 change, followed by relabelling the source along the canonical isomorphism of iterated fibre
 products. -/
 def baseChangeFunctorCompIso {T' : Scheme.{u}} (g : T ⟶ S) (g' : T' ⟶ T) :

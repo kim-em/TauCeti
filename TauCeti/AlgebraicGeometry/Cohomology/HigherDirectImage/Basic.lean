@@ -10,20 +10,24 @@ public import TauCeti.CategoryTheory.Abelian.RightDerived
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
 import TauCeti.AlgebraicGeometry.Modules.Sections
 
+set_option doc.verso true
+
 /-!
 # Higher direct images of scheme modules
 
-For a morphism of schemes `f : X ⟶ Y`, `f.higherDirectImage q` is the right derived
-functor `R^q f_*` on sheaves of modules. In degree zero it is naturally isomorphic to
-ordinary pushforward. No properness, flatness or finiteness hypothesis is needed to
-construct these functors.
+For a morphism of schemes $`f : X \longrightarrow Y`,
+{forward}`AlgebraicGeometry.Scheme.Hom.higherDirectImage` applied to $`f` and $`q` is the right
+derived functor $`R^q f_*` on sheaves of modules. In degree zero it is naturally isomorphic to
+ordinary pushforward. No properness, flatness or finiteness hypothesis is needed to construct these
+functors.
 
-The construction uses Mathlib's injective resolutions and `Functor.rightDerived` in the
-Grothendieck abelian category of scheme modules.
+The construction uses Mathlib's injective resolutions and
+{name (full := CategoryTheory.Functor.rightDerived)}`Functor.rightDerived` in the Grothendieck
+abelian category of scheme modules.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Section 8.
+* R. Hartshorne, _Algebraic Geometry_, III, Section 8.
 -/
 
 public section
@@ -38,7 +42,7 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}}
 
-/-- The higher direct image `R^q f_*` of sheaves of modules, computed by injective
+/-- The higher direct image $`R^q f_*` of sheaves of modules, computed by injective
 resolutions in the category of all module sheaves on the source. -/
 abbrev higherDirectImage (f : X ⟶ Y) (q : ℕ) : X.Modules ⥤ Y.Modules :=
   letI := (Scheme.Modules.pushforward f).additive_of_preserves_binary_products

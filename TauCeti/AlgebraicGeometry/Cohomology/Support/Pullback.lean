@@ -8,55 +8,60 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.Pullback
 public import TauCeti.AlgebraicGeometry.Cohomology.Support
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Pullback.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of cohomology with supports
 
-Let `g : Y ⟶ X` be a morphism of schemes, `M` a sheaf of modules on `X`, `Z` a closed subset of
-`X` and `W` an open subset. This file constructs the pullback map
+Let $`g : Y \longrightarrow X` be a morphism of schemes, $`M` a sheaf of modules on $`X`, $`Z` a
+closed subset of $`X` and $`W` an open subset. This file constructs the pullback map
 
-`g.cohomologyWithSupportPullback M Z W q : H^q_Z(W, M) →+ H^q_{g⁻¹ Z}(g⁻¹ W, g^* M)`
+$`H^q_Z(W, M) \to H^q_{g^{-1} Z}(g^{-1} W, g^* M)` (an additive homomorphism)
 
-on cohomology with supports (Stacks, Tag 0A39). Cohomology with supports is the relative
-cohomology `H^q(W, W ∖ Z; M)` of the underlying abelian sheaf
-(`Scheme.Modules.cohomologyWithSupport`), and `g⁻¹ W ∖ g⁻¹ Z = g⁻¹ (W ∖ Z)`
-(`TopologicalSpace.Closeds.map_inf_compl`), so the pullback of
-relative cohomology along the inverse image functor `g⁻¹`
-(`CategoryTheory.Sheaf.relativeH'.pullback`) applies; it is followed by the map induced by the
-comparison `g⁻¹ M ⟶ g^* M` from the inverse image of the underlying abelian sheaf
-to the underlying abelian sheaf of the module pullback
-(`AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison`), exactly as for the pullback
-`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback` on the cohomology of opens.
+on cohomology with supports (Stacks, Tag 0A39). Cohomology with supports is the relative cohomology
+$`H^q(W, W \setminus Z; M)` of the underlying abelian sheaf
+({name (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupport)}`Scheme.Modules.cohomologyWithSupport`),
+and $`g^{-1} W \setminus g^{-1} Z = g^{-1} (W \setminus Z)`
+({name}`TopologicalSpace.Closeds.map_inf_compl`), so the pullback of relative cohomology along the
+inverse image functor $`g^{-1}` ({name}`CategoryTheory.Sheaf.relativeH'.pullback`) applies; it is
+followed by the map induced by the comparison $`g^{-1} M \longrightarrow g^* M` from the inverse
+image of the underlying abelian sheaf to the underlying abelian sheaf of the module pullback
+({name}`AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison`), exactly as for the pullback
+{name}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback` on the cohomology of opens.
 
-The pullback is natural in `M`, semilinear for the action of global functions along
-`g^♯ : Γ(X, 𝒪_X) ⟶ Γ(Y, 𝒪_Y)`, and, in degree zero on global sections (`W = ⊤`), is the
-pullback of sections supported in `Z`. It maps the long exact sequence of supports
+The pullback is natural in $`M`, semilinear for the action of global functions along
+$`g^\sharp : \Gamma(X, \mathcal{O}_X) \longrightarrow \Gamma(Y, \mathcal{O}_Y)`, and, in degree zero
+on global sections ($`W = \top`), is the pullback of sections supported in $`Z`. It maps the long
+exact sequence of supports
 
-`⋯ ⟶ H^q_Z(W, M) ⟶ H^q(W, M) ⟶ H^q(W ∖ Z, M) ⟶ H^{q+1}_Z(W, M) ⟶ ⋯`
+$`\cdots \longrightarrow H^q_Z(W, M) \longrightarrow H^q(W, M) \longrightarrow H^q(W \setminus Z, M) \longrightarrow H^{q+1}_Z(W, M) \longrightarrow \cdots`
 
-to that of `g^* M`, `g⁻¹ Z` and `g⁻¹ W`, through `Scheme.Hom.cohomologyOnPullback` on the
-cohomology of the opens `W` and `W ∖ Z`. No hypothesis on `g` or `M` is needed.
+to that of $`g^* M`, $`g^{-1} Z` and $`g^{-1} W`, through
+{name (full := AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback)}`Scheme.Hom.cohomologyOnPullback`
+on the cohomology of the opens $`W` and $`W \setminus Z`. No hypothesis on $`g` or $`M` is needed.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportPullback`: the map
-  `H^q_Z(W, M) →+ H^q_{g⁻¹ Z}(g⁻¹ W, g^* M)`, with its semilinear form
-  `AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportPullbackSemilinear`;
-* `AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportPullback_cohomologyWithSupportMap`:
-  naturality in `M`;
-* `AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportPullback_smul`: semilinearity over global
-  functions;
-* `AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportToCohomologyOn_cohomologyWithSupportPullback`
-  and `AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportPullback_cohomologyWithSupportδ`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportPullback`: the map
+  $`H^q_Z(W, M) \to H^q_{g^{-1} Z}(g^{-1} W, g^* M)` (an additive homomorphism), with its semilinear
+  form {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportPullbackSemilinear`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportPullback_cohomologyWithSupportMap`:
+  naturality in $`M`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportPullback_smul`: semilinearity over
+  global functions;
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportToCohomologyOn_cohomologyWithSupportPullback`
+  and {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyWithSupportPullback_cohomologyWithSupportδ`:
   compatibility with the long exact sequences of supports;
-* `Scheme.Hom.coe_cohomologyWithSupportZeroLinearEquiv_cohomologyWithSupportPullback`: in degree
-  zero it is the pullback of global sections supported in `Z`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.coe_cohomologyWithSupportZeroLinearEquiv_cohomologyWithSupportPullback)}`Scheme.Hom.coe_cohomologyWithSupportZeroLinearEquiv_cohomologyWithSupportPullback`:
+  in degree zero it is the pullback of global sections supported in $`Z`.
 
 ## References
 
 * [Stacks Project, Tag 0A39](https://stacks.math.columbia.edu/tag/0A39)
 * [Stacks Project, Tag 0G6Y](https://stacks.math.columbia.edu/tag/0G6Y)
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
 -/
 
 public section
@@ -73,10 +78,11 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}} (g : Y ⟶ X) (M : X.Modules) (Z : Closeds X) (W : X.Opens)
 
-/-- The pullback `H^q_Z(W, M) →+ H^q_{g⁻¹ Z}(g⁻¹ W, g^* M)` of cohomology with supports along a
-morphism of schemes `g : Y ⟶ X`: the pullback of relative cohomology along the inverse image
-functor `g⁻¹`, for the identification `g⁻¹ W ∖ g⁻¹ Z = g⁻¹ (W ∖ Z)`, followed by the map induced by
-the comparison `g⁻¹ M ⟶ g^* M`. -/
+/-- The pullback $`H^q_Z(W, M) \to H^q_{g^{-1} Z}(g^{-1} W, g^* M)` (an additive homomorphism) of
+cohomology with supports along a morphism of schemes $`g : Y \longrightarrow X`: the pullback of
+relative cohomology along the inverse image functor $`g^{-1}`, for the identification
+$`g^{-1} W \setminus g^{-1} Z = g^{-1} (W \setminus Z)`, followed by the map induced by the
+comparison $`g^{-1} M \longrightarrow g^* M`. -/
 def cohomologyWithSupportPullback (q : ℕ) :
     M.cohomologyWithSupport Z W q →+
       ((Scheme.Modules.pullback g).obj M).cohomologyWithSupport (Z.preimage g.continuous)
@@ -91,7 +97,8 @@ def cohomologyWithSupportPullback (q : ℕ) :
       (Subsingleton.elim _ _) q)
 
 /-- The pullback on cohomology with supports is the pullback of relative cohomology along the
-inverse image functor, followed by postcomposition with the comparison `g⁻¹ M ⟶ g^* M`. -/
+inverse image functor, followed by postcomposition with the comparison
+$`g^{-1} M \longrightarrow g^* M`. -/
 lemma cohomologyWithSupportPullback_apply (q : ℕ) (x : M.cohomologyWithSupport Z W q) :
     g.cohomologyWithSupportPullback M Z W q x =
       (CategoryTheory.Sheaf.relativeH'.pullback
@@ -117,7 +124,7 @@ theorem cohomologyWithSupportPullback_cohomologyWithSupportMap {M N : X.Modules}
   exact (toSheafPullbackComparison g).naturality α
 
 /-- The pullback on cohomology with supports is semilinear for the action of global functions
-along `g^♯ : Γ(X, 𝒪_X) ⟶ Γ(Y, 𝒪_Y)`. -/
+along $`g^\sharp : \Gamma(X, \mathcal{O}_X) \longrightarrow \Gamma(Y, \mathcal{O}_Y)`. -/
 theorem cohomologyWithSupportPullback_smul (q : ℕ) (r : Γ(X, ⊤))
     (x : M.cohomologyWithSupport Z W q) :
     g.cohomologyWithSupportPullback M Z W q (r • x) =
@@ -145,7 +152,8 @@ lemma cohomologyWithSupportPullbackSemilinear_apply (q : ℕ)
 section supportSequence
 
 /-- The pullback on cohomology with supports commutes with forgetting the support: the square from
-`H^q_Z(W, M) ⟶ H^q(W, M)` to `H^q_{g⁻¹ Z}(g⁻¹ W, g^* M) ⟶ H^q(g⁻¹ W, g^* M)` commutes. -/
+$`H^q_Z(W, M) \longrightarrow H^q(W, M)` to
+$`H^q_{g^{-1} Z}(g^{-1} W, g^* M) \longrightarrow H^q(g^{-1} W, g^* M)` commutes. -/
 theorem cohomologyWithSupportToCohomologyOn_cohomologyWithSupportPullback (q : ℕ)
     (x : M.cohomologyWithSupport Z W q) :
     ((Scheme.Modules.pullback g).obj M).cohomologyWithSupportToCohomologyOn
@@ -165,8 +173,9 @@ theorem cohomologyWithSupportToCohomologyOn_cohomologyWithSupportPullback (q : �
   rfl
 
 /-- The pullback on cohomology with supports commutes with the connecting maps
-`H^q(W ∖ Z, M) ⟶ H^{q+1}_Z(W, M)` of the long exact sequences of supports, the cohomology of
-`W ∖ Z` being pulled back to that of `g⁻¹ (W ∖ Z) = g⁻¹ W ∖ g⁻¹ Z`. -/
+$`H^q(W \setminus Z, M) \longrightarrow H^{q+1}_Z(W, M)` of the long exact sequences of supports,
+the cohomology of $`W \setminus Z` being pulled back to that of
+$`g^{-1} (W \setminus Z) = g^{-1} W \setminus g^{-1} Z`. -/
 theorem cohomologyWithSupportPullback_cohomologyWithSupportδ {q₀ q₁ : ℕ} (h : 1 + q₀ = q₁)
     (x : cohomologyOn M q₀ (W ⊓ Z.compl)) :
     g.cohomologyWithSupportPullback M Z W q₁ (M.cohomologyWithSupportδ Z W h x) =
@@ -191,8 +200,8 @@ theorem cohomologyWithSupportPullback_cohomologyWithSupportδ {q₀ q₁ : ℕ} 
 
 end supportSequence
 
-/-- In degree zero, under the identification of `H⁰_Z(X, M)` with the global sections supported in
-`Z`, the pullback on cohomology with supports is the pullback of global sections. -/
+/-- In degree zero, under the identification of $`H^0_Z(X, M)` with the global sections supported in
+{lean}`Z`, the pullback on cohomology with supports is the pullback of global sections. -/
 theorem coe_cohomologyWithSupportZeroLinearEquiv_cohomologyWithSupportPullback
     (x : M.cohomologyWithSupport Z ⊤ 0) :
     (((Scheme.Modules.pullback g).obj M).cohomologyWithSupportZeroLinearEquiv

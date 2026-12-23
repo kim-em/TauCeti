@@ -12,105 +12,118 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 import Mathlib.Algebra.FiveLemma
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import TauCeti.AlgebraicGeometry.Scheme.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flat base change map on cohomology is an isomorphism
 
-Let `X` be a scheme over a commutative ring `R`, let `R → R'` be a ring map and let
-`Y = X ×_R R'` be the base change, given as a pullback square `H` with projection `g : Y ⟶ X`. For
-a sheaf of modules `M` on `X`, the pullback map on cohomology
-`Scheme.Hom.cohomologyPullback g M n : Hⁿ(X, M) →+ Hⁿ(Y, g^* M)` is `R`-linear, so it extends to
-an `R'`-linear map
+Let $`X` be a scheme over a commutative ring $`R`, let $`R \to R'` be a ring map and let
+$`Y = X \times_R R'` be the base change, given as a pullback square $`H` with projection
+$`g : Y \longrightarrow X`. For a sheaf of modules $`M` on $`X`, the pullback map on cohomology
+$`\operatorname{cohomologyPullback}(g, M, n)`, an additive map from $`H^n(X, M)` to
+$`H^n(Y, g^* M)`, is $`R`-linear, so it extends to an $`R'`-linear map
 
-`TauCeti.AlgebraicGeometry.cohomologyBaseChange H M n : R' ⊗_R Hⁿ(X, M) →ₗ[R'] Hⁿ(Y, g^* M)`.
+$`\operatorname{cohomologyBaseChange}(H, M, n)` from $`R' \otimes_R H^n(X, M)` to $`H^n(Y, g^* M)`.
 
-This file proves that this canonical map is an isomorphism in every degree when `R → R'` is flat,
-`M` is quasi-coherent and `X` is quasi-compact and quasi-separated: this is flat base change over
-an affine base (Stacks 02KH, Hartshorne III.9.3).
-Unlike `TauCeti.AlgebraicGeometry.nonempty_linearEquiv_tensor_cohomology_pullback_of_iSup_eq_top`,
+This file proves that this canonical map is an isomorphism in every degree when $`R \to R'` is flat,
+$`M` is quasi-coherent and $`X` is quasi-compact and quasi-separated: this is flat base change over
+an affine base (Stacks 02KH, Hartshorne III.9.3). Unlike
+{name (scope := "TauCeti.AlgebraicGeometry.Cohomology.Cech.BaseChange")}`TauCeti.AlgebraicGeometry.nonempty_linearEquiv_tensor_cohomology_pullback_of_iSup_eq_top`,
 which computes both sides by Čech complexes of a chosen cover, the isomorphism here does not depend
 on any choice, and it is compatible with the maps induced by morphisms of sheaves and with the
-connecting maps of short exact sequences. Over a field `k` and a field extension `K / k` it shows
-that the dimension of `Hⁿ(X, M)` does not change when `k` is extended to `K`.
+connecting maps of short exact sequences. Over a field $`k` and a field extension $`K / k` it shows
+that the dimension of $`H^n(X, M)` does not change when $`k` is extended to $`K`.
 
 The whole-scheme result follows from the version for opens below, using
-`Scheme.Hom.cohomologyOnTopIso_hom_cohomologyOnPullback`: under the terminal-open comparison,
-pullback on the cohomology of the top open is pullback on whole-scheme cohomology.
+{name (full := AlgebraicGeometry.Scheme.Hom.cohomologyOnTopIso_hom_cohomologyOnPullback)}`Scheme.Hom.cohomologyOnTopIso_hom_cohomologyOnPullback`:
+under the terminal-open comparison, pullback on the cohomology of the top open is pullback on
+whole-scheme cohomology.
 
-The same construction on the cohomology of an open subset `U` of `X`, from the pullback
-`Scheme.Hom.cohomologyOnPullback`, is the base change map
+The same construction on the cohomology of an open subset $`U` of $`X`, from the pullback
+{name (full := AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback)}`Scheme.Hom.cohomologyOnPullback`,
+is the base change map
 
-`cohomologyOnBaseChange H M n U : R' ⊗_R Hⁿ(U, M) →ₗ[R'] Hⁿ(g⁻¹ U, g^* M)`.
+$`\operatorname{cohomologyOnBaseChange}(H, M, n, U)`, an $`R'`-linear map from
+$`R' \otimes_R H^n(U, M)` to $`H^n(g^{-1} U, g^* M)`.
 
-It is bijective for flat `R → R'` and quasi-coherent `M` on every quasi-compact quasi-separated
-open `U`, with no separation hypothesis on `X`. The proof is a Mayer-Vietoris induction on the
-number of affine opens covering `U`
-(`AlgebraicGeometry.Scheme.Opens.induction_on_isCompact_isQuasiSeparated`). On an affine open the
-map is the flat base change of sections in degree zero, and both sides vanish in positive degrees
-because `g` is affine. Pullback commutes with restriction and with the Mayer-Vietoris connecting
-maps (`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_mayerVietorisδ`), and tensoring with the
-flat `R'` keeps the Mayer-Vietoris sequence of `U ∪ V` exact, so the five lemma gives the map of
-`U ∪ V` in degree `n + 1` from those of `U`, `V` and `U ∩ V`
-(`TauCeti.AlgebraicGeometry.bijective_cohomologyOnBaseChange_sup_succ`). In degree zero the map is
-the flat base change of sections over a quasi-compact quasi-separated open
-(`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSections_of_isQuasiSeparated`).
+It is bijective for flat $`R \to R'` and quasi-coherent $`M` on every quasi-compact quasi-separated
+open $`U`, with no separation hypothesis on $`X`. The proof is a Mayer-Vietoris induction on the
+number of affine opens covering $`U`
+({name}`AlgebraicGeometry.Scheme.Opens.induction_on_isCompact_isQuasiSeparated`). On an affine open
+the map is the flat base change of sections in degree zero, and both sides vanish in positive
+degrees because $`g` is affine. Pullback commutes with restriction and with the Mayer-Vietoris
+connecting maps ({name}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_mayerVietorisδ`), and
+tensoring with the flat $`R'` keeps the Mayer-Vietoris sequence of $`U \cup V` exact, so the five
+lemma gives the map of $`U \cup V` in degree $`n + 1` from those of $`U`, $`V` and $`U \cap V`
+({forward}`TauCeti.AlgebraicGeometry.bijective_cohomologyOnBaseChange_sup_succ`). In degree zero the
+map is the flat base change of sections over a quasi-compact quasi-separated open
+({name}`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSections_of_isQuasiSeparated`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.cohomologyBaseChange`: the canonical map
-  `R' ⊗_R Hⁿ(X, M) →ₗ[R'] Hⁿ(Y, g^* M)`, characterized by `cohomologyBaseChange_tmul`;
-* `TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange`: it is bijective for flat
-  `R → R'`, quasi-coherent `M` and `X` quasi-compact and quasi-separated;
-* `TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero`: in degree zero it is bijective
-  for every quasi-compact quasi-separated `X`, being the flat base change of global sections
-  (`TauCeti.AlgebraicGeometry.linearEquivTensorCohomologyZeroPullback_toLinearMap`);
-* `TauCeti.AlgebraicGeometry.cohomologyBaseChange_zero_eq_sectionsPullbackExtend`: along any
-  ring map `R → R'`, in degree zero it is the scalar extension of pulling back global sections
-  (`TauCeti.AlgebraicGeometry.sectionsPullbackExtend`), so it is bijective whenever that map is
-  an isomorphism
-  (`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_isIso_sectionsPullbackExtend`);
-* `TauCeti.AlgebraicGeometry.globalSectionsBaseChangeLinearEquiv` and
-  `TauCeti.AlgebraicGeometry.isBaseChange_pullbackSections_of_bijective`: a bijective degree-zero
-  comparison identifies pullback of global sections with scalar extension. Mathlib's
-  `IsBaseChange.basis` and `IsBaseChange.lift` can then transport bases and functionals.
-  Injectivity alone preserves the nonvanishing of a section on which a linear functional takes
-  the value one, after base change to a nontrivial ring
-  (`TauCeti.AlgebraicGeometry.pullbackSections_ne_zero_of_functional`);
-* `TauCeti.AlgebraicGeometry.range_cohomologyBaseChange`: its image is the `R'`-span of the
-  pullbacks of cohomology classes;
-* `TauCeti.AlgebraicGeometry.cohomologyMapBaseLinear_comp_cohomologyBaseChange` and
-  `TauCeti.AlgebraicGeometry.cohomologyδBaseLinear_comp_cohomologyBaseChange`: its naturality and
-  its compatibility with connecting maps;
-* `TauCeti.AlgebraicGeometry.cohomologyBaseChangeLinearEquiv`: the resulting flat base change
-  isomorphism, whose underlying linear map is `cohomologyBaseChange`
-  (`TauCeti.AlgebraicGeometry.cohomologyBaseChangeLinearEquiv_toLinearMap`);
-* `TauCeti.AlgebraicGeometry.subsingleton_cohomology_pullback_iff_of_isPullback`: for faithfully
-  flat `R → R'`, `Hⁿ(X, M)` vanishes exactly when `Hⁿ(Y, g^* M)` does, and
-  `TauCeti.AlgebraicGeometry.subsingleton_cohomology_unit_iff_of_isPullback`: its specialisation
-  to the structure sheaf;
-* `TauCeti.AlgebraicGeometry.finrank_cohomology_pullback_eq_of_isPullback` and
-  `TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_pullback_of_isPullback`: invariance of
-  the dimension and finite-dimensionality of `Hⁿ(X, M)` under extension of the base field,
-  `TauCeti.AlgebraicGeometry.finrank_cohomology_trivial_eq_of_isPullback` and
-  `TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_trivial_of_isPullback`: their
-  specialisation to the structure sheaf, whose pullback is identified with `𝒪_Y`, with
-  `TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_trivial_of_isPullback_of_isProper` the
-  finite-dimensionality for a proper scheme, and
-  `TauCeti.AlgebraicGeometry.eulerCharBelow_pullback_eq_of_isPullback`: the same invariance of the
-  truncated Euler characteristic `Scheme.Modules.eulerCharBelow`;
-* `TauCeti.AlgebraicGeometry.cohomologyOnBaseChange`: the base change map on the cohomology of an
-  open subset, characterized by `cohomologyOnBaseChange_tmul`;
-* `TauCeti.AlgebraicGeometry.bijective_cohomologyOnBaseChange_zero` and
-  `TauCeti.AlgebraicGeometry.bijective_cohomologyOnBaseChange_sup_succ`: its bijectivity in degree
-  zero on a quasi-compact quasi-separated open, and its propagation along the Mayer-Vietoris
+* {forward}`TauCeti.AlgebraicGeometry.cohomologyBaseChange`: the canonical map
+  $`R' \otimes_R H^n(X, M) \to H^n(Y, g^* M)` ($`R'`-linear), characterized by
+  {forward (full := TauCeti.AlgebraicGeometry.cohomologyBaseChange_tmul)}`cohomologyBaseChange_tmul`;
+* {forward}`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange`: it is bijective for flat
+  $`R \to R'`, quasi-coherent $`M` and $`X` quasi-compact and quasi-separated;
+* {forward}`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero`: in degree zero it is
+  bijective for every quasi-compact quasi-separated $`X`, being the flat base change of global
+  sections
+  ({forward}`TauCeti.AlgebraicGeometry.linearEquivTensorCohomologyZeroPullback_toLinearMap`);
+* {forward}`TauCeti.AlgebraicGeometry.cohomologyBaseChange_zero_eq_sectionsPullbackExtend`: along
+  any ring map $`R \to R'`, in degree zero it is the scalar extension of pulling back global
+  sections ({name}`TauCeti.AlgebraicGeometry.sectionsPullbackExtend`), so it is bijective whenever
+  that map is an isomorphism
+  ({forward}`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_isIso_sectionsPullbackExtend`);
+* {forward}`TauCeti.AlgebraicGeometry.globalSectionsBaseChangeLinearEquiv` and
+  {forward}`TauCeti.AlgebraicGeometry.isBaseChange_pullbackSections_of_bijective`: a bijective
+  degree-zero comparison identifies pullback of global sections with scalar extension. Mathlib's
+  {name (scope := "Mathlib.RingTheory.TensorProduct.IsBaseChangeFree")}`IsBaseChange.basis` and
+  {name}`IsBaseChange.lift` can then transport bases and functionals. Injectivity alone preserves
+  the nonvanishing of a section on which a linear functional takes the value one, after base change
+  to a nontrivial ring
+  ({forward}`TauCeti.AlgebraicGeometry.pullbackSections_ne_zero_of_functional`);
+* {forward}`TauCeti.AlgebraicGeometry.range_cohomologyBaseChange`: its image is the $`R'`-span of
+  the pullbacks of cohomology classes;
+* {forward}`TauCeti.AlgebraicGeometry.cohomologyMapBaseLinear_comp_cohomologyBaseChange` and
+  {forward}`TauCeti.AlgebraicGeometry.cohomologyδBaseLinear_comp_cohomologyBaseChange`: its
+  naturality and its compatibility with connecting maps;
+* {forward}`TauCeti.AlgebraicGeometry.cohomologyBaseChangeLinearEquiv`: the resulting flat base
+  change isomorphism, whose underlying linear map is
+  {forward (full := TauCeti.AlgebraicGeometry.cohomologyBaseChange)}`cohomologyBaseChange`
+  ({forward}`TauCeti.AlgebraicGeometry.cohomologyBaseChangeLinearEquiv_toLinearMap`);
+* {forward}`TauCeti.AlgebraicGeometry.subsingleton_cohomology_pullback_iff_of_isPullback`: for
+  faithfully flat $`R \to R'`, $`H^n(X, M)` vanishes exactly when $`H^n(Y, g^* M)` does, and
+  {forward}`TauCeti.AlgebraicGeometry.subsingleton_cohomology_unit_iff_of_isPullback`: its
+  specialisation to the structure sheaf;
+* {forward}`TauCeti.AlgebraicGeometry.finrank_cohomology_pullback_eq_of_isPullback` and
+  {forward}`TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_pullback_of_isPullback`:
+  invariance of the dimension and finite-dimensionality of $`H^n(X, M)` under extension of the base
+  field, {forward}`TauCeti.AlgebraicGeometry.finrank_cohomology_trivial_eq_of_isPullback` and
+  {forward}`TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_trivial_of_isPullback`: their
+  specialisation to the structure sheaf, whose pullback is identified with $`\mathcal{O}_Y`, with
+  {forward}`TauCeti.AlgebraicGeometry.finiteDimensional_cohomology_trivial_of_isPullback_of_isProper`
+  the finite-dimensionality for a proper scheme, and
+  {forward}`TauCeti.AlgebraicGeometry.eulerCharBelow_pullback_eq_of_isPullback`: the same invariance
+  of the truncated Euler characteristic
+  {name (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow)}`Scheme.Modules.eulerCharBelow`;
+* {forward}`TauCeti.AlgebraicGeometry.cohomologyOnBaseChange`: the base change map on the cohomology
+  of an open subset, characterized by
+  {forward (full := TauCeti.AlgebraicGeometry.cohomologyOnBaseChange_tmul)}`cohomologyOnBaseChange_tmul`;
+* {forward}`TauCeti.AlgebraicGeometry.bijective_cohomologyOnBaseChange_zero` and
+  {forward}`TauCeti.AlgebraicGeometry.bijective_cohomologyOnBaseChange_sup_succ`: its bijectivity in
+  degree zero on a quasi-compact quasi-separated open, and its propagation along the Mayer-Vietoris
   sequence;
-* `TauCeti.AlgebraicGeometry.bijective_cohomologyOnBaseChange` and
-  `TauCeti.AlgebraicGeometry.cohomologyOnBaseChangeLinearEquiv`: flat base change
-  `R' ⊗_R Hⁿ(U, M) ≅ Hⁿ(g⁻¹ U, g^* M)` on every quasi-compact quasi-separated open `U`.
+* {forward}`TauCeti.AlgebraicGeometry.bijective_cohomologyOnBaseChange` and
+  {forward}`TauCeti.AlgebraicGeometry.cohomologyOnBaseChangeLinearEquiv`: flat base change
+  $`R' \otimes_R H^n(U, M) \cong H^n(g^{-1} U, g^* M)` on every quasi-compact quasi-separated open
+  $`U`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition III.9.3.
+* R. Hartshorne, _Algebraic Geometry_, Proposition III.9.3.
 * [The Stacks Project, Lemma 30.5.2](https://stacks.math.columbia.edu/tag/02KH), and Lemmas
   30.4.2–30.4.6 (tag 01XH) for the Mayer-Vietoris induction.
 -/
@@ -143,7 +156,7 @@ variable (M : X.Modules) (U V : X.Opens) [Algebra R Γ(X, ⊤)] [Algebra R' Γ(Y
   [∀ W' : Y.Opens, Module R Γ((Scheme.Modules.pullback g).obj M, W')]
   [∀ W' : Y.Opens, IsScalarTower R R' Γ((Scheme.Modules.pullback g).obj M, W')]
 
-/-- Pulling back sections commutes with the restriction of `H⁰` to the two members of a cover. -/
+/-- Pulling back sections commutes with the restriction of $`H^0` to the two members of a cover. -/
 lemma mayerVietorisSectionsRestrictionLinear_comm_cohomologyPullback
     [IsScalarTower R Γ(X, ⊤) (Cohomology M 0)]
     [IsScalarTower R' Γ(Y, ⊤) (Cohomology ((Scheme.Modules.pullback g).obj M) 0)]
@@ -175,18 +188,19 @@ lemma mayerVietorisSectionsRestrictionLinear_comm_cohomologyPullback
 end Aux
 
 include H in
-/-- The pullback map on cohomology along the base change `g` is `R`-linear, for the action of `R`
-on the target through `algebraMap R R'`. -/
+/-- The pullback map on cohomology along the base change {lean}`g` is {lean}`R`-linear, for the
+action of {lean}`R` on the target through {lean}`algebraMap R R'`. -/
 private lemma cohomologyPullback_base_smul (M : X.Modules) (n : ℕ) (r : R)
     (x : Cohomology M n) :
     g.cohomologyPullback M n (r • x) = algebraMap R R' r • g.cohomologyPullback M n x := by
   rw [base_smul_cohomology, base_smul_cohomology, g.cohomologyPullback_smul,
     appTop_baseRingToGlobalSections_of_isPullback H]
 
-/-- The flat base change map `R' ⊗_R Hⁿ(X, M) →ₗ[R'] Hⁿ(Y, g^* M)` for the base change
-`Y = X ×_R R'` along a ring map `R → R'`: the `R'`-linear extension of the pullback map on
-cohomology. It is an isomorphism when `R → R'` is flat, `M` is quasi-coherent and `X` is
-quasi-compact and quasi-separated (`bijective_cohomologyBaseChange`). -/
+/-- The flat base change map $`R' \otimes_R H^n(X, M) \to H^n(Y, g^* M)` ($`R'`-linear) for the base
+change $`Y = X \times_R R'` along a ring map $`R \to R'`: the {lean}`R'`-linear extension of the
+pullback map on cohomology. It is an isomorphism when $`R \to R'` is flat, {lean}`M` is
+quasi-coherent and {lean}`X` is quasi-compact and quasi-separated
+({forward}`bijective_cohomologyBaseChange`). -/
 def cohomologyBaseChange (M : X.Modules) (n : ℕ) :
     R' ⊗[R] Cohomology M n →ₗ[R'] Cohomology ((Scheme.Modules.pullback g).obj M) n :=
   letI : Module R (Cohomology ((Scheme.Modules.pullback g).obj M) n) :=
@@ -198,15 +212,15 @@ def cohomologyBaseChange (M : X.Modules) (n : ℕ) :
       map_add' := map_add _
       map_smul' := cohomologyPullback_base_smul H M n }
 
-/-- The flat base change map sends `r' ⊗ x` to `r'` times the pullback of `x`. -/
+/-- The flat base change map sends $`r' \otimes x` to {lean}`r'` times the pullback of {lean}`x`. -/
 @[simp]
 lemma cohomologyBaseChange_tmul (M : X.Modules) (n : ℕ) (r' : R') (x : Cohomology M n) :
     cohomologyBaseChange H M n (r' ⊗ₜ x) = r' • g.cohomologyPullback M n x :=
   (rfl)
 
-/-- The image of the base change map is the `R'`-span of the pullbacks of cohomology classes. In
-particular, the base change map is surjective exactly when these pullbacks span
-`Hⁿ(Y, g^* M)` over `R'`; no hypothesis on `R → R'` or on `M` is needed. -/
+/-- The image of the base change map is the {lean}`R'`-span of the pullbacks of cohomology classes.
+In particular, the base change map is surjective exactly when these pullbacks span $`H^n(Y, g^* M)`
+over {lean}`R'`; no hypothesis on $`R \to R'` or on {lean}`M` is needed. -/
 theorem range_cohomologyBaseChange (M : X.Modules) (n : ℕ) :
     LinearMap.range (cohomologyBaseChange H M n) =
       Submodule.span R' (Set.range (g.cohomologyPullback M n)) :=
@@ -249,9 +263,9 @@ theorem cohomologyδBaseLinear_comp_cohomologyBaseChange {S : ShortComplex X.Mod
     rw [cohomologyδBaseLinear_apply, cohomologyδBaseLinear_apply]
     exact (g.cohomologyPullback_cohomologyδ hS hS' rfl x).symm
 
-/-- In degree zero the flat base change map is the flat base change isomorphism of global
-sections `linearEquivTensorCohomologyZeroPullback`, for `R → R'` flat, `M` quasi-coherent and `X`
-quasi-compact and quasi-separated. -/
+/-- In degree zero the flat base change map is the flat base change isomorphism of global sections
+{name}`linearEquivTensorCohomologyZeroPullback`, for $`R \to R'` flat, {lean}`M` quasi-coherent and
+{lean}`X` quasi-compact and quasi-separated. -/
 lemma linearEquivTensorCohomologyZeroPullback_toLinearMap [Module.Flat R R'] [CompactSpace X]
     [QuasiSeparatedSpace X] (M : X.Modules) [M.IsQuasicoherent] :
     (linearEquivTensorCohomologyZeroPullback H M).toLinearMap = cohomologyBaseChange H M 0 := by
@@ -267,20 +281,21 @@ lemma linearEquivTensorCohomologyZeroPullback_toLinearMap [Module.Flat R R'] [Co
       ((linearEquivTensorCohomologyZeroPullback_one_tmul H M x).trans
         (g.cohomologyZeroEquiv_cohomologyPullback M x).symm)
 
-/-- **Flat base change in degree zero.** For a flat ring map `R → R'` and a quasi-coherent sheaf
-`M` on a quasi-compact quasi-separated scheme `X` over `R`, the canonical map
-`R' ⊗_R H⁰(X, M) ⟶ H⁰(Y, g^* M)` is bijective. -/
+/-- *Flat base change in degree zero.* For a flat ring map $`R \to R'` and a quasi-coherent sheaf
+{lean}`M` on a quasi-compact quasi-separated scheme {lean}`X` over {lean}`R`, the canonical map
+$`R' \otimes_R H^0(X, M) \to H^0(Y, g^* M)` is bijective. -/
 theorem bijective_cohomologyBaseChange_zero [Module.Flat R R'] [CompactSpace X]
     [QuasiSeparatedSpace X] (M : X.Modules) [M.IsQuasicoherent] :
     Function.Bijective (cohomologyBaseChange H M 0) := by
   rw [← linearEquivTensorCohomologyZeroPullback_toLinearMap]
   exact (linearEquivTensorCohomologyZeroPullback H M).bijective
 
-/-- In degree zero, the base change map is the component at `⊤` of `sectionsPullbackExtend`, the
-extension of scalars of pulling back global sections, transported along the identifications of
-degree-zero cohomology with global sections (`Scheme.Modules.cohomologyZeroBaseLinearEquiv`
-followed by `Scheme.Modules.globalSectionsLinearEquivSectionsBaseTop`). No hypothesis on `R → R'`
-or on `M` is needed. -/
+/-- In degree zero, the base change map is the component at $`\top` of
+{name}`sectionsPullbackExtend`, the extension of scalars of pulling back global sections,
+transported along the identifications of degree-zero cohomology with global sections
+({name}`Scheme.Modules.cohomologyZeroBaseLinearEquiv` followed by
+{name}`Scheme.Modules.globalSectionsLinearEquivSectionsBaseTop`). No hypothesis on $`R \to R'` or on
+{lean}`M` is needed. -/
 theorem cohomologyBaseChange_zero_eq_sectionsPullbackExtend (M : X.Modules) :
     cohomologyBaseChange H M 0 =
       ((cohomologyZeroBaseLinearEquiv R' Y ((Scheme.Modules.pullback g).obj M)).trans
@@ -319,7 +334,7 @@ theorem cohomologyBaseChange_zero_eq_sectionsPullbackExtend (M : X.Modules) :
   exact h₂.trans h₁.symm
 
 /-- In degree zero, the base change map is bijective as soon as pulling back global sections,
-extended to `R' ⊗_R Γ(X, M)`, is an isomorphism onto `Γ(Y, g^* M)`. -/
+extended to $`R' \otimes_R \Gamma(X, M)`, is an isomorphism onto $`\Gamma(Y, g^* M)`. -/
 theorem bijective_cohomologyBaseChange_zero_of_isIso_sectionsPullbackExtend (M : X.Modules)
     [IsIso ((sectionsPullbackExtend H.toCommSq M).app (op ⊤))] :
     Function.Bijective (cohomologyBaseChange H M 0) := by
@@ -344,7 +359,7 @@ def globalSectionsBaseChangeLinearEquiv (h : Function.Bijective (cohomologyBaseC
       (cohomologyZeroBaseLinearEquiv R' Y ((Scheme.Modules.pullback g).obj M)))
 
 /-- The comparison multiplies the pullback of a section by the scalar in a pure tensor.
-The scalar action uses the carrier over `⊤`, definitionally the inverse image of `⊤`. -/
+The scalar action uses the carrier over $`\top`, definitionally the inverse image of $`\top`. -/
 @[simp]
 theorem globalSectionsBaseChangeLinearEquiv_tmul
     (h : Function.Bijective (cohomologyBaseChange H M 0)) (a : R') (s : Γ(M, ⊤)) :
@@ -431,7 +446,7 @@ theorem pullbackSections_ne_zero_of_functional [Nontrivial R']
 end GlobalSections
 
 /-- In degree zero, if the base change map is surjective, then so is pulling back global
-sections, extended to `R' ⊗_R Γ(X, M)`, onto `Γ(Y, g^* M)`. -/
+sections, extended to $`R' \otimes_R \Gamma(X, M)`, onto $`\Gamma(Y, g^* M)`. -/
 theorem epi_sectionsPullbackExtend_app_top_of_surjective_cohomologyBaseChange_zero
     (M : X.Modules) (h : Function.Surjective (cohomologyBaseChange H M 0)) :
     Epi ((sectionsPullbackExtend H.toCommSq M).app (op ⊤)) := by
@@ -464,18 +479,19 @@ section Opens
 variable (M : X.Modules)
 
 include H in
-/-- Pullback on the cohomology of an open is `R`-linear, for the action of `R` on the target
-through `algebraMap R R'`. -/
+/-- Pullback on the cohomology of an open is {lean}`R`-linear, for the action of {lean}`R` on the
+target through {lean}`algebraMap R R'`. -/
 private lemma cohomologyOnPullback_base_smul (n : ℕ) (U : X.Opens) (r : R)
     (x : cohomologyOn M n U) :
     g.cohomologyOnPullback M n U (r • x) = algebraMap R R' r • g.cohomologyOnPullback M n U x := by
   rw [base_smul_cohomologyOn, base_smul_cohomologyOn, g.cohomologyOnPullback_smul,
     appTop_baseRingToGlobalSections_of_isPullback H]
 
-/-- The flat base change map `R' ⊗_R Hⁿ(U, M) →ₗ[R'] Hⁿ(g⁻¹ U, g^* M)` on an open subset `U` of
-`X`, for the base change `Y = X ×_R R'`: the `R'`-linear extension of pullback on the cohomology of
-`U`. It is an isomorphism when `R → R'` is flat, `M` is quasi-coherent and `U` is quasi-compact and
-quasi-separated (`bijective_cohomologyOnBaseChange`). -/
+/-- The flat base change map $`R' \otimes_R H^n(U, M) \to H^n(g^{-1} U, g^* M)` ($`R'`-linear) on an
+open subset {lean}`U` of {lean}`X`, for the base change $`Y = X \times_R R'`: the {lean}`R'`-linear
+extension of pullback on the cohomology of {lean}`U`. It is an isomorphism when $`R \to R'` is flat,
+{lean}`M` is quasi-coherent and {lean}`U` is quasi-compact and quasi-separated
+({forward}`bijective_cohomologyOnBaseChange`). -/
 def cohomologyOnBaseChange (n : ℕ) (U : X.Opens) :
     R' ⊗[R] cohomologyOn M n U →ₗ[R']
       cohomologyOn ((Scheme.Modules.pullback g).obj M) n (g ⁻¹ᵁ U) :=
@@ -488,7 +504,8 @@ def cohomologyOnBaseChange (n : ℕ) (U : X.Opens) :
       map_add' := map_add _
       map_smul' := cohomologyOnPullback_base_smul H M n U }
 
-/-- The flat base change map on an open sends `r' ⊗ x` to `r'` times the pullback of `x`. -/
+/-- The flat base change map on an open sends $`r' \otimes x` to {lean}`r'` times the pullback of
+{lean}`x`. -/
 @[simp]
 lemma cohomologyOnBaseChange_tmul (n : ℕ) (U : X.Opens) (r' : R') (x : cohomologyOn M n U) :
     cohomologyOnBaseChange H M n U (r' ⊗ₜ x) = r' • g.cohomologyOnPullback M n U x :=
@@ -507,7 +524,7 @@ lemma cohomologyOnRes_cohomologyOnBaseChange_tmul (n : ℕ) {U V : X.Opens} (h :
     (ConcreteCategory.congr_hom (g.cohomologyOnRes_comp_cohomologyOnPullback M n h) x).symm
 
 /-- The base change maps on the cohomology of opens commute with the Mayer-Vietoris connecting
-maps of `U ∪ V` and of `g⁻¹ U ∪ g⁻¹ V`. -/
+maps of $`U \cup V` and of $`g^{-1} U \cup g^{-1} V`. -/
 lemma mayerVietorisδ_cohomologyOnBaseChange_tmul (U V : X.Opens) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (r' : R') (x : cohomologyOn M n₀ (U ⊓ V)) :
     mayerVietorisδ ((Scheme.Modules.pullback g).obj M) (g ⁻¹ᵁ U) (g ⁻¹ᵁ V) n₀ n₁ h
@@ -523,10 +540,10 @@ lemma mayerVietorisδ_cohomologyOnBaseChange_tmul (U V : X.Opens) (n₀ n₁ : �
   exact (hδ _).trans
     (congrArg (r' • ·) (g.cohomologyOnPullback_mayerVietorisδ M U V n₀ n₁ h x).symm)
 
-/-- **Flat base change in degree zero on an open.** For a flat ring map `R → R'`, a
-quasi-coherent sheaf `M` on `X` and a quasi-compact quasi-separated open `U`, the base change map
-`R' ⊗_R H⁰(U, M) ⟶ H⁰(g⁻¹ U, g^* M)` is bijective: it is the flat base change of sections over
-`U`. -/
+/-- *Flat base change in degree zero on an open.* For a flat ring map $`R \to R'`, a quasi-coherent
+sheaf {lean}`M` on {lean}`X` and a quasi-compact quasi-separated open {lean}`U`, the base change map
+$`R' \otimes_R H^0(U, M) \to H^0(g^{-1} U, g^* M)` is bijective: it is the flat base change of
+sections over {lean}`U`. -/
 theorem bijective_cohomologyOnBaseChange_zero [Module.Flat R R'] [M.IsQuasicoherent]
     {U : X.Opens} (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) :
     Function.Bijective (cohomologyOnBaseChange H M 0 U) := by
@@ -577,10 +594,11 @@ theorem bijective_cohomologyOnBaseChange_zero [Module.Flat R R'] [M.IsQuasicoher
   rw [← (cohomologyOnZeroEquiv N (g ⁻¹ᵁ U)).bijective.of_comp_iff', hcomp]
   exact hσ.equiv.bijective.comp (LinearEquiv.lTensor R' eX).bijective
 
-/-- **Flat base change propagates along the Mayer-Vietoris sequence.** For a flat ring map
-`R → R'` and open subsets `U` and `V` of `X`, the base change map of `U ⊔ V` is bijective in
-degree `n + 1` as soon as those of `U` and `V` are surjective in degree `n` and bijective in degree
-`n + 1`, and that of `U ⊓ V` is bijective in degree `n` and injective in degree `n + 1`. -/
+/-- *Flat base change propagates along the Mayer-Vietoris sequence.* For a flat ring map $`R \to R'`
+and open subsets {lean}`U` and {lean}`V` of {lean}`X`, the base change map of $`U \sqcup V` is
+bijective in degree $`n + 1` as soon as those of {lean}`U` and {lean}`V` are surjective in degree
+{lean}`n` and bijective in degree $`n + 1`, and that of $`U \sqcap V` is bijective in degree
+{lean}`n` and injective in degree $`n + 1`. -/
 theorem bijective_cohomologyOnBaseChange_sup_succ [Module.Flat R R'] {U V : X.Opens} (n : ℕ)
     (hU₀ : Function.Surjective (cohomologyOnBaseChange H M n U))
     (hV₀ : Function.Surjective (cohomologyOnBaseChange H M n V))
@@ -666,8 +684,9 @@ theorem bijective_cohomologyOnBaseChange_sup_succ [Module.Flat R R'] {U V : X.Op
     ((hU₀.prodMap hV₀).comp (TensorProduct.prodRight R R' R' _ _).surjective) hUV₀
     ((hU₁.prodMap hV₁).comp (TensorProduct.prodRight R R' R' _ _).bijective) hUV₁
 
-/-- On an affine open `U`, the base change map is bijective in positive degrees: both `U` and its
-inverse image, which is affine since `g` is, have no higher quasi-coherent cohomology. -/
+/-- On an affine open {lean}`U`, the base change map is bijective in positive degrees: both
+{lean}`U` and its inverse image, which is affine since {lean}`g` is, have no higher quasi-coherent
+cohomology. -/
 private lemma bijective_cohomologyOnBaseChange_succ_of_isAffineOpen [M.IsQuasicoherent]
     {U : X.Opens} (hU : IsAffineOpen U) (n : ℕ) :
     Function.Bijective (cohomologyOnBaseChange H M (n + 1) U) := by
@@ -677,11 +696,12 @@ private lemma bijective_cohomologyOnBaseChange_succ_of_isAffineOpen [M.IsQuasico
     (hU.preimage g) n
   exact ⟨fun a b _ ↦ Subsingleton.elim a b, fun y ↦ ⟨0, Subsingleton.elim _ _⟩⟩
 
-/-- **Flat base change for the cohomology of quasi-coherent sheaves on quasi-compact
-quasi-separated opens.** Let `R → R'` be a flat ring map, `Y = X ×_R R'` with projection `g`, and
-`M` a quasi-coherent sheaf on `X`. For every quasi-compact and quasi-separated open `U` of `X` and
-every `n`, the canonical map `R' ⊗_R Hⁿ(U, M) ⟶ Hⁿ(g⁻¹ U, g^* M)`, `r' ⊗ x ↦ r' • g^* x`, is
-bijective. No separation hypothesis on `X` is needed. -/
+/-- *Flat base change for the cohomology of quasi-coherent sheaves on quasi-compact quasi-separated
+opens.* Let $`R \to R'` be a flat ring map, $`Y = X \times_R R'` with projection {lean}`g`, and
+{lean}`M` a quasi-coherent sheaf on {lean}`X`. For every quasi-compact and quasi-separated open
+{lean}`U` of {lean}`X` and every {lean}`n`, the canonical map
+$`R' \otimes_R H^n(U, M) \to H^n(g^{-1} U, g^* M)`, $`r' \otimes x \mapsto r' \cdot g^* x`, is
+bijective. No separation hypothesis on {lean}`X` is needed. -/
 theorem bijective_cohomologyOnBaseChange [Module.Flat R R'] [M.IsQuasicoherent] {U : X.Opens}
     (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) (n : ℕ) :
     Function.Bijective (cohomologyOnBaseChange H M n U) := by
@@ -695,9 +715,9 @@ theorem bijective_cohomologyOnBaseChange [Module.Flat R R'] [M.IsQuasicoherent] 
     · exact bijective_cohomologyOnBaseChange_sup_succ H M n (hPV n).2 (hPW n).2 (hPVW n)
         (hPV (n + 1)) (hPW (n + 1)) (hPVW (n + 1)).1
 
-/-- **Flat base change for the cohomology of quasi-coherent sheaves on quasi-compact
-quasi-separated opens**, as the canonical linear equivalence
-`R' ⊗_R Hⁿ(U, M) ≃ₗ[R'] Hⁿ(g⁻¹ U, g^* M)` for a flat ring map `R → R'`. -/
+/-- *Flat base change for the cohomology of quasi-coherent sheaves on quasi-compact
+quasi-separated opens*, as the canonical linear equivalence
+$`R' \otimes_R H^n(U, M) \simeq_{R'} H^n(g^{-1} U, g^* M)` for a flat ring map $`R \to R'`. -/
 def cohomologyOnBaseChangeLinearEquiv [Module.Flat R R'] [M.IsQuasicoherent]
     {U : X.Opens} (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) (n : ℕ) :
     R' ⊗[R] cohomologyOn M n U ≃ₗ[R']
@@ -706,7 +726,7 @@ def cohomologyOnBaseChangeLinearEquiv [Module.Flat R R'] [M.IsQuasicoherent]
     (bijective_cohomologyOnBaseChange H M hU hU' n)
 
 /-- The flat base change isomorphism on an open is the canonical base change map
-`cohomologyOnBaseChange`. -/
+{name}`cohomologyOnBaseChange`. -/
 @[simp]
 lemma cohomologyOnBaseChangeLinearEquiv_apply [Module.Flat R R'] [M.IsQuasicoherent]
     {U : X.Opens} (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) (n : ℕ)
@@ -745,10 +765,11 @@ lemma cohomologyOnTopBaseLinearEquiv_comp_cohomologyOnBaseChange (M : X.Modules)
     simpa only [_root_.map_add] using congrArg₂ (· + ·) hz hw
 
 include H in
-/-- **Flat base change for the cohomology of quasi-coherent sheaves.** Let `X` be a
-quasi-compact quasi-separated scheme over `R`, let `R → R'` be flat and let `Y = X ×_R R'`,
-given as a pullback square with projection `g`. For every quasi-coherent sheaf `M` on `X`
-and every `n`, the canonical map `R' ⊗_R Hⁿ(X, M) ⟶ Hⁿ(Y, g^* M)` is bijective. -/
+/-- *Flat base change for the cohomology of quasi-coherent sheaves.* Let {lean}`X` be a
+quasi-compact quasi-separated scheme over {lean}`R`, let $`R \to R'` be flat and let
+$`Y = X \times_R R'`, given as a pullback square with projection {lean}`g`. For every quasi-coherent
+sheaf {lean}`M` on {lean}`X` and every {lean}`n`, the canonical map
+$`R' \otimes_R H^n(X, M) \to H^n(Y, g^* M)` is bijective. -/
 theorem bijective_cohomologyBaseChange [Module.Flat R R'] [CompactSpace X]
     [QuasiSeparatedSpace X] (M : X.Modules) [M.IsQuasicoherent]
     (n : ℕ) : Function.Bijective (cohomologyBaseChange H M n) := by
@@ -763,16 +784,17 @@ theorem bijective_cohomologyBaseChange [Module.Flat R R'] [CompactSpace X]
   exact (Function.Bijective.of_comp_iff (cohomologyBaseChange H M n)
     (eX.baseChange R R' _ _).bijective).mp hb
 
-/-- **Flat base change for the cohomology of quasi-coherent sheaves**, as the canonical linear
-equivalence `R' ⊗_R Hⁿ(X, M) ≃ₗ[R'] Hⁿ(Y, g^* M)` for a quasi-coherent sheaf `M` on a quasi-compact
-quasi-separated scheme `X` over `R` and a flat ring map `R → R'`. -/
+/-- *Flat base change for the cohomology of quasi-coherent sheaves*, as the canonical linear
+equivalence $`R' \otimes_R H^n(X, M) \simeq_{R'} H^n(Y, g^* M)` for a quasi-coherent sheaf {lean}`M`
+on a quasi-compact quasi-separated scheme {lean}`X` over {lean}`R` and a flat ring map $`R \to R'`.
+-/
 def cohomologyBaseChangeLinearEquiv [Module.Flat R R'] [CompactSpace X]
     [QuasiSeparatedSpace X] (M : X.Modules) [M.IsQuasicoherent]
     (n : ℕ) : R' ⊗[R] Cohomology M n ≃ₗ[R'] Cohomology ((Scheme.Modules.pullback g).obj M) n :=
   LinearEquiv.ofBijective (cohomologyBaseChange H M n) (bijective_cohomologyBaseChange H M n)
 
 /-- The underlying linear map of the flat base change isomorphism is the canonical base change
-map `cohomologyBaseChange`. -/
+map {name}`cohomologyBaseChange`. -/
 @[simp]
 lemma cohomologyBaseChangeLinearEquiv_toLinearMap [Module.Flat R R'] [CompactSpace X]
     [QuasiSeparatedSpace X] (M : X.Modules) [M.IsQuasicoherent]
@@ -780,7 +802,8 @@ lemma cohomologyBaseChangeLinearEquiv_toLinearMap [Module.Flat R R'] [CompactSpa
     (cohomologyBaseChangeLinearEquiv H M n).toLinearMap = cohomologyBaseChange H M n :=
   (rfl)
 
-/-- The flat base change isomorphism sends `r' ⊗ x` to `r'` times the pullback of `x`. -/
+/-- The flat base change isomorphism sends $`r' \otimes x` to {lean}`r'` times the pullback of
+{lean}`x`. -/
 @[simp]
 lemma cohomologyBaseChangeLinearEquiv_tmul [Module.Flat R R'] [CompactSpace X]
     [QuasiSeparatedSpace X] (M : X.Modules) [M.IsQuasicoherent]
@@ -789,9 +812,10 @@ lemma cohomologyBaseChangeLinearEquiv_tmul [Module.Flat R R'] [CompactSpace X]
   (rfl)
 
 include H in
-/-- `Hⁿ(X, M)` vanishes exactly when it vanishes after a faithfully flat base change `R → R'`,
-for instance an extension of the base field, for a quasi-coherent sheaf `M` on a quasi-compact
-quasi-separated scheme over `R`. The vanishing is that of the canonical pullback sheaf `g^* M`. -/
+/-- $`H^n(X, M)` vanishes exactly when it vanishes after a faithfully flat base change $`R \to R'`,
+for instance an extension of the base field, for a quasi-coherent sheaf {lean}`M` on a quasi-compact
+quasi-separated scheme over {lean}`R`. The vanishing is that of the canonical pullback sheaf
+$`g^* M`. -/
 theorem subsingleton_cohomology_pullback_iff_of_isPullback [Module.FaithfullyFlat R R']
     [CompactSpace X] [QuasiSeparatedSpace X] (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
     Subsingleton (Cohomology ((Scheme.Modules.pullback g).obj M) n) ↔
@@ -800,9 +824,9 @@ theorem subsingleton_cohomology_pullback_iff_of_isPullback [Module.FaithfullyFla
     Module.FaithfullyFlat.subsingleton_tensorProduct_iff_right]
 
 include H in
-/-- `Hⁿ(X, 𝒪_X)` vanishes exactly when `Hⁿ(Y, 𝒪_Y)` does, for a faithfully flat base change
-`R → R'`, for instance an extension of the base field, on a quasi-compact quasi-separated scheme
-over `R`. -/
+/-- $`H^n(X, \mathcal{O}_X)` vanishes exactly when $`H^n(Y, \mathcal{O}_Y)` does, for a faithfully
+flat base change $`R \to R'`, for instance an extension of the base field, on a quasi-compact
+quasi-separated scheme over {lean}`R`. -/
 theorem subsingleton_cohomology_unit_iff_of_isPullback [Module.FaithfullyFlat R R']
     [CompactSpace X] [QuasiSeparatedSpace X] (n : ℕ) :
     Subsingleton (Cohomology (SheafOfModules.unit Y.ringCatSheaf) n) ↔
@@ -820,9 +844,9 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
     (Spec.map (CommRingCat.ofHom (algebraMap k K))))
 
 include H in
-/-- The dimension of `Hⁿ(X, M)` does not change under extension of the base field, for a
-quasi-coherent sheaf `M` on a quasi-compact quasi-separated scheme over a field, for instance a
-separated scheme of finite type. The coefficients after base change are the canonical pullback
+/-- The dimension of $`H^n(X, M)` does not change under extension of the base field, for a
+quasi-coherent sheaf {lean}`M` on a quasi-compact quasi-separated scheme over a field, for instance
+a separated scheme of finite type. The coefficients after base change are the canonical pullback
 sheaf. -/
 theorem finrank_cohomology_pullback_eq_of_isPullback [CompactSpace X]
     [QuasiSeparatedSpace X] (M : X.Modules) [M.IsQuasicoherent]
@@ -832,8 +856,8 @@ theorem finrank_cohomology_pullback_eq_of_isPullback [CompactSpace X]
   rw [← (cohomologyBaseChangeLinearEquiv H M n).finrank_eq, Module.finrank_baseChange]
 
 include H in
-/-- The cohomology `Hⁿ(X, M)` of a quasi-coherent sheaf stays finite-dimensional under extension of
-the base field, on a quasi-compact quasi-separated scheme over a field. -/
+/-- The cohomology $`H^n(X, M)` of a quasi-coherent sheaf stays finite-dimensional under extension
+of the base field, on a quasi-compact quasi-separated scheme over a field. -/
 theorem finiteDimensional_cohomology_pullback_of_isPullback [CompactSpace X]
     [QuasiSeparatedSpace X] (M : X.Modules) [M.IsQuasicoherent]
     (n : ℕ) [FiniteDimensional k (Cohomology M n)] :
@@ -841,8 +865,8 @@ theorem finiteDimensional_cohomology_pullback_of_isPullback [CompactSpace X]
   Module.Finite.equiv (cohomologyBaseChangeLinearEquiv H M n)
 
 include H in
-/-- The dimension of `Hⁿ(X, 𝒪_X)` does not change under extension of the base field, on a
-quasi-compact quasi-separated scheme over a field, for instance a proper one. -/
+/-- The dimension of $`H^n(X, \mathcal{O}_X)` does not change under extension of the base field, on
+a quasi-compact quasi-separated scheme over a field, for instance a proper one. -/
 theorem finrank_cohomology_trivial_eq_of_isPullback [CompactSpace X]
     [QuasiSeparatedSpace X] (n : ℕ) :
     Module.finrank K (Cohomology (InvertibleSheaf.trivial Y).obj n) =
@@ -851,8 +875,8 @@ theorem finrank_cohomology_trivial_eq_of_isPullback [CompactSpace X]
   rw [← finrank_cohomology_congr K e n, finrank_cohomology_pullback_eq_of_isPullback H]
 
 include H in
-/-- `Hⁿ(X, 𝒪_X)` stays finite-dimensional under extension of the base field, on a quasi-compact
-quasi-separated scheme over a field, for instance a proper one. -/
+/-- $`H^n(X, \mathcal{O}_X)` stays finite-dimensional under extension of the base field, on a
+quasi-compact quasi-separated scheme over a field, for instance a proper one. -/
 theorem finiteDimensional_cohomology_trivial_of_isPullback [CompactSpace X]
     [QuasiSeparatedSpace X] (n : ℕ)
     [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj n)] :
@@ -862,8 +886,8 @@ theorem finiteDimensional_cohomology_trivial_of_isPullback [CompactSpace X]
     (finiteDimensional_cohomology_pullback_of_isPullback H _ n)
 
 include H in
-/-- For a proper scheme over a field, `Hⁿ(X, 𝒪_X)` stays finite-dimensional under extension of the
-base field. -/
+/-- For a proper scheme over a field, $`H^n(X, \mathcal{O}_X)` stays finite-dimensional under
+extension of the base field. -/
 theorem finiteDimensional_cohomology_trivial_of_isPullback_of_isProper
     [IsProper (X ↘ Spec (.of k))] (n : ℕ)
     [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj n)] :
@@ -873,8 +897,8 @@ theorem finiteDimensional_cohomology_trivial_of_isPullback_of_isProper
   exact finiteDimensional_cohomology_trivial_of_isPullback H n
 
 include H in
-/-- The truncated Euler characteristic `∑_{i < n} (-1)ⁱ dim Hⁱ(X, M)` of a quasi-coherent sheaf
-does not change under extension of the base field, on a quasi-compact quasi-separated scheme
+/-- The truncated Euler characteristic $`\sum_{i < n} (-1)^i \dim H^i(X, M)` of a quasi-coherent
+sheaf does not change under extension of the base field, on a quasi-compact quasi-separated scheme
 over a field. -/
 theorem eulerCharBelow_pullback_eq_of_isPullback [CompactSpace X]
     [QuasiSeparatedSpace X] (M : X.Modules) [M.IsQuasicoherent]

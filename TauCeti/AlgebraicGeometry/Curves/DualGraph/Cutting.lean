@@ -6,31 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Smoothing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting nodes of dual graphs
 
-Cutting a set `S` of nodes replaces each node by its two labelled branches. The resulting
-partial normalization can be disconnected. Its connected pieces are indexed by the vertices
-of `G.smoothing Sᶜ`: two original vertices lie in the same piece exactly when they can be
-joined using uncut edges. This reuses the connectivity quotient of smoothing; no genus is
+Cutting a set $`S` of nodes replaces each node by its two labelled branches. The resulting partial
+normalization can be disconnected. Its connected pieces are indexed by the vertices of
+$`\operatorname{smoothing}(G, S^c)`: two original vertices lie in the same piece exactly when they
+can be joined using uncut edges. This reuses the connectivity quotient of smoothing; no genus is
 transferred between vertices when cutting.
 
-`DualGraph.cutComponent` retains the uncut edges, the original vertex genera and markings,
-and adds a marking for each branch of a cut edge on the piece. In particular, cutting a
-self-node adds two different labels even when they lie on the same vertex.
+{forward (full := TauCeti.DualGraph.cutComponent)}`DualGraph.cutComponent` retains the uncut edges,
+the original vertex genera and markings, and adds a marking for each branch of a cut edge on the
+piece. In particular, cutting a self-node adds two different labels even when they lie on the same
+vertex.
 
 The total genus formula is
-`∑ x, (G.cutComponent S x).arithmeticGenus + #S + 1 = G.arithmeticGenus + #pieces`.
-For a single node, a nonseparating cut lowers the genus by one, whereas a separating cut
-preserves the sum of the genera. Every vertex retains its log-canonical degree, so all the pieces
-are
-stable (respectively semistable) exactly when the original graph is. These are the numerical
-invariants of partial normalization used when decomposing a nodal curve into pointed pieces.
+$`\sum_x \operatorname{arithmeticGenus}(\operatorname{cutComponent}(G, S, x)) + \#S + 1 = \operatorname{arithmeticGenus}(G) + \#\mathrm{pieces}`.
+For a single node, a nonseparating cut lowers the genus by one, whereas a separating cut preserves
+the sum of the genera. Every vertex retains its log-canonical degree, so all the pieces are stable
+(respectively semistable) exactly when the original graph is. These are the numerical invariants of
+partial normalization used when decomposing a nodal curve into pointed pieces.
 
 ## References
 
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*,
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_,
   Chapter X, for partial normalization and dual graphs of nodal curves.
 -/
 
@@ -57,7 +60,7 @@ lemma cutMarking_inl (i : ι) : G.cutMarking S (.inl i) = G.marking i := (rfl)
 lemma cutMarking_inr (e : S) (i : Fin 2) :
     G.cutMarking S (.inr (e, i)) = G.endpoint e.val i := (rfl)
 
-/-- A connected component of the partial normalization at `S`. The index is a connectivity
+/-- A connected component of the partial normalization at {lean}`S`. The index is a connectivity
 class for the uncut edges, and the markings include both labelled branches of every cut node
 on this component. -/
 noncomputable abbrev cutComponent (x : (G.smoothing Sᶜ).Vertex) :
@@ -129,7 +132,7 @@ theorem arithmeticGenus_cutComponent (x : (G.smoothing Sᶜ).Vertex) :
   -- The vertex, edge and genus fields coincide; only the marking type and map differ.
   simp only [arithmeticGenus_def, firstBetti_def]
 
-/-- **Genus of a partial normalization.** The sum of the arithmetic genera of its connected
+/-- *Genus of a partial normalization.* The sum of the arithmetic genera of its connected
 pieces, plus the number of cut nodes plus one, equals the original genus plus the number of
 pieces. This includes separating, nonseparating and simultaneous cuts, without subtraction. -/
 theorem sum_arithmeticGenus_cutComponent_add_card :

@@ -11,6 +11,9 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Pullback
 public import TauCeti.AlgebraicGeometry.Scheme.Opens
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.LocalScalars
 public import TauCeti.AlgebraicGeometry.Cohomology.Pullback.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The base change map for higher direct images
@@ -24,68 +27,76 @@ v          v
 Y' --g---> Y
 ```
 
-that is, `g' ≫ f = f' ≫ g`. This file constructs the base change map
+that is, $`g' \gg f = f' \gg g`. This file constructs the base change map
 
-`TauCeti.AlgebraicGeometry.higherDirectImageBaseChange h q : g^* R^q f_* M ⟶ R^q f'_* g'^* M`,
+{forward}`TauCeti.AlgebraicGeometry.higherDirectImageBaseChange` $`h` $`q` :
+$`g^* R^q f_* M \longrightarrow R^q f'_* g'^* M`,
 
-natural in the sheaf of modules `M`, together with its transpose under `g^* ⊣ g_*`
+natural in the sheaf of modules $`M`, together with its transpose under $`g^* \dashv g_*`
 
-`TauCeti.AlgebraicGeometry.higherDirectImageBaseChangeTranspose h q :
-  R^q f_* M ⟶ g_* R^q f'_* g'^* M`.
+{forward}`TauCeti.AlgebraicGeometry.higherDirectImageBaseChangeTranspose` $`h` $`q` :
+$`R^q f_* M \longrightarrow g_* R^q f'_* g'^* M`.
 
-No hypothesis on `f`, `g` or `M` is needed, and the square need not be cartesian.
+No hypothesis on $`f`, $`g` or $`M` is needed, and the square need not be cartesian.
 
-`R^q f_* M` is the sheafification of the presheaf of modules `V ↦ H^q(f⁻¹ V, M)`
-(`Scheme.Hom.higherDirectImagePresheafSheafificationIso`). Over an open `V` of `Y`, pullback on
-cohomology along `g'` (`Scheme.Hom.cohomologyOnPullback`) is a map
-`H^q(f⁻¹ V, M) ⟶ H^q(g'⁻¹ f⁻¹ V, g'^* M) = H^q(f'⁻¹ g⁻¹ V, g'^* M)`, compatible with restriction,
-so these maps form a morphism from that presheaf to `g_* R^q f'_* g'^* M`
-(`TauCeti.AlgebraicGeometry.higherDirectImagePresheafBaseChangeToPresheaf`). Sheafification and the
-adjunction `g^* ⊣ g_*` turn it into the base change map.
+$`R^q f_* M` is the sheafification of the presheaf of modules $`V \mapsto H^q(f^{-1} V, M)`
+({name (full := AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafSheafificationIso)}`Scheme.Hom.higherDirectImagePresheafSheafificationIso`).
+Over an open $`V` of $`Y`, pullback on cohomology along $`g'`
+({name (full := AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback)}`Scheme.Hom.cohomologyOnPullback`)
+is a map
+$`H^q(f^{-1} V, M) \longrightarrow H^q(g'^{-1} f^{-1} V, g'^* M) = H^q(f'^{-1} g^{-1} V, g'^* M)`,
+compatible with restriction, so these maps form a morphism from that presheaf to
+$`g_* R^q f'_* g'^* M`
+({forward}`TauCeti.AlgebraicGeometry.higherDirectImagePresheafBaseChangeToPresheaf`). Sheafification
+and the adjunction $`g^* \dashv g_*` turn it into the base change map.
 
-These maps are linear over the functions on each open `V` of `Y`
-(`TauCeti.AlgebraicGeometry.higherDirectImagePresheafMapBaseChange_app_smul`). The library's
-module structure on `H^q(f⁻¹ V, M)` is over the global functions of `X` only, so a function `r` on
-`V` is made to act through the cohomology of the open subscheme `f⁻¹ V`
-(`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι`, which is injective), where it acts as
-`f^* r` (`Scheme.Hom.cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_smul`).
-Pullback on cohomology along `g'` carries this action to the action of the pullback of `r` along
-the restriction `f'⁻¹ g⁻¹ V ⟶ f⁻¹ V` of `g'`
-(`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullbackι_cohomologyOnPullback_smul`), which is
-`f'^* g^* r` since the square commutes.
+These maps are linear over the functions on each open $`V` of $`Y`
+({forward}`TauCeti.AlgebraicGeometry.higherDirectImagePresheafMapBaseChange_app_smul`). The
+library's module structure on $`H^q(f^{-1} V, M)` is over the global functions of $`X` only, so a
+function $`r` on $`V` is made to act through the cohomology of the open subscheme $`f^{-1} V`
+({name}`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι`, which is injective), where it acts as
+$`f^* r`
+({name (full := AlgebraicGeometry.Scheme.Hom.cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_smul)}`Scheme.Hom.cohomologyOnPullbackι_higherDirectImagePresheafToPresheafIso_hom_app_smul`).
+Pullback on cohomology along $`g'` carries this action to the action of the pullback of $`r` along
+the restriction $`f'^{-1} g^{-1} V \longrightarrow f^{-1} V` of $`g'`
+({name}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullbackι_cohomologyOnPullback_smul`), which is
+$`f'^* g^* r` since the square commutes.
 
-Over an affine open `V` of `Y` with `g⁻¹ V` affine, for quasi-compact quasi-separated `f` and `f'`
-and quasi-coherent `M`, the sections of the transposed base change map are pullback on cohomology,
-under the identifications of sections of higher direct images with cohomology
-(`TauCeti.AlgebraicGeometry.higherDirectImageBaseChangeTranspose_app_sectionsAddEquiv`). For
-affine `Y` and `V = ⊤` this is the map `Scheme.Hom.cohomologyPullback` whose linear extension is
-the flat base change map `TauCeti.AlgebraicGeometry.cohomologyBaseChange` over an affine base.
-Similarly, on an affine open `V'` of `Y'` lying over an affine open `V` of `Y`, the base change
-map itself sends the pullback of the section defined by a class in `H^q(f⁻¹ V, M)` to the section
-defined by its pullback to `H^q(f'⁻¹ V', g'^* M)`
-(`higherDirectImageBaseChange_app_app_pullbackSectionsLE_sectionsAddEquiv`).
+Over an affine open $`V` of $`Y` with $`g^{-1} V` affine, for quasi-compact quasi-separated $`f` and
+$`f'` and quasi-coherent $`M`, the sections of the transposed base change map are pullback on
+cohomology, under the identifications of sections of higher direct images with cohomology
+({forward}`TauCeti.AlgebraicGeometry.higherDirectImageBaseChangeTranspose_app_sectionsAddEquiv`).
+For affine $`Y` and $`V = \top` this is the map
+{name (full := AlgebraicGeometry.Scheme.Hom.cohomologyPullback)}`Scheme.Hom.cohomologyPullback`
+whose linear extension is the flat base change map
+{name (scope := "TauCeti.AlgebraicGeometry.Cohomology.FlatBaseChange")}`TauCeti.AlgebraicGeometry.cohomologyBaseChange`
+over an affine base. Similarly, on an affine open $`V'` of $`Y'` lying over an affine open $`V` of
+$`Y`, the base change map itself sends the pullback of the section defined by a class in
+$`H^q(f^{-1} V, M)` to the section defined by its pullback to $`H^q(f'^{-1} V', g'^* M)`
+({forward (full := TauCeti.AlgebraicGeometry.higherDirectImageBaseChange_app_app_pullbackSectionsLE_sectionsAddEquiv)}`higherDirectImageBaseChange_app_app_pullbackSectionsLE_sectionsAddEquiv`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.higherDirectImageBaseChange`: the base change map
-  `g^* R^q f_* M ⟶ R^q f'_* g'^* M`, natural in `M`;
-* `TauCeti.AlgebraicGeometry.higherDirectImageBaseChangeTranspose`: its transpose
-  `R^q f_* M ⟶ g_* R^q f'_* g'^* M`;
-* `TauCeti.AlgebraicGeometry.higherDirectImageBaseChangeTranspose_app_app_presheafToSheaf` and
-  `TauCeti.AlgebraicGeometry.higherDirectImageBaseChangeTranspose_app_sectionsAddEquiv`:
+* {forward}`TauCeti.AlgebraicGeometry.higherDirectImageBaseChange`: the base change map
+  $`g^* R^q f_* M \longrightarrow R^q f'_* g'^* M`, natural in $`M`;
+* {forward}`TauCeti.AlgebraicGeometry.higherDirectImageBaseChangeTranspose`: its transpose
+  $`R^q f_* M \longrightarrow g_* R^q f'_* g'^* M`;
+* {forward}`TauCeti.AlgebraicGeometry.higherDirectImageBaseChangeTranspose_app_app_presheafToSheaf`
+  and
+  {forward}`TauCeti.AlgebraicGeometry.higherDirectImageBaseChangeTranspose_app_sectionsAddEquiv`:
   its sections are pullback on cohomology;
-* `higherDirectImageBaseChange_app_app_pullbackSectionsLE_sectionsAddEquiv`:
-  the same for the base change map itself, on pullbacks of sections to an affine open `V` of `Y'`
-  lying over an affine open `U` of `Y`, with `g⁻¹ U` arbitrary;
-* `higherDirectImageSectionsLinearEquiv_higherDirectImageBaseChange_app_app`: the same, read in the
-  cohomology of the open subschemes `f'⁻¹ V` and `f⁻¹ U`.
+* {forward (full := TauCeti.AlgebraicGeometry.higherDirectImageBaseChange_app_app_pullbackSectionsLE_sectionsAddEquiv)}`higherDirectImageBaseChange_app_app_pullbackSectionsLE_sectionsAddEquiv`:
+  the same for the base change map itself, on pullbacks of sections to an affine open $`V` of $`Y'`
+  lying over an affine open $`U` of $`Y`, with $`g^{-1} U` arbitrary;
+* {forward (full := TauCeti.AlgebraicGeometry.higherDirectImageSectionsLinearEquiv_higherDirectImageBaseChange_app_app)}`higherDirectImageSectionsLinearEquiv_higherDirectImageBaseChange_app_app`:
+  the same, read in the cohomology of the open subschemes $`f'^{-1} V` and $`f^{-1} U`.
 
 ## References
 
 * [The Stacks Project, Lemma 30.5.2](https://stacks.math.columbia.edu/tag/02KH), flat base
   change, for which this is the comparison map.
 * The construction over an arbitrary base, with linearity proved over the functions on each open of
-  `Y` rather than over the functions of an affine `Y`, follows the approach of the Tau Ceti pull
+  $`Y` rather than over the functions of an affine $`Y`, follows the approach of the Tau Ceti pull
   request [#45755](https://github.com/TauCetiProject/TauCeti/pull/45755) by Axel Delaval, Jie Xu
   and Shitan Xu; the proofs here were written independently.
 -/
@@ -108,9 +119,11 @@ variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} 
 
 variable (h : g' ≫ f = f' ≫ g) (q : ℕ)
 
-/-- The base change map on the presheaves `V ↦ H^q(f⁻¹ V, M)` of a commutative square
-`g' ≫ f = f' ≫ g`, as a morphism of abelian presheaves on `Y`: over an open `V` of `Y` it is the
-pullback `H^q(f⁻¹ V, M) ⟶ H^q(g'⁻¹ f⁻¹ V, g'^* M) = H^q(f'⁻¹ g⁻¹ V, g'^* M)`. -/
+/-- The base change map on the presheaves $`V \mapsto H^q(f^{-1} V, M)` of a commutative square
+$`g' \gg f = f' \gg g`, as a morphism of abelian presheaves on {lean}`Y`: over an open $`V` of
+{lean}`Y` it is the pullback
+$`H^q(f^{-1} V, M) \longrightarrow H^q(g'^{-1} f^{-1} V, g'^* M) = H^q(f'^{-1} g^{-1} V, g'^* M)`.
+-/
 def higherDirectImagePresheafMapBaseChange (M : X.Modules) :
     (PresheafOfModules.toPresheaf Y.ringCatSheaf.obj).obj ((f.higherDirectImagePresheaf q).obj M) ⟶
       (TopologicalSpace.Opens.map g.base).op ⋙
@@ -125,9 +138,9 @@ def higherDirectImagePresheafMapBaseChange (M : X.Modules) :
     Functor.whiskerLeft (TopologicalSpace.Opens.map g.base).op
       (f'.higherDirectImagePresheafToPresheafIso _ q).inv
 
-/-- The base change map on presheaves is, over an open `V` of `Y`, the pullback
-`H^q(f⁻¹ V, M) ⟶ H^q(g'⁻¹ f⁻¹ V, g'^* M) = H^q(f'⁻¹ g⁻¹ V, g'^* M)` read through the
-identifications of the presheaves `V ↦ H^q(f⁻¹ V, M)` with cohomology. -/
+/-- The base change map on presheaves is, over an open {lean}`V` of {lean}`Y`, the pullback
+$`H^q(f^{-1} V, M) \longrightarrow H^q(g'^{-1} f^{-1} V, g'^* M) = H^q(f'^{-1} g^{-1} V, g'^* M)`
+read through the identifications of the presheaves $`V \mapsto H^q(f^{-1} V, M)` with cohomology. -/
 lemma higherDirectImagePresheafMapBaseChange_app_apply (M : X.Modules) (V : Y.Opens)
     (x : ((f.higherDirectImagePresheaf q).obj M).obj (op V)) :
     (higherDirectImagePresheafMapBaseChange h q M).app (op V) x =
@@ -143,8 +156,8 @@ lemma higherDirectImagePresheafMapBaseChange_app_apply (M : X.Modules) (V : Y.Op
   -- `cohomologyOnRes`, and the cohomology presheaf maps along both agree by definition.
   rfl
 
-/-- The base change map on presheaves is semilinear over the functions on each open `V` of `Y`,
-which act on `H^q(f'⁻¹ g⁻¹ V, g'^* M)` through `g`. -/
+/-- The base change map on presheaves is semilinear over the functions on each open {lean}`V` of
+{lean}`Y`, which act on $`H^q(f'^{-1} g^{-1} V, g'^* M)` through {lean}`g`. -/
 lemma higherDirectImagePresheafMapBaseChange_app_smul (M : X.Modules) (V : Y.Opens)
     (r : Γ(Y, V)) (x : ((f.higherDirectImagePresheaf q).obj M).obj (op V)) :
     (higherDirectImagePresheafMapBaseChange h q M).app (op V)
@@ -190,8 +203,9 @@ lemma higherDirectImagePresheafMapBaseChange_app_map {M N : X.Modules} (φ : M �
     (g'.cohomologyOnMap_comp_cohomologyOnPullback φ q _) _)).trans ?_)
   exact (cohomologyOnMap_cohomologyOnRes _ q _ _).symm
 
-/-- The base change map `H^q(f⁻¹ V, M) ⟶ Γ(g⁻¹ V, R^q f'_* g'^* M)` over the opens `V` of `Y`,
-as a morphism of abelian presheaves on `Y` into the pushforward along `g`. -/
+/-- The base change map $`H^q(f^{-1} V, M) \longrightarrow \Gamma(g^{-1} V, R^q f'_* g'^* M)` over
+the opens $`V` of {lean}`Y`, as a morphism of abelian presheaves on {lean}`Y` into the pushforward
+along {lean}`g`. -/
 def higherDirectImagePresheafBaseChangeToPresheaf (M : X.Modules) :
     (PresheafOfModules.toPresheaf Y.ringCatSheaf.obj).obj ((f.higherDirectImagePresheaf q).obj M) ⟶
       ((Scheme.Modules.pushforward g).obj
@@ -201,7 +215,7 @@ def higherDirectImagePresheafBaseChangeToPresheaf (M : X.Modules) :
       ((PresheafOfModules.toPresheaf Y'.ringCatSheaf.obj).map
         ((f'.higherDirectImagePresheafToSheaf q).app _))
 
-/-- The base change map into `g_* R^q f'_* g'^* M` is the base change map of presheaves followed
+/-- The base change map into $`g_* R^q f'_* g'^* M` is the base change map of presheaves followed
 by sheafification. -/
 lemma higherDirectImagePresheafBaseChangeToPresheaf_app_apply (M : X.Modules) (V : Y.Opens)
     (x : ((f.higherDirectImagePresheaf q).obj M).obj (op V)) :
@@ -210,8 +224,8 @@ lemma higherDirectImagePresheafBaseChangeToPresheaf_app_apply (M : X.Modules) (V
         ((higherDirectImagePresheafMapBaseChange h q M).app (op V) x) :=
   (rfl)
 
-/-- The base change map into `g_* R^q f'_* g'^* M` is linear over the functions on each open of
-`Y`. -/
+/-- The base change map into $`g_* R^q f'_* g'^* M` is linear over the functions on each open of
+{lean}`Y`. -/
 lemma higherDirectImagePresheafBaseChangeToPresheaf_app_smul (M : X.Modules) (V : Y.Opens)
     (r : Γ(Y, V)) (x : ((f.higherDirectImagePresheaf q).obj M).obj (op V)) :
     (higherDirectImagePresheafBaseChangeToPresheaf h q M).app (op V)
@@ -225,7 +239,7 @@ lemma higherDirectImagePresheafBaseChangeToPresheaf_app_smul (M : X.Modules) (V 
   -- Functions on `V` act on sections of `g_* N` over `V` through `g.app V`, by definition.
   exact (((f'.higherDirectImagePresheafToSheaf q).app _).app _).hom.map_smul _ _
 
-/-- The base change map into `g_* R^q f'_* g'^* M` is natural in `M`. -/
+/-- The base change map into $`g_* R^q f'_* g'^* M` is natural in {lean}`M`. -/
 lemma higherDirectImagePresheafBaseChangeToPresheaf_app_map {M N : X.Modules} (φ : M ⟶ N)
     (V : Y.Opens) (x : ((f.higherDirectImagePresheaf q).obj M).obj (op V)) :
     (higherDirectImagePresheafBaseChangeToPresheaf h q N).app (op V)
@@ -238,8 +252,8 @@ lemma higherDirectImagePresheafBaseChangeToPresheaf_app_map {M N : X.Modules} (�
   exact (f'.higherDirectImage_map_app_presheafToSheaf
     ((Scheme.Modules.pullback g').map φ) q (g ⁻¹ᵁ V) _).symm
 
-/-- The base change map from the presheaf of modules `V ↦ H^q(f⁻¹ V, M)` to
-`g_* R^q f'_* g'^* M`, as a morphism of presheaves of modules. -/
+/-- The base change map from the presheaf of modules $`V \mapsto H^q(f^{-1} V, M)` to
+$`g_* R^q f'_* g'^* M`, as a morphism of presheaves of modules. -/
 def higherDirectImagePresheafBaseChange (M : X.Modules) :
     (f.higherDirectImagePresheaf q).obj M ⟶
       (SheafOfModules.forget _ ⋙ PresheafOfModules.restrictScalars (𝟙 Y.ringCatSheaf.obj)).obj
@@ -249,7 +263,7 @@ def higherDirectImagePresheafBaseChange (M : X.Modules) :
     higherDirectImagePresheafBaseChangeToPresheaf_app_smul h q M U.unop r x
 
 /-- The base change map of presheaves of modules has the same underlying maps of sections as the
-base change map of abelian presheaves `higherDirectImagePresheafBaseChangeToPresheaf`. -/
+base change map of abelian presheaves {name}`higherDirectImagePresheafBaseChangeToPresheaf`. -/
 lemma higherDirectImagePresheafBaseChange_app_apply (M : X.Modules) (V : Y.Opens)
     (x : ((f.higherDirectImagePresheaf q).obj M).obj (op V)) :
     (higherDirectImagePresheafBaseChange h q M).app (op V) x =
@@ -266,10 +280,11 @@ lemma higherDirectImagePresheafBaseChange_naturality {M N : X.Modules} (φ : M �
   ext V x
   exact higherDirectImagePresheafBaseChangeToPresheaf_app_map h q φ V.unop x
 
-/-- **The base change map, transposed.** For a commutative square `g' ≫ f = f' ≫ g`, the map
-`R^q f_* M ⟶ g_* R^q f'_* g'^* M`, natural in `M`. Over an open `V` of `Y` it is the
-sheafification of the pullback `H^q(f⁻¹ V, M) ⟶ H^q(f'⁻¹ g⁻¹ V, g'^* M)`
-(`higherDirectImagePresheafToSheaf_comp_higherDirectImageBaseChangeTranspose`). -/
+/-- *The base change map, transposed.* For a commutative square $`g' \gg f = f' \gg g`, the map
+$`R^q f_* M \longrightarrow g_* R^q f'_* g'^* M`, natural in $`M`. Over an open $`V` of {lean}`Y` it
+is the sheafification of the pullback
+$`H^q(f^{-1} V, M) \longrightarrow H^q(f'^{-1} g^{-1} V, g'^* M)`
+({forward}`higherDirectImagePresheafToSheaf_comp_higherDirectImageBaseChangeTranspose`). -/
 def higherDirectImageBaseChangeTranspose :
     f.higherDirectImage q ⟶ Scheme.Modules.pullback g' ⋙ f'.higherDirectImage q ⋙
       Scheme.Modules.pushforward g where
@@ -292,8 +307,8 @@ def higherDirectImageBaseChangeTranspose :
       ((congrArg (· ≫ _) h₁).trans (Category.assoc _ _ _))).trans
       ((congrArg (_ ≫ ·) (h₂.symm.trans h₃)).trans (Category.assoc _ _ _).symm)
 
-/-- The transposed base change map restricts, on the presheaf `V ↦ H^q(f⁻¹ V, M)`, to the base
-change map of presheaves: it is the sheafification of pullback on cohomology. -/
+/-- The transposed base change map restricts, on the presheaf $`V \mapsto H^q(f^{-1} V, M)`, to the
+base change map of presheaves: it is the sheafification of pullback on cohomology. -/
 lemma higherDirectImagePresheafToSheaf_comp_higherDirectImageBaseChangeTranspose (M : X.Modules) :
     (f.higherDirectImagePresheafToSheaf q).app M ≫
       (SheafOfModules.forget _ ⋙ PresheafOfModules.restrictScalars (𝟙 Y.ringCatSheaf.obj)).map
@@ -310,10 +325,10 @@ lemma higherDirectImagePresheafToSheaf_comp_higherDirectImageBaseChangeTranspose
       (congrArg _ e₂))).trans ?_
   exact (adj.homEquiv_unit _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
 
-/-- **The base change map.** For a commutative square `g' ≫ f = f' ≫ g` of schemes, the base
-change map `g^* R^q f_* M ⟶ R^q f'_* g'^* M` of higher direct images, natural in the sheaf of
-modules `M`. It is adjoint to `higherDirectImageBaseChangeTranspose`, whose sections are
-pullback on cohomology. -/
+/-- *The base change map.* For a commutative square $`g' \gg f = f' \gg g` of schemes, the base
+change map $`g^* R^q f_* M \longrightarrow R^q f'_* g'^* M` of higher direct images, natural in the
+sheaf of modules $`M`. It is adjoint to {name}`higherDirectImageBaseChangeTranspose`, whose sections
+are pullback on cohomology. -/
 def higherDirectImageBaseChange :
     f.higherDirectImage q ⋙ Scheme.Modules.pullback g ⟶
       Scheme.Modules.pullback g' ⋙ f'.higherDirectImage q :=
@@ -321,14 +336,14 @@ def higherDirectImageBaseChange :
     Functor.whiskerLeft (Scheme.Modules.pullback g' ⋙ f'.higherDirectImage q)
       (Scheme.Modules.pullbackPushforwardAdjunction g).counit
 
-/-- The base change map is adjoint to `higherDirectImageBaseChangeTranspose`. -/
+/-- The base change map is adjoint to {name}`higherDirectImageBaseChangeTranspose`. -/
 lemma higherDirectImageBaseChange_app (M : X.Modules) :
     (higherDirectImageBaseChange h q).app M =
       ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _).symm
         ((higherDirectImageBaseChangeTranspose h q).app M) :=
   ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_counit _ _ _).symm
 
-/-- The base change map is adjoint to `higherDirectImageBaseChangeTranspose`. -/
+/-- The base change map is adjoint to {name}`higherDirectImageBaseChangeTranspose`. -/
 lemma homEquiv_higherDirectImageBaseChange_app (M : X.Modules) :
     (Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv ((f.higherDirectImage q).obj M)
         ((f'.higherDirectImage q).obj ((Scheme.Modules.pullback g').obj M))
@@ -337,10 +352,10 @@ lemma homEquiv_higherDirectImageBaseChange_app (M : X.Modules) :
   rw [higherDirectImageBaseChange_app]
   exact Equiv.apply_symm_apply _ _
 
-/-- **Sections of the base change map.** Over an open `V` of `Y`, the transposed base change map
-sends the section of `R^q f_* M` defined by a class `c ∈ H^q(f⁻¹ V, M)` to the section of
-`R^q f'_* g'^* M` over `g⁻¹ V` defined by the pullback of `c` to
-`H^q(g'⁻¹ f⁻¹ V, g'^* M) = H^q(f'⁻¹ g⁻¹ V, g'^* M)`. -/
+/-- *Sections of the base change map.* Over an open {lean}`V` of {lean}`Y`, the transposed base
+change map sends the section of $`R^q f_* M` defined by a class $`c \in H^q(f^{-1} V, M)` to the
+section of $`R^q f'_* g'^* M` over $`g^{-1} V` defined by the pullback of {lean}`c` to
+$`H^q(g'^{-1} f^{-1} V, g'^* M) = H^q(f'^{-1} g^{-1} V, g'^* M)`. -/
 lemma higherDirectImageBaseChangeTranspose_app_app_presheafToSheaf (M : X.Modules) (V : Y.Opens)
     (c : cohomologyOn M q (f ⁻¹ᵁ V)) :
     ((higherDirectImageBaseChangeTranspose h q).app M).app V
@@ -358,10 +373,12 @@ lemma higherDirectImageBaseChangeTranspose_app_app_presheafToSheaf (M : X.Module
   refine ((higherDirectImagePresheafMapBaseChange_app_apply h q M V _).trans ?_)
   simp only [Iso.inv_hom_id_app_apply]
 
-/-- **Compatibility with cohomology over affine opens.** For quasi-compact quasi-separated `f` and
-`f'`, quasi-coherent `M`, an affine open `V` of `Y` and `g⁻¹ V` affine, the base change map on
-sections over `V`, read through `Γ(V, R^q f_* M) = H^q(f⁻¹ V, M)` and
-`Γ(g⁻¹ V, R^q f'_* g'^* M) = H^q(f'⁻¹ g⁻¹ V, g'^* M)`, is pullback on cohomology along `g'`. -/
+/-- *Compatibility with cohomology over affine opens.* For quasi-compact quasi-separated {lean}`f`
+and {lean}`f'`, quasi-coherent {lean}`M`, an affine open {lean}`V` of {lean}`Y` and $`g^{-1} V`
+affine, the base change map on sections over {lean}`V`, read through
+$`\Gamma(V, R^q f_* M) = H^q(f^{-1} V, M)` and
+$`\Gamma(g^{-1} V, R^q f'_* g'^* M) = H^q(f'^{-1} g^{-1} V, g'^* M)`, is pullback on cohomology
+along {lean}`g'`. -/
 theorem higherDirectImageBaseChangeTranspose_app_sectionsAddEquiv
     [QuasiCompact f] [QuasiSeparated f] [QuasiCompact f'] [QuasiSeparated f']
     (M : X.Modules) [M.IsQuasicoherent] {V : Y.Opens} (hV : IsAffineOpen V)
@@ -375,10 +392,11 @@ theorem higherDirectImageBaseChangeTranspose_app_sectionsAddEquiv
     higherDirectImageSectionsAddEquiv_eq_presheafToSheaf]
   exact higherDirectImageBaseChangeTranspose_app_app_presheafToSheaf h q M V c
 
-/-- **Sections of the base change map on pulled-back sections.** For opens `U` of `Y` and
-`V ≤ g⁻¹ U` of `Y'`, the base change map `g^* R^q f_* M ⟶ R^q f'_* g'^* M` sends the pullback to
-`V` of a section `s` of `R^q f_* M` over `U` to the restriction to `V` of the image of `s` under
-the transposed map `R^q f_* M ⟶ g_* R^q f'_* g'^* M`. -/
+/-- *Sections of the base change map on pulled-back sections.* For opens {lean}`U` of {lean}`Y` and
+$`V \le g^{-1} U` of {lean}`Y'`, the base change map
+$`g^* R^q f_* M \longrightarrow R^q f'_* g'^* M` sends the pullback to {lean}`V` of a section
+{lean}`s` of $`R^q f_* M` over {lean}`U` to the restriction to {lean}`V` of the image of {lean}`s`
+under the transposed map $`R^q f_* M \longrightarrow g_* R^q f'_* g'^* M`. -/
 lemma higherDirectImageBaseChange_app_app_pullbackSectionsLE (M : X.Modules) (U : Y.Opens)
     (V : Y'.Opens) (hVU : V ≤ g ⁻¹ᵁ U) (s : Γ((f.higherDirectImage q).obj M, U)) :
     ((higherDirectImageBaseChange h q).app M).app V (g.pullbackSectionsLE _ U V hVU s) =
@@ -389,13 +407,13 @@ lemma higherDirectImageBaseChange_app_app_pullbackSectionsLE (M : X.Modules) (U 
   exact PresheafOfModules.naturality_apply ((higherDirectImageBaseChange h q).app M).val
     (homOfLE hVU).op _
 
-/-- **Sections of the base change map over affine opens.** For quasi-compact quasi-separated `f`
-and `f'`, quasi-coherent `M`, affine opens `U` of `Y` and `V ≤ g⁻¹ U` of `Y'`, the base change map
-sends the pullback to `V` of the section of `R^q f_* M` over `U` defined by a class
-`c ∈ H^q(f⁻¹ U, M)` to the section of `R^q f'_* g'^* M` over `V` defined by the restriction of the
-pullback of `c` to `H^q(f'⁻¹ V, g'^* M)`. Unlike
-`higherDirectImageBaseChangeTranspose_app_sectionsAddEquiv`, the inverse image `g⁻¹ U` need not be
-affine. -/
+/-- *Sections of the base change map over affine opens.* For quasi-compact quasi-separated {lean}`f`
+and {lean}`f'`, quasi-coherent {lean}`M`, affine opens {lean}`U` of {lean}`Y` and $`V \le g^{-1} U`
+of {lean}`Y'`, the base change map sends the pullback to {lean}`V` of the section of $`R^q f_* M`
+over {lean}`U` defined by a class $`c \in H^q(f^{-1} U, M)` to the section of $`R^q f'_* g'^* M`
+over {lean}`V` defined by the restriction of the pullback of {lean}`c` to $`H^q(f'^{-1} V, g'^* M)`.
+Unlike {name}`higherDirectImageBaseChangeTranspose_app_sectionsAddEquiv`, the inverse image
+$`g^{-1} U` need not be affine. -/
 theorem higherDirectImageBaseChange_app_app_pullbackSectionsLE_sectionsAddEquiv [QuasiCompact f]
     [QuasiSeparated f] [QuasiCompact f'] [QuasiSeparated f'] (M : X.Modules) [M.IsQuasicoherent]
     {U : Y.Opens} (hU : IsAffineOpen U) {V : Y'.Opens} (hV : IsAffineOpen V) (hVU : V ≤ g ⁻¹ᵁ U)
@@ -421,11 +439,12 @@ theorem higherDirectImageBaseChange_app_app_pullbackSectionsLE_sectionsAddEquiv 
     ConcreteCategory.comp_apply]
   exact ((congrArg _ (h₂ _)).trans (h₁ _)).symm
 
-/-- For quasi-compact quasi-separated `f` and `f'`, quasi-coherent `M`, affine opens `U` of `Y` and
-`V ≤ g⁻¹ U` of `Y'` and a class `c ∈ H^q(f⁻¹ U, M)`,
-`Scheme.Hom.higherDirectImageSectionsLinearEquiv` sends the image under the base change map of the
-pullback of the section defined by `c` to the pullback of `c` along `f'⁻¹ V ⟶ f⁻¹ U`, read in the
-cohomology of the open subschemes. -/
+/-- For quasi-compact quasi-separated {lean}`f` and {lean}`f'`, quasi-coherent {lean}`M`, affine
+opens {lean}`U` of {lean}`Y` and $`V \le g^{-1} U` of {lean}`Y'` and a class
+$`c \in H^q(f^{-1} U, M)`, {name}`Scheme.Hom.higherDirectImageSectionsLinearEquiv` sends the image
+under the base change map of the pullback of the section defined by {lean}`c` to the pullback of
+{lean}`c` along $`f'^{-1} V \longrightarrow f^{-1} U`, read in the cohomology of the open
+subschemes. -/
 lemma higherDirectImageSectionsLinearEquiv_higherDirectImageBaseChange_app_app [QuasiCompact f]
     [QuasiSeparated f] [QuasiCompact f'] [QuasiSeparated f'] (M : X.Modules) [M.IsQuasicoherent]
     {U : Y.Opens} (hU : IsAffineOpen U) {V : Y'.Opens} (hV : IsAffineOpen V) (hVU : V ≤ g ⁻¹ᵁ U)

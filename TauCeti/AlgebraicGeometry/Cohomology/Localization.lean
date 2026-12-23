@@ -15,52 +15,62 @@ import TauCeti.AlgebraicGeometry.Modules.Localization
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.AlgebraicGeometry.Scheme.Induction
 import TauCeti.CategoryTheory.Sites.SheafCohomology.MayerVietoris
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of quasi-coherent sheaves commutes with localization
 
-Let `M` be a quasi-coherent sheaf on a scheme `X`, let `g` be a global function on `X` and let `U`
-be a quasi-compact and quasi-separated open subset of `X`. Then the restriction map
-`Hⁿ(U, M) ⟶ Hⁿ(U ∩ D(g), M)` is the localization at the powers of `g`, in every degree `n`
-(`Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_inf_basicOpen`), where `Hⁿ(U, M)` is a
-module over the global functions on `X` (`Scheme.Modules.cohomologyOnModule`). On a quasi-compact
-quasi-separated scheme this says `Hⁿ(X_g, M) = Hⁿ(X, M)_g`
-(`Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_basicOpen`).
+Let $`M` be a quasi-coherent sheaf on a scheme $`X`, let $`g` be a global function on $`X` and let
+$`U` be a quasi-compact and quasi-separated open subset of $`X`. Then the restriction map
+$`H^n(U, M) \longrightarrow H^n(U \cap D(g), M)` is the localization at the powers of $`g`, in every
+degree $`n`
+({forward (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_inf_basicOpen)}`Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_inf_basicOpen`),
+where $`H^n(U, M)` is a module over the global functions on $`X`
+({name (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnModule)}`Scheme.Modules.cohomologyOnModule`).
+On a quasi-compact quasi-separated scheme this says $`H^n(X_g, M) = H^n(X, M)_g`
+({forward (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_basicOpen)}`Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_basicOpen`).
 
-Applied to the preimages `f⁻¹ V` of the affine opens `V` of the base of a quasi-compact
-quasi-separated morphism `f`, this is the statement that the presheaf `V ↦ Hⁿ(f⁻¹ V, M)` is, on the
-basic opens of an affine open, the presheaf of a quasi-coherent sheaf: it is the input for the
-quasi-coherence of the higher direct images `Rⁿ f_* M` and for their computation over affine opens
-of the base.
+Applied to the preimages $`f^{-1} V` of the affine opens $`V` of the base of a quasi-compact
+quasi-separated morphism $`f`, this is the statement that the presheaf $`V \mapsto H^n(f^{-1} V, M)`
+is, on the basic opens of an affine open, the presheaf of a quasi-coherent sheaf: it is the input
+for the quasi-coherence of the higher direct images $`R^n f_* M` and for their computation over
+affine opens of the base.
 
 The proof follows the vanishing argument of Stacks, Section 30.4, with localization in place of
 vanishing. In degree zero this is the qcqs lemma for sections of quasi-coherent sheaves,
-`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_of_qcqs`, and in positive
-degrees both sides vanish on an affine open `U`. The Mayer-Vietoris sequences of a cover
-`U ∪ V` and of `(U ∩ D(g)) ∪ (V ∩ D(g))` form a commutative ladder of modules
-(`CategoryTheory.GrothendieckTopology.MayerVietorisSquare.δ_naturality_left`), so by the five
-lemma for localizations (`IsLocalizedModule.of_exact`) the restriction map of `U ∪ V` is a
-localization in degree `n + 1` once those of `U`, `V` and `U ∩ V` are in degrees `n` and `n + 1`
-(`Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_sup_succ`). A quasi-compact open of an
-affine open is a finite union of basic opens, whose intersections are again basic opens, and a
-quasi-compact quasi-separated open is a finite union of affine opens whose intersections are
-quasi-compact opens of affine opens; induction on the number of opens concludes.
+{name}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_of_qcqs`, and in
+positive degrees both sides vanish on an affine open $`U`. The Mayer-Vietoris sequences of a cover
+$`U \cup V` and of $`(U \cap D(g)) \cup (V \cap D(g))` form a commutative ladder of modules
+({name}`CategoryTheory.GrothendieckTopology.MayerVietorisSquare.δ_naturality_left`), so by the five
+lemma for localizations ({name}`IsLocalizedModule.of_exact`) the restriction map of $`U \cup V` is a
+localization in degree $`n + 1` once those of $`U`, $`V` and $`U \cap V` are in degrees $`n` and
+$`n + 1`
+({forward (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_sup_succ)}`Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_sup_succ`).
+A quasi-compact open of an affine open is a finite union of basic opens, whose intersections are
+again basic opens, and a quasi-compact quasi-separated open is a finite union of affine opens whose
+intersections are quasi-compact opens of affine opens; induction on the number of opens concludes.
 
 ## Main declarations
 
-* `Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_sup_succ`: the localization property of
-  restriction maps propagates along the Mayer-Vietoris sequence, for arbitrary coefficients;
-* `Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_inf_basicOpen`: for quasi-coherent `M`
-  and a quasi-compact quasi-separated open `U`, `Hⁿ(U ∩ D(g), M)` is the localization of
-  `Hⁿ(U, M)` at the powers of `g`;
-* `Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_basicOpen`: on a quasi-compact
-  quasi-separated scheme, `Hⁿ(X_g, M)` is the localization of `Hⁿ(X, M)` at the powers of `g`;
-* `Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_comp_cohomologyOnTopLinearEquiv_symm`:
-  the same statement for the cohomology `Scheme.Modules.Cohomology M n` of the scheme.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_sup_succ)}`Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_sup_succ`:
+  the localization property of restriction maps propagates along the Mayer-Vietoris sequence, for
+  arbitrary coefficients;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_inf_basicOpen)}`Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_inf_basicOpen`:
+  for quasi-coherent $`M` and a quasi-compact quasi-separated open $`U`, $`H^n(U \cap D(g), M)` is
+  the localization of $`H^n(U, M)` at the powers of $`g`;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_basicOpen)}`Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_basicOpen`:
+  on a quasi-compact quasi-separated scheme, $`H^n(X_g, M)` is the localization of $`H^n(X, M)` at
+  the powers of $`g`;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_comp_cohomologyOnTopLinearEquiv_symm)}`Scheme.Modules.isLocalizedModule_cohomologyOnResLinear_comp_cohomologyOnTopLinearEquiv_symm`:
+  the same statement for the cohomology
+  {name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology)}`Scheme.Modules.Cohomology`
+  $`H^n(X, M)` of the scheme.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, proof of Proposition III.8.5.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, proof of Proposition III.8.5.
 * The Stacks Project, Section 30.4 (tag 01XH).
 -/
 
@@ -78,10 +88,11 @@ variable {X : Scheme.{u}} (M : X.Modules)
 
 section MayerVietoris
 
-/-- **Localization propagates along the Mayer-Vietoris sequence.** Let `U' ≤ U` and `V' ≤ V` be
-open subsets and `S` a submonoid of the global functions. If the restriction maps from `U`, `V`
-and `U ⊓ V` to `U'`, `V'` and `U' ⊓ V'` are localizations at `S` in degrees `n` and `n + 1`, then
-so is the restriction map `Hⁿ⁺¹(U ⊔ V, M) ⟶ Hⁿ⁺¹(U' ⊔ V', M)`. -/
+/-- *Localization propagates along the Mayer-Vietoris sequence.* Let $`U' \le U` and $`V' \le V` be
+open subsets and {lean}`S` a submonoid of the global functions. If the restriction maps from
+{lean}`U`, {lean}`V` and $`U \sqcap V` to {lean}`U'`, {lean}`V'` and $`U' \sqcap V'` are
+localizations at {lean}`S` in degrees {lean}`n` and $`n + 1`, then so is the restriction map
+$`H^{n+1}(U \sqcup V, M) \longrightarrow H^{n+1}(U' \sqcup V', M)`. -/
 theorem isLocalizedModule_cohomologyOnResLinear_sup_succ (S : Submonoid Γ(X, ⊤))
     {U V U' V' : X.Opens} (hU : U' ≤ U) (hV : V' ≤ V) (n : ℕ)
     (hU₀ : IsLocalizedModule S (cohomologyOnResLinear M n hU))
@@ -120,8 +131,8 @@ section Localization
 
 variable [M.IsQuasicoherent] (g : Γ(X, ⊤))
 
-/-- In degree zero, the restriction from a quasi-compact quasi-separated open `U` to `U ⊓ D(g)` is
-a localization: this is the qcqs lemma for the sections of `M`. -/
+/-- In degree zero, the restriction from a quasi-compact quasi-separated open {lean}`U` to
+$`U \sqcap D(g)` is a localization: this is the qcqs lemma for the sections of {lean}`M`. -/
 private lemma isLocalizedModule_cohomologyOnResLinear_zero {U W : X.Opens}
     (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) (h : W ≤ U)
     (hW : W = U ⊓ X.basicOpen g) :
@@ -147,8 +158,8 @@ private lemma isLocalizedModule_cohomologyOnResLinear_zero {U W : X.Opens}
       cohomologyOnZeroSemilinearMap_apply]
     rw [cohomologyOnZeroEquiv_cohomologyOnRes, basicOpenRestrict_apply]
 
-/-- The restriction maps from `U` to `U ⊓ D(g)` are localizations at the powers of `g` in every
-degree. -/
+/-- The restriction maps from {lean}`U` to $`U \sqcap D(g)` are localizations at the powers of
+{lean}`g` in every degree. -/
 private def LocalizesAt (U : X.Opens) : Prop :=
   ∀ (W : X.Opens) (h : W ≤ U), W = U ⊓ X.basicOpen g → ∀ n,
     IsLocalizedModule (.powers g) (cohomologyOnResLinear M n h)
@@ -184,30 +195,32 @@ private lemma localizesAt_of_isCompact {U : X.Opens} (hU : IsCompact (U : Set X)
   intro V W hV hW hVW hPV hPW hPVW
   exact localizesAt_sup M g (hV.union hW) hVW hPV hPW hPVW
 
-/-- **Cohomology of quasi-coherent sheaves commutes with localization.** Let `M` be a
-quasi-coherent sheaf on a scheme `X`, `g` a global function and `U` a quasi-compact and
-quasi-separated open subset. Then the restriction map `Hⁿ(U, M) ⟶ Hⁿ(U ⊓ D(g), M)` is the
-localization at the powers of `g`, for every `n`. The open `W` is arbitrary up to the equality
-`W = U ⊓ D(g)`. -/
+/-- *Cohomology of quasi-coherent sheaves commutes with localization.* Let {lean}`M` be a
+quasi-coherent sheaf on a scheme {lean}`X`, {lean}`g` a global function and {lean}`U` a
+quasi-compact and quasi-separated open subset. Then the restriction map
+$`H^n(U, M) \longrightarrow H^n(U \sqcap D(g), M)` is the localization at the powers of {lean}`g`,
+for every {lean}`n`. The open {lean}`W` is arbitrary up to the equality $`W = U \sqcap D(g)`. -/
 theorem isLocalizedModule_cohomologyOnResLinear_inf_basicOpen {U W : X.Opens}
     (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) (h : W ≤ U)
     (hW : W = U ⊓ X.basicOpen g) (n : ℕ) :
     IsLocalizedModule (.powers g) (cohomologyOnResLinear M n h) :=
   localizesAt_of_isCompact M g hU hU' W h hW n
 
-/-- **Cohomology of quasi-coherent sheaves commutes with localization.** On a quasi-compact and
-quasi-separated scheme `X`, for a quasi-coherent sheaf `M` and a global function `g`, the
-restriction map `Hⁿ(X, M) ⟶ Hⁿ(X_g, M)` is the localization at the powers of `g`, for every `n`.
-Here `Hⁿ(X, M)` is the cohomology of the open subset `⊤`. -/
+/-- *Cohomology of quasi-coherent sheaves commutes with localization.* On a quasi-compact and
+quasi-separated scheme {lean}`X`, for a quasi-coherent sheaf {lean}`M` and a global function
+{lean}`g`, the restriction map $`H^n(X, M) \longrightarrow H^n(X_g, M)` is the localization at the
+powers of {lean}`g`, for every {lean}`n`. Here $`H^n(X, M)` is the cohomology of the open subset
+{lean}`(⊤ : X.Opens)`. -/
 theorem isLocalizedModule_cohomologyOnResLinear_basicOpen [CompactSpace X]
     [QuasiSeparatedSpace X] (n : ℕ) :
     IsLocalizedModule (.powers g) (cohomologyOnResLinear M n (le_top : X.basicOpen g ≤ ⊤)) :=
   localizesAt_of_isCompact M g isCompact_univ isQuasiSeparated_univ _ _ (top_inf_eq _).symm n
 
-/-- **Cohomology of quasi-coherent sheaves commutes with localization.** On a quasi-compact and
-quasi-separated scheme `X`, for a quasi-coherent sheaf `M` and a global function `g`, the
-restriction map `Hⁿ(X, M) ⟶ Hⁿ(X_g, M)` from the cohomology `Scheme.Modules.Cohomology M n` of the
-scheme is the localization at the powers of `g`, for every `n`. -/
+/-- *Cohomology of quasi-coherent sheaves commutes with localization.* On a quasi-compact and
+quasi-separated scheme {lean}`X`, for a quasi-coherent sheaf {lean}`M` and a global function
+{lean}`g`, the restriction map $`H^n(X, M) \longrightarrow H^n(X_g, M)` from the cohomology
+{lean}`Cohomology M n` of the scheme is the localization at the powers of {lean}`g`, for
+every {lean}`n`. -/
 theorem isLocalizedModule_cohomologyOnResLinear_comp_cohomologyOnTopLinearEquiv_symm
     [CompactSpace X] [QuasiSeparatedSpace X] (n : ℕ) :
     IsLocalizedModule (.powers g) (cohomologyOnResLinear M n (le_top : X.basicOpen g ≤ ⊤) ∘ₗ

@@ -23,51 +23,67 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Presentation
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Pullback
 import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre's vanishing theorem on projective space and projective schemes
 
-Let `R` be a Noetherian commutative ring and `M` a finitely generated `R`-module, and let
-`P = Proj (Sym_R M)` be the associated projective scheme over `Spec R` (in particular
-`ℙⁿ_R = Proj (Sym_R R^{n+1})`). For every quasi-coherent `𝒪_P`-module `F` of finite type:
+Let $`R` be a Noetherian commutative ring and $`M` a finitely generated $`R`-module, and let
+$`P = \operatorname{Proj}(\operatorname{Sym}_R M)` be the associated projective scheme over
+$`\operatorname{Spec} R` (in particular
+$`\mathbb{P}^n_R = \operatorname{Proj}(\operatorname{Sym}_R R^{n+1})`). For every quasi-coherent
+$`\mathcal{O}_P`-module $`F` of finite type:
 
-1. **Serre's vanishing theorem**
-   (`TauCeti.SymmetricAlgebra.exists_subsingleton_cohomology_tensor_twistingSheaf`): there exists
-   `m₀ : ℤ` such that `H^q(P, F ⊗ 𝒪_P(m)) = 0` for all `m ≥ m₀` and all `q > 0`.
-2. **Schemes finite over projective space**
-   (`AlgebraicGeometry.Scheme.Hom.exists_subsingleton_cohomology_tensor_pullback_twistingSheaf`):
-   for any finite morphism `i : X ⟶ P`, for instance a closed immersion, and any quasi-coherent
-   `𝒪_X`-module `F` of finite type, `H^q(X, F ⊗ i^* 𝒪_P(m)) = 0` for all sufficiently large `m`
-   and all `q > 0`.
+1. *Serre's vanishing theorem*
+   ({forward}`TauCeti.SymmetricAlgebra.exists_subsingleton_cohomology_tensor_twistingSheaf`): there
+   exists $`m_0 : \mathbb{Z}` such that $`H^q(P, F \otimes \mathcal{O}_P(m)) = 0` for all
+   $`m \ge m_0` and all $`q > 0`.
+2. *Schemes finite over projective space*
+   ({forward}`AlgebraicGeometry.Scheme.Hom.exists_subsingleton_cohomology_tensor_pullback_twistingSheaf`):
+   for any finite morphism $`i : X \longrightarrow P`, for instance a closed immersion, and any
+   quasi-coherent $`\mathcal{O}_X`-module $`F` of finite type,
+   $`H^q(X, F \otimes i^* \mathcal{O}_P(m)) = 0` for all sufficiently large $`m` and all $`q > 0`.
 
 ## Proof overview
 
-On `Proj (Sym_R M)` for a finite `R`-module `M`, Serre's global generation theorem
-(`Proj.eventually_exists_epi_free_tensor_twistingSheaf`) presents any quasi-coherent sheaf `F` of
-finite type as a quotient of `𝒪^{⊕J} ⊗ 𝒪(-r)` for a finite index type `J`.
+On $`\operatorname{Proj}(\operatorname{Sym}_R M)` for a finite $`R`-module $`M`, Serre's global
+generation theorem
+({name (full := AlgebraicGeometry.Proj.eventually_exists_epi_free_tensor_twistingSheaf)}`Proj.eventually_exists_epi_free_tensor_twistingSheaf`)
+presents any quasi-coherent sheaf $`F` of finite type as a quotient of
+$`\mathcal{O}^{\oplus J} \otimes \mathcal{O}(-r)` for a finite index type $`J`.
 
-When `M` is free on a finite nonempty basis `b` and `R` is Noetherian, the kernel `K` of
-`𝒪^{⊕J} ⊗ 𝒪(-r) ⟶ F` is again coherent
-(`Proj.eventually_exists_epi_free_tensor_twistingSheaf_kernel`), giving a short exact sequence
-`0 ⟶ K ⟶ 𝒪^{⊕J} ⊗ 𝒪(-r) ⟶ F ⟶ 0`. Vanishing follows by downward induction on `q > 0` from the
-vanishing above the dimension (`Module.Basis.subsingleton_cohomology_proj_of_card_le`), using the
-long exact cohomology sequence (`Scheme.Modules.subsingleton_cohomology_X₃`) together with the
-explicit vanishing for twisting sheaves `𝒪(m)`
-(`Module.Basis.subsingleton_cohomology_twistingSheaf_of_neg_card_lt`).
+When $`M` is free on a finite nonempty basis $`b` and $`R` is Noetherian, the kernel $`K` of
+$`\mathcal{O}^{\oplus J} \otimes \mathcal{O}(-r) \longrightarrow F` is again coherent
+({name (full := AlgebraicGeometry.Proj.eventually_exists_epi_free_tensor_twistingSheaf_kernel)}`Proj.eventually_exists_epi_free_tensor_twistingSheaf_kernel`),
+giving a short exact sequence
+$`0 \longrightarrow K \longrightarrow \mathcal{O}^{\oplus J} \otimes \mathcal{O}(-r) \longrightarrow F \longrightarrow 0`.
+Vanishing follows by downward induction on $`q > 0` from the vanishing above the dimension
+({name}`Module.Basis.subsingleton_cohomology_proj_of_card_le`), using the long exact cohomology
+sequence
+({name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_X₃)}`Scheme.Modules.subsingleton_cohomology_X₃`)
+together with the explicit vanishing for twisting sheaves $`\mathcal{O}(m)`
+({name}`Module.Basis.subsingleton_cohomology_twistingSheaf_of_neg_card_lt`).
 
-For an arbitrary finite `R`-module `M`, choosing a surjection `(Fin (n + 2) → R) →ₗ[R] M` embeds
-`Proj (Sym_R M)` as a closed subscheme over `Spec R` of `Proj (Sym_R (Fin (n + 2) → R))`. Pushing
-forward along the closed immersion preserves coherence
-(`Scheme.Modules.isFinitePresentation_pushforward_of_isFinite`) and cohomology
-(`TauCeti.AlgebraicGeometry.cohomologyPushforwardIso`), and commutes with twisting by `𝒪(m)` via the
-projection formula (`Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor`) and
-pullback of twisting sheaves (`Proj.isIso_pullbackTwistingSheafMap`). The same argument applies
-to a finite morphism `i : X ⟶ P`, using the affine projection-formula comparison
-`Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor_of_isAffineHom`.
+For an arbitrary finite $`R`-module $`M`, choosing a surjection (an $`R`-linear map from
+$`\operatorname{Fin}(n + 2) \to R` onto $`M`) embeds $`\operatorname{Proj}(\operatorname{Sym}_R M)`
+as a closed subscheme over $`\operatorname{Spec} R` of
+$`\operatorname{Proj}(\operatorname{Sym}_R(\operatorname{Fin}(n + 2) \to R))`. Pushing forward along
+the closed immersion preserves coherence
+({name (full := AlgebraicGeometry.Scheme.Modules.isFinitePresentation_pushforward_of_isFinite)}`Scheme.Modules.isFinitePresentation_pushforward_of_isFinite`)
+and cohomology ({name}`TauCeti.AlgebraicGeometry.cohomologyPushforwardIso`), and commutes with
+twisting by $`\mathcal{O}(m)` via the projection formula
+({name (full := AlgebraicGeometry.Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor)}`Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor`)
+and pullback of twisting sheaves
+({name (full := AlgebraicGeometry.Proj.isIso_pullbackTwistingSheafMap)}`Proj.isIso_pullbackTwistingSheafMap`).
+The same argument applies to a finite morphism $`i : X \longrightarrow P`, using the affine
+projection-formula comparison
+{name (full := AlgebraicGeometry.Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor_of_isAffineHom)}`Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor_of_isAffineHom`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem III.5.2(b).
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem III.5.2(b).
 * [The Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT).
 -/
 
@@ -93,8 +109,9 @@ section Basis
 
 variable {κ : Type*} [Finite κ]
 
-/-- Positive-degree cohomology of a twisted finite free summand `𝒪(m) ⊗ (𝒪^{⊕J} ⊗ 𝒪(-r))`
-vanishes whenever `-(Fintype.card κ) < m - r`. -/
+/-- Positive-degree cohomology of a twisted finite free summand
+$`\mathcal{O}(m) \otimes (\mathcal{O}^{\oplus J} \otimes \mathcal{O}(-r))` vanishes whenever
+{lean}`-(Fintype.card κ) < m - r`. -/
 private theorem subsingleton_cohomology_twistingSheaf_tensor_free_tensor
     [Fintype κ] (b : Module.Basis κ R M) {J : Type u} [Finite J] {m : ℤ} {r : ℕ} {q : ℕ}
     (hmr : -(Fintype.card κ : ℤ) < m + -(r : ℤ)) (hq : 0 < q) :
@@ -126,7 +143,7 @@ private theorem subsingleton_cohomology_twistingSheaf_tensor_free_tensor
 
 variable [IsNoetherianRing R]
 
-/-- Downward induction step for Serre's vanishing theorem on `ℙⁿ_R`. -/
+/-- Downward induction step for Serre's vanishing theorem on $`\mathbb{P}^n_R`. -/
 private theorem exists_subsingleton_cohomology_tensor_of_succ (b : Module.Basis κ R M) (q : ℕ)
     (hq : 0 < q)
     (ih : ∀ (G : (Proj 𝒜).Modules) [G.IsQuasicoherent] [G.IsFiniteType],
@@ -157,8 +174,8 @@ private theorem exists_subsingleton_cohomology_tensor_of_succ (b : Module.Basis 
     subsingleton_cohomology_X₃ hSm q (q + 1) rfl hE hK
   exact (subsingleton_cohomology_congr (β_ (Proj.twistingSheaf 𝒜 m) F) q).mp hF
 
-/-- Serre's vanishing theorem on `Proj (Sym_R M)` for a nonempty finite basis, in a single positive
-degree `q`. -/
+/-- Serre's vanishing theorem on $`\operatorname{Proj}(\operatorname{Sym}_R M)` for a nonempty
+finite basis, in a single positive degree {lean}`q`. -/
 private theorem exists_subsingleton_cohomology_tensor_of_basis_deg [Nonempty κ]
     (b : Module.Basis κ R M) (q : ℕ) (hq : 0 < q)
     (F : (Proj 𝒜).Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
@@ -201,12 +218,13 @@ private theorem exists_subsingleton_cohomology_tensor_of_basis [Nonempty κ]
 
 end Basis
 
-/-! ### Serre's vanishing theorem for any finite module `M` -/
+/-! ### Serre's vanishing theorem for any finite module $`M` -/
 
-/-- **Serre's vanishing theorem** (Hartshorne, Theorem III.5.2(b)). Let `R` be a Noetherian ring
-and `M` a finitely generated `R`-module. For every quasi-coherent sheaf `F` of finite type on
-`Proj (Sym_R M)`, there exists `m₀ : ℤ` such that `H^q(Proj (Sym_R M), F ⊗ 𝒪(m)) = 0` for all
-`m ≥ m₀` and all `q > 0`. -/
+/-- *Serre's vanishing theorem* (Hartshorne, Theorem III.5.2(b)). Let {lean}`R` be a Noetherian ring
+and {lean}`M` a finitely generated {lean}`R`-module. For every quasi-coherent sheaf {lean}`F` of
+finite type on $`\operatorname{Proj}(\operatorname{Sym}_R M)`, there exists $`m_0 : \mathbb{Z}` such
+that $`H^q(\operatorname{Proj}(\operatorname{Sym}_R M), F \otimes \mathcal{O}(m)) = 0` for all
+$`m \ge m_0` and all $`q > 0`. -/
 theorem exists_subsingleton_cohomology_tensor_twistingSheaf [IsNoetherianRing R] [Module.Finite R M]
     (F : (Proj 𝒜).Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     ∃ m₀ : ℤ, ∀ m ≥ m₀, ∀ q > 0,
@@ -230,11 +248,12 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {R M : Type u} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- **Serre's vanishing theorem for schemes finite over projective space.** Let `R` be a
-Noetherian ring, `M` a finitely generated `R`-module, and `i : X ⟶ Proj (Sym_R M)` a finite
-morphism, for instance a closed immersion. For every quasi-coherent `𝒪_X`-module `F` of finite
-type, there exists `m₀ : ℤ` such that `H^q(X, F ⊗ i^* 𝒪(m)) = 0` for all `m ≥ m₀` and all
-`q > 0`. -/
+/-- *Serre's vanishing theorem for schemes finite over projective space.* Let {lean}`R` be a
+Noetherian ring, {lean}`M` a finitely generated {lean}`R`-module, and
+$`i : X \longrightarrow \operatorname{Proj}(\operatorname{Sym}_R M)` a finite morphism, for instance
+a closed immersion. For every quasi-coherent $`\mathcal{O}_X`-module {lean}`F` of finite type, there
+exists $`m_0 : \mathbb{Z}` such that $`H^q(X, F \otimes i^* \mathcal{O}(m)) = 0` for all
+$`m \ge m_0` and all $`q > 0`. -/
 theorem exists_subsingleton_cohomology_tensor_pullback_twistingSheaf [IsNoetherianRing R]
     [Module.Finite R M] {X : Scheme.{u}}
     (i : X ⟶ Proj (TauCeti.SymmetricAlgebra.homogeneousSubmodule R M)) [IsFinite i]

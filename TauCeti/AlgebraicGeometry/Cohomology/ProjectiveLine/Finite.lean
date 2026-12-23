@@ -10,14 +10,16 @@ public import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveLine.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.Finite
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Coherent cohomology of finite covers of the projective line
 
-Let `X` be finite over `ℙ¹_R`, where `R` is Noetherian. Every quasicoherent sheaf of finite
-type on `X` has finitely generated cohomology over `R` in every degree, and its cohomology
-vanishes above degree one. No flatness or reducedness assumption is imposed on `X` or the
-coefficient sheaf. In particular this applies to the finite normalization maps from regular
-curve models to `ℙ¹`.
+Let $`X` be finite over $`\mathbb{P}^1_R`, where $`R` is Noetherian. Every quasicoherent sheaf of
+finite type on $`X` has finitely generated cohomology over $`R` in every degree, and its cohomology
+vanishes above degree one. No flatness or reducedness assumption is imposed on $`X` or the
+coefficient sheaf. In particular this applies to the finite normalization maps from regular curve
+models to $`\mathbb{P}^1`.
 
 Finite pushforward preserves coherent sheaves. The zeroth and first cohomology calculations
 transfer along the two standard affine charts, while the same cover and its affine overlap
@@ -25,7 +27,7 @@ kill higher cohomology.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Proposition 8.1 and Theorem 5.2.
+* R. Hartshorne, _Algebraic Geometry_, III, Proposition 8.1 and Theorem 5.2.
 * The Stacks Project, Tag 02O6, finiteness of cohomology of coherent sheaves on proper schemes.
 -/
 
@@ -45,8 +47,8 @@ variable (R : Type u) [CommRing R] [IsNoetherianRing R]
 include f
 
 /-- Every cohomology group of a quasicoherent sheaf of finite type on a scheme finite over
-`ℙ¹_R` is finite over the Noetherian ring `R`. Neither the morphism nor the coefficient
-sheaf needs to be flat over `R`. -/
+$`\mathbb{P}^1_R` is finite over the Noetherian ring {lean}`R`. Neither the morphism nor the
+coefficient sheaf needs to be flat over {lean}`R`. -/
 theorem finite_cohomology_of_isFinite_to_projectiveLine (M : X.Modules)
     [M.IsQuasicoherent] [M.IsFiniteType] (n : ℕ) : Module.Finite R (Cohomology M n) := by
   let N : SheafOfModules (projectiveLine R).ringCatSheaf := (pushforward f).obj M

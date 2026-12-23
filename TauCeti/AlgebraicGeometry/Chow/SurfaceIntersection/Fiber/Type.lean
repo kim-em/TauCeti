@@ -8,43 +8,51 @@ module
 public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Nef
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.Forms.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisors of fiber type and of canonical type on a surface
 
-Let `X` be an integral projective scheme of dimension two over a field `k` with factorial local
-rings, such as a smooth projective surface. A Weil divisor `D = Σᵢ nᵢ Cᵢ` on `X` is **of fiber
-type** (`Chow.IsFiberType`) when it is effective, its support `⋃ᵢ Cᵢ` is connected (in particular
-`D ≠ 0`), and it meets each of its components trivially, `D · Cᵢ = 0`. When `X` is smooth of
-dimension two, `D` is **of canonical type** (`Chow.IsCanonicalType`) when moreover the canonical
-class `K_X`, the class of the sheaf of top differential forms, meets each component trivially,
-`K_X · Cᵢ = 0`. The fibers of a relatively minimal genus-one fibration are the motivating
-examples of divisors of canonical type.
+Let $`X` be an integral projective scheme of dimension two over a field $`k` with factorial local
+rings, such as a smooth projective surface. A Weil divisor $`D = \Sigma_i n_i C_i` on $`X` is *of
+fiber type* ({forward (full := TauCeti.AlgebraicGeometry.Chow.IsFiberType)}`Chow.IsFiberType`) when
+it is effective, its support $`\bigcup_i C_i` is connected (in particular $`D \ne 0`), and it meets
+each of its components trivially, $`D \cdot C_i = 0`. When $`X` is smooth of dimension two, $`D` is
+*of canonical type*
+({forward (full := TauCeti.AlgebraicGeometry.Chow.IsCanonicalType)}`Chow.IsCanonicalType`) when
+moreover the canonical class $`K_X`, the class of the sheaf of top differential forms, meets each
+component trivially, $`K_X \cdot C_i = 0`. The fibers of a relatively minimal genus-one fibration
+are the motivating examples of divisors of canonical type.
 
-The multiplicity of a divisor of fiber type is the gcd `m` of its coefficients, the content
-`WeilDivisor.content D`; its indecomposable divisor `D_ind = Σᵢ (nᵢ / m) Cᵢ` is the primitive part
-`WeilDivisor.primPart D`, and its reduced divisor `D_red = Σᵢ Cᵢ` is
-`WeilDivisor.ofFinset D.support`. We show:
+The multiplicity of a divisor of fiber type is the gcd $`m` of its coefficients, the content
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.IsFiberType)}`WeilDivisor.content D`; its
+indecomposable divisor $`D_{\mathrm{ind}} = \sum_i (n_i / m) C_i` is the primitive part
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.IsFiberType)}`WeilDivisor.primPart D`, and its
+reduced divisor $`D_{\mathrm{red}} = \sum_i C_i` is
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Chow.IsFiberType)}`WeilDivisor.ofFinset D.support`.
+We show:
 
 * the conditions are stable under positive integral multiples and pass to the indecomposable
-  divisor, which has content one and satisfies `m • D_ind = D`, and conversely;
+  divisor, which has content one and satisfies $`m \cdot D_{\mathrm{ind}} = D`, and conversely;
 * a divisor of fiber type has square zero and nef class, and an effective divisor with connected
   support is of fiber type exactly when its class is nef of square zero;
-* on the divisors supported on a divisor `D` of fiber type, the intersection form is negative
-  semidefinite and its kernel consists of the integer multiples of `D_ind`: this is Zariski's lemma
-  for the fiber `D`;
+* on the divisors supported on a divisor $`D` of fiber type, the intersection form is negative
+  semidefinite and its kernel consists of the integer multiples of $`D_{\mathrm{ind}}`: this is
+  Zariski's lemma for the fiber $`D`;
 * a divisor whose components have a negative definite intersection matrix, such as the
   exceptional divisor of a resolution, is not of fiber type.
 
 ## References
 
-* M. Schröer, *There is no Enriques surface over the integers*, Ann. of Math. 197 (2023), §3:
+* M. Schröer, _There is no Enriques surface over the integers_, Ann. of Math. 197 (2023), §3:
   divisors of fiber type and of canonical type, their multiplicity and indecomposable divisor.
-* W. Barth, K. Hulek, C. Peters, A. Van de Ven, *Compact Complex Surfaces*, Lemma III.8.2
+* W. Barth, K. Hulek, C. Peters, A. Van de Ven, _Compact Complex Surfaces_, Lemma III.8.2
   (Zariski's lemma).
-* The characterization through nef classes of square zero builds on the nef-boundary
-  comparison adapted from
-  [QPainleve's Chow/Nef/Boundary.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/Nef/Boundary.lean)
+* The characterization through nef classes of square zero builds on the nef-boundary comparison
+  adapted from [QPainleve's
+  Chow/Nef/Boundary.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/Nef/Boundary.lean)
   (Apache 2.0).
 -/
 
@@ -62,10 +70,10 @@ open Scheme.CartierDivisor (toMul_weilToLineBundleClassHom_zsmul)
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [X.IsProjectiveOver k]
   [IsIntegral X] [IsNoetherian X] [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- A Weil divisor `D = Σᵢ nᵢ Cᵢ` on a surface `X` is **of fiber type** when `X` has dimension two,
-`D` is effective, the union of its components `Cᵢ` is connected, and it meets each of its
-components trivially, `D · Cᵢ = 0`. The connectedness forces `D ≠ 0`
-(`Chow.IsFiberType.ne_zero`). -/
+/-- A Weil divisor $`D = \Sigma_i n_i C_i` on a surface {lean}`X` is *of fiber type* when {lean}`X`
+has dimension two, {lean}`D` is effective, the union of its components $`C_i` is connected, and it
+meets each of its components trivially, $`D \cdot C_i = 0`. The connectedness forces $`D \ne 0`
+({forward}`Chow.IsFiberType.ne_zero`). -/
 structure IsFiberType (D : SchemeWeilDivisor X) : Prop where
   /-- A divisor of fiber type lives on a surface. -/
   topologicalKrullDim_eq : topologicalKrullDim X = 2
@@ -78,9 +86,9 @@ structure IsFiberType (D : SchemeWeilDivisor X) : Prop where
     classIntersectionNumber k X (LineBundleClass.primeDivisorClass η)
       (Scheme.CartierDivisor.weilToLineBundleClassHom X D).toMul = 0
 
-/-- On a smooth surface, a divisor `D = Σᵢ nᵢ Cᵢ` is **of canonical type** when it is of fiber type
-and the canonical class `K_X`, the class of the sheaf of top differential forms, meets each of its
-components trivially, `K_X · Cᵢ = 0`. -/
+/-- On a smooth surface, a divisor $`D = \Sigma_i n_i C_i` is *of canonical type* when it is of
+fiber type and the canonical class $`K_X`, the class of the sheaf of top differential forms, meets
+each of its components trivially, $`K_X \cdot C_i = 0`. -/
 structure IsCanonicalType [SmoothOfRelativeDimension 2 (X ↘ Spec (.of k))]
     (D : SchemeWeilDivisor X) : Prop extends IsFiberType k D where
   /-- The canonical class meets each component of a divisor of canonical type trivially. -/
@@ -101,7 +109,8 @@ theorem ne_zero : D ≠ 0 := by
   obtain ⟨η, hη, -⟩ := Set.mem_iUnion₂.mp hx
   simp at hη
 
-/-- The class of a divisor of fiber type is orthogonal to its boundary lattice `Σᵢ ℤ[Cᵢ]`. -/
+/-- The class of a divisor of fiber type is orthogonal to its boundary lattice
+$`\Sigma_i \mathbb{Z}[C_i]`. -/
 theorem mem_orthogonal_boundaryLattice :
     Scheme.CartierDivisor.weilToLineBundleClassHom X D ∈
       (classIntersectionForm k hD.topologicalKrullDim_eq.le).orthogonal (boundaryLattice D) :=
@@ -134,8 +143,8 @@ theorem zsmul {n : ℤ} (hn : 0 < n) : IsFiberType k (n • D) where
       classIntersectionNumber_zpow_right k hD.topologicalKrullDim_eq.le,
       hD.classIntersectionNumber_eq_zero η hη, mul_zero]
 
-/-- The **indecomposable divisor** `D_ind = Σᵢ (nᵢ / m) Cᵢ` of a divisor of fiber type, its
-primitive part, is of fiber type. -/
+/-- The *indecomposable divisor* $`D_{\mathrm{ind}} = \sum_i (n_i / m) C_i` of a divisor of fiber
+type, its primitive part, is of fiber type. -/
 theorem primPart : IsFiberType k D.primPart where
   topologicalKrullDim_eq := hD.topologicalKrullDim_eq
   nonneg := WeilDivisor.primPart_nonneg hD.nonneg
@@ -149,9 +158,9 @@ theorem primPart : IsFiberType k D.primPart where
       classIntersectionNumber_zpow_right k hD.topologicalKrullDim_eq.le] at h
     exact (mul_eq_zero.mp h).resolve_left (WeilDivisor.content_pos hD.ne_zero).ne'
 
-/-- **Zariski's lemma for a divisor of fiber type.** If `D` is of fiber type, the intersection form
-is negative semidefinite on the divisors supported on `D`: every Weil divisor `E` whose
-components are among those of `D` has `E · E ≤ 0`. -/
+/-- *Zariski's lemma for a divisor of fiber type.* If {lean}`D` is of fiber type, the intersection
+form is negative semidefinite on the divisors supported on {lean}`D`: every Weil divisor {lean}`E`
+whose components are among those of {lean}`D` has $`E \cdot E \le 0`. -/
 theorem classIntersectionNumber_self_nonpos {E : SchemeWeilDivisor X} (hE : E.support ⊆ D.support) :
     classIntersectionNumber k X (Scheme.CartierDivisor.weilToLineBundleClassHom X E).toMul
       (Scheme.CartierDivisor.weilToLineBundleClassHom X E).toMul ≤ 0 := by
@@ -160,9 +169,10 @@ theorem classIntersectionNumber_self_nonpos {E : SchemeWeilDivisor X} (hE : E.su
     ((boundaryLattice_le_iff.mpr fun η hη ↦ ofMul_primeDivisorClass_mem_boundaryLattice
       (hE hη)) (weilToLineBundleClassHom_mem_boundaryLattice E))
 
-/-- **Zariski's lemma for a divisor of fiber type, equality case.** If `D` is of fiber type, a Weil
-divisor `E` whose components are among those of `D` has `E · E = 0` exactly when it is an integer
-multiple of the indecomposable divisor `D_ind`, the primitive part of `D`. -/
+/-- *Zariski's lemma for a divisor of fiber type, equality case.* If {lean}`D` is of fiber type, a
+Weil divisor {lean}`E` whose components are among those of {lean}`D` has $`E \cdot E = 0` exactly
+when it is an integer multiple of the indecomposable divisor $`D_{\mathrm{ind}}`, the primitive part
+of {lean}`D`. -/
 theorem classIntersectionNumber_self_eq_zero_iff {E : SchemeWeilDivisor X}
     (hE : E.support ⊆ D.support) :
     classIntersectionNumber k X (Scheme.CartierDivisor.weilToLineBundleClassHom X E).toMul
@@ -183,7 +193,8 @@ theorem classIntersectionNumber_self_eq_zero_iff {E : SchemeWeilDivisor X}
 
 end IsFiberType
 
-/-- A positive integral multiple `n • D` of a Weil divisor is of fiber type exactly when `D` is. -/
+/-- A positive integral multiple $`n \cdot D` of a Weil divisor is of fiber type exactly when
+{lean}`D` is. -/
 theorem isFiberType_zsmul_iff {D : SchemeWeilDivisor X} {n : ℤ} (hn : 0 < n) :
     IsFiberType k (n • D) ↔ IsFiberType k D := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.zsmul hn⟩
@@ -199,8 +210,8 @@ theorem isFiberType_primPart_iff {D : SchemeWeilDivisor X} :
   have hD : D ≠ 0 := fun hD ↦ h.ne_zero (by rw [hD, WeilDivisor.primPart_zero])
   simpa using h.zsmul (WeilDivisor.content_pos hD)
 
-/-- **Divisors of fiber type are the nef divisors of square zero.** On an integral projective
-scheme of dimension two over `k` with factorial local rings, an effective Weil divisor `D` with
+/-- *Divisors of fiber type are the nef divisors of square zero.* On an integral projective scheme
+of dimension two over {lean}`k` with factorial local rings, an effective Weil divisor {lean}`D` with
 connected support is of fiber type exactly when its class is nef of square zero. -/
 theorem isFiberType_iff_nonneg_and_isConnected_and_isNef_and_self_eq_zero
     (hX : topologicalKrullDim X = 2) {D : SchemeWeilDivisor X} :
@@ -215,8 +226,8 @@ theorem isFiberType_iff_nonneg_and_isConnected_and_isNef_and_self_eq_zero
   exact (mem_orthogonal_boundaryLattice_iff k hX.le).mp
     ((weilToLineBundleClassHom_mem_orthogonal_boundaryLattice_iff_of_isNef k hX hD₀ hnef).mpr hsq)
 
-/-- **Negative definite configurations are not of fiber type.** On an integral projective scheme
-over `k` with factorial local rings, a Weil divisor whose components have a negative definite
+/-- *Negative definite configurations are not of fiber type.* On an integral projective scheme
+over {lean}`k` with factorial local rings, a Weil divisor whose components have a negative definite
 intersection matrix, such as the exceptional divisor of a resolution of a surface singularity, is
 not of fiber type. -/
 theorem not_isFiberType_of_negDef {D : SchemeWeilDivisor X}
@@ -237,7 +248,7 @@ variable {k} [SmoothOfRelativeDimension 2 (X ↘ Spec (.of k))] {D : SchemeWeilD
   (hD : IsCanonicalType k D)
 include hD
 
-/-- The canonical class meets a divisor of canonical type trivially, `K_X · D = 0`. -/
+/-- The canonical class meets a divisor of canonical type trivially, $`K_X \cdot D = 0`. -/
 theorem classIntersectionNumber_weilToLineBundleClassHom_canonicalBundle_eq_zero :
     classIntersectionNumber k X (Scheme.CartierDivisor.weilToLineBundleClassHom X D).toMul
       (LineBundleClass.mk (X.canonicalBundle k 2)) = 0 := by
@@ -266,8 +277,8 @@ section CanonicalType
 
 variable [SmoothOfRelativeDimension 2 (X ↘ Spec (.of k))]
 
-/-- A positive integral multiple `n • D` of a Weil divisor is of canonical type exactly when `D`
-is. -/
+/-- A positive integral multiple $`n \cdot D` of a Weil divisor is of canonical type exactly when
+{lean}`D` is. -/
 theorem isCanonicalType_zsmul_iff {D : SchemeWeilDivisor X} {n : ℤ} (hn : 0 < n) :
     IsCanonicalType k (n • D) ↔ IsCanonicalType k D := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.zsmul hn⟩

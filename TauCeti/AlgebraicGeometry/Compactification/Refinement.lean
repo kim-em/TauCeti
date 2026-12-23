@@ -9,41 +9,47 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 public import TauCeti.AlgebraicGeometry.Compactification.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common refinements of scheme compactifications
 
-Two compactifications `C₁`, `C₂` of `f : X ⟶ S` have a common dense refinement: the
-scheme-theoretic closure of `X` in `C₁.Xbar ×_S C₂.Xbar`. The map of `X` into the fibre product
-is an immersion, because its composite with the first projection is the open immersion `C₁.j`.
-It is quasi-compact, because that projection is separated. Hence `X` is a quasi-compact open
-subscheme of its scheme-theoretic closure, which is proper over `S` as a closed subscheme of a
+Two compactifications $`C_1`, $`C_2` of $`f : X \longrightarrow S` have a common dense refinement:
+the scheme-theoretic closure of $`X` in $`\overline{X}_1 \times_S \overline{X}_2`, where
+$`\overline{X}_i` is the ambient scheme of $`C_i`. The map of $`X` into the fibre product is an
+immersion, because its composite with the first projection is the open immersion $`j` of
+$`C_1`. It is quasi-compact, because that projection is separated. Hence $`X` is a quasi-compact
+open subscheme of its scheme-theoretic closure, which is proper over $`S` as a closed subscheme of a
 fibre product of proper schemes.
 
-A dense compactification with maps to `C₁` and `C₂` factors uniquely through the refinement, so
+A dense compactification with maps to $`C_1` and $`C_2` factors uniquely through the refinement, so
 the refinement is the binary product in the category of dense compactifications. Iterating
 gives a dense compactification refining any nonempty finite family of compactifications.
-No hypotheses on `S` or `f` are needed for these constructions.
+No hypotheses on $`S` or $`f` are needed for these constructions.
 
 ## Main declarations
 
-* `TauCeti.Compactification.toPullback`: the immersion of `X` into `C₁.Xbar ×_S C₂.Xbar`.
-* `TauCeti.Compactification.commonRefinement`: the dense compactification given by the
-  scheme-theoretic closure of `X` in `C₁.Xbar ×_S C₂.Xbar`.
-* `TauCeti.Compactification.commonRefinementFst`, `TauCeti.Compactification.commonRefinementSnd`:
-  its maps to `C₁` and `C₂`.
-* `TauCeti.Compactification.commonRefinementLift`: the factorization of a dense compactification
-  mapping to `C₁` and `C₂`.
-* `TauCeti.DenseCompactification.isLimitCommonRefinementFan`: the common refinement is the
+* {forward}`TauCeti.Compactification.toPullback`: the immersion of $`X` into
+  $`\overline{X}_1 \times_S \overline{X}_2`.
+* {forward}`TauCeti.Compactification.commonRefinement`: the dense compactification given by the
+  scheme-theoretic closure of $`X` in the fibre product over $`S` of the ambient schemes of $`C_1`
+  and $`C_2` (the fields {name}`TauCeti.Compactification.Xbar` of $`C_1` and $`C_2`).
+* {forward}`TauCeti.Compactification.commonRefinementFst`,
+  {forward}`TauCeti.Compactification.commonRefinementSnd`: its maps to $`C_1` and $`C_2`.
+* {forward}`TauCeti.Compactification.commonRefinementLift`: the factorization of a dense
+  compactification mapping to $`C_1` and $`C_2`.
+* {forward}`TauCeti.DenseCompactification.isLimitCommonRefinementFan`: the common refinement is the
   binary product of dense compactifications.
-* `TauCeti.Compactification.exists_forall_nonempty_hom`: a nonempty finite family of
+* {forward}`TauCeti.Compactification.exists_forall_nonempty_hom`: a nonempty finite family of
   compactifications has a dense common refinement.
 
 ## References
 
-* The Stacks Project, Lemma 38.32.1 (tag 0ATU), *Compactifications*.
-* The Stacks Project, Section 29.6, *Scheme theoretic image* (tag 01R5).
-* The Stacks Project, Section 29.7, *Scheme theoretic closure and density* (tag 01RB).
+* The Stacks Project, Lemma 38.32.1 (tag 0ATU), _Compactifications_.
+* The Stacks Project, Section 29.6, _Scheme theoretic image_ (tag 01R5).
+* The Stacks Project, Section 29.7, _Scheme theoretic closure and density_ (tag 01RB).
 -/
 
 public section
@@ -149,8 +155,8 @@ theorem commonRefinement_hom_ext {C₁ C₂ : Compactification f} {D : Compactif
   · simpa using congr_arg (fun k ↦ k.hom.h) h₁
   · simpa using congr_arg (fun k ↦ k.hom.h) h₂
 
-/-- A dense compactification mapping to `C₁` and `C₂` factors through their common refinement:
-its interior is scheme-theoretically dense, so its map to the fibre product lands in the
+/-- A dense compactification mapping to {lean}`C₁` and {lean}`C₂` factors through their common
+refinement: its interior is scheme-theoretically dense, so its map to the fibre product lands in the
 scheme-theoretic closure of the source. -/
 def commonRefinementLift {C₁ C₂ : Compactification f} (E : DenseCompactification f)
     (h₁ : E.obj ⟶ C₁) (h₂ : E.obj ⟶ C₂) : E.obj ⟶ (commonRefinement C₁ C₂).obj :=

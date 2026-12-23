@@ -12,25 +12,29 @@ public import TauCeti.AlgebraicGeometry.Chow.TopDimension
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 
+set_option doc.verso true
+
 /-!
 # Face-admissible cycles on algebraic cubes
 
-The dimension-graded raw group of cubical cycles in degree `n` is the subgroup of
-`AlgebraicCycle` on the relative affine `n`-space over `X` generated, for quasi-compact `X`,
-by the integral closed subsets of dimension `j + n` that meet the faces properly.
-On an equidimensional variety of dimension `d`, codimension `p` corresponds to `j = d - p`.
+The dimension-graded raw group of cubical cycles in degree $`n` is the subgroup of
+{name}`AlgebraicGeometry.AlgebraicCycle` on the relative affine $`n`-space over $`X` generated, for
+quasi-compact $`X`, by the integral closed subsets of dimension $`j + n` that meet the faces
+properly. On an equidimensional variety of dimension $`d`, codimension $`p` corresponds to
+$`j = d - p`.
 
-We test the dimension of each integral support on every iterated face. In a face with `m`
-coordinates left, every point of the intersection must have dimension at most `j + m`.
+We test the dimension of each integral support on every iterated face. In a face with $`m`
+coordinates left, every point of the intersection must have dimension at most $`j + m`.
 In particular, a negative bound requires the intersection to be empty. The coordinates
 of the two endpoints in the affine model are zero and one.
 
 In degree zero the group identifies with ordinary cycles on the base. Open restriction
 of cycles preserves this grading over a field and commutes with composition.
 
-The construction uses the dimension grading of `Chow.cyclesOfDimension` and the face
-inclusions `AlgebraicGeometry.AffineSpace.cubeFace`. The incidence convention is that of
-Burgos Gil and Feliu, [*Higher arithmetic Chow groups*](https://arxiv.org/abs/0907.5169), §2.1.
+The construction uses the dimension grading of
+{name (full := TauCeti.AlgebraicGeometry.Chow.cyclesOfDimension)}`Chow.cyclesOfDimension` and the
+face inclusions {name}`AlgebraicGeometry.AffineSpace.cubeFace`. The incidence convention is that of
+Burgos Gil and Feliu, [_Higher arithmetic Chow groups_](https://arxiv.org/abs/0907.5169), §2.1.
 -/
 
 public section
@@ -46,7 +50,7 @@ namespace TauCeti.AlgebraicGeometry.Chow
 
 variable {X U V : Scheme.{u}} {j : ℤ} {n : ℕ}
 
-/-- A support is admissible in dimension grading `j` if it has dimension at most `j + n`
+/-- A support is admissible in dimension grading {lean}`j` if it has dimension at most $`j + n`
 on the whole cube and satisfies the corresponding bound on every iterated face. For a
 closed subset its dimension bound can be tested on the heights of its points. -/
 def IsAdmissibleCubeSupport (X : Scheme.{u}) (j : ℤ) :
@@ -116,8 +120,8 @@ lemma isAdmissibleCubeSupport_iff_of_neg {Z : Set 𝔸(ULift.{u} (Fin n); X)} (h
   · rintro rfl
     exact isAdmissibleCubeSupport_empty _ _ _
 
-/-- If the base has dimension at most `d`, the whole cube is admissible in grading `d` since
-the dimension of every face is bounded by `d` plus its number of free coordinates. -/
+/-- If the base has dimension at most {lean}`d`, the whole cube is admissible in grading {lean}`d`
+since the dimension of every face is bounded by {lean}`d` plus its number of free coordinates. -/
 lemma isAdmissibleCubeSupport_univ_of_dim_le [IsLocallyNoetherian X] {d : ℕ}
     (hX : topologicalKrullDim X ≤ d) (n : ℕ) :
     IsAdmissibleCubeSupport X d n Set.univ := by
@@ -134,7 +138,7 @@ lemma isAdmissibleCubeSupport_univ_of_dim_le [IsLocallyNoetherian X] {d : ℕ}
       fun _ _ ↦ ih.mono (Set.subset_univ _)⟩
 
 /-- Generic points indexing the integral generators of the raw cubical cycle group. Their
-closures have dimension exactly `j + n` and meet all faces in the prescribed dimension. -/
+closures have dimension exactly $`j + n` and meet all faces in the prescribed dimension. -/
 def admissibleCubePoints (X : Scheme.{u}) (j : ℤ) (n : ℕ) : Set 𝔸(ULift.{u} (Fin n); X) :=
   pointsOfDimension _ (j + n) ∩ {x | IsAdmissibleCubeSupport X j n (closure {x})}
 
@@ -159,7 +163,7 @@ lemma mem_admissibleCubePoints_iff_of_isClosed {x : 𝔸(ULift.{u} (Fin (n + 1))
   simp [hj, height_eq_zero.mp (Scheme.height_of_isClosed hx),
     isAdmissibleCubeSupport_iff_of_neg hface, Set.preimage_singleton_eq_empty]
 
-/-- The raw dimension-`j` cubical cycles in degree `n`, as a subgroup of native integral
+/-- The raw dimension-{lean}`j` cubical cycles in degree {lean}`n`, as a subgroup of native integral
 algebraic cycles. Their coefficients may be nonzero only at admissible generic points. -/
 def cubicalCycles (X : Scheme.{u}) (j : ℤ) (n : ℕ) :
     AddSubgroup (AlgebraicCycle 𝔸(ULift.{u} (Fin n); X) ℤ) :=
@@ -170,7 +174,7 @@ lemma mem_cubicalCycles_iff {α : AlgebraicCycle 𝔸(ULift.{u} (Fin n); X) ℤ}
     α ∈ cubicalCycles X j n ↔ α.support ⊆ admissibleCubePoints X j n :=
   Iff.rfl
 
-/-- A raw cubical cycle is an ordinary cycle of dimension `j + n` on the cube. -/
+/-- A raw cubical cycle is an ordinary cycle of dimension $`j + n` on the cube. -/
 lemma cubicalCycles_le_cyclesOfDimension :
     cubicalCycles X j n ≤ cyclesOfDimension _ (j + n) :=
   fun _ h ↦ mem_cyclesOfDimension_iff.mpr fun _ hx ↦

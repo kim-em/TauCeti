@@ -10,43 +10,54 @@ public import TauCeti.AlgebraicGeometry.Limits.Coproduct.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.Topology.LocallyFinite.Sigma
 import TauCeti.Topology.LocallyFinsupp.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycles and Chow groups of a coproduct of schemes
 
-Let `X : I → Scheme` be a family of schemes indexed by a type in the universe of the schemes. Each
-summand `X i` is open and closed in `∐ X`, so the closure of a point of `X i` is the same in `X i`
-and in `∐ X`. Hence a `k`-cycle on `∐ X` is the same thing as a family of `k`-cycles on the `X i`,
-possibly with infinitely many nonzero members:
+Let $`X : I \to \operatorname{Scheme}` be a family of schemes indexed by a type in the universe of
+the schemes. Each summand $`X(i)` is open and closed in $`\coprod X`, so the closure of a point of
+$`X(i)` is the same in $`X(i)` and in $`\coprod X`. Hence a $`k`-cycle on $`\coprod X` is the same
+thing as a family of $`k`-cycles on the $`X(i)`, possibly with infinitely many nonzero members:
 
-* `Chow.cyclesSigmaEquiv X k : Z_k(∐ X) ≃+ ∏ i, Z_k(X i)` restricts a cycle to every summand
-  (`Chow.cyclesSigmaEquiv_apply`); its inverse places the cycle `γ i` on the summand `X i`
-  (`Chow.cyclesSigmaEquiv_symm_apply`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesSigmaEquiv)}`Chow.cyclesSigmaEquiv` $`X`
+  $`k`, an additive isomorphism $`Z_k(\coprod X) \simeq_{+} \prod_i Z_k(X(i))`, restricts a cycle to
+  every summand
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesSigmaEquiv_apply)}`Chow.cyclesSigmaEquiv_apply`);
+  its inverse places the cycle $`\gamma i` on the summand $`X(i)`
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesSigmaEquiv_symm_apply)}`Chow.cyclesSigmaEquiv_symm_apply`).
 
-An integral closed subscheme of `∐ X` is irreducible, so it lies in a single summand. Therefore a
-locally finite family of integral closed subschemes with rational functions on `∐ X` splits into
-such families on the summands, and conversely such families on the summands glue to one on `∐ X`.
-For locally Noetherian `X i` this gives:
+An integral closed subscheme of $`\coprod X` is irreducible, so it lies in a single summand.
+Therefore a locally finite family of integral closed subschemes with rational functions on
+$`\coprod X` splits into such families on the summands, and conversely such families on the summands
+glue to one on $`\coprod X`. For locally Noetherian $`X(i)` this gives:
 
-* `Chow.mem_ratEquiv_sigma_iff`: a `k`-cycle on `∐ X` is rationally equivalent to zero exactly
-  when its restriction to every `X i` is;
-* `Chow.ChowGroup.sigmaEquiv X k : CH_k(∐ X) ≃+ ∏ i, CH_k(X i)`, the Chow group of a coproduct is
-  the product of the Chow groups of the summands, sending the class of a cycle to the classes of
-  its restrictions (`Chow.ChowGroup.sigmaEquiv_cycleClass`).
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.mem_ratEquiv_sigma_iff)}`Chow.mem_ratEquiv_sigma_iff`:
+  a $`k`-cycle on $`\coprod X` is rationally equivalent to zero exactly when its restriction to
+  every $`X(i)` is;
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.sigmaEquiv)}`Chow.ChowGroup.sigmaEquiv`
+  $`X` $`k`, an additive isomorphism $`CH_k(\coprod X) \simeq_{+} \prod_i CH_k(X(i))`, the Chow
+  group of a coproduct is the product of the Chow groups of the summands, sending the class of a
+  cycle to the classes of its restrictions
+  ({forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.sigmaEquiv_cycleClass)}`Chow.ChowGroup.sigmaEquiv_cycleClass`).
 
-Under either equivalence, pushforward along `Sigma.ι X i` inserts a cycle or Chow class in its
-`i`-th coordinate (`Chow.cyclesSigmaEquiv_cyclesPushforward_sigmaι`,
-`Chow.ChowGroup.sigmaEquiv_pushforward_sigmaι`).
+Under either equivalence, pushforward along {name (full := CategoryTheory.Limits.Sigma.ι)}`Sigma.ι`
+$`X` $`i` inserts a cycle or Chow class in its $`i`-th coordinate
+({forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesSigmaEquiv_cyclesPushforward_sigmaι)}`Chow.cyclesSigmaEquiv_cyclesPushforward_sigmaι`,
+{forward (full := TauCeti.AlgebraicGeometry.Chow.ChowGroup.sigmaEquiv_pushforward_sigmaι)}`Chow.ChowGroup.sigmaEquiv_pushforward_sigmaι`).
 
-The product is a genuine product, not a direct sum: for infinitely many summands a cycle on `∐ X`
-can be nonzero on every one of them, as locally finite cycles need not have finite support. For a
-finite index type it also identifies with the direct sum via `DirectSum.addEquivProd`.
+The product is a genuine product, not a direct sum: for infinitely many summands a cycle on
+$`\coprod X` can be nonzero on every one of them, as locally finite cycles need not have finite
+support. For a finite index type it also identifies with the direct sum via
+{name}`DirectSum.addEquivProd`.
 
 ## References
 
 * [Stacks Project, Definition 42.19.1](https://stacks.math.columbia.edu/tag/02RW), where rational
   equivalence is defined through locally finite families of integral closed subschemes.
-* W. Fulton, *Intersection Theory*, §1.3.
+* W. Fulton, _Intersection Theory_, §1.3.
 -/
 
 public section
@@ -61,8 +72,8 @@ variable {I : Type u} (X : I → Scheme.{u}) (k : ℤ)
 
 section Cycles
 
-/-- The restrictions of a `k`-cycle on `∐ X` to the summands, an additive map. The coprojections
-are closed immersions, so they preserve the dimension of points. -/
+/-- The restrictions of a {lean}`k`-cycle on {lean}`∐ X` to the summands, an additive map. The
+coprojections are closed immersions, so they preserve the dimension of points. -/
 private noncomputable def cyclesSigmaRestrict :
     cyclesOfDimension (∐ X) k →+ ((i : I) → cyclesOfDimension (X i) k) :=
   AddMonoidHom.mk'
@@ -111,8 +122,8 @@ private lemma cyclesSigmaRestrict_surjective : Function.Surjective (cyclesSigmaR
   exact ⟨⟨α, hmem⟩, funext fun i ↦ Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦
     (cyclesSigmaRestrict_apply X k _ i x).trans (hα i x))⟩
 
-/-- The `k`-cycles on a coproduct of schemes are the families of `k`-cycles on the summands: a
-cycle on `∐ X` corresponds to its restrictions to the summands `X i`. -/
+/-- The {lean}`k`-cycles on a coproduct of schemes are the families of {lean}`k`-cycles on the
+summands: a cycle on {lean}`∐ X` corresponds to its restrictions to the summands $`X(i)`. -/
 noncomputable def cyclesSigmaEquiv :
     cyclesOfDimension (∐ X) k ≃+ ((i : I) → cyclesOfDimension (X i) k) :=
   AddEquiv.ofBijective (cyclesSigmaRestrict X k)
@@ -120,16 +131,16 @@ noncomputable def cyclesSigmaEquiv :
 
 variable {X k}
 
-/-- The restriction of a cycle on `∐ X` to `X i` has, at a point of `X i`, the coefficient of the
-cycle at the image of the point. -/
+/-- The restriction of a cycle on {lean}`∐ X` to {lean}`X i` has, at a point of {lean}`X i`, the
+coefficient of the cycle at the image of the point. -/
 @[simp]
 lemma cyclesSigmaEquiv_apply (α : cyclesOfDimension (∐ X) k) (i : I) (x : X i) :
     (cyclesSigmaEquiv X k α i : AlgebraicCycle (X i) ℤ) x =
       (α : AlgebraicCycle (∐ X) ℤ) (Sigma.ι X i x) :=
   cyclesSigmaRestrict_apply X k α i x
 
-/-- The cycle on `∐ X` with restrictions `γ` has, at the image of a point of `X i`, the
-coefficient of `γ i` at that point. -/
+/-- The cycle on {lean}`∐ X` with restrictions {lean}`γ` has, at the image of a point of
+{lean}`X i`, the coefficient of {lean}`γ i` at that point. -/
 @[simp]
 lemma cyclesSigmaEquiv_symm_apply (γ : (i : I) → cyclesOfDimension (X i) k) (i : I) (x : X i) :
     ((cyclesSigmaEquiv X k).symm γ : AlgebraicCycle (∐ X) ℤ) (Sigma.ι X i x) =
@@ -161,7 +172,8 @@ namespace RatEquivFamily
 
 variable {X k}
 
-/-- The members of a family on `∐ X` lying in the summand `X i`, as a family on `X i`. -/
+/-- The members of a family on {lean}`∐ X` lying in the summand {lean}`X i`, as a family on
+{lean}`X i`. -/
 private noncomputable def restrictSigma (F : RatEquivFamily (∐ X) k) (i : I) :
     RatEquivFamily (X i) k where
   ι := {j : F.ι // Set.range (F.i j) ⊆ Set.range (Sigma.ι X i)}
@@ -204,7 +216,7 @@ private lemma component_restrictSigma_apply (F : RatEquivFamily (∐ X) k) (i : 
     exact hx ⟨w, (Sigma.ι X i).isOpenEmbedding.injective
       ((sigmaι_apply_restrictSigma_i F i j w).trans hw)⟩
 
-/-- Restricting a family on `∐ X` to the summand `X i` restricts its cycle. -/
+/-- Restricting a family on {lean}`∐ X` to the summand {lean}`X i` restricts its cycle. -/
 private lemma cycle_restrictSigma_apply (F : RatEquivFamily (∐ X) k) (i : I) (x : X i) :
     (F.restrictSigma i).cycle x = F.cycle (Sigma.ι X i x) := by
   -- Members of `F` lying in another summand vanish at the point `Sigma.ι X i x`.
@@ -222,7 +234,7 @@ private lemma cycle_restrictSigma_apply (F : RatEquivFamily (∐ X) k) (i : I) (
   exact finsum_congr fun j ↦ component_restrictSigma_apply F i j x
 
 omit [∀ i, IsLocallyNoetherian (X i)] in
-/-- Families on the summands `X i`, glued to a family on `∐ X`. -/
+/-- Families on the summands $`X(i)`, glued to a family on {lean}`∐ X`. -/
 private noncomputable def sigma (F : (i : I) → RatEquivFamily (X i) k) :
     RatEquivFamily (∐ X) k where
   ι := (i : I) × (F i).ι
@@ -238,7 +250,8 @@ private noncomputable def sigma (F : (i : I) → RatEquivFamily (X i) k) :
     apply (sigmaMk X).injective
     rw [Homeomorph.apply_symm_apply, sigmaMk_mk, Scheme.Hom.comp_apply]
 
-/-- The cycle of the glued family has, at a point of `X i`, the coefficient of the cycle of `F i`.
+/-- The cycle of the glued family has, at a point of {lean}`X i`, the coefficient of the cycle of
+{lean}`F i`.
 -/
 private lemma cycle_sigma_apply (F : (i : I) → RatEquivFamily (X i) k) (i : I) (x : X i) :
     (sigma F).cycle (Sigma.ι X i x) = (F i).cycle x := by
@@ -268,7 +281,7 @@ end RatEquivFamily
 
 variable {X k} [∀ i, IsLocallyNoetherian (X i)]
 
-/-- A `k`-cycle on a coproduct of locally Noetherian schemes is rationally equivalent to zero
+/-- A {lean}`k`-cycle on a coproduct of locally Noetherian schemes is rationally equivalent to zero
 exactly when its restriction to every summand is. -/
 theorem mem_ratEquiv_sigma_iff {α : cyclesOfDimension (∐ X) k} :
     α ∈ RatEquiv (∐ X) k ↔ ∀ i, cyclesSigmaEquiv X k α i ∈ RatEquiv (X i) k := by
@@ -287,7 +300,7 @@ namespace ChowGroup
 
 variable (X k)
 
-/-- The classes of the restrictions to the summands, defined on the Chow group of `∐ X`. -/
+/-- The classes of the restrictions to the summands, defined on the Chow group of {lean}`∐ X`. -/
 private noncomputable def sigmaHom : ChowGroup (∐ X) k →+ ((i : I) → ChowGroup (X i) k) :=
   lift (AddMonoidHom.pi fun i ↦ cycleClass.comp
       ((Pi.evalAddMonoidHom _ i).comp (cyclesSigmaEquiv X k).toAddMonoidHom))
@@ -315,15 +328,15 @@ noncomputable def sigmaEquiv : ChowGroup (∐ X) k ≃+ ((i : I) → ChowGroup (
 
 variable {X k}
 
-/-- The identification of the Chow group of `∐ X` with the product sends the class of a cycle to
-the classes of its restrictions to the summands. -/
+/-- The identification of the Chow group of {lean}`∐ X` with the product sends the class of a cycle
+to the classes of its restrictions to the summands. -/
 @[simp]
 lemma sigmaEquiv_cycleClass (α : cyclesOfDimension (∐ X) k) :
     sigmaEquiv X k (cycleClass α) = fun i ↦ cycleClass (cyclesSigmaEquiv X k α i) :=
   sigmaHom_cycleClass X k α
 
-/-- The inverse identification sends a family of classes of cycles `γ i` on the summands to the
-class of the cycle on `∐ X` with restrictions `γ`. -/
+/-- The inverse identification sends a family of classes of cycles $`\gamma i` on the summands to
+the class of the cycle on {lean}`∐ X` with restrictions {lean}`γ`. -/
 @[simp]
 lemma sigmaEquiv_symm_cycleClass (γ : (i : I) → cyclesOfDimension (X i) k) :
     (sigmaEquiv X k).symm (fun i ↦ cycleClass (γ i)) =

@@ -7,99 +7,125 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Forget
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.Clutching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting a mark and contracting a tail or a bridge of a glued nodal curve
 
-Knudsen's forgetful map from `(n + 1)`-pointed to `n`-pointed stable curves forgets a mark and then
-contracts the components that become unstable: a rational tail carrying at most one of the
+Knudsen's forgetful map from $`(n + 1)`-pointed to $`n`-pointed stable curves forgets a mark and
+then contracts the components that become unstable: a rational tail carrying at most one of the
 remaining marks, or an unmarked rational bridge. This file performs both contractions on a nodal
-curve presented by flag-pair data `d : FlagPairData ι Flag X`.
+curve presented by flag-pair data $`d` of type
+{name (full := TauCeti.NodalGluing.FlagPairData)}`FlagPairData` over $`\iota`, $`\mathrm{Flag}` and
+$`X`.
 
-A **tail** of `d` is a component `X v` carrying exactly one flag point, the branch `p₀` of a node
-(`∀ p, (flagPoint d p).1 = v ↔ p = p₀`). The other branch of that node, the *attaching point*
-`flagPoint d (p₀.1, !p₀.2)`, lies on another component.
-Contracting the tail removes the component `X v` and its node:
+A *tail* of $`d` is a component $`X(v)` carrying exactly one flag point, the branch $`p_0` of a node
+({forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`∀ p, (flagPoint d p).1 = v ↔ p = p₀`). The
+other branch of that node, the _attaching point_
+{forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`flagPoint d ((p₀ : _ × Bool).1, !p₀.2)`,
+lies on another component. Contracting the tail removes the component $`X(v)` and its node:
 
-* `FlagPairData.deleteComponent d v` is the flag-pair data on the components other than `v`, with
-  the flag pairs having no branch on `v`. The attaching point is not a flag point of it, so in the
-  contracted curve it is not a node.
-* `Marking.contractTail` moves a mark lying on the tail to the attaching point and keeps the other
-  marks. At most one mark may lie on the tail, as for a rational tail which becomes unstable after
+* {forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`FlagPairData.deleteComponent d v` is the
+  flag-pair data on the components other than $`v`, with the flag pairs having no branch on $`v`.
+  The attaching point is not a flag point of it, so in the contracted curve it is not a node.
+* {forward (full := TauCeti.NodalGluing.Marking.contractTail)}`Marking.contractTail` moves a mark
+  lying on the tail to the attaching point and keeps the other marks. At most one mark may lie on
+  the tail, as for a rational tail which becomes unstable after forgetting a mark.
+* {forward (full := TauCeti.NodalGluing.contractTailMap)}`contractTailMap` is the continuous map
+  from the glued curve to the contracted curve that collapses the whole tail onto the attaching
+  point and is the identity elsewhere.
+
+A *bridge* of $`d` is a component $`X(v)` carrying exactly two flag points, branches $`p(0)` and
+$`p(1)` of two different nodes
+({forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`∀ q, (flagPoint d q).1 = v ↔ q = (p : Fin 2 → _ × Bool) 0 ∨ q = p 1`
+and $`p(0)_1 \ne p(1)_1`). The other branches of these nodes, the attaching points
+{forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`flagPoint d (((p : Fin 2 → _ × Bool) k).1, !(p k).2)`,
+lie off the bridge. Contracting the bridge removes the component $`X(v)` and replaces its two
+nodes by one node joining the two attaching points:
+
+* {forward (full := TauCeti.NodalGluing.FlagPairData.contractBridge)}`FlagPairData.contractBridge`
+  is the self-clutching
+  ({name (full := TauCeti.NodalGluing.FlagPairData.selfClutch)}`FlagPairData.selfClutch`) of
+  {forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`FlagPairData.deleteComponent d v`
+  at the two attaching points, so its new flag pair is {name}`none`.
+* {forward (full := TauCeti.NodalGluing.Marking.contractBridge)}`Marking.contractBridge` keeps the
+  marks, none of which may lie on the bridge, as for a rational bridge which becomes unstable after
   forgetting a mark.
-* `contractTailMap` is the continuous map from the glued curve to the contracted curve that
-  collapses the whole tail onto the attaching point and is the identity elsewhere.
+* {forward (full := TauCeti.NodalGluing.contractBridgeMap)}`contractBridgeMap` is the continuous map
+  from the glued curve to the contracted curve that collapses the whole bridge onto the new node and
+  is the identity elsewhere.
 
-A **bridge** of `d` is a component `X v` carrying exactly two flag points, branches `p 0` and
-`p 1` of two different nodes (`∀ q, (flagPoint d q).1 = v ↔ q = p 0 ∨ q = p 1` and
-`(p 0).1 ≠ (p 1).1`). The other branches of these nodes, the attaching points
-`flagPoint d ((p k).1, !(p k).2)`, lie off the bridge. Contracting the bridge removes the component
-`X v` and replaces its two nodes by one node joining the two attaching points:
+This file treats only the flag-pair data, the topological quotient
+{forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`GluedCurve` and the dual graph, not the
+complex structure sheaf. The normalization of the contracted curve is the normalization of $`d` with
+the component $`X(v)` removed. The genus labels of the components are an input, as in
+{name (full := TauCeti.NodalGluing.dualGraph)}`NodalGluing.dualGraph`; the contraction is the
+stabilization step when the tail or bridge is labelled by genus zero.
 
-* `FlagPairData.contractBridge` is the self-clutching (`FlagPairData.selfClutch`) of
-  `d.deleteComponent v` at the two attaching points, so its new flag pair is `none`.
-* `Marking.contractBridge` keeps the marks, none of which may lie on the bridge, as for a rational
-  bridge which becomes unstable after forgetting a mark.
-* `contractBridgeMap` is the continuous map from the glued curve to the contracted curve that
-  collapses the whole bridge onto the new node and is the identity elsewhere.
-
-This file treats only the flag-pair data, the topological quotient `GluedCurve` and the dual
-graph, not the complex structure sheaf. The normalization of the contracted curve is the
-normalization of `d` with the component `X v` removed. The genus labels of the components are an
-input, as in `NodalGluing.dualGraph`; the contraction is the stabilization step when the tail or
-bridge is labelled by genus zero.
-
-Forgetting the mark `none` of marks labelled by `Option L` is relabelling them along
-`Function.Embedding.some` (`Marking.reindex`); on dual graphs it is `DualGraph.reindex`
-(`dualGraph_reindex`).
+Forgetting the mark {name}`none` of marks labelled by {forward_lean}`Option L` is relabelling them
+along {name}`Function.Embedding.some`
+({name (full := TauCeti.NodalGluing.Marking.reindex)}`Marking.reindex`); on dual graphs it is
+{name (full := TauCeti.DualGraph.reindex)}`DualGraph.reindex`
+({name (full := TauCeti.NodalGluing.dualGraph_reindex)}`dualGraph_reindex`).
 
 ## Main definitions
 
-* `NodalGluing.FlagPairData.deleteComponent`: the flag-pair data with one component and all its
-  nodes removed.
-* `NodalGluing.Marking.contractTail`: the marks of the contracted curve.
-* `NodalGluing.contractTailMap`: the contraction of a tail.
-* `NodalGluing.dualGraphContractTailIso`: the dual graph of the contracted curve is the contraction
-  `DualGraph.contractTail` of the dual graph.
-* `NodalGluing.FlagPairData.contractBridge`, `NodalGluing.Marking.contractBridge`: the curve with
-  a bridge contracted, and its marks.
-* `NodalGluing.contractBridgeMap`: the contraction of a bridge.
-* `NodalGluing.dualGraphContractBridgeIso`: the dual graph of the contracted curve is the
-  contraction `DualGraph.contractBridge` of the dual graph.
+* {forward (full := TauCeti.NodalGluing.FlagPairData.deleteComponent)}`NodalGluing.FlagPairData.deleteComponent`:
+  the flag-pair data with one component and all its nodes removed.
+* {forward (full := TauCeti.NodalGluing.Marking.contractTail)}`NodalGluing.Marking.contractTail`:
+  the marks of the contracted curve.
+* {forward (full := TauCeti.NodalGluing.contractTailMap)}`NodalGluing.contractTailMap`: the
+  contraction of a tail.
+* {forward (full := TauCeti.NodalGluing.dualGraphContractTailIso)}`NodalGluing.dualGraphContractTailIso`:
+  the dual graph of the contracted curve is the contraction
+  {name (full := TauCeti.DualGraph.contractTail)}`DualGraph.contractTail` of the dual graph.
+* {forward (full := TauCeti.NodalGluing.FlagPairData.contractBridge)}`NodalGluing.FlagPairData.contractBridge`,
+  {forward (full := TauCeti.NodalGluing.Marking.contractBridge)}`NodalGluing.Marking.contractBridge`:
+  the curve with a bridge contracted, and its marks.
+* {forward (full := TauCeti.NodalGluing.contractBridgeMap)}`NodalGluing.contractBridgeMap`: the
+  contraction of a bridge.
+* {forward (full := TauCeti.NodalGluing.dualGraphContractBridgeIso)}`NodalGluing.dualGraphContractBridgeIso`:
+  the dual graph of the contracted curve is the contraction
+  {name (full := TauCeti.DualGraph.contractBridge)}`DualGraph.contractBridge` of the dual graph.
 
 ## Main results
 
-* `NodalGluing.gluedRel_deleteComponent_iff`: removing a component does not change how the
-  remaining points are glued.
-* `NodalGluing.contractTailMap_eq_contractTailMap_iff`: the contraction identifies two points
-  exactly when they are equal or both lie on the tail.
-* `NodalGluing.isQuotientMap_contractTailMap`: the contracted curve is the quotient of the curve
-  collapsing the tail.
-* `NodalGluing.contractTailMap_mk_point`: the contraction carries the marks to the marks.
-* `NodalGluing.mk_attachPoint_notMem_nodeSet_deleteComponent`: the image of the tail is not a node
-  of the contracted curve.
-* `NodalGluing.arithmeticGenus_dualGraph_contractTail`: contracting a tail lowers the arithmetic
-  genus by the genus of the tail.
-* `NodalGluing.isStable_dualGraph_contractTail_reindex_some`: if the dual graph is stable,
-  forgetting the mark `none` and contracting a genus-zero tail carrying at most one remaining mark
-  gives a curve with stable dual graph.
-* `NodalGluing.contractBridgeMap_eq_contractBridgeMap_iff`: the contraction of a bridge identifies
-  two points exactly when they are equal or both lie on the bridge, and
-  `NodalGluing.isQuotientMap_contractBridgeMap`: the contracted curve is the quotient collapsing
-  the bridge.
-* `NodalGluing.contractBridgeMap_mk_of_fst_eq`: the bridge is collapsed onto the new node.
-* `NodalGluing.arithmeticGenus_dualGraph_contractBridge`: contracting a bridge lowers the
-  arithmetic genus by the genus of the bridge.
-* `NodalGluing.isStable_dualGraph_contractBridge_reindex_some`: if the dual graph is stable,
-  forgetting the mark `none` and contracting an unmarked genus-zero bridge gives a curve with
-  stable dual graph.
+* {forward (full := TauCeti.NodalGluing.gluedRel_deleteComponent_iff)}`NodalGluing.gluedRel_deleteComponent_iff`:
+  removing a component does not change how the remaining points are glued.
+* {forward (full := TauCeti.NodalGluing.contractTailMap_eq_contractTailMap_iff)}`NodalGluing.contractTailMap_eq_contractTailMap_iff`:
+  the contraction identifies two points exactly when they are equal or both lie on the tail.
+* {forward (full := TauCeti.NodalGluing.isQuotientMap_contractTailMap)}`NodalGluing.isQuotientMap_contractTailMap`:
+  the contracted curve is the quotient of the curve collapsing the tail.
+* {forward (full := TauCeti.NodalGluing.contractTailMap_mk_point)}`NodalGluing.contractTailMap_mk_point`:
+  the contraction carries the marks to the marks.
+* {forward (full := TauCeti.NodalGluing.mk_attachPoint_notMem_nodeSet_deleteComponent)}`NodalGluing.mk_attachPoint_notMem_nodeSet_deleteComponent`:
+  the image of the tail is not a node of the contracted curve.
+* {forward (full := TauCeti.NodalGluing.arithmeticGenus_dualGraph_contractTail)}`NodalGluing.arithmeticGenus_dualGraph_contractTail`:
+  contracting a tail lowers the arithmetic genus by the genus of the tail.
+* {forward (full := TauCeti.NodalGluing.isStable_dualGraph_contractTail_reindex_some)}`NodalGluing.isStable_dualGraph_contractTail_reindex_some`:
+  if the dual graph is stable, forgetting the mark {name}`none` and contracting a genus-zero tail
+  carrying at most one remaining mark gives a curve with stable dual graph.
+* {forward (full := TauCeti.NodalGluing.contractBridgeMap_eq_contractBridgeMap_iff)}`NodalGluing.contractBridgeMap_eq_contractBridgeMap_iff`:
+  the contraction of a bridge identifies two points exactly when they are equal or both lie on the
+  bridge, and
+  {forward (full := TauCeti.NodalGluing.isQuotientMap_contractBridgeMap)}`NodalGluing.isQuotientMap_contractBridgeMap`:
+  the contracted curve is the quotient collapsing the bridge.
+* {forward (full := TauCeti.NodalGluing.contractBridgeMap_mk_of_fst_eq)}`NodalGluing.contractBridgeMap_mk_of_fst_eq`:
+  the bridge is collapsed onto the new node.
+* {forward (full := TauCeti.NodalGluing.arithmeticGenus_dualGraph_contractBridge)}`NodalGluing.arithmeticGenus_dualGraph_contractBridge`:
+  contracting a bridge lowers the arithmetic genus by the genus of the bridge.
+* {forward (full := TauCeti.NodalGluing.isStable_dualGraph_contractBridge_reindex_some)}`NodalGluing.isStable_dualGraph_contractBridge_reindex_some`:
+  if the dual graph is stable, forgetting the mark {name}`none` and contracting an unmarked
+  genus-zero bridge gives a curve with stable dual graph.
 
 ## References
 
 * F. F. Knudsen, *The projectivity of the moduli space of stable curves, II: The stacks
-  `M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §§1–2, for forgetting a mark and contracting
+  $`M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §§1–2, for forgetting a mark and contracting
   the components which become unstable.
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_
   (Grundlehren der mathematischen Wissenschaften 331, Springer, 2011), Chapter X, for the
   stabilization of pointed nodal curves.
 * [Stacks, Tag 0E7N](https://stacks.math.columbia.edu/tag/0E7N), contracting rational tails.
@@ -123,9 +149,9 @@ variable (d : FlagPairData ι Flag X) (v : ι)
 
 namespace FlagPairData
 
-/-- **Deleting a component.** The flag-pair data on the components other than `X v`, keeping
-exactly the flag pairs with no branch on `X v`. A flag point of `d` whose partner lies on `X v` is
-not a flag point of the result. -/
+/-- *Deleting a component.* The flag-pair data on the components other than {lean}`X v`, keeping
+exactly the flag pairs with no branch on {lean}`X v`. A flag point of {lean}`d` whose partner lies
+on {lean}`X v` is not a flag point of the result. -/
 def deleteComponent :
     FlagPairData {i // i ≠ v} {f : Flag // d.fst f ≠ v ∧ d.snd f ≠ v} (fun i ↦ X i) where
   fst f := ⟨d.fst f, f.property.1⟩
@@ -144,8 +170,8 @@ end FlagPairData
 
 variable {d v}
 
-/-- The components of the deleted data are the components of `d` other than `X v`, and its flag
-pairs keep their first components. -/
+/-- The components of the deleted data are the components of {lean}`d` other than {lean}`X v`, and
+its flag pairs keep their first components. -/
 @[simp]
 theorem FlagPairData.fst_deleteComponent (f : {f : Flag // d.fst f ≠ v ∧ d.snd f ≠ v}) :
     (d.deleteComponent v).fst f = ⟨d.fst f, f.property.1⟩ :=
@@ -157,12 +183,12 @@ theorem FlagPairData.snd_deleteComponent (f : {f : Flag // d.fst f ≠ v ∧ d.s
     (d.deleteComponent v).snd f = ⟨d.snd f, f.property.2⟩ :=
   (rfl)
 
-/-- The normalization of the deleted data is a part of the normalization of `d`. -/
+/-- The normalization of the deleted data is a part of the normalization of $`d`. -/
 private theorem sigmaMap_val_injective (v : ι) :
     Function.Injective (Sigma.map Subtype.val fun (i : {i // i ≠ v}) ↦ (id : X i → X i)) :=
   Subtype.val_injective.sigma_map fun _ ↦ Function.injective_id
 
-/-- The flag points of the deleted data are flag points of `d`. -/
+/-- The flag points of the deleted data are flag points of {lean}`d`. -/
 @[simp]
 theorem sigmaMap_flagPoint_deleteComponent
     (p : {f : Flag // d.fst f ≠ v ∧ d.snd f ≠ v} × Bool) :
@@ -174,7 +200,7 @@ theorem sigmaMap_flagPoint_deleteComponent
   · rw [flagPoint_true, flagPoint_true, sndPoint_def, sndPoint_def]
     rfl
 
-/-- A flag point of the deleted data is a flag point of `d`. -/
+/-- A flag point of the deleted data is a flag point of {lean}`d`. -/
 theorem sigmaMap_mem_flagPointSet_of_mem_flagPointSet_deleteComponent
     {y : Σ i : {i // i ≠ v}, X i} (hy : y ∈ flagPointSet (d.deleteComponent v)) :
     Sigma.map Subtype.val (fun _ ↦ id) y ∈ flagPointSet d := by
@@ -182,9 +208,9 @@ theorem sigmaMap_mem_flagPointSet_of_mem_flagPointSet_deleteComponent
   obtain ⟨p, rfl⟩ := hy
   exact ⟨_, (sigmaMap_flagPoint_deleteComponent p).symm⟩
 
-/-- **Deleting a component does not change the gluing of the other points.** Two points off
-`X v` are the two points of a flag pair of the deleted data exactly when they are the two points
-of a flag pair of `d`. -/
+/-- *Deleting a component does not change the gluing of the other points.* Two points off
+{lean}`X v` are the two points of a flag pair of the deleted data exactly when they are the two
+points of a flag pair of {lean}`d`. -/
 theorem flagRel_deleteComponent_iff (x y : Σ i : {i // i ≠ v}, X i) :
     flagRel (d.deleteComponent v) x y ↔
       flagRel d (Sigma.map Subtype.val (fun _ ↦ id) x)
@@ -213,7 +239,7 @@ theorem flagRel_deleteComponent_iff (x y : Σ i : {i // i ≠ v}, X i) :
       · simpa [← flagPoint_true] using hx
       · simpa [← flagPoint_false] using hy
 
-/-- **Deleting a component does not change the gluing of the other points**, for the generated
+/-- *Deleting a component does not change the gluing of the other points*, for the generated
 relation. -/
 theorem gluedRel_deleteComponent_iff (x y : Σ i : {i // i ≠ v}, X i) :
     gluedRel (d.deleteComponent v) x y ↔
@@ -231,8 +257,8 @@ section Collapse
 variable {v : ι} (z : Σ i : {i // i ≠ v}, X i)
 
 open scoped Classical in
-/-- The map of normalizations collapsing the component `X v` onto the point `z` of the other
-components and fixing the points of the other components. -/
+/-- The map of normalizations collapsing the component {lean}`X v` onto the point {lean}`z` of the
+other components and fixing the points of the other components. -/
 private def collapse (x : Σ i, X i) : Σ i : {i // i ≠ v}, X i :=
   if h : x.1 = v then z else ⟨⟨x.1, h⟩, x.2⟩
 
@@ -262,15 +288,15 @@ private theorem continuous_collapse [∀ i, TopologicalSpace (X i)] : Continuous
     rw [this]
     exact continuous_sigmaMk
 
-/-- `collapse` sends a flag point of a node with no branch on `X v` to the same flag point of the
-data with `X v` deleted. -/
+/-- {name}`collapse` sends a flag point of a node with no branch on {lean}`X v` to the same flag
+point of the data with {lean}`X v` deleted. -/
 private theorem collapse_flagPoint_of_ne {d : FlagPairData ι Flag X} {f : Flag}
     (hf : d.fst f ≠ v ∧ d.snd f ≠ v) (b : Bool) :
     collapse z (flagPoint d (f, b)) = flagPoint (d.deleteComponent v) (⟨f, hf⟩, b) := by
   rw [← collapse_sigmaMap z (flagPoint _ _), sigmaMap_flagPoint_deleteComponent]
 
-/-- A continuous map from a glued curve to a glued curve on the components other than `X v`, which
-is the identity on the points off `X v`, is a quotient map. -/
+/-- A continuous map from a glued curve to a glued curve on the components other than {lean}`X v`,
+which is the identity on the points off {lean}`X v`, is a quotient map. -/
 private theorem isQuotientMap_of_mk_sigmaMap [∀ i, TopologicalSpace (X i)] {Flag' : Type*}
     {d : FlagPairData ι Flag X} {d' : FlagPairData {i // i ≠ v} Flag' (fun i ↦ X i)}
     {φ : GluedCurve d → GluedCurve d'} (hφ : Continuous φ)
@@ -326,7 +352,7 @@ theorem fst_attachPoint :
     (attachPoint d htail).1 = ⟨(flagPoint d (p₀.1, !p₀.2)).1, fst_flagPoint_ne_of_tail htail⟩ :=
   (rfl)
 
-/-- **The node of a tail disappears.** The attaching point is not a flag point of the contracted
+/-- *The node of a tail disappears.* The attaching point is not a flag point of the contracted
 curve. -/
 theorem attachPoint_notMem_flagPointSet_deleteComponent :
     attachPoint d htail ∉ flagPointSet (d.deleteComponent v) := by
@@ -342,7 +368,7 @@ private theorem sigmaMap_collapse_of_fst_eq {x : Σ i, X i} (hx : x.1 = v) :
       flagPoint d (p₀.1, !p₀.2) := by
   rw [collapse_of_fst_eq _ hx, sigmaMap_attachPoint]
 
-/-- `collapse` sends the two points of every flag pair to glued points. -/
+/-- {name}`collapse` sends the two points of every flag pair to glued points. -/
 private theorem mk_collapse_fstPoint_eq (f : Flag) :
     Quotient.mk (gluedRelSetoid (d.deleteComponent v))
         (collapse (attachPoint d htail) (fstPoint d f)) =
@@ -365,9 +391,9 @@ private theorem mk_collapse_fstPoint_eq (f : Flag) :
       collapse_flagPoint_of_ne _ hf', mk_flagPoint, mk_flagPoint]
 
 variable (d) in
-/-- **Contracting a tail.** The map from the glued curve `d` to the glued curve with the tail `X v`
-deleted, collapsing the whole tail onto its attaching point and the identity on the other
-points. -/
+/-- *Contracting a tail.* The map from the glued curve {lean}`d` to the glued curve with the tail
+{lean}`X v` deleted, collapsing the whole tail onto its attaching point and the identity on the
+other points. -/
 def contractTailMap : GluedCurve d → GluedCurve (d.deleteComponent v) :=
   GluedCurve.lift d (fun x ↦ Quotient.mk _ (collapse (attachPoint d htail) x))
     (mk_collapse_fstPoint_eq htail)
@@ -397,7 +423,7 @@ theorem contractTailMap_surjective : Function.Surjective (contractTailMap d htai
   exact ⟨Quotient.mk _ (Sigma.map Subtype.val (fun _ ↦ id) y),
     contractTailMap_mk_sigmaMap htail y⟩
 
-/-- **The node of a tail disappears.** The image of the tail is not a node of the contracted
+/-- *The node of a tail disappears.* The image of the tail is not a node of the contracted
 curve. -/
 theorem mk_attachPoint_notMem_nodeSet_deleteComponent :
     Quotient.mk _ (attachPoint d htail) ∉ nodeSet (d.deleteComponent v) := by
@@ -405,7 +431,7 @@ theorem mk_attachPoint_notMem_nodeSet_deleteComponent :
   exact attachPoint_notMem_flagPointSet_deleteComponent htail
 
 include htail in
-/-- **Contracting a tail of a connected curve gives a connected curve.** -/
+/-- *Contracting a tail of a connected curve gives a connected curve.* -/
 theorem connectedSpace_gluedCurve_deleteComponent_of_tail [∀ i, TopologicalSpace (X i)]
     [ConnectedSpace (GluedCurve d)] : ConnectedSpace (GluedCurve (d.deleteComponent v)) :=
   (contractTailMap_surjective htail).connectedSpace (continuous_contractTailMap htail)
@@ -421,7 +447,7 @@ theorem mk_mem_range_iff_of_tail (x : Σ i, X i) :
   rintro ⟨q, hq, rfl⟩
   rw [(htail q).mp hq]
 
-/-- A point lies over the image of the tail exactly when `collapse` sends it to the attaching
+/-- A point lies over the image of the tail exactly when {name}`collapse` sends it to the attaching
 point. -/
 private theorem mk_mem_range_iff_sigmaMap_collapse (z : Σ i, X i) :
     Quotient.mk (gluedRelSetoid d) z ∈ range (fun y : X v ↦ Quotient.mk _ ⟨v, y⟩) ↔
@@ -432,7 +458,7 @@ private theorem mk_mem_range_iff_sigmaMap_collapse (z : Σ i, X i) :
   · simp [h, sigmaMap_collapse_of_fst_eq htail h]
   · simp [h, sigmaMap_collapse_of_fst_ne _ h]
 
-/-- **The contraction collapses exactly the tail.** Two points of the glued curve have the same
+/-- *The contraction collapses exactly the tail.* Two points of the glued curve have the same
 image exactly when they are equal or both lie on the tail. -/
 theorem contractTailMap_eq_contractTailMap_iff (a b : GluedCurve d) :
     contractTailMap d htail a = contractTailMap d htail b ↔
@@ -461,7 +487,7 @@ theorem contractTailMap_eq_contractTailMap_iff (a b : GluedCurve d) :
   · rw [hoff x hx, hoff y hy]
     simp [hx]
 
-/-- **The contracted curve is the quotient collapsing the tail.** The contraction is a quotient
+/-- *The contracted curve is the quotient collapsing the tail.* The contraction is a quotient
 map. -/
 theorem isQuotientMap_contractTailMap [∀ i, TopologicalSpace (X i)] :
     IsQuotientMap (contractTailMap d htail) :=
@@ -472,7 +498,7 @@ theorem isQuotientMap_contractTailMap [∀ i, TopologicalSpace (X i)] :
 
 variable {L : Type*} (m : Marking d L)
 
-/-- **The marks of the contracted curve.** A mark on the tail moves to the attaching point, and the
+/-- *The marks of the contracted curve.* A mark on the tail moves to the attaching point, and the
 other marks stay where they are. At most one mark may lie on the tail. -/
 def Marking.contractTail (hm : {l | (m.point l).1 = v}.Subsingleton) :
     Marking (d.deleteComponent v) L where
@@ -500,7 +526,7 @@ def Marking.contractTail (hm : {l | (m.point l).1 = v}.Subsingleton) :
 
 variable (hm : {l | (m.point l).1 = v}.Subsingleton)
 
-/-- The marks of the contracted curve are the images of the marks under `collapse`. -/
+/-- The marks of the contracted curve are the images of the marks under {name}`collapse`. -/
 private theorem point_contractTail (l : L) :
     (m.contractTail htail hm).point l = collapse (attachPoint d htail) (m.point l) :=
   rfl
@@ -522,7 +548,7 @@ theorem Marking.point_contractTail_of_fst_ne {l : L} (hl : (m.point l).1 ≠ v) 
     (m.contractTail htail hm).point l = ⟨⟨(m.point l).1, hl⟩, (m.point l).2⟩ := by
   rw [point_contractTail, collapse, dite_eq_right hl]
 
-/-- **The contraction carries the marks to the marks.** -/
+/-- *The contraction carries the marks to the marks.* -/
 @[simp]
 theorem contractTailMap_mk_point (l : L) :
     contractTailMap d htail (Quotient.mk _ (m.point l)) =
@@ -545,8 +571,8 @@ theorem fst_flagPoint_ne_of_bridge (hbridge : ∀ q, (flagPoint d q).1 = v ↔ q
   rcases (hbridge _).mp h with h | h <;> fin_cases k <;> simp_all [Prod.ext_iff]
 
 variable (d) in
-/-- The attaching point `k` of a bridge, the other branch of its node `k`, as a point of the
-normalization with the bridge deleted. -/
+/-- The attaching point {lean}`k` of a bridge, the other branch of its node {lean}`k`, as a point of
+the normalization with the bridge deleted. -/
 def bridgeAttachPoint (hbridge : ∀ q, (flagPoint d q).1 = v ↔ q = p 0 ∨ q = p 1)
     (hp : (p 0).1 ≠ (p 1).1) (k : Fin 2) : Σ i : {i // i ≠ v}, X i :=
   ⟨⟨(flagPoint d ((p k).1, !(p k).2)).1, fst_flagPoint_ne_of_bridge hbridge hp k⟩,
@@ -554,14 +580,16 @@ def bridgeAttachPoint (hbridge : ∀ q, (flagPoint d q).1 = v ↔ q = p 0 ∨ q 
 
 variable (hbridge : ∀ q, (flagPoint d q).1 = v ↔ q = p 0 ∨ q = p 1) (hp : (p 0).1 ≠ (p 1).1)
 
-/-- The attaching point `k` of the contracted curve is the attaching point `k` of the bridge. -/
+/-- The attaching point {lean}`k` of the contracted curve is the attaching point {lean}`k` of the
+bridge. -/
 @[simp]
 theorem sigmaMap_bridgeAttachPoint (k : Fin 2) :
     Sigma.map Subtype.val (fun _ ↦ id) (bridgeAttachPoint d hbridge hp k) =
       flagPoint d ((p k).1, !(p k).2) :=
   (rfl)
 
-/-- The attaching point `k` lies on the component carrying the other branch of the node `k`. -/
+/-- The attaching point {lean}`k` lies on the component carrying the other branch of the node
+{lean}`k`. -/
 @[simp]
 theorem coe_fst_bridgeAttachPoint (k : Fin 2) :
     ((bridgeAttachPoint d hbridge hp k).1 : ι) = (flagPoint d ((p k).1, !(p k).2)).1 :=
@@ -581,7 +609,7 @@ theorem fst_ne_and_snd_ne_iff_of_bridge (f : Flag) :
   · rcases (hbridge _).mp hb with h | h
     exacts [h₀ (congrArg Prod.fst h), h₁ (congrArg Prod.fst h)]
 
-/-- **The nodes of a bridge disappear.** The attaching points are not flag points of the curve with
+/-- *The nodes of a bridge disappear.* The attaching points are not flag points of the curve with
 the bridge deleted. -/
 theorem bridgeAttachPoint_notMem_flagPointSet_deleteComponent (k : Fin 2) :
     bridgeAttachPoint d hbridge hp k ∉ flagPointSet (d.deleteComponent v) := by
@@ -607,9 +635,9 @@ theorem bridgeAttachPoint_injective : Function.Injective (bridgeAttachPoint d hb
   · rfl
 
 variable (d) in
-/-- The two attaching points of a bridge, as the marks `.inr 0` and `.inr 1` of the curve with the
-bridge deleted. Gluing these two marks to each other contracts the bridge
-(`NodalGluing.FlagPairData.contractBridge`). -/
+/-- The two attaching points of a bridge, as the marks {lean}`(.inr 0 : Empty ⊕ Fin 2)` and
+{lean}`(.inr 1 : Empty ⊕ Fin 2)` of the curve with the bridge deleted. Gluing these two marks to
+each other contracts the bridge ({forward}`NodalGluing.FlagPairData.contractBridge`). -/
 def bridgeAttachMarking : Marking (d.deleteComponent v) (Empty ⊕ Fin 2) where
   point := Sum.elim Empty.elim (bridgeAttachPoint d hbridge hp)
   point_injective := by
@@ -623,17 +651,17 @@ def bridgeAttachMarking : Marking (d.deleteComponent v) (Empty ⊕ Fin 2) where
     · exact e.elim
     · exact bridgeAttachPoint_notMem_flagPointSet_deleteComponent hbridge hp k
 
-/-- The marks of `bridgeAttachMarking` are the attaching points of the bridge. -/
+/-- The marks of {name}`bridgeAttachMarking` are the attaching points of the bridge. -/
 @[simp]
 theorem point_bridgeAttachMarking_inr (k : Fin 2) :
     (bridgeAttachMarking d hbridge hp).point (.inr k) = bridgeAttachPoint d hbridge hp k :=
   (rfl)
 
 variable (d) in
-/-- **Contracting a bridge.** The flag-pair data obtained from `d` by deleting the bridge `X v` and
-its two nodes, and gluing its two attaching points to each other in a new flag pair `none`. It is
-the self-clutching of the curve with the bridge deleted at the attaching points, so the
-self-clutching API applies to it. -/
+/-- *Contracting a bridge.* The flag-pair data obtained from {lean}`d` by deleting the bridge
+{lean}`X v` and its two nodes, and gluing its two attaching points to each other in a new flag pair
+{name}`none`. It is the self-clutching of the curve with the bridge deleted at the attaching points,
+so the self-clutching API applies to it. -/
 abbrev FlagPairData.contractBridge :
     FlagPairData {i // i ≠ v} (Option {f : Flag // d.fst f ≠ v ∧ d.snd f ≠ v}) (fun i ↦ X i) :=
   (d.deleteComponent v).selfClutch (bridgeAttachMarking d hbridge hp)
@@ -678,7 +706,7 @@ private theorem mk_collapse_attach_of_bridge (k : Fin 2) :
       nodeOfFlag (d.contractBridge hbridge hp) none := by
   rw [← sigmaMap_bridgeAttachPoint hbridge hp, collapse_sigmaMap, mk_bridgeAttachPoint]
 
-/-- `collapse` sends the two points of every flag pair to glued points. -/
+/-- {name}`collapse` sends the two points of every flag pair to glued points. -/
 private theorem mk_collapse_fstPoint_eq_of_bridge (f : Flag) :
     Quotient.mk (gluedRelSetoid (d.contractBridge hbridge hp))
         (collapse (bridgeBase hbridge hp) (fstPoint d f)) =
@@ -707,9 +735,9 @@ private theorem mk_collapse_fstPoint_eq_of_bridge (f : Flag) :
       rw [h₁, h₂]
 
 variable (d) in
-/-- **Contracting a bridge.** The map from the glued curve `d` to the glued curve with the bridge
-`X v` contracted, collapsing the whole bridge onto the new node joining its two attaching points
-and the identity on the other points. -/
+/-- *Contracting a bridge.* The map from the glued curve {lean}`d` to the glued curve with the
+bridge {lean}`X v` contracted, collapsing the whole bridge onto the new node joining its two
+attaching points and the identity on the other points. -/
 def contractBridgeMap : GluedCurve d → GluedCurve (d.contractBridge hbridge hp) :=
   GluedCurve.lift d (fun x ↦ Quotient.mk _ (collapse (bridgeBase hbridge hp) x))
     (mk_collapse_fstPoint_eq_of_bridge hbridge hp)
@@ -721,7 +749,7 @@ theorem contractBridgeMap_mk_sigmaMap (y : Σ i : {i // i ≠ v}, X i) :
       Quotient.mk _ y := by
   rw [contractBridgeMap, GluedCurve.lift_mk, collapse_sigmaMap]
 
-/-- **The bridge becomes a node.** The contraction sends every point of the bridge to the new node
+/-- *The bridge becomes a node.* The contraction sends every point of the bridge to the new node
 joining its two attaching points. -/
 @[simp]
 theorem contractBridgeMap_mk_of_fst_eq {x : Σ i, X i} (hx : x.1 = v) :
@@ -742,7 +770,7 @@ theorem contractBridgeMap_surjective : Function.Surjective (contractBridgeMap d 
     contractBridgeMap_mk_sigmaMap hbridge hp y⟩
 
 include hbridge hp in
-/-- **Contracting a bridge of a connected curve gives a connected curve.** -/
+/-- *Contracting a bridge of a connected curve gives a connected curve.* -/
 theorem connectedSpace_gluedCurve_contractBridge [∀ i, TopologicalSpace (X i)]
     [ConnectedSpace (GluedCurve d)] : ConnectedSpace (GluedCurve (d.contractBridge hbridge hp)) :=
   (contractBridgeMap_surjective hbridge hp).connectedSpace (continuous_contractBridgeMap hbridge hp)
@@ -777,7 +805,7 @@ private theorem mk_mem_range_iff_mk_collapse_of_bridge (x : Σ i, X i) :
     · rw [← sigmaMap_collapse_of_fst_ne (bridgeBase hbridge hp) h, hk,
         sigmaMap_bridgeAttachPoint]
 
-/-- **The contraction collapses exactly the bridge.** Two points of the glued curve have the same
+/-- *The contraction collapses exactly the bridge.* Two points of the glued curve have the same
 image exactly when they are equal or both lie on the bridge. -/
 theorem contractBridgeMap_eq_contractBridgeMap_iff (a b : GluedCurve d) :
     contractBridgeMap d hbridge hp a = contractBridgeMap d hbridge hp b ↔
@@ -815,7 +843,7 @@ theorem contractBridgeMap_eq_contractBridgeMap_iff (a b : GluedCurve d) :
     · exact hy ((hK y).mpr (by rw [← selfClutchMap_mk, h, selfClutchMap_mk,
         point_bridgeAttachMarking_inr, mk_bridgeAttachPoint]))
 
-/-- **The contracted curve is the quotient collapsing the bridge.** The contraction is a quotient
+/-- *The contracted curve is the quotient collapsing the bridge.* The contraction is a quotient
 map. -/
 theorem isQuotientMap_contractBridgeMap [∀ i, TopologicalSpace (X i)] :
     IsQuotientMap (contractBridgeMap d hbridge hp) :=
@@ -826,7 +854,7 @@ theorem isQuotientMap_contractBridgeMap [∀ i, TopologicalSpace (X i)] :
 
 variable {L : Type*} (m : Marking d L)
 
-/-- **The marks of the curve with a bridge contracted.** When no mark lies on the bridge, every
+/-- *The marks of the curve with a bridge contracted.* When no mark lies on the bridge, every
 mark stays where it is. -/
 def Marking.contractBridge (hm : ∀ l, (m.point l).1 ≠ v) :
     Marking (d.contractBridge hbridge hp) L where
@@ -858,7 +886,7 @@ theorem Marking.sigmaMap_point_contractBridge (l : L) :
     Sigma.map Subtype.val (fun _ ↦ id) ((m.contractBridge hbridge hp hm).point l) = m.point l :=
   (rfl)
 
-/-- **The contraction carries the marks to the marks.** -/
+/-- *The contraction carries the marks to the marks.* -/
 @[simp]
 theorem contractBridgeMap_mk_point (l : L) :
     contractBridgeMap d hbridge hp (Quotient.mk _ (m.point l)) =
@@ -881,7 +909,7 @@ variable {ι Flag : Type u} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
 variable {v : ι} {p₀ : Flag × Bool} (htail : ∀ p, (flagPoint d p).1 = v ↔ p = p₀)
 
 include htail in
-/-- **A tail has valence one** in the dual graph. -/
+/-- *A tail has valence one* in the dual graph. -/
 theorem valence_dualGraph_of_tail : (dualGraph g m).valence v = 1 := by
   rw [valence_dualGraph, flagPointSet_eq_range,
     ncard_preimage_sigmaMk_range (flagPoint_injective d).injOn]
@@ -902,7 +930,7 @@ theorem attachment_dualGraph_of_tail :
       (by simp [fstPoint_def])
     simpa [sndPoint_def] using hp₀
 
-/-- **The dual graph of the contracted curve is the contracted dual graph.** The isomorphism is
+/-- *The dual graph of the contracted curve is the contracted dual graph.* The isomorphism is
 the identity on the remaining components and on the remaining flag pairs. -/
 def dualGraphContractTailIso (hm : {l | (m.point l).1 = v}.Subsingleton) :
     (haveI := connectedSpace_gluedCurve_deleteComponent_of_tail htail;
@@ -944,7 +972,7 @@ theorem coe_dualGraphContractTailIso_edgeEquiv_symm_apply
     ((dualGraphContractTailIso g m htail hm).edgeEquiv.symm e : Flag) = e :=
   (rfl)
 
-/-- **Contracting a tail lowers the arithmetic genus by the genus of the tail.** -/
+/-- *Contracting a tail lowers the arithmetic genus by the genus of the tail.* -/
 theorem arithmeticGenus_dualGraph_contractTail (hm : {l | (m.point l).1 = v}.Subsingleton) :
     (haveI := connectedSpace_gluedCurve_deleteComponent_of_tail htail;
       dualGraph (fun i : {i // i ≠ v} ↦ g i) (m.contractTail htail hm)).arithmeticGenus +
@@ -952,10 +980,10 @@ theorem arithmeticGenus_dualGraph_contractTail (hm : {l | (m.point l).1 = v}.Sub
   rw [(dualGraphContractTailIso g m htail hm).arithmeticGenus_eq]
   exact DualGraph.arithmeticGenus_contractTail _
 
-/-- **Forgetting a mark and contracting a rational tail preserves stability.** If the dual graph of
-the curve with marks labelled by `Option L` is stable, forgetting the mark `none` and contracting a
-tail of genus label zero carrying at most one of the remaining marks gives a curve whose dual graph,
-with the restricted genus labels, is stable. -/
+/-- *Forgetting a mark and contracting a rational tail preserves stability.* If the dual graph of
+the curve with marks labelled by {lean}`Option L` is stable, forgetting the mark {name}`none` and
+contracting a tail of genus label zero carrying at most one of the remaining marks gives a curve
+whose dual graph, with the restricted genus labels, is stable. -/
 theorem isStable_dualGraph_contractTail_reindex_some [Fintype L] {m : Marking d (Option L)}
     (hG : (dualGraph g m).IsStable) (hg : g v = 0)
     (hm : {l | ((m.reindex .some).point l).1 = v}.Subsingleton) :
@@ -976,7 +1004,7 @@ variable {p : Fin 2 → Flag × Bool} (hbridge : ∀ q, (flagPoint d q).1 = v �
   (hp : (p 0).1 ≠ (p 1).1)
 
 include hbridge hp in
-/-- **A bridge has valence two** in the dual graph. -/
+/-- *A bridge has valence two* in the dual graph. -/
 theorem valence_dualGraph_of_bridge : (dualGraph g m).valence v = 2 := by
   rw [valence_dualGraph, flagPointSet_eq_range,
     ncard_preimage_sigmaMk_range (flagPoint_injective d).injOn]
@@ -986,7 +1014,7 @@ theorem valence_dualGraph_of_bridge : (dualGraph g m).valence v = 2 := by
   rw [this, ncard_pair fun h ↦ hp (congrArg Prod.fst h)]
 
 include hbridge hp in
-/-- **A bridge carries no loop** in the dual graph: no node has both branches on it. -/
+/-- *A bridge carries no loop* in the dual graph: no node has both branches on it. -/
 theorem forall_endpoint_one_ne_of_bridge :
     ∀ f, (dualGraph g m).endpoint f 0 = v → (dualGraph g m).endpoint f 1 ≠ v := by
   intro f h₀ h₁
@@ -1021,9 +1049,9 @@ theorem sym2_bridgeNeighbor_dualGraph :
     (fun h ↦ hp (Prod.ext_iff.mp h).1), endpoint_dualGraph_finTwoEquiv_symm_rev,
     endpoint_dualGraph_finTwoEquiv_symm_rev]
 
-/-- **The dual graph of the contracted curve is the contracted dual graph.** The isomorphism is
+/-- *The dual graph of the contracted curve is the contracted dual graph.* The isomorphism is
 the identity on the remaining components and on the remaining flag pairs, and sends the new node
-`none` to the new edge `none`. -/
+{name}`none` to the new edge {name}`none`. -/
 def dualGraphContractBridgeIso (hm : ∀ l, (m.point l).1 ≠ v) :
     (haveI := connectedSpace_gluedCurve_contractBridge hbridge hp;
       dualGraph (fun i : {i // i ≠ v} ↦ g i) (m.contractBridge hbridge hp hm)).Iso
@@ -1061,7 +1089,7 @@ theorem dualGraphContractBridgeIso_edgeEquiv_some (hm : ∀ l, (m.point l).1 ≠
       some ⟨f, by simpa [Fin.forall_fin_two] using f.property⟩ :=
   (rfl)
 
-/-- **Contracting a bridge lowers the arithmetic genus by the genus of the bridge.** -/
+/-- *Contracting a bridge lowers the arithmetic genus by the genus of the bridge.* -/
 theorem arithmeticGenus_dualGraph_contractBridge (hm : ∀ l, (m.point l).1 ≠ v) :
     (haveI := connectedSpace_gluedCurve_contractBridge hbridge hp;
       dualGraph (fun i : {i // i ≠ v} ↦ g i) (m.contractBridge hbridge hp hm)).arithmeticGenus +
@@ -1069,10 +1097,10 @@ theorem arithmeticGenus_dualGraph_contractBridge (hm : ∀ l, (m.point l).1 ≠ 
   rw [(dualGraphContractBridgeIso g m hbridge hp hm).arithmeticGenus_eq]
   exact DualGraph.arithmeticGenus_contractBridge _ _ _
 
-/-- **Forgetting a mark and contracting a rational bridge preserves stability.** If the dual graph
-of the curve with marks labelled by `Option L` is stable, forgetting the mark `none` and contracting
-a bridge of genus label zero carrying none of the remaining marks gives a curve whose dual graph,
-with the restricted genus labels, is stable. -/
+/-- *Forgetting a mark and contracting a rational bridge preserves stability.* If the dual graph of
+the curve with marks labelled by {lean}`Option L` is stable, forgetting the mark {name}`none` and
+contracting a bridge of genus label zero carrying none of the remaining marks gives a curve whose
+dual graph, with the restricted genus labels, is stable. -/
 theorem isStable_dualGraph_contractBridge_reindex_some [Fintype L] {m : Marking d (Option L)}
     (hG : (dualGraph g m).IsStable) (hg : g v = 0)
     (hm : ∀ l, ((m.reindex .some).point l).1 ≠ v) :

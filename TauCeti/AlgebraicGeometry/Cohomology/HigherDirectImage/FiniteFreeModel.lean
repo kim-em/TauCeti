@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 import TauCeti.Algebra.Homology.ModuleCat.FreeLocalization
 
+set_option doc.verso true
+
 /-!
 # Local finite free cohomology models
 
@@ -21,7 +23,7 @@ Cartesian base change and each degree separately.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5.
+* D. Mumford, _Abelian Varieties_, §5.
 * [The Stacks Project, Lemma 0B91](https://stacks.math.columbia.edu/tag/0B91).
 -/
 

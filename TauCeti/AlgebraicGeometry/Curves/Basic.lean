@@ -17,6 +17,8 @@ import TauCeti.AlgebraicGeometry.Normalization.Finite
 import TauCeti.AlgebraicGeometry.Scheme.IntegrallyClosed
 import TauCeti.RingTheory.DiscreteValuationRing.IntegrallyClosed
 
+set_option doc.verso true
+
 /-!
 # Proper integral curves over a field
 
@@ -36,9 +38,9 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry.Scheme
 
-/-- An integral scheme of dimension one, locally of finite type over a field `k`, has a point other
-than the generic point whose local ring is a discrete valuation ring: the ring of sections of a
-nonempty affine open is N-1, so it becomes integrally closed after inverting a nonzero element. -/
+/-- An integral scheme of dimension one, locally of finite type over a field {lean}`k`, has a point
+other than the generic point whose local ring is a discrete valuation ring: the ring of sections of
+a nonempty affine open is N-1, so it becomes integrally closed after inverting a nonzero element. -/
 theorem exists_ne_genericPoint_isDiscreteValuationRing (k : Type u) [Field k]
     {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsIntegral X] [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hX : topologicalKrullDim X = 1) :
@@ -82,8 +84,8 @@ theorem isCurveOver_iff : X.IsCurveOver k ↔
 
 open Order TauCeti in
 variable (k) in
-/-- A proper integral scheme over a field `k` of Krull dimension at most one is either a curve
-over `k` or, being a point, finite over `k`. -/
+/-- A proper integral scheme over a field {lean}`k` of Krull dimension at most one is either a curve
+over {lean}`k` or, being a point, finite over {lean}`k`. -/
 theorem isCurveOver_or_isFinite_of_topologicalKrullDim_le_one [IsIntegral X]
     [IsProper (X ↘ Spec (.of k))] (hX : topologicalKrullDim X ≤ 1) :
     X.IsCurveOver k ∨ IsFinite (X ↘ Spec (.of k)) := by
@@ -99,7 +101,7 @@ theorem isCurveOver_or_isFinite_of_topologicalKrullDim_le_one [IsIntegral X]
       LocallyQuasiFinite.of_finite_preimage_singleton (X ↘ Spec (.of k)) fun _ ↦ Set.toFinite _
     exact .inr (.of_locallyQuasiFinite _)
 
-/-- The function field of a curve over `k` is an algebraic function field of one variable. -/
+/-- The function field of a curve over {lean}`k` is an algebraic function field of one variable. -/
 theorem IsCurveOver.isFunctionField [X.IsCurveOver k] :
     TauCeti.IsFunctionField k X.functionField := by
   exact (TauCeti.AlgebraicGeometry.isFunctionField_functionField_iff k).2
@@ -138,9 +140,9 @@ theorem IsCurveOver.valuativeCriterion_existence [X.IsCurveOver k] :
     (inferInstance : UniversallyClosed (X ↘ Spec (.of k)))).1
 
 variable (k X) in
-/-- **The local rings of a regular proper curve are valuation rings**: for a curve `X` over `k`
-whose codimension-one local rings are discrete valuation rings, the local ring at the generic point
-is the function field, and every other point has codimension one. -/
+/-- *The local rings of a regular proper curve are valuation rings*: for a curve {lean}`X` over
+{lean}`k` whose codimension-one local rings are discrete valuation rings, the local ring at the
+generic point is the function field, and every other point has codimension one. -/
 theorem IsCurveOver.valuationRing_stalk [X.IsCurveOver k]
     [∀ y : TauCeti.AlgebraicGeometry.CodimensionOnePoint X,
       IsDiscreteValuationRing (X.presheaf.stalk (y : X))] (p : X) :
@@ -149,9 +151,9 @@ theorem IsCurveOver.valuationRing_stalk [X.IsCurveOver k]
     (IsCurveOver.topologicalKrullDim_eq_one k).le p
 
 variable (k) in
-/-- **A rational point of a curve has codimension one.** The image of a section of the structure
-morphism of a curve over `k` is a closed point; it is not the generic point, since the curve has
-dimension one, so it has coheight one. -/
+/-- *A rational point of a curve has codimension one.* The image of a section of the structure
+morphism of a curve over {lean}`k` is a closed point; it is not the generic point, since the curve
+has dimension one, so it has coheight one. -/
 theorem IsCurveOver.coheight_section_eq_one [X.IsCurveOver k] {s : Spec (.of k) ⟶ X}
     (hs : s ≫ (X ↘ Spec (.of k)) = 𝟙 _) :
     Order.coheight (s (IsLocalRing.closedPoint k)) = 1 := by

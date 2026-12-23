@@ -7,57 +7,63 @@ module
 
 public import TauCeti.AlgebraicGeometry.Compactification.Dynamical.Identity
 import TauCeti.AlgebraicGeometry.IdealSheaf.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composites and iterates of dynamical compactifications
 
-The composite of two correspondences `(p₁, p₂)` from `C` and `(q₁, q₂)` from `C'` on `X` is the
-fibre product of `p₂` and `q₁`, with its first projection followed by `p₁` and its second projection
-followed by `q₂`. If both have dynamical compactifications with the same space `Xbar` and the same
-boundaries, the fibre product of the second projection of the first and the first projection of the
-second is a dynamical compactification of the composite, with the same space and boundaries.
+The composite of two correspondences $`(p_1, p_2)` from $`C` and $`(q_1, q_2)` from $`C'` on $`X` is
+the fibre product of $`p_2` and $`q_1`, with its first projection followed by $`p_1` and its second
+projection followed by $`q_2`. If both have dynamical compactifications with the same space
+{name (full := TauCeti.Compactification.Xbar)}`Xbar` and the same boundaries, the fibre product of
+the second projection of the first and the first projection of the second is a dynamical
+compactification of the composite, with the same space and boundaries.
 
 This uses the dynamics. Without it, the fibre product of two compactified correspondences need not
-compactify the composite, since a point whose two outer projections lie in `X` can have its middle
-projection on the boundary of `Xbar`. Here the middle projection of such a point lies on neither
-`D⁺`, which the first correspondence expands, nor `D⁻`, which the second contracts, so it lies
-in `X`.
+compactify the composite, since a point whose two outer projections lie in $`X` can have its middle
+projection on the boundary of {name (full := TauCeti.Compactification.Xbar)}`Xbar`. Here the middle
+projection of such a point lies on neither $`D^+`, which the first correspondence expands, nor
+$`D^-`, which the second contracts, so it lies in $`X`.
 
 The composite of two strict dynamical compactifications is strict, and the exponents of the
 ideal-power inequalities multiply. The composite is compact as soon as one of the two is. The
-iterates of a dynamical compactification, starting from the identity correspondence of `X`, are
-dynamical compactifications with the same space and boundaries, and those for `n ≠ 0` are strict or
-compact if the given one is. The iterate for `n + 1` is the fibre product of the iterate for `n`
-with the given one, which is isomorphic to their composite.
+iterates of a dynamical compactification, starting from the identity correspondence of $`X`, are
+dynamical compactifications with the same space and boundaries, and those for $`n \ne 0` are strict
+or compact if the given one is. The iterate for $`n + 1` is the fibre product of the iterate for
+$`n` with the given one, which is isomorphic to their composite.
 
 ## Main definitions
 
-* `TauCeti.DynamicalCompactification.composite`: the composite of two dynamical compactifications.
-  The boundaries of the second may be given on another compactification of `X`, as pullbacks of
-  those of the first.
-* `TauCeti.DynamicalCompactification.iterate`: the iterates of a dynamical compactification.
-* `TauCeti.DynamicalCompactification.iterateSuccIso`: the iterate for `n + 1` is isomorphic to the
-  composite of the iterate for `n` with the given one, as a span over the compactified space.
+* {forward}`TauCeti.DynamicalCompactification.composite`: the composite of two dynamical
+  compactifications. The boundaries of the second may be given on another compactification of $`X`,
+  as pullbacks of those of the first.
+* {forward}`TauCeti.DynamicalCompactification.iterate`: the iterates of a dynamical
+  compactification.
+* {forward}`TauCeti.DynamicalCompactification.iterateSuccIso`: the iterate for $`n + 1` is
+  isomorphic to the composite of the iterate for $`n` with the given one, as a span over the
+  compactified space.
 
 ## Main results
 
-* `TauCeti.DynamicalCompactification.IsStrictDynamical.composite`,
-  `TauCeti.DynamicalCompactification.IsStrictDynamical.iterate`: composites and iterates of strict
-  dynamical compactifications are strict.
-* `TauCeti.DynamicalCompactification.IsCompactDynamical.composite_left`,
-  `TauCeti.DynamicalCompactification.IsCompactDynamical.composite_right`,
-  `TauCeti.DynamicalCompactification.IsCompactDynamical.iterate`: a composite with a compact factor
-  is compact, and so are the iterates of a compact dynamical compactification.
-* `TauCeti.DynamicalCompactification.composite_positive_pow_le`,
-  `TauCeti.DynamicalCompactification.composite_negative_pow_le`: the ideal-power inequalities for a
-  composite, with the products of the exponents.
-* `TauCeti.DynamicalCompactification.iterate_positive_pow_le`,
-  `TauCeti.DynamicalCompactification.iterate_negative_pow_le`: the ideal-power inequalities for the
-  `n`-th iterate, with the `n`-th powers of the exponents.
+* {forward}`TauCeti.DynamicalCompactification.IsStrictDynamical.composite`,
+  {forward}`TauCeti.DynamicalCompactification.IsStrictDynamical.iterate`: composites and iterates of
+  strict dynamical compactifications are strict.
+* {forward}`TauCeti.DynamicalCompactification.IsCompactDynamical.composite_left`,
+  {forward}`TauCeti.DynamicalCompactification.IsCompactDynamical.composite_right`,
+  {forward}`TauCeti.DynamicalCompactification.IsCompactDynamical.iterate`: a composite with a
+  compact factor is compact, and so are the iterates of a compact dynamical compactification.
+* {forward}`TauCeti.DynamicalCompactification.composite_positive_pow_le`,
+  {forward}`TauCeti.DynamicalCompactification.composite_negative_pow_le`: the ideal-power
+  inequalities for a composite, with the products of the exponents.
+* {forward}`TauCeti.DynamicalCompactification.iterate_positive_pow_le`,
+  {forward}`TauCeti.DynamicalCompactification.iterate_negative_pow_le`: the ideal-power inequalities
+  for the $`n`-th iterate, with the $`n`-th powers of the exponents.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, §2.1.
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, §2.1.
 -/
 
 public section
@@ -72,9 +78,10 @@ namespace TauCeti.DynamicalCompactification
 variable {C C' X S : Scheme.{u}} {f : X ⟶ S} {p₁ p₂ : C ⟶ X} {hp : p₁ ≫ f = p₂ ≫ f}
   {q₁ q₂ : C' ⟶ X} {hq : q₁ ≫ f = q₂ ≫ f}
 
-/-- The interior of a composite is the locus where its two outer projections lie in `X`. The middle
-projection of such a point lies in `X` as well: it is off the positive boundary, which is expanded
-by the first factor, and off the negative boundary, which is contracted by the second. -/
+/-- The interior of a composite is the locus where its two outer projections lie in {lean}`X`. The
+middle projection of such a point lies in {lean}`X` as well: it is off the positive boundary, which
+is expanded by the first factor, and off the negative boundary, which is contracted by the second.
+-/
 private theorem opensRange_pullback_map (A : DynamicalCompactification p₁ p₂ hp)
     {U V E E' : Scheme.{u}} {r : E ⟶ X} {s : E' ⟶ X}
     {a₁ a₂ : U ⟶ A.space.Xbar} {b₁ b₂ : V ⟶ A.space.Xbar} {i : E ⟶ U} {i' : E' ⟶ V}
@@ -118,16 +125,18 @@ theorem strict_of_comap_eq : Compactification.strict f g := by
   rw [Compactification.strict_iff, ← A.boundary, ← B.boundary, ← hpos, ← hneg, ← comap_mul,
     compl_support_comap]
 
-/-- The composite of two dynamical compactifications. Let `A` and `B` compactify correspondences
-`(p₁, p₂)` and `(q₁, q₂)` on `X`, and let `g` be a map from the space of `B` to that of `A` along
-which the boundaries of `A` pull back to those of `B`, for instance the identity if both have the
-same space and boundaries. The composite has the space and the boundaries of `A`, its ambient scheme
-is the fibre product of the second projection of `A` and the first projection of `B` followed by
-`g`, and it compactifies the composite correspondence on the fibre product of `p₂` and `q₁`.
+/-- The composite of two dynamical compactifications. Let {lean}`A` and {lean}`B` compactify
+correspondences $`(p_1, p_2)` and $`(q_1, q_2)` on {lean}`X`, and let {lean}`g` be a map from the
+space of {lean}`B` to that of {lean}`A` along which the boundaries of {lean}`A` pull back to those
+of {lean}`B`, for instance the identity if both have the same space and boundaries. The composite
+has the space and the boundaries of {lean}`A`, its ambient scheme is the fibre product of the second
+projection of {lean}`A` and the first projection of {lean}`B` followed by {lean}`g`, and it
+compactifies the composite correspondence on the fibre product of {lean}`p₂` and {lean}`q₁`.
 
 The same construction for compactified correspondences without dynamics fails, since a point whose
-two outer projections lie in `X` can have its middle projection on the boundary. Here the middle
-projection lies in `X`, because `A` expands the positive and `B` contracts the negative boundary. -/
+two outer projections lie in {lean}`X` can have its middle projection on the boundary. Here the
+middle projection lies in {lean}`X`, because {lean}`A` expands the positive and {lean}`B` contracts
+the negative boundary. -/
 -- The space and the ambient scheme must compute in the types of the projections.
 @[expose, implicit_reducible]
 noncomputable def composite :
@@ -195,9 +204,9 @@ theorem composite_negative : (A.composite B g hpos hneg).negative = A.negative :
 
 variable {A B}
 
-/-- If `(p₁*I⁺) ^ a ≤ (p₂*I⁺) ^ b` for the first of two dynamical compactifications and
-`(q₁*I⁺) ^ a' ≤ (q₂*I⁺) ^ b'` for the second, the composite satisfies the same inequality with the
-exponents `a * a'` and `b * b'`. -/
+/-- If $`(p_1\cdot I^+)^a \le (p_2\cdot I^+)^b` for the first of two dynamical compactifications and
+$`(q_1\cdot I^+)^{a'} \le (q_2\cdot I^+)^{b'}` for the second, the composite satisfies the same
+inequality with the exponents $`a \cdot a'` and $`b \cdot b'`. -/
 theorem composite_positive_pow_le {a b a' b' : ℕ}
     (hA : A.positive.comap A.fst ^ a ≤ A.positive.comap A.snd ^ b)
     (hB : B.positive.comap B.fst ^ a' ≤ B.positive.comap B.snd ^ b') :
@@ -207,9 +216,9 @@ theorem composite_positive_pow_le {a b a' b' : ℕ}
   refine comap_comp_pow_le pullback.condition hA ?_
   rwa [comap_comp, comap_comp, hpos]
 
-/-- If `(p₂*I⁻) ^ a ≤ (p₁*I⁻) ^ b` for the first of two dynamical compactifications and
-`(q₂*I⁻) ^ a' ≤ (q₁*I⁻) ^ b'` for the second, the composite satisfies the same inequality with the
-exponents `a * a'` and `b * b'`. -/
+/-- If $`(p_2\cdot I^-)^a \le (p_1\cdot I^-)^b` for the first of two dynamical compactifications and
+$`(q_2\cdot I^-)^{a'} \le (q_1\cdot I^-)^{b'}` for the second, the composite satisfies the same
+inequality with the exponents $`a \cdot a'` and $`b \cdot b'`. -/
 theorem composite_negative_pow_le {a b a' b' : ℕ}
     (hA : A.negative.comap A.snd ^ a ≤ A.negative.comap A.fst ^ b)
     (hB : B.negative.comap B.snd ^ a' ≤ B.negative.comap B.fst ^ b') :
@@ -260,7 +269,7 @@ section Iterate
 
 variable (A : DynamicalCompactification p₁ p₂ hp)
 
-/-- The interior of an iterate is the locus where its two outer projections lie in `X`. -/
+/-- The interior of an iterate is the locus where its two outer projections lie in {lean}`X`. -/
 theorem opensRange_spanHom_iterate (n : ℕ) : (A.spanHom.iterate n).hom.opensRange =
     ((Span.ofLegs A.fst A.snd).iterate n).l ⁻¹ᵁ A.space.j.opensRange ⊓
       ((Span.ofLegs A.fst A.snd).iterate n).r ⁻¹ᵁ A.space.j.opensRange := by
@@ -272,10 +281,11 @@ theorem opensRange_spanHom_iterate (n : ℕ) : (A.spanHom.iterate n).hom.opensRa
     exact A.opensRange_pullback_map (A.spanHom.iterate n).hom_r.symm A.spanHom.hom_l.symm ih
       A.opensRange_j (support_comap_iterate_r_le A.expanded n) A.contracted
 
-/-- The iterates of a dynamical compactification `A`, with the space and the boundaries of `A`. The
-correspondence and its compactification are the iterates of the spans `(p₁, p₂)` and
-`(A.fst, A.snd)`: the identity correspondence for `n = 0`, and for `n + 1` the fibre product of the
-iterate for `n` with `A`, which is isomorphic to the composite of the two. -/
+/-- The iterates of a dynamical compactification {lean}`A`, with the space and the boundaries of
+{lean}`A`. The correspondence and its compactification are the iterates of the spans $`(p_1, p_2)`
+and {lean}`(A.fst, A.snd)`: the identity correspondence for $`n = 0`, and for $`n + 1` the fibre
+product of the iterate for {lean}`n` with {lean}`A`, which is isomorphic to the composite of the
+two. -/
 -- The space and the ambient scheme must compute in the types of the projections.
 @[expose, implicit_reducible]
 noncomputable def iterate (n : ℕ) :
@@ -296,7 +306,7 @@ noncomputable def iterate (n : ℕ) :
       CorrespondenceCompactification.ofProjections_snd]
     exact support_comap_iterate_l_le A.contracted n
 
-/-- The iterate for `n = 0` is the identity correspondence. -/
+/-- The iterate for $`n = 0` is the identity correspondence. -/
 theorem iterate_zero :
     A.iterate 0 = identity A.space A.positive A.negative A.boundary :=
   rfl
@@ -331,34 +341,34 @@ theorem iterate_positive : (A.iterate n).positive = A.positive :=
 theorem iterate_negative : (A.iterate n).negative = A.negative :=
   rfl
 
-/-- The first projection of the iterate for `n + 1` is the first projection of the fibre product of
-the iterate for `n` with `A`. -/
+/-- The first projection of the iterate for $`n + 1` is the first projection of the fibre product of
+the iterate for {lean}`n` with {lean}`A`. -/
 theorem iterate_succ_fst : (A.iterate (n + 1)).fst =
     pullback.fst ((Span.ofLegs A.fst A.snd).iterate n).r A.fst ≫ (A.iterate n).fst := by
   rw [iterate_fst, iterate_fst]
   -- The left leg of the iterated span for `n + 1` is that of the composite span.
   rfl
 
-/-- The second projection of the iterate for `n + 1` is the second projection of the fibre product
-of the iterate for `n` with `A`. -/
+/-- The second projection of the iterate for $`n + 1` is the second projection of the fibre product
+of the iterate for {lean}`n` with {lean}`A`. -/
 theorem iterate_succ_snd : (A.iterate (n + 1)).snd =
     pullback.snd ((Span.ofLegs A.fst A.snd).iterate n).r A.fst ≫ A.snd := by
   rw [iterate_snd]
   -- The right leg of the iterated span for `n + 1` is that of the composite span.
   rfl
 
-/-- The inclusion of the iterate for `n + 1` is the map of fibre products induced by the inclusions
-of the iterate for `n` and of `A`. -/
+/-- The inclusion of the iterate for $`n + 1` is the map of fibre products induced by the inclusions
+of the iterate for {lean}`n` and of {lean}`A`. -/
 theorem iterate_succ_j : (A.iterate (n + 1)).j = pullback.map _ _ _ _ (A.iterate n).j A.j
     A.space.j (A.spanHom.iterate n).hom_r.symm A.j_fst.symm :=
   -- The inclusion of the iterate is the iterate of the inclusion as a map of spans.
   rfl
 
-/-- The ambient schemes of the iterate for `n + 1` and of the composite of the iterate for `n` with
-`A`, along the identity of the space, are isomorphic as spans over the compactified space, that is,
-over both projections. The isomorphism also commutes with the inclusions of the correspondence
-(`j_iterateSuccIso_hom`), and both have the space and the boundaries of `A`, so the iterate for
-`n + 1` is this composite up to isomorphism. -/
+/-- The ambient schemes of the iterate for $`n + 1` and of the composite of the iterate for
+{lean}`n` with {lean}`A`, along the identity of the space, are isomorphic as spans over the
+compactified space, that is, over both projections. The isomorphism also commutes with the
+inclusions of the correspondence ({forward}`j_iterateSuccIso_hom`), and both have the space and the
+boundaries of {lean}`A`, so the iterate for $`n + 1` is this composite up to isomorphism. -/
 noncomputable def iterateSuccIso :
     Span.ofLegs (A.iterate (n + 1)).fst (A.iterate (n + 1)).snd ≅
       Span.ofLegs ((A.iterate n).composite A (𝟙 A.space) (by simp) (by simp)).fst
@@ -377,8 +387,8 @@ theorem iterateSuccIso_inv_hom : (A.iterateSuccIso n).inv.hom =
     (pullback.congrHom (A.iterate_snd n).symm (Category.comp_id A.fst).symm).inv :=
   (rfl)
 
-/-- The isomorphism between the iterate for `n + 1` and the composite of the iterate for `n` with
-`A` commutes with the inclusions of the correspondence. -/
+/-- The isomorphism between the iterate for $`n + 1` and the composite of the iterate for {lean}`n`
+with {lean}`A` commutes with the inclusions of the correspondence. -/
 theorem j_iterateSuccIso_hom : (A.iterate (n + 1)).j ≫ (A.iterateSuccIso n).hom.hom =
     ((A.iterate n).composite A (𝟙 A.space) (by simp) (by simp)).j := by
   rw [iterate_succ_j, composite_j]
@@ -386,16 +396,16 @@ theorem j_iterateSuccIso_hom : (A.iterate (n + 1)).j ≫ (A.iterateSuccIso n).ho
 
 variable {A}
 
-/-- If `(p₁*I⁺) ^ a ≤ (p₂*I⁺) ^ b` for a dynamical compactification, its `n`-th iterate satisfies
-the same inequality with the exponents `a ^ n` and `b ^ n`. -/
+/-- If $`(p_1\cdot I^+)^a \le (p_2\cdot I^+)^b` for a dynamical compactification, its {lean}`n`-th
+iterate satisfies the same inequality with the exponents $`a^n` and $`b^n`. -/
 theorem iterate_positive_pow_le {a b : ℕ}
     (h : A.positive.comap A.fst ^ a ≤ A.positive.comap A.snd ^ b) :
     A.positive.comap (A.iterate n).fst ^ a ^ n ≤ A.positive.comap (A.iterate n).snd ^ b ^ n := by
   rw [iterate_fst, iterate_snd]
   exact comap_iterate_l_pow_le h n
 
-/-- If `(p₂*I⁻) ^ a ≤ (p₁*I⁻) ^ b` for a dynamical compactification, its `n`-th iterate satisfies
-the same inequality with the exponents `a ^ n` and `b ^ n`. -/
+/-- If $`(p_2\cdot I^-)^a \le (p_1\cdot I^-)^b` for a dynamical compactification, its {lean}`n`-th
+iterate satisfies the same inequality with the exponents $`a^n` and $`b^n`. -/
 theorem iterate_negative_pow_le {a b : ℕ}
     (h : A.negative.comap A.snd ^ a ≤ A.negative.comap A.fst ^ b) :
     A.negative.comap (A.iterate n).snd ^ a ^ n ≤ A.negative.comap (A.iterate n).fst ^ b ^ n := by
@@ -404,7 +414,7 @@ theorem iterate_negative_pow_le {a b : ℕ}
 
 variable {n}
 
-/-- The iterates of a strict dynamical compactification are strict, for `n ≠ 0`. -/
+/-- The iterates of a strict dynamical compactification are strict, for $`n \ne 0`. -/
 theorem IsStrictDynamical.iterate (hA : A.IsStrictDynamical) (hn : n ≠ 0) :
     (A.iterate n).IsStrictDynamical := by
   rw [isStrictDynamical_iff] at hA ⊢
@@ -412,7 +422,7 @@ theorem IsStrictDynamical.iterate (hA : A.IsStrictDynamical) (hn : n ≠ 0) :
   exact ⟨a ^ n, b ^ n, Nat.pow_pos ha, Nat.pow_lt_pow_left hab hn, iterate_positive_pow_le n hpos,
     iterate_negative_pow_le n hneg⟩
 
-/-- The iterates of a compact dynamical compactification are compact, for `n ≠ 0`. -/
+/-- The iterates of a compact dynamical compactification are compact, for $`n \ne 0`. -/
 theorem IsCompactDynamical.iterate (hA : A.IsCompactDynamical) (hn : n ≠ 0) :
     (A.iterate n).IsCompactDynamical := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hn

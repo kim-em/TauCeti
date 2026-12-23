@@ -28,20 +28,25 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.FinitePresentation
 public import TauCeti.AlgebraicGeometry.Morphisms.Modification.Composition
 import TauCeti.RingTheory.Ideal.AffineBlowup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski's lemma for divisorial valuations
 
-Starting with a proper valuation subring `V ⊊ K(X)` and a compatible lift, we repeatedly
-blow up its center (`ZariskiStage`, `zariskiStage`). If `V` is a DVR, the center stalks
-exhaust it (`iSup_stalkSubringOver_zariskiStage`). For a divisorial valuation, some finite
-stage realizes `V` as the stalk at a codimension-one center
-(`exists_zariskiStage_stalkSubringOver_eq_and_ord_eq`). This lets us compare orders of
-vanishing on birational models, a step in comparing discrepancies.
+Starting with a proper valuation subring $`V \subsetneq K(X)` and a compatible lift, we repeatedly
+blow up its center ({forward (full := TauCeti.AlgebraicGeometry.ZariskiStage)}`ZariskiStage`,
+{forward (full := TauCeti.AlgebraicGeometry.zariskiStage)}`zariskiStage`). If $`V` is a DVR, the
+center stalks exhaust it
+({forward (full := TauCeti.AlgebraicGeometry.iSup_stalkSubringOver_zariskiStage)}`iSup_stalkSubringOver_zariskiStage`).
+For a divisorial valuation, some finite stage realizes $`V` as the stalk at a codimension-one center
+({forward (full := TauCeti.AlgebraicGeometry.exists_zariskiStage_stalkSubringOver_eq_and_ord_eq)}`exists_zariskiStage_stalkSubringOver_eq_and_ord_eq`).
+This lets us compare orders of vanishing on birational models, a step in comparing discrepancies.
 
 ## References
 
-* János Kollár and Shigefumi Mori, *Birational Geometry of Algebraic Varieties*, Lemma 2.45.
+* János Kollár and Shigefumi Mori, _Birational Geometry of Algebraic Varieties_, Lemma 2.45.
 -/
 
 public section
@@ -54,20 +59,23 @@ open Scheme.Hom
 
 universe u
 
-/-- A blowup tower of length `n` over `X` equipped with a compatible lift from `Spec V`.
-The Zariski sequence chooses each successive blowup using the center of this lift. -/
+/-- A blowup tower of length {lean}`n` over {lean}`X` equipped with a compatible lift from
+$`\operatorname{Spec} V`. The Zariski sequence chooses each successive blowup using the center of
+this lift. -/
 structure ZariskiStage (X : Scheme.{u}) [IsIntegral X] (V : ValuationSubring X.functionField)
     (n : ℕ) where
-  /-- The scheme at stage `n`. -/
+  /-- The scheme at stage {lean}`n`. -/
   scheme : Scheme.{u}
   [isIntegral : IsIntegral scheme]
   [isLocallyNoetherian : IsLocallyNoetherian scheme]
-  /-- The blowup tower of length `n` from `scheme` down to `X`. -/
+  /-- The blowup tower of length {lean}`n` from
+  {name (full := TauCeti.AlgebraicGeometry.ZariskiStage.scheme)}`scheme` down to {lean}`X`. -/
   tower : BlowupTower X n scheme
   [isModification : IsModification tower.toBase]
-  /-- The valuative lift `Spec V ⟶ scheme`. -/
+  /-- The valuative lift $`\operatorname{Spec} V \to \mathrm{scheme}`. -/
   lift : Spec (.of V) ⟶ scheme
-  /-- Compatibility of `lift` with the generic point map `fromBaseFunctionField`. -/
+  /-- Compatibility of {name (full := TauCeti.AlgebraicGeometry.ZariskiStage.lift)}`lift` with the
+  generic point map {name}`fromBaseFunctionField`. -/
   lift_fromBase :
     Spec.map (CommRingCat.ofHom (algebraMap V X.functionField)) ≫ lift =
       fromBaseFunctionField tower.toBase
@@ -79,7 +87,8 @@ namespace ZariskiStage
 
 variable {X : Scheme.{u}} [IsIntegral X] {V : ValuationSubring X.functionField} {n : ℕ}
 
-/-- The center of `V` at stage `S`: the image of the closed point of `Spec V`. -/
+/-- The center of {lean}`V` at stage {lean}`S`: the image of the closed point of
+$`\operatorname{Spec} V`. -/
 noncomputable def center (S : ZariskiStage X V n) : S.scheme :=
   S.lift (closedPoint (CommRingCat.of V))
 
@@ -87,7 +96,7 @@ noncomputable def center (S : ZariskiStage X V n) : S.scheme :=
 theorem center_def (S : ZariskiStage X V n) : S.center = S.lift (closedPoint (CommRingCat.of V)) :=
   (rfl)
 
-/-- The vanishing ideal sheaf of the closure of the center at stage `S`. -/
+/-- The vanishing ideal sheaf of the closure of the center at stage {lean}`S`. -/
 noncomputable def centerIdeal (S : ZariskiStage X V n) : S.scheme.IdealSheafData :=
   Scheme.IdealSheafData.vanishingIdeal ⟨closure {S.center}, isClosed_closure⟩
 
@@ -114,7 +123,7 @@ theorem ringKrullDim_stalk_center_pos (hV : V ≠ ⊤) (S : ZariskiStage X V n) 
   ringKrullDim_pos_of_lift (V := V.toSubring) S.tower.toBase S.lift S.lift_fromBase (fun h ↦
       hV (ValuationSubring.toSubring_injective (h.trans ValuationSubring.toSubring_top.symm)))
 
-/-- The support of the center ideal is not the whole scheme when `V ≠ ⊤`. -/
+/-- The support of the center ideal is not the whole scheme when $`V \ne \top`. -/
 lemma centerIdeal_support_ne_top (hV : V ≠ ⊤) (S : ZariskiStage X V n) :
     S.centerIdeal.support ≠ ⊤ :=
   Scheme.IdealSheafData.support_vanishingIdeal_closure_singleton_ne_top
@@ -126,7 +135,7 @@ theorem stalkSubringOver_le (S : ZariskiStage X V n) :
   rw [center_def]
   exact stalkSubringOver_le_of_lift (V := V.toSubring) S.tower.toBase S.lift S.lift_fromBase
 
-/-- Units of `V` in the center stalk subring have inverses there. -/
+/-- Units of {lean}`V` in the center stalk subring have inverses there. -/
 theorem inv_mem_stalkSubringOver_of_isUnit (S : ZariskiStage X V n) {x : X.functionField}
     (hx : x ∈ S.tower.toBase.stalkSubringOver S.center)
     (hu : IsUnit (⟨x, S.stalkSubringOver_le hx⟩ : V)) :
@@ -288,12 +297,12 @@ namespace ZariskiStage
 
 variable {X : Scheme.{u}} [IsIntegral X] {V : ValuationSubring X.functionField} {n : ℕ}
 
-/-- The blowup of the center ideal is integral when `V ≠ ⊤`. -/
+/-- The blowup of the center ideal is integral when $`V \ne \top`. -/
 theorem isIntegral_blowup (hV : V ≠ ⊤) (S : ZariskiStage X V n) :
     IsIntegral S.centerIdeal.blowup :=
   S.centerIdeal.isIntegral_blowup (S.centerIdeal_support_ne_top hV)
 
-/-- Blowing up the center ideal gives a modification when `V ≠ ⊤`. -/
+/-- Blowing up the center ideal gives a modification when $`V \ne \top`. -/
 theorem isModification_blowupToBase (hV : V ≠ ⊤) (S : ZariskiStage X V n) :
     IsModification S.centerIdeal.blowupToBase :=
   Scheme.IdealSheafData.isModification_blowupToBase_of_irreducibleSpace
@@ -344,7 +353,8 @@ private theorem exists_next_lift (hV : V ≠ ⊤) (S : ZariskiStage X V n) :
   exact exists_div_mem_stalkSubringOver_aux S hU hyU φ hcoe hiff S.centerIdeal.blowupToBase m
     hm_base ha₀_ne hdiv_img
 
-/-- The valuative lift `Spec V ⟶ S.centerIdeal.blowup` to the blowup of the center ideal. -/
+/-- The valuative lift {lean}`Spec (.of V) ⟶ S.centerIdeal.blowup` to the blowup of the center
+ideal. -/
 noncomputable def nextLift (hV : V ≠ ⊤) (S : ZariskiStage X V n) :
     Spec (.of V) ⟶ S.centerIdeal.blowup := by
   exact (exists_next_lift hV S).choose
@@ -372,7 +382,7 @@ theorem hasDivisionStep_stalkSubringOver_nextLift (hV : V ≠ ⊤) (S : ZariskiS
         (S.nextLift hV (closedPoint (CommRingCat.of V)))) :=
   (exists_next_lift hV S).choose_spec.2.2
 
-/-- Advance one step in the Zariski center-blowup tower by blowing up `S.centerIdeal`. -/
+/-- Advance one step in the Zariski center-blowup tower by blowing up {lean}`S.centerIdeal`. -/
 -- The public next_tower and next_lift statements require the successor scheme to reduce.
 @[expose] noncomputable def next (hV : V ≠ ⊤) (S : ZariskiStage X V n) :
     ZariskiStage X V (n + 1) := by
@@ -423,7 +433,7 @@ theorem stalkSubringOver_next (hV : V ≠ ⊤) (S : ZariskiStage X V n) :
       stalkSubringOver (S.centerIdeal.blowupToBase ≫ S.tower.toBase) (S.next hV).center := by
   exact stalkSubringOver_congr (S.next_toBase hV) _
 
-/-- Monotonicity of `stalkSubringOver` from stage `S` to `S.next`. -/
+/-- Monotonicity of {name}`stalkSubringOver` from stage {lean}`S` to {lean}`S.next`. -/
 theorem stalkSubringOver_le_next (hV : V ≠ ⊤) (S : ZariskiStage X V n) :
     stalkSubringOver S.tower.toBase S.center ≤
       stalkSubringOver (S.next hV).tower.toBase (S.next hV).center := by
@@ -433,9 +443,9 @@ theorem stalkSubringOver_le_next (hV : V ≠ ⊤) (S : ZariskiStage X V n) :
   exact stalkSubringOver_le_comp S.tower.toBase S.centerIdeal.blowupToBase
     (S.blowupToBase_next_center hV)
 
-/-- **Blowup division property.** Some nonzero `t` in the center stalk of `S` is a nonunit
-of `V` and satisfies `b / t` in the center stalk of `S.next` for every `b` in the center stalk of
-`S` that is a nonunit of `V`. -/
+/-- *Blowup division property.* Some nonzero $`t` in the center stalk of {lean}`S` is a nonunit of
+{lean}`V` and satisfies $`b / t` in the center stalk of {lean}`S.next` for every $`b` in the center
+stalk of {lean}`S` that is a nonunit of {lean}`V`. -/
 theorem hasDivisionStep_stalkSubringOver_next (hV : V ≠ ⊤) (S : ZariskiStage X V n) :
     V.HasDivisionStep S.stalkSubringOver_le
       (stalkSubringOver (S.next hV).tower.toBase (S.next hV).center) := by
@@ -444,7 +454,7 @@ theorem hasDivisionStep_stalkSubringOver_next (hV : V ≠ ⊤) (S : ZariskiStage
 
 end ZariskiStage
 
-/-- The Zariski sequence of center blowups starting from `(X, l₀)`. -/
+/-- The Zariski sequence of center blowups starting from $`(X, l_0)`. -/
 -- Stage-zero equalities compare dependent towers and lifts over X by definitional equality.
 @[expose] noncomputable def zariskiStage (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
     (V : ValuationSubring X.functionField) (hV : V ≠ ⊤)
@@ -467,16 +477,16 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
   (hl₀ : Spec.map (CommRingCat.ofHom (algebraMap V X.functionField)) ≫ l₀ =
     AlgebraicGeometry.Scheme.fromSpecFunctionField X)
 
-/-- Stage `0` of the Zariski sequence is the base scheme `X`. -/
+/-- Stage $`0` of the Zariski sequence is the base scheme {lean}`X`. -/
 @[simp]
 theorem zariskiStage_zero_scheme : (zariskiStage X V hV l₀ hl₀ 0).scheme = X := (rfl)
 
-/-- Stage `0` of the Zariski sequence has the empty blowup tower. -/
+/-- Stage $`0` of the Zariski sequence has the empty blowup tower. -/
 @[simp]
 theorem zariskiStage_zero_tower :
     (zariskiStage X V hV l₀ hl₀ 0).tower = BlowupTower.nil := (rfl)
 
-/-- Stage `0` of the Zariski sequence carries the initial valuative lift `l₀`. -/
+/-- Stage $`0` of the Zariski sequence carries the initial valuative lift {lean}`l₀`. -/
 @[simp]
 theorem zariskiStage_zero_lift :
     (zariskiStage X V hV l₀ hl₀ 0).lift = l₀ := (rfl)
@@ -491,7 +501,7 @@ theorem zariskiStage_zero_center :
 theorem zariskiStage_zero_toBase :
     (zariskiStage X V hV l₀ hl₀ 0).tower.toBase = 𝟙 X := BlowupTower.toBase_nil
 
-/-- Stage `n + 1` of the Zariski sequence is the successor of stage `n`. -/
+/-- Stage $`n + 1` of the Zariski sequence is the successor of stage {lean}`n`. -/
 @[simp]
 theorem zariskiStage_succ (n : ℕ) :
     zariskiStage X V hV l₀ hl₀ (n + 1) = (zariskiStage X V hV l₀ hl₀ n).next hV := (rfl)
@@ -511,7 +521,7 @@ theorem stalkSubringOver_zariskiStage_monotone :
         (zariskiStage X V hV l₀ hl₀ n).center) :=
   monotone_nat_of_le_succ fun n ↦ (zariskiStage X V hV l₀ hl₀ n).stalkSubringOver_le_next hV
 
-/-- For a DVR `V`, the union of center local rings along the tower is `V`. -/
+/-- For a DVR {lean}`V`, the union of center local rings along the tower is {lean}`V`. -/
 theorem iSup_stalkSubringOver_zariskiStage [IsDiscreteValuationRing V] :
     ⨆ n, stalkSubringOver (zariskiStage X V hV l₀ hl₀ n).tower.toBase
         (zariskiStage X V hV l₀ hl₀ n).center =
@@ -558,11 +568,10 @@ private theorem exists_zariskiStage_stalkSubringOver_eq [IsLocallyNoetherian X]
         rw [stalkSubringOver_zariskiStage_zero, divisorialCenterLift_closedPoint])))⟩
     (exists_eq_div_sectionToBaseFunctionField_of_mem_divisorialValuationSubring f hW hηW)
 
-/-- **Zariski's lemma (Kollár–Mori, Lemma 2.45).** For a dominant locally of finite type birational
-`f : Y ⟶ X` of integral schemes with `X` locally Noetherian, and a DVR stalk `η : Y`, iteratively
-blowing up the center reaches, after finitely many steps, a stage with
-codimension-one center, DVR stalk `V`, and matching order of
-vanishing. -/
+/-- *Zariski's lemma (Kollár–Mori, Lemma 2.45).* For a dominant locally of finite type birational
+$`f : Y \longrightarrow X` of integral schemes with {lean}`X` locally Noetherian, and a DVR stalk
+$`\eta : Y`, iteratively blowing up the center reaches, after finitely many steps, a stage with
+codimension-one center, DVR stalk $`V`, and matching order of vanishing. -/
 theorem exists_zariskiStage_stalkSubringOver_eq_and_ord_eq
     [IsLocallyNoetherian X] [LocallyOfFiniteType f]
     (η : Y) [IsDiscreteValuationRing (Y.presheaf.stalk η)] :

@@ -14,55 +14,66 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.Forms.Adjunction
 import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Bilinear
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.EulerCharacteristic
 import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjunction formula on a surface without the canonical class
 
-Let `X` be an integral projective scheme of dimension at most two over a field `k`, with factorial
-local rings, and let `C = V(I)` be an effective Cartier divisor on `X`, with class
-`c = [𝒪_X(C)]` in the Picard group. The ideal sequence `0 → 𝒪_X(-C) → 𝒪_X → 𝒪_C → 0` gives
-`χ(C, 𝒪_C) = χ(𝒪_X) - χ(c⁻¹)`, and the Euler characteristic of line bundles on `X` is the
-numerical polynomial `2χ(a) = 2χ(1) + a · a + λ(a)` of `Chow.two_mul_eulerCharBelow`, with additive
-linear part `λ(a) = χ(a) - χ(a⁻¹)` (`Chow.eulerCharLinearForm`). Together they give the
-**adjunction formula without the canonical class**:
+Let $`X` be an integral projective scheme of dimension at most two over a field $`k`, with factorial
+local rings, and let $`C = V(I)` be an effective Cartier divisor on $`X`, with class
+$`c = [\mathcal{O}_X(C)]` in the Picard group. The ideal sequence
+$`0 \to \mathcal{O}_X(-C) \to \mathcal{O}_X \to \mathcal{O}_C \to 0` gives
+$`\chi(C, \mathcal{O}_C) = \chi(\mathcal{O}_X) - \chi(c^{-1})`, and the Euler characteristic of line
+bundles on $`X` is the numerical polynomial $`2\chi(a) = 2\chi(1) + a \cdot a + \lambda(a)` of
+{name (full := TauCeti.AlgebraicGeometry.Chow.two_mul_eulerCharBelow)}`Chow.two_mul_eulerCharBelow`,
+with additive linear part $`\lambda(a) = \chi(a) - \chi(a^{-1})`
+({name (full := TauCeti.AlgebraicGeometry.Chow.eulerCharLinearForm)}`Chow.eulerCharLinearForm`).
+Together they give the *adjunction formula without the canonical class*:
 
-`2χ(C, 𝒪_C) = λ(c) - c · c`,
+$`2\chi(C, \mathcal{O}_C) = \lambda(c) - c \cdot c`,
 
-and, when the global functions on `C` are the constants, `2p_a(C) - 2 = c · c - λ(c)` for the
-arithmetic genus `p_a(C) = dim_k H¹(C, 𝒪_C)`. The curve `C` may be singular, reducible or
-nonreduced, and no smoothness of `X` is used.
+and, when the global functions on $`C` are the constants, $`2p_a(C) - 2 = c \cdot c - \lambda(c)`
+for the arithmetic genus $`p_a(C) = \dim_k H^1(C, \mathcal{O}_C)`. The curve $`C` may be singular,
+reducible or nonreduced, and no smoothness of $`X` is used.
 
-On a smooth projective surface, surface Riemann–Roch identifies `λ(a)` with `-(a · K)` for the
-canonical class `K`, and the formula becomes the adjunction formula `2p_a(C) - 2 = C · (C + K)`
-(Hartshorne, *Algebraic Geometry*, V, Exercise 1.3). Conversely, for any class `κ` the adjunction
-formula with `κ` in place of `K` holds exactly when `λ(c) = -(c · κ)`, the linear part of
-Riemann–Roch for `c` (`Chow.two_mul_genus_sub_two_eq_classIntersectionNumber_mul_iff`).
+On a smooth projective surface, surface Riemann–Roch identifies $`\lambda(a)` with $`-(a \cdot K)`
+for the canonical class $`K`, and the formula becomes the adjunction formula
+$`2p_a(C) - 2 = C \cdot (C + K)` (Hartshorne, _Algebraic Geometry_, V, Exercise 1.3). Conversely,
+for any class $`\kappa` the adjunction formula with $`\kappa` in place of $`K` holds exactly when
+$`\lambda(c) = -(c \cdot \kappa)`, the linear part of Riemann–Roch for $`c`
+({forward (full := TauCeti.AlgebraicGeometry.Chow.two_mul_genus_sub_two_eq_classIntersectionNumber_mul_iff)}`Chow.two_mul_genus_sub_two_eq_classIntersectionNumber_mul_iff`).
 
 ## Main declarations
 
-* `Chow.two_mul_eulerCharBelow_subscheme`: `2χ(C, 𝒪_C) = λ(c) - c · c`.
-* `Chow.two_mul_genus_sub_two`: `2p_a(C) - 2 = c · c - λ(c)` when `dim_k H⁰(C, 𝒪_C) = 1`.
-* `Chow.two_mul_genus_sub_two_eq_classIntersectionNumber_mul_iff`: the adjunction formula
-  `2p_a(C) - 2 = c · (c κ)` for a class `κ` is equivalent to `λ(c) = -(c · κ)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.two_mul_eulerCharBelow_subscheme)}`Chow.two_mul_eulerCharBelow_subscheme`:
+  $`2\chi(C, \mathcal{O}_C) = \lambda(c) - c \cdot c`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.two_mul_genus_sub_two)}`Chow.two_mul_genus_sub_two`:
+  $`2p_a(C) - 2 = c \cdot c - \lambda(c)` when $`\dim_k H^0(C, \mathcal{O}_C) = 1`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.two_mul_genus_sub_two_eq_classIntersectionNumber_mul_iff)}`Chow.two_mul_genus_sub_two_eq_classIntersectionNumber_mul_iff`:
+  the adjunction formula $`2p_a(C) - 2 = c \cdot (c \kappa)` for a class $`\kappa` is equivalent to
+  $`\lambda(c) = -(c \cdot \kappa)`.
 
 ## Smooth surfaces
 
-For an integral effective Cartier curve `C` on a smooth projective integral surface `X`, with
-only constant global functions on `C`, adjunction is equivalent to the surface Riemann–Roch
-formula for the ideal line bundle `𝒪_X(-C)`. For a smooth geometrically connected curve, the
-determinant of its conormal sequence identifies the restriction of `𝒪_X(C) ⊗ ω_X` with its
-canonical bundle. Taking degrees proves `2g(C) - 2 = C · C + C · K_X`
-(`IsEffectiveCartier.two_mul_genus_sub_two_eq_classIntersectionNumber`).
+For an integral effective Cartier curve $`C` on a smooth projective integral surface $`X`, with only
+constant global functions on $`C`, adjunction is equivalent to the surface Riemann–Roch formula for
+the ideal line bundle $`\mathcal{O}_X(-C)`. For a smooth geometrically connected curve, the
+determinant of its conormal sequence identifies the restriction of
+$`\mathcal{O}_X(C) \otimes \omega_X` with its canonical bundle. Taking degrees proves
+$`2g(C) - 2 = C \cdot C + C \cdot K_X`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.two_mul_genus_sub_two_eq_classIntersectionNumber)}`IsEffectiveCartier.two_mul_genus_sub_two_eq_classIntersectionNumber`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Proposition 1.5 and Exercise 1.3.
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Proposition 1.5 and Exercise 1.3.
 * [The Stacks Project, Lemma 33.45.1, Tag 0BEM](https://stacks.math.columbia.edu/tag/0BEM).
-* The comparison of adjunction with Riemann–Roch for the class of the curve follows
-  `two_mul_genus_sub_two_eq_intersection_iff_riemannRoch` in
-  [QPainleve's adjunction file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/Adjunction.lean)
-  (Apache-2.0), which states it for the canonical bundle of a smooth surface. The comparison
-  with surface Riemann–Roch on a smooth surface is adapted from the same file.
+* The comparison of adjunction with Riemann–Roch for the class of the curve follows the source's
+  lemma comparing adjunction with Riemann–Roch in [QPainleve's adjunction
+  file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/Adjunction.lean)
+  (Apache-2.0), which states it for the canonical bundle of a smooth surface. The comparison with
+  surface Riemann–Roch on a smooth surface is adapted from the same file.
 -/
 
 public section
@@ -81,11 +92,11 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [X.IsPr
 
 variable [IsIntegral X] [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- **Adjunction without the canonical class.** Let `C = V(I)` be an effective Cartier divisor on
-an integral projective scheme of dimension at most two over `k` with factorial local rings, and let
-`c = [𝒪_X(C)]`. Then `2χ(C, 𝒪_C) = λ(c) - c · c`, where `λ(a) = χ(a) - χ(a⁻¹)` is the linear part
-`Chow.eulerCharLinearForm` of the Euler characteristic. The divisor `C` need not be reduced or
-irreducible. -/
+/-- *Adjunction without the canonical class.* Let $`C = V(I)` be an effective Cartier divisor on an
+integral projective scheme of dimension at most two over {lean}`k` with factorial local rings, and
+let $`c = [\mathcal{O}_X(C)]`. Then $`2\chi(C, \mathcal{O}_C) = \lambda(c) - c \cdot c`, where
+$`\lambda(a) = \chi(a) - \chi(a^{-1})` is the linear part {name}`Chow.eulerCharLinearForm` of the
+Euler characteristic. The divisor $`C` need not be reduced or irreducible. -/
 theorem two_mul_eulerCharBelow_subscheme (hdim : topologicalKrullDim X ≤ 2)
     (hI : I.IsEffectiveCartier) :
     2 * LineBundleClass.eulerCharBelow k (1 : LineBundleClass I.subscheme) 2 =
@@ -99,11 +110,12 @@ theorem two_mul_eulerCharBelow_subscheme (hdim : topologicalKrullDim X ≤ 2)
     ofMul_inv, map_neg]
   linarith
 
-/-- **Adjunction without the canonical class, genus form.** Let `C = V(I)` be an effective Cartier
-divisor on an integral projective scheme of dimension at most two over `k` with factorial local
-rings, whose global functions are the constants, `dim_k H⁰(C, 𝒪_C) = 1`. With `c = [𝒪_X(C)]`, the
-arithmetic genus `p_a(C) = dim_k H¹(C, 𝒪_C)` satisfies `2p_a(C) - 2 = c · c - λ(c)`, where `λ` is
-the linear part `Chow.eulerCharLinearForm` of the Euler characteristic. -/
+/-- *Adjunction without the canonical class, genus form.* Let $`C = V(I)` be an effective Cartier
+divisor on an integral projective scheme of dimension at most two over {lean}`k` with factorial
+local rings, whose global functions are the constants, $`\dim_k H^0(C, \mathcal{O}_C) = 1`. With
+$`c = [\mathcal{O}_X(C)]`, the arithmetic genus $`p_a(C) = \dim_k H^1(C, \mathcal{O}_C)` satisfies
+$`2p_a(C) - 2 = c \cdot c - \lambda(c)`, where $`\lambda` is the linear part
+{name}`Chow.eulerCharLinearForm` of the Euler characteristic. -/
 theorem two_mul_genus_sub_two (hdim : topologicalKrullDim X ≤ 2) (hI : I.IsEffectiveCartier)
     (h0 : finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial I.subscheme).obj 0) = 1) :
     2 * (I.subscheme.genus k : ℤ) - 2 =
@@ -117,12 +129,13 @@ theorem two_mul_genus_sub_two (hdim : topologicalKrullDim X ≤ 2) (hI : I.IsEff
   rw [Scheme.genus_def]
   linarith
 
-/-- **Adjunction is the linear part of Riemann–Roch for the curve.** Let `C = V(I)` be an
-effective Cartier divisor with constant global functions on an integral projective scheme of
-dimension at most two over `k` with factorial local rings, and `c = [𝒪_X(C)]`. For every class
-`κ`, the adjunction formula `2p_a(C) - 2 = c · (c κ)` holds if and only if `λ(c) = -(c · κ)`, that
-is if and only if `κ` satisfies the linear part of Riemann–Roch for `c`. On a smooth projective
-surface, Riemann–Roch provides this for the canonical class `κ = K`. -/
+/-- *Adjunction is the linear part of Riemann–Roch for the curve.* Let $`C = V(I)` be an effective
+Cartier divisor with constant global functions on an integral projective scheme of dimension at most
+two over {lean}`k` with factorial local rings, and $`c = [\mathcal{O}_X(C)]`. For every class
+{lean}`κ`, the adjunction formula $`2p_a(C) - 2 = c \cdot (c \kappa)` holds if and only if
+$`\lambda(c) = -(c \cdot \kappa)`, that is if and only if {lean}`κ` satisfies the linear part of
+Riemann–Roch for $`c`. On a smooth projective surface, Riemann–Roch provides this for the canonical
+class $`\kappa = K`. -/
 theorem two_mul_genus_sub_two_eq_classIntersectionNumber_mul_iff (hdim : topologicalKrullDim X ≤ 2)
     (hI : I.IsEffectiveCartier)
     (h0 : finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial I.subscheme).obj 0) = 1)
@@ -192,8 +205,8 @@ theorem
 variable [SmoothOfRelativeDimension 1 (I.subscheme ↘ Spec (.of k))]
   [GeometricallyConnected (I.subscheme ↘ Spec (.of k))]
 
-/-- **Adjunction for a smooth curve on a surface.** The genus of a smooth geometrically
-connected effective Cartier curve satisfies `2g(C) - 2 = C · C + C · K_X`. -/
+/-- *Adjunction for a smooth curve on a surface.* The genus of a smooth geometrically
+connected effective Cartier curve satisfies $`2g(C) - 2 = C \cdot C + C \cdot K_X`. -/
 theorem two_mul_genus_sub_two_eq_classIntersectionNumber :
     haveI := SmoothOfRelativeDimension.smooth 2 (X ↘ Spec (.of k))
     haveI := Scheme.IsProjectiveOver.of_isClosedImmersion k I.subschemeι

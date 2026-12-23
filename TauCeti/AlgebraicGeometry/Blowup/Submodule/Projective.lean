@@ -9,26 +9,32 @@ public import TauCeti.AlgebraicGeometry.Blowup.Submodule.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Projectivity of the blowup of a submodule
 
-For a `C`-algebra `B` and a finite set `F ⊆ B`, the blowup of `J = span C F` is a projective
-scheme over `C`. Its closed embedding into `Proj (Sym_C (F →₀ C))` is induced by the graded
-surjection sending the free coordinate indexed by `f` to `f T` in `R(J)`. The embedding preserves
-the structure morphism to `Spec C`, and the standard coordinate opens pull back to `D₊(f T)`.
+For a $`C`-algebra $`B` and a finite set $`F \subseteq B`, the blowup of
+$`J = \operatorname{span}(C, F)` is a projective scheme over $`C`. Its closed embedding into
+$`\operatorname{Proj}(\operatorname{Sym}_C(F \to_0 C))` is induced by the graded surjection sending
+the free coordinate indexed by $`f` to $`f T` in $`R(J)`. The embedding preserves the structure
+morphism to $`\operatorname{Spec} C`, and the standard coordinate opens pull back to $`D_+(f T)`.
 These identities retain the projective presentation used in coherent-cohomology arguments.
 
-The embedding itself is defined for arbitrary `F`; finiteness is needed only for projectivity
-over the base. Neither noetherianity of `C` nor generation of the unit ideal of `B` is required.
+The embedding itself is defined for arbitrary $`F`; finiteness is needed only for projectivity
+over the base. Neither noetherianity of $`C` nor generation of the unit ideal of $`B` is required.
 
-The construction uses `submoduleBlowup.presentation`, the symmetric-algebra presentation of
-the existing coefficient subalgebra, and `Proj.isClosedImmersion_map` for graded quotients.
+The construction uses
+{name (full := TauCeti.AlgebraicGeometry.submoduleBlowup.presentation)}`submoduleBlowup.presentation`,
+the symmetric-algebra presentation of the existing coefficient subalgebra, and
+{name (full := AlgebraicGeometry.Proj.isClosedImmersion_map)}`Proj.isClosedImmersion_map` for graded
+quotients.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, proof of Theorem 2.5, Case I, diagram (1.1).
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, §§2 and 7, projective spectra and projective
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, §§2 and 7, projective spectra and projective
   embeddings.
 -/
 
@@ -43,13 +49,13 @@ universe u
 variable (C : Type u) {B : Type u} [CommRing C] [CommRing B] [Algebra C B] (F : Set B)
 
 /-- The closed embedding of the submodule blowup into the projective spectrum on the free
-coordinates indexed by `F`, induced by sending the coordinate `f` to `f T`. -/
+coordinates indexed by {lean}`F`, induced by sending the coordinate $`f` to $`f T`. -/
 noncomputable def projectiveEmbedding :
     submoduleBlowup C F ⟶ Proj (SymmetricAlgebra.homogeneousSubmodule C (F →₀ C)) :=
   Proj.map (presentation C F)
     (HomogeneousIdeal.irrelevant_le_map_of_surjective _ (presentation_surjective C))
 
-/-- The projective embedding is the `Proj.map` induced by the graded presentation. -/
+/-- The projective embedding is the {name}`Proj.map` induced by the graded presentation. -/
 theorem projectiveEmbedding_def :
     projectiveEmbedding C F = Proj.map (presentation C F)
       (HomogeneousIdeal.irrelevant_le_map_of_surjective _ (presentation_surjective C)) := (rfl)
@@ -77,12 +83,13 @@ theorem projectiveEmbedding_preimage_basicOpen (f : F) :
       Proj.basicOpen (gradedRing C F) (monomialDegreeOne C f.property) := by
   rw [projectiveEmbedding, Proj.map_preimage_basicOpen, presentation_ι_single, one_smul]
 
-/-- The projective embedding commutes with the specified structure maps to `Spec C`. -/
+/-- The projective embedding commutes with the specified structure maps to $`\operatorname{Spec} C`.
+-/
 instance isOver_projectiveEmbedding : (projectiveEmbedding C F).IsOver (Spec (.of C)) where
   comp_over := projectiveEmbedding_projToSpec C F
 
-/-- **The blowup of a finitely generated submodule is projective over the coefficient ring.**
-The ambient projective space has one homogeneous coordinate for each generator in `F`. -/
+/-- *The blowup of a finitely generated submodule is projective over the coefficient ring.*
+The ambient projective space has one homogeneous coordinate for each generator in {lean}`F`. -/
 theorem isProjectiveOver (hF : F.Finite) : (submoduleBlowup C F).IsProjectiveOver C := by
   have := hF.to_subtype
   exact Scheme.IsProjectiveOver.of_isClosedImmersion C (projectiveEmbedding C F)

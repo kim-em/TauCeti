@@ -14,84 +14,100 @@ public import TauCeti.Topology.Sheaves.Cech.OneVanishing
 public import TauCeti.Topology.Sheaves.Cech.Pushforward
 public import TauCeti.Topology.Category.TopCat.Quotient
 public import TauCeti.Topology.Sheaves.PointValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalization sequence of a vector bundle on a glued nodal curve
 
-Let `d` be flag-pair gluing data whose normalization components `X i` are charted spaces on a
-common complex model, with glued curve `C = NodalGluing.GluedCurve d` and normalization map
-`ν : Σ i, X i → C`. Let `V` be a holomorphic vector bundle on the normalization, and at each flag
-pair `f` let `ev₀ f : V (fstPoint d f) → T f` and `ev₁ f : V (sndPoint d f) → T f` be linear maps
-of its fibres at the two branches into a common vector space `T f`. For the pullback `u* TM` of
-the tangent bundle along a map `u` of the normalization which takes equal values at the two points
-of every flag pair, `T f` is the tangent space of `M` at the image of the node and `ev₀ f`, `ev₁ f`
-are identities.
+Let $`d` be flag-pair gluing data whose normalization components $`X(i)` are charted spaces on a
+common complex model, with glued curve
+{forward_lean (ns := TauCeti.NodalGluing)}`C = NodalGluing.GluedCurve d` and normalization map
+$`\nu : \Sigma i, X i \to C`. Let $`V` be a holomorphic vector bundle on the normalization, and at
+each flag pair $`f` let $`ev_0(f) : V(\operatorname{fstPoint}(d, f)) \to T(f)` and
+$`ev_1(f) : V(\operatorname{sndPoint}(d, f)) \to T(f)` be linear maps of its fibres at the two
+branches into a common vector space $`T(f)`. For the pullback $`u^* TM` of the tangent bundle along
+a map $`u` of the normalization which takes equal values at the two points of every flag pair,
+$`T(f)` is the tangent space of $`M` at the image of the node and $`ev_0 f`, $`ev_1 f` are
+identities.
 
-The sections of `V` on the nodal curve are the holomorphic sections on the components whose values
-at the two branches of every node agree after `ev₀` and `ev₁`. They form a sheaf on `C`, the
-**sheaf of nodal sections** (`NodalGluing.nodalSectionSheaf`), which sits in the normalization
-sequence
+The sections of $`V` on the nodal curve are the holomorphic sections on the components whose values
+at the two branches of every node agree after $`ev_0` and $`ev_1`. They form a sheaf on $`C`, the
+*sheaf of nodal sections*
+({forward (full := TauCeti.NodalGluing.nodalSectionSheaf)}`NodalGluing.nodalSectionSheaf`), which
+sits in the normalization sequence
 
-`0 ⟶ 𝒱_C ⟶ ν_* 𝒱 ⟶ ⊕_f (T f)_{node f}`,
+$`0 \to \mathcal{V}_C \to \nu_* \mathcal{V} \to \bigoplus_f T(f)_{\operatorname{node}(f)}`,
 
-whose last map sends a section `s` of `ν_* 𝒱` over `U` to the differences
-`ev₀ f (s (fstPoint d f)) - ev₁ f (s (sndPoint d f))` at the nodes in `U`
-(`NodalGluing.nodeDifference`). The last term is the direct sum of the skyscraper sheaves at the
-nodes, whose sections over `U` are the families of vectors of `T f` indexed by the nodes in `U`
-(`NodalGluing.nodeValueSheaf`).
+whose last map sends a section $`s` of $`\nu_* \mathcal{V}` over $`U` to the differences
+$`ev_0(f, s(\operatorname{fstPoint}(d, f))) - ev_1(f, s(\operatorname{sndPoint}(d, f)))` at the
+nodes in $`U` ({forward (full := TauCeti.NodalGluing.nodeDifference)}`NodalGluing.nodeDifference`).
+The last term is the direct sum of the skyscraper sheaves at the nodes, whose sections over $`U` are
+the families of vectors of $`T(f)` indexed by the nodes in $`U`
+({forward (full := TauCeti.NodalGluing.nodeValueSheaf)}`NodalGluing.nodeValueSheaf`).
 
-* `NodalGluing.normalizationSequence_exact`: the normalization sequence is exact, and its first
-  map is a monomorphism.
-* `NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf`: if `H¹(Σ i, X i, 𝒱) = 0` and the node
-  differences of global sections of `ν_* 𝒱` take every value, then `H¹(C, 𝒱_C) = 0`. This is
-  `TauCeti.Topology.isZero_cechCohomology_one_of_exact` applied to the normalization sequence,
-  with `H¹(C, ν_* 𝒱) = 0` from `TauCeti.Topology.isZero_cechCohomology_one_pushforward`.
-* `NodalGluing.nodeDifference_app_top_surjective_of_card_add_one_le`: on a connected curve with
-  fewer nodes than components, whose dual graph (`NodalGluing.dualGraph`) is then a tree, as for
-  a nodal curve of arithmetic genus `0`, the node differences of global sections take every value
-  as soon as the global sections of `V` on the normalization take every value at each branch of
-  each node. The components are open in the normalization, so sections may be chosen
-  independently on each of them and glued, and the twisted coboundary of a tree is onto
-  (`TauCeti.DualGraph.twistedCoboundary_surjective_of_firstBetti_eq_zero`).
-* `NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf_of_card_add_one_le`: the two
-  combined, `H¹(C, 𝒱_C) = 0` on such a curve.
-* `NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf_of_components`: the same with its
-  hypotheses read on the components `X i`, for the pullbacks `ι_i* V` of `V` along the inclusions
-  `ι_i = Sigma.mk i`: `H¹(X i, ι_i* V) = 0` for every `i`, global sections of `ι_i* V` taking
-  every value at each branch point of `X i`, and `ev₀`, `ev₁` onto
-  (`TauCeti.isZero_holomorphicSectionCechCohomology_one_sigma`,
-  `TauCeti.holomorphicSectionSheaf.sectionEval_surjective_sigma`).
+* {forward (full := TauCeti.NodalGluing.normalizationSequence_exact)}`NodalGluing.normalizationSequence_exact`:
+  the normalization sequence is exact, and its first map is a monomorphism.
+* {forward (full := TauCeti.NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf)}`NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf`:
+  if $`H^1(\Sigma i, X i, \mathcal{V}) = 0` and the node differences of global sections of
+  $`\nu_* \mathcal{V}` take every value, then $`H^1(C, \mathcal{V}_C) = 0`. This is
+  {name}`TauCeti.Topology.isZero_cechCohomology_one_of_exact` applied to the normalization sequence,
+  with $`H^1(C, \nu_* \mathcal{V}) = 0` from
+  {name}`TauCeti.Topology.isZero_cechCohomology_one_pushforward`.
+* {forward (full := TauCeti.NodalGluing.nodeDifference_app_top_surjective_of_card_add_one_le)}`NodalGluing.nodeDifference_app_top_surjective_of_card_add_one_le`:
+  on a connected curve with fewer nodes than components, whose dual graph
+  ({name (full := TauCeti.NodalGluing.dualGraph)}`NodalGluing.dualGraph`) is then a tree, as for a
+  nodal curve of arithmetic genus $`0`, the node differences of global sections take every value as
+  soon as the global sections of $`V` on the normalization take every value at each branch of each
+  node. The components are open in the normalization, so sections may be chosen independently on
+  each of them and glued, and the twisted coboundary of a tree is onto
+  ({name}`TauCeti.DualGraph.twistedCoboundary_surjective_of_firstBetti_eq_zero`).
+* {forward (full := TauCeti.NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf_of_card_add_one_le)}`NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf_of_card_add_one_le`:
+  the two combined, $`H^1(C, \mathcal{V}_C) = 0` on such a curve.
+* {forward (full := TauCeti.NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf_of_components)}`NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf_of_components`:
+  the same with its hypotheses read on the components $`X(i)`, for the pullbacks $`\iota_i^* V` of
+  $`V` along the inclusions $`\iota_i`, given by {name}`Sigma.mk` applied to $`i`:
+  $`H^1(X i, \iota_i^* V) = 0` for every $`i`, global sections of $`\iota_i^* V` taking every value
+  at each branch point of $`X(i)`, and $`ev_0`, $`ev_1` onto
+  ({name}`TauCeti.isZero_holomorphicSectionCechCohomology_one_sigma`,
+  {name}`TauCeti.holomorphicSectionSheaf.sectionEval_surjective_sigma`).
 
-For a genus-zero stable map `u` into `M`, with `V = u* TM`, this is the step in the proof of
-Lemma 10 of Fulton–Pandharipande from the components to the nodal curve: `H¹(C, u* TM) = 0`
-follows from `H¹ = 0` on each component, hence on the normalization, their disjoint union, and
-from the global generation of `u* TM` on the components, which makes the node differences onto.
+For a genus-zero stable map $`u` into $`M`, with $`V = u^* TM`, this is the step in the proof of
+Lemma 10 of Fulton–Pandharipande from the components to the nodal curve: $`H^1(C, u^* TM) = 0`
+follows from $`H^1 = 0` on each component, hence on the normalization, their disjoint union, and
+from the global generation of $`u^* TM` on the components, which makes the node differences onto.
 
-The last section sets up the same sequence for an arbitrary presheaf of modules `𝒢` on the
-normalization, over any ring and in any universe, with value maps `e₁ f : 𝒢_{fstPoint d f} ⟶ T f`
-and `e₂ f : 𝒢_{sndPoint d f} ⟶ T f` on the stalks at the two branches of each node. Its last term
-is the sheaf of values at the nodes `TauCeti.Topology.pointValuesPresheaf (nodeOfFlag d) T`, and
-its first term `𝒢_C` is the kernel of the branch difference.
+The last section sets up the same sequence for an arbitrary presheaf of modules $`\mathcal{G}` on
+the normalization, over any ring and in any universe, with value maps
+$`e_1(f) : \mathcal{G}_{\operatorname{fstPoint}(d, f)} \to T(f)` and
+$`e_2(f) : \mathcal{G}_{\operatorname{sndPoint}(d, f)} \to T(f)` on the stalks at the two branches
+of each node. Its last term is the sheaf of values at the nodes
+$`\operatorname{pointValuesPresheaf}(\operatorname{nodeOfFlag}(d), T)`, and its first term
+$`\mathcal{G}_C` is the kernel of the branch difference.
 
-* `NodalGluing.stalkNodeDifference`: the morphism `ν_* 𝒢 ⟶ ∏_nodes T_node`, the difference of the
+* {forward (full := TauCeti.NodalGluing.stalkNodeDifference)}`NodalGluing.stalkNodeDifference`: the
+  morphism $`\nu_* \mathcal{G} \to \prod_{\text{nodes}} T_{\text{node}}`, the difference of the
   values on the two branches of every node.
-* `NodalGluing.stalkNodeDifference_app_eq_zero_iff`,
-  `NodalGluing.mem_range_kernel_ι_stalkNodeDifference_app_iff`,
-  `NodalGluing.kernel_ι_stalkNodeDifference_app_injective`: the sections of the kernel `𝒢_C` are
-  the sections of `ν_* 𝒢` with equal values on the two branches of every node.
-* `NodalGluing.isZero_cechCohomology_one_kernel_stalkNodeDifference`: if `𝒢` is a sheaf with no
-  degree one Čech cohomology on the normalization and every family of values at the nodes is the
-  branch difference of a global section, then `𝒢_C` has no degree one Čech cohomology on `C`.
+* {forward (full := TauCeti.NodalGluing.stalkNodeDifference_app_eq_zero_iff)}`NodalGluing.stalkNodeDifference_app_eq_zero_iff`,
+  {forward (full := TauCeti.NodalGluing.mem_range_kernel_ι_stalkNodeDifference_app_iff)}`NodalGluing.mem_range_kernel_ι_stalkNodeDifference_app_iff`,
+  {forward (full := TauCeti.NodalGluing.kernel_ι_stalkNodeDifference_app_injective)}`NodalGluing.kernel_ι_stalkNodeDifference_app_injective`:
+  the sections of the kernel $`\mathcal{G}_C` are the sections of $`\nu_* \mathcal{G}` with equal
+  values on the two branches of every node.
+* {forward (full := TauCeti.NodalGluing.isZero_cechCohomology_one_kernel_stalkNodeDifference)}`NodalGluing.isZero_cechCohomology_one_kernel_stalkNodeDifference`:
+  if $`\mathcal{G}` is a sheaf with no degree one Čech cohomology on the normalization and every
+  family of values at the nodes is the branch difference of a global section, then $`\mathcal{G}_C`
+  has no degree one Čech cohomology on $`C`.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
-  arXiv:alg-geom/9608011, proof of Lemma 10 (the normalization sequence of `μ* T_X` on a nodal
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
+  arXiv:alg-geom/9608011, proof of Lemma 10 (the normalization sequence of $`\mu^* T_X` on a nodal
   curve of genus zero).
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*,
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_,
   Grundlehren der mathematischen Wissenschaften 331, Springer, 2011, Chapter X, §2, for the
   normalization sequence of a nodal curve.
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §15–§16 (Čech cohomology and its long exact sequence).
 -/
 
@@ -135,10 +151,10 @@ section NodeValue
 
 variable (T : Flag → Type) [∀ f, AddCommGroup (T f)] [∀ f, Module ℂ (T f)]
 
-/-- The presheaf of values at the nodes: its sections over `U` are the families of vectors
-`t f ∈ T f` indexed by the flag pairs `f` whose node lies in `U`, and restriction forgets the nodes
-outside the smaller open set. It is the direct sum over the nodes of the skyscraper sheaves with
-values `T f`. -/
+/-- The presheaf of values at the nodes: its sections over $`U` are the families of vectors
+$`t f \in T f` indexed by the flag pairs $`f` whose node lies in $`U`, and restriction forgets the
+nodes outside the smaller open set. It is the direct sum over the nodes of the skyscraper sheaves
+with values $`T(f)`. -/
 @[expose] def nodeValuePresheaf : TopCat.Presheaf (ModuleCat.{0} ℂ) (TopCat.of (GluedCurve d)) where
   obj U := ModuleCat.of ℂ (∀ f : {f // nodeOfFlag d f ∈ unop U}, T f)
   map {U W} h := ModuleCat.ofHom
@@ -164,7 +180,7 @@ theorem isSheaf_nodeValuePresheaf : (nodeValuePresheaf d T).IsSheaf := by
   exact congrFun (ht (c f)) ⟨f.val, hc f⟩
 
 /-- The sheaf of values at the nodes, the direct sum over the nodes of the skyscraper sheaves with
-values `T f`. -/
+values $`T(f)`. -/
 @[expose] def nodeValueSheaf : TopCat.Sheaf (ModuleCat.{0} ℂ) (TopCat.of (GluedCurve d)) :=
   ⟨nodeValuePresheaf d T, isSheaf_nodeValuePresheaf d T⟩
 
@@ -180,10 +196,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {H : Type*} [Top
   {T : Flag → Type} [∀ f, AddCommGroup (T f)] [∀ f, Module ℂ (T f)]
   (ev₀ : ∀ f, V (fstPoint d f) →ₗ[ℂ] T f) (ev₁ : ∀ f, V (sndPoint d f) →ₗ[ℂ] T f)
 
-/-- **The node differences.** The morphism from the direct image `ν_* 𝒱` of the sheaf of
-holomorphic sections of `V` on the normalization to the values at the nodes, sending a section `s`
-over the preimage of `U` to the differences `ev₀ f (s (fstPoint d f)) - ev₁ f (s (sndPoint d f))` at
-the nodes of `U`. -/
+/-- *The node differences.* The morphism from the direct image $`\nu_* \mathcal{V}` of the sheaf of
+holomorphic sections of {lean}`V` on the normalization to the values at the nodes, sending a section
+$`s` over the preimage of $`U` to the differences
+$`ev_0(f, s(\operatorname{fstPoint}(d, f))) - ev_1(f, s(\operatorname{sndPoint}(d, f)))` at the
+nodes of $`U`. -/
 def nodeDifference :
     TopCat.quotientMk (gluedRelSetoid d) _* (holomorphicSectionSheaf I F V).obj ⟶
       nodeValuePresheaf d T where
@@ -204,7 +221,7 @@ def nodeDifference :
       (holomorphicSectionSheaf.map_apply _ s _)
 
 /-- The node difference of a section at a node is the difference of its values at the two
-branches, read in `T f`. -/
+branches, read in {lean}`T f`. -/
 theorem nodeDifference_app_apply (U : (Opens (TopCat.of (GluedCurve d)))ᵒᵖ)
     (s : (holomorphicSectionSheaf I F V).obj.obj
       (op ((Opens.map (TopCat.quotientMk (gluedRelSetoid d))).obj (unop U))))
@@ -213,9 +230,9 @@ theorem nodeDifference_app_apply (U : (Opens (TopCat.of (GluedCurve d)))ᵒᵖ)
       ev₀ f.val (s ⟨fstPoint d f.val, (fstPoint_mem_map_quotientMk_iff d).2 f.property⟩) -
         ev₁ f.val (s ⟨sndPoint d f.val, (sndPoint_mem_map_quotientMk_iff d).2 f.property⟩) := (rfl)
 
-/-- The presheaf of nodal sections of `V`: over `U`, the holomorphic sections of `V` over the
-preimage of `U` in the normalization whose values at the two branches of every node of `U` agree
-after `ev₀` and `ev₁`, the kernel of the node differences. -/
+/-- The presheaf of nodal sections of {lean}`V`: over $`U`, the holomorphic sections of {lean}`V`
+over the preimage of $`U` in the normalization whose values at the two branches of every node of
+$`U` agree after {lean}`ev₀` and {lean}`ev₁`, the kernel of the node differences. -/
 @[expose] def nodalSectionPresheaf : TopCat.Presheaf (ModuleCat.{0} ℂ) (TopCat.of (GluedCurve d))
     where
   obj U := ModuleCat.of ℂ (LinearMap.ker ((nodeDifference d I F V ev₀ ev₁).app U).hom)
@@ -236,7 +253,7 @@ after `ev₀` and `ev₁`, the kernel of the node differences. -/
       ((holomorphicSectionSheaf.map_apply ((Opens.map q).op.map g) s.val _).symm.trans
         (holomorphicSectionSheaf.map_apply ((Opens.map q).op.map g') _ x).symm)
 
-/-- Restriction of nodal sections restricts the underlying sections of `ν_* 𝒱`. -/
+/-- Restriction of nodal sections restricts the underlying sections of $`\nu_* \mathcal{V}`. -/
 @[simp]
 theorem nodalSectionPresheaf_map_apply {U W : (Opens (TopCat.of (GluedCurve d)))ᵒᵖ} (h : U ⟶ W)
     (s : LinearMap.ker ((nodeDifference d I F V ev₀ ev₁).app U).hom) :
@@ -245,8 +262,9 @@ theorem nodalSectionPresheaf_map_apply {U W : (Opens (TopCat.of (GluedCurve d)))
   (rfl)
 
 variable {d I F V ev₀ ev₁} in
-/-- **Nodal sections.** A holomorphic section of `V` over the preimage of `U` is a nodal section
-exactly when its values at the two branches of every node of `U` agree after `ev₀` and `ev₁`. -/
+/-- *Nodal sections.* A holomorphic section of {lean}`V` over the preimage of {lean}`U` is a nodal
+section exactly when its values at the two branches of every node of {lean}`U` agree after
+{lean}`ev₀` and {lean}`ev₁`. -/
 theorem mem_ker_nodeDifference_app_iff {U : (Opens (TopCat.of (GluedCurve d)))ᵒᵖ}
     {s : (holomorphicSectionSheaf I F V).obj.obj
       (op ((Opens.map (TopCat.quotientMk (gluedRelSetoid d))).obj (unop U)))} :
@@ -277,7 +295,7 @@ theorem nodalSectionι_comp_nodeDifference :
     nodalSectionι d I F V ev₀ ev₁ ≫ nodeDifference d I F V ev₀ ev₁ = 0 :=
   NatTrans.ext <| funext fun _ ↦ ModuleCat.hom_ext <| LinearMap.ext fun s ↦ s.property
 
-/-- The nodal sections of `V` form a sheaf on the glued curve. -/
+/-- The nodal sections of {lean}`V` form a sheaf on the glued curve. -/
 theorem isSheaf_nodalSectionPresheaf : (nodalSectionPresheaf d I F V ev₀ ev₁).IsSheaf :=
   TopCat.isSheaf_of_isLimit (parallelPair (nodeDifference d I F V ev₀ ev₁) 0)
     (fun j ↦ match j with
@@ -287,15 +305,16 @@ theorem isSheaf_nodalSectionPresheaf : (nodalSectionPresheaf d I F V ev₀ ev₁
     (evaluationJointlyReflectsLimits _ fun U ↦
       (isLimitMapConeForkEquiv' ((evaluation _ _).obj U) _).symm (ModuleCat.kernelIsLimit _))
 
-/-- **The sheaf of nodal sections** of `V` on the glued curve: holomorphic sections of `V` on the
-components whose values at the two branches of every node agree after `ev₀` and `ev₁`. For the
-pullback `u* TM` of a tangent bundle, with identities at the nodes, it is the sheaf of sections of
-`u* TM` on the nodal curve. -/
+/-- *The sheaf of nodal sections* of {lean}`V` on the glued curve: holomorphic sections of {lean}`V`
+on the components whose values at the two branches of every node agree after {lean}`ev₀` and
+{lean}`ev₁`. For the pullback $`u^* TM` of a tangent bundle, with identities at the nodes, it is the
+sheaf of sections of $`u^* TM` on the nodal curve. -/
 @[expose] def nodalSectionSheaf : TopCat.Sheaf (ModuleCat.{0} ℂ) (TopCat.of (GluedCurve d)) :=
   ⟨nodalSectionPresheaf d I F V ev₀ ev₁, isSheaf_nodalSectionPresheaf d I F V ev₀ ev₁⟩
 
-/-- **The normalization sequence** `0 ⟶ 𝒱_C ⟶ ν_* 𝒱 ⟶ ⊕_f (T f)_{node f}` of the nodal sections
-of `V`. -/
+/-- *The normalization sequence*
+$`0 \to \mathcal{V}_C \to \nu_* \mathcal{V} \to \bigoplus_f T(f)_{\operatorname{node}(f)}` of the
+nodal sections of {lean}`V`. -/
 @[expose] def normalizationSequence :
     ShortComplex ((Opens (TopCat.of (GluedCurve d)))ᵒᵖ ⥤ ModuleCat.{0} ℂ) :=
   ShortComplex.mk _ _ (nodalSectionι_comp_nodeDifference d I F V ev₀ ev₁)
@@ -317,17 +336,17 @@ instance mono_normalizationSequence_f : Mono (normalizationSequence d I F V ev�
     (ModuleCat.mono_iff_injective _).2 Subtype.val_injective
   NatTrans.mono_of_mono_app _
 
-/-- **The normalization sequence is exact**: a section of `ν_* 𝒱` with vanishing node differences
-is a nodal section. -/
+/-- *The normalization sequence is exact*: a section of $`\nu_* \mathcal{V}` with vanishing node
+differences is a nodal section. -/
 theorem normalizationSequence_exact : (normalizationSequence d I F V ev₀ ev₁).Exact := by
   refine ShortComplex.exact_of_forall_evaluation _ fun U ↦ ?_
   rw [ShortComplex.moduleCat_exact_iff]
   exact fun s hs ↦ ⟨⟨s, hs⟩, rfl⟩
 
-/-- **`H¹` of the nodal sections.** If the sheaf of holomorphic sections of `V` on the
+/-- *$`H^1` of the nodal sections.* If the sheaf of holomorphic sections of {lean}`V` on the
 normalization has vanishing first Čech cohomology and the node differences of its global sections
-take every value, then the sheaf of nodal sections of `V` on the glued curve has vanishing first
-Čech cohomology. -/
+take every value, then the sheaf of nodal sections of {lean}`V` on the glued curve has vanishing
+first Čech cohomology. -/
 theorem isZero_cechCohomology_one_nodalSectionSheaf
     (hV : IsZero ((Topology.cechCohomology (TopCat.of (Σ i, X i)) (ModuleCat.{0} ℂ) 1).obj
       (holomorphicSectionSheaf I F V).obj))
@@ -346,11 +365,11 @@ section GenusZero
 
 variable [Fintype ι] [Fintype Flag] [∀ i, ConnectedSpace (X i)] [ConnectedSpace (GluedCurve d)]
 
-/-- **Node differences on a curve of genus zero.** Suppose that there are fewer nodes than
-components, so that the dual graph of the connected curve is a tree, as for a nodal curve of
-arithmetic genus `0` with components of genus `0`, and that the global holomorphic sections of `V`
-on the normalization take every value at each branch of each node, after `ev₀` and `ev₁`. Then
-the node differences of global sections of `ν_* 𝒱` take every value. -/
+/-- *Node differences on a curve of genus zero.* Suppose that there are fewer nodes than components,
+so that the dual graph of the connected curve is a tree, as for a nodal curve of arithmetic genus
+$`0` with components of genus $`0`, and that the global holomorphic sections of {lean}`V` on the
+normalization take every value at each branch of each node, after {lean}`ev₀` and {lean}`ev₁`. Then
+the node differences of global sections of $`\nu_* \mathcal{V}` take every value. -/
 theorem nodeDifference_app_top_surjective_of_card_add_one_le
     (hG : Fintype.card Flag + 1 ≤ Fintype.card ι)
     (h₀ : ∀ f, Function.Surjective
@@ -396,11 +415,11 @@ theorem nodeDifference_app_top_surjective_of_card_add_one_le
   rw [holomorphicSectionSheaf.sectionEval_apply, holomorphicSectionSheaf.sectionEval_apply] at h
   simpa only [b, holomorphicSectionSheaf.map_apply] using h
 
-/-- **`H¹` of the nodal sections on a curve of genus zero.** If there are fewer nodes than
+/-- *$`H^1` of the nodal sections on a curve of genus zero.* If there are fewer nodes than
 components, so that the dual graph of the connected curve is a tree, the sheaf of holomorphic
-sections of `V` on the normalization has vanishing first Čech cohomology, and its global sections
-take every value at each branch of each node after `ev₀` and `ev₁`, then the sheaf of nodal
-sections of `V` has vanishing first Čech cohomology. -/
+sections of {lean}`V` on the normalization has vanishing first Čech cohomology, and its global
+sections take every value at each branch of each node after {lean}`ev₀` and {lean}`ev₁`, then the
+sheaf of nodal sections of {lean}`V` has vanishing first Čech cohomology. -/
 theorem isZero_cechCohomology_one_nodalSectionSheaf_of_card_add_one_le
     (hG : Fintype.card Flag + 1 ≤ Fintype.card ι)
     (hV : IsZero ((Topology.cechCohomology (TopCat.of (Σ i, X i)) (ModuleCat.{0} ℂ) 1).obj
@@ -414,12 +433,13 @@ theorem isZero_cechCohomology_one_nodalSectionSheaf_of_card_add_one_le
   isZero_cechCohomology_one_nodalSectionSheaf d I F V ev₀ ev₁ hV
     (nodeDifference_app_top_surjective_of_card_add_one_le d I F V ev₀ ev₁ hG h₀ h₁)
 
-/-- **`H¹` of the nodal sections on a curve of genus zero, from the components.** Let `ι_i* V` be
-the pullback of `V` to the component `X i` along the inclusion `ι_i = Sigma.mk i`. Suppose that
-there are fewer nodes than components, so that the dual graph of the connected curve is a tree,
-that `H¹(X i, ι_i* V) = 0` for every component, that at each branch point of each node the global
-holomorphic sections of the pullback to its component take every value, and that `ev₀` and `ev₁`
-are onto. Then the sheaf of nodal sections of `V` has vanishing first Čech cohomology. -/
+/-- *$`H^1` of the nodal sections on a curve of genus zero, from the components.* Let $`\iota_i^* V`
+be the pullback of {lean}`V` to the component $`X(i)` along the inclusion $`\iota_i`, given by
+{name}`Sigma.mk` applied to $`i`. Suppose that there are fewer nodes than components, so that the
+dual graph of the connected curve is a tree, that $`H^1(X i, \iota_i^* V) = 0` for every component,
+that at each branch point of each node the global holomorphic sections of the pullback to its
+component take every value, and that {lean}`ev₀` and {lean}`ev₁` are onto. Then the sheaf of nodal
+sections of {lean}`V` has vanishing first Čech cohomology. -/
 theorem isZero_cechCohomology_one_nodalSectionSheaf_of_components
     (hG : Fintype.card Flag + 1 ≤ Fintype.card ι)
     (hV : ∀ i, IsZero (holomorphicSectionCechCohomology I F
@@ -459,12 +479,13 @@ variable (G : _root_.TopCat.Presheaf (ModuleCat.{u} R) (_root_.TopCat.of (Σ i, 
   {T : Flag → ModuleCat.{u} R} (e₁ : ∀ f, G.stalk (fstPoint d f) ⟶ T f)
   (e₂ : ∀ f, G.stalk (sndPoint d f) ⟶ T f)
 
-/-- The **difference of the branch values at the nodes**, the morphism `ν_* 𝒢 ⟶ ∏_nodes T_node`
-of the normalization sequence of the glued curve. It sends a section `s` of `𝒢` over the preimage
-of an open set `W` of the glued curve to the family
-`e₁ f (s_{fstPoint d f}) - e₂ f (s_{sndPoint d f})` indexed by the flag pairs `f` whose node lies
-in `W`, where `e₁ f` and `e₂ f` are the value maps of `𝒢` at the two branches of the node of
-`f`. -/
+/-- The *difference of the branch values at the nodes*, the morphism
+$`\nu_* \mathcal{G} \to \prod_{\text{nodes}} T_{\text{node}}` of the normalization sequence of the
+glued curve. It sends a section $`s` of $`\mathcal{G}` over the preimage of an open set $`W` of the
+glued curve to the family
+$`e_1(f, s_{\operatorname{fstPoint}(d, f)}) - e_2(f, s_{\operatorname{sndPoint}(d, f)})` indexed by
+the flag pairs $`f` whose node lies in $`W`, where $`e_1 f` and $`e_2 f` are the value maps of
+$`\mathcal{G}` at the two branches of the node of $`f`. -/
 def stalkNodeDifference :
     (Opens.map (TauCeti.TopCat.quotientMk (gluedRelSetoid d))).op ⋙ G ⟶
       pointValuesPresheaf (nodeOfFlag d) T :=
@@ -482,9 +503,9 @@ def stalkNodeDifference :
           G.stalkPushforward _ (TauCeti.TopCat.quotientMk (gluedRelSetoid d)) (sndPoint d f) ≫
             e₂ f
 
-/-- The difference of the branch values of a section at a node it covers. Not a `simp` lemma: the
-type of the coercion on its left-hand side contains `Functor.comp_obj`, which `simp` rewrites
-first. -/
+/-- The difference of the branch values of a section at a node it covers. Not a {tactic}`simp`
+lemma: the type of the coercion on its left-hand side contains {name}`Functor.comp_obj`, which
+{tactic}`simp` rewrites first. -/
 theorem stalkNodeDifference_app_apply {W : (Opens (_root_.TopCat.of (GluedCurve d)))ᵒᵖ}
     (s : G.obj (op ((Opens.map (TauCeti.TopCat.quotientMk (gluedRelSetoid d))).obj W.unop)))
     (f : {f // nodeOfFlag d f ∈ W.unop}) :
@@ -499,9 +520,9 @@ theorem stalkNodeDifference_app_apply {W : (Opens (_root_.TopCat.of (GluedCurve 
   rw [_root_.TopCat.Presheaf.stalkPushforward_germ_assoc,
     _root_.TopCat.Presheaf.stalkPushforward_germ_assoc]
 
-/-- **The kernel of the normalization sequence.** A section of `ν_* 𝒢` over an open set of the
-glued curve lies in the kernel of the difference of branch values exactly when its values on the
-two branches of every node in the open set agree. -/
+/-- *The kernel of the normalization sequence.* A section of $`\nu_* \mathcal{G}` over an open set
+of the glued curve lies in the kernel of the difference of branch values exactly when its values on
+the two branches of every node in the open set agree. -/
 theorem stalkNodeDifference_app_eq_zero_iff
     {W : (Opens (_root_.TopCat.of (GluedCurve d)))ᵒᵖ}
     (s : G.obj (op ((Opens.map (TauCeti.TopCat.quotientMk (gluedRelSetoid d))).obj W.unop))) :
@@ -514,16 +535,17 @@ theorem stalkNodeDifference_app_eq_zero_iff
       pointValuesPresheaf_zero_apply]
   · rw [stalkNodeDifference_app_apply, h f f.property, sub_self, pointValuesPresheaf_zero_apply]
 
-/-- The sections of the kernel `𝒢_C` of the normalization sequence over an open set of the glued
-curve are sections of `ν_* 𝒢`: the inclusion of the kernel is injective on sections. -/
+/-- The sections of the kernel $`\mathcal{G}_C` of the normalization sequence over an open set of
+the glued curve are sections of $`\nu_* \mathcal{G}`: the inclusion of the kernel is injective on
+sections. -/
 theorem kernel_ι_stalkNodeDifference_app_injective
     (W : (Opens (_root_.TopCat.of (GluedCurve d)))ᵒᵖ) :
     Function.Injective ((kernel.ι (stalkNodeDifference d G e₁ e₂)).app W) :=
   (ModuleCat.mono_iff_injective _).1 inferInstance
 
-/-- **The sections of the kernel of the normalization sequence.** A section of `ν_* 𝒢` over an
-open set of the glued curve comes from a section of the kernel `𝒢_C` exactly when its values on
-the two branches of every node in the open set agree. -/
+/-- *The sections of the kernel of the normalization sequence.* A section of $`\nu_* \mathcal{G}`
+over an open set of the glued curve comes from a section of the kernel $`\mathcal{G}_C` exactly when
+its values on the two branches of every node in the open set agree. -/
 theorem mem_range_kernel_ι_stalkNodeDifference_app_iff
     {W : (Opens (_root_.TopCat.of (GluedCurve d)))ᵒᵖ}
     (s : G.obj (op ((Opens.map (TauCeti.TopCat.quotientMk (gluedRelSetoid d))).obj W.unop))) :
@@ -538,9 +560,9 @@ theorem mem_range_kernel_ι_stalkNodeDifference_app_iff
   rintro ⟨y, rfl⟩
   exact ((evaluation _ _).obj W).map_map_apply_eq_zero (kernel.condition _) y
 
-/-- **Prescribing the differences at the nodes.** If every family of values at the nodes is the
-difference of the branch values of a global section of `𝒢`, then the difference of branch values
-is surjective on global sections of `ν_* 𝒢`. -/
+/-- *Prescribing the differences at the nodes.* If every family of values at the nodes is the
+difference of the branch values of a global section of $`\mathcal{G}`, then the difference of branch
+values is surjective on global sections of $`\nu_* \mathcal{G}`. -/
 theorem stalkNodeDifference_app_top_surjective
     (hsurj : ∀ t : (f : Flag) → T f, ∃ s : G.obj (op ⊤), ∀ f,
       e₁ f (G.germ ⊤ (fstPoint d f) trivial s) - e₂ f (G.germ ⊤ (sndPoint d f) trivial s) = t f) :
@@ -552,12 +574,13 @@ theorem stalkNodeDifference_app_top_surjective
     _root_.TopCat.Presheaf.germ_res_apply]
   exact hs f
 
-/-- **`H¹` of a glued curve from its normalization.** Let `𝒢` be a sheaf of modules on the
-normalization `Σ i, X i` of a glued nodal curve `C`, with value maps `e₁ f` and `e₂ f` at the two
-branches of the node of each flag pair `f`. If `𝒢` has no degree one Čech cohomology, and every
-family of values at the nodes is the difference of the branch values of a global section of `𝒢`,
-then the sheaf of sections of `ν_* 𝒢` with equal values on the two branches of every node, the
-kernel of `TauCeti.NodalGluing.stalkNodeDifference`, has no degree one Čech cohomology on `C`. -/
+/-- *$`H^1` of a glued curve from its normalization.* Let $`\mathcal{G}` be a sheaf of modules on
+the normalization {lean}`Σ i, X i` of a glued nodal curve $`C`, with value maps $`e_1 f` and
+$`e_2 f` at the two branches of the node of each flag pair $`f`. If $`\mathcal{G}` has no degree one
+Čech cohomology, and every family of values at the nodes is the difference of the branch values of a
+global section of $`\mathcal{G}`, then the sheaf of sections of $`\nu_* \mathcal{G}` with equal
+values on the two branches of every node, the kernel of
+{name}`TauCeti.NodalGluing.stalkNodeDifference`, has no degree one Čech cohomology on $`C`. -/
 theorem isZero_cechCohomology_one_kernel_stalkNodeDifference
     (G : _root_.TopCat.Sheaf (ModuleCat.{u} R) (_root_.TopCat.of (Σ i, X i)))
     (e₁ : ∀ f, G.presheaf.stalk (fstPoint d f) ⟶ T f)

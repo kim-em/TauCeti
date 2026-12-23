@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.CartierDivisor.LocalEquations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transition units for Cartier divisors
@@ -14,14 +17,16 @@ Local equations for a Cartier divisor differ by regular units on overlaps.  This
 that unit and exposes the restriction compatibility needed to glue the local copies of the
 structure sheaf:
 
-* `CartierDivisor.transitionUnit` chooses the unique unit between two local equations;
-* `transitionUnit_spec` exposes the defining equation for the chosen unit.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.transitionUnit)}`CartierDivisor.transitionUnit`
+  chooses the unique unit between two local equations;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.transitionUnit_spec)}`transitionUnit_spec`
+  exposes the defining equation for the chosen unit.
 
 This prepares the descent datum for building the line bundle of a Cartier divisor by gluing; no
 smoothness or Noetherian hypothesis is needed for this part.  The construction follows
-Hartshorne, *Algebraic Geometry*, II.6, and the Stacks Project, *Divisors*, Tag 02AR.  It reuses
+Hartshorne, _Algebraic Geometry_, II.6, and the Stacks Project, _Divisors_, Tag 02AR.  It reuses
 the local equation and uniqueness theorem from
-`TauCeti.AlgebraicGeometry.CartierDivisor.LocalEquations`.
+{module}`TauCeti.AlgebraicGeometry.CartierDivisor.LocalEquations`.
 -/
 
 public section
@@ -51,7 +56,7 @@ noncomputable def transitionUnit (D : CartierDivisor X) {U V : X.Opens}
     Additive (((X.presheaf.obj (op (U ⊓ V))) : Type u)ˣ) :=
   (existsUnique_transitionUnit X D f g hf hg).choose
 
-/-- The defining equation for `transitionUnit`. -/
+/-- The defining equation for {name}`transitionUnit`. -/
 @[simp]
 lemma transitionUnit_spec (D : CartierDivisor X) {U V : X.Opens}
     (f : Additive (((rationalFunctionsRing X).presheaf.obj (op U))ˣ))
@@ -81,7 +86,8 @@ lemma transitionUnit_eq_of_spec (D : CartierDivisor X) {U V : X.Opens}
     r = transitionUnit D f g hf hg :=
   (existsUnique_transitionUnit X D f g hf hg).choose_spec.2 r hr
 
-/-- The defining equation for `transitionUnit` remains valid after restriction to a refinement.
+/-- The defining equation for {name}`transitionUnit` remains valid after restriction to a
+refinement.
 -/
 @[simp]
 lemma transitionUnit_restrict_spec (D : CartierDivisor X) {U V W : X.Opens}

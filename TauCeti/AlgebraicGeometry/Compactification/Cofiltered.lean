@@ -8,28 +8,34 @@ module
 public import TauCeti.AlgebraicGeometry.Compactification.Refinement
 public import TauCeti.AlgebraicGeometry.Compactification.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Compactifications form a cofiltered category
 
-The compactifications of a fixed morphism `f : X ⟶ S` form a cofiltered category, possibly
-empty. Two compactifications are refined by their common refinement. Two parallel maps out of a
-compactification `C` agree after precomposition with the map to `C` from the common refinement
-of `C` with itself, because that refinement is dense and maps out of a dense compactification
-are unique. The full subcategory of dense compactifications is cofiltered in the same way.
-Both categories are cofiltered as soon as a compactification exists, for example by Nagata's
-theorem for separated finite-type morphisms over a qcqs base.
+The compactifications of a fixed morphism $`f : X \longrightarrow S` form a cofiltered category,
+possibly empty. Two compactifications are refined by their common refinement. Two parallel maps out
+of a compactification $`C` agree after precomposition with the map to $`C` from the common
+refinement of $`C` with itself, because that refinement is dense and maps out of a dense
+compactification are unique. The full subcategory of dense compactifications is cofiltered in the
+same way. Both categories are cofiltered as soon as a compactification exists, for example by
+Nagata's theorem for separated finite-type morphisms over a qcqs base.
 
-Consequently a functor out of compactifications that sends every refinement map to an
-isomorphism has canonical comparison isomorphisms between its values at any two
-compactifications, `CategoryTheory.Functor.cofilteredComparison` from
-`TauCeti.CategoryTheory.Filtered.Comparison`. They may be computed through any common
-refinement and satisfy the identity, inverse and cocycle laws. They are compatible with base
-change: for a natural transformation `τ : F ⟶ Compactification.baseChangeFunctor g ⋙ F'`, this
-is `F.cofilteredComparison_hom_comp_app (Compactification.baseChangeFunctor g) F' τ`.
+Consequently a functor out of compactifications that sends every refinement map to an isomorphism
+has canonical comparison isomorphisms between its values at any two compactifications,
+{name (scope := "TauCeti.CategoryTheory.Filtered.Comparison")}`CategoryTheory.Functor.cofilteredComparison`
+from {module -checked}`TauCeti.CategoryTheory.Filtered.Comparison`. They may be computed through any
+common refinement and satisfy the identity, inverse and cocycle laws. They are compatible with base
+change: for a natural transformation $`\tau : F \Rightarrow F' \circ G`, where $`G` is the
+base change functor
+{name (scope := "TauCeti.AlgebraicGeometry.Compactification.BaseChange")}`TauCeti.Compactification.baseChangeFunctor`
+along some $`g`, this is
+{name (scope := "TauCeti.CategoryTheory.Filtered.Comparison")}`CategoryTheory.Functor.cofilteredComparison_hom_comp_app`
+applied to $`G`, $`F'` and $`\tau`.
 
 ## References
 
-* The Stacks Project, Lemma 38.32.1 (tag 0ATU), *Compactifications*.
+* The Stacks Project, Lemma 38.32.1 (tag 0ATU), _Compactifications_.
 * The Stacks Project, Lemma 63.9.1, for the use of refinements to compare constructions made
   from different compactifications.
 -/

@@ -14,6 +14,8 @@ import TauCeti.AlgebraicGeometry.Modules.Restriction.Tensor
 import TauCeti.AlgebraicGeometry.Modules.Restriction.FinitePresentation
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 
+set_option doc.verso true
+
 /-!
 # Relative projective cohomology over a separated base
 
@@ -25,7 +27,7 @@ affine cover of the compact image gives a common Serre vanishing bound on the ta
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Theorem 8.8.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Theorem 8.8.
 * The Stacks Project, Tags 01XT and 02O5.
 -/
 

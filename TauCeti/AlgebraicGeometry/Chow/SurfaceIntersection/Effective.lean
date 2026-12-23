@@ -12,59 +12,70 @@ public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Ample
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Ample
 import TauCeti.AlgebraicGeometry.WeilDivisor.Order
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective classes and negative curves on surfaces
 
-Let `X` be an integral projective surface over a field `k` with factorial local rings, such as a
-smooth projective surface, and let `Eff(X) ⊆ Pic(X)` be the monoid of effective classes
-(`AlgebraicGeometry.Scheme.effectiveClasses`). This file relates `Eff(X)` to the surface
-intersection pairing `Chow.classIntersectionNumber`.
+Let $`X` be an integral projective surface over a field $`k` with factorial local rings, such as a
+smooth projective surface, and let $`\operatorname{Eff}(X) \subseteq \operatorname{Pic}(X)` be the
+monoid of effective classes ({name}`AlgebraicGeometry.Scheme.effectiveClasses`). This file relates
+$`\operatorname{Eff}(X)` to the surface intersection pairing
+{name (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber)}`Chow.classIntersectionNumber`.
 
-* An ample class meets every nonzero effective class positively. Consequently `Eff(X)` is a
-  pointed monoid: a nonzero effective class `a` never has `-a` effective. In particular a root
-  `R` of the intersection lattice (`R · R = -2`) can be effective, as the class of a smooth
-  rational curve of self-intersection `-2` is, but then `-R` is not, so the roots are not all
-  effective.
-* An effective divisor `D` meeting a prime divisor `C` negatively contains `C`, so `D - C` is
+* An ample class meets every nonzero effective class positively. Consequently
+  $`\operatorname{Eff}(X)` is a pointed monoid: a nonzero effective class $`a` never has $`-a`
+  effective. In particular a root $`R` of the intersection lattice ($`R \cdot R = -2`) can be
+  effective, as the class of a smooth rational curve of self-intersection $`-2` is, but then $`-R`
+  is not, so the roots are not all effective.
+* An effective divisor $`D` meeting a prime divisor $`C` negatively contains $`C`, so $`D - C` is
   again effective. A nonzero effective class of nonpositive (resp. negative) degree against a
-  class `b` has a prime component of nonpositive (resp. negative) degree against `b`, which can
+  class $`b` has a prime component of nonpositive (resp. negative) degree against $`b`, which can
   be split off.
-* A prime divisor `C` with `C · C < 0` is rigid: `C` is the only effective divisor in its class.
-  The classes of such negative curves are exactly the additively irreducible elements of
-  negative square of `Eff(X)`. Hence an isometry of intersection lattices identifying the
-  monoids of effective classes, such as a Cremona isometry of a rational surface, carries the
-  class of each negative curve to the class of a unique negative curve.
+* A prime divisor $`C` with $`C \cdot C < 0` is rigid: $`C` is the only effective divisor in its
+  class. The classes of such negative curves are exactly the additively irreducible elements of
+  negative square of $`\operatorname{Eff}(X)`. Hence an isometry of intersection lattices
+  identifying the monoids of effective classes, such as a Cremona isometry of a rational surface,
+  carries the class of each negative curve to the class of a unique negative curve.
 
 ## Main declarations
 
-* `Chow.classIntersectionNumber_pos_of_mem_effectiveClasses`: `a · H > 0` for a nonzero effective
-  class `a` and an ample class `H`.
-* `Chow.eq_zero_of_mem_effectiveClasses_of_neg_mem` and `Chow.neg_notMem_effectiveClasses`: the
-  monoid of effective classes is pointed; `Chow.isAddUnit_effectiveClasses_iff` states this in
-  the monoid itself.
-* `Chow.coeff_pos_of_classIntersectionNumber_neg` and
-  `Chow.sub_ofMul_primeDivisorClass_mem_effectiveClasses`: an effective divisor meeting a prime
-  divisor `C` negatively contains `C`.
-* `Chow.exists_sub_ofMul_primeDivisorClass_mem_effectiveClasses_of_nonpos` and
-  `Chow.exists_sub_ofMul_primeDivisorClass_mem_effectiveClasses_of_neg`: components of
-  nonpositive and of negative degree.
-* `Chow.eq_ofPoint_of_weilToLineBundleClassHom_eq_primeDivisorClass`: rigidity of negative curves.
-* `Chow.addIrreducible_iff_exists_ofMul_primeDivisorClass_eq`: negative curves are the
-  irreducible effective classes of negative square.
-* `Chow.existsUnique_ofMul_primeDivisorClass_eq_of_isometryEquiv`: transport of negative curves
-  along isometries preserving effective classes.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_pos_of_mem_effectiveClasses)}`Chow.classIntersectionNumber_pos_of_mem_effectiveClasses`:
+  $`a \cdot H > 0` for a nonzero effective class $`a` and an ample class $`H`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.eq_zero_of_mem_effectiveClasses_of_neg_mem)}`Chow.eq_zero_of_mem_effectiveClasses_of_neg_mem`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.neg_notMem_effectiveClasses)}`Chow.neg_notMem_effectiveClasses`:
+  the monoid of effective classes is pointed;
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.isAddUnit_effectiveClasses_iff)}`Chow.isAddUnit_effectiveClasses_iff`
+  states this in the monoid itself.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.coeff_pos_of_classIntersectionNumber_neg)}`Chow.coeff_pos_of_classIntersectionNumber_neg`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.sub_ofMul_primeDivisorClass_mem_effectiveClasses)}`Chow.sub_ofMul_primeDivisorClass_mem_effectiveClasses`:
+  an effective divisor meeting a prime divisor $`C` negatively contains $`C`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.exists_sub_ofMul_primeDivisorClass_mem_effectiveClasses_of_nonpos)}`Chow.exists_sub_ofMul_primeDivisorClass_mem_effectiveClasses_of_nonpos`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.exists_sub_ofMul_primeDivisorClass_mem_effectiveClasses_of_neg)}`Chow.exists_sub_ofMul_primeDivisorClass_mem_effectiveClasses_of_neg`:
+  components of nonpositive and of negative degree.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.eq_ofPoint_of_weilToLineBundleClassHom_eq_primeDivisorClass)}`Chow.eq_ofPoint_of_weilToLineBundleClassHom_eq_primeDivisorClass`:
+  rigidity of negative curves.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.addIrreducible_iff_exists_ofMul_primeDivisorClass_eq)}`Chow.addIrreducible_iff_exists_ofMul_primeDivisorClass_eq`:
+  negative curves are the irreducible effective classes of negative square.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.existsUnique_ofMul_primeDivisorClass_eq_of_isometryEquiv)}`Chow.existsUnique_ofMul_primeDivisorClass_eq_of_isometryEquiv`:
+  transport of negative curves along isometries preserving effective classes.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Section 1.
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Section 1.
 * H. Sakai, *Rational surfaces associated with affine root systems and geometry of the Painlevé
   equations*, Comm. Math. Phys. 220 (2001), §4, for the effective-class condition in the
   definition of a Cremona isometry.
-* I. Dolgachev, *A brief introduction to Enriques surfaces*, arXiv:1412.7744v2, §5, pp. 15–18,
+* I. Dolgachev, _A brief introduction to Enriques surfaces_, arXiv:1412.7744v2, §5, pp. 15–18,
   for effective roots and nodal curves.
-* The results on effective classes and negative curves are adapted from
-  [QPainleve's effective classes and prime curves](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/EffectiveClass.lean)
+* The results on effective classes and negative curves are adapted from [QPainleve's effective
+  classes and prime
+  curves](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/EffectiveClass.lean)
   (Apache-2.0).
 -/
 
@@ -86,8 +97,9 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [X.IsPr
 
 section Positivity
 
-/-- **Ample classes are positive on effective classes.** On an integral projective surface over
-`k` with factorial local rings, a nonzero effective class meets every ample class positively. -/
+/-- *Ample classes are positive on effective classes.* On an integral projective surface over
+{lean}`k` with factorial local rings, a nonzero effective class meets every ample class positively.
+-/
 theorem classIntersectionNumber_pos_of_mem_effectiveClasses (hX : topologicalKrullDim X = 2)
     {a : Additive (LineBundleClass X)} (ha : a ∈ X.effectiveClasses) (ha₀ : a ≠ 0)
     {b : LineBundleClass X} (hb : b.IsAmple) : 0 < classIntersectionNumber k X a.toMul b := by
@@ -96,7 +108,7 @@ theorem classIntersectionNumber_pos_of_mem_effectiveClasses (hX : topologicalKru
   exact classIntersectionNumber_weilToLineBundleClassHom_pos_of_isAmple k hX hD
     (fun h ↦ ha₀ (h ▸ map_zero _)) hb
 
-/-- On an integral projective surface over `k` with factorial local rings, an effective class
+/-- On an integral projective surface over {lean}`k` with factorial local rings, an effective class
 meets every ample class nonnegatively. -/
 theorem classIntersectionNumber_nonneg_of_mem_effectiveClasses (hX : topologicalKrullDim X = 2)
     {a : Additive (LineBundleClass X)} (ha : a ∈ X.effectiveClasses) {b : LineBundleClass X}
@@ -106,9 +118,9 @@ theorem classIntersectionNumber_nonneg_of_mem_effectiveClasses (hX : topological
   · exact (classIntersectionNumber_pos_of_mem_effectiveClasses k hX ha ha₀ hb).le
 
 include k in
-/-- **The monoid of effective classes is pointed.** On an integral projective surface over `k`
-with factorial local rings, if both `a` and `-a` are effective then `a = 0`: an ample class would
-meet both positively. -/
+/-- *The monoid of effective classes is pointed.* On an integral projective surface over {lean}`k`
+with factorial local rings, if both {lean}`a` and $`-a` are effective then $`a = 0`: an ample class
+would meet both positively. -/
 theorem eq_zero_of_mem_effectiveClasses_of_neg_mem (hX : topologicalKrullDim X = 2)
     {a : Additive (LineBundleClass X)} (ha : a ∈ X.effectiveClasses)
     (hna : -a ∈ X.effectiveClasses) : a = 0 := by
@@ -120,16 +132,16 @@ theorem eq_zero_of_mem_effectiveClasses_of_neg_mem (hX : topologicalKrullDim X =
   omega
 
 include k in
-/-- On an integral projective surface over `k` with factorial local rings, the negative of a
-nonzero effective class is not effective. For instance, if a root `R` (`R · R = -2`) is
-effective then `-R` is not. -/
+/-- On an integral projective surface over {lean}`k` with factorial local rings, the negative of a
+nonzero effective class is not effective. For instance, if a root $`R` ($`R \cdot R = -2`) is
+effective then $`-R` is not. -/
 theorem neg_notMem_effectiveClasses (hX : topologicalKrullDim X = 2)
     {a : Additive (LineBundleClass X)} (ha : a ∈ X.effectiveClasses) (ha₀ : a ≠ 0) :
     -a ∉ X.effectiveClasses :=
   fun hna ↦ ha₀ (eq_zero_of_mem_effectiveClasses_of_neg_mem k hX ha hna)
 
 include k in
-/-- On an integral projective surface over `k` with factorial local rings, zero is the only
+/-- On an integral projective surface over {lean}`k` with factorial local rings, zero is the only
 additive unit of the monoid of effective classes. -/
 theorem isAddUnit_effectiveClasses_iff (hX : topologicalKrullDim X = 2)
     (a : X.effectiveClasses) : IsAddUnit a ↔ a = 0 := by
@@ -141,14 +153,15 @@ theorem isAddUnit_effectiveClasses_iff (hX : topologicalKrullDim X = 2)
 
 end Positivity
 
-/-! The remaining statements mention `weilToLineBundleClassHom` or `primeDivisorClass`, whose
-types need a Noetherian instance on `X`. It follows from `[X.IsProjectiveOver k]`
-(`isNoetherian_of_finiteType`), but no global instance supplies it. -/
+/-! The remaining statements mention {name}`weilToLineBundleClassHom` or
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.primeDivisorClass)}`primeDivisorClass`,
+whose types need a Noetherian instance on $`X`. It follows from {lean}`X.IsProjectiveOver k`
+({name}`isNoetherian_of_finiteType`), but no global instance supplies it. -/
 
 variable [IsNoetherian X]
 
 include k in
-/-- On an integral projective surface over `k` with factorial local rings, the only effective
+/-- On an integral projective surface over {lean}`k` with factorial local rings, the only effective
 Weil divisor of trivial class is zero. -/
 theorem weilToLineBundleClassHom_eq_zero_iff_of_nonneg (hX : topologicalKrullDim X = 2)
     {D : SchemeWeilDivisor X} (hD : 0 ≤ D) : weilToLineBundleClassHom X D = 0 ↔ D = 0 := by
@@ -162,7 +175,8 @@ theorem weilToLineBundleClassHom_eq_zero_iff_of_nonneg (hX : topologicalKrullDim
 
 section Components
 
-/-- The class of `D - η` is the class of `D` minus the class of the prime divisor `η`. -/
+/-- The class of $`D - \eta` is the class of {lean}`D` minus the class of the prime divisor
+{lean}`η`. -/
 private lemma weilToLineBundleClassHom_sub_ofPoint (D : SchemeWeilDivisor X)
     (η : CodimensionOnePoint X) :
     weilToLineBundleClassHom X (D - WeilDivisor.ofPoint η) =
@@ -178,10 +192,10 @@ private lemma weilToLineBundleClassHom_sub_ofMul_primeDivisorClass_mem_effective
   rw [← weilToLineBundleClassHom_sub_ofPoint]
   exact weilToLineBundleClassHom_mem_effectiveClasses (WeilDivisor.sub_ofPoint_nonneg hD hη)
 
-/-- **An effective divisor meeting a prime divisor negatively contains it.** On an integral
-projective surface over `k` with factorial local rings, if an effective Weil divisor `D` meets the
-prime divisor `C = closure {η}` negatively, then `C` is a component of `D`: distinct prime
-divisors meet nonnegatively. -/
+/-- *An effective divisor meeting a prime divisor negatively contains it.* On an integral projective
+surface over {lean}`k` with factorial local rings, if an effective Weil divisor {lean}`D` meets the
+prime divisor $`C =` {lean}`closure {η}` negatively, then $`C` is a component of {lean}`D`: distinct
+prime divisors meet nonnegatively. -/
 theorem coeff_pos_of_classIntersectionNumber_neg (hX : topologicalKrullDim X = 2)
     {D : SchemeWeilDivisor X} (hD : 0 ≤ D) {η : CodimensionOnePoint X}
     (h : classIntersectionNumber k X (LineBundleClass.primeDivisorClass η)
@@ -192,8 +206,8 @@ theorem coeff_pos_of_classIntersectionNumber_neg (hX : topologicalKrullDim X = 2
     (classIntersectionNumber_primeDivisorClass_nonneg_of_ne k hX.le fun h' ↦ ?_)
   exact (WeilDivisor.coeff_pos_of_mem_support hD (h' ▸ hη')).ne hη
 
-/-- On an integral projective surface over `k` with factorial local rings, if an effective class
-`a` meets the class of a prime divisor `C` negatively, then `a - [C]` is effective. -/
+/-- On an integral projective surface over {lean}`k` with factorial local rings, if an effective
+class {lean}`a` meets the class of a prime divisor $`C` negatively, then $`a - [C]` is effective. -/
 theorem sub_ofMul_primeDivisorClass_mem_effectiveClasses (hX : topologicalKrullDim X = 2)
     {a : Additive (LineBundleClass X)} (ha : a ∈ X.effectiveClasses) {η : CodimensionOnePoint X}
     (h : classIntersectionNumber k X (LineBundleClass.primeDivisorClass η) a.toMul < 0) :
@@ -202,9 +216,9 @@ theorem sub_ofMul_primeDivisorClass_mem_effectiveClasses (hX : topologicalKrullD
   exact weilToLineBundleClassHom_sub_ofMul_primeDivisorClass_mem_effectiveClasses hD
     (coeff_pos_of_classIntersectionNumber_neg k hX hD h)
 
-/-- **Components of nonpositive degree.** On an integral projective surface over `k` with
-factorial local rings, a nonzero effective class `a` with `b · a ≤ 0` has a prime component `C`
-with `b · C ≤ 0`: the class `a - [C]` is again effective. -/
+/-- *Components of nonpositive degree.* On an integral projective surface over {lean}`k` with
+factorial local rings, a nonzero effective class {lean}`a` with $`b \cdot a \le 0` has a prime
+component $`C` with $`b \cdot C \le 0`: the class $`a - [C]` is again effective. -/
 theorem exists_sub_ofMul_primeDivisorClass_mem_effectiveClasses_of_nonpos
     (hX : topologicalKrullDim X = 2) {a : Additive (LineBundleClass X)}
     (ha : a ∈ X.effectiveClasses) (ha₀ : a ≠ 0) {b : LineBundleClass X}
@@ -224,9 +238,9 @@ theorem exists_sub_ofMul_primeDivisorClass_mem_effectiveClasses_of_nonpos
   exact ⟨η, weilToLineBundleClassHom_sub_ofMul_primeDivisorClass_mem_effectiveClasses hD
     (WeilDivisor.coeff_pos_of_mem_support hD hη), hle⟩
 
-/-- **Components of negative degree.** On an integral projective surface over `k` with factorial
-local rings, an effective class `a` with `b · a < 0` has a prime component `C` with `b · C < 0`:
-the class `a - [C]` is again effective. -/
+/-- *Components of negative degree.* On an integral projective surface over {lean}`k` with factorial
+local rings, an effective class {lean}`a` with $`b \cdot a < 0` has a prime component $`C` with
+$`b \cdot C < 0`: the class $`a - [C]` is again effective. -/
 theorem exists_sub_ofMul_primeDivisorClass_mem_effectiveClasses_of_neg
     (hX : topologicalKrullDim X = 2) {a : Additive (LineBundleClass X)}
     (ha : a ∈ X.effectiveClasses) {b : LineBundleClass X}
@@ -248,9 +262,9 @@ end Components
 
 section NegativeCurves
 
-/-- **Negative curves are rigid.** On an integral projective surface over `k` with factorial local
-rings, let `C = closure {η}` be a prime divisor with `C · C < 0`. Then `C` is the only effective
-Weil divisor in its class. -/
+/-- *Negative curves are rigid.* On an integral projective surface over {lean}`k` with factorial
+local rings, let $`C =` {lean}`closure {η}` be a prime divisor with $`C \cdot C < 0`. Then $`C` is
+the only effective Weil divisor in its class. -/
 theorem eq_ofPoint_of_weilToLineBundleClassHom_eq_primeDivisorClass
     (hX : topologicalKrullDim X = 2) {D : SchemeWeilDivisor X} (hD : 0 ≤ D)
     {η : CodimensionOnePoint X}
@@ -265,7 +279,7 @@ theorem eq_ofPoint_of_weilToLineBundleClassHom_eq_primeDivisorClass
   exact sub_eq_zero.mp ((weilToLineBundleClassHom_eq_zero_iff_of_nonneg k hX
     (WeilDivisor.sub_ofPoint_nonneg hD hpos)).mp hzero)
 
-/-- On an integral projective surface over `k` with factorial local rings, two prime divisors
+/-- On an integral projective surface over {lean}`k` with factorial local rings, two prime divisors
 with the same class and negative square coincide. -/
 theorem eq_of_primeDivisorClass_eq (hX : topologicalKrullDim X = 2)
     {η η' : CodimensionOnePoint X}
@@ -278,7 +292,7 @@ theorem eq_of_primeDivisorClass_eq (hX : topologicalKrullDim X = 2)
   exact WeilDivisor.ofPoint_injective hpoint
 
 include k in
-/-- On an integral projective surface over `k` with factorial local rings, an additively
+/-- On an integral projective surface over {lean}`k` with factorial local rings, an additively
 irreducible effective class is the class of a prime divisor. -/
 theorem exists_ofMul_primeDivisorClass_eq_of_addIrreducible (hX : topologicalKrullDim X = 2)
     {a : X.effectiveClasses} (ha : AddIrreducible a) :
@@ -310,8 +324,9 @@ theorem exists_ofMul_primeDivisorClass_eq_of_addIrreducible (hX : topologicalKru
   · rw [(isAddUnit_effectiveClasses_iff k hX c).mp hc, add_zero] at habc
     exact ⟨η, by simp only [habc, b]⟩
 
-/-- On an integral projective surface over `k` with factorial local rings, the class of a prime
-divisor `C` with `C · C < 0` is additively irreducible in the monoid of effective classes. -/
+/-- On an integral projective surface over {lean}`k` with factorial local rings, the class of a
+prime divisor $`C` with $`C \cdot C < 0` is additively irreducible in the monoid of effective
+classes. -/
 theorem addIrreducible_ofMul_primeDivisorClass (hX : topologicalKrullDim X = 2)
     {η : CodimensionOnePoint X}
     (hη : classIntersectionNumber k X (LineBundleClass.primeDivisorClass η)
@@ -343,10 +358,10 @@ theorem addIrreducible_ofMul_primeDivisorClass (hX : topologicalKrullDim X = 2)
     · exact Or.inr (hunit E c hEc (WeilDivisor.eq_zero_of_le_ofPoint_of_coeff_eq_zero hE
         (hsum ▸ le_add_of_nonneg_left hD) h))
 
-/-- **Negative curves are the irreducible effective classes of negative square.** On an integral
-projective surface over `k` with factorial local rings, an effective class `a` with `a · a < 0`
-is additively irreducible in the monoid of effective classes exactly when it is the class of a
-prime divisor. -/
+/-- *Negative curves are the irreducible effective classes of negative square.* On an integral
+projective surface over {lean}`k` with factorial local rings, an effective class {lean}`a` with
+$`a \cdot a < 0` is additively irreducible in the monoid of effective classes exactly when it is the
+class of a prime divisor. -/
 theorem addIrreducible_iff_exists_ofMul_primeDivisorClass_eq (hX : topologicalKrullDim X = 2)
     (a : X.effectiveClasses)
     (ha : classIntersectionNumber k X (a : Additive (LineBundleClass X)).toMul
@@ -361,11 +376,11 @@ theorem addIrreducible_iff_exists_ofMul_primeDivisorClass_eq (hX : topologicalKr
 variable {Y : Scheme.{u}} [Y.Over (Spec (.of k))] [Y.IsProjectiveOver k] [IsIntegral Y]
   [IsNoetherian Y] [∀ y : Y, UniqueFactorizationMonoid (Y.presheaf.stalk y)]
 
-/-- **Isometries preserving effective classes transport negative curves.** Let `X` and `Y` be
-integral projective surfaces over `k` with factorial local rings, and let `e` be an isometry of
-their intersection lattices that identifies their monoids of effective classes, such as a Cremona
-isometry of a rational surface. Then `e` carries the class of a prime divisor `C` with `C · C < 0`
-to the class of a unique prime divisor of `Y`. -/
+/-- *Isometries preserving effective classes transport negative curves.* Let {lean}`X` and {lean}`Y`
+be integral projective surfaces over {lean}`k` with factorial local rings, and let {lean}`e` be an
+isometry of their intersection lattices that identifies their monoids of effective classes, such as
+a Cremona isometry of a rational surface. Then {lean}`e` carries the class of a prime divisor $`C`
+with $`C \cdot C < 0` to the class of a unique prime divisor of {lean}`Y`. -/
 theorem existsUnique_ofMul_primeDivisorClass_eq_of_isometryEquiv
     (hX : topologicalKrullDim X = 2) (hY : topologicalKrullDim Y = 2)
     (e : (classIntersectionForm k hX.le).IsometryEquiv (classIntersectionForm k hY.le))

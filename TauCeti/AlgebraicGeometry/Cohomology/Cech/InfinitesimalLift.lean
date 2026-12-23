@@ -9,34 +9,37 @@ public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.ArtinRees
 public import TauCeti.AlgebraicGeometry.Cohomology.Cech.FiniteProjective
 import TauCeti.Algebra.Homology.Embedding.Extend
 import TauCeti.Algebra.Homology.ModuleCat.QuasiIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting Čech cocycles and global sections from infinitesimal neighbourhoods
 
-Let `R` be a Noetherian ring, `I` an ideal, `X` a scheme over `R` and `M` a quasi-coherent sheaf on
-`X` with `R`-flat stalks and finitely generated cohomology, for instance a coherent sheaf flat over
-`R` on a proper scheme. Fix a finite cover `U` of `X` with affine nonempty finite
-intersections. There is `c` such that for every `n > c`:
+Let $`R` be a Noetherian ring, $`I` an ideal, $`X` a scheme over $`R` and $`M` a quasi-coherent
+sheaf on $`X` with $`R`-flat stalks and finitely generated cohomology, for instance a coherent sheaf
+flat over $`R` on a proper scheme. Fix a finite cover $`U` of $`X` with affine nonempty finite
+intersections. There is $`c` such that for every $`n > c`:
 
-* every degree-zero cocycle of the Čech complex `R ⧸ I ^ n ⊗_R Č(U, M)` agrees, modulo the image
-  of `I`, with the reduction of a degree-zero cocycle of `Č(U, M)`
-  (`TauCeti.AlgebraicGeometry.exists_forall_exists_d_eq_zero_and_sub_oneTmul_mem`);
-* consequently, every global section `t` of the pullback of `M` to the base change
-  `Y = X ×_R (R ⧸ I ^ n)` agrees, modulo the image of `I`, with the pullback of a global section
-  of `M` on each member `g⁻¹ U i` of the pulled-back cover
-  (`TauCeti.AlgebraicGeometry.exists_forall_sub_pullbackSectionsLE_mem`).
+* every degree-zero cocycle of the Čech complex $`R / I^n \otimes_R \check{C}(U, M)` agrees, modulo
+  the image of $`I`, with the reduction of a degree-zero cocycle of $`\check{C}(U, M)`
+  ({forward}`TauCeti.AlgebraicGeometry.exists_forall_exists_d_eq_zero_and_sub_oneTmul_mem`);
+* consequently, every global section $`t` of the pullback of $`M` to the base change
+  $`Y = X \times_R (R / I^n)` agrees, modulo the image of $`I`, with the pullback of a global
+  section of $`M` on each member $`g^{-1} U i` of the pulled-back cover
+  ({forward}`TauCeti.AlgebraicGeometry.exists_forall_sub_pullbackSectionsLE_mem`).
 
 The proof applies the Artin–Rees lemma for two-term complexes
-(`TauCeti.ArtinRees.exists_forall_exists_sub_oneTmul_mem`) to the degree-zero differential of a
-finite projective complex computing the cohomology of every base change of `M`
-(`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`), and transports
-the result to `Y` along the base change isomorphism of Čech complexes
-(`TauCeti.AlgebraicGeometry.cechComplexBaseChangeIso`).
+({name}`TauCeti.ArtinRees.exists_forall_exists_sub_oneTmul_mem`) to the degree-zero differential of
+a finite projective complex computing the cohomology of every base change of $`M`
+({name}`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`), and
+transports the result to $`Y` along the base change isomorphism of Čech complexes
+({name}`TauCeti.AlgebraicGeometry.cechComplexBaseChangeIso`).
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5 (the complex computing the cohomology of all base changes).
-* R. Hartshorne, *Algebraic Geometry*, III.11 (the theorem on formal functions) and III.12.
+* D. Mumford, _Abelian Varieties_, §5 (the complex computing the cohomology of all base changes).
+* R. Hartshorne, _Algebraic Geometry_, III.11 (the theorem on formal functions) and III.12.
 -/
 
 public section
@@ -51,11 +54,11 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
 
-/-- **Degree-zero Čech cocycles modulo `I ^ n`.** Let `M` be a quasi-coherent sheaf with `R`-flat
-stalks and finitely generated cohomology on a scheme `X` over a Noetherian ring `R`, and `U` a
-finite cover of `X` with affine finite intersections. There is `c` such that for every `n > c`,
-every degree-zero cocycle of `R ⧸ I ^ n ⊗_R Č(U, M)` agrees modulo `I` with the reduction of a
-degree-zero cocycle of `Č(U, M)`. -/
+/-- *Degree-zero Čech cocycles modulo $`I^n`.* Let {lean}`M` be a quasi-coherent sheaf with
+{lean}`R`-flat stalks and finitely generated cohomology on a scheme {lean}`X` over a Noetherian ring
+{lean}`R`, and {lean}`U` a finite cover of {lean}`X` with affine finite intersections. There is $`c`
+such that for every $`n > c`, every degree-zero cocycle of $`R / I^n \otimes_R \check{C}(U, M)`
+agrees modulo {lean}`I` with the reduction of a degree-zero cocycle of $`\check{C}(U, M)`. -/
 theorem exists_forall_exists_d_eq_zero_and_sub_oneTmul_mem [IsNoetherianRing R] (M : X.Modules)
     [M.IsQuasicoherent] (hM : ∀ x : X, Module.Flat R (M.presheaf.stalk x))
     (hfin : ∀ n, Module.Finite R (Cohomology M n)) {ι : Type u} [Finite ι]
@@ -116,12 +119,13 @@ theorem exists_forall_exists_d_eq_zero_and_sub_oneTmul_mem [IsNoetherianRing R] 
   rw [F.map_comp, ConcreteCategory.comp_apply, hpz, ← ConcreteCategory.comp_apply, ← F.map_comp,
     e₀.inv_hom_id, F.map_id, ConcreteCategory.id_apply]
 
-/-- **Global sections modulo `I ^ n`, up to `I`.** Let `M` be a quasi-coherent sheaf with `R`-flat
-stalks and finitely generated cohomology on a scheme `X` over a Noetherian ring `R`, and `U` a
-finite cover of `X` with affine finite intersections. There is `c` such that for every `n > c` and
-every global section `t` of the pullback of `M` to `Y = X ×_R R ⧸ I ^ n`, some global section `s`
-of `M` satisfies: on each member `g⁻¹ U i` of the pulled-back cover, `t - g^* s` restricts to an
-element of `I • Γ(g^* M, g⁻¹ U i)`. -/
+/-- *Global sections modulo $`I^n`, up to {lean}`I`.* Let {lean}`M` be a quasi-coherent sheaf with
+{lean}`R`-flat stalks and finitely generated cohomology on a scheme {lean}`X` over a Noetherian ring
+{lean}`R`, and {lean}`U` a finite cover of {lean}`X` with affine finite intersections. There is $`c`
+such that for every $`n > c` and every global section $`t` of the pullback of {lean}`M` to
+$`Y = X \times_R R / I^n`, some global section $`s` of {lean}`M` satisfies: on each member
+$`g^{-1} U i` of the pulled-back cover, $`t - g^* s` restricts to an element of
+$`I \cdot \Gamma(g^* M, g^{-1} U i)`. -/
 theorem exists_forall_sub_pullbackSectionsLE_mem [IsNoetherianRing R] (M : X.Modules)
     [M.IsQuasicoherent] (hM : ∀ x : X, Module.Flat R (M.presheaf.stalk x))
     (hfin : ∀ n, Module.Finite R (Cohomology M n)) {ι : Type u} [Finite ι]

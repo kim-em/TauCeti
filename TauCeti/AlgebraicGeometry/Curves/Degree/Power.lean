@@ -7,26 +7,30 @@ module
 
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Effective.Degree
 import TauCeti.AlgebraicGeometry.Curves.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of tensor powers on integral proper curves
 
-Let `X` be an integral scheme, proper over a field `k` with fibres of dimension at most one; the
-curve may be singular. The Euler-characteristic degree of a tensor power `a ^ n` of a line-bundle
-class is `n` times the degree of `a`, for natural and integer exponents. This follows from
-additivity of degree (`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_mul_of_isIntegral`).
+Let $`X` be an integral scheme, proper over a field $`k` with fibres of dimension at most one; the
+curve may be singular. The Euler-characteristic degree of a tensor power $`a^n` of a line-bundle
+class is $`n` times the degree of $`a`, for natural and integer exponents. This follows from
+additivity of degree
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_mul_of_isIntegral`).
 
-Unlike that additivity statement, the results here assume no finiteness of `H⁰(X, 𝒪_X)` or
-`H¹(X, 𝒪_X)`: on a proper curve both are automatic
-(`Scheme.Modules.finiteDimensional_cohomology_trivial_of_topologicalKrullDim_le_one`, proved with
-the normalization of the curve). They therefore live with the curve theory rather than with the
-general Cartier-divisor degree API.
+Unlike that additivity statement, the results here assume no finiteness of $`H^0(X, \mathcal{O}_X)`
+or $`H^1(X, \mathcal{O}_X)`: on a proper curve both are automatic
+({name (full := AlgebraicGeometry.Scheme.Modules.finiteDimensional_cohomology_trivial_of_topologicalKrullDim_le_one)}`Scheme.Modules.finiteDimensional_cohomology_trivial_of_topologicalKrullDim_le_one`,
+proved with the normalization of the curve). They therefore live with the curve theory rather than
+with the general Cartier-divisor degree API.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_pow_of_isIntegral` and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_zpow_of_isIntegral`: the degree of a
-  tensor power is the multiple of the degree.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_pow_of_isIntegral` and
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_zpow_of_isIntegral`: the degree of
+  a tensor power is the multiple of the degree.
 
 ## References
 
@@ -48,7 +52,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [IsIntegral X] [X.Over (Spec (.
 namespace LineBundleClass
 
 /-- The degree of a tensor power is the multiple of the degree, on an integral proper curve over
-`k`. -/
+{lean}`k`. -/
 @[simp]
 theorem eulerDegree_pow_of_isIntegral (a : LineBundleClass X) (n : ℕ) :
     eulerDegree k (a ^ n) = n * eulerDegree k a := by
@@ -62,7 +66,7 @@ theorem eulerDegree_pow_of_isIntegral (a : LineBundleClass X) (n : ℕ) :
     ring
 
 /-- The degree of an integer tensor power is the multiple of the degree, on an integral proper
-curve over `k`. -/
+curve over {lean}`k`. -/
 @[simp]
 theorem eulerDegree_zpow_of_isIntegral (a : LineBundleClass X) (n : ℤ) :
     eulerDegree k (a ^ n) = n * eulerDegree k a := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.Compactification.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Coherence of base change of compactifications
 
@@ -16,15 +18,15 @@ relabelling does not change these maps, and a morphism of compactifications is d
 by its ambient map. Thus the equations can be used without identifying differently
 parenthesized interiors or unfolding the source-relabelling functors.
 
-The `pullback.congrHom` terms retain the canonical identifications induced by the unit
-and associativity equations of base maps. In particular, the associativity law compares
-the two routes from base change along three composed maps to three successive base
-changes, rather than treating the chosen fibre products as definitionally associative.
-No density or flatness assumption is needed.
+The {name (full := CategoryTheory.Limits.pullback.congrHom)}`pullback.congrHom` terms retain the
+canonical identifications induced by the unit and associativity equations of base maps. In
+particular, the associativity law compares the two routes from base change along three composed maps
+to three successive base changes, rather than treating the chosen fibre products as definitionally
+associative. No density or flatness assumption is needed.
 
 ## References
 
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section
@@ -40,7 +42,7 @@ noncomputable section
 variable {X S T T' T'' : Scheme.{u}} {f : X ⟶ S}
 
 /-- The composition comparison followed by the unit comparison on the new base is the
-canonical identification coming from `𝟙 T ≫ g = g`. -/
+canonical identification coming from $`𝟙 T \gg g = g`. -/
 @[reassoc]
 theorem baseChangeCompIso_id_hom_hom_h (C : Compactification f) (g : T ⟶ S) :
     (C.baseChangeCompIso g (𝟙 T)).hom.hom.h ≫
@@ -50,7 +52,7 @@ theorem baseChangeCompIso_id_hom_hom_h (C : Compactification f) (g : T ⟶ S) :
   apply pullback.hom_ext <;> simp [baseChange, precomp, Category.assoc]
 
 /-- The composition comparison followed by the pullback of the unit comparison on the
-old base is the canonical identification coming from `g ≫ 𝟙 S = g`. -/
+old base is the canonical identification coming from $`g \gg 𝟙 S = g`. -/
 @[reassoc]
 theorem baseChangeCompIso_id_left_hom_hom_h (C : Compactification f) (g : T ⟶ S) :
     (C.baseChangeCompIso (𝟙 S) g).hom.hom.h ≫

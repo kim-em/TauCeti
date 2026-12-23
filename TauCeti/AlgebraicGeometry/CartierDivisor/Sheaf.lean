@@ -8,51 +8,68 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Submodule
 public import TauCeti.AlgebraicGeometry.CartierDivisor.LocalEquations
 public import TauCeti.AlgebraicGeometry.LineBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The line bundle of a Cartier divisor
 
-Let `X` be an integral scheme with sheaf of rational functions `𝒦_X`, and let `D` be a Cartier
-divisor on `X`, that is, a global section of `𝒦_X^× / 𝒪_X^×`. Near every point `x`, `D` is the
-class of a nonzero rational function `f`, a *local equation* of `D` at `x`, well defined up to a
-unit of the local ring `𝒪_{X,x}` (`Scheme.CartierDivisor.IsLocalEquationAt`). This file
-constructs the sheaf `𝒪_X(D) ⊆ 𝒦_X`.
+Let $`X` be an integral scheme with sheaf of rational functions $`\mathcal{K}_X`, and let $`D` be a
+Cartier divisor on $`X`, that is, a global section of
+$`\mathcal{K}_X^\times / \mathcal{O}_X^\times`. Near every point $`x`, $`D` is the class of a
+nonzero rational function $`f`, a _local equation_ of $`D` at $`x`, well defined up to a unit of the
+local ring $`\mathcal{O}_{X,x}`
+({name (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsLocalEquationAt)}`Scheme.CartierDivisor.IsLocalEquationAt`).
+This file constructs the sheaf $`\mathcal{O}_X(D) \subseteq \mathcal{K}_X`.
 
-For nonempty `U`, its sections are rational functions satisfying
+For nonempty $`U`, its sections are rational functions satisfying
 
-`Γ(U, 𝒪_X(D)) = {g ∈ K(X) | f g ∈ 𝒪_{X,x} for every x ∈ U and every local equation f at x}`.
+$`\Gamma(U, \mathcal{O}_X(D)) = \{ g \in K(X) \mid f g \in \mathcal{O}_{X,x} \text{ for every } x \in U \text{ and every local equation } f \text{ at } x \}`.
 
 Over the empty open subset, there is a unique section. In general the definition uses sections
-of `𝒦_X` over `U`, so it also covers this case.
+of $`\mathcal{K}_X` over $`U`, so it also covers this case.
 
-Consequently `𝒪_X(D) = f⁻¹ 𝒪_X` over any open subset on which `f` is an equation of `D`.
-This file also proves that it is a line bundle.
+Consequently $`\mathcal{O}_X(D) = f^{-1} \mathcal{O}_X` over any open subset on which $`f` is an
+equation of $`D`. This file also proves that it is a line bundle.
 
 ## Main declarations
 
-* `Scheme.CartierDivisor.sections D U`, the displayed submodule of `Γ(𝒦_X, U)`, described through
-  a single local equation by `Scheme.CartierDivisor.mem_sections_iff_exists`, and, over an open
-  subset on which `f` is an equation of `D`, as `f⁻¹ Γ(X, U)` by
-  `Scheme.CartierDivisor.mem_sections_iff_of_rationalUnitClass_eq`;
-* `Scheme.CartierDivisor.sheaf D`, the sheaf `𝒪_X(D)` of `𝒪_X`-modules, with its inclusion
-  `Scheme.CartierDivisor.sheafι D : 𝒪_X(D) ⟶ 𝒦_X` (`sheafι_app_mem`, `range_sheafι_app`) and
-  the factorization `Scheme.CartierDivisor.sheafLift` through it of a morphism to `𝒦_X` whose
-  sections satisfy the defining condition, an isomorphism when that morphism is injective with
-  image `𝒪_X(D)` (`Scheme.CartierDivisor.isIso_sheafLift`);
-* `Scheme.CartierDivisor.sheafOverIsoOfRestrictEq`: divisors that agree on an open subset `V` have
-  isomorphic sheaves over `V`;
-* `Scheme.CartierDivisor.unitIsoSheafPrincipalCartierDivisor`: the sheaf of the principal divisor
-  of `f` is `f⁻¹ 𝒪_X`, trivialized by multiplication by `f`;
-* `Scheme.CartierDivisor.unitOverIsoSheafOver`: over an open subset on which `f` is an equation
-  of `D`, multiplication by `f⁻¹` identifies `𝒪_X` with `𝒪_X(D)`;
-* `Scheme.CartierDivisor.isInvertible_sheaf` and `Scheme.CartierDivisor.toInvertibleSheaf`:
-  `𝒪_X(D)` is a line bundle.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.sections)}`Scheme.CartierDivisor.sections`
+  of $`D` and $`U`, the displayed submodule of $`\Gamma(\mathcal{K}_X, U)`, described through a
+  single local equation by
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.mem_sections_iff_exists)}`Scheme.CartierDivisor.mem_sections_iff_exists`,
+  and, over an open subset on which $`f` is an equation of $`D`, as $`f^{-1} \Gamma(X, U)` by
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.mem_sections_iff_of_rationalUnitClass_eq)}`Scheme.CartierDivisor.mem_sections_iff_of_rationalUnitClass_eq`;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.sheaf)}`Scheme.CartierDivisor.sheaf`
+  of $`D`, the sheaf $`\mathcal{O}_X(D)` of $`\mathcal{O}_X`-modules, with its inclusion
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.sheafι)}`Scheme.CartierDivisor.sheafι`
+  of $`D`, $`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X`
+  ({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.sheafι_app_mem)}`sheafι_app_mem`,
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.range_sheafι_app)}`range_sheafι_app`)
+  and the factorization
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.sheafLift)}`Scheme.CartierDivisor.sheafLift`
+  through it of a morphism to $`\mathcal{K}_X` whose sections satisfy the defining condition, an
+  isomorphism when that morphism is injective with image $`\mathcal{O}_X(D)`
+  ({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.isIso_sheafLift)}`Scheme.CartierDivisor.isIso_sheafLift`);
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.sheafOverIsoOfRestrictEq)}`Scheme.CartierDivisor.sheafOverIsoOfRestrictEq`:
+  divisors that agree on an open subset $`V` have isomorphic sheaves over $`V`;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.unitIsoSheafPrincipalCartierDivisor)}`Scheme.CartierDivisor.unitIsoSheafPrincipalCartierDivisor`:
+  the sheaf of the principal divisor of $`f` is $`f^{-1} \mathcal{O}_X`, trivialized by
+  multiplication by $`f`;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.unitOverIsoSheafOver)}`Scheme.CartierDivisor.unitOverIsoSheafOver`:
+  over an open subset on which $`f` is an equation of $`D`, multiplication by $`f^{-1}` identifies
+  $`\mathcal{O}_X` with $`\mathcal{O}_X(D)`;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.isInvertible_sheaf)}`Scheme.CartierDivisor.isInvertible_sheaf`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toInvertibleSheaf)}`Scheme.CartierDivisor.toInvertibleSheaf`:
+  $`\mathcal{O}_X(D)` is a line bundle.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Section II.6, the construction of `𝓛(D)` preceding
+* R. Hartshorne, _Algebraic Geometry_, Section II.6, the construction of $`\mathcal{L}(D)` preceding
   Proposition II.6.13.
-* `TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/Sheaf.lean`, whose submodule sheaf
+* {module -checked}`TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Sheaf`, whose submodule sheaf
   construction is the model for this Cartier divisor sheaf.
 -/
 
@@ -74,12 +91,12 @@ variable {X : Scheme.{u}} [IsIntegral X]
 
 namespace CartierDivisor
 
-/-- The sections of `𝒪_X(D)` over an open subset `U`: the rational functions `g` such that `f g`
-lies in the local ring `𝒪_{X,x}` for every point `x ∈ U` and every local equation `f` of `D`
-at `x`.
+/-- The sections of $`\mathcal{O}_X(D)` over an open subset {lean}`U`: the rational functions $`g`
+such that $`f g` lies in the local ring $`\mathcal{O}_{X,x}` for every point $`x \in U` and every
+local equation $`f` of {lean}`D` at $`x`.
 
-By `IsLocalEquationAt.mul_mem_range_iff` it suffices to test one local equation at each point
-(`mem_sections_iff_exists`). -/
+By {name}`IsLocalEquationAt.mul_mem_range_iff` it suffices to test one local equation at each point
+({forward}`mem_sections_iff_exists`). -/
 def sections (D : CartierDivisor X) (U : X.Opens) :
     Submodule Γ(X, U) Γ(rationalFunctions X, U) where
   carrier := {s | ∀ (x : X) (hx : x ∈ U) (f : X.functionFieldˣ), D.IsLocalEquationAt x f →
@@ -102,7 +119,7 @@ def sections (D : CartierDivisor X) (U : X.Opens) :
     rw [map_smul, ← germ_smul_functionField hx, Algebra.smul_def, mul_left_comm]
     exact Subring.mul_mem _ (RingHom.mem_range_self _ _) (hs x hx f hf)
 
-/-- Membership in `CartierDivisor.sections`, unfolded. -/
+/-- Membership in {name}`CartierDivisor.sections`, unfolded. -/
 lemma mem_sections {D : CartierDivisor X} {U : X.Opens} {s : Γ(rationalFunctions X, U)} :
     s ∈ D.sections U ↔ ∀ (x : X) (hx : x ∈ U) (f : X.functionFieldˣ),
       D.IsLocalEquationAt x f →
@@ -111,8 +128,8 @@ lemma mem_sections {D : CartierDivisor X} {U : X.Opens} {s : Γ(rationalFunction
           (algebraMap (X.presheaf.stalk x) X.functionField).range :=
   Iff.rfl
 
-/-- A rational function is a section of `𝒪_X(D)` over `U` as soon as, at every point of `U`, its
-product with *some* local equation of `D` lies in the local ring. -/
+/-- A rational function is a section of $`\mathcal{O}_X(D)` over {lean}`U` as soon as, at every
+point of {lean}`U`, its product with _some_ local equation of {lean}`D` lies in the local ring. -/
 theorem mem_sections_iff_exists {D : CartierDivisor X} {U : X.Opens}
     {s : Γ(rationalFunctions X, U)} :
     s ∈ D.sections U ↔ ∀ (x : X) (hx : x ∈ U), ∃ f : X.functionFieldˣ,
@@ -128,7 +145,7 @@ theorem mem_sections_iff_exists {D : CartierDivisor X} {U : X.Opens}
     obtain ⟨f, hf, hmem⟩ := hs x hx
     exact (hf.mul_mem_range_iff hg _).mp hmem
 
-/-- Restricting to a smaller open subset preserves the sections of `𝒪_X(D)`. -/
+/-- Restricting to a smaller open subset preserves the sections of $`\mathcal{O}_X(D)`. -/
 lemma sections_map {D : CartierDivisor X} {U V : X.Opens} (i : V ⟶ U)
     {s : Γ(rationalFunctions X, U)} (hs : s ∈ D.sections U) :
     (rationalFunctions X).presheaf.map i.op s ∈ D.sections V := by
@@ -138,9 +155,10 @@ lemma sections_map {D : CartierDivisor X} {U V : X.Opens} (i : V ⟶ U)
   rw [rationalFunctionsEquiv_map]
   exact hs x (i.le hx) f hf
 
-/-- **The sections of `𝒪_X(D)` over an open subset carrying an equation.** Let `f` be an equation
-of `D` over `V`. Over every nonempty open `W ≤ V`, a rational function `g` is a section of
-`𝒪_X(D)` exactly when `f g` is regular on `W`; that is, `𝒪_X(D) = f⁻¹ 𝒪_X` over `V`. -/
+/-- *The sections of $`\mathcal{O}_X(D)` over an open subset carrying an equation.* Let {lean}`f` be
+an equation of {lean}`D` over {lean}`V`. Over every nonempty open $`W \le V`, a rational function
+$`g` is a section of $`\mathcal{O}_X(D)` exactly when $`f g` is regular on {lean}`W`; that is,
+$`\mathcal{O}_X(D) = f^{-1} \mathcal{O}_X` over {lean}`V`. -/
 theorem mem_sections_iff_of_rationalUnitClass_eq {D : CartierDivisor X} {V W : X.Opens}
     [Nonempty V] [Nonempty W] (hWV : W ≤ V) {f : X.functionFieldˣ}
     (hf : rationalUnitClass X V (Additive.ofMul f) = D |_ V) {s : Γ(rationalFunctions X, W)} :
@@ -157,7 +175,8 @@ theorem mem_sections_iff_of_rationalUnitClass_eq {D : CartierDivisor X} {V W : X
     rw [← ha, ← _root_.AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField X hx]
     exact RingHom.mem_range_self _ _
 
-/-- Divisors that agree on an open subset `V` have the same sections over every open `W ≤ V`. -/
+/-- Divisors that agree on an open subset {lean}`V` have the same sections over every open
+$`W \le V`. -/
 lemma sections_congr {D E : CartierDivisor X} {V W : X.Opens} (h : D |_ V = E |_ V)
     (hWV : W ≤ V) : D.sections W = E.sections W := by
   ext s
@@ -165,8 +184,9 @@ lemma sections_congr {D E : CartierDivisor X} {V W : X.Opens} (h : D |_ V = E |_
   exact forall_congr' fun x ↦ forall_congr' fun hx ↦ forall_congr' fun f ↦
     imp_congr_left (isLocalEquationAt_congr h (hWV hx) f)
 
-/-- The `𝒪_X`-submodule `𝒪_X(D)` of the sheaf `𝒦_X` of rational functions. The membership
-condition is imposed point by point, so this is a submodule of the *sheaf* `𝒦_X`. -/
+/-- The $`\mathcal{O}_X`-submodule $`\mathcal{O}_X(D)` of the sheaf $`\mathcal{K}_X` of rational
+functions. The membership condition is imposed point by point, so this is a submodule of the _sheaf_
+$`\mathcal{K}_X`. -/
 def submodule (D : CartierDivisor X) : (rationalFunctions X).Submodule where
   obj U := D.sections U.unop
   map i := fun {_} hs ↦ sections_map i.unop hs
@@ -181,27 +201,31 @@ def submodule (D : CartierDivisor X) : (rationalFunctions X).Submodule where
     rw [← rationalFunctionsEquiv_map i s]
     exact hi' x hxV f hf
 
-/-- The component of the submodule `𝒪_X(D) ⊆ 𝒦_X` at an object of the opposite category. -/
+/-- The component of the submodule $`\mathcal{O}_X(D) \subseteq \mathcal{K}_X` at an object of the
+opposite category. -/
 @[simp]
 lemma submodule_obj (D : CartierDivisor X) (U : (Opens X)ᵒᵖ) :
     D.submodule.toSubmodule.obj U = D.sections U.unop := by
   induction U using Opposite.rec
   rfl
 
-/-- The sheaf `𝒪_X(D)` of `𝒪_X`-modules attached to a Cartier divisor `D`. -/
+/-- The sheaf $`\mathcal{O}_X(D)` of $`\mathcal{O}_X`-modules attached to a Cartier divisor
+{lean}`D`. -/
 def sheaf (D : CartierDivisor X) : X.Modules :=
   D.submodule.toSheafOfModules
 
-/-- The inclusion `𝒪_X(D) ⟶ 𝒦_X`. -/
+/-- The inclusion $`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X`. -/
 def sheafι (D : CartierDivisor X) : D.sheaf ⟶ rationalFunctions X :=
   D.submodule.ι
 
-/-- A rational function satisfying the conditions for `𝒪_X(D)` as a section of that sheaf. -/
+/-- A rational function satisfying the conditions for $`\mathcal{O}_X(D)` as a section of that
+sheaf. -/
 def sectionMk {D : CartierDivisor X} {U : X.Opens} (s : Γ(rationalFunctions X, U))
     (hs : s ∈ D.sections U) : Γ(D.sheaf, U) :=
   ⟨s, hs⟩
 
-/-- The inclusion `𝒪_X(D) ⟶ 𝒦_X` is injective on sections over every open subset. -/
+/-- The inclusion $`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X` is injective on sections over
+every open subset. -/
 lemma sheafι_app_injective (D : CartierDivisor X) (U : X.Opens) :
     Function.Injective (Scheme.Modules.Hom.app D.sheafι U) :=
   PresheafOfModules.injective_of_mono D.submodule.toSubmodule.ι (op U)
@@ -213,20 +237,21 @@ lemma sheafι_app_sectionMk {D : CartierDivisor X} {U : X.Opens}
     Scheme.Modules.Hom.app D.sheafι U (sectionMk s hs) = s :=
   (rfl)
 
-/-- The inclusion `𝒪_X(D) ⟶ 𝒦_X` sends a section of `𝒪_X(D)` over `U` into `sections D U`. -/
+/-- The inclusion $`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X` sends a section of
+$`\mathcal{O}_X(D)` over {lean}`U` into {lean}`sections D U`. -/
 lemma sheafι_app_mem (D : CartierDivisor X) (U : X.Opens) (t : Γ(D.sheaf, U)) :
     Scheme.Modules.Hom.app D.sheafι U t ∈ D.sections U :=
   D.submodule.toSubmodule.ι_app_mem (op U) t
 
-/-- **The sections of `𝒪_X(D)` over `U` are exactly `sections D U`.** Together with
-`sheafι_app_injective` this identifies the sections of `𝒪_X(D)` with the submodule of
-`Γ(𝒦_X, U)` which defines it. -/
+/-- *The sections of $`\mathcal{O}_X(D)` over {lean}`U` are exactly {lean}`sections D U`.* Together
+with {name}`sheafι_app_injective` this identifies the sections of $`\mathcal{O}_X(D)` with the
+submodule of $`\Gamma(\mathcal{K}_X, U)` which defines it. -/
 @[simp]
 lemma range_sheafι_app (D : CartierDivisor X) (U : X.Opens) :
     Set.range (Scheme.Modules.Hom.app D.sheafι U) = D.sections U :=
   D.submodule.toSubmodule.range_ι_app (op U)
 
-/-- The inclusion `𝒪_X(D) ⟶ 𝒦_X` is a monomorphism. -/
+/-- The inclusion $`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X` is a monomorphism. -/
 instance (D : CartierDivisor X) : Mono D.sheafι :=
   -- Instance search does not see through `X.Modules` to `SheafOfModules X.ringCatSheaf`, so
   -- Mathlib's instance for the inclusion of a submodule is supplied explicitly.
@@ -235,21 +260,23 @@ instance (D : CartierDivisor X) : Mono D.sheafι :=
 instance (D : CartierDivisor X) (V : X.Opens) : Mono (D.sheafι.over V) :=
   SheafOfModules.Submodule.instMonoιOver D.submodule V
 
-/-- A morphism `M ⟶ 𝒦_X` all of whose sections lie in `𝒪_X(D)` factors through `𝒪_X(D)`. -/
+/-- A morphism $`M \longrightarrow \mathcal{K}_X` all of whose sections lie in $`\mathcal{O}_X(D)`
+factors through $`\mathcal{O}_X(D)`. -/
 def sheafLift {M : X.Modules} (D : CartierDivisor X) (φ : M ⟶ rationalFunctions X)
     (hφ : ∀ (U : X.Opens) (s : Γ(M, U)), Scheme.Modules.Hom.app φ U s ∈ D.sections U) :
     M ⟶ D.sheaf :=
   D.submodule.lift φ fun U s ↦ hφ U.unop s
 
-/-- `sheafLift` factors `φ` through `𝒪_X(D)`: composing it with the inclusion
-`sheafι D : 𝒪_X(D) ⟶ 𝒦_X` recovers `φ`. -/
+/-- {name}`sheafLift` factors {lean}`φ` through $`\mathcal{O}_X(D)`: composing it with the inclusion
+{name}`sheafι` of $`D`, $`\mathcal{O}_X(D) \longrightarrow \mathcal{K}_X`, recovers {lean}`φ`. -/
 @[reassoc (attr := simp)]
 lemma sheafLift_ι {M : X.Modules} (D : CartierDivisor X) (φ : M ⟶ rationalFunctions X)
     (hφ : ∀ (U : X.Opens) (s : Γ(M, U)), Scheme.Modules.Hom.app φ U s ∈ D.sections U) :
     D.sheafLift φ hφ ≫ D.sheafι = φ :=
   SheafOfModules.Submodule.lift_ι _ _ _
 
-/-- On sections, `sheafLift` followed by the inclusion into `𝒦_X` is the original morphism. -/
+/-- On sections, {name}`sheafLift` followed by the inclusion into $`\mathcal{K}_X` is the original
+morphism. -/
 @[simp]
 lemma sheafι_app_sheafLift {M : X.Modules} (D : CartierDivisor X)
     (φ : M ⟶ rationalFunctions X)
@@ -260,8 +287,8 @@ lemma sheafι_app_sheafLift {M : X.Modules} (D : CartierDivisor X)
   D.submodule.lift_val_app_coe φ
     (fun V t ↦ hφ V.unop t) (op U) s
 
-/-- A factorization through `𝒪_X(D)` is an isomorphism if its map into rational functions is
-injective on sections and has image exactly the sections of `𝒪_X(D)`. -/
+/-- A factorization through $`\mathcal{O}_X(D)` is an isomorphism if its map into rational functions
+is injective on sections and has image exactly the sections of $`\mathcal{O}_X(D)`. -/
 theorem isIso_sheafLift {M : X.Modules} (D : CartierDivisor X) (φ : M ⟶ rationalFunctions X)
     (hφ : ∀ (U : X.Opens) (s : Γ(M, U)), Scheme.Modules.Hom.app φ U s ∈ D.sections U)
     (hinj : ∀ U : X.Opens, Function.Injective (Scheme.Modules.Hom.app φ U))
@@ -271,31 +298,34 @@ theorem isIso_sheafLift {M : X.Modules} (D : CartierDivisor X) (φ : M ⟶ ratio
   SheafOfModules.Submodule.isIso_lift _ _ _ (fun U ↦ hinj U.unop)
     fun U s hs ↦ hsurj U.unop s ((D.submodule_obj U) ▸ hs)
 
-/-- **Divisors agreeing on an open subset have isomorphic sheaves there.** If `D` and `E` have the
-same restriction to `V`, then `𝒪_X(D)` and `𝒪_X(E)` have the same sections over every open
-subset of `V`, so they are isomorphic over `V`, compatibly with their inclusions into `𝒦_X`
-(`sheafOverIsoOfRestrictEq_hom_ι`, `sheafOverIsoOfRestrictEq_inv_ι`). -/
+/-- *Divisors agreeing on an open subset have isomorphic sheaves there.* If {lean}`D` and {lean}`E`
+have the same restriction to {lean}`V`, then $`\mathcal{O}_X(D)` and $`\mathcal{O}_X(E)` have the
+same sections over every open subset of {lean}`V`, so they are isomorphic over {lean}`V`, compatibly
+with their inclusions into $`\mathcal{K}_X` ({forward}`sheafOverIsoOfRestrictEq_hom_ι`,
+{forward}`sheafOverIsoOfRestrictEq_inv_ι`). -/
 def sheafOverIsoOfRestrictEq (D E : CartierDivisor X) (V : X.Opens) (h : D |_ V = E |_ V) :
     D.sheaf.over V ≅ E.sheaf.over V :=
   D.submodule.overIsoOfEq E.submodule V fun W i ↦
     (D.submodule_obj (op W)).trans ((sections_congr h i.le).trans (E.submodule_obj (op W)).symm)
 
-/-- The isomorphism `sheafOverIsoOfRestrictEq` is compatible with the inclusions into `𝒦_X`. -/
+/-- The isomorphism {name}`sheafOverIsoOfRestrictEq` is compatible with the inclusions into
+$`\mathcal{K}_X`. -/
 @[reassoc (attr := simp)]
 lemma sheafOverIsoOfRestrictEq_hom_ι (D E : CartierDivisor X) (V : X.Opens)
     (h : D |_ V = E |_ V) :
     (sheafOverIsoOfRestrictEq D E V h).hom ≫ E.sheafι.over V = D.sheafι.over V :=
   SheafOfModules.Submodule.overIsoOfEq_hom_ι _ _ _ _
 
-/-- The inverse of `sheafOverIsoOfRestrictEq` is compatible with the inclusions into `𝒦_X`. -/
+/-- The inverse of {name}`sheafOverIsoOfRestrictEq` is compatible with the inclusions into
+$`\mathcal{K}_X`. -/
 @[reassoc (attr := simp)]
 lemma sheafOverIsoOfRestrictEq_inv_ι (D E : CartierDivisor X) (V : X.Opens)
     (h : D |_ V = E |_ V) :
     (sheafOverIsoOfRestrictEq D E V h).inv ≫ D.sheafι.over V = E.sheafι.over V :=
   SheafOfModules.Submodule.overIsoOfEq_inv_ι _ _ _ _
 
-/-- For a regular function `a` on `U`, the rational function `f⁻¹ a` is a section of the sheaf of
-the principal divisor of `f` over `U`. -/
+/-- For a regular function {lean}`a` on {lean}`U`, the rational function $`f^{-1} a` is a section of
+the sheaf of the principal divisor of {lean}`f` over {lean}`U`. -/
 lemma rationalFunctionsMul_inv_toRationalFunctions_app_mem_sections (f : X.functionFieldˣ)
     (U : X.Opens) (a : Γ(X, U)) :
     Scheme.Modules.Hom.app (rationalFunctionsMul X ((f⁻¹ : X.functionFieldˣ) : X.functionField))
@@ -310,8 +340,9 @@ lemma rationalFunctionsMul_inv_toRationalFunctions_app_mem_sections (f : X.funct
       rationalFunctionsEquiv_toRationalFunctions_app, ← mul_assoc, Units.mul_inv, one_mul]
 
 variable (X) in
-/-- Multiplication by `f⁻¹`, from `𝒪_X` to the sheaf of the principal divisor of `f`: a regular
-function `a` goes to the section `f⁻¹ a` of `𝒪_X(div f)`. -/
+/-- Multiplication by $`f^{-1}`, from $`\mathcal{O}_X` to the sheaf of the principal divisor of
+{lean}`f`: a regular function $`a` goes to the section $`f^{-1} a` of
+$`\mathcal{O}_X(\operatorname{div}(f))`. -/
 def unitToSheafPrincipalCartierDivisor (f : X.functionFieldˣ) :
     @Quiver.Hom X.Modules _ (SheafOfModules.unit X.ringCatSheaf)
       (principalCartierDivisor X f).sheaf :=
@@ -319,7 +350,8 @@ def unitToSheafPrincipalCartierDivisor (f : X.functionFieldˣ) :
     (toRationalFunctions X ≫ rationalFunctionsMul X ((f⁻¹ : X.functionFieldˣ) : X.functionField))
     fun U a ↦ rationalFunctionsMul_inv_toRationalFunctions_app_mem_sections f U a
 
-/-- `unitToSheafPrincipalCartierDivisor X f`, read inside `𝒦_X`, is multiplication by `f⁻¹`. -/
+/-- {lean}`unitToSheafPrincipalCartierDivisor X f`, read inside $`\mathcal{K}_X`, is multiplication
+by $`f^{-1}`. -/
 @[simp, reassoc]
 lemma unitToSheafPrincipalCartierDivisor_ι (f : X.functionFieldˣ) :
     unitToSheafPrincipalCartierDivisor X f ≫ (principalCartierDivisor X f).sheafι =
@@ -327,7 +359,7 @@ lemma unitToSheafPrincipalCartierDivisor_ι (f : X.functionFieldˣ) :
         rationalFunctionsMul X ((f⁻¹ : X.functionFieldˣ) : X.functionField) :=
   sheafLift_ι _ _ _
 
-/-- The principal-divisor map sends `a` to `f⁻¹ a` inside the rational-function sheaf. -/
+/-- The principal-divisor map sends {lean}`a` to $`f^{-1} a` inside the rational-function sheaf. -/
 @[simp]
 lemma unitToSheafPrincipalCartierDivisor_app (f : X.functionFieldˣ)
     (U : X.Opens) (a : Γ(SheafOfModules.unit X.ringCatSheaf, U)) :
@@ -344,8 +376,9 @@ lemma unitToSheafPrincipalCartierDivisor_app (f : X.functionFieldˣ)
         ((f⁻¹ : X.functionFieldˣ) : X.functionField))
       (fun V b ↦ rationalFunctionsMul_inv_toRationalFunctions_app_mem_sections f V b) U a
 
-/-- Multiplication by `f⁻¹` is an isomorphism from `𝒪_X` to the sheaf `𝒪_X(div f)` of the
-principal divisor of `f`; it is packaged as `unitIsoSheafPrincipalCartierDivisor`. -/
+/-- Multiplication by $`f^{-1}` is an isomorphism from $`\mathcal{O}_X` to the sheaf
+$`\mathcal{O}_X(\operatorname{div}(f))` of the principal divisor of {lean}`f`; it is packaged as
+{forward}`unitIsoSheafPrincipalCartierDivisor`. -/
 instance isIso_unitToSheafPrincipalCartierDivisor (f : X.functionFieldˣ) :
     IsIso (unitToSheafPrincipalCartierDivisor X f) := by
   -- Injectivity comes from that of `𝒪_X ⟶ 𝒦_X`; surjectivity from the description of the
@@ -379,20 +412,22 @@ instance isIso_unitToSheafPrincipalCartierDivisor (f : X.functionFieldˣ) :
         one_mul]
 
 variable (X) in
-/-- **The sheaf of a principal Cartier divisor is trivial.** Multiplication by `f⁻¹` identifies
-`𝒪_X` with `𝒪_X(div f)`. -/
+/-- *The sheaf of a principal Cartier divisor is trivial.* Multiplication by $`f^{-1}` identifies
+$`\mathcal{O}_X` with $`\mathcal{O}_X(\operatorname{div}(f))`. -/
 def unitIsoSheafPrincipalCartierDivisor (f : X.functionFieldˣ) :
     @Iso X.Modules _ (SheafOfModules.unit X.ringCatSheaf) (principalCartierDivisor X f).sheaf :=
   asIso (unitToSheafPrincipalCartierDivisor X f)
 
-/-- The forward map of `unitIsoSheafPrincipalCartierDivisor` is multiplication by `f⁻¹`. -/
+/-- The forward map of {name}`unitIsoSheafPrincipalCartierDivisor` is multiplication by $`f^{-1}`.
+-/
 @[simp]
 lemma unitIsoSheafPrincipalCartierDivisor_hom (f : X.functionFieldˣ) :
     (unitIsoSheafPrincipalCartierDivisor X f).hom = unitToSheafPrincipalCartierDivisor X f :=
   (rfl)
 
-/-- The inverse of `unitIsoSheafPrincipalCartierDivisor`, read inside `𝒦_X`, is multiplication by
-`f`: it sends a section `g` of `𝒪_X(div f)` to the regular function `f g`. -/
+/-- The inverse of {name}`unitIsoSheafPrincipalCartierDivisor`, read inside $`\mathcal{K}_X`, is
+multiplication by {lean}`f`: it sends a section $`g` of $`\mathcal{O}_X(\operatorname{div}(f))` to
+the regular function $`f g`. -/
 @[simp, reassoc]
 lemma unitIsoSheafPrincipalCartierDivisor_inv_toRationalFunctions (f : X.functionFieldˣ) :
     (unitIsoSheafPrincipalCartierDivisor X f).inv ≫ toRationalFunctions X =
@@ -408,9 +443,10 @@ lemma unitIsoSheafPrincipalCartierDivisor_inv_toRationalFunctions (f : X.functio
           (congrArg (· ≫ rationalFunctionsMul X ((f : X.functionFieldˣ) : X.functionField))
             (unitToSheafPrincipalCartierDivisor_ι f).symm).trans (Category.assoc _ _ _)
 
-/-- **The local chart of `𝒪_X(D)` at an equation.** Over a nonempty open `V` on which `f` is an
-equation of `D`, the sheaf `𝒪_X(D)` agrees with `𝒪_X(div f)`, so multiplication by `f⁻¹`
-identifies `𝒪_X` with `𝒪_X(D)` over `V`. -/
+/-- *The local chart of $`\mathcal{O}_X(D)` at an equation.* Over a nonempty open {lean}`V` on which
+{lean}`f` is an equation of {lean}`D`, the sheaf $`\mathcal{O}_X(D)` agrees with
+$`\mathcal{O}_X(\operatorname{div}(f))`, so multiplication by $`f^{-1}` identifies $`\mathcal{O}_X`
+with $`\mathcal{O}_X(D)` over {lean}`V`. -/
 def unitOverIsoSheafOver (D : CartierDivisor X) {V : X.Opens} [Nonempty V]
     {f : X.functionFieldˣ} (hf : rationalUnitClass X V (Additive.ofMul f) = D |_ V) :
     (SheafOfModules.unit X.ringCatSheaf).over V ≅ D.sheaf.over V :=
@@ -418,8 +454,9 @@ def unitOverIsoSheafOver (D : CartierDivisor X) {V : X.Opens} [Nonempty V]
       (unitIsoSheafPrincipalCartierDivisor X f) ≪≫
     sheafOverIsoOfRestrictEq _ D V ((principalCartierDivisor_restrict X f V).trans hf)
 
-/-- Read inside `𝒦_X`, the inverse of the chart `unitOverIsoSheafOver` is multiplication by the
-equation `f`: it sends a section `t` of `𝒪_X(D)` to the regular function `f t`. -/
+/-- Read inside $`\mathcal{K}_X`, the inverse of the chart {name}`unitOverIsoSheafOver` is
+multiplication by the equation {lean}`f`: it sends a section {lean}`t` of $`\mathcal{O}_X(D)` to the
+regular function $`f t`. -/
 lemma toRationalFunctions_app_unitOverIsoSheafOver_inv_app (D : CartierDivisor X) {V : X.Opens}
     [Nonempty V] {f : X.functionFieldˣ}
     (hf : rationalUnitClass X V (Additive.ofMul f) = D |_ V) {W : X.Opens} (i : W ⟶ V)
@@ -444,9 +481,9 @@ lemma toRationalFunctions_app_unitOverIsoSheafOver_inv_app (D : CartierDivisor X
   exact h₁.trans (congrArg (Scheme.Modules.Hom.app
     (rationalFunctionsMul X ((f : X.functionFieldˣ) : X.functionField)) W) h₃)
 
-/-- A rank-one local trivialization atlas for `𝒪_X(D)`, indexed by the points of `X`: near `x`,
-choose an equation `f` of `D` over a neighbourhood `V` and use the chart
-`unitOverIsoSheafOver`. -/
+/-- A rank-one local trivialization atlas for $`\mathcal{O}_X(D)`, indexed by the points of
+{lean}`X`: near $`x`, choose an equation $`f` of {lean}`D` over a neighbourhood $`V` and use the
+chart {name}`unitOverIsoSheafOver`. -/
 private def localTrivializations (D : CartierDivisor X) :
     TauCeti.SheafOfModules.LocalTrivializations.{u, u, u} D.sheaf := by
   choose f hf using D.exists_isLocalEquationAt
@@ -455,22 +492,23 @@ private def localTrivializations (D : CartierDivisor X) :
     haveI : Nonempty (V x) := ⟨⟨x, hx x⟩⟩
     D.unitOverIsoSheafOver (hV x)
 
-/-- **The sheaf of a Cartier divisor is a line bundle.** On an integral scheme, `𝒪_X(D)` is
-locally free of rank one: over an open subset on which `f` is an equation of `D`, it is
-`f⁻¹ 𝒪_X`. -/
+/-- *The sheaf of a Cartier divisor is a line bundle.* On an integral scheme, $`\mathcal{O}_X(D)` is
+locally free of rank one: over an open subset on which $`f` is an equation of {lean}`D`, it is
+$`f^{-1} \mathcal{O}_X`. -/
 instance isInvertible_sheaf (D : CartierDivisor X) : SheafOfModules.isInvertible X D.sheaf :=
   D.localTrivializations.isInvertible
 
-/-- The line bundle `𝒪_X(D)` attached to a Cartier divisor `D` on an integral scheme. -/
+/-- The line bundle $`\mathcal{O}_X(D)` attached to a Cartier divisor {lean}`D` on an integral
+scheme. -/
 def toInvertibleSheaf (D : CartierDivisor X) : InvertibleSheaf X :=
   ⟨D.sheaf, D.isInvertible_sheaf⟩
 
-/-- The underlying sheaf of the line bundle attached to `D` is `𝒪_X(D)`. -/
+/-- The underlying sheaf of the line bundle attached to {lean}`D` is $`\mathcal{O}_X(D)`. -/
 @[simp]
 lemma toInvertibleSheaf_obj (D : CartierDivisor X) : D.toInvertibleSheaf.obj = D.sheaf :=
   (rfl)
 
-/-- The divisor sheaf `𝒪_X(D)` is quasicoherent. -/
+/-- The divisor sheaf $`\mathcal{O}_X(D)` is quasicoherent. -/
 instance isQuasicoherent_sheaf (D : CartierDivisor X) : D.sheaf.IsQuasicoherent :=
   InvertibleSheaf.isQuasicoherent_obj D.toInvertibleSheaf
 

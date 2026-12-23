@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Modules.Restriction.Exactness
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Functor
 
+set_option doc.verso true
+
 /-!
 # Čech complexes of module sheaves on a scheme
 
@@ -20,8 +22,8 @@ module restricted to the finite intersections. The Čech augmentation is the
 unit of restriction on each factor in degree zero.
 
 Exactness on the members of a cover uses the split Čech augmentation
-`quasiIso_cechAugmentation_of_hom`, from
-[The Stacks Project, Tag 0G6S](https://stacks.math.columbia.edu/tag/0G6S).
+{name (full := TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_hom)}`quasiIso_cechAugmentation_of_hom`,
+from [The Stacks Project, Tag 0G6S](https://stacks.math.columbia.edu/tag/0G6S).
 -/
 
 public section
@@ -49,16 +51,16 @@ theorem cechSheafComplexFunctor_obj (M : X.Modules) :
       (cechComplexFunctor U).obj (X.restrictPushforwardPresheaf.flip.obj M) :=
   (rfl)
 
-/-- Degree `n` of the sheaf-valued Čech complex is the product of the restricted direct
-images on the intersections indexed by tuples of length `n + 1`. -/
+/-- Degree {lean}`n` of the sheaf-valued Čech complex is the product of the restricted direct
+images on the intersections indexed by tuples of length $`n + 1`. -/
 def cechSheafComplexXIso (M : X.Modules) (n : ℕ) :
     ((cechSheafComplexFunctor U).obj M).X n ≅
       ∏ᶜ (fun a : Fin (n + 1) → ι ↦ (∏ᶜ (U ∘ a)).restrictPushforward.obj M) :=
   cechXIso U (X.restrictPushforwardPresheaf.flip.obj M) n ≪≫
     Limits.Pi.mapIso (fun a ↦ restrictPushforwardPresheafObjIso M (op (∏ᶜ (U ∘ a))))
 
-/-- The projection from degree `n` of the sheaf-valued Čech complex to the coefficient
-on the intersection indexed by `a`. -/
+/-- The projection from degree {lean}`n` of the sheaf-valued Čech complex to the coefficient
+on the intersection indexed by {lean}`a`. -/
 def cechSheafComplexπ (M : X.Modules) (n : ℕ) (a : Fin (n + 1) → ι) :
     ((cechSheafComplexFunctor U).obj M).X n ⟶
       (X.restrictPushforwardPresheaf.flip.obj M).obj (op (∏ᶜ fun j ↦ U (a j))) :=

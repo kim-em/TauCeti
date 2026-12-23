@@ -16,49 +16,56 @@ import TauCeti.AlgebraicGeometry.Cohomology.ClosedImmersion.Linear
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 import TauCeti.AlgebraicGeometry.Modules.SchemeTheoreticSupport
 import TauCeti.AlgebraicGeometry.Modules.Stalk.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of a sheaf with finite support
 
-Let `X` be a scheme locally of finite type over a field `k` and `M` a quasi-coherent sheaf of
-finite type on `X` whose support `{x | M_x ≠ 0}` is finite. Then `M` has no cohomology in positive
-degrees, and its Euler characteristic is a sum of local contributions:
+Let $`X` be a scheme locally of finite type over a field $`k` and $`M` a quasi-coherent sheaf of
+finite type on $`X` whose support $`\{x \mid M_x \neq 0\}` is finite. Then $`M` has no cohomology in
+positive degrees, and its Euler characteristic is a sum of local contributions:
 
-`χ(X, M) = dim_k Γ(X, M) = Σ_x [κ(x) : k] · ℓ_{𝒪_{X,x}}(M_x)`
+$`\chi(X, M) = \dim_k \Gamma(X, M) = \sum_x [\kappa(x) : k] \cdot \ell_{\mathcal{O}_{X,x}}(M_x)`
 
-(`AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_finsum_of_finite_support` and
-`AlgebraicGeometry.Scheme.Modules.finrank_globalSections_eq_finsum_of_finite_support`). Only the
-finitely many points of the support contribute. No properness or dimension hypothesis is needed.
+({forward}`AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_finsum_of_finite_support` and
+{forward}`AlgebraicGeometry.Scheme.Modules.finrank_globalSections_eq_finsum_of_finite_support`).
+Only the finitely many points of the support contribute. No properness or dimension hypothesis is
+needed.
 
-The sheaf `M` is the direct image of `G = ι^* M` along the inclusion `ι : Z ⟶ X` of its
-scheme-theoretic support `Z = V(Ann M)`, which is finite over `k`
-(`AlgebraicGeometry.Scheme.Modules.isFinite_subschemeι_annihilator_comp`). Direct image along a
-closed immersion preserves cohomology, and on the affine scheme `Z` the sheaf `G` has no higher
-cohomology. On `Z`, the ring `A = Γ(Z, 𝒪_Z)` is a finite `k`-algebra, hence the product of its
-localizations, so the finite `A`-module `Γ(Z, G)` is the product of its localizations
-`A_𝔮 ⊗_A Γ(Z, G) ≅ G_z` at the points `z` of `Z`; the `k`-dimension of the module `G_z` over the
-local `k`-algebra `𝒪_{Z,z}` is `ℓ(G_z) · [κ(z) : k]`
-(`AlgebraicGeometry.Scheme.Modules.finrank_globalSections_eq_finsum_of_isFinite`). Finally, `ι`
-identifies the stalk `G_z` with `M_{ι z}`, and lengths over `𝒪_{Z,z}` with lengths over
-`𝒪_{X,ι z}` (`AlgebraicGeometry.Scheme.Modules.length_stalk_pushforward`).
+The sheaf $`M` is the direct image of $`G = \iota^* M` along the inclusion
+$`\iota : Z \longrightarrow X` of its scheme-theoretic support $`Z = V(\operatorname{Ann} M)`, which
+is finite over $`k` ({name}`AlgebraicGeometry.Scheme.Modules.isFinite_subschemeι_annihilator_comp`).
+Direct image along a closed immersion preserves cohomology, and on the affine scheme $`Z` the sheaf
+$`G` has no higher cohomology. On $`Z`, the ring $`A = \Gamma(Z, \mathcal{O}_Z)` is a finite
+$`k`-algebra, hence the product of its localizations, so the finite $`A`-module $`\Gamma(Z, G)` is
+the product of its localizations $`A_{\mathfrak{q}} \otimes_A \Gamma(Z, G) \cong G_z` at the points
+$`z` of $`Z`; the $`k`-dimension of the module $`G_z` over the local $`k`-algebra
+$`\mathcal{O}_{Z,z}` is $`\mathcal{l}(G_z) \cdot [\kappa(z) : k]`
+({name}`AlgebraicGeometry.Scheme.Modules.finrank_globalSections_eq_finsum_of_isFinite`). Finally,
+$`\iota` identifies the stalk $`G_z` with $`M_{\iota z}`, and lengths over $`\mathcal{O}_{Z,z}` with
+lengths over $`\mathcal{O}_{X,\iota z}`
+({name}`AlgebraicGeometry.Scheme.Modules.length_stalk_pushforward`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.finrank_globalSections_eq_finsum_of_isFinite`: on a scheme
-  `Z` finite over `k`, `dim_k Γ(Z, G) = Σ_z [κ(z) : k] · ℓ(G_z)` for a coherent sheaf `G`.
-* `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_finite_support`: a coherent
-  sheaf with finite support has no cohomology in positive degrees.
-* `AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_finsum_of_finite_support`: the Euler
+* {name}`AlgebraicGeometry.Scheme.Modules.finrank_globalSections_eq_finsum_of_isFinite`: on a scheme
+  $`Z` finite over $`k`, $`\dim_k \Gamma(Z, G) = \Sigma_z [\kappa(z) : k] \cdot \mathcal{l}(G_z)`
+  for a coherent sheaf $`G`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_finite_support`: a
+  coherent sheaf with finite support has no cohomology in positive degrees.
+* {forward}`AlgebraicGeometry.Scheme.Modules.eulerCharBelow_eq_finsum_of_finite_support`: the Euler
   characteristic of a coherent sheaf with finite support, truncated in any positive degree, is
-  `Σ_x [κ(x) : k] · ℓ(M_x)`.
-* `AlgebraicGeometry.Scheme.Modules.finrank_globalSections_eq_finsum_of_finite_support`: the same
-  formula for `dim_k Γ(X, M)`.
+  $`\Sigma_x [\kappa(x) : k] \cdot \mathcal{l}(M_x)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finrank_globalSections_eq_finsum_of_finite_support`:
+  the same formula for $`\dim_k \Gamma(X, M)`.
 
 ## References
 
 * [The Stacks Project, Lemma 33.33.3](https://stacks.math.columbia.edu/tag/0AYT): for a coherent
-  sheaf `F` with zero-dimensional support, `H⁰(X, F) = ⊕_x F_x`, `Hⁱ(X, F) = 0` for `i > 0` and
-  `χ(X, F) = dim_k H⁰(X, F)`.
+  sheaf $`F` with zero-dimensional support, $`H^0(X, F) = \bigoplus_x F_x`, $`H^i(X, F) = 0` for
+  $`i > 0` and $`\chi(X, F) = \dim_k H^0(X, F)`.
 -/
 
 public section
@@ -75,9 +82,9 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
 include k in
-/-- **A sheaf with finite support has no higher cohomology.** On a scheme locally of finite type
-over a field `k`, a quasi-coherent sheaf of finite type with finite support has `Hⁱ(X, M) = 0` for
-all `i > 0`. -/
+/-- *A sheaf with finite support has no higher cohomology.* On a scheme locally of finite type over
+a field {lean}`k`, a quasi-coherent sheaf of finite type with finite support has $`H^i(X, M) = 0`
+for all $`i > 0`. -/
 theorem subsingleton_cohomology_succ_of_finite_support (M : X.Modules) [M.IsQuasicoherent]
     [M.IsFiniteType] (hM : {x : X | Nontrivial (M.presheaf.stalk x)}.Finite) (i : ℕ) :
     Subsingleton (Cohomology M (i + 1)) := by
@@ -93,13 +100,13 @@ theorem subsingleton_cohomology_succ_of_finite_support (M : X.Modules) [M.IsQuas
   exact ((cohomologyBaseLinearEquivOfIso k e (i + 1)).trans
     (ι.cohomologyPushforwardBaseLinearEquiv k G (i + 1))).toEquiv.subsingleton
 
-/-- **The Euler characteristic of a sheaf with finite support is a sum of local lengths.** Let `X`
-be a scheme locally of finite type over a field `k` and `M` a quasi-coherent sheaf of finite type
-whose support `{x | M_x ≠ 0}` is finite. Then
-`χ(X, M) = Σ_x [κ(x) : k] · ℓ_{𝒪_{X,x}}(M_x)`, the sum running over the finitely many points of
-the support. Since `M` has no cohomology in positive degrees
-(`Scheme.Modules.subsingleton_cohomology_succ_of_finite_support`), the truncation degree `n + 1`
-may be any positive integer. -/
+/-- *The Euler characteristic of a sheaf with finite support is a sum of local lengths.* Let
+{lean}`X` be a scheme locally of finite type over a field {lean}`k` and {lean}`M` a quasi-coherent
+sheaf of finite type whose support $`\{x \mid M_x \neq 0\}` is finite. Then
+$`\chi(X, M) = \sum_x [\kappa(x) : k] \cdot \ell_{\mathcal{O}_{X,x}}(M_x)`, the sum running over the
+finitely many points of the support. Since {lean}`M` has no cohomology in positive degrees
+({name}`Scheme.Modules.subsingleton_cohomology_succ_of_finite_support`), the truncation degree
+$`n + 1` may be any positive integer. -/
 theorem eulerCharBelow_eq_finsum_of_finite_support (M : X.Modules) [M.IsQuasicoherent]
     [M.IsFiniteType] (hM : {x : X | Nontrivial (M.presheaf.stalk x)}.Finite) (n : ℕ) :
     eulerCharBelow k X M (n + 1) = ((∑ᶠ x : X, (X ↘ Spec (.of k)).residueDegree x *
@@ -139,9 +146,10 @@ theorem eulerCharBelow_eq_finsum_of_finite_support (M : X.Modules) [M.IsQuasicoh
       exact not_nontrivial_iff_subsingleton.mp hx
     simp [Module.length_eq_zero]
 
-/-- **The global sections of a sheaf with finite support.** Let `X` be a scheme locally of finite
-type over a field `k` and `M` a quasi-coherent sheaf of finite type with finite support. Then
-`dim_k Γ(X, M) = Σ_x [κ(x) : k] · ℓ_{𝒪_{X,x}}(M_x)`. -/
+/-- *The global sections of a sheaf with finite support.* Let {lean}`X` be a scheme locally of
+finite type over a field {lean}`k` and {lean}`M` a quasi-coherent sheaf of finite type with finite
+support. Then $`\dim_k \Gamma(X, M) = \sum_x [\kappa(x) : k] \cdot \ell_{\mathcal{O}_{X,x}}(M_x)`.
+-/
 theorem finrank_globalSections_eq_finsum_of_finite_support (M : X.Modules) [M.IsQuasicoherent]
     [M.IsFiniteType] (hM : {x : X | Nontrivial (M.presheaf.stalk x)}.Finite) :
     finrank k Γ(M, ⊤) = ∑ᶠ x : X, (X ↘ Spec (.of k)).residueDegree x *

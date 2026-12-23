@@ -12,20 +12,22 @@ import TauCeti.AlgebraicGeometry.Curves.Genus.Normalization
 import TauCeti.AlgebraicGeometry.Scheme.GlobalFunctions
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Picard
 
+set_option doc.verso true
+
 /-!
 # Genus-zero curves with a line bundle of degree one
 
 A proper integral curve of arithmetic genus zero carrying a line bundle of degree one is a
-projective line over the ground field. A degree-one bundle forces the global functions on the
-curve and on its normalization to be constant. The normalization genus comparison then gives
-regularity. On the regular curve the bundle is `𝒪_X(D)` for a Weil divisor `D` of degree one,
-and the ground field is integrally closed in the function field because the global functions are
+projective line over the ground field. A degree-one bundle forces the global functions on the curve
+and on its normalization to be constant. The normalization genus comparison then gives regularity.
+On the regular curve the bundle is $`\mathcal{O}_X(D)` for a Weil divisor $`D` of degree one, and
+the ground field is integrally closed in the function field because the global functions are
 constant and integrally closed there.
 
-See [Stacks Project, Proposition 53.10.4](https://stacks.math.columbia.edu/tag/0C6U).
-The use of the genus comparison extends the argument for the algebraically closed case in
+See [Stacks Project, Proposition 53.10.4](https://stacks.math.columbia.edu/tag/0C6U). The use of the
+genus comparison extends the argument for the algebraically closed case in
 [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-`QPainleve/AlgebraicGeometry/Curves/GenusZero.lean`.
+[QPainleve/AlgebraicGeometry/Curves/GenusZero.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/Curves/GenusZero.lean).
 -/
 
 public section

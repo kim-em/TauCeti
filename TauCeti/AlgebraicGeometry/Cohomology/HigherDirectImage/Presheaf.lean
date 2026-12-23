@@ -13,30 +13,34 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 import TauCeti.AlgebraicGeometry.Cohomology.Flasque
 public import TauCeti.AlgebraicGeometry.Modules.Pushforward.HomologicalComplex
 import TauCeti.CategoryTheory.Abelian.Injective.Resolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The module presheaf of higher direct images
 
-For a scheme morphism `f : X ⟶ Y`, deriving pushforward with values in presheaves of
-`𝒪_Y`-modules gives a presheaf whose underlying abelian presheaf is
-`U ↦ Hⁿ(f⁻¹ U, M)`. Its sheafification is `Rⁿ f_* M`, as a sheaf of modules.
+For a scheme morphism $`f : X \longrightarrow Y`, deriving pushforward with values in presheaves of
+$`\mathcal{O}_Y`-modules gives a presheaf whose underlying abelian presheaf is
+$`U \mapsto H^n(f^{-1} U, M)`. Its sheafification is $`R^n f_* M`, as a sheaf of modules.
 Thus both the scalar actions and the restriction maps can be retained when computing
 higher direct images from cohomology on inverse images of opens. In particular, this
 provides the module-valued comparison needed to apply localization criteria for
 quasi-coherence.
 
-The comparison with sheafification is natural in the coefficient module, and so is the
-resulting map from the presheaf to `Rⁿ f_* M` (`higherDirectImagePresheafToSheaf`); maps out of
-`Rⁿ f_* M` are determined by their restrictions along it
-(`higherDirectImagePresheafToSheaf_hom_ext`). In degree
-zero the presheaf is the underlying presheaf of the ordinary direct image. The
-comparison with cohomology is natural in coefficient modules
-(`higherDirectImagePresheafToPresheafIso_naturality`) and uses the flasque abelian
-resolution underlying an injective resolution of modules.
+The comparison with sheafification is natural in the coefficient module, and so is the resulting map
+from the presheaf to $`R^n f_* M`
+({forward (full := AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafToSheaf)}`higherDirectImagePresheafToSheaf`);
+maps out of $`R^n f_* M` are determined by their restrictions along it
+({forward (full := AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafToSheaf_hom_ext)}`higherDirectImagePresheafToSheaf_hom_ext`).
+In degree zero the presheaf is the underlying presheaf of the ordinary direct image. The comparison
+with cohomology is natural in coefficient modules
+({forward (full := AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafToPresheafIso_naturality)}`higherDirectImagePresheafToPresheafIso_naturality`)
+and uses the flasque abelian resolution underlying an injective resolution of modules.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Proposition 8.1.
+* R. Hartshorne, _Algebraic Geometry_, III, Proposition 8.1.
 -/
 
 public section
@@ -53,9 +57,9 @@ open TauCeti.AlgebraicGeometry TauCeti.AlgebraicGeometry.Scheme.Modules
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- The presheaf of `𝒪_Y`-modules `U ↦ Hⁿ(f⁻¹ U, M)`, constructed by deriving
+/-- The presheaf of $`\mathcal{O}_Y`-modules $`U \mapsto H^n(f^{-1} U, M)`, constructed by deriving
 pushforward with values in presheaves of modules. Its restriction maps are semilinear
-along restriction of functions on `Y`. -/
+along restriction of functions on {lean}`Y`. -/
 abbrev higherDirectImagePresheaf (n : ℕ) :
     X.Modules ⥤ Y.PresheafOfModules :=
   letI := Functor.additive_of_preserves_binary_products
@@ -72,7 +76,7 @@ def higherDirectImagePresheafZeroIso :
   (Scheme.Modules.pushforward f ⋙ Scheme.Modules.toPresheafOfModules Y).rightDerivedZeroIsoSelf
 
 /-- Sheafifying the module cohomology presheaf recovers the higher direct image,
-naturally in the coefficient module, including its `𝒪_Y`-module structure. -/
+naturally in the coefficient module, including its $`\mathcal{O}_Y`-module structure. -/
 def higherDirectImagePresheafSheafificationIso (n : ℕ) :
     let a : Y.PresheafOfModules ⥤ Y.Modules :=
       PresheafOfModules.sheafification (𝟙 Y.ringCatSheaf.obj)
@@ -94,8 +98,8 @@ def higherDirectImagePresheafSheafificationIso (n : ℕ) :
       Functor.rightUnitor _ ≪≫ (Functor.leftUnitor _).symm) n ≪≫
     Functor.leftUnitor _
 
-/-- The map from the presheaf of modules `V ↦ Hⁿ(f⁻¹ V, M)` to its sheafification `Rⁿ f_* M`,
-natural in `M`. -/
+/-- The map from the presheaf of modules $`V \mapsto H^n(f^{-1} V, M)` to its sheafification
+$`R^n f_* M`, natural in $`M`. -/
 def higherDirectImagePresheafToSheaf (n : ℕ) :
     f.higherDirectImagePresheaf n ⟶ f.higherDirectImage n ⋙
       (SheafOfModules.forget _ ⋙ PresheafOfModules.restrictScalars (𝟙 Y.ringCatSheaf.obj)) :=
@@ -104,8 +108,8 @@ def higherDirectImagePresheafToSheaf (n : ℕ) :
     whiskerRight (f.higherDirectImagePresheafSheafificationIso n).hom
       (SheafOfModules.forget _ ⋙ PresheafOfModules.restrictScalars (𝟙 Y.ringCatSheaf.obj))
 
-/-- The map from `V ↦ Hⁿ(f⁻¹ V, M)` to `Rⁿ f_* M` is the sheafification unit followed by the
-identification of the sheafification with `Rⁿ f_* M`. -/
+/-- The map from $`V \mapsto H^n(f^{-1} V, M)` to $`R^n f_* M` is the sheafification unit followed
+by the identification of the sheafification with $`R^n f_* M`. -/
 lemma higherDirectImagePresheafToSheaf_app (n : ℕ) (M : X.Modules) :
     (f.higherDirectImagePresheafToSheaf n).app M =
       (PresheafOfModules.sheafificationAdjunction (𝟙 Y.ringCatSheaf.obj)).unit.app _ ≫
@@ -130,8 +134,8 @@ theorem higherDirectImagePresheafToSheaf_mem_W (q : ℕ) (M : X.Modules) :
   let e := (F ⋙ G ⋙ a).mapIso ((f.higherDirectImagePresheafSheafificationIso q).app M)
   exact ((Opens.grothendieckTopology Y).W_iff _).mpr (inferInstance : IsIso e.hom)
 
-/-- Maps out of `Rⁿ f_* M` are determined by their restrictions to the presheaf
-`V ↦ Hⁿ(f⁻¹ V, M)` along `higherDirectImagePresheafToSheaf`. -/
+/-- Maps out of $`R^n f_* M` are determined by their restrictions to the presheaf
+$`V \mapsto H^n(f^{-1} V, M)` along {name}`higherDirectImagePresheafToSheaf`. -/
 lemma higherDirectImagePresheafToSheaf_hom_ext {n : ℕ} {M : X.Modules} {S : Y.Modules}
     {α β : (f.higherDirectImage n).obj M ⟶ S}
     (h : (f.higherDirectImagePresheafToSheaf n).app M ≫
@@ -156,8 +160,8 @@ lemma higherDirectImagePresheafToSheaf_hom_ext {n : ℕ} {M : X.Modules} {S : Y.
     ((adj.homEquiv _ _).injective ((key α).trans (h.trans (key β).symm)))
 
 /-- Forgetting the module structure of the module cohomology presheaf gives the
-usual cohomology presheaf `U ↦ Hⁿ(f⁻¹ U, M)`. This comparison respects restriction
-in `U`. -/
+usual cohomology presheaf $`U \mapsto H^n(f^{-1} U, M)`. This comparison respects restriction
+in $`U`. -/
 def higherDirectImagePresheafToPresheafIso (M : X.Modules) (n : ℕ) :
     (PresheafOfModules.toPresheaf Y.ringCatSheaf.obj).obj
         ((f.higherDirectImagePresheaf n).obj M) ≅
@@ -214,10 +218,10 @@ lemma higherDirectImagePresheafToPresheafIso_naturality {M N : X.Modules} (φ : 
   exact ((CommSq.mk h₁).vert_comp ((CommSq.mk h₂).vert_comp
     ((CommSq.mk h₃).vert_comp ((CommSq.mk h₄).vert_comp (CommSq.mk h₅))))).w
 
-/-- The comparison `higherDirectImagePresheafToPresheafIso` computed from the chosen injective
-resolution `P` of `M`: the homology of `f_* P` as a presheaf of modules, read as a presheaf of
-abelian groups, is the homology of the complex `Γ(f⁻¹ -, P)` of presheaves, which is the cohomology
-presheaf of `M` on preimages. -/
+/-- The comparison {name}`higherDirectImagePresheafToPresheafIso` computed from the chosen injective
+resolution $`P` of {lean}`M`: the homology of $`f_* P` as a presheaf of modules, read as a presheaf
+of abelian groups, is the homology of the complex $`\Gamma(f^{-1} -, P)` of presheaves, which is the
+cohomology presheaf of {lean}`M` on preimages. -/
 lemma higherDirectImagePresheafToPresheafIso_def (M : X.Modules) (n : ℕ) :
     letI := Functor.additive_of_preserves_binary_products
       (Scheme.Modules.pushforward f ⋙ Scheme.Modules.toPresheafOfModules Y)
@@ -235,7 +239,8 @@ lemma higherDirectImagePresheafToPresheafIso_def (M : X.Modules) (n : ℕ) :
           ((injectiveResolution M).cohomologyPresheafIso n) :=
   (rfl)
 
-/-- The identification of `V ↦ Hⁿ(f⁻¹ V, M)` with cohomology is natural in `M`, on elements. -/
+/-- The identification of $`V \mapsto H^n(f^{-1} V, M)` with cohomology is natural in {lean}`M`, on
+elements. -/
 lemma higherDirectImagePresheafToPresheafIso_hom_app_map {M N : X.Modules} (φ : M ⟶ N)
     (n : ℕ) (V : Y.Opens) (x : ((f.higherDirectImagePresheaf n).obj M).obj (.op V)) :
     (f.higherDirectImagePresheafToPresheafIso N n).hom.app (.op V)
@@ -245,8 +250,8 @@ lemma higherDirectImagePresheafToPresheafIso_hom_app_map {M N : X.Modules} (φ :
   ConcreteCategory.congr_hom
     (NatTrans.congr_app (f.higherDirectImagePresheafToPresheafIso_naturality φ n) (.op V)) x
 
-/-- The inverse identification of cohomology with `V ↦ Hⁿ(f⁻¹ V, M)` is natural in `M`, on
-elements. -/
+/-- The inverse identification of cohomology with $`V \mapsto H^n(f^{-1} V, M)` is natural in
+{lean}`M`, on elements. -/
 lemma higherDirectImagePresheafToPresheafIso_inv_app_cohomologyOnMap {M N : X.Modules}
     (φ : M ⟶ N) (n : ℕ) (V : Y.Opens) (x : Scheme.Modules.cohomologyOn M n (f ⁻¹ᵁ V)) :
     (f.higherDirectImagePresheafToPresheafIso N n).inv.app (.op V)

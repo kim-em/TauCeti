@@ -17,70 +17,77 @@ public import TauCeti.Topology.Sheaves.Leray.Basic
 import Mathlib.Algebra.Category.Grp.Zero
 import TauCeti.AlgebraicGeometry.Modules.Biprod
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Colimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of quasi-coherent sheaves for affine covers
 
-Let `X` be a scheme and let `M` be a quasi-coherent sheaf of modules on `X`. Then `M` has no
+Let $`X` be a scheme and let $`M` be a quasi-coherent sheaf of modules on $`X`. Then $`M` has no
 cohomology in positive degrees on affine opens
-(`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyOn_succ_of_isAffineOpen`). So every
-open cover `U` of `X` whose nonempty finite intersections are affine is a Leray cover for
-`M`, and by Leray's theorem (`TauCeti.Topology.homologyCechComplexIsoH`) the Čech cohomology
-`Hⁿ(U, M)` of the underlying abelian sheaf of `M` is isomorphic to the cohomology `Hⁿ(X, M)`.
-When `X` has affine diagonal, for instance when it is separated, finite intersections of affine
-opens are affine (`AlgebraicGeometry.IsAffineOpen.biInf`), so `Hⁿ(X, M)` can be computed from the
-Čech complex of any affine open cover.
+({name}`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyOn_succ_of_isAffineOpen`). So every
+open cover $`U` of $`X` whose nonempty finite intersections are affine is a Leray cover for $`M`,
+and by Leray's theorem ({name}`TauCeti.Topology.homologyCechComplexIsoH`) the Čech cohomology
+$`H^n(U, M)` of the underlying abelian sheaf of $`M` is isomorphic to the cohomology $`H^n(X, M)`.
+When $`X` has affine diagonal, for instance when it is separated, finite intersections of affine
+opens are affine ({name}`AlgebraicGeometry.IsAffineOpen.biInf`), so $`H^n(X, M)` can be computed
+from the Čech complex of any affine open cover.
 
-The isomorphism is natural in the quasi-coherent sheaf `M`. In particular it intertwines the map
-on Čech cohomology induced by multiplication by a global function `r` on `M` with the action of
-`r` on `Hⁿ(X, M)` (`Scheme.Modules.cohomologyModule`), so it is compatible with the module
-structures of both sides over the ring of global functions, and hence over any base ring.
+The isomorphism is natural in the quasi-coherent sheaf $`M`. In particular it intertwines the map on
+Čech cohomology induced by multiplication by a global function $`r` on $`M` with the action of $`r`
+on $`H^n(X, M)`
+({name (full := AlgebraicGeometry.Scheme.Modules.cohomologyModule)}`Scheme.Modules.cohomologyModule`),
+so it is compatible with the module structures of both sides over the ring of global functions, and
+hence over any base ring.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`: for an open cover `U` of
-  `X` with affine nonempty finite intersections, `Hⁿ(U, M) ≅ Hⁿ(X, M)` for every `n`;
-* `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology_def`: it is Leray's theorem
-  `TauCeti.Topology.homologyCechComplexIsoH` for the cover;
-* `AlgebraicGeometry.Scheme.Modules.homologyMap_comp_homologyCechComplexIsoCohomology_hom`: its
-  naturality in `M`;
-* `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology_hom_globalSectionsSmul`: its
-  compatibility with the action of global functions;
-* `AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardCechIso`: for an affine morphism
-  `f : X ⟶ Y`, where `Y` has affine diagonal, the isomorphism `Hⁿ(Y, f_* M) ≅ Hⁿ(X, M)` for
-  quasi-coherent `M`, computed by the Čech complexes of any affine open cover of `Y` and of its
-  preimage in `X`
-  (`homologyCechComplexIsoCohomology_hom_comp_cohomologyPushforwardCechIso_hom`);
-* `AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardCechIso_naturality`: its naturality
-  in `M`;
-* `AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardCechIso_hom_smul`: its compatibility with the
-  action of global functions;
-* `AlgebraicGeometry.Scheme.Modules.exists_mono_isQuasicoherent_subsingleton_cohomology`: on a
-  quasi-compact scheme with affine diagonal, every quasi-coherent sheaf embeds into a
+* {forward}`AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`: for an open cover
+  $`U` of $`X` with affine nonempty finite intersections, $`H^n(U, M) \cong H^n(X, M)` for every
+  $`n`;
+* {forward}`AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology_def`: it is Leray's
+  theorem {name}`TauCeti.Topology.homologyCechComplexIsoH` for the cover;
+* {forward}`AlgebraicGeometry.Scheme.Modules.homologyMap_comp_homologyCechComplexIsoCohomology_hom`:
+  its naturality in $`M`;
+* {forward}`AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology_hom_globalSectionsSmul`:
+  its compatibility with the action of global functions;
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardCechIso`: for an affine morphism
+  $`f : X \longrightarrow Y`, where $`Y` has affine diagonal, the isomorphism
+  $`H^n(Y, f_* M) \cong H^n(X, M)` for quasi-coherent $`M`, computed by the Čech complexes of any
+  affine open cover of $`Y` and of its preimage in $`X`
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.homologyCechComplexIsoCohomology_hom_comp_cohomologyPushforwardCechIso_hom)}`homologyCechComplexIsoCohomology_hom_comp_cohomologyPushforwardCechIso_hom`);
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardCechIso_naturality`: its naturality
+  in $`M`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardCechIso_hom_smul`: its compatibility
+  with the action of global functions;
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_mono_isQuasicoherent_subsingleton_cohomology`:
+  on a quasi-compact scheme with affine diagonal, every quasi-coherent sheaf embeds into a
   quasi-coherent sheaf with no cohomology in positive degrees, the step of a dimension-shifting
   argument.
 
 ## Cohomology along affine morphisms
 
-Let `f : X ⟶ Y` be an affine morphism and `U` an affine open cover of `Y` whose finite
-intersections are affine. The preimages `f⁻¹ U i` form an affine open cover of `X` with
-affine finite intersections, and the sections of `f_* M` over a finite intersection of members of
-`U` are the sections of `M` over its preimage. So the Čech complex of `f_* M` for `U` is the Čech
-complex of `M` for `f⁻¹ U` (`TauCeti.CategoryTheory.cechComplexCompIso`), and computing both sides
-by Čech cohomology gives `Hⁿ(Y, f_* M) ≅ Hⁿ(X, M)`. This is the computation of cohomology along an
-affine morphism suggested by Hartshorne, Exercise III.4.1; it lets finiteness of cohomology be
-transferred from `Y` to schemes finite over `Y`. The isomorphism
-`AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardCechIso` is built from the cover of
-`Y` by all its affine opens (`Y.affineOpens`), but it agrees with the comparison through the Čech
-complexes of any affine open cover `U` of `Y`
-(`homologyCechComplexIsoCohomology_hom_comp_cohomologyPushforwardCechIso_hom`). Without
-any hypothesis on `Y`, the comparison along an arbitrary affine morphism, with its linear version
-over a base ring, is `AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom`, computed
-from the vanishing of the higher direct images.
+Let $`f : X \longrightarrow Y` be an affine morphism and $`U` an affine open cover of $`Y` whose
+finite intersections are affine. The preimages $`f^{-1} U i` form an affine open cover of $`X` with
+affine finite intersections, and the sections of $`f_* M` over a finite intersection of members of
+$`U` are the sections of $`M` over its preimage. So the Čech complex of $`f_* M` for $`U` is the
+Čech complex of $`M` for $`f^{-1} U` ({name}`TauCeti.CategoryTheory.cechComplexCompIso`), and
+computing both sides by Čech cohomology gives $`H^n(Y, f_* M) \cong H^n(X, M)`. This is the
+computation of cohomology along an affine morphism suggested by Hartshorne, Exercise III.4.1; it
+lets finiteness of cohomology be transferred from $`Y` to schemes finite over $`Y`. The isomorphism
+{forward}`AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardCechIso` is built from the cover of $`Y`
+by all its affine opens ({name}`AlgebraicGeometry.Scheme.affineOpens` of $`Y`), but it agrees with
+the comparison through the Čech complexes of any affine open cover $`U` of $`Y`
+({forward (full := AlgebraicGeometry.Scheme.Hom.homologyCechComplexIsoCohomology_hom_comp_cohomologyPushforwardCechIso_hom)}`homologyCechComplexIsoCohomology_hom_comp_cohomologyPushforwardCechIso_hom`).
+Without any hypothesis on $`Y`, the comparison along an arbitrary affine morphism, with its linear
+version over a base ring, is
+{name}`AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom`, computed from the
+vanishing of the higher direct images.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Theorem III.4.5 and Exercise III.4.1.
+* R. Hartshorne, _Algebraic Geometry_, Theorem III.4.5 and Exercise III.4.1.
 -/
 
 public section
@@ -100,19 +107,19 @@ variable {X : Scheme.{u}} {ι : Type u} (U : ι → X.Opens)
 
 include hU in
 /-- A quasi-coherent sheaf has no cohomology in positive degrees on a nonempty finite intersection
-of members of `U`, which is affine. -/
+of members of {lean}`U`, which is affine. -/
 private lemma subsingleton_cohomologyOn_inf_succ (M : X.Modules) [M.IsQuasicoherent]
     (s : Finset ι) (hs : s.Nonempty) (k : ℕ) : Subsingleton (cohomologyOn M (k + 1) (s.inf U)) :=
   subsingleton_cohomologyOn_succ_of_isAffineOpen M (hU s hs) k
 
 variable (hcover : ⨆ i, U i = ⊤)
 
-/-- **Čech cohomology computes the cohomology of a quasi-coherent sheaf.** Let `X` be a scheme,
-`M` a quasi-coherent sheaf of modules on `X`, and `U` a family of opens
-covering `X` whose nonempty finite intersections are affine, for instance an affine open
-cover when `X` has affine diagonal. Then the Čech cohomology `Hⁿ(U, M)` of the underlying abelian
-sheaf of `M` is isomorphic to `Hⁿ(X, M)`, for every `n`, naturally in `M`
-(`homologyMap_comp_homologyCechComplexIsoCohomology_hom`). -/
+/-- *Čech cohomology computes the cohomology of a quasi-coherent sheaf.* Let {lean}`X` be a scheme,
+{lean}`M` a quasi-coherent sheaf of modules on {lean}`X`, and {lean}`U` a family of opens covering
+{lean}`X` whose nonempty finite intersections are affine, for instance an affine open cover when
+{lean}`X` has affine diagonal. Then the Čech cohomology $`H^n(U, M)` of the underlying abelian sheaf
+of {lean}`M` is isomorphic to $`H^n(X, M)`, for every {lean}`n`, naturally in {lean}`M`
+({forward}`homologyMap_comp_homologyCechComplexIsoCohomology_hom`). -/
 def homologyCechComplexIsoCohomology (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
     ((cechComplexFunctor U).obj
         ((SheafOfModules.toSheaf X.ringCatSheaf).obj M).obj).homology n ≅
@@ -142,10 +149,10 @@ theorem homologyMap_comp_homologyCechComplexIsoCohomology_hom {M N : X.Modules}
       (homologyCechComplexIsoCohomology U hU hcover M n).hom ≫ (cohomologyFunctor X n).map f :=
   TauCeti.Topology.homologyMap_comp_homologyCechComplexIsoH_hom U hcover _ _ _ n
 
-/-- The comparison of Čech cohomology for a cover with affine intersections with the
-cohomology of a quasi-coherent sheaf `M` is linear over the global functions: it carries the map
-on Čech cohomology induced by multiplication by `r` on `M` to scalar multiplication by `r` on
-`Hⁿ(X, M)`. -/
+/-- The comparison of Čech cohomology for a cover with affine intersections with the cohomology of a
+quasi-coherent sheaf {lean}`M` is linear over the global functions: it carries the map on Čech
+cohomology induced by multiplication by {lean}`r` on {lean}`M` to scalar multiplication by {lean}`r`
+on $`H^n(X, M)`. -/
 theorem homologyCechComplexIsoCohomology_hom_globalSectionsSmul (M : X.Modules)
     [M.IsQuasicoherent] (n : ℕ) (r : Γ(X, ⊤))
     (x : ((cechComplexFunctor U).obj
@@ -168,8 +175,8 @@ open TauCeti TauCeti.AlgebraicGeometry.Scheme.Modules Scheme.Modules
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type u} (U : ι → Y.Opens)
 
-/-- The Čech complex of `f_* M` for the family `U` is the Čech complex of `M` for the family of
-preimages `f⁻¹ U i`. -/
+/-- The Čech complex of $`f_* M` for the family {lean}`U` is the Čech complex of {lean}`M` for the
+family of preimages $`f^{-1} U i`. -/
 private def cechComplexPushforwardIso (M : X.Modules) :
     (cechComplexFunctor U).obj
         ((SheafOfModules.toSheaf Y.ringCatSheaf).obj ((pushforward f).obj M)).obj ≅
@@ -180,7 +187,8 @@ private def cechComplexPushforwardIso (M : X.Modules) :
     ((SheafOfModules.toSheaf X.ringCatSheaf).obj M).obj
     fun _ _ ↦ inferInstance).symm
 
-/-- The identification of Čech complexes `cechComplexPushforwardIso` is natural in `M`. -/
+/-- The identification of Čech complexes {name}`cechComplexPushforwardIso` is natural in {lean}`M`.
+-/
 private lemma cechComplexPushforwardIso_naturality {M N : X.Modules} (α : M ⟶ N) :
     (cechComplexFunctor U).map
           ((SheafOfModules.toSheaf Y.ringCatSheaf).map ((pushforward f).map α)).hom ≫
@@ -192,7 +200,7 @@ private lemma cechComplexPushforwardIso_naturality {M N : X.Modules} (α : M ⟶
       U _ (fun _ _ ↦ inferInstance)
       ((SheafOfModules.toSheaf X.ringCatSheaf).map α).hom).symm
 
-/-- The identification of Čech complexes `cechComplexPushforwardIso` commutes with refinement
+/-- The identification of Čech complexes {name}`cechComplexPushforwardIso` commutes with refinement
 maps: the refinement of the preimages is the preimage of the refinement. -/
 private lemma cechComplexPushforwardIso_hom_comp_cechComplexMap {κ : Type u} (V : κ → Y.Opens)
     (M : X.Modules) (φ : FormalCoproduct.mk _ U ⟶ FormalCoproduct.mk _ V) :
@@ -211,9 +219,10 @@ private lemma cechComplexPushforwardIso_hom_comp_cechComplexMap {κ : Type u} (V
 variable [IsAffineHom f] (hU : ∀ i, IsAffineOpen (U i))
 
 include hU in
-/-- On the cover of `X` by the preimages under the affine morphism `f` of an affine cover `U` of a
-scheme with affine diagonal, a quasi-coherent sheaf has no cohomology in positive degrees on a
-nonempty finite intersection: it is the preimage of an affine open, hence affine. -/
+/-- On the cover of {lean}`X` by the preimages under the affine morphism {lean}`f` of an affine
+cover {lean}`U` of a scheme with affine diagonal, a quasi-coherent sheaf has no cohomology in
+positive degrees on a nonempty finite intersection: it is the preimage of an affine open, hence
+affine. -/
 private lemma subsingleton_cohomologyOn_inf_preimage_succ
     [IsAffineHom (pullback.diagonal (terminal.from Y))] (M : X.Modules) [M.IsQuasicoherent]
     (s : Finset ι) (hs : s.Nonempty) (k : ℕ) :
@@ -224,7 +233,7 @@ private lemma subsingleton_cohomologyOn_inf_preimage_succ
 
 variable [IsAffineHom (pullback.diagonal (terminal.from Y))] (hcover : ⨆ i, U i = ⊤)
 
-/-- Leray's theorem for the cover of `X` by the preimages `f⁻¹ U i`. -/
+/-- Leray's theorem for the cover of {lean}`X` by the preimages $`f^{-1} U i`. -/
 private def homologyCechComplexPreimageIsoCohomology (M : X.Modules) [M.IsQuasicoherent]
     (n : ℕ) :
     ((cechComplexFunctor fun i ↦ f ⁻¹ᵁ U i).obj
@@ -233,7 +242,8 @@ private def homologyCechComplexPreimageIsoCohomology (M : X.Modules) [M.IsQuasic
   TauCeti.Topology.homologyCechComplexIsoH (fun i ↦ f ⁻¹ᵁ U i) (f.iSup_preimage_eq_top hcover)
     _ (subsingleton_cohomologyOn_inf_preimage_succ f U hU M) n
 
-/-- Leray's theorem for the cover of `X` by the preimages `f⁻¹ U i` is natural in `M`. -/
+/-- Leray's theorem for the cover of {lean}`X` by the preimages $`f^{-1} U i` is natural in
+{lean}`M`. -/
 private lemma homologyMap_comp_homologyCechComplexPreimageIsoCohomology_hom {M N : X.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (α : M ⟶ N) (n : ℕ) :
     HomologicalComplex.homologyMap ((cechComplexFunctor fun i ↦ f ⁻¹ᵁ U i).map
@@ -243,8 +253,8 @@ private lemma homologyMap_comp_homologyCechComplexPreimageIsoCohomology_hom {M N
         (cohomologyFunctor X n).map α :=
   TauCeti.Topology.homologyMap_comp_homologyCechComplexIsoH_hom _ _ _ _ _ n
 
-/-- Cohomology along an affine morphism, computed with the Čech complexes of a family `U` of
-affine opens covering `Y` and of the preimages `f⁻¹ U i`. -/
+/-- Cohomology along an affine morphism, computed with the Čech complexes of a family {lean}`U` of
+affine opens covering {lean}`Y` and of the preimages $`f^{-1} U i`. -/
 private def cohomologyPushforwardIsoOfCover (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
     AddCommGrpCat.of (Cohomology ((pushforward f).obj M) n) ≅
       AddCommGrpCat.of (Cohomology M n) :=
@@ -253,7 +263,7 @@ private def cohomologyPushforwardIsoOfCover (M : X.Modules) [M.IsQuasicoherent] 
     HomologicalComplex.homologyMapIso (cechComplexPushforwardIso f U M) n ≪≫
     homologyCechComplexPreimageIsoCohomology f U hU hcover M n
 
-/-- The comparison `cohomologyPushforwardIsoOfCover` commutes with maps of quasi-coherent
+/-- The comparison {name}`cohomologyPushforwardIsoOfCover` commutes with maps of quasi-coherent
 coefficient sheaves. -/
 @[reassoc]
 private lemma cohomologyPushforwardIsoOfCover_naturality {M N : X.Modules} [M.IsQuasicoherent]
@@ -280,12 +290,13 @@ private lemma cohomologyPushforwardIsoOfCover_naturality {M N : X.Modules} [M.Is
     (Category.assoc _ _ _).symm.trans <| (hC =≫ _).trans <| (Category.assoc _ _ _).trans <|
     (_ ≫= hX).trans (Category.assoc _ _ _).symm
 
-/-- **Cohomology along an affine morphism, by Čech complexes.** Let `f : X ⟶ Y` be an affine
-morphism of schemes, where `Y` has affine diagonal (for instance `Y` separated). For a
-quasi-coherent sheaf `M` on `X`, the cohomology `Hⁿ(Y, f_* M)` of its direct image is isomorphic
-to `Hⁿ(X, M)`, naturally in `M` (`cohomologyPushforwardCechIso_naturality`). Both sides are
-computed by the same Čech complex, for the cover of `Y` by its affine opens and for the cover of
-`X` by their preimages. -/
+/-- *Cohomology along an affine morphism, by Čech complexes.* Let $`f : X \longrightarrow Y` be an
+affine morphism of schemes, where {lean}`Y` has affine diagonal (for instance {lean}`Y` separated).
+For a quasi-coherent sheaf {lean}`M` on {lean}`X`, the cohomology $`H^n(Y, f_* M)` of its direct
+image is isomorphic to $`H^n(X, M)`, naturally in {lean}`M`
+({forward}`cohomologyPushforwardCechIso_naturality`). Both sides are computed by the same Čech
+complex, for the cover of {lean}`Y` by its affine opens and for the cover of {lean}`X` by their
+preimages. -/
 def cohomologyPushforwardCechIso (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
     AddCommGrpCat.of (Cohomology ((pushforward f).obj M) n) ≅
       AddCommGrpCat.of (Cohomology M n) :=
@@ -304,9 +315,9 @@ theorem cohomologyPushforwardCechIso_naturality {M N : X.Modules} [M.IsQuasicohe
   cohomologyPushforwardIsoOfCover_naturality f _ _ _ α n
 
 /-- The cohomology comparison along an affine morphism is computed by the Čech complexes of any
-affine open cover `U` of `Y` and of the cover of `X` by the preimages `f⁻¹ U i`, which are
-identified because the sections of `f_* M` over an open `V` are the sections of `M` over
-`f⁻¹ V`. -/
+affine open cover {lean}`U` of {lean}`Y` and of the cover of {lean}`X` by the preimages
+$`f^{-1} U i`, which are identified because the sections of $`f_* M` over an open $`V` are the
+sections of {lean}`M` over $`f^{-1} V`. -/
 @[reassoc]
 theorem homologyCechComplexIsoCohomology_hom_comp_cohomologyPushforwardCechIso_hom
     (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
@@ -346,7 +357,7 @@ theorem homologyCechComplexIsoCohomology_hom_comp_cohomologyPushforwardCechIso_h
   rfl
 
 /-- The cohomology comparison along an affine morphism carries the action of a global function on
-`Y` to the action of its pullback along `f`. -/
+{lean}`Y` to the action of its pullback along {lean}`f`. -/
 lemma cohomologyPushforwardCechIso_hom_smul (M : X.Modules) [M.IsQuasicoherent] (n : ℕ)
     (r : Γ(Y, ⊤)) (x : Cohomology ((pushforward f).obj M) n) :
     (cohomologyPushforwardCechIso f M n).hom (r • x) =
@@ -369,9 +380,9 @@ open TauCeti TauCeti.AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}}
 
 open TauCeti.AlgebraicGeometry in
-/-- Every quasi-coherent sheaf `M` on a quasi-compact scheme with affine diagonal embeds into a
-quasi-coherent sheaf with no cohomology in positive degrees, namely the direct sum of the
-pushforwards of the restrictions of `M` to the members of a finite affine open cover. -/
+/-- Every quasi-coherent sheaf {lean}`M` on a quasi-compact scheme with affine diagonal embeds into
+a quasi-coherent sheaf with no cohomology in positive degrees, namely the direct sum of the
+pushforwards of the restrictions of {lean}`M` to the members of a finite affine open cover. -/
 lemma exists_mono_isQuasicoherent_subsingleton_cohomology [CompactSpace X]
     [IsAffineHom (pullback.diagonal (terminal.from X))] (M : X.Modules) [M.IsQuasicoherent] :
     ∃ (I : X.Modules) (i : M ⟶ I), I.IsQuasicoherent ∧ Mono i ∧

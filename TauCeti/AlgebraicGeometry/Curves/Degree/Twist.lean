@@ -12,13 +12,15 @@ import Mathlib.AlgebraicGeometry.Geometrically.Integral
 import TauCeti.AlgebraicGeometry.Cohomology.Proper.Basic
 import TauCeti.AlgebraicGeometry.Fibers.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Degrees of twists after scalar extension
 
 After an arbitrary extension of the ground field, if the base-changed proper curve is integral,
-twisting by a class pulled back from the original curve adds its degree.
-For a family obtained from a geometrically integral curve,
-the degree of the residue-fibre twist by the pullback of `A^⊗n` is `deg(Lₚ) + n * deg(A)`.
+twisting by a class pulled back from the original curve adds its degree. For a family obtained from
+a geometrically integral curve, the degree of the residue-fibre twist by the pullback of
+$`A^{\otimes n}` is $`\deg(L_p) + n \cdot \deg(A)`.
 -/
 
 public section
@@ -75,7 +77,9 @@ theorem eulerDegree_residueFiber_tensorProduct_pullback (L : InvertibleSheaf X)
     LineBundleClass.mk_residueFiber_pullback]
   exact LineBundleClass.eulerDegree_mul_pullback _ hFiber (LineBundleClass.mk A)
 
-/-- A twist by the pullback of `A^⊗n` adds `n * deg(A)` to the degree of each residue fibre. -/
+/-- A twist by the pullback of $`A^{\otimes n}` adds $`n \cdot \deg(A)` to the degree of each
+residue fibre.
+-/
 theorem eulerDegree_residueFiber_tensorProduct_pullback_tensorPow (L : InvertibleSheaf X)
     (hX : IsPullback g (X ↘ Spec (.of R)) (C ↘ Spec (.of k)) (Spec.algebraMap k R))
     (A : InvertibleSheaf C) (n : ℕ) (p : PrimeSpectrum R) :

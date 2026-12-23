@@ -11,14 +11,17 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Affine
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 public import TauCeti.AlgebraicGeometry.LineBundle.Pullback
 import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear cohomology comparison for closed immersions
 
-For a closed immersion `f : X ⟶ Y`, the cohomology comparison
-`Hⁿ(Y, f_* M) ≅ Hⁿ(X, M)` respects global functions: a scalar `r` on `Y` acts on the
-right through its pullback `f^♯ r`. When `f` is a morphism over a commutative ring `R`,
-the comparison is therefore `R`-linear, naturally in the coefficient sheaf `M`.
+For a closed immersion $`f : X \longrightarrow Y`, the cohomology comparison
+$`H^n(Y, f_* M) \cong H^n(X, M)` respects global functions: a scalar $`r` on $`Y` acts on the
+right through its pullback $`f^\sharp(r)`. When $`f` is a morphism over a commutative ring $`R`,
+the comparison is therefore $`R`-linear, naturally in the coefficient sheaf $`M`.
 
 Over a field, this preserves cohomology dimensions and truncated Euler characteristics.
 In particular, finite-dimensionality may be proved on an ambient projective scheme and
@@ -27,17 +30,18 @@ or properness assumptions on the schemes or coefficient sheaves.
 
 If the source is finite over the field, the truncated Euler characteristic of the pushed-forward
 structure sheaf is the rank of the source over the field
-(`Scheme.Hom.eulerCharBelow_pushforward_structureSheaf`).
+({forward (full := AlgebraicGeometry.Scheme.Hom.eulerCharBelow_pushforward_structureSheaf)}`Scheme.Hom.eulerCharBelow_pushforward_structureSheaf`).
 
 An isomorphism of schemes is a closed immersion, and pullback along it is direct image along its
-inverse. So pullback along an isomorphism over `R` preserves cohomology as an `R`-module
-(`Scheme.Hom.cohomologyPullbackBaseLinearEquivOfIsIso`), again without any hypothesis on the
-schemes or the coefficient sheaf. In particular the cohomology of the structure sheaf is invariant
-under isomorphisms of schemes over `R` (`Scheme.Hom.cohomologyTrivialBaseLinearEquivOfIsIso`).
+inverse. So pullback along an isomorphism over $`R` preserves cohomology as an $`R`-module
+({forward (full := AlgebraicGeometry.Scheme.Hom.cohomologyPullbackBaseLinearEquivOfIsIso)}`Scheme.Hom.cohomologyPullbackBaseLinearEquivOfIsIso`),
+again without any hypothesis on the schemes or the coefficient sheaf. In particular the cohomology
+of the structure sheaf is invariant under isomorphisms of schemes over $`R`
+({forward (full := AlgebraicGeometry.Scheme.Hom.cohomologyTrivialBaseLinearEquivOfIsIso)}`Scheme.Hom.cohomologyTrivialBaseLinearEquivOfIsIso`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Lemma 2.10 and Theorem 5.2.
+* R. Hartshorne, _Algebraic Geometry_, III, Lemma 2.10 and Theorem 5.2.
 -/
 
 -- The underlying additive comparison is `cohomologyPushforwardIso`; scalar compatibility
@@ -79,8 +83,9 @@ section BaseRing
 variable (R : Type u) [CommRing R] [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))]
   [f.IsOver (Spec (.of R))]
 
-/-- Direct image along a closed immersion over `R` preserves cohomology as an `R`-module.
-The underlying additive equivalence is the closed-immersion cohomology comparison. -/
+/-- Direct image along a closed immersion over {lean}`R` preserves cohomology as an
+{lean}`R`-module. The underlying additive equivalence is the closed-immersion cohomology comparison.
+-/
 def cohomologyPushforwardBaseLinearEquiv (M : X.Modules) (n : ℕ) :
     Cohomology ((pushforward f).obj M) n ≃ₗ[R] Cohomology M n where
   __ := (cohomologyPushforwardIso f M n).addCommGroupIsoToAddEquiv
@@ -160,8 +165,8 @@ theorem eulerCharBelow_pushforward (M : X.Modules) (n : ℕ) :
   | succ n ih => simp only [eulerCharBelow_succ, finrank_cohomology_pushforward, ih]
 
 /-- The Euler characteristic of the direct image of the structure sheaf of a scheme finite over
-`k` is its rank over `k`. Here the Euler characteristic may be truncated at any positive degree
-`n + 1`, since all positive cohomology of the finite scheme vanishes. -/
+{lean}`k` is its rank over {lean}`k`. Here the Euler characteristic may be truncated at any positive
+degree $`n + 1`, since all positive cohomology of the finite scheme vanishes. -/
 theorem eulerCharBelow_pushforward_structureSheaf [IsFinite (X ↘ Spec (.of k))]
     (s : Spec (.of k)) (n : ℕ) :
     eulerCharBelow k Y ((pushforward f).obj (SheafOfModules.unit X.ringCatSheaf)) (n + 1) =
@@ -194,10 +199,10 @@ section IsIso
 variable {X Y : Scheme.{u}} (g : X ⟶ Y) [IsIso g] (R : Type u) [CommRing R]
   [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))] [g.IsOver (Spec (.of R))]
 
-/-- Pullback along an isomorphism of schemes over `R` preserves cohomology as an `R`-module.
-Along an isomorphism, pullback is direct image along the inverse
-(`Scheme.Hom.pullbackIsoPushforwardInv`), so this is the closed-immersion comparison for the
-inverse of `g`. -/
+/-- Pullback along an isomorphism of schemes over {lean}`R` preserves cohomology as an
+{lean}`R`-module. Along an isomorphism, pullback is direct image along the inverse
+({name}`Scheme.Hom.pullbackIsoPushforwardInv`), so this is the closed-immersion comparison for the
+inverse of {lean}`g`. -/
 noncomputable def cohomologyPullbackBaseLinearEquivOfIsIso (M : Y.Modules) (n : ℕ) :
     Cohomology ((pullback g).obj M) n ≃ₗ[R] Cohomology M n :=
   (cohomologyBaseLinearEquivOfIso R ((pullbackIsoPushforwardInv g).app M) n).trans
@@ -232,7 +237,7 @@ theorem finrank_cohomology_pullback_of_isIso (M : Y.Modules) (n : ℕ) :
   (cohomologyPullbackBaseLinearEquivOfIsIso g R M n).finrank_eq
 
 /-- The cohomology of the structure sheaf is invariant, as a module over the base ring, under an
-isomorphism of schemes over `R`. -/
+isomorphism of schemes over {lean}`R`. -/
 noncomputable def cohomologyTrivialBaseLinearEquivOfIsIso (n : ℕ) :
     Cohomology (InvertibleSheaf.trivial X).obj n ≃ₗ[R]
       Cohomology (InvertibleSheaf.trivial Y).obj n :=

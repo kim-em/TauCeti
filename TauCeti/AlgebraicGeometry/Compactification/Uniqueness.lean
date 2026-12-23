@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Compactification.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of maps from dense compactifications
 
@@ -17,15 +19,15 @@ Consequently, dense compactifications form a thin category: once refinement maps
 all diagrams of such maps commute. This is the uniqueness input for comparing different
 compactifications coherently.
 
-The geometric input is `TauCeti.ext_of_isSchemeTheoreticallyDominant`, applied to the
+The geometric input is {name}`TauCeti.ext_of_isSchemeTheoreticallyDominant`, applied to the
 proper, hence separated, structure map of the target compactification. Density is required
 only on the source: agreement on the interior does not control extra components of a
 nondense compactification.
 
 ## References
 
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT), and Section 29.7,
-  *Scheme theoretic closure and density* (tag 01RA).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT), and Section 29.7,
+  _Scheme theoretic closure and density_ (tag 01RA).
 -/
 
 public section

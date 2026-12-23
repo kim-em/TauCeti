@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 import TauCeti.AlgebraicGeometry.Curves.Smooth
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two affine opens covering a regular proper curve
@@ -18,19 +21,21 @@ A regular proper integral curve over a field is covered by two affine opens. Ind
 transcendental rational function identifies the curve with the two-chart model of its function
 field, and the two normalization charts pull back to the required opens.
 
-The result is also stated directly for smooth proper connected curves of relative
-dimension one. It requires neither a rational point nor a perfect base field. The cover is the
-geometric input for computing quasi-coherent cohomology by the two-open Mayer–Vietoris sequence;
-the intersection is affine because a proper curve is separated.
-For an affine base change `C ×ₖ Spec R`, the projection to the curve is affine, so its
-inverse images of the two opens give an affine cover of the family
-(`CategoryTheory.IsPullback.exists_two_affine_opens_of_curve_baseChange`).
+The result is also stated directly for smooth proper connected curves of relative dimension one. It
+requires neither a rational point nor a perfect base field. The cover is the geometric input for
+computing quasi-coherent cohomology by the two-open Mayer–Vietoris sequence; the intersection is
+affine because a proper curve is separated. For an affine base change
+$`C \times_k \operatorname{Spec} R`, the projection to the curve is affine, so its inverse images of
+the two opens give an affine cover of the family
+({forward}`CategoryTheory.IsPullback.exists_two_affine_opens_of_curve_baseChange`).
 
-The construction uses `Scheme.isoTwoChartModel` and the two affine charts of `twoChartModel`.
+The construction uses
+{name (full := AlgebraicGeometry.Scheme.isoTwoChartModel)}`Scheme.isoTwoChartModel` and the two
+affine charts of {name (full := TauCeti.AlgebraicGeometry.twoChartModel)}`twoChartModel`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter I, Theorem 6.9 and Corollary 6.12
+* R. Hartshorne, _Algebraic Geometry_, Chapter I, Theorem 6.9 and Corollary 6.12
   (proper nonsingular curves and their function fields).
 -/
 

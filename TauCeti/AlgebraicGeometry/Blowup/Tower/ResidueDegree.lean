@@ -10,15 +10,23 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.AlgebraicGeometry.Blowup.Tower.RegularPoint
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.RationalPoint.AlgClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue degrees of the centres in a regular point blow-up tower
 
-`centreResidueDegree` records the degree of the residue field of each centre over the base
-field, with value zero for an infinite extension. The lemmas `centreResidueDegree_snoc_castSucc`
-and `centreResidueDegree_snoc_last` describe the old and new entries after one blowup.
-Over an algebraically closed field, `centreResidueDegree_eq_one_of_isAlgClosed` gives degree
-one. These degrees weight the exceptional diagonal in `classIntersectionNumber_picardHom`.
+{forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.centreResidueDegree)}`centreResidueDegree`
+records the degree of the residue field of each centre over the base field, with value zero for an
+infinite extension. The lemmas
+{forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.centreResidueDegree_snoc_castSucc)}`centreResidueDegree_snoc_castSucc`
+and
+{forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.centreResidueDegree_snoc_last)}`centreResidueDegree_snoc_last`
+describe the old and new entries after one blowup. Over an algebraically closed field,
+{forward (full := TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.centreResidueDegree_eq_one_of_isAlgClosed)}`centreResidueDegree_eq_one_of_isAlgClosed`
+gives degree one. These degrees weight the exceptional diagonal in
+{name (scope := "TauCeti.AlgebraicGeometry.Blowup.Tower.Picard")}`TauCeti.AlgebraicGeometry.BlowupTower.IsRegularPointTower.classIntersectionNumber_picardHom`.
 -/
 
 public section
@@ -36,8 +44,8 @@ variable {X Y : Scheme.{u}} {n : ℕ}
 
 namespace IsRegularPointTower
 
-/-- The residue degree `[κ(pᵢ) : k]` of the `i`-th centre of a regular point tower over a
-field `k`, with value zero for an infinite residue-field extension. -/
+/-- The residue degree $`[\kappa(p_i) : k]` of the $`i`-th centre of a regular point tower over a
+field {lean}`k`, with value zero for an infinite residue-field extension. -/
 noncomputable def centreResidueDegree (k : Type u) [Field k] [X.Over (Spec (.of k))] :
     {n : ℕ} → {Y : Scheme.{u}} → {T : BlowupTower X n Y} → IsRegularPointTower X T → Fin n → ℕ
   | _, _, .nil, _ => Fin.elim0
@@ -46,7 +54,8 @@ noncomputable def centreResidueDegree (k : Type u) [Field k] [X.Over (Spec (.of 
     Fin.snoc (centreResidueDegree k h.1)
       ((T.toBase ≫ X ↘ Spec (.of k)).residueDegree h.2.choose)
 
-/-- On a `snoc` regular point tower, earlier centre residue degrees come from the prefix tower. -/
+/-- On a {name}`snoc` regular point tower, earlier centre residue degrees come from the prefix
+tower. -/
 @[simp]
 theorem centreResidueDegree_snoc_castSucc (k : Type u) [Field k] [X.Over (Spec (.of k))]
     {T : BlowupTower X n Y} (hT : IsRegularPointTower X T) {p : Y} (hp : IsClosed ({p} : Set Y))
@@ -55,8 +64,8 @@ theorem centreResidueDegree_snoc_castSucc (k : Type u) [Field k] [X.Over (Spec (
     (hT.snoc p hp hreg hdim).centreResidueDegree k i.castSucc = hT.centreResidueDegree k i :=
   Fin.snoc_castSucc _ _ i
 
-/-- On a `snoc` regular point tower, the last centre residue degree is the residue degree of
-the final blown-up closed point over `k`, with value zero for an infinite residue-field
+/-- On a {name}`snoc` regular point tower, the last centre residue degree is the residue degree of
+the final blown-up closed point over {lean}`k`, with value zero for an infinite residue-field
 extension. -/
 @[simp]
 theorem centreResidueDegree_snoc_last (k : Type u) [Field k] [X.Over (Spec (.of k))]

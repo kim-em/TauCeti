@@ -8,31 +8,38 @@ module
 public import TauCeti.AlgebraicGeometry.Compactification.FinitePresentation
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Points
 public import TauCeti.AlgebraicGeometry.Pullback.SpecMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective compactification of the affine line
 
-The standard chart `D₊(X₀)` realizes `Spec R[X]` as a schematically dense open subscheme of
-`ℙ¹_R` for every commutative ring `R`. Together with the proper structure morphism this gives
-`projectiveLine.denseCompactification`, retaining the scheme structure over nonreduced bases.
+The standard chart $`D_+(X_0)` realizes $`\operatorname{Spec} R[X]` as a schematically dense open
+subscheme of $`\mathbb{P}^1_R` for every commutative ring $`R`. Together with the proper structure
+morphism this gives
+{forward (full := TauCeti.AlgebraicGeometry.projectiveLine.denseCompactification)}`projectiveLine.denseCompactification`,
+retaining the scheme structure over nonreduced bases.
 
 The infinity-section and boundary geometry are in
-`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine`. This module supplies the
-compactification, the equations identifying its ambient scheme, interior map and proper map, and
-its behaviour under change of base ring. Since `ℙ¹_R` is smooth over `R`, the compactification is
-finitely presented (`projectiveLine.fpCompactificationProperty_denseCompactification`). Along
-`Spec S ⟶ Spec R`, for any `R`-algebra `S`, it pulls back to the compactification of the affine
-line over `S` (`projectiveLine.denseCompactificationBaseChangeIso`): the base change keeps the
-chart `D₊(X₀)` as its interior.
+{module}`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic`. This module supplies
+the compactification, the equations identifying its ambient scheme, interior map and proper map, and
+its behaviour under change of base ring. Since $`\mathbb{P}^1_R` is smooth over $`R`, the
+compactification is finitely presented
+({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.fpCompactificationProperty_denseCompactification)}`projectiveLine.fpCompactificationProperty_denseCompactification`).
+Along $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, for any $`R`-algebra $`S`, it
+pulls back to the compactification of the affine line over $`S`
+({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.denseCompactificationBaseChangeIso)}`projectiveLine.denseCompactificationBaseChangeIso`):
+the base change keeps the chart $`D_+(X_0)` as its interior.
 
 The construction uses the polynomial chart equivalences of
-`TauCeti.AlgebraicGeometry.projectiveLine` and the homogeneous-nonzerodivisor criterion
-`AlgebraicGeometry.Proj.isSchemeTheoreticallyDominant_awayι`.
+{name}`TauCeti.AlgebraicGeometry.projectiveLine` and the homogeneous-nonzerodivisor criterion
+{name (scope := "TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SchemeTheoreticallyDominant")}`AlgebraicGeometry.Proj.isSchemeTheoreticallyDominant_awayι`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Section II.2.
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Section II.2.
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section
@@ -77,9 +84,14 @@ theorem fpCompactificationProperty_denseCompactification :
 
 variable (S : Type u) [CommRing S] [Algebra R S]
 
-/-- **Base change of the affine-line compactification**: along `Spec S ⟶ Spec R`, the
-compactification `𝔸¹_R ⊂ ℙ¹_R` pulls back to `𝔸¹_S ⊂ ℙ¹_S`. The ambient schemes are identified
-by `ℙ¹_S = ℙ¹_R ×_{Spec R} Spec S` and the sources by `Spec S[X] = Spec R[X] ×_{Spec R} Spec S`. -/
+/-- *Base change of the affine-line compactification*: along
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, the compactification
+$`\mathbb{A}^1_R \subset \mathbb{P}^1_R` pulls back to $`\mathbb{A}^1_S \subset \mathbb{P}^1_S`. The
+ambient schemes are identified by
+$`\mathbb{P}^1_S = \mathbb{P}^1_R \times_{\operatorname{Spec} R} \operatorname{Spec} S` and the
+sources by
+$`\operatorname{Spec} S[X] = \operatorname{Spec} R[X] \times_{\operatorname{Spec} R} \operatorname{Spec} S`.
+-/
 noncomputable def denseCompactificationBaseChangeIso :
     (denseCompactification R).obj.baseChange (Spec.map (CommRingCat.ofHom (algebraMap R S))) ≅
       (denseCompactification S).obj.precomp (isPullback_SpecMap_polynomial R S).isoPullback.inv

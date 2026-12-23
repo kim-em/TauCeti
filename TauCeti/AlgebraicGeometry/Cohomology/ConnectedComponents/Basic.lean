@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.Clopen
 public import TauCeti.AlgebraicGeometry.Scheme.Connected.Component
 
+set_option doc.verso true
+
 /-!
 # Cohomology on connected components
 

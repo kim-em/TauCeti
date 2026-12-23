@@ -9,38 +9,44 @@ public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.ComponentAut
 public import TauCeti.Analysis.Complex.RiemannSurface.ComplexTorus
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Automorphism
 public import Mathlib.GroupTheory.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of nodal automorphisms from the normalization
 
-For finitely many connected normalization components and finitely many nodes, the ordered
-marked automorphism group is finite if and only if the automorphisms of each component fixing
-all its special points form a finite group (`AuxiliaryAut.finite_ordered_iff`). This separates
-the finite combinatorics from the componentwise analytic finiteness problem.
+For finitely many connected normalization components and finitely many nodes, the ordered marked
+automorphism group is finite if and only if the automorphisms of each component fixing all its
+special points form a finite group
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.finite_ordered_iff)}`AuxiliaryAut.finite_ordered_iff`).
+This separates the finite combinatorics from the componentwise analytic finiteness problem.
 
-The action on components and node branches need not be trivial. Its kernel restricts injectively
-to the product of the special-point fixing groups. Conversely, an automorphism supported on one
+The action on components and node branches need not be trivial. Its kernel restricts injectively to
+the product of the special-point fixing groups. Conversely, an automorphism supported on one
 component embeds its fixing group in the ordered automorphism group. Auxiliary-label permutations
 are retained: for finitely many auxiliary labels the same finiteness criterion applies to the
-unordered automorphism group (`AuxiliaryAut.finite_iff`).
+unordered automorphism group
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.finite_iff)}`AuxiliaryAut.finite_iff`).
 
 For components of genus zero the componentwise statement holds: a component biholomorphic to the
-Riemann sphere has finitely many automorphisms fixing its special points exactly when it carries
-at least three of them (`Diffeomorph.finite_fixingSubgroup_iff_two_lt_encard`). So if every
+Riemann sphere has finitely many automorphisms fixing its special points exactly when it carries at
+least three of them ({name}`Diffeomorph.finite_fixingSubgroup_iff_two_lt_encard`). So if every
 component is biholomorphic to the Riemann sphere, the curve has finitely many automorphisms exactly
 when it is stable, that is, every component carries at least three special points
-(`AuxiliaryAut.finite_ordered_iff_forall_two_lt_encard`). For components biholomorphic to
-one-dimensional complex tori the componentwise statement is
-`Diffeomorph.finite_fixingSubgroup_iff_nonempty`, so a curve whose components are each
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.finite_ordered_iff_forall_two_lt_encard)}`AuxiliaryAut.finite_ordered_iff_forall_two_lt_encard`).
+For components biholomorphic to one-dimensional complex tori the componentwise statement is
+{name}`Diffeomorph.finite_fixingSubgroup_iff_nonempty`, so a curve whose components are each
 biholomorphic to a one-dimensional complex torus has finitely many label-fixing automorphisms
 exactly when every component carries a special point
-(`AuxiliaryAut.finite_ordered_iff_forall_specialPoints_nonempty_of_complexTorus`). Read with
-`g_i = 1`, this is the stability condition `2 g_i - 2 + n_i > 0`. Stable smooth components of
-higher genus are not treated here. No faithfulness of an action on a deformation base is assumed.
+({forward (full := TauCeti.NodalGluing.AuxiliaryAut.finite_ordered_iff_forall_specialPoints_nonempty_of_complexTorus)}`AuxiliaryAut.finite_ordered_iff_forall_specialPoints_nonempty_of_complexTorus`).
+Read with $`g_i = 1`, this is the stability condition $`2 g_i - 2 + n_i > 0`. Stable smooth
+components of higher genus are not treated here. No faithfulness of an action on a deformation base
+is assumed.
 
 ## References
 
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, §3, for stability and automorphisms of nodal curves.
 -/
 
@@ -156,10 +162,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {H : Type*} [Top
   [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)] {d : FlagPairData ι Flag X}
   {N R : Type*} {m : Marking d (N ⊕ R)}
 
-/-- **Stability is finiteness of automorphisms for curves with rational components.** If every
+/-- *Stability is finiteness of automorphisms for curves with rational components.* If every
 normalization component is biholomorphic to the Riemann sphere, the marked curve has finitely
 many automorphisms fixing every label exactly when every component carries at least three special
-points, the stability condition `2 g_i - 2 + n_i > 0` for components of genus `g_i = 0`. -/
+points, the stability condition $`2 g_i - 2 + n_i > 0` for components of genus $`g_i = 0`. -/
 theorem finite_ordered_iff_forall_two_lt_encard [Finite ι] [Finite Flag] (hn : n ≠ 0)
     (e : ∀ i, X i ≃ₘ^n⟮I, 𝓘(ℂ)⟯ OnePoint ℂ) :
     Finite (ordered I n m) ↔ ∀ i, 2 < (m.specialPoints i).encard := by
@@ -183,7 +189,7 @@ theorem finite_iff_forall_two_lt_encard [Finite ι] [Finite Flag] [Finite R] (hn
 variable [Finite ι] [Finite Flag] {L : ι → Submodule ℤ ℂ} [∀ i, DiscreteTopology (L i)]
   [∀ i, IsZLattice ℝ (L i)]
 
-/-- **Stability of elliptic curves.** If every normalization component is biholomorphic to a
+/-- *Stability of elliptic curves.* If every normalization component is biholomorphic to a
 one-dimensional complex torus, the marked nodal curve has finitely many automorphisms fixing
 every label exactly when every component carries a special point. -/
 theorem finite_ordered_iff_forall_specialPoints_nonempty_of_complexTorus

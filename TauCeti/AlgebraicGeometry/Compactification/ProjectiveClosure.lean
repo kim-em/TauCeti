@@ -10,40 +10,46 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.BaseChange
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Polynomial.Quotient
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SchemeTheoreticallyDominant
 public import TauCeti.RingTheory.MvPolynomial.Homogenization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective closures of affine schemes of finite type
 
-Let `J` be an ideal of `R[Y₀, …, Yₙ₋₁]` and `Jʰ` its homogenization with respect to `X₀`
-(`Ideal.homogenization`). The projective scheme `Proj (R[X₀, …, Xₙ] ⧸ Jʰ)` is proper over
-`Spec R`, and its standard chart `D₊(X₀)` is `Spec (R[Y₀, …, Yₙ₋₁] ⧸ J)`
-(`Ideal.homogenizationAwayEquiv`). Since `Jʰ` is saturated with respect to `X₀`, the class of `X₀`
-is a nonzerodivisor, so the chart is scheme-theoretically dense. This is the projective closure
-`TauCeti.DenseCompactification.projectiveClosure J`, a dense compactification of
-`Spec (R[Y₀, …, Yₙ₋₁] ⧸ J) ⟶ Spec R`. The construction keeps the scheme structure of the affine
-scheme, including nilpotents, and needs no hypothesis on `R`.
+Let $`J` be an ideal of $`R[Y_0, \ldots, Y_{n-1}]` and $`J^h` its homogenization with respect to
+$`X_0` ({name}`Ideal.homogenization`). The projective scheme
+$`\operatorname{Proj} (R[X_0, \ldots, X_n] / J^h)` is proper over $`\operatorname{Spec} R`, and its
+standard chart $`D_+(X_0)` is $`\operatorname{Spec} (R[Y_0, \ldots, Y_{n-1}] / J)`
+({name}`Ideal.homogenizationAwayEquiv`). Since $`J^h` is saturated with respect to $`X_0`, the class
+of $`X_0` is a nonzerodivisor, so the chart is scheme-theoretically dense. This is the projective
+closure {forward}`TauCeti.DenseCompactification.projectiveClosure` of $`J`, a dense compactification
+of $`\operatorname{Spec} (R[Y_0, \ldots, Y_{n-1}] / J) \longrightarrow \operatorname{Spec} R`. The
+construction keeps the scheme structure of the affine scheme, including nilpotents, and needs no
+hypothesis on $`R`.
 
 Presenting the coordinate ring as a quotient of a polynomial ring, every morphism of finite type
 between affine schemes has a dense compactification
-(`TauCeti.nonempty_denseCompactification_of_isAffine`). This is the affine case of Nagata's
+({forward}`TauCeti.nonempty_denseCompactification_of_isAffine`). This is the affine case of Nagata's
 compactification theorem. In particular the compactifications of such a morphism, and its dense
 compactifications, form nonempty cofiltered categories.
 
 ## Main definitions
 
-* `TauCeti.DenseCompactification.projectiveClosure J`: the projective closure of
-  `Spec (R[Y₀, …, Yₙ₋₁] ⧸ J)` as a dense compactification over `Spec R`.
+* {forward}`TauCeti.DenseCompactification.projectiveClosure` of $`J`: the projective closure of
+  $`\operatorname{Spec} (R[Y_0, \ldots, Y_{n-1}] / J)` as a dense compactification over
+  $`\operatorname{Spec} R`.
 
 ## Main results
 
-* `TauCeti.nonempty_denseCompactification_of_isAffine`: a morphism of finite type between affine
-  schemes has a dense compactification.
+* {forward}`TauCeti.nonempty_denseCompactification_of_isAffine`: a morphism of finite type between
+  affine schemes has a dense compactification.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Exercise I.2.9 and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Exercise I.2.9 and
   Proposition II.2.5.
-* The Stacks Project, Section 38.33, *Nagata compactification* (tag 0F41).
+* The Stacks Project, Section 38.33, _Nagata compactification_ (tag 0F41).
 -/
 
 public section
@@ -60,11 +66,13 @@ namespace DenseCompactification
 
 variable {R : Type u} [CommRing R] {n : ℕ} (J : Ideal (MvPolynomial (Fin n) R))
 
-/-- **The projective closure of an affine scheme of finite type.** For an ideal `J` of
-`R[Y₀, …, Yₙ₋₁]`, the projective scheme `Proj (R[X₀, …, Xₙ] ⧸ Jʰ)`, where `Jʰ` is the
-homogenization of `J` with respect to `X₀`, together with the embedding of
-`Spec (R[Y₀, …, Yₙ₋₁] ⧸ J)` as its standard chart `D₊(X₀)`, is a dense compactification of
-`Spec (R[Y₀, …, Yₙ₋₁] ⧸ J) ⟶ Spec R`. -/
+/-- *The projective closure of an affine scheme of finite type.* For an ideal {lean}`J` of
+$`R[Y_0, \ldots, Y_{n-1}]`, the projective scheme
+$`\operatorname{Proj} (R[X_0, \ldots, X_n] / J^h)`, where $`J^h` is the homogenization of {lean}`J`
+with respect to $`X_0`, together with the embedding of
+$`\operatorname{Spec} (R[Y_0, \ldots, Y_{n-1}] / J)` as its standard chart $`D_+(X_0)`, is a dense
+compactification of
+$`\operatorname{Spec} (R[Y_0, \ldots, Y_{n-1}] / J) \longrightarrow \operatorname{Spec} R`. -/
 -- As for `projectiveLine.denseCompactification`, the ambient scheme and both maps must reduce
 -- so that consumers can use the chart and the structure map without transports.
 @[expose, implicit_reducible]
@@ -87,14 +95,15 @@ noncomputable def projectiveClosure :
       dsimp only [Compactification.j, Compactification.ofHom_obj_ι]
       infer_instance)⟩
 
-/-- The ambient scheme of the projective closure is `Proj (R[X₀, …, Xₙ] ⧸ Jʰ)`. -/
+/-- The ambient scheme of the projective closure is
+$`\operatorname{Proj} (R[X_0, \ldots, X_n] / J^h)`. -/
 @[simp]
 theorem projectiveClosure_Xbar :
     (projectiveClosure J).obj.Xbar = Proj (J.homogenization 0).quotientGrading :=
   (rfl)
 
-/-- The interior map of the projective closure is the standard chart `D₊(X₀)`, after identifying
-its coordinate ring with `R[Y₀, …, Yₙ₋₁] ⧸ J`. -/
+/-- The interior map of the projective closure is the standard chart $`D_+(X_0)`, after identifying
+its coordinate ring with $`R[Y_0, \ldots, Y_{n-1}] / J`. -/
 @[simp]
 theorem projectiveClosure_j :
     (projectiveClosure J).obj.j =
@@ -111,7 +120,7 @@ theorem projectiveClosure_p :
 
 end DenseCompactification
 
-/-- **Affine Nagata compactification.** A morphism of finite type between affine schemes has a
+/-- *Affine Nagata compactification.* A morphism of finite type between affine schemes has a
 dense compactification. -/
 theorem nonempty_denseCompactification_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X]
     [IsAffine S] [LocallyOfFiniteType f] : Nonempty (DenseCompactification f) := by

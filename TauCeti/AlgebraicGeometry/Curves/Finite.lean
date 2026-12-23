@@ -9,45 +9,50 @@ public import TauCeti.AlgebraicGeometry.Curves.Basic
 public import TauCeti.AlgebraicGeometry.Curves.Morphism
 public import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonconstant morphisms of curves are finite
 
 On an irreducible scheme of dimension at most one every point other than the generic point is
-closed. Consequently a morphism `f : X ⟶ Y` from an irreducible scheme to such a scheme is either
-constant, with value a closed point, or dominant, sending the generic point of `X` to that of `Y`.
+closed. Consequently a morphism $`f : X \longrightarrow Y` from an irreducible scheme to such a
+scheme is either constant, with value a closed point, or dominant, sending the generic point of $`X`
+to that of $`Y`.
 
-If moreover `X` is Noetherian of dimension at most one, `Y` has more than one point and `f` is
-proper and dominant, then `f` is finite; `Y` is then irreducible of dimension at most one, as `f`
+If moreover $`X` is Noetherian of dimension at most one, $`Y` has more than one point and $`f` is
+proper and dominant, then $`f` is finite; $`Y` is then irreducible of dimension at most one, as $`f`
 is surjective and lifts specializations. Its fibres are finite: the fibre over the generic point of
-`Y` is the generic point of `X`, since `f` is a closed map and the generic point of `Y` is not
-closed, and the fibre over a closed point is a closed subset of `X` missing its generic point.
-So `f` is locally quasi-finite, and a proper locally quasi-finite morphism is finite (Mathlib's
-`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`, a consequence of Zariski's main
-theorem).
+$`Y` is the generic point of $`X`, since $`f` is a closed map and the generic point of $`Y` is not
+closed, and the fibre over a closed point is a closed subset of $`X` missing its generic point. So
+$`f` is locally quasi-finite, and a proper locally quasi-finite morphism is finite (Mathlib's
+{name}`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`, a consequence of Zariski's
+main theorem).
 
-In particular a nonconstant morphism `f : X ⟶ Y` over `k` of curves over a field `k` is finite;
-being proper and dominant, it is also surjective
-(`AlgebraicGeometry.Surjective.of_universallyClosed_of_isDominant`). If the codimension-one local
-rings of `Y` are discrete valuation rings, `f` is also flat, so `f_* 𝒪_X` is a vector bundle of
-rank `[K(X) : K(Y)]`, as in the degree formula for pulled-back vector bundles.
+In particular a nonconstant morphism $`f : X \longrightarrow Y` over $`k` of curves over a field
+$`k` is finite; being proper and dominant, it is also surjective
+({name}`AlgebraicGeometry.Surjective.of_universallyClosed_of_isDominant`). If the codimension-one
+local rings of $`Y` are discrete valuation rings, $`f` is also flat, so $`f_* \mathcal{O}_X` is a
+vector bundle of rank $`[K(X) : K(Y)]`, as in the degree formula for pulled-back vector bundles.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isDominant_of_nontrivial_range`: a morphism from an irreducible
-  scheme to an irreducible scheme of dimension at most one whose image has more than one point is
-  dominant;
-* `AlgebraicGeometry.Scheme.Hom.isDominant_iff_nontrivial_range`: for a universally closed such
-  morphism onto a scheme with more than one point, dominant means nonconstant;
-* `AlgebraicGeometry.Scheme.Hom.isFinite_of_isDominant`: a proper dominant morphism from a
+* {forward}`AlgebraicGeometry.Scheme.Hom.isDominant_of_nontrivial_range`: a morphism from an
+  irreducible scheme to an irreducible scheme of dimension at most one whose image has more than one
+  point is dominant;
+* {forward}`AlgebraicGeometry.Scheme.Hom.isDominant_iff_nontrivial_range`: for a universally closed
+  such morphism onto a scheme with more than one point, dominant means nonconstant;
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFinite_of_isDominant`: a proper dominant morphism from a
   Noetherian irreducible scheme of dimension at most one onto a scheme with more than one point is
   finite;
-* `AlgebraicGeometry.Scheme.Hom.isFinite_of_isDominant_of_isCurveOver` (in
-  `TauCeti.AlgebraicGeometry.Curves.Morphism`): a dominant morphism of curves over `k` is finite.
+* {name}`AlgebraicGeometry.Scheme.Hom.isFinite_of_isDominant_of_isCurveOver` (in
+  {module}`TauCeti.AlgebraicGeometry.Curves.Morphism`): a dominant morphism of curves over $`k` is
+  finite.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition II.6.8.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition II.6.8.
 -/
 
 public section
@@ -81,8 +86,8 @@ theorem isDominant_iff_nontrivial_range [Nontrivial Y] (hY : topologicalKrullDim
   ⟨fun _ ↦ f.surjective.range_eq ▸ Set.nontrivial_univ, f.isDominant_of_nontrivial_range hY⟩
 
 omit [IrreducibleSpace Y] in
-/-- A proper dominant morphism `f : X ⟶ Y` from a Noetherian irreducible scheme of dimension at
-most one onto a scheme with more than one point is finite. -/
+/-- A proper dominant morphism $`f : X \longrightarrow Y` from a Noetherian irreducible scheme of
+dimension at most one onto a scheme with more than one point is finite. -/
 theorem isFinite_of_isDominant [NoetherianSpace X] (hX : topologicalKrullDim X ≤ 1)
     [Nontrivial Y] (f : X ⟶ Y) [IsProper f] [IsDominant f] : IsFinite f := by
   have := f.irreducibleSpace_of_isDominant

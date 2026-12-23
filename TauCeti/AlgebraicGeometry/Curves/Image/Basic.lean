@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Over
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 import TauCeti.Topology.KrullDimension.Irreducible
 
+set_option doc.verso true
+
 /-!
 # Scheme-theoretic images of proper integral curves
 

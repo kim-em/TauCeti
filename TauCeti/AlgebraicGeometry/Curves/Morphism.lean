@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Curves.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 
+set_option doc.verso true
+
 /-!
 # Dominant morphisms of proper integral curves
 

@@ -8,95 +8,127 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Clutching
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.DualGraph
 public import TauCeti.Geometry.Manifold.Diffeomorph.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clutching glued nodal curves
 
 Pointed nodal curves are glued along marks by Knudsen's two clutching operations. In
-**self-clutching**, a curve with marks labelled by `L ⊕ Fin 2` is glued to itself by identifying
-the marks `.inr 0` and `.inr 1`, which become the two branches of a new node; the result carries
-the marks `L`. In **external clutching**, curves with marks labelled by `Option L₁` and
-`Option L₂` are glued by identifying their two marks `none`; the result carries the marks
-`L₁ ⊕ L₂`. This file performs both operations on nodal curves presented by flag-pair data, and
-compares them with the clutching of dual graphs in
-`TauCeti.AlgebraicGeometry.Curves.DualGraph.Clutching`.
+*self-clutching*, a curve with marks labelled by {forward_lean}`L ⊕ Fin 2` is glued to itself by
+identifying the marks $`\operatorname{inr}(0)` and $`\operatorname{inr}(1)`, which become the two
+branches of a new node; the result carries the marks $`L`. In *external clutching*, curves with
+marks labelled by {forward_lean}`Option L₁` and {forward_lean}`Option L₂` are glued by identifying
+their two marks {name}`none`; the result carries the marks $`L_1 \oplus L_2`. This file performs
+both operations on nodal curves presented by flag-pair data, and compares them with the clutching of
+dual graphs in {module}`TauCeti.AlgebraicGeometry.Curves.DualGraph.Clutching`.
 
 The normalization of a clutched curve is the normalization of the original curve (for external
-clutching, of the disjoint union of the two curves), and the new flag pair is `none`. So the
+clutching, of the disjoint union of the two curves), and the new flag pair is {name}`none`. So the
 clutched curve is a curve with one more node. This file clutches individual curves only; a family
 formed by clutching along sections would carry this node in every fibre, but no such family is
 constructed here.
 
 ## Main definitions
 
-* `NodalGluing.FlagPairData.selfClutch d m`, `NodalGluing.Marking.selfClutch m`: the
-  self-clutching of the curve `d` at the marks `m.point (.inr 0)` and `m.point (.inr 1)`, and its
-  remaining marks.
-* `NodalGluing.selfClutchMap d m`: the map from a glued curve to its self-clutching.
-* `NodalGluing.FlagPairData.sum d₁ d₂`: the disjoint union of two curves whose components form one
-  family indexed by `ι₁ ⊕ ι₂`.
-* `NodalGluing.FlagPairData.clutch d₁ d₂ m₁ m₂`, `NodalGluing.Marking.clutch m₁ m₂`: the external
-  clutching of `d₁` and `d₂` at their marks `none`, defined as the self-clutching of the disjoint
-  union, and its remaining marks.
-* `NodalGluing.inlClutchMap`, `NodalGluing.inrClutchMap`: the maps of the two curves to their
-  external clutching.
-* `NodalGluing.dualGraphSelfClutchIso`, `NodalGluing.dualGraphClutchIso`: the dual graph of a
-  clutched curve is the clutched dual graph.
-* `NodalGluing.Iso.selfClutch`, `NodalGluing.Iso.clutch`: isomorphisms of curves which carry the
-  glued marks to the glued marks induce isomorphisms of the clutched curves.
-* `NodalGluing.Iso.ofSelfClutch`: an isomorphism of self-clutched curves fixing the new node comes
-  from an isomorphism of the original curves.
+* {forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`NodalGluing.FlagPairData.selfClutch d m`,
+  {forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`NodalGluing.Marking.selfClutch m`: the
+  self-clutching of the curve $`d` at the marks {name}`TauCeti.NodalGluing.Marking.point` of $`m` at
+  $`\operatorname{inr}(0)` and {name}`TauCeti.NodalGluing.Marking.point` of $`m` at
+  $`\operatorname{inr}(1)`, and its remaining marks.
+* {forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`NodalGluing.selfClutchMap d m`: the map
+  from a glued curve to its self-clutching.
+* {forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`NodalGluing.FlagPairData.sum d₁ d₂`: the
+  disjoint union of two curves whose components form one family indexed by
+  $`\iota_1 \oplus \iota_2`.
+* {forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`NodalGluing.FlagPairData.clutch d₁ d₂ m₁ m₂`,
+  {forward_lean (ns := TauCeti.NodalGluing.FlagPairData)}`NodalGluing.Marking.clutch m₁ m₂`: the
+  external clutching of $`d_1` and $`d_2` at their marks {name}`none`, defined as the self-clutching
+  of the disjoint union, and its remaining marks.
+* {forward (full := TauCeti.NodalGluing.inlClutchMap)}`NodalGluing.inlClutchMap`,
+  {forward (full := TauCeti.NodalGluing.inrClutchMap)}`NodalGluing.inrClutchMap`: the maps of the
+  two curves to their external clutching.
+* {forward (full := TauCeti.NodalGluing.dualGraphSelfClutchIso)}`NodalGluing.dualGraphSelfClutchIso`,
+  {forward (full := TauCeti.NodalGluing.dualGraphClutchIso)}`NodalGluing.dualGraphClutchIso`: the
+  dual graph of a clutched curve is the clutched dual graph.
+* {forward (full := TauCeti.NodalGluing.Iso.selfClutch)}`NodalGluing.Iso.selfClutch`,
+  {forward (full := TauCeti.NodalGluing.Iso.clutch)}`NodalGluing.Iso.clutch`: isomorphisms of curves
+  which carry the glued marks to the glued marks induce isomorphisms of the clutched curves.
+* {forward (full := TauCeti.NodalGluing.Iso.ofSelfClutch)}`NodalGluing.Iso.ofSelfClutch`: an
+  isomorphism of self-clutched curves fixing the new node comes from an isomorphism of the original
+  curves.
 
 ## Main results
 
-* `NodalGluing.isQuotientMap_selfClutchMap` and `NodalGluing.selfClutchMap_eq_selfClutchMap_iff`:
+* {forward (full := TauCeti.NodalGluing.isQuotientMap_selfClutchMap)}`NodalGluing.isQuotientMap_selfClutchMap`
+  and
+  {forward (full := TauCeti.NodalGluing.selfClutchMap_eq_selfClutchMap_iff)}`NodalGluing.selfClutchMap_eq_selfClutchMap_iff`:
   the self-clutching is the quotient of the curve identifying exactly the two glued marks.
-* `NodalGluing.inlClutchMap_injective`, `NodalGluing.inrClutchMap_injective` and
-  `NodalGluing.range_inlClutchMap_inter_range_inrClutchMap`: the two curves map injectively into
-  their external clutching and meet exactly at the new node.
-* `NodalGluing.isQuotientMap_sumElim_inlClutchMap_inrClutchMap`,
-  `NodalGluing.isEmbedding_inlClutchMap` and `NodalGluing.isEmbedding_inrClutchMap`: the external
-  clutching is the quotient of the disjoint union of the two curves, and each curve embeds in it.
-* `NodalGluing.Marking.specialPoints_selfClutch`: self-clutching preserves the special points of
-  every component, since the glued marks become node branches.
-* `NodalGluing.connectedSpace_gluedCurve_selfClutch` and
-  `NodalGluing.connectedSpace_gluedCurve_clutch`: clutching connected curves gives a connected
-  curve.
-* `NodalGluing.arithmeticGenus_dualGraph_selfClutch` and
-  `NodalGluing.arithmeticGenus_dualGraph_clutch`: for dual graphs with given component genera,
-  self-clutching raises the arithmetic genus by one, and external clutching adds the genera.
-* `NodalGluing.isStable_dualGraph_selfClutch_iff`, `NodalGluing.isStable_dualGraph_clutch_iff`:
-  for dual graphs with given component genera, the dual graph of a clutched curve is stable
-  exactly when the dual graphs of the curves it is glued from are.
-* `NodalGluing.Iso.selfClutchEquiv`: isomorphisms of curves carrying the glued marks to the glued
-  marks correspond exactly to isomorphisms of the self-clutchings fixing the new node.
-* `NodalGluing.Iso.edgeEquiv_selfClutch_none`, `NodalGluing.Iso.edgeEquiv_clutch_none`, with
-  `selfClutch_trans` and `clutch_trans`: clutched isomorphisms fix the new node and clutching is
-  compatible with identities and composition.
-* `NodalGluing.Iso.gluedCurveHomeomorph_selfClutch_selfClutchMap`,
-  `NodalGluing.Iso.gluedCurveHomeomorph_clutch_inlClutchMap` and
-  `NodalGluing.Iso.gluedCurveHomeomorph_clutch_inrClutchMap`: the homeomorphisms induced by
-  clutched isomorphisms commute with the clutching maps.
+* {forward (full := TauCeti.NodalGluing.inlClutchMap_injective)}`NodalGluing.inlClutchMap_injective`,
+  {forward (full := TauCeti.NodalGluing.inrClutchMap_injective)}`NodalGluing.inrClutchMap_injective`
+  and
+  {forward (full := TauCeti.NodalGluing.range_inlClutchMap_inter_range_inrClutchMap)}`NodalGluing.range_inlClutchMap_inter_range_inrClutchMap`:
+  the two curves map injectively into their external clutching and meet exactly at the new node.
+* {forward (full := TauCeti.NodalGluing.isQuotientMap_sumElim_inlClutchMap_inrClutchMap)}`NodalGluing.isQuotientMap_sumElim_inlClutchMap_inrClutchMap`,
+  {forward (full := TauCeti.NodalGluing.isEmbedding_inlClutchMap)}`NodalGluing.isEmbedding_inlClutchMap`
+  and
+  {forward (full := TauCeti.NodalGluing.isEmbedding_inrClutchMap)}`NodalGluing.isEmbedding_inrClutchMap`:
+  the external clutching is the quotient of the disjoint union of the two curves, and each curve
+  embeds in it.
+* {forward (full := TauCeti.NodalGluing.Marking.specialPoints_selfClutch)}`NodalGluing.Marking.specialPoints_selfClutch`:
+  self-clutching preserves the special points of every component, since the glued marks become node
+  branches.
+* {forward (full := TauCeti.NodalGluing.connectedSpace_gluedCurve_selfClutch)}`NodalGluing.connectedSpace_gluedCurve_selfClutch`
+  and
+  {forward (full := TauCeti.NodalGluing.connectedSpace_gluedCurve_clutch)}`NodalGluing.connectedSpace_gluedCurve_clutch`:
+  clutching connected curves gives a connected curve.
+* {forward (full := TauCeti.NodalGluing.arithmeticGenus_dualGraph_selfClutch)}`NodalGluing.arithmeticGenus_dualGraph_selfClutch`
+  and
+  {forward (full := TauCeti.NodalGluing.arithmeticGenus_dualGraph_clutch)}`NodalGluing.arithmeticGenus_dualGraph_clutch`:
+  for dual graphs with given component genera, self-clutching raises the arithmetic genus by one,
+  and external clutching adds the genera.
+* {forward (full := TauCeti.NodalGluing.isStable_dualGraph_selfClutch_iff)}`NodalGluing.isStable_dualGraph_selfClutch_iff`,
+  {forward (full := TauCeti.NodalGluing.isStable_dualGraph_clutch_iff)}`NodalGluing.isStable_dualGraph_clutch_iff`:
+  for dual graphs with given component genera, the dual graph of a clutched curve is stable exactly
+  when the dual graphs of the curves it is glued from are.
+* {forward (full := TauCeti.NodalGluing.Iso.selfClutchEquiv)}`NodalGluing.Iso.selfClutchEquiv`:
+  isomorphisms of curves carrying the glued marks to the glued marks correspond exactly to
+  isomorphisms of the self-clutchings fixing the new node.
+* {forward (full := TauCeti.NodalGluing.Iso.edgeEquiv_selfClutch_none)}`NodalGluing.Iso.edgeEquiv_selfClutch_none`,
+  {forward (full := TauCeti.NodalGluing.Iso.edgeEquiv_clutch_none)}`NodalGluing.Iso.edgeEquiv_clutch_none`,
+  with {forward (full := TauCeti.NodalGluing.Iso.selfClutch_trans)}`selfClutch_trans` and
+  {forward (full := TauCeti.NodalGluing.Iso.clutch_trans)}`clutch_trans`: clutched isomorphisms fix
+  the new node and clutching is compatible with identities and composition.
+* {forward (full := TauCeti.NodalGluing.Iso.gluedCurveHomeomorph_selfClutch_selfClutchMap)}`NodalGluing.Iso.gluedCurveHomeomorph_selfClutch_selfClutchMap`,
+  {forward (full := TauCeti.NodalGluing.Iso.gluedCurveHomeomorph_clutch_inlClutchMap)}`NodalGluing.Iso.gluedCurveHomeomorph_clutch_inlClutchMap`
+  and
+  {forward (full := TauCeti.NodalGluing.Iso.gluedCurveHomeomorph_clutch_inrClutchMap)}`NodalGluing.Iso.gluedCurveHomeomorph_clutch_inrClutchMap`:
+  the homeomorphisms induced by clutched isomorphisms commute with the clutching maps.
 
 ## Implementation notes
 
-For external clutching the components of the two curves form one family `X` indexed by
-`ι₁ ⊕ ι₂`, and the two curves are presented on its restrictions `fun i ↦ X (.inl i)` and
-`fun i ↦ X (.inr i)`. Topological and manifold structures on the components are then instances
-for both the curves and their union. `FlagPairData.clutch` and `Marking.clutch` are abbreviations
-for a self-clutching of the disjoint union, so that the self-clutching API applies to them
-directly. In particular the simp lemmas for self-clutching and disjoint unions already normalize
-the flags and marks of an external clutching, so the stated normal forms such as
-`FlagPairData.fst_clutch_some_inl` and `Marking.point_clutch_inl` are not simp lemmas.
+For external clutching the components of the two curves form one family $`X` indexed by
+$`\iota_1 \oplus \iota_2`, and the two curves are presented on its restrictions
+$`i \mapsto X(\operatorname{inl}(i))` and $`i \mapsto X(\operatorname{inr}(i))`. Topological and
+manifold structures on the components are then instances for both the curves and their union.
+{forward (full := TauCeti.NodalGluing.FlagPairData.clutch)}`FlagPairData.clutch` and
+{forward (full := TauCeti.NodalGluing.Marking.clutch)}`Marking.clutch` are abbreviations for a
+self-clutching of the disjoint union, so that the self-clutching API applies to them directly. In
+particular the simp lemmas for self-clutching and disjoint unions already normalize the flags and
+marks of an external clutching, so the stated normal forms such as
+{forward (full := TauCeti.NodalGluing.FlagPairData.fst_clutch_some_inl)}`FlagPairData.fst_clutch_some_inl`
+and {forward (full := TauCeti.NodalGluing.Marking.point_clutch_inl)}`Marking.point_clutch_inl` are
+not simp lemmas.
 
 ## References
 
 * F. F. Knudsen, *The projectivity of the moduli space of stable curves, II: The stacks
-  `M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §3, for the clutching morphisms.
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*
+  $`M_{g,n}`*, Math. Scand. 52 (1983), 161–199, §3, for the clutching morphisms.
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_
   (Grundlehren der mathematischen Wissenschaften 331, Springer, 2011), Chapter X, for pointed
   nodal curves and their dual graphs.
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, for nodal Riemann surfaces presented by their nodal pairs.
 -/
 
@@ -119,10 +151,10 @@ namespace FlagPairData
 
 variable (d : FlagPairData ι Flag X) (m : Marking d (L ⊕ Fin 2))
 
-/-- **Self-clutching.** The flag-pair data obtained from `d` by gluing the two marks
-`m.point (.inr 0)` and `m.point (.inr 1)` to each other. The new flag pair is `none`; its first
-point is the mark `.inr 0` and its second point the mark `.inr 1`. The old flag pairs are kept as
-`some f`. -/
+/-- *Self-clutching.* The flag-pair data obtained from {lean}`d` by gluing the two marks
+{lean}`m.point (.inr 0)` and {lean}`m.point (.inr 1)` to each other. The new flag pair is
+{name}`none`; its first point is the mark {name}`Option` and its second point the mark
+$`\operatorname{inr}(1)`. The old flag pairs are kept as {forward_lean}`some f`. -/
 def selfClutch : FlagPairData ι (Option Flag) X where
   fst
     | none => (m.point (.inr 0)).1
@@ -154,12 +186,14 @@ end FlagPairData
 
 variable {d : FlagPairData ι Flag X} {m : Marking d (L ⊕ Fin 2)}
 
-/-- The new flag pair of a self-clutching starts on the component of the mark `.inr 0`. -/
+/-- The new flag pair of a self-clutching starts on the component of the mark
+$`\operatorname{inr}(0)`. -/
 @[simp]
 theorem FlagPairData.fst_selfClutch_none : (d.selfClutch m).fst none = (m.point (.inr 0)).1 :=
   (rfl)
 
-/-- The new flag pair of a self-clutching ends on the component of the mark `.inr 1`. -/
+/-- The new flag pair of a self-clutching ends on the component of the mark
+$`\operatorname{inr}(1)`. -/
 @[simp]
 theorem FlagPairData.snd_selfClutch_none : (d.selfClutch m).snd none = (m.point (.inr 1)).1 :=
   (rfl)
@@ -174,13 +208,15 @@ theorem FlagPairData.fst_selfClutch_some (f : Flag) : (d.selfClutch m).fst (some
 theorem FlagPairData.snd_selfClutch_some (f : Flag) : (d.selfClutch m).snd (some f) = d.snd f :=
   (rfl)
 
-/-- The first point of the new flag pair of a self-clutching is the mark `.inr 0`. -/
+/-- The first point of the new flag pair of a self-clutching is the mark $`\operatorname{inr}(0)`.
+-/
 @[simp]
 theorem fstPoint_selfClutch_none : fstPoint (d.selfClutch m) none = m.point (.inr 0) := by
   rw [fstPoint_def]
   rfl
 
-/-- The second point of the new flag pair of a self-clutching is the mark `.inr 1`. -/
+/-- The second point of the new flag pair of a self-clutching is the mark $`\operatorname{inr}(1)`.
+-/
 @[simp]
 theorem sndPoint_selfClutch_none : sndPoint (d.selfClutch m) none = m.point (.inr 1) := by
   rw [sndPoint_def]
@@ -206,7 +242,7 @@ theorem flagPoint_selfClutch_some (f : Flag) (b : Bool) :
     flagPoint (d.selfClutch m) (some f, b) = flagPoint d (f, b) := by
   cases b <;> simp
 
-/-- **The flag points of a self-clutching** are the old flag points and the two glued marks. -/
+/-- *The flag points of a self-clutching* are the old flag points and the two glued marks. -/
 theorem flagPointSet_selfClutch :
     flagPointSet (d.selfClutch m) = flagPointSet d ∪ {m.point (.inr 0), m.point (.inr 1)} := by
   ext x
@@ -215,8 +251,8 @@ theorem flagPointSet_selfClutch :
     mem_singleton_iff]
   exact or_comm
 
-/-- **The generating relation of a self-clutching** relates the points related by `d` and the two
-glued marks, in either order. -/
+/-- *The generating relation of a self-clutching* relates the points related by {lean}`d` and the
+two glued marks, in either order. -/
 theorem flagRel_selfClutch_iff (x y : Σ i, X i) :
     flagRel (d.selfClutch m) x y ↔
       flagRel d x y ∨ s(x, y) = s(m.point (.inr 0), m.point (.inr 1)) := by
@@ -224,7 +260,7 @@ theorem flagRel_selfClutch_iff (x y : Σ i, X i) :
     fstPoint_selfClutch_some, sndPoint_selfClutch_some, Sym2.eq_iff]
   exact or_comm
 
-/-- A pair related by `d` is never the pair of glued marks. -/
+/-- A pair related by {lean}`d` is never the pair of glued marks. -/
 private theorem not_flagRel_of_sym2_eq {x y : Σ i, X i}
     (h : s(x, y) = s(m.point (.inr 0), m.point (.inr 1))) : ¬ flagRel d x y := by
   intro hxy
@@ -243,12 +279,12 @@ def Marking.selfClutch (m : Marking d (L ⊕ Fin 2)) : Marking (d.selfClutch m) 
     · exact Sum.inl_ne_inr (m.point_injective h)
     · exact Sum.inl_ne_inr (m.point_injective h)
 
-/-- The marks of a self-clutching are the marks `.inl l` of the original curve. -/
+/-- The marks of a self-clutching are the marks $`\operatorname{inl}(l)` of the original curve. -/
 @[simp]
 theorem Marking.point_selfClutch (l : L) : m.selfClutch.point l = m.point (.inl l) :=
   (rfl)
 
-/-- **Self-clutching preserves the special points of every component**: the two glued marks become
+/-- *Self-clutching preserves the special points of every component*: the two glued marks become
 the two branches of the new node, so they remain special. -/
 @[simp]
 theorem Marking.specialPoints_selfClutch (i : ι) :
@@ -259,9 +295,9 @@ theorem Marking.specialPoints_selfClutch (i : ι) :
   tauto
 
 variable (d m) in
-/-- **The clutching map.** The map from a glued curve to its self-clutching, sending a point to its
+/-- *The clutching map.* The map from a glued curve to its self-clutching, sending a point to its
 class; it identifies the two glued marks, which become the new node. It is continuous by
-`continuous_selfClutchMap`. -/
+{forward}`continuous_selfClutchMap`. -/
 def selfClutchMap : GluedCurve d → GluedCurve (d.selfClutch m) :=
   GluedCurve.lift d (Quotient.mk _) fun f ↦ by
     rw [← fstPoint_selfClutch_some (m := m), ← sndPoint_selfClutch_some (m := m), mk_fstPoint,
@@ -278,7 +314,7 @@ theorem continuous_selfClutchMap [∀ i, TopologicalSpace (X i)] :
     Continuous (selfClutchMap d m) :=
   GluedCurve.continuous_lift _ _ _ continuous_quotient_mk'
 
-/-- **The self-clutching is a quotient of the curve**: the clutching map is a quotient map. -/
+/-- *The self-clutching is a quotient of the curve*: the clutching map is a quotient map. -/
 theorem isQuotientMap_selfClutchMap [∀ i, TopologicalSpace (X i)] :
     IsQuotientMap (selfClutchMap d m) := by
   refine .of_comp continuous_quotient_mk' continuous_selfClutchMap ?_
@@ -294,7 +330,7 @@ theorem mk_point_inr_selfClutch (k : Fin 2) :
   · rw [← fstPoint_selfClutch_none, mk_fstPoint]
   · rw [← sndPoint_selfClutch_none, mk_sndPoint]
 
-/-- **The clutching map glues exactly the two marks**: two points of the curve have the same image
+/-- *The clutching map glues exactly the two marks*: two points of the curve have the same image
 exactly when they are equal or are the classes of the two glued marks. -/
 theorem selfClutchMap_eq_selfClutchMap_iff (a b : GluedCurve d) :
     selfClutchMap d m a = selfClutchMap d m b ↔
@@ -305,7 +341,7 @@ theorem selfClutchMap_eq_selfClutchMap_iff (a b : GluedCurve d) :
     Sym2.eq_iff, m.mk_eq_mk_point_iff]
   tauto
 
-/-- **Self-clutching of a connected curve is connected.** -/
+/-- *Self-clutching of a connected curve is connected.* -/
 instance connectedSpace_gluedCurve_selfClutch [∀ i, TopologicalSpace (X i)]
     [ConnectedSpace (GluedCurve d)] : ConnectedSpace (GluedCurve (d.selfClutch m)) :=
   isQuotientMap_selfClutchMap.surjective.connectedSpace continuous_selfClutchMap
@@ -332,9 +368,9 @@ variable {ι Flag : Type u} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
   [Fintype ι] [DecidableEq ι] [Fintype Flag] [DecidableEq Flag] {L : Type*}
   (g : ι → ℕ) (m : Marking d (L ⊕ Fin 2))
 
-/-- **The dual graph of a self-clutching is the self-clutching of the dual graph.** The
-isomorphism is the identity on components and on flag pairs; the new flag pair `none` is the new
-edge of `DualGraph.selfClutch`. -/
+/-- *The dual graph of a self-clutching is the self-clutching of the dual graph.* The isomorphism is
+the identity on components and on flag pairs; the new flag pair {name}`none` is the new edge of
+{name}`DualGraph.selfClutch`. -/
 def dualGraphSelfClutchIso : (dualGraph g m.selfClutch).Iso (dualGraph g m).selfClutch where
   vertexEquiv := .refl ι
   edgeEquiv := .refl (Option Flag)
@@ -355,13 +391,13 @@ theorem dualGraphSelfClutchIso_edgeEquiv :
     (dualGraphSelfClutchIso g m).edgeEquiv = .refl (Option Flag) :=
   (rfl)
 
-/-- **Self-clutching raises the arithmetic genus by one**: with the component genera `g`, the
+/-- *Self-clutching raises the arithmetic genus by one*: with the component genera {lean}`g`, the
 dual graph of the self-clutching has arithmetic genus one more than the dual graph of the curve. -/
 theorem arithmeticGenus_dualGraph_selfClutch :
     (dualGraph g m.selfClutch).arithmeticGenus = (dualGraph g m).arithmeticGenus + 1 := by
   rw [(dualGraphSelfClutchIso g m).arithmeticGenus_eq, DualGraph.arithmeticGenus_selfClutch]
 
-/-- **Self-clutching preserves stability**: with the component genera `g`, the dual graph of the
+/-- *Self-clutching preserves stability*: with the component genera {lean}`g`, the dual graph of the
 self-clutching is stable exactly when the dual graph of the curve with the two glued marks is. -/
 theorem isStable_dualGraph_selfClutch_iff [Fintype L] :
     (dualGraph g m.selfClutch).IsStable ↔ (dualGraph g m).IsStable := by
@@ -386,8 +422,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
 
 namespace Iso
 
-/-- **Isomorphisms clutch.** An isomorphism of nodal curves carrying the two glued marks of `m` to
-the two glued marks of `m'`, in either order, is an isomorphism of the self-clutchings. The
+/-- *Isomorphisms clutch.* An isomorphism of nodal curves carrying the two glued marks of {lean}`m`
+to the two glued marks of {lean}`m'`, in either order, is an isomorphism of the self-clutchings. The
 underlying map of normalizations is unchanged. -/
 def selfClutch (e : Iso I n d d')
     (he : s(e (m.point (.inr 0)), e (m.point (.inr 1))) =
@@ -420,7 +456,7 @@ theorem edgeEquiv_selfClutch_some (f : Flag) :
     (e.selfClutch he).edgeEquiv (some f) = some (e.edgeEquiv f) := by
   rw [edgeEquiv_apply _ _ false, edgeEquiv_apply _ _ false, branchEquiv_selfClutch_some]
 
-/-- **The clutched isomorphism fixes the new node.** -/
+/-- *The clutched isomorphism fixes the new node.* -/
 @[simp]
 theorem edgeEquiv_selfClutch_none : (e.selfClutch he).edgeEquiv none = none := by
   rcases h : (e.selfClutch he).edgeEquiv none with _ | f'
@@ -453,7 +489,7 @@ theorem selfClutch_symm
     e.symm.selfClutch he' = (e.selfClutch he).symm :=
   ext fun _ ↦ ((e.selfClutch he).symm_apply_eq.mpr (by simp)).symm
 
-/-- **Clutching is natural**: the homeomorphism of self-clutchings induced by a clutched
+/-- *Clutching is natural*: the homeomorphism of self-clutchings induced by a clutched
 isomorphism commutes with the clutching maps. -/
 @[simp]
 theorem gluedCurveHomeomorph_selfClutch_selfClutchMap (a : GluedCurve d) :
@@ -481,7 +517,7 @@ theorem sym2_apply_point_inr_of_edgeEquiv_none (e : Iso I n (d.selfClutch m) (d'
   rw [← h₀, ← h₁]
   cases b <;> simp [Sym2.eq_swap]
 
-/-- **Isomorphisms fixing the new node unclutch.** An isomorphism of self-clutchings fixing the
+/-- *Isomorphisms fixing the new node unclutch.* An isomorphism of self-clutchings fixing the
 new node is an isomorphism of the original curves, with the same map of normalizations. -/
 def ofSelfClutch (e : Iso I n (d.selfClutch m) (d'.selfClutch m')) (he : e.edgeEquiv none = none) :
     Iso I n d d' where
@@ -498,7 +534,7 @@ theorem ofSelfClutch_apply (e : Iso I n (d.selfClutch m) (d'.selfClutch m'))
     (he : e.edgeEquiv none = none) (x : Σ i, X i) : e.ofSelfClutch he x = e x :=
   (rfl)
 
-/-- **Clutching is fully faithful on isomorphisms**: isomorphisms of the curves carrying the glued
+/-- *Clutching is fully faithful on isomorphisms*: isomorphisms of the curves carrying the glued
 marks to the glued marks correspond to isomorphisms of the self-clutchings fixing the new node. -/
 def selfClutchEquiv :
     {e : Iso I n d d' //
@@ -510,7 +546,7 @@ def selfClutchEquiv :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The correspondence `selfClutchEquiv` keeps the map of normalizations. -/
+/-- The correspondence {name}`selfClutchEquiv` keeps the map of normalizations. -/
 @[simp]
 theorem selfClutchEquiv_apply_apply
     (e : {e : Iso I n d d' //
@@ -518,7 +554,8 @@ theorem selfClutchEquiv_apply_apply
     (x : Σ i, X i) : (selfClutchEquiv e).val x = e.val x :=
   (rfl)
 
-/-- The inverse correspondence `selfClutchEquiv.symm` keeps the map of normalizations. -/
+/-- The inverse correspondence {name}`Equiv.symm` of {name}`selfClutchEquiv` keeps the map of
+normalizations. -/
 @[simp]
 theorem selfClutchEquiv_symm_apply_apply
     (e : {e : Iso I n (d.selfClutch m) (d'.selfClutch m') // e.edgeEquiv none = none})
@@ -537,10 +574,10 @@ variable {ι₁ ι₂ Flag₁ Flag₂ L₁ L₂ : Type*} {X : ι₁ ⊕ ι₂ �
 
 namespace FlagPairData
 
-/-- **The disjoint union of two nodal curves.** Its normalization components are those of `d₁`
-and those of `d₂`, indexed by `ι₁ ⊕ ι₂`, and its flag pairs are those of `d₁` and those of `d₂`.
-The components are given as one family `X` on `ι₁ ⊕ ι₂`, so that structures on them are
-instances for the union. -/
+/-- *The disjoint union of two nodal curves.* Its normalization components are those of {lean}`d₁`
+and those of {lean}`d₂`, indexed by $`\iota_1 \oplus \iota_2`, and its flag pairs are those of
+{lean}`d₁` and those of {lean}`d₂`. The components are given as one family {lean}`X` on
+$`\iota_1 \oplus \iota_2`, so that structures on them are instances for the union. -/
 def sum (d₁ : FlagPairData ι₁ Flag₁ fun i ↦ X (.inl i))
     (d₂ : FlagPairData ι₂ Flag₂ fun i ↦ X (.inr i)) : FlagPairData (ι₁ ⊕ ι₂) (Flag₁ ⊕ Flag₂) X where
   fst := Sum.map d₁.fst d₂.fst
@@ -639,7 +676,7 @@ theorem not_flagRel_sum_inr_inl (x : Σ i, X (.inr i)) (y : Σ i, X (.inl i)) :
     ¬ flagRel (d₁.sum d₂) (Sigma.map Sum.inr (fun _ ↦ id) x) (Sigma.map Sum.inl (fun _ ↦ id) y) :=
   fun h ↦ not_flagRel_sum_inl_inr y x (flagRel_symm _ h)
 
-/-- **The flag points of a disjoint union** are those of its two curves. -/
+/-- *The flag points of a disjoint union* are those of its two curves. -/
 theorem flagPointSet_sum :
     flagPointSet (d₁.sum d₂) = Sigma.map Sum.inl (fun _ ↦ id) '' flagPointSet d₁ ∪
       Sigma.map Sum.inr (fun _ ↦ id) '' flagPointSet d₂ := by
@@ -650,10 +687,11 @@ theorem flagPointSet_sum :
 
 variable (m₁ : Marking d₁ (Option L₁)) (m₂ : Marking d₂ (Option L₂))
 
-/-- The marks of a disjoint union prepared for external clutching. The mark `.inl (.inl l)` is
-the mark `some l` of the first curve, `.inl (.inr l)` is the mark `some l` of the second curve,
-and the two marks to be glued are `.inr 0`, the mark `none` of the first curve, and `.inr 1`, the
-mark `none` of the second curve. -/
+/-- The marks of a disjoint union prepared for external clutching. The mark
+$`\operatorname{inl}(\operatorname{inl}(l))` is the mark {forward_lean}`some l` of the first curve,
+$`\operatorname{inl}(\operatorname{inr}(l))` is the mark {forward_lean}`some l` of the second curve,
+and the two marks to be glued are $`\operatorname{inr}(0)`, the mark {name}`none` of the first
+curve, and {name}`Option`, the mark {name}`none` of the second curve. -/
 def Marking.sumClutch : Marking (d₁.sum d₂) ((L₁ ⊕ L₂) ⊕ Fin 2) where
   point := Sum.elim
     (Sum.elim (fun l ↦ Sigma.map Sum.inl (fun _ ↦ id) (m₁.point (some l)))
@@ -690,39 +728,41 @@ def Marking.sumClutch : Marking (d₁.sum d₂) ((L₁ ⊕ L₂) ⊕ Fin 2) wher
       | exact hlr _ _ h
       | exact hlr _ _ h.symm
 
-/-- The marks `.inl (.inl l)` of `Marking.sumClutch` are the marks `some l` of the first curve. -/
+/-- The marks $`\operatorname{inl}(\operatorname{inl}(l))` of {name}`Marking.sumClutch` are the
+marks {lean}`some l` of the first curve. -/
 @[simp]
 theorem Marking.point_sumClutch_inl_inl (l : L₁) :
     (m₁.sumClutch m₂).point (.inl (.inl l)) = Sigma.map Sum.inl (fun _ ↦ id) (m₁.point (some l)) :=
   (rfl)
 
-/-- The marks `.inl (.inr l)` of `Marking.sumClutch` are the marks `some l` of the second curve. -/
+/-- The marks $`\operatorname{inl}(\operatorname{inr}(l))` of {name}`Marking.sumClutch` are the
+marks {lean}`some l` of the second curve. -/
 @[simp]
 theorem Marking.point_sumClutch_inl_inr (l : L₂) :
     (m₁.sumClutch m₂).point (.inl (.inr l)) = Sigma.map Sum.inr (fun _ ↦ id) (m₂.point (some l)) :=
   (rfl)
 
-/-- The first mark to be glued is the mark `none` of the first curve. -/
+/-- The first mark to be glued is the mark {name}`none` of the first curve. -/
 @[simp]
 theorem Marking.point_sumClutch_inr_zero :
     (m₁.sumClutch m₂).point (.inr 0) = Sigma.map Sum.inl (fun _ ↦ id) (m₁.point none) :=
   (rfl)
 
-/-- The second mark to be glued is the mark `none` of the second curve. -/
+/-- The second mark to be glued is the mark {name}`none` of the second curve. -/
 @[simp]
 theorem Marking.point_sumClutch_inr_one :
     (m₁.sumClutch m₂).point (.inr 1) = Sigma.map Sum.inr (fun _ ↦ id) (m₂.point none) :=
   (rfl)
 
-/-- **External clutching.** The flag-pair data obtained from the disjoint union of `d₁` and `d₂`
-by gluing the mark `none` of the first curve to the mark `none` of the second; the new flag pair is
-`none`. -/
+/-- *External clutching.* The flag-pair data obtained from the disjoint union of {lean}`d₁` and
+{lean}`d₂` by gluing the mark {name}`none` of the first curve to the mark {name}`none` of the
+second; the new flag pair is {name}`none`. -/
 abbrev FlagPairData.clutch (d₁ : FlagPairData ι₁ Flag₁ fun i ↦ X (.inl i))
     (d₂ : FlagPairData ι₂ Flag₂ fun i ↦ X (.inr i)) (m₁ : Marking d₁ (Option L₁))
     (m₂ : Marking d₂ (Option L₂)) : FlagPairData (ι₁ ⊕ ι₂) (Option (Flag₁ ⊕ Flag₂)) X :=
   (d₁.sum d₂).selfClutch (m₁.sumClutch m₂)
 
-/-- The marks of an external clutching: the marks `some l` of the two curves. -/
+/-- The marks of an external clutching: the marks {forward_lean}`some l` of the two curves. -/
 abbrev Marking.clutch : Marking (d₁.clutch d₂ m₁ m₂) (L₁ ⊕ L₂) :=
   (m₁.sumClutch m₂).selfClutch
 
@@ -768,12 +808,14 @@ theorem flagPoint_clutch_some_inr (f : Flag₂) (b : Bool) :
       Sigma.map Sum.inr (fun _ ↦ id) (flagPoint d₂ (f, b)) := by
   rw [flagPoint_selfClutch_some, flagPoint_sum_inr]
 
-/-- The marks `.inl l` of an external clutching are the marks `some l` of the first curve. -/
+/-- The marks $`\operatorname{inl}(l)` of an external clutching are the marks {lean}`some l` of the
+first curve. -/
 theorem Marking.point_clutch_inl (l : L₁) :
     (m₁.clutch m₂).point (.inl l) = Sigma.map Sum.inl (fun _ ↦ id) (m₁.point (some l)) :=
   (rfl)
 
-/-- The marks `.inr l` of an external clutching are the marks `some l` of the second curve. -/
+/-- The marks {lean}`(.inr l : L₁ ⊕ L₂)` of an external clutching are the marks {lean}`some l` of
+the second curve. -/
 theorem Marking.point_clutch_inr (l : L₂) :
     (m₁.clutch m₂).point (.inr l) = Sigma.map Sum.inr (fun _ ↦ id) (m₂.point (some l)) :=
   (rfl)
@@ -834,7 +876,7 @@ theorem inrClutchMap_mk_point_none :
       nodeOfFlag (d₁.clutch d₂ m₁ m₂) none := by
   rw [inrClutchMap_mk, mk_sigmaMap_inr_point_none_clutch]
 
-/-- **The two curves cover their external clutching.** -/
+/-- *The two curves cover their external clutching.* -/
 theorem range_inlClutchMap_union_range_inrClutchMap :
     range (inlClutchMap d₂ m₁ m₂) ∪ range (inrClutchMap d₁ m₁ m₂) = univ := by
   refine eq_univ_of_forall fun q ↦ ?_
@@ -859,7 +901,7 @@ theorem inrClutchMap_injective : Function.Injective (inrClutchMap d₁ m₁ m₂
   simpa [Quotient.eq, gluedRel_def, flagRel_selfClutch_iff, sigmaMap_inr_injective.eq_iff,
     (sigmaMap_inl_ne_sigmaMap_inr _ _).symm, Sym2.eq_iff] using h
 
-/-- **The two curves meet only at their glued marks**: a point of the first curve and a point of
+/-- *The two curves meet only at their glued marks*: a point of the first curve and a point of
 the second have the same image in the external clutching exactly when they are the two glued
 marks. -/
 theorem inlClutchMap_eq_inrClutchMap_iff (a : GluedCurve d₁) (b : GluedCurve d₂) :
@@ -871,7 +913,7 @@ theorem inlClutchMap_eq_inrClutchMap_iff (a : GluedCurve d₁) (b : GluedCurve d
     flagRel_selfClutch_iff, sigmaMap_inl_ne_sigmaMap_inr, (sigmaMap_inl_ne_sigmaMap_inr _ _).symm,
     sigmaMap_inl_injective.eq_iff, sigmaMap_inr_injective.eq_iff]
 
-/-- **The two curves of an external clutching meet exactly at the new node.** -/
+/-- *The two curves of an external clutching meet exactly at the new node.* -/
 theorem range_inlClutchMap_inter_range_inrClutchMap :
     range (inlClutchMap d₂ m₁ m₂) ∩ range (inrClutchMap d₁ m₁ m₂) =
       {nodeOfFlag (d₁.clutch d₂ m₁ m₂) none} := by
@@ -894,7 +936,7 @@ theorem continuous_inrClutchMap : Continuous (inrClutchMap d₁ m₁ m₂) :=
   GluedCurve.continuous_lift _ _ _
     (continuous_quotient_mk'.comp (continuous_sigma_map.mpr fun _ ↦ continuous_id))
 
-/-- **The external clutching is a quotient of the two curves**: together, the inclusions of the
+/-- *The external clutching is a quotient of the two curves*: together, the inclusions of the
 two curves form a quotient map from their disjoint union. -/
 theorem isQuotientMap_sumElim_inlClutchMap_inrClutchMap :
     IsQuotientMap (Sum.elim (inlClutchMap d₂ m₁ m₂) (inrClutchMap d₁ m₁ m₂)) := by
@@ -937,7 +979,7 @@ private def inrClutchRetraction : GluedCurve (d₁.clutch d₂ m₁ m₂) → Gl
       flagPoint_clutch_some_inr, Equiv.sumSigmaDistrib_apply_sigmaMap_inl,
       Equiv.sumSigmaDistrib_apply_sigmaMap_inr, Sum.elim_inl, Sum.elim_inr, mk_flagPoint]
 
-/-- **The first curve embeds in an external clutching.** -/
+/-- *The first curve embeds in an external clutching.* -/
 theorem isEmbedding_inlClutchMap : IsEmbedding (inlClutchMap d₂ m₁ m₂) :=
   .of_leftInverse (f := inlClutchRetraction) (fun a ↦ Quotient.inductionOn a fun _ ↦ by
       simp only [inlClutchRetraction, inlClutchMap_mk, GluedCurve.lift_mk,
@@ -947,7 +989,7 @@ theorem isEmbedding_inlClutchMap : IsEmbedding (inlClutchMap d₂ m₁ m₂) :=
       | .inr _ => continuous_const)
     continuous_inlClutchMap
 
-/-- **The second curve embeds in an external clutching.** -/
+/-- *The second curve embeds in an external clutching.* -/
 theorem isEmbedding_inrClutchMap : IsEmbedding (inrClutchMap d₁ m₁ m₂) :=
   .of_leftInverse (f := inrClutchRetraction) (fun a ↦ Quotient.inductionOn a fun _ ↦ by
       simp only [inrClutchRetraction, inrClutchMap_mk, GluedCurve.lift_mk,
@@ -957,7 +999,7 @@ theorem isEmbedding_inrClutchMap : IsEmbedding (inrClutchMap d₁ m₁ m₂) :=
       | .inr _ => continuous_quotient_mk'.comp continuous_sigmaMk)
     continuous_inrClutchMap
 
-/-- **External clutching of connected curves is connected**: the two curves meet at the new
+/-- *External clutching of connected curves is connected*: the two curves meet at the new
 node. -/
 instance connectedSpace_gluedCurve_clutch [ConnectedSpace (GluedCurve d₁)]
     [ConnectedSpace (GluedCurve d₂)] : ConnectedSpace (GluedCurve (d₁.clutch d₂ m₁ m₂)) := by
@@ -981,9 +1023,9 @@ variable {ι₁ ι₂ Flag₁ Flag₂ : Type u} {X : ι₁ ⊕ ι₂ → Type*} 
   [Fintype Flag₁] [DecidableEq Flag₁] [Fintype Flag₂] [DecidableEq Flag₂] {L₁ L₂ : Type*}
   (g₁ : ι₁ → ℕ) (g₂ : ι₂ → ℕ) (m₁ : Marking d₁ (Option L₁)) (m₂ : Marking d₂ (Option L₂))
 
-/-- **The dual graph of an external clutching is the clutching of the dual graphs.** The
-isomorphism is the identity on components and on flag pairs; the new flag pair `none` is the new
-edge of `DualGraph.clutch`. -/
+/-- *The dual graph of an external clutching is the clutching of the dual graphs.* The isomorphism
+is the identity on components and on flag pairs; the new flag pair {name}`none` is the new edge of
+{name}`DualGraph.clutch`. -/
 def dualGraphClutchIso :
     (dualGraph (Sum.elim g₁ g₂) (m₁.clutch m₂)).Iso
       ((dualGraph g₁ m₁).clutch (dualGraph g₂ m₂)) where
@@ -1009,16 +1051,17 @@ theorem dualGraphClutchIso_edgeEquiv :
     (dualGraphClutchIso g₁ g₂ m₁ m₂).edgeEquiv = .refl (Option (Flag₁ ⊕ Flag₂)) :=
   (rfl)
 
-/-- **External clutching adds the arithmetic genera**: with the component genera `g₁` and `g₂`,
-the arithmetic genus of the dual graph of the external clutching is the sum of those of the dual
-graphs of the two curves. -/
+/-- *External clutching adds the arithmetic genera*: with the component genera {lean}`g₁` and
+{lean}`g₂`, the arithmetic genus of the dual graph of the external clutching is the sum of those of
+the dual graphs of the two curves. -/
 theorem arithmeticGenus_dualGraph_clutch :
     (dualGraph (Sum.elim g₁ g₂) (m₁.clutch m₂)).arithmeticGenus =
       (dualGraph g₁ m₁).arithmeticGenus + (dualGraph g₂ m₂).arithmeticGenus := by
   rw [(dualGraphClutchIso g₁ g₂ m₁ m₂).arithmeticGenus_eq, DualGraph.arithmeticGenus_clutch]
 
-/-- **External clutching preserves stability**: with the component genera `g₁` and `g₂`, the dual
-graph of the external clutching is stable exactly when the dual graphs of both curves are. -/
+/-- *External clutching preserves stability*: with the component genera {lean}`g₁` and {lean}`g₂`,
+the dual graph of the external clutching is stable exactly when the dual graphs of both curves are.
+-/
 theorem isStable_dualGraph_clutch_iff [Fintype L₁] [Fintype L₂] :
     (dualGraph (Sum.elim g₁ g₂) (m₁.clutch m₂)).IsStable ↔
       (dualGraph g₁ m₁).IsStable ∧ (dualGraph g₂ m₂).IsStable := by
@@ -1046,7 +1089,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
 
 namespace Iso
 
-/-- **The disjoint union of two isomorphisms** of nodal curves, an isomorphism of the disjoint
+/-- *The disjoint union of two isomorphisms* of nodal curves, an isomorphism of the disjoint
 unions. -/
 def sum (e₁ : Iso I n d₁ d₁') (e₂ : Iso I n d₂ d₂') : Iso I n (d₁.sum d₂) (d₁'.sum d₂') where
   toDiffeomorph := (Diffeomorph.sumSigmaDistrib I n X).trans
@@ -1109,8 +1152,8 @@ variable {L₁ L₂ : Type*} {m₁ : Marking d₁ (Option L₁)} {m₂ : Marking
   {m₁' : Marking d₁' (Option L₁)} {m₂' : Marking d₂' (Option L₂)}
   {m₁'' : Marking d₁'' (Option L₁)} {m₂'' : Marking d₂'' (Option L₂)}
 
-/-- **Isomorphisms clutch externally.** Two isomorphisms of nodal curves, each carrying the glued
-mark `none` to the glued mark `none`, give an isomorphism of the external clutchings. -/
+/-- *Isomorphisms clutch externally.* Two isomorphisms of nodal curves, each carrying the glued
+mark {name}`none` to the glued mark {name}`none`, give an isomorphism of the external clutchings. -/
 def clutch (h₁ : e₁ (m₁.point none) = m₁'.point none) (h₂ : e₂ (m₂.point none) = m₂'.point none) :
     Iso I n (d₁.clutch d₂ m₁ m₂) (d₁'.clutch d₂' m₁' m₂') :=
   (e₁.sum e₂).selfClutch <| by
@@ -1131,7 +1174,7 @@ theorem clutch_apply_inr (x : Σ i, X (.inr i)) :
     e₁.clutch e₂ h₁ h₂ (Sigma.map Sum.inr (fun _ ↦ id) x) = Sigma.map Sum.inr (fun _ ↦ id) (e₂ x) :=
   sum_apply_inr e₁ e₂ x
 
-/-- **External clutching is natural on the first curve**: the homeomorphism of external
+/-- *External clutching is natural on the first curve*: the homeomorphism of external
 clutchings induced by a clutched isomorphism commutes with the inclusions of the first curves. -/
 @[simp]
 theorem gluedCurveHomeomorph_clutch_inlClutchMap (a : GluedCurve d₁) :
@@ -1140,7 +1183,7 @@ theorem gluedCurveHomeomorph_clutch_inlClutchMap (a : GluedCurve d₁) :
   induction a using Quotient.inductionOn with | _ x => ?_
   simp only [inlClutchMap_mk, gluedCurveHomeomorph_mk, clutch_apply_inl]
 
-/-- **External clutching is natural on the second curve**: the homeomorphism of external
+/-- *External clutching is natural on the second curve*: the homeomorphism of external
 clutchings induced by a clutched isomorphism commutes with the inclusions of the second curves. -/
 @[simp]
 theorem gluedCurveHomeomorph_clutch_inrClutchMap (a : GluedCurve d₂) :
@@ -1149,7 +1192,7 @@ theorem gluedCurveHomeomorph_clutch_inrClutchMap (a : GluedCurve d₂) :
   induction a using Quotient.inductionOn with | _ x => ?_
   simp only [inrClutchMap_mk, gluedCurveHomeomorph_mk, clutch_apply_inr]
 
-/-- **The clutched isomorphism fixes the new node.** -/
+/-- *The clutched isomorphism fixes the new node.* -/
 @[simp]
 theorem edgeEquiv_clutch_none : (e₁.clutch e₂ h₁ h₂).edgeEquiv none = none :=
   edgeEquiv_selfClutch_none _ _

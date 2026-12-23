@@ -9,49 +9,59 @@ public import TauCeti.AlgebraicGeometry.CartierDivisor.Effective.Difference
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Effective.IdealSheaf
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.EulerCharacteristic
 import TauCeti.AlgebraicGeometry.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of degree on integral proper curves
 
-Let `X` be an integral scheme, proper over a field `k` with fibres of dimension at most one, such
-that `H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)` are finite-dimensional over `k`. The curve `X` may be singular.
-The Euler-characteristic degree `deg L = χ(L) - χ(𝒪_X)` of line bundles on `X` is additive under
-tensor product:
+Let $`X` be an integral scheme, proper over a field $`k` with fibres of dimension at most one, such
+that $`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)` are finite-dimensional over $`k`. The
+curve $`X` may be singular. The Euler-characteristic degree
+$`\deg L = \chi(L) - \chi(\mathcal{O}_X)` of line bundles on $`X` is additive under tensor product:
 
-`deg (L ⊗ M) = deg L + deg M`.
+$`\deg (L \otimes M) = \deg L + \deg M`.
 
-For an effective Cartier divisor `D` on `X`, the ideal sheaf `𝒪_X(-D) ⊆ 𝒪_X`
-(`Scheme.CartierDivisor.IsEffective.sectionsIdealSheaf`) cuts out a closed subscheme finite over
-`k`, and the exact sequence `0 ⟶ L(-D) ⟶ L ⟶ L|_D ⟶ 0` shows that `deg 𝒪_X(D) = dim_k Γ(D, 𝒪_D)` and
-that twisting by `𝒪_X(D)` adds this degree, for every line bundle `L` with finite-dimensional
-`H⁰` and `H¹`. Every line bundle on `X` is `𝒪_X(E) ⊗ 𝒪_X(F)⁻¹` with `E` and `F` effective
-(`Scheme.CartierDivisor.exists_isEffective_toLineBundleClass_mul_inv_eq`), so `H⁰` and `H¹` of
-every line bundle are finite-dimensional, and additivity follows from additivity along twists by
-effective divisors. The same twists show that `Hⁿ` of every line bundle vanishes for `n ≥ 2` as
-soon as `Hⁿ(X, 𝒪_X)` does.
+For an effective Cartier divisor $`D` on $`X`, the ideal sheaf
+$`\mathcal{O}_X(-D) \subseteq \mathcal{O}_X`
+({name (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsEffective.sectionsIdealSheaf)}`Scheme.CartierDivisor.IsEffective.sectionsIdealSheaf`)
+cuts out a closed subscheme finite over $`k`, and the exact sequence
+$`0 \longrightarrow L(-D) \longrightarrow L \longrightarrow L|_D \longrightarrow 0` shows that
+$`\deg \mathcal{O}_X(D) = \dim_k \Gamma(D, \mathcal{O}_D)` and that twisting by $`\mathcal{O}_X(D)`
+adds this degree, for every line bundle $`L` with finite-dimensional $`H^0` and $`H^1`. Every line
+bundle on $`X` is $`\mathcal{O}_X(E) \otimes \mathcal{O}_X(F)^{-1}` with $`E` and $`F` effective
+({name (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_isEffective_toLineBundleClass_mul_inv_eq)}`Scheme.CartierDivisor.exists_isEffective_toLineBundleClass_mul_inv_eq`),
+so $`H^0` and $`H^1` of every line bundle are finite-dimensional, and additivity follows from
+additivity along twists by effective divisors. The same twists show that $`H^n` of every line bundle
+vanishes for $`n \ge 2` as soon as $`H^n(X, \mathcal{O}_X)` does.
 
-When the codimension-one local rings of `X` are discrete valuation rings, additivity is
-`LineBundleClass.eulerDegree_mul`, proved through Weil divisors. Integral curves with singular
-points, such as the reduced irreducible components of the special fibre of a regular model of a
-curve over a discrete valuation ring, are covered here.
+When the codimension-one local rings of $`X` are discrete valuation rings, additivity is
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_mul)}`LineBundleClass.eulerDegree_mul`,
+proved through Weil divisors. Integral curves with singular points, such as the reduced irreducible
+components of the special fibre of a regular model of a curve over a discrete valuation ring, are
+covered here.
 
 ## Main results
 
-* `Scheme.CartierDivisor.IsEffective.eulerDegree_toLineBundleClass`: the degree of `𝒪_X(D)` for
-  an effective Cartier divisor `D` is `dim_k Γ(D, 𝒪_D)`.
-* `InvertibleSheaf.finiteDimensional_cohomology_of_isIntegral`: `H⁰` and `H¹` of every line
-  bundle are finite-dimensional.
-* `InvertibleSheaf.subsingleton_cohomology_of_isIntegral`: `Hⁿ` of every line bundle vanishes,
-  for `n ≥ 2`, as soon as `Hⁿ(X, 𝒪_X)` does.
-* `LineBundleClass.eulerDegree_mul_of_isIntegral` and
-  `LineBundleClass.eulerDegree_inv_of_isIntegral`: the degree is additive on the Picard group.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsEffective.eulerDegree_toLineBundleClass)}`Scheme.CartierDivisor.IsEffective.eulerDegree_toLineBundleClass`:
+  the degree of $`\mathcal{O}_X(D)` for an effective Cartier divisor $`D` is
+  $`\dim_k \Gamma(D, \mathcal{O}_D)`.
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.finiteDimensional_cohomology_of_isIntegral)}`InvertibleSheaf.finiteDimensional_cohomology_of_isIntegral`:
+  $`H^0` and $`H^1` of every line bundle are finite-dimensional.
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.subsingleton_cohomology_of_isIntegral)}`InvertibleSheaf.subsingleton_cohomology_of_isIntegral`:
+  $`H^n` of every line bundle vanishes, for $`n \ge 2`, as soon as $`H^n(X, \mathcal{O}_X)` does.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_mul_of_isIntegral)}`LineBundleClass.eulerDegree_mul_of_isIntegral`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_inv_of_isIntegral)}`LineBundleClass.eulerDegree_inv_of_isIntegral`:
+  the degree is additive on the Picard group.
 
 ## References
 
 * [The Stacks Project, Section 33.44](https://stacks.math.columbia.edu/tag/0AYQ), *Degrees on
   curves*: the degree of invertible modules on a proper curve over a field is additive, proved
   by writing invertible modules in terms of effective Cartier divisors.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 7.3, on the degree of divisors and
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 7.3, on the degree of divisors and
   invertible sheaves on projective curves.
 -/
 
@@ -79,11 +89,12 @@ namespace Scheme.CartierDivisor
 
 variable {D : CartierDivisor X}
 
-/-- **The degree of an effective divisor on a curve.** Let `X` be an integral scheme, proper over
-`k` with fibres of dimension at most one and with finite-dimensional `H⁰(X, 𝒪_X)` and
-`H¹(X, 𝒪_X)`. For an effective Cartier divisor `D` on `X`, the line bundle `𝒪_X(D)` has degree
-`dim_k Γ(D, 𝒪_D)`, the rank of the finite morphism `D ⟶ Spec k` from the closed subscheme cut out
-by `𝒪_X(-D)`. -/
+/-- *The degree of an effective divisor on a curve.* Let {lean}`X` be an integral scheme, proper
+over {lean}`k` with fibres of dimension at most one and with finite-dimensional
+$`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)`. For an effective Cartier divisor {lean}`D` on
+{lean}`X`, the line bundle $`\mathcal{O}_X(D)` has degree $`\dim_k \Gamma(D, \mathcal{O}_D)`, the
+rank of the finite morphism $`D \longrightarrow \operatorname{Spec} k` from the closed subscheme cut
+out by $`\mathcal{O}_X(-D)`. -/
 theorem IsEffective.eulerDegree_toLineBundleClass (hD : D.IsEffective) (s : Spec (.of k)) :
     LineBundleClass.eulerDegree k D.toLineBundleClass =
       (hD.sectionsIdealSheaf.subschemeι ≫ X ↘ Spec (.of k)).finrank s := by
@@ -93,8 +104,8 @@ theorem IsEffective.eulerDegree_toLineBundleClass (hD : D.IsEffective) (s : Spec
   rw [← inv_inv D.toLineBundleClass, ← hD.mk_toInvertibleSheaf_sectionsIdealSheaf]
   exact hI.eulerDegree_inv_mk_toInvertibleSheaf k _ s
 
-/-- Twisting a line bundle with finite-dimensional `H⁰` and `H¹` by an effective divisor adds the
-degree of the divisor. -/
+/-- Twisting a line bundle with finite-dimensional $`H^0` and $`H^1` by an effective divisor adds
+the degree of the divisor. -/
 private theorem IsEffective.eulerDegree_mk_mul_toLineBundleClass (hD : D.IsEffective)
     (L : InvertibleSheaf X) [FiniteDimensional k (Cohomology L.obj 0)]
     [FiniteDimensional k (Cohomology L.obj 1)] :
@@ -110,9 +121,9 @@ private theorem IsEffective.eulerDegree_mk_mul_toLineBundleClass (hD : D.IsEffec
 
 omit [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 0)]
   [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 1)] in
-/-- Twisting by an effective divisor `D` does not change whether all line bundles in a class
-satisfy a property `P` of sheaves of modules, provided `P` is invariant under isomorphism and
-holds for `M ⊗ 𝒪_X(-D)` exactly when it holds for `M`. -/
+/-- Twisting by an effective divisor {lean}`D` does not change whether all line bundles in a class
+satisfy a property {lean}`P` of sheaves of modules, provided {lean}`P` is invariant under
+isomorphism and holds for $`M \otimes \mathcal{O}_X(-D)` exactly when it holds for $`M`. -/
 private theorem IsEffective.forall_mul_toLineBundleClass_iff (hD : D.IsEffective)
     (P : X.Modules → Prop) (hP : ∀ {M N : X.Modules}, (M ≅ N) → (P M ↔ P N))
     (htwist : ∀ M : InvertibleSheaf X, P (M.obj ⊗ hD.sectionsIdealSheaf.sheaf) ↔ P M.obj)
@@ -145,7 +156,7 @@ private theorem IsEffective.forall_mul_toLineBundleClass_iff (hD : D.IsEffective
 omit [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 0)]
   [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 1)] in
 /-- Twisting by an effective divisor does not change whether all line bundles in a class have
-finite-dimensional `H⁰` and `H¹`. -/
+finite-dimensional $`H^0` and $`H^1`. -/
 private theorem IsEffective.forall_finiteDimensional_mul_toLineBundleClass_iff
     (hD : D.IsEffective) (a : LineBundleClass X) :
     (∀ L : InvertibleSheaf X, LineBundleClass.mk L = a * D.toLineBundleClass →
@@ -166,7 +177,7 @@ omit [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 0)]
   [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 1)] in
 include k in
 /-- Twisting by an effective divisor does not change whether all line bundles in a class have
-vanishing `Hⁿ`, for `n ≥ 2`. -/
+vanishing $`H^n`, for $`n \ge 2`. -/
 private theorem IsEffective.forall_subsingleton_mul_toLineBundleClass_iff
     (hD : D.IsEffective) {n : ℕ} (hn : 2 ≤ n) (a : LineBundleClass X) :
     (∀ L : InvertibleSheaf X, LineBundleClass.mk L = a * D.toLineBundleClass →
@@ -183,10 +194,10 @@ private theorem IsEffective.forall_subsingleton_mul_toLineBundleClass_iff
 
 end Scheme.CartierDivisor
 
-/-- **Line bundles on a curve have finite-dimensional cohomology.** Let `X` be an integral scheme,
-proper over `k` with fibres of dimension at most one, such that `H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)` are
-finite-dimensional. Then `H⁰(X, L)` and `H¹(X, L)` are finite-dimensional for every line bundle
-`L` on `X`. -/
+/-- *Line bundles on a curve have finite-dimensional cohomology.* Let {lean}`X` be an integral
+scheme, proper over {lean}`k` with fibres of dimension at most one, such that
+$`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)` are finite-dimensional. Then $`H^0(X, L)` and
+$`H^1(X, L)` are finite-dimensional for every line bundle {lean}`L` on {lean}`X`. -/
 theorem InvertibleSheaf.finiteDimensional_cohomology_of_isIntegral (L : InvertibleSheaf X)
     {i : ℕ} (hi : i < 2) : FiniteDimensional k (Cohomology L.obj i) := by
   have : IsNoetherian X := isNoetherian_of_finiteType (X ↘ Spec (.of k))
@@ -210,9 +221,9 @@ theorem InvertibleSheaf.finiteDimensional_cohomology_of_isIntegral (L : Invertib
 omit [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 0)]
   [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 1)] in
 include k in
-/-- **Higher cohomology of line bundles on a curve.** Let `X` be an integral scheme, proper over `k`
-with fibres of dimension at most one. If `Hⁿ(X, 𝒪_X)` vanishes for some `n ≥ 2`, then `Hⁿ(X, L)`
-vanishes for every line bundle `L` on `X`. -/
+/-- *Higher cohomology of line bundles on a curve.* Let {lean}`X` be an integral scheme, proper over
+{lean}`k` with fibres of dimension at most one. If $`H^n(X, \mathcal{O}_X)` vanishes for some
+$`n \ge 2`, then $`H^n(X, L)` vanishes for every line bundle {lean}`L` on {lean}`X`. -/
 theorem InvertibleSheaf.subsingleton_cohomology_of_isIntegral (L : InvertibleSheaf X) {n : ℕ}
     (hn : 2 ≤ n) (hX : Subsingleton (Cohomology (InvertibleSheaf.trivial X).obj n)) :
     Subsingleton (Cohomology L.obj n) := by
@@ -245,10 +256,10 @@ private theorem eulerDegree_mul_toLineBundleClass_of_isEffective {D : Scheme.Car
   have := L.finiteDimensional_cohomology_of_isIntegral k (i := 1) (by norm_num)
   rw [hD.eulerDegree_mk_mul_toLineBundleClass k L, eulerDegree_mk]
 
-/-- **Additivity of degree on an integral proper curve.** Let `X` be an integral scheme, proper
-over `k` with fibres of dimension at most one, such that `H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)` are
-finite-dimensional. Then the Euler-characteristic degree is additive on line-bundle classes. The
-curve `X` may be singular. -/
+/-- *Additivity of degree on an integral proper curve.* Let {lean}`X` be an integral scheme, proper
+over {lean}`k` with fibres of dimension at most one, such that $`H^0(X, \mathcal{O}_X)` and
+$`H^1(X, \mathcal{O}_X)` are finite-dimensional. Then the Euler-characteristic degree is additive on
+line-bundle classes. The curve {lean}`X` may be singular. -/
 @[simp]
 theorem eulerDegree_mul_of_isIntegral (a b : LineBundleClass X) :
     eulerDegree k (a * b) = eulerDegree k a + eulerDegree k b := by
@@ -268,8 +279,8 @@ theorem eulerDegree_mul_of_isIntegral (a b : LineBundleClass X) :
   rw [← mul_assoc, hsub, hsub, h, ← one_mul E.toLineBundleClass, h₁, eulerDegree_one]
   ring
 
-/-- The inverse class has the opposite degree on an integral proper curve over `k` with
-finite-dimensional `H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)`. -/
+/-- The inverse class has the opposite degree on an integral proper curve over {lean}`k` with
+finite-dimensional $`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)`. -/
 @[simp]
 theorem eulerDegree_inv_of_isIntegral (a : LineBundleClass X) :
     eulerDegree k a⁻¹ = -eulerDegree k a := by

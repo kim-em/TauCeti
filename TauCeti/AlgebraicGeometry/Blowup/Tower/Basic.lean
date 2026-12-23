@@ -9,54 +9,60 @@ public import TauCeti.AlgebraicGeometry.Blowup.Composition
 public import TauCeti.AlgebraicGeometry.Blowup.Pullback
 import TauCeti.AlgebraicGeometry.Blowup.ExceptionalDivisor
 public import TauCeti.CategoryTheory.Comma.Over.OverClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Towers of blowups
 
-A *tower of blowups* of a scheme `X` is a finite sequence
+A _tower of blowups_ of a scheme $`X` is a finite sequence
 
-`Y = Xₙ ⟶ Xₙ₋₁ ⟶ ⋯ ⟶ X₁ ⟶ X₀ = X`
+$`Y = X_n \longrightarrow X_{n-1} \longrightarrow \cdots \longrightarrow X_1 \longrightarrow X_0 = X`
 
-in which each `Xᵢ₊₁ ⟶ Xᵢ` is the blowup of `Xᵢ` along an ideal sheaf on `Xᵢ`. The centre of
-each blowup lives on the scheme produced by the preceding stages, so a later centre may lie on an
-earlier exceptional divisor. Such towers are the shape of the classical factorization of
-birational morphisms of smooth projective surfaces into blowups at closed points, and of the
+in which each $`X_{i+1} \longrightarrow X_i` is the blowup of $`X_i` along an ideal sheaf on $`X_i`.
+The centre of each blowup lives on the scheme produced by the preceding stages, so a later centre
+may lie on an earlier exceptional divisor. Such towers are the shape of the classical factorization
+of birational morphisms of smooth projective surfaces into blowups at closed points, and of the
 common resolution of two birational surfaces.
 
 This file defines towers inductively, as an ordered list of centres built from the base, with
 the composite projection to the base and the concatenation of towers. Over a locally Noetherian
 base the projection is proper. Over a quasi-compact locally Noetherian base the whole tower is,
-over `X`, a single blowup: its top is isomorphic over `X` to the blowup of `X` along one ideal
-sheaf (`TauCeti.AlgebraicGeometry.BlowupTower.exists_iso_blowup`).
+over $`X`, a single blowup: its top is isomorphic over $`X` to the blowup of $`X` along one ideal
+sheaf ({forward}`TauCeti.AlgebraicGeometry.BlowupTower.exists_iso_blowup`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.BlowupTower X n Y`: a tower of `n` blowups from `Y` down to `X`.
-* `TauCeti.AlgebraicGeometry.BlowupTower.toBase`: the composite projection `Y ⟶ X`.
-* `TauCeti.AlgebraicGeometry.BlowupTower.append`: perform the blowups of a second tower, built on
-  the top of the first, after those of the first.
-* `TauCeti.AlgebraicGeometry.BlowupTower.rebase`: transport a tower along a base isomorphism to
-  concatenate towers whose intermediate schemes are isomorphic.
+* {forward_lean}`TauCeti.AlgebraicGeometry.BlowupTower X n Y`: a tower of $`n` blowups from $`Y`
+  down to $`X`.
+* {forward}`TauCeti.AlgebraicGeometry.BlowupTower.toBase`: the composite projection
+  $`Y \longrightarrow X`.
+* {forward}`TauCeti.AlgebraicGeometry.BlowupTower.append`: perform the blowups of a second tower,
+  built on the top of the first, after those of the first.
+* {forward}`TauCeti.AlgebraicGeometry.BlowupTower.rebase`: transport a tower along a base
+  isomorphism to concatenate towers whose intermediate schemes are isomorphic.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.BlowupTower.toBase_append`: the projection of a concatenation is the
-  composite of the projections.
-* `TauCeti.AlgebraicGeometry.BlowupTower.isProper_toBase`: over a locally Noetherian base the
-  projection is proper.
-* `TauCeti.AlgebraicGeometry.BlowupTower.isEffectiveCartier_comap_toBase`: the total transform of
-  an effective Cartier divisor along a tower is an effective Cartier divisor.
-* `TauCeti.AlgebraicGeometry.BlowupTower.exists_iso_blowup`: over a quasi-compact locally
+* {forward}`TauCeti.AlgebraicGeometry.BlowupTower.toBase_append`: the projection of a concatenation
+  is the composite of the projections.
+* {forward}`TauCeti.AlgebraicGeometry.BlowupTower.isProper_toBase`: over a locally Noetherian base
+  the projection is proper.
+* {forward}`TauCeti.AlgebraicGeometry.BlowupTower.isEffectiveCartier_comap_toBase`: the total
+  transform of an effective Cartier divisor along a tower is an effective Cartier divisor.
+* {forward}`TauCeti.AlgebraicGeometry.BlowupTower.exists_iso_blowup`: over a quasi-compact locally
   Noetherian base a tower is a single blowup.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Theorem 5.5 (factorization of birational
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Theorem 5.5 (factorization of birational
   morphisms of surfaces into point blowups).
 * The Stacks Project, [Tag 0C5R](https://stacks.math.columbia.edu/tag/0C5R) and
   [Tag 0C5S](https://stacks.math.columbia.edu/tag/0C5S).
 * The inductive definition of towers, their projection and concatenation are adapted from
-  [QPainleve's blowup towers](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Tower/Basic.lean)
+  [QPainleve's blowup
+  towers](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Tower/Basic.lean)
   (Apache-2.0).
 -/
 
@@ -70,8 +76,8 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- A tower of `n` blowups from the scheme `Y` down to the base `X`. Each stage blows up an
-ideal sheaf on the scheme produced by the preceding stages; the first blowup is the one of `X`
+/-- A tower of $`n` blowups from the scheme $`Y` down to the base {lean}`X`. Each stage blows up an
+ideal sheaf on the scheme produced by the preceding stages; the first blowup is the one of {lean}`X`
 itself. -/
 inductive BlowupTower (X : Scheme.{u}) : ℕ → Scheme.{u} → Type (u + 1)
   /-- The empty tower on the base. -/
@@ -176,7 +182,7 @@ theorem toBase_append (T : BlowupTower X m Y) (U : BlowupTower Y n Z) :
   | nil => simp
   | snoc U I ih => simp [ih]
 
-/-- **Total transforms of effective Cartier divisors along a tower.** The inverse image of an
+/-- *Total transforms of effective Cartier divisors along a tower.* The inverse image of an
 effective Cartier divisor under the projection of a tower of blowups is an effective Cartier
 divisor. -/
 theorem isEffectiveCartier_comap_toBase (T : BlowupTower X n Y) {D : X.IdealSheafData}
@@ -211,7 +217,7 @@ theorem rebase_snoc (T : BlowupTower X n Y) (I : Y.IdealSheafData) :
       ⟨_, (T.rebase e).2.1.snoc (I.comap (T.rebase e).2.2.hom),
         Scheme.IdealSheafData.blowupIso (T.rebase e).2.2 rfl⟩ := (rfl)
 
-/-- The isomorphism on the tops of the towers commutes with the projections over `e`. -/
+/-- The isomorphism on the tops of the towers commutes with the projections over {lean}`e`. -/
 @[reassoc]
 theorem rebase_toBase (T : BlowupTower X n Y) :
     (T.rebase e).2.2.hom ≫ T.toBase = (T.rebase e).2.1.toBase ≫ e.hom := by
@@ -226,7 +232,7 @@ theorem rebase_toBase (T : BlowupTower X n Y) :
 
 end Rebase
 
-/-- **The projection of a tower over a locally Noetherian base is proper.** -/
+/-- *The projection of a tower over a locally Noetherian base is proper.* -/
 instance isProper_toBase [IsLocallyNoetherian X] (T : BlowupTower X n Y) : IsProper T.toBase := by
   induction T with
   | nil => simpa only [toBase_nil] using (inferInstance : IsProper (𝟙 X))
@@ -240,8 +246,9 @@ theorem isLocallyNoetherian [IsLocallyNoetherian X] (T : BlowupTower X n Y) :
     IsLocallyNoetherian Y :=
   LocallyOfFiniteType.isLocallyNoetherian T.toBase
 
-/-- **A tower of blowups is a single blowup.** Over a quasi-compact locally Noetherian base `X`,
-the top of a tower is isomorphic over `X` to the blowup of `X` along a single ideal sheaf. -/
+/-- *A tower of blowups is a single blowup.* Over a quasi-compact locally Noetherian base {lean}`X`,
+the top of a tower is isomorphic over {lean}`X` to the blowup of {lean}`X` along a single ideal
+sheaf. -/
 theorem exists_iso_blowup [CompactSpace X] [IsLocallyNoetherian X] (T : BlowupTower X n Y) :
     ∃ (K : X.IdealSheafData) (e : Y ≅ K.blowup), e.hom ≫ K.blowupToBase = T.toBase := by
   induction T with

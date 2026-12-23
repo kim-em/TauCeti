@@ -8,13 +8,16 @@ module
 public import TauCeti.AlgebraicGeometry.Compactification.DenseReplacement.BaseChange
 public import TauCeti.AlgebraicGeometry.Compactification.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Coherence of dense replacement under base change
 
-The schematic closure of the interior commutes with relabelling the source by an
-isomorphism. This comparison identifies the sources of the identity and composition laws
-for `Compactification.denseReplacementBaseChange`: the pullback along an identity, or an
-iterated pullback, has only a canonically isomorphic interior, not a definitionally equal one.
+The schematic closure of the interior commutes with relabelling the source by an isomorphism. This
+comparison identifies the sources of the identity and composition laws for
+{name (full := TauCeti.Compactification.denseReplacementBaseChange)}`Compactification.denseReplacementBaseChange`:
+the pullback along an identity, or an iterated pullback, has only a canonically isomorphic interior,
+not a definitionally equal one.
 
 The composition law compares taking dense replacement after a composite base change with
 the two successive dense-replacement comparisons. It holds for arbitrary base changes;
@@ -25,8 +28,8 @@ on compactification diagrams used to define proper supports.
 
 ## References
 
-* The Stacks Project, Section 29.7, *Scheme theoretic closure and density* (tag 01RA).
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* The Stacks Project, Section 29.7, _Scheme theoretic closure and density_ (tag 01RA).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section

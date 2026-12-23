@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Restriction
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.EulerCharacteristic
 
+set_option doc.verso true
+
 /-!
 # Twisting the surface intersection pairing by a Cartier curve
 
@@ -16,7 +18,8 @@ against the first argument. The formula uses only the exact sequence of the curv
 additivity of degree on it. It applies without factoriality of the ambient scheme.
 
 The Cartier-twist formula follows [QPainleve](https://github.com/q-painleve-lean/QPainleve)
-(Apache-2.0), `QPainleve/AlgebraicGeometry/Chow/SurfaceIntersection.lean`.
+(Apache-2.0),
+[QPainleve/AlgebraicGeometry/Chow/SurfaceIntersection.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/Chow/SurfaceIntersection.lean).
 -/
 
 public section
@@ -55,8 +58,8 @@ private theorem classIntersectionNumber_mul_inv_mk_toInvertibleSheaf (a b : Line
     mul_comm c[hI] b⁻¹, ← mul_assoc]
   linarith
 
-/-- Twisting the second argument by `𝒪_X(nD)` adds `n` times the degree of the first
-argument on the integral Cartier curve `D`. -/
+/-- Twisting the second argument by $`\mathcal{O}_X(nD)` adds {lean}`n` times the degree of the
+first argument on the integral Cartier curve $`D`. -/
 theorem classIntersectionNumber_mul_zpow_inv_mk_toInvertibleSheaf
     (a b : LineBundleClass X) (n : ℤ) :
     classIntersectionNumber k X a (b * (c[hI]⁻¹) ^ n) =

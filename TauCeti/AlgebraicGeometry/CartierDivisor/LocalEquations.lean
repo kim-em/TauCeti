@@ -8,43 +8,51 @@ module
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Basic
 public import Mathlib.Topology.Sheaves.AddCommGrpCat
 public import Mathlib.Topology.Sheaves.LocallySurjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local equations for Cartier divisors
 
 A Cartier divisor on an integral scheme is a section of the quotient sheaf
-`𝒦_X^× / 𝒪_X^×`. This file extracts the local-equation description from that quotient:
-every section is locally represented by a nonzero rational function, and two representatives
-differ by a unique regular unit.
+$`\mathcal{K}_X^\times / \mathcal{O}_X^\times`. This file extracts the local-equation description
+from that quotient: every section is locally represented by a nonzero rational function, and two
+representatives differ by a unique regular unit.
 
 ## Main declarations
 
-* `Scheme.exists_local_equation` lifts a Cartier-divisor section to a rational unit on a
-  neighbourhood of any chosen point;
-* `Scheme.CartierDivisor.exists_local_equation_cover` chooses local equations on an open cover
-  indexed by the points of the scheme;
-* `Scheme.toCartierDivisorSheaf_app_eq_iff` characterizes equality of two representatives by
-  their difference coming from a regular unit;
-* `Scheme.CartierDivisor.existsUnique_transitionUnit` applies that characterization on the
-  overlap of two local equations of a global Cartier divisor;
-* `Scheme.rationalUnitClass_eq_rationalUnitClass_iff` restates it for nonzero rational functions:
-  two of them have the same class over a nonempty open subset `U` exactly when they differ by a
-  unit of `Γ(X, U)`;
-* `Scheme.rationalUnitClass_eq_zero_iff` identifies zero classes with regular units on `U`;
-* `Scheme.CartierDivisor.IsLocalEquationAt D x f`: `f` is a local equation of `D` at the point
-  `x`; every point has one (`Scheme.CartierDivisor.exists_isLocalEquationAt`), two of them differ
-  by a unit of the local ring `𝒪_{X,x}`
-  (`Scheme.CartierDivisor.IsLocalEquationAt.exists_unit_mul_eq`), and they only depend on the
-  divisor near `x` (`Scheme.CartierDivisor.isLocalEquationAt_congr`).
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.exists_local_equation)}`Scheme.exists_local_equation`
+  lifts a Cartier-divisor section to a rational unit on a neighbourhood of any chosen point;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_local_equation_cover)}`Scheme.CartierDivisor.exists_local_equation_cover`
+  chooses local equations on an open cover indexed by the points of the scheme;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.toCartierDivisorSheaf_app_eq_iff)}`Scheme.toCartierDivisorSheaf_app_eq_iff`
+  characterizes equality of two representatives by their difference coming from a regular unit;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.existsUnique_transitionUnit)}`Scheme.CartierDivisor.existsUnique_transitionUnit`
+  applies that characterization on the overlap of two local equations of a global Cartier divisor;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.rationalUnitClass_eq_rationalUnitClass_iff)}`Scheme.rationalUnitClass_eq_rationalUnitClass_iff`
+  restates it for nonzero rational functions: two of them have the same class over a nonempty open
+  subset $`U` exactly when they differ by a unit of $`\Gamma(X, U)`;
+* {forward (full := AlgebraicGeometry.Scheme.rationalUnitClass_eq_zero_iff)}`Scheme.rationalUnitClass_eq_zero_iff`
+  identifies zero classes with regular units on $`U`;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsLocalEquationAt)}`Scheme.CartierDivisor.IsLocalEquationAt`
+  applied to $`D`, $`x` and $`f`: $`f` is a local equation of $`D` at the point $`x`; every point
+  has one
+  ({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.exists_isLocalEquationAt)}`Scheme.CartierDivisor.exists_isLocalEquationAt`),
+  two of them differ by a unit of the local ring $`\mathcal{O}_{X,x}`
+  ({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsLocalEquationAt.exists_unit_mul_eq)}`Scheme.CartierDivisor.IsLocalEquationAt.exists_unit_mul_eq`),
+  and they only depend on the divisor near $`x`
+  ({forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.isLocalEquationAt_congr)}`Scheme.CartierDivisor.isLocalEquationAt_congr`).
 
-The sheaf `𝒪_X(D)` is built in `TauCeti/AlgebraicGeometry/CartierDivisor/Sheaf.lean` as the
-subsheaf of `𝒦_X` cut out by the local equations, through
-`Scheme.CartierDivisor.IsLocalEquationAt`. The transition units record how two local equations of
-`D` change into one another on an overlap. The construction follows Hartshorne, *Algebraic
-Geometry*, II.6, and the Stacks Project, *Divisors*, Tag 02AR. No formalization is vendored: local
-lifting is Mathlib's
-characterization of epimorphisms of sheaves as locally surjective maps, while the transition-unit
-criterion uses left exactness of sections and the cokernel exact sequence.
+The sheaf $`\mathcal{O}_X(D)` is built in
+{module -checked}`TauCeti.AlgebraicGeometry.CartierDivisor.Sheaf` as the subsheaf of
+$`\mathcal{K}_X` cut out by the local equations, through
+{forward (full := TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.IsLocalEquationAt)}`Scheme.CartierDivisor.IsLocalEquationAt`.
+The transition units record how two local equations of $`D` change into one another on an overlap.
+The construction follows Hartshorne, *Algebraic Geometry*, II.6, and the Stacks Project, _Divisors_,
+Tag 02AR. No formalization is vendored: local lifting is Mathlib's characterization of epimorphisms
+of sheaves as locally surjective maps, while the transition-unit criterion uses left exactness of
+sections and the cokernel exact sequence.
 -/
 
 public section
@@ -65,8 +73,9 @@ variable (X : Scheme.{u}) [IsIntegral X]
 
 /-- Every local Cartier-divisor section has a rational equation near each point of its domain.
 
-The representative is a section of `𝒦_X^×` on a smaller open neighbourhood, and its image in
-`𝒦_X^× / 𝒪_X^×` is the restriction of the given Cartier-divisor section. -/
+The representative is a section of $`\mathcal{K}_X^\times` on a smaller open neighbourhood, and its
+image in $`\mathcal{K}_X^\times / \mathcal{O}_X^\times` is the restriction of the given
+Cartier-divisor section. -/
 theorem exists_local_equation {U : X.Opens}
     (D : ((cartierDivisorSheaf X).obj.obj (op U) : Type u)) (x : X) (hx : x ∈ U) :
     ∃ (V : X.Opens) (hVU : V ≤ U), x ∈ V ∧
@@ -82,10 +91,11 @@ theorem exists_local_equation {U : X.Opens}
 /-- Two rational-unit sections have the same image in the Cartier-divisor sheaf exactly when
 their difference is the image of a regular unit.
 
-The unit is unique by `toRationalUnitSheaf_app_injective`; the explicit existence-and-uniqueness
-form is `existsUnique_regularUnit_sub_of_toCartierDivisorSheaf_app_eq`. Multiplication and
-division of units are written as addition and subtraction because the unit sheaves are regarded
-as sheaves of additive commutative groups. -/
+The unit is unique by {name}`toRationalUnitSheaf_app_injective`; the explicit
+existence-and-uniqueness form is
+{forward}`existsUnique_regularUnit_sub_of_toCartierDivisorSheaf_app_eq`. Multiplication and division
+of units are written as addition and subtraction because the unit sheaves are regarded as sheaves of
+additive commutative groups. -/
 theorem toCartierDivisorSheaf_app_eq_iff {U : X.Opens}
     (f g : Additive (((rationalFunctionsRing X).presheaf.obj (op U))ˣ)) :
     ((toCartierDivisorSheaf X).hom.app (op U)).hom f =
@@ -124,7 +134,7 @@ theorem existsUnique_regularUnit_sub_of_toCartierDivisorSheaf_app_eq {U : X.Open
   exact ⟨r, hr, fun s hs ↦ toRationalUnitSheaf_app_injective X U (hs.trans hr.symm)⟩
 
 /-- Two nonzero rational functions have the same class in the Cartier-divisor sheaf over a
-nonempty open subset `U` exactly when they differ by a unit of `Γ(X, U)`. -/
+nonempty open subset {lean}`U` exactly when they differ by a unit of $`\Gamma(X, U)`. -/
 theorem rationalUnitClass_eq_rationalUnitClass_iff (U : X.Opens) [Nonempty U]
     (f g : X.functionFieldˣ) :
     rationalUnitClass X U (Additive.ofMul f) = rationalUnitClass X U (Additive.ofMul g) ↔
@@ -147,8 +157,8 @@ namespace CartierDivisor
 
 /-- A global Cartier divisor admits an open cover carrying rational local equations.
 
-The cover is indexed by the points of `X`, with the open indexed by `x` chosen to contain `x`.
-The displayed supremum records that these opens cover the whole scheme. -/
+The cover is indexed by the points of {lean}`X`, with the open indexed by $`x` chosen to contain
+$`x`. The displayed supremum records that these opens cover the whole scheme. -/
 theorem exists_local_equation_cover (D : CartierDivisor X) :
     ∃ (U : X → X.Opens)
       (f : ∀ x, Additive (((rationalFunctionsRing X).presheaf.obj (op (U x)))ˣ)),
@@ -163,8 +173,9 @@ theorem exists_local_equation_cover (D : CartierDivisor X) :
 /-- Two local equations of a global Cartier divisor determine a unique regular transition unit
 on their overlap.
 
-In multiplicative notation the displayed difference is the ratio `f / g`: the transition unit is
-the regular unit by which the equation `g` must be multiplied to give `f` on `U ⊓ V`. -/
+In multiplicative notation the displayed difference is the ratio $`f / g`: the transition unit is
+the regular unit by which the equation {lean}`g` must be multiplied to give {lean}`f` on
+$`U \sqcap V`. -/
 theorem existsUnique_transitionUnit (D : CartierDivisor X) {U V : X.Opens}
     (f : Additive (((rationalFunctionsRing X).presheaf.obj (op U))ˣ))
     (g : Additive (((rationalFunctionsRing X).presheaf.obj (op V))ˣ))
@@ -187,7 +198,8 @@ theorem existsUnique_transitionUnit (D : CartierDivisor X) {U V : X.Opens}
 
 variable {X}
 
-/-- A local equation over `V` restricts to a local equation over every nonempty open `W ≤ V`. -/
+/-- A local equation over {lean}`V` restricts to a local equation over every nonempty open
+$`W \le V`. -/
 lemma rationalUnitClass_eq_of_le {D : CartierDivisor X} {V W : X.Opens} [Nonempty V]
     [Nonempty W] (hWV : W ≤ V) {f : X.functionFieldˣ}
     (hf : rationalUnitClass X V (Additive.ofMul f) = D |_ V) :
@@ -201,22 +213,23 @@ lemma rationalUnitClass_inv_eq_neg_of_eq {D : CartierDivisor X} {V : X.Opens} [N
   rw [ofMul_inv, map_neg, hf]
   simp only [TopCat.Presheaf.restrictOpen, TopCat.Presheaf.restrict, map_neg]
 
-/-- A nonzero rational function `f` is a *local equation* of the Cartier divisor `D` at the point
-`x` when `D` is the class of `f` over some open neighbourhood of `x`. -/
+/-- A nonzero rational function {lean}`f` is a _local equation_ of the Cartier divisor {lean}`D` at
+the point {lean}`x` when {lean}`D` is the class of {lean}`f` over some open neighbourhood of
+{lean}`x`. -/
 def IsLocalEquationAt (D : CartierDivisor X) (x : X) (f : X.functionFieldˣ) : Prop :=
   ∃ (V : X.Opens) (hx : x ∈ V),
     haveI : Nonempty V := ⟨⟨x, hx⟩⟩
     rationalUnitClass X V (Additive.ofMul f) = D |_ V
 
-/-- Unfolding `IsLocalEquationAt`: `f` is a local equation of `D` at `x` exactly when `D` is the
-class of `f` over some open neighbourhood of `x`. -/
+/-- Unfolding {name}`IsLocalEquationAt`: {lean}`f` is a local equation of {lean}`D` at {lean}`x`
+exactly when {lean}`D` is the class of {lean}`f` over some open neighbourhood of {lean}`x`. -/
 lemma isLocalEquationAt_iff {D : CartierDivisor X} {x : X} {f : X.functionFieldˣ} :
     D.IsLocalEquationAt x f ↔ ∃ (V : X.Opens) (hx : x ∈ V),
       haveI : Nonempty V := ⟨⟨x, hx⟩⟩
       rationalUnitClass X V (Additive.ofMul f) = D |_ V :=
   Iff.rfl
 
-/-- An equation of `D` over an open subset is a local equation at each of its points. -/
+/-- An equation of {lean}`D` over an open subset is a local equation at each of its points. -/
 lemma isLocalEquationAt_of_rationalUnitClass_eq {D : CartierDivisor X} {V : X.Opens} [Nonempty V]
     {f : X.functionFieldˣ} (hf : rationalUnitClass X V (Additive.ofMul f) = D |_ V) {x : X}
     (hx : x ∈ V) : D.IsLocalEquationAt x f :=
@@ -266,7 +279,7 @@ theorem exists_isLocalEquationAt (D : CartierDivisor X) (x : X) :
   rw [rationalUnitClass_apply]
   exact ((congrArg _ ((rationalUnitSectionsEquiv X V).symm_apply_apply f)).trans hf)
 
-/-- Every point of an open subset has a smaller open neighbourhood on which `D` has a single
+/-- Every point of an open subset has a smaller open neighbourhood on which {lean}`D` has a single
 Cartier equation. -/
 theorem exists_localEquation_le (D : CartierDivisor X) (U : X.Opens) {x : X} (hx : x ∈ U) :
     ∃ (V : X.Opens) (_hVU : V ≤ U) (hxV : x ∈ V) (g : X.functionFieldˣ),
@@ -279,7 +292,8 @@ theorem exists_localEquation_le (D : CartierDivisor X) (U : X.Opens) {x : X} (hx
   exact ⟨U ⊓ W, inf_le_left, ⟨hx, hxW⟩, g,
     rationalUnitClass_eq_of_le inf_le_right hg⟩
 
-/-- Two local equations of `D` at `x` differ by a unit of the local ring `𝒪_{X,x}`. -/
+/-- Two local equations of {lean}`D` at {lean}`x` differ by a unit of the local ring
+$`\mathcal{O}_{X,x}`. -/
 theorem IsLocalEquationAt.exists_unit_mul_eq {D : CartierDivisor X} {x : X}
     {f g : X.functionFieldˣ} (hf : D.IsLocalEquationAt x f) (hg : D.IsLocalEquationAt x g) :
     ∃ u : (X.presheaf.stalk x)ˣ,
@@ -298,8 +312,8 @@ theorem IsLocalEquationAt.exists_unit_mul_eq {D : CartierDivisor X} {x : X}
   exact congrArg (· * (g : X.functionField))
     (_root_.AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField X hx (r : Γ(X, V ⊓ W)))
 
-/-- Whether `f * c` lies in the local ring at `x` does not depend on the choice of the local
-equation `f` of `D` at `x`. -/
+/-- Whether $`f \cdot c` lies in the local ring at {lean}`x` does not depend on the choice of the
+local equation {lean}`f` of {lean}`D` at {lean}`x`. -/
 lemma IsLocalEquationAt.mul_mem_range_iff {D : CartierDivisor X} {x : X}
     {f g : X.functionFieldˣ} (hf : D.IsLocalEquationAt x f) (hg : D.IsLocalEquationAt x g)
     (c : X.functionField) :
@@ -317,7 +331,7 @@ lemma IsLocalEquationAt.mul_mem_range_iff {D : CartierDivisor X} {x : X}
     exact Subring.mul_mem _ (RingHom.mem_range_self _ _) h
 
 /-- Local equations only depend on the restriction of the divisor: divisors that agree on an open
-subset `V` have the same local equations at the points of `V`. -/
+subset {lean}`V` have the same local equations at the points of {lean}`V`. -/
 lemma isLocalEquationAt_congr {D E : CartierDivisor X} {V : X.Opens} (h : D |_ V = E |_ V)
     {x : X} (hx : x ∈ V) (f : X.functionFieldˣ) :
     D.IsLocalEquationAt x f ↔ E.IsLocalEquationAt x f := by
@@ -348,7 +362,7 @@ open TauCeti.AlgebraicGeometry.Scheme
 universe u
 
 /-- A nonzero rational function has zero Cartier-divisor class over a nonempty open subset
-`U` exactly when it comes from a regular unit on `U`. -/
+{lean}`U` exactly when it comes from a regular unit on {lean}`U`. -/
 theorem rationalUnitClass_eq_zero_iff (X : Scheme.{u}) [IsIntegral X]
     (U : X.Opens) [Nonempty U] (f : X.functionFieldˣ) :
     rationalUnitClass X U (Additive.ofMul f) = 0 ↔

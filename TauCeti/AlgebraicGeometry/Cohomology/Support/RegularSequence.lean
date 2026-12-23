@@ -10,54 +10,63 @@ public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 public import TauCeti.Topology.Sheaves.LocalCohomology.Basic
 public import Mathlib.RingTheory.Regular.Category
 public import Mathlib.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular sequences force vanishing of cohomology with supports
 
-Let `M` be a module over a commutative ring `R`, let `Z` be a closed subset of `Spec R` and let
-`a₁, …, a_d` be a weakly `M`-regular sequence each of whose members vanishes on `Z`. Then the
-cohomology of the quasi-coherent sheaf `M~` with supports in `Z` vanishes below degree `d`:
-`H^q_Z(W, M~) = 0` for `q < d` and every open `W` of `Spec R`
-(`RingTheory.Sequence.IsWeaklyRegular.subsingleton_cohomologyWithSupport_tilde`). No Noetherian
-hypothesis is made, and `Spec R ∖ Z` need not be quasi-compact. For a short exact
-sequence `0 → P₁ → P₀ → M → 0` and a sequence `a₁, …, a_{d+1}` weakly regular on `P₀` and `P₁`
-vanishing on `Z`, the coefficient sequence then gives `H^q_Z(W, M~) = 0` for `q < d`
-(`CategoryTheory.ShortComplex.ShortExact.subsingleton_cohomologyWithSupport_tilde`).
+Let $`M` be a module over a commutative ring $`R`, let $`Z` be a closed subset of
+$`\operatorname{Spec} R` and let $`a_1, \ldots, a_d` be a weakly $`M`-regular sequence each of whose
+members vanishes on $`Z`. Then the cohomology of the quasi-coherent sheaf $`\widetilde{M}` with
+supports in $`Z` vanishes below degree $`d`: $`H^q_Z(W, \widetilde{M}) = 0` for $`q < d` and every
+open $`W` of $`\operatorname{Spec} R`
+({forward}`RingTheory.Sequence.IsWeaklyRegular.subsingleton_cohomologyWithSupport_tilde`). No
+Noetherian hypothesis is made, and $`\operatorname{Spec} R \setminus Z` need not be quasi-compact.
+For a short exact sequence $`0 \to P_1 \to P_0 \to M \to 0` and a sequence $`a_1, \ldots, a_{d+1}`
+weakly regular on $`P_0` and $`P_1` vanishing on $`Z`, the coefficient sequence then gives
+$`H^q_Z(W, \widetilde{M}) = 0` for $`q < d`
+({forward}`CategoryTheory.ShortComplex.ShortExact.subsingleton_cohomologyWithSupport_tilde`).
 
-The proof first treats opens `W` with `W` and `W ∖ Z` quasi-compact, by induction on `d`. The
-key input, valid on any scheme, is that cohomology with supports is torsion: if `M` is a
-quasi-coherent sheaf, `W` is quasi-compact and quasi-separated with `W ∖ Z` quasi-compact, and
-the global function `f` vanishes on `Z`, then every class in `H^q_Z(W, M)` is killed by a power
-of `f` (`AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_zero_cohomologyWithSupport`). This
+The proof first treats opens $`W` with $`W` and $`W \setminus Z` quasi-compact, by induction on
+$`d`. The key input, valid on any scheme, is that cohomology with supports is torsion: if $`M` is a
+quasi-coherent sheaf, $`W` is quasi-compact and quasi-separated with $`W \setminus Z` quasi-compact,
+and the global function $`f` vanishes on $`Z`, then every class in $`H^q_Z(W, M)` is killed by a
+power of $`f`
+({name}`AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_zero_cohomologyWithSupport`). This
 follows from the long exact sequence of supports, because the restriction maps
-`Hⁱ(V, M) → Hⁱ(V ∩ D(f), M)` of quasi-coherent cohomology are localizations at the powers of `f`
-and `W ∩ D(f) ⊆ W ∖ Z`. In the coefficient sequence of `0 → M~ → M~ → (M/a₁M)~ → 0`, whose first
-map is multiplication by `a₁` (`TauCeti.AlgebraicGeometry.tilde_map_smul_id`), the vanishing
-of `H^{q-1}_Z(W, (M/a₁M)~)` for the shorter sequence `a₂, …, a_d` makes multiplication by `a₁`
-injective on `H^q_Z(W, M~)`
-(`CategoryTheory.ShortComplex.ShortExact.cohomologyWithSupportMap_f_injective`), which is
-`a₁`-power torsion, hence zero.
+$`H^i(V, M) \to H^i(V \cap D(f), M)` of quasi-coherent cohomology are localizations at the powers of
+$`f` and $`W \cap D(f) \subseteq W \setminus Z`. In the coefficient sequence of
+$`0 \to \widetilde{M} \to \widetilde{M} \to \widetilde{(M/a_1M)} \to 0`, whose first map is
+multiplication by $`a_1` ({name}`TauCeti.AlgebraicGeometry.tilde_map_smul_id`), the vanishing of
+$`H^{q-1}_Z(W, \widetilde{(M/a_1M)})` for the shorter sequence $`a_2, \ldots, a_d` makes
+multiplication by $`a_1` injective on $`H^q_Z(W, \widetilde{M})`
+({name}`CategoryTheory.ShortComplex.ShortExact.cohomologyWithSupportMap_f_injective`), which is
+$`a_1`-power torsion, hence zero.
 
-For arbitrary `W` and `Z`, put `S = V(a₁, …, a_d) ⊇ Z`. The first step, applied on the basic
-opens of `Spec R`, shows that the local cohomology sheaves `𝓗_S^q(M~)` vanish for `q < d`. Then
-support truncation (`CategoryTheory.Sheaf.subsingleton_supportedH_of_isZero_supportedHSheaf`)
-gives `H^q_S(W, M~) = 0`, and nested supports
-(`CategoryTheory.Sheaf.supportedHMap_injective_of_isZero_supportedHSheaf`) embed `H^q_Z(W, M~)`
-into `H^q_S(W, M~)` for `q < d`.
+For arbitrary $`W` and $`Z`, put $`S = V(a_1, \ldots, a_d) \supseteq Z`. The first step, applied on
+the basic opens of $`\operatorname{Spec} R`, shows that the local cohomology sheaves
+$`\mathcal{H}_S^q(\widetilde{M})` vanish for $`q < d`. Then support truncation
+({name}`CategoryTheory.Sheaf.subsingleton_supportedH_of_isZero_supportedHSheaf`) gives
+$`H^q_S(W, \widetilde{M}) = 0`, and nested supports
+({name}`CategoryTheory.Sheaf.supportedHMap_injective_of_isZero_supportedHSheaf`) embed
+$`H^q_Z(W, \widetilde{M})` into $`H^q_S(W, \widetilde{M})` for $`q < d`.
 
 ## Main results
 
-* `RingTheory.Sequence.IsWeaklyRegular.subsingleton_cohomologyWithSupport_tilde`:
-  `H^q_Z(W, M~) = 0` for `q < d` when a weakly `M`-regular sequence of length `d` vanishes on `Z`.
-* `CategoryTheory.ShortComplex.ShortExact.subsingleton_cohomologyWithSupport_tilde`: the
-  two-term form for `0 → P₁ → P₀ → M → 0`.
+* {forward}`RingTheory.Sequence.IsWeaklyRegular.subsingleton_cohomologyWithSupport_tilde`:
+  $`H^q_Z(W, \widetilde{M}) = 0` for $`q < d` when a weakly $`M`-regular sequence of length $`d`
+  vanishes on $`Z`.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.subsingleton_cohomologyWithSupport_tilde`: the
+  two-term form for $`0 \to P_1 \to P_0 \to M \to 0`.
 
 ## References
 
-* K. Česnavičius and P. Scholze, *Purity for flat cohomology*, Ann. of Math. 199 (2024), proof of
+* K. Česnavičius and P. Scholze, _Purity for flat cohomology_, Ann. of Math. 199 (2024), proof of
   Proposition 4.1.13.
-* W. Bruns and J. Herzog, *Cohen–Macaulay rings*, Theorem 3.5.7.
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, Theorem 3.8.
+* W. Bruns and J. Herzog, _Cohen–Macaulay rings_, Theorem 3.5.7.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, Theorem 3.8.
 -/
 
 public section
@@ -74,7 +83,8 @@ open _root_.AlgebraicGeometry Scheme.Modules RingTheory.Sequence
 
 variable {R : CommRingCat.{u}}
 
-/-- The inductive step and its base case, for opens `W` with `W` and `W ∖ Z` quasi-compact. -/
+/-- The inductive step and its base case, for opens {lean}`W` with {lean}`W` and $`W \setminus Z`
+quasi-compact. -/
 private theorem subsingleton_cohomologyWithSupport_tilde_of_isCompact {rs : List R}
     {M : ModuleCat.{u} R} (hrs : IsWeaklyRegular M rs) {Z : Closeds (Spec R)}
     (hZ : ∀ r ∈ rs, (Spec R).basicOpen ((Scheme.ΓSpecIso R).inv r) ≤ Z.compl)
@@ -112,7 +122,7 @@ private theorem subsingleton_cohomologyWithSupport_tilde_of_isCompact {rs : List
       (.of_quasiSeparatedSpace _) hWZ (hZ r List.mem_cons_self) x
     exact (hreg.pow n).right_eq_zero_of_smul hn
 
-/-- The closed subset `V(a₁, …, a_d)` of `Spec R` cut out by the members of a list. -/
+/-- The closed subset $`V(a_1, \ldots, a_d)` of {lean}`Spec R` cut out by the members of a list. -/
 private def zeroLocusClosed (rs : List R) : Closeds (Spec R) :=
   ⟨PrimeSpectrum.zeroLocus {r | r ∈ rs}, PrimeSpectrum.isClosed_zeroLocus _⟩
 
@@ -124,7 +134,7 @@ private lemma basicOpen_le_compl_zeroLocusClosed {rs : List R} {r : R} (hr : r �
   exact (PrimeSpectrum.mem_basicOpen r x).1 hx
     ((PrimeSpectrum.mem_zeroLocus x {r | r ∈ rs}).1 hxZ hr)
 
-/-- In `Spec R`, the complement of `V(a₁, …, a_d)` meets every quasi-compact open in a
+/-- In {lean}`Spec R`, the complement of $`V(a_1, \ldots, a_d)` meets every quasi-compact open in a
 quasi-compact open. -/
 private lemma isCompact_inf_compl_zeroLocusClosed (rs : List R) {W : (Spec R).Opens}
     (hW : IsCompact (W : Set (Spec R))) :
@@ -137,10 +147,11 @@ private lemma isCompact_inf_compl_zeroLocusClosed (rs : List R) {W : (Spec R).Op
   rw [e]
   exact h
 
-/-- **Regular sequences force vanishing of cohomology with supports.** Let `M` be a module over a
-commutative ring `R` and let `a₁, …, a_d` be a weakly `M`-regular sequence. If every `aᵢ` vanishes
-on the closed subset `Z` of `Spec R`, then `H^q_Z(W, M~) = 0` for `q < d` and every open `W`; in
-particular `H^q_Z(Spec R, M~) = 0` for `q < d`. -/
+/-- *Regular sequences force vanishing of cohomology with supports.* Let {lean}`M` be a module over
+a commutative ring {lean}`R` and let $`a_1, \ldots, a_d` be a weakly {lean}`M`-regular sequence. If
+every $`a_i` vanishes on the closed subset {lean}`Z` of {lean}`Spec R`, then
+$`H^q_Z(W, \widetilde{M}) = 0` for $`q < d` and every open {lean}`W`; in particular
+$`H^q_Z(\operatorname{Spec} R, \widetilde{M}) = 0` for $`q < d`. -/
 theorem _root_.RingTheory.Sequence.IsWeaklyRegular.subsingleton_cohomologyWithSupport_tilde
     {rs : List R} {M : ModuleCat.{u} R} (hrs : IsWeaklyRegular M rs) {Z : Closeds (Spec R)}
     (hZ : (Z : Set (Spec R)) ⊆ PrimeSpectrum.zeroLocus {r | r ∈ rs}) (W : (Spec R).Opens)
@@ -163,10 +174,11 @@ theorem _root_.RingTheory.Sequence.IsWeaklyRegular.subsingleton_cohomologyWithSu
   exact (Sheaf.supportedHMap_injective_of_isZero_supportedHSheaf _
     (fun q' hq' ↦ hsheaf q' (hq'.trans hq)) (Z := Z) hZ W).subsingleton
 
-/-- **Regular sequences force vanishing of cohomology with supports, two-term form.** Let
-`0 ⟶ P₁ ⟶ P₀ ⟶ M ⟶ 0` be a short exact sequence of `R`-modules and `a₁, …, a_{d+1}` a sequence
-which is weakly regular on `P₀` and on `P₁`. If every `aᵢ` vanishes on the closed subset `Z` of
-`Spec R`, then `H^q_Z(W, M~) = 0` for `q < d` and every open `W`. -/
+/-- *Regular sequences force vanishing of cohomology with supports, two-term form.* Let
+$`0 \longrightarrow P_1 \longrightarrow P_0 \longrightarrow M \longrightarrow 0` be a short exact
+sequence of {lean}`R`-modules and $`a_1, \ldots, a_{d+1}` a sequence which is weakly regular on
+$`P_0` and on $`P_1`. If every $`a_i` vanishes on the closed subset {lean}`Z` of {lean}`Spec R`,
+then $`H^q_Z(W, \widetilde{M}) = 0` for $`q < d` and every open {lean}`W`. -/
 theorem _root_.CategoryTheory.ShortComplex.ShortExact.subsingleton_cohomologyWithSupport_tilde
     {S : ShortComplex (ModuleCat.{u} R)} (hS : S.ShortExact) {rs : List R}
     (h₁ : IsWeaklyRegular S.X₁ rs) (h₂ : IsWeaklyRegular S.X₂ rs) {Z : Closeds (Spec R)}

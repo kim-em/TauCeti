@@ -7,34 +7,39 @@ module
 
 public import TauCeti.AlgebraicGeometry.Compactification.Dynamical.Identity
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundaries of strict and compact dynamical compactifications
 
-Three cases that show what strict and compact dynamics require of the boundaries `D⁺` and `D⁻`.
+Three cases that show what strict and compact dynamics require of the boundaries $`D^+` and $`D^-`.
 
-* The interior is the whole compactified space exactly when both boundaries are empty. Then `X` is
-  proper over `S`, and the dynamics is strict and compact.
+* The interior is the whole compactified space exactly when both boundaries are empty. Then $`X` is
+  proper over $`S`, and the dynamics is strict and compact.
 * If the two projections agree, strict dynamics forces the inverse image of a boundary to be empty
   as soon as it is an effective Cartier divisor, since the powers of the ideal sheaf of a nonempty
   effective Cartier divisor are strictly decreasing. In particular, the identity correspondence with
   effective Cartier boundaries is strict exactly when both are empty.
-* If `Cbar` is irreducible and both projections are surjective, compact dynamics forces each
-  boundary to be empty or the whole compactified space, since a nonempty open subset of `Cbar` is
-  dense.
+* If {forward}`TauCeti.DynamicalCompactification.Cbar` is irreducible and both projections are
+  surjective, compact dynamics forces each boundary to be empty or the whole compactified space,
+  since a nonempty open subset of {forward}`TauCeti.DynamicalCompactification.Cbar` is dense.
 
 ## Main results
 
-* `TauCeti.DynamicalCompactification.opensRange_space_j_eq_top_iff`,
-  `TauCeti.DynamicalCompactification.isProper_of_eq_top`,
-  `TauCeti.DynamicalCompactification.isStrictDynamical_of_eq_top`,
-  `TauCeti.DynamicalCompactification.isCompactDynamical_of_eq_top`: the case of empty boundaries.
-* `TauCeti.DynamicalCompactification.IsStrictDynamical.comap_positive_eq_top`,
-  `TauCeti.DynamicalCompactification.IsStrictDynamical.comap_negative_eq_top`,
-  `TauCeti.DynamicalCompactification.isStrictDynamical_identity_iff`: the case of equal projections.
-* `TauCeti.DynamicalCompactification.IsCompactDynamical.support_positive_eq_bot_or_eq_top`,
-  `TauCeti.DynamicalCompactification.IsCompactDynamical.support_negative_eq_bot_or_eq_top`: the case
-  of an irreducible `Cbar`.
+* {forward}`TauCeti.DynamicalCompactification.opensRange_space_j_eq_top_iff`,
+  {forward}`TauCeti.DynamicalCompactification.isProper_of_eq_top`,
+  {forward}`TauCeti.DynamicalCompactification.isStrictDynamical_of_eq_top`,
+  {forward}`TauCeti.DynamicalCompactification.isCompactDynamical_of_eq_top`: the case of empty
+  boundaries.
+* {forward}`TauCeti.DynamicalCompactification.IsStrictDynamical.comap_positive_eq_top`,
+  {forward}`TauCeti.DynamicalCompactification.IsStrictDynamical.comap_negative_eq_top`,
+  {forward}`TauCeti.DynamicalCompactification.isStrictDynamical_identity_iff`: the case of equal
+  projections.
+* {forward}`TauCeti.DynamicalCompactification.IsCompactDynamical.support_positive_eq_bot_or_eq_top`,
+  {forward}`TauCeti.DynamicalCompactification.IsCompactDynamical.support_negative_eq_bot_or_eq_top`:
+  the case of an irreducible {forward}`TauCeti.DynamicalCompactification.Cbar`.
 -/
 
 public section
@@ -59,7 +64,8 @@ theorem opensRange_space_j_eq_top_iff :
   simp only [SetLike.ext'_iff, TopologicalSpace.Closeds.coe_compl, TopologicalSpace.Opens.coe_top,
     Set.compl_univ_iff, TopologicalSpace.Closeds.coe_eq_empty]
 
-/-- If both boundaries are empty, `X` is its own compactification, so it is proper over `S`. -/
+/-- If both boundaries are empty, {lean}`X` is its own compactification, so it is proper over
+{lean}`S`. -/
 theorem isProper_of_eq_top (hpos : A.positive = ⊤) (hneg : A.negative = ⊤) : IsProper f := by
   have := isIso_of_isOpenImmersion_of_opensRange_eq_top A.space.j
     (opensRange_space_j_eq_top_iff.mpr ⟨hpos, hneg⟩)

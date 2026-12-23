@@ -10,71 +10,81 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Cech.FiniteProjective
 public import TauCeti.AlgebraicGeometry.Cohomology.FlatBaseChange
 import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Kernel
 import TauCeti.RingTheory.LocalProperties.Fiber.KernelBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grauert's theorem
 
-Let `R` be a reduced Noetherian ring, `X` a quasi-compact scheme over `R` with affine diagonal (for
-instance a separated one), and `M` a quasi-coherent sheaf on `X` with stalks flat over `R` whose
-cohomology modules `Hⁿ(X, M)` are finitely generated, as for a coherent sheaf flat over `R` on a
-proper scheme. For a prime `p` of `R`, write `X_p = X ×_R κ(p)` for the fibre and `M_p` for the
-pullback of `M` to it. Fix a degree `n` and suppose that `p ↦ dim_{κ(p)} Hⁿ(X_p, M_p)` is locally
-constant on `Spec R`. Then:
+Let $`R` be a reduced Noetherian ring, $`X` a quasi-compact scheme over $`R` with affine diagonal
+(for instance a separated one), and $`M` a quasi-coherent sheaf on $`X` with stalks flat over $`R`
+whose cohomology modules $`H^n(X, M)` are finitely generated, as for a coherent sheaf flat over $`R`
+on a proper scheme. For a prime $`p` of $`R`, write $`X_p = X \times_R \kappa(p)` for the fibre and
+$`M_p` for the pullback of $`M` to it. Fix a degree $`n` and suppose that
+$`p \mapsto \dim_{\kappa(p)} H^n(X_p, M_p)` is locally constant on $`\operatorname{Spec} R`. Then:
 
-* `Hⁿ(X, M)` is a finite projective `R`-module, that is a locally free sheaf on `Spec R`
-  (`TauCeti.AlgebraicGeometry.projective_cohomology_of_isLocallyConstant_finrank_cohomology_fiber`),
-  whose rank at `p` is `dim_{κ(p)} Hⁿ(X_p, M_p)`
-  (`TauCeti.AlgebraicGeometry.rankAtStalk_cohomology_eq_finrank_cohomology_fiber`);
-* its formation commutes with every base change: for every `R`-algebra `R'`, with
-  `Y = X ×_R R'` and projection `g : Y ⟶ X`, `Hⁿ(Y, g^* M) ≅ R' ⊗_R Hⁿ(X, M)`
-  (`TauCeti.AlgebraicGeometry.nonempty_linearEquiv_tensor_cohomology_pullback`);
-* so does `Hⁿ⁻¹`: `Hⁿ⁻¹(Y, g^* M) ≅ R' ⊗_R Hⁿ⁻¹(X, M)`
-  (`TauCeti.AlgebraicGeometry.nonempty_linearEquiv_tensor_cohomology_pullback_of_succ`).
+* $`H^n(X, M)` is a finite projective $`R`-module, that is a locally free sheaf on
+  $`\operatorname{Spec} R`
+  ({forward}`TauCeti.AlgebraicGeometry.projective_cohomology_of_isLocallyConstant_finrank_cohomology_fiber`),
+  whose rank at $`p` is $`\dim_{\kappa(p)} H^n(X_p, M_p)`
+  ({forward}`TauCeti.AlgebraicGeometry.rankAtStalk_cohomology_eq_finrank_cohomology_fiber`);
+* its formation commutes with every base change: for every $`R`-algebra $`R'`, with
+  $`Y = X \times_R R'` and projection $`g : Y \longrightarrow X`,
+  $`H^n(Y, g^* M) \cong R' \otimes_R H^n(X, M)`
+  ({forward}`TauCeti.AlgebraicGeometry.nonempty_linearEquiv_tensor_cohomology_pullback`);
+* so does $`H^{n-1}`: $`H^{n-1}(Y, g^* M) \cong R' \otimes_R H^{n-1}(X, M)`
+  ({forward}`TauCeti.AlgebraicGeometry.nonempty_linearEquiv_tensor_cohomology_pullback_of_succ`).
 
-In particular, if `Hⁿ` vanishes on every fibre then `Hⁿ⁻¹` commutes with every base change.
-For `n = 1` the module of global sections is moreover
-finite projective, with rank `dim_{κ(p)} H⁰(X_p, M_p)` at `p`
-(`projective_cohomology_zero_of_isLocallyConstant_finrank_cohomology_one_fiber`,
-`rankAtStalk_cohomology_zero_eq_finrank_cohomology_fiber`): for a family
-of curves, vanishing of `H¹` on the fibres makes `H⁰` locally free, with formation commuting with
-every base change.
+In particular, if $`H^n` vanishes on every fibre then $`H^{n-1}` commutes with every base change.
+For $`n = 1` the module of global sections is moreover finite projective, with rank
+$`\dim_{\kappa(p)} H^0(X_p, M_p)` at $`p`
+({forward (full := TauCeti.AlgebraicGeometry.projective_cohomology_zero_of_isLocallyConstant_finrank_cohomology_one_fiber)}`projective_cohomology_zero_of_isLocallyConstant_finrank_cohomology_one_fiber`,
+{forward (full := TauCeti.AlgebraicGeometry.rankAtStalk_cohomology_zero_eq_finrank_cohomology_fiber)}`rankAtStalk_cohomology_zero_eq_finrank_cohomology_fiber`):
+for a family of curves, vanishing of $`H^1` on the fibres makes $`H^0` locally free, with formation
+commuting with every base change.
 
 The proof applies the algebraic Grauert theorem for complexes
-(`HomologicalComplex.projective_homology_of_isLocallyConstant` and its companions) to the bounded
-complex `P` of finite projective `R`-modules computing the cohomology of every base change of `M`
-(`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback_of_compactSpace`).
+({name}`HomologicalComplex.projective_homology_of_isLocallyConstant` and its companions) to the
+bounded complex $`P` of finite projective $`R`-modules computing the cohomology of every base change
+of $`M`
+({name}`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback_of_compactSpace`).
 
-The base change isomorphisms above are stated as the existence of `R'`-linear equivalences, as in
-`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`. The fibres in the
-statements over all of `Spec R` are the concrete pullbacks
-`pullback (X ↘ Spec R) (Spec κ(p) ⟶ Spec R)`; the base change statements accept any pullback
-square. In degree zero, if `p ↦ dim_{κ(p)} H⁰(X_p, M_p)` is locally constant, the canonical map
-`TauCeti.AlgebraicGeometry.cohomologyBaseChange H M 0 : R' ⊗_R H⁰(X, M) ⟶ H⁰(Y, g^* M)` is
-bijective for every scalar extension `R → R'`
-(`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_isLocallyConstant`). Its proof
-shows that extension of scalars preserves the kernel of the Čech differential from degree zero
+The base change isomorphisms above are stated as the existence of $`R'`-linear equivalences, as in
+{name}`TauCeti.AlgebraicGeometry.exists_finite_projective_complex_cohomology_pullback`. The fibres
+in the statements over all of $`\operatorname{Spec} R` are the concrete pullbacks
+{name}`CategoryTheory.Limits.pullback` of $`X \to \operatorname{Spec} R` and
+$`\operatorname{Spec} κ(p) \longrightarrow \operatorname{Spec} R`; the base change statements accept
+any pullback square. In degree zero, if $`p \mapsto \dim_{\kappa(p)} H^0(X_p, M_p)` is locally
+constant, the canonical map
+{name}`TauCeti.AlgebraicGeometry.cohomologyBaseChange` in degree $`0`,
+$`R' \otimes_R H^0(X, M) \longrightarrow H^0(Y, g^* M)`, is bijective for every scalar extension
+$`R \to R'`
+({forward}`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_isLocallyConstant`). Its
+proof shows that extension of scalars preserves the kernel of the Čech differential from degree zero
 to degree one, and applies
-`TauCeti.AlgebraicGeometry.isIso_sectionsPullbackExtend_app_top_of_isIso_kernelComparison` and
-`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_isIso_sectionsPullbackExtend`.
+{name}`TauCeti.AlgebraicGeometry.isIso_sectionsPullbackExtend_app_top_of_isIso_kernelComparison` and
+{name}`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_isIso_sectionsPullbackExtend`.
 
 The same comparison gives cohomology and base change in degree zero over any Noetherian ring,
-reduced or not. If the base change map `κ(m) ⊗_R H⁰(X, M) ⟶ H⁰(X_m, M_m)` is surjective for
-every maximal ideal `m` of `R`, then `R' ⊗_R H⁰(X, M) ⟶ H⁰(Y, g^* M)` is bijective for every
-scalar extension `R → R'`
-(`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_forall_surjective`), and
-`H⁰(X, M)` is a projective `R`-module
-(`TauCeti.AlgebraicGeometry.projective_cohomology_zero_of_forall_surjective`). Here surjectivity on
-global sections is surjectivity of the kernel comparison of the Čech complex, hence of that of
-the finite projective complex `P`, which is the base change map on the kernel of its first
-differential (`ModuleCat.epi_kernelComparison_extendScalars_iff`); surjectivity at every closed
-point makes the cokernel of that differential projective
-(`LinearMap.projective_quotient_range_of_forall_surjective_tensorKer_residueField`), so that
+reduced or not. If the base change map
+$`\kappa(m) \otimes_R H^0(X, M) \longrightarrow H^0(X_m, M_m)` is surjective for every maximal ideal
+$`m` of $`R`, then $`R' \otimes_R H^0(X, M) \longrightarrow H^0(Y, g^* M)` is bijective for every
+scalar extension $`R \to R'`
+({forward}`TauCeti.AlgebraicGeometry.bijective_cohomologyBaseChange_zero_of_forall_surjective`), and
+$`H^0(X, M)` is a projective $`R`-module
+({forward}`TauCeti.AlgebraicGeometry.projective_cohomology_zero_of_forall_surjective`). Here
+surjectivity on global sections is surjectivity of the kernel comparison of the Čech complex, hence
+of that of the finite projective complex $`P`, which is the base change map on the kernel of its
+first differential ({name}`ModuleCat.epi_kernelComparison_extendScalars_iff`); surjectivity at every
+closed point makes the cokernel of that differential projective
+({name}`LinearMap.projective_quotient_range_of_forall_surjective_tensorKer_residueField`), so that
 extension of scalars preserves its kernel.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5, Corollary 2.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorems III.12.9 and III.12.11.
+* D. Mumford, _Abelian Varieties_, §5, Corollary 2.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorems III.12.9 and III.12.11.
 -/
 
 public section
@@ -96,7 +106,7 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
   (M : X.Modules) [M.IsQuasicoherent]
 
 omit [M.IsQuasicoherent] in
-/-- The fibre cohomology dimension, read on the complex `P`, is locally constant. -/
+/-- The fibre cohomology dimension, read on the complex {lean}`P`, is locally constant. -/
 private lemma isLocallyConstant_finrank_homology_extendScalars
     (P : CochainComplex (ModuleCat.{u} R) ℤ)
     (hPY : ∀ (R' : Type u) [CommRing R'] [Algebra R R'] (Y : Scheme.{u}) [Y.Over (Spec (.of R'))]
@@ -126,11 +136,11 @@ variable [IsNoetherianRing R] [IsReduced R] [CompactSpace X]
 
 include hM hfin h
 
-/-- **Grauert's theorem: cohomology is locally free.** Let `R` be a reduced Noetherian ring, `X`
-a quasi-compact scheme over `R` with affine diagonal and `M` a quasi-coherent sheaf on `X` with
-stalks flat over `R` and finitely generated cohomology. If `p ↦ dim_{κ(p)} Hⁿ(X_p, M_p)` is
-locally constant on `Spec R`, then `Hⁿ(X, M)` is a projective `R`-module; it is finite by
-hypothesis. -/
+/-- *Grauert's theorem: cohomology is locally free.* Let {lean}`R` be a reduced Noetherian ring,
+{lean}`X` a quasi-compact scheme over {lean}`R` with affine diagonal and {lean}`M` a quasi-coherent
+sheaf on {lean}`X` with stalks flat over {lean}`R` and finitely generated cohomology. If
+$`p \mapsto \dim_{\kappa(p)} H^n(X_p, M_p)` is locally constant on $`\operatorname{Spec} R`, then
+$`H^n(X, M)` is a projective {lean}`R`-module; it is finite by hypothesis. -/
 theorem projective_cohomology_of_isLocallyConstant_finrank_cohomology_fiber :
     Module.Projective R (Cohomology M n) := by
   obtain ⟨P, -, hP, hPX, hPY⟩ :=
@@ -146,9 +156,9 @@ theorem projective_cohomology_of_isLocallyConstant_finrank_cohomology_fiber :
   obtain ⟨e⟩ := hPX n
   exact Module.Projective.of_equiv e
 
-/-- **Grauert's theorem: the rank of cohomology.** Under the hypotheses of
-`projective_cohomology_of_isLocallyConstant_finrank_cohomology_fiber`, the rank of the locally
-free module `Hⁿ(X, M)` at `p` is `dim_{κ(p)} Hⁿ(X_p, M_p)`. -/
+/-- *Grauert's theorem: the rank of cohomology.* Under the hypotheses of
+{name}`projective_cohomology_of_isLocallyConstant_finrank_cohomology_fiber`, the rank of the locally
+free module $`H^n(X, M)` at {lean}`p` is $`\dim_{\kappa(p)} H^n(X_p, M_p)`. -/
 theorem rankAtStalk_cohomology_eq_finrank_cohomology_fiber (p : PrimeSpectrum R) :
     rankAtStalk (Cohomology M n) p = finrank p.asIdeal.ResidueField
       (Cohomology ((Scheme.Modules.pullback (pullback.fst (X ↘ Spec (.of R))
@@ -167,10 +177,10 @@ theorem rankAtStalk_cohomology_eq_finrank_cohomology_fiber (p : PrimeSpectrum R)
     (CochainComplex.prev ℤ n) (CochainComplex.next ℤ n)
     (isLocallyConstant_finrank_homology_extendScalars M P hPY h) p
 
-/-- **Grauert's theorem: cohomology commutes with base change.** Under the hypotheses of
-`projective_cohomology_of_isLocallyConstant_finrank_cohomology_fiber`, for every `R`-algebra `R'`
-and every base change `Y = X ×_R R'` with projection `g : Y ⟶ X`,
-`Hⁿ(Y, g^* M) ≅ R' ⊗_R Hⁿ(X, M)`. -/
+/-- *Grauert's theorem: cohomology commutes with base change.* Under the hypotheses of
+{name}`projective_cohomology_of_isLocallyConstant_finrank_cohomology_fiber`, for every
+{lean}`R`-algebra {lean}`R'` and every base change $`Y = X \times_R R'` with projection
+$`g : Y \longrightarrow X`, $`H^n(Y, g^* M) \cong R' \otimes_R H^n(X, M)`. -/
 theorem nonempty_linearEquiv_tensor_cohomology_pullback (R' : Type u) [CommRing R'] [Algebra R R']
     {Y : Scheme.{u}} [Y.Over (Spec (.of R'))] {g : Y ⟶ X}
     (H : IsPullback g (Y ↘ Spec (.of R')) (X ↘ Spec (.of R))
@@ -189,12 +199,13 @@ theorem nonempty_linearEquiv_tensor_cohomology_pullback (R' : Type u) [CommRing 
   exact ⟨(LinearEquiv.baseChange R R' _ _ e).symm ≪≫ₗ e'' ≪≫ₗ e'⟩
 
 omit h in
-/-- **Grauert's theorem: the previous cohomology commutes with base change.** Let `R` be a reduced
-Noetherian ring, `X` a quasi-compact scheme over `R` with affine diagonal and `M` a quasi-coherent
-sheaf on `X` with stalks flat over `R` and finitely generated cohomology. If
-`p ↦ dim_{κ(p)} Hⁿ⁺¹(X_p, M_p)` is locally constant on `Spec R`, then for every `R`-algebra `R'`
-and every base change `Y = X ×_R R'` with projection `g : Y ⟶ X`,
-`Hⁿ(Y, g^* M) ≅ R' ⊗_R Hⁿ(X, M)`. -/
+/-- *Grauert's theorem: the previous cohomology commutes with base change.* Let {lean}`R` be a
+reduced Noetherian ring, {lean}`X` a quasi-compact scheme over {lean}`R` with affine diagonal and
+{lean}`M` a quasi-coherent sheaf on {lean}`X` with stalks flat over {lean}`R` and finitely generated
+cohomology. If $`p \mapsto \dim_{\kappa(p)} H^{n+1}(X_p, M_p)` is locally constant on
+$`\operatorname{Spec} R`, then for every {lean}`R`-algebra {lean}`R'` and every base change
+$`Y = X \times_R R'` with projection $`g : Y \longrightarrow X`,
+$`H^n(Y, g^* M) \cong R' \otimes_R H^n(X, M)`. -/
 theorem nonempty_linearEquiv_tensor_cohomology_pullback_of_succ
     (h : IsLocallyConstant fun p : PrimeSpectrum R ↦ finrank p.asIdeal.ResidueField
       (Cohomology ((Scheme.Modules.pullback (pullback.fst (X ↘ Spec (.of R))
@@ -218,12 +229,13 @@ theorem nonempty_linearEquiv_tensor_cohomology_pullback_of_succ
   exact ⟨(LinearEquiv.baseChange R R' _ _ e).symm ≪≫ₗ e'' ≪≫ₗ e'⟩
 
 omit h in
-/-- **Grauert's theorem in degree zero: global sections are locally free.** Let `R` be a reduced
-Noetherian ring, `X` a quasi-compact scheme over `R` with affine diagonal and `M` a
-quasi-coherent sheaf on `X` with stalks flat over `R` and finitely generated cohomology. If
-`p ↦ dim_{κ(p)} H¹(X_p, M_p)` is locally constant on `Spec R`, for instance if `H¹` vanishes on
-every fibre, then `H⁰(X, M)` is a projective `R`-module; its formation commutes with every base
-change by `nonempty_linearEquiv_tensor_cohomology_pullback_of_succ`. -/
+/-- *Grauert's theorem in degree zero: global sections are locally free.* Let {lean}`R` be a reduced
+Noetherian ring, {lean}`X` a quasi-compact scheme over {lean}`R` with affine diagonal and {lean}`M`
+a quasi-coherent sheaf on {lean}`X` with stalks flat over {lean}`R` and finitely generated
+cohomology. If $`p \mapsto \dim_{\kappa(p)} H^1(X_p, M_p)` is locally constant on
+$`\operatorname{Spec} R`, for instance if $`H^1` vanishes on every fibre, then $`H^0(X, M)` is a
+projective {lean}`R`-module; its formation commutes with every base change by
+{name}`nonempty_linearEquiv_tensor_cohomology_pullback_of_succ`. -/
 theorem projective_cohomology_zero_of_isLocallyConstant_finrank_cohomology_one_fiber
     (h : IsLocallyConstant fun p : PrimeSpectrum R ↦ finrank p.asIdeal.ResidueField
       (Cohomology ((Scheme.Modules.pullback (pullback.fst (X ↘ Spec (.of R))
@@ -248,10 +260,10 @@ theorem projective_cohomology_zero_of_isLocallyConstant_finrank_cohomology_one_f
   exact Module.Flat.projective_of_finitePresentation
 
 omit h in
-/-- **Grauert's theorem in degree zero: the rank of global sections.** Under the hypotheses of
-`projective_cohomology_zero_of_isLocallyConstant_finrank_cohomology_one_fiber`, the rank of the
-locally free module `H⁰(X, M)` at `p` is `dim_{κ(p)} H⁰(X_p, M_p)`. In particular the function
-`p ↦ dim_{κ(p)} H⁰(X_p, M_p)` is locally constant. -/
+/-- *Grauert's theorem in degree zero: the rank of global sections.* Under the hypotheses of
+{name}`projective_cohomology_zero_of_isLocallyConstant_finrank_cohomology_one_fiber`, the rank of
+the locally free module $`H^0(X, M)` at {lean}`p` is $`\dim_{\kappa(p)} H^0(X_p, M_p)`. In
+particular the function $`p \mapsto \dim_{\kappa(p)} H^0(X_p, M_p)` is locally constant. -/
 theorem rankAtStalk_cohomology_zero_eq_finrank_cohomology_fiber
     (h : IsLocallyConstant fun p : PrimeSpectrum R ↦ finrank p.asIdeal.ResidueField
       (Cohomology ((Scheme.Modules.pullback (pullback.fst (X ↘ Spec (.of R))
@@ -294,11 +306,11 @@ private lemma isIso_kernelComparison_cech_of_isLocallyConstant
   have := hψ' R' (algebraMap R R')
   exact isIso_kernelComparison_cech_of_isIso_kernelComparison_ordered U M K ψ
 
-/-- **Grauert's theorem in degree zero, with the canonical map.** Let `X` be quasi-compact
-with affine diagonal over a reduced Noetherian ring `R`. For a quasi-coherent sheaf with
-`R`-flat stalks and finite cohomology, locally constant dimension of fibrewise global
-sections implies that the canonical map `R' ⊗_R H⁰(X, M) ⟶ H⁰(Y, g^* M)` is bijective for every
-scalar extension `R → R'`, where `Y = X ×_R R'`. -/
+/-- *Grauert's theorem in degree zero, with the canonical map.* Let {lean}`X` be quasi-compact with
+affine diagonal over a reduced Noetherian ring {lean}`R`. For a quasi-coherent sheaf with
+{lean}`R`-flat stalks and finite cohomology, locally constant dimension of fibrewise global sections
+implies that the canonical map $`R' \otimes_R H^0(X, M) \longrightarrow H^0(Y, g^* M)` is bijective
+for every scalar extension $`R \to R'`, where $`Y = X \times_R R'`. -/
 theorem bijective_cohomologyBaseChange_zero_of_isLocallyConstant
     {R : Type u} [CommRing R] [IsNoetherianRing R] [IsReduced R] {X : Scheme.{u}}
     [X.Over (Spec (.of R))] [CompactSpace X] [IsAffineHom (pullback.diagonal (terminal.from X))]
@@ -329,14 +341,14 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
 
 include hM hfin h
 
-/-- The comparison complex of cohomology and base change in degree zero. Under its hypotheses
-there are a finite ordered open cover `U` of `X` with affine finite intersections and a finite
-projective complex `K` with a quasi-isomorphism `ψ` to the ordered Čech complex of `M` for `U`,
-preserved by every extension of scalars, such that the base change maps
-`κ(m) ⊗[R] ker d → ker (κ(m) ⊗ d)` on the kernel of the differential `d` of `K` from degree zero
-to degree one are surjective at every maximal ideal `m`. Indeed, surjectivity of the base change
-map on `H⁰` to the fibre is that of the kernel comparison of the Čech complex, hence of that of
-`K`, which is this base change map on kernels. -/
+/-- The comparison complex of cohomology and base change in degree zero. Under its hypotheses there
+are a finite ordered open cover $`U` of {lean}`X` with affine finite intersections and a finite
+projective complex $`K` with a quasi-isomorphism $`\psi` to the ordered Čech complex of {lean}`M`
+for $`U`, preserved by every extension of scalars, such that the base change maps
+$`\kappa(m) \otimes_{R} \ker d \to \ker (\kappa(m) \otimes d)` on the kernel of the differential
+$`d` of $`K` from degree zero to degree one are surjective at every maximal ideal $`m`. Indeed,
+surjectivity of the base change map on $`H^0` to the fibre is that of the kernel comparison of the
+Čech complex, hence of that of $`K`, which is this base change map on kernels. -/
 private lemma exists_finite_projective_complex_forall_surjective_tensorKer :
     ∃ (ι : Type u) (_ : Finite ι) (_ : LinearOrder ι) (U : ι → X.Opens)
       (_ : ∀ s : Finset ι, s.Nonempty → IsAffineOpen (s.inf U)) (_ : ⨆ i, U i = ⊤)
@@ -360,12 +372,13 @@ private lemma exists_finite_projective_complex_forall_surjective_tensorKer :
     ((epi_kernelComparison_cech_iff_epi_kernelComparison_ordered (R' := I.ResidueField)
       U M K ψ).1 ‹_›)
 
-/-- **Cohomology and base change in degree zero.** Let `R` be a Noetherian ring, `X` a
-quasi-compact scheme over `R` with affine diagonal and `M` a quasi-coherent sheaf on `X` with
-stalks flat over `R` and finitely generated cohomology. If for every maximal ideal `m` of `R` the
-base change map `κ(m) ⊗_R H⁰(X, M) ⟶ H⁰(X_m, M_m)` to the fibre is surjective, then the base
-change map `R' ⊗_R H⁰(X, M) ⟶ H⁰(Y, g^* M)` is bijective for every scalar extension `R → R'`,
-where `Y = X ×_R R'`. -/
+/-- *Cohomology and base change in degree zero.* Let {lean}`R` be a Noetherian ring, {lean}`X` a
+quasi-compact scheme over {lean}`R` with affine diagonal and {lean}`M` a quasi-coherent sheaf on
+{lean}`X` with stalks flat over {lean}`R` and finitely generated cohomology. If for every maximal
+ideal $`m` of {lean}`R` the base change map
+$`\kappa(m) \otimes_R H^0(X, M) \longrightarrow H^0(X_m, M_m)` to the fibre is surjective, then the
+base change map $`R' \otimes_R H^0(X, M) \longrightarrow H^0(Y, g^* M)` is bijective for every
+scalar extension $`R \to R'`, where $`Y = X \times_R R'`. -/
 theorem bijective_cohomologyBaseChange_zero_of_forall_surjective
     {R' : Type u} [CommRing R'] [Algebra R R'] {Y : Scheme.{u}} [Y.Over (Spec (.of R'))]
     {g : Y ⟶ X} (H : IsPullback g (Y ↘ Spec (.of R')) (X ↘ Spec (.of R))
@@ -384,9 +397,9 @@ theorem bijective_cohomologyBaseChange_zero_of_forall_surjective
   have := isIso_sectionsPullbackExtend_app_top_of_isIso_kernelComparison H U M hU hcover
   exact bijective_cohomologyBaseChange_zero_of_isIso_sectionsPullbackExtend H M
 
-/-- **Cohomology and base change in degree zero: global sections are locally free.** Under the
-hypotheses of `bijective_cohomologyBaseChange_zero_of_forall_surjective`, `H⁰(X, M)` is a
-projective `R`-module. -/
+/-- *Cohomology and base change in degree zero: global sections are locally free.* Under the
+hypotheses of {name}`bijective_cohomologyBaseChange_zero_of_forall_surjective`, $`H^0(X, M)` is a
+projective {lean}`R`-module. -/
 theorem projective_cohomology_zero_of_forall_surjective :
     Module.Projective R (Cohomology M 0) := by
   obtain ⟨ι, _, _, U, hU, hcover, K, _, ψ, _, hK, -, hs⟩ :=

@@ -9,25 +9,28 @@ public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Presheaf
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Opens
 public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
 import TauCeti.Algebra.Homology.HomologicalComplex.PresheafOfModules
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalars on higher direct image presheaves
 
-For `f : X ⟶ Y`, derived pushforward with values in module presheaves carries
-multiplication by the pullback of a global function to multiplication by its
-restriction. The result is
-`Scheme.Hom.higherDirectImagePresheaf_map_globalSectionsSmul_app`.
+For $`f : X \longrightarrow Y`, derived pushforward with values in module presheaves carries
+multiplication by the pullback of a global function to multiplication by its restriction. The result
+is
+{forward (full := AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheaf_map_globalSectionsSmul_app)}`Scheme.Hom.higherDirectImagePresheaf_map_globalSectionsSmul_app`.
 
-This computes the scalar action on the module presheaf whose sheafification is
-`Rⁿ f_* M`. Under the identification of its sections over `U` with `Hⁿ(f⁻¹ U, M)`, the
-action of a global function `r` on `Y` is the action of its pullback `f^* r` on cohomology
-through coefficient multiplication
-(`Scheme.Hom.higherDirectImagePresheafToPresheafIso_hom_app_smul`). This is how localization
-criteria for cohomology apply to higher direct images.
+This computes the scalar action on the module presheaf whose sheafification is $`R^n f_* M`. Under
+the identification of its sections over $`U` with $`H^n(f^{-1} U, M)`, the action of a global
+function $`r` on $`Y` is the action of its pullback $`f^* r` on cohomology through coefficient
+multiplication
+({forward (full := AlgebraicGeometry.Scheme.Hom.higherDirectImagePresheafToPresheafIso_hom_app_smul)}`Scheme.Hom.higherDirectImagePresheafToPresheafIso_hom_app_smul`).
+This is how localization criteria for cohomology apply to higher direct images.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Propositions 8.1 and 8.5.
+* R. Hartshorne, _Algebraic Geometry_, III, Propositions 8.1 and 8.5.
 -/
 
 public section
@@ -81,9 +84,9 @@ lemma higherDirectImagePresheaf_map_globalSectionsSmul_app (M : X.Modules) (n : 
   rw [pushforward_map_globalSectionsSmul, globalSectionsSmul_app]
   exact ((pushforward f).obj (P.cocomplex.X n)).smul_apply _ _
 
-/-- Under the identification of the sections over `U` of the derived module presheaf with
-`Hⁿ(f⁻¹ U, M)`, multiplication by the restriction of a global function `r` on `Y` is
-multiplication by its pullback `f^* r`, acting on cohomology through `M`. -/
+/-- Under the identification of the sections over {lean}`U` of the derived module presheaf with
+$`H^n(f^{-1} U, M)`, multiplication by the restriction of a global function {lean}`r` on {lean}`Y`
+is multiplication by its pullback $`f^* r`, acting on cohomology through {lean}`M`. -/
 -- The cohomology presheaf evaluated at `U` is the cohomology of `f⁻¹ U`; typeclass search does not
 -- unfold this identification to find the module structure over global functions.
 -- Apply before simp normalizes the source and target presheaf section types.

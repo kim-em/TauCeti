@@ -6,47 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Excision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective line-bundle classes
 
-On an integral scheme `X`, the line-bundle classes `[𝒪_X(D)]` of effective Cartier divisors `D`
-form an additive submonoid `X.effectiveClasses` of the Picard group, written additively as
-`Additive (LineBundleClass X)`. On a projective surface this monoid is the object on which
-intersection-theoretic positivity statements are phrased, such as the effective-class condition
-in the definition of a Cremona isometry of a rational surface, or the reduction of an effective
-class along the curves it meets negatively.
+On an integral scheme $`X`, the line-bundle classes $`[\mathcal{O}_X(D)]` of effective Cartier
+divisors $`D` form an additive submonoid {forward}`AlgebraicGeometry.Scheme.effectiveClasses` of
+$`X` in the Picard group, written additively as {name}`Additive` applied to
+$`\operatorname{LineBundleClass}(X)`. On a projective surface this monoid is the object on which
+intersection-theoretic positivity statements are phrased, such as the effective-class condition in
+the definition of a Cremona isometry of a rational surface, or the reduction of an
+effective class along the curves it meets negatively.
 
-On a Noetherian integral scheme with factorial local rings, Cartier and Weil divisors agree, and
-the effective classes are the classes of the nonnegative Weil divisors
-(`AlgebraicGeometry.Scheme.mem_effectiveClasses_iff_exists_weilDivisor`). In particular the class
-of every prime divisor is effective, and the effective classes generate the Picard group
-(`AlgebraicGeometry.Scheme.closure_effectiveClasses`).
+On a Noetherian integral scheme with factorial local rings, Cartier and Weil divisors agree, and the
+effective classes are the classes of the nonnegative Weil divisors
+({forward}`AlgebraicGeometry.Scheme.mem_effectiveClasses_iff_exists_weilDivisor`). In particular the
+class of every prime divisor is effective, and the effective classes generate the Picard group
+({forward}`AlgebraicGeometry.Scheme.closure_effectiveClasses`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.effectiveClasses X`: the submonoid of classes of effective Cartier
-  divisors.
-* `AlgebraicGeometry.Scheme.mem_effectiveClasses`: membership through an effective Cartier
-  divisor; `AlgebraicGeometry.Scheme.ofMul_inv_mk_toInvertibleSheaf_mem_effectiveClasses`: the
-  class `[𝒪_X(C)] = [ℐ_C]⁻¹` of an effective Cartier subscheme `C` is effective.
-* `AlgebraicGeometry.Scheme.mem_effectiveClasses_iff_exists_weilDivisor`: on a Noetherian
+* {forward}`AlgebraicGeometry.Scheme.effectiveClasses` of $`X`: the submonoid of classes of
+  effective Cartier divisors.
+* {forward}`AlgebraicGeometry.Scheme.mem_effectiveClasses`: membership through an effective Cartier
+  divisor; {forward}`AlgebraicGeometry.Scheme.ofMul_inv_mk_toInvertibleSheaf_mem_effectiveClasses`:
+  the class $`[\mathcal{O}_X(C)] = [\mathcal{I}_C]^{-1}` of an effective Cartier subscheme $`C` is
+  effective.
+* {forward}`AlgebraicGeometry.Scheme.mem_effectiveClasses_iff_exists_weilDivisor`: on a Noetherian
   integral scheme with factorial local rings, the effective classes are the classes of the
   nonnegative Weil divisors.
-* `AlgebraicGeometry.Scheme.ofMul_primeDivisorClass_mem_effectiveClasses`: the class of a prime
-  divisor is effective.
-* `AlgebraicGeometry.Scheme.closure_effectiveClasses`: the effective classes generate the Picard
-  group.
+* {forward}`AlgebraicGeometry.Scheme.ofMul_primeDivisorClass_mem_effectiveClasses`: the class of a
+  prime divisor is effective.
+* {forward}`AlgebraicGeometry.Scheme.closure_effectiveClasses`: the effective classes generate the
+  Picard group.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 6 (Proposition 6.11 and the
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 6 (Proposition 6.11 and the
   correspondence between Cartier divisors and invertible sheaves).
 * H. Sakai, *Rational surfaces associated with affine root systems and geometry of the Painlevé
   equations*, Comm. Math. Phys. 220 (2001), §4, for the effective-class condition defining
   Cremona isometries.
-* The effective-class submonoid and its Weil-divisor description are adapted from
-  [QPainleve's effective Picard classes](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/LineBundle/EffectiveClass.lean)
+* The effective-class submonoid and its Weil-divisor description are adapted from [QPainleve's
+  effective Picard
+  classes](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/LineBundle/EffectiveClass.lean)
   (Apache-2.0).
 -/
 
@@ -63,9 +69,9 @@ namespace AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u}) [IsIntegral X]
 
-/-- The **effective classes** of an integral scheme `X`: the additive submonoid of the Picard
-group `Additive (LineBundleClass X)` formed by the classes `[𝒪_X(D)]` of effective Cartier
-divisors `D`. -/
+/-- The *effective classes* of an integral scheme {lean}`X`: the additive submonoid of the Picard
+group {lean}`Additive (LineBundleClass X)` formed by the classes $`[\mathcal{O}_X(D)]` of effective
+Cartier divisors $`D`. -/
 def effectiveClasses : AddSubmonoid (Additive (LineBundleClass X)) :=
   (effectiveSubmonoid X).map toLineBundleClassHom
 
@@ -85,14 +91,15 @@ theorem ofMul_toLineBundleClass_mem_effectiveClasses
     (hD : D.IsEffective) : Additive.ofMul D.toLineBundleClass ∈ X.effectiveClasses :=
   mem_effectiveClasses.mpr ⟨D, hD, rfl⟩
 
-/-- The class `[𝒪_X(C)] = [ℐ_C]⁻¹` of an effective Cartier subscheme `C = V(ℐ_C)` is effective. -/
+/-- The class $`[\mathcal{O}_X(C)] = [\mathcal{I}_C]^{-1}` of an effective Cartier subscheme
+$`C = V(\mathcal{I}_C)` is effective. -/
 theorem ofMul_inv_mk_toInvertibleSheaf_mem_effectiveClasses {I : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) :
     Additive.ofMul (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹ ∈ X.effectiveClasses := by
   rw [← hI.toLineBundleClass_toCartierDivisor]
   exact ofMul_toLineBundleClass_mem_effectiveClasses hI.isEffective_toCartierDivisor
 
-/-- The class of the prime divisor `closure {η}` is effective. -/
+/-- The class of the prime divisor {lean}`closure {η}` is effective. -/
 @[simp]
 theorem ofMul_primeDivisorClass_mem_effectiveClasses [IsLocallyNoetherian X]
     [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)] (η : CodimensionOnePoint X) :

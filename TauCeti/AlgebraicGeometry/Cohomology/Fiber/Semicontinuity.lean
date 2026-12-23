@@ -21,47 +21,54 @@ import TauCeti.AlgebraicGeometry.Modules.BaseStalk
 import TauCeti.AlgebraicGeometry.Modules.Restriction.FinitePresentation
 import TauCeti.AlgebraicGeometry.Modules.Restriction.Stalk
 import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semicontinuity of fibre cohomology over a locally Noetherian base
 
-Let `f : X ⟶ S` be a proper morphism to a locally Noetherian scheme and `M` a coherent sheaf on
-`X` that is flat over `S`: each stalk `M_x` is flat over the local ring `𝒪_{S, f x}`, acting
-through the stalk map of `f`. This holds for instance when `f` is flat and `M` is locally free of
-finite rank. Then for every `n` the function `s ↦ dim_{κ(s)} Hⁿ(X_s, M_s)` on `S` is upper
-semicontinuous (`AlgebraicGeometry.Scheme.Hom.upperSemicontinuous_fiberCohomologyFinrank`). If
-the cohomology of every fibre vanishes in degrees `≥ n`, the Euler characteristic
-`s ↦ χ(X_s, M_s) = ∑_{i < n} (-1)ⁱ dim_{κ(s)} Hⁱ(X_s, M_s)` is locally constant on `S`
-(`AlgebraicGeometry.Scheme.Hom.isLocallyConstant_eulerCharBelow_fiber`). Here
-`X_s = X ×_S Spec κ(s)` is the scheme-theoretic fibre `f.fiber s`.
+Let $`f : X \longrightarrow S` be a proper morphism to a locally Noetherian scheme and $`M` a
+coherent sheaf on $`X` that is flat over $`S`: each stalk $`M_x` is flat over the local ring
+$`\mathcal{O}_{S, f x}`, acting through the stalk map of $`f`. This holds for instance when $`f` is
+flat and $`M` is locally free of finite rank. Then for every $`n` the function
+$`s \mapsto \dim_{\kappa(s)} H^n(X_s, M_s)` on $`S` is upper semicontinuous
+({forward}`AlgebraicGeometry.Scheme.Hom.upperSemicontinuous_fiberCohomologyFinrank`). If the
+cohomology of every fibre vanishes in degrees $`\ge n`, the Euler characteristic
+$`s \mapsto \chi(X_s, M_s) = \sum_{i < n} (-1)^i \dim_{\kappa(s)} H^i(X_s, M_s)` is locally constant
+on $`S` ({forward}`AlgebraicGeometry.Scheme.Hom.isLocallyConstant_eulerCharBelow_fiber`). Here
+$`X_s = X \times_S \operatorname{Spec} \kappa(s)` is the scheme-theoretic fibre
+{name}`AlgebraicGeometry.Scheme.Hom.fiber` of $`f` at $`s`.
 
 Over an affine base these are the semicontinuity theorem
-`TauCeti.AlgebraicGeometry.upperSemicontinuous_finrank_cohomology_fiber` and its Euler
-characteristic companion `TauCeti.AlgebraicGeometry.isLocallyConstant_eulerCharBelow_fiber`.
-Both conclusions are local on `S`. Over an affine open `U ≅ Spec R` of `S`, the restriction of
-`f` to `f⁻¹ U` is a base change of `f`
-(`AlgebraicGeometry.IsAffineOpen.isPullback_morphismRestrict_isoSpec`), so its fibres are those of
-`f` over the points of `U` (`CategoryTheory.IsPullback.fiberCohomologyFinrank_baseChange`); it is
-proper over the Noetherian ring `R`. The restriction of `M` is flat over `R`, because `R ⟶ 𝒪_{S,s}`
-is a localization and the stalks of the restriction are those of `M`
-(`AlgebraicGeometry.Scheme.Modules.restrictStalkAddEquiv_stalkMap_smul`). It has finitely
-generated cohomology (`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProper`), and its
-fibres are the concrete fibres of the affine statements
-(`AlgebraicGeometry.Scheme.Modules.fiberCohomologyFinrank_eq_finrank_cohomology_pullback`).
+{name}`TauCeti.AlgebraicGeometry.upperSemicontinuous_finrank_cohomology_fiber` and its Euler
+characteristic companion {name}`TauCeti.AlgebraicGeometry.isLocallyConstant_eulerCharBelow_fiber`.
+Both conclusions are local on $`S`. Over an affine open $`U \cong \operatorname{Spec} R` of $`S`,
+the restriction of $`f` to $`f^{-1} U` is a base change of $`f`
+({name}`AlgebraicGeometry.IsAffineOpen.isPullback_morphismRestrict_isoSpec`), so its fibres are
+those of $`f` over the points of $`U`
+({name}`CategoryTheory.IsPullback.fiberCohomologyFinrank_baseChange`); it is proper over the
+Noetherian ring $`R`. The restriction of $`M` is flat over $`R`, because
+$`R \longrightarrow \mathcal{O}_{S,s}` is a localization and the stalks of the restriction are those
+of $`M` ({name}`AlgebraicGeometry.Scheme.Modules.restrictStalkAddEquiv_stalkMap_smul`). It has
+finitely generated cohomology
+({name}`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProper`), and its fibres are the
+concrete fibres of the affine statements
+({name}`AlgebraicGeometry.Scheme.Modules.fiberCohomologyFinrank_eq_finrank_cohomology_pullback`).
 Semicontinuity then descends from the affine charts through
-`AlgebraicGeometry.Scheme.Hom.upperSemicontinuous_fiberCohomologyFinrank_iff_openCover`.
+{name}`AlgebraicGeometry.Scheme.Hom.upperSemicontinuous_fiberCohomologyFinrank_iff_openCover`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.upperSemicontinuous_fiberCohomologyFinrank`: the semicontinuity
-  theorem over a locally Noetherian base;
-* `AlgebraicGeometry.Scheme.Hom.isLocallyConstant_eulerCharBelow_fiber`: local constancy of the
-  Euler characteristic of the fibres over a locally Noetherian base.
+* {forward}`AlgebraicGeometry.Scheme.Hom.upperSemicontinuous_fiberCohomologyFinrank`: the
+  semicontinuity theorem over a locally Noetherian base;
+* {forward}`AlgebraicGeometry.Scheme.Hom.isLocallyConstant_eulerCharBelow_fiber`: local constancy of
+  the Euler characteristic of the fibres over a locally Noetherian base.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem III.12.8.
-* D. Mumford, *Abelian Varieties*, §5, Corollaries (a) and (b).
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem III.12.8.
+* D. Mumford, _Abelian Varieties_, §5, Corollaries (a) and (b).
 * [The Stacks Project, Lemma 0BDN](https://stacks.math.columbia.edu/tag/0BDN), semicontinuity,
   and [Lemma 0B9T](https://stacks.math.columbia.edu/tag/0B9T), the Euler characteristic.
 -/
@@ -77,9 +84,9 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- For a scheme `Y` over `Spec R` and a prime `q` of `R`, the projection to `Y` from the base
-change of `Y` to the residue field `κ(q)`: the concrete fibre of the affine semicontinuity
-theorems. -/
+/-- For a scheme {lean}`Y` over $`\operatorname{Spec} R` and a prime {lean}`q` of {lean}`R`, the
+projection to {lean}`Y` from the base change of {lean}`Y` to the residue field $`\kappa(q)`: the
+concrete fibre of the affine semicontinuity theorems. -/
 private abbrev primeFiberι {R : Type u} [CommRing R] (Y : Scheme.{u}) [Y.Over (Spec (.of R))]
     (q : PrimeSpectrum R) :
     pullback (Y ↘ Spec (.of R))
@@ -92,13 +99,14 @@ section Chart
 
 variable {U : S.Opens} (hU : IsAffineOpen U)
 
-/-- The restriction of `f` over an affine open `U` of `S`, as a morphism to `Spec Γ(S, U)`. -/
+/-- The restriction of {lean}`f` over an affine open {lean}`U` of {lean}`S`, as a morphism to
+{lean}`Spec Γ(S, U)`. -/
 private abbrev chart : (f ⁻¹ᵁ U).toScheme ⟶ Spec (.of Γ(S, U)) :=
   f ∣_ U ≫ hU.isoSpec.hom
 
-/-- Through the chart of `f` over an affine open `U`, an element of `Γ(S, U)` maps to the local ring
-of `f⁻¹ U` at `y` as its germ at `f y`, pulled back along the stalk maps of `f` and of the
-inclusion `f⁻¹ U ⟶ X`. -/
+/-- Through the chart of {lean}`f` over an affine open {lean}`U`, an element of $`\Gamma(S, U)` maps
+to the local ring of $`f^{-1} U` at {lean}`y` as its germ at $`f(y)`, pulled back along the stalk
+maps of {lean}`f` and of the inclusion $`f^{-1} U \longrightarrow X`. -/
 private lemma baseRingToStalk_chart (y : (f ⁻¹ᵁ U).toScheme) :
     letI : (f ⁻¹ᵁ U).toScheme.Over (Spec (.of Γ(S, U))) := ⟨chart f hU⟩
     Scheme.baseRingToStalk Γ(S, U) (f ⁻¹ᵁ U).toScheme y =
@@ -141,8 +149,9 @@ private lemma baseRingToStalk_chart (y : (f ⁻¹ᵁ U).toScheme) :
   rw [Scheme.baseRingToStalk_apply, Scheme.Modules.baseRingToGlobalSections_apply]
   exact ConcreteCategory.congr_hom hmor a
 
-/-- Over an affine open `U`, if the stalks of `M` are flat over the local rings of `S`, then the
-stalks of the restriction of `M` to `f⁻¹ U` are flat over `Γ(S, U)`. -/
+/-- Over an affine open {lean}`U`, if the stalks of {lean}`M` are flat over the local rings of
+{lean}`S`, then the stalks of the restriction of {lean}`M` to $`f^{-1} U` are flat over
+$`\Gamma(S, U)`. -/
 private lemma flat_stalk_chart (M : X.Modules)
     (hM : ∀ x : X, letI := Module.compHom (M.presheaf.stalk x) (f.stalkMap x).hom
       Module.Flat (S.presheaf.stalk (f x)) (M.presheaf.stalk x))
@@ -174,8 +183,8 @@ private lemma flat_stalk_chart (M : X.Modules)
 
 variable [QuasiCompact f] [QuasiSeparated f] (M : X.Modules) [M.IsQuasicoherent]
 
-/-- The fibre cohomology finranks of the restriction of `M` over an affine open `U` are those of
-`M` at the corresponding points of `U`. -/
+/-- The fibre cohomology finranks of the restriction of {lean}`M` over an affine open {lean}`U` are
+those of {lean}`M` at the corresponding points of {lean}`U`. -/
 private lemma fiberCohomologyFinrank_chart (n : ℕ) (q : Spec (.of Γ(S, U))) :
     Scheme.Modules.fiberCohomologyFinrank (M.restrict (f ⁻¹ᵁ U).ι) (chart f hU) n q =
       Scheme.Modules.fiberCohomologyFinrank M f n (hU.fromSpec q) := by
@@ -183,8 +192,9 @@ private lemma fiberCohomologyFinrank_chart (n : ℕ) (q : Spec (.of Γ(S, U))) :
     ((Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ U).ι).app M)]
   exact (hU.isPullback_morphismRestrict_isoSpec f).fiberCohomologyFinrank_baseChange M n q
 
-/-- The cohomology of the restriction of `M` over an affine open `U` on its fibres vanishes
-exactly where that of `M` vanishes on the fibres at the corresponding points of `U`. -/
+/-- The cohomology of the restriction of {lean}`M` over an affine open {lean}`U` on its fibres
+vanishes exactly where that of {lean}`M` vanishes on the fibres at the corresponding points of
+{lean}`U`. -/
 private lemma subsingleton_cohomology_fiber_chart (n : ℕ) (q : Spec (.of Γ(S, U))) :
     Subsingleton (Cohomology ((Scheme.Modules.pullback ((chart f hU).fiberι q)).obj
         (M.restrict (f ⁻¹ᵁ U).ι)) n) ↔
@@ -200,8 +210,8 @@ private lemma subsingleton_cohomology_fiber_chart (n : ℕ) (q : Spec (.of Γ(S,
 
 end Chart
 
-/-- The truncated Euler characteristic of `M` on the fibre of `f` at `s` is the alternating sum of
-the fibre cohomology finranks. -/
+/-- The truncated Euler characteristic of {lean}`M` on the fibre of {lean}`f` at {lean}`s` is the
+alternating sum of the fibre cohomology finranks. -/
 private lemma eulerCharBelow_fiber_eq_sum (M : X.Modules) (n : ℕ) (s : S) :
     letI := f.fiberOverSpecResidueField s
     Scheme.Modules.eulerCharBelow (S.residueField s) (f.fiber s)
@@ -216,8 +226,8 @@ variable [IsProper f] [IsLocallyNoetherian S] (M : X.Modules) [M.IsFinitePresent
     Module.Flat (S.presheaf.stalk (f x)) (M.presheaf.stalk x))
 
 include hM in
-/-- Over an affine open `U` of `S`, the restriction of `M` to `f⁻¹ U`, a scheme over
-`Spec Γ(S, U)`, satisfies the hypotheses of the affine semicontinuity theorems. -/
+/-- Over an affine open {lean}`U` of {lean}`S`, the restriction of {lean}`M` to $`f^{-1} U`, a
+scheme over {lean}`Spec Γ(S, U)`, satisfies the hypotheses of the affine semicontinuity theorems. -/
 private lemma chart_hypotheses {U : S.Opens} (hU : IsAffineOpen U) :
     letI : (f ⁻¹ᵁ U).toScheme.Over (Spec (.of Γ(S, U))) := ⟨chart f hU⟩
     IsNoetherianRing Γ(S, U) ∧ IsProper ((f ⁻¹ᵁ U).toScheme ↘ Spec (.of Γ(S, U))) ∧
@@ -240,8 +250,8 @@ private lemma chart_hypotheses {U : S.Opens} (hU : IsAffineOpen U) :
     Scheme.Modules.finite_cohomology_of_isProper Γ(S, U) _⟩
 
 include hM in
-/-- Over an affine open `U` of `S`, the fibre cohomology finranks of `M` are upper semicontinuous
-on `Spec Γ(S, U) ≅ U`. -/
+/-- Over an affine open {lean}`U` of {lean}`S`, the fibre cohomology finranks of {lean}`M` are upper
+semicontinuous on {lean}`Spec Γ(S, U) ≅ U`. -/
 private lemma upperSemicontinuous_fiberCohomologyFinrank_fromSpec {U : S.Opens}
     (hU : IsAffineOpen U) (n : ℕ) :
     UpperSemicontinuous fun q : Spec (.of Γ(S, U)) ↦
@@ -260,11 +270,12 @@ private lemma upperSemicontinuous_fiberCohomologyFinrank_fromSpec {U : S.Opens}
   exact upperSemicontinuous_finrank_cohomology_fiber _ hN hfin n
 
 include hM in
-/-- **The semicontinuity theorem over a locally Noetherian base.** Let `f : X ⟶ S` be a proper
-morphism to a locally Noetherian scheme and `M` a coherent sheaf on `X` that is flat over `S`, in
-that each stalk `M_x` is flat over `𝒪_{S, f x}`; for instance `f` flat and `M` locally free of
-finite rank. Then for every `n`, the dimension `s ↦ dim_{κ(s)} Hⁿ(X_s, M_s)` of the cohomology of
-`M` on the fibres of `f` is an upper semicontinuous function on `S`. -/
+/-- *The semicontinuity theorem over a locally Noetherian base.* Let $`f : X \longrightarrow S` be a
+proper morphism to a locally Noetherian scheme and {lean}`M` a coherent sheaf on {lean}`X` that is
+flat over {lean}`S`, in that each stalk $`M_x` is flat over $`\mathcal{O}_{S, f x}`; for instance
+{lean}`f` flat and {lean}`M` locally free of finite rank. Then for every {lean}`n`, the dimension
+$`s \mapsto \dim_{\kappa(s)} H^n(X_s, M_s)` of the cohomology of {lean}`M` on the fibres of
+{lean}`f` is an upper semicontinuous function on {lean}`S`. -/
 theorem upperSemicontinuous_fiberCohomologyFinrank (n : ℕ) :
     UpperSemicontinuous (Scheme.Modules.fiberCohomologyFinrank M f n) := by
   refine (upperSemicontinuous_fiberCohomologyFinrank_iff_openCover f M S.directedAffineCover
@@ -284,8 +295,9 @@ theorem upperSemicontinuous_fiberCohomologyFinrank (n : ℕ) :
   exact (congrArg UpperSemicontinuous heq).mp h
 
 include hM in
-/-- Over an affine open `U` of `S`, the Euler characteristic of the fibres of `M` is locally
-constant on `Spec Γ(S, U) ≅ U`, provided the fibre cohomology vanishes in degrees `≥ n`. -/
+/-- Over an affine open {lean}`U` of {lean}`S`, the Euler characteristic of the fibres of {lean}`M`
+is locally constant on {lean}`Spec Γ(S, U) ≅ U`, provided the fibre cohomology vanishes in degrees
+$`\ge n`. -/
 private lemma isLocallyConstant_eulerCharBelow_fiber_fromSpec {U : S.Opens}
     (hU : IsAffineOpen U) (n : ℕ)
     (hn : ∀ (s : S) (m : ℕ), n ≤ m →
@@ -315,13 +327,13 @@ private lemma isLocallyConstant_eulerCharBelow_fiber_fromSpec {U : S.Opens}
   exact TauCeti.AlgebraicGeometry.isLocallyConstant_eulerCharBelow_fiber _ hN hfin n hn'
 
 include hM in
-/-- **Local constancy of the Euler characteristic over a locally Noetherian base.** Let
-`f : X ⟶ S` be a proper morphism to a locally Noetherian scheme and `M` a coherent sheaf on `X`
-that is flat over `S`, in that each stalk `M_x` is flat over `𝒪_{S, f x}`; for instance `f` flat
-and `M` locally free of finite rank. If the cohomology of `M` on every fibre of `f` vanishes in
-degrees `≥ n`, then the Euler characteristic
-`s ↦ χ(X_s, M_s) = ∑_{i < n} (-1)ⁱ dim_{κ(s)} Hⁱ(X_s, M_s)` of the fibres is a locally constant
-function on `S`. -/
+/-- *Local constancy of the Euler characteristic over a locally Noetherian base.* Let
+$`f : X \longrightarrow S` be a proper morphism to a locally Noetherian scheme and {lean}`M` a
+coherent sheaf on {lean}`X` that is flat over {lean}`S`, in that each stalk $`M_x` is flat over
+$`\mathcal{O}_{S, f x}`; for instance {lean}`f` flat and {lean}`M` locally free of finite rank. If
+the cohomology of {lean}`M` on every fibre of {lean}`f` vanishes in degrees $`\ge n`, then the Euler
+characteristic $`s \mapsto \chi(X_s, M_s) = \sum_{i < n} (-1)^i \dim_{\kappa(s)} H^i(X_s, M_s)` of
+the fibres is a locally constant function on {lean}`S`. -/
 theorem isLocallyConstant_eulerCharBelow_fiber (n : ℕ)
     (hn : ∀ (s : S) (m : ℕ), n ≤ m →
       Subsingleton (Cohomology ((Scheme.Modules.pullback (f.fiberι s)).obj M) m)) :

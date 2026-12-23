@@ -15,42 +15,49 @@ import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.TwistingSheaf
 import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.Vanishing
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Quasicoherent
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler characteristics of the twisting sheaves on projective space
 
-Let `M` be a vector space over a field `k` with a basis of `n + 2` elements, so that
-`ℙ = Proj (Sym M)` is projective space of dimension `n + 1 ≥ 1`. For every integer `m`,
+Let $`M` be a vector space over a field $`k` with a basis of $`n + 2` elements, so that
+$`\mathbb{P} = \operatorname{Proj}(\operatorname{Sym} M)` is projective space of dimension
+$`n + 1 \ge 1`. For every integer $`m`,
 
-`χ(ℙ, 𝒪(m)) = Ring.choose (m + n + 1) (n + 1)`,
+$`\chi(\mathbb{P}, \mathcal{O}(m)) = \binom{m + n + 1}{n + 1}` (a binomial coefficient
+{name}`Ring.choose`),
 
-the binomial coefficient `binom(m + n + 1, n + 1)` extended to all integers `m`. For `m ≥ 0` the
-only contribution is `H⁰`, of dimension the number of monomials of degree `m`. For `m ≤ -n - 2`
-the only contribution is the top cohomology `H^{n+1}`, whose dimension is the number of Laurent
-monomials of degree `m` all of whose exponents are negative; subtracting each exponent from `-1`
-identifies these with the ordinary monomials of degree `-m - n - 2`. All the cohomology vanishes
-in between. On the projective plane this is the quadratic formula
-`2 χ(ℙ², 𝒪(m)) = (m + 1)(m + 2)`.
+the binomial coefficient $`\operatorname{binom}(m + n + 1, n + 1)` extended to all integers $`m`.
+For $`m \ge 0` the only contribution is $`H^0`, of dimension the number of monomials of degree $`m`.
+For $`m \le -n - 2` the only contribution is the top cohomology $`H^{n+1}`, whose dimension is the
+number of Laurent monomials of degree $`m` all of whose exponents are negative; subtracting each
+exponent from $`-1` identifies these with the ordinary monomials of degree $`-m - n - 2`. All the
+cohomology vanishes in between. On the projective plane this is the quadratic formula
+$`2 \chi(\mathbb{P}^2, \mathcal{O}(m)) = (m + 1)(m + 2)`.
 
 ## Main declarations
 
-* `Module.Basis.eulerCharBelow_twistingSheaf`: `χ(ℙ^{n+1}, 𝒪(m)) = Ring.choose (m + n + 1) (n + 1)`.
-* `Module.Basis.eulerCharBelow_twistingSheaf_of_le`: the same value for every truncation degree
-  above the dimension.
-* `Module.Basis.two_mul_eulerCharBelow_twistingSheaf_of_card_eq_three`:
-  `2 χ(ℙ², 𝒪(m)) = (m + 1)(m + 2)`.
-* `TauCeti.SymmetricAlgebra.two_mul_eulerCharBelow_zpow_twistingSheaf_one`: the same formula
-  for the `m`-th power `hᵐ` of the hyperplane class `h = [𝒪(1)]` in the group of line-bundle
-  classes.
+* {forward}`Module.Basis.eulerCharBelow_twistingSheaf`:
+  $`\chi(\mathbb{P}^{n+1}, \mathcal{O}(m)) = \binom{m + n + 1}{n + 1}` (a binomial coefficient
+  {name}`Ring.choose`).
+* {forward}`Module.Basis.eulerCharBelow_twistingSheaf_of_le`: the same value for every truncation
+  degree above the dimension.
+* {forward}`Module.Basis.two_mul_eulerCharBelow_twistingSheaf_of_card_eq_three`:
+  $`2 \chi(\mathbb{P}^2, \mathcal{O}(m)) = (m + 1)(m + 2)`.
+* {forward}`TauCeti.SymmetricAlgebra.two_mul_eulerCharBelow_zpow_twistingSheaf_one`: the same
+  formula for the $`m`-th power $`h^m` of the hyperplane class $`h = [\mathcal{O}(1)]` in the group
+  of line-bundle classes.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Theorem III.5.1 and Exercise III.5.2.
+* R. Hartshorne, _Algebraic Geometry_, Theorem III.5.1 and Exercise III.5.2.
 * [The Stacks Project, Lemma 30.8.1, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT).
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/Cohomology/ProjectiveSpace/EulerCharacteristic.lean`
-  (`Module.Basis.eulerCharBelow_twistingSheaf` and
-  `QPainleve.eulerCharBelow_twistingSheaf_projectivePlane`).
+  [QPainleve/AlgebraicGeometry/Cohomology/ProjectiveSpace/EulerCharacteristic.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/Cohomology/ProjectiveSpace/EulerCharacteristic.lean)
+  ({forward}`Module.Basis.eulerCharBelow_twistingSheaf` and the source's lemma for the Euler
+  characteristic of twisting sheaves on the projective plane).
 -/
 
 public section
@@ -67,7 +74,7 @@ variable {k M : Type u} [Field k] [AddCommMonoid M] [Module k M] {κ : Type*} [F
 
 local notation "𝒜" => homogeneousSubmodule k M
 
-/-- On projective space of dimension `n + 1`, only `H⁰` and the top cohomology `H^{n+1}` of a
+/-- On projective space of dimension $`n + 1`, only $`H^0` and the top cohomology $`H^{n+1}` of a
 twisting sheaf contribute to its Euler characteristic. -/
 private theorem eulerCharBelow_twistingSheaf_eq_endpoints
     (b : Basis κ k M) (m : ℤ) {n : ℕ} (hn : Fintype.card κ = n + 2) :
@@ -86,11 +93,11 @@ private theorem eulerCharBelow_twistingSheaf_eq_endpoints
       simp [Module.finrank_zero_of_subsingleton]
   rw [eulerCharBelow_succ, hbelow n le_rfl]
 
-/-- **The Euler characteristic of the twisting sheaves on projective space.** On projective space
-`Proj (Sym M)` of dimension `n + 1 ≥ 1` over a field `k`, the Euler characteristic of `𝒪(m)` is
-the integer binomial coefficient `Ring.choose (m + n + 1) (n + 1)`, for every `m : ℤ`. The
-cohomology vanishes in degrees above `n + 1`, so the truncation at `n + 2` is the whole Euler
-characteristic. -/
+/-- *The Euler characteristic of the twisting sheaves on projective space.* On projective space
+$`\operatorname{Proj}(\operatorname{Sym} M)` of dimension $`n + 1 \ge 1` over a field {lean}`k`, the
+Euler characteristic of $`\mathcal{O}(m)` is the integer binomial coefficient
+{lean}`Ring.choose (m + n + 1) (n + 1)`, for every $`m : \mathbb{Z}`. The cohomology vanishes in
+degrees above $`n + 1`, so the truncation at $`n + 2` is the whole Euler characteristic. -/
 theorem eulerCharBelow_twistingSheaf (b : Basis κ k M) (m : ℤ) {n : ℕ}
     (hn : Fintype.card κ = n + 2) :
     eulerCharBelow k (Proj 𝒜) (Proj.twistingSheaf 𝒜 m) (n + 2) =
@@ -132,9 +139,9 @@ theorem eulerCharBelow_twistingSheaf (b : Basis κ k M) (m : ℤ) {n : ℕ}
     rw [hadd, Ring.choose_natCast, htop, b.finrank_cohomology_top_twistingSheaf_eq_multichoose
       j hn, hn, hcount, Int.cast_id]
 
-/-- The cohomology of projective space of dimension `n + 1` vanishes above degree `n + 1`, so
-truncating the Euler characteristic of a twisting sheaf at any `q ≥ n + 2` still gives
-`Ring.choose (m + n + 1) (n + 1)`. -/
+/-- The cohomology of projective space of dimension $`n + 1` vanishes above degree $`n + 1`, so
+truncating the Euler characteristic of a twisting sheaf at any $`q \ge n + 2` still gives
+{lean}`Ring.choose (m + n + 1) (n + 1)`. -/
 theorem eulerCharBelow_twistingSheaf_of_le (b : Basis κ k M) (m : ℤ) {n q : ℕ}
     (hn : Fintype.card κ = n + 2) (hq : n + 2 ≤ q) :
     eulerCharBelow k (Proj 𝒜) (Proj.twistingSheaf 𝒜 m) q =
@@ -147,9 +154,9 @@ theorem eulerCharBelow_twistingSheaf_of_le (b : Basis κ k M) (m : ℤ) {n q : �
     rw [eulerCharBelow_succ, ih, Module.finrank_zero_of_subsingleton, Nat.cast_zero, mul_zero,
       add_zero]
 
-/-- **The Euler characteristic of the twisting sheaves on the projective plane.** On the
-projective plane `Proj (Sym M)` over a field `k`, with `M` of dimension three,
-`2 χ(𝒪(m)) = (m + 1)(m + 2)` for every `m : ℤ`. -/
+/-- *The Euler characteristic of the twisting sheaves on the projective plane.* On the projective
+plane $`\operatorname{Proj}(\operatorname{Sym} M)` over a field {lean}`k`, with {lean}`M` of
+dimension three, $`2 \chi(\mathcal{O}(m)) = (m + 1)(m + 2)` for every $`m : \mathbb{Z}`. -/
 theorem two_mul_eulerCharBelow_twistingSheaf_of_card_eq_three (b : Basis κ k M)
     (hκ : Fintype.card κ = 3) (m : ℤ) :
     2 * eulerCharBelow k (Proj 𝒜) (Proj.twistingSheaf 𝒜 m) 3 = (m + 1) * (m + 2) := by
@@ -167,8 +174,8 @@ variable {k V : Type u} [Field k] [AddCommGroup V] [Module k V]
 
 local notation "𝒮" => homogeneousSubmodule k V
 
-/-- On the projective plane, twice the Euler characteristic of the `m`-th power of the
-hyperplane class is `(m + 1)(m + 2)`. -/
+/-- On the projective plane, twice the Euler characteristic of the {lean}`m`-th power of the
+hyperplane class is $`(m + 1)(m + 2)`. -/
 theorem two_mul_eulerCharBelow_zpow_twistingSheaf_one (hV : Module.finrank k V = 3)
     (m : ℤ) :
     2 * TauCeti.AlgebraicGeometry.LineBundleClass.eulerCharBelow k

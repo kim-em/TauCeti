@@ -9,14 +9,16 @@ public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 import TauCeti.AlgebraicGeometry.LineBundle.BaseChange
 
+set_option doc.verso true
+
 /-!
 # The surface intersection pairing under extension of the base field
 
-The surface intersection number of two line-bundle classes is unchanged by extension of the
-ground field. The comparison uses the actual pullback classes in a cartesian square.
-Quasi-compactness and quasi-separation suffice for flat base change of the truncated Euler
-characteristic defining the pairing. This truncated Euler characteristic uses `Module.finrank`,
-so infinite-dimensional cohomology contributes zero.
+The surface intersection number of two line-bundle classes is unchanged by extension of the ground
+field. The comparison uses the actual pullback classes in a cartesian square. Quasi-compactness and
+quasi-separation suffice for flat base change of the truncated Euler characteristic defining the
+pairing. This truncated Euler characteristic uses {name}`Module.finrank`, so infinite-dimensional
+cohomology contributes zero.
 
 Numerical equivalence of the extended classes implies numerical equivalence of the original
 classes. The converse requires testing against classes on the extended scheme that need not
@@ -24,7 +26,7 @@ descend, and does not follow just from preservation of the pairing on pullback c
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition III.9.3 (flat base change).
+* R. Hartshorne, _Algebraic Geometry_, Proposition III.9.3 (flat base change).
 -/
 
 public section

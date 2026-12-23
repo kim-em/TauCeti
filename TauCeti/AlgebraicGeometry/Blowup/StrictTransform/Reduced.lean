@@ -52,9 +52,11 @@ transforms of the original components together with the new exceptional curve ([
   on a locally Noetherian scheme, the reduced inverse image of a reduced effective Cartier divisor
   through a regular closed point of local dimension two is effective Cartier.
 
-These results adapt `QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Reduced.lean` and
-`QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Cartier.lean` from
-[QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
+These results adapt
+[QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Reduced.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Reduced.lean)
+and
+[QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Cartier.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Blowup/StrictTransform/Cartier.lean)
+from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 
 [stacks-0BIB-0BIC]: https://stacks.math.columbia.edu/tag/0BIC
 -/

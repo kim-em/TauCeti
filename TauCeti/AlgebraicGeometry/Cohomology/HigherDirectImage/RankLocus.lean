@@ -8,20 +8,21 @@ module
 public import TauCeti.Algebra.Homology.ModuleCat.RankLocus
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.FiniteProjectiveModel
 
+set_option doc.verso true
+
 /-!
 # Single-degree rank loci for higher direct images
 
-The finite projective model of a proper family gives an open locus on the affine base where
-the higher direct image in a chosen degree has the prescribed finite rank and the other degrees
-vanish. The openness follows from `CochainComplex.isOpen_singleDegreeHomologyRankLocus`.
-The rank and vanishing after affine base change follow from
-`finite_projective_homology_extendScalars_of_forall_comap_mem_singleDegreeHomologyRankLocus`.
-The comparison with the model holds separately for each Cartesian base change and
-each degree.
+The finite projective model of a proper family gives an open locus on the affine base where the
+higher direct image in a chosen degree has the prescribed finite rank and the other degrees vanish.
+The openness follows from {name}`CochainComplex.isOpen_singleDegreeHomologyRankLocus`. The rank and
+vanishing after affine base change follow from
+{name (full := CochainComplex.finite_projective_homology_extendScalars_of_forall_comap_mem_singleDegreeHomologyRankLocus)}`finite_projective_homology_extendScalars_of_forall_comap_mem_singleDegreeHomologyRankLocus`.
+The comparison with the model holds separately for each Cartesian base change and each degree.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5, Corollary 2.
+* D. Mumford, _Abelian Varieties_, §5, Corollary 2.
 -/
 
 public section
@@ -69,7 +70,7 @@ theorem exists_tilde_iso_higherDirectImage_and_isZero_of_range_subset_singleDegr
 /-- A proper family over a Noetherian affine base with finitely presented, base-flat coefficients
 has an open single-degree rank locus. It is the fibre rank locus of a bounded finite projective
 model. Every affine base change into it has finite locally free higher direct image of the
-given rank in degree `q` and vanishing higher direct images in the other degrees. -/
+given rank in degree {lean}`q` and vanishing higher direct images in the other degrees. -/
 theorem exists_open_higherDirectImage_singleDegreeRank_of_isProper
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     {X : Scheme.{u}} [X.Over (Spec (.of R))] [IsProper (X ↘ Spec (.of R))]

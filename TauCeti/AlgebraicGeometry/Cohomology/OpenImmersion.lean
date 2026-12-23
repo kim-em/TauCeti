@@ -10,19 +10,23 @@ public import TauCeti.CategoryTheory.Sites.ExtensionByZero.Basic
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Equivalence
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Over
 public import TauCeti.Topology.Sheaves.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology on the image of an open immersion
 
-Let `f : Y ⟶ X` be an open immersion of schemes and `M` a sheaf of modules on `X`. This file
-identifies the cohomology `Hⁿ(f(Y), M)` of the open subset `f(Y)` of `X` with the cohomology
-`Hⁿ(Y, M|_Y)` of the restriction of `M` along `f`.
+Let $`f : Y \longrightarrow X` be an open immersion of schemes and $`M` a sheaf of modules on $`X`.
+This file identifies the cohomology $`H^n(f(Y), M)` of the open subset $`f(Y)` of $`X` with the
+cohomology $`H^n(Y, M|_Y)` of the restriction of $`M` along $`f`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.cohomologyOnOpensRangeNatIso`: the comparison
-  `Hⁿ(f(Y), M) ≅ Hⁿ(Y, M|_Y)`, natural in `M`, and `cohomologyOnOpensRangeIso` its component at
-  a single sheaf of modules.
+* {forward}`AlgebraicGeometry.Scheme.Modules.cohomologyOnOpensRangeNatIso`: the comparison
+  $`H^n(f(Y), M) \cong H^n(Y, M|_Y)`, natural in $`M`, and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnOpensRangeIso)}`cohomologyOnOpensRangeIso`
+  its component at a single sheaf of modules.
 -/
 
 public section
@@ -39,8 +43,8 @@ open TauCeti TauCeti.AlgebraicGeometry.Scheme.Modules
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
 
-/-- Transporting the underlying sheaf of a sheaf of modules restricted to `f.opensRange` along
-the open-embedding equivalence agrees with restriction of modules along `f`. -/
+/-- Transporting the underlying sheaf of a sheaf of modules restricted to {lean}`f.opensRange` along
+the open-embedding equivalence agrees with restriction of modules along {lean}`f`. -/
 def overPullbackSheafCongrIsoRestrict
     [f.isOpenEmbedding.overEquivalence.inverse.IsDenseSubsite
       (Opens.grothendieckTopology Y)
@@ -55,8 +59,9 @@ def overPullbackSheafCongrIsoRestrict
     (Topology.IsOpenEmbedding.overPullbackSheafCongrIso
       f.isOpenEmbedding AddCommGrpCat.{u})
 
-/-- The cohomology of a sheaf of modules on the image of an open immersion `f : Y ⟶ X` is the
-cohomology of its restriction along `f`, naturally in the sheaf of modules. -/
+/-- The cohomology of a sheaf of modules on the image of an open immersion
+$`f : Y \longrightarrow X` is the cohomology of its restriction along {lean}`f`, naturally in the
+sheaf of modules. -/
 def cohomologyOnOpensRangeNatIso (n : ℕ) :
     SheafOfModules.toSheaf X.ringCatSheaf ⋙
         CategoryTheory.Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) n ⋙
@@ -89,8 +94,8 @@ def cohomologyOnOpensRangeNatIso (n : ℕ) :
 
 variable (M : X.Modules)
 
-/-- The cohomology of a sheaf of modules `M` on the image of an open immersion `f : Y ⟶ X` is the
-cohomology of the restriction of `M` along `f`. -/
+/-- The cohomology of a sheaf of modules {lean}`M` on the image of an open immersion
+$`f : Y \longrightarrow X` is the cohomology of the restriction of {lean}`M` along {lean}`f`. -/
 def cohomologyOnOpensRangeIso (n : ℕ) :
     cohomologyOn M n f.opensRange ≅ AddCommGrpCat.of (Cohomology (M.restrict f) n) :=
   (cohomologyOnOpensRangeNatIso f n).app M

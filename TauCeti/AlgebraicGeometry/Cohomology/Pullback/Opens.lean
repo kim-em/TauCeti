@@ -9,35 +9,42 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Pullback.Resolution
 public import TauCeti.AlgebraicGeometry.Cohomology.Flasque
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
 import TauCeti.AlgebraicGeometry.Cohomology.InjectiveResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of an open as cohomology of the open subscheme
 
-Pullback along an open immersion `j : Y ⟶ X` induces a bijection on cohomology over any
-open `U` contained in `j.opensRange`, with arbitrary module coefficients
-(`Scheme.Hom.cohomologyOnPullback_bijective_of_le_opensRange`). For the terms of an
-injective resolution, the section bijections
-(`Scheme.Hom.bijective_pullbackSections_of_le_opensRange`) commute with the differentials.
-Taking `j = W.ι` for an open `W` of `X` identifies the cohomology of `M` over `W` with
-the cohomology of the open subscheme with coefficients in `M|_W`
-(`Scheme.Opens.cohomologyOnPullbackι_bijective`).
+Pullback along an open immersion $`j : Y \longrightarrow X` induces a bijection on cohomology over
+any open $`U` contained in {name}`AlgebraicGeometry.Scheme.Hom.opensRange` of $`j`, with arbitrary
+module coefficients
+({forward (full := AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_bijective_of_le_opensRange)}`Scheme.Hom.cohomologyOnPullback_bijective_of_le_opensRange`).
+For the terms of an injective resolution, the section bijections
+({name (full := AlgebraicGeometry.Scheme.Hom.bijective_pullbackSections_of_le_opensRange)}`Scheme.Hom.bijective_pullbackSections_of_le_opensRange`)
+commute with the differentials. Taking $`j` equal to {name}`AlgebraicGeometry.Scheme.Opens.ι` of
+$`W` for an open $`W` of $`X` identifies the cohomology of $`M` over $`W` with the cohomology of the
+open subscheme with coefficients in $`M|_W`
+({forward (full := AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι_bijective)}`Scheme.Opens.cohomologyOnPullbackι_bijective`).
 
-The target is a module over the global functions of the open subscheme `W`, which are the
-functions on the open `W` of `X` (`AlgebraicGeometry.Scheme.Opens.topIso`). The library's
-`Module` instance on the source `cohomologyOn M n W` is over the global functions `Γ(X, ⊤)`
-only (`AlgebraicGeometry.Scheme.Modules.cohomologyOnModule`), so this map is how functions on `W`
-are made to act on `Hⁿ(W, M)` here. On classes of sections of an injective resolution `P` of `M`,
-the action is multiplication of sections
-(`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι_resolutionClass_smul`), because pullback
-along `W.ι` sends the class of a section of `P` to the class of its pullback
-(`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι_resolutionClass`), and global functions act
-on classes of sections by multiplication
-(`AlgebraicGeometry.Scheme.Modules.cohomologyOnMap_globalSectionsSmul_resolutionClass`, in
-`TauCeti.AlgebraicGeometry.Cohomology.InjectiveResolution`).
+The target is a module over the global functions of the open subscheme $`W`, which are the functions
+on the open $`W` of $`X` ({name}`AlgebraicGeometry.Scheme.Opens.topIso`). The library's
+{name}`Module` instance on the source $`\operatorname{cohomologyOn}(M, n, W)` is over the global
+functions $`\Gamma(X, \top)` only ({name}`AlgebraicGeometry.Scheme.Modules.cohomologyOnModule`), so
+this map is how functions on $`W` are made to act on $`H^n(W, M)` here. On classes of sections of an
+injective resolution $`P` of $`M`, the action is multiplication of sections
+({forward}`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι_resolutionClass_smul`), because
+pullback along {name}`AlgebraicGeometry.Scheme.Opens.ι` of $`W` sends the class of a section of $`P`
+to the class of its pullback
+({forward}`AlgebraicGeometry.Scheme.Opens.cohomologyOnPullbackι_resolutionClass`), and global
+functions act on classes of sections by multiplication
+({name}`AlgebraicGeometry.Scheme.Modules.cohomologyOnMap_globalSectionsSmul_resolutionClass`, in
+{module}`TauCeti.AlgebraicGeometry.Cohomology.InjectiveResolution`).
 
 Module pullback along an open immersion is restriction, so it is exact
-(`AlgebraicGeometry.Scheme.Hom.preservesLimits_pullback_of_isOpenImmersion`) and preserves
-injective modules (`AlgebraicGeometry.Scheme.Modules.injective_pullback_obj_of_isOpenImmersion`).
+({name}`AlgebraicGeometry.Scheme.Hom.preservesLimits_pullback_of_isOpenImmersion`) and preserves
+injective modules
+({name}`AlgebraicGeometry.Scheme.Modules.injective_pullback_obj_of_isOpenImmersion`).
 -/
 
 public section
@@ -53,29 +60,31 @@ namespace AlgebraicGeometry.Scheme.Opens
 
 variable {X : Scheme.{u}} (W : X.Opens)
 
-/-- Pullback `Hⁿ(W, M) ⟶ Hⁿ(W, M|_W)` from the cohomology of `M` over an open `W` of `X` to the
-cohomology of the open subscheme `W` with coefficients in the pullback of `M` along the inclusion
-`W.ι`: pullback on cohomology (`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback`), followed by
-restriction from `W.ι⁻¹ W` to all of `W`. -/
+/-- Pullback $`H^n(W, M) \longrightarrow H^n(W, M|_W)` from the cohomology of {lean}`M` over an open
+{lean}`W` of {lean}`X` to the cohomology of the open subscheme {lean}`W` with coefficients in the
+pullback of {lean}`M` along the inclusion {lean}`W.ι`: pullback on cohomology
+({name}`AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback`), followed by restriction from the
+preimage of {lean}`W` under {lean}`W.ι` to all of {lean}`W`. -/
 def cohomologyOnPullbackι (M : X.Modules) (n : ℕ) :
     cohomologyOn M n W ⟶ cohomologyOn ((Scheme.Modules.pullback W.ι).obj M) n ⊤ :=
   W.ι.cohomologyOnPullback M n W ≫ cohomologyOnRes _ n W.ι_preimage_self.ge
 
-/-- Unfolding `cohomologyOnPullbackι`: pullback on cohomology along `W.ι`, then restriction from
-`W.ι⁻¹ W` to all of `W`. -/
+/-- Unfolding {name}`cohomologyOnPullbackι`: pullback on cohomology along {lean}`W.ι`, then
+restriction from the preimage of {lean}`W` under {lean}`W.ι` to all of {lean}`W`. -/
 lemma cohomologyOnPullbackι_def (M : X.Modules) (n : ℕ) :
     W.cohomologyOnPullbackι M n =
       W.ι.cohomologyOnPullback M n W ≫ cohomologyOnRes _ n W.ι_preimage_self.ge :=
   (rfl)
 
-/-- `cohomologyOnPullbackι_def` evaluated at a class `x`. -/
+/-- {name}`cohomologyOnPullbackι_def` evaluated at a class {lean}`x`. -/
 lemma cohomologyOnPullbackι_apply (M : X.Modules) (n : ℕ) (x : cohomologyOn M n W) :
     W.cohomologyOnPullbackι M n x =
       cohomologyOnRes _ n W.ι_preimage_self.ge (W.ι.cohomologyOnPullback M n W x) :=
   (rfl)
 
-/-- Pullback along the inclusion of an open `W` sends the class of a section `s` of the term `Pⁿ`
-of an injective resolution to the class of the pullback of `s`, restricted to all of `W`. -/
+/-- Pullback along the inclusion of an open {lean}`W` sends the class of a section {lean}`s` of the
+term $`P^n` of an injective resolution to the class of the pullback of {lean}`s`, restricted to all
+of {lean}`W`. -/
 lemma cohomologyOnPullbackι_resolutionClass {M : X.Modules} (P : InjectiveResolution M) {n : ℕ}
     (s : Γ(P.cocomplex.X n, W)) (hs : (P.cocomplex.d n (n + 1)).app W s = 0) :
     W.cohomologyOnPullbackι M n
@@ -113,10 +122,11 @@ lemma cohomologyOnPullbackι_resolutionClass {M : X.Modules} (P : InjectiveResol
     (CochainComplex.map_exactAt_succ _ P.cocomplex_exactAt_succ) _ (homOfLE W.ι_preimage_self.ge) _
     _
 
-/-- **Functions on `W` act through the open subscheme.** Pullback along the inclusion of an open
-`W` sends the class in `Hⁿ(W, M)` of `a • s`, for a function `a` on `W` and a section `s` of a
-term of an injective resolution of `M`, to `a • y`, where `y` is the image of the class of `s` and
-`a` acts on `Hⁿ(W, M|_W)` as a global function of the open subscheme `W`. -/
+/-- *Functions on {lean}`W` act through the open subscheme.* Pullback along the inclusion of an open
+{lean}`W` sends the class in $`H^n(W, M)` of $`a \cdot s`, for a function {lean}`a` on {lean}`W` and
+a section {lean}`s` of a term of an injective resolution of {lean}`M`, to $`a \cdot y`, where $`y`
+is the image of the class of {lean}`s` and {lean}`a` acts on $`H^n(W, M|_W)` as a global function of
+the open subscheme {lean}`W`. -/
 lemma cohomologyOnPullbackι_resolutionClass_smul {M : X.Modules} (P : InjectiveResolution M)
     {n : ℕ} (a : Γ(X, W)) (s : Γ(P.cocomplex.X n, W)) (hs : (P.cocomplex.d n (n + 1)).app W s = 0) :
     W.cohomologyOnPullbackι M n
@@ -203,9 +213,9 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.cohomologyOnPullback_bijective_of_le
         (ht'.trans (map_zero _).symm))
     exact ⟨_, j.cohomologyOnPullback_resolutionClass P U s hs⟩
 
-/-- Pullback along the inclusion of an open `W` is bijective on the cohomology of `W`: the
-cohomology of `M` over `W` is the cohomology of the open subscheme `W` with coefficients in
-`M|_W`. -/
+/-- Pullback along the inclusion of an open {lean}`W` is bijective on the cohomology of {lean}`W`:
+the cohomology of {lean}`M` over {lean}`W` is the cohomology of the open subscheme {lean}`W` with
+coefficients in $`M|_W`. -/
 theorem cohomologyOnPullbackι_bijective (M : X.Modules) (n : ℕ) :
     Function.Bijective (W.cohomologyOnPullbackι M n) := by
   have hW : W ≤ W.ι.opensRange := by rw [Scheme.Opens.opensRange_ι]
@@ -215,18 +225,21 @@ theorem cohomologyOnPullbackι_bijective (M : X.Modules) (n : ℕ) :
   rw [cohomologyOnPullbackι_def, CategoryTheory.hom_comp]
   exact (ConcreteCategory.bijective_of_isIso (cohomologyOnRes _ n W.ι_preimage_self.ge)).comp hb
 
-/-- Pullback along the inclusion of an open `W` is injective on the cohomology of `W`. -/
+/-- Pullback along the inclusion of an open {lean}`W` is injective on the cohomology of {lean}`W`.
+-/
 theorem cohomologyOnPullbackι_injective (M : X.Modules) (n : ℕ) :
     Function.Injective (W.cohomologyOnPullbackι M n) :=
   (W.cohomologyOnPullbackι_bijective M n).1
 
-/-- Pullback along the inclusion of an open `W` is surjective on the cohomology of `W`: every class
-of the open subscheme `W` with coefficients in `M|_W` is the image of a class of `M` over `W`. -/
+/-- Pullback along the inclusion of an open {lean}`W` is surjective on the cohomology of {lean}`W`:
+every class of the open subscheme {lean}`W` with coefficients in $`M|_W` is the image of a class of
+{lean}`M` over {lean}`W`. -/
 theorem cohomologyOnPullbackι_surjective (M : X.Modules) (n : ℕ) :
     Function.Surjective (W.cohomologyOnPullbackι M n) :=
   (W.cohomologyOnPullbackι_bijective M n).2
 
-/-- Pullback along the inclusion of an open `W` is an isomorphism on the cohomology of `W`. -/
+/-- Pullback along the inclusion of an open {lean}`W` is an isomorphism on the cohomology of
+{lean}`W`. -/
 instance isIso_cohomologyOnPullbackι (M : X.Modules) (n : ℕ) :
     IsIso (W.cohomologyOnPullbackι M n) :=
   (ConcreteCategory.isIso_iff_bijective _).2 (W.cohomologyOnPullbackι_bijective M n)

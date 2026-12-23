@@ -10,48 +10,52 @@ public import TauCeti.AlgebraicGeometry.Compactification.Dynamical
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Power
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Infinity
 import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power maps of the affine line as dynamical correspondences
 
-Over a commutative ring `R`, the identity and the power map `t ↦ t ^ n` of the affine line
-`𝔸¹_R = Spec R[t]` form a correspondence, which the projective line compactifies: the power map
-extends to the coordinate power `[x₀ : x₁] ↦ [x₀ ^ n : x₁ ^ n]`
-(`TauCeti.AlgebraicGeometry.projectiveLine.powerCorrespondence`). For `R = 𝔽_p` and `n = p` the
-power map is the Frobenius. The boundary is the point at infinity, the zero of `1 / t`, and the
-coordinate power pulls its ideal sheaf `I∞` back to `I∞ ^ n`.
+Over a commutative ring $`R`, the identity and the power map $`t \mapsto t^n` of the affine line
+$`\mathbb{A}^1_R = \operatorname{Spec} R[t]` form a correspondence, which the projective line
+compactifies: the power map extends to the coordinate power $`[x_0 : x_1] \mapsto [x_0^n : x_1^n]`
+({forward}`TauCeti.AlgebraicGeometry.projectiveLine.powerCorrespondence`). For $`R = \mathbb{F}_p`
+and $`n = p` the power map is the Frobenius. The boundary is the point at infinity, the zero of
+$`1 / t`, and the coordinate power pulls its ideal sheaf $`I_\infty` back to $`I_\infty^n`.
 
-For `n > 0`, with the point at infinity as negative boundary and an empty positive boundary, this
-is a dynamical compactification, strictly dynamical for `n ≥ 2` with ratio `1 / n`: the power map
-strictly contracts the point at infinity. With the point at infinity as positive boundary instead
-it is again a dynamical compactification, but for `n > 0` over a nontrivial ring it is not
+For $`n > 0`, with the point at infinity as negative boundary and an empty positive boundary, this
+is a dynamical compactification, strictly dynamical for $`n \ge 2` with ratio $`1 / n`: the power
+map strictly contracts the point at infinity. With the point at infinity as positive boundary
+instead it is again a dynamical compactification, but for $`n > 0` over a nontrivial ring it is not
 strictly dynamical: the power map does not strictly expand the point at infinity.
 
-For `n > 0`, over a nontrivial ring, neither of the two is compactly dynamical: the point at
-infinity is nonempty with empty interior in `ℙ¹_R`, so it does not lie in its own interior. For
-`n ≥ 2` the power map thus contracts the point at infinity strictly but not compactly.
+For $`n > 0`, over a nontrivial ring, neither of the two is compactly dynamical: the point at
+infinity is nonempty with empty interior in $`\mathbb{P}^1_R`, so it does not lie in its own
+interior. For $`n \ge 2` the power map thus contracts the point at infinity strictly but not
+compactly.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.projectiveLine.powerCorrespondence`: the compactification by the
-  projective line of the correspondence `(id, t ↦ t ^ n)` on the affine line.
-* `TauCeti.AlgebraicGeometry.projectiveLine.powerDynamicalNegative`,
-  `TauCeti.AlgebraicGeometry.projectiveLine.powerDynamicalPositive`: its dynamical
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.powerCorrespondence`: the compactification by
+  the projective line of the correspondence $`(id, t \mapsto t^n)` on the affine line.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.powerDynamicalNegative`,
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLine.powerDynamicalPositive`: its dynamical
   compactifications with the point at infinity as negative and as positive boundary.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.projectiveLine.isStrictDynamical_powerDynamicalNegative`: for
-  `n ≥ 2`, the point at infinity is strictly contracted.
-* `TauCeti.AlgebraicGeometry.projectiveLine.not_isStrictDynamical_powerDynamicalPositive`: for
-  `n > 0`, over a nontrivial ring, it is not strictly expanded.
-* `TauCeti.AlgebraicGeometry.projectiveLine.not_isCompactDynamical_powerDynamicalNegative`,
-  `TauCeti.AlgebraicGeometry.projectiveLine.not_isCompactDynamical_powerDynamicalPositive`: for
-  `n > 0`, over a nontrivial ring, it is neither compactly contracted nor compactly expanded.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.isStrictDynamical_powerDynamicalNegative`: for
+  $`n \ge 2`, the point at infinity is strictly contracted.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.not_isStrictDynamical_powerDynamicalPositive`:
+  for $`n > 0`, over a nontrivial ring, it is not strictly expanded.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.not_isCompactDynamical_powerDynamicalNegative`,
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLine.not_isCompactDynamical_powerDynamicalPositive`:
+  for $`n > 0`, over a nontrivial ring, it is neither compactly contracted nor compactly expanded.
 
 ## References
 
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, Definition 2.1.19 and
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, Definition 2.1.19 and
   Remark 2.1.20: the Frobenius example, which the power map generalizes.
 -/
 
@@ -67,7 +71,7 @@ universe u
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- The identity and the power map `t ↦ t ^ n` of the affine line agree over the base, so they
+/-- The identity and the power map $`t \mapsto t^n` of the affine line agree over the base, so they
 form a correspondence. -/
 theorem powerCorrespondence_condition :
     𝟙 _ ≫ Spec.map (CommRingCat.ofHom (algebraMap R R[X])) =
@@ -76,10 +80,10 @@ theorem powerCorrespondence_condition :
   -- `(expand R n).toRingHom` is the coercion of the `R`-algebra map `expand R n` to a ring map.
   (Category.id_comp _).trans (Spec.map_algHom_comp_map_algebraMap (expand R n)).symm
 
-/-- The compactification by the projective line of the correspondence `(id, t ↦ t ^ n)` on the
-affine line: its first projection is the identity of the projective line and its second
-projection is the coordinate power `[x₀ : x₁] ↦ [x₀ ^ n : x₁ ^ n]`. For `R = 𝔽_p` and `n = p` the
-power map is the Frobenius. -/
+/-- The compactification by the projective line of the correspondence $`(id, t \mapsto t^n)` on the
+affine line: its first projection is the identity of the projective line and its second projection
+is the coordinate power $`[x_0 : x_1] \mapsto [x_0^n : x_1^n]`. For $`R = \mathbb{F}_p` and $`n = p`
+the power map is the Frobenius. -/
 -- The ambient scheme and the pair map must compute for the boundary ideals below.
 @[expose, implicit_reducible]
 noncomputable def powerCorrespondence :
@@ -141,8 +145,9 @@ theorem powerCorrespondence_snd : (powerCorrespondence R n).snd = coordinatePowe
 
 /-- The compactified power correspondence with the point at infinity as positive boundary and an
 empty negative boundary. It is a dynamical compactification since the coordinate power pulls the
-ideal sheaf `I∞` of the point at infinity back to `I∞ ^ n`, but for `n > 0` it is not strictly
-dynamical over a nontrivial ring (`not_isStrictDynamical_powerDynamicalPositive`). -/
+ideal sheaf $`I_\infty` of the point at infinity back to $`I_\infty^n`, but for $`n > 0` it is not
+strictly dynamical over a nontrivial ring ({forward}`not_isStrictDynamical_powerDynamicalPositive`).
+-/
 @[expose, implicit_reducible]
 noncomputable def powerDynamicalPositive :
     DynamicalCompactification (𝟙 _) _ (powerCorrespondence_condition R n) where
@@ -184,8 +189,8 @@ theorem powerDynamicalPositive_snd : (powerDynamicalPositive R n).snd = coordina
 variable {n}
 
 /-- The compactified power correspondence with the point at infinity as negative boundary and an
-empty positive boundary, for `n > 0`. It is a dynamical compactification since the coordinate
-power pulls the ideal sheaf `I∞` of the point at infinity back to `I∞ ^ n`, which has the same
+empty positive boundary, for $`n > 0`. It is a dynamical compactification since the coordinate power
+pulls the ideal sheaf $`I_\infty` of the point at infinity back to $`I_\infty^n`, which has the same
 support. -/
 @[expose, implicit_reducible]
 noncomputable def powerDynamicalNegative (hn : 0 < n) :
@@ -222,9 +227,10 @@ theorem powerDynamicalNegative_snd (hn : 0 < n) :
     (powerDynamicalNegative R hn).snd = coordinatePower R n :=
   powerCorrespondence_snd R n
 
-/-- **The power map strictly contracts the point at infinity**: for `n ≥ 2`, the dynamical
+/-- *The power map strictly contracts the point at infinity*: for $`n \ge 2`, the dynamical
 compactification with negative boundary at infinity is strictly dynamical. The second projection
-pulls the ideal sheaf `I∞` back to `I∞ ^ n`, so `p₁*D⁻ ≤ (1 / n) p₂*D⁻`. -/
+pulls the ideal sheaf $`I_\infty` back to $`I_\infty^n`, so
+$`p_1\cdot D^- \le (1 / n)(p_2)\cdot D^-`. -/
 theorem isStrictDynamical_powerDynamicalNegative (hn : 1 < n) :
     (powerDynamicalNegative R (zero_lt_one.trans hn)).IsStrictDynamical := by
   -- The unit ideal sheaf is idempotent.
@@ -235,7 +241,7 @@ theorem isStrictDynamical_powerDynamicalNegative (hn : 1 < n) :
       powerDynamicalNegative_fst, powerDynamicalNegative_snd, comap_top, comap_id,
       comap_coordinatePower_ker_infinitySection, htop, pow_one, le_refl]
 
-/-- **The power map does not compactly contract the point at infinity**: for `n > 0`, over a
+/-- *The power map does not compactly contract the point at infinity*: for $`n > 0`, over a
 nontrivial ring, the dynamical compactification with negative boundary at infinity is not compactly
 dynamical. Both projections pull the negative boundary back to subschemes supported on the point
 at infinity, which is nonempty with empty interior. -/
@@ -250,9 +256,9 @@ theorem not_isCompactDynamical_powerDynamicalNegative [Nontrivial R] (hn : 0 < n
   -- open in the ambient scheme, which is `projectiveLine R` (`powerCorrespondence_ambient`).
   exact not_isOpen_support_ker_infinitySection R (subset_interior_iff_isOpen.mp h)
 
-/-- **The power map does not strictly expand the point at infinity**: for `n > 0`, over a
+/-- *The power map does not strictly expand the point at infinity*: for $`n > 0`, over a
 nontrivial ring, the dynamical compactification with positive boundary at infinity is not strictly
-dynamical, since `I∞ ^ a ≤ (p₂*I∞) ^ b = I∞ ^ (n * b)` fails for `a < b`. -/
+dynamical, since $`I_\infty^a \le (p_2^* I_\infty)^b = I_\infty^{n b}` fails for $`a < b`. -/
 theorem not_isStrictDynamical_powerDynamicalPositive [Nontrivial R] (hn : 0 < n) :
     ¬ (powerDynamicalPositive R n).IsStrictDynamical := by
   rw [DynamicalCompactification.isStrictDynamical_iff]
@@ -264,7 +270,7 @@ theorem not_isStrictDynamical_powerDynamicalPositive [Nontrivial R] (hn : 0 < n)
   exact (Nat.le_mul_of_pos_left b hn).not_gt
     (((ker_infinitySection_pow_le_pow_iff R).mp h).trans_lt hab)
 
-/-- **The power map does not compactly expand the point at infinity**: for `n > 0`, over a
+/-- *The power map does not compactly expand the point at infinity*: for $`n > 0`, over a
 nontrivial ring, the dynamical compactification with positive boundary at infinity is not compactly
 dynamical. Both projections pull the positive boundary back to subschemes supported on the point
 at infinity, which is nonempty with empty interior. -/

@@ -9,56 +9,67 @@ public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Iso
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.Connected
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.Iso
 public import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual graph of a glued nodal curve
 
-A marked nodal curve presented by flag-pair data `d : FlagPairData ι Flag X` with marks
-`m : Marking d L` has a dual graph: its vertices are the normalization components `X i`, its
-edges are the flag pairs (the nodes), the two endpoints of an edge are the components carrying the
-two branches of the node, and each mark is attached to the component on which it lies. Labelling
-the vertices by genera `g : ι → ℕ` of the components gives a `TauCeti.DualGraph`. The connectivity
-which `DualGraph` requires is that of the glued curve: for connected nonempty components the glued
-curve is connected exactly when the graph is (`connectedSpace_gluedCurve_iff`).
+A marked nodal curve presented by flag-pair data
+$`d : \operatorname{FlagPairData}(\iota, \mathrm{Flag}, X)` with marks
+$`m : \operatorname{Marking}(d, L)` has a dual graph: its vertices are the normalization components
+$`X_i`, its edges are the flag pairs (the nodes), the two endpoints of an edge are the components
+carrying the two branches of the node, and each mark is attached to the component on which it lies.
+Labelling the vertices by genera $`g : \iota \to \mathbb{N}` of the components gives a
+{name}`TauCeti.DualGraph`. The connectivity which
+{forward_lean (ns := TauCeti.NodalGluing.Iso)}`DualGraph` requires is that of the glued curve: for
+connected nonempty components the glued curve is connected exactly when the graph is
+({name (full := TauCeti.NodalGluing.connectedSpace_gluedCurve_iff)}`connectedSpace_gluedCurve_iff`).
 
-This file builds that graph, `NodalGluing.dualGraph g m`, and reads its numerical invariants off
-the curve. The valence of a component is the number of flag points on it, its number of markings
+This file builds that graph, $`\operatorname{dualGraph}(g, m)`, and reads its numerical invariants
+off the curve. The valence of a component is the number of flag points on it, its number of markings
 is the number of marks on it, and the number of edges is the number of nodes of the glued curve.
-Consequently the arithmetic genus of the graph is `∑ᵢ gᵢ + #nodes - #components + 1`, and the
-graph is stable exactly when every component satisfies `2 gᵢ - 2 + nᵢ > 0`, where `nᵢ` counts the
-special points of `X i`: its flag points and its marks. An isomorphism of marked nodal curves
-preserving every label and the genera induces an isomorphism of dual graphs, compatibly with
-identities, composition and inverses.
+Consequently the arithmetic genus of the graph is
+$`\sum_i g_i + \#\mathrm{nodes} - \#\mathrm{components} + 1`, and the graph is stable exactly when
+every component satisfies $`2 g_i - 2 + n_i > 0`, where $`n_i` counts the special points of $`X_i`:
+its flag points and its marks. An isomorphism of marked nodal curves preserving every label and the
+genera induces an isomorphism of dual graphs, compatibly with identities, composition and inverses.
 
-The genera `g` are an input: this file relates the combinatorics of the curve to its dual graph,
+The genera $`g` are an input: this file relates the combinatorics of the curve to its dual graph,
 and leaves open which genus invariant of a compact Riemann surface is used to label the vertices.
 
 ## Main definitions
 
-* `NodalGluing.dualGraph g m`: the dual graph of the marked nodal curve with marks `m`, with
-  vertex genera `g`.
-* `NodalGluing.Iso.toDualGraphIso`: the isomorphism of dual graphs induced by an isomorphism of
-  nodal curves preserving the marks and the genera.
+* {forward (full := TauCeti.NodalGluing.dualGraph)}`NodalGluing.dualGraph` of $`g` and $`m`: the
+  dual graph of the marked nodal curve with marks $`m`, with vertex genera $`g`.
+* {forward (full := TauCeti.NodalGluing.Iso.toDualGraphIso)}`NodalGluing.Iso.toDualGraphIso`: the
+  isomorphism of dual graphs induced by an isomorphism of nodal curves preserving the marks and the
+  genera.
 
 ## Main results
 
-* `NodalGluing.valence_dualGraph`, `NodalGluing.numMarkings_dualGraph`: the valence and the
-  number of markings of a vertex count the flag points and the marks on the component.
-* `NodalGluing.card_edge_dualGraph`: the edges are counted by the nodes of the glued curve.
-* `NodalGluing.arithmeticGenus_dualGraph_add_card`: the genus formula
-  `pₐ + #components = ∑ᵢ gᵢ + #nodes + 1`.
-* `NodalGluing.logCanonicalDegree_dualGraph`, `NodalGluing.isStable_dualGraph_iff`: the
-  log-canonical degree of a vertex is `2 gᵢ - 2 + nᵢ`, so stability of the graph is the
-  componentwise inequality `2 gᵢ - 2 + nᵢ > 0`.
+* {forward (full := TauCeti.NodalGluing.valence_dualGraph)}`NodalGluing.valence_dualGraph`,
+  {forward (full := TauCeti.NodalGluing.numMarkings_dualGraph)}`NodalGluing.numMarkings_dualGraph`:
+  the valence and the number of markings of a vertex count the flag points and the marks on the
+  component.
+* {forward (full := TauCeti.NodalGluing.card_edge_dualGraph)}`NodalGluing.card_edge_dualGraph`: the
+  edges are counted by the nodes of the glued curve.
+* {forward (full := TauCeti.NodalGluing.arithmeticGenus_dualGraph_add_card)}`NodalGluing.arithmeticGenus_dualGraph_add_card`:
+  the genus formula $`p_a + \#\mathrm{components} = \sum_i g_i + \#\mathrm{nodes} + 1`.
+* {forward (full := TauCeti.NodalGluing.logCanonicalDegree_dualGraph)}`NodalGluing.logCanonicalDegree_dualGraph`,
+  {forward (full := TauCeti.NodalGluing.isStable_dualGraph_iff)}`NodalGluing.isStable_dualGraph_iff`:
+  the log-canonical degree of a vertex is $`2 g_i - 2 + n_i`, so stability of the graph is the
+  componentwise inequality $`2 g_i - 2 + n_i > 0`.
 
 ## References
 
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_
   (Grundlehren der mathematischen Wissenschaften 331, Springer, 2011), Chapter X, §2, for the dual
   graph of a pointed nodal curve, its arithmetic genus and stability.
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, §3, for nodal Riemann surfaces presented by their nodal
-  pairs and for stability as `2 gᵢ - 2 + nᵢ > 0` on every component.
+  pairs and for stability as $`2 g_i - 2 + n_i > 0` on every component.
 -/
 
 public noncomputable section
@@ -77,10 +88,10 @@ variable {ι Flag : Type u} {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [
 
 variable [Fintype ι] [DecidableEq ι] [Fintype Flag] [DecidableEq Flag]
 
-/-- **The dual graph of a marked nodal curve.** Its vertices are the normalization components,
-labelled by the genera `g`, its edges are the flag pairs, the edge `f` joins the component
-`d.fst f` carrying its first branch to the component `d.snd f` carrying its second branch, and the
-mark `l` lies on the component of `m.point l`. -/
+/-- *The dual graph of a marked nodal curve.* Its vertices are the normalization components,
+labelled by the genera {lean}`g`, its edges are the flag pairs, the edge $`f` joins the component
+{lean}`d.fst` $`(f)` carrying its first branch to the component {lean}`d.snd` $`(f)` carrying its
+second branch, and the mark $`l` lies on the component of {lean}`m.point` $`(l)`. -/
 abbrev dualGraph (g : ι → ℕ) (m : Marking d L) : DualGraph.{u} L where
   Vertex := ι
   vertexNonempty := ((connectedSpace_gluedCurve_iff d).mp ‹_›).1
@@ -112,18 +123,18 @@ theorem genus_dualGraph (i : ι) : (dualGraph g m).genus i = g i :=
 theorem marking_dualGraph (l : L) : (dualGraph g m).marking l = (m.point l).1 :=
   rfl
 
-/-- **The dual graph of a relabelled marking** is the dual graph with its markings relabelled. -/
+/-- *The dual graph of a relabelled marking* is the dual graph with its markings relabelled. -/
 @[simp]
 theorem dualGraph_reindex {L' : Type*} (e : L' ↪ L) :
     dualGraph g (m.reindex e) = (dualGraph g m).reindex e := by
   simp only [dualGraph, DualGraph.reindex, Marking.point_reindex]
 
-/-- The endpoint `k` of an edge is the component of the flag point selected by `k`. -/
+/-- The endpoint {lean}`k` of an edge is the component of the flag point selected by {lean}`k`. -/
 theorem fst_flagPoint_finTwoEquiv (f : Flag) (k : Fin 2) :
     (flagPoint d (f, finTwoEquiv k)).1 = (dualGraph g m).endpoint f k := by
   fin_cases k <;> simp [finTwoEquiv, fstPoint_def, sndPoint_def]
 
-/-- **The valence of a vertex counts the flag points on its component.** -/
+/-- *The valence of a vertex counts the flag points on its component.* -/
 theorem valence_dualGraph (i : ι) :
     (dualGraph g m).valence i = (Sigma.mk i ⁻¹' flagPointSet d).ncard := by
   let e := Equiv.prodCongr (Equiv.refl Flag) finTwoEquiv
@@ -135,27 +146,27 @@ theorem valence_dualGraph (i : ι) :
   ext ⟨f, k⟩
   exact Iff.of_eq (congrArg (· = i) (fst_flagPoint_finTwoEquiv g m f k)).symm
 
-/-- **The number of markings of a vertex counts the marks on its component.** -/
+/-- *The number of markings of a vertex counts the marks on its component.* -/
 theorem numMarkings_dualGraph [Fintype L] (i : ι) :
     (dualGraph g m).numMarkings i = (Sigma.mk i ⁻¹' range m.point).ncard := by
   rw [ncard_preimage_sigmaMk_range m.point_injective.injOn, DualGraph.numMarkings_def,
     ← ncard_coe_finset]
   simp only [Finset.coe_filter, Finset.mem_univ, true_and]
 
-/-- **The edges of the dual graph are counted by the nodes of the glued curve.** -/
+/-- *The edges of the dual graph are counted by the nodes of the glued curve.* -/
 theorem card_edge_dualGraph : Fintype.card (dualGraph g m).Edge = (nodeSet d).ncard := by
   rw [nodeSet_eq_range_nodeOfFlag, ncard_range_of_injective (nodeOfFlag_injective d),
     Nat.card_eq_fintype_card]
 
-/-- **The genus formula.** The arithmetic genus `pₐ = ∑ᵢ gᵢ + b₁` of the dual graph satisfies
-`pₐ + #components = ∑ᵢ gᵢ + #nodes + 1`. -/
+/-- *The genus formula.* The arithmetic genus $`p_a = \sum_i g_i + b_1` of the dual graph satisfies
+$`p_a + \#\mathrm{components} = \sum_i g_i + \#\mathrm{nodes} + 1`. -/
 theorem arithmeticGenus_dualGraph_add_card :
     (dualGraph g m).arithmeticGenus + Fintype.card ι = ∑ i, g i + (nodeSet d).ncard + 1 := by
   rw [← card_edge_dualGraph g m]
   exact (dualGraph g m).arithmeticGenus_add_card_vertex
 
-/-- **The log-canonical degree of a vertex** is `2 gᵢ - 2 + nᵢ`, where `nᵢ` is the number of
-special points of the component `X i`: its flag points and its marks. -/
+/-- *The log-canonical degree of a vertex* is $`2 g_i - 2 + n_i`, where $`n_i` is the number of
+special points of the component {lean}`X i`: its flag points and its marks. -/
 theorem logCanonicalDegree_dualGraph [Fintype L] (i : ι) :
     (dualGraph g m).logCanonicalDegree i =
       2 * g i - 2 + (Sigma.mk i ⁻¹' (flagPointSet d ∪ range m.point)).ncard := by
@@ -171,8 +182,8 @@ theorem logCanonicalDegree_dualGraph [Fintype L] (i : ι) :
   push_cast
   ring
 
-/-- **Stability of the dual graph is componentwise stability.** The dual graph is stable exactly
-when every component `X i` satisfies `2 gᵢ - 2 + nᵢ > 0`, where `nᵢ` is the number of its flag
+/-- *Stability of the dual graph is componentwise stability.* The dual graph is stable exactly
+when every component $`X_i` satisfies $`2 g_i - 2 + n_i > 0`, where $`n_i` is the number of its flag
 points and marks. -/
 theorem isStable_dualGraph_iff [Fintype L] :
     (dualGraph g m).IsStable ↔
@@ -217,10 +228,11 @@ theorem ends_dualGraph_edgeEquiv (e : Iso I n d d') (f : Flag) :
   · rw [h₀, h₁]
   · rw [h₀, h₁, Sym2.eq_swap]
 
-/-- **The isomorphism of dual graphs induced by an isomorphism of marked nodal curves.** An
-isomorphism `e` of nodal curves carrying every mark of `m` to the mark of `m'` with the same label,
-and every component of genus `g i` to one of genus `g' (e.vertexEquiv i) = g i`, induces the
-isomorphism of dual graphs given by its maps of components and of nodes. -/
+/-- *The isomorphism of dual graphs induced by an isomorphism of marked nodal curves.* An
+isomorphism {lean}`e` of nodal curves carrying every mark of {lean}`m` to the mark of {lean}`m'`
+with the same label, and every component of genus $`g(i)` to one of genus
+{lean}`∀ i, g' (e.vertexEquiv i) = g i`, induces the isomorphism of dual graphs given by its maps of
+components and of nodes. -/
 def toDualGraphIso (e : Iso I n d d') (hg : ∀ i, g' (e.vertexEquiv i) = g i)
     (hm : ∀ l, e (m.point l) = m'.point l) : (dualGraph g m).Iso (dualGraph g' m') where
   vertexEquiv := e.vertexEquiv

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Blowup.Tower.ResidueDegree
 public import TauCeti.AlgebraicGeometry.Blowup.Point.Smooth
 import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
 
+set_option doc.verso true
+
 /-!
 # Smoothness of towers of blow-ups at rational points
 
@@ -34,8 +36,8 @@ namespace IsRegularPointTower
 
 variable (k : Type u) [Field k] [hX : X.Over (Spec (.of k))]
 
-/-- **Smoothness of a regular point tower with rational centres.** Blowing up closed points of
-residue degree one on a smooth surface over `k` preserves smoothness of relative dimension two. -/
+/-- *Smoothness of a regular point tower with rational centres.* Blowing up closed points of residue
+degree one on a smooth surface over {lean}`k` preserves smoothness of relative dimension two. -/
 theorem smoothOfRelativeDimension_of_centreResidueDegree_eq_one
     [SmoothOfRelativeDimension 2 (X ↘ Spec (.of k))] {T : BlowupTower X n Y}
     (hT : IsRegularPointTower X T) [hY : Y.Over (Spec (.of k))]

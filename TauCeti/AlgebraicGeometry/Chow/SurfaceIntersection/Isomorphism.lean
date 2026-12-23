@@ -8,37 +8,43 @@ module
 public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Boundary
 public import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The surface intersection pairing and the boundary lattice under isomorphisms
 
 The surface intersection number is defined by Euler characteristics of line bundles, so it is
-preserved by pullback along an isomorphism of schemes over the ground field `k`. Consequently an
-isomorphism `e : X ≅ X'` of integral projective schemes of dimension at most two over `k` with
+preserved by pullback along an isomorphism of schemes over the ground field $`k`. Consequently an
+isomorphism $`e : X \cong X'` of integral projective schemes of dimension at most two over $`k` with
 factorial local rings, such as smooth projective surfaces, induces an isometry
-`Pic(X') ≃ Pic(X)` of their intersection forms.
+$`\operatorname{Pic}(X') \simeq \operatorname{Pic}(X)` of their intersection forms.
 
-This file shows that the isometry transports the lattices attached to a Weil divisor `Y'` on `X'`
-(`TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Boundary`) to those of its pullback
-`Y = e^* Y'`, so that they are invariants of the pair `(X', Y')` up to isomorphism of pairs:
+This file shows that the isometry transports the lattices attached to a Weil divisor $`Y'` on $`X'`
+({module}`TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Boundary`) to those of its pullback
+$`Y = e^* Y'`, so that they are invariants of the pair $`(X', Y')` up to isomorphism of pairs:
 
-* the boundary lattice `R_∂` spanned by the classes of the components of `Y'`;
-* its orthogonal complement `R_∂^⊥`;
-* the class `δ = [Y']`, and with it the condition `δ ∈ R_∂^⊥` that `Y'` meets each of its
-  components trivially;
-* the intersection matrix `(Dᵢ · Dⱼ)` of a family of prime divisors.
+* the boundary lattice $`R_\partial` spanned by the classes of the components of $`Y'`;
+* its orthogonal complement $`R_\partial^\perp`;
+* the class $`\delta = [Y']`, and with it the condition $`\delta \in R_\partial^\perp` that $`Y'`
+  meets each of its components trivially;
+* the intersection matrix $`(D_i \cdot D_j)` of a family of prime divisors.
 
 ## Main declarations
 
-* `Chow.classIntersectionNumber_pullback_of_isIso`: pullback along an isomorphism over `k`
-  preserves the surface intersection number.
-* `Chow.pullbackIsometryEquiv`: the isometry of intersection forms induced by an isomorphism.
-* `Chow.map_boundaryLattice_pullbackIsometryEquiv`,
-  `Chow.map_orthogonal_boundaryLattice_pullbackIsometryEquiv` and
-  `Chow.pullbackIsometryEquiv_weilToLineBundleClassHom`: the isometry carries `R_∂`, `R_∂^⊥` and
-  `δ` of `Y'` to those of `e^* Y'`.
-* `Chow.primeIntersectionMatrix_mapOfIsOpenImmersion`: the intersection matrix of a family of
-  prime divisors is invariant under isomorphism.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber_pullback_of_isIso)}`Chow.classIntersectionNumber_pullback_of_isIso`:
+  pullback along an isomorphism over $`k` preserves the surface intersection number.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.pullbackIsometryEquiv)}`Chow.pullbackIsometryEquiv`:
+  the isometry of intersection forms induced by an isomorphism.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.map_boundaryLattice_pullbackIsometryEquiv)}`Chow.map_boundaryLattice_pullbackIsometryEquiv`,
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.map_orthogonal_boundaryLattice_pullbackIsometryEquiv)}`Chow.map_orthogonal_boundaryLattice_pullbackIsometryEquiv`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.pullbackIsometryEquiv_weilToLineBundleClassHom)}`Chow.pullbackIsometryEquiv_weilToLineBundleClassHom`:
+  the isometry carries $`R_\partial`, $`R_\partial^\perp` and $`\delta` of $`Y'` to those of
+  $`e^* Y'`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.primeIntersectionMatrix_mapOfIsOpenImmersion)}`Chow.primeIntersectionMatrix_mapOfIsOpenImmersion`:
+  the intersection matrix of a family of prime divisors is invariant under isomorphism.
 
 ## References
 
@@ -47,8 +53,8 @@ This file shows that the isometry transports the lattices attached to a Weil div
 * H. Sakai, *Rational surfaces associated with affine root systems and geometry of the Painlevé
   equations*, Comm. Math. Phys. 220 (2001), §2.
 * The invariance of the intersection pairing and of the boundary orthogonal under isomorphism is
-  adapted from
-  [QPainleve's surface isomorphism results](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/Isomorphism.lean)
+  adapted from [QPainleve's surface isomorphism
+  results](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Chow/Isomorphism.lean)
   (Apache-2.0).
 -/
 
@@ -67,8 +73,8 @@ section Pairing
 variable (k : Type u) [Field k] {X X' : Scheme.{u}} [X.Over (Spec (.of k))]
   [X'.Over (Spec (.of k))]
 
-/-- Pullback along an isomorphism of schemes over `k` preserves the surface intersection number
-of two line-bundle classes. -/
+/-- Pullback along an isomorphism of schemes over {lean}`k` preserves the surface intersection
+number of two line-bundle classes. -/
 @[simp]
 theorem classIntersectionNumber_pullback_of_isIso (f : X ⟶ X') [IsIso f]
     [f.IsOver (Spec (.of k))] (a b : LineBundleClass X') :
@@ -77,8 +83,8 @@ theorem classIntersectionNumber_pullback_of_isIso (f : X ⟶ X') [IsIso f]
   classIntersectionNumber_pullback_of_eulerCharBelow f
     (fun c ↦ LineBundleClass.eulerCharBelow_pullback_of_isIso (k := k) f c 3) a b
 
-/-- Pullback along an isomorphism of schemes over `k` preserves the surface intersection number
-of two invertible sheaves. -/
+/-- Pullback along an isomorphism of schemes over {lean}`k` preserves the surface intersection
+number of two invertible sheaves. -/
 theorem intersectionNumber_pullback_of_isIso (f : X ⟶ X') [IsIso f] [f.IsOver (Spec (.of k))]
     (L M : InvertibleSheaf X') :
     intersectionNumber k X ((InvertibleSheaf.pullback f).obj L)
@@ -97,9 +103,10 @@ variable (k : Type u) [Field k] {X X' : Scheme.{u}} [X.Over (Spec (.of k))]
   (e : X ≅ X') [e.hom.IsOver (Spec (.of k))] (hX : topologicalKrullDim X ≤ 2)
   (hX' : topologicalKrullDim X' ≤ 2)
 
-/-- An isomorphism `e : X ≅ X'` over `k` of integral projective schemes of dimension at most two
-with factorial local rings induces, by pullback along `e.hom`, an isometry from the intersection
-form on `Pic(X')` to the intersection form on `Pic(X)`. -/
+/-- An isomorphism $`e : X \cong X'` over {lean}`k` of integral projective schemes of dimension at
+most two with factorial local rings induces, by pullback along {lean}`e.hom`, an isometry from the
+intersection form on $`\operatorname{Pic}(X')` to the intersection form on $`\operatorname{Pic}(X)`.
+-/
 def pullbackIsometryEquiv :
     (classIntersectionForm k hX').IsometryEquiv (classIntersectionForm k hX) where
   toLinearEquiv := (LineBundleClass.pullbackEquiv e).toAdditive.toIntLinearEquiv
@@ -108,15 +115,16 @@ def pullbackIsometryEquiv :
       MulEquiv.toAdditive_apply_apply, LineBundleClass.pullbackEquiv_apply,
       classIntersectionForm_apply, toMul_ofMul, classIntersectionNumber_pullback_of_isIso]
 
-/-- The isometry induced by `e` sends a line-bundle class to its pullback along `e.hom`. -/
+/-- The isometry induced by {lean}`e` sends a line-bundle class to its pullback along {lean}`e.hom`.
+-/
 @[simp]
 theorem pullbackIsometryEquiv_apply (a : Additive (LineBundleClass X')) :
     pullbackIsometryEquiv k e hX hX' a =
       Additive.ofMul (LineBundleClass.pullback e.hom a.toMul) :=
   congrArg Additive.ofMul (LineBundleClass.pullbackEquiv_apply e a.toMul)
 
-/-- The inverse of the isometry induced by `e` sends a line-bundle class to its pullback along
-`e.inv`. -/
+/-- The inverse of the isometry induced by {lean}`e` sends a line-bundle class to its pullback along
+{lean}`e.inv`. -/
 @[simp]
 theorem pullbackIsometryEquiv_symm_apply (a : Additive (LineBundleClass X)) :
     (pullbackIsometryEquiv k e hX hX').symm a =
@@ -135,8 +143,8 @@ variable (k : Type u) [Field k] {X X' : Scheme.{u}} [X.Over (Spec (.of k))]
   (e : X ≅ X') [e.hom.IsOver (Spec (.of k))] (hX : topologicalKrullDim X ≤ 2)
   (hX' : topologicalKrullDim X' ≤ 2)
 
-/-- The isometry induced by `e : X ≅ X'` maps the boundary lattice of a Weil divisor `Y'` on `X'`
-onto the boundary lattice of its pullback `e^* Y'`. -/
+/-- The isometry induced by $`e : X \cong X'` maps the boundary lattice of a Weil divisor {lean}`Y'`
+on {lean}`X'` onto the boundary lattice of its pullback $`e^* Y'`. -/
 theorem map_boundaryLattice_pullbackIsometryEquiv (Y' : SchemeWeilDivisor X') :
     (boundaryLattice Y').map (pullbackIsometryEquiv k e hX hX' : _ →ₗ[ℤ] _) =
       boundaryLattice
@@ -145,8 +153,8 @@ theorem map_boundaryLattice_pullbackIsometryEquiv (Y' : SchemeWeilDivisor X') :
   congr 1
   exact LinearMap.ext fun a ↦ by simp
 
-/-- The isometry induced by `e : X ≅ X'` sends the class `δ = [Y']` of a Weil divisor `Y'` on `X'`
-to the class of its pullback `e^* Y'`. -/
+/-- The isometry induced by $`e : X \cong X'` sends the class $`\delta = [Y']` of a Weil divisor
+{lean}`Y'` on {lean}`X'` to the class of its pullback $`e^* Y'`. -/
 theorem pullbackIsometryEquiv_weilToLineBundleClassHom (Y' : SchemeWeilDivisor X') :
     pullbackIsometryEquiv k e hX hX' (Scheme.CartierDivisor.weilToLineBundleClassHom X' Y') =
       Scheme.CartierDivisor.weilToLineBundleClassHom X
@@ -154,8 +162,9 @@ theorem pullbackIsometryEquiv_weilToLineBundleClassHom (Y' : SchemeWeilDivisor X
   rw [pullbackIsometryEquiv_apply]
   exact LineBundleClass.pullback_weilToLineBundleClassHom e.hom Y'
 
-/-- The isometry induced by `e : X ≅ X'` maps the orthogonal complement `R_∂^⊥` of the boundary
-lattice of a Weil divisor `Y'` on `X'` onto that of its pullback `e^* Y'`. -/
+/-- The isometry induced by $`e : X \cong X'` maps the orthogonal complement $`R_\partial^\perp` of
+the boundary lattice of a Weil divisor {lean}`Y'` on {lean}`X'` onto that of its pullback $`e^* Y'`.
+-/
 theorem map_orthogonal_boundaryLattice_pullbackIsometryEquiv (Y' : SchemeWeilDivisor X') :
     ((classIntersectionForm k hX').orthogonal (boundaryLattice Y')).map
         (pullbackIsometryEquiv k e hX hX' : _ →ₗ[ℤ] _) =
@@ -164,9 +173,9 @@ theorem map_orthogonal_boundaryLattice_pullbackIsometryEquiv (Y' : SchemeWeilDiv
   rw [(pullbackIsometryEquiv k e hX hX').map_orthogonal,
     map_boundaryLattice_pullbackIsometryEquiv]
 
-/-- A class lies in the orthogonal complement `R_∂^⊥` of the boundary lattice of a Weil divisor
-`Y'` on `X'` exactly when its image under the isometry induced by `e : X ≅ X'` lies in the
-orthogonal complement of the boundary lattice of `e^* Y'`. -/
+/-- A class lies in the orthogonal complement $`R_\partial^\perp` of the boundary lattice of a Weil
+divisor {lean}`Y'` on {lean}`X'` exactly when its image under the isometry induced by
+$`e : X \cong X'` lies in the orthogonal complement of the boundary lattice of $`e^* Y'`. -/
 theorem pullbackIsometryEquiv_mem_orthogonal_boundaryLattice_iff (Y' : SchemeWeilDivisor X')
     (a : Additive (LineBundleClass X')) :
     pullbackIsometryEquiv k e hX hX' a ∈ (classIntersectionForm k hX).orthogonal (boundaryLattice
@@ -176,8 +185,9 @@ theorem pullbackIsometryEquiv_mem_orthogonal_boundaryLattice_iff (Y' : SchemeWei
     ← LinearMap.BilinForm.IsometryEquiv.coe_toLinearEquiv, Submodule.mem_map_equiv,
     LinearEquiv.symm_apply_apply]
 
-/-- A Weil divisor `Y'` on `X'` meets each of its components trivially, that is its class lies in
-`R_∂^⊥`, exactly when its pullback along an isomorphism `e : X ≅ X'` over `k` does. -/
+/-- A Weil divisor {lean}`Y'` on {lean}`X'` meets each of its components trivially, that is its
+class lies in $`R_\partial^\perp`, exactly when its pullback along an isomorphism $`e : X \cong X'`
+over {lean}`k` does. -/
 theorem weilToLineBundleClassHom_pullback_mem_orthogonal_boundaryLattice_iff
     (Y' : SchemeWeilDivisor X') :
     Scheme.CartierDivisor.weilToLineBundleClassHom X
@@ -199,8 +209,8 @@ variable (k : Type u) [Field k] {X X' : Scheme.{u}} [X.Over (Spec (.of k))]
   [∀ x : X', IsDomain (X'.presheaf.stalk x)]
   [∀ x : X', UniqueFactorizationMonoid (X'.presheaf.stalk x)]
 
-/-- The intersection matrix `(Dᵢ · Dⱼ)` of a family of prime divisors is unchanged when the
-family is transported along an isomorphism of schemes over `k`. -/
+/-- The intersection matrix $`(D_i \cdot D_j)` of a family of prime divisors is unchanged when the
+family is transported along an isomorphism of schemes over {lean}`k`. -/
 @[simp]
 theorem primeIntersectionMatrix_mapOfIsOpenImmersion (f : X ⟶ X') [IsIso f]
     [f.IsOver (Spec (.of k))] {ι : Type*} (p : ι → CodimensionOnePoint X) :

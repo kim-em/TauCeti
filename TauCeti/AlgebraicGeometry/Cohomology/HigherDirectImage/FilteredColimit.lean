@@ -7,29 +7,34 @@ module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.FilteredColimit
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Quasicoherent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher direct images commute with filtered colimits of quasi-coherent modules
 
-Let `f : X ⟶ Y` be a quasi-compact and quasi-separated morphism of schemes and `K : J ⥤ X.Modules`
-a filtered diagram of quasi-coherent modules with colimit cocone `c`. For every `n`, the higher
-direct image `Rⁿ f_*` sends `c` to a colimit cocone in `Y.Modules`
-(`AlgebraicGeometry.Scheme.Hom.isColimitMapCoconeHigherDirectImage`): the canonical map
-`colim_j Rⁿ f_* K_j ⟶ Rⁿ f_* (colim_j K_j)` is an isomorphism.
+Let $`f : X \longrightarrow Y` be a quasi-compact and quasi-separated morphism of schemes and $`K` a
+functor from $`J` to {name}`AlgebraicGeometry.Scheme.Modules` of $`X` a filtered diagram of
+quasi-coherent modules with colimit cocone $`c`. For every $`n`, the higher direct image $`R^n f_*`
+sends $`c` to a colimit cocone in {name}`AlgebraicGeometry.Scheme.Modules` of $`Y`
+({forward}`AlgebraicGeometry.Scheme.Hom.isColimitMapCoconeHigherDirectImage`): the canonical map
+$`\operatorname{colim}_j R^n f_* K_j \longrightarrow R^n f_* (\operatorname{colim}_j K_j)` is an
+isomorphism.
 
-By `AlgebraicGeometry.Scheme.Modules.Hom.isIso_of_isBasis` (a morphism of sheaves of modules is
-an isomorphism once it is one on a basis of opens) it suffices to check that the canonical map is
-bijective on sections over every affine open `V` of `Y`. Since every `Rⁿ f_* K_j` is
-quasi-coherent, sections over `V` commute with their colimit, and the sections of `Rⁿ f_* M` are
-`Hⁿ(f⁻¹ V, M)`, naturally in the quasi-coherent module `M`
-(`AlgebraicGeometry.Scheme.Hom.higherDirectImageSectionsAddEquiv_naturality`).
-As `f⁻¹ V` is quasi-compact and quasi-separated, `Hⁿ(f⁻¹ V, -)` commutes with filtered colimits
-of quasi-coherent modules
-(`TauCeti.AlgebraicGeometry.Scheme.Modules.isColimitMapCoconeCohomologyOnFunctor`).
+By {name}`AlgebraicGeometry.Scheme.Modules.Hom.isIso_of_isBasis` (a morphism of sheaves of modules
+is an isomorphism once it is one on a basis of opens) it suffices to check that the canonical map is
+bijective on sections over every affine open $`V` of $`Y`. Since every $`R^n f_* K_j` is
+quasi-coherent, sections over $`V` commute with their colimit, and the sections of $`R^n f_* M` are
+$`H^n(f^{-1} V, M)`, naturally in the quasi-coherent module $`M`
+({name}`AlgebraicGeometry.Scheme.Hom.higherDirectImageSectionsAddEquiv_naturality`). As $`f^{-1} V`
+is quasi-compact and quasi-separated, $`H^n(f^{-1} V, -)` commutes with filtered colimits of
+quasi-coherent modules
+({name}`TauCeti.AlgebraicGeometry.Scheme.Modules.isColimitMapCoconeCohomologyOnFunctor`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.isColimitMapCoconeHigherDirectImage`: `Rⁿ f_*` preserves
+* {forward}`AlgebraicGeometry.Scheme.Hom.isColimitMapCoconeHigherDirectImage`: $`R^n f_*` preserves
   filtered colimits of quasi-coherent modules.
 
 ## References
@@ -57,7 +62,7 @@ variable {J : Type w} [Category.{w'} J] [EssentiallySmall.{u} J] [IsFiltered J]
   {K : J ⥤ X.Modules} (hK : ∀ j, (K.obj j).IsQuasicoherent) {c : Cocone K} (hc : IsColimit c)
 
 include hK hc in
-/-- Over an affine open `V`, the sections of the higher direct images of a filtered colimit
+/-- Over an affine open {lean}`V`, the sections of the higher direct images of a filtered colimit
 cocone of quasi-coherent modules form a colimit cocone of abelian groups. -/
 private def isColimitMapCoconeSectionsHigherDirectImage (n : ℕ) {V : Y.Opens}
     (hV : IsAffineOpen V) :
@@ -94,10 +99,11 @@ private def isColimitMapCoconeSectionsHigherDirectImage (n : ℕ) {V : Y.Opens}
   exact congrArg _ (AddEquiv.apply_symm_apply _ x)
 
 include hK hc in
-/-- **Higher direct images commute with filtered colimits.** For a quasi-compact quasi-separated
-morphism `f : X ⟶ Y` and a filtered essentially small diagram `K` of quasi-coherent modules on `X`
-with colimit cocone `c`, the higher direct image `Rⁿ f_*` sends `c` to a colimit cocone:
-`Rⁿ f_* (colim_j K_j)` is the colimit of the `Rⁿ f_* K_j`. -/
+/-- *Higher direct images commute with filtered colimits.* For a quasi-compact quasi-separated
+morphism $`f : X \longrightarrow Y` and a filtered essentially small diagram {lean}`K` of
+quasi-coherent modules on {lean}`X` with colimit cocone {lean}`c`, the higher direct image
+$`R^n f_*` sends {lean}`c` to a colimit cocone: $`R^n f_* (\operatorname{colim}_j K_j)` is the
+colimit of the $`R^n f_* K_j`. -/
 def isColimitMapCoconeHigherDirectImage (n : ℕ) :
     IsColimit ((f.higherDirectImage n).mapCocone c) := by
   let e := (equivSmallModel.{u} J).symm

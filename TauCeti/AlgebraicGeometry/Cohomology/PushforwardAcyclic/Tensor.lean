@@ -9,24 +9,27 @@ public import TauCeti.AlgebraicGeometry.Cohomology.PushforwardAcyclic.Affine
 public import TauCeti.AlgebraicGeometry.LineBundle.Monoidal
 import TauCeti.AlgebraicGeometry.VectorBundle.ProjectionFormula
 
+set_option doc.verso true
+
 /-!
 # Cohomology of twists along an affine morphism
 
-For an affine morphism `f : X ⟶ Y`, a quasi-coherent `𝒪_X`-module `F` and an invertible sheaf
-`L` on `Y`, the projection formula `(f_* F) ⊗ L ≅ f_* (F ⊗ f^* L)` and the vanishing of the
-higher direct images of quasi-coherent modules along `f` identify `H^q(X, F ⊗ f^* L)` with
-`H^q(Y, f_* F ⊗ L)`. In particular one vanishes if and only if the other does. This is the
+For an affine morphism $`f : X \longrightarrow Y`, a quasi-coherent $`\mathcal{O}_X`-module $`F` and
+an invertible sheaf $`L` on $`Y`, the projection formula
+$`(f_* F) \otimes L \cong f_*(F \otimes f^* L)` and the vanishing of the higher direct images of
+quasi-coherent modules along $`f` identify $`H^q(X, F \otimes f^* L)` with
+$`H^q(Y, f_* F \otimes L)`. In particular one vanishes if and only if the other does. This is the
 reduction used to transport Serre vanishing along a finite morphism to projective space.
 
-The closed-immersion version, which needs no quasi-coherence hypothesis on `F`, is
-`AlgebraicGeometry.Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor`.
+The closed-immersion version, which needs no quasi-coherence hypothesis on $`F`, is
+{name (scope := "TauCeti.AlgebraicGeometry.Cohomology.ClosedImmersion.Tensor")}`AlgebraicGeometry.Scheme.Hom.subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor`.
 The comparison for finite morphisms to projective space is adapted from the QPainleve project
 (https://github.com/q-painleve-lean/QPainleve, Apache-2.0), file
-`QPainleve/AlgebraicGeometry/Cohomology/ProjectiveSpace/SerreVanishing.lean`.
+QPainleve/AlgebraicGeometry/Cohomology/ProjectiveSpace/SerreVanishing.lean.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.1(d) and Exercise III.4.1.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.1(d) and Exercise III.4.1.
 -/
 
 public section
@@ -41,10 +44,10 @@ universe u
 
 noncomputable section
 
-/-- **Cohomology vanishing for twists along an affine morphism.** For an affine morphism
-`f : X ⟶ Y`, a quasi-coherent sheaf `F` on `X`, an invertible sheaf `L` on `Y`, and an
-identification `epb : f^* L ≅ K`, `H^q(X, F ⊗ K)` vanishes if and only if `H^q(Y, f_* F ⊗ L)`
-vanishes. -/
+/-- *Cohomology vanishing for twists along an affine morphism.* For an affine morphism
+$`f : X \longrightarrow Y`, a quasi-coherent sheaf {lean}`F` on {lean}`X`, an invertible sheaf
+{lean}`L` on {lean}`Y`, and an identification {lean}`epb` $`: f^* L \cong K`, $`H^q(X, F \otimes K)`
+vanishes if and only if $`H^q(Y, f_* F \otimes L)` vanishes. -/
 theorem subsingleton_cohomology_tensor_pullback_iff_pushforward_tensor_of_isAffineHom
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] (F : X.Modules) [F.IsQuasicoherent]
     (L : Y.Modules) [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible Y L] {K : X.Modules}

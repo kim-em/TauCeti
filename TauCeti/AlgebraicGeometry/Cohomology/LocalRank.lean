@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.Fibers
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Flat
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 
+set_option doc.verso true
+
 /-!
 # Local ranks of zeroth cohomology
 
@@ -39,8 +41,8 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.sectionsBaseModule
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
 
-/-- Let `M` be a quasi-coherent module on a scheme over a local ring. Suppose two affine opens
-with affine intersection cover the scheme and the sections of `M` on both opens are flat over
+/-- Let {lean}`M` be a quasi-coherent module on a scheme over a local ring. Suppose two affine opens
+with affine intersection cover the scheme and the sections of {lean}`M` on both opens are flat over
 the base. If zeroth cohomology is finitely generated and first cohomology vanishes, the rank
 of zeroth cohomology agrees with its rank after any nontrivial scalar extension. -/
 theorem finrank_cohomology_zero_pullback_eq_of_isLocalRing_of_subsingleton_cohomology_one
@@ -77,8 +79,8 @@ noncomputable section
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
 
-/-- Let `M` be a quasi-coherent module with finitely generated zeroth and first cohomology.
-Suppose two affine opens with affine intersection cover the scheme and the sections of `M` on
+/-- Let {lean}`M` be a quasi-coherent module with finitely generated zeroth and first cohomology.
+Suppose two affine opens with affine intersection cover the scheme and the sections of {lean}`M` on
 both opens are flat over the base. At a prime where first cohomology vanishes on the residue
 fibre, the stalk rank of zeroth cohomology equals the dimension of the fibre's global sections. -/
 theorem rankAtStalk_cohomology_zero_eq_finrank_residueFiber

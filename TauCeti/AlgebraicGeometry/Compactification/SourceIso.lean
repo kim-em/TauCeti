@@ -7,29 +7,35 @@ module
 
 public import TauCeti.AlgebraicGeometry.Compactification.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of compactifications along a source isomorphism
 
-A compactification `C` of `f : X ⟶ S` restricts along a quasi-compact open immersion
-`e : Y ⟶ X` to a compactification `C.precomp e w` of any `f' : Y ⟶ S` with `e ≫ f = f'`: the
-open immersion becomes `e ≫ C.j`, while the ambient scheme and proper map are unchanged.
-Refinement maps are unchanged too, so this is a functor `precompFunctor e w`.
+A compactification $`C` of $`f : X \longrightarrow S` restricts along a quasi-compact open immersion
+$`e : Y \longrightarrow X` to a compactification {forward}`TauCeti.Compactification.precomp` applied
+to $`C`, $`e` and $`w` of any $`f' : Y \longrightarrow S` with $`e \gg f = f'`: the open immersion
+becomes $`e \gg j`, with $`j` the open immersion of $`C` ({name}`TauCeti.Compactification.j`), while
+the ambient scheme and proper map are unchanged. Refinement maps are unchanged too, so this is a
+functor {forward}`TauCeti.Compactification.precompFunctor` applied to $`e` and $`w`.
 
-For an isomorphism `e : Y ≅ X` of sources, precomposition with `e.hom` and with `e.inv` are
-mutually inverse through identity maps of ambient schemes. This identifies the compactifications
-of `f` with those of `f'` (`Compactification.sourceIsoEquivalence`), and the equivalence
-restricts to schematically dense compactifications
-(`DenseCompactification.sourceIsoEquivalence`).
+For an isomorphism $`e : Y \cong X` of sources, precomposition with {name}`CategoryTheory.Iso.hom`
+of $`e` and with {name}`CategoryTheory.Iso.inv` of $`e` are mutually inverse through identity maps
+of ambient schemes. This identifies the compactifications of $`f` with those of $`f'`
+({forward (full := TauCeti.Compactification.sourceIsoEquivalence)}`Compactification.sourceIsoEquivalence`),
+and the equivalence restricts to schematically dense compactifications
+({forward (full := TauCeti.DenseCompactification.sourceIsoEquivalence)}`DenseCompactification.sourceIsoEquivalence`).
 
-The target morphism `f'` is a separate argument, related to `f` by an equation, rather than
-the composite `e ≫ f` itself. Sources are often isomorphic only through a canonical
+The target morphism $`f'` is a separate argument, related to $`f` by an equation, rather than
+the composite $`e \gg f` itself. Sources are often isomorphic only through a canonical
 comparison, for instance two iterated fibre products, and this form avoids casts along
 equalities of morphisms there.
 
 ## References
 
-* The Stacks Project, Section 38.32, *Compactifications* (tag 0ATT).
+* The Stacks Project, Section 38.32, _Compactifications_ (tag 0ATT).
 -/
 
 public section
@@ -44,8 +50,8 @@ variable {X Y S : Scheme.{u}} {f : X ⟶ S} {f' : Y ⟶ S}
 
 namespace Compactification
 
-/-- Restrict a compactification along a quasi-compact open immersion `e` of sources,
-retaining the ambient scheme and the proper map; the open immersion becomes `e ≫ C.j`. -/
+/-- Restrict a compactification along a quasi-compact open immersion {lean}`e` of sources,
+retaining the ambient scheme and the proper map; the open immersion becomes {lean}`e ≫ C.j`. -/
 -- Dependent interior and ambient-map equations need the unchanged carrier to be visible.
 @[expose, implicit_reducible]
 def precomp (C : Compactification f) (e : Y ⟶ X) [IsOpenImmersion e] [QuasiCompact e]
@@ -65,7 +71,7 @@ theorem precomp_j (C : Compactification f) : (C.precomp e w).j = e ≫ C.j := (r
 @[simp]
 theorem precomp_p (C : Compactification f) : (C.precomp e w).p = C.p := (rfl)
 
-/-- Restriction along `e` preserves schematic density of the interior when `e` is itself
+/-- Restriction along {lean}`e` preserves schematic density of the interior when {lean}`e` is itself
 schematically dense, for instance an isomorphism. -/
 instance precomp_isSchemeTheoreticallyDominant (C : Compactification f)
     [IsSchemeTheoreticallyDominant C.j] [IsSchemeTheoreticallyDominant e] :
@@ -73,7 +79,7 @@ instance precomp_isSchemeTheoreticallyDominant (C : Compactification f)
   rw [precomp_j]
   infer_instance
 
-/-- Restriction along `e` acts as the identity on the underlying refinement maps. -/
+/-- Restriction along {lean}`e` acts as the identity on the underlying refinement maps. -/
 -- Exposure retains the ambient carriers of the object part for dependent map equations.
 @[expose, implicit_reducible, simps! obj map_hom_h]
 def precompFunctor : Compactification f ⥤ Compactification f' where
@@ -85,8 +91,8 @@ def precompFunctor : Compactification f ⥤ Compactification f' where
 
 end Precomp
 
-/-- Restricting along `e.hom` and then along `e.inv` recovers the original compactification,
-through the identity of ambient schemes. -/
+/-- Restricting along {lean}`e.hom` and then along {lean}`e.inv` recovers the original
+compactification, through the identity of ambient schemes. -/
 def precompHomInvIso (C : Compactification f) (e : Y ≅ X) (w : e.hom ≫ f = f') :
     C ≅ (C.precomp e.hom w).precomp e.inv ((Iso.inv_comp_eq e).mpr w.symm) :=
   isoMk (Iso.refl _) (by simp) (by simp)

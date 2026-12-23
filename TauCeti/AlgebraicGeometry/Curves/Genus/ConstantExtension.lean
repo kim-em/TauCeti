@@ -14,66 +14,75 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.SerreDuality
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Genus.Change
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Equiv
 import TauCeti.AlgebraicGeometry.Curves.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus of a smooth curve under every constant field extension
 
-Let `X` be a smooth, proper, geometrically integral curve over a field `k`, with function field
-`F = k(X)`. This file shows that the genus of `F` does not change under any algebraic extension
-`k' / k` of the constants, separable or not:
+Let $`X` be a smooth, proper, geometrically integral curve over a field $`k`, with function field
+$`F = k(X)`. This file shows that the genus of $`F` does not change under any algebraic extension
+$`k' / k` of the constants, separable or not:
 
-`g(F · k' / k') = g(F / k)`.
+$`g(F \cdot k' / k') = g(F / k)`.
 
-Over a perfect field, or for separable `k' / k`, this is Stichtenoth's Theorem 3.6.3(b)
-(`TauCeti.genus_eq_genus_of_constantCompositum_eq_top`). Without separability the genus can drop
-(`TauCeti.GenusDrop.genus_lt_genus`, the curve `y² = x^p - t` over `𝔽_p(t)`, whose regular proper
-model is therefore not smooth), and in general it never increases
-(`TauCeti.genus_le_genus_of_constantCompositum_eq_top`). Smoothness of the curve is what rules out
-the drop, over any constant field.
+Over a perfect field, or for separable $`k' / k`, this is Stichtenoth's Theorem 3.6.3(b)
+({name}`TauCeti.genus_eq_genus_of_constantCompositum_eq_top`). Without separability the genus can
+drop
+({name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.InseparableGenusDrop")}`TauCeti.GenusDrop.genus_lt_genus`,
+the curve $`y^2 = x^p - t` over $`\mathbb{F}_p(t)`, whose regular proper model is therefore not
+smooth), and in general it never increases
+({name}`TauCeti.genus_le_genus_of_constantCompositum_eq_top`). Smoothness of the curve is what rules
+out the drop, over any constant field.
 
-The proof compares both genera with cohomology. The base change `X_{k'} = X ×_k Spec k'` is again
-smooth, proper and geometrically integral, its genus `dim H¹(X_{k'}, 𝒪)` is that of `X` by flat
-base change (`TauCeti.AlgebraicGeometry.genus_eq_of_isPullback_of_smooth`), and on each of these
-curves the cohomological genus is the genus of the function field
-(`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.genus_eq_genus_functionField`). It remains to
-identify the function field of `X_{k'}` with `F · k'`, which holds for every geometrically integral
-`X` (`TauCeti.AlgebraicGeometry.nonempty_functionField_algEquiv_of_isPullback`): both are the
-fraction field of `A ⊗[k] k'` for a nonempty affine open `U = Spec A` of `X`.
+The proof compares both genera with cohomology. The base change
+$`X_{k'} = X \times_k \operatorname{Spec} k'` is again smooth, proper and geometrically integral,
+its genus $`\dim H^1(X_{k'}, \mathcal{O})` is that of $`X` by flat base change
+({name}`TauCeti.AlgebraicGeometry.genus_eq_of_isPullback_of_smooth`), and on each of these curves
+the cohomological genus is the genus of the function field
+({name}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.genus_eq_genus_functionField`). It remains to
+identify the function field of $`X_{k'}` with $`F \cdot k'`, which holds for every geometrically
+integral $`X` ({name}`TauCeti.AlgebraicGeometry.nonempty_functionField_algEquiv_of_isPullback`):
+both are the fraction field of $`A \otimes_{k} k'` for a nonempty affine open
+$`U = \operatorname{Spec} A` of $`X`.
 
-For a finite extension `k' / k` the divisor theory of `F` carries over as well. Since `F ⊗[k] k'`
-is a field, `[F · k' : F] = [k' : k]`, and `k'` is the exact constant field of `F · k'`. With the
-genus unchanged, no place of `F` becomes singular after extending the constants
-(`TauCeti.genus_eq_genus_iff_forall_constantSpanIntegers_eq`). So `L(Con D) = L(D) · k'` and
-`ℓ(Con D) = ℓ(D)` for every divisor `D`, the conorm carries the canonical class to the canonical
-class, and it is injective on divisor classes. These are Stichtenoth's Theorem 3.6.3(d)–(f), which
-he proves for perfect `k`; here `k' / k` may be inseparable.
+For a finite extension $`k' / k` the divisor theory of $`F` carries over as well. Since
+$`F \otimes_{k} k'` is a field, $`[F \cdot k' : F] = [k' : k]`, and $`k'` is the exact constant
+field of $`F \cdot k'`. With the genus unchanged, no place of $`F` becomes singular after extending
+the constants ({name}`TauCeti.genus_eq_genus_iff_forall_constantSpanIntegers_eq`). So
+$`L(\operatorname{Con} D) = L(D) \cdot k'` and $`\ell(\operatorname{Con} D) = \ell(D)` for every
+divisor $`D`, the conorm carries the canonical class to the canonical class, and it is injective on
+divisor classes. These are Stichtenoth's Theorem 3.6.3(d)–(f), which he proves for perfect $`k`;
+here $`k' / k` may be inseparable.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.genus_eq_genus_functionField_of_smooth`: the genus
-  `dim H¹(X, 𝒪_X)` of a smooth proper geometrically integral curve is the genus of its function
-  field.
-* `TauCeti.AlgebraicGeometry.genus_functionField_eq_of_isPullback`: the function field of the
-  base change of such a curve to any field extension `K / k` has the same genus.
-* `TauCeti.AlgebraicGeometry.genus_eq_genus_functionField_of_constantCompositum_eq_top`:
-  **the genus of the function field of a smooth proper geometrically integral curve is invariant
-  under every algebraic constant field extension.**
-* `TauCeti.AlgebraicGeometry.genus_eq_genus_of_constantCompositum_eq_top_of_algEquiv`: the same
-  for any field `k`-isomorphic to such a function field.
-* `TauCeti.AlgebraicGeometry.isEmpty_algEquiv_functionField_of_genus_lt`: a field whose genus drops
-  under some algebraic constant field extension is not the function field of a smooth proper
-  geometrically integral curve.
-* `TauCeti.AlgebraicGeometry.riemannRochSpace_conorm_eq_span_of_smooth` and
-  `TauCeti.AlgebraicGeometry.dim_conorm_of_smooth`: `L(Con D) = L(D) · k'` and
-  `ℓ(Con D) = ℓ(D)` for a finite extension `k' / k`.
-* `TauCeti.AlgebraicGeometry.conormClassGroup_canonicalClass_of_smooth` and
-  `TauCeti.AlgebraicGeometry.conormClassGroup_injective_of_smooth`: the conorm preserves the
-  canonical class and is injective on divisor classes.
+* {forward}`AlgebraicGeometry.Scheme.genus_eq_genus_functionField_of_smooth`: the genus
+  $`\dim H^1(X, \mathcal{O}_X)` of a smooth proper geometrically integral curve is the genus of its
+  function field.
+* {forward}`TauCeti.AlgebraicGeometry.genus_functionField_eq_of_isPullback`: the function field of
+  the base change of such a curve to any field extension $`K / k` has the same genus.
+* {forward}`TauCeti.AlgebraicGeometry.genus_eq_genus_functionField_of_constantCompositum_eq_top`:
+  *the genus of the function field of a smooth proper geometrically integral curve is invariant
+  under every algebraic constant field extension.*
+* {forward}`TauCeti.AlgebraicGeometry.genus_eq_genus_of_constantCompositum_eq_top_of_algEquiv`: the
+  same for any field $`k`-isomorphic to such a function field.
+* {forward}`TauCeti.AlgebraicGeometry.isEmpty_algEquiv_functionField_of_genus_lt`: a field whose
+  genus drops under some algebraic constant field extension is not the function field of a smooth
+  proper geometrically integral curve.
+* {forward}`TauCeti.AlgebraicGeometry.riemannRochSpace_conorm_eq_span_of_smooth` and
+  {forward}`TauCeti.AlgebraicGeometry.dim_conorm_of_smooth`:
+  $`L(\operatorname{Con} D) = L(D) \cdot k'` and $`\ell(\operatorname{Con} D) = \ell(D)` for a
+  finite extension $`k' / k`.
+* {forward}`TauCeti.AlgebraicGeometry.conormClassGroup_canonicalClass_of_smooth` and
+  {forward}`TauCeti.AlgebraicGeometry.conormClassGroup_injective_of_smooth`: the conorm preserves
+  the canonical class and is injective on divisor classes.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Theorem 3.6.3.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Proposition III.9.3 (flat base change).
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Theorem 3.6.3.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Proposition III.9.3 (flat base change).
 -/
 
 public section
@@ -88,9 +97,9 @@ universe u
 
 variable {k : Type u} [Field k]
 
-/-- **The genus of a smooth curve is the genus of its function field.** For a smooth proper
-geometrically integral curve `X` over `k`, the genus `dim_k H¹(X, 𝒪_X)` is the genus of the
-function field `k(X)` defined through Riemann's theorem. -/
+/-- *The genus of a smooth curve is the genus of its function field.* For a smooth proper
+geometrically integral curve {lean}`X` over {lean}`k`, the genus $`\dim_k H^1(X, \mathcal{O}_X)` is
+the genus of the function field $`k(X)` defined through Riemann's theorem. -/
 theorem _root_.AlgebraicGeometry.Scheme.genus_eq_genus_functionField_of_smooth (X : Scheme.{u})
     [X.Over (Spec (.of k))] [IsIntegral X] [IsProper (X ↘ Spec (.of k))]
     [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))] [GeometricallyIntegral (X ↘ Spec (.of k))] :
@@ -112,9 +121,10 @@ variable {K : Type u} [Field K] [Algebra k K]
     (Spec.map (CommRingCat.ofHom (algebraMap k K))))
 
 include H in
-/-- **The function field of a smooth curve keeps its genus under base change.** Let `X` be a
-smooth proper geometrically integral curve over `k` and `Y = X ×_k Spec K` its base change to a
-field extension `K / k`. Then the function field `K(Y)` has the genus of `k(X)`. -/
+/-- *The function field of a smooth curve keeps its genus under base change.* Let {lean}`X` be a
+smooth proper geometrically integral curve over {lean}`k` and
+$`Y = X \times_k \operatorname{Spec} K` its base change to a field extension $`K / k`. Then the
+function field $`K(Y)` has the genus of $`k(X)`. -/
 theorem genus_functionField_eq_of_isPullback [IsIntegral X] [IsProper (X ↘ Spec (.of k))]
     [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))] [GeometricallyIntegral (X ↘ Spec (.of k))] :
     haveI := GeometricallyIntegral.geometrically_isIntegral _ _ _ H
@@ -131,12 +141,14 @@ theorem genus_functionField_eq_of_isPullback [IsIntegral X] [IsProper (X ↘ Spe
   exact genus_eq_of_isPullback_of_smooth H
 
 omit [Algebra k K] [Y.Over (Spec (.of K))] in
-/-- **The genus of a smooth curve is invariant under every constant field extension.** Let `X` be
-a smooth proper geometrically integral curve over `k` with function field `F = k(X)`, and let
-`F' = F · k'` for an algebraic extension `k' / k`, separable or not. Then `g(F' / k') = g(F / k)`.
+/-- *The genus of a smooth curve is invariant under every constant field extension.* Let {lean}`X`
+be a smooth proper geometrically integral curve over {lean}`k` with function field $`F = k(X)`, and
+let $`F' = F \cdot k'` for an algebraic extension $`k' / k`, separable or not. Then
+$`g(F' / k') = g(F / k)`.
 
-Without smoothness the genus can drop under an inseparable `k' / k`
-(`TauCeti.GenusDrop.genus_lt_genus`). -/
+Without smoothness the genus can drop under an inseparable $`k' / k`
+({name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.InseparableGenusDrop")}`TauCeti.GenusDrop.genus_lt_genus`).
+-/
 theorem genus_eq_genus_functionField_of_constantCompositum_eq_top [IsIntegral X]
     [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
     [GeometricallyIntegral (X ↘ Spec (.of k))] {k' : Type u} [Field k'] [Algebra k k']
@@ -154,10 +166,10 @@ theorem genus_eq_genus_functionField_of_constantCompositum_eq_top [IsIntegral X]
   exact genus_eq_of_ringEquiv (RingEquiv.refl k') e.toRingEquiv e.commutes
 
 omit [Algebra k K] [Y.Over (Spec (.of K))] in
-/-- **The genus of a field with a smooth model is invariant under every constant field
-extension.** Let `F / k` be a field which is `k`-isomorphic to the function field of a smooth
-proper geometrically integral curve `X` over `k`, and let `F' = F · k'` for an algebraic extension
-`k' / k`, separable or not. Then `g(F' / k') = g(F / k)`. -/
+/-- *The genus of a field with a smooth model is invariant under every constant field extension.*
+Let $`F / k` be a field which is {lean}`k`-isomorphic to the function field of a smooth proper
+geometrically integral curve {lean}`X` over {lean}`k`, and let $`F' = F \cdot k'` for an algebraic
+extension $`k' / k`, separable or not. Then $`g(F' / k') = g(F / k)`. -/
 theorem genus_eq_genus_of_constantCompositum_eq_top_of_algEquiv [IsIntegral X]
     [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
     [GeometricallyIntegral (X ↘ Spec (.of k))] {F : Type*} [Field F] [Algebra k F]
@@ -180,9 +192,10 @@ theorem genus_eq_genus_of_constantCompositum_eq_top_of_algEquiv [IsIntegral X]
   exact genus_eq_of_ringEquiv (RingEquiv.refl k) e.toRingEquiv fun c ↦ e.commutes c
 
 omit [Algebra k K] [Y.Over (Spec (.of K))] in
-/-- **A field whose genus drops under a constant field extension has no smooth model.** If
-`F' = F · k'` for an algebraic extension `k' / k` and `g(F' / k') < g(F / k)`, then `F` is not
-`k`-isomorphic to the function field of any smooth proper geometrically integral curve over `k`. -/
+/-- *A field whose genus drops under a constant field extension has no smooth model.* If
+$`F' = F \cdot k'` for an algebraic extension $`k' / k` and $`g(F' / k') < g(F / k)`, then {lean}`F`
+is not {lean}`k`-isomorphic to the function field of any smooth proper geometrically integral curve
+over {lean}`k`. -/
 theorem isEmpty_algEquiv_functionField_of_genus_lt [IsIntegral X]
     [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
     [GeometricallyIntegral (X ↘ Spec (.of k))] {F : Type*} [Field F] [Algebra k F]
@@ -207,10 +220,10 @@ omit [Algebra k K] [Y.Over (Spec (.of K))]
 
 include h
 
-/-- **Riemann–Roch spaces of a smooth curve under a finite constant field extension.** Let `X` be a
-smooth proper geometrically integral curve over `k` with function field `F = k(X)`, and let
-`F' = F · k'` for a finite extension `k' / k`, separable or not. Then for every divisor `D` of
-`F / k`, `L(Con D)` is the `k'`-span of the image of `L(D)`. -/
+/-- *Riemann–Roch spaces of a smooth curve under a finite constant field extension.* Let {lean}`X`
+be a smooth proper geometrically integral curve over {lean}`k` with function field $`F = k(X)`, and
+let $`F' = F \cdot k'` for a finite extension $`k' / k`, separable or not. Then for every divisor
+{lean}`D` of $`F / k`, $`L(\operatorname{Con} D)` is the {lean}`k'`-span of the image of $`L(D)`. -/
 theorem riemannRochSpace_conorm_eq_span_of_smooth (D : Divisor k X.functionField) :
     riemannRochSpace (Divisor.conorm k' F' D) =
       Submodule.span k' (algebraMap X.functionField F' '' riemannRochSpace D) :=
@@ -221,9 +234,10 @@ theorem riemannRochSpace_conorm_eq_span_of_smooth (D : Divisor k X.functionField
     (isIntegrallyClosedIn_of_constantCompositum_eq_top (k := k) h)
     (genus_eq_genus_functionField_of_constantCompositum_eq_top h) D
 
-/-- **`ℓ(Con D) = ℓ(D)` on a smooth curve under a finite constant field extension**, separable or
-not: the Riemann–Roch dimensions of the function field of a smooth proper geometrically integral
-curve over `k` do not change when the constants are extended to a finite `k' / k`. -/
+/-- *$`\ell(\operatorname{Con} D) = \ell(D)` on a smooth curve under a finite constant field
+extension*, separable or not: the Riemann–Roch dimensions of the function field of a smooth proper
+geometrically integral curve over {lean}`k` do not change when the constants are extended to a
+finite $`k' / k`. -/
 theorem dim_conorm_of_smooth (D : Divisor k X.functionField) :
     (Divisor.conorm k' F' D).dim = D.dim :=
   have := Scheme.IsCurveOver.of_smooth k X
@@ -232,9 +246,9 @@ theorem dim_conorm_of_smooth (D : Divisor k X.functionField) :
     (isIntegrallyClosedIn_of_constantCompositum_eq_top (k := k) h)
     (genus_eq_genus_functionField_of_constantCompositum_eq_top h) D
 
-/-- **The canonical class of a smooth curve under a finite constant field extension**, separable
-or not: the conorm sends the canonical class of the function field `F = k(X)` of a smooth proper
-geometrically integral curve to the canonical class of `F' = F · k'`. -/
+/-- *The canonical class of a smooth curve under a finite constant field extension*, separable
+or not: the conorm sends the canonical class of the function field $`F = k(X)` of a smooth proper
+geometrically integral curve to the canonical class of $`F' = F \cdot k'`. -/
 theorem conormClassGroup_canonicalClass_of_smooth (hF : IsFunctionField k X.functionField) :
     Divisor.conormClassGroup k' F' hF (hF.of_constantCompositum_eq_top h)
         (canonicalClass hF isIntegrallyClosedIn_functionField_of_geometricallyIntegral) =
@@ -244,9 +258,10 @@ theorem conormClassGroup_canonicalClass_of_smooth (hF : IsFunctionField k X.func
     (finrank_eq_finrank_of_constantCompositum_eq_top (k := k) h) hF _ _
     (genus_eq_genus_functionField_of_constantCompositum_eq_top h)
 
-/-- **Divisor classes of a smooth curve under a finite constant field extension**, separable or
-not: the conorm on divisor classes of the function field of a smooth proper geometrically integral
-curve over `k` is injective, so a divisor that becomes principal over `k'` is already principal. -/
+/-- *Divisor classes of a smooth curve under a finite constant field extension*, separable or not:
+the conorm on divisor classes of the function field of a smooth proper geometrically integral curve
+over {lean}`k` is injective, so a divisor that becomes principal over {lean}`k'` is already
+principal. -/
 theorem conormClassGroup_injective_of_smooth (hF : IsFunctionField k X.functionField) :
     Function.Injective (Divisor.conormClassGroup k' F' hF (hF.of_constantCompositum_eq_top h)) :=
   conormClassGroup_injective_of_genus_eq h

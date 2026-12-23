@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.Lift
 public import TauCeti.Geometry.Manifold.Complex.Analytic
 public import TauCeti.Geometry.Manifold.Complex.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic lifting across the branches of a node
@@ -20,18 +23,20 @@ holomorphic as well, so the homeomorphism comes from an actual isomorphism of no
 The complex manifold hypotheses concern the disjoint normalizations themselves, with the
 existing sigma charts. Neither compactness nor connectedness nor a finite set of components is
 needed. Self-nodes and interchanges of the two branches are allowed. The topological punctured
-neighbourhood hypotheses are the ones used by `liftHomeomorph`.
+neighbourhood hypotheses are the ones used by {name}`TauCeti.NodalGluing.liftHomeomorph`.
 
-* `mdifferentiable_liftHomeomorph` extends holomorphy across the flag points.
-* `Iso.ofHolomorphicLift` constructs the analytic nodal isomorphism from holomorphy of the
-  forward lift away from the flag points; no regularity hypothesis on its inverse is needed.
-* `existsUnique_iso_gluedCurveHomeomorph_eq_iff` characterizes which node-preserving
-  homeomorphisms are induced by analytic nodal isomorphisms.
+* {forward (full := TauCeti.NodalGluing.mdifferentiable_liftHomeomorph)}`mdifferentiable_liftHomeomorph`
+  extends holomorphy across the flag points.
+* {forward (full := TauCeti.NodalGluing.Iso.ofHolomorphicLift)}`Iso.ofHolomorphicLift` constructs
+  the analytic nodal isomorphism from holomorphy of the forward lift away from the flag points; no
+  regularity hypothesis on its inverse is needed.
+* {forward (full := TauCeti.NodalGluing.existsUnique_iso_gluedCurveHomeomorph_eq_iff)}`existsUnique_iso_gluedCurveHomeomorph_eq_iff`
+  characterizes which node-preserving homeomorphisms are induced by analytic nodal isomorphisms.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §2, for removable singularities.
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Otto Forster, _Lectures on Riemann Surfaces_, §2, for removable singularities.
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699, for biholomorphisms of nodal normalizations.
 -/
 

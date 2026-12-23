@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Over
 import TauCeti.AlgebraicGeometry.Fibers.Dimension.Basic
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting proper integral curves along surjections
@@ -19,7 +22,7 @@ the generic fibre is a proper integral curve that dominates the target. This let
 numerical properties on the source of a proper surjection. More generally, over a field, a proper
 surjection onto a scheme lifts each proper integral curve closed in its target to an integral curve
 closed in its source that maps onto it
-(`AlgebraicGeometry.Scheme.Hom.exists_curve_lift_of_surjective`).
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_curve_lift_of_surjective`).
 
 ## References
 
@@ -38,7 +41,7 @@ variable {k : Type u} [Field k] {X C : Scheme.{u}}
   [X.Over (Spec (.of k))] [C.Over (Spec (.of k))] [C.IsCurveOver k]
 
 /-- The source of a proper surjection onto a proper integral curve contains a closed integral
-subscheme that is a proper curve over `k` and dominates the target. -/
+subscheme that is a proper curve over {lean}`k` and dominates the target. -/
 theorem exists_isCurveOver_subscheme_of_surjective (g : X ⟶ C) [g.IsOver (Spec (.of k))]
     [IsProper g] [Surjective g] :
     ∃ I : X.IdealSheafData, I.subscheme.IsCurveOver k ∧ IsDominant (I.subschemeι ≫ g) := by
@@ -74,8 +77,9 @@ theorem exists_isCurveOver_subscheme_of_surjective (g : X ⟶ C) [g.IsOver (Spec
   refine ⟨I, Scheme.isCurveOver_iff.mpr ⟨inferInstance, hproper, hdim⟩, ?_⟩
   exact isDominant_iff_genericPoint_eq.mpr (by rw [Scheme.Hom.comp_apply, hI, hx])
 
-/-- Over a field `k`, a proper surjection `a : Y' ⟶ Y` onto a scheme containing a proper integral
-curve `D` lifts `D`: some integral curve closed in `Y'` maps onto `D`. -/
+/-- Over a field {lean}`k`, a proper surjection $`a : Y' \longrightarrow Y` onto a scheme containing
+a proper integral curve {lean}`D` lifts {lean}`D`: some integral curve closed in {lean}`Y'` maps
+onto {lean}`D`. -/
 theorem exists_curve_lift_of_surjective {Y Y' D : Scheme.{u}} [Y.Over (Spec (.of k))]
     (a : Y' ⟶ Y) [IsProper a] [Surjective a] (c : D ⟶ Y) [IsClosedImmersion c] [IsIntegral D]
     [IsProper (c ≫ Y ↘ Spec (.of k))] (hdim : topologicalKrullDim D = 1) :

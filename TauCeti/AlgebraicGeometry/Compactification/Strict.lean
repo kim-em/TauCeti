@@ -12,19 +12,22 @@ public import TauCeti.AlgebraicGeometry.Compactification.Refinement
 public import TauCeti.AlgebraicGeometry.Compactification.Uniqueness
 public import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict morphisms of scheme compactifications
 
-A morphism `h : C ⟶ D` of compactifications of `f : X ⟶ S` always carries the interior
-`C.j(X)` into the interior `D.j(X)`. It is *strict* if the inverse image of the target interior
-is exactly the source interior, equivalently if the square formed by `h`, the two open
-immersions and the identity of `X` is cartesian. Morphisms of compactifications need not be
-strict: the fold map from `X ⨿ X`, compactifying `X` by its first summand, to the identity
-compactification of a proper map is not strict as soon as `X` is nonempty.
+A morphism $`h : C \longrightarrow D` of compactifications of $`f : X \longrightarrow S` always
+carries the interior $`C.j(X)` into the interior $`D.j(X)`. It is _strict_ if the inverse image of
+the target interior is exactly the source interior, equivalently if the square formed by $`h`, the
+two open immersions and the identity of $`X` is cartesian. Morphisms of compactifications need not
+be strict: the fold map from $`X \amalg X`, compactifying $`X` by its first summand, to the identity
+compactification of a proper map is not strict as soon as $`X` is nonempty.
 
 Strict morphisms contain the isomorphisms, are closed under composition, are left-cancellable
-(if `h ≫ k` is strict then so is `h`), and are preserved by base change. Every morphism out of a
+(if $`h \gg k` is strict then so is $`h`), and are preserved by base change. Every morphism out of a
 compactification with topologically dense interior is strict; topological density suffices,
 even over non-reduced ambient schemes. In particular every morphism out of a compactification
 with schematically dense interior, such as a common refinement, is strict. Hence any two
@@ -33,25 +36,25 @@ are equalized by a strict morphism.
 
 ## Main declarations
 
-* `TauCeti.Compactification.strict`: the strict morphisms of compactifications, a
+* {forward}`TauCeti.Compactification.strict`: the strict morphisms of compactifications, a
   multiplicative class of morphisms respecting isomorphisms.
-* `TauCeti.Compactification.strict_iff_isPullback`: strictness as a cartesian square.
-* `TauCeti.Compactification.strict_baseChangeMap`: base change preserves strictness.
-* `TauCeti.Compactification.strict_baseChangeMap_iff`: strictness of a base change, as an equality
-  of opens of the pulled-back ambient scheme.
-* `TauCeti.Compactification.strict_of_isDominant`: morphisms out of a compactification with
+* {forward}`TauCeti.Compactification.strict_iff_isPullback`: strictness as a cartesian square.
+* {forward}`TauCeti.Compactification.strict_baseChangeMap`: base change preserves strictness.
+* {forward}`TauCeti.Compactification.strict_baseChangeMap_iff`: strictness of a base change, as an
+  equality of opens of the pulled-back ambient scheme.
+* {forward}`TauCeti.Compactification.strict_of_isDominant`: morphisms out of a compactification with
   topologically dense interior are strict.
-* `TauCeti.Compactification.exists_strict_commonRefinement`,
-  `TauCeti.Compactification.exists_strict_comp_eq_comp`: common strict refinements and strict
-  equalizing morphisms.
-* `TauCeti.Compactification.not_strict_coprodSelfCodiag`: the fold map from the
+* {forward}`TauCeti.Compactification.exists_strict_commonRefinement`,
+  {forward}`TauCeti.Compactification.exists_strict_comp_eq_comp`: common strict refinements and
+  strict equalizing morphisms.
+* {forward}`TauCeti.Compactification.not_strict_coprodSelfCodiag`: the fold map from the
   compactification with a boundary copy of the source is not strict.
 
 ## References
 
-* B. Zavyalov, *Mod-p Poincaré duality in p-adic analytic geometry*, Ann. of Math. 201 (2025),
+* B. Zavyalov, _Mod-p Poincaré duality in p-adic analytic geometry_, Ann. of Math. 201 (2025),
   arXiv:2111.01830, Definition 2.1.1 and Remark 2.1.3.
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, Lemma 2.1.4, and the
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, Lemma 2.1.4, and the
   Stacks Project, Lemma 38.32.1 (tag 0ATU), for strictness of maps out of a compactification
   with dense interior.
 -/
@@ -69,7 +72,7 @@ variable {X S T : Scheme.{u}} {f : X ⟶ S}
 namespace Compactification
 
 variable (f) in
-/-- The *strict* morphisms of compactifications: those for which the inverse image of the
+/-- The _strict_ morphisms of compactifications: those for which the inverse image of the
 interior of the target is the interior of the source. -/
 def strict : MorphismProperty (Compactification f) :=
   fun C D h ↦ h.hom.h ⁻¹ᵁ D.j.opensRange = C.j.opensRange
@@ -117,7 +120,7 @@ instance : (strict f).RespectsIso :=
   MorphismProperty.respectsIso_of_isStableUnderComposition fun _ _ h (_ : IsIso h) ↦
     strict_of_isIso h
 
-/-- If a composite `h ≫ k` is strict, then so is `h`, whatever `k` is. -/
+/-- If a composite $`h \gg k` is strict, then so is $`h`, whatever $`k` is. -/
 instance : (strict f).HasOfPostcompProperty ⊤ where
   of_postcomp {C D E} h k _ hhk := by
     refine (strict_iff_preimage_le h).mpr ?_
@@ -185,22 +188,22 @@ theorem strict_of_isDominant {C D : Compactification f} [IsDominant C.j] (h : C 
   simp [← Scheme.Hom.comp_apply, s]
 
 /-- Any two compactifications have a common refinement by strict morphisms, for example their
-common refinement `commonRefinement C₁ C₂`. -/
+common refinement {lean}`commonRefinement C₁ C₂`. -/
 theorem exists_strict_commonRefinement (C₁ C₂ : Compactification f) :
     ∃ (E : Compactification f) (g₁ : E ⟶ C₁) (g₂ : E ⟶ C₂), strict f g₁ ∧ strict f g₂ :=
   ⟨_, commonRefinementFst C₁ C₂, commonRefinementSnd C₁ C₂, strict_of_isDominant _,
     strict_of_isDominant _⟩
 
 /-- Any two parallel morphisms of compactifications are equalized by a strict morphism, for
-example the map to `C₁` from the common refinement of `C₁` with itself. -/
+example the map to {lean}`C₁` from the common refinement of {lean}`C₁` with itself. -/
 theorem exists_strict_comp_eq_comp {C₁ C₂ : Compactification f} (a b : C₁ ⟶ C₂) :
     ∃ (E : Compactification f) (g : E ⟶ C₁), strict f g ∧ g ≫ a = g ≫ b :=
   ⟨_, commonRefinementFst C₁ C₁, strict_of_isDominant _, hom_unique _ _⟩
 
 variable (f)
 
-/-- The compactification of a proper morphism `f : X ⟶ S` by `X ⨿ X`, with the first summand as
-interior and a second copy of `X` as boundary. -/
+/-- The compactification of a proper morphism $`f : X \longrightarrow S` by {lean}`X ⨿ X`, with the
+first summand as interior and a second copy of {lean}`X` as boundary. -/
 -- Exposure and implicit reducibility let the projection formulas below state its ambient scheme
 -- and maps as the coproduct and its maps.
 @[expose, implicit_reducible]
@@ -219,7 +222,7 @@ theorem coprodSelf_Xbar [IsProper f] : (coprodSelf f).Xbar = (X ⨿ X) :=
 theorem coprodSelf_j [IsProper f] : (coprodSelf f).j = (coprod.inl : X ⟶ X ⨿ X) :=
   (rfl)
 
-/-- The interior of `coprodSelf f` is closed: it is the complement of the open second copy. -/
+/-- The interior of {lean}`coprodSelf f` is closed: it is the complement of the open second copy. -/
 theorem isClosed_range_coprodSelf_j [IsProper f] : IsClosed (Set.range (coprodSelf f).j) := by
   rw [coprodSelf_j, ← (isCompl_range_inl_inr X X).symm.compl_eq]
   exact (coprod.inr : X ⟶ X ⨿ X).isOpenEmbedding.isOpen_range.isClosed_compl
@@ -228,7 +231,7 @@ theorem isClosed_range_coprodSelf_j [IsProper f] : IsClosed (Set.range (coprodSe
 theorem coprodSelf_p [IsProper f] : (coprodSelf f).p = codiag X ≫ f :=
   (rfl)
 
-/-- The fold map from `coprodSelf f` to the identity compactification of `f`. -/
+/-- The fold map from {lean}`coprodSelf f` to the identity compactification of {lean}`f`. -/
 noncomputable def coprodSelfCodiag [IsProper f] : coprodSelf f ⟶ identity f :=
   ObjectProperty.homMk
     { h := codiag X
@@ -239,8 +242,8 @@ noncomputable def coprodSelfCodiag [IsProper f] : coprodSelf f ⟶ identity f :=
 theorem coprodSelfCodiag_hom_h [IsProper f] : (coprodSelfCodiag f).hom.h = codiag X :=
   (rfl)
 
-/-- Morphisms of compactifications need not be strict: the fold map from `X ⨿ X` to `X`,
-compactifying `X` by its first summand, is not strict when `X` is nonempty. -/
+/-- Morphisms of compactifications need not be strict: the fold map from {lean}`X ⨿ X` to {lean}`X`,
+compactifying {lean}`X` by its first summand, is not strict when {lean}`X` is nonempty. -/
 theorem not_strict_coprodSelfCodiag [IsProper f] [Nonempty X] :
     ¬ strict f (coprodSelfCodiag f) := by
   intro hh

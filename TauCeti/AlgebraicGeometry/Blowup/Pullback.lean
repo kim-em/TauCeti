@@ -579,7 +579,8 @@ instance isClosedImmersion_blowupBaseChangeHom :
 $`\operatorname{Bl}_{\operatorname{comap}(I, g)} X' \longrightarrow X' \times_X \operatorname{Bl}_I X`
 is an isomorphism whenever every point of {lean}`X'` has an affine neighbourhood $`U'` mapping into
 an affine open $`U \subseteq X` on which the Rees algebra comparison map
-`reesAlgebra.baseChangeHom (I.ideal ⟨U, hU⟩) Γ(X', U')` is injective. -/
+{name}`reesAlgebra.baseChangeHom`, for the ideal of {lean}`I` on $`U` and the algebra
+$`\Gamma(X', U')`, is injective. -/
 theorem isIso_blowupBaseChangeHom_of_forall_exists
     (h : ∀ p : X', ∃ (U : X.Opens) (hU : IsAffineOpen U) (U' : X'.Opens) (_ : IsAffineOpen U')
       (e : U' ≤ g ⁻¹ᵁ U), p ∈ U' ∧

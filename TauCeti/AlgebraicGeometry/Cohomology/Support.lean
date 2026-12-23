@@ -7,67 +7,88 @@ module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Opens
 public import TauCeti.Topology.Sheaves.SupportedCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology with supports on a scheme
 
-Let `X` be a scheme, `M` a sheaf of `𝒪_X`-modules and `Z` a closed subset of `X`, with open
-complement `U = X ∖ Z`. The global sections of `M` *supported in `Z`* are those whose restriction
-to `U` vanishes, `Γ_Z(X, M) = ker(Γ(X, M) → Γ(U, M))`; they form a submodule over the ring
-`Γ(X, 𝒪_X)` of global functions (`Scheme.Modules.sectionsWithSupport`). The cohomology of `M` with
-supports in `Z` on an open `W` is `H^q_Z(W, M)` (`Scheme.Modules.cohomologyWithSupport`), the
-relative cohomology `H^q(W, W ∖ Z; M)` of the underlying abelian sheaf, that is the topological
-`CategoryTheory.Sheaf.supportedH` (Stacks, Tag 0A39); `W = ⊤` gives `H^q_Z(X, M)`.
+Let $`X` be a scheme, $`M` a sheaf of $`\mathcal{O}_X`-modules and $`Z` a closed subset of $`X`,
+with open complement $`U = X \setminus Z`. The global sections of $`M` _supported in $`Z`_ are those
+whose restriction to $`U` vanishes, $`\Gamma_Z(X, M) = \ker(\Gamma(X, M) \to \Gamma(U, M))`; they
+form a submodule over the ring $`\Gamma(X, \mathcal{O}_X)` of global functions
+({forward (full := AlgebraicGeometry.Scheme.Modules.sectionsWithSupport)}`Scheme.Modules.sectionsWithSupport`).
+The cohomology of $`M` with supports in $`Z` on an open $`W` is $`H^q_Z(W, M)`
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupport)}`Scheme.Modules.cohomologyWithSupport`),
+the relative cohomology $`H^q(W, W \setminus Z; M)` of the underlying abelian sheaf, that is the
+topological {name}`CategoryTheory.Sheaf.supportedH` (Stacks, Tag 0A39); $`W = \top` gives
+$`H^q_Z(X, M)`.
 
-Global functions act on `H^q_Z(W, M)` through the maps induced by multiplication on `M`, as they do
-on `H^q(W, M)` (`TauCeti.AlgebraicGeometry.Cohomology.Module.Basic`), so `H^q_Z(W, M)` is a
-`Γ(X, 𝒪_X)`-module (`Scheme.Modules.cohomologyWithSupportModule`). In degree zero and for
-`W = ⊤` it is the module of global sections supported in `Z`
-(`Scheme.Modules.cohomologyWithSupportZeroLinearEquiv`); it vanishes when `W` does not meet `Z`
-(`Scheme.Modules.subsingleton_cohomologyWithSupport_of_le_compl`), in particular for `Z = ∅`, and
-it is `H^q(W, M)` when `W ⊆ Z` (`Scheme.Modules.cohomologyWithSupportLinearEquivOfSubset`), in
-particular for `Z = X`, where in degree zero it is the module of global sections
-(`Scheme.Modules.cohomologyWithSupportZeroLinearEquivOfEqUniv`). The long exact sequence of supports
+Global functions act on $`H^q_Z(W, M)` through the maps induced by multiplication on $`M`, as they
+do on $`H^q(W, M)` ({module}`TauCeti.AlgebraicGeometry.Cohomology.Module.Basic`), so $`H^q_Z(W, M)`
+is a $`\Gamma(X, \mathcal{O}_X)`-module
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportModule)}`Scheme.Modules.cohomologyWithSupportModule`).
+In degree zero and for $`W = \top` it is the module of global sections supported in $`Z`
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportZeroLinearEquiv)}`Scheme.Modules.cohomologyWithSupportZeroLinearEquiv`);
+it vanishes when $`W` does not meet $`Z`
+({forward (full := AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyWithSupport_of_le_compl)}`Scheme.Modules.subsingleton_cohomologyWithSupport_of_le_compl`),
+in particular for $`Z = \emptyset`, and it is $`H^q(W, M)` when $`W \subseteq Z`
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportLinearEquivOfSubset)}`Scheme.Modules.cohomologyWithSupportLinearEquivOfSubset`),
+in particular for $`Z = X`, where in degree zero it is the module of global sections
+({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportZeroLinearEquivOfEqUniv)}`Scheme.Modules.cohomologyWithSupportZeroLinearEquivOfEqUniv`).
+The long exact sequence of supports
 
-`⋯ ⟶ H^q_Z(W, M) ⟶ H^q(W, M) ⟶ H^q(W ∖ Z, M) ⟶ H^{q+1}_Z(W, M) ⟶ ⋯`
+$`\cdots \longrightarrow H^q_Z(W, M) \longrightarrow H^q(W, M) \longrightarrow H^q(W \setminus Z, M) \longrightarrow H^{q+1}_Z(W, M) \longrightarrow \cdots`
 
-is an exact sequence of `Γ(X, 𝒪_X)`-modules (Stacks, Tag 0G6Y), with the cohomology of the opens
-`W` and `W ∖ Z = W ⊓ Zᶜ` written as `Scheme.Modules.cohomologyOn`.
+is an exact sequence of $`\Gamma(X, \mathcal{O}_X)`-modules (Stacks, Tag 0G6Y), with the cohomology
+of the opens $`W` and $`W \setminus Z = W \sqcap Z^c` written as
+{name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyOn)}`Scheme.Modules.cohomologyOn`.
 
 ## Main declarations
 
-* `Scheme.Modules.sectionsWithSupport M Z`: the submodule `Γ_Z(X, M)` of `Γ(M, ⊤)`.
-* `Scheme.Modules.cohomologyWithSupport M Z W q`: the group `H^q_Z(W, M)`, with its module structure
-  over global functions `Scheme.Modules.cohomologyWithSupportModule`.
-* `Scheme.Modules.cohomologyWithSupportZeroLinearEquiv`: `H⁰_Z(X, M) ≃ₗ Γ_Z(X, M)`.
-* `Scheme.Modules.subsingleton_cohomologyWithSupport_of_le_compl`: `H^q_Z(W, M) = 0` when
-  `W ∩ Z = ∅`.
-* `Scheme.Modules.cohomologyWithSupportLinearEquivOfSubset`: `H^q_Z(W, M) ≃ₗ H^q(W, M)` when
-  `W ⊆ Z`, for instance `H^q_X(W, M) ≃ₗ H^q(W, M)`.
-* `Scheme.Modules.cohomologyWithSupportZeroLinearEquivOfEqUniv`: `H⁰_Z(X, M) ≃ₗ Γ(X, M)` when
-  `Z = X`.
-* `Scheme.Modules.cohomologyWithSupportToCohomologyOn`, `Scheme.Modules.cohomologyWithSupportδ`:
+* {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules.sectionsWithSupport M Z`:
+  the submodule $`\Gamma_Z(X, M)` of $`\Gamma(M, \top)`.
+* {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules.cohomologyWithSupport M Z W q`:
+  the group $`H^q_Z(W, M)`, with its module structure over global functions
+  {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportModule)}`Scheme.Modules.cohomologyWithSupportModule`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportZeroLinearEquiv)}`Scheme.Modules.cohomologyWithSupportZeroLinearEquiv`:
+  $`H^0_Z(X, M) \simeq_{l} \Gamma_Z(X, M)` (a linear equivalence).
+* {forward (full := AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyWithSupport_of_le_compl)}`Scheme.Modules.subsingleton_cohomologyWithSupport_of_le_compl`:
+  $`H^q_Z(W, M) = 0` when $`W \cap Z = \emptyset`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportLinearEquivOfSubset)}`Scheme.Modules.cohomologyWithSupportLinearEquivOfSubset`:
+  $`H^q_Z(W, M) \simeq_{l} H^q(W, M)` (a linear equivalence) when $`W \subseteq Z`, for instance
+  $`H^q_X(W, M) \simeq_{l} H^q(W, M)` (a linear equivalence).
+* {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportZeroLinearEquivOfEqUniv)}`Scheme.Modules.cohomologyWithSupportZeroLinearEquivOfEqUniv`:
+  $`H^0_Z(X, M) \simeq_{l} \Gamma(X, M)` (a linear equivalence) when $`Z = X`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportToCohomologyOn)}`Scheme.Modules.cohomologyWithSupportToCohomologyOn`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportδ)}`Scheme.Modules.cohomologyWithSupportδ`:
   the linear maps of the long exact sequence of supports, whose exactness is
-  `Scheme.Modules.exact_cohomologyWithSupportToCohomologyOn_cohomologyOnResLinear`,
-  `Scheme.Modules.exact_cohomologyOnResLinear_cohomologyWithSupportδ` and
-  `Scheme.Modules.exact_cohomologyWithSupportδ_cohomologyWithSupportToCohomologyOn`; in degree
-  zero the sequence starts with the injection
-  `Scheme.Modules.cohomologyWithSupportToCohomologyOn_zero_injective`, which on global sections is
-  the inclusion `Γ_Z(X, M) ⊆ Γ(X, M)`
-  (`Scheme.Modules.cohomologyOnZeroEquiv_cohomologyWithSupportToCohomologyOn`).
-* `Scheme.Modules.cohomologyWithSupportMap`: the map `H^q_Z(W, M) → H^q_Z(W, N)` induced by a
-  morphism `M ⟶ N`. For a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0`, the coefficient long exact
-  sequence gives `CategoryTheory.ShortComplex.ShortExact.cohomologyWithSupportMap_f_injective` and
-  `CategoryTheory.ShortComplex.ShortExact.subsingleton_cohomologyWithSupport_X₃`.
-* `Scheme.Modules.cohomologyWithSupportSuccLinearEquiv`: when `H^{q+1}(W, M) = 0`, the connecting
-  map is surjective (`Scheme.Modules.cohomologyWithSupportδ_surjective`) and identifies
-  `H^{q+1}_Z(W, M)` with the quotient of `H^q(W ∖ Z, M)` by the restrictions from `H^q(W, M)`.
+  {forward (full := AlgebraicGeometry.Scheme.Modules.exact_cohomologyWithSupportToCohomologyOn_cohomologyOnResLinear)}`Scheme.Modules.exact_cohomologyWithSupportToCohomologyOn_cohomologyOnResLinear`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.exact_cohomologyOnResLinear_cohomologyWithSupportδ)}`Scheme.Modules.exact_cohomologyOnResLinear_cohomologyWithSupportδ`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.exact_cohomologyWithSupportδ_cohomologyWithSupportToCohomologyOn)}`Scheme.Modules.exact_cohomologyWithSupportδ_cohomologyWithSupportToCohomologyOn`;
+  in degree zero the sequence starts with the injection
+  {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportToCohomologyOn_zero_injective)}`Scheme.Modules.cohomologyWithSupportToCohomologyOn_zero_injective`,
+  which on global sections is the inclusion $`\Gamma_Z(X, M) \subseteq \Gamma(X, M)`
+  ({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyOnZeroEquiv_cohomologyWithSupportToCohomologyOn)}`Scheme.Modules.cohomologyOnZeroEquiv_cohomologyWithSupportToCohomologyOn`).
+* {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportMap)}`Scheme.Modules.cohomologyWithSupportMap`:
+  the map $`H^q_Z(W, M) \to H^q_Z(W, N)` induced by a morphism $`M \longrightarrow N`. For a short
+  exact sequence $`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0`,
+  the coefficient long exact sequence gives
+  {forward}`CategoryTheory.ShortComplex.ShortExact.cohomologyWithSupportMap_f_injective` and
+  {forward}`CategoryTheory.ShortComplex.ShortExact.subsingleton_cohomologyWithSupport_X₃`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportSuccLinearEquiv)}`Scheme.Modules.cohomologyWithSupportSuccLinearEquiv`:
+  when $`H^{q+1}(W, M) = 0`, the connecting map is surjective
+  ({forward (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportδ_surjective)}`Scheme.Modules.cohomologyWithSupportδ_surjective`)
+  and identifies $`H^{q+1}_Z(W, M)` with the quotient of $`H^q(W \setminus Z, M)` by the
+  restrictions from $`H^q(W, M)`.
 
 ## References
 
 * [Stacks Project, Tag 0A39](https://stacks.math.columbia.edu/tag/0A39)
 * [Stacks Project, Tag 0G6Y](https://stacks.math.columbia.edu/tag/0G6Y)
-* A. Grothendieck, *Local cohomology*, Lecture Notes in Mathematics 41, §1.
+* A. Grothendieck, _Local cohomology_, Lecture Notes in Mathematics 41, §1.
 -/
 
 public section
@@ -86,30 +107,30 @@ namespace Scheme.Modules
 
 variable {X : Scheme.{u}} (M : X.Modules) (Z : Closeds X)
 
-/-- The global sections of `M` supported in the closed subset `Z`, those whose restriction to the
-complement of `Z` vanishes, as a submodule over global functions. -/
+/-- The global sections of {lean}`M` supported in the closed subset {lean}`Z`, those whose
+restriction to the complement of {lean}`Z` vanishes, as a submodule over global functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.sectionsWithSupport : Submodule Γ(X, ⊤) Γ(M, ⊤) where
   __ := ((toSheaf X).obj M).supportedSections Z ⊤
   smul_mem' r s hs := by
     have := Sheaf.map_mem_supportedSections ((toSheaf X).map (M.globalSectionsSmul r)) hs
     rwa [← M.globalSectionsSmul_app_top_apply r s]
 
-/-- A global section is supported in `Z` exactly when its restriction to the complement of `Z`
-vanishes. -/
+/-- A global section is supported in {lean}`Z` exactly when its restriction to the complement of
+{lean}`Z` vanishes. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.mem_sectionsWithSupport_iff {s : Γ(M, ⊤)} :
     s ∈ M.sectionsWithSupport Z ↔ ((toSheaf X).obj M).obj.map (Z.complInclusion ⊤).op s = 0 :=
   Sheaf.mem_supportedSections_iff _
 
 variable (W : X.Opens)
 
-/-- The cohomology `H^q_Z(W, M)` of `M` on the open `W` with supports in the closed subset `Z`:
-the relative cohomology `H^q(W, W ∖ Z; M)` of the underlying abelian sheaf
-(`CategoryTheory.Sheaf.supportedH`). For `W = ⊤` it is `H^q_Z(X, M)`. -/
+/-- The cohomology $`H^q_Z(W, M)` of {lean}`M` on the open {lean}`W` with supports in the closed
+subset {lean}`Z`: the relative cohomology $`H^q(W, W \setminus Z; M)` of the underlying abelian
+sheaf ({name}`CategoryTheory.Sheaf.supportedH`). For $`W = \top` it is $`H^q_Z(X, M)`. -/
 abbrev _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupport (q : ℕ) : Type u :=
   ((toSheaf X).obj M).supportedH Z W q
 
-/-- The action of global functions on cohomology with supports, bundled as a ring homomorphism
-into additive endomorphisms: `r` acts through the map induced by multiplication by `r` on `M`. -/
+/-- The action of global functions on cohomology with supports, bundled as a ring homomorphism into
+additive endomorphisms: $`r` acts through the map induced by multiplication by $`r` on {lean}`M`. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportAction (q : ℕ) :
     Γ(X, ⊤) →+* AddMonoid.End (M.cohomologyWithSupport Z W q) where
   toFun r := (Abelian.Ext.mk₀ ((toSheaf X).map (M.globalSectionsSmul r))).postcomp _ (add_zero q)
@@ -144,14 +165,15 @@ instance _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportModule (q 
     Module Γ(X, ⊤) (M.cohomologyWithSupport Z W q) :=
   Module.compHom _ (M.cohomologyWithSupportAction Z W q)
 
-/-- A global function `r` acts on `H^q_Z(W, M)` by postcomposition with multiplication by `r`. -/
+/-- A global function {lean}`r` acts on $`H^q_Z(W, M)` by postcomposition with multiplication by
+{lean}`r`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupport_smul_def (q : ℕ)
     (r : Γ(X, ⊤)) (x : M.cohomologyWithSupport Z W q) :
     r • x = x.comp (Abelian.Ext.mk₀ ((toSheaf X).map (M.globalSectionsSmul r))) (add_zero q) :=
   (rfl)
 
-/-- In degree zero, cohomology with supports in `Z` is the module of global sections supported in
-`Z`. -/
+/-- In degree zero, cohomology with supports in {lean}`Z` is the module of global sections supported
+in {lean}`Z`. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportZeroLinearEquiv :
     M.cohomologyWithSupport Z ⊤ 0 ≃ₗ[Γ(X, ⊤)] M.sectionsWithSupport Z where
   toFun x := ⟨(((toSheaf X).obj M).supportedHZeroEquiv Z ⊤ x).val,
@@ -175,7 +197,8 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.coe_cohomologyWithSupportZeroLinea
       (((toSheaf X).obj M).supportedHZeroEquiv Z ⊤ x).val :=
   (rfl)
 
-/-- Cohomology on `W` with supports in `Z` vanishes when `W` does not meet `Z`. -/
+/-- Cohomology on {lean}`W` with supports in {lean}`Z` vanishes when {lean}`W` does not meet
+{lean}`Z`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyWithSupport_of_le_compl
     {W : X.Opens} (hW : W ≤ Z.compl) (q : ℕ) : Subsingleton (M.cohomologyWithSupport Z W q) :=
   ((toSheaf X).obj M).subsingleton_supportedH_of_le_compl Z hW q
@@ -189,8 +212,8 @@ instance _root_.AlgebraicGeometry.Scheme.Modules.subsingleton_cohomologyWithSupp
 
 section supportSequence
 
-/-- The map `H^q_Z(W, M) ⟶ H^q(W, M)` of the long exact sequence of supports, forgetting the
-support, as a linear map over global functions. -/
+/-- The map $`H^q_Z(W, M) \longrightarrow H^q(W, M)` of the long exact sequence of supports,
+forgetting the support, as a linear map over global functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportToCohomologyOn (q : ℕ) :
     M.cohomologyWithSupport Z W q →ₗ[Γ(X, ⊤)] cohomologyOn M q W where
   toFun := Sheaf.relativeH'.toH' ((toSheaf X).obj M) (Z.complInclusion W) q
@@ -210,9 +233,10 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportToCohomologyO
       Sheaf.relativeH'.toH' ((toSheaf X).obj M) (Z.complInclusion W) q x :=
   (rfl)
 
-/-- Cohomology on `W` with supports in a closed `Z` containing `W` is cohomology: the map
-`H^q_Z(W, M) ⟶ H^q(W, M)` of the long exact sequence of supports is a linear equivalence over
-global functions. For `Z = X` this says `H^q_X(W, M) ≃ₗ H^q(W, M)`. -/
+/-- Cohomology on {lean}`W` with supports in a closed {lean}`Z` containing {lean}`W` is cohomology:
+the map $`H^q_Z(W, M) \longrightarrow H^q(W, M)` of the long exact sequence of supports is a linear
+equivalence over global functions. For $`Z = X` this says $`H^q_X(W, M) \simeq_{l} H^q(W, M)` (a
+linear equivalence). -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportLinearEquivOfSubset {W : X.Opens}
     (hW : (W : Set X) ⊆ Z) (q : ℕ) : M.cohomologyWithSupport Z W q ≃ₗ[Γ(X, ⊤)] cohomologyOn M q W :=
   LinearEquiv.ofBijective (M.cohomologyWithSupportToCohomologyOn Z W q) <| by
@@ -231,8 +255,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportLinearEquivOf
       M.cohomologyWithSupportToCohomologyOn Z W q x :=
   (rfl)
 
-/-- Degree-zero cohomology with supports in a closed subset `Z` equal to the whole scheme is the
-module of global sections: `H⁰_X(X, M) ≃ₗ Γ(X, M)`, linearly over global functions. -/
+/-- Degree-zero cohomology with supports in a closed subset {lean}`Z` equal to the whole scheme is
+the module of global sections: $`H^0_X(X, M) \simeq_{l} \Gamma(X, M)` (a linear equivalence),
+linearly over global functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportZeroLinearEquivOfEqUniv
     (hZ : (Z : Set X) = Set.univ) : M.cohomologyWithSupport Z ⊤ 0 ≃ₗ[Γ(X, ⊤)] Γ(M, ⊤) :=
   (M.cohomologyWithSupportLinearEquivOfSubset Z (hZ ▸ Set.subset_univ _) 0).trans
@@ -246,8 +271,8 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportZeroLinearEqu
         (M.cohomologyOnTopLinearEquiv 0 (M.cohomologyWithSupportToCohomologyOn Z ⊤ 0 x)) :=
   (rfl)
 
-/-- The connecting map `H^q(W ∖ Z, M) ⟶ H^{q+1}_Z(W, M)` of the long exact sequence of supports,
-as a linear map over global functions. -/
+/-- The connecting map $`H^q(W \setminus Z, M) \longrightarrow H^{q+1}_Z(W, M)` of the long exact
+sequence of supports, as a linear map over global functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportδ {q₀ q₁ : ℕ}
     (h : 1 + q₀ = q₁) :
     cohomologyOn M q₀ (W ⊓ Z.compl) →ₗ[Γ(X, ⊤)] M.cohomologyWithSupport Z W q₁ where
@@ -285,23 +310,23 @@ open TauCeti.AlgebraicGeometry TauCeti.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (M : X.Modules) (Z : Closeds X) (W : X.Opens)
 
-/-- The long exact sequence of supports is exact at `H^q(W, M)`: a class comes from cohomology
-with supports in `Z` exactly when its restriction to `W ∖ Z` vanishes. -/
+/-- The long exact sequence of supports is exact at $`H^q(W, M)`: a class comes from cohomology
+with supports in {lean}`Z` exactly when its restriction to $`W \setminus Z` vanishes. -/
 theorem exact_cohomologyWithSupportToCohomologyOn_cohomologyOnResLinear (q : ℕ) :
     Function.Exact (M.cohomologyWithSupportToCohomologyOn Z W q)
       (cohomologyOnResLinear M q (inf_le_left : W ⊓ Z.compl ≤ W)) := by
   rw [coe_cohomologyOnResLinear]
   exact Sheaf.relativeH'.exact_toH'_cohomologyPresheaf_map _ _ q
 
-/-- The long exact sequence of supports is exact at `H^q(W ∖ Z, M)`: the kernel of the connecting
-map consists of the restrictions of classes on `W`. -/
+/-- The long exact sequence of supports is exact at $`H^q(W \setminus Z, M)`: the kernel of the
+connecting map consists of the restrictions of classes on {lean}`W`. -/
 theorem exact_cohomologyOnResLinear_cohomologyWithSupportδ {q₀ q₁ : ℕ} (h : 1 + q₀ = q₁) :
     Function.Exact (cohomologyOnResLinear M q₀ (inf_le_left : W ⊓ Z.compl ≤ W))
       (M.cohomologyWithSupportδ Z W h) := by
   rw [coe_cohomologyOnResLinear]
   exact Sheaf.relativeH'.exact_cohomologyPresheaf_map_δ _ _ h
 
-/-- The long exact sequence of supports is exact at `H^{q+1}_Z(W, M)`. -/
+/-- The long exact sequence of supports is exact at $`H^{q+1}_Z(W, M)`. -/
 theorem exact_cohomologyWithSupportδ_cohomologyWithSupportToCohomologyOn
     {q₀ q₁ : ℕ} (h : 1 + q₀ = q₁) :
     Function.Exact (M.cohomologyWithSupportδ Z W h)
@@ -309,7 +334,7 @@ theorem exact_cohomologyWithSupportδ_cohomologyWithSupportToCohomologyOn
   Sheaf.relativeH'.exact_δ_toH' _ _ h
 
 /-- The long exact sequence of supports starts with an injection: in degree zero, forgetting the
-support `H⁰_Z(W, M) → H⁰(W, M)` is injective. -/
+support $`H^0_Z(W, M) \to H^0(W, M)` is injective. -/
 theorem cohomologyWithSupportToCohomologyOn_zero_injective :
     Function.Injective (M.cohomologyWithSupportToCohomologyOn Z W 0) := by
   intro a b hab
@@ -318,8 +343,8 @@ theorem cohomologyWithSupportToCohomologyOn_zero_injective :
   exact Abelian.Ext.precomp_mk₀_injective_of_epi _ _ h
 
 /-- In degree zero, forgetting the support is the inclusion of the global sections supported in
-`Z` into all global sections: the section attached to the image in `H⁰(X, M)` of a class of
-`H⁰_Z(X, M)` is the supported section attached to the class. -/
+{lean}`Z` into all global sections: the section attached to the image in $`H^0(X, M)` of a class of
+$`H^0_Z(X, M)` is the supported section attached to the class. -/
 theorem cohomologyOnZeroEquiv_cohomologyWithSupportToCohomologyOn
     (x : M.cohomologyWithSupport Z ⊤ 0) :
     M.cohomologyOnZeroEquiv ⊤ (M.cohomologyWithSupportToCohomologyOn Z ⊤ 0 x) =
@@ -331,17 +356,17 @@ theorem cohomologyOnZeroEquiv_cohomologyWithSupportToCohomologyOn
   -- where the site formula uses `toSheaf X`, and `H'AddEquivExt` is the identity.
   exact TauCeti.CategoryTheory.cohomologyZeroSectionsEquiv_apply _ ⊤ _
 
-/-- The connecting map `H^q(W ∖ Z, M) → H^{q+1}_Z(W, M)` of the long exact sequence of supports is
-surjective when `H^{q+1}(W, M)` vanishes. -/
+/-- The connecting map $`H^q(W \setminus Z, M) \to H^{q+1}_Z(W, M)` of the long exact sequence of
+supports is surjective when $`H^{q+1}(W, M)` vanishes. -/
 theorem cohomologyWithSupportδ_surjective {q₀ q₁ : ℕ} (h : 1 + q₀ = q₁)
     [Subsingleton (cohomologyOn M q₁ W)] :
     Function.Surjective (M.cohomologyWithSupportδ Z W h) := fun x ↦
   (exact_cohomologyWithSupportδ_cohomologyWithSupportToCohomologyOn M Z W h x).mp
     (Subsingleton.elim _ _)
 
-/-- **Cohomology with supports in positive degree.** When `H^{q+1}(W, M)` vanishes, the connecting
-map identifies `H^{q+1}_Z(W, M)` with the quotient of `H^q(W ∖ Z, M)` by the restrictions of
-classes in `H^q(W, M)`, linearly over global functions. -/
+/-- *Cohomology with supports in positive degree.* When $`H^{q+1}(W, M)` vanishes, the connecting
+map identifies $`H^{q+1}_Z(W, M)` with the quotient of $`H^q(W \setminus Z, M)` by the restrictions
+of classes in $`H^q(W, M)`, linearly over global functions. -/
 noncomputable def cohomologyWithSupportSuccLinearEquiv {q₀ q₁ : ℕ} (h : 1 + q₀ = q₁)
     [Subsingleton (cohomologyOn M q₁ W)] :
     (cohomologyOn M q₀ (W ⊓ Z.compl) ⧸
@@ -350,8 +375,8 @@ noncomputable def cohomologyWithSupportSuccLinearEquiv {q₀ q₁ : ℕ} (h : 1 
   (exact_cohomologyOnResLinear_cohomologyWithSupportδ M Z W h).linearEquivOfSurjective
     (cohomologyWithSupportδ_surjective M Z W h)
 
-/-- The identification of `H^{q+1}_Z(W, M)` with a quotient of `H^q(W ∖ Z, M)` sends the class of
-a cohomology class to its image under the connecting map. -/
+/-- The identification of $`H^{q+1}_Z(W, M)` with a quotient of $`H^q(W \setminus Z, M)` sends the
+class of a cohomology class to its image under the connecting map. -/
 @[simp]
 lemma cohomologyWithSupportSuccLinearEquiv_mk {q₀ q₁ : ℕ} (h : 1 + q₀ = q₁)
     [Subsingleton (cohomologyOn M q₁ W)] (x : cohomologyOn M q₀ (W ⊓ Z.compl)) :
@@ -359,8 +384,9 @@ lemma cohomologyWithSupportSuccLinearEquiv_mk {q₀ q₁ : ℕ} (h : 1 + q₀ = 
       M.cohomologyWithSupportδ Z W h x :=
   (rfl)
 
-/-- The inverse of the identification of `H^{q+1}_Z(W, M)` with a quotient of `H^q(W ∖ Z, M)`
-sends the image of a class under the connecting map to its class in the quotient. -/
+/-- The inverse of the identification of $`H^{q+1}_Z(W, M)` with a quotient of
+$`H^q(W \setminus Z, M)` sends the image of a class under the connecting map to its class in the
+quotient. -/
 lemma cohomologyWithSupportSuccLinearEquiv_symm_cohomologyWithSupportδ {q₀ q₁ : ℕ}
     (h : 1 + q₀ = q₁) [Subsingleton (cohomologyOn M q₁ W)] (x : cohomologyOn M q₀ (W ⊓ Z.compl)) :
     (M.cohomologyWithSupportSuccLinearEquiv Z W h).symm (M.cohomologyWithSupportδ Z W h x) =
@@ -372,10 +398,12 @@ section coefficients
 
 variable {M} {N : X.Modules}
 
-/-- The map `H^q_Z(W, M) → H^q_Z(W, N)` induced by a morphism `φ : M ⟶ N` of sheaves of modules,
-linear over global functions: postcomposition with `φ` as a morphism of abelian sheaves. As an
-additive map it is the component at `W` of `CategoryTheory.Sheaf.supportedHPresheafPostcomp` for
-the class `Ext.mk₀ φ`; this version adds linearity over `Γ(X, ⊤)`. -/
+/-- The map $`H^q_Z(W, M) \to H^q_Z(W, N)` induced by a morphism $`\varphi : M \longrightarrow N` of
+sheaves of modules, linear over global functions: postcomposition with {lean}`φ` as a morphism of
+abelian sheaves. As an additive map it is the component at {lean}`W` of
+{name}`CategoryTheory.Sheaf.supportedHPresheafPostcomp` for the class
+{name (full := CategoryTheory.Abelian.Ext.mk₀)}`Ext.mk₀` of {lean}`φ`; this version adds linearity
+over $`\Gamma(X, \top)`. -/
 noncomputable def cohomologyWithSupportMap (φ : M ⟶ N) (q : ℕ) :
     M.cohomologyWithSupport Z W q →ₗ[Γ(X, ⊤)] N.cohomologyWithSupport Z W q where
   toFun x := x.comp (Abelian.Ext.mk₀ ((toSheaf X).map φ)) (add_zero q)
@@ -387,23 +415,23 @@ noncomputable def cohomologyWithSupportMap (φ : M ⟶ N) (q : ℕ) :
       Abelian.Ext.mk₀_comp_mk₀, Abelian.Ext.mk₀_comp_mk₀, ← Functor.map_comp, ← Functor.map_comp,
       globalSectionsSmul_naturality]
 
-/-- The induced map on cohomology with supports is postcomposition with `φ`. -/
+/-- The induced map on cohomology with supports is postcomposition with {lean}`φ`. -/
 @[simp]
 lemma cohomologyWithSupportMap_apply (φ : M ⟶ N) (q : ℕ) (x : M.cohomologyWithSupport Z W q) :
     cohomologyWithSupportMap Z W φ q x =
       x.comp (Abelian.Ext.mk₀ ((toSheaf X).map φ)) (add_zero q) :=
   (rfl)
 
-/-- Multiplication by a global function `r` on `H^q_Z(W, M)` is the map induced by multiplication by
-`r` on `M`. Not a `simp` lemma: `cohomologyWithSupportMap_apply` already rewrites its left-hand
-side. -/
+/-- Multiplication by a global function {lean}`r` on $`H^q_Z(W, M)` is the map induced by
+multiplication by {lean}`r` on {lean}`M`. Not a {tactic}`simp` lemma:
+{name}`cohomologyWithSupportMap_apply` already rewrites its left-hand side. -/
 lemma cohomologyWithSupportMap_globalSectionsSmul (r : Γ(X, ⊤)) (q : ℕ)
     (x : M.cohomologyWithSupport Z W q) :
     cohomologyWithSupportMap Z W (M.globalSectionsSmul r) q x = r • x :=
   (cohomologyWithSupport_smul_def M Z W q r x).symm
 
 variable (M) in
-/-- The identity of `M` induces the identity on `H^q_Z(W, M)`. -/
+/-- The identity of {lean}`M` induces the identity on $`H^q_Z(W, M)`. -/
 @[simp]
 lemma cohomologyWithSupportMap_id (q : ℕ) :
     cohomologyWithSupportMap Z W (𝟙 M) q = LinearMap.id :=
@@ -425,8 +453,10 @@ lemma cohomologyWithSupportMap_comp {P : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ P
 variable {T : ShortComplex X.Modules} (hT : T.ShortExact)
 include hT
 
-/-- In the coefficient sequence of `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0`, if `H^q_Z(W, M₃) = 0` then the
-induced map `H^{q+1}_Z(W, M₁) ⟶ H^{q+1}_Z(W, M₂)` is injective. -/
+/-- In the coefficient sequence of
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0`, if
+$`H^q_Z(W, M_3) = 0` then the induced map $`H^{q+1}_Z(W, M_1) \longrightarrow H^{q+1}_Z(W, M_2)` is
+injective. -/
 theorem _root_.CategoryTheory.ShortComplex.ShortExact.cohomologyWithSupportMap_f_injective
     {q : ℕ} [Subsingleton (T.X₃.cohomologyWithSupport Z W q)] :
     Function.Injective (cohomologyWithSupportMap Z W T.f (q + 1)) := by
@@ -434,8 +464,9 @@ theorem _root_.CategoryTheory.ShortComplex.ShortExact.cohomologyWithSupportMap_f
   obtain ⟨y, rfl⟩ := Abelian.Ext.covariant_sequence_exact₁ _ (shortExact_map_toSheaf hT) x hx rfl
   rw [Subsingleton.elim (α := T.X₃.cohomologyWithSupport Z W q) y 0, Abelian.Ext.zero_comp]
 
-/-- In the coefficient sequence of `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0`, `H^q_Z(W, M₃)` vanishes when
-`H^q_Z(W, M₂)` and `H^{q+1}_Z(W, M₁)` do. -/
+/-- In the coefficient sequence of
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0`, $`H^q_Z(W, M_3)`
+vanishes when $`H^q_Z(W, M_2)` and $`H^{q+1}_Z(W, M_1)` do. -/
 theorem _root_.CategoryTheory.ShortComplex.ShortExact.subsingleton_cohomologyWithSupport_X₃
     {q : ℕ} [Subsingleton (T.X₂.cohomologyWithSupport Z W q)]
     [Subsingleton (T.X₁.cohomologyWithSupport Z W (q + 1))] :

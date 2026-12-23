@@ -11,40 +11,44 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.Finite
 import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Quasicoherent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent higher direct images and asymptotic vanishing for projective schemes
 
-Let `R` be a Noetherian commutative ring, `X` a scheme projective over `R`
-(`AlgebraicGeometry.Scheme.IsProjectiveOver R X`), and `M` a quasi-coherent `𝒪_X`-module of finite
-type. Combining Serre's cohomology finiteness theorem
-(`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProjectiveOver`) with the `Spec R`
-higher-direct-image characterization
-(`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_higherDirectImage_Spec_iff`) shows that
-every higher direct image `Rⁿ (X ↘ Spec R)_* M` is finitely presented (hence coherent)
-(`AlgebraicGeometry.Scheme.IsProjectiveOver.isFinitePresentation_higherDirectImage`). This is the
-projective-over-`Spec R` case of the coherence of higher direct images for projective morphisms
-over Noetherian bases (Hartshorne, Theorem III.8.8(b)) and for proper morphisms over locally
-Noetherian bases (Stacks Tag 02O5).
+Let $`R` be a Noetherian commutative ring, $`X` a scheme projective over $`R`
+($`\operatorname{IsProjectiveOver}(R, X)`), and $`M` a quasi-coherent $`\mathcal{O}_X`-module of
+finite type. Combining Serre's cohomology finiteness theorem
+({name}`AlgebraicGeometry.Scheme.Modules.finite_cohomology_of_isProjectiveOver`) with the
+$`\operatorname{Spec} R` higher-direct-image characterization
+({name}`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_higherDirectImage_Spec_iff`) shows
+that every higher direct image $`R^n (X \searrow \operatorname{Spec} R)_* M` is finitely presented
+(hence coherent)
+({forward}`AlgebraicGeometry.Scheme.IsProjectiveOver.isFinitePresentation_higherDirectImage`). This
+is the projective-over-$`\operatorname{Spec} R` case of the coherence of higher direct images for
+projective morphisms over Noetherian bases (Hartshorne, Theorem III.8.8(b)) and for proper morphisms
+over locally Noetherian bases (Stacks Tag 02O5).
 
-In the second theorem below, let `M` be a finitely generated `R`-module (distinct from the
-coefficient sheaf `M` above), `i : X ⟶ Proj (Sym_R M)` a closed immersion, and `F` a
-quasi-coherent `𝒪_X`-module of finite type. Combining Serre's vanishing theorem for closed
-subschemes of projective space
-(`AlgebraicGeometry.Scheme.Hom.exists_subsingleton_cohomology_tensor_pullback_twistingSheaf`)
+In the second theorem below, let $`M` be a finitely generated $`R`-module (distinct from the
+coefficient sheaf $`M` above), $`i : X \longrightarrow \operatorname{Proj}(\operatorname{Sym}_R M)`
+a closed immersion, and $`F` a quasi-coherent $`\mathcal{O}_X`-module of finite type. Combining
+Serre's vanishing theorem for closed subschemes of projective space
+({name}`AlgebraicGeometry.Scheme.Hom.exists_subsingleton_cohomology_tensor_pullback_twistingSheaf`)
 with the affine-base global-sections comparison
-(`AlgebraicGeometry.Scheme.Hom.isZero_higherDirectImage_of_subsingleton_cohomology`) shows that
-for all sufficiently large `m` and every positive degree `q > 0`, the higher direct image
-`R^q (i ≫ projToSpec R M)_* (F ⊗ i^* 𝒪(m))` vanishes
-(`AlgebraicGeometry.Scheme.Hom.exists_isZero_higherDirectImage_tensor_pullback_twistingSheaf`).
+({name}`AlgebraicGeometry.Scheme.Hom.isZero_higherDirectImage_of_subsingleton_cohomology`) shows
+that for all sufficiently large $`m` and every positive degree $`q > 0`, the higher direct image
+$`R^q (i \gg \operatorname{projToSpec}(R, M))_* (F \otimes i^* \mathcal{O}(m))` vanishes
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_isZero_higherDirectImage_tensor_pullback_twistingSheaf`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem III.5.2,
-  Proposition III.8.5, and Theorem III.8.8(b) (the projective-over-`Spec R` case).
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem III.5.2,
+  Proposition III.8.5, and Theorem III.8.8(b) (the projective-over-$`\operatorname{Spec} R` case).
 * [The Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT).
 * [The Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5) (the
-  projective-over-`Spec R` case of the proper theorem).
+  projective-over-$`\operatorname{Spec} R` case of the proper theorem).
 -/
 
 public section
@@ -58,11 +62,11 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- **Coherence of higher direct images for projective schemes over a Noetherian ring** (the
-projective-over-`Spec R` case of Hartshorne, Theorem III.8.8(b), and of the proper theorem in
-Stacks Tag 02O5): if `X` is projective over a Noetherian ring `R` and `M` is a quasi-coherent
-`𝒪_X`-module of finite type, then every higher direct image `Rⁿ (X ↘ Spec R)_* M` is finitely
-presented (hence coherent). -/
+/-- *Coherence of higher direct images for projective schemes over a Noetherian ring* (the
+projective-over-$`\operatorname{Spec} R` case of Hartshorne, Theorem III.8.8(b), and of the proper
+theorem in Stacks Tag 02O5): if {lean}`X` is projective over a Noetherian ring {lean}`R` and
+{lean}`M` is a quasi-coherent $`\mathcal{O}_X`-module of finite type, then every higher direct image
+$`R^n (X \searrow \operatorname{Spec} R)_* M` is finitely presented (hence coherent). -/
 instance IsProjectiveOver.isFinitePresentation_higherDirectImage (R : Type u) [CommRing R]
     [IsNoetherianRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))] [X.IsProjectiveOver R]
     (M : X.Modules) [M.IsQuasicoherent] [M.IsFiniteType] (n : ℕ) :
@@ -72,10 +76,12 @@ instance IsProjectiveOver.isFinitePresentation_higherDirectImage (R : Type u) [C
 
 namespace Hom
 
-/-- **Higher direct image vanishing for twists on projective schemes.** Let `R` be a Noetherian
-ring, `M` a finitely generated `R`-module, and `i : X ⟶ Proj (Sym_R M)` a closed immersion. For
-every quasi-coherent `𝒪_X`-module `F` of finite type, there exists `m₀ : ℤ` such that
-`R^q (i ≫ projToSpec R M)_* (F ⊗ i^* 𝒪(m)) = 0` for all `m ≥ m₀` and all `q > 0`. -/
+/-- *Higher direct image vanishing for twists on projective schemes.* Let {lean}`R` be a Noetherian
+ring, {lean}`M` a finitely generated {lean}`R`-module, and
+$`i : X \longrightarrow \operatorname{Proj}(\operatorname{Sym}_R M)` a closed immersion. For every
+quasi-coherent $`\mathcal{O}_X`-module {lean}`F` of finite type, there exists $`m_0 : \mathbb{Z}`
+such that $`R^q (i \gg \operatorname{projToSpec}(R, M))_* (F \otimes i^* \mathcal{O}(m)) = 0` for
+all $`m \ge m_0` and all $`q > 0`. -/
 theorem exists_isZero_higherDirectImage_tensor_pullback_twistingSheaf {R M : Type u} [CommRing R]
     [IsNoetherianRing R] [AddCommMonoid M] [Module R M] [Module.Finite R M] {X : Scheme.{u}}
     (i : X ⟶ Proj (TauCeti.SymmetricAlgebra.homogeneousSubmodule R M)) [IsClosedImmersion i]

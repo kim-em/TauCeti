@@ -10,23 +10,26 @@ public import TauCeti.AlgebraicGeometry.IntersectionNumber.Ample
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.Cohomology.ClosedCover
 import TauCeti.AlgebraicGeometry.Curves.Degree.Criterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree criterion on projective schemes of dimension at most one
 
-Let `X` be a projective scheme of dimension at most one over a field `k`, possibly reducible and
-nonreduced. A line bundle on `X` is ample if and only if it has positive degree on every integral
-closed curve of `X`
-(`LineBundleClass.isAmple_iff_intersectionNumber_pos_of_topologicalKrullDim_le_one`).
+Let $`X` be a projective scheme of dimension at most one over a field $`k`, possibly reducible and
+nonreduced. A line bundle on $`X` is ample if and only if it has positive degree on every integral
+closed curve of $`X`
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_intersectionNumber_pos_of_topologicalKrullDim_le_one)}`LineBundleClass.isAmple_iff_intersectionNumber_pos_of_topologicalKrullDim_le_one`).
 Ampleness is tested on the irreducible components with their reduced structure
-(`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_forall_irreducibleComponents`): a
-one-dimensional component is an integral projective curve, on which positive degree gives
-ampleness (`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_of_eulerDegree_pos`), and a
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_forall_irreducibleComponents`): a
+one-dimensional component is an integral projective curve, on which positive degree gives ampleness
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_of_eulerDegree_pos`), and a
 zero-dimensional component is a point, on which every line bundle is ample.
 
 This development is adapted from the QPainleve project
 (https://github.com/q-painleve-lean/QPainleve, Apache-2.0), file
-`QPainleve/AlgebraicGeometry/Curves/Degree/Components.lean`.
+QPainleve/AlgebraicGeometry/Curves/Degree/Components.lean.
 
 ## References
 
@@ -43,9 +46,9 @@ namespace TauCeti.AlgebraicGeometry.LineBundleClass
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
-/-- **The degree criterion for ampleness in dimension at most one.** On a projective scheme `X` of
-dimension at most one over a field `k`, possibly reducible and nonreduced, a line-bundle class is
-ample if and only if it has positive degree on every integral closed curve of `X`. -/
+/-- *The degree criterion for ampleness in dimension at most one.* On a projective scheme {lean}`X`
+of dimension at most one over a field {lean}`k`, possibly reducible and nonreduced, a line-bundle
+class is ample if and only if it has positive degree on every integral closed curve of {lean}`X`. -/
 theorem isAmple_iff_intersectionNumber_pos_of_topologicalKrullDim_le_one [X.IsProjectiveOver k]
     (a : LineBundleClass X) (hX : topologicalKrullDim X ≤ 1) :
     a.IsAmple ↔

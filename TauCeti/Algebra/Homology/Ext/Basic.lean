@@ -13,88 +13,114 @@ public import TauCeti.Algebra.Exact.LongSequence
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import Mathlib.Algebra.FiveLemma
 import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transport and exactness lemmas for `Ext` groups
+# Transport and exactness lemmas for $`\operatorname{Ext}` groups
 
-This file collects general `Ext` API that Mathlib does not state in this form:
+This file collects general $`\operatorname{Ext}` API that Mathlib does not state in this form:
 
-* the transport of `Extⁿ(X, Y)` along isomorphisms `X ≅ X'` and `Y ≅ Y'`, additively as
-  `TauCeti.extAddEquivOfIso` and `R`-linearly as `TauCeti.extLinearEquivOfIso`;
-* `CategoryTheory.Abelian.Ext.mk₀_sub`, `CategoryTheory.Abelian.Ext.mk₀_nsmul`,
-  `CategoryTheory.Abelian.Ext.sub_comp`, `CategoryTheory.Abelian.Ext.nsmul_comp`,
-  `CategoryTheory.Abelian.Ext.zsmul_comp`, and `CategoryTheory.Abelian.Ext.comp_zsmul`:
-  `Ext.mk₀` and composition of `Ext` classes respect differences, `ℕ`-multiples, and `ℤ`-scalar
-  multiplication, complementing Mathlib's `mk₀_add`, `mk₀_neg`, `add_comp` and `neg_comp`;
-* `CategoryTheory.Abelian.Ext.comp_assoc_of_first_deg_zero`: associativity of composition when the
-  first class has degree zero, complementing Mathlib's `comp_assoc_of_second_deg_zero` and
-  `comp_assoc_of_third_deg_zero`, and `CategoryTheory.Abelian.Ext.precomp_mk₀_comp`: precomposition
-  with the class of a composite is the composite of the precompositions;
-* the functor `Extⁿ(X, -)` of `CategoryTheory.Abelian.linearExtFunctorObj` is `R`-linear
-  (`CategoryTheory.Abelian.linearExtFunctorObj_linear`), so that results about linear functors,
-  such as their preservation of almost-pro-zero diagrams, apply to it;
-* in degree zero, `CategoryTheory.Abelian.Ext.addEquiv₀` is left inverse to
-  `CategoryTheory.Abelian.Ext.mk₀` (`CategoryTheory.Abelian.Ext.addEquiv₀_mk₀`), and composition
-  with `CategoryTheory.Abelian.Ext.mk₀ f` corresponds under `CategoryTheory.Abelian.Ext.addEquiv₀`
-  to composition with `f` (`TauCeti.ext_addEquiv₀_mk₀_comp` and `TauCeti.ext_addEquiv₀_comp_mk₀`);
-* the vanishing of `Extⁿ(X, Y)` when either of the two objects is a zero object, and its transport
-  along an isomorphism of the first argument (`TauCeti.ext_eq_zero_of_iso`);
-* precomposition with a morphism that factors through a projective object kills `Extⁿ⁺¹`
-  (`TauCeti.ext_mk₀_comp_eq_zero_of_projective`), so `r` annihilates `Extⁿ⁺¹(X, Z)` when
-  `r • 𝟙 X` factors through a projective object (`TauCeti.ext_smul_eq_zero_of_projective`);
+* the transport of $`\operatorname{Ext}^n(X, Y)` along isomorphisms $`X \cong X'` and $`Y \cong Y'`,
+  additively as {forward}`TauCeti.extAddEquivOfIso` and $`R`-linearly as
+  {forward}`TauCeti.extLinearEquivOfIso`;
+* {forward}`CategoryTheory.Abelian.Ext.mk₀_sub`, {forward}`CategoryTheory.Abelian.Ext.mk₀_nsmul`,
+  {forward}`CategoryTheory.Abelian.Ext.sub_comp`, {forward}`CategoryTheory.Abelian.Ext.nsmul_comp`,
+  {forward}`CategoryTheory.Abelian.Ext.zsmul_comp`, and
+  {forward}`CategoryTheory.Abelian.Ext.comp_zsmul`:
+  {name (full := CategoryTheory.Abelian.Ext.mk₀)}`Ext.mk₀` and composition of $`\operatorname{Ext}`
+  classes respect differences, $`\mathbb{N}`-multiples, and $`\mathbb{Z}`-scalar multiplication,
+  complementing Mathlib's {name (full := CategoryTheory.Abelian.Ext.mk₀_add)}`mk₀_add`,
+  {name (full := CategoryTheory.Abelian.Ext.mk₀_neg)}`mk₀_neg`,
+  {name (full := CategoryTheory.Abelian.Ext.add_comp)}`add_comp` and
+  {name (full := CategoryTheory.Abelian.Ext.neg_comp)}`neg_comp`;
+* {forward}`CategoryTheory.Abelian.Ext.comp_assoc_of_first_deg_zero`: associativity of composition
+  when the first class has degree zero, complementing Mathlib's
+  {name (full := CategoryTheory.Abelian.Ext.comp_assoc_of_second_deg_zero)}`comp_assoc_of_second_deg_zero`
+  and
+  {name (full := CategoryTheory.Abelian.Ext.comp_assoc_of_third_deg_zero)}`comp_assoc_of_third_deg_zero`,
+  and {forward}`CategoryTheory.Abelian.Ext.precomp_mk₀_comp`: precomposition with the class of a
+  composite is the composite of the precompositions;
+* the functor $`\operatorname{Ext}^n(X, -)` of {name}`CategoryTheory.Abelian.linearExtFunctorObj` is
+  $`R`-linear ({forward}`CategoryTheory.Abelian.linearExtFunctorObj_linear`), so that results about
+  linear functors, such as their preservation of almost-pro-zero diagrams, apply to it;
+* in degree zero, {name}`CategoryTheory.Abelian.Ext.addEquiv₀` is left inverse to
+  {name}`CategoryTheory.Abelian.Ext.mk₀` ({forward}`CategoryTheory.Abelian.Ext.addEquiv₀_mk₀`), and
+  composition with {name}`CategoryTheory.Abelian.Ext.mk₀` $`f` corresponds under
+  {name}`CategoryTheory.Abelian.Ext.addEquiv₀` to composition with $`f`
+  ({forward}`TauCeti.ext_addEquiv₀_mk₀_comp` and {forward}`TauCeti.ext_addEquiv₀_comp_mk₀`);
+* the vanishing of $`\operatorname{Ext}^n(X, Y)` when either of the two objects is a zero object,
+  and its transport along an isomorphism of the first argument
+  ({forward}`TauCeti.ext_eq_zero_of_iso`);
+* precomposition with a morphism that factors through a projective object kills
+  $`\operatorname{Ext}^{n+1}` ({forward}`TauCeti.ext_mk₀_comp_eq_zero_of_projective`), so $`r`
+  annihilates $`\operatorname{Ext}^{n+1}(X, Z)` when $`r \cdot 𝟙 X` factors through a projective
+  object ({forward}`TauCeti.ext_smul_eq_zero_of_projective`);
 * short exact cokernel sequences, the cokernel sequence of the chosen embedding into an injective
-  object, a dimension-shift criterion for vanishing of the next `Ext` group, and
-  dimension-shifting induction on `Ext` (`CategoryTheory.Abelian.Ext.induction_of_enoughInjectives`
-  and `CategoryTheory.Abelian.Ext.induction_of_enoughProjectives`);
-* Mathlib's long exact `Ext` sequences of a short exact sequence `S`, repackaged as
-  `CategoryTheory.ShortComplex.ShortExact.extContravariantLongExactSeq` (a `TauCeti.LongExactSeq`)
-  and as `Function.Exact` statements about the composition maps: `TauCeti.exact_postcomp` and
-  `TauCeti.exact_precomp` for `CategoryTheory.Abelian.Ext.postcomp` and
-  `CategoryTheory.Abelian.Ext.precomp`, and `TauCeti.exact_postcompOfLinear` and
-  `TauCeti.exact_precompOfLinear` for their `R`-linear forms; `TauCeti.exact_precomp₁` and
-  `TauCeti.exact_precompOfLinear₁` (respectively `TauCeti.exact_precomp₃` and
-  `TauCeti.exact_precompOfLinear₃`) are the same repackaging one step further along the
-  contravariant sequence, where the outgoing (respectively incoming) map is precomposition with
-  the extension class; the covariant connecting positions are
-  `TauCeti.exact_postcomp₁` and `TauCeti.exact_postcomp₃`, with `R`-linear forms
-  `TauCeti.exact_postcompOfLinear₁` and `TauCeti.exact_postcompOfLinear₃`;
-* dimension shifting: the connecting map `Extⁿ⁺¹(P, S.X₃) ⟶ Extⁿ⁺²(P, S.X₁)` of a short exact
-  sequence `S` is bijective when `Extⁿ⁺¹(P, S.X₂)` and `Extⁿ⁺²(P, S.X₂)` vanish
-  (`CategoryTheory.ShortComplex.ShortExact.extClass_postcomp_bijective`), in particular when
-  `S.X₂` is injective
-  (`CategoryTheory.ShortComplex.ShortExact.extClass_postcomp_bijective_of_injective`);
-* in degree one, the connecting map kills the class of `a : X ⟶ S.X₃` exactly when `a` lifts
-  along `S.g` (`CategoryTheory.ShortComplex.ShortExact.mk₀_comp_extClass_eq_zero_iff`), and every
-  class of `Ext¹(X, S.X₁)` comes from such a morphism when `S.X₂` is injective
-  (`CategoryTheory.ShortComplex.ShortExact.exists_mk₀_comp_extClass_eq`);
-* restriction along `S.f` is a bijection `Extⁿ⁺¹(S.X₂, Y) ⟶ Extⁿ⁺¹(S.X₁, Y)` when the cokernel
-  `S.X₃` is projective
-  (`CategoryTheory.ShortComplex.ShortExact.precomp_mk₀_f_bijective_of_projective`);
-* the right-exact case of the five lemma for covariant `Ext` along a morphism of short exact
-  sequences: when `Ext^{j + 1}(P, S₁.X₂)` and `Ext^{j + 1}(P, S₂.X₂)` vanish, surjectivity on the
-  second and bijectivity on the third terms in degree `j` give bijectivity on the first terms in
-  degree `j + 1` (`CategoryTheory.ShortComplex.ShortExact.postcomp_mk₀_τ₁_bijective`);
-* precomposition with `S.g` is injective on `Extⁿ(-, Y)` when precomposition with `S.f` is onto
-  `Extⁿ⁻¹(S.X₁, Y)` (`CategoryTheory.ShortComplex.ShortExact.precomp_mk₀_g_injective`);
-* extension of morphisms along a short exact sequence `S` whose cokernel `S.X₃` has
-  `Ext¹(S.X₃, Y) = 0` (`CategoryTheory.ShortComplex.ShortExact.exists_f_comp_eq_of_ext_eq_zero`),
-  and conversely when `S.X₂` is projective
-  (`CategoryTheory.ShortComplex.ShortExact.ext_eq_zero_of_exists_f_comp_eq`);
-* the vanishing of morphisms from `X` placed in degree `n` to `Y` placed in degree zero in the
-  derived category when `Extⁿ(X, Y) = 0` (`DerivedCategory.singleFunctor_hom_eq_zero_of_ext`).
+  object, a dimension-shift criterion for vanishing of the next $`\operatorname{Ext}` group, and
+  dimension-shifting induction on $`\operatorname{Ext}`
+  ({forward}`CategoryTheory.Abelian.Ext.induction_of_enoughInjectives` and
+  {forward}`CategoryTheory.Abelian.Ext.induction_of_enoughProjectives`);
+* Mathlib's long exact $`\operatorname{Ext}` sequences of a short exact sequence $`S`, repackaged as
+  {forward}`CategoryTheory.ShortComplex.ShortExact.extContravariantLongExactSeq` (a
+  {name}`TauCeti.LongExactSeq`) and as {name}`Function.Exact` statements about the composition maps:
+  {forward}`TauCeti.exact_postcomp` and {forward}`TauCeti.exact_precomp` for
+  {name}`CategoryTheory.Abelian.Ext.postcomp` and {name}`CategoryTheory.Abelian.Ext.precomp`, and
+  {forward}`TauCeti.exact_postcompOfLinear` and {forward}`TauCeti.exact_precompOfLinear` for their
+  $`R`-linear forms; {forward}`TauCeti.exact_precomp₁` and {forward}`TauCeti.exact_precompOfLinear₁`
+  (respectively {forward}`TauCeti.exact_precomp₃` and {forward}`TauCeti.exact_precompOfLinear₃`) are
+  the same repackaging one step further along the contravariant sequence, where the outgoing
+  (respectively incoming) map is precomposition with the extension class; the covariant connecting
+  positions are {forward}`TauCeti.exact_postcomp₁` and {forward}`TauCeti.exact_postcomp₃`, with
+  $`R`-linear forms {forward}`TauCeti.exact_postcompOfLinear₁` and
+  {forward}`TauCeti.exact_postcompOfLinear₃`;
+* dimension shifting: the connecting map
+  $`\operatorname{Ext}^{n+1}(P, X_3) \to \operatorname{Ext}^{n+2}(P, X_1)` of a short exact sequence
+  $`S` is bijective when $`\operatorname{Ext}^{n+1}(P, X_2)` and $`\operatorname{Ext}^{n+2}(P, X_2)`
+  vanish ({forward}`CategoryTheory.ShortComplex.ShortExact.extClass_postcomp_bijective`), in
+  particular when the middle object $`X_2` of $`S` is injective
+  ({forward}`CategoryTheory.ShortComplex.ShortExact.extClass_postcomp_bijective_of_injective`);
+* in degree one, the connecting map kills the class of $`a : X \to X_3` exactly when $`a` lifts
+  along the map $`g : X_2 \to X_3` of $`S`
+  ({forward}`CategoryTheory.ShortComplex.ShortExact.mk₀_comp_extClass_eq_zero_iff`), and every class
+  of $`\operatorname{Ext}^1(X, X_1)` comes from such a morphism when the middle object $`X_2` of
+  $`S` is injective ({forward}`CategoryTheory.ShortComplex.ShortExact.exists_mk₀_comp_extClass_eq`);
+* restriction along the map $`f : X_1 \to X_2` of $`S` is a bijection
+  $`\operatorname{Ext}^{n+1}(X_2, Y) \to \operatorname{Ext}^{n+1}(X_1, Y)` when the cokernel $`X_3`
+  is projective
+  ({forward}`CategoryTheory.ShortComplex.ShortExact.precomp_mk₀_f_bijective_of_projective`);
+* the right-exact case of the five lemma for covariant $`\operatorname{Ext}` along a morphism of
+  short exact sequences: when $`\operatorname{Ext}^{j+1}(P, -)` of the middle object of $`S_1` and
+  $`\operatorname{Ext}^{j+1}(P, -)` of the middle object of $`S_2` vanish, surjectivity on the
+  second and bijectivity on the third terms in degree $`j` give bijectivity on the first terms in
+  degree $`j + 1` ({forward}`CategoryTheory.ShortComplex.ShortExact.postcomp_mk₀_τ₁_bijective`);
+* precomposition with the map $`g : X_2 \to X_3` of $`S` is injective on
+  $`\operatorname{Ext}^n(-, Y)` when precomposition with the map $`f : X_1 \to X_2` of $`S` is onto
+  $`\operatorname{Ext}^{n-1}(X_1, Y)`
+  ({forward}`CategoryTheory.ShortComplex.ShortExact.precomp_mk₀_g_injective`);
+* extension of morphisms along a short exact sequence $`S` whose cokernel $`X_3` has
+  $`\operatorname{Ext}^1(X_3, Y) = 0`
+  ({forward}`CategoryTheory.ShortComplex.ShortExact.exists_f_comp_eq_of_ext_eq_zero`), and
+  conversely when the middle object $`X_2` of $`S` is projective
+  ({forward}`CategoryTheory.ShortComplex.ShortExact.ext_eq_zero_of_exists_f_comp_eq`);
+* the vanishing of morphisms from $`X` placed in degree $`n` to $`Y` placed in degree zero in the
+  derived category when $`\operatorname{Ext}^n(X, Y) = 0`
+  ({forward}`DerivedCategory.singleFunctor_hom_eq_zero_of_ext`).
 
-The exactness statements are `CategoryTheory.Abelian.Ext.covariant_sequence_exact₂` and
-`CategoryTheory.Abelian.Ext.contravariant_sequence_exact₂` with the vanishing of the composite
-supplied, which is what makes them usable with the `Function.Exact` API.
+The exactness statements are {name}`CategoryTheory.Abelian.Ext.covariant_sequence_exact₂` and
+{name}`CategoryTheory.Abelian.Ext.contravariant_sequence_exact₂` with the vanishing of the composite
+supplied, which is what makes them usable with the {name}`Function.Exact` API.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
-  Mathematics 38, Cambridge University Press (1994), Sections 2.4--2.7, for `Ext` and its long
-  exact sequences.
-* `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  file `src/Lib/Cohomology/Etale/Basic.lean` (`H.dimension_shift_induction`), from which
-  `CategoryTheory.Abelian.Ext.induction_of_enoughInjectives` and its projective dual are adapted.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
+  Mathematics 38, Cambridge University Press (1994), Sections 2.4--2.7, for $`\operatorname{Ext}`
+  and its long exact sequences.
+* grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  src/Lib/Cohomology/Etale/Basic.lean (the source's dimension-shift induction lemma for H), from
+  which {forward}`CategoryTheory.Abelian.Ext.induction_of_enoughInjectives` and its projective dual
+  are adapted.
 -/
 
 public section
@@ -111,10 +137,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
 variable {X X' Y Y' : C}
 
-/-- Isomorphisms `e : X ≅ X'` and `f : Y ≅ Y'` induce an isomorphism
-`Extⁿ(X, Y) ≃ Extⁿ(X', Y')`, by composing with `e.inv` on the left and with `f.hom` on the right.
-This is the action of an isomorphism through `CategoryTheory.Abelian.extFunctor`, spelled out so
-that `TauCeti.extLinearEquivOfIso` can refine it to an `R`-linear equivalence. -/
+/-- Isomorphisms $`e : X \cong X'` and $`f : Y \cong Y'` induce an isomorphism
+$`\operatorname{Ext}^n(X, Y) \simeq \operatorname{Ext}^n(X', Y')`, by composing with {lean}`e.inv`
+on the left and with {lean}`f.hom` on the right. This is the action of an isomorphism through
+{name}`CategoryTheory.Abelian.extFunctor`, spelled out so that
+{forward}`TauCeti.extLinearEquivOfIso` can refine it to an $`R`-linear equivalence. -/
 noncomputable def extAddEquivOfIso (e : X ≅ X') (f : Y ≅ Y') (n : ℕ) :
     Ext.{w} X Y n ≃+ Ext.{w} X' Y' n where
   toFun x := (Ext.mk₀ e.inv).comp (x.comp (Ext.mk₀ f.hom) (add_zero n)) (zero_add n)
@@ -123,27 +150,28 @@ noncomputable def extAddEquivOfIso (e : X ≅ X') (f : Y ≅ Y') (n : ℕ) :
   right_inv y := by simp
   map_add' x y := by simp
 
-/-- `TauCeti.extAddEquivOfIso` composes with `e.inv` and `f.hom`. -/
+/-- {name}`TauCeti.extAddEquivOfIso` composes with {lean}`e.inv` and {lean}`f.hom`. -/
 @[simp]
 theorem extAddEquivOfIso_apply (e : X ≅ X') (f : Y ≅ Y') (n : ℕ) (x : Ext.{w} X Y n) :
     extAddEquivOfIso e f n x =
       (Ext.mk₀ e.inv).comp (x.comp (Ext.mk₀ f.hom) (add_zero n)) (zero_add n) :=
   (rfl)
 
-/-- **`Ext` vanishing transports along an isomorphism** of the first argument: if
-`Extⁿ(X', Y) = 0` and `X ≅ X'`, then `Extⁿ(X, Y) = 0`. -/
+/-- *{name}`Ext` vanishing transports along an isomorphism* of the first argument: if
+$`\operatorname{Ext}^n(X', Y) = 0` and $`X \cong X'`, then $`\operatorname{Ext}^n(X, Y) = 0`. -/
 theorem ext_eq_zero_of_iso (e : X ≅ X') {n : ℕ} (h : ∀ x : Ext.{w} X' Y n, x = 0)
     (x : Ext.{w} X Y n) : x = 0 :=
   (extAddEquivOfIso e (Iso.refl Y) n).map_eq_zero_iff.1 (h _)
 
-/-- The `R`-linear refinement of `TauCeti.extAddEquivOfIso`: in an `R`-linear abelian category,
-isomorphisms `X ≅ X'` and `Y ≅ Y'` identify `Extⁿ(X, Y)` and `Extⁿ(X', Y')` as `R`-modules. -/
+/-- The {lean}`R`-linear refinement of {name}`TauCeti.extAddEquivOfIso`: in an {lean}`R`-linear
+abelian category, isomorphisms $`X \cong X'` and $`Y \cong Y'` identify
+$`\operatorname{Ext}^n(X, Y)` and $`\operatorname{Ext}^n(X', Y')` as {lean}`R`-modules. -/
 noncomputable def extLinearEquivOfIso (R : Type t) [Ring R] [Linear R C] (e : X ≅ X')
     (f : Y ≅ Y') (n : ℕ) : Ext.{w} X Y n ≃ₗ[R] Ext.{w} X' Y' n where
   __ := extAddEquivOfIso e f n
   map_smul' r x := by simp [extAddEquivOfIso_apply]
 
-/-- `TauCeti.extLinearEquivOfIso` composes with `e.inv` and `f.hom`. -/
+/-- {name}`TauCeti.extLinearEquivOfIso` composes with {lean}`e.inv` and {lean}`f.hom`. -/
 @[simp]
 theorem extLinearEquivOfIso_apply (R : Type t) [Ring R] [Linear R C] (e : X ≅ X')
     (f : Y ≅ Y') (n : ℕ) (x : Ext.{w} X Y n) :
@@ -153,13 +181,15 @@ theorem extLinearEquivOfIso_apply (R : Type t) [Ring R] [Linear R C] (e : X ≅ 
 
 /-! ### Composition in degree zero -/
 
-/-- In degree zero, precomposing with `Ext.mk₀ f` is precomposing with `f` in the category. -/
+/-- In degree zero, precomposing with {lean}`Ext.mk₀ f` is precomposing with {lean}`f` in the
+category. -/
 theorem ext_addEquiv₀_mk₀_comp {Z : C} (f : X ⟶ Y) (x : Ext.{w} Y Z 0) :
     Ext.addEquiv₀ ((Ext.mk₀ f).comp x (zero_add 0)) = f ≫ Ext.addEquiv₀ x := by
   apply (Ext.mk₀_bijective _ _).injective
   rw [Ext.mk₀_addEquiv₀_apply, ← Ext.mk₀_comp_mk₀, Ext.mk₀_addEquiv₀_apply]
 
-/-- In degree zero, postcomposing with `Ext.mk₀ f` is postcomposing with `f` in the category. -/
+/-- In degree zero, postcomposing with {lean}`Ext.mk₀ f` is postcomposing with {lean}`f` in the
+category. -/
 theorem ext_addEquiv₀_comp_mk₀ {Z : C} (x : Ext.{w} X Y 0) (f : Y ⟶ Z) :
     Ext.addEquiv₀ (x.comp (Ext.mk₀ f) (add_zero 0)) = Ext.addEquiv₀ x ≫ f := by
   apply (Ext.mk₀_bijective _ _).injective
@@ -167,13 +197,13 @@ theorem ext_addEquiv₀_comp_mk₀ {Z : C} (x : Ext.{w} X Y 0) (f : Y ⟶ Z) :
 
 /-! ### Vanishing against a zero object -/
 
-/-- There is no `Ext` out of a zero object, in any degree. -/
+/-- There is no {name}`Ext` out of a zero object, in any degree. -/
 theorem subsingleton_ext_of_isZero_left (hX : IsZero X) (Y : C) (n : ℕ) :
     Subsingleton (Ext.{w} X Y n) := by
   refine subsingleton_of_forall_eq 0 fun x ↦ ?_
   rw [← Ext.mk₀_id_comp x, hX.eq_of_src (𝟙 X) 0, Ext.mk₀_zero, Ext.zero_comp]
 
-/-- There is no `Ext` into a zero object, in any degree. -/
+/-- There is no {name}`Ext` into a zero object, in any degree. -/
 theorem subsingleton_ext_of_isZero_right (X : C) (hY : IsZero Y) (n : ℕ) :
     Subsingleton (Ext.{w} X Y n) := by
   refine subsingleton_of_forall_eq 0 fun x ↦ ?_
@@ -181,17 +211,17 @@ theorem subsingleton_ext_of_isZero_right (X : C) (hY : IsZero Y) (n : ℕ) :
 
 /-! ### Morphisms factoring through a projective object -/
 
-/-- Precomposition with a morphism `f ≫ g` that factors through a projective object `P` kills
-`Ext` in positive degree, since `Extⁿ⁺¹(P, Z) = 0`. -/
+/-- Precomposition with a morphism $`f \gg g` that factors through a projective object {lean}`P`
+kills {name}`Ext` in positive degree, since $`\operatorname{Ext}^{n+1}(P, Z) = 0`. -/
 theorem ext_mk₀_comp_eq_zero_of_projective {P Z : C} [Projective P] (f : X ⟶ P) (g : P ⟶ Y)
     {n : ℕ} (x : Ext.{w} Y Z (n + 1)) :
     (Ext.mk₀ (f ≫ g)).comp x (zero_add _) = 0 := by
   rw [← Ext.mk₀_comp_mk₀_assoc, Ext.eq_zero_of_projective ((Ext.mk₀ g).comp x _), Ext.comp_zero]
 
-/-- If `r • 𝟙 X` factors through a projective object, then `r` annihilates `Extⁿ⁺¹(X, Z)`. For
-modules over a ring this applies when a submodule annihilated by `r` has projective quotient,
-for instance to an abelian group whose torsion has exponent `r` and whose torsion-free quotient
-is free. -/
+/-- If $`r \cdot 𝟙 X` factors through a projective object, then {lean}`r` annihilates
+$`\operatorname{Ext}^{n+1}(X, Z)`. For modules over a ring this applies when a submodule annihilated
+by {lean}`r` has projective quotient, for instance to an abelian group whose torsion has exponent
+{lean}`r` and whose torsion-free quotient is free. -/
 theorem ext_smul_eq_zero_of_projective (R : Type t) [Ring R] [Linear R C] {P Z : C}
     [Projective P] {r : R} (f : X ⟶ P) (g : P ⟶ X) (hfg : f ≫ g = r • 𝟙 X) {n : ℕ}
     (x : Ext.{w} X Z (n + 1)) :
@@ -209,7 +239,7 @@ instance injective_cokernelSequence_X₂ {X Y : C} (f : X ⟶ Y) [Injective Y] :
   (inferInstance : Injective Y)
 
 /-- A dimension-shift criterion along a short exact sequence with injective middle term: if
-composition with its extension class vanishes, then the next `Ext` group is subsingleton. -/
+composition with its extension class vanishes, then the next {name}`Ext` group is subsingleton. -/
 lemma subsingleton_ext_succ_of_comp_extClass_eq_zero {S : ShortComplex C}
     (hS : S.ShortExact) [Injective S.X₂] (X : C) (n : ℕ)
     (hzero : ∀ x₃ : Ext X S.X₃ n, x₃.comp hS.extClass rfl = 0) :
@@ -221,9 +251,10 @@ lemma subsingleton_ext_succ_of_comp_extClass_eq_zero {S : ShortComplex C}
 
 variable [EnoughInjectives C]
 
-/-- The cokernel sequence `Y ⟶ Injective.under Y ⟶ cokernel (Injective.ι Y)` of the chosen
-embedding of an object into an injective object. It is written with `ShortComplex.mk`, so that
-its three objects are reducibly `Y`, `Injective.under Y` and `cokernel (Injective.ι Y)`. -/
+/-- The cokernel sequence {lean}`Y` $`\to` {lean}`Injective.under Y` $`\to`
+{lean}`cokernel (Injective.ι Y)` of the chosen embedding of an object into an injective object. It
+is written with {name}`ShortComplex.mk`, so that its three objects are reducibly {lean}`Y`,
+{lean}`Injective.under Y` and {lean}`cokernel (Injective.ι Y)`. -/
 noncomputable abbrev injectiveCokernelSequence (Y : C) : ShortComplex C :=
   ShortComplex.mk (Injective.ι Y) (cokernel.π (Injective.ι Y)) (cokernel.condition _)
 
@@ -241,7 +272,7 @@ lemma subsingleton_ext_succ_of_injectiveCokernelSequence (X Y : C) (n : ℕ)
   subsingleton_ext_succ_of_comp_extClass_eq_zero
     (injectiveCokernelSequence_shortExact Y) X n hzero
 
-/-- Dimension-shifting induction on `Ext X Y n` using enough injectives. -/
+/-- Dimension-shifting induction on {lean}`Ext X Y n` using enough injectives. -/
 theorem _root_.CategoryTheory.Abelian.Ext.induction_of_enoughInjectives
     {X : C} {P : ∀ {Y : C} {n : ℕ}, Ext.{w} X Y n → Prop}
     (h₀ : ∀ (Y : C) (f : X ⟶ Y), P (Ext.mk₀ f))
@@ -259,7 +290,7 @@ theorem _root_.CategoryTheory.Abelian.Ext.induction_of_enoughInjectives
 
 end DimensionShift
 
-/-- Dual dimension-shifting induction on `Ext X Y n` using enough projectives. -/
+/-- Dual dimension-shifting induction on {lean}`Ext X Y n` using enough projectives. -/
 theorem _root_.CategoryTheory.Abelian.Ext.induction_of_enoughProjectives [EnoughProjectives C]
     {Y : C} {P : ∀ {X : C} {n : ℕ}, Ext.{w} X Y n → Prop}
     (h₀ : ∀ (X : C) (f : X ⟶ Y), P (Ext.mk₀ f))
@@ -276,13 +307,14 @@ theorem _root_.CategoryTheory.Abelian.Ext.induction_of_enoughProjectives [Enough
         (Ext.eq_zero_of_projective _) (add_comm 1 n)
     exact h _ (Projective.kernelShortComplex_shortExact X) n y (ih y)
 
-/-! ### The long exact sequences as `Function.Exact` statements -/
+/-! ### The long exact sequences as {name}`Function.Exact` statements -/
 
 variable {S : ShortComplex C}
 
-/-- Exactness of `Extⁿ(X, S.X₁) → Extⁿ(X, S.X₂) → Extⁿ(X, S.X₃)` at the middle term, for a short
-exact sequence `S`. This is `CategoryTheory.Abelian.Ext.covariant_sequence_exact₂` packaged as a
-`Function.Exact` statement about the postcomposition maps. -/
+/-- Exactness of $`\operatorname{Ext}^n(X, -)` applied to {lean}`S.X₁`, {lean}`S.X₂` and
+{lean}`S.X₃` at the middle term, for a short exact sequence {lean}`S`. This is
+{name}`CategoryTheory.Abelian.Ext.covariant_sequence_exact₂` packaged as a {name}`Function.Exact`
+statement about the postcomposition maps. -/
 theorem exact_postcomp (hS : S.ShortExact) (X : C) (n : ℕ) :
     Function.Exact (Ext.postcomp (Ext.mk₀ S.f) X (add_zero n))
       (Ext.postcomp (Ext.mk₀ S.g) X (add_zero n)) := fun x₂ ↦
@@ -290,9 +322,10 @@ theorem exact_postcomp (hS : S.ShortExact) (X : C) (n : ℕ) :
     rintro ⟨x₁, rfl⟩
     simp [S.zero]⟩
 
-/-- Exactness of `Extⁿ(S.X₃, Y) → Extⁿ(S.X₂, Y) → Extⁿ(S.X₁, Y)` at the middle term, for a short
-exact sequence `S`. This is `CategoryTheory.Abelian.Ext.contravariant_sequence_exact₂` packaged as
-a `Function.Exact` statement about the precomposition maps. -/
+/-- Exactness of $`\operatorname{Ext}^n(-, Y)` applied to {lean}`S.X₃`, {lean}`S.X₂` and
+{lean}`S.X₁` at the middle term, for a short exact sequence {lean}`S`. This is
+{name}`CategoryTheory.Abelian.Ext.contravariant_sequence_exact₂` packaged as a
+{name}`Function.Exact` statement about the precomposition maps. -/
 theorem exact_precomp (hS : S.ShortExact) (Y : C) (n : ℕ) :
     Function.Exact (Ext.precomp (Ext.mk₀ S.g) Y (zero_add n))
       (Ext.precomp (Ext.mk₀ S.f) Y (zero_add n)) := fun x₂ ↦
@@ -300,7 +333,7 @@ theorem exact_precomp (hS : S.ShortExact) (Y : C) (n : ℕ) :
     rintro ⟨x₃, rfl⟩
     simp [S.zero]⟩
 
-/-- The linear postcomposition map has `CategoryTheory.Abelian.Ext.postcomp` as its underlying
+/-- The linear postcomposition map has {name}`CategoryTheory.Abelian.Ext.postcomp` as its underlying
 function. -/
 @[simp]
 theorem coe_postcompOfLinear (R : Type t) [CommRing R] [Linear R C] {Y Z : C} {n a b : ℕ}
@@ -308,7 +341,7 @@ theorem coe_postcompOfLinear (R : Type t) [CommRing R] [Linear R C] {Y Z : C} {n
     ⇑(Ext.postcompOfLinear beta R X h) = Ext.postcomp beta X h :=
   rfl
 
-/-- The linear precomposition map has `CategoryTheory.Abelian.Ext.precomp` as its underlying
+/-- The linear precomposition map has {name}`CategoryTheory.Abelian.Ext.precomp` as its underlying
 function. -/
 @[simp]
 theorem coe_precompOfLinear (R : Type t) [CommRing R] [Linear R C] {X Y : C} {n a b : ℕ}
@@ -316,7 +349,7 @@ theorem coe_precompOfLinear (R : Type t) [CommRing R] [Linear R C] {X Y : C} {n 
     ⇑(Ext.precompOfLinear alpha R Z h) = Ext.precomp alpha Z h :=
   rfl
 
-/-- The `R`-linear form of `TauCeti.exact_postcomp`. -/
+/-- The {lean}`R`-linear form of {name}`TauCeti.exact_postcomp`. -/
 theorem exact_postcompOfLinear (R : Type t) [CommRing R] [Linear R C] (hS : S.ShortExact) (X : C)
     (n : ℕ) :
     Function.Exact (Ext.postcompOfLinear (Ext.mk₀ S.f) R X (add_zero n))
@@ -324,7 +357,7 @@ theorem exact_postcompOfLinear (R : Type t) [CommRing R] [Linear R C] (hS : S.Sh
   simp only [coe_postcompOfLinear]
   exact exact_postcomp hS X n
 
-/-- The `R`-linear form of `TauCeti.exact_precomp`. -/
+/-- The {lean}`R`-linear form of {name}`TauCeti.exact_precomp`. -/
 theorem exact_precompOfLinear (R : Type t) [CommRing R] [Linear R C] (hS : S.ShortExact) (Y : C)
     (n : ℕ) :
     Function.Exact (Ext.precompOfLinear (Ext.mk₀ S.g) R Y (zero_add n))
@@ -332,15 +365,16 @@ theorem exact_precompOfLinear (R : Type t) [CommRing R] [Linear R C] (hS : S.Sho
   simp only [coe_precompOfLinear]
   exact exact_precomp hS Y n
 
-/-- Exactness of `Extⁿ⁰(X, S.X₃) → Extⁿ¹(X, S.X₁) → Extⁿ¹(X, S.X₂)` for
-`n₁ = n₀ + 1`. The first map is postcomposition with the extension class of `S`. -/
+/-- Exactness of
+$`\mathrm{Ext}^{n_0}(X, S.X_3) \to \mathrm{Ext}^{n_1}(X, S.X_1) \to \mathrm{Ext}^{n_1}(X, S.X_2)`
+for $`n_1 = n_0 + 1`. The first map is postcomposition with the extension class of {lean}`S`. -/
 theorem exact_postcomp₁ (hS : S.ShortExact) (X : C) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Function.Exact (Ext.postcomp hS.extClass X h)
       (Ext.postcomp (Ext.mk₀ S.f) X (add_zero n₁)) :=
   (ShortComplex.ab_exact_iff_function_exact _).1
     (Ext.covariant_sequence_exact₁' X hS n₀ n₁ h)
 
-/-- The `R`-linear form of `TauCeti.exact_postcomp₁`. -/
+/-- The {lean}`R`-linear form of {name}`TauCeti.exact_postcomp₁`. -/
 theorem exact_postcompOfLinear₁ (R : Type t) [CommRing R] [Linear R C] (hS : S.ShortExact)
     (X : C) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Function.Exact (Ext.postcompOfLinear hS.extClass R X h)
@@ -348,15 +382,16 @@ theorem exact_postcompOfLinear₁ (R : Type t) [CommRing R] [Linear R C] (hS : S
   simp only [coe_postcompOfLinear]
   exact exact_postcomp₁ hS X n₀ n₁ h
 
-/-- Exactness of `Extⁿ⁰(X, S.X₂) → Extⁿ⁰(X, S.X₃) → Extⁿ¹(X, S.X₁)` for
-`n₁ = n₀ + 1`. The second map is postcomposition with the extension class of `S`. -/
+/-- Exactness of
+$`\mathrm{Ext}^{n_0}(X, S.X_2) \to \mathrm{Ext}^{n_0}(X, S.X_3) \to \mathrm{Ext}^{n_1}(X, S.X_1)`
+for $`n_1 = n_0 + 1`. The second map is postcomposition with the extension class of {lean}`S`. -/
 theorem exact_postcomp₃ (hS : S.ShortExact) (X : C) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Function.Exact (Ext.postcomp (Ext.mk₀ S.g) X (add_zero n₀))
       (Ext.postcomp hS.extClass X h) :=
   (ShortComplex.ab_exact_iff_function_exact _).1
     (Ext.covariant_sequence_exact₃' X hS n₀ n₁ h)
 
-/-- The `R`-linear form of `TauCeti.exact_postcomp₃`. -/
+/-- The {lean}`R`-linear form of {name}`TauCeti.exact_postcomp₃`. -/
 theorem exact_postcompOfLinear₃ (R : Type t) [CommRing R] [Linear R C] (hS : S.ShortExact)
     (X : C) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
     Function.Exact (Ext.postcompOfLinear (Ext.mk₀ S.g) R X (add_zero n₀))
@@ -364,17 +399,19 @@ theorem exact_postcompOfLinear₃ (R : Type t) [CommRing R] [Linear R C] (hS : S
   simp only [coe_postcompOfLinear]
   exact exact_postcomp₃ hS X n₀ n₁ h
 
-/-- Exactness of `Extⁿ⁰(S.X₁, Y) → Extⁿ¹(S.X₃, Y) → Extⁿ¹(S.X₂, Y)` at the middle term, for a
-short exact sequence `S` and `n₁ = 1 + n₀`. The first map is precomposition with the extension
-class of `S`. This is `CategoryTheory.Abelian.Ext.contravariant_sequence_exact₃'` with its
-`AddCommGrpCat` wrapper removed. -/
+/-- Exactness of
+$`\mathrm{Ext}^{n_0}(S.X_1, Y) \to \mathrm{Ext}^{n_1}(S.X_3, Y) \to \mathrm{Ext}^{n_1}(S.X_2, Y)`
+at the middle term, for a short exact sequence {lean}`S` and $`n_1 = 1 + n_0`. The first map is
+precomposition with the extension class of {lean}`S`. This is
+{name}`CategoryTheory.Abelian.Ext.contravariant_sequence_exact₃'` with its
+{name}`AddCommGrpCat` wrapper removed. -/
 theorem exact_precomp₃ (hS : S.ShortExact) (Y : C) (n₀ n₁ : ℕ) (h : 1 + n₀ = n₁) :
     Function.Exact (Ext.precomp hS.extClass Y h)
       (Ext.precomp (Ext.mk₀ S.g) Y (zero_add n₁)) :=
   (ShortComplex.ab_exact_iff_function_exact _).1
     (Ext.contravariant_sequence_exact₃' hS Y n₀ n₁ h)
 
-/-- The `R`-linear form of `TauCeti.exact_precomp₃`. -/
+/-- The {lean}`R`-linear form of {name}`TauCeti.exact_precomp₃`. -/
 theorem exact_precompOfLinear₃ (R : Type t) [CommRing R] [Linear R C] (hS : S.ShortExact) (Y : C)
     (n₀ n₁ : ℕ) (h : 1 + n₀ = n₁) :
     Function.Exact (Ext.precompOfLinear hS.extClass R Y h)
@@ -382,17 +419,19 @@ theorem exact_precompOfLinear₃ (R : Type t) [CommRing R] [Linear R C] (hS : S.
   simp only [coe_precompOfLinear]
   exact exact_precomp₃ hS Y n₀ n₁ h
 
-/-- Exactness of `Extⁿ⁰(S.X₂, Y) → Extⁿ⁰(S.X₁, Y) → Extⁿ¹(S.X₃, Y)` at the middle term, for a
-short exact sequence `S` and `n₁ = 1 + n₀`. The second map is precomposition with the extension
-class of `S`. This is `CategoryTheory.Abelian.Ext.contravariant_sequence_exact₁'` with its
-`AddCommGrpCat` wrapper removed. -/
+/-- Exactness of
+$`\mathrm{Ext}^{n_0}(S.X_2, Y) \to \mathrm{Ext}^{n_0}(S.X_1, Y) \to \mathrm{Ext}^{n_1}(S.X_3, Y)`
+at the middle term, for a short exact sequence {lean}`S` and $`n_1 = 1 + n_0`. The second map is
+precomposition with the extension class of {lean}`S`. This is
+{name}`CategoryTheory.Abelian.Ext.contravariant_sequence_exact₁'` with its
+{name}`AddCommGrpCat` wrapper removed. -/
 theorem exact_precomp₁ (hS : S.ShortExact) (Y : C) (n₀ n₁ : ℕ) (h : 1 + n₀ = n₁) :
     Function.Exact (Ext.precomp (Ext.mk₀ S.f) Y (zero_add n₀))
       (Ext.precomp hS.extClass Y h) :=
   (ShortComplex.ab_exact_iff_function_exact _).1
     (Ext.contravariant_sequence_exact₁' hS Y n₀ n₁ h)
 
-/-- The `R`-linear form of `TauCeti.exact_precomp₁`. -/
+/-- The {lean}`R`-linear form of {name}`TauCeti.exact_precomp₁`. -/
 theorem exact_precompOfLinear₁ (R : Type t) [CommRing R] [Linear R C] (hS : S.ShortExact) (Y : C)
     (n₀ n₁ : ℕ) (h : 1 + n₀ = n₁) :
     Function.Exact (Ext.precompOfLinear (Ext.mk₀ S.f) R Y (zero_add n₀))
@@ -406,57 +445,59 @@ namespace CategoryTheory.Abelian.Ext
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
-/-- `Ext.addEquiv₀` is left inverse to `Ext.mk₀`. -/
+/-- {name}`Ext.addEquiv₀` is left inverse to {name}`Ext.mk₀`. -/
 @[simp]
 theorem addEquiv₀_mk₀ {X Y : C} (f : X ⟶ Y) : addEquiv₀ (mk₀ f) = f := by
   rw [← addEquiv₀_symm_apply, AddEquiv.apply_symm_apply]
 
-/-- `Ext.mk₀` takes differences of morphisms to differences. -/
+/-- {name}`Ext.mk₀` takes differences of morphisms to differences. -/
 @[simp]
 theorem mk₀_sub {X Y : C} (f g : X ⟶ Y) : mk₀ (f - g) = mk₀ f - mk₀ g := by
   rw [sub_eq_add_neg, mk₀_add, mk₀_neg, ← sub_eq_add_neg]
 
-/-- `Ext.mk₀` respects `ℕ`-scalar multiplication. -/
+/-- {name}`Ext.mk₀` respects $`\mathbb{N}`-scalar multiplication. -/
 @[simp]
 theorem mk₀_nsmul {X Y : C} (n : ℕ) (f : X ⟶ Y) : mk₀.{w} (n • f) = n • mk₀.{w} f :=
   map_nsmul (addEquiv₀ (X := X) (Y := Y)).symm n f
 
-/-- Composition of `Ext` classes is additive in the first argument: differences. -/
+/-- Composition of {name}`Ext` classes is additive in the first argument: differences. -/
 @[simp]
 theorem sub_comp {X Y Z : C} {n : ℕ} (α β : Ext.{w} X Y n) {m : ℕ} (γ : Ext.{w} Y Z m) {p : ℕ}
     (h : n + m = p) : (α - β).comp γ h = α.comp γ h - β.comp γ h := by
   rw [sub_eq_add_neg, add_comp, neg_comp, ← sub_eq_add_neg]
 
-/-- Composition of `Ext` classes is `ℕ`-linear in the first argument. -/
+/-- Composition of {name}`Ext` classes is $`\mathbb{N}`-linear in the first argument. -/
 @[simp]
 theorem nsmul_comp {X Y Z : C} {n m p : ℕ} (k : ℕ) (α : Ext.{w} X Y n) (β : Ext.{w} Y Z m)
     (h : n + m = p) : (k • α).comp β h = k • α.comp β h := by
   rw [← bilinearComp_apply_apply, map_nsmul, AddMonoidHom.nsmul_apply, bilinearComp_apply_apply]
 
-/-- Composition of `Ext` classes is `ℤ`-linear in the first argument. -/
+/-- Composition of {name}`Ext` classes is $`\mathbb{Z}`-linear in the first argument. -/
 @[simp]
 theorem zsmul_comp {X Y Z : C} {n m p : ℕ} (k : ℤ) (α : Ext.{w} X Y n) (β : Ext.{w} Y Z m)
     (h : n + m = p) : (k • α).comp β h = k • α.comp β h := by
   rw [← bilinearComp_apply_apply, map_zsmul, AddMonoidHom.zsmul_apply, bilinearComp_apply_apply]
 
-/-- Composition of `Ext` classes is `ℤ`-linear in the second argument. -/
+/-- Composition of {name}`Ext` classes is $`\mathbb{Z}`-linear in the second argument. -/
 @[simp]
 theorem comp_zsmul {X Y Z : C} {n m p : ℕ} (α : Ext.{w} X Y n) (k : ℤ) (β : Ext.{w} Y Z m)
     (h : n + m = p) : α.comp (k • β) h = k • α.comp β h := by
   rw [← bilinearComp_apply_apply, map_zsmul, bilinearComp_apply_apply]
 
-/-- Precomposing with `Ext.mk₀ (r • 𝟙 N)` is scalar multiplication by `r`. -/
+/-- Precomposing with {lean}`Ext.mk₀ (r • 𝟙 N)` is scalar multiplication by {lean}`r`. -/
 @[simp]
 theorem mk₀_smul_id_comp {R : Type*} [Ring R] [Linear R C] {N M : C} {n : ℕ} (r : R)
     (y : Ext.{w} N M n) : (Ext.mk₀ (r • 𝟙 N)).comp y (zero_add n) = r • y := by
   rw [Ext.mk₀_smul, Ext.smul_comp, Ext.mk₀_id_comp]
 
-/-- If `r • 𝟙 M = 0`, then `r` annihilates `Extⁿ(N, M)` for every `N` and `n`. -/
+/-- If $`r \cdot 𝟙 M = 0`, then {lean}`r` annihilates $`\operatorname{Ext}^n(N, M)` for every
+{lean}`N` and {lean}`n`. -/
 theorem smul_eq_zero_of_smul_id_eq_zero {R : Type*} [Ring R] [Linear R C] {N M : C} {r : R}
     {n : ℕ} (hM : r • 𝟙 M = 0) (y : Ext.{w} N M n) : r • y = 0 := by
   rw [Ext.smul_eq_comp_mk₀, hM, Ext.mk₀_zero, Ext.comp_zero]
 
-/-- If `ℓ • 𝟙 M = 0`, then `ℓ` annihilates `Extⁿ(N, M)` for every `N` and `n`. -/
+/-- If $`\mathcal{l} \cdot 𝟙 M = 0`, then {lean}`ℓ` annihilates $`\operatorname{Ext}^n(N, M)` for
+every {lean}`N` and {lean}`n`. -/
 theorem nsmul_eq_zero_of_nsmul_id_eq_zero {N M : C} {ℓ n : ℕ} (hM : ℓ • 𝟙 M = 0)
     (y : Ext.{w} N M n) : ℓ • y = 0 := by
   rw [← natCast_zsmul (𝟙 M) ℓ] at hM
@@ -464,14 +505,14 @@ theorem nsmul_eq_zero_of_nsmul_id_eq_zero {N M : C} {ℓ n : ℕ} (hM : ℓ • 
   rw [← @Nat.cast_smul_eq_nsmul ℤ _ _ _ Ext.instModule ℓ y]
   exact smul_eq_zero_of_smul_id_eq_zero hM y
 
-/-- Composition of `Ext` classes is associative when the first class has degree zero. -/
+/-- Composition of {name}`Ext` classes is associative when the first class has degree zero. -/
 theorem comp_assoc_of_first_deg_zero {X Y Z T : C} {a₂ a₃ a₂₃ : ℕ} (α : Ext.{w} X Y 0)
     (β : Ext.{w} Y Z a₂) (γ : Ext.{w} Z T a₃) (h₂₃ : a₂ + a₃ = a₂₃) :
     (α.comp β (zero_add a₂)).comp γ h₂₃ = α.comp (β.comp γ h₂₃) (zero_add a₂₃) :=
   comp_assoc _ _ _ (zero_add a₂) h₂₃ (by lia)
 
-/-- Precomposition with the class of a composite `α' ≫ α` is precomposition with the class of `α`
-followed by precomposition with the class of `α'`. -/
+/-- Precomposition with the class of a composite $`\alpha' \gg \alpha` is precomposition with the
+class of {lean}`α` followed by precomposition with the class of {lean}`α'`. -/
 theorem precomp_mk₀_comp {X X' X'' : C} (Y : C) (α' : X'' ⟶ X') (α : X' ⟶ X) (n : ℕ) :
     ⇑((mk₀ (α' ≫ α)).precomp Y (zero_add n)) =
       (mk₀ α').precomp Y (zero_add n) ∘ (mk₀ α).precomp Y (zero_add n) := by
@@ -484,8 +525,8 @@ namespace CategoryTheory.Abelian
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
-/-- The functor `Extⁿ(X, -)` is `R`-linear: postcomposition with the class of `r • f` is `r` times
-postcomposition with the class of `f`. -/
+/-- The functor $`\operatorname{Ext}^n(X, -)` is {lean}`R`-linear: postcomposition with the class of
+$`r \cdot f` is $`r` times postcomposition with the class of $`f`. -/
 instance linearExtFunctorObj_linear (R : Type t) [CommRing R] [Linear R C] (X : C) (n : ℕ) :
     (linearExtFunctorObj R X n).Linear R where
   map_smul f r := by
@@ -506,9 +547,10 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] {S : ShortComp
   (hS : S.ShortExact)
 include hS
 
-/-- **Dimension shifting.** If `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` is short exact and
-`Extⁿ⁺¹(P, S.X₂)` and `Extⁿ⁺²(P, S.X₂)` vanish, then the connecting map
-`Extⁿ⁺¹(P, S.X₃) ⟶ Extⁿ⁺²(P, S.X₁)` is bijective. -/
+/-- *Dimension shifting.* If $`0 \to X_1 \to X_2 \to X_3 \to 0` is short exact and
+$`\operatorname{Ext}^{n+1}(P, X_2)` and $`\operatorname{Ext}^{n+2}(P, X_2)` vanish, then the
+connecting map $`\operatorname{Ext}^{n+1}(P, X_3) \to \operatorname{Ext}^{n+2}(P, X_1)` is
+bijective. -/
 theorem extClass_postcomp_bijective (P : C) {n m : ℕ} (h : n + 1 + 1 = m)
     (h₁ : Subsingleton (Ext.{w} P S.X₂ (n + 1))) (h₂ : Subsingleton (Ext.{w} P S.X₂ m)) :
     Function.Bijective (hS.extClass.postcomp P h) := by
@@ -517,25 +559,26 @@ theorem extClass_postcomp_bijective (P : C) {n m : ℕ} (h : n + 1 + 1 = m)
     rw [Subsingleton.elim z 0, Ext.zero_comp]
   · exact Ext.covariant_sequence_exact₁ P hS x (Subsingleton.elim _ _) h
 
-/-- **Dimension shifting along an injective middle term.** If `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` is
-short exact and `S.X₂` is injective, the connecting map `Extⁿ⁺¹(P, S.X₃) ⟶ Extⁿ⁺²(P, S.X₁)` is
-bijective. -/
+/-- *Dimension shifting along an injective middle term.* If $`0 \to X_1 \to X_2 \to X_3 \to 0` is
+short exact and {lean}`S.X₂` is injective, the connecting map
+$`\operatorname{Ext}^{n+1}(P, X_3) \to \operatorname{Ext}^{n+2}(P, X_1)` is bijective. -/
 theorem extClass_postcomp_bijective_of_injective [Injective S.X₂] (P : C) {n m : ℕ}
     (h : n + 1 + 1 = m) : Function.Bijective (hS.extClass.postcomp P h) := by
   subst h
   exact hS.extClass_postcomp_bijective P rfl (Ext.subsingleton_of_injective P S.X₂ n)
     (Ext.subsingleton_of_injective P S.X₂ (n + 1))
 
-/-- **Degree-one classes into the kernel of an injective copresentation.** If
-`0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` is short exact and `S.X₂` is injective, every class of
-`Ext¹(X, S.X₁)` is the image of a morphism `X ⟶ S.X₃` under the connecting map. -/
+/-- *Degree-one classes into the kernel of an injective copresentation.* If
+$`0 \to X_1 \to X_2 \to X_3 \to 0` is short exact and {lean}`S.X₂` is injective, every class of
+$`\operatorname{Ext}^1(X, X_1)` is the image of a morphism {lean}`X ⟶ S.X₃` under the connecting
+map. -/
 theorem exists_mk₀_comp_extClass_eq [Injective S.X₂] {X : C} (e : Ext.{w} X S.X₁ 1) :
     ∃ a : X ⟶ S.X₃, (Ext.mk₀ a).comp hS.extClass (zero_add 1) = e := by
   obtain ⟨a, ha⟩ := Ext.covariant_sequence_exact₁ X hS e (Ext.eq_zero_of_injective _) rfl
   exact ⟨Ext.addEquiv₀ a, by simpa using ha⟩
 
-/-- **Lifting along the quotient map.** If `S` is short exact, the connecting map kills the class
-of a morphism `a : X ⟶ S.X₃` exactly when `a` lifts along `S.g`. -/
+/-- *Lifting along the quotient map.* If {lean}`S` is short exact, the connecting map kills the
+class of a morphism {lean}`a : X ⟶ S.X₃` exactly when {lean}`a` lifts along {lean}`S.g`. -/
 theorem mk₀_comp_extClass_eq_zero_iff {X : C} (a : X ⟶ S.X₃) :
     (Ext.mk₀ a).comp hS.extClass (zero_add 1) = 0 ↔ ∃ b : X ⟶ S.X₂, b ≫ S.g = a := by
   refine ⟨fun h ↦ ?_, fun ⟨b, hb⟩ ↦ ?_⟩
@@ -544,9 +587,10 @@ theorem mk₀_comp_extClass_eq_zero_iff {X : C} (a : X ⟶ S.X₃) :
     simpa only [← Ext.mk₀_comp_mk₀, Ext.mk₀_addEquiv₀_apply] using hb
   · rw [← hb, ← Ext.mk₀_comp_mk₀_assoc, hS.comp_extClass, Ext.comp_zero]
 
-/-- **Restriction to a subobject with projective quotient**: if `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` is
-short exact and `S.X₃` is projective, precomposition with `S.f` is a bijection
-`Extⁿ⁺¹(S.X₂, Y) ⟶ Extⁿ⁺¹(S.X₁, Y)`, since `Extⁿ⁺¹(S.X₃, Y)` and `Extⁿ⁺²(S.X₃, Y)` vanish. -/
+/-- *Restriction to a subobject with projective quotient*: if $`0 \to X_1 \to X_2 \to X_3 \to 0` is
+short exact and {lean}`S.X₃` is projective, precomposition with {lean}`S.f` is a bijection
+$`\operatorname{Ext}^{n+1}(X_2, Y) \to \operatorname{Ext}^{n+1}(X_1, Y)`, since
+$`\operatorname{Ext}^{n+1}(X_3, Y)` and $`\operatorname{Ext}^{n+2}(X_3, Y)` vanish. -/
 theorem precomp_mk₀_f_bijective_of_projective [Projective S.X₃] (Y : C) (n : ℕ) :
     Function.Bijective (Ext.precomp (Ext.mk₀ S.f) Y (zero_add (n + 1))) := by
   refine ⟨(injective_iff_map_eq_zero _).2 fun x hx ↦ ?_, fun x ↦ ?_⟩
@@ -555,10 +599,10 @@ theorem precomp_mk₀_f_bijective_of_projective [Projective S.X₃] (Y : C) (n :
   · exact Ext.contravariant_sequence_exact₁ hS Y x (n₁ := n + 2) (by lia)
       (Ext.eq_zero_of_projective _)
 
-/-- **Injectivity of restriction along the quotient map**: if `S` is short exact, precomposition
-with `S.g` is injective on `Extⁿ(-, Y)` as soon as precomposition with `S.f` is onto
-`Extⁿ⁻¹(S.X₁, Y)`: in degree zero because `S.g` is an epimorphism, and in positive degree because
-the connecting map then vanishes. -/
+/-- *Injectivity of restriction along the quotient map*: if {lean}`S` is short exact, precomposition
+with {lean}`S.g` is injective on $`\operatorname{Ext}^n(-, Y)` as soon as precomposition with
+{lean}`S.f` is onto $`\operatorname{Ext}^{n-1}(X_1, Y)`: in degree zero because {lean}`S.g` is an
+epimorphism, and in positive degree because the connecting map then vanishes. -/
 theorem precomp_mk₀_g_injective (Y : C) {n : ℕ}
     (h : ∀ m, m + 1 = n → Function.Surjective ((Ext.mk₀ S.f).precomp Y (zero_add m))) :
     Function.Injective ((Ext.mk₀ S.g).precomp Y (zero_add n)) := by
@@ -572,8 +616,8 @@ theorem precomp_mk₀_g_injective (Y : C) {n : ℕ}
     obtain ⟨z, rfl⟩ := h n rfl y
     simp
 
-/-- **Extension along a monomorphism with orthogonal cokernel**: if `S` is short exact and
-`Ext¹(S.X₃, Y) = 0`, every morphism `S.X₁ ⟶ Y` extends along `S.f`. -/
+/-- *Extension along a monomorphism with orthogonal cokernel*: if {lean}`S` is short exact and
+$`\operatorname{Ext}^1(X_3, Y) = 0`, every morphism {lean}`S.X₁ ⟶ Y` extends along {lean}`S.f`. -/
 lemma exists_f_comp_eq_of_ext_eq_zero {Y : C} (h : ∀ x : Ext.{w} S.X₃ Y 1, x = 0)
     (ψ : S.X₁ ⟶ Y) : ∃ g : S.X₂ ⟶ Y, S.f ≫ g = ψ := by
   obtain ⟨x, hx⟩ := Ext.contravariant_sequence_exact₁ hS Y (Ext.mk₀ ψ) (n₁ := 1) rfl (h _)
@@ -581,9 +625,10 @@ lemma exists_f_comp_eq_of_ext_eq_zero {Y : C} (h : ∀ x : Ext.{w} S.X₃ Y 1, x
   rw [← Ext.mk₀_addEquiv₀_apply x, Ext.mk₀_comp_mk₀] at hx
   exact hx
 
-/-- **Extension along a monomorphism kills `Ext¹` of the cokernel**: if `S` is short exact with
-projective middle term and every morphism `S.X₁ ⟶ Y` extends along `S.f`, then
-`Ext¹(S.X₃, Y) = 0`. This is the converse of `exists_f_comp_eq_of_ext_eq_zero`. -/
+/-- *Extension along a monomorphism kills $`\operatorname{Ext}^1` of the cokernel*: if {lean}`S` is
+short exact with projective middle term and every morphism {lean}`S.X₁ ⟶ Y` extends along
+{lean}`S.f`, then $`\operatorname{Ext}^1(X_3, Y) = 0`. This is the converse of
+{name}`exists_f_comp_eq_of_ext_eq_zero`. -/
 lemma ext_eq_zero_of_exists_f_comp_eq [Projective S.X₂] {Y : C}
     (h : ∀ φ : S.X₁ ⟶ Y, ∃ ψ : S.X₂ ⟶ Y, S.f ≫ ψ = φ) (x : Ext.{w} S.X₃ Y 1) : x = 0 := by
   have := (Ext.one_subsingleton_iff_of_projective Y S hS inferInstance).2 fun x₁ ↦ by
@@ -594,8 +639,8 @@ lemma ext_eq_zero_of_exists_f_comp_eq [Projective S.X₂] {Y : C}
     rw [Ext.mk₀_comp_mk₀, hψ, Ext.mk₀_addEquiv₀_apply]
   exact Subsingleton.elim _ _
 
-/-- The contravariant long exact sequence in `Ext(-, F)` induced by a short exact sequence `hS` in
-an abelian category with `HasExt`. -/
+/-- The contravariant long exact sequence in $`\operatorname{Ext}(-, F)` induced by a short exact
+sequence {lean}`hS` in an abelian category with {name}`HasExt`. -/
 @[expose] noncomputable def extContravariantLongExactSeq (F : C) : TauCeti.LongExactSeq where
   A n := Ext.{w} S.X₃ F n
   B n := Ext.{w} S.X₂ F n
@@ -608,19 +653,22 @@ an abelian category with `HasExt`. -/
   exact_delta_f n := TauCeti.exact_precomp₃ hS F n (n + 1) (add_comm 1 n)
   injective_f := have := hS.epi_g; Ext.precomp_mk₀_injective_of_epi F S.g
 
-/-- The `f` map of `extContravariantLongExactSeq` is precomposition with `Ext.mk₀ S.g`. -/
+/-- The {name}`f` map of {name}`extContravariantLongExactSeq` is precomposition with
+{lean}`Ext.mk₀ S.g`. -/
 @[simp]
 lemma extContravariantLongExactSeq_f (F : C) (n : ℕ) (x : Ext.{w} S.X₃ F n) :
     (hS.extContravariantLongExactSeq F).f n x = (Ext.mk₀ S.g).comp x (zero_add n) :=
   rfl
 
-/-- The `g` map of `extContravariantLongExactSeq` is precomposition with `Ext.mk₀ S.f`. -/
+/-- The {name}`g` map of {name}`extContravariantLongExactSeq` is precomposition with
+{lean}`Ext.mk₀ S.f`. -/
 @[simp]
 lemma extContravariantLongExactSeq_g (F : C) (n : ℕ) (x : Ext.{w} S.X₂ F n) :
     (hS.extContravariantLongExactSeq F).g n x = (Ext.mk₀ S.f).comp x (zero_add n) :=
   rfl
 
-/-- The connecting map `δ` of `extContravariantLongExactSeq` is precomposition by `hS.extClass`. -/
+/-- The connecting map {name}`δ` of {name}`extContravariantLongExactSeq` is precomposition by
+{lean}`hS.extClass`. -/
 @[simp]
 lemma extContravariantLongExactSeq_δ (F : C) (n : ℕ) (x : Ext.{w} S.X₁ F n) :
     (hS.extContravariantLongExactSeq F).δ n x = hS.extClass.comp x (add_comm 1 n) :=
@@ -634,10 +682,13 @@ open CategoryTheory.Abelian
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
-/-- A morphism `φ : S₁ ⟶ S₂` of short exact sequences, with `Ext^{j+1}(P, S₁.X₂)` and
-`Ext^{j+1}(P, S₂.X₂)` trivial, induces a bijection `Ext^{j+1}(P, S₁.X₁) → Ext^{j+1}(P, S₂.X₁)`
-as soon as `Ext^j(P, φ.τ₂)` is surjective and `Ext^j(P, φ.τ₃)` is bijective (right-exact case of
-the five lemma for the long exact `Ext` sequences). -/
+/-- A morphism $`\varphi : S_1 \longrightarrow S_2` of short exact sequences, with
+$`\operatorname{Ext}^{j+1}(P, -)` of {lean}`S₁.X₂` and $`\operatorname{Ext}^{j+1}(P, -)` of
+{lean}`S₂.X₂` trivial, induces a bijection
+$`\operatorname{Ext}^{j+1}(P, S_1.X_1) \to \operatorname{Ext}^{j+1}(P, S_2.X_1)` as soon as
+{lean}`(Ext.mk₀ φ.τ₂).postcomp P (add_zero j)` is surjective and
+{lean}`(Ext.mk₀ φ.τ₃).postcomp P (add_zero j)` is bijective (right-exact case of the five lemma for
+the long exact {name}`Ext` sequences). -/
 theorem postcomp_mk₀_τ₁_bijective {S₁ S₂ : ShortComplex C}
     (hS₁ : S₁.ShortExact) (hS₂ : S₂.ShortExact) (φ : S₁ ⟶ S₂) (P : C) (j : ℕ)
     [Subsingleton (Ext.{w} P S₁.X₂ (j + 1))] [Subsingleton (Ext.{w} P S₂.X₂ (j + 1))]
@@ -663,8 +714,8 @@ open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] [HasDerivedCategory.{t} C]
 
-/-- If `Extⁿ(X, Y) = 0`, there are no nonzero morphisms from `X` placed in degree `n` to `Y` placed
-in degree zero. -/
+/-- If $`\operatorname{Ext}^n(X, Y) = 0`, there are no nonzero morphisms from {lean}`X` placed in
+degree {lean}`n` to {lean}`Y` placed in degree zero. -/
 lemma singleFunctor_hom_eq_zero_of_ext {X Y : C} {n : ℕ} (h : ∀ e : Ext.{w} X Y n, e = 0)
     (f : (singleFunctor C n).obj X ⟶ (singleFunctor C 0).obj Y) : f = 0 := by
   -- Shifting by `n` turns `f` into a morphism `X ⟶ Y⟦n⟧`, which is the image of an `Ext` class.

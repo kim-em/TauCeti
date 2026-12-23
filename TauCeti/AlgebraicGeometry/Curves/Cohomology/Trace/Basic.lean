@@ -11,18 +11,20 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Restrict
 import TauCeti.AlgebraicGeometry.Curves.Cohomology.Disconnected.Basic
 import TauCeti.LinearAlgebra.Dual.Pi
 
+set_option doc.verso true
+
 /-!
 # The ground-field residue trace of a smooth proper curve
 
 Differential cohomology of a smooth proper curve decomposes over its finitely many connected
-components. The residue trace takes the trace of the whole curve when it is connected. In
-the other cases it sums the traces of the restrictions to the connected components.
-`relativeDifferentialsResidueTraceOverGroundFieldOfConnected` normalizes the connected trace
-by the residue formula over the field of constants.
+components. The residue trace takes the trace of the whole curve when it is connected. In the other
+cases it sums the traces of the restrictions to the connected components.
+{forward}`TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTraceOverGroundFieldOfConnected`
+normalizes the connected trace by the residue formula over the field of constants.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, §§3–4.
+* J. Tate, _Residues of differentials on curves_, §§3–4.
 * [Stacks Project, Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2), for the duality trace.
 -/
 

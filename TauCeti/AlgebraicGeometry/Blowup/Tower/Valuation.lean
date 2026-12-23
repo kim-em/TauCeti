@@ -17,65 +17,71 @@ import TauCeti.AlgebraicGeometry.Scheme.ClosedPoint
 import TauCeti.AlgebraicGeometry.Scheme.Stalk.FunctionField
 import TauCeti.AlgebraicGeometry.Fibers.Algebraic
 import TauCeti.RingTheory.LocalRing.ResidueField.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centres of discrete valuations along towers of point blowups
 
-Let `V` be a discrete valuation ring and `s : Spec V ⟶ X` a morphism to a locally Noetherian
-scheme, sending the closed point of `Spec V` to a point `x`, the *centre* of `s`, at which `X` is
-regular of dimension two. Write `φ : 𝒪_{X,x} → V` for the local homomorphism defined by `s`
-(`AlgebraicGeometry.Scheme.stalkClosedPointTo`). Suppose that some ratio `u = φ a / φ b` of
-elements of `𝒪_{X,x}` lies in `V` and has residue transcendental over `κ(x)`. This is the
-situation of a *divisorial* valuation centred at `x`: the local ring of a normal surface at the
-generic point of a curve contracted to `x`, whose residue field is the function field of that
-curve and so has transcendence degree one over `κ(x)`.
+Let $`V` be a discrete valuation ring and $`s : \operatorname{Spec} V \longrightarrow X` a morphism
+to a locally Noetherian scheme, sending the closed point of $`\operatorname{Spec} V` to a point
+$`x`, the _centre_ of $`s`, at which $`X` is regular of dimension two. Write
+$`\varphi : \mathcal{O}_{X,x} \to V` for the local homomorphism defined by $`s`
+({name}`AlgebraicGeometry.Scheme.stalkClosedPointTo`). Suppose that some ratio
+$`u = \varphi a / \varphi b` of elements of $`\mathcal{O}_{X,x}` lies in $`V` and has residue
+transcendental over $`\kappa(x)`. This is the situation of a _divisorial_ valuation centred at $`x`:
+the local ring of a normal surface at the generic point of a curve contracted to $`x`, whose residue
+field is the function field of that curve and so has transcendence degree one over $`\kappa(x)`.
 
-Zariski's descent along quadratic transforms shows that blowing up the successive centres of `s`
-eventually makes the centre a non-closed point: there is a regular point tower `T` over `X`, with
-top `Y`, and a lift `t : Spec V ⟶ Y` of `s` whose centre is not a closed point
-(`AlgebraicGeometry.Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed`). When `X` is a
-surface, such a centre is the generic point of a curve. This is the
-termination argument in the proof that a proper birational morphism onto a two-dimensional scheme
-is dominated by a finite sequence of blowups in closed points: each curve contracted by the
-morphism is a divisorial valuation that the blowups eventually separate.
+Zariski's descent along quadratic transforms shows that blowing up the successive centres of $`s`
+eventually makes the centre a non-closed point: there is a regular point tower $`T` over $`X`, with
+top $`Y`, and a lift $`t : \operatorname{Spec} V \longrightarrow Y` of $`s` whose centre is not a
+closed point ({forward}`AlgebraicGeometry.Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed`).
+When $`X` is a surface, such a centre is the generic point of a curve. This is the termination
+argument in the proof that a proper birational morphism onto a two-dimensional scheme is dominated
+by a finite sequence of blowups in closed points: each curve contracted by the morphism is a
+divisorial valuation that the blowups eventually separate.
 
-For a contracted curve the hypothesis on `u` is automatic. Let `f : Y ⟶ X` be a morphism of integral
-schemes inducing an isomorphism of function fields, for instance a modification, and let `η` be a
-point of `Y` whose local ring is a discrete valuation ring and which specializes to another point
-`y` of its fibre, such as the generic point of a curve contracted by `f`. Then `κ(η)` contains an
-element transcendental over `κ(f η)`
-(`AlgebraicGeometry.Scheme.Hom.exists_transcendental_of_specializes`), and every element of
-`𝒪_{Y,η}` is a ratio of images of elements of `𝒪_{X,f η}`, since both rings have the function field
-of `X` as fraction field. So the canonical morphism `Spec 𝒪_{Y,η} ⟶ Y ⟶ X` lifts to the top of a
-regular point tower with non-closed centre
-(`AlgebraicGeometry.Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed_of_specializes`).
+For a contracted curve the hypothesis on $`u` is automatic. Let $`f : Y \longrightarrow X` be a
+morphism of integral schemes inducing an isomorphism of function fields, for instance a
+modification, and let $`\eta` be a point of $`Y` whose local ring is a discrete valuation ring and
+which specializes to another point $`y` of its fibre, such as the generic point of a curve
+contracted by $`f`. Then $`\kappa(\eta)` contains an element transcendental over $`\kappa(f \eta)`
+({name}`AlgebraicGeometry.Scheme.Hom.exists_transcendental_of_specializes`), and every element of
+$`\mathcal{O}_{Y,\eta}` is a ratio of images of elements of $`\mathcal{O}_{X,f \eta}`, since both
+rings have the function field of $`X` as fraction field. So the canonical morphism
+$`\operatorname{Spec} \mathcal{O}_{Y,\eta} \longrightarrow Y \longrightarrow X` lifts to the top of
+a regular point tower with non-closed centre
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed_of_specializes`).
 
 ## Proof
 
-At each step the centre `x` is blown up. The pullback of the reduced point `x` to `Spec V` is a
-nonzero ideal sheaf on the spectrum of a principal ideal domain, hence effective Cartier, so `s`
-lifts to the blowup by its universal property. At the new centre `z` the maximal ideal of `x`
-generates a principal ideal `(d)`, the local equation of the exceptional divisor, with `d` in the
-maximal ideal of `z`. The transcendence of the residue of `u` forces `a` and `b` to lie in the
-maximal ideal of `x`, so they factor as `a = a' d` and `b = b' d`. The ratio of `a'` and `b'` is
-still `u`, while the valuation of the numerator drops by the positive valuation of `d`. If the
-new centre is closed, its residue field is finite over `κ(x)`, so the residue of `u` stays
-transcendental over it, and the step repeats; the valuation of the numerator cannot drop forever.
+At each step the centre $`x` is blown up. The pullback of the reduced point $`x` to
+$`\operatorname{Spec} V` is a nonzero ideal sheaf on the spectrum of a principal ideal domain, hence
+effective Cartier, so $`s` lifts to the blowup by its universal property. At the new centre $`z` the
+maximal ideal of $`x` generates a principal ideal $`(d)`, the local equation of the exceptional
+divisor, with $`d` in the maximal ideal of $`z`. The transcendence of the residue of $`u` forces
+$`a` and $`b` to lie in the maximal ideal of $`x`, so they factor as $`a = a' d` and $`b = b' d`.
+The ratio of $`a'` and $`b'` is still $`u`, while the valuation of the numerator drops by the
+positive valuation of $`d`. If the new centre is closed, its residue field is finite over
+$`\kappa(x)`, so the residue of $`u` stays transcendental over it, and the step repeats; the
+valuation of the numerator cannot drop forever.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed`: finitely many
-  blowups at the successive centres of a divisorial valuation make its centre non-closed.
-* `AlgebraicGeometry.Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed_of_transcendental`:
-  the same for the local ring of a birational morphism `f : Y ⟶ X` at a point `η` whose residue
-  field is transcendental over that of `f η`.
-* `AlgebraicGeometry.Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed_of_specializes`:
-  the same at a point `η` with a proper specialization in its fibre, such as the generic point of a
-  curve contracted by `f`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed`: finitely
+  many blowups at the successive centres of a divisorial valuation make its centre non-closed.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed_of_transcendental`:
+  the same for the local ring of a birational morphism $`f : Y \longrightarrow X` at a point $`\eta`
+  whose residue field is transcendental over that of $`f \eta`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed_of_specializes`:
+  the same at a point $`\eta` with a proper specialization in its fibre, such as the generic point
+  of a curve contracted by $`f`.
 
 ## References
 
-* O. Zariski, *The reduction of the singularities of an algebraic surface*, Ann. of Math. (2) 40
+* O. Zariski, _The reduction of the singularities of an algebraic surface_, Ann. of Math. (2) 40
   (1939), 639–689.
 * [The Stacks Project, Lemma 54.5.3](https://stacks.math.columbia.edu/tag/0BBT), whose proof
   contains this argument for normalized blowups.
@@ -96,8 +102,9 @@ variable {V : CommRingCat.{u}} [IsDomain V] [IsDiscreteValuationRing V] {X : Sch
 
 open Scheme.IdealSheafData
 
-/-- If `s : Spec V ⟶ X` sends the closed point to `x` and some non-unit of `𝒪_{X,x}` has nonzero
-image in `V`, then the reduced point `x` pulls back to an effective Cartier divisor on `Spec V`. -/
+/-- If {lean}`s : Spec V ⟶ X` sends the closed point to {lean}`x` and some non-unit of
+$`\mathcal{O}_{X,x}` has nonzero image in {lean}`V`, then the reduced point {lean}`x` pulls back to
+an effective Cartier divisor on {lean}`Spec V`. -/
 private lemma isEffectiveCartier_comap_vanishingIdeal (s : Spec V ⟶ X) {x : X}
     (hx : s (closedPoint V) = x) {a : X.presheaf.stalk (s (closedPoint V))} (ha : ¬ IsUnit a)
     (ha0 : (Scheme.stalkClosedPointTo s).hom a ≠ 0) :
@@ -114,9 +121,9 @@ private lemma isEffectiveCartier_comap_vanishingIdeal (s : Spec V ⟶ X) {x : X}
   rw [hst, Ideal.mem_bot] at hmem
   simp [Scheme.stalkClosedPointTo, hmem]
 
-/-- At a point `z` over `x` of the blowup `π` of `X` at `x`, the maximal ideal of `𝒪_{X,x}`
-generates a principal ideal `(d)` of `𝒪_z` with `d` in the maximal ideal: the image of every
-non-unit of `𝒪_{X,x}` is a multiple of `d`. -/
+/-- At a point {lean}`z` over {lean}`x` of the blowup $`\pi` of {name}`X` at {lean}`x`, the maximal
+ideal of $`\mathcal{O}_{X,x}` generates a principal ideal $`(d)` of $`\mathcal{O}_z` with $`d` in
+the maximal ideal: the image of every non-unit of $`\mathcal{O}_{X,x}` is a multiple of $`d`. -/
 private lemma exists_mul_eq_stalkMap {x : X} (P : X.IdealSheafData)
     (hP : P = vanishingIdeal ⟨closure {x}, isClosed_closure⟩) {z : P.blowup}
     (hz : P.blowupToBase z = x) :
@@ -137,9 +144,10 @@ private lemma exists_mul_eq_stalkMap {x : X} (P : X.IdealSheafData)
     exact Ideal.mem_map_of_mem _ ((mem_maximalIdeal w).mpr hw)
 
 omit [IsDomain V] [IsDiscreteValuationRing V] in
-/-- Let `π : Y ⟶ X` be locally of finite type and let the centre `z` of `s' : Spec V ⟶ Y` be a
-closed point. If the residue of `u` is transcendental over `κ(π z)` for the local homomorphism
-defined by `s' ≫ π`, it is transcendental over `κ(z)`, which is finite over `κ(π z)`. -/
+/-- Let $`\pi : Y \longrightarrow X` be locally of finite type and let the centre $`z` of
+{lean}`s' : Spec V ⟶ Y` be a closed point. If the residue of {lean}`u` is transcendental over
+$`\kappa(\pi z)` for the local homomorphism defined by $`s' \gg \pi`, it is transcendental over
+$`\kappa(z)`, which is finite over $`\kappa(\pi z)`. -/
 private lemma eval₂_residueField_map_eq_zero_imp [IsLocalRing V] {Y : Scheme.{u}} (π : Y ⟶ X)
     [LocallyOfFiniteType π] (s' : Spec V ⟶ Y) (hz : IsClosed {s' (closedPoint V)}) {u : V}
     (hu : ∀ p : (ResidueField (X.presheaf.stalk (π (s' (closedPoint V)))))[X],
@@ -172,14 +180,15 @@ private lemma eval₂_residueField_map_eq_zero_imp [IsLocalRing V] {Y : Scheme.{
     (ResidueField (Y.presheaf.stalk (s' (closedPoint V))))).mp ht
   exact fun q hq ↦ transcendental_iff.mp this q (by rwa [aeval_def])
 
-/-- **One step of Zariski's descent.** Let `π` be the blowup of `X` at a point `x` at which `X` is
-regular of dimension two, and `s'` a morphism from `Spec V` to the blowup whose centre `z` lies
-over `x`. Let `a, b` in `𝒪_{X,x}` satisfy `φ a = u * φ b` for the local homomorphism `φ` defined
-by `s' ≫ π`, with `φ b ≠ 0` and the residue of `u` transcendental over `κ(x)`. Then there are
-`a', b'` in `𝒪_z` with the same ratio `u` and with `ψ a'` of strictly smaller valuation than
-`φ a`, for the local homomorphism `ψ` defined by `s'`. The local ring at `z` is regular, and when
-`z` is a closed point it is of dimension two and the residue of `u` is transcendental over
-`κ(z)`. -/
+/-- *One step of Zariski's descent.* Let $`\pi` be the blowup of {name}`X` at a point {lean}`x` at
+which {name}`X` is regular of dimension two, and {lean}`s'` a morphism from {lean}`Spec V` to the
+blowup whose centre $`z` lies over {lean}`x`. Let $`a, b` in $`\mathcal{O}_{X,x}` satisfy
+$`\varphi(a) = u \cdot \varphi(b)` for the local homomorphism $`\varphi` defined by $`s' \gg \pi`,
+with $`\varphi b \ne 0` and the residue of {lean}`u` transcendental over $`\kappa(x)`. Then there
+are $`a', b'` in $`\mathcal{O}_z` with the same ratio {lean}`u` and with $`\psi a'` of strictly
+smaller valuation than $`\varphi a`, for the local homomorphism $`\psi` defined by {lean}`s'`. The
+local ring at $`z` is regular, and when $`z` is a closed point it is of dimension two and the
+residue of {lean}`u` is transcendental over $`\kappa(z)`. -/
 private theorem exists_addVal_lt_of_lift [IsLocallyNoetherian X] {x : X}
     [IsRegularLocalRing (X.presheaf.stalk x)] (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     (P : X.IdealSheafData) (hP : P = vanishingIdeal ⟨closure {x}, isClosed_closure⟩)
@@ -230,13 +239,14 @@ private theorem exists_addVal_lt_of_lift [IsLocallyNoetherian X] {x : X}
   rw [← hn]
   simpa using (ENat.add_lt_add_iff_left (ENat.natCast_ne_top n)).mpr (pos_iff_ne_zero.mpr h2)
 
-/-- **A divisorial valuation is reached by point blowups** (Zariski). Let `X` be a locally
-Noetherian scheme, `V` a discrete valuation ring, and `s : Spec V ⟶ X` a morphism whose centre
-`x`, the image of the closed point, is a point at which `X` is regular of dimension two. Write
-`φ : 𝒪_{X,x} → V` for the local homomorphism defined by `s`, and suppose that `φ a = u * φ b`
-with `φ b ≠ 0`, where the residue of `u` is transcendental over `κ(x)`. Then there are a tower `T`
-of blowups at closed points at which the current scheme is regular of dimension two, and a lift
-`t` of `s` to the top of `T`, such that the centre of `t` is not a closed point. -/
+/-- *A divisorial valuation is reached by point blowups* (Zariski). Let {name}`X` be a locally
+Noetherian scheme, {lean}`V` a discrete valuation ring, and {lean}`s : Spec V ⟶ X` a morphism whose
+centre $`x`, the image of the closed point, is a point at which {name}`X` is regular of dimension
+two. Write $`\varphi : \mathcal{O}_{X,x} \to V` for the local homomorphism defined by {lean}`s`, and
+suppose that $`\varphi(a) = u \cdot \varphi(b)` with $`\varphi b \ne 0`, where the residue of
+{lean}`u` is transcendental over $`\kappa(x)`. Then there are a tower $`T` of blowups at closed
+points at which the current scheme is regular of dimension two, and a lift $`t` of {lean}`s` to the
+top of $`T`, such that the centre of $`t` is not a closed point. -/
 theorem Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed [IsLocallyNoetherian X]
     (s : Spec V ⟶ X) [IsRegularLocalRing (X.presheaf.stalk (s (closedPoint V)))]
     (hdim : ringKrullDim (X.presheaf.stalk (s (closedPoint V))) = 2)
@@ -286,10 +296,10 @@ theorem Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed [IsLocallyNoethe
       simp [reassoc_of% ht]
     · exact ⟨1, _, _, s', hT₁, by simp, hz⟩
 
-/-- `Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed`, for a local homomorphism `ψ` out of
-the stalk at a point `x` that is the centre of `s`, when `ψ` is the homomorphism defined by `s`
-up to the identification of the stalks at `x` and at the centre. Every element of `V` is to be a
-ratio of images under `ψ`. -/
+/-- {name}`Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed`, for a local homomorphism
+{lean}`ψ` out of the stalk at a point {lean}`x` that is the centre of {lean}`s`, when {lean}`ψ` is
+the homomorphism defined by {lean}`s` up to the identification of the stalks at {lean}`x` and at the
+centre. Every element of {lean}`V` is to be a ratio of images under {lean}`ψ`. -/
 private theorem exists_isRegularPointTower_lift_not_isClosed_of_stalkClosedPointTo_eq
     [IsLocallyNoetherian X] (s : Spec V ⟶ X) {x : X} (hx : s (closedPoint V) = x)
     (ψ : X.presheaf.stalk x ⟶ V) [IsLocalHom ψ.hom]
@@ -309,14 +319,15 @@ private theorem exists_isRegularPointTower_lift_not_isClosed_of_stalkClosedPoint
   obtain ⟨a, b, hab, hb⟩ := hfrac u
   exact s.exists_isRegularPointTower_lift_not_isClosed hdim hab hb hw
 
-/-- **The valuation of a contracted curve is reached by point blowups.** Let `X` be a locally
-Noetherian integral scheme and `f : Y ⟶ X` a dominant morphism from an integral scheme which
-induces an isomorphism of function fields, for instance a modification. Let `η` be a point of `Y`
-whose local ring is a discrete valuation ring, such that `X` is regular of dimension two at `f η`
-and some element `w` of `κ(η)` is transcendental over `κ(f η)`. Then there are a tower `T` of
-blowups at closed points at which the current scheme is regular of dimension two, and a lift `t`
-of the canonical morphism `Spec 𝒪_{Y,η} ⟶ Y ⟶ X` to the top of `T`, such that the centre of `t` is
-not a closed point. -/
+/-- *The valuation of a contracted curve is reached by point blowups.* Let {name}`X` be a locally
+Noetherian integral scheme and $`f : Y \longrightarrow X` a dominant morphism from an integral
+scheme which induces an isomorphism of function fields, for instance a modification. Let {lean}`η`
+be a point of {lean}`Y` whose local ring is a discrete valuation ring, such that {name}`X` is
+regular of dimension two at {lean}`f η` and some element {lean}`w` of $`\kappa(\eta)` is
+transcendental over $`\kappa(f \eta)`. Then there are a tower $`T` of blowups at closed points at
+which the current scheme is regular of dimension two, and a lift $`t` of the canonical morphism
+$`\operatorname{Spec} \mathcal{O}_{Y,\eta} \longrightarrow Y \longrightarrow X` to the top of $`T`,
+such that the centre of $`t` is not a closed point. -/
 theorem Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed_of_transcendental
     {Y : Scheme.{u}} [IsLocallyNoetherian X] [IsIntegral X] [IsIntegral Y] (f : Y ⟶ X)
     [IsDominant f] [IsIso f.functionFieldMap] (η : Y)
@@ -333,15 +344,16 @@ theorem Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed_of_transcendenta
   rw [Scheme.stalkClosedPointTo_comp, Scheme.stalkClosedPointTo_fromSpecStalk]
   exact f.stalkMap_congr f rfl _ η Scheme.fromSpecStalk_closedPoint
 
-/-- **A curve contracted by a birational morphism is separated by point blowups.** Let `X` be a
-locally Noetherian integral scheme and `f : Y ⟶ X` a dominant morphism from an integral scheme
-which induces an isomorphism of function fields, for instance a modification. Let `η ⤳ y` be a
-specialization of distinct points of `Y` with `f y = f η`, for instance the generic point of a curve
-contracted by `f` and a point of that curve, such that the local ring of `Y` at `η` is a discrete
-valuation ring and `X` is regular of dimension two at `f η`. Then there are a tower `T` of blowups
-at closed points at which the current scheme is regular of dimension two, and a lift `t` of the
-canonical morphism `Spec 𝒪_{Y,η} ⟶ Y ⟶ X` to the top of `T`, such that the centre of `t` is not a
-closed point. -/
+/-- *A curve contracted by a birational morphism is separated by point blowups.* Let {name}`X` be a
+locally Noetherian integral scheme and $`f : Y \longrightarrow X` a dominant morphism from an
+integral scheme which induces an isomorphism of function fields, for instance a modification. Let
+{lean}`η ⤳ y` be a specialization of distinct points of {lean}`Y` with {lean}`f y = f η`, for
+instance the generic point of a curve contracted by {lean}`f` and a point of that curve, such that
+the local ring of {lean}`Y` at {lean}`η` is a discrete valuation ring and {name}`X` is regular of
+dimension two at {lean}`f η`. Then there are a tower $`T` of blowups at closed points at which the
+current scheme is regular of dimension two, and a lift $`t` of the canonical morphism
+$`\operatorname{Spec} \mathcal{O}_{Y,\eta} \longrightarrow Y \longrightarrow X` to the top of $`T`,
+such that the centre of $`t` is not a closed point. -/
 theorem Scheme.Hom.exists_isRegularPointTower_lift_not_isClosed_of_specializes
     {Y : Scheme.{u}} [IsLocallyNoetherian X] [IsIntegral X] [IsIntegral Y] (f : Y ⟶ X)
     [IsDominant f] [IsIso f.functionFieldMap] {η y : Y} (h : η ⤳ y) (hne : η ≠ y)

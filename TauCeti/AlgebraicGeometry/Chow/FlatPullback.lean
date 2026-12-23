@@ -10,30 +10,36 @@ public import TauCeti.AlgebraicGeometry.AlgebraicCycle.Pullback
 public import TauCeti.AlgebraicGeometry.Morphisms.PureRelativeDimension
 public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 import TauCeti.AlgebraicGeometry.Fibers.Dimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of cycles along morphisms of pure relative dimension
 
-Let `f` be a morphism over a field `k`, of pure relative dimension `n`, between schemes locally of
-finite type over `k`. A generic point `x` of a fibre satisfies `dim {x}⁻ = dim {f x}⁻ + n`
-(`TauCeti.AlgebraicGeometry.height_eq_height_add_of_isFiberGenericPoint`), so the pullback of
-cycles `AlgebraicGeometry.AlgebraicCycle.pullback f`, whose coefficient at `x` is `n_{f x} · m_f(x)`
-with `m_f(x)` supported on the generic points of the fibres, sends `m`-cycles to `(m + n)`-cycles.
-When `f` is moreover flat, the generic points of the fibre over the generic point of `V` are those
-of the components of `f⁻¹(V)`, all of dimension `dim V + n`, and this is the flat pullback
-`f^*[V] = [f⁻¹(V)]_{dim V + n}` of
-[Stacks, Section 42.14](https://stacks.math.columbia.edu/tag/02RA) and Fulton, *Intersection
-Theory*, §1.7.
+Let $`f` be a morphism over a field $`k`, of pure relative dimension $`n`, between schemes locally
+of finite type over $`k`. A generic point $`x` of a fibre satisfies
+$`\dim \overline{\{x\}} = \dim \overline{\{f(x)\}} + n`
+({name}`TauCeti.AlgebraicGeometry.height_eq_height_add_of_isFiberGenericPoint`), so the pullback of
+cycles {name}`AlgebraicGeometry.AlgebraicCycle.pullback` of $`f`, whose coefficient at $`x` is
+$`n_{f x} \cdot m_f(x)` with $`m_f(x)` supported on the generic points of the fibres, sends
+$`m`-cycles to $`(m + n)`-cycles. When $`f` is moreover flat, the generic points of the fibre over
+the generic point of $`V` are those of the components of $`f^{-1}(V)`, all of dimension
+$`\dim V + n`, and this is the flat pullback $`f^*[V] = [f^{-1}(V)]_{\dim V + n}` of [Stacks,
+Section 42.14](https://stacks.math.columbia.edu/tag/02RA) and Fulton, *Intersection Theory*, §1.7.
 
 ## Main definitions and results
 
-* `Chow.cyclesPullback k f n`: for `f` over a field `k`, of pure relative dimension `n`,
-  between schemes locally of finite type over `k`, the pullback `Z_m(Y) →+ Z_{m+n}(X)` of
-  `m`-cycles. Flatness is not assumed; for `f` flat this is the flat pullback.
-* `Chow.coe_cyclesPullback_eq_coe_cyclesRestrict`: along an open immersion, of pure relative
-  dimension zero, the pullback is the restriction `Chow.cyclesRestrict`; in particular
-  `Chow.coe_cyclesPullback_id`.
-* `Chow.coe_cyclesPullback_comp`: functoriality `(g f)^* = f^* g^*` for `f` flat.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.cyclesPullback)}`Chow.cyclesPullback` applied to
+  $`k`, $`f` and $`n`: for $`f` over a field $`k`, of pure relative dimension $`n`, between schemes
+  locally of finite type over $`k`, the pullback $`Z_m(Y) \to Z_{m+n}(X)` (an additive group
+  homomorphism) of $`m`-cycles. Flatness is not assumed; for $`f` flat this is the flat pullback.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.coe_cyclesPullback_eq_coe_cyclesRestrict)}`Chow.coe_cyclesPullback_eq_coe_cyclesRestrict`:
+  along an open immersion, of pure relative dimension zero, the pullback is the restriction
+  {name (full := TauCeti.AlgebraicGeometry.Chow.cyclesRestrict)}`Chow.cyclesRestrict`; in particular
+  {forward (full := TauCeti.AlgebraicGeometry.Chow.coe_cyclesPullback_id)}`Chow.coe_cyclesPullback_id`.
+* {forward (full := TauCeti.AlgebraicGeometry.Chow.coe_cyclesPullback_comp)}`Chow.coe_cyclesPullback_comp`:
+  functoriality $`(g f)^* = f^* g^*` for $`f` flat.
 -/
 
 public section
@@ -52,8 +58,9 @@ variable (k : Type u) [Field k] {X Y : Scheme.{u}} [X.Over (Spec (.of k))]
   [Y.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
   [LocallyOfFiniteType (Y ↘ Spec (.of k))]
 
-/-- For a morphism `f` over a field `k`, of pure relative dimension `n`, between schemes locally of
-finite type over `k`, the pullback sends `m`-cycles to `(m + n)`-cycles. -/
+/-- For a morphism {lean}`f` over a field {lean}`k`, of pure relative dimension {lean}`n`, between
+schemes locally of finite type over {lean}`k`, the pullback sends {lean}`m`-cycles to
+$`(m + n)`-cycles. -/
 lemma pullback_mem_cyclesOfDimension [IsLocallyNoetherian X] (f : X ⟶ Y)
     [f.IsOver (Spec (.of k))] (n : ℕ) [PureRelativeDimension n f] {m : ℤ}
     {α : AlgebraicCycle Y ℤ} (hα : α ∈ cyclesOfDimension Y m) :
@@ -70,12 +77,12 @@ lemma pullback_mem_cyclesOfDimension [IsLocallyNoetherian X] (f : X ⟶ Y)
   rw [height_eq_height_add_of_isFiberGenericPoint k f n hg, hj]
   norm_cast
 
-/-- The pullback `Z_m(Y) →+ Z_{m+n}(X)` of `m`-cycles along a morphism `f` of pure relative
-dimension `n` between schemes locally of finite type over a field `k`:
-`f^*[V] = Σ_ξ m_f(ξ) [ξ]` over the generic points `ξ` of the fibre over the generic point of `V`.
-For `f` flat this is the flat pullback `f^*[V] = [f⁻¹(V)]_{m+n}` of
-[Stacks, Section 42.14](https://stacks.math.columbia.edu/tag/02RA) and Fulton, *Intersection
-Theory*, §1.7. -/
+/-- The pullback $`Z_m(Y) \to Z_{m+n}(X)` (an additive group homomorphism) of {lean}`m`-cycles along
+a morphism {lean}`f` of pure relative dimension {lean}`n` between schemes locally of finite type
+over a field {lean}`k`: $`f^*[V] = \sum_\xi m_f(\xi) [\xi]` over the generic points $`\xi` of the
+fibre over the generic point of $`V`. For {lean}`f` flat this is the flat pullback
+$`f^*[V] = [f^{-1}(V)]_{m+n}` of [Stacks, Section 42.14](https://stacks.math.columbia.edu/tag/02RA)
+and Fulton, *Intersection Theory*, §1.7. -/
 noncomputable def cyclesPullback (f : X ⟶ Y) [f.IsOver (Spec (.of k))] (n : ℕ)
     [PureRelativeDimension n f] {m : ℤ} :
     cyclesOfDimension Y m →+ cyclesOfDimension X (m + n) :=
@@ -86,8 +93,8 @@ noncomputable def cyclesPullback (f : X ⟶ Y) [f.IsOver (Spec (.of k))] (n : �
 
 variable {k}
 
-/-- The coefficient of a pullback of `m`-cycles at `x` is the coefficient at `f x` times the
-multiplicity. -/
+/-- The coefficient of a pullback of {lean}`m`-cycles at {lean}`x` is the coefficient at {lean}`f x`
+times the multiplicity. -/
 @[simp]
 lemma cyclesPullback_apply (f : X ⟶ Y) [f.IsOver (Spec (.of k))] (n : ℕ)
     [PureRelativeDimension n f] {m : ℤ} (α : cyclesOfDimension Y m) (x : X) :
@@ -96,15 +103,15 @@ lemma cyclesPullback_apply (f : X ⟶ Y) [f.IsOver (Spec (.of k))] (n : ℕ)
   letI := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   AlgebraicCycle.pullback_apply f _ x
 
-/-- The pullback of `m`-cycles is the pullback of the underlying cycles. -/
+/-- The pullback of {lean}`m`-cycles is the pullback of the underlying cycles. -/
 lemma coe_cyclesPullback [IsLocallyNoetherian X] (f : X ⟶ Y) [f.IsOver (Spec (.of k))]
     (n : ℕ) [PureRelativeDimension n f] {m : ℤ} (α : cyclesOfDimension Y m) :
     (cyclesPullback k f n α : AlgebraicCycle X ℤ) =
       AlgebraicCycle.pullback f (α : AlgebraicCycle Y ℤ) :=
   (rfl)
 
-/-- Along an open immersion, of pure relative dimension zero, the pullback of `m`-cycles is the
-restriction `Chow.cyclesRestrict`. -/
+/-- Along an open immersion, of pure relative dimension zero, the pullback of {lean}`m`-cycles is
+the restriction {name}`Chow.cyclesRestrict`. -/
 lemma coe_cyclesPullback_eq_coe_cyclesRestrict (j : X ⟶ Y) [IsOpenImmersion j]
     [j.IsOver (Spec (.of k))] {m : ℤ} (α : cyclesOfDimension Y m) :
     (cyclesPullback k j 0 α : AlgebraicCycle X ℤ) =
@@ -114,20 +121,22 @@ lemma coe_cyclesPullback_eq_coe_cyclesRestrict (j : X ⟶ Y) [IsOpenImmersion j]
   refine Function.locallyFinsuppWithin.ext fun x ↦ ?_
   rw [cyclesRestrict_apply, Function.locallyFinsupp.comap_apply]
 
-/-- Pulling back `m`-cycles along the identity does nothing. This is not a simp lemma: `simp`
-rewrites the cast `((0 : ℕ) : ℤ)` in the dimension `m + 0` of its left-hand side. -/
+/-- Pulling back {lean}`m`-cycles along the identity does nothing. This is not a simp lemma:
+{tactic}`simp` rewrites the cast $`((0 : \mathbb{N}) : \mathbb{Z})` in the dimension $`m + 0` of its
+left-hand side. -/
 lemma coe_cyclesPullback_id {m : ℤ} (α : cyclesOfDimension X m) :
     (cyclesPullback k (𝟙 X) 0 α : AlgebraicCycle X ℤ) = (α : AlgebraicCycle X ℤ) := by
   rw [coe_cyclesPullback_eq_coe_cyclesRestrict, cyclesRestrict_id, AddMonoidHom.id_apply]
 
-/-- Pullback of cycles is functorial along flat morphisms: for `f : X ⟶ Y` flat of pure relative
-dimension `n`, `g : Y ⟶ Z` of pure relative dimension `n'` and `f ≫ g` of pure relative dimension
-`d` (necessarily `n + n'` when `X` is nonempty; `f ≫ g` has pure relative dimension `n + n'` by
-`TauCeti.AlgebraicGeometry.PureRelativeDimension.comp_of_generalizingMap`),
-`(g ∘ f)^* α = f^* (g^* α)` as cycles on `X`, for every `m`-cycle `α` on `Z`. This is the
-functoriality `(g f)^* = f^* g^*` of flat pullback of
-[Stacks, Section 42.14](https://stacks.math.columbia.edu/tag/02RA) and Fulton, *Intersection
-Theory*, §1.7, at the level of cycles. -/
+/-- Pullback of cycles is functorial along flat morphisms: for $`f : X \longrightarrow Y` flat of
+pure relative dimension {lean}`n`, $`g : Y \longrightarrow Z` of pure relative dimension {lean}`n'`
+and $`f \gg g` of pure relative dimension {lean}`d` (necessarily $`n + n'` when {lean}`X` is
+nonempty; $`f \gg g` has pure relative dimension $`n + n'` by
+{name}`TauCeti.AlgebraicGeometry.PureRelativeDimension.comp_of_generalizingMap`),
+$`(g \circ f)^* \alpha = f^*(g^* \alpha)` as cycles on {lean}`X`, for every {lean}`m`-cycle
+{lean}`α` on {lean}`Z`. This is the functoriality $`(g f)^* = f^* g^*` of flat pullback of [Stacks,
+Section 42.14](https://stacks.math.columbia.edu/tag/02RA) and Fulton, *Intersection Theory*, §1.7,
+at the level of cycles. -/
 lemma coe_cyclesPullback_comp {Z : Scheme.{u}} [Z.Over (Spec (.of k))]
     [LocallyOfFiniteType (Z ↘ Spec (.of k))] (f : X ⟶ Y) [Flat f] [f.IsOver (Spec (.of k))]
     (g : Y ⟶ Z) [g.IsOver (Spec (.of k))] (n n' d : ℕ) [PureRelativeDimension n f]

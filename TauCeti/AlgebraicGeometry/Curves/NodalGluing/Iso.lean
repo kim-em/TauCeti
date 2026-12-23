@@ -10,51 +10,71 @@ public import TauCeti.Geometry.Manifold.Instances.Sigma
 public import TauCeti.Topology.Connected.Sigma
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Topology.Homeomorph.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of nodal curves presented by flag-pair data
 
-A nodal curve presented by flag-pair data `d : FlagPairData ι Flag X` is the quotient of the
-disjoint union `Σ i, X i` of its normalization components by the flag pairs.  An isomorphism of
-two such curves is given on the normalizations: it is a diffeomorphism of the disjoint unions of
-the components which carries the two points of a flag pair exactly to the two points of a flag
-pair.  For complex curves (`𝕜 = ℂ` and `n = ∞`) the diffeomorphism is a biholomorphism, so an
-isomorphism consists of component biholomorphisms together with the compatible maps of the dual
-graph.
+A nodal curve presented by flag-pair data $`d` of type
+{name (full := TauCeti.NodalGluing.FlagPairData)}`FlagPairData` $`\iota`, $`\mathrm{Flag}`, $`X` is
+the quotient of the disjoint union $`\Sigma i, X i` of its normalization components by the flag
+pairs. An isomorphism of two such curves is given on the normalizations: it is a diffeomorphism of
+the disjoint unions of the components which carries the two points of a flag pair exactly to the two
+points of a flag pair. For complex curves ($`\mathbb{k} = \mathbb{C}` and $`n = \infty`) the
+diffeomorphism is a biholomorphism, so an isomorphism consists of component biholomorphisms together
+with the compatible maps of the dual graph.
 
 This file defines these isomorphisms, extracts the combinatorial maps they induce, descends them
 to the glued curves and assembles the automorphism group.
 
 ## Main definitions
 
-* `NodalGluing.Iso I n d d'`: a `C^n` diffeomorphism `(Σ i, X i) ≃ₘ^n⟮I, I⟯ (Σ i, X' i)` such that
-  two points are the two points of a flag pair of `d'` exactly when their preimages are the two
-  points of a flag pair of `d`.
-* `NodalGluing.Iso.branchEquiv`: the induced bijection of branches `Flag × Bool ≃ Flag' × Bool`,
-  characterized by `flagPoint d' (e.branchEquiv p) = e (flagPoint d p)`.  It commutes with
-  exchanging the two branches of a node (`branchEquiv_swap`), so it may interchange them.
-* `NodalGluing.Iso.edgeEquiv`: the induced bijection of nodes `Flag ≃ Flag'`.
-* `NodalGluing.Iso.vertexEquiv`: for connected components, the induced bijection of components
-  `ι ≃ ι'`, compatible with the branches (`fst_flagPoint_branchEquiv`).
-* `NodalGluing.Iso.gluedCurveHomeomorph`: the descended homeomorphism of glued curves.
-* `NodalGluing.Aut I n d`: the automorphism group, with its actions on branches
-  (`Aut.branchPerm`), nodes (`Aut.edgePerm`), components (`Aut.vertexPerm`) and the glued curve
-  (`Aut.toGluedCurveHomeomorph`).
+* {forward (full := TauCeti.NodalGluing.Iso)}`NodalGluing.Iso` $`I`, $`n`, $`d`, $`d'`: a $`C^n`
+  diffeomorphism $`(\Sigma i, X(i)) \simeq_{m}^{n}\langle I, I\rangle (\Sigma i, X'(i))` such that
+  two points are the two points of a flag pair of $`d'` exactly when their preimages are the two
+  points of a flag pair of $`d`.
+* {forward (full := TauCeti.NodalGluing.Iso.branchEquiv)}`NodalGluing.Iso.branchEquiv`: the induced
+  bijection of branches
+  $`\mathrm{Flag} \times \mathrm{Bool} \simeq \mathrm{Flag}' \times \mathrm{Bool}`, characterized by
+  $`\operatorname{flagPoint}(d', \operatorname{branchEquiv}_e(p)) = e(\operatorname{flagPoint}(d, p))`.
+  It commutes with exchanging the two branches of a node
+  ({forward (full := TauCeti.NodalGluing.Iso.branchEquiv_swap)}`branchEquiv_swap`), so it may
+  interchange them.
+* {forward (full := TauCeti.NodalGluing.Iso.edgeEquiv)}`NodalGluing.Iso.edgeEquiv`: the induced
+  bijection of nodes $`\mathrm{Flag} \simeq \mathrm{Flag}'`.
+* {forward (full := TauCeti.NodalGluing.Iso.vertexEquiv)}`NodalGluing.Iso.vertexEquiv`: for
+  connected components, the induced bijection of components $`\iota \simeq \iota'`, compatible with
+  the branches
+  ({forward (full := TauCeti.NodalGluing.Iso.fst_flagPoint_branchEquiv)}`fst_flagPoint_branchEquiv`).
+* {forward (full := TauCeti.NodalGluing.Iso.gluedCurveHomeomorph)}`NodalGluing.Iso.gluedCurveHomeomorph`:
+  the descended homeomorphism of glued curves.
+* {forward (full := TauCeti.NodalGluing.Aut)}`NodalGluing.Aut` $`I`, $`n`, $`d`: the automorphism
+  group, with its actions on branches
+  ({forward (full := TauCeti.NodalGluing.Aut.branchPerm)}`Aut.branchPerm`), nodes
+  ({forward (full := TauCeti.NodalGluing.Aut.edgePerm)}`Aut.edgePerm`), components
+  ({forward (full := TauCeti.NodalGluing.Aut.vertexPerm)}`Aut.vertexPerm`) and the glued curve
+  ({forward (full := TauCeti.NodalGluing.Aut.toGluedCurveHomeomorph)}`Aut.toGluedCurveHomeomorph`).
 
 ## Main results
 
-* `NodalGluing.Iso.gluedCurveHomeomorph_mk`, `gluedCurveHomeomorph_nodeOfFlag`: descent commutes
-  with the quotient maps and sends the node of `f` to the node of `e.edgeEquiv f`; in particular
-  it preserves the node set (`image_gluedCurveHomeomorph_nodeSet`).
-* `NodalGluing.Iso.lift_comp_gluedCurveHomeomorph`: maps out of the normalizations intertwined by
-  an isomorphism descend to maps of glued curves intertwined by the descended homeomorphism.
-* `NodalGluing.Iso.gluedCurveHomeomorph_injective`: descent is faithful as soon as the points
-  which are not flag points are dense in the normalization, as they are for curves.  So an
-  isomorphism of normalizations is determined by the map of glued curves it induces.
+* {forward (full := TauCeti.NodalGluing.Iso.gluedCurveHomeomorph_mk)}`NodalGluing.Iso.gluedCurveHomeomorph_mk`,
+  {forward (full := TauCeti.NodalGluing.Iso.gluedCurveHomeomorph_nodeOfFlag)}`gluedCurveHomeomorph_nodeOfFlag`:
+  descent commutes with the quotient maps and sends the node of $`f` to the node of
+  $`\operatorname{edgeEquiv}_e(f)`; in particular it preserves the node set
+  ({forward (full := TauCeti.NodalGluing.Iso.image_gluedCurveHomeomorph_nodeSet)}`image_gluedCurveHomeomorph_nodeSet`).
+* {forward (full := TauCeti.NodalGluing.Iso.lift_comp_gluedCurveHomeomorph)}`NodalGluing.Iso.lift_comp_gluedCurveHomeomorph`:
+  maps out of the normalizations intertwined by an isomorphism descend to maps of glued curves
+  intertwined by the descended homeomorphism.
+* {forward (full := TauCeti.NodalGluing.Iso.gluedCurveHomeomorph_injective)}`NodalGluing.Iso.gluedCurveHomeomorph_injective`:
+  descent is faithful as soon as the points which are not flag points are dense in the
+  normalization, as they are for curves. So an isomorphism of normalizations is determined by the
+  map of glued curves it induces.
 
 ## References
 
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), 611–699: a nodal Riemann surface is a surface with a set of
   unordered pairs of distinct points, and an isomorphism is a biholomorphism of the surfaces
   carrying the nodal pairs exactly to the nodal pairs.
@@ -81,15 +101,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {d : FlagPairData ι Flag X} {d' : FlagPairData ι' Flag' X'} {d'' : FlagPairData ι'' Flag'' X''}
 
 variable (I n) in
-/-- **An isomorphism of nodal curves presented by flag-pair data.**  A `C^n` diffeomorphism of the
+/-- *An isomorphism of nodal curves presented by flag-pair data.* A $`C^n` diffeomorphism of the
 disjoint unions of the normalization components which carries the two points of a flag pair of
-`d` exactly to the two points of a flag pair of `d'`.  Over `ℂ` with `n = ∞` this is a
-biholomorphism of the normalizations matching the nodes. -/
+{lean}`d` exactly to the two points of a flag pair of {lean}`d'`. Over $`\mathbb{C}` with
+$`n = \infty` this is a biholomorphism of the normalizations matching the nodes. -/
 structure Iso (d : FlagPairData ι Flag X) (d' : FlagPairData ι' Flag' X') where
   /-- The diffeomorphism of the normalizations. -/
   toDiffeomorph : (Σ i, X i) ≃ₘ^n⟮I, I⟯ (Σ i, X' i)
-  /-- Two points are the two points of a flag pair of `d` exactly when their images are the two
-  points of a flag pair of `d'`. -/
+  /-- Two points are the two points of a flag pair of {lean}`d` exactly when their images are the
+  two points of a flag pair of {lean}`d'`. -/
   flagRel_apply_iff' (x y : Σ i, X i) :
     flagRel d' (toDiffeomorph x) (toDiffeomorph y) ↔ flagRel d x y
 
@@ -172,12 +192,14 @@ protected def symm (e : Iso I n d d') : Iso I n d' d where
 @[simp] theorem symm_refl : (Iso.refl I n d).symm = Iso.refl I n d :=
   ext fun _ ↦ rfl
 
-/-- The inverse isomorphism sends `y` to `x` exactly when the isomorphism sends `x` to `y`. -/
+/-- The inverse isomorphism sends {lean}`y` to {lean}`x` exactly when the isomorphism sends
+{lean}`x` to {lean}`y`. -/
 theorem symm_apply_eq (e : Iso I n d d') {x : Σ i, X i} {y : Σ i, X' i} :
     e.symm y = x ↔ y = e x :=
   ⟨fun h ↦ by rw [← h, apply_symm_apply], fun h ↦ by rw [h, symm_apply_apply]⟩
 
-/-- The isomorphism sends `x` to `y` exactly when the inverse sends `y` to `x`. -/
+/-- The isomorphism sends {lean}`x` to {lean}`y` exactly when the inverse sends {lean}`y` to
+{lean}`x`. -/
 theorem eq_symm_apply (e : Iso I n d d') {x : Σ i, X i} {y : Σ i, X' i} :
     x = e.symm y ↔ e x = y :=
   eq_comm.trans <| e.symm_apply_eq.trans eq_comm
@@ -249,8 +271,9 @@ private theorem apply_flagPoint_mem_range (e : Iso I n d d') (p : Flag × Bool) 
   rw [← flagPointSet_eq_range, e.apply_mem_flagPointSet_iff, flagPointSet_eq_range]
   exact mem_range_self p
 
-/-- **The branch map.**  The bijection of branches induced by an isomorphism: the flag point
-selected by `p` is carried to the flag point selected by `e.branchEquiv p`. -/
+/-- *The branch map.* The bijection of branches induced by an isomorphism: the flag point selected
+by $`p` is carried to the flag point selected by
+{forward (full := TauCeti.NodalGluing.Iso.branchEquiv)}`branchEquiv` of $`e` applied to $`p`. -/
 def branchEquiv (e : Iso I n d d') : Flag × Bool ≃ Flag' × Bool where
   toFun p := (Equiv.ofInjective _ (flagPoint_injective d')).symm
     ⟨e (flagPoint d p), e.apply_flagPoint_mem_range p⟩
@@ -266,8 +289,8 @@ def branchEquiv (e : Iso I n d d') : Flag × Bool ≃ Flag' × Bool where
     flagPoint d' (e.branchEquiv p) = e (flagPoint d p) :=
   Equiv.apply_ofInjective_symm (flagPoint_injective d') _
 
-/-- The branch map sends `p` to `q` exactly when the isomorphism sends the flag point of `p`
-to the flag point of `q`. -/
+/-- The branch map sends {lean}`p` to {lean}`q` exactly when the isomorphism sends the flag point of
+{lean}`p` to the flag point of {lean}`q`. -/
 theorem branchEquiv_apply_eq_iff (e : Iso I n d d') (p : Flag × Bool) (q : Flag' × Bool) :
     e.branchEquiv p = q ↔ e (flagPoint d p) = flagPoint d' q := by
   rw [← flagPoint_branchEquiv, (flagPoint_injective d').eq_iff]
@@ -288,7 +311,7 @@ theorem branchEquiv_apply_eq_iff (e : Iso I n d d') (p : Flag × Bool) (q : Flag
     rw [branchEquiv_apply_eq_iff, Equiv.trans_apply, flagPoint_branchEquiv,
       flagPoint_branchEquiv, trans_apply]
 
-/-- **The branch map respects the nodes.**  The two branches of a node are carried to the two
+/-- *The branch map respects the nodes.*  The two branches of a node are carried to the two
 branches of a node: exchanging the branches commutes with the branch map. -/
 theorem branchEquiv_swap (e : Iso I n d d') (p : Flag × Bool) :
     e.branchEquiv (p.1, !p.2) = ((e.branchEquiv p).1, !(e.branchEquiv p).2) := by
@@ -305,7 +328,7 @@ private theorem fst_symm_branchEquiv_fst (e : Iso I n d d') (f : Flag) :
   rw [e.symm.fst_branchEquiv_eq _ false (e.branchEquiv (f, false)).2, Prod.mk.eta,
     branchEquiv_symm, Equiv.symm_apply_apply]
 
-/-- **The node map.**  The bijection of nodes (flag pairs) induced by an isomorphism. -/
+/-- *The node map.*  The bijection of nodes (flag pairs) induced by an isomorphism. -/
 def edgeEquiv (e : Iso I n d d') : Flag ≃ Flag' where
   toFun f := (e.branchEquiv (f, false)).1
   invFun g := (e.symm.branchEquiv (g, false)).1
@@ -352,8 +375,9 @@ theorem fst_apply_eq_fst_apply [∀ i, PreconnectedSpace (X i)] (e : Iso I n d d
 
 variable [∀ i, ConnectedSpace (X i)] [∀ i, ConnectedSpace (X' i)]
 
-/-- **The component map.**  For connected components, the bijection of components induced by an
-isomorphism: the component `i` is carried onto the component `e.vertexEquiv i`. -/
+/-- *The component map.* For connected components, the bijection of components induced by an
+isomorphism: the component $`i` is carried onto the component
+{forward (full := TauCeti.NodalGluing.Iso.vertexEquiv)}`vertexEquiv` of $`e` applied to $`i`. -/
 def vertexEquiv (e : Iso I n d d') : ι ≃ ι' where
   toFun i := (e ⟨i, Classical.arbitrary (X i)⟩).1
   invFun j := (e.symm ⟨j, Classical.arbitrary (X' j)⟩).1
@@ -370,14 +394,14 @@ def vertexEquiv (e : Iso I n d d') : ι ≃ ι' where
 @[simp] theorem fst_apply (e : Iso I n d d') (x : Σ i, X i) : (e x).1 = e.vertexEquiv x.1 :=
   e.fst_apply_eq_fst_apply rfl
 
-/-- **The graph maps are compatible.**  The component carrying the image of a branch is the image
+/-- *The graph maps are compatible.*  The component carrying the image of a branch is the image
 of the component carrying that branch. -/
 theorem fst_flagPoint_branchEquiv (e : Iso I n d d') (p : Flag × Bool) :
     (flagPoint d' (e.branchEquiv p)).1 = e.vertexEquiv (flagPoint d p).1 := by
   rw [flagPoint_branchEquiv, fst_apply]
 
-/-- The component map sends `i` to `j` exactly when some point of the component `i` is sent
-into the component `j`. -/
+/-- The component map sends {lean}`i` to {lean}`j` exactly when some point of the component
+{lean}`i` is sent into the component {lean}`j`. -/
 theorem vertexEquiv_apply_eq_iff (e : Iso I n d d') (i : ι) (j : ι') :
     e.vertexEquiv i = j ↔ ∃ x : X i, (e ⟨i, x⟩).1 = j :=
   ⟨fun h ↦ ⟨Classical.arbitrary _, h⟩, fun ⟨x, hx⟩ ↦ (e.fst_apply ⟨i, x⟩).symm.trans hx⟩
@@ -408,7 +432,7 @@ end Vertex
 
 /-! ### Descent to the glued curves -/
 
-/-- **Descent.**  The homeomorphism of glued curves induced by an isomorphism of nodal curves. -/
+/-- *Descent.*  The homeomorphism of glued curves induced by an isomorphism of nodal curves. -/
 def gluedCurveHomeomorph (e : Iso I n d d') : GluedCurve d ≃ₜ GluedCurve d' :=
   Homeomorph.Quotient.congr e.toDiffeomorph.toHomeomorph fun x y ↦ by
     rw [gluedRelSetoid_r, gluedRelSetoid_r, Diffeomorph.coe_toHomeomorph, coe_toDiffeomorph,
@@ -419,7 +443,7 @@ def gluedCurveHomeomorph (e : Iso I n d d') : GluedCurve d ≃ₜ GluedCurve d' 
     e.gluedCurveHomeomorph (Quotient.mk _ x) = Quotient.mk _ (e x) :=
   (rfl)
 
-/-- The descended homeomorphism sends the node of `f` to the node of `e.edgeEquiv f`. -/
+/-- The descended homeomorphism sends the node of {lean}`f` to the node of {lean}`e.edgeEquiv f`. -/
 @[simp] theorem gluedCurveHomeomorph_nodeOfFlag (e : Iso I n d d') (f : Flag) :
     e.gluedCurveHomeomorph (nodeOfFlag d f) = nodeOfFlag d' (e.edgeEquiv f) := by
   have h := congrArg e.gluedCurveHomeomorph (mk_flagPoint d (f, false))
@@ -465,9 +489,9 @@ theorem image_gluedCurveHomeomorph_nodeSet (e : Iso I n d d') :
     e.symm.gluedCurveHomeomorph = e.gluedCurveHomeomorph.symm :=
   Homeomorph.ext fun q ↦ Quotient.inductionOn q fun _ ↦ rfl
 
-/-- **Descent of maps is compatible with isomorphisms.** If maps `g` out of the normalization of
-`d'` and `g₀` out of the normalization of `d` descend to the glued curves and `g ∘ e = g₀`, then
-the descended maps correspond under the descended homeomorphism. -/
+/-- *Descent of maps is compatible with isomorphisms.* If maps {lean}`g` out of the normalization of
+{lean}`d'` and {lean}`g₀` out of the normalization of {lean}`d` descend to the glued curves and
+$`g \circ e = g_0`, then the descended maps correspond under the descended homeomorphism. -/
 theorem lift_comp_gluedCurveHomeomorph (e : Iso I n d d') {Y : Type*} {g : (Σ i, X' i) → Y}
     (hg : ∀ f, g (fstPoint d' f) = g (sndPoint d' f)) {g₀ : (Σ i, X i) → Y}
     (hg₀ : ∀ f, g₀ (fstPoint d f) = g₀ (sndPoint d f)) (h : g ∘ e = g₀) :
@@ -475,10 +499,10 @@ theorem lift_comp_gluedCurveHomeomorph (e : Iso I n d d') {Y : Type*} {g : (Σ i
   funext fun q ↦ Quotient.inductionOn q fun x ↦ by
     simp only [Function.comp_apply, gluedCurveHomeomorph_mk, GluedCurve.lift_mk, ← h]
 
-/-- **Descent is faithful.**  If the points of the normalization which are not flag points are
+/-- *Descent is faithful.*  If the points of the normalization which are not flag points are
 dense, then an isomorphism of nodal curves is determined by the homeomorphism of glued curves it
 induces.  The density hypothesis holds for curves, whose components have no isolated points, by
-`Dense.sdiff_finite`. -/
+{name}`Dense.sdiff_finite`. -/
 theorem gluedCurveHomeomorph_injective [∀ i, T2Space (X' i)] (hd : Dense (flagPointSet d)ᶜ) :
     Function.Injective (gluedCurveHomeomorph : Iso I n d d' → GluedCurve d ≃ₜ GluedCurve d') := by
   intro e e' h
@@ -496,7 +520,7 @@ theorem gluedCurveHomeomorph_injective [∀ i, T2Space (X' i)] (hd : Dense (flag
 end Iso
 
 variable (I n d) in
-/-- **The automorphism group** of a nodal curve presented by flag-pair data: its isomorphisms
+/-- *The automorphism group* of a nodal curve presented by flag-pair data: its isomorphisms
 with itself, with composition as multiplication. -/
 abbrev Aut : Type _ := Iso I n d d
 
@@ -538,7 +562,7 @@ theorem inv_def (e : Aut I n d) : e⁻¹ = e.symm :=
 @[simp] theorem inv_apply (e : Aut I n d) (x : Σ i, X i) : e⁻¹ x = e.symm x :=
   (rfl)
 
-/-- **The branch action** of the automorphism group: its action on the branches at the nodes. -/
+/-- *The branch action* of the automorphism group: its action on the branches at the nodes. -/
 def branchPerm : Aut I n d →* Equiv.Perm (Flag × Bool) where
   toFun e := e.branchEquiv
   map_one' := Iso.branchEquiv_refl

@@ -14,41 +14,46 @@ import Mathlib.CategoryTheory.Limits.Types.Filtered
 import TauCeti.AlgebraicGeometry.Cohomology.Affine
 import TauCeti.AlgebraicGeometry.Cohomology.Module.Opens
 import TauCeti.AlgebraicGeometry.Scheme.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of quasi-coherent modules commutes with filtered colimits
 
-Let `K : J ⥤ X.Modules` be a filtered diagram of quasi-coherent sheaves of modules on a scheme `X`,
-with colimit cocone `c`. For every quasi-compact quasi-separated open `U` of `X` and every `n`,
-the cohomology `Hⁿ(U, -)` sends `c` to a colimit cocone of abelian groups
-(`TauCeti.AlgebraicGeometry.Scheme.Modules.isColimitMapCoconeCohomologyOnFunctor`): the canonical
-map `colim_j Hⁿ(U, K_j) ⟶ Hⁿ(U, colim_j K_j)` is an isomorphism. On a quasi-compact
-quasi-separated scheme the same holds for `Hⁿ(X, -)`
-(`TauCeti.AlgebraicGeometry.Scheme.Modules.isColimitMapCoconeCohomologyFunctor`).
+Let
+{lean}`∀ {X : AlgebraicGeometry.Scheme} {J : Type} [CategoryTheory.SmallCategory J] (K : CategoryTheory.Functor J X.Modules), True`
+be a filtered diagram of quasi-coherent sheaves of modules on a scheme $`X`, with colimit cocone
+$`c`. For every quasi-compact quasi-separated open $`U` of $`X` and every $`n`, the cohomology
+$`H^n(U, -)` sends $`c` to a colimit cocone of abelian groups
+({forward}`TauCeti.AlgebraicGeometry.Scheme.Modules.isColimitMapCoconeCohomologyOnFunctor`): the
+canonical map $`\operatorname{colim}_j H^n(U, K_j) \to H^n(U, \operatorname{colim}_j K_j)` is an
+isomorphism. On a quasi-compact quasi-separated scheme the same holds for $`H^n(X, -)`
+({forward}`TauCeti.AlgebraicGeometry.Scheme.Modules.isColimitMapCoconeCohomologyFunctor`).
 
-The proof is a Mayer-Vietoris induction on the number of affine opens covering `U`
-(`AlgebraicGeometry.Scheme.Opens.induction_on_isCompact_isQuasiSeparated`), as for flat base
-change. Since `J` is filtered, a cocone of abelian groups is a colimit exactly when every element
-of its point comes from some `K_j`, and an element of some `K_j` that maps to zero already
-vanishes in some `K_k`. On an affine open, `H⁰` is the module of sections, which commutes with all
-colimits of quasi-coherent sheaves (`TauCeti.AlgebraicGeometry.isColimitMapCoconeSectionsFunctor`),
-and the higher cohomology of every quasi-coherent sheaf vanishes. Both conditions then pass from
-`U`, `V` and `U ⊓ V` to `U ⊔ V` by a diagram chase in the Mayer-Vietoris sequences, which are
-natural in the coefficient sheaf; in degree zero the sheaf condition replaces the missing
-connecting map.
+The proof is a Mayer-Vietoris induction on the number of affine opens covering $`U`
+({name}`AlgebraicGeometry.Scheme.Opens.induction_on_isCompact_isQuasiSeparated`), as for flat base
+change. Since $`J` is filtered, a cocone of abelian groups is a colimit exactly when every element
+of its point comes from some $`K_j`, and an element of some $`K_j` that maps to zero already
+vanishes in some $`K_k`. On an affine open, $`H^0` is the module of sections, which commutes with
+all colimits of quasi-coherent sheaves
+({name}`TauCeti.AlgebraicGeometry.isColimitMapCoconeSectionsFunctor`), and the higher cohomology of
+every quasi-coherent sheaf vanishes. Both conditions then pass from $`U`, $`V` and $`U \sqcap V` to
+$`U \sqcup V` by a diagram chase in the Mayer-Vietoris sequences, which are natural in the
+coefficient sheaf; in degree zero the sheaf condition replaces the missing connecting map.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Scheme.Modules.isColimitMapCoconeCohomologyOnFunctor`: on a
-  quasi-compact quasi-separated open, `Hⁿ(U, -)` preserves filtered colimits of quasi-coherent
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.Modules.isColimitMapCoconeCohomologyOnFunctor`: on a
+  quasi-compact quasi-separated open, $`H^n(U, -)` preserves filtered colimits of quasi-coherent
   sheaves;
-* `TauCeti.AlgebraicGeometry.Scheme.Modules.isColimitMapCoconeCohomologyFunctor`: on a
-  quasi-compact quasi-separated scheme, `Hⁿ(X, -)` preserves filtered colimits of quasi-coherent
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.Modules.isColimitMapCoconeCohomologyFunctor`: on a
+  quasi-compact quasi-separated scheme, $`H^n(X, -)` preserves filtered colimits of quasi-coherent
   sheaves.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition III.2.9 (on a
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition III.2.9 (on a
   Noetherian space, for all abelian sheaves).
 * The Stacks Project, Lemma 30.6.1 (tag 07TB), and Lemma 30.4.1 (tag 08DR) for the
   Mayer-Vietoris induction principle.
@@ -71,10 +76,10 @@ section FilteredColimit
 variable {J : Type u} [SmallCategory J] [IsFiltered J] {K : J ⥤ X.Modules} {M : X.Modules}
   (ι : ∀ j, K.obj j ⟶ M)
 
-/-- The elementwise form, for a filtered diagram `K` and a compatible family `ι` of morphisms into
-`M`, of `Hⁿ(U, M)` being the colimit of the `Hⁿ(U, K_j)`: every class over `U` with coefficients
-in `M` comes from some `K_j`, and a class of `K_j` which maps to zero in `M` already vanishes in
-some `K_k`. -/
+/-- The elementwise form, for a filtered diagram {lean}`K` and a compatible family {lean}`ι` of
+morphisms into {lean}`M`, of $`H^n(U, M)` being the colimit of the $`H^n(U, K_j)`: every class over
+{lean}`U` with coefficients in {lean}`M` comes from some $`K_j`, and a class of $`K_j` which maps to
+zero in {lean}`M` already vanishes in some $`K_k`. -/
 private structure IsColimitOn (n : ℕ) (U : X.Opens) : Prop where
   surj (y : cohomologyOn M n U) : ∃ j x, cohomologyOnMap (ι j) n U x = y
   inj (j : J) (x : cohomologyOn (K.obj j) n U) : cohomologyOnMap (ι j) n U x = 0 →
@@ -83,7 +88,7 @@ private structure IsColimitOn (n : ℕ) (U : X.Opens) : Prop where
 variable {ι}
 
 omit [IsFiltered J] in
-/-- Mapping a class of `K_j` to `K_k` does not change its image in `M`. -/
+/-- Mapping a class of $`K_j` to $`K_k` does not change its image in {lean}`M`. -/
 private lemma cohomologyOnMap_cohomologyOnMap_map
     (hι : ∀ {j k : J} (f : j ⟶ k), K.map f ≫ ι k = ι j) {j k : J} (f : j ⟶ k) (n : ℕ)
     (U : X.Opens) (x : cohomologyOn (K.obj j) n U) :
@@ -150,10 +155,10 @@ private lemma isColimitOn_succ_of_isAffineOpen (hK : ∀ j, (K.obj j).IsQuasicoh
 variable (hι : ∀ {j k : J} (f : j ⟶ k), K.map f ≫ ι k = ι j)
 include hι
 
-/-- **Surjectivity propagates along Mayer-Vietoris.** If the classes over `U` and over `V` all
-come from the diagram, the classes over `U ⊓ V` that vanish in `M` vanish in the diagram, and the
-classes over `U ⊔ V` restricting to zero on `U` and on `V` come from the diagram, then all classes
-over `U ⊔ V` come from the diagram. -/
+/-- *Surjectivity propagates along Mayer-Vietoris.* If the classes over {lean}`U` and over {lean}`V`
+all come from the diagram, the classes over $`U \sqcap V` that vanish in {lean}`M` vanish in the
+diagram, and the classes over $`U \sqcup V` restricting to zero on {lean}`U` and on {lean}`V` come
+from the diagram, then all classes over $`U \sqcup V` come from the diagram. -/
 private lemma surj_sup {n : ℕ} {U V : X.Opens}
     (hU : ∀ y : cohomologyOn M n U, ∃ j x, cohomologyOnMap (ι j) n U x = y)
     (hV : ∀ y : cohomologyOn M n V, ∃ j x, cohomologyOnMap (ι j) n V x = y)
@@ -192,9 +197,9 @@ private lemma surj_sup {n : ℕ} {U V : X.Opens}
   rw [map_add, cohomologyOnMap_cohomologyOnMap_map hι, cohomologyOnMap_cohomologyOnMap_map hι, hw,
     add_sub_cancel]
 
-/-- **Injectivity propagates along Mayer-Vietoris.** If the classes over `U` and over `V` that
-vanish in `M` vanish in the diagram, and so do the classes over `U ⊔ V` restricting to zero on
-`U` and on `V`, then so do all classes over `U ⊔ V`. -/
+/-- *Injectivity propagates along Mayer-Vietoris.* If the classes over {lean}`U` and over {lean}`V`
+that vanish in {lean}`M` vanish in the diagram, and so do the classes over $`U \sqcup V` restricting
+to zero on {lean}`U` and on {lean}`V`, then so do all classes over $`U \sqcup V`. -/
 private lemma inj_sup {n : ℕ} {U V : X.Opens}
     (hU : ∀ (j : J) (x : cohomologyOn (K.obj j) n U), cohomologyOnMap (ι j) n U x = 0 →
       ∃ (k : J) (f : j ⟶ k), cohomologyOnMap (K.map f) n U x = 0)
@@ -227,8 +232,9 @@ private lemma inj_sup {n : ℕ} {U V : X.Opens}
   rw [K.map_comp, cohomologyOnMap_comp, ConcreteCategory.comp_apply, hg']
 
 omit [IsFiltered J] hι in
-/-- In degree `n + 1`, a class of `M` over `U ⊔ V` restricting to zero on `U` and on `V` is a
-Mayer-Vietoris boundary, so it comes from the diagram when the classes over `U ⊓ V` do. -/
+/-- In degree $`n + 1`, a class of {lean}`M` over $`U \sqcup V` restricting to zero on {lean}`U` and
+on {lean}`V` is a Mayer-Vietoris boundary, so it comes from the diagram when the classes over
+$`U \sqcap V` do. -/
 private lemma surj_ker_succ {n : ℕ} {U V : X.Opens}
     (hUV : ∀ y : cohomologyOn M n (U ⊓ V), ∃ j x, cohomologyOnMap (ι j) n (U ⊓ V) x = y)
     (y : cohomologyOn M (n + 1) (U ⊔ V)) (hy : mayerVietorisToProdLinear M U V (n + 1) y = 0) :
@@ -238,9 +244,10 @@ private lemma surj_ker_succ {n : ℕ} {U V : X.Opens}
   exact ⟨j, mayerVietorisδ (K.obj j) U V n (n + 1) rfl w', by
     rw [mayerVietorisδLinear_apply, cohomologyOnMap_mayerVietorisδ]⟩
 
-/-- In degree `n + 1`, a class of `K_j` over `U ⊔ V` restricting to zero on `U` and on `V` and
-vanishing in `M` vanishes in some `K_k`, when the classes of `M` over `U` and over `V` come from
-the diagram and the classes over `U ⊓ V` vanishing in `M` vanish in the diagram. -/
+/-- In degree $`n + 1`, a class of $`K_j` over $`U \sqcup V` restricting to zero on {lean}`U` and on
+{lean}`V` and vanishing in {lean}`M` vanishes in some $`K_k`, when the classes of {lean}`M` over
+{lean}`U` and over {lean}`V` come from the diagram and the classes over $`U \sqcap V` vanishing in
+{lean}`M` vanish in the diagram. -/
 private lemma inj_ker_succ {n : ℕ} {U V : X.Opens}
     (hU : ∀ y : cohomologyOn M n U, ∃ j x, cohomologyOnMap (ι j) n U x = y)
     (hV : ∀ y : cohomologyOn M n V, ∃ j x, cohomologyOnMap (ι j) n V x = y)
@@ -322,11 +329,11 @@ variable {J : Type w} [Category.{w'} J] [EssentiallySmall.{u} J] [IsFiltered J]
   {K : J ⥤ X.Modules} (hK : ∀ j, (K.obj j).IsQuasicoherent)
   {c : Cocone K} (hc : IsColimit c)
 
-/-- **Cohomology commutes with filtered colimits of quasi-coherent sheaves.** For a filtered
-essentially small diagram `K` of quasi-coherent sheaves of modules on a scheme `X` with colimit
-cocone `c`, and a quasi-compact quasi-separated open `U`, the cohomology `Hⁿ(U, -)` sends `c` to a
-colimit cocone:
-`Hⁿ(U, colim_j K_j)` is the colimit of the `Hⁿ(U, K_j)`. -/
+/-- *Cohomology commutes with filtered colimits of quasi-coherent sheaves.* For a filtered
+essentially small diagram {lean}`K` of quasi-coherent sheaves of modules on a scheme {lean}`X` with
+colimit cocone {lean}`c`, and a quasi-compact quasi-separated open {lean}`U`, the cohomology
+$`H^n(U, -)` sends {lean}`c` to a colimit cocone: $`H^n(U, \operatorname{colim}_j K_j)` is the
+colimit of the $`H^n(U, K_j)`. -/
 def isColimitMapCoconeCohomologyOnFunctor {U : X.Opens} (hU : IsCompact (U : Set X))
     (hU' : IsQuasiSeparated (U : Set X)) (n : ℕ) :
     IsColimit ((cohomologyOnFunctor X n U).mapCocone c) := by
@@ -336,11 +343,11 @@ def isColimitMapCoconeCohomologyOnFunctor {U : X.Opens} (hU : IsCompact (U : Set
     (isColimitOn_of_isCompact_of_isQuasiSeparated
       (fun j ↦ hK (e.functor.obj j)) (hc.whiskerEquivalence e) hU hU' n).isColimit
 
-/-- **Cohomology commutes with filtered colimits of quasi-coherent sheaves.** For a filtered
-essentially small diagram `K` of quasi-coherent sheaves of modules on a quasi-compact
-quasi-separated scheme `X` with colimit cocone `c`, the cohomology `Hⁿ(X, -)` sends `c` to a
-colimit cocone:
-`Hⁿ(X, colim_j K_j)` is the colimit of the `Hⁿ(X, K_j)`. -/
+/-- *Cohomology commutes with filtered colimits of quasi-coherent sheaves.* For a filtered
+essentially small diagram {lean}`K` of quasi-coherent sheaves of modules on a quasi-compact
+quasi-separated scheme {lean}`X` with colimit cocone {lean}`c`, the cohomology $`H^n(X, -)` sends
+{lean}`c` to a colimit cocone: $`H^n(X, \operatorname{colim}_j K_j)` is the colimit of the
+$`H^n(X, K_j)`. -/
 def isColimitMapCoconeCohomologyFunctor [CompactSpace X] [QuasiSeparatedSpace X] (n : ℕ) :
     IsColimit ((cohomologyFunctor X n).mapCocone c) :=
   IsColimit.mapCoconeEquiv (Functor.isoWhiskerLeft (SheafOfModules.toSheaf X.ringCatSheaf)

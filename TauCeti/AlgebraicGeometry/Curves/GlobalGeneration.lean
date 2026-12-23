@@ -14,23 +14,25 @@ import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.BaseChange
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.GlobalGeneration
 
+set_option doc.verso true
+
 /-!
 # Global generation in high degree on smooth proper curves
 
 Over an algebraically closed field, every closed point of a smooth proper geometrically
 connected curve is rational. Subtracting such a point from a line bundle of degree at least
-`2g` leaves degree greater than `2g - 2`, so the first cohomology vanishes. Restriction to the
+$`2g` leaves degree greater than $`2g - 2`, so the first cohomology vanishes. Restriction to the
 residue field is therefore surjective. The resulting nonvanishing loci cover all closed points
 and hence the entire Jacobson scheme. Over an arbitrary field, apply this argument after
 extension to an algebraic closure and descend global generation by flat base change on sections.
 
 This is the generation input for morphisms defined by complete linear systems and for divisor
 charts of Picard functors. The statement uses the Euler-characteristic degree and the genus
-`dim H¹(X, 𝒪_X)`. No chosen rational point is needed.
+$`\dim H^1(X, \mathcal{O}_X)`. No chosen rational point is needed.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Corollary 3.2(a).
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Corollary 3.2(a).
 -/
 
 public section

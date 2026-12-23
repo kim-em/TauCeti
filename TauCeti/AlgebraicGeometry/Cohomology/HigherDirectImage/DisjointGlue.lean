@@ -9,26 +9,31 @@ public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Quasicohere
 public import TauCeti.AlgebraicGeometry.Cohomology.OpenImmersion
 public import TauCeti.AlgebraicGeometry.Modules.DisjointGlue
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher direct images of modules prescribed on a disjoint cover
 
-For pairwise disjoint opens `U j` of `X` and a module `F j` on each `U j`, the cohomology of
-`disjointGlue U F` on `U j` is the cohomology of `F j`
-(`TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyOnDisjointGlueIso`).
+For pairwise disjoint opens $`U(j)` of $`X` and a module $`F(j)` on each $`U(j)`, the cohomology of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Scheme.Modules)}`disjointGlue U F` on $`U(j)` is the
+cohomology of $`F(j)`
+({forward}`TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyOnDisjointGlueIso`).
 
-Let `f : X ⟶ S` be quasi-compact and quasi-separated, and `V j` a cover of `S` by pairwise disjoint
-opens, indexed by a possibly infinite type. A quasicoherent module `F j` on each preimage
-`f⁻¹(V j)` defines the module `disjointGlue (f⁻¹ V) F` on `X`
-(`TauCeti.AlgebraicGeometry.Scheme.Modules.disjointGlue`). Over an affine `V j`, its higher direct
-image `Rⁿ f_*` has the sections `Hⁿ(f⁻¹(V j), F j)`
-(`AlgebraicGeometry.Scheme.Hom.higherDirectImageSectionsDisjointGlueAddEquiv`), so `Rⁿ f_*` is
-nonzero as soon as one of these cohomology groups is
-(`AlgebraicGeometry.Scheme.Hom.nontrivial_higherDirectImage_disjointGlue`).
+Let $`f : X \longrightarrow S` be quasi-compact and quasi-separated, and $`V(j)` a cover of $`S` by
+pairwise disjoint opens, indexed by a possibly infinite type. A quasicoherent module $`F(j)` on each
+preimage $`f^{-1}(V j)` defines the module $`\operatorname{disjointGlue}(f^{-1}(V), F)` on $`X`
+({name}`TauCeti.AlgebraicGeometry.Scheme.Modules.disjointGlue`). Over an affine $`V(j)`, its higher
+direct image $`R^n f_*` has the sections $`H^n(f^{-1}(V j), F j)`
+({forward}`AlgebraicGeometry.Scheme.Hom.higherDirectImageSectionsDisjointGlueAddEquiv`), so
+$`R^n f_*` is nonzero as soon as one of these cohomology groups is
+({forward}`AlgebraicGeometry.Scheme.Hom.nontrivial_higherDirectImage_disjointGlue`).
 
-This is the setting of the standard example of a qcqs morphism to a base that is not
-quasi-compact whose higher direct images are nonzero in infinitely many degrees: for
-`S = ⨿ₙ Spec k`, `X = ⨿ₙ ℙⁿ` and `F n = O(-n-1)`, `Rⁿ f_*` is nonzero for every `n`.
+This is the setting of the standard example of a qcqs morphism to a base that is not quasi-compact
+whose higher direct images are nonzero in infinitely many degrees: for
+$`S = \coprod_n \operatorname{Spec} k`, $`X = \coprod_n \mathbb{P}^n` and $`F(n) = O(-n-1)`,
+$`R^n f_*` is nonzero for every $`n`.
 -/
 
 public section
@@ -45,7 +50,7 @@ namespace TauCeti.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} {J : Type u} {U : J → X.Opens} (F : ∀ j, (U j).toScheme.Modules)
 
-/-- The cohomology of `disjointGlue U F` on `U j` is the cohomology of `F j`. -/
+/-- The cohomology of {lean}`disjointGlue U F` on {lean}`U j` is the cohomology of {lean}`F j`. -/
 def cohomologyOnDisjointGlueIso (hdisj : Pairwise (Disjoint on U)) (j : J) (n : ℕ) :
     cohomologyOn (disjointGlue U F) n (U j) ≅ (cohomologyFunctor (U j).toScheme n).obj (F j) :=
   eqToIso (by rw [Scheme.Opens.opensRange_ι]) ≪≫
@@ -60,10 +65,11 @@ open TauCeti.AlgebraicGeometry.Scheme.Modules
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) {J : Type u} {V : J → S.Opens}
 
-/-- **Higher direct images of a module prescribed on a disjoint cover.** For a quasi-compact
-quasi-separated `f : X ⟶ S`, a cover of `S` by pairwise disjoint opens `V j` and a
-quasicoherent module `F j` on each `f⁻¹(V j)`, the sections over an affine `V j` of the higher
-direct image `Rⁿ f_*` of `disjointGlue (f⁻¹ V) F` are `Hⁿ(f⁻¹(V j), F j)`. -/
+/-- *Higher direct images of a module prescribed on a disjoint cover.* For a quasi-compact
+quasi-separated $`f : X \longrightarrow S`, a cover of {lean}`S` by pairwise disjoint opens
+{lean}`V j` and a quasicoherent module {lean}`F j` on each $`f^{-1}(V j)`, the sections over an
+affine {lean}`V j` of the higher direct image $`R^n f_*` of
+$`\operatorname{disjointGlue}(f^{-1}(V), F)` are $`H^n(f^{-1}(V j), F j)`. -/
 def higherDirectImageSectionsDisjointGlueAddEquiv [QuasiCompact f] [QuasiSeparated f]
     (hdisj : Pairwise (Disjoint on V)) (hcover : ⨆ j, V j = ⊤)
     (F : ∀ j, (f ⁻¹ᵁ V j).toScheme.Modules) [∀ j, (F j).IsQuasicoherent] (n : ℕ) (j : J)
@@ -76,9 +82,9 @@ def higherDirectImageSectionsDisjointGlueAddEquiv [QuasiCompact f] [QuasiSeparat
     (cohomologyOnDisjointGlueIso F (f.pairwise_disjoint_preimage hdisj) j
       n).addCommGroupIsoToAddEquiv
 
-/-- In the situation of `higherDirectImageSectionsDisjointGlueAddEquiv`, the higher direct image
-`Rⁿ f_*` of `disjointGlue (f⁻¹ V) F` has a nonzero section over an affine `V j` as soon as
-`Hⁿ(f⁻¹(V j), F j)` is nonzero. -/
+/-- In the situation of {name}`higherDirectImageSectionsDisjointGlueAddEquiv`, the higher direct
+image $`R^n f_*` of $`\operatorname{disjointGlue}(f^{-1}(V), F)` has a nonzero section over an
+affine {lean}`V j` as soon as $`H^n(f^{-1}(V j), F j)` is nonzero. -/
 theorem nontrivial_higherDirectImage_disjointGlue [QuasiCompact f] [QuasiSeparated f]
     (hdisj : Pairwise (Disjoint on V)) (hcover : ⨆ j, V j = ⊤)
     (F : ∀ j, (f ⁻¹ᵁ V j).toScheme.Modules) [∀ j, (F j).IsQuasicoherent] (n : ℕ) (j : J)

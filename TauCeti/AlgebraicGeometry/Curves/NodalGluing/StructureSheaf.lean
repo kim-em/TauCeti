@@ -8,31 +8,41 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.NodalGluing.Basic
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Quotient
 public import TauCeti.Geometry.Manifold.Instances.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of the structure sheaf of a glued nodal curve
 
-Let `d` be flag-pair gluing data on finitely many flag pairs, whose normalization components
-`X i` are Hausdorff charted spaces on a common complex model. The holomorphic structure sheaf of
-the glued curve `NodalGluing.GluedCurve d` is the quotient sheaf
-`holomorphicStructureSheaf.quotientSheaf I (gluedRelSetoid d)` on the disjoint union
-`Σ i, X i`: holomorphic functions on the normalization with equal values at the two points of
-each flag pair. This file identifies its stalks.
+Let $`d` be flag-pair gluing data on finitely many flag pairs, whose normalization components
+$`X(i)` are Hausdorff charted spaces on a common complex model. The holomorphic structure sheaf of
+the glued curve {forward_lean (ns := TauCeti.NodalGluing)}`NodalGluing.GluedCurve d` is the quotient
+sheaf
+{forward_lean (ns := TauCeti.NodalGluing)}`holomorphicStructureSheaf.quotientSheaf I (gluedRelSetoid d)`
+on the disjoint union $`\Sigma i, X i`: holomorphic functions on the normalization with equal
+values at the two points of each flag pair. This file identifies its stalks.
 
-* `NodalGluing.quotientStalkBranchEquiv`: at a point of the normalization which is not a flag
-  point, the stalk of the glued curve is the holomorphic stalk of the normalization.
-* `NodalGluing.quotientStalkToNodeEquiv`: at the node `nodeOfFlag d f` of a flag pair `f`, the
-  stalk of the glued curve is the branch-pair node ring at `fstPoint d f` and `sndPoint d f`,
-  the ring of pairs of holomorphic germs on the two branches with equal values at the node.
+* {forward (full := TauCeti.NodalGluing.quotientStalkBranchEquiv)}`NodalGluing.quotientStalkBranchEquiv`:
+  at a point of the normalization which is not a flag point, the stalk of the glued curve is the
+  holomorphic stalk of the normalization.
+* {forward (full := TauCeti.NodalGluing.quotientStalkToNodeEquiv)}`NodalGluing.quotientStalkToNodeEquiv`:
+  at the node {forward_lean (ns := TauCeti.NodalGluing)}`nodeOfFlag d f` of a flag pair $`f`, the
+  stalk of the glued curve is the branch-pair node ring at
+  {forward_lean (ns := TauCeti.NodalGluing)}`fstPoint d f` and
+  {forward_lean (ns := TauCeti.NodalGluing)}`sndPoint d f`, the ring of pairs of holomorphic germs
+  on the two branches with equal values at the node.
 
 Both follow from the corresponding local statements for quotients of a complex manifold,
-`holomorphicStructureSheaf.quotientStalkBranch_bijective` and
-`holomorphicStructureSheaf.quotientStalkToNode_bijective`: finitely many flag points form a
-closed set, so near a flag pair nothing but its two points is identified.
+{name (full := TauCeti.holomorphicStructureSheaf.quotientStalkBranch_bijective)}`holomorphicStructureSheaf.quotientStalkBranch_bijective`
+and
+{name (full := TauCeti.holomorphicStructureSheaf.quotientStalkToNode_bijective)}`holomorphicStructureSheaf.quotientStalkToNode_bijective`:
+finitely many flag points form a closed set, so near a flag pair nothing but its two points is
+identified.
 
 ## References
 
-* Joel W. Robbin and Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*,
+* Joel W. Robbin and Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 8 (2006), for the normalization description of nodal Riemann surfaces.
 -/
 
@@ -49,7 +59,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {ι : Type} {Flag : Type*} {X : ι → Type} [∀ i, TopologicalSpace (X i)]
   [∀ i, ChartedSpace H (X i)] (d : FlagPairData ι Flag X) [Finite Flag]
 
-/-- **Stalks at smooth points of a glued nodal curve.** Away from the flag points, restriction
+/-- *Stalks at smooth points of a glued nodal curve.* Away from the flag points, restriction
 to the normalization identifies the stalks of the glued curve with the holomorphic stalks of the
 normalization. -/
 theorem quotientStalkBranch_bijective [∀ i, T1Space (X i)] {x : Σ i, X i}
@@ -60,7 +70,7 @@ theorem quotientStalkBranch_bijective [∀ i, T1Space (X i)] {x : Σ i, X i}
   rcases eq_or_mem_flagPointSet_of_gluedRel d ((gluedRelSetoid_r d _ _).mp hwv) with h | ⟨h, -⟩
   exacts [h.symm, (hw h).elim]
 
-/-- **Stalks at the nodes of a glued nodal curve.** At the node of a flag pair, the restrictions
+/-- *Stalks at the nodes of a glued nodal curve.* At the node of a flag pair, the restrictions
 to the two branches identify the stalk of the glued curve with the branch-pair node ring. -/
 theorem quotientStalkToNode_bijective [∀ i, T2Space (X i)] (f : Flag) :
     Function.Bijective (quotientStalkToNode I (gluedRelSetoid d) (fstPoint d f) (sndPoint d f)

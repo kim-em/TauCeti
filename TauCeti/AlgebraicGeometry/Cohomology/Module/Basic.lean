@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.Basic
 public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
 
+set_option doc.verso true
+
 /-!
 # Scalar actions on the cohomology of a sheaf of modules on a scheme
 
@@ -16,10 +18,10 @@ structure over the ring of global functions. The construction first realizes a g
 as a scalar endomorphism of the coefficient sheaf, then applies the cohomology functor. No
 coherence or quasi-coherence hypothesis is imposed on the coefficient sheaf.
 
-The resulting action agrees in degree zero with the usual action on global sections, and every
-map on cohomology induced by a morphism of coefficient sheaves is linear. For a scheme over a
-base commutative ring, `TauCeti.AlgebraicGeometry.Cohomology.Module.Base` restricts these
-actions along the induced map on global functions to actions of the base ring.
+The resulting action agrees in degree zero with the usual action on global sections, and every map
+on cohomology induced by a morphism of coefficient sheaves is linear. For a scheme over a base
+commutative ring, {module -checked}`TauCeti.AlgebraicGeometry.Cohomology.Module.Base` restricts
+these actions along the induced map on global functions to actions of the base ring.
 -/
 
 public section

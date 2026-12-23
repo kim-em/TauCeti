@@ -8,18 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.Cohomology.Trace.Connected
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.SerreDuality.Quasicoherent
 
+set_option doc.verso true
+
 /-!
 # Residue duality over the ground field of a connected curve
 
-For a connected smooth proper curve, `residueTraceDualityEquiv` gives Serre duality over the
-field of constants. `LinearMap.dualTransferEquiv` uses the perfect trace pairing to identify
-its constant-field-linear functionals with the ground-field-linear functionals.
-For every quasi-coherent sheaf, the resulting ground-field residue pairing identifies
+For a connected smooth proper curve, {name}`TauCeti.AlgebraicGeometry.residueTraceDualityEquiv`
+gives Serre duality over the field of constants. {name}`LinearMap.dualTransferEquiv` uses the
+perfect trace pairing to identify its constant-field-linear functionals with the ground-field-linear
+functionals. For every quasi-coherent sheaf, the resulting ground-field residue pairing identifies
 morphisms to the relative differentials with the ground-field dual of first cohomology.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, §§3–4.
+* J. Tate, _Residues of differentials on curves_, §§3–4.
 * The Stacks Project, [Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2).
 -/
 

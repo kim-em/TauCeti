@@ -11,13 +11,16 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.Serre
 import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Pullback
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Ample
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ample line bundles with vanishing first cohomology
 
 A scheme projective over a Noetherian ring admits an ample, globally generated line bundle with
 vanishing first cohomology
-(`Scheme.IsProjectiveOver.exists_isAmple_isGloballyGenerated_subsingleton_cohomology_one`).
+({forward (full := AlgebraicGeometry.Scheme.IsProjectiveOver.exists_isAmple_isGloballyGenerated_subsingleton_cohomology_one)}`Scheme.IsProjectiveOver.exists_isAmple_isGloballyGenerated_subsingleton_cohomology_one`).
 The bundle is the pullback of a sufficiently high positive twist along an embedding into projective
 space, as given by Serre vanishing.
 -/
@@ -31,8 +34,8 @@ namespace AlgebraicGeometry.Scheme.IsProjectiveOver
 
 universe u
 
-/-- A scheme projective over a Noetherian ring carries an ample, globally generated line bundle
-`B` with `H¹(X, B) = 0`: the pullback of a high twist `𝒪(m)` along a closed embedding into
+/-- A scheme projective over a Noetherian ring carries an ample, globally generated line bundle $`B`
+with $`H^1(X, B) = 0`: the pullback of a high twist $`\mathcal{O}(m)` along a closed embedding into
 projective space. -/
 theorem exists_isAmple_isGloballyGenerated_subsingleton_cohomology_one (R : Type u) [CommRing R]
     [IsNoetherianRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))] [X.IsProjectiveOver R] :

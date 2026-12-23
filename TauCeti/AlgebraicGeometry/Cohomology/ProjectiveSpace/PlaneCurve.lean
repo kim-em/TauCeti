@@ -15,27 +15,31 @@ import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.TwistingSheaf
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.EulerCharacteristic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.KrullDimension
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology and arithmetic genus of plane curves
 
-A plane curve `C ⊆ ℙ²` whose ideal sheaf has class `𝒪(-d)` has `2χ(C, 𝒪_C) = d(3 - d)`.
-For `d > 0` the vanishing of `H⁰` and `H¹` of `𝒪(-d)` on the plane gives `dim_k H⁰(C, 𝒪_C) = 1`,
-so every plane curve of degree `d > 0`, possibly singular, reducible or nonreduced, has arithmetic
-genus `(d - 1)(d - 2)/2` (Hartshorne, *Algebraic Geometry*, V, Example 1.5.1). For a smooth
-irreducible plane curve given by an equation, the genus is also computed through its function
-field by `TauCeti.AlgebraicGeometry.projectivePlaneCurve.genus_eq`.
+A plane curve $`C \subseteq \mathbb{P}^2` whose ideal sheaf has class $`\mathcal{O}(-d)` has
+$`2\chi(C, \mathcal{O}_C) = d(3 - d)`. For $`d > 0` the vanishing of $`H^0` and $`H^1` of
+$`\mathcal{O}(-d)` on the plane gives $`\dim_k H^0(C, \mathcal{O}_C) = 1`, so every plane curve of
+degree $`d > 0`, possibly singular, reducible or nonreduced, has arithmetic genus
+$`(d - 1)(d - 2)/2` (Hartshorne, _Algebraic Geometry_, V, Example 1.5.1). For a smooth irreducible
+plane curve given by an equation, the genus is also computed through its function field by
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.PlaneCurve.Genus")}`TauCeti.AlgebraicGeometry.projectivePlaneCurve.genus_eq`.
 
 ## Main declarations
 
-All in the namespace `TauCeti.SymmetricAlgebra`:
+All in the namespace TauCeti.SymmetricAlgebra:
 
-* `two_mul_eulerCharBelow_subscheme_projectivePlane`: `2χ(C, 𝒪_C) = d(3 - d)` for a plane
-  curve of degree `d`.
-* `finrank_cohomology_zero_subscheme_projectivePlane`: `dim_k H⁰(C, 𝒪_C) = 1` for a plane
-  curve of degree `d > 0`.
-* `two_mul_genus_subscheme_projectivePlane`: `2p_a(C) = (d - 1)(d - 2)` for a plane
-  curve of degree `d > 0`.
+* {forward (full := TauCeti.SymmetricAlgebra.two_mul_eulerCharBelow_subscheme_projectivePlane)}`two_mul_eulerCharBelow_subscheme_projectivePlane`:
+  $`2\chi(C, \mathcal{O}_C) = d(3 - d)` for a plane curve of degree $`d`.
+* {forward (full := TauCeti.SymmetricAlgebra.finrank_cohomology_zero_subscheme_projectivePlane)}`finrank_cohomology_zero_subscheme_projectivePlane`:
+  $`\dim_k H^0(C, \mathcal{O}_C) = 1` for a plane curve of degree $`d > 0`.
+* {forward (full := TauCeti.SymmetricAlgebra.two_mul_genus_subscheme_projectivePlane)}`two_mul_genus_subscheme_projectivePlane`:
+  $`2p_a(C) = (d - 1)(d - 2)` for a plane curve of degree $`d > 0`.
 
 -/
 
@@ -52,10 +56,10 @@ variable {k V : Type u} [Field k] [AddCommGroup V] [Module k V]
 
 local notation "𝒮" => homogeneousSubmodule k V
 
-/-- **The Euler characteristic of a plane curve.** Let `C = V(I)` be an effective Cartier divisor
-on the projective plane `Proj (Sym V)`, with `V` of dimension three over `k`, whose ideal sheaf has
-the class of `𝒪(-d)`. Then `2χ(C, 𝒪_C) = d(3 - d)`. The curve may be singular, reducible or
-nonreduced. -/
+/-- *The Euler characteristic of a plane curve.* Let $`C = V(I)` be an effective Cartier divisor on
+the projective plane $`\operatorname{Proj}(\operatorname{Sym} V)`, with {lean}`V` of dimension three
+over {lean}`k`, whose ideal sheaf has the class of $`\mathcal{O}(-d)`. Then
+$`2\chi(C, \mathcal{O}_C) = d(3 - d)`. The curve may be singular, reducible or nonreduced. -/
 theorem two_mul_eulerCharBelow_subscheme_projectivePlane (hV : finrank k V = 3)
     {I : (Proj 𝒮).IdealSheafData} (hI : I.IsEffectiveCartier) {d : ℤ}
     (hd : LineBundleClass.mk hI.toInvertibleSheaf =
@@ -69,11 +73,12 @@ theorem two_mul_eulerCharBelow_subscheme_projectivePlane (hV : finrank k V = 3)
   rw [hI.eulerCharBelow_one_subscheme k (n := 1) (by exact_mod_cast hdim), hd]
   linear_combination h₀ - hd'
 
-/-- **A plane curve has constant global functions.** Let `C = V(I)` be an effective Cartier divisor
-on the projective plane `Proj (Sym V)`, with `V` of dimension three over `k`, whose ideal sheaf has
-the class of `𝒪(-d)` with `d > 0`. Then `dim_k H⁰(C, 𝒪_C) = 1`, as for the plane itself, because
-`H⁰(ℙ², 𝒪(-d))` and `H¹(ℙ², 𝒪(-d))` vanish. The curve may be singular, reducible or
-nonreduced. -/
+/-- *A plane curve has constant global functions.* Let $`C = V(I)` be an effective Cartier divisor
+on the projective plane $`\operatorname{Proj}(\operatorname{Sym} V)`, with {lean}`V` of dimension
+three over {lean}`k`, whose ideal sheaf has the class of $`\mathcal{O}(-d)` with $`d > 0`. Then
+$`\dim_k H^0(C, \mathcal{O}_C) = 1`, as for the plane itself, because
+$`H^0(\mathbb{P}^2, \mathcal{O}(-d))` and $`H^1(\mathbb{P}^2, \mathcal{O}(-d))` vanish. The curve
+may be singular, reducible or nonreduced. -/
 theorem finrank_cohomology_zero_subscheme_projectivePlane (hV : finrank k V = 3)
     {I : (Proj 𝒮).IdealSheafData} (hI : I.IsEffectiveCartier) {d : ℤ}
     (hd : LineBundleClass.mk hI.toInvertibleSheaf =
@@ -101,11 +106,12 @@ theorem finrank_cohomology_zero_subscheme_projectivePlane (hV : finrank k V = 3)
   rw [h₀, Nat.cast_one] at h
   exact_mod_cast h.symm
 
-/-- **The genus of a plane curve.** Let `C = V(I)` be an effective Cartier divisor on the
-projective plane `Proj (Sym V)`, with `V` of dimension three over `k`, whose ideal sheaf has the
-class of `𝒪(-d)` with `d > 0`. Then `2p_a(C) = (d - 1)(d - 2)` for the arithmetic genus
-`p_a(C) = dim_k H¹(C, 𝒪_C)` (the `Scheme.genus` of `C`). The curve may be singular, reducible or
-nonreduced; for a smooth plane curve this is its genus `(d - 1)(d - 2)/2`. -/
+/-- *The genus of a plane curve.* Let $`C = V(I)` be an effective Cartier divisor on the projective
+plane $`\operatorname{Proj}(\operatorname{Sym} V)`, with {lean}`V` of dimension three over
+{lean}`k`, whose ideal sheaf has the class of $`\mathcal{O}(-d)` with $`d > 0`. Then
+$`2p_a(C) = (d - 1)(d - 2)` for the arithmetic genus $`p_a(C) = \dim_k H^1(C, \mathcal{O}_C)` (the
+{name}`Scheme.genus` of $`C`). The curve may be singular, reducible or nonreduced; for a smooth
+plane curve this is its genus $`(d - 1)(d - 2)/2`. -/
 theorem two_mul_genus_subscheme_projectivePlane (hV : finrank k V = 3)
     {I : (Proj 𝒮).IdealSheafData} (hI : I.IsEffectiveCartier) {d : ℤ}
     (hd : LineBundleClass.mk hI.toInvertibleSheaf =
