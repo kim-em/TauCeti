@@ -13,22 +13,24 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Five-component genus-one forks
 
 A minimal numerical type of genus one whose components form the fork
-`0 - 1 - 2`, with leaves `3` and `4` attached to `2`, has precisely two possible
+$`0 - 1 - 2`, with leaves $`3` and $`4` attached to $`2`, has precisely two possible
 weight and multiplicity patterns. In the displayed order these are
-`(2w, w, w, w, w)` with multiplicities `(m, 2m, 2m, m, m)`, and
-`(w, 2w, 2w, 2w, 2w)` with multiplicities `(2m, 2m, 2m, m, m)`.
+$`(2w, w, w, w, w)` with multiplicities $`(m, 2m, 2m, m, m)`, and
+$`(w, 2w, 2w, 2w, 2w)` with multiplicities $`(2m, 2m, 2m, m, m)`.
 
 The classification records every component genus and the entire intersection matrix,
 as well as the weights and multiplicities. The indexing equivalence is arbitrary, so the
 result applies without any assumption on the type used to index the components.
 
 The proper three-leaf-star classification
-`TauCeti.NumericalType.exists_weight_intersection_star_four_eq` fixes the data on
-components `1, 2, 3, 4`. The fibre relations determine the remaining edge and the
+{name}`TauCeti.NumericalType.exists_weight_intersection_star_four_eq` fixes the data on
+components $`1, 2, 3, 4`. The fibre relations determine the remaining edge and the
 multiplicity vector.
 
 ## References
@@ -68,7 +70,7 @@ def IsGenusOneFiveForkShape (T : NumericalType.{u}) : Prop :=
          0, 0, 2 * w, -4 * w, 0;
          0, 0, 2 * w, 0, -4 * w] i j))
 
-/-- The complete numerical data recorded by `IsGenusOneFiveForkShape`. -/
+/-- The complete numerical data recorded by {name}`IsGenusOneFiveForkShape`. -/
 theorem isGenusOneFiveForkShape_iff : T.IsGenusOneFiveForkShape ↔
   ∃ e : Fin 5 ≃ T.Component, ∃ w m : ℕ+,
   ((∀ i, (T.weight (e i) : ℤ) = ![2 * (w : ℤ), w, w, w, w] i) ∧
@@ -142,7 +144,7 @@ private lemma fiveFork_multiplicity_relations (e : Fin 5 ≃ T.Component)
   · linear_combination h₀
 
 /-- The endpoint of a five-component fork has one of two weight ratios: the fibre relations on
-the path `0 - 1 - 2` leave only two of the five possible weight triples of the edge `0 - 1`. -/
+the path $`0 - 1 - 2` leave only two of the five possible weight triples of the edge $`0 - 1`. -/
 private lemma fiveFork_endpoint_cases (e : Fin 5 ≃ T.Component)
     (hcard : Fintype.card T.Component = 5)
     (hself : ∀ i, T.intersection (e i) (e i) = -(2 * (T.weight (e i) : ℤ)))
@@ -215,7 +217,7 @@ private lemma fiveFork_pattern_left (e : Fin 5 ≃ T.Component) (w m : ℕ+)
       norm_num [hself, hw₁, hw₂, hw₃, hw₄] <;>
       first | omega | rw [T.intersection_comm]; omega
 
-/-- The second five-fork pattern, when the common weight `w` is twice that of the endpoint. -/
+/-- The second five-fork pattern, when the common weight {lean}`w` is twice that of the endpoint. -/
 private lemma fiveFork_pattern_right (e : Fin 5 ≃ T.Component) (w u m : ℕ+)
     (hself : ∀ i, T.intersection (e i) (e i) = -(2 * (T.weight (e i) : ℤ)))
     (ha : T.intersection (e 2) (e 1) = w) (hb : T.intersection (e 2) (e 3) = w)
@@ -258,9 +260,9 @@ private lemma fiveFork_pattern_right (e : Fin 5 ≃ T.Component) (w u m : ℕ+)
       norm_num [hself, hw₁, hw₂, hw₃, hw₄] <;>
       first | omega | rw [T.intersection_comm]; omega
 
-/-- **The five-component fork classification.** For a minimal genus-one numerical type,
-the fork `0 - 1 - 2` with leaves `3, 4` at `2` has exactly the numerical data of cases
-(23) or (24) of Stacks, Tag 0C8T. All component genera vanish. The equivalence `e`
+/-- *The five-component fork classification.* For a minimal genus-one numerical type,
+the fork $`0 - 1 - 2` with leaves $`3, 4` at $`2` has exactly the numerical data of cases
+(23) or (24) of Stacks, Tag 0C8T. All component genera vanish. The equivalence {lean}`e`
 preserves the displayed component labels. -/
 theorem IsMinimal.exists_weight_multiplicity_intersection_eq_fiveFork
     (hT : T.IsMinimal) (hg : T.arithmeticGenus = 1) (e : Fin 5 ≃ T.Component)

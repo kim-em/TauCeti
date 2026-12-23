@@ -9,47 +9,51 @@ public import TauCeti.AlgebraicGeometry.Blowup.Flat
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Fibers
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Isomorphism
 import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blowing up a model in a centre of its special fibre
 
-Let `R` be a discrete valuation ring with fraction field `K`, let `M` be a model over `R` of a
-scheme `C` over `K`, and let `I` be an ideal sheaf on the total space `X` of `M` whose support
-`V(I)` does not meet the generic fibre `C ⊆ X`; for instance the ideal sheaf of a closed point of
-the special fibre. The blowup `Bl_I X ⟶ X` is again a model of `C`:
+Let $`R` be a discrete valuation ring with fraction field $`K`, let $`M` be a model over $`R` of a
+scheme $`C` over $`K`, and let $`I` be an ideal sheaf on the total space $`X` of $`M` whose support
+$`V(I)` does not meet the generic fibre $`C \subseteq X`; for instance the ideal sheaf of a closed
+point of the special fibre. The blowup $`\operatorname{Bl}_I X \to X` is again a model of $`C`:
 
-* it is flat over `R`, since blowups of flat schemes over a discrete valuation ring are flat
-  (`AlgebraicGeometry.Scheme.IdealSheafData.flat_blowupToBase_comp`);
-* it is of finite presentation over `R`, since `X` is locally noetherian, so that `I` is of finite
-  type and the blowup is proper over `X`;
-* its generic fibre is still `C`, since the blowup is an isomorphism over the open `X ∖ V(I)`,
-  which contains `C`.
+* it is flat over $`R`, since blowups of flat schemes over a discrete valuation ring are flat
+  ({name}`AlgebraicGeometry.Scheme.IdealSheafData.flat_blowupToBase_comp`);
+* it is of finite presentation over $`R`, since $`X` is locally noetherian, so that $`I` is of
+  finite type and the blowup is proper over $`X`;
+* its generic fibre is still $`C`, since the blowup is an isomorphism over the open
+  $`X \setminus V(I)`, which contains $`C`.
 
-The blowup `Bl_I X ⟶ X` is a morphism of models, proper when `M` is. It is the terminal model
-over `M` on which `V(I)` pulls back to an effective Cartier divisor. These are the blowups whose
-iteration, interleaved with normalization, resolves the singularities of a model of a smooth
-curve.
+The blowup $`\operatorname{Bl}_I X \to X` is a morphism of models, proper when $`M` is. It is the
+terminal model over $`M` on which $`V(I)` pulls back to an effective Cartier divisor. These are the
+blowups whose iteration, interleaved with normalization, resolves the singularities of a model of a
+smooth curve.
 
 ## Main definitions
 
-* `TauCeti.Model.blowup M I hC`: the blowup of the model `M` along `I`, as a model of `C`.
-* `TauCeti.Model.blowupHom M I hC`: the blowup morphism, as a morphism of models.
-* `TauCeti.Model.blowupLift`: the morphism of models into the blowup given by the universal
+* {forward}`TauCeti.Model.blowup`: the blowup of the model $`M` along an ideal sheaf $`I` whose
+  support misses the generic fibre, as a model of $`C`.
+* {forward}`TauCeti.Model.blowupHom`: the blowup morphism, as a morphism of models.
+* {forward}`TauCeti.Model.blowupLift`: the morphism of models into the blowup given by the universal
   property of the blowup.
 
 ## Main results
 
-* `TauCeti.Model.genericι_blowupToBase`: on generic fibres, the blowup morphism is the identity
-  of `C`.
-* `TauCeti.Model.isProper_blowup`: the blowup of a proper model is a proper model.
-* `TauCeti.Model.blowupLift_blowupHom` and `TauCeti.Model.eq_blowupLift`: the universal property
-  of the blowup, in the category of models.
-* `TauCeti.Model.isIso_blowupHom_iff`: blowing up changes the model exactly when `V(I)` is not
-  already an effective Cartier divisor.
+* {forward}`TauCeti.Model.genericι_blowupToBase`: on generic fibres, the blowup morphism is the
+  identity of $`C`.
+* {forward}`TauCeti.Model.isProper_blowup`: the blowup of a proper model is a proper model.
+* {forward}`TauCeti.Model.blowupLift_blowupHom` and {forward}`TauCeti.Model.eq_blowupLift`: the
+  universal property of the blowup, in the category of models.
+* {forward}`TauCeti.Model.isIso_blowupHom_iff`: blowing up changes the model exactly when $`V(I)` is
+  not already an effective Cartier divisor.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford University Press, 2002, Section 8.1
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford University Press, 2002, Section 8.1
   (blowing up) and Chapter 10 (models of curves).
 * [Stacks Project, Chapter 55](https://stacks.math.columbia.edu/tag/0C2P), *Semistable
   Reduction*, where regular models are produced by blowing up closed points of the special fibre.
@@ -74,7 +78,8 @@ variable {C : Scheme.{u}} {toK : C ⟶ Spec (.of K)}
 variable (M : Model R K C toK) (I : M.total.IdealSheafData)
   (hC : Disjoint (Set.range M.genericι) (I.support : Set M.total))
 
-/-- The generic fibre `C` of `M` lies in the open complement `X ∖ V(I)` of the centre. -/
+/-- The generic fibre {lean}`C` of {lean}`M` lies in the open complement $`X \setminus V(I)` of the
+centre. -/
 private def genericToCompl : C ⟶ I.support.compl :=
   IsOpenImmersion.lift (Scheme.Opens.ι I.support.compl) M.genericι (by
     rw [Scheme.Opens.range_ι]
@@ -85,8 +90,8 @@ private lemma genericToCompl_ι :
     genericToCompl M I hC ≫ Scheme.Opens.ι I.support.compl = M.genericι :=
   IsOpenImmersion.lift_fac _ _ _
 
-/-- The generic fibre `C` of `M`, lifted to the blowup through the open `X ∖ V(I)` over which the
-blowup is an isomorphism. -/
+/-- The generic fibre {lean}`C` of {lean}`M`, lifted to the blowup through the open
+$`X \setminus V(I)` over which the blowup is an isomorphism. -/
 private def genericLift : C ⟶ I.blowup :=
   I.blowupLift M.genericι (by
     have h : I.comap M.genericι = ⊤ := (I.comap_eq_top_iff _).mpr
@@ -94,7 +99,8 @@ private def genericLift : C ⟶ I.blowup :=
     rw [h]
     exact Scheme.IdealSheafData.isEffectiveCartier_top C)
 
-/-- The generic fibre `C` of `M` is the pullback of the blowup along the inclusion `C ⟶ X`. -/
+/-- The generic fibre {lean}`C` of {lean}`M` is the pullback of the blowup along the inclusion
+$`C \longrightarrow X`. -/
 private lemma isPullback_genericLift :
     IsPullback (genericLift M I hC) (𝟙 C) I.blowupToBase M.genericι := by
   -- Over `X ∖ V(I)` the blowup is an isomorphism, and `C` lies over `X ∖ V(I)`.
@@ -106,20 +112,21 @@ private lemma isPullback_genericLift :
   rwa [I.eq_comp_inv_blowupToBase_restrict_compl_support (genericLift M I hC)
     (genericToCompl M I hC) (by simp [genericLift, genericToCompl_ι])]
 
-/-- The generic fibre of the blowup, over the fraction field, is `C`. -/
+/-- The generic fibre of the blowup, over the fraction field, is {lean}`C`. -/
 private lemma isPullback_genericLift_toBase :
     IsPullback (genericLift M I hC) toK (I.blowupToBase ≫ M.toBase)
       (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
   simpa using (isPullback_genericLift M I hC).paste_vert M.isPullback_genericι
 
-/-- The identification of the generic fibre of the blowup of the total space of `M` along `I`
-with `C`, when the support of `I` does not meet the generic fibre. -/
+/-- The identification of the generic fibre of the blowup of the total space of {lean}`M` along
+{lean}`I` with {lean}`C`, when the support of {lean}`I` does not meet the generic fibre. -/
 def blowupGenericFiberIso : genericFiber R K (I.blowupToBase ≫ M.toBase) ≅ Over.mk toK :=
   Over.isoMk (isPullback_genericLift_toBase M I hC).isoPullback.symm (by simp)
 
-/-- **The blowup of a model in a centre of its special fibre.** For an ideal sheaf `I` on the total
-space of `M` whose support does not meet the generic fibre, the blowup of the total space along `I`
-is a model of `C`, with structure morphism through the blowup morphism. -/
+/-- *The blowup of a model in a centre of its special fibre.* For an ideal sheaf {lean}`I` on the
+total space of {lean}`M` whose support does not meet the generic fibre, the blowup of the total
+space along {lean}`I` is a model of {lean}`C`, with structure morphism through the blowup morphism.
+-/
 abbrev blowup : Model R K C toK where
   total := I.blowup
   toBase := I.blowupToBase ≫ M.toBase
@@ -152,8 +159,8 @@ instance isProper_blowup [hM : M.IsProper] : (M.blowup I hC).IsProper := by
   rw [Model.IsProper, blowup_toBase]
   infer_instance
 
-/-- On generic fibres, the blowup morphism is the identity of `C`: the generic fibre of the
-blowup model maps to that of `M` by the identity. -/
+/-- On generic fibres, the blowup morphism is the identity of {lean}`C`: the generic fibre of the
+blowup model maps to that of {lean}`M` by the identity. -/
 @[reassoc (attr := simp)]
 lemma genericι_blowupToBase :
     (M.blowup I hC).genericι ≫ I.blowupToBase = M.genericι := by
@@ -163,8 +170,8 @@ lemma genericι_blowupToBase :
   rw [h]
   exact I.blowupLift_blowupToBase _ _
 
-/-- **The blowup morphism of models.** The blowup morphism `Bl_I X ⟶ X` is a morphism from the
-blowup model to `M`. -/
+/-- *The blowup morphism of models.* The blowup morphism $`\operatorname{Bl}_I X \to X` is a
+morphism from the blowup model to {lean}`M`. -/
 def blowupHom : M.blowup I hC ⟶ M where
   hom := I.blowupToBase
   overBase := (rfl)
@@ -175,16 +182,16 @@ def blowupHom : M.blowup I hC ⟶ M where
 lemma blowupHom_hom : (M.blowupHom I hC).hom = I.blowupToBase :=
   (rfl)
 
-/-- The blowup morphism of models is an isomorphism exactly when the centre `V(I)` is already an
-effective Cartier divisor on the total space of `M`. -/
+/-- The blowup morphism of models is an isomorphism exactly when the centre $`V(I)` is already an
+effective Cartier divisor on the total space of {lean}`M`. -/
 theorem isIso_blowupHom_iff : IsIso (M.blowupHom I hC) ↔ I.IsEffectiveCartier := by
   rw [isIso_iff_isIso_hom, blowupHom_hom, I.isIso_blowupToBase_iff]
 
 variable {M I hC} {N : Model R K C toK}
 
-/-- **The universal property of the blowup model: the lift.** A morphism of models `f : N ⟶ M`
-along which the centre `V(I)` pulls back to an effective Cartier divisor factors through the
-blowup model. -/
+/-- *The universal property of the blowup model: the lift.* A morphism of models
+$`f : N \longrightarrow M` along which the centre $`V(I)` pulls back to an effective Cartier divisor
+factors through the blowup model. -/
 def blowupLift (f : N ⟶ M) (hf : (I.comap f.hom).IsEffectiveCartier) :
     N ⟶ M.blowup I hC where
   hom := I.blowupLift f.hom hf
@@ -208,14 +215,14 @@ lemma blowupLift_hom (f : N ⟶ M) (hf : (I.comap f.hom).IsEffectiveCartier) :
     (blowupLift (hC := hC) f hf).hom = I.blowupLift f.hom hf :=
   (rfl)
 
-/-- The lift to the blowup model is a morphism over `M`. -/
+/-- The lift to the blowup model is a morphism over {lean}`M`. -/
 @[reassoc (attr := simp)]
 lemma blowupLift_blowupHom (f : N ⟶ M) (hf : (I.comap f.hom).IsEffectiveCartier) :
     blowupLift (hC := hC) f hf ≫ M.blowupHom I hC = f :=
   Hom.ext (by simp)
 
-/-- **The universal property of the blowup model: uniqueness.** Every morphism of models to the
-blowup model lifting `f` is the lift `blowupLift`. -/
+/-- *The universal property of the blowup model: uniqueness.* Every morphism of models to the
+blowup model lifting {lean}`f` is the lift {name}`blowupLift`. -/
 theorem eq_blowupLift {f : N ⟶ M} (hf : (I.comap f.hom).IsEffectiveCartier)
     {g : N ⟶ M.blowup I hC} (hg : g ≫ M.blowupHom I hC = f) : g = blowupLift f hf := by
   refine Hom.ext (I.eq_blowupLift hf ?_)

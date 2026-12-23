@@ -7,58 +7,65 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Iso
 public import TauCeti.AlgebraicGeometry.Curves.Node.DualGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting the dual graph of a prestable curve along an isomorphism
 
-Let `e : X ≅ Y` be an isomorphism of prestable curves over a field `K`, compatible with the
-structure morphisms to `Spec K`. Then `e` lifts to an isomorphism `e^ν : X^ν ≅ Y^ν` of the blowups
-along the singular subschemes, lying over `e` (`AlgebraicGeometry.Scheme.singularLocusBlowupIso`).
+Let $`e : X \cong Y` be an isomorphism of prestable curves over a field $`K`, compatible with the
+structure morphisms to $`\operatorname{Spec} K`. Then $`e` lifts to an isomorphism
+$`e^{\nu} : X^{\nu} \cong Y^{\nu}` of the blowups along the singular subschemes, lying over $`e`
+({name}`AlgebraicGeometry.Scheme.singularLocusBlowupIso`).
 
-Over a separably closed field, `e^ν` and `e` then induce an isomorphism of the dual graphs
-`AlgebraicGeometry.Scheme.dualGraph` of `X` and `Y`, for markings at smooth points that `e`
-carries to each other (`AlgebraicGeometry.Scheme.dualGraphIsoOfIso`):
+Over a separably closed field, $`e^{\nu}` and $`e` then induce an isomorphism of the dual graphs
+{name}`AlgebraicGeometry.Scheme.dualGraph` of $`X` and $`Y`, for markings at smooth points that $`e`
+carries to each other ({forward}`AlgebraicGeometry.Scheme.dualGraphIsoOfIso`):
 
-* a component `v` of `X^ν` goes to its image `e^ν(v)`, a component of `Y^ν`;
-* a node `x` of `X` goes to the node `e(x)` of `Y`, and the two points of `X^ν` over `x` go to
-  the two points of `Y^ν` over `e(x)`, possibly in the opposite order;
-* `e^ν` restricts to an isomorphism over `K` of a component of `X^ν` onto its image, so the genera
-  agree (`TauCeti.AlgebraicGeometry.genus_eq_of_isIso`);
-* the point of `X^ν` over a marking goes to the point of `Y^ν` over the corresponding marking.
+* a component $`v` of $`X^{\nu}` goes to its image $`e^{\nu}(v)`, a component of $`Y^{\nu}`;
+* a node $`x` of $`X` goes to the node $`e(x)` of $`Y`, and the two points of $`X^{\nu}` over $`x`
+  go to the two points of $`Y^{\nu}` over $`e(x)`, possibly in the opposite order;
+* $`e^{\nu}` restricts to an isomorphism over $`K` of a component of $`X^{\nu}` onto its image, so
+  the genera agree ({name}`TauCeti.AlgebraicGeometry.genus_eq_of_isIso`);
+* the point of $`X^{\nu}` over a marking goes to the point of $`Y^{\nu}` over the corresponding
+  marking.
 
-Since the components of `Y^ν` correspond to those of `X^ν` through `e^ν` and `e^ν` lies over `e`,
-a morphism `f` out of `Y` is constant on the image in `Y` of the component `e^ν(v)` exactly when
-`e ≫ f` is constant on the image in `X` of `v`
-(`AlgebraicGeometry.Scheme.image_blowupToBase_comp_dualGraphIsoOfIso_vertexEquiv`). This is what
-the invariance of the stability of a prestable map under isomorphisms needs.
+Since the components of $`Y^{\nu}` correspond to those of $`X^{\nu}` through $`e^{\nu}` and
+$`e^{\nu}` lies over $`e`, a morphism $`f` out of $`Y` is constant on the image in $`Y` of the
+component $`e^{\nu}(v)` exactly when $`e \gg f` is constant on the image in $`X` of $`v`
+({forward}`AlgebraicGeometry.Scheme.image_blowupToBase_comp_dualGraphIsoOfIso_vertexEquiv`). This is
+what the invariance of the stability of a prestable map under isomorphisms needs.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.dualGraphIsoOfIso`: the isomorphism of dual graphs induced by an
-  isomorphism of prestable curves over a separably closed field matching the markings.
+* {forward}`AlgebraicGeometry.Scheme.dualGraphIsoOfIso`: the isomorphism of dual graphs induced by
+  an isomorphism of prestable curves over a separably closed field matching the markings.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.coe_dualGraphVertexEquiv_dualGraphIsoOfIso_vertexEquiv` and
-  `AlgebraicGeometry.Scheme.dualGraphEdgeEquiv_dualGraphIsoOfIso_edgeEquiv`: the isomorphism of
-  dual graphs maps a component to its image and a node to its image.
-* `AlgebraicGeometry.Scheme.image_blowupToBase_comp_dualGraphIsoOfIso_vertexEquiv`: the image of a
-  component under a morphism out of `Y` is the image of the corresponding component of `X` under
-  its composite with `e`.
-* `AlgebraicGeometry.Scheme.dualGraphIsoOfIso_refl`,
-  `AlgebraicGeometry.Scheme.dualGraphIsoOfIso_symm` and
-  `AlgebraicGeometry.Scheme.dualGraphIsoOfIso_trans`: the construction is compatible with
+* {forward}`AlgebraicGeometry.Scheme.coe_dualGraphVertexEquiv_dualGraphIsoOfIso_vertexEquiv` and
+  {forward}`AlgebraicGeometry.Scheme.dualGraphEdgeEquiv_dualGraphIsoOfIso_edgeEquiv`: the
+  isomorphism of dual graphs maps a component to its image and a node to its image.
+* {forward}`AlgebraicGeometry.Scheme.image_blowupToBase_comp_dualGraphIsoOfIso_vertexEquiv`: the
+  image of a component under a morphism out of $`Y` is the image of the corresponding component of
+  $`X` under its composite with $`e`.
+* {forward}`AlgebraicGeometry.Scheme.dualGraphIsoOfIso_refl`,
+  {forward}`AlgebraicGeometry.Scheme.dualGraphIsoOfIso_symm` and
+  {forward}`AlgebraicGeometry.Scheme.dualGraphIsoOfIso_trans`: the construction is compatible with
   identities, inverses and composites.
 
 ## References
 
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*,
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_,
   Chapter X, Section 2, for the dual graph of a pointed nodal curve and its isomorphisms.
 * The constructions and arguments follow mo271's
   https://github.com/TauCetiProject/TauCeti/pull/42297 and
-  https://github.com/TauCetiProject/TauCeti/pull/42356, which transport a different dual graph of
-  a nodal curve along isomorphisms (`dualGraphIsoOfIso`, `blowupSingularLocusMap`, and the genus
-  comparison).
+  https://github.com/TauCetiProject/TauCeti/pull/42356, which transport a different dual graph of a
+  nodal curve along isomorphisms
+  ({forward (full := AlgebraicGeometry.Scheme.dualGraphIsoOfIso)}`dualGraphIsoOfIso`,
+  {forward (full := AlgebraicGeometry.Scheme.blowupSingularLocusMap)}`blowupSingularLocusMap`, and
+  the genus comparison).
 -/
 
 public section
@@ -78,7 +85,7 @@ variable {K : Type u} [Field K] {X Y : Scheme.{u}} [X.Over (Spec (.of K))] [Y.Ov
 /-! ### Components and nodes -/
 
 /-- The bijection of irreducible components of the blowups induced by
-`singularLocusBlowupIso`: a component goes to its image. -/
+{name}`singularLocusBlowupIso`: a component goes to its image. -/
 private def blowupComponentsEquiv :
     irreducibleComponents (X.singularLocus K).blowup ≃
       irreducibleComponents (Y.singularLocus K).blowup :=
@@ -94,7 +101,7 @@ private theorem blowupComponentsEquiv_irreducibleComponentOf (b : (X.singularLoc
       (existsUnique_mem_irreducibleComponents_of_unique_minimalPrime_stalk _)
 
 include he in
-/-- An isomorphism of prestable curves over `K` matches their smooth loci. -/
+/-- An isomorphism of prestable curves over {lean}`K` matches their smooth loci. -/
 private theorem iso_hom_mem_smoothLocus_iff (x : X) :
     e.hom x ∈ (Y ↘ Spec (.of K)).smoothLocus ↔ x ∈ (X ↘ Spec (.of K)).smoothLocus := by
   rw [← Scheme.Hom.mem_preimage, Scheme.Hom.preimage_smoothLocus_eq]
@@ -106,8 +113,8 @@ private def nodeEquiv :
   (Scheme.homeoOfIso e).toEquiv.subtypeEquiv fun x ↦
     not_congr (iso_hom_mem_smoothLocus_iff e he x).symm
 
-/-- Corresponding components of the blowups have the same genus: `singularLocusBlowupIso`
-restricts to an isomorphism between them over `K`. -/
+/-- Corresponding components of the blowups have the same genus: {name}`singularLocusBlowupIso`
+restricts to an isomorphism between them over {lean}`K`. -/
 private theorem genus_blowupComponent_blowupComponentsEquiv
     (v : irreducibleComponents (X.singularLocus K).blowup) :
     (Y.blowupComponent (blowupComponentsEquiv e he v)).toScheme.genus K =
@@ -126,8 +133,8 @@ private theorem genus_blowupComponent_blowupComponentsEquiv
 
 variable [IsSepClosed K]
 
-/-- The point of the blowup of `X` over a node, on a given branch, goes to a point of the blowup
-of `Y` over the image node. -/
+/-- The point of the blowup of {lean}`X` over a node, on a given branch, goes to a point of the
+blowup of {lean}`Y` over the image node. -/
 private theorem exists_singularLocusBlowupIso_hom_branchPointEquiv
     (x : ↥(((X ↘ Spec (.of K)).smoothLocus : Set X)ᶜ)) (i : Fin 2) :
     ∃ j, (singularLocusBlowupIso e he).hom (X.branchPointEquiv x i) =
@@ -139,13 +146,13 @@ variable {ι : Type v} (p : ι → (X ↘ Spec (.of K)).smoothLocus)
   (q : ι → (Y ↘ Spec (.of K)).smoothLocus)
 
 /-- The bijection of vertices of the dual graphs induced by an isomorphism of prestable curves:
-a component of the blowup of `X` goes to its image in the blowup of `Y`. -/
+a component of the blowup of {lean}`X` goes to its image in the blowup of {lean}`Y`. -/
 private def vertexEquivOfIso : (X.dualGraph p).Vertex ≃ (Y.dualGraph q).Vertex :=
   (X.dualGraphVertexEquiv p).trans ((blowupComponentsEquiv e he).trans
     (Y.dualGraphVertexEquiv q).symm)
 
 /-- The bijection of edges of the dual graphs induced by an isomorphism of prestable curves: a
-node of `X` goes to its image in `Y`. -/
+node of {lean}`X` goes to its image in {lean}`Y`. -/
 private def edgeEquivOfIso : (X.dualGraph p).Edge ≃ (Y.dualGraph q).Edge :=
   (X.dualGraphEdgeEquiv p).trans ((nodeEquiv e he).trans (Y.dualGraphEdgeEquiv q).symm)
 
@@ -187,8 +194,8 @@ private theorem genus_vertexEquivOfIso (v : (X.dualGraph p).Vertex) :
   rw [Equiv.apply_symm_apply]
   exact genus_blowupComponent_blowupComponentsEquiv e he _
 
-/-- The bijection of vertices matches the components carrying the markings, when `e` carries
-each marking of `X` to the corresponding marking of `Y`. -/
+/-- The bijection of vertices matches the components carrying the markings, when {lean}`e` carries
+each marking of {lean}`X` to the corresponding marking of {lean}`Y`. -/
 private theorem vertexEquivOfIso_marking (hpq : ∀ i, e.hom (p i : X) = q i) (i : ι) :
     vertexEquivOfIso e he p q ((X.dualGraph p).marking i) = (Y.dualGraph q).marking i := by
   obtain ⟨b, hb⟩ := X.surjective_blowupToBase_singularLocus (K := K)
@@ -198,12 +205,13 @@ private theorem vertexEquivOfIso_marking (hpq : ∀ i, e.hom (p i : X) = q i) (i
     Equiv.symm_apply_eq, Y.dualGraphVertexEquiv_marking q i
       (by rw [blowupToBase_singularLocusBlowupIso_hom_apply e he, hb, hpq])]
 
-/-- **The dual graph is invariant under isomorphism.** An isomorphism `e : X ≅ Y` of prestable
-curves over a separably closed field `K`, compatible with the structure morphisms and carrying the
-markings `p` of `X` to the markings `q` of `Y`, induces an isomorphism of their dual graphs. A
-component of the blowup of `X` goes to its image under `singularLocusBlowupIso`
-(`coe_dualGraphVertexEquiv_dualGraphIsoOfIso_vertexEquiv`) and a node of `X` goes to its image
-under `e` (`dualGraphEdgeEquiv_dualGraphIsoOfIso_edgeEquiv`). -/
+/-- *The dual graph is invariant under isomorphism.* An isomorphism $`e : X \cong Y` of prestable
+curves over a separably closed field {lean}`K`, compatible with the structure morphisms and carrying
+the markings {lean}`p` of {lean}`X` to the markings {lean}`q` of {lean}`Y`, induces an isomorphism
+of their dual graphs. A component of the blowup of {lean}`X` goes to its image under
+{name}`singularLocusBlowupIso` ({forward}`coe_dualGraphVertexEquiv_dualGraphIsoOfIso_vertexEquiv`)
+and a node of {lean}`X` goes to its image under {lean}`e`
+({forward}`dualGraphEdgeEquiv_dualGraphIsoOfIso_edgeEquiv`). -/
 def dualGraphIsoOfIso (hpq : ∀ i, e.hom (p i : X) = q i) :
     (X.dualGraph p).Iso (Y.dualGraph q) where
   vertexEquiv := vertexEquivOfIso e he p q
@@ -214,8 +222,8 @@ def dualGraphIsoOfIso (hpq : ∀ i, e.hom (p i : X) = q i) :
 
 variable (hpq : ∀ i, e.hom (p i : X) = q i)
 
-/-- The isomorphism of dual graphs carries a component of the blowup of `X` to its image under
-`singularLocusBlowupIso`. -/
+/-- The isomorphism of dual graphs carries a component of the blowup of {lean}`X` to its image under
+{name}`singularLocusBlowupIso`. -/
 @[simp]
 theorem coe_dualGraphVertexEquiv_dualGraphIsoOfIso_vertexEquiv (v : (X.dualGraph p).Vertex) :
     (Y.dualGraphVertexEquiv q ((dualGraphIsoOfIso e he p q hpq).vertexEquiv v) :
@@ -223,18 +231,18 @@ theorem coe_dualGraphVertexEquiv_dualGraphIsoOfIso_vertexEquiv (v : (X.dualGraph
       (singularLocusBlowupIso e he).hom '' (X.dualGraphVertexEquiv p v) := by
   simp [dualGraphIsoOfIso, vertexEquivOfIso, blowupComponentsEquiv]
 
-/-- The isomorphism of dual graphs carries a node of `X` to its image under `e`. -/
+/-- The isomorphism of dual graphs carries a node of {lean}`X` to its image under {lean}`e`. -/
 @[simp]
 theorem dualGraphEdgeEquiv_dualGraphIsoOfIso_edgeEquiv (x : (X.dualGraph p).Edge) :
     (Y.dualGraphEdgeEquiv q ((dualGraphIsoOfIso e he p q hpq).edgeEquiv x) : Y) =
       e.hom (X.dualGraphEdgeEquiv p x) := by
   simp [dualGraphIsoOfIso, edgeEquivOfIso, nodeEquiv]
 
-/-- The image of the component of the blowup of `Y` corresponding to a vertex `v`, under the
-blowup morphism followed by a morphism `f` out of `Y`, is the image of the component `v` of the
-blowup of `X` under the blowup morphism followed by `e ≫ f`. In particular `f` is constant on the
-image in `Y` of the component corresponding to `v` exactly when `e ≫ f` is constant on the image
-in `X` of `v`. -/
+/-- The image of the component of the blowup of {lean}`Y` corresponding to a vertex {lean}`v`, under
+the blowup morphism followed by a morphism {lean}`f` out of {lean}`Y`, is the image of the component
+{lean}`v` of the blowup of {lean}`X` under the blowup morphism followed by $`e \gg f`. In particular
+{lean}`f` is constant on the image in {lean}`Y` of the component corresponding to {lean}`v` exactly
+when $`e \gg f` is constant on the image in {lean}`X` of {lean}`v`. -/
 theorem image_blowupToBase_comp_dualGraphIsoOfIso_vertexEquiv {Z : Scheme.{u}} (f : Y ⟶ Z)
     (v : (X.dualGraph p).Vertex) :
     ((Y.singularLocus K).blowupToBase ≫ f) ''
@@ -260,8 +268,8 @@ theorem dualGraphIsoOfIso_refl :
     simp
 
 /-- The isomorphism of dual graphs induced by the inverse isomorphism is the inverse. The
-compatibility of `e.symm` with the structure morphisms and the markings is derived from `he` and
-`hpq`. -/
+compatibility of {lean}`e.symm` with the structure morphisms and the markings is derived from
+{lean}`he` and {lean}`hpq`. -/
 theorem dualGraphIsoOfIso_symm :
     dualGraphIsoOfIso e.symm (by rw [Iso.symm_hom, Iso.inv_comp_eq, he]) q p
         (fun i ↦ by rw [Iso.symm_hom, ← hpq, Scheme.hom_inv_apply]) =
@@ -279,8 +287,8 @@ theorem dualGraphIsoOfIso_symm :
     rw [Iso.symm_hom, Scheme.inv_hom_apply]
 
 /-- The isomorphism of dual graphs induced by a composite of isomorphisms is the composite. The
-compatibility of `e ≪≫ e'` with the structure morphisms and the markings is derived from those of
-`e` and `e'`. -/
+compatibility of $`e \ll\gg e'` with the structure morphisms and the markings is derived from those
+of {lean}`e` and {lean}`e'`. -/
 theorem dualGraphIsoOfIso_trans {Z : Scheme.{u}} [Z.Over (Spec (.of K))]
     [PrestableFamily (Z ↘ Spec (.of K))] (e' : Y ≅ Z)
     (he' : e'.hom ≫ Z ↘ Spec (.of K) = Y ↘ Spec (.of K))

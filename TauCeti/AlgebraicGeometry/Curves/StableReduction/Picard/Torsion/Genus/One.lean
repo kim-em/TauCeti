@@ -11,18 +11,20 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Contractio
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Torsion.Bound
 import Mathlib.RingTheory.Int.Basic
 
+set_option doc.verso true
+
 /-!
 # Prime torsion of genus-one numerical types
 
-For every numerical type of arithmetic genus one and every prime `ℓ > 6`, the numerical
-Picard group has at most one dimension of `ℓ`-torsion. For a minimal type, the bound is its
-topological genus: in particular a tree has no such torsion.
+For every numerical type of arithmetic genus one and every prime $`\mathcal{l} > 6`, the numerical
+Picard group has at most one dimension of $`\mathcal{l}`-torsion. For a minimal type, the bound is
+its topological genus: in particular a tree has no such torsion.
 
 The genus-one classification supplies common divisors of the multiplicities and weights,
 with quotients at most six and four. Dividing these common factors changes neither the
 weighted Picard group nor the intersection graph. The existing graph torsion bound then
 applies. This is a uniform estimate: no coprimality with the original multiplicities or
-weights is assumed. Nonminimal types reduce to minimal ones by contracting `(-1)`-indices.
+weights is assumed. Nonminimal types reduce to minimal ones by contracting $`(-1)`-indices.
 
 ## References
 
@@ -38,7 +40,7 @@ universe u
 
 variable {T : NumericalType.{u}}
 
-/-- A prime greater than four divides no intersection at adjacent `(-2)`-indices
+/-- A prime greater than four divides no intersection at adjacent $`(-2)`-indices
 when all component weights are at most four. -/
 private lemma not_dvd_intersection_of_small_weights (ℓ : ℕ) [Fact ℓ.Prime]
     (hℓ : 4 < ℓ) (hw : ∀ i, (T.weight i : ℕ) ≤ 4)

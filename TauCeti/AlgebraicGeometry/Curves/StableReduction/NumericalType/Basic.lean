@@ -14,83 +14,90 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical types and their signed genus
 
-A **numerical type** is the combinatorial shadow of the special fibre of a proper regular model
+A *numerical type* is the combinatorial shadow of the special fibre of a proper regular model
 of a curve over a discrete valuation ring: a finite nonempty set of components carrying
-multiplicities `mᵢ`, weights `wᵢ` (the degrees of the constant fields of the components over the
-residue field) and genera `gᵢ`, together with a symmetric matrix of intersection numbers
-`A = (aᵢⱼ)` whose off-diagonal entries are nonnegative, whose associated graph is connected,
-which is killed by the multiplicity vector, and whose `i`-th row is divisible by `wᵢ`.
+multiplicities $`m_i`, weights $`w_i` (the degrees of the constant fields of the components over the
+residue field) and genera $`g_i`, together with a symmetric matrix of intersection numbers
+$`A = (a_{ij})` whose off-diagonal entries are nonnegative, whose associated graph is connected,
+which is killed by the multiplicity vector, and whose $`i`-th row is divisible by $`w_i`.
 
 This file introduces that structure, its positivity and connectedness API, its reindexing along
 an equivalence of component sets, equivalences of numerical types, and its signed genus
 
-`g(T) = 1 + ∑ᵢ mᵢ (wᵢ (gᵢ - 1) - aᵢᵢ / 2)`.
+$`g(T) = 1 + \sum_i m_i (w_i (g_i - 1) - a_{ii} / 2)`.
 
-The arithmetic subtlety in the genus formula is that the individual half-diagonals `aᵢᵢ / 2` need
-not be integers, so the halving may only be performed once, on the whole sum. That this is
-legitimate is `TauCeti.NumericalType.even_sum_multiplicity_mul_diagonal`: pairing the fibre
-relation against the multiplicity vector gives `∑ᵢⱼ mᵢ mⱼ aᵢⱼ = 0`, and for a symmetric integer
-matrix that forces `∑ᵢ mᵢ aᵢᵢ` to be even
-(`Matrix.IsSymm.even_sum_mul_diag_of_dotProduct_mulVec_eq_zero`).
+The arithmetic subtlety in the genus formula is that the individual half-diagonals $`a_{ii} / 2`
+need not be integers, so the halving may only be performed once, on the whole sum. That this is
+legitimate is {forward}`TauCeti.NumericalType.even_sum_multiplicity_mul_diagonal`: pairing the fibre
+relation against the multiplicity vector gives $`\sum_{i,j} m_i m_j a_{ij} = 0`, and for a symmetric
+integer matrix that forces $`\sum_i m_i a_{ii}` to be even
+({name}`Matrix.IsSymm.even_sum_mul_diag_of_dotProduct_mulVec_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.NumericalType`: the structure described above, following
+* {forward}`TauCeti.NumericalType`: the structure described above, following
   [Stacks, Tag 0C6Z](https://stacks.math.columbia.edu/tag/0C6Z).
-* `TauCeti.NumericalType.Adj`: the adjacency relation `i ≠ j ∧ 0 < aᵢⱼ` whose reflexive
-  transitive closure the connectedness axiom requires to be total.
-* `TauCeti.NumericalType.reindex`: the numerical type obtained by transporting the component set
-  along an equivalence.
-* `TauCeti.NumericalType.Equiv`: an equivalence of numerical types, a bijection of component sets
-  matching all of their data, with its identity, inverse and composite.
-* `TauCeti.NumericalType.arithmeticGenus`: the signed genus, valued in `ℤ`.
+* {forward}`TauCeti.NumericalType.Adj`: the adjacency relation $`i \ne j \land 0 < a_{ij}` whose
+  reflexive transitive closure the connectedness axiom requires to be total.
+* {forward}`TauCeti.NumericalType.reindex`: the numerical type obtained by transporting the
+  component set along an equivalence.
+* {forward}`TauCeti.NumericalType.Equiv`: an equivalence of numerical types, a bijection of
+  component sets matching all of their data, with its identity, inverse and composite.
+* {forward}`TauCeti.NumericalType.arithmeticGenus`: the signed genus, valued in $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.NumericalType.even_sum_multiplicity_mul_diagonal`: `∑ᵢ mᵢ aᵢᵢ` is even, which is what
-  makes the halving in the genus formula exact, and
-  `TauCeti.NumericalType.two_mul_arithmeticGenus`, the resulting division-free form of that
+* {forward}`TauCeti.NumericalType.even_sum_multiplicity_mul_diagonal`: $`\sum_i m_i a_{ii}` is even,
+  which is what makes the halving in the genus formula exact, and
+  {forward}`TauCeti.NumericalType.two_mul_arithmeticGenus`, the resulting division-free form of that
   formula.
-* `TauCeti.NumericalType.intersection_self_nonpos` and
-  `TauCeti.NumericalType.intersection_self_neg`: self-intersections are nonpositive, and are
-  negative as soon as there is more than one component.
-* `TauCeti.NumericalType.multiplicity_mul_intersection_le` and
-  `TauCeti.NumericalType.multiplicity_mul_weight_le_of_pos`: the data at a neighbour of a
+* {forward}`TauCeti.NumericalType.intersection_self_nonpos` and
+  {forward}`TauCeti.NumericalType.intersection_self_neg`: self-intersections are nonpositive, and
+  are negative as soon as there is more than one component.
+* {forward}`TauCeti.NumericalType.multiplicity_mul_intersection_le` and
+  {forward}`TauCeti.NumericalType.multiplicity_mul_weight_le_of_pos`: the data at a neighbour of a
   component are bounded by its weighted self-intersection
   ([Stacks, Tag 0C9U](https://stacks.math.columbia.edu/tag/0C9U)).
-* `TauCeti.NumericalType.intersection_eq_zero_of_card_eq_one` and
-  `TauCeti.NumericalType.arithmeticGenus_of_card_eq_one`: a numerical type with a single
-  component has zero intersection matrix and signed genus `1 + mᵢwᵢ(gᵢ - 1)`
+* {forward}`TauCeti.NumericalType.intersection_eq_zero_of_card_eq_one` and
+  {forward}`TauCeti.NumericalType.arithmeticGenus_of_card_eq_one`: a numerical type with a single
+  component has zero intersection matrix and signed genus $`1 + m_iw_i(g_i - 1)`
   ([Stacks, Tag 0C73](https://stacks.math.columbia.edu/tag/0C73)).
-* `TauCeti.NumericalType.exists_mem_notMem_adj`: every nonempty proper set of components meets
-  its complement, the no-disconnected-cut form in which
-  [Stacks, Tag 0C6Z](https://stacks.math.columbia.edu/tag/0C6Z) states the connectedness
-  condition.
-* `TauCeti.NumericalType.arithmeticGenus_reindex`: the signed genus does not depend on the chosen
-  indexing of the components.
-* `TauCeti.NumericalType.nonempty_equiv_iff`: two numerical types are equivalent exactly when
-  one is a reindexing of the other, and `TauCeti.NumericalType.Equiv.arithmeticGenus_eq`:
-  equivalent numerical types have the same signed genus.
+* {forward}`TauCeti.NumericalType.exists_mem_notMem_adj`: every nonempty proper set of components
+  meets its complement, the no-disconnected-cut form in which [Stacks, Tag
+  0C6Z](https://stacks.math.columbia.edu/tag/0C6Z) states the connectedness condition.
+* {forward}`TauCeti.NumericalType.arithmeticGenus_reindex`: the signed genus does not depend on the
+  chosen indexing of the components.
+* {forward}`TauCeti.NumericalType.nonempty_equiv_iff`: two numerical types are equivalent exactly
+  when one is a reindexing of the other, and
+  {forward}`TauCeti.NumericalType.Equiv.arithmeticGenus_eq`: equivalent numerical types have the
+  same signed genus.
 
 ## Implementation notes
 
-Abstract numerical types can have negative genus, so `arithmeticGenus` lands in `ℤ` rather than
-`ℕ`; the genus-zero variant of `twoComponentWeightTwoExample` in `Picard/WeightedExample.lean`
-has genus `-1`. Nor may the halving be distributed over the sum: `oddDiagonalExample` has odd
-diagonal entries.
+Abstract numerical types can have negative genus, so
+{forward (full := TauCeti.NumericalType.arithmeticGenus)}`arithmeticGenus` lands in $`\mathbb{Z}`
+rather than $`\mathbb{N}`; the genus-zero variant of
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.WeightedExample")}`TauCeti.NumericalType.twoComponentWeightTwoExample`
+in {module -checked}`TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.WeightedExample` has
+genus $`-1`. Nor may the halving be distributed over the sum:
+{forward}`TauCeti.NumericalType.oddDiagonalExample` has odd diagonal entries.
 
-Symmetry of the intersection matrix is recorded through Mathlib's `Matrix.IsSymm` rather than as
-a bare pointwise equation, so that a reindexed matrix inherits it from `Matrix.IsSymm.submatrix`.
+Symmetry of the intersection matrix is recorded through Mathlib's {name}`Matrix.IsSymm` rather than
+as a bare pointwise equation, so that a reindexed matrix inherits it from
+{name}`Matrix.IsSymm.submatrix`.
 
-The no-disconnected-cut criterion in the other direction, which is what discharges the `connected`
-field when a numerical type is built, has to be available before the type exists, so it is stated
-for a bare matrix:
-`Matrix.forall_reflTransGen_ne_and_pos_iff` in `TauCeti.LinearAlgebra.Matrix.Connected`, which
-this file re-exports.
+The no-disconnected-cut criterion in the other direction, which is what discharges the
+{forward (full := TauCeti.NumericalType.connected)}`connected` field when a numerical type is built,
+has to be available before the type exists, so it is stated for a bare matrix:
+{name}`Matrix.forall_reflTransGen_ne_and_pos_iff` in
+{module}`TauCeti.LinearAlgebra.Matrix.Connected`, which this file re-exports.
 -/
 
 public section
@@ -104,10 +111,13 @@ universe u v w x
 /-- A numerical type, in the sense of
 [Stacks, Tag 0C6Z](https://stacks.math.columbia.edu/tag/0C6Z).
 
-`multiplicity i` and `weight i` are the multiplicity of the `i`-th component of the special fibre
-of a proper regular model and the degree of its constant field over the residue field, and
-`genus i` is its arithmetic genus over that constant field, not the genus of its normalization.
-The matrix `intersection` records the intersection numbers of the components. -/
+{forward_lean (ns := TauCeti.NumericalType.Adj)}`multiplicity i` and
+{forward_lean (ns := TauCeti.NumericalType.Adj)}`weight i` are the multiplicity of the $`i`-th
+component of the special fibre of a proper regular model and the degree of its constant field over
+the residue field, and {forward_lean (ns := TauCeti.NumericalType.Adj)}`genus i` is its arithmetic
+genus over that constant field, not the genus of its normalization. The matrix
+{forward (full := TauCeti.NumericalType.intersection)}`intersection` records the intersection
+numbers of the components. -/
 structure NumericalType where
   /-- The finite nonempty index set of components. -/
   Component : Type u
@@ -129,7 +139,7 @@ structure NumericalType where
     (fun i j ↦ i ≠ j ∧ 0 < intersection i j) i j
   /-- The whole special fibre meets every component in degree zero. -/
   fiber_relation : ∀ i, ∑ j, (multiplicity j : ℤ) * intersection i j = 0
-  /-- The `i`-th row of the intersection matrix is divisible by the weight of the `i`-th
+  /-- The {lean}`i`-th row of the intersection matrix is divisible by the weight of the {lean}`i`-th
   component. -/
   weight_dvd : ∀ i j, (weight i : ℤ) ∣ intersection i j
   /-- The arithmetic genus of a component over its own constant field. -/
@@ -145,15 +155,17 @@ variable (T : NumericalType.{u})
 lemma intersection_comm (i j : T.Component) : T.intersection i j = T.intersection j i :=
   (T.intersection_isSymm.apply i j).symm
 
-/-- The weight of the `j`-th component divides every intersection number `aᵢⱼ`.
+/-- The weight of the {lean}`j`-th component divides every intersection number $`a_{ij}`.
 
-The axiom `weight_dvd` of a numerical type says that `wⱼ` divides every entry of the `j`-th
-*row*; symmetry of the intersection matrix turns that into divisibility of the `j`-th column. -/
+The axiom {name}`weight_dvd` of a numerical type says that $`w_j` divides every entry of the
+{lean}`j`-th _row_; symmetry of the intersection matrix turns that into divisibility of the
+{lean}`j`-th column. -/
 lemma weight_dvd_intersection (i j : T.Component) : (T.weight j : ℤ) ∣ T.intersection i j := by
   rw [T.intersection_comm]
   exact T.weight_dvd j i
 
-/-- A component `i` that does not meet `k` differs from every component `l` that does. -/
+/-- A component {lean}`i` that does not meet {lean}`k` differs from every component {lean}`l` that
+does. -/
 lemma ne_of_intersection_eq_zero_of_pos {i k l : T.Component}
     (hik : T.intersection i k = 0) (hkl : 0 < T.intersection k l) : i ≠ l := by
   rintro rfl
@@ -204,11 +216,11 @@ lemma exists_weight_and_multiplicity_dvd_and_le_of_int_of_equiv (T : NumericalTy
 /-- Two components of a numerical type are adjacent when they are distinct and meet. -/
 def Adj (i j : T.Component) : Prop := i ≠ j ∧ 0 < T.intersection i j
 
-/-- Unfolding of `TauCeti.NumericalType.Adj`. -/
+/-- Unfolding of {name}`TauCeti.NumericalType.Adj`. -/
 @[simp]
 lemma adj_iff {i j : T.Component} : T.Adj i j ↔ i ≠ j ∧ 0 < T.intersection i j := Iff.rfl
 
-/-- The connectedness axiom, phrased with `TauCeti.NumericalType.Adj`. -/
+/-- The connectedness axiom, phrased with {name}`TauCeti.NumericalType.Adj`. -/
 lemma reflTransGen_adj (i j : T.Component) : Relation.ReflTransGen T.Adj i j := T.connected i j
 
 variable {T} in
@@ -303,7 +315,7 @@ lemma exists_intersection_self_eq (h : 1 < Fintype.card T.Component) (i : T.Comp
   rw [hc, Int.toNat_of_nonneg (by omega)]
   ring
 
-/-- A component of self-intersection `-2w` has a nonnegative intersection number only with
+/-- A component of self-intersection $`-2w` has a nonnegative intersection number only with
 other components. -/
 theorem ne_of_intersection_nonneg {i j : T.Component}
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ))) (h : 0 ≤ T.intersection i j) :
@@ -314,8 +326,8 @@ theorem ne_of_intersection_nonneg {i j : T.Component}
 
 /-! ### Bounds at the neighbours of a component -/
 
-/-- The multiplicity-weighted intersection number `mᵢaᵢⱼ` is bounded by the weighted
-self-intersection `mⱼ|aⱼⱼ|` of the second component
+/-- The multiplicity-weighted intersection number $`m_ia_{ij}` is bounded by the weighted
+self-intersection $`m_j|a_{jj}|` of the second component
 ([Stacks, Tag 0C9U](https://stacks.math.columbia.edu/tag/0C9U)). -/
 lemma multiplicity_mul_intersection_le (i j : T.Component) :
     (T.multiplicity i : ℤ) * T.intersection i j ≤
@@ -336,8 +348,8 @@ lemma multiplicity_mul_weight_le_of_pos {i j : T.Component} (hij : 0 < T.interse
   (mul_le_mul_of_nonneg_left (Int.le_of_dvd hij (T.weight_dvd i j))
     (Int.natCast_nonneg _)).trans (T.multiplicity_mul_intersection_le i j)
 
-/-- Two components that meet have intersection number `aᵢⱼ = wᵢα = wⱼβ` for positive integers `α`
-and `β`. -/
+/-- Two components that meet have intersection number $`a_{ij} = w_i\alpha = w_j\beta` for positive
+integers $`\alpha` and $`\beta`. -/
 lemma exists_intersection_eq_weight_mul {i j : T.Component} (h : 0 < T.intersection i j) :
     ∃ α β : ℤ, 0 < α ∧ 0 < β ∧
       T.intersection i j = T.weight i * α ∧ T.intersection i j = T.weight j * β := by
@@ -365,7 +377,7 @@ lemma one_lt_card_of_intersection_self_ne_zero {i : T.Component}
   lt_of_le_of_ne Fintype.card_pos fun h1 ↦
     h (T.intersection_eq_zero_of_card_eq_one h1.symm i i)
 
-/-- Any numerical type in which every component has self-intersection `-2w` has at least two
+/-- Any numerical type in which every component has self-intersection $`-2w` has at least two
 components. -/
 lemma one_lt_card_of_intersection_self_eq
     (hself : ∀ i, T.intersection i i = -(2 * (T.weight i : ℤ))) :
@@ -379,10 +391,10 @@ lemma one_lt_card_of_intersection_self_eq
 
 /-- The multiplicity-weighted sum of the self-intersections of a numerical type is even.
 
-This is what makes the halving in the genus formula exact; the individual terms `mᵢ aᵢᵢ` need not
-be even, as `oddDiagonalExample` shows. The fibre relation says that the intersection matrix kills
-the multiplicity vector, so this is an instance of
-`Matrix.IsSymm.even_sum_mul_diag_of_dotProduct_mulVec_eq_zero`. -/
+This is what makes the halving in the genus formula exact; the individual terms $`m_i a_{ii}` need
+not be even, as {forward}`TauCeti.NumericalType.oddDiagonalExample` shows. The fibre relation says
+that the intersection matrix kills the multiplicity vector, so this is an instance of
+{name}`Matrix.IsSymm.even_sum_mul_diag_of_dotProduct_mulVec_eq_zero`. -/
 lemma even_sum_multiplicity_mul_diagonal :
     Even (∑ i, (T.multiplicity i : ℤ) * T.intersection i i) := by
   exact T.intersection_isSymm.even_sum_mul_diag_of_dotProduct_mulVec_eq_zero
@@ -391,11 +403,11 @@ lemma even_sum_multiplicity_mul_diagonal :
 /-! ### The signed genus -/
 
 /-- The signed genus of a numerical type,
-`g(T) = 1 + ∑ᵢ mᵢ (wᵢ (gᵢ - 1) - aᵢᵢ / 2)`
+$`g(T) = 1 + \sum_i m_i (w_i (g_i - 1) - a_{ii} / 2)`
 (compare [Stacks, Tag 0C71](https://stacks.math.columbia.edu/tag/0C71)).
 
-The halving is performed once, on the whole sum `∑ᵢ mᵢ aᵢᵢ`, which is even by
-`even_sum_multiplicity_mul_diagonal`; the individual half-diagonals need not be integers.
+The halving is performed once, on the whole sum $`\sum_i m_i a_{ii}`, which is even by
+{name}`even_sum_multiplicity_mul_diagonal`; the individual half-diagonals need not be integers.
 Abstract numerical types can have negative genus, so the value is an integer, not a natural
 number. -/
 def arithmeticGenus : ℤ :=
@@ -403,7 +415,7 @@ def arithmeticGenus : ℤ :=
     (∑ i, (T.multiplicity i : ℤ) * T.intersection i i) / 2
 
 /-- The defining formula of the signed genus, with the halving performed once on the whole sum
-`∑ᵢ mᵢ aᵢᵢ`. -/
+$`\sum_i m_i a_{ii}`. -/
 lemma arithmeticGenus_def :
     T.arithmeticGenus =
       1 + (∑ i, (T.multiplicity i : ℤ) * (T.weight i : ℤ) * ((T.genus i : ℤ) - 1)) -
@@ -421,7 +433,7 @@ lemma two_mul_arithmeticGenus :
   rw [arithmeticGenus]
   linarith
 
-/-- The signed genus of a numerical type with a single component `i` is `1 + mᵢwᵢ(gᵢ - 1)`
+/-- The signed genus of a numerical type with a single component {lean}`i` is $`1 + m_iw_i(g_i - 1)`
 ([Stacks, Tag 0C73](https://stacks.math.columbia.edu/tag/0C73)). -/
 lemma arithmeticGenus_of_card_eq_one (h : Fintype.card T.Component = 1) (i : T.Component) :
     T.arithmeticGenus =
@@ -433,7 +445,7 @@ lemma arithmeticGenus_of_card_eq_one (h : Fintype.card T.Component = 1) (i : T.C
     T.intersection_eq_zero_of_card_eq_one h i i]
   simp
 
-/-- At two meeting components of self-intersection `-2w`, the product of the integral
+/-- At two meeting components of self-intersection $`-2w`, the product of the integral
 intersection-to-weight ratios is at most four. -/
 theorem intersection_ratio_mul_le_four {i j : T.Component}
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
@@ -571,7 +583,7 @@ lemma arithmeticGenus_reindex : (T.reindex e).arithmeticGenus = T.arithmeticGenu
 /-- An equivalence of numerical types, in the sense of
 [Stacks, Tag 0C6Z](https://stacks.math.columbia.edu/tag/0C6Z): a bijection of component sets
 matching multiplicities, weights, intersection numbers and genera. Two numerical types are
-equivalent when `Nonempty (T.Equiv T')`. -/
+equivalent when {lean}`Nonempty (T.Equiv T')`. -/
 @[ext]
 structure Equiv (T' : NumericalType.{v}) where
   /-- The underlying bijection of component sets. -/
@@ -600,7 +612,7 @@ def refl : T.Equiv T where
   intersection_apply _ _ := rfl
   genus_apply _ := rfl
 
-/-- The bijection underlying `TauCeti.NumericalType.Equiv.refl` is the identity. -/
+/-- The bijection underlying {name}`TauCeti.NumericalType.Equiv.refl` is the identity. -/
 @[simp]
 lemma refl_toEquiv : (refl : T.Equiv T).toEquiv = _root_.Equiv.refl T.Component := (rfl)
 
@@ -678,7 +690,8 @@ def equivReindex : T.Equiv (T.reindex e) where
   intersection_apply i j := congrArg₂ T.intersection (e.symm_apply_apply i) (e.symm_apply_apply j)
   genus_apply i := congrArg T.genus (e.symm_apply_apply i)
 
-/-- The bijection underlying `TauCeti.NumericalType.equivReindex` is the reindexing equivalence. -/
+/-- The bijection underlying {name}`TauCeti.NumericalType.equivReindex` is the reindexing
+equivalence. -/
 @[simp]
 lemma equivReindex_toEquiv : (T.equivReindex e).toEquiv = e := (rfl)
 

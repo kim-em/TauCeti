@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Thickening
 public import TauCeti.RingTheory.DividedPowers.DPMorphism
 import TauCeti.RingTheory.DividedPowers.Extension
 
+set_option doc.verso true
+
 /-!
 # Divided power schemes
 
@@ -168,8 +170,8 @@ theorem dividedPowersOnAffine_dpow (X : DividedPowerScheme.{u}) (U : X.scheme.af
   unfold dividedPowersOnAffine
   exact DividedPowers.ofRingEquiv_dpow _ _
 
-/-- On the basic open of `f` in an affine open, the `n`th divided power of `x/s` is
-the divided power of `x` divided by `s ^ n`, for any power `s` of `f`. -/
+/-- On the basic open of {lean}`f` in an affine open, the {lean}`n`th divided power of $`x/s` is
+the divided power of {lean}`x` divided by $`s^n`, for any power {lean}`s` of {lean}`f`. -/
 theorem dpow_mk'_basicOpen (X : DividedPowerScheme.{u}) {U : X.scheme.Opens}
     (hU : IsAffineOpen U) (f : Γ(X.scheme, U)) (n : ℕ) {x : Γ(X.scheme, U)}
     (hx : x ∈ X.ideal.sections U) (s : Submonoid.powers f) :

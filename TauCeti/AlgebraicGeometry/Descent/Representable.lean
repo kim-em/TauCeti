@@ -13,60 +13,66 @@ public import TauCeti.AlgebraicGeometry.Sites.Big.Representability
 public import TauCeti.CategoryTheory.Adjunction.Representable
 public import TauCeti.CategoryTheory.EffectiveEpi.Representable
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representability of fppf sheaves and of torsors under affine groups
 
-Let `p : S' ⟶ S` be a surjective, flat, quasi-compact morphism of schemes, locally of finite
-presentation. This file shows that a sheaf `F` on the big fppf site of `S` whose restriction to
-schemes over `S'` is represented by a scheme affine over `S'` is itself represented by a scheme
-affine over `S` (`AlgebraicGeometry.Scheme.Hom.exists_isAffineHom_nonempty_representableBy`). The
-representation of the restriction induces a descent datum on the scheme over `S'`
-(`CategoryTheory.Functor.RepresentableBy.descentDatum`), which is effective by fpqc descent of
+Let $`p : S' \longrightarrow S` be a surjective, flat, quasi-compact morphism of schemes, locally of
+finite presentation. This file shows that a sheaf $`F` on the big fppf site of $`S` whose
+restriction to schemes over $`S'` is represented by a scheme affine over $`S'` is itself represented
+by a scheme affine over $`S`
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_isAffineHom_nonempty_representableBy`). The
+representation of the restriction induces a descent datum on the scheme over $`S'`
+({name}`CategoryTheory.Functor.RepresentableBy.descentDatum`), which is effective by fpqc descent of
 schemes affine over the cover
-(`TauCeti.DescentDatum.exists_isAffineHom_baseChange_hom_isIso_of_quasiCompact`), and the
-descended scheme represents `F` (`CategoryTheory.Functor.RepresentableBy.descend`).
+({name}`TauCeti.DescentDatum.exists_isAffineHom_baseChange_hom_isIso_of_quasiCompact`), and the
+descended scheme represents $`F` ({name}`CategoryTheory.Functor.RepresentableBy.descend`).
 
 The same argument with effective descent of quasi-affine schemes gives
-`AlgebraicGeometry.Scheme.Hom.exists_isQuasiAffine_nonempty_representableBy` over affine bases
-and affine covers.
+{forward}`AlgebraicGeometry.Scheme.Hom.exists_isQuasiAffine_nonempty_representableBy` over affine
+bases and affine covers.
 
-The main application is to torsors. Let `𝒢` be a sheaf of groups on the big fppf site of `S`
-whose underlying sheaf of sets is represented by a scheme `G` affine over `S`, for instance the
-sheaf of points of an affine group scheme. A `𝒢`-torsor `P` with a section over `S'` is
-isomorphic over `S'` to `𝒢`, through the action on that section, so its restriction is
-represented by the base change of `G` to `S'`, and `P` is represented by a scheme affine over `S`.
-Every `𝒢`-torsor has such sections locally on `S`: every point of `S` has an open neighbourhood
-`W` with a surjective, flat, quasi-compact morphism `p : V ⟶ W` of finite presentation, from an
-affine scheme `V`, over which `P` has a section. Indeed, `P` has a section over a morphism
-`f : Y ⟶ S`, flat and locally of finite presentation, through that point; take for `V` an affine
-open of `Y` over an affine open of `S`, and for `W` its image, which is open since `f` is flat
-and locally of finite presentation. The representing schemes over these neighbourhoods glue
-(`AlgebraicGeometry.Scheme.OpenCover.exists_hom_mem_nonempty_representableBy`), so that every
-`𝒢`-torsor is represented by a scheme affine over `S`
-(`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy`), with no Noetherian
-or other hypothesis on `S`. The argument only uses that `P` is isomorphic to a presheaf
-represented by a scheme affine over `S` wherever `P` has sections, so it applies to every sheaf
-with this property, for instance to a contracted product of `P` with a scheme affine over `S`
-(`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy_of_iso`).
+The main application is to torsors. Let $`\mathcal{G}` be a sheaf of groups on the big fppf site of
+$`S` whose underlying sheaf of sets is represented by a scheme $`G` affine over $`S`, for instance
+the sheaf of points of an affine group scheme. A $`\mathcal{G}`-torsor $`P` with a section over
+$`S'` is isomorphic over $`S'` to $`\mathcal{G}`, through the action on that section, so its
+restriction is represented by the base change of $`G` to $`S'`, and $`P` is represented by a scheme
+affine over $`S`. Every $`\mathcal{G}`-torsor has such sections locally on $`S`: every point of $`S`
+has an open neighbourhood $`W` with a surjective, flat, quasi-compact morphism
+$`p : V \longrightarrow W` of finite presentation, from an affine scheme $`V`, over which $`P` has a
+section. Indeed, $`P` has a section over a morphism $`f : Y \longrightarrow S`, flat and locally of
+finite presentation, through that point; take for $`V` an affine open of $`Y` over an affine open of
+$`S`, and for $`W` its image, which is open since $`f` is flat and locally of finite presentation.
+The representing schemes over these neighbourhoods glue
+({name}`AlgebraicGeometry.Scheme.OpenCover.exists_hom_mem_nonempty_representableBy`), so that every
+$`\mathcal{G}`-torsor is represented by a scheme affine over $`S`
+({forward}`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy`), with no
+Noetherian or other hypothesis on $`S`. The argument only uses that $`P` is isomorphic to a presheaf
+represented by a scheme affine over $`S` wherever $`P` has sections, so it applies to every sheaf
+with this property, for instance to a contracted product of $`P` with a scheme affine over $`S`
+({forward}`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy_of_iso`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_isAffineHom_nonempty_representableBy`: an fppf sheaf which
-  is represented by a scheme affine over `S'` after base change along `p` is represented by a
-  scheme affine over `S`.
-* `CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy_of_iso`: a sheaf which
-  is isomorphic to the functor of points of a scheme affine over `S` over every scheme over which
-  a torsor has sections, an fppf form of that scheme, is represented by a scheme affine over `S`.
-* `CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy`: every torsor under a
-  sheaf of groups represented by a scheme affine over `S` is represented by a scheme affine
-  over `S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isAffineHom_nonempty_representableBy`: an fppf sheaf
+  which is represented by a scheme affine over $`S'` after base change along $`p` is represented by
+  a scheme affine over $`S`.
+* {forward}`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy_of_iso`: a sheaf
+  which is isomorphic to the functor of points of a scheme affine over $`S` over every scheme over
+  which a torsor has sections, an fppf form of that scheme, is represented by a scheme affine over
+  $`S`.
+* {forward}`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy`: every torsor
+  under a sheaf of groups represented by a scheme affine over $`S` is represented by a scheme affine
+  over $`S`.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §1.
-* J. S. Milne, *Étale cohomology*, Chapter III, Theorem 4.3.
-* B. Poonen, *Rational points on varieties*, Theorem 6.5.10 (i), for the representability of
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §1.
+* J. S. Milne, _Étale cohomology_, Chapter III, Theorem 4.3.
+* B. Poonen, _Rational points on varieties_, Theorem 6.5.10 (i), for the representability of
   torsors under an fppf group scheme affine over the base.
 -/
 
@@ -80,10 +86,11 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {S S' : Scheme.{u}} (p : S' ⟶ S)
 
-/-- **Fppf sheaves locally representable by affine schemes are representable.** Let
-`p : S' ⟶ S` be surjective, flat, quasi-compact and locally of finite presentation, and let `F`
-be a sheaf on the big fppf site of `S`. If the restriction of `F` to schemes over `S'` is
-represented by a scheme affine over `S'`, then `F` is represented by a scheme affine over `S`. -/
+/-- *Fppf sheaves locally representable by affine schemes are representable.* Let
+$`p : S' \longrightarrow S` be surjective, flat, quasi-compact and locally of finite presentation,
+and let {lean}`F` be a sheaf on the big fppf site of {lean}`S`. If the restriction of {lean}`F` to
+schemes over {lean}`S'` is represented by a scheme affine over {lean}`S'`, then {lean}`F` is
+represented by a scheme affine over {lean}`S`. -/
 theorem exists_isAffineHom_nonempty_representableBy [Surjective p] [Flat p] [QuasiCompact p]
     [LocallyOfFinitePresentation p] (F : Sheaf (fppfTopology.over S) (Type w)) {X : Over S'}
     [IsAffineHom X.hom] (e : ((Over.map p).op ⋙ F.obj).RepresentableBy X) :
@@ -116,12 +123,14 @@ open AlgebraicGeometry
 
 variable {S S' : Scheme.{u}} {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{w}}
 
-/-- Let `ι : W ⟶ S` be a morphism, for instance the inclusion of an open subscheme, and let `P` be
-a `𝒢`-torsor with a section over `p ≫ ι`, for a surjective, flat, quasi-compact morphism
-`p : S' ⟶ W` locally of finite presentation. Let `F` be a sheaf which, over every scheme over
-which `P` has compatible sections, is isomorphic to a presheaf `F₀` represented by a scheme `X`
-affine over `S`. Then the restriction of `F` to schemes over `W` is represented by a scheme affine
-over `W`. This is the local step of `exists_isAffineHom_nonempty_representableBy_of_iso`. -/
+/-- Let $`\iota : W \longrightarrow S` be a morphism, for instance the inclusion of an open
+subscheme, and let {lean}`P` be a {lean}`𝒢`-torsor with a section over $`p \gg \iota`, for a
+surjective, flat, quasi-compact morphism $`p : S' \longrightarrow W` locally of finite presentation.
+Let {lean}`F` be a sheaf which, over every scheme over which {lean}`P` has compatible sections, is
+isomorphic to a presheaf {lean}`F₀` represented by a scheme {lean}`X` affine over {lean}`S`. Then
+the restriction of {lean}`F` to schemes over {lean}`W` is represented by a scheme affine over
+{lean}`W`. This is the local step of {forward}`exists_isAffineHom_nonempty_representableBy_of_iso`.
+-/
 private theorem exists_isAffineHom_nonempty_representableBy_overMap (P : Torsor 𝒢)
     (F : Sheaf (Scheme.fppfTopology.over S) (Type w)) {F₀ : (Over S)ᵒᵖ ⥤ Type w} {X : Over S}
     [IsAffineHom X.hom] (eX : F₀.RepresentableBy X)
@@ -140,8 +149,8 @@ private theorem exists_isAffineHom_nonempty_representableBy_overMap (P : Torsor 
         (Functor.isoWhiskerRight c F₀ ≪≫ (hF (Over.mapSection _ ξ)).some.symm ≪≫
           Functor.isoWhiskerRight c.symm F.obj))
 
-/-- Every point `s` of `S` lies in the image of a morphism `f : Y ⟶ S`, flat and locally of
-finite presentation, over which the torsor `P` has a section. -/
+/-- Every point {lean}`s` of {lean}`S` lies in the image of a morphism $`f : Y \longrightarrow S`,
+flat and locally of finite presentation, over which the torsor {lean}`P` has a section. -/
 private lemma exists_flat_section (P : Torsor 𝒢) (s : S) :
     ∃ (Y : Scheme.{u}) (f : Y ⟶ S) (y : Y), Flat f ∧ LocallyOfFinitePresentation f ∧ f y = s ∧
       Nonempty (P.sheaf.obj.obj (op (Over.mk f))) := by
@@ -154,8 +163,9 @@ private lemma exists_flat_section (P : Torsor 𝒢) (s : S) :
   exact ⟨Y, f, y, (hR.2 hf).1, (hR.2 hf).2, hy,
     ⟨P.sheaf.obj.map ((Over.homMk (𝟙 Y) : Over.mk f ⟶ Over.mk (f ≫ 𝟙 S)) ≫ a).op x⟩⟩
 
-/-- Every point `s` of `S` has an open neighbourhood `W` with a surjective, flat, quasi-compact
-morphism `p : V ⟶ W` locally of finite presentation over which the torsor `P` has a section. -/
+/-- Every point {lean}`s` of {lean}`S` has an open neighbourhood $`W` with a surjective, flat,
+quasi-compact morphism $`p : V \longrightarrow W` locally of finite presentation over which the
+torsor {lean}`P` has a section. -/
 private lemma exists_open_section (P : Torsor 𝒢) (s : S) :
     ∃ (W : S.Opens) (V : Scheme.{u}) (p : V ⟶ W), s ∈ W ∧ Surjective p ∧ Flat p ∧
       QuasiCompact p ∧ LocallyOfFinitePresentation p ∧
@@ -191,11 +201,11 @@ private lemma exists_open_section (P : Torsor 𝒢) (s : S) :
   rw [← Scheme.Hom.comp_apply p W.ι, Scheme.Hom.resLE_comp_ι, Scheme.Hom.comp_apply]
   exact hvw
 
-/-- **Fppf forms of affine schemes are representable.** Let `P` be a `𝒢`-torsor, and let `F` be
-a sheaf on the big fppf site of `S` which, over every scheme `T` over `S` over which `P` has
-compatible sections (for instance the restrictions `Over.mapSection` of a section over `T`), is
-isomorphic to a presheaf `F₀` represented by a scheme `X` affine over `S`. Then `F` is represented
-by a scheme affine over `S`. -/
+/-- *Fppf forms of affine schemes are representable.* Let {lean}`P` be a {lean}`𝒢`-torsor, and let
+{lean}`F` be a sheaf on the big fppf site of {lean}`S` which, over every scheme $`T` over {lean}`S`
+over which {lean}`P` has compatible sections (for instance the restrictions {name}`Over.mapSection`
+of a section over $`T`), is isomorphic to a presheaf {lean}`F₀` represented by a scheme {lean}`X`
+affine over {lean}`S`. Then {lean}`F` is represented by a scheme affine over {lean}`S`. -/
 theorem exists_isAffineHom_nonempty_representableBy_of_iso (P : Torsor 𝒢)
     (F : Sheaf (Scheme.fppfTopology.over S) (Type w)) {F₀ : (Over S)ᵒᵖ ⥤ Type w} {X : Over S}
     [IsAffineHom X.hom] (eX : F₀.RepresentableBy X)
@@ -220,11 +230,11 @@ theorem exists_isAffineHom_nonempty_representableBy_of_iso (P : Torsor 𝒢)
       (top_le_iff.1 fun s _ ↦ TopologicalSpace.Opens.mem_iSup.2 ⟨s, hW s⟩))
     hF (fun s ↦ (e s).some) @IsAffineHom hY
 
-/-- **Torsors under an affine group are representable.** Let `𝒢` be a sheaf of groups on the big
-fppf site of `S` whose underlying sheaf of sets is represented by a scheme `G` affine over `S`,
-for instance the sheaf of points of a group scheme affine over `S`. Then every `𝒢`-torsor `P` is
-represented by a scheme affine over `S` (Poonen, Theorem 6.5.10 (i), here without Noetherian
-hypotheses on `S` and without flatness of `G`). -/
+/-- *Torsors under an affine group are representable.* Let {lean}`𝒢` be a sheaf of groups on the big
+fppf site of {lean}`S` whose underlying sheaf of sets is represented by a scheme {lean}`G` affine
+over {lean}`S`, for instance the sheaf of points of a group scheme affine over {lean}`S`. Then every
+{lean}`𝒢`-torsor {lean}`P` is represented by a scheme affine over {lean}`S` (Poonen, Theorem 6.5.10
+(i), here without Noetherian hypotheses on {lean}`S` and without flatness of {lean}`G`). -/
 theorem exists_isAffineHom_nonempty_representableBy (P : Torsor 𝒢) {G : Over S}
     [IsAffineHom G.hom] (eG : (𝒢.obj ⋙ forget GrpCat).RepresentableBy G) :
     ∃ X₀ : Over S, IsAffineHom X₀.hom ∧ Nonempty (P.sheaf.obj.RepresentableBy X₀) :=

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Category.Basic
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.DVRExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps and towers of chosen finite DVR extensions
@@ -18,21 +21,21 @@ form the category of chosen extensions. It also records the finite separable fie
 occur between such extensions; these maps are the compatible pieces used by later
 common-refinement arguments.
 
-A map is determined by its field component, and conversely a `K`-embedding of the extension
+A map is determined by its field component, and conversely a $`K`-embedding of the extension
 fields under which the chosen places correspond extends uniquely to a map: the local-ring component
 is the localisation of the restriction of the field embedding to the integral closures. The
 existence of a common refinement for two arbitrary chosen extensions is proved in
-`TauCeti.AlgebraicGeometry.Curves.StableReduction.DVRExtension.CommonRefinement`.
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.StableReduction.DVRExtension.CommonRefinement`.
 
 ## Main declarations
 
-* `TauCeti.FiniteDVRExtension.Hom`: a map of chosen extensions, and the category instance
-  `TauCeti.FiniteDVRExtension.finiteDVRExtensionCategory`.
-* `TauCeti.FiniteDVRExtension.Hom.comap_prime`: the chosen places correspond under the field
-  component of a map.
-* `TauCeti.FiniteDVRExtension.Hom.ext`: a map is determined by its field component.
-* `TauCeti.FiniteDVRExtension.Hom.ofAlgHom`: the map extending a field embedding under which the
-  chosen places correspond.
+* {forward}`TauCeti.FiniteDVRExtension.Hom`: a map of chosen extensions, and the category instance
+  {forward}`TauCeti.FiniteDVRExtension.finiteDVRExtensionCategory`.
+* {forward}`TauCeti.FiniteDVRExtension.Hom.comap_prime`: the chosen places correspond under the
+  field component of a map.
+* {forward}`TauCeti.FiniteDVRExtension.Hom.ext`: a map is determined by its field component.
+* {forward}`TauCeti.FiniteDVRExtension.Hom.ofAlgHom`: the map extending a field embedding under
+  which the chosen places correspond.
 -/
 
 public section
@@ -50,15 +53,16 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- A map of chosen finite DVR extensions.
 
-`field` embeds the extension fields over `K`, while `localMap` embeds the selected local rings
-over `R`. The commutative-square law says that the field embedding restricts to the local-ring map.
-The local map is local, so the chosen closed point is respected rather than merely mapping one
-subring into another.
+{forward (full := TauCeti.FiniteDVRExtension.Hom.field)}`field` embeds the extension fields over
+{lean}`K`, while {forward (full := TauCeti.FiniteDVRExtension.Hom.localMap)}`localMap` embeds the
+selected local rings over {lean}`R`. The commutative-square law says that the field embedding
+restricts to the local-ring map. The local map is local, so the chosen closed point is respected
+rather than merely mapping one subring into another.
 -/
 structure Hom (E F : FiniteDVRExtension R K) where
-  /-- The embedding of the extension fields over `K`. -/
+  /-- The embedding of the extension fields over {lean}`K`. -/
   field : E.extensionField →ₐ[K] F.extensionField
-  /-- The map of chosen local rings over `R`. -/
+  /-- The map of chosen local rings over {lean}`R`. -/
   localMap : E.localRing →ₐ[R] F.localRing
   /-- The field and local-ring maps commute with the fraction maps. -/
   field_local : ∀ x,
@@ -70,7 +74,8 @@ structure Hom (E F : FiniteDVRExtension R K) where
 attribute [instance] Hom.isLocalHom_localMap
 attribute [simp] Hom.field_local
 
-/-- Chosen extensions and their compatible maps form a category over a fixed `R` and `K`. -/
+/-- Chosen extensions and their compatible maps form a category over a fixed {lean}`R` and
+{lean}`K`. -/
 instance finiteDVRExtensionCategory : Category (FiniteDVRExtension R K) where
   Hom := Hom
   id E :=
@@ -151,9 +156,9 @@ theorem ext {f g : E ⟶ F} (h : f.field = g.field) : f = g := by
   cases hlocal
   rfl
 
-/-- The map of chosen extensions extending a `K`-embedding `φ` of the extension fields under which
-the chosen places correspond. Its local-ring component is the localisation of the restriction of
-`φ` to the integral closures. -/
+/-- The map of chosen extensions extending a {lean}`K`-embedding {lean}`φ` of the extension fields
+under which the chosen places correspond. Its local-ring component is the localisation of the
+restriction of {lean}`φ` to the integral closures. -/
 noncomputable def ofAlgHom (φ : E.extensionField →ₐ[K] F.extensionField)
     (hφ : F.prime.comap (φ.restrictScalars R).mapIntegralClosure = E.prime) : E ⟶ F :=
   let ψ : E.integralClosure →ₐ[R] F.localRing :=
@@ -211,7 +216,8 @@ instance Hom.fieldTower {E F : FiniteDVRExtension R K} (T : Hom E F) :
       intro x
       simp [RingHom.algebraMap_toAlgebra, AlgHom.commutes])
 
-/-- Finiteness of the upper field over the lower field follows from its finiteness over `K`. -/
+/-- Finiteness of the upper field over the lower field follows from its finiteness over {lean}`K`.
+-/
 instance Hom.fieldFinite {E F : FiniteDVRExtension R K} (T : Hom E F) :
     letI : Algebra E.extensionField F.extensionField := T.fieldAlgebra
     FiniteDimensional E.extensionField F.extensionField := by
@@ -225,7 +231,8 @@ instance Hom.fieldFinite {E F : FiniteDVRExtension R K} (T : Hom E F) :
       (@Algebra.toModule E.extensionField F.extensionField _ _ algebra)
       (@Algebra.toSMul K E.extensionField _ _ inferInstance) tower inferInstance
 
-/-- Separability of the upper field over the lower field follows from its separability over `K`. -/
+/-- Separability of the upper field over the lower field follows from its separability over
+{lean}`K`. -/
 instance Hom.fieldSeparable {E F : FiniteDVRExtension R K} (T : Hom E F) :
     letI : Algebra E.extensionField F.extensionField := T.fieldAlgebra
     Algebra.IsSeparable E.extensionField F.extensionField := by

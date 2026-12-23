@@ -8,64 +8,83 @@ module
 public import TauCeti.AlgebraicGeometry.Descent.AffineMorphism
 
 import TauCeti.AlgebraicGeometry.Pullback.Carrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of stable open subschemes
 
-Let `p : S' ⟶ S` be a morphism of schemes and `D` a descent datum relative to `p` on a scheme
-`X ⟶ S'`, with action `D.act : S' ×_S X ⟶ X`, `(s, x) ↦ s · x`. An open subscheme `U` of `X` is
-*stable* under `D` (`DescentDatum.IsStable`) when `s · x ∈ U ↔ x ∈ U`, that is, when the preimages
-of `U` under the action and under the second projection `S' ×_S X ⟶ X` agree. The action then
-restricts to a descent datum `D.restrict U hU` on `U`, and the inclusion of `U` is a morphism of
-descent data `D.restrictHom U hU`; morphisms of descent data with image in `U` factor through it
-(`DescentDatum.Hom.codRestrict`). Since `x = π x · (s · x)`, an open is stable as soon as the
-action maps the points over `U` into `U` (`DescentDatum.isStable_of_forall_mem`); in particular the
-image of a morphism of descent data which is an open immersion is stable
-(`DescentDatum.Hom.isStable_opensRange`).
+Let $`p : S' \longrightarrow S` be a morphism of schemes and $`D` a descent datum relative to $`p`
+on a scheme $`X \longrightarrow S'`, with action
+$`\operatorname{act}_D : S' \times_S X \longrightarrow X`, $`(s, x) \mapsto s \cdot x`. An open
+subscheme $`U` of $`X` is _stable_ under $`D`
+({forward (full := TauCeti.DescentDatum.IsStable)}`DescentDatum.IsStable`) when
+$`s \cdot x \in U \leftrightarrow x \in U`, that is, when the preimages of $`U` under the action and
+under the second projection $`S' \times_S X \longrightarrow X` agree. The action then restricts to a
+descent datum {forward}`TauCeti.DescentDatum.restrict` applied to $`D`, $`U` and the stability proof
+hU on $`U`, and the inclusion of $`U` is a morphism of descent data
+{forward}`TauCeti.DescentDatum.restrictHom` applied to $`D`, $`U` and the stability proof hU;
+morphisms of descent data with image in $`U` factor through it
+({forward (full := TauCeti.DescentDatum.Hom.codRestrict)}`DescentDatum.Hom.codRestrict`). Since
+$`x = \pi x \cdot (s \cdot x)`, an open is stable as soon as the action maps the points over $`U`
+into $`U`
+({forward (full := TauCeti.DescentDatum.isStable_of_forall_mem)}`DescentDatum.isStable_of_forall_mem`);
+in particular the image of a morphism of descent data which is an open immersion is stable
+({forward (full := TauCeti.DescentDatum.Hom.isStable_opensRange)}`DescentDatum.Hom.isStable_opensRange`).
 
-For the canonical descent datum on a base change `X₀ ×_S S'`, the preimage of every open of `X₀` is
-stable. Conversely, if `p` is surjective, flat and quasi-compact, every stable open of
-`X₀ ×_S S'` is the preimage of a unique open of `X₀` (`DescentDatum.isStable_baseChange_iff`,
-`DescentDatum.existsUnique_preimage_eq_of_isStable`): the projection `X₀ ×_S S' ⟶ X₀` is then a
-topological quotient map, and stability says that the open is a union of its fibres.
+For the canonical descent datum on a base change $`X_0 \times_S S'`, the preimage of every open of
+$`X_0` is stable. Conversely, if $`p` is surjective, flat and quasi-compact, every stable open of
+$`X_0 \times_S S'` is the preimage of a unique open of $`X_0`
+({forward (full := TauCeti.DescentDatum.isStable_baseChange_iff)}`DescentDatum.isStable_baseChange_iff`,
+{forward (full := TauCeti.DescentDatum.existsUnique_preimage_eq_of_isStable)}`DescentDatum.existsUnique_preimage_eq_of_isStable`):
+the projection $`X_0 \times_S S' \longrightarrow X_0` is then a topological quotient map, and
+stability says that the open is a union of its fibres.
 
-Consequently, effectivity passes to stable opens: if `D` is isomorphic to the canonical descent
-datum on `X₀ ×_S S'`, then for every stable open `U` of `X` there is an open `U₀` of `X₀` such
-that `D.restrict U hU` is isomorphic to the canonical descent datum on `U₀ ×_S S'`, compatibly with
-the inclusions (`DescentDatum.exists_baseChange_hom_isIso_restrict`). In particular a descent
-datum on a stable open subscheme of a scheme affine over `S'`, relative to an affine, flat and
-surjective `p`, is effective (`DescentDatum.exists_baseChange_hom_isIso_restrict_of_isAffineHom`).
-More generally, a descent datum admitting an open immersion, as a morphism of descent data, into
-the canonical descent datum on a base change `X₀ ×_S S'` is effective, with model an open of `X₀`
-(`DescentDatum.Hom.exists_baseChange_hom_isIso_of_isOpenImmersion`). This is how descent data are
-descended on schemes which are only open in a scheme whose descent is known, such as a
-quasi-projective scheme embedded as an open of the projective spectrum of its section ring.
+Consequently, effectivity passes to stable opens: if $`D` is isomorphic to the canonical descent
+datum on $`X_0 \times_S S'`, then for every stable open $`U` of $`X` there is an open $`U_0` of
+$`X_0` such that {forward}`TauCeti.DescentDatum.restrict` applied to $`D`, $`U` and the stability
+proof hU is isomorphic to the canonical descent datum on $`U_0 \times_S S'`, compatibly with the
+inclusions
+({forward (full := TauCeti.DescentDatum.exists_baseChange_hom_isIso_restrict)}`DescentDatum.exists_baseChange_hom_isIso_restrict`).
+In particular a descent datum on a stable open subscheme of a scheme affine over $`S'`, relative to
+an affine, flat and surjective $`p`, is effective
+({forward (full := TauCeti.DescentDatum.exists_baseChange_hom_isIso_restrict_of_isAffineHom)}`DescentDatum.exists_baseChange_hom_isIso_restrict_of_isAffineHom`).
+More generally, a descent datum admitting an open immersion, as a morphism of descent data, into the
+canonical descent datum on a base change $`X_0 \times_S S'` is effective, with model an open of
+$`X_0`
+({forward (full := TauCeti.DescentDatum.Hom.exists_baseChange_hom_isIso_of_isOpenImmersion)}`DescentDatum.Hom.exists_baseChange_hom_isIso_of_isOpenImmersion`).
+This is how descent data are descended on schemes which are only open in a scheme whose descent is
+known, such as a quasi-projective scheme embedded as an open of the projective spectrum of its
+section ring.
 
 ## Main declarations
 
-* `TauCeti.DescentDatum.IsStable D U`: the open `U` is stable under `D`; for instance the preimage
-  in `X` of an open of `S` is stable (`TauCeti.DescentDatum.isStable_comp_preimage`).
-* `TauCeti.DescentDatum.restrict D U hU`: the descent datum induced on a stable open `U`, with the
-  inclusion `TauCeti.DescentDatum.restrictHom D U hU` and the factorization
-  `TauCeti.DescentDatum.Hom.codRestrict`.
-* `TauCeti.DescentDatum.isStable_baseChange_iff`: for `p` surjective, flat and quasi-compact, the
-  stable opens of `X₀ ×_S S'` are exactly the preimages of opens of `X₀`.
-* `TauCeti.DescentDatum.exists_baseChange_hom_isIso_restrict`: for such `p`, the restriction of an
-  effective descent datum to a stable open is effective.
-* `TauCeti.DescentDatum.Hom.exists_baseChange_hom_isIso_of_isOpenImmersion`: for such `p`, a
-  descent datum which is open in the canonical descent datum on a base change `X₀ ×_S S'` is the
-  base change of an open of `X₀`.
-* `TauCeti.DescentDatum.exists_baseChange_hom_isIso_restrict_of_le`: for such `p`, if the
+* {forward_lean}`TauCeti.DescentDatum.IsStable D U`: the open $`U` is stable under $`D`; for
+  instance the preimage in $`X` of an open of $`S` is stable
+  ({forward}`TauCeti.DescentDatum.isStable_comp_preimage`).
+* $`\operatorname{restrict}(D, U, hU)`: the descent datum induced on a stable open $`U`, with the
+  inclusion $`\operatorname{restrictHom}(D, U, hU)` and the factorization
+  {forward}`TauCeti.DescentDatum.Hom.codRestrict`.
+* {forward}`TauCeti.DescentDatum.isStable_baseChange_iff`: for $`p` surjective, flat and
+  quasi-compact, the stable opens of $`X_0 \times_S S'` are exactly the preimages of opens of
+  $`X_0`.
+* {forward}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_restrict`: for such $`p`, the
+  restriction of an effective descent datum to a stable open is effective.
+* {forward}`TauCeti.DescentDatum.Hom.exists_baseChange_hom_isIso_of_isOpenImmersion`: for such $`p`,
+  a descent datum which is open in the canonical descent datum on a base change $`X_0 \times_S S'`
+  is the base change of an open of $`X_0`.
+* {forward}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_restrict_of_le`: for such $`p`, if the
   restriction of a descent datum to a stable open is effective, so is its restriction to every
   smaller stable open.
-* `TauCeti.DescentDatum.Hom.exists_baseChange_hom_isIso_restrict_of_pullbackAlong`: effectivity
-  of the base change of a descent datum to an open of the base gives effectivity of its restriction
-  to the preimage of that open.
+* {forward}`TauCeti.DescentDatum.Hom.exists_baseChange_hom_isIso_restrict_of_pullbackAlong`:
+  effectivity of the base change of a descent datum to an open of the base gives effectivity of its
+  restriction to the preimage of that open.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §1 and §7.
-* The Stacks Project, Chapter *Descent*, Section *Descent data for schemes over schemes*.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §1 and §7.
+* The Stacks Project, Chapter _Descent_, Section _Descent data for schemes over schemes_.
 -/
 
 public section
@@ -78,22 +97,23 @@ universe u
 
 variable {S S' : Scheme.{u}} {p : S' ⟶ S} {X : Over S'} (D : DescentDatum p X)
 
-/-- An open `U` of the carrier of a descent datum `D` is *stable* under `D` when `s · x ∈ U` exactly
-when `x ∈ U`: its preimages under the action and under the second projection `S' ×_S X ⟶ X`
-agree. -/
+/-- An open {lean}`U` of the carrier of a descent datum {lean}`D` is _stable_ under {lean}`D` when
+$`s \cdot x \in U` exactly when $`x \in U`: its preimages under the action and under the second
+projection $`S' \times_S X \longrightarrow X` agree. -/
 def IsStable (U : X.left.Opens) : Prop :=
   D.act ⁻¹ᵁ U = pullback.snd p (X.hom ≫ p) ⁻¹ᵁ U
 
 variable {D} in
-/-- An open `U` is stable exactly when, for every point `(s, x)` of `S' ×_S X`, `s · x ∈ U`
-exactly when `x ∈ U`. -/
+/-- An open {lean}`U` is stable exactly when, for every point $`(s, x)` of $`S' \times_S X`,
+$`s \cdot x \in U` exactly when $`x \in U`. -/
 theorem isStable_iff {U : X.left.Opens} :
     D.IsStable U ↔ ∀ z, D.act z ∈ U ↔ pullback.snd p (X.hom ≫ p) z ∈ U :=
   SetLike.ext_iff
 
 variable {D} in
-/-- An open `U` is stable as soon as the action maps points over `U` into `U`: if `x ∈ U` always
-gives `s · x ∈ U`, then conversely `s · x ∈ U` gives `x = π x · (s · x) ∈ U`. -/
+/-- An open {lean}`U` is stable as soon as the action maps points over {lean}`U` into {lean}`U`: if
+$`x \in U` always gives $`s \cdot x \in U`, then conversely $`s \cdot x \in U` gives
+$`x = \pi x \cdot (s \cdot x) \in U`. -/
 theorem isStable_of_forall_mem {U : X.left.Opens}
     (h : ∀ z, pullback.snd p (X.hom ≫ p) z ∈ U → D.act z ∈ U) : D.IsStable U := by
   refine isStable_iff.mpr fun z ↦ ⟨fun hz ↦ ?_, h z⟩
@@ -144,8 +164,8 @@ theorem Hom.isStable_opensRange {Y : Over S'} {E : DescentDatum p Y} (f : Hom D 
   rw [← Scheme.Hom.comp_apply, f.map_act, Scheme.Hom.comp_apply]
   exact Scheme.Hom.mem_opensRange.mpr ⟨_, rfl⟩
 
-/-- The preimage in `X` of an open of `S` is stable: the action `(s, x) ↦ s · x` does not change
-the image of a point in `S`. -/
+/-- The preimage in {lean}`X` of an open of {lean}`S` is stable: the action
+$`(s, x) \mapsto s \cdot x` does not change the image of a point in {lean}`S`. -/
 theorem isStable_comp_preimage (U : S.Opens) : D.IsStable ((X.hom ≫ p) ⁻¹ᵁ U) := by
   refine isStable_iff.mpr fun z ↦ ?_
   rw [Scheme.Hom.mem_preimage, Scheme.Hom.mem_preimage, ← Scheme.Hom.comp_apply,
@@ -155,7 +175,9 @@ section Restrict
 
 variable (U : X.left.Opens)
 
-/-- The inclusion `S' ×_S U ⟶ S' ×_S X` of action spaces induced by an open `U` of `X`. -/
+/-- The inclusion $`S' \times_S U \longrightarrow S' \times_S X` of action spaces induced by an open
+{lean}`U` of {lean}`X`.
+-/
 noncomputable abbrev restrictActionMap :
     pullback p ((Over.mk (U.ι ≫ X.hom)).hom ≫ p) ⟶ pullback p (X.hom ≫ p) :=
   pullback.map _ _ _ _ (𝟙 S') U.ι (𝟙 S) (by simp) (by simp)
@@ -169,8 +191,8 @@ private theorem range_restrictActionMap_comp_act_subset (hU : D.IsStable U) :
     ← Scheme.Hom.comp_apply, pullback.lift_snd, Scheme.Hom.comp_apply]
   exact Subtype.prop _
 
-/-- The descent datum induced by `D` on a stable open `U`: the action of `D` restricted to
-`S' ×_S U`, which lands in `U` by stability. -/
+/-- The descent datum induced by {lean}`D` on a stable open {lean}`U`: the action of {lean}`D`
+restricted to $`S' \times_S U`, which lands in {lean}`U` by stability. -/
 noncomputable def restrict (U : X.left.Opens) (hU : D.IsStable U) :
     DescentDatum p (Over.mk (U.ι ≫ X.hom)) where
   act := IsOpenImmersion.lift U.ι _ (D.range_restrictActionMap_comp_act_subset hU)
@@ -193,13 +215,14 @@ noncomputable def restrict (U : X.left.Opens) (hU : D.IsStable U) :
       congr 1
       apply pullback.hom_ext <;> simp [IsOpenImmersion.lift_fac]
 
-/-- The restricted action is the action of `D` on points of `U`. -/
+/-- The restricted action is the action of {lean}`D` on points of {lean}`U`. -/
 @[reassoc (attr := simp)]
 theorem restrict_act_ι (hU : D.IsStable U) :
     (D.restrict U hU).act ≫ U.ι = restrictActionMap U ≫ D.act :=
   IsOpenImmersion.lift_fac _ _ _
 
-/-- The inclusion of a stable open `U` as a morphism of descent data `D.restrict U hU ⟶ D`. -/
+/-- The inclusion of a stable open {lean}`U` as a morphism of descent data
+{lean}`Hom (D.restrict U hU) D`. -/
 noncomputable def restrictHom (U : X.left.Opens) (hU : D.IsStable U) : Hom (D.restrict U hU) D where
   hom := Over.homMk U.ι
   map_act := (D.restrict_act_ι hU).symm
@@ -209,8 +232,8 @@ theorem restrictHom_hom_left (hU : D.IsStable U) : (D.restrictHom U hU).hom.left
   (rfl)
 
 variable {D} in
-/-- A morphism of descent data into `D` whose image lies in a stable open `U` factors through the
-restriction of `D` to `U`. -/
+/-- A morphism of descent data into {lean}`D` whose image lies in a stable open {lean}`U` factors
+through the restriction of {lean}`D` to {lean}`U`. -/
 noncomputable def Hom.codRestrict {Y : Over S'} {E : DescentDatum p Y} (f : Hom E D)
     (hU : D.IsStable U) (hf : Set.range f.hom.left ⊆ U) : Hom E (D.restrict U hU) where
   hom := Over.homMk (IsOpenImmersion.lift U.ι f.hom.left (by rwa [Scheme.Opens.range_ι]))
@@ -237,7 +260,8 @@ theorem Hom.restrictHom_comp_codRestrict {Y : Over S'} {E : DescentDatum p Y} (f
   Hom.ext (Over.OverMorphism.ext (by simp))
 
 variable {D} in
-/-- `Hom.codRestrict` is the unique factorization through the restriction of `D` to `U`. -/
+/-- {name}`Hom.codRestrict` is the unique factorization through the restriction of {lean}`D` to
+{lean}`U`. -/
 theorem Hom.eq_codRestrict_iff {Y : Over S'} {E : DescentDatum p Y} (f : Hom E D)
     (hU : D.IsStable U) (hf : Set.range f.hom.left ⊆ U) (g : Hom E (D.restrict U hU)) :
     g = f.codRestrict hU hf ↔ (D.restrictHom U hU).comp g = f := by
@@ -247,8 +271,8 @@ theorem Hom.eq_codRestrict_iff {Y : Over S'} {E : DescentDatum p Y} (f : Hom E D
   simp
 
 variable {D} in
-/-- A morphism of descent data into `D` which is an open immersion with image a stable open `U` is
-an isomorphism onto the restriction of `D` to `U`. -/
+/-- A morphism of descent data into {lean}`D` which is an open immersion with image a stable open
+{lean}`U` is an isomorphism onto the restriction of {lean}`D` to {lean}`U`. -/
 theorem Hom.isIso_codRestrict_hom {Y : Over S'} {E : DescentDatum p Y} (f : Hom E D)
     [IsOpenImmersion f.hom.left] (hU : D.IsStable U) (hf : Set.range f.hom.left = U) :
     IsIso (f.codRestrict hU hf.subset).hom := by
@@ -267,14 +291,14 @@ end Restrict
 section BaseChange
 
 variable (p) in
-/-- For the canonical descent datum on a base change `X₀ ×_S S'`, the preimage of every open of `X₀`
-is stable. -/
+/-- For the canonical descent datum on a base change $`X_0 \times_S S'`, the preimage of every open
+of {lean}`X₀` is stable. -/
 theorem isStable_baseChange_preimage (X₀ : Over S) (U₀ : X₀.left.Opens) :
     (baseChange p X₀).IsStable (pullback.fst X₀.hom p ⁻¹ᵁ U₀) := by
   rw [IsStable, ← Scheme.Hom.comp_preimage, baseChange_act_fst, Scheme.Hom.comp_preimage]
 
-/-- Stability under the canonical descent datum on `X₀ ×_S S'` says that the open is a union of
-fibres of the projection `X₀ ×_S S' ⟶ X₀`. -/
+/-- Stability under the canonical descent datum on $`X_0 \times_S S'` says that the open is a union
+of fibres of the projection $`X_0 \times_S S' \longrightarrow X_0`. -/
 theorem IsStable.mem_of_fst_eq {X₀ : Over S} {V : (pullback X₀.hom p).Opens}
     (hV : (baseChange p X₀).IsStable V) {v w : ((pullback X₀.hom p : Scheme.{u}) : Type u)}
     (h : pullback.fst X₀.hom p v = pullback.fst X₀.hom p w) (hv : v ∈ V) : w ∈ V := by
@@ -299,8 +323,9 @@ theorem IsStable.mem_of_fst_eq {X₀ : Over S} {V : (pullback X₀.hom p).Opens}
 
 variable [Surjective p] [Flat p] [QuasiCompact p]
 
-/-- **Descent of opens.** For `p` surjective, flat and quasi-compact, every open of `X₀ ×_S S'`
-which is stable under the canonical descent datum is the preimage of a unique open of `X₀`. -/
+/-- *Descent of opens.* For {lean}`p` surjective, flat and quasi-compact, every open of
+$`X_0 \times_S S'` which is stable under the canonical descent datum is the preimage of a unique
+open of {lean}`X₀`. -/
 theorem existsUnique_preimage_eq_of_isStable {X₀ : Over S} {V : (pullback X₀.hom p).Opens}
     (hV : (baseChange p X₀).IsStable V) :
     ∃! U₀ : X₀.left.Opens, pullback.fst X₀.hom p ⁻¹ᵁ U₀ = V := by
@@ -316,8 +341,8 @@ theorem existsUnique_preimage_eq_of_isStable {X₀ : Over S} {V : (pullback X₀
       ((congrArg SetLike.coe hU₀).trans hsat.symm))
 
 variable (p) in
-/-- For `p` surjective, flat and quasi-compact, the opens of `X₀ ×_S S'` which are stable under the
-canonical descent datum are exactly the preimages of opens of `X₀`. -/
+/-- For {lean}`p` surjective, flat and quasi-compact, the opens of $`X_0 \times_S S'` which are
+stable under the canonical descent datum are exactly the preimages of opens of {lean}`X₀`. -/
 theorem isStable_baseChange_iff {X₀ : Over S} {V : (pullback X₀.hom p).Opens} :
     (baseChange p X₀).IsStable V ↔ ∃ U₀ : X₀.left.Opens, pullback.fst X₀.hom p ⁻¹ᵁ U₀ = V :=
   ⟨fun hV ↦ (existsUnique_preimage_eq_of_isStable hV).exists,
@@ -330,10 +355,11 @@ section Effective
 variable [Surjective p] [Flat p] [QuasiCompact p]
 
 variable {D} in
-/-- **Effectivity passes to stable opens.** Let `p` be surjective, flat and quasi-compact, and let
-`f` be an isomorphism from the canonical descent datum on `X₀ ×_S S'` to `D`. For every stable open
-`U` of `X` there is an open `U₀` of `X₀` such that the restriction of `D` to `U` is isomorphic to
-the canonical descent datum on `U₀ ×_S S'`, compatibly with `f` and the two inclusions. -/
+/-- *Effectivity passes to stable opens.* Let {lean}`p` be surjective, flat and quasi-compact, and
+let {lean}`f` be an isomorphism from the canonical descent datum on $`X_0 \times_S S'` to {lean}`D`.
+For every stable open {lean}`U` of {lean}`X` there is an open $`U_0` of {lean}`X₀` such that the
+restriction of {lean}`D` to {lean}`U` is isomorphic to the canonical descent datum on
+$`U_0 \times_S S'`, compatibly with {lean}`f` and the two inclusions. -/
 theorem exists_baseChange_hom_isIso_restrict {X₀ : Over S} (f : Hom (baseChange p X₀) D)
     [IsIso f.hom] {U : X.left.Opens} (hU : D.IsStable U) :
     ∃ (U₀ : X₀.left.Opens) (g : Hom (baseChange p (Over.mk (U₀.ι ≫ X₀.hom))) (D.restrict U hU)),
@@ -359,11 +385,12 @@ theorem exists_baseChange_hom_isIso_restrict {X₀ : Over S} (f : Hom (baseChang
     Hom.restrictHom_comp_codRestrict _ _ _⟩
 
 variable {D} in
-/-- **Descent of schemes open in a descended scheme.** Let `p` be surjective, flat and
-quasi-compact, and let `f : X ⟶ X₀ ×_S S'` be an open immersion which is a morphism of descent data
-from `D` to the canonical descent datum on a base change. Then `D` is effective: it is isomorphic
-to the canonical descent datum on `U₀ ×_S S'` for an open `U₀` of `X₀`, under an isomorphism which
-identifies `f` with the base change of the inclusion of `U₀`. -/
+/-- *Descent of schemes open in a descended scheme.* Let {lean}`p` be surjective, flat and
+quasi-compact, and let $`f : X \longrightarrow X_0 \times_S S'` be an open immersion which is a
+morphism of descent data from {lean}`D` to the canonical descent datum on a base change. Then
+{lean}`D` is effective: it is isomorphic to the canonical descent datum on $`U_0 \times_S S'` for an
+open $`U_0` of {lean}`X₀`, under an isomorphism which identifies {lean}`f` with the base change of
+the inclusion of $`U_0`. -/
 theorem Hom.exists_baseChange_hom_isIso_of_isOpenImmersion {X₀ : Over S}
     (f : Hom D (baseChange p X₀)) [IsOpenImmersion f.hom.left] :
     ∃ (U₀ : X₀.left.Opens) (g : Hom (baseChange p (Over.mk (U₀.ι ≫ X₀.hom))) D),
@@ -381,9 +408,9 @@ theorem Hom.exists_baseChange_hom_isIso_of_isOpenImmersion {X₀ : Over S}
       = (((baseChange p X₀).restrictHom _ hV).comp e).comp (e.inv.comp g) := by rw [he]
     _ = _ := by simp [hgf]
 
-/-- **Effectivity passes to smaller stable opens.** Let `p` be surjective, flat and
-quasi-compact, and let `V ≤ U` be stable opens of `X`. If the restriction of `D` to `U` is
-effective, so is its restriction to `V`. -/
+/-- *Effectivity passes to smaller stable opens.* Let {lean}`p` be surjective, flat and
+quasi-compact, and let $`V \le U` be stable opens of {lean}`X`. If the restriction of {lean}`D` to
+{lean}`U` is effective, so is its restriction to {lean}`V`. -/
 theorem exists_baseChange_hom_isIso_restrict_of_le {U V : X.left.Opens} (hU : D.IsStable U)
     (hV : D.IsStable V) (hVU : V ≤ U) {X₀ : Over S} (f : Hom (baseChange p X₀) (D.restrict U hU))
     [IsIso f.hom] :
@@ -405,9 +432,10 @@ theorem exists_baseChange_hom_isIso_restrict_of_le {U V : X.left.Opens} (hU : D.
 end Effective
 
 variable {D} in
-/-- A descent datum relative to an affine, flat and surjective `p`, on a stable open `U` of a scheme
-`X` affine over `S'`, is effective: it is isomorphic to the canonical descent datum on
-`U₀ ×_S S'` for an open `U₀` of the descended scheme `D.descended`. -/
+/-- A descent datum relative to an affine, flat and surjective {lean}`p`, on a stable open {lean}`U`
+of a scheme {lean}`X` affine over {lean}`S'`, is effective: it is isomorphic to the canonical
+descent datum on $`U_0 \times_S S'` for an open $`U_0` of the descended scheme {lean}`D.descended`.
+-/
 theorem exists_baseChange_hom_isIso_restrict_of_isAffineHom [IsAffineHom p] [Flat p]
     [Surjective p] [IsAffineHom X.hom] {U : X.left.Opens} (hU : D.IsStable U) :
     ∃ (U₀ : D.descended.left.Opens)
@@ -421,16 +449,17 @@ section PullbackAlong
 variable {D} {U : S.Opens} {Y₀ : Over U.toScheme}
   (f : Hom (baseChange (pullback.fst U.ι p) Y₀) (D.pullbackAlong U.ι)) [IsIso f.hom]
 
-/-- An isomorphism from a canonical descent datum to the base change of `D` to an open `U` of `S`
-gives an open immersion `Y₀ ×_S S' ⟶ X`. -/
+/-- An isomorphism from a canonical descent datum to the base change of {lean}`D` to an open
+{lean}`U` of {lean}`S` gives an open immersion $`Y_0 \times_S S' \longrightarrow X`. -/
 instance Hom.isOpenImmersion_ofPullbackAlong_hom_left :
     IsOpenImmersion f.ofPullbackAlong.hom.left := by
   have : IsIso f.hom.left := (Over.forget _).map_isIso f.hom
   rw [Hom.ofPullbackAlong_hom_left]
   infer_instance
 
-/-- The open immersion `Y₀ ×_S S' ⟶ X` given by an isomorphism onto the base change of `D` to an
-open `U` of `S` has image the preimage of `U` in `X`. -/
+/-- The open immersion $`Y_0 \times_S S' \longrightarrow X` given by an isomorphism onto the base
+change of {lean}`D` to an open {lean}`U` of {lean}`S` has image the preimage of {lean}`U` in
+{lean}`X`. -/
 theorem Hom.opensRange_ofPullbackAlong_hom_left :
     f.ofPullbackAlong.hom.left.opensRange = (X.hom ≫ p) ⁻¹ᵁ U := by
   have : IsIso f.hom.left := (Over.forget _).map_isIso f.hom
@@ -439,11 +468,12 @@ theorem Hom.opensRange_ofPullbackAlong_hom_left :
     Scheme.Hom.opensRange_pullbackFst, Scheme.Hom.opensRange_pullbackSnd,
     Scheme.Opens.opensRange_ι, Scheme.Hom.comp_preimage]
 
-/-- **Effectivity after base change to an open gives effectivity of the restriction.** If the base
-change `D.pullbackAlong U.ι` of `D` to an open `U` of `S` is isomorphic to the canonical descent
-datum on `Y₀ ×_U (U ×_S S')`, then the restriction of `D` to the preimage of `U` in `X` is
-isomorphic to the canonical descent datum on `Y₀ ×_S S'`, with `Y₀` viewed over `S`, compatibly
-with `Hom.ofPullbackAlong`. -/
+/-- *Effectivity after base change to an open gives effectivity of the restriction.* If the base
+change {lean}`D.pullbackAlong U.ι` of {lean}`D` to an open {lean}`U` of {lean}`S` is isomorphic to
+the canonical descent datum on $`Y_0 \times_U (U \times_S S')`, then the restriction of {lean}`D` to
+the preimage of {lean}`U` in {lean}`X` is isomorphic to the canonical descent datum on
+$`Y_0 \times_S S'`, with {lean}`Y₀` viewed over {lean}`S`, compatibly with
+{name}`Hom.ofPullbackAlong`. -/
 theorem Hom.exists_baseChange_hom_isIso_restrict_of_pullbackAlong :
     ∃ g : Hom (baseChange p ((Over.map U.ι).obj Y₀)) (D.restrict _ (D.isStable_comp_preimage U)),
       IsIso g.hom ∧ (D.restrictHom _ _).comp g = f.ofPullbackAlong := by

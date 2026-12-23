@@ -7,45 +7,52 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.ProjectiveLine.PointedPrestable
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable maps from the projective line
 
-A prestable map over a separably closed field with smooth irreducible source of genus `g` and
-`n` markings is a stable fibre exactly when, if it is constant, `2 < 2g + n`
-(`TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_iff_of_smoothLocus_eq_top`). The
-projective line is the basic case. A pointed prestable family over `Spec R` whose total space is
-`ℙ¹_R` has base change to `Spec S` with total space `ℙ¹_S`
-(`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackIsoProjectiveLine`), and over a
+A prestable map over a separably closed field with smooth irreducible source of genus $`g` and $`n`
+markings is a stable fibre exactly when, if it is constant, $`2 < 2g + n`
+({name}`TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_iff_of_smoothLocus_eq_top`). The
+projective line is the basic case. A pointed prestable family over $`\operatorname{Spec} R` whose
+total space is $`\mathbb{P}^1_R` has base change to $`\operatorname{Spec} S` with total space
+$`\mathbb{P}^1_S`
+({name}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackIsoProjectiveLine`), and over a
 separably closed field its dual graph is stable exactly when it has at least three markings
-(`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isStable_dualGraph_iff_of_iso_projectiveLine`).
-Since `ℙ¹` has genus zero, a prestable map over a commutative ring `k` whose source is `ℙ¹_k` is
-stable exactly when, on every geometric fibre on which it is constant, it carries at least three
-markings
-(`TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_iff_of_iso_projectiveLine`). In particular,
-over a field, a nonconstant map from `ℙ¹_k` is stable whatever its markings, since its geometric
-fibres are nonconstant, although its pointed source is not stable with fewer than three markings,
-and over a nontrivial ring a constant map from `ℙ¹_k` is stable exactly when it carries at least
-three markings. So stability of a map is weaker than stability of its pointed source.
+({name}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isStable_dualGraph_iff_of_iso_projectiveLine`).
+Since $`\mathbb{P}^1` has genus zero, a prestable map over a commutative ring $`k` whose source is
+$`\mathbb{P}^1_k` is stable exactly when, on every geometric fibre on which it is constant, it
+carries at least three markings
+({forward}`TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_iff_of_iso_projectiveLine`). In
+particular, over a field, a nonconstant map from $`\mathbb{P}^1_k` is stable whatever its markings,
+since its geometric fibres are nonconstant, although its pointed source is not stable with fewer
+than three markings, and over a nontrivial ring a constant map from $`\mathbb{P}^1_k` is stable
+exactly when it carries at least three markings. So stability of a map is weaker than stability of
+its pointed source.
 
 ## Main results
 
-In the namespace `TauCeti.AlgebraicGeometry`:
+In the namespace TauCeti.AlgebraicGeometry:
 
-* `PrestableMap.isStableMap_iff_of_iso_projectiveLine`: a prestable map with source `ℙ¹` is
-  stable exactly when each geometric fibre on which it is constant has `3 ≤ n`.
-* `PrestableMap.isStableMap_of_iso_projectiveLine_of_not_subsingleton`: over a field, a
-  nonconstant map from `ℙ¹` is stable.
-* `PrestableMap.isStableMap_of_iso_projectiveLine_of_three_le`: a map from `ℙ¹` with at least
-  three markings is stable.
-* `PrestableMap.isStableMap_const_iff_of_iso_projectiveLine`: over a nontrivial ring, a constant
-  map from `ℙ¹` is stable exactly when it has at least three markings.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_iff_of_iso_projectiveLine)}`PrestableMap.isStableMap_iff_of_iso_projectiveLine`:
+  a prestable map with source $`\mathbb{P}^1` is stable exactly when each geometric fibre on which
+  it is constant has $`3 \le n`.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_of_iso_projectiveLine_of_not_subsingleton)}`PrestableMap.isStableMap_of_iso_projectiveLine_of_not_subsingleton`:
+  over a field, a nonconstant map from $`\mathbb{P}^1` is stable.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_of_iso_projectiveLine_of_three_le)}`PrestableMap.isStableMap_of_iso_projectiveLine_of_three_le`:
+  a map from $`\mathbb{P}^1` with at least three markings is stable.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_const_iff_of_iso_projectiveLine)}`PrestableMap.isStableMap_const_iff_of_iso_projectiveLine`:
+  over a nontrivial ring, a constant map from $`\mathbb{P}^1` is stable exactly when it has at least
+  three markings.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov–Witten invariants*,
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov–Witten invariants_,
   Duke Math. J. 85 (1996), 1–60, Definition 3.2.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
   Proc. Sympos. Pure Math. 62 (1997), Part 2, 45–96, Section 1.1.
 -/
 
@@ -67,8 +74,9 @@ section CommRing
 
 variable {k : Type u} [CommRing k] {V : Scheme.{u}} {q : V ⟶ Spec (.of k)} (F : PrestableMap q n)
 
-/-- The base change of a prestable map with source `ℙ¹_k` to a separably closed field `Ω` over
-`k` is a stable fibre exactly when, if it is constant, it has at least three markings. -/
+/-- The base change of a prestable map with source $`\mathbb{P}^1_k` to a separably closed field
+{lean}`Ω` over {lean}`k` is a stable fibre exactly when, if it is constant, it has at least three
+markings. -/
 theorem isStableFiber_pullback_iff_of_iso_projectiveLine (e : F.curve.total ≅ projectiveLine k)
     (he : e.hom ≫ (projectiveLine k ↘ Spec (.of k)) = F.curve.toBase) (Ω : Type u) [Field Ω]
     [IsSepClosed Ω] [Algebra k Ω] :
@@ -88,8 +96,8 @@ theorem isStableFiber_pullback_iff_of_iso_projectiveLine (e : F.curve.total ≅ 
     (Scheme.Hom.smoothLocus_eq_top _)).trans (imp_congr_right fun _ ↦ ?_)
   exact PointedPrestableFamily.isStable_dualGraph_iff_of_iso_projectiveLine _ e' he'
 
-/-- **A prestable map over a commutative ring `k` with source `ℙ¹_k` is stable exactly when each
-geometric fibre on which it is constant carries at least three markings.** -/
+/-- *A prestable map over a commutative ring {lean}`k` with source $`\mathbb{P}^1_k` is stable
+exactly when each geometric fibre on which it is constant carries at least three markings.* -/
 theorem isStableMap_iff_of_iso_projectiveLine (e : F.curve.total ≅ projectiveLine k)
     (he : e.hom ≫ (projectiveLine k ↘ Spec (.of k)) = F.curve.toBase) :
     F.IsStableMap ↔ ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (x : Spec (.of Ω) ⟶ Spec (.of k)),
@@ -100,14 +108,14 @@ theorem isStableMap_iff_of_iso_projectiveLine (e : F.curve.total ≅ projectiveL
   let : Algebra k Ω := φ.hom.toAlgebra
   exact F.isStableFiber_pullback_iff_of_iso_projectiveLine e he Ω
 
-/-- **A map from `ℙ¹_k` with at least three markings is stable.** -/
+/-- *A map from $`\mathbb{P}^1_k` with at least three markings is stable.* -/
 theorem isStableMap_of_iso_projectiveLine_of_three_le (e : F.curve.total ≅ projectiveLine k)
     (he : e.hom ≫ (projectiveLine k ↘ Spec (.of k)) = F.curve.toBase) (hn : 3 ≤ n) :
     F.IsStableMap :=
   (F.isStableMap_iff_of_iso_projectiveLine e he).2 fun _ _ _ _ _ ↦ hn
 
-/-- **Over a nontrivial ring, a constant map from `ℙ¹_k` is stable exactly when it carries at
-least three markings.** -/
+/-- *Over a nontrivial ring, a constant map from $`\mathbb{P}^1_k` is stable exactly when it carries
+at least three markings.* -/
 theorem isStableMap_const_iff_of_iso_projectiveLine (P : PointedPrestableFamily (Spec (.of k)) n)
     (e : P.total ≅ projectiveLine k) (he : e.hom ≫ (projectiveLine k ↘ Spec (.of k)) = P.toBase)
     (σ : Spec (.of k) ⟶ V) (hσ : σ ≫ q = 𝟙 _) [Nontrivial k] :
@@ -130,8 +138,8 @@ section Field
 
 variable {k : Type u} [Field k] {V : Scheme.{u}} {q : V ⟶ Spec (.of k)} (F : PrestableMap q n)
 
-/-- **A nonconstant map from `ℙ¹_k` is stable**, whatever its markings, although with fewer than
-three markings its pointed source is not stable. -/
+/-- *A nonconstant map from $`\mathbb{P}^1_k` is stable*, whatever its markings, although with fewer
+than three markings its pointed source is not stable. -/
 theorem isStableMap_of_iso_projectiveLine_of_not_subsingleton (e : F.curve.total ≅ projectiveLine k)
     (he : e.hom ≫ (projectiveLine k ↘ Spec (.of k)) = F.curve.toBase)
     (hF : ¬ (Set.range F.map).Subsingleton) : F.IsStableMap := by

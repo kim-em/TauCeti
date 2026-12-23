@@ -7,48 +7,51 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Cutting
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.DualGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting nodes of degree-decorated dual graphs
 
-Normalizing the source curve of a stable map at a set `S` of nodes, and composing with the map,
+Normalizing the source curve of a stable map at a set $`S` of nodes, and composing with the map,
 gives a family of stable maps indexed by the connected pieces of the partial normalization. Each
 piece carries the original markings on it together with one new marking for each branch of a cut
 node, and the map on every component is unchanged. The dual graphs of the pieces are
-`TauCeti.DualGraph.cutComponent`; this file carries the component degrees along.
+{name}`TauCeti.DualGraph.cutComponent`; this file carries the component degrees along.
 
-A decoration of `G` restricts to a decoration of every piece, and conversely the decorations of
-the pieces determine a unique decoration of `G`, since every component of `G` lies on exactly one
-piece. The total degrees of the pieces add up to the total degree of `G`. Since cutting with
+A decoration of $`G` restricts to a decoration of every piece, and conversely the decorations of
+the pieces determine a unique decoration of $`G`, since every component of $`G` lies on exactly one
+piece. The total degrees of the pieces add up to the total degree of $`G`. Since cutting with
 branch markings preserves every log-canonical degree, it preserves every weighted log-canonical
 degree, so all pieces are stable exactly when the original decorated graph is. Summing the
-weighted degrees over the pieces gives the numerical reconstruction of the type: if the piece `x`
-has genus `gₓ`, `nₓ` markings and total degree `dₓ`, then
+weighted degrees over the pieces gives the numerical reconstruction of the type: if the piece $`x`
+has genus $`g_x`, $`n_x` markings and total degree $`d_x`, then
 
-`∑ₓ (2gₓ - 2 + nₓ + 3dₓ) = 2g - 2 + n + 3d`.
+$`\sum_x (2g_x - 2 + n_x + 3d_x) = 2g - 2 + n + 3d`.
 
 ## Main definitions
 
-* `TauCeti.DualGraph.DegreeDecoration.cutComponent`: the decoration of a piece of a partial
+* {forward}`TauCeti.DualGraph.DegreeDecoration.cutComponent`: the decoration of a piece of a partial
   normalization, with the same component degrees.
-* `TauCeti.DualGraph.DegreeDecoration.cutComponentAddEquiv`: decorations of `G` are exactly
-  families of decorations of the pieces of its partial normalization at `S`.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.cutComponentAddEquiv`: decorations of $`G` are
+  exactly families of decorations of the pieces of its partial normalization at $`S`.
 
 ## Main results
 
-* `TauCeti.DualGraph.DegreeDecoration.sum_totalDegree_cutComponent`: the total degrees of the
-  pieces add up to the total degree.
-* `TauCeti.DualGraph.DegreeDecoration.forall_isStable_cutComponent_iff`: all pieces are stable
-  exactly when the original decorated graph is.
-* `sum_two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_totalDegree_cutComponent` (in
-  `TauCeti.DualGraph.DegreeDecoration`): the numerical types of the pieces satisfy
-  `∑ₓ (2gₓ - 2 + nₓ + 3dₓ) = 2g - 2 + n + 3d`.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.sum_totalDegree_cutComponent`: the total degrees of
+  the pieces add up to the total degree.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.forall_isStable_cutComponent_iff`: all pieces are
+  stable exactly when the original decorated graph is.
+* {forward (full := TauCeti.DualGraph.DegreeDecoration.sum_two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_totalDegree_cutComponent)}`sum_two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_totalDegree_cutComponent`
+  (in {name}`TauCeti.DualGraph.DegreeDecoration`): the numerical types of the pieces satisfy
+  $`\sum_x (2g_x - 2 + n_x + 3d_x) = 2g - 2 + n + 3d`.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov--Witten invariants*, Duke Math. J.
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov--Witten invariants_, Duke Math. J.
   85 (1996), 1--60, Sections 1 and 2, for modular graphs of stable maps.
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*,
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_,
   Chapter X, for partial normalization and dual graphs of nodal curves.
 -/
 
@@ -64,8 +67,8 @@ universe u v
 
 variable {ι : Type v} {G : DualGraph.{u} ι} (S : Finset G.Edge) (D D' : G.DegreeDecoration)
 
-/-- The degree decoration of the piece `x` of the partial normalization of `G` at `S`, with the
-same component degrees as `D`. -/
+/-- The degree decoration of the piece {lean}`x` of the partial normalization of {lean}`G` at
+{lean}`S`, with the same component degrees as {lean}`D`. -/
 def cutComponent (x : (G.smoothing Sᶜ).Vertex) : (G.cutComponent S x).DegreeDecoration :=
   ⟨fun v ↦ D.componentDegree v.val⟩
 
@@ -100,8 +103,8 @@ lemma cutComponent_smul (m : ℕ) (x : (G.smoothing Sᶜ).Vertex) :
   (rfl)
 
 variable (G) in
-/-- **Reconstruction of the component degrees.** Decorations of `G` are exactly families of
-decorations of the pieces of its partial normalization at `S`. -/
+/-- *Reconstruction of the component degrees.* Decorations of {lean}`G` are exactly families of
+decorations of the pieces of its partial normalization at {lean}`S`. -/
 def cutComponentAddEquiv :
     G.DegreeDecoration ≃+ ∀ x : (G.smoothing Sᶜ).Vertex, (G.cutComponent S x).DegreeDecoration where
   toFun D x := D.cutComponent S x
@@ -149,9 +152,9 @@ theorem forall_isStable_cutComponent_iff :
   simp only [isStable_iff_weightedLogCanonicalDegree_pos, weightedLogCanonicalDegree_cutComponent]
   exact ⟨fun h v ↦ h (G.smoothingVertex Sᶜ v) ⟨v, rfl⟩, fun h _ v ↦ h v.val⟩
 
-/-- **The numerical types of the pieces.** If the piece `x` of the partial normalization at `S`
-has genus `gₓ`, `nₓ` markings (the original ones on it and the branches of the cut nodes) and total
-degree `dₓ`, then `∑ₓ (2gₓ - 2 + nₓ + 3dₓ) = 2g - 2 + n + 3d`. -/
+/-- *The numerical types of the pieces.* If the piece $`x` of the partial normalization at {lean}`S`
+has genus $`g_x`, $`n_x` markings (the original ones on it and the branches of the cut nodes) and
+total degree $`d_x`, then $`\sum_x (2g_x - 2 + n_x + 3d_x) = 2g - 2 + n + 3d`. -/
 theorem sum_two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_totalDegree_cutComponent :
     ∑ x : (G.smoothing Sᶜ).Vertex,
         (2 * ((G.cutComponent S x).arithmeticGenus : ℤ) - 2 +

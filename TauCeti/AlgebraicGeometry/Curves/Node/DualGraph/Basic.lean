@@ -11,77 +11,84 @@ public import TauCeti.AlgebraicGeometry.Curves.Node.Normalization
 public import TauCeti.AlgebraicGeometry.IrreducibleOfConnectedDomainStalk
 import TauCeti.AlgebraicGeometry.Curves.Normalization
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual graph of a prestable curve
 
-Let `X` be a prestable curve over a separably closed field `K`: a proper connected curve with
-at worst nodes (`TauCeti.AlgebraicGeometry.PrestableFamily`). Blowing up its singular subscheme
-gives a finite surjective morphism `ν : X^ν ⟶ X` from a regular scheme which is an isomorphism over
-the smooth locus. Exactly one point of `X^ν` lies over each smooth point of `X`, and exactly two lie
-over each node, one on each branch
-(`AlgebraicGeometry.Scheme.natCard_preimage_blowupToBase_singularLocus_eq_two_of_mem_support`). The
-irreducible components of the regular scheme `X^ν` are disjoint and open, so each point `b` of
-`X^ν` lies on exactly one of them, `TauCeti.irreducibleComponentOf b`. Since `ν` is finite with
-regular source, and an isomorphism over the dense smooth locus, `X^ν` is the normalization of `X`
-and its components are the normalizations of the components of `X`; this identification is not
-used here.
+Let $`X` be a prestable curve over a separably closed field $`K`: a proper connected curve with at
+worst nodes ({name}`TauCeti.AlgebraicGeometry.PrestableFamily`). Blowing up its singular subscheme
+gives a finite surjective morphism $`\nu : X^{\nu} \longrightarrow X` from a regular scheme which is
+an isomorphism over the smooth locus. Exactly one point of $`X^{\nu}` lies over each smooth point of
+$`X`, and exactly two lie over each node, one on each branch
+({name}`AlgebraicGeometry.Scheme.natCard_preimage_blowupToBase_singularLocus_eq_two_of_mem_support`).
+The irreducible components of the regular scheme $`X^{\nu}` are disjoint and open, so each point
+$`b` of $`X^{\nu}` lies on exactly one of them, {name}`TauCeti.irreducibleComponentOf` of $`b`.
+Since $`\nu` is finite with regular source, and an isomorphism over the dense smooth locus,
+$`X^{\nu}` is the normalization of $`X` and its components are the normalizations of the components
+of $`X`; this identification is not used here.
 
-This file assembles these data into the dual graph of `X` (`AlgebraicGeometry.Scheme.dualGraph`),
-a `TauCeti.DualGraph`:
+This file assembles these data into the dual graph of $`X`
+({forward}`AlgebraicGeometry.Scheme.dualGraph`), a {name}`TauCeti.DualGraph`:
 
-* its vertices are the irreducible components of `X^ν`;
-* its edges are the nodes of `X`, that is the points outside the smooth locus;
-* the two endpoints of the edge at a node `x` are the components of `X^ν` carrying the two points
-  over `x` (`AlgebraicGeometry.Scheme.branchPointEquiv`); a node at which both branches lie on
-  the same component is a loop;
-* the genus of a vertex is the genus `dim_K H¹(X^ν_v, 𝒪)` of the component `X^ν_v` as an open
-  subscheme of `X^ν` (`AlgebraicGeometry.Scheme.blowupComponent`);
-* a marking, given by a smooth point of `X`, is attached to the component carrying the point over
+* its vertices are the irreducible components of $`X^{\nu}`;
+* its edges are the nodes of $`X`, that is the points outside the smooth locus;
+* the two endpoints of the edge at a node $`x` are the components of $`X^{\nu}` carrying the two
+  points over $`x` ({forward}`AlgebraicGeometry.Scheme.branchPointEquiv`); a node at which both
+  branches lie on the same component is a loop;
+* the genus of a vertex is the genus $`\dim_K H^1(X^{\nu}_v, \mathcal{O})` of the component
+  $`X^{\nu}_v` as an open subscheme of $`X^{\nu}`
+  ({forward}`AlgebraicGeometry.Scheme.blowupComponent`);
+* a marking, given by a smooth point of $`X`, is attached to the component carrying the point over
   it.
 
-The graph is connected because `X` is: the images in `X` of the components reachable from a given
-one and of the remaining components are closed, cover `X`, and can only meet at a node joining a
+The graph is connected because $`X` is: the images in $`X` of the components reachable from a given
+one and of the remaining components are closed, cover $`X`, and can only meet at a node joining a
 reachable component to a remaining one.
 
-The arithmetic genus formula `pₐ(X) = Σ_v g_v + b₁` relating this graph to `X` is
-`AlgebraicGeometry.Scheme.genus_eq_arithmeticGenus_dualGraph`, in
-`TauCeti.AlgebraicGeometry.Curves.Node.DualGraph.Genus`.
+The arithmetic genus formula $`p_a(X) = \Sigma_v g_v + b_1` relating this graph to $`X` is
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.Node.DualGraph.Genus")}`AlgebraicGeometry.Scheme.genus_eq_arithmeticGenus_dualGraph`,
+in {module -checked}`TauCeti.AlgebraicGeometry.Curves.Node.DualGraph.Genus`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.branchPointEquiv`: the two points over a node, labelled by `Fin 2`.
-* `AlgebraicGeometry.Scheme.blowupComponent`: an irreducible component of the blowup of a
-  prestable curve along its singular subscheme, as an open subscheme. The components form a
-  clopen partition of the blowup (`AlgebraicGeometry.Scheme.iSup_blowupComponent_eq_top` and
-  `AlgebraicGeometry.Scheme.pairwise_disjoint_blowupComponent`).
-* `AlgebraicGeometry.Scheme.dualGraph`: the dual graph of a prestable curve over a separably
-  closed field with markings at smooth points.
-* `AlgebraicGeometry.Scheme.dualGraphVertexEquiv` and `AlgebraicGeometry.Scheme.dualGraphEdgeEquiv`:
-  its vertices are the components of the blowup, and its edges are the nodes.
+* {forward}`AlgebraicGeometry.Scheme.branchPointEquiv`: the two points over a node, labelled by
+  {lean}`Fin 2`.
+* {forward}`AlgebraicGeometry.Scheme.blowupComponent`: an irreducible component of the blowup of a
+  prestable curve along its singular subscheme, as an open subscheme. The components form a clopen
+  partition of the blowup ({forward}`AlgebraicGeometry.Scheme.iSup_blowupComponent_eq_top` and
+  {forward}`AlgebraicGeometry.Scheme.pairwise_disjoint_blowupComponent`).
+* {forward}`AlgebraicGeometry.Scheme.dualGraph`: the dual graph of a prestable curve over a
+  separably closed field with markings at smooth points.
+* {forward}`AlgebraicGeometry.Scheme.dualGraphVertexEquiv` and
+  {forward}`AlgebraicGeometry.Scheme.dualGraphEdgeEquiv`: its vertices are the components of the
+  blowup, and its edges are the nodes.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.isIntegral_blowupComponent`,
-  `AlgebraicGeometry.Scheme.isProper_blowupComponent` and
-  `AlgebraicGeometry.Scheme.topologicalKrullDim_blowupComponent_le_one`: each component of the
-  blowup is an integral scheme, proper over `K`, of dimension at most one.
-* `AlgebraicGeometry.Scheme.dualGraphVertexEquiv_endpoint` and
-  `AlgebraicGeometry.Scheme.dualGraphVertexEquiv_endpoint_eq_iff`: the endpoints of an edge are
-  the components carrying the two points over the node.
-* `AlgebraicGeometry.Scheme.map_ends_dualGraph_eq_of_marking`: the dual graphs of a curve with
-  two markings have the same edge ends.
-* `AlgebraicGeometry.Scheme.dualGraphVertexEquiv_marking` and
-  `AlgebraicGeometry.Scheme.dualGraphVertexEquiv_marking_eq_iff`: a marking is attached to the
-  component carrying the point over it.
-* `AlgebraicGeometry.Scheme.dualGraph_genus`: the genus of a vertex is the genus of its component.
-* `AlgebraicGeometry.Scheme.dualGraph_comp`: composing the marked points with a map of index
-  types reindexes the markings.
+* {forward}`AlgebraicGeometry.Scheme.isIntegral_blowupComponent`,
+  {forward}`AlgebraicGeometry.Scheme.isProper_blowupComponent` and
+  {forward}`AlgebraicGeometry.Scheme.topologicalKrullDim_blowupComponent_le_one`: each component of
+  the blowup is an integral scheme, proper over $`K`, of dimension at most one.
+* {forward}`AlgebraicGeometry.Scheme.dualGraphVertexEquiv_endpoint` and
+  {forward}`AlgebraicGeometry.Scheme.dualGraphVertexEquiv_endpoint_eq_iff`: the endpoints of an edge
+  are the components carrying the two points over the node.
+* {forward}`AlgebraicGeometry.Scheme.map_ends_dualGraph_eq_of_marking`: the dual graphs of a curve
+  with two markings have the same edge ends.
+* {forward}`AlgebraicGeometry.Scheme.dualGraphVertexEquiv_marking` and
+  {forward}`AlgebraicGeometry.Scheme.dualGraphVertexEquiv_marking_eq_iff`: a marking is attached to
+  the component carrying the point over it.
+* {forward}`AlgebraicGeometry.Scheme.dualGraph_genus`: the genus of a vertex is the genus of its
+  component.
+* {forward}`AlgebraicGeometry.Scheme.dualGraph_comp`: composing the marked points with a map of
+  index types reindexes the markings.
 
 ## References
 
 * [The Stacks Project, Section 53.19, Nodal curves](https://stacks.math.columbia.edu/tag/0C46).
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*,
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_,
   Chapter X, Section 2, for the dual graph of a pointed nodal curve.
 -/
 
@@ -106,7 +113,7 @@ private theorem atWorstNodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.
 
 /-- An irreducible component of the blowup of a prestable curve along its singular subscheme, as
 an open subscheme: the blowup is regular, so its irreducible components are disjoint and open. Each
-is an integral scheme, proper over `K`, of dimension at most one. -/
+is an integral scheme, proper over {lean}`K`, of dimension at most one. -/
 def blowupComponent (v : irreducibleComponents (X.singularLocus K).blowup) :
     (X.singularLocus K).blowup.Opens :=
   ⟨v, isOpen_of_mem_irreducibleComponents_of_unique_minimalPrime_stalk (fun _ ↦ inferInstance)
@@ -117,13 +124,14 @@ theorem coe_blowupComponent (v : irreducibleComponents (X.singularLocus K).blowu
     (X.blowupComponent v : Set (X.singularLocus K).blowup) = v :=
   (rfl)
 
-/-- A component of the blowup is a scheme over `K` through the blowup morphism to the curve. -/
+/-- A component of the blowup is a scheme over {lean}`K` through the blowup morphism to the curve.
+-/
 instance blowupComponentOver (v : irreducibleComponents (X.singularLocus K).blowup) :
     (X.blowupComponent v).toScheme.Over (Spec (.of K)) :=
   ⟨(X.blowupComponent v).ι ≫ (X.singularLocus K).blowupToBase ≫ X ↘ Spec (.of K)⟩
 
-/-- The structure morphism of a component of the blowup to `Spec K` is the composite of its
-inclusion, the blowup morphism and the structure morphism of the curve. -/
+/-- The structure morphism of a component of the blowup to $`\operatorname{Spec} K` is the composite
+of its inclusion, the blowup morphism and the structure morphism of the curve. -/
 @[simp]
 theorem blowupComponent_over (v : irreducibleComponents (X.singularLocus K).blowup) :
     (X.blowupComponent v).toScheme ↘ Spec (.of K) =
@@ -138,8 +146,8 @@ instance isIntegral_blowupComponent (v : irreducibleComponents (X.singularLocus 
   have : IrreducibleSpace (X.blowupComponent v) := Subtype.irreducibleSpace v.property.1
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
-/-- A component of the blowup is proper over `K`: it is also closed in the blowup, which is finite
-over the curve. -/
+/-- A component of the blowup is proper over {lean}`K`: it is also closed in the blowup, which is
+finite over the curve. -/
 instance isProper_blowupComponent (v : irreducibleComponents (X.singularLocus K).blowup) :
     IsProper ((X.blowupComponent v).toScheme ↘ Spec (.of K)) := by
   have := X.isFinite_blowupToBase_singularLocus (atWorstNodal K X)
@@ -191,7 +199,7 @@ private theorem natCard_preimage_blowupToBase_eq_two
     ((X.mem_support_singularLocus_iff_notMem_smoothLocus x.val).mpr x.property)
 
 /-- The two points of the blowup of a prestable curve along its singular subscheme lying over a
-node, one on each branch through the node, labelled by `Fin 2`. The labelling is a choice. -/
+node, one on each branch through the node, labelled by {lean}`Fin 2`. The labelling is a choice. -/
 def branchPointEquiv (x : ↥(((X ↘ Spec (.of K)).smoothLocus : Set X)ᶜ)) :
     Fin 2 ≃ (X.singularLocus K).blowupToBase ⁻¹' {x.val} :=
   have := Nat.finite_of_card_ne_zero
@@ -308,14 +316,15 @@ private theorem blowupToBase_pointOver (x : (X ↘ Spec (.of K)).smoothLocus) :
     (X.singularLocus K).blowupToBase (pointOver X x) = x :=
   ((X.surjective_blowupToBase_singularLocus (atWorstNodal K X)).surj x.val).choose_spec
 
-/-- **The dual graph of a prestable curve** `X` over a separably closed field `K`, with
-markings at the smooth points `p i`. Its vertices are the irreducible components of the blowup
-`X^ν` of `X` along its singular subscheme (`AlgebraicGeometry.Scheme.dualGraphVertexEquiv`); its
-edges are the nodes of `X` (`AlgebraicGeometry.Scheme.dualGraphEdgeEquiv`); the endpoints of the
-edge at a node `x` are the components carrying the two points of `X^ν` over `x`, in the order of
-`AlgebraicGeometry.Scheme.branchPointEquiv`; the genus of a vertex is the genus of its component;
-and the `i`-th marking is the component carrying the point over `p i`. It is connected since `X`
-is. -/
+/-- *The dual graph of a prestable curve* {lean}`X` over a separably closed field {lean}`K`, with
+markings at the smooth points $`p(i)`. Its vertices are the irreducible components of the blowup
+$`X^{\nu}` of {lean}`X` along its singular subscheme
+({forward}`AlgebraicGeometry.Scheme.dualGraphVertexEquiv`); its edges are the nodes of {lean}`X`
+({forward}`AlgebraicGeometry.Scheme.dualGraphEdgeEquiv`); the endpoints of the edge at a node $`x`
+are the components carrying the two points of $`X^{\nu}` over $`x`, in the order of
+{name}`AlgebraicGeometry.Scheme.branchPointEquiv`; the genus of a vertex is the genus of its
+component; and the $`i`-th marking is the component carrying the point over $`p(i)`. It is connected
+since {lean}`X` is. -/
 def dualGraph {ι : Type v} (p : ι → (X ↘ Spec (.of K)).smoothLocus) : DualGraph.{u} ι where
   Vertex := irreducibleComponents (X.singularLocus K).blowup
   vertexFintype := (finite_irreducibleComponents_blowup X).fintype
@@ -376,9 +385,9 @@ theorem dualGraphVertexEquiv_endpoint_eq_iff (e : (X.dualGraph p).Edge) (i : Fin
         (v : Set (X.singularLocus K).blowup) :=
   irreducibleComponentOf_eq_iff
 
-/-- The dual graphs of a curve with two markings `p` and `p'` have the same edge ends: the ends
-of an edge for `p` and of the edge at the same node for `p'` are the same components of the
-blowup. -/
+/-- The dual graphs of a curve with two markings {lean}`p` and {lean}`p'` have the same edge ends:
+the ends of an edge for {lean}`p` and of the edge at the same node for {lean}`p'` are the same
+components of the blowup. -/
 theorem map_ends_dualGraph_eq_of_marking {ι' : Type*} (p' : ι' → (X ↘ Spec (.of K)).smoothLocus)
     (e : (X.dualGraph p).Edge) :
     ((X.dualGraph p).ends e).map (X.dualGraphVertexEquiv p) =
@@ -414,14 +423,14 @@ theorem mem_dualGraph_marking (i : ι) {b : (X.singularLocus K).blowup}
     (hb.trans (X.blowupToBase_pointOver (p i)).symm) (hb ▸ (p i).property)]
   exact mem_irreducibleComponentOf _
 
-/-- The `i`-th marking is the component of the blowup through any point over `p i`. -/
+/-- The {lean}`i`-th marking is the component of the blowup through any point over {lean}`p i`. -/
 theorem dualGraphVertexEquiv_marking (i : ι) {b : (X.singularLocus K).blowup}
     (hb : (X.singularLocus K).blowupToBase b = p i) :
     X.dualGraphVertexEquiv p ((X.dualGraph p).marking i) = irreducibleComponentOf b :=
   (irreducibleComponentOf_eq_iff.mpr (X.mem_dualGraph_marking p i hb)).symm
 
-/-- The `i`-th marking is the component of the blowup carrying the point over `p i`: this
-determines it, as every point lies on exactly one component. -/
+/-- The {lean}`i`-th marking is the component of the blowup carrying the point over {lean}`p i`:
+this determines it, as every point lies on exactly one component. -/
 theorem dualGraphVertexEquiv_marking_eq_iff (i : ι) {b : (X.singularLocus K).blowup}
     (hb : (X.singularLocus K).blowupToBase b = p i)
     (v : irreducibleComponents (X.singularLocus K).blowup) :

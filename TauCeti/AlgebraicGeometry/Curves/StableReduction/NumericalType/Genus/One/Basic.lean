@@ -15,6 +15,9 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal numerical types of genus one
@@ -22,67 +25,68 @@ import Mathlib.Tactic.Ring
 This file describes the minimal numerical types of genus one, the numerical shadows of the
 special fibres of minimal regular models of genus-one curves.
 
-A numerical type with a single component `i` has genus `1 + mᵢwᵢ(gᵢ - 1)`, so it has genus one
-exactly when `gᵢ = 1`. With more than one component, the signed genus is `1 + ∑ᵢ Φᵢ` with every
-contribution `Φᵢ` of a minimal type nonnegative and zero exactly at the `(-2)`-indices; hence a
-numerical type with more than one component is minimal of genus one exactly when every component
-is a `(-2)`-index.
+A numerical type with a single component $`i` has genus $`1 + m_iw_i(g_i - 1)`, so it has genus one
+exactly when $`g_i = 1`. With more than one component, the signed genus is $`1 + \sum_i \Phi_i` with
+every contribution $`\Phi_i` of a minimal type nonnegative and zero exactly at the $`(-2)`-indices;
+hence a numerical type with more than one component is minimal of genus one exactly when every
+component is a $`(-2)`-index.
 
 For such a type the intersection graph is either a tree or a single cycle. More generally, suppose
-only that every component satisfies `aᵢᵢ ≥ -2wᵢ` and that the intersection graph is not a tree,
-that is, has positive topological genus. For every component `i` of a cycle `C` in the graph,
-the two neighbours of `i` along `C` each meet `i` with `aᵢⱼ ≥ wᵢ`, so the row sums
-`∑_{j ∈ C} aᵢⱼ` of the all-ones vector on `C` are nonnegative. Since the intersection form is
-negative definite on proper subsets of the components and vanishes only on the multiples of the
-multiplicity vector, the cycle passes through every component, all multiplicities are equal,
-every component satisfies `aᵢᵢ = -2wᵢ` and meets exactly two others, each with `aᵢⱼ = wᵢ`, and
+only that every component satisfies $`a_{ii} \ge -2w_i` and that the intersection graph is not a
+tree, that is, has positive topological genus. For every component $`i` of a cycle $`C` in the
+graph, the two neighbours of $`i` along $`C` each meet $`i` with $`a_{ij} \ge w_i`, so the row sums
+$`\sum_{j \in C} a_{ij}` of the all-ones vector on $`C` are nonnegative. Since the intersection form
+is negative definite on proper subsets of the components and vanishes only on the multiples of the
+multiplicity vector, the cycle passes through every component, all multiplicities are equal, every
+component satisfies $`a_{ii} = -2w_i` and meets exactly two others, each with $`a_{ij} = w_i`, and
 consequently all weights are equal; the topological genus is then one. The intersection matrix is
-`-w` times the Cartan matrix of the affine Dynkin diagram `Ã_{n-1}`, and for a minimal type of
-genus one, where moreover every `gᵢ` vanishes, this is the numerical type `I_n` of a cycle of
-rational curves.
+$`-w` times the Cartan matrix of the affine Dynkin diagram $`\tilde{A}_{n-1}`, and for a minimal
+type of genus one, where moreover every $`g_i` vanishes, this is the numerical type $`I_n` of a
+cycle of rational curves.
 
-With two or three components the minimal types of genus one are listed explicitly, as the types
-(2) to (9) of [Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T). Write
-`aᵢⱼ = wᵢα = wⱼβ` for two components that meet. Dividing the fibre relation `∑ⱼ aᵢⱼmⱼ = 0` at a
-`(-2)`-index `i` by `wᵢ` turns it into a linear relation between the multiplicities with these
-quotients as coefficients. With two components `i` and `j` the two relations force `αβ = 4`. With
-three components forming a chain `i - j - k` they force `αβ + γδ = 4`, where `aⱼₖ = wⱼγ = wₖδ`.
-The few positive integer solutions of these equations are the listed types. Three components that
-pairwise meet form a cycle, to which the description above applies.
+With two or three components the minimal types of genus one are listed explicitly, as the types (2)
+to (9) of [Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T). Write
+$`a_{ij} = w_i\alpha = w_j\beta` for two components that meet. Dividing the fibre relation
+$`\sum_j a_{ij}m_j = 0` at a $`(-2)`-index $`i` by $`w_i` turns it into a linear relation between
+the multiplicities with these quotients as coefficients. With two components $`i` and $`j` the two
+relations force $`\alpha\beta = 4`. With three components forming a chain $`i - j - k` they force
+$`\alpha\beta + \gamma\delta = 4`, where $`a_{jk} = w_j\gamma = w_k\delta`. The few positive integer
+solutions of these equations are the listed types. Three components that pairwise meet form a cycle,
+to which the description above applies.
 
 ## Main results
 
-* `TauCeti.NumericalType.arithmeticGenus_eq_one_iff_of_card_eq_one`: a numerical type with one
-  component `i` has genus one exactly when `gᵢ = 1`.
-* `TauCeti.NumericalType.isMinimal_and_arithmeticGenus_eq_one_iff`: with more than one
+* {forward}`TauCeti.NumericalType.arithmeticGenus_eq_one_iff_of_card_eq_one`: a numerical type with
+  one component $`i` has genus one exactly when $`g_i = 1`.
+* {forward}`TauCeti.NumericalType.isMinimal_and_arithmeticGenus_eq_one_iff`: with more than one
   component, a numerical type is minimal of genus one exactly when every component is a
-  `(-2)`-index.
-* `TauCeti.NumericalType.multiplicity_eq_of_topologicalGenus_pos`,
-  `TauCeti.NumericalType.weight_eq_of_topologicalGenus_pos`,
-  `TauCeti.NumericalType.intersection_self_eq_of_topologicalGenus_pos`,
-  `TauCeti.NumericalType.intersection_eq_weight_of_topologicalGenus_pos` and
-  `TauCeti.NumericalType.ncard_neighborSet_eq_two_of_topologicalGenus_pos`: if `aᵢᵢ ≥ -2wᵢ` for
-  every component and the intersection graph is not a tree, then the intersection graph is a
-  single cycle through all components, with constant multiplicities and weights, as described
-  above.
-* `TauCeti.NumericalType.topologicalGenus_le_one`: if `aᵢᵢ ≥ -2wᵢ` for every component, the
-  topological genus is at most one.
-* `TauCeti.NumericalType.isMinimal_and_arithmeticGenus_eq_one_iff_of_card_eq_two` and
-  `TauCeti.NumericalType.isMinimal_and_arithmeticGenus_eq_one_iff_of_card_eq_three`: the minimal
-  numerical types of genus one with two and with three components.
-* `TauCeti.NumericalType.IsGenusOnePairShape` and `TauCeti.NumericalType.IsGenusOneChainShape`:
-  the shapes of the minimal numerical types of genus one with two components, and with three
-  components forming a chain.
-* `TauCeti.NumericalType.exists_weight_multiplicity_intersection_eq_of_card_eq_two` and
-  `TauCeti.NumericalType.exists_weight_multiplicity_intersection_eq_of_card_eq_three`: the shapes
-  of a numerical type with two components, or with three components forming a chain, all of
-  self-intersection `-2w`.
+  $`(-2)`-index.
+* {forward}`TauCeti.NumericalType.multiplicity_eq_of_topologicalGenus_pos`,
+  {forward}`TauCeti.NumericalType.weight_eq_of_topologicalGenus_pos`,
+  {forward}`TauCeti.NumericalType.intersection_self_eq_of_topologicalGenus_pos`,
+  {forward}`TauCeti.NumericalType.intersection_eq_weight_of_topologicalGenus_pos` and
+  {forward}`TauCeti.NumericalType.ncard_neighborSet_eq_two_of_topologicalGenus_pos`: if
+  $`a_{ii} \ge -2w_i` for every component and the intersection graph is not a tree, then the
+  intersection graph is a single cycle through all components, with constant multiplicities and
+  weights, as described above.
+* {forward}`TauCeti.NumericalType.topologicalGenus_le_one`: if $`a_{ii} \ge -2w_i` for every
+  component, the topological genus is at most one.
+* {forward}`TauCeti.NumericalType.isMinimal_and_arithmeticGenus_eq_one_iff_of_card_eq_two` and
+  {forward}`TauCeti.NumericalType.isMinimal_and_arithmeticGenus_eq_one_iff_of_card_eq_three`: the
+  minimal numerical types of genus one with two and with three components.
+* {forward}`TauCeti.NumericalType.IsGenusOnePairShape` and
+  {forward}`TauCeti.NumericalType.IsGenusOneChainShape`: the shapes of the minimal numerical types
+  of genus one with two components, and with three components forming a chain.
+* {forward}`TauCeti.NumericalType.exists_weight_multiplicity_intersection_eq_of_card_eq_two` and
+  {forward}`TauCeti.NumericalType.exists_weight_multiplicity_intersection_eq_of_card_eq_three`: the
+  shapes of a numerical type with two components, or with three components forming a chain, all of
+  self-intersection $`-2w`.
 
 ## References
 
 The numerical types are those of the Stacks Project chapter
-[*Semistable Reduction*](https://stacks.math.columbia.edu/tag/0C2P), Section
-[*Numerical types*](https://stacks.math.columbia.edu/tag/0C6Y); the semidefiniteness of the
+[_Semistable Reduction_](https://stacks.math.columbia.edu/tag/0C2P), Section
+[_Numerical types_](https://stacks.math.columbia.edu/tag/0C6Y); the semidefiniteness of the
 intersection form used here is [Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X). The
 classification of minimal numerical types of genus one is
 [Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T).
@@ -109,7 +113,7 @@ def IsGenusOneCycleShape (T : NumericalType.{u}) : Prop :=
   (∀ i, (T.intersectionGraph.neighborSet i).ncard = 2) ∧
   ∀ i j, T.Adj i j → T.intersection i j = T.weight i
 
-/-- The complete numerical data recorded by `IsGenusOneCycleShape`. -/
+/-- The complete numerical data recorded by {name}`IsGenusOneCycleShape`. -/
 theorem isGenusOneCycleShape_iff : T.IsGenusOneCycleShape ↔
   0 < T.topologicalGenus ∧
   (∀ i j, T.weight i = T.weight j ∧ T.multiplicity i = T.multiplicity j) ∧
@@ -118,7 +122,7 @@ theorem isGenusOneCycleShape_iff : T.IsGenusOneCycleShape ↔
 
 /-! ### Genus one -/
 
-/-- A numerical type with a single component `i` has genus one exactly when `gᵢ = 1`. -/
+/-- A numerical type with a single component {lean}`i` has genus one exactly when $`g_i = 1`. -/
 theorem arithmeticGenus_eq_one_iff_of_card_eq_one (h : Fintype.card T.Component = 1)
     (i : T.Component) : T.arithmeticGenus = 1 ↔ T.genus i = 1 := by
   rw [T.arithmeticGenus_of_card_eq_one h i]
@@ -134,7 +138,7 @@ theorem arithmeticGenus_eq_one_iff_of_card_eq_one (h : Fintype.card T.Component 
     simp [hg]
 
 /-- With more than one component, a numerical type is minimal of genus one exactly when every
-component is a `(-2)`-index. -/
+component is a $`(-2)`-index. -/
 theorem isMinimal_and_arithmeticGenus_eq_one_iff (h : 1 < Fintype.card T.Component) :
     T.IsMinimal ∧ T.arithmeticGenus = 1 ↔ ∀ i, T.IsMinusTwoIndex i := by
   have hg := T.arithmeticGenus_eq_one_add_sum_genusContribution
@@ -156,20 +160,20 @@ theorem isMinimal_and_arithmeticGenus_eq_one_iff (h : 1 < Fintype.card T.Compone
 
 /-! ### Numerical types whose intersection graph has a cycle -/
 
-/-- Two adjacent components satisfy `wᵢ ≤ aᵢⱼ`. -/
+/-- Two adjacent components satisfy $`w_i \le a_{ij}`. -/
 private lemma weight_le_intersection_of_adj {i j : T.Component} (h : T.Adj i j) :
     (T.weight i : ℤ) ≤ T.intersection i j :=
   Int.le_of_dvd (T.adj_iff.mp h).2 (T.weight_dvd i j)
 
-/-- Enlarging a set of components containing `i` does not decrease the sum of the intersection
-numbers of `i` with its members. -/
+/-- Enlarging a set of components containing {lean}`i` does not decrease the sum of the intersection
+numbers of {lean}`i` with its members. -/
 private lemma sum_intersection_le_of_subset {i : T.Component} {u s : Finset T.Component}
     (hus : u ⊆ s) (hi : i ∈ u) : ∑ l ∈ u, T.intersection i l ≤ ∑ l ∈ s, T.intersection i l :=
   sum_le_sum_of_subset_of_nonneg hus fun l _ hl ↦
     T.offDiagonal_nonneg i l fun hil ↦ hl (hil ▸ hi)
 
-/-- The row sum of `i` over a set containing `i` and two distinct neighbours `j` and `k` of `i`
-is at least `aᵢᵢ + aᵢⱼ + aᵢₖ`. -/
+/-- The row sum of {lean}`i` over a set containing {lean}`i` and two distinct neighbours {lean}`j`
+and {lean}`k` of {lean}`i` is at least $`a_{ii} + a_{ij} + a_{ik}`. -/
 private lemma intersection_add_add_le {i j k : T.Component} {s : Finset T.Component}
     (hij : T.Adj i j) (hik : T.Adj i k) (hjk : j ≠ k) (hi : i ∈ s) (hj : j ∈ s) (hk : k ∈ s) :
     T.intersection i i + T.intersection i j + T.intersection i k ≤
@@ -202,9 +206,9 @@ private lemma exists_finset_forall_adj_adj (htop : 0 < T.topologicalGenus) :
     T.intersectionGraph_adj_iff.mp (p.toSubgraph.adj_sub hj),
     T.intersectionGraph_adj_iff.mp (p.toSubgraph.adj_sub hk)⟩
 
-/-- If `aᵢᵢ ≥ -2wᵢ` for every component and the intersection graph is not a tree, then every row
-sum `∑ₗ aᵢₗ` of the intersection matrix vanishes, every component has two distinct neighbours,
-and all multiplicities agree. -/
+/-- If $`a_{ii} \ge -2w_i` for every component and the intersection graph is not a tree, then every
+row sum $`\sum_l a_{il}` of the intersection matrix vanishes, every component has two distinct
+neighbours, and all multiplicities agree. -/
 private lemma forall_sum_intersection_eq_zero (hself : ∀ i, -(2 * (T.weight i : ℤ)) ≤
     T.intersection i i) (htop : 0 < T.topologicalGenus) :
     (∀ i, (∑ l, T.intersection i l = 0) ∧ ∃ j k, j ≠ k ∧ T.Adj i j ∧ T.Adj i k) ∧
@@ -246,9 +250,9 @@ private lemma forall_sum_intersection_eq_zero (hself : ∀ i, -(2 * (T.weight i 
     simp only [mul_one, Nat.cast_inj, PNat.coe_inj] at h
     exact h
 
-/-- A vanishing row sum `aᵢᵢ + aᵢⱼ + aᵢₖ + ⋯ = 0` with `aᵢᵢ ≥ -2wᵢ` at a component `i` with two
-distinct neighbours `j` and `k` is tight: `aᵢᵢ = -2wᵢ`, `aᵢⱼ = aᵢₖ = wᵢ`, and `i` has no
-further neighbour. -/
+/-- A vanishing row sum $`a_{ii} + a_{ij} + a_{ik} + \cdots = 0` with $`a_{ii} \ge -2w_i` at a
+component {lean}`i` with two distinct neighbours {lean}`j` and {lean}`k` is tight:
+$`a_{ii} = -2w_i`, $`a_{ij} = a_{ik} = w_i`, and {lean}`i` has no further neighbour. -/
 private lemma intersection_eq_of_sum_intersection_eq_zero {i j k : T.Component}
     (hself : -(2 * (T.weight i : ℤ)) ≤ T.intersection i i) (hrow : ∑ l, T.intersection i l = 0)
     (hjk : j ≠ k) (hij : T.Adj i j) (hik : T.Adj i k) :
@@ -270,9 +274,10 @@ private lemma intersection_eq_of_sum_intersection_eq_zero {i j k : T.Component}
   · rintro (rfl | rfl)
     exacts [hij, hik]
 
-/-- The structure of a numerical type with `aᵢᵢ ≥ -2wᵢ` for every component whose intersection
-graph is not a tree: all multiplicities agree, and every component `i` satisfies `aᵢᵢ = -2wᵢ`
-and meets exactly two other components `j` and `k`, with `aᵢⱼ = aᵢₖ = wᵢ`. -/
+/-- The structure of a numerical type with $`a_{ii} \ge -2w_i` for every component whose
+intersection graph is not a tree: all multiplicities agree, and every component $`i` satisfies
+$`a_{ii} = -2w_i` and meets exactly two other components $`j` and $`k`, with
+$`a_{ij} = a_{ik} = w_i`. -/
 private theorem cycle_structure (hself : ∀ i, -(2 * (T.weight i : ℤ)) ≤ T.intersection i i)
     (htop : 0 < T.topologicalGenus) :
     (∀ i j, T.multiplicity i = T.multiplicity j) ∧
@@ -292,27 +297,27 @@ variable (hself : ∀ i, -(2 * (T.weight i : ℤ)) ≤ T.intersection i i)
   (htop : 0 < T.topologicalGenus)
 include hself htop
 
-/-- If `aᵢᵢ ≥ -2wᵢ` for every component and the intersection graph is not a tree, then all
+/-- If $`a_{ii} \ge -2w_i` for every component and the intersection graph is not a tree, then all
 multiplicities are equal. -/
 theorem multiplicity_eq_of_topologicalGenus_pos (i j : T.Component) :
     T.multiplicity i = T.multiplicity j :=
   (cycle_structure hself htop).1 i j
 
-/-- If `aᵢᵢ ≥ -2wᵢ` for every component and the intersection graph is not a tree, then
-`aᵢᵢ = -2wᵢ` for every component. -/
+/-- If $`a_{ii} \ge -2w_i` for every component and the intersection graph is not a tree, then
+$`a_{ii} = -2w_i` for every component. -/
 theorem intersection_self_eq_of_topologicalGenus_pos (i : T.Component) :
     T.intersection i i = -(2 * (T.weight i : ℤ)) :=
   ((cycle_structure hself htop).2 i).1
 
-/-- If `aᵢᵢ ≥ -2wᵢ` for every component and the intersection graph is not a tree, then any two
-components that meet do so with intersection number `aᵢⱼ = wᵢ`. -/
+/-- If $`a_{ii} \ge -2w_i` for every component and the intersection graph is not a tree, then any
+two components that meet do so with intersection number $`a_{ij} = w_i`. -/
 theorem intersection_eq_weight_of_topologicalGenus_pos {i j : T.Component} (h : T.Adj i j) :
     T.intersection i j = T.weight i := by
   obtain ⟨-, j', k', -, hadj, hj', hk'⟩ := (cycle_structure hself htop).2 i
   rcases (hadj j).mp h with rfl | rfl
   exacts [hj', hk']
 
-/-- If `aᵢᵢ ≥ -2wᵢ` for every component and the intersection graph is not a tree, then every
+/-- If $`a_{ii} \ge -2w_i` for every component and the intersection graph is not a tree, then every
 component meets exactly two others. -/
 theorem ncard_neighborSet_eq_two_of_topologicalGenus_pos (i : T.Component) :
     (T.intersectionGraph.neighborSet i).ncard = 2 := by
@@ -323,7 +328,7 @@ theorem ncard_neighborSet_eq_two_of_topologicalGenus_pos (i : T.Component) :
       Set.mem_insert_iff, Set.mem_singleton_iff]
   rw [hN, Set.ncard_pair hjk]
 
-/-- If `aᵢᵢ ≥ -2wᵢ` for every component and the intersection graph is not a tree, then all
+/-- If $`a_{ii} \ge -2w_i` for every component and the intersection graph is not a tree, then all
 weights are equal. -/
 theorem weight_eq_of_topologicalGenus_pos (i j : T.Component) : T.weight i = T.weight j := by
   induction T.reflTransGen_adj i j with
@@ -336,7 +341,7 @@ theorem weight_eq_of_topologicalGenus_pos (i j : T.Component) : T.weight i = T.w
     exact_mod_cast h₁.symm
 
 omit htop in
-/-- If `aᵢᵢ ≥ -2wᵢ` for every component, then the intersection graph has topological genus at
+/-- If $`a_{ii} \ge -2w_i` for every component, then the intersection graph has topological genus at
 most one: it is either a tree or a single cycle. -/
 theorem topologicalGenus_le_one : T.topologicalGenus ≤ 1 := by
   classical
@@ -357,10 +362,10 @@ end Cycle
 /-! ### Two components -/
 
 variable (T) in
-/-- Two components `x` and `y` of a numerical type have one of the two shapes of the minimal types
-of genus one with two components, the types (2) and (3) of
-[Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T): either `w_y = w_x`,
-`m_y = m_x` and `a_{xy} = 2w_x`, or `w_y = 4w_x`, `m_x = 2m_y` and `a_{xy} = 4w_x`. -/
+/-- Two components {lean}`x` and {lean}`y` of a numerical type have one of the two shapes of the
+minimal types of genus one with two components, the types (2) and (3) of [Stacks, Lemma
+55.6.2](https://stacks.math.columbia.edu/tag/0C8T): either $`w_y = w_x`, $`m_y = m_x` and
+$`a_{xy} = 2w_x`, or $`w_y = 4w_x`, $`m_x = 2m_y` and $`a_{xy} = 4w_x`. -/
 def IsGenusOnePairShape (x y : T.Component) : Prop :=
   ((T.weight y : ℤ) = T.weight x ∧ (T.multiplicity y : ℤ) = T.multiplicity x ∧
       T.intersection x y = 2 * T.weight x) ∨
@@ -376,17 +381,17 @@ lemma isGenusOnePairShape_iff {x y : T.Component} :
         T.intersection x y = 4 * T.weight x) :=
   Iff.rfl
 
-/-- The fibre relation at a component `l` of a numerical type whose components are `i` and
-`j`. -/
+/-- The fibre relation at a component {lean}`l` of a numerical type whose components are {lean}`i`
+and {lean}`j`. -/
 private lemma fiber_relation_of_univ_eq_pair {i j : T.Component} (hij : i ≠ j)
     (hu : (univ : Finset T.Component) = {i, j}) (l : T.Component) :
     (T.multiplicity i : ℤ) * T.intersection l i + T.multiplicity j * T.intersection l j = 0 := by
   have h := T.fiber_relation l
   rwa [hu, sum_pair hij] at h
 
-/-- If a numerical type has exactly two components `i` and `j`, each of self-intersection `-2w`,
-then, writing `x` and `y` for `i` and `j` in a suitable order, they have one of the two shapes of
-`TauCeti.NumericalType.IsGenusOnePairShape`. -/
+/-- If a numerical type has exactly two components {lean}`i` and {lean}`j`, each of
+self-intersection $`-2w`, then, writing $`x` and $`y` for {lean}`i` and {lean}`j` in a suitable
+order, they have one of the two shapes of {name}`TauCeti.NumericalType.IsGenusOnePairShape`. -/
 theorem exists_weight_multiplicity_intersection_eq_of_card_eq_two
     (hcard : Fintype.card T.Component = 2) {i j : T.Component} (hij : i ≠ j)
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
@@ -422,9 +427,9 @@ theorem exists_weight_multiplicity_intersection_eq_of_card_eq_two
     | exact ⟨i, j, .inl ⟨rfl, rfl⟩, by omega⟩
     | exact ⟨j, i, .inr ⟨rfl, rfl⟩, by rw [T.intersection_comm j i]; omega⟩
 
-/-- In a numerical type with exactly two components `x` and `y` of one of the two shapes of
-`TauCeti.NumericalType.IsGenusOnePairShape`, the fibre relation forces both self-intersections to
-be `-2w`. -/
+/-- In a numerical type with exactly two components {lean}`x` and {lean}`y` of one of the two shapes
+of {name}`TauCeti.NumericalType.IsGenusOnePairShape`, the fibre relation forces both
+self-intersections to be $`-2w`. -/
 private lemma intersection_self_eq_of_card_eq_two {x y : T.Component} (hxy : x ≠ y)
     (hu : (univ : Finset T.Component) = {x, y}) (hpat : T.IsGenusOnePairShape x y) :
     T.intersection x x = -(2 * (T.weight x : ℤ)) ∧
@@ -441,11 +446,12 @@ private lemma intersection_self_eq_of_card_eq_two {x y : T.Component} (hxy : x �
   exacts [by linear_combination rx, by linear_combination rx, by linear_combination ry,
     by linear_combination ry]
 
-/-- A numerical type with exactly two components `i` and `j` is minimal of genus one exactly when
-both components have genus zero and, writing `x` and `y` for `i` and `j` in a suitable order,
-they have one of the two shapes of `TauCeti.NumericalType.IsGenusOnePairShape`. These are the
-types (2) and (3) of [Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T); the
-self-intersections are then `-2w_x` and `-2w_y`. -/
+/-- A numerical type with exactly two components {lean}`i` and {lean}`j` is minimal of genus one
+exactly when both components have genus zero and, writing $`x` and $`y` for {lean}`i` and {lean}`j`
+in a suitable order, they have one of the two shapes of
+{name}`TauCeti.NumericalType.IsGenusOnePairShape`. These are the types (2) and (3) of [Stacks, Lemma
+55.6.2](https://stacks.math.columbia.edu/tag/0C8T); the self-intersections are then $`-2w_x` and
+$`-2w_y`. -/
 theorem isMinimal_and_arithmeticGenus_eq_one_iff_of_card_eq_two
     (hcard : Fintype.card T.Component = 2) {i j : T.Component} (hij : i ≠ j) :
     T.IsMinimal ∧ T.arithmeticGenus = 1 ↔ T.genus i = 0 ∧ T.genus j = 0 ∧
@@ -471,18 +477,19 @@ theorem isMinimal_and_arithmeticGenus_eq_one_iff_of_card_eq_two
 /-! ### Three components -/
 
 variable (T) in
-/-- Three components `x`, `j` and `z` of a numerical type have, along the chain `x - j - z`, one of
-the five shapes of the minimal types of genus one whose three components form a chain, the types
-(5) to (9) of [Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T). Listing data in
-the order `(x, j, z)` and writing `w` and `m` for a weight and a multiplicity, these are:
+/-- Three components {lean}`x`, {lean}`j` and {lean}`z` of a numerical type have, along the chain
+$`x - j - z`, one of the five shapes of the minimal types of genus one whose three components form a
+chain, the types (5) to (9) of [Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T).
+Listing data in the order $`(x, j, z)` and writing $`w` and $`m` for a weight and a multiplicity,
+these are:
 
-* weights `(w, w, 3w)`, multiplicities `(m, 2m, m)`, `a_{xj} = w` and `a_{jz} = 3w`;
-* weights `(3w, 3w, w)`, multiplicities `(m, 2m, 3m)`, `a_{xj} = a_{jz} = 3w`;
-* weights `(w, 2w, 4w)`, multiplicities `(2m, 2m, m)`, `a_{xj} = 2w` and `a_{jz} = 4w`;
-* weights `(w, 2w, w)`, multiplicities `(m, m, m)`, `a_{xj} = a_{jz} = 2w`;
-* weights `(2w, w, 2w)`, multiplicities `(m, 2m, m)`, `a_{xj} = a_{jz} = 2w`.
+* weights $`(w, w, 3w)`, multiplicities $`(m, 2m, m)`, $`a_{xj} = w` and $`a_{jz} = 3w`;
+* weights $`(3w, 3w, w)`, multiplicities $`(m, 2m, 3m)`, $`a_{xj} = a_{jz} = 3w`;
+* weights $`(w, 2w, 4w)`, multiplicities $`(2m, 2m, m)`, $`a_{xj} = 2w` and $`a_{jz} = 4w`;
+* weights $`(w, 2w, w)`, multiplicities $`(m, m, m)`, $`a_{xj} = a_{jz} = 2w`;
+* weights $`(2w, w, 2w)`, multiplicities $`(m, 2m, m)`, $`a_{xj} = a_{jz} = 2w`.
 
-The predicate does not record `a_{xz}`. -/
+The predicate does not record $`a_{xz}`. -/
 def IsGenusOneChainShape (x j z : T.Component) : Prop :=
   ((T.weight j : ℤ) = T.weight x ∧ (T.weight z : ℤ) = 3 * T.weight x ∧
       (T.multiplicity j : ℤ) = 2 * T.multiplicity x ∧
@@ -530,8 +537,8 @@ lemma isGenusOneChainShape_iff {x j z : T.Component} :
         T.intersection x j = 2 * T.weight j ∧ T.intersection j z = 2 * T.weight j) :=
   Iff.rfl
 
-/-- The fibre relation at a component `l` of a numerical type whose components are `i`, `j` and
-`k`. -/
+/-- The fibre relation at a component {lean}`l` of a numerical type whose components are {lean}`i`,
+{lean}`j` and {lean}`k`. -/
 private lemma fiber_relation_of_univ_eq_triple {i j k : T.Component} (hij : i ≠ j) (hik : i ≠ k)
     (hjk : j ≠ k) (hu : (univ : Finset T.Component) = {i, j, k}) (l : T.Component) :
     (T.multiplicity i : ℤ) * T.intersection l i + T.multiplicity j * T.intersection l j +
@@ -539,10 +546,12 @@ private lemma fiber_relation_of_univ_eq_triple {i j k : T.Component} (hij : i �
   have h := T.fiber_relation l
   rwa [hu, sum_insert (by simp [hij, hik]), sum_pair hjk, ← add_assoc] at h
 
-/-- Integral coefficients for a three-component numerical type with components `i`, `j` and `k`,
-each of self-intersection `-2w`, where `i` and `k` do not meet. Writing `aᵢⱼ = wᵢα = wⱼβ` and
-`aⱼₖ = wⱼγ = wₖδ`, the fibre relations become `mⱼα = 2mᵢ`, `mᵢβ + mₖγ = 2mⱼ` and `mⱼδ = 2mₖ`,
-whence `αβ + γδ = 4`. -/
+/-- Integral coefficients for a three-component numerical type with components {lean}`i`, {lean}`j`
+and {lean}`k`, each of self-intersection $`-2w`, where {lean}`i` and {lean}`k` do not meet. Writing
+$`a_{ij} = w_i\alpha = w_j\beta` and $`a_{jk} = w_j\gamma = w_k\delta`, the fibre relations become
+$`m_j\alpha = 2m_i`, $`m_i\beta + m_k\gamma = 2m_j` and $`m_j\delta = 2m_k`, whence
+$`\alpha\beta + \gamma\delta = 4`.
+-/
 private lemma exists_coefficients_of_univ_eq_triple {i j k : T.Component} (hij : i ≠ j)
     (hik : i ≠ k) (hjk : j ≠ k) (hu : (univ : Finset T.Component) = {i, j, k})
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
@@ -584,10 +593,10 @@ private lemma exists_coefficients_of_univ_eq_triple {i j k : T.Component} (hij :
     exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_right hmj.ne')
   exact ⟨α, β, γ, δ, hα₀, hβ₀, hγ₀, hδ₀, hα, hβ, hγ, hδ, e₁, e₂, e₃, hsum⟩
 
-/-- If a numerical type has exactly three components `i`, `j` and `k`, each of self-intersection
-`-2w`, and `i` and `k` do not meet, then the components form a chain `x - j - z`, where `x` and
-`z` are `i` and `k` in a suitable order, of one of the five shapes of
-`TauCeti.NumericalType.IsGenusOneChainShape`. -/
+/-- If a numerical type has exactly three components {lean}`i`, {lean}`j` and {lean}`k`, each of
+self-intersection $`-2w`, and {lean}`i` and {lean}`k` do not meet, then the components form a chain
+$`x - j - z`, where $`x` and $`z` are {lean}`i` and {lean}`k` in a suitable order, of one of the
+five shapes of {name}`TauCeti.NumericalType.IsGenusOneChainShape`. -/
 theorem exists_weight_multiplicity_intersection_eq_of_card_eq_three
     (hcard : Fintype.card T.Component = 3) {i j k : T.Component} (hij : i ≠ j) (hik : i ≠ k)
     (hjk : j ≠ k) (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
@@ -623,9 +632,9 @@ theorem exists_weight_multiplicity_intersection_eq_of_card_eq_three
   · exact ⟨i, k, .inl ⟨rfl, rfl⟩, .inr <| .inr <| .inl <| by
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega⟩
 
-/-- In a numerical type whose components form a chain `x - j - z` of one of the five shapes of
-`TauCeti.NumericalType.IsGenusOneChainShape`, the fibre relation forces all three
-self-intersections to be `-2w`. -/
+/-- In a numerical type whose components form a chain $`x - j - z` of one of the five shapes of
+{name}`TauCeti.NumericalType.IsGenusOneChainShape`, the fibre relation forces all three
+self-intersections to be $`-2w`. -/
 private lemma intersection_self_eq_of_card_eq_three {x j z : T.Component} (hxj : x ≠ j)
     (hxz : x ≠ z) (hjz : j ≠ z) (hu : (univ : Finset T.Component) = {x, j, z})
     (hxz₀ : T.intersection x z = 0) (hpat : T.IsGenusOneChainShape x j z) :
@@ -655,14 +664,14 @@ private lemma intersection_self_eq_of_card_eq_three {x j z : T.Component} (hxj :
 /-- A numerical type with exactly three components is minimal of genus one exactly when every
 component has genus zero and either
 
-* all weights `w` and all multiplicities agree and any two components meet with intersection
-  number `w`: the cycle of type (4) of
+* all weights $`w` and all multiplicities agree and any two components meet with intersection
+  number $`w`: the cycle of type (4) of
   [Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T); or
-* the components form a chain `x - j - z` of one of the five shapes of
-  `TauCeti.NumericalType.IsGenusOneChainShape`, the types (5) to (9) of
+* the components form a chain $`x - j - z` of one of the five shapes of
+  {name}`TauCeti.NumericalType.IsGenusOneChainShape`, the types (5) to (9) of
   [Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T).
 
-In both cases every self-intersection is then `-2w`. -/
+In both cases every self-intersection is then $`-2w`. -/
 theorem isMinimal_and_arithmeticGenus_eq_one_iff_of_card_eq_three
     (hcard : Fintype.card T.Component = 3) :
     T.IsMinimal ∧ T.arithmeticGenus = 1 ↔ (∀ l, T.genus l = 0) ∧

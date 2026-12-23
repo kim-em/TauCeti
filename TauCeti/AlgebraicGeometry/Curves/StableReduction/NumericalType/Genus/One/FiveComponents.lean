@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Gen
 import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.ProperSubgraph
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Five-component paths of minimal numerical types of genus one
 
 This file classifies the numerical data on a minimal genus-one numerical type whose five
-components form a path `a - b - c - d - e`. There are five possibilities up to reversing the
+components form a path $`a - b - c - d - e`. There are five possibilities up to reversing the
 path. They are cases (17)--(21) in the Stacks Project classification. In two of them the only
-edge joining components of different weights is the internal edge `c - d`, with weights
-`(w, w, w, 2w, 2w)` or `(2w, 2w, 2w, w, w)`. In the other three both endpoint edges `a - b` and
-`d - e` join components of different weights, with weights `(w, 2w, 2w, 2w, 4w)`,
-`(w, 2w, 2w, 2w, w)` or `(2w, w, w, w, 2w)`.
+edge joining components of different weights is the internal edge $`c - d`, with weights
+$`(w, w, w, 2w, 2w)` or $`(2w, 2w, 2w, w, w)`. In the other three both endpoint edges $`a - b` and
+$`d - e` join components of different weights, with weights $`(w, 2w, 2w, 2w, 4w)`,
+$`(w, 2w, 2w, 2w, w)` or $`(2w, w, w, w, 2w)`.
 
-The classification is stated first for five components of self-intersection `-2w` and then for a
+The classification is stated first for five components of self-intersection $`-2w` and then for a
 minimal numerical type of arithmetic genus one, whose components satisfy those equations.
 
 ## References
@@ -78,7 +80,7 @@ def IsGenusOneFivePathShape (T : NumericalType) (a b c d e : T.Component) : Prop
         T.intersection b c = w ∧ T.intersection c d = w ∧
         T.intersection d e = 2 * w))
 
-/-- Unfold `IsGenusOneFivePathShape` into the five weight, multiplicity and intersection
+/-- Unfold {name}`IsGenusOneFivePathShape` into the five weight, multiplicity and intersection
 patterns of cases (17)--(21) in the genus-one classification. -/
 theorem isGenusOneFivePathShape_iff {a b c d e : T.Component} :
     T.IsGenusOneFivePathShape a b c d e ↔
@@ -119,7 +121,7 @@ theorem isGenusOneFivePathShape_iff {a b c d e : T.Component} :
             T.intersection d e = 2 * w)) :=
   Iff.rfl
 
-/-- The factor patterns when the first edge has factors `(1, 1)`. -/
+/-- The factor patterns when the first edge has factors $`(1, 1)`. -/
 private lemma fivePath_factor_cases_one_one
     {m₀ m₁ m₂ m₃ m₄ p₁ q₁ p₂ q₂ p₃ q₃ : ℤ}
     (hm₀ : 0 < m₀) (hm₃ : 0 < m₃) (hm₄ : 0 < m₄)
@@ -138,7 +140,7 @@ private lemma fivePath_factor_cases_one_one
       rcases h₃ with (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;>
         omega
 
-/-- The factor patterns when the first edge has factors `(2, 1)`. -/
+/-- The factor patterns when the first edge has factors $`(2, 1)`. -/
 private lemma fivePath_factor_cases_two_one
     {m₀ m₁ m₂ m₃ m₄ p₁ q₁ p₂ q₂ p₃ q₃ : ℤ}
     (hm₂ : 0 < m₂) (hm₃ : 0 < m₃) (hm₄ : 0 < m₄)
@@ -210,7 +212,7 @@ private lemma fivePath_factor_cases
       (by omega) (by omega) e₂ e₃ e₄ (Or.inr ⟨rfl, rfl⟩)).elim
 
 /-- The fibre relations at the five components of a path, after substituting the
-self-intersections `-2w` and the vanishing intersections between nonadjacent components. -/
+self-intersections $`-2w` and the vanishing intersections between nonadjacent components. -/
 private lemma fivePath_fiber_equations
     (hcard : Fintype.card T.Component = 5) {a b c d e : T.Component}
     (haa : T.intersection a a = -(2 * (T.weight a : ℤ)))
@@ -326,7 +328,7 @@ private lemma isGenusOneFivePathShape_or_of_factors {a b c d e : T.Component}
     right; right; left
     repeat' apply And.intro <;> omega
 
-/-- Five components forming a path and having self-intersection `-2w` have one of the five
+/-- Five components forming a path and having self-intersection $`-2w` have one of the five
 genus-one path shapes, after possibly reversing the path. -/
 theorem isGenusOneFivePathShape_or_isGenusOneFivePathShape
     (hcard : Fintype.card T.Component = 5) {a b c d e : T.Component}

@@ -8,62 +8,78 @@ module
 public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Coalgebra
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Affine
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfully flat descent of quasi-coherent modules on affine schemes
 
-Let `φ : R ⟶ S` be a faithfully flat map of commutative rings. Mathlib shows that extension of
-scalars `ModuleCat R ⥤ ModuleCat S` is comonadic (`comonadicExtendScalars`): an `R`-module is
-the same as an `S`-module `N` with a coassociative and counital `S`-linear coaction
-`N → S ⊗[R] N`. This file transports that statement to quasi-coherent modules: pullback along
-`Spec φ : Spec S ⟶ Spec R` is comonadic as a functor
-`QuasicoherentSheaf (Spec R) ⥤ QuasicoherentSheaf (Spec S)`, with right adjoint the pushforward
-`QuasicoherentSheaf.pushforwardSpecMap φ`.
+Let $`\varphi : R \longrightarrow S` be a faithfully flat map of commutative rings. Mathlib shows
+that extension of scalars $`\operatorname{ModuleCat}(R) \to \operatorname{ModuleCat}(S)` is
+comonadic ({name}`comonadicExtendScalars`): an $`R`-module is the same as an $`S`-module $`N` with a
+coassociative and counital $`S`-linear coaction $`N \to S \otimes_{R} N`. This file transports that
+statement to quasi-coherent modules: pullback along
+$`\operatorname{Spec} \varphi : \operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is
+comonadic as a functor
+$`\operatorname{QuasicoherentSheaf}(\operatorname{Spec} R) \to \operatorname{QuasicoherentSheaf}(\operatorname{Spec} S)`,
+with right adjoint the pushforward
+{forward_lean (ns := TauCeti.AlgebraicGeometry.QuasicoherentSheaf)}`QuasicoherentSheaf.pushforwardSpecMap φ`.
 
-Comonadicity is the affine case of faithfully flat descent for quasi-coherent modules: a
-coalgebra for the comonad `(Spec φ)^* (Spec φ)_*` on quasi-coherent modules on `Spec S` is the
-sheaf form of an `S`-module with a coaction as above, and every such coalgebra comes, uniquely
-up to unique isomorphism, from a quasi-coherent module on `Spec R`.
+Comonadicity is the affine case of faithfully flat descent for quasi-coherent modules: a coalgebra
+for the comonad $`(\operatorname{Spec} \varphi)^* (\operatorname{Spec} \varphi)_*` on quasi-coherent
+modules on $`\operatorname{Spec} S` is the sheaf form of an $`S`-module with a coaction as above,
+and every such coalgebra comes, uniquely up to unique isomorphism, from a quasi-coherent module on
+$`\operatorname{Spec} R`.
 
-The transport goes through Mathlib's equivalence `tildeEquiv` between `R`-modules and
-quasi-coherent modules on `Spec R`, under which pullback along `Spec φ` is extension of scalars
-along `φ` (`tildeEquivFunctorCompPullbackIso`, the quasi-coherent form of
-`TauCeti.AlgebraicGeometry.tildeFunctorCompPullbackIso`). So pullback along `Spec φ` preserves
-finite limits when `φ` is flat and reflects isomorphisms when `φ` is faithfully flat, and Beck's
-comonadicity theorem applies.
+The transport goes through Mathlib's equivalence
+{name (full := AlgebraicGeometry.tildeEquiv)}`tildeEquiv` between $`R`-modules and quasi-coherent
+modules on $`\operatorname{Spec} R`, under which pullback along $`\operatorname{Spec} \varphi` is
+extension of scalars along $`\varphi`
+({forward_lean (ns := TauCeti.AlgebraicGeometry.QuasicoherentSheaf)}`tildeEquivFunctorCompPullbackIso`,
+the quasi-coherent form of {name}`TauCeti.AlgebraicGeometry.tildeFunctorCompPullbackIso`). So
+pullback along $`\operatorname{Spec} \varphi` preserves finite limits when $`\varphi` is flat and
+reflects isomorphisms when $`\varphi` is faithfully flat, and Beck's comonadicity theorem applies.
 
 Combined with the passage from descent data to coalgebras
-(`TauCeti.AlgebraicGeometry.Descent.qcohDescentDataToCoalgebra`, the Bénabou–Roubaud comparison),
-this gives effective descent along `Spec φ`. For flat `φ`, the coaction of a descent datum along
-`Spec φ` is a morphism of quasi-coherent modules, so descent data are coalgebras for the comonad
-`(Spec φ)^* (Spec φ)_*` on `QCoh(Spec S)`, fully faithfully. On the descent datum of a pullback
-this is Beck's comparison coalgebra, so for faithfully flat `φ` every coalgebra comes from a descent
-datum and descent data along `Spec φ` are equivalent to quasi-coherent modules on `Spec R`.
+({name}`TauCeti.AlgebraicGeometry.Descent.qcohDescentDataToCoalgebra`, the Bénabou–Roubaud
+comparison), this gives effective descent along $`\operatorname{Spec} \varphi`. For flat $`\varphi`,
+the coaction of a descent datum along $`\operatorname{Spec} \varphi` is a morphism of quasi-coherent
+modules, so descent data are coalgebras for the comonad
+$`(\operatorname{Spec} \varphi)^* (\operatorname{Spec} \varphi)_*` on
+$`\operatorname{QCoh}(\operatorname{Spec} S)`, fully faithfully. On the descent datum of a pullback
+this is Beck's comparison coalgebra, so for faithfully flat $`\varphi` every coalgebra comes from a
+descent datum and descent data along $`\operatorname{Spec} \varphi` are equivalent to quasi-coherent
+modules on $`\operatorname{Spec} R`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.comonadicPullbackSpecMap`: for faithfully flat
-  `φ`, pullback of quasi-coherent modules along `Spec φ` is comonadic;
-  `isEquivalence_comparison_pullbackPushforwardSpecMapAdjunction` states this for the
-  comparison functor of `pullbackPushforwardSpecMapAdjunction φ`;
-* `TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctorMapSpecMapAdjunction` and
-  `isEquivalence_comparison_qcohPseudofunctorMapSpecMapAdjunction`: the same adjunction and
-  comonadicity for the functor `qcohPseudofunctor.map` along `Spec φ`, the form of pullback in
-  which descent data are stated;
-* `TauCeti.AlgebraicGeometry.Descent.qcohDescentDataToCoalgebraSpecMap`: descent data along
-  `Spec φ` as coalgebras for this comonad, an equivalence for faithfully flat `φ`
-  (`isEquivalence_qcohDescentDataToCoalgebraSpecMap`);
-* `TauCeti.AlgebraicGeometry.Descent.isEquivalence_toDescentData_specMap`: for faithfully flat
-  `φ`, quasi-coherent modules on `Spec R` are equivalent to descent data along `Spec φ`, so these
-  descent data are effective.
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.comonadicPullbackSpecMap`: for faithfully
+  flat $`\varphi`, pullback of quasi-coherent modules along $`\operatorname{Spec} \varphi` is
+  comonadic;
+  {forward (full := TauCeti.AlgebraicGeometry.QuasicoherentSheaf.isEquivalence_comparison_pullbackPushforwardSpecMapAdjunction)}`isEquivalence_comparison_pullbackPushforwardSpecMapAdjunction`
+  states this for the comparison functor of
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.QuasicoherentSheaf)}`pullbackPushforwardSpecMapAdjunction φ`;
+* {forward}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctorMapSpecMapAdjunction` and
+  {forward (full := TauCeti.AlgebraicGeometry.Descent.isEquivalence_comparison_qcohPseudofunctorMapSpecMapAdjunction)}`isEquivalence_comparison_qcohPseudofunctorMapSpecMapAdjunction`:
+  the same adjunction and comonadicity for the functor
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.Descent)}`qcohPseudofunctor.map` along
+  $`\operatorname{Spec} \varphi`, the form of pullback in which descent data are stated;
+* {forward}`TauCeti.AlgebraicGeometry.Descent.qcohDescentDataToCoalgebraSpecMap`: descent data along
+  $`\operatorname{Spec} \varphi` as coalgebras for this comonad, an equivalence for faithfully flat
+  $`\varphi`
+  ({forward (full := TauCeti.AlgebraicGeometry.Descent.isEquivalence_qcohDescentDataToCoalgebraSpecMap)}`isEquivalence_qcohDescentDataToCoalgebraSpecMap`);
+* {forward}`TauCeti.AlgebraicGeometry.Descent.isEquivalence_toDescentData_specMap`: for faithfully
+  flat $`\varphi`, quasi-coherent modules on $`\operatorname{Spec} R` are equivalent to descent data
+  along $`\operatorname{Spec} \varphi`, so these descent data are effective.
 
 ## References
 
 * The Stacks Project, Section 35.3, descent for modules along faithfully flat ring maps, and
   Proposition 35.5.2 (023T), descent of quasi-coherent modules along fpqc coverings.
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII,
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII,
   Théorème 1.1.
-* J. Bénabou, J. Roubaud, *Monades et descente*, C. R. Acad. Sci. Paris Sér. A-B 270 (1970),
+* J. Bénabou, J. Roubaud, _Monades et descente_, C. R. Acad. Sci. Paris Sér. A-B 270 (1970),
   A96–A98.
 -/
 
@@ -79,11 +95,12 @@ noncomputable section
 
 variable {R S : CommRingCat.{u}} (φ : R ⟶ S)
 
-/-- **Faithfully flat descent for quasi-coherent modules on affine schemes.** For a faithfully
-flat ring map `φ : R ⟶ S`, pullback of quasi-coherent modules along `Spec φ` is comonadic, with
-right adjoint `pushforwardSpecMap φ`: the comparison functor from quasi-coherent modules on
-`Spec R` to coalgebras for the comonad `(Spec φ)^* (Spec φ)_*` is an equivalence. This is
-Mathlib's `comonadicExtendScalars` transported along `tildeEquiv`. -/
+/-- *Faithfully flat descent for quasi-coherent modules on affine schemes.* For a faithfully flat
+ring map $`\varphi : R \longrightarrow S`, pullback of quasi-coherent modules along
+$`\operatorname{Spec} \varphi` is comonadic, with right adjoint {lean}`pushforwardSpecMap φ`: the
+comparison functor from quasi-coherent modules on {lean}`Spec R` to coalgebras for the comonad
+$`(\operatorname{Spec} \varphi)^* (\operatorname{Spec} \varphi)_*` is an equivalence. This is
+Mathlib's {name}`comonadicExtendScalars` transported along {name}`tildeEquiv`. -/
 @[instance_reducible]
 def comonadicPullbackSpecMap (hφ : φ.hom.FaithfullyFlat) :
     ComonadicLeftAdjoint (pullback (Spec.map φ)) := by
@@ -96,9 +113,9 @@ def comonadicPullbackSpecMap (hφ : φ.hom.FaithfullyFlat) :
   exact Comonad.comonadicOfHasPreservesFSplitEqualizersOfReflectsIsomorphisms
     (pullbackPushforwardSpecMapAdjunction φ)
 
-/-- For a faithfully flat ring map `φ`, the comparison functor from quasi-coherent modules on
-`Spec R` to coalgebras for the comonad of the adjunction
-`pullbackPushforwardSpecMapAdjunction φ` is an equivalence. -/
+/-- For a faithfully flat ring map {lean}`φ`, the comparison functor from quasi-coherent modules on
+{lean}`Spec R` to coalgebras for the comonad of the adjunction
+{lean}`pullbackPushforwardSpecMapAdjunction φ` is an equivalence. -/
 theorem isEquivalence_comparison_pullbackPushforwardSpecMapAdjunction
     (hφ : φ.hom.FaithfullyFlat) :
     (Comonad.comparison (pullbackPushforwardSpecMapAdjunction φ)).IsEquivalence :=
@@ -116,12 +133,14 @@ noncomputable section
 
 variable {R S : CommRingCat.{u}} (φ : R ⟶ S)
 
-/-- The adjunction between pullback along `Spec φ` in the form of the functor
-`qcohPseudofunctor.map`, in which descent data are stated, and `pushforwardSpecMap φ`. Its unit and
-counit are those of `Scheme.Modules.pullbackPushforwardAdjunction` on underlying modules by
-definition. The functor equals `QuasicoherentSheaf.pullback (Spec.map φ)` only propositionally
-(`qcohPseudofunctor_map_toFunctor`), so `pullbackPushforwardSpecMapAdjunction` does not apply to it
-directly. -/
+/-- The adjunction between pullback along $`\operatorname{Spec} \varphi` in the form of the functor
+{lean}`qcohPseudofunctor.map`, in which descent data are stated, and
+{forward_lean (ns := TauCeti.AlgebraicGeometry.QuasicoherentSheaf)}`pushforwardSpecMap φ`. Its unit
+and counit are those of {name}`Scheme.Modules.pullbackPushforwardAdjunction` on underlying modules
+by definition. The functor equals {lean}`QuasicoherentSheaf.pullback (Spec.map φ)` only
+propositionally ({name}`qcohPseudofunctor_map_toFunctor`), so
+{name (full := TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullbackPushforwardSpecMapAdjunction)}`pullbackPushforwardSpecMapAdjunction`
+does not apply to it directly. -/
 def qcohPseudofunctorMapSpecMapAdjunction :
     (qcohPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor ⊣
       QuasicoherentSheaf.pushforwardSpecMap φ where
@@ -140,7 +159,7 @@ def qcohPseudofunctorMapSpecMapAdjunction :
   right_triangle_components B := ObjectProperty.hom_ext _
     ((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).right_triangle_components B.obj)
 
-/-- The unit of `qcohPseudofunctorMapSpecMapAdjunction φ` is the unit of the adjunction for
+/-- The unit of {lean}`qcohPseudofunctorMapSpecMapAdjunction φ` is the unit of the adjunction for
 modules. -/
 @[simp]
 lemma qcohPseudofunctorMapSpecMapAdjunction_unit_app_hom (A : QuasicoherentSheaf (Spec R)) :
@@ -148,18 +167,18 @@ lemma qcohPseudofunctorMapSpecMapAdjunction_unit_app_hom (A : QuasicoherentSheaf
       (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).unit.app A.obj :=
   (rfl)
 
-/-- The counit of `qcohPseudofunctorMapSpecMapAdjunction φ` is the counit of the adjunction for
-modules. -/
+/-- The counit of {lean}`qcohPseudofunctorMapSpecMapAdjunction φ` is the counit of the adjunction
+for modules. -/
 @[simp]
 lemma qcohPseudofunctorMapSpecMapAdjunction_counit_app_hom (B : QuasicoherentSheaf (Spec S)) :
     ((qcohPseudofunctorMapSpecMapAdjunction φ).counit.app B).hom =
       (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).counit.app B.obj :=
   (rfl)
 
-/-- For a faithfully flat ring map `φ`, the comparison functor from quasi-coherent modules on
-`Spec R` to coalgebras for the comonad of `qcohPseudofunctorMapSpecMapAdjunction φ` is an
-equivalence: Beck's comonadicity theorem applies as in
-`QuasicoherentSheaf.comonadicPullbackSpecMap`. -/
+/-- For a faithfully flat ring map {lean}`φ`, the comparison functor from quasi-coherent modules on
+{lean}`Spec R` to coalgebras for the comonad of {lean}`qcohPseudofunctorMapSpecMapAdjunction φ` is
+an equivalence: Beck's comonadicity theorem applies as in
+{name}`QuasicoherentSheaf.comonadicPullbackSpecMap`. -/
 theorem isEquivalence_comparison_qcohPseudofunctorMapSpecMapAdjunction
     (hφ : φ.hom.FaithfullyFlat) :
     (Comonad.comparison (qcohPseudofunctorMapSpecMapAdjunction φ)).IsEquivalence := by
@@ -187,12 +206,15 @@ open _root_.AlgebraicGeometry
 
 variable [Flat (Spec.map φ)]
 
-/-- **Descent data along `Spec φ` as coalgebras of quasi-coherent modules.** For a flat ring map
-`φ : R ⟶ S`, the coaction `qcohDescentDataCoaction` of a descent datum for quasi-coherent modules
-along `Spec φ : Spec S ⟶ Spec R` is a morphism of quasi-coherent modules, so the descent datum is a
-coalgebra for the comonad of `qcohPseudofunctorMapSpecMapAdjunction φ` on `QCoh(Spec S)`, the
-comonad of Beck's comparison in `isEquivalence_comparison_qcohPseudofunctorMapSpecMapAdjunction`.
-This is `qcohDescentDataToCoalgebra (Spec.map φ)` read in quasi-coherent modules. -/
+/-- *Descent data along $`\operatorname{Spec} \varphi` as coalgebras of quasi-coherent modules.* For
+a flat ring map $`\varphi : R \longrightarrow S`, the coaction {name}`qcohDescentDataCoaction` of a
+descent datum for quasi-coherent modules along
+$`\operatorname{Spec} \varphi : \operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is a
+morphism of quasi-coherent modules, so the descent datum is a coalgebra for the comonad of
+{lean}`qcohPseudofunctorMapSpecMapAdjunction φ` on $`\operatorname{QCoh}(\operatorname{Spec} S)`,
+the comonad of Beck's comparison in
+{name}`isEquivalence_comparison_qcohPseudofunctorMapSpecMapAdjunction`. This is
+{lean}`qcohDescentDataToCoalgebra (Spec.map φ)` read in quasi-coherent modules. -/
 @[expose, simps]
 def qcohDescentDataToCoalgebraSpecMap :
     qcohPseudofunctor.DescentData (fun _ : PUnit ↦ Spec.map φ) ⥤
@@ -212,8 +234,9 @@ def qcohDescentDataToCoalgebraSpecMap :
     { f := ψ.hom PUnit.unit
       h := ObjectProperty.hom_ext _ (qcohDescentDataCoaction_comp_map ψ) }
 
-/-- The functor `qcohDescentDataToCoalgebraSpecMap φ` is fully faithful, as
-`qcohDescentDataToCoalgebra (Spec.map φ)` is (`fullyFaithfulQcohDescentDataToCoalgebra`). -/
+/-- The functor {lean}`qcohDescentDataToCoalgebraSpecMap φ` is fully faithful, as
+{lean}`qcohDescentDataToCoalgebra (Spec.map φ)` is
+({name}`fullyFaithfulQcohDescentDataToCoalgebra`). -/
 def fullyFaithfulQcohDescentDataToCoalgebraSpecMap :
     (qcohDescentDataToCoalgebraSpecMap φ).FullyFaithful where
   preimage g := (fullyFaithfulQcohDescentDataToCoalgebra (Spec.map φ)).preimage
@@ -224,9 +247,11 @@ def fullyFaithfulQcohDescentDataToCoalgebraSpecMap :
       ((fullyFaithfulQcohDescentDataToCoalgebra (Spec.map φ)).map_preimage _)))
   preimage_map ψ := (fullyFaithfulQcohDescentDataToCoalgebra (Spec.map φ)).preimage_map ψ
 
-/-- On the descent datum of the pullback of a quasi-coherent module `M` on `Spec R`, the coaction
-of `qcohDescentDataToCoalgebraSpecMap φ` is the coaction of Beck's comparison coalgebra of `M`, the
-pullback of the unit `M ⟶ (Spec φ)_* (Spec φ)^* M` (`qcohDescentDataCoaction_ofObj`). -/
+/-- On the descent datum of the pullback of a quasi-coherent module {lean}`M` on {lean}`Spec R`, the
+coaction of {lean}`qcohDescentDataToCoalgebraSpecMap φ` is the coaction of Beck's comparison
+coalgebra of {lean}`M`, the pullback of the unit
+$`M \longrightarrow (\operatorname{Spec} \varphi)_* (\operatorname{Spec} \varphi)^* M`
+({name}`qcohDescentDataCoaction_ofObj`). -/
 lemma qcohDescentDataToCoalgebraSpecMap_obj_ofObj_a (M : QuasicoherentSheaf (Spec R)) :
     ((qcohDescentDataToCoalgebraSpecMap φ).obj (.ofObj M)).a =
       ((Comonad.comparison (qcohPseudofunctorMapSpecMapAdjunction φ)).obj M).a := by
@@ -235,9 +260,9 @@ lemma qcohDescentDataToCoalgebraSpecMap_obj_ofObj_a (M : QuasicoherentSheaf (Spe
   exact congrArg (Scheme.Modules.pullback (Spec.map φ)).map
     (qcohPseudofunctorMapSpecMapAdjunction_unit_app_hom φ M).symm
 
-/-- On the descent datum of the pullback of a quasi-coherent module `M` on `Spec R`, the coalgebra
-`qcohDescentDataToCoalgebraSpecMap φ` is the coalgebra that Beck's comparison functor of
-`qcohPseudofunctorMapSpecMapAdjunction φ` attaches to `M`. -/
+/-- On the descent datum of the pullback of a quasi-coherent module $`M` on {lean}`Spec R`, the
+coalgebra {lean}`qcohDescentDataToCoalgebraSpecMap φ` is the coalgebra that Beck's comparison
+functor of {lean}`qcohPseudofunctorMapSpecMapAdjunction φ` attaches to $`M`. -/
 def toDescentDataCompQcohDescentDataToCoalgebraSpecMapIso :
     qcohPseudofunctor.toDescentData (fun _ : PUnit ↦ Spec.map φ) ⋙
         qcohDescentDataToCoalgebraSpecMap φ ≅
@@ -254,11 +279,14 @@ def toDescentDataCompQcohDescentDataToCoalgebraSpecMapIso :
 
 variable [Surjective (Spec.map φ)]
 
-/-- **Faithfully flat descent data are coalgebras.** For a flat ring map `φ : R ⟶ S` with
-`Spec φ` surjective, that is, for `φ` faithfully flat, descent data for quasi-coherent modules along
-`Spec φ : Spec S ⟶ Spec R` are equivalent to coalgebras for the comonad `(Spec φ)^* (Spec φ)_*` on
-`QCoh(Spec S)`. This is the sheaf form of the description of descent data on an `S`-module as a
-coassociative and counital coaction `N → S ⊗[R] N`. -/
+/-- *Faithfully flat descent data are coalgebras.* For a flat ring map
+$`\varphi : R \longrightarrow S` with $`\operatorname{Spec} \varphi` surjective, that is, for
+{lean}`φ` faithfully flat, descent data for quasi-coherent modules along
+$`\operatorname{Spec} \varphi : \operatorname{Spec} S \longrightarrow \operatorname{Spec} R` are
+equivalent to coalgebras for the comonad
+$`(\operatorname{Spec} \varphi)^* (\operatorname{Spec} \varphi)_*` on
+$`\operatorname{QCoh}(\operatorname{Spec} S)`. This is the sheaf form of the description of descent
+data on an {lean}`S`-module as a coassociative and counital coaction $`N \to S \otimes_{R} N`. -/
 theorem isEquivalence_qcohDescentDataToCoalgebraSpecMap :
     (qcohDescentDataToCoalgebraSpecMap φ).IsEquivalence := by
   have := isEquivalence_comparison_qcohPseudofunctorMapSpecMapAdjunction φ
@@ -273,11 +301,13 @@ theorem isEquivalence_qcohDescentDataToCoalgebraSpecMap :
       (Comonad.comparison (qcohPseudofunctorMapSpecMapAdjunction φ)).objObjPreimageIso C⟩⟩⟩
   exact { }
 
-/-- **Faithfully flat descent of quasi-coherent modules on affine schemes.** For a flat ring map
-`φ : R ⟶ S` with `Spec φ` surjective, that is, for `φ` faithfully flat, the functor from
-quasi-coherent modules on `Spec R` to descent data for quasi-coherent modules along
-`Spec φ : Spec S ⟶ Spec R` is an equivalence: descent data along `Spec φ` are effective and
-morphisms descend. -/
+/-- *Faithfully flat descent of quasi-coherent modules on affine schemes.* For a flat ring map
+$`\varphi : R \longrightarrow S` with $`\operatorname{Spec} \varphi` surjective, that is, for
+{lean}`φ` faithfully flat, the functor from quasi-coherent modules on {lean}`Spec R` to descent data
+for quasi-coherent modules along
+$`\operatorname{Spec} \varphi : \operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is an
+equivalence: descent data along $`\operatorname{Spec} \varphi` are effective and morphisms descend.
+-/
 theorem isEquivalence_toDescentData_specMap :
     (qcohPseudofunctor.toDescentData (fun _ : PUnit ↦ Spec.map φ)).IsEquivalence := by
   have := isEquivalence_comparison_qcohPseudofunctorMapSpecMapAdjunction φ

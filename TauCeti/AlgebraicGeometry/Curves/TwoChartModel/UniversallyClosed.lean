@@ -8,41 +8,51 @@ module
 public import TauCeti.AlgebraicGeometry.ValuativeCriterion
 public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Basic
 import TauCeti.FieldTheory.FunctionField.AffineModel.IntegralClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-chart model of a function field is universally closed
 
-Let `F / k` be an algebraic function field and `x ∈ F` nonzero. The scheme
-`TauCeti.AlgebraicGeometry.twoChartModel hF hx` is glued from `Spec 𝒪_x` and `Spec 𝒪_{x⁻¹}`, where
-`𝒪_x` and `𝒪_{x⁻¹}` are the functions regular wherever `x`, respectively `x⁻¹`, is regular. This
-file proves that its structure morphism to `Spec k` is universally closed.
+Let $`F / k` be an algebraic function field and $`x \in F` nonzero. The scheme
+{name}`TauCeti.AlgebraicGeometry.twoChartModel` built from these data is glued from
+$`\operatorname{Spec} \mathcal{O}_x` and $`\operatorname{Spec} \mathcal{O}_{x^{-1}}`, where
+$`\mathcal{O}_x` and $`\mathcal{O}_{x^{-1}}` are the functions regular wherever $`x`,
+respectively $`x^{-1}`, is regular. This file proves that its structure morphism to
+$`\operatorname{Spec} k` is universally closed.
 
-Universal closedness is what properness over `k` adds to separatedness and local finite type. It
+Universal closedness is what properness over $`k` adds to separatedness and local finite type. It
 is also, through the existence part of the valuative criterion, the hypothesis under which every
 place of the function field is centred at a point of the scheme
-(`TauCeti.AlgebraicGeometry.CodimensionOnePoint.toPlace_surjective`).
+({name (scope := "TauCeti.AlgebraicGeometry.Scheme.Place.Proper")}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.toPlace_surjective`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.twoChartModel.valuativeCriterion_existence`: the structure morphism
-  of `twoChartModel` to `Spec k` satisfies the existence part of the valuative criterion.
-* the instance `UniversallyClosed (twoChartModel hF hx ↘ Spec (.of k))`.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.valuativeCriterion_existence`: the structure
+  morphism of {name (full := TauCeti.AlgebraicGeometry.twoChartModel)}`twoChartModel` to
+  $`\operatorname{Spec} k` satisfies the existence part of the valuative criterion.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.universallyClosed`: the instance
+  stating that the structure morphism of
+  {name (full := TauCeti.AlgebraicGeometry.twoChartModel)}`twoChartModel` to
+  $`\operatorname{Spec} k` is universally closed.
 
 ## Implementation notes
 
 This is the argument showing that the projective line is universally closed, carried out on the
-normalizations of its two charts. Let `R` be a valuation ring with fraction field `K`. A
-`K`-point of the scheme lies in one of the charts, so it is a ring map `φ : 𝒪_x → K` or
-`𝒪_{x⁻¹} → K`. The functions of `𝒪_x` are integral over `k[x]` and `R` is integrally closed, so
-`φ` takes values in `R` as soon as `φ x` does, and then the `K`-point extends to an `R`-point. If
-`φ x ∉ R`, then `φ x` is nonzero and `(φ x)⁻¹ ∈ R`, because `R` is a valuation ring; the point lies
-on the overlap of the two charts, where `x` is a unit, and the same argument applies on the chart
-at infinity to `x⁻¹`. This case split is
-`AlgebraicGeometry.ValuativeCommSq.hasLift_of_twoCharts`.
+normalizations of its two charts. Let $`R` be a valuation ring with fraction field $`K`. A
+$`K`-point of the scheme lies in one of the charts, so it is a ring map
+$`\varphi : \mathcal{O}_x \to K` or $`\mathcal{O}_{x^{-1}} \to K`. The functions of $`\mathcal{O}_x`
+are integral over $`k[x]` and $`R` is integrally closed, so $`\varphi` takes values in $`R` as soon
+as $`\varphi x` does, and then the $`K`-point extends to an $`R`-point. If $`\varphi x \notin R`,
+then $`\varphi x` is nonzero and $`(\varphi x)^{-1} \in R`, because $`R` is a valuation ring; the
+point lies on the overlap of the two charts, where $`x` is a unit, and the same argument applies on
+the chart at infinity to $`x^{-1}`. This case split is
+{name}`AlgebraicGeometry.ValuativeCommSq.hasLift_of_twoCharts`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorems II.4.7 and II.4.9.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorems II.4.7 and II.4.9.
 * The Stacks Project, Tag 01KF, the valuative criterion for universal closedness.
 -/
 
@@ -56,9 +66,10 @@ universe u
 
 variable {k F : Type u} [Field k] [Field F] [Algebra k F]
 
-/-- A `K`-point of a scheme over `k` that factors through `Spec 𝒪_t`, by a ring map sending `t`
-into the valuation ring `R`, extends to an `R`-point: `𝒪_t` is integral over `k[t]`, and `R` is
-integrally closed and contains the image of `k`. -/
+/-- A $`K`-point of a scheme over {lean}`k` that factors through
+$`\operatorname{Spec} \mathcal{O}_t`, by a ring map sending {lean}`t` into the valuation ring $`R`,
+extends to an $`R`-point: $`\mathcal{O}_t` is integral over $`k[t]`, and $`R` is integrally closed
+and contains the image of {lean}`k`. -/
 private theorem hasLift_of_mem_range (hF : IsFunctionField k F) {X : Scheme.{u}}
     [X.Over (Spec (.of k))] (S : ValuativeCommSq (X ↘ Spec (.of k))) {t : F}
     (c : Spec (.of (holomorphyRing {P : Place k F | t ∈ P.integers})) ⟶ X)
@@ -79,9 +90,10 @@ private theorem hasLift_of_mem_range (hF : IsFunctionField k F) {X : Scheme.{u}}
 variable {hF : IsFunctionField k F} {x : F} {hx : x ≠ 0}
 
 variable (hF hx) in
-/-- **The two-chart model satisfies the existence part of the valuative criterion** over `Spec k`:
-for a valuation ring `R` with fraction field `K`, every `K`-point of `twoChartModel hF hx` over an
-`R`-point of `Spec k` extends to an `R`-point. -/
+/-- *The two-chart model satisfies the existence part of the valuative criterion* over
+$`\operatorname{Spec} k`: for a valuation ring $`R` with fraction field $`K`, every $`K`-point of
+{lean}`twoChartModel hF hx` over an $`R`-point of $`\operatorname{Spec} k` extends to an $`R`-point.
+-/
 theorem valuativeCriterion_existence :
     ValuativeCriterion.Existence (twoChartModel hF hx ↘ Spec (.of k)) := fun S ↦ by
   -- `x` and `x⁻¹` as functions on the finite chart and on the chart at infinity.
@@ -109,8 +121,8 @@ theorem valuativeCriterion_existence :
     (fun φ hφ hR ↦ hasLift_of_mem_range hF S _ (ιFinite_over hF hx) φ hφ hR)
     (fun ψ hψ hR ↦ hasLift_of_mem_range hF S _ (ιInfinity_over hF hx) ψ hψ hR)
 
-/-- **The two-chart model is universally closed over `Spec k`**, by the valuative criterion: it
-is quasi-compact, being covered by two affine charts. -/
+/-- *The two-chart model is universally closed over $`\operatorname{Spec} k`*, by the valuative
+criterion: it is quasi-compact, being covered by two affine charts. -/
 instance universallyClosed : UniversallyClosed (twoChartModel hF hx ↘ Spec (.of k)) :=
   UniversallyClosed.of_valuativeCriterion _ (valuativeCriterion_existence hF hx)
 

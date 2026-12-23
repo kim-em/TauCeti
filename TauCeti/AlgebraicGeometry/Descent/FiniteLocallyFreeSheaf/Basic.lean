@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 
+set_option doc.verso true
+
 /-!
 # The pseudofunctor of invertible modules
 
@@ -146,8 +148,8 @@ theorem invertiblePseudofunctorEquiv_inverse_map_hom (X : Scheme.{u})
     ((invertiblePseudofunctorEquiv X).inverse.map φ).hom =
       (InvertibleSheaf.toQuasicoherent X).map φ := (rfl)
 
-/-- Restricting the invertible descent pseudofunctor along `f` agrees with line-bundle pullback
-under the fibre equivalences. -/
+/-- Restricting the invertible descent pseudofunctor along {lean}`f` agrees with line-bundle
+pullback under the fibre equivalences. -/
 noncomputable def invertiblePseudofunctorEquivPullbackIso {X Y : Scheme.{u}} (f : X ⟶ Y) :
     (invertiblePseudofunctor.map f.op.toLoc).toFunctor ⋙ (invertiblePseudofunctorEquiv X).functor ≅
       (invertiblePseudofunctorEquiv Y).functor ⋙ InvertibleSheaf.pullback f :=

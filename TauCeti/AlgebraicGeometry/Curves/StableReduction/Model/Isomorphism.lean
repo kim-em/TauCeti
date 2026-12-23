@@ -7,14 +7,16 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Basic
 
+set_option doc.verso true
+
 /-!
 # Isomorphisms of models
 
 This file identifies the categorical isomorphisms between models with the isomorphisms of their
-total spaces.  The generic-fibre condition in `Model.Hom` is preserved by the inverse because
-base change is functorial; consequently model isomorphisms are exactly the morphisms whose total
-maps are isomorphisms.  This is the categorical form needed when comparing models with a fixed
-generic-fibre identification.
+total spaces. The generic-fibre condition in {name (full := TauCeti.Model.Hom)}`Model.Hom` is
+preserved by the inverse because base change is functorial; consequently model isomorphisms are
+exactly the morphisms whose total maps are isomorphisms. This is the categorical form needed when
+comparing models with a fixed generic-fibre identification.
 -/
 
 public section

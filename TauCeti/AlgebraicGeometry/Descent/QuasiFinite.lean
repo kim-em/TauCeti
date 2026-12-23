@@ -9,15 +9,18 @@ public import TauCeti.AlgebraicGeometry.Descent.QuasiAffine
 public import TauCeti.AlgebraicGeometry.Descent.Saturation
 public import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 
+set_option doc.verso true
+
 /-!
 # Stable affine-open saturations of separated locally quasi-finite descent data
 
-Let `p : S' ⟶ S` be a faithfully flat morphism of affine schemes, and let `D` be a descent datum
-on a scheme `X` over `S'` whose structure morphism is separated, locally of finite type and locally
-quasi-finite. If `p` is universally open, saturating the affine opens of `X` gives a cover of `X`
-by stable quasi-compact opens, and the restriction of `D` to each of them is effective. Indeed,
-Zariski's main theorem makes each quasi-compact stable open quasi-affine, so quasi-affine descent
-applies. This is the local step of [Stacks, Lemma 37.57.1](https://stacks.math.columbia.edu/tag/02W8).
+Let $`p : S' \longrightarrow S` be a faithfully flat morphism of affine schemes, and let $`D` be a
+descent datum on a scheme $`X` over $`S'` whose structure morphism is separated, locally of finite
+type and locally quasi-finite. If $`p` is universally open, saturating the affine opens of $`X`
+gives a cover of $`X` by stable quasi-compact opens, and the restriction of $`D` to each of them is
+effective. Indeed, Zariski's main theorem makes each quasi-compact stable open quasi-affine, so
+quasi-affine descent applies. This is the local step of [Stacks, Lemma
+37.57.1](https://stacks.math.columbia.edu/tag/02W8).
 -/
 
 public section
@@ -48,7 +51,7 @@ theorem exists_isQuasiAffine_baseChange_hom_isIso_restrict [IsAffine S] [IsAffin
 /-- The restriction of a descent datum on a scheme that is separated, locally of finite type and
 locally quasi-finite over the cover to the saturation of an affine open descends to a quasi-affine
 scheme, when the cover is a faithfully flat, universally open morphism of affine schemes. The
-saturations cover the scheme by `iSup_saturation_affineOpens_eq_top`. -/
+saturations cover the scheme by {name}`iSup_saturation_affineOpens_eq_top`. -/
 theorem exists_isQuasiAffine_baseChange_hom_isIso_saturation [IsAffine S] [IsAffine S']
     [Flat p] [Surjective p] [UniversallyOpen p] [IsSeparated X.hom]
     [LocallyOfFiniteType X.hom] [LocallyQuasiFinite X.hom] (U : X.left.affineOpens) :

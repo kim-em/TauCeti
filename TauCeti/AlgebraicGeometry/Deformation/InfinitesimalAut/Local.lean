@@ -13,62 +13,76 @@ public import TauCeti.AlgebraicGeometry.Deformation.InfinitesimalAut.Basic
 import Mathlib.AlgebraicGeometry.PullbackCarrier
 import TauCeti.AlgebraicGeometry.Morphisms.Thickening
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal automorphisms are determined by their restrictions to an open cover
 
-Let `X` be a scheme over `Spec R` and `X[ε] = X ×_{Spec R} Spec R[ε]` its trivial first-order
-deformation. This file restricts the infinitesimal automorphisms of `X`
-(`TauCeti.AlgebraicGeometry.infinitesimalAut`) to open subschemes of `X` and shows that an
+Let $`X` be a scheme over $`\operatorname{Spec} R` and
+$`X[\varepsilon] = X \times_{\operatorname{Spec} R} \operatorname{Spec} R[\varepsilon]` its trivial
+first-order deformation. This file restricts the infinitesimal automorphisms of $`X`
+({name}`TauCeti.AlgebraicGeometry.infinitesimalAut`) to open subschemes of $`X` and shows that an
 infinitesimal automorphism is determined by its restrictions to the members of an open cover of
-`X`. This is the uniqueness half of locality; gluing compatible local infinitesimal automorphisms
+$`X`. This is the uniqueness half of locality; gluing compatible local infinitesimal automorphisms
 is not proved here.
 
-The inclusion `X ⟶ X[ε]` over `ε ↦ 0` is the base change of `Spec R ⟶ Spec R[ε]`, a homeomorphism
-because its kernel `ε R` is nilpotent
-(`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_fstHom`), so it is surjective
-(`TauCeti.AlgebraicGeometry.surjective_dualNumberDeformationι`). An infinitesimal automorphism
-restricts to the identity of `X` along this inclusion, so it is the identity on the points of
-`X[ε]` (`TauCeti.AlgebraicGeometry.infinitesimalAut_base_apply`). For an open immersion
-`j : U ⟶ X`, the deformation `U[ε]` is the open subscheme of `X[ε]` over `U`
-(`TauCeti.AlgebraicGeometry.isPullback_dualNumberDeformationMap`), so every infinitesimal
-automorphism of `X` restricts to one of `U` (`TauCeti.AlgebraicGeometry.infinitesimalAutRestrict`),
-and an infinitesimal automorphism is determined by its restrictions to the members of an open
-cover (`TauCeti.AlgebraicGeometry.infinitesimalAut_ext_of_openCover`), using the induced open
-cover of `X[ε]` (`TauCeti.AlgebraicGeometry.dualNumberDeformationOpenCover`).
+The inclusion $`X \longrightarrow X[\varepsilon]` over $`\varepsilon \mapsto 0` is the base change
+of $`\operatorname{Spec} R \longrightarrow \operatorname{Spec} R[\varepsilon]`, a homeomorphism
+because its kernel $`\varepsilon R` is nilpotent
+({name}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_fstHom`), so it is surjective
+({forward}`TauCeti.AlgebraicGeometry.surjective_dualNumberDeformationι`). An infinitesimal
+automorphism restricts to the identity of $`X` along this inclusion, so it is the identity on the
+points of $`X[\varepsilon]` ({forward}`TauCeti.AlgebraicGeometry.infinitesimalAut_base_apply`). For
+an open immersion $`j : U \longrightarrow X`, the deformation $`U[\varepsilon]` is the open
+subscheme of $`X[\varepsilon]` over $`U`
+({forward}`TauCeti.AlgebraicGeometry.isPullback_dualNumberDeformationMap`), so every infinitesimal
+automorphism of $`X` restricts to one of $`U`
+({forward}`TauCeti.AlgebraicGeometry.infinitesimalAutRestrict`), and an infinitesimal automorphism
+is determined by its restrictions to the members of an open cover
+({forward}`TauCeti.AlgebraicGeometry.infinitesimalAut_ext_of_openCover`), using the induced open
+cover of $`X[\varepsilon]` ({forward}`TauCeti.AlgebraicGeometry.dualNumberDeformationOpenCover`).
 
-Together with the affine case `TauCeti.AlgebraicGeometry.derivationMulEquivInfinitesimalAut`, this
-is the first step in identifying the infinitesimal automorphisms of `X` with the global
-`R`-derivations of `𝒪_X`.
+Together with the affine case {name}`TauCeti.AlgebraicGeometry.derivationMulEquivInfinitesimalAut`,
+this is the first step in identifying the infinitesimal automorphisms of $`X` with the global
+$`R`-derivations of $`\mathcal{O}_X`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.dualNumberDeformationMap f j`: for `j : U ⟶ X`, the morphism
-  `U[ε] ⟶ X[ε]` over `Spec R[ε]`.
-* `TauCeti.AlgebraicGeometry.infinitesimalAutRestrict f j`: for an open immersion `j : U ⟶ X`, the
-  restriction of infinitesimal automorphisms of `X` to `U`.
-* `TauCeti.AlgebraicGeometry.dualNumberDeformationOpenCover f 𝒰`: the open cover of `X[ε]` by the
-  deformations `U_i[ε]` of the members of an open cover `𝒰` of `X`.
+* {forward}`TauCeti.AlgebraicGeometry.dualNumberDeformationMap` applied to $`f` and $`j`: for
+  $`j : U \longrightarrow X`, the morphism $`U[\varepsilon] \longrightarrow X[\varepsilon]` over
+  $`\operatorname{Spec} R[\varepsilon]`.
+* {forward}`TauCeti.AlgebraicGeometry.infinitesimalAutRestrict` applied to $`f` and $`j`: for an
+  open immersion $`j : U \longrightarrow X`, the restriction of infinitesimal automorphisms of $`X`
+  to $`U`.
+* {forward}`TauCeti.AlgebraicGeometry.dualNumberDeformationOpenCover` applied to $`f` and
+  $`\mathcal{U}`: the open cover of $`X[\varepsilon]` by the deformations $`U_i[\varepsilon]`
+  of the members of an open cover $`\mathcal{U}` of $`X`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isPullback_dualNumberDeformationι`: the inclusion `X ⟶ X[ε]` is the
-  base change of `Spec R ⟶ Spec R[ε]`.
-* `TauCeti.AlgebraicGeometry.infinitesimalAut_base_apply`: an infinitesimal automorphism is the
-  identity on points.
-* `TauCeti.AlgebraicGeometry.infinitesimalAutRestrict_comp_dualNumberDeformationMap`: the
-  restriction satisfies `e|_U ≫ (U[ε] ⟶ X[ε]) = (U[ε] ⟶ X[ε]) ≫ e`, and
-  `TauCeti.AlgebraicGeometry.eq_infinitesimalAutRestrict_iff` says this characterizes it.
-* `TauCeti.AlgebraicGeometry.dualNumberDeformationMap_comp`: compatibility of `U[ε] ⟶ X[ε]` with
-  composition of open immersions.
-* `TauCeti.AlgebraicGeometry.infinitesimalAutRestrict_infinitesimalAutRestrict`: restricting to
-  `U` and then to `V` is restricting along the composite `V ⟶ U ⟶ X`.
-* `TauCeti.AlgebraicGeometry.infinitesimalAut_ext_of_openCover`: infinitesimal automorphisms with
-  the same restrictions to the members of an open cover are equal.
+* {forward}`TauCeti.AlgebraicGeometry.isPullback_dualNumberDeformationι`: the inclusion
+  $`X \longrightarrow X[\varepsilon]` is the base change of
+  $`\operatorname{Spec} R \longrightarrow \operatorname{Spec} R[\varepsilon]`.
+* {forward}`TauCeti.AlgebraicGeometry.infinitesimalAut_base_apply`: an infinitesimal automorphism is
+  the identity on points.
+* {forward}`TauCeti.AlgebraicGeometry.infinitesimalAutRestrict_comp_dualNumberDeformationMap`: the
+  restriction satisfies
+  $`e|_U \gg (U[\varepsilon] \longrightarrow X[\varepsilon]) = (U[\varepsilon] \longrightarrow X[\varepsilon]) \gg e`,
+  and {forward}`TauCeti.AlgebraicGeometry.eq_infinitesimalAutRestrict_iff` says this characterizes
+  it.
+* {forward}`TauCeti.AlgebraicGeometry.dualNumberDeformationMap_comp`: compatibility of
+  $`U[\varepsilon] \longrightarrow X[\varepsilon]` with composition of open immersions.
+* {forward}`TauCeti.AlgebraicGeometry.infinitesimalAutRestrict_infinitesimalAutRestrict`:
+  restricting to $`U` and then to $`V` is restricting along the composite
+  $`V \longrightarrow U \longrightarrow X`.
+* {forward}`TauCeti.AlgebraicGeometry.infinitesimalAut_ext_of_openCover`: infinitesimal
+  automorphisms with the same restrictions to the members of an open cover are equal.
 
 ## References
 
-* R. Hartshorne, *Deformation Theory*, Graduate Texts in Mathematics 257, Springer, 2010,
+* R. Hartshorne, _Deformation Theory_, Graduate Texts in Mathematics 257, Springer, 2010,
   Chapter 1, for infinitesimal automorphisms as derivations.
 -/
 
@@ -84,8 +98,9 @@ universe u
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
 
-/-- The inclusion `X ⟶ X[ε]` over `ε ↦ 0` is the base change of the section
-`Spec R ⟶ Spec R[ε]` along the projection `X[ε] ⟶ Spec R[ε]`. -/
+/-- The inclusion $`X \longrightarrow X[\varepsilon]` over $`\varepsilon \mapsto 0` is the base
+change of the section $`\operatorname{Spec} R \longrightarrow \operatorname{Spec} R[\varepsilon]`
+along the projection $`X[\varepsilon] \longrightarrow \operatorname{Spec} R[\varepsilon]`. -/
 theorem isPullback_dualNumberDeformationι :
     IsPullback (dualNumberDeformationι f) f
       (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R R[ε]))))
@@ -100,12 +115,14 @@ theorem isPullback_dualNumberDeformationι :
     CommRingCat.ofHom_id, Spec.map_id]
   exact IsPullback.id_horiz f
 
-/-- The inclusion `X ⟶ X[ε]` over `ε ↦ 0` is surjective. -/
+/-- The inclusion $`X \longrightarrow X[\varepsilon]` over $`\varepsilon \mapsto 0` is surjective.
+-/
 instance surjective_dualNumberDeformationι : Surjective (dualNumberDeformationι f) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_dualNumberDeformationι f).flip inferInstance
 
-/-- An infinitesimal automorphism of `X` is the identity on the points of `X[ε]`. -/
+/-- An infinitesimal automorphism of {lean}`X` is the identity on the points of $`X[\varepsilon]`.
+-/
 theorem infinitesimalAut_base_apply (e : infinitesimalAut f) (x : (dualNumberDeformation f).left) :
     e.val.asIso.hom.left x = x := by
   obtain ⟨y, rfl⟩ := (dualNumberDeformationι f).surjective x
@@ -117,9 +134,12 @@ section Restrict
 
 variable {U : Scheme.{u}} (j : U ⟶ X)
 
-/-- For a morphism `j : U ⟶ X`, the morphism `U[ε] ⟶ X[ε]` of trivial first-order deformations,
-the base change of `j` along `Spec R[ε] ⟶ Spec R`: the action of the pullback functor defining
-`dualNumberDeformation` on `j`, viewed as a morphism over `Spec R`. -/
+/-- For a morphism $`j : U \longrightarrow X`, the morphism
+$`U[\varepsilon] \longrightarrow X[\varepsilon]` of trivial first-order deformations, the base
+change of {lean}`j` along
+$`\operatorname{Spec} R[\varepsilon] \longrightarrow \operatorname{Spec} R`: the action of the
+pullback functor defining {name}`dualNumberDeformation` on {lean}`j`, viewed as a morphism over
+$`\operatorname{Spec} R`. -/
 def dualNumberDeformationMap :
     (dualNumberDeformation (j ≫ f)).left ⟶ (dualNumberDeformation f).left :=
   ((Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R R[ε])))).map
@@ -139,40 +159,45 @@ theorem dualNumberDeformationMap_snd :
       pullback.snd (j ≫ f) (Spec.map (CommRingCat.ofHom (algebraMap R R[ε]))) :=
   pullback.lift_snd _ _ _
 
-/-- The morphism `U[ε] ⟶ X[ε]` as a `pullback.map`. -/
+/-- The morphism $`U[\varepsilon] \longrightarrow X[\varepsilon]` as a {name}`pullback.map`. -/
 theorem dualNumberDeformationMap_eq_pullbackMap :
     dualNumberDeformationMap f j =
       pullback.map (j ≫ f) (Spec.map (CommRingCat.ofHom (algebraMap R R[ε]))) f
         (Spec.map (CommRingCat.ofHom (algebraMap R R[ε]))) j (𝟙 _) (𝟙 _) (by simp) (by simp) :=
   pullback.hom_ext (by simp) (by simp)
 
-/-- The morphism `U[ε] ⟶ X[ε]` is the base change of `j : U ⟶ X` along `X[ε] ⟶ X`. -/
+/-- The morphism $`U[\varepsilon] \longrightarrow X[\varepsilon]` is the base change of
+$`j : U \longrightarrow X` along $`X[\varepsilon] \longrightarrow X`. -/
 theorem isPullback_dualNumberDeformationMap :
     IsPullback (dualNumberDeformationMap f j)
       (pullback.fst (j ≫ f) (Spec.map (CommRingCat.ofHom (algebraMap R R[ε]))))
       (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R R[ε])))) j :=
   Over.isPullback_pullback_map_left _ _
 
-/-- The base change `U[ε] ⟶ X[ε]` of an open immersion is an open immersion. -/
+/-- The base change $`U[\varepsilon] \longrightarrow X[\varepsilon]` of an open immersion is an open
+immersion. -/
 instance isOpenImmersion_dualNumberDeformationMap [IsOpenImmersion j] :
     IsOpenImmersion (dualNumberDeformationMap f j) := by
   rw [dualNumberDeformationMap_eq_pullbackMap]
   infer_instance
 
-/-- The inclusions over `ε ↦ 0` commute with `U[ε] ⟶ X[ε]`. -/
+/-- The inclusions over $`\varepsilon \mapsto 0` commute with
+$`U[\varepsilon] \longrightarrow X[\varepsilon]`. -/
 @[reassoc (attr := simp)]
 theorem dualNumberDeformationι_dualNumberDeformationMap :
     dualNumberDeformationι (j ≫ f) ≫ dualNumberDeformationMap f j = j ≫ dualNumberDeformationι f :=
   pullback.hom_ext (by simp) (by simp)
 
-/-- For `j = 𝟙 X`, the morphism `X[ε] ⟶ X[ε]` is the identity, up to reindexing along
-`𝟙 X ≫ f = f`. -/
+/-- For $`j = \mathbb{1}_X`, the morphism $`X[\varepsilon] \longrightarrow X[\varepsilon]` is the
+identity, up to reindexing along $`𝟙 X \gg f = f`. -/
 theorem dualNumberDeformationMap_id :
     dualNumberDeformationMap f (𝟙 X) = (pullback.congrHom (Category.id_comp f) rfl).hom :=
   pullback.hom_ext (by simp) (by simp)
 
-/-- For `k : V ⟶ U`, the composite `V[ε] ⟶ U[ε] ⟶ X[ε]` is the morphism `V[ε] ⟶ X[ε]` for
-`k ≫ j`, up to reindexing along `k ≫ j ≫ f = (k ≫ j) ≫ f`. -/
+/-- For $`k : V \longrightarrow U`, the composite
+$`V[\varepsilon] \longrightarrow U[\varepsilon] \longrightarrow X[\varepsilon]` is the morphism
+$`V[\varepsilon] \longrightarrow X[\varepsilon]` for $`k \gg j`, up to reindexing along
+$`k \gg j \gg f = (k \gg j) \gg f`. -/
 @[reassoc]
 theorem dualNumberDeformationMap_comp {V : Scheme.{u}} (k : V ⟶ U) :
     dualNumberDeformationMap (j ≫ f) k ≫ dualNumberDeformationMap f j =
@@ -180,8 +205,8 @@ theorem dualNumberDeformationMap_comp {V : Scheme.{u}} (k : V ⟶ U) :
         dualNumberDeformationMap f (k ≫ j) :=
   pullback.hom_ext (by simp) (by simp)
 
-/-- An infinitesimal automorphism `e` of `X` maps the image of `U[ε] ⟶ X[ε]` onto itself, since it
-is the identity on points. -/
+/-- An infinitesimal automorphism {lean}`e` of {lean}`X` maps the image of
+$`U[\varepsilon] \longrightarrow X[\varepsilon]` onto itself, since it is the identity on points. -/
 theorem range_dualNumberDeformationMap_comp (e : infinitesimalAut f) :
     Set.range (dualNumberDeformationMap f j ≫ e.val.asIso.hom.left) =
       Set.range (dualNumberDeformationMap f j) := by
@@ -191,8 +216,8 @@ theorem range_dualNumberDeformationMap_comp (e : infinitesimalAut f) :
 
 variable [IsOpenImmersion j]
 
-/-- The restriction of an infinitesimal automorphism `e` of `X` to the open subscheme `U[ε]`, as an
-automorphism of the scheme `U[ε]`. -/
+/-- The restriction of an infinitesimal automorphism {lean}`e` of {lean}`X` to the open subscheme
+$`U[\varepsilon]`, as an automorphism of the scheme $`U[\varepsilon]`. -/
 private def restrictIso (e : infinitesimalAut f) :
     (dualNumberDeformation (j ≫ f)).left ≅ (dualNumberDeformation (j ≫ f)).left :=
   IsOpenImmersion.isoOfRangeEq (dualNumberDeformationMap f j ≫ e.val.asIso.hom.left)
@@ -204,8 +229,8 @@ private theorem restrictIso_hom_comp (e : infinitesimalAut f) :
       dualNumberDeformationMap f j ≫ e.val.asIso.hom.left :=
   IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
-/-- The restriction of an infinitesimal automorphism to the open subscheme `U[ε]`, as an
-automorphism over `Spec R[ε]`. -/
+/-- The restriction of an infinitesimal automorphism to the open subscheme $`U[\varepsilon]`, as an
+automorphism over $`\operatorname{Spec} R[\varepsilon]`. -/
 private def restrictAut (e : infinitesimalAut f) : Aut (dualNumberDeformation (j ≫ f)) :=
   .of <| Over.isoMk (restrictIso f j e) <| by
     simpa [← dualNumberDeformationMap_snd, restrictIso_hom_comp_assoc] using
@@ -215,16 +240,19 @@ private theorem restrictAut_asIso_hom_left (e : infinitesimalAut f) :
     (restrictAut f j e).asIso.hom.left = (restrictIso f j e).hom :=
   rfl
 
-/-- Automorphisms of `U[ε]` over `Spec R[ε]` agree once they agree after `U[ε] ⟶ X[ε]`. -/
+/-- Automorphisms of $`U[\varepsilon]` over $`\operatorname{Spec} R[\varepsilon]` agree once they
+agree after $`U[\varepsilon] \longrightarrow X[\varepsilon]`. -/
 private theorem aut_ext {a b : Aut (dualNumberDeformation (j ≫ f))}
     (h : a.asIso.hom.left ≫ dualNumberDeformationMap f j =
       b.asIso.hom.left ≫ dualNumberDeformationMap f j) : a = b :=
   Aut.ext (Iso.ext (Over.OverMorphism.ext ((cancel_mono _).1 h)))
 
-/-- **Restriction of infinitesimal automorphisms to an open subscheme.** For an open immersion
-`j : U ⟶ X`, an infinitesimal automorphism `e` of `X` restricts to the infinitesimal automorphism
-of `U` characterized by `e|_U ≫ (U[ε] ⟶ X[ε]) = (U[ε] ⟶ X[ε]) ≫ e`
-(`infinitesimalAutRestrict_comp_dualNumberDeformationMap`, `eq_infinitesimalAutRestrict_iff`). -/
+/-- *Restriction of infinitesimal automorphisms to an open subscheme.* For an open immersion
+$`j : U \longrightarrow X`, an infinitesimal automorphism $`e` of {lean}`X` restricts to the
+infinitesimal automorphism of {lean}`U` characterized by
+$`e|_U \gg (U[\varepsilon] \longrightarrow X[\varepsilon]) = (U[\varepsilon] \longrightarrow X[\varepsilon]) \gg e`
+({forward}`infinitesimalAutRestrict_comp_dualNumberDeformationMap`,
+{forward}`eq_infinitesimalAutRestrict_iff`). -/
 def infinitesimalAutRestrict : infinitesimalAut f →* infinitesimalAut (j ≫ f) where
   toFun e := ⟨restrictAut f j e, by
     rw [mem_infinitesimalAut_iff, restrictAut_asIso_hom_left,
@@ -239,16 +267,19 @@ def infinitesimalAutRestrict : infinitesimalAut f →* infinitesimalAut (j ≫ f
     simp only [Subgroup.coe_mul, Aut.mul_asIso, Iso.trans_hom, Over.comp_left, Category.assoc,
       restrictAut_asIso_hom_left, restrictIso_hom_comp, restrictIso_hom_comp_assoc]
 
-/-- The restriction `e|_U` of an infinitesimal automorphism `e` to an open subscheme satisfies
-`e|_U ≫ (U[ε] ⟶ X[ε]) = (U[ε] ⟶ X[ε]) ≫ e`. -/
+/-- The restriction $`e|_U` of an infinitesimal automorphism {lean}`e` to an open subscheme
+satisfies
+$`e|_U \gg (U[\varepsilon] \longrightarrow X[\varepsilon]) = (U[\varepsilon] \longrightarrow X[\varepsilon]) \gg e`.
+-/
 @[reassoc (attr := simp)]
 theorem infinitesimalAutRestrict_comp_dualNumberDeformationMap (e : infinitesimalAut f) :
     (infinitesimalAutRestrict f j e).val.asIso.hom.left ≫ dualNumberDeformationMap f j =
       dualNumberDeformationMap f j ≫ e.val.asIso.hom.left :=
   restrictIso_hom_comp f j e
 
-/-- The restriction `e|_U` is the unique infinitesimal automorphism `g` of `U` with
-`g ≫ (U[ε] ⟶ X[ε]) = (U[ε] ⟶ X[ε]) ≫ e`, since `U[ε] ⟶ X[ε]` is a monomorphism. -/
+/-- The restriction $`e|_U` is the unique infinitesimal automorphism {lean}`g` of {lean}`U` with
+$`g \gg (U[\varepsilon] \longrightarrow X[\varepsilon]) = (U[\varepsilon] \longrightarrow X[\varepsilon]) \gg e`,
+since $`U[\varepsilon] \longrightarrow X[\varepsilon]` is a monomorphism. -/
 theorem eq_infinitesimalAutRestrict_iff {e : infinitesimalAut f} {g : infinitesimalAut (j ≫ f)} :
     g = infinitesimalAutRestrict f j e ↔
       g.val.asIso.hom.left ≫ dualNumberDeformationMap f j =
@@ -257,9 +288,10 @@ theorem eq_infinitesimalAutRestrict_iff {e : infinitesimalAut f} {g : infinitesi
     fun h ↦ Subtype.ext <| aut_ext f j <|
       h.trans (infinitesimalAutRestrict_comp_dualNumberDeformationMap f j e).symm⟩
 
-/-- **Transitivity of restriction.** For open immersions `k : V ⟶ U` and `j : U ⟶ X`, restricting
-an infinitesimal automorphism `e` of `X` to `U` and then to `V` gives its restriction along
-`k ≫ j`, up to reindexing along `k ≫ j ≫ f = (k ≫ j) ≫ f`. -/
+/-- *Transitivity of restriction.* For open immersions $`k : V \longrightarrow U` and
+$`j : U \longrightarrow X`, restricting an infinitesimal automorphism {lean}`e` of {lean}`X` to
+{lean}`U` and then to {lean}`V` gives its restriction along $`k \gg j`, up to reindexing along
+$`k \gg j \gg f = (k \gg j) \gg f`. -/
 theorem infinitesimalAutRestrict_infinitesimalAutRestrict {V : Scheme.{u}} (k : V ⟶ U)
     [IsOpenImmersion k] (e : infinitesimalAut f) :
     (infinitesimalAutRestrict (j ≫ f) k (infinitesimalAutRestrict f j e)).val.asIso.hom.left =
@@ -275,9 +307,11 @@ theorem infinitesimalAutRestrict_infinitesimalAutRestrict {V : Scheme.{u}} (k : 
 
 end Restrict
 
-/-- The open cover of `X[ε]` by the deformations `U_i[ε] ⟶ X[ε]` of the members `U_i ⟶ X` of an
-open cover `𝒰` of `X`: the pullback of `𝒰` along `X[ε] ⟶ X`, with its members identified with the
-`U_i[ε]` by `isPullback_dualNumberDeformationMap`. -/
+/-- The open cover of $`X[\varepsilon]` by the deformations
+$`U_i[\varepsilon] \longrightarrow X[\varepsilon]` of the members $`U_i \longrightarrow X` of an
+open cover {lean}`𝒰` of {lean}`X`: the pullback of {lean}`𝒰` along
+$`X[\varepsilon] \longrightarrow X`, with its members identified with the $`U_i[\varepsilon]` by
+{name}`isPullback_dualNumberDeformationMap`. -/
 @[expose]
 def dualNumberDeformationOpenCover (𝒰 : X.OpenCover) : (dualNumberDeformation f).left.OpenCover :=
   Scheme.Cover.copy
@@ -291,9 +325,9 @@ theorem dualNumberDeformationOpenCover_f (𝒰 : X.OpenCover) (i : 𝒰.I₀) :
     (dualNumberDeformationOpenCover f 𝒰).f i = dualNumberDeformationMap f (𝒰.f i) :=
   rfl
 
-/-- **Infinitesimal automorphisms are determined by their restrictions to an open cover.** Two
-infinitesimal automorphisms of `X` whose restrictions to the members of an open cover of `X` agree
-are equal. -/
+/-- *Infinitesimal automorphisms are determined by their restrictions to an open cover.* Two
+infinitesimal automorphisms of {lean}`X` whose restrictions to the members of an open cover of
+{lean}`X` agree are equal. -/
 theorem infinitesimalAut_ext_of_openCover (𝒰 : X.OpenCover) {e e' : infinitesimalAut f}
     (h : ∀ i, infinitesimalAutRestrict f (𝒰.f i) e = infinitesimalAutRestrict f (𝒰.f i) e') :
     e = e' := by

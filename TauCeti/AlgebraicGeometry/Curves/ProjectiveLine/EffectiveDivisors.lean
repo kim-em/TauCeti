@@ -12,13 +12,15 @@ public import TauCeti.RingTheory.Polynomial.Monic.Factorization
 import Mathlib.Data.Finsupp.Option
 import TauCeti.RingTheory.Polynomial.Monic.Count
 
+set_option doc.verso true
+
 /-!
 # Effective divisors on the projective line
 
-Effective divisors of degree `d` on the projective line over `k` are parameterized by the monic
-polynomials of degree at most `d`. The multiplicities of the finite points are the exponents of
+Effective divisors of degree $`d` on the projective line over $`k` are parameterized by the monic
+polynomials of degree at most $`d`. The multiplicities of the finite points are the exponents of
 the monic irreducible factors. The missing degree is the multiplicity at the infinite place.
-Over a finite field of size `q` this gives `1 + q + ⋯ + q ^ d` divisors of degree `d`.
+Over a finite field of size $`q` this gives $`1 + q + \cdots + q^d` divisors of degree $`d`.
 -/
 
 public section
@@ -79,9 +81,9 @@ private theorem degree_divisorEquivMonicWithInfinity
     coe_finsuppMonicFactorization_apply, natDegree_finsuppMonicFactorization, hD',
     domCongr_equivMonicIrreducible_apply]
 
-/-- Residue-degree-weighted effective divisors of degree `d` on the projective line correspond
-to monic polynomials of degree at most `d`. The multiplicity at the infinite place determines
-the difference between `d` and the polynomial degree. -/
+/-- Residue-degree-weighted effective divisors of degree {lean}`d` on the projective line correspond
+to monic polynomials of degree at most {lean}`d`. The multiplicity at the infinite place determines
+the difference between {lean}`d` and the polynomial degree. -/
 def effectiveDivisorEquivMonic (d : ℕ) :
     EffectiveDivisorOfRelativeDegree (projectiveLine k ↘ Spec (.of k)) d ≃
       {p : k[X] // p.Monic ∧ p.natDegree ≤ d} :=
@@ -175,8 +177,8 @@ theorem effectiveDivisorEquivMonic_symm_apply_none {d : ℕ}
 
 variable [Finite k]
 
-/-- Over a field of cardinality `q`, the number of effective divisors of degree `d`
-on the projective line is `1 + q + ⋯ + q ^ d`. -/
+/-- Over a field of cardinality $`q`, the number of effective divisors of degree {lean}`d`
+on the projective line is $`1 + q + \cdots + q^d`. -/
 theorem card_effectiveDivisorOfDegree (d : ℕ) :
     Nat.card (EffectiveDivisorOfRelativeDegree (projectiveLine k ↘ Spec (.of k)) d) =
       ∑ n ∈ Finset.range (d + 1), Nat.card k ^ n := by
@@ -191,7 +193,7 @@ theorem card_effectiveDivisorOfDegree (d : ℕ) :
   simp_rw [hc]
   exact Fin.sum_univ_eq_sum_range _ _
 
-/-- Over a field of cardinality `q`, the projective line has `q ^ 2 + q + 1` effective divisors
+/-- Over a field of cardinality $`q`, the projective line has $`q^2 + q + 1` effective divisors
 of degree two. -/
 theorem card_effectiveDivisorOfDegree_two :
     Nat.card (EffectiveDivisorOfRelativeDegree (projectiveLine k ↘ Spec (.of k)) 2) =

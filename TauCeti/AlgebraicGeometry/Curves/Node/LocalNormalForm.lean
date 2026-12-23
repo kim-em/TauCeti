@@ -13,44 +13,48 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.PureRelativeDimension
 import TauCeti.AlgebraicGeometry.Curves.SingularLocus.Smooth
 import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The étale local normal form of a nodal relative curve
 
-Let `X` be at worst nodal of relative dimension one over `Spec R`, and let `x` be a point of `X`
-at which `X` is not smooth over `Spec R`. This file shows that, étale locally around `x` and after
-an étale extension `R → R'` of the base, `X` maps étale to the standard node chart
-`Spec R'[u, v] ⧸ (uv - h)`, sending a point above `x` into the closed subscheme `u = v = 0`. Both
-triangles over `Spec R' ⟶ Spec R` commute.
+Let $`X` be at worst nodal of relative dimension one over $`\operatorname{Spec} R`, and let $`x` be
+a point of $`X` at which $`X` is not smooth over $`\operatorname{Spec} R`. This file shows that,
+étale locally around $`x` and after an étale extension $`R \to R'` of the base, $`X` maps étale to
+the standard node chart $`\operatorname{Spec} R'[u, v] / (uv - h)`, sending a point above $`x` into
+the closed subscheme $`u = v = 0`. Both triangles over
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R` commute.
 
-At a nonsmooth point of the special fibre over a discrete valuation ring `R` with
-uniformizer `π`, the
-extension `R'` is a discrete valuation ring, étale over `R` with local structure map, in which `π`
-remains a uniformizer, and the chart is `Spec R'[u, v] ⧸ (uv)` or `Spec R'[u, v] ⧸ (uv - πⁿ)` with
-`n > 0`.
+At a nonsmooth point of the special fibre over a discrete valuation ring $`R` with uniformizer
+$`\pi`, the extension $`R'` is a discrete valuation ring, étale over $`R` with local structure map,
+in which $`\pi` remains a uniformizer, and the chart is $`\operatorname{Spec} R'[u, v] / (uv)` or
+$`\operatorname{Spec} R'[u, v] / (uv - \pi^n)` with $`n > 0`.
 
 These are the scheme-level forms of the ring-level normal forms of
-`TauCeti.RingTheory.Node.LocalNormalForm`. They are applied to the sections of an affine open
-neighbourhood of `x` on which `X` is standard syntomic of relative dimension one over `R`. There
-the singular locus is cut out by the first Fitting ideal of the differentials, it is unramified
-over `R` because `X` is nodal, and it contains the prime of `x` because `X` is not smooth at `x`.
+{module}`TauCeti.RingTheory.Node.LocalNormalForm`. They are applied to the sections of an affine
+open neighbourhood of $`x` on which $`X` is standard syntomic of relative dimension one over $`R`.
+There the singular locus is cut out by the first Fitting ideal of the differentials, it is
+unramified over $`R` because $`X` is nodal, and it contains the prime of $`x` because $`X` is not
+smooth at $`x`.
 
-The theorem `AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_zero_of_mem_smoothLocus`
+The theorem {name}`AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_zero_of_mem_smoothLocus`
 provides smooth points with parameter-zero charts over the original base. The all-point
 DVR theorem retains the closed-point condition over the extended base without requiring
 both node coordinates to vanish at the chosen point.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_of_notMem_smoothLocus`: the étale local
-  normal form `uv = h` at a non-smooth point, with both coordinates vanishing.
-* `AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra`: the normal form at every point over an
-  arbitrary affine base, with the second coordinate vanishing.
-* `Scheme.exists_etale_nodeAlgebra_of_notMem_smoothLocus_of_isDiscreteValuationRing`:
-  the normal form `uv = 0` or `uv = πⁿ` over an étale extension of discrete valuation rings,
-  at a non-smooth point of the special fibre.
-* `AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_of_isDiscreteValuationRing`: a chart at every
-  point of the special fibre, including smooth points.
+* {forward}`AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_of_notMem_smoothLocus`: the étale
+  local normal form $`uv = h` at a non-smooth point, with both coordinates vanishing.
+* {forward}`AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra`: the normal form at every point over
+  an arbitrary affine base, with the second coordinate vanishing.
+* {forward (full := AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_of_notMem_smoothLocus_of_isDiscreteValuationRing)}`Scheme.exists_etale_nodeAlgebra_of_notMem_smoothLocus_of_isDiscreteValuationRing`:
+  the normal form $`uv = 0` or $`uv = \pi^n` over an étale extension of discrete valuation rings, at
+  a non-smooth point of the special fibre.
+* {forward}`AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_of_isDiscreteValuationRing`: a chart
+  at every point of the special fibre, including smooth points.
 
 ## References
 
@@ -70,10 +74,10 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- A non-smooth point `x` of a nodal relative curve `X` over `Spec R` has an affine open
-neighbourhood `V` whose sections are a standard syntomic `R`-algebra of relative dimension one,
-with unramified singular locus containing the prime of `x`. The chart `Spec Γ(X, V) ⟶ X` lies
-over `Spec R`. -/
+/-- A non-smooth point {lean}`x` of a nodal relative curve {lean}`X` over $`\operatorname{Spec} R`
+has an affine open neighbourhood $`V` whose sections are a standard syntomic {lean}`R`-algebra of
+relative dimension one, with unramified singular locus containing the prime of {lean}`x`. The chart
+$`\operatorname{Spec} \Gamma(X, V) \longrightarrow X` lies over $`\operatorname{Spec} R`. -/
 private theorem exists_affineOpen_standardSyntomic (X : Scheme.{u}) [X.Over (Spec (.of R))]
     (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of R))) {x : X}
     (hx : letI := hnodal.syntomic; x ∉ (X ↘ Spec (.of R)).smoothLocus) :
@@ -106,11 +110,14 @@ private theorem exists_affineOpen_standardSyntomic (X : Scheme.{u}) [X.Over (Spe
   have := isOver_fromSpec R X V
   rwa [Scheme.Hom.isOver_iff, specOverSpec_over] at this
 
-/-- An étale chart of an affine open `V` of `X` over `Spec R`, given by ring maps
-`Γ(X, V) → T ← R'[u, v] ⧸ (uv - h)` over `R → R'`, as a diagram of schemes. The étale morphisms
-`g : Spec T ⟶ X` and `ψ : Spec T ⟶ Spec R'[u, v] ⧸ (uv - h)` lie over `Spec R' ⟶ Spec R`. If the
-point `y` of `Spec T` lies over the prime of `x ∈ V`, then `g` sends `y` to `x`; if `φ` sends both
-coordinates into `y`, then `ψ` sends `y` to the closed subscheme `u = v = 0`. -/
+/-- An étale chart of an affine open {lean}`V` of {lean}`X` over $`\operatorname{Spec} R`, given by
+ring maps $`\Gamma(X, V) \to T \leftarrow R'[u, v] / (uv - h)` over $`R \to R'`, as a diagram of
+schemes. The étale morphisms $`g : \operatorname{Spec} T \longrightarrow X` and
+$`\psi : \operatorname{Spec} T \longrightarrow \operatorname{Spec} R'[u, v] / (uv - h)` lie over
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`. If the point {lean}`y` of
+$`\operatorname{Spec} T` lies over the prime of $`x \in V`, then $`g` sends {lean}`y` to {lean}`x`;
+if {lean}`φ` sends both coordinates into {lean}`y`, then $`\psi` sends {lean}`y` to the closed
+subscheme $`u = v = 0`. -/
 private theorem exists_etale_spec_chart (X : Scheme.{u}) [X.Over (Spec (.of R))]
     (V : X.affineOpens) [Algebra R Γ(X, V)]
     (hV : V.property.fromSpec ≫ (X ↘ Spec (.of R)) = Spec.algebraMap R Γ(X, V)) {x : X}
@@ -149,13 +156,15 @@ private theorem exists_etale_spec_chart (X : Scheme.{u}) [X.Over (Spec (.of R))]
   · rw [← Scheme.Hom.comp_apply, hψ, Spec.map_apply, CommRingCat.hom_ofHom]
     exact PrimeSpectrum.comap_asIdeal _ _
 
-/-- **The étale local normal form of a nodal relative curve.** Let `X` be at worst nodal of
-relative dimension one over `Spec R`, and let `x` be a point of `X` at which `X` is not smooth over
-`Spec R`. Then there are an étale `R`-algebra `R'`, an element `h ∈ R'`, an affine scheme
-`Spec T`, a point `y` of `Spec T`, and étale morphisms `g : Spec T ⟶ X` and
-`ψ : Spec T ⟶ Spec R'[u, v] ⧸ (uv - h)` such that `g` sends `y` to `x` and lies over the
-composite `Spec T ⟶ Spec R'[u, v] ⧸ (uv - h) ⟶ Spec R' ⟶ Spec R`, and `ψ` sends `y` into the
-closed subscheme `u = v = 0`. -/
+/-- *The étale local normal form of a nodal relative curve.* Let {lean}`X` be at worst nodal of
+relative dimension one over $`\operatorname{Spec} R`, and let {lean}`x` be a point of {lean}`X` at
+which {lean}`X` is not smooth over $`\operatorname{Spec} R`. Then there are an étale
+{lean}`R`-algebra $`R'`, an element $`h \in R'`, an affine scheme $`\operatorname{Spec} T`, a point
+$`y` of $`\operatorname{Spec} T`, and étale morphisms $`g : \operatorname{Spec} T \longrightarrow X`
+and $`\psi : \operatorname{Spec} T \longrightarrow \operatorname{Spec} R'[u, v] / (uv - h)` such
+that $`g` sends $`y` to {lean}`x` and lies over the composite
+$`\operatorname{Spec} T \longrightarrow \operatorname{Spec} R'[u, v] / (uv - h) \longrightarrow \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`,
+and $`\psi` sends $`y` into the closed subscheme $`u = v = 0`. -/
 theorem _root_.AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_of_notMem_smoothLocus
     (X : Scheme.{u})
     [X.Over (Spec (.of R))] (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of R)))
@@ -176,9 +185,9 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_of_notMem_smoot
     exists_etale_spec_chart X V hV hxV ⟨Q, ‹_›⟩ hxQ φ hφ hφ₀ hφ₁
   exact ⟨R', ‹_›, ‹_›, ‹_›, T, ‹_›, h, g, ψ, ⟨Q, ‹_›⟩, hg, hψ, hgx, hgψ, hy₀, hy₁⟩
 
-/-- Every point of a nodal relative curve over `Spec R` has an affine étale neighbourhood
-mapping étale to `uv = h` over an étale `R`-algebra. The second node coordinate vanishes at
-the image of the chosen point, and the triangle to `Spec R` commutes. -/
+/-- Every point of a nodal relative curve over $`\operatorname{Spec} R` has an affine étale
+neighbourhood mapping étale to $`uv = h` over an étale {lean}`R`-algebra. The second node coordinate
+vanishes at the image of the chosen point, and the triangle to $`\operatorname{Spec} R` commutes. -/
 theorem _root_.AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra (X : Scheme.{u})
     [X.Over (Spec (.of R))] (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of R)))
     (x : X) :
@@ -212,19 +221,22 @@ universe u
 variable {R : Type u} [CommRing R]
 
 open TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension in
-/-- **The étale local normal form of a nodal relative curve over a discrete valuation ring.** Let
-`R` be a discrete valuation ring with uniformizer `π`, let `X` be at worst nodal of relative
-dimension one over `Spec R`, and let `x` be a point of the special fibre at which `X` is not smooth
-over `Spec R`. Then there are
+/-- *The étale local normal form of a nodal relative curve over a discrete valuation ring.* Let
+{lean}`R` be a discrete valuation ring with uniformizer {lean}`π`, let {lean}`X` be at worst nodal
+of relative dimension one over $`\operatorname{Spec} R`, and let {lean}`x` be a point of the special
+fibre at which {lean}`X` is not smooth over $`\operatorname{Spec} R`. Then there are
 
-* a discrete valuation ring `R'` which is an étale `R`-algebra with local structure map, in which
-  `π` remains a uniformizer, and an element `b ∈ R'` with `b = 0` or `b = πⁿ` for some `n > 0`,
-* an affine scheme `Spec T` with a point `y`, and étale morphisms `g : Spec T ⟶ X` and
-  `ψ : Spec T ⟶ Spec R'[u, v] ⧸ (uv - b)`,
+* a discrete valuation ring $`R'` which is an étale {lean}`R`-algebra with local structure map, in
+  which {lean}`π` remains a uniformizer, and an element $`b \in R'` with $`b = 0` or $`b = \pi^n`
+  for some $`n > 0`,
+* an affine scheme $`\operatorname{Spec} T` with a point $`y`, and étale morphisms
+  $`g : \operatorname{Spec} T \longrightarrow X` and
+  $`\psi : \operatorname{Spec} T \longrightarrow \operatorname{Spec} R'[u, v] / (uv - b)`,
 
-such that `g` sends `y` to `x` and lies over the composite
-`Spec T ⟶ Spec R'[u, v] ⧸ (uv - b) ⟶ Spec R' ⟶ Spec R`, and `ψ` sends `y` into the closed
-subscheme `u = v = 0` over the closed point of `Spec R'`. -/
+such that $`g` sends $`y` to {lean}`x` and lies over the composite
+$`\operatorname{Spec} T \longrightarrow \operatorname{Spec} R'[u, v] / (uv - b) \longrightarrow \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`,
+and $`\psi` sends $`y` into the closed subscheme $`u = v = 0` over the closed point of
+$`\operatorname{Spec} R'`. -/
 theorem exists_etale_nodeAlgebra_of_notMem_smoothLocus_of_isDiscreteValuationRing
     [IsDomain R] [IsDiscreteValuationRing R] {π : R} (hπ : Irreducible π) (X : Scheme.{u})
     [X.Over (Spec (.of R))] (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of R)))
@@ -262,7 +274,7 @@ theorem exists_etale_nodeAlgebra_of_notMem_smoothLocus_of_isDiscreteValuationRin
     PrimeSpectrum.ext (hψR'.trans hQR'), hy₀, hy₁⟩
 
 /-- Every point of the special fibre of a nodal relative curve over a DVR has an affine
-étale neighbourhood mapping étale to `uv = 0` or `uv = πⁿ` over an étale extension of DVRs.
+étale neighbourhood mapping étale to $`uv = 0` or $`uv = \pi^n` over an étale extension of DVRs.
 The image of the chosen point lies over the closed point of the extended base. -/
 theorem exists_etale_nodeAlgebra_of_isDiscreteValuationRing
     [IsDomain R] [IsDiscreteValuationRing R] {π : R} (hπ : Irreducible π) (X : Scheme.{u})

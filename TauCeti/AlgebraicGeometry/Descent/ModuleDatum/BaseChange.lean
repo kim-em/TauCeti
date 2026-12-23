@@ -8,41 +8,52 @@ module
 public import TauCeti.AlgebraicGeometry.Descent.ModuleDatum
 public import TauCeti.CategoryTheory.EffectiveEpi.Refinement
 public import TauCeti.CategoryTheory.Sites.Descent.PullHomMapObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back descent data on sheaves of modules
 
-Let `D` be a descent datum relative to `p : S' ⟶ S` on a scheme `X ⟶ S'`, and
-`φ : D.act^* M ≅ pr₂^* M` a descent datum on a sheaf of modules `M` on `X`, compatible with `D`
-(`TauCeti.DescentDatum.ModuleDatum`). This file pulls `φ` back along a morphism of descent data:
-a commutative square `σ ≫ p = p₁ ≫ τ` from another cover `p₁ : S'₁ ⟶ S₁`, a descent datum `D₁`
-relative to `p₁` on `X₁ ⟶ S'₁`, and a morphism `g : X₁ ⟶ X` over `σ` intertwining the two actions.
-The map `c : S'₁ ×_{S₁} X₁ ⟶ S' ×_S X`, `(s, x) ↦ (σ s, g x)`, of action spaces satisfies
-`c ≫ D.act = D₁.act ≫ g` and commutes with the second projections to `X₁` and `X`. So restricting
-`φ` along `c` gives an isomorphism `(D₁.act ≫ g)^* M ≅ (pr₂ ≫ g)^* M`, that is,
-`D₁.act^* (g^* M) ≅ pr₂^* (g^* M)` (`TauCeti.DescentDatum.ModuleDatum.comap`). Its cocycle and
-unit conditions are those of `φ`, restricted along the induced map of twice-iterated action spaces
-and along `g` respectively.
+Let $`D` be a descent datum relative to $`p : S' \longrightarrow S` on a scheme
+$`X \longrightarrow S'`, and $`\varphi : \operatorname{act}_D^* M \cong \operatorname{pr}_2^* M` a
+descent datum on a sheaf of modules $`M` on $`X`, compatible with $`D`
+({name}`TauCeti.DescentDatum.ModuleDatum`). This file pulls $`\varphi` back along a morphism of
+descent data: a commutative square $`\sigma \gg p = p_1 \gg \tau` from another cover
+$`p_1 : S'_1 \longrightarrow S_1`, a descent datum $`D_1` relative to $`p_1` on
+$`X_1 \longrightarrow S'_1`, and a morphism $`g : X_1 \longrightarrow X` over $`\sigma` intertwining
+the two actions. The map $`c : S'_1 \times_{S_1} X_1 \longrightarrow S' \times_S X`,
+$`(s, x) \mapsto (\sigma s, g x)`, of action spaces satisfies
+$`c \gg \operatorname{act}_D = \operatorname{act}_{D_1} \gg g` and commutes with the second
+projections to $`X_1` and $`X`. So restricting $`\varphi` along $`c` gives an isomorphism
+$`(\operatorname{act}_{D_1} \gg g)^* M \cong (\operatorname{pr}_2 \gg g)^* M`, that is,
+$`\operatorname{act}_{D_1}^* (g^* M) \cong \operatorname{pr}_2^* (g^* M)`
+({forward}`TauCeti.DescentDatum.ModuleDatum.comap`). Its cocycle and unit conditions are those of
+$`\varphi`, restricted along the induced map of twice-iterated action spaces and along $`g`
+respectively.
 
-The two instances used to reduce effective descent to affine covers are the refinement of `D`
-along `q : T ⟶ S'` (`TauCeti.DescentDatum.ModuleDatum.refine`, along `X ×_{S'} T ⟶ X`) and the
-base change of `D` along `q : T ⟶ S` (`TauCeti.DescentDatum.ModuleDatum.pullbackAlong`, along
-`X ×_{S'} (T ×_S S') ⟶ X`). With them, a compatibly descended invertible sheaf on `X` stays a
-compatibly descended invertible sheaf after replacing `S` by an affine open and `S'` by an affine
-scheme covering it, which is how polarised descent over an arbitrary base reduces to affine bases
-(`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_invertibleSheaf_of_isRelativelyAmple`).
+The two instances used to reduce effective descent to affine covers are the refinement of $`D` along
+$`q : T \longrightarrow S'` ({forward}`TauCeti.DescentDatum.ModuleDatum.refine`, along
+$`X \times_{S'} T \longrightarrow X`) and the base change of $`D` along $`q : T \longrightarrow S`
+({forward}`TauCeti.DescentDatum.ModuleDatum.pullbackAlong`, along
+$`X \times_{S'} (T \times_S S') \longrightarrow X`). With them, a compatibly descended invertible
+sheaf on $`X` stays a compatibly descended invertible sheaf after replacing $`S` by an affine open
+and $`S'` by an affine scheme covering it, which is how polarised descent over an arbitrary base
+reduces to affine bases
+({name (scope := "TauCeti.AlgebraicGeometry.Descent.Ample")}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_invertibleSheaf_of_isRelativelyAmple`).
 
 ## Main declarations
 
-* `TauCeti.DescentDatum.ModuleDatum.comap`: the pullback of a compatible descent datum on a sheaf of
-  modules along a morphism of descent data.
-* `TauCeti.DescentDatum.ModuleDatum.refine` and `TauCeti.DescentDatum.ModuleDatum.pullbackAlong`:
-  its instances for the refinement and the base change of a descent datum.
+* {forward}`TauCeti.DescentDatum.ModuleDatum.comap`: the pullback of a compatible descent datum on a
+  sheaf of modules along a morphism of descent data.
+* {forward}`TauCeti.DescentDatum.ModuleDatum.refine` and
+  {forward}`TauCeti.DescentDatum.ModuleDatum.pullbackAlong`: its instances for the refinement and
+  the base change of a descent datum.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §1.
-* The Stacks Project, Chapter *Descent*, Section *Descent of quasi-coherent sheaves*.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §1.
+* The Stacks Project, Chapter _Descent_, Section _Descent of quasi-coherent sheaves_.
 -/
 
 public noncomputable section
@@ -96,7 +107,8 @@ variable (σ : S'₁ ⟶ S') (τ : S₁ ⟶ S) (hστ : σ ≫ p = p₁ ≫ τ) 
   (hc₁ : c ≫ pullback.fst p (X.hom ≫ p) = pullback.fst p₁ (X₁.hom ≫ p₁) ≫ σ)
   (hc₂ : c ≫ pullback.snd p (X.hom ≫ p) = pullback.snd p₁ (X₁.hom ≫ p₁) ≫ g)
 
-/-- The comparison of twice-iterated action spaces, `(s₁, (s₂, x₁)) ↦ (σ s₁, c (s₂, x₁))`. -/
+/-- The comparison of twice-iterated action spaces,
+$`(s_1, (s_2, x_1)) \mapsto (\sigma s_1, c (s_2, x_1))`. -/
 private def comparison₂ : pullback p₁ (pr₁' ≫ p₁) ⟶ pullback p (pr₁ ≫ p) :=
   pullback.lift (q₁' ≫ σ) (q₂' ≫ c) (by
     rw [Category.assoc, hστ, Category.assoc, reassoc_of% hc₁, hστ, pullback.condition_assoc,
@@ -104,7 +116,7 @@ private def comparison₂ : pullback p₁ (pr₁' ≫ p₁) ⟶ pullback p (pr�
 
 include hc₂ in
 /-- The comparison of twice-iterated action spaces is compatible with the face maps
-`(s₁, (s₂, x)) ↦ (s₁, s₂ · x)`. -/
+$`(s_1, (s_2, x)) \mapsto (s_1, s_2 \cdot x)`. -/
 private lemma comp_comparison₂_μ (hact : D₁.act ≫ g = c ≫ D.act) :
     μ' ≫ c = comparison₂ σ τ hστ c hc₁ ≫ μ := by
   apply pullback.hom_ext
@@ -112,35 +124,39 @@ private lemma comp_comparison₂_μ (hact : D₁.act ≫ g = c ≫ D.act) :
   · simp [comparison₂, hc₂, hact]
 
 /-- The comparison of twice-iterated action spaces is compatible with the projections
-`(s₁, (s₂, x)) ↦ (s₂, x)`. -/
+$`(s_1, (s_2, x)) \mapsto (s_2, x)`. -/
 private lemma comp_comparison₂_q₂ : q₂' ≫ c = comparison₂ σ τ hστ c hc₁ ≫ q₂ :=
   (pullback.lift_snd _ _ _).symm
 
 include hc₂ in
 /-- The comparison of twice-iterated action spaces is compatible with the face maps
-`(s₁, (s₂, x)) ↦ (s₁, x)`. -/
+$`(s_1, (s_2, x)) \mapsto (s_1, x)`. -/
 private lemma comp_comparison₂_ρ : ρ' ≫ c = comparison₂ σ τ hστ c hc₁ ≫ ρ := by
   apply pullback.hom_ext
   · simp [comparison₂, hc₁]
   · simp [comparison₂, hc₂]
 
 include hg hc₁ hc₂ in
-/-- The comparison of action spaces is compatible with the sections `x ↦ (π x, x)`. -/
+/-- The comparison of action spaces is compatible with the sections $`x \mapsto (\pi x, x)`. -/
 private lemma ε_comp : ε' ≫ c = g ≫ ε := by
   apply pullback.hom_ext
   · simp [hc₁, hg]
   · simp [hc₂]
 
 include hστ hg hc₁ in
-/-- **Pulling back a descent datum on a sheaf of modules.** Let `D` be a descent datum relative to
-`p : S' ⟶ S` on `X ⟶ S'` and `D₁` one relative to `p₁ : S'₁ ⟶ S₁` on `X₁ ⟶ S'₁`, and let
-`σ : S'₁ ⟶ S'`, `τ : S₁ ⟶ S` form a commutative square `σ ≫ p = p₁ ≫ τ`. Let `g : X₁ ⟶ X` lie
-over `σ`, let `c : S'₁ ×_{S₁} X₁ ⟶ S' ×_S X` be the induced map of action spaces,
-`(s, x) ↦ (σ s, g x)`, and suppose that `g` intertwines the actions: `g (s · x) = σ s · g x`. Then
-a descent datum `φ` on a sheaf of modules `M` on `X`, compatible with `D`, pulls back to a descent
-datum on `g^* M`, compatible with `D₁`. Its isomorphism `D₁.act^* g^* M ≅ pr₂^* g^* M` is the
-restriction of `φ` along `c`, read on the pullbacks along `g`
-(`CategoryTheory.Pseudofunctor.pullHomMapObj`). -/
+/-- *Pulling back a descent datum on a sheaf of modules.* Let {lean}`D` be a descent datum relative
+to $`p : S' \longrightarrow S` on $`X \longrightarrow S'` and {lean}`D₁` one relative to
+$`p_1 : S'_1 \longrightarrow S_1` on $`X_1 \longrightarrow S'_1`, and let
+$`\sigma : S'_1 \longrightarrow S'`, $`\tau : S_1 \longrightarrow S` form a commutative square
+$`\sigma \gg p = p_1 \gg \tau`. Let $`g : X_1 \longrightarrow X` lie over {lean}`σ`, let
+$`c : S'_1 \times_{S_1} X_1 \longrightarrow S' \times_S X` be the induced map of action spaces,
+$`(s, x) \mapsto (\sigma s, g x)`, and suppose that {lean}`g` intertwines the actions:
+$`g (s \cdot x) = \sigma s \cdot g x`. Then a descent datum {lean}`φ` on a sheaf of modules
+{lean}`M` on {lean}`X`, compatible with {lean}`D`, pulls back to a descent datum on $`g^* M`,
+compatible with {lean}`D₁`. Its isomorphism
+$`\operatorname{act}_{D_1}^* g^* M \cong \operatorname{pr}_2^* g^* M` is the restriction of
+{lean}`φ` along {lean}`c`, read on the pullbacks along {lean}`g`
+({name}`CategoryTheory.Pseudofunctor.pullHomMapObj`). -/
 def comap (hact : D₁.act ≫ g = c ≫ D.act) (φ : D.ModuleDatum M) :
     D₁.ModuleDatum ((Scheme.Modules.pullback g).obj M) where
   iso := Pseudofunctor.pullHomMapObjIso (F := modulesPseudofunctor) (M := M) (N := M)
@@ -187,8 +203,8 @@ def comap (hact : D₁.act ≫ g = c ≫ D.act) (φ : D.ModuleDatum M) :
         ((Pseudofunctor.pullHomMapObj_pullHom _ _ _ _ _ _ _ _ h h).symm.trans
           (H.trans (Pseudofunctor.pullHomMapObj_id _ _ _ _)))
 
-/-- The isomorphism of `TauCeti.DescentDatum.ModuleDatum.comap` is the restriction of that of `φ`
-along the map of action spaces, read on the pullbacks along `g`. -/
+/-- The isomorphism of {name}`TauCeti.DescentDatum.ModuleDatum.comap` is the restriction of that of
+{lean}`φ` along the map of action spaces, read on the pullbacks along {lean}`g`. -/
 @[simp]
 lemma comap_iso_hom (hact : D₁.act ≫ g = c ≫ D.act) (φ : D.ModuleDatum M) :
     (comap σ τ hστ g hg c hc₁ hc₂ hact φ).iso.hom =
@@ -200,18 +216,18 @@ end Comparison
 
 variable {T : Scheme.{u}}
 
-/-- **Refining a descent datum on a sheaf of modules.** A descent datum `φ` on `M`, compatible with
-a descent datum `D` relative to `p : S' ⟶ S`, pulls back along the projection
-`X ×_{S'} T ⟶ X` to a descent datum compatible with the refinement `D.refine q` of `D` along
-`q : T ⟶ S'`. -/
+/-- *Refining a descent datum on a sheaf of modules.* A descent datum {lean}`φ` on {lean}`M`,
+compatible with a descent datum {lean}`D` relative to $`p : S' \longrightarrow S`, pulls back along
+the projection $`X \times_{S'} T \longrightarrow X` to a descent datum compatible with the
+refinement {lean}`D.refine q` of {lean}`D` along $`q : T \longrightarrow S'`. -/
 def refine (q : T ⟶ S') (φ : D.ModuleDatum M) :
     (D.refine q).ModuleDatum ((Scheme.Modules.pullback (pullback.fst X.hom q)).obj M) :=
   comap (D₁ := D.refine q) q (𝟙 S) (Category.comp_id _).symm (pullback.fst X.hom q)
     pullback.condition (refineActionComparison q X) (refineActionComparison_fst q X)
     (refineActionComparison_snd q X) (D.refine_act_fst q) φ
 
-/-- The isomorphism of the refined descent datum is the restriction of that of `φ` along the map
-of action spaces of the refinement. -/
+/-- The isomorphism of the refined descent datum is the restriction of that of {lean}`φ` along the
+map of action spaces of the refinement. -/
 @[simp]
 lemma refine_iso_hom (q : T ⟶ S') (φ : D.ModuleDatum M) :
     (φ.refine q).iso.hom =
@@ -221,10 +237,10 @@ lemma refine_iso_hom (q : T ⟶ S') (φ : D.ModuleDatum M) :
         (D.refine_act_fst q).symm (refineActionComparison_snd q X) :=
   (rfl)
 
-/-- **Base change of a descent datum on a sheaf of modules.** A descent datum `φ` on `M`,
-compatible with a descent datum `D` relative to `p : S' ⟶ S`, pulls back along the projection
-`X ×_{S'} (T ×_S S') ⟶ X` to a descent datum compatible with the base change `D.pullbackAlong q`
-of `D` along `q : T ⟶ S`. -/
+/-- *Base change of a descent datum on a sheaf of modules.* A descent datum {lean}`φ` on {lean}`M`,
+compatible with a descent datum {lean}`D` relative to $`p : S' \longrightarrow S`, pulls back along
+the projection $`X \times_{S'} (T \times_S S') \longrightarrow X` to a descent datum compatible with
+the base change {lean}`D.pullbackAlong q` of {lean}`D` along $`q : T \longrightarrow S`. -/
 def pullbackAlong (q : T ⟶ S) (φ : D.ModuleDatum M) :
     (D.pullbackAlong q).ModuleDatum
       ((Scheme.Modules.pullback (pullback.fst X.hom (pullback.snd q p))).obj M) :=
@@ -233,8 +249,8 @@ def pullbackAlong (q : T ⟶ S) (φ : D.ModuleDatum M) :
     (pullbackAlongActionComparison_fst q X) (pullbackAlongActionComparison_snd q X)
     (D.pullbackAlong_act_fst q) φ
 
-/-- The isomorphism of the base-changed descent datum is the restriction of that of `φ` along the
-map of action spaces of the base change. -/
+/-- The isomorphism of the base-changed descent datum is the restriction of that of {lean}`φ` along
+the map of action spaces of the base change. -/
 @[simp]
 lemma pullbackAlong_iso_hom (q : T ⟶ S) (φ : D.ModuleDatum M) :
     (φ.pullbackAlong q).iso.hom =

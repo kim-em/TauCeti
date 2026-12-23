@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicGeometry.Curves.Finite
 public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Curve
 public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Map
 
+set_option doc.verso true
+
 /-!
 # Finite morphisms between two-chart models
 
 An extension of algebraic function fields induces a morphism of their two-chart models. When
-the chosen function is transcendental over `k`, both models are curves over `k` and the induced
+the chosen function is transcendental over $`k`, both models are curves over $`k` and the induced
 morphism is dominant, so it is finite, as is every nonconstant morphism of curves
-(`AlgebraicGeometry.Scheme.Hom.isFinite_of_isDominant_of_isCurveOver`).
+({name}`AlgebraicGeometry.Scheme.Hom.isFinite_of_isDominant_of_isCurveOver`).
 
 This is the global finiteness assertion for the normalization morphism. It applies to inseparable
 extensions as well.
 
-See Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.2 and
+See Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.2 and
 Appendix B.
 -/
 

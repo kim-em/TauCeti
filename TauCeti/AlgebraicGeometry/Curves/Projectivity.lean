@@ -11,46 +11,49 @@ import TauCeti.AlgebraicGeometry.CartierDivisor.Effective.CanonicalSection
 import TauCeti.AlgebraicGeometry.CartierDivisor.Picard
 import TauCeti.AlgebraicGeometry.Curves.AffineOrProper
 import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveMap.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper curves are projective
 
-Let `X` be a curve over a field `k`: an integral scheme, proper over `k`, of dimension one. Then
-`X` is projective over `k`: it is a closed subscheme, over `k`, of the projective space
-`Proj (Sym_k V)` of a finite-dimensional `k`-vector space `V`
-(`AlgebraicGeometry.Scheme.isProjectiveOver_of_isCurveOver`). The curve may be singular, and
-`k` is arbitrary.
+Let $`X` be a curve over a field $`k`: an integral scheme, proper over $`k`, of dimension one. Then
+$`X` is projective over $`k`: it is a closed subscheme, over $`k`, of the projective space
+$`\operatorname{Proj}(\operatorname{Sym}_k V)` of a finite-dimensional $`k`-vector space $`V`
+({forward}`AlgebraicGeometry.Scheme.isProjectiveOver_of_isCurveOver`). The curve may be singular,
+and $`k` is arbitrary.
 
-Every open subset of `X` other than `X` itself is affine
-(`AlgebraicGeometry.Scheme.isAffineOpen_of_ne_top_of_topologicalKrullDim_le_one`), so it suffices
-to find a line bundle with two global sections that both vanish somewhere and do not vanish
-simultaneously (`TauCeti.AlgebraicGeometry.InvertibleSheaf.isProjectiveOver_of_isAffineOpen`).
+Every open subset of $`X` other than $`X` itself is affine
+({name}`AlgebraicGeometry.Scheme.isAffineOpen_of_ne_top_of_topologicalKrullDim_le_one`), so it
+suffices to find a line bundle with two global sections that both vanish somewhere and do not vanish
+simultaneously ({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.isProjectiveOver_of_isAffineOpen`).
 They are the canonical sections of the divisors of zeros and of poles of a suitable rational
-function `f`, which are linearly equivalent:
+function $`f`, which are linearly equivalent:
 
-* the local rings of `X` are integrally closed on a nonempty open subset, since the rings of
-  sections of affine opens of `X` are N-1, so some closed point `p` has a discrete valuation ring
+* the local rings of $`X` are integrally closed on a nonempty open subset, since the rings of
+  sections of affine opens of $`X` are N-1, so some closed point $`p` has a discrete valuation ring
   as local ring;
-* the complement `U` of `p` is affine, and `f` is a regular function on `U` vanishing somewhere on
-  `U`. It is not regular at `p`, since the global functions on `X` form a field, so `f⁻¹` is
-  regular and vanishes at `p`;
-* gluing the equation `f` on `U` with the trivial equation near `p`, and the trivial equation on
-  `U` with the equation `f⁻¹` near `p`, gives effective Cartier divisors `P` and `N` with
-  `P = N + div f`, so `𝒪_X(P) ≅ 𝒪_X(N)`. Their canonical sections vanish exactly on the zeros of
-  `f` and at `p` respectively.
+* the complement $`U` of $`p` is affine, and $`f` is a regular function on $`U` vanishing somewhere
+  on $`U`. It is not regular at $`p`, since the global functions on $`X` form a field, so $`f^{-1}`
+  is regular and vanishes at $`p`;
+* gluing the equation $`f` on $`U` with the trivial equation near $`p`, and the trivial equation on
+  $`U` with the equation $`f^{-1}` near $`p`, gives effective Cartier divisors $`P` and $`N` with
+  $`P = N + \operatorname{div}(f)`, so $`\mathcal{O}_X(P) \cong \mathcal{O}_X(N)`. Their canonical
+  sections vanish exactly on the zeros of $`f` and at $`p` respectively.
 
-This is the generality the regular case lacks: a regular proper curve is also the two-chart model
-of its function field, embedded by a complete linear system in
-`TauCeti.AlgebraicGeometry.twoChartModel.exists_isClosedImmersion_proj`.
+This is the generality the regular case lacks: a regular proper curve is also the two-chart model of
+its function field, embedded by a complete linear system in
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.TwoChartModel.ProjectiveEmbedding")}`TauCeti.AlgebraicGeometry.twoChartModel.exists_isClosedImmersion_proj`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.isProjectiveOver_of_isCurveOver`: **a proper curve over a field is
-  projective**.
+* {forward}`AlgebraicGeometry.Scheme.isProjectiveOver_of_isCurveOver`: *a proper curve over a field
+  is projective*.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Exercise III.5.8 (a proper scheme
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Exercise III.5.8 (a proper scheme
   of dimension one over an algebraically closed field is projective).
 * [Stacks Project, Lemma 33.43.4](https://stacks.math.columbia.edu/tag/0A26), whose consequence
   that the open subsets of a proper curve other than the curve itself are affine is the input
@@ -68,11 +71,12 @@ namespace AlgebraicGeometry.Scheme
 
 variable (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))] [X.IsCurveOver k]
 
-/-- On a curve `X` over `k` there are a rational function `f`, a point `p` other than the generic
-point and a point `q` such that `f` is regular away from `p`, `f⁻¹` is regular but `f` is not at
-`p`, and `f⁻¹` is not regular at `q`. The point `p` is chosen with a discrete valuation ring as
-local ring, and `f` is a regular function on the affine complement of `p` vanishing at `q`; it is
-not regular at `p`, because the global functions on `X` form a field. -/
+/-- On a curve {lean}`X` over {lean}`k` there are a rational function $`f`, a point $`p` other than
+the generic point and a point $`q` such that $`f` is regular away from $`p`, $`f^{-1}` is regular
+but $`f` is not at $`p`, and $`f^{-1}` is not regular at $`q`. The point $`p` is chosen with a
+discrete valuation ring as local ring, and $`f` is a regular function on the affine complement of
+$`p` vanishing at $`q`; it is not regular at $`p`, because the global functions on {lean}`X` form a
+field. -/
 private lemma exists_units_functionField :
     ∃ (p q : X) (f : X.functionFieldˣ), p ≠ genericPoint X ∧
       (∀ x ≠ p, (f : X.functionField) ∈ (algebraMap (X.presheaf.stalk x) X.functionField).range) ∧
@@ -122,11 +126,11 @@ private lemma exists_units_functionField :
     · exact ⟨c, by rw [hc, Units.val_inv_eq_inv_val]⟩
   · exact (haq ((mem_basicOpen_iff_inv_mem_range rfl hqU).mpr h)).2 rfl
 
-/-- **Two linearly equivalent effective divisors with disjoint supports.** Let `P` and `N` be
-effective Cartier divisors on a curve `X` with `P = N + div f`, whose canonical sections both
-vanish somewhere but never simultaneously. Then `X` is projective: transported to
-`𝒪_X(N) ≅ 𝒪_X(P)`, the two canonical sections have nonvanishing loci which are not all of `X`,
-hence affine, and which cover `X`. -/
+/-- *Two linearly equivalent effective divisors with disjoint supports.* Let {lean}`P` and {lean}`N`
+be effective Cartier divisors on a curve {lean}`X` with $`P = N + \operatorname{div}(f)`, whose
+canonical sections both vanish somewhere but never simultaneously. Then {lean}`X` is projective:
+transported to $`\mathcal{O}_X(N) \cong \mathcal{O}_X(P)`, the two canonical sections have
+nonvanishing loci which are not all of {lean}`X`, hence affine, and which cover {lean}`X`. -/
 private lemma isProjectiveOver_of_isEffective {P N : CartierDivisor X} (hP : P.IsEffective)
     (hN : N.IsEffective) {f : X.functionFieldˣ} (hPN : P = N + principalCartierDivisor X f)
     (hP' : P.sheaf.nonvanishingLocus hP.canonicalSection ≠ ⊤)
@@ -153,10 +157,10 @@ private lemma isProjectiveOver_of_isEffective {P N : CartierDivisor X} (hP : P.I
     · exact hsN ▸ hN'
   · exact hcover.ge.trans (sup_le (le_iSup_of_le ⟨false⟩ hsP.ge) (le_iSup_of_le ⟨true⟩ hsN.ge))
 
-/-- **A proper curve is projective.** A curve over a field `k`, that is, an integral scheme proper
-over `k` of dimension one, possibly singular, is a closed subscheme, over `k`, of the projective
-space `Proj (Sym_k V)` of a finite-dimensional `k`-vector space `V`. Hartshorne, Exercise
-III.5.8. -/
+/-- *A proper curve is projective.* A curve over a field {lean}`k`, that is, an integral scheme
+proper over {lean}`k` of dimension one, possibly singular, is a closed subscheme, over {lean}`k`, of
+the projective space $`\operatorname{Proj}(\operatorname{Sym}_k V)` of a finite-dimensional
+{lean}`k`-vector space $`V`. Hartshorne, Exercise III.5.8. -/
 instance isProjectiveOver_of_isCurveOver : X.IsProjectiveOver k := by
   have hX := IsCurveOver.topologicalKrullDim_eq_one (k := k) (X := X)
   obtain ⟨p, q, f, hpη, hfU, hfp, ⟨c, hc⟩, hfq⟩ := exists_units_functionField k X

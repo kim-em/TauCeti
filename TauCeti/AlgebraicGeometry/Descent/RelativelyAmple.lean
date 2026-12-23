@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.Descent.Ample
 
+set_option doc.verso true
+
 /-!
 # Fpqc descent of relative ampleness
 
@@ -24,7 +26,7 @@ then gives the relative statement.
 
 * The Stacks Project, Tag 0D3C, relative ampleness is fpqc local on the base, stated there
   more generally for algebraic spaces and covering families.
-* A. Grothendieck, *EGA IV*, Proposition 2.7.1.
+* A. Grothendieck, _EGA IV_, Proposition 2.7.1.
 -/
 
 public section

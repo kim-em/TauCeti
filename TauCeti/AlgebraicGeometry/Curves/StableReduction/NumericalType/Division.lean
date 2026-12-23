@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Top
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Dividing the common factors of a numerical type
 
@@ -29,7 +31,7 @@ universe u
 variable (T : NumericalType.{u}) (m w : ℕ+)
   (hm : ∀ i, (m : ℕ) ∣ T.multiplicity i) (hw : ∀ i, (w : ℕ) ∣ T.weight i)
 
-/-- Divide the multiplicities by `m` and the weights and intersection numbers by `w`.
+/-- Divide the multiplicities by {lean}`m` and the weights and intersection numbers by {lean}`w`.
 The component genera are unchanged. Both divisors must be positive and divide every
 corresponding entry. The definition is exposed to identify its component type with the
 original component type. -/
@@ -113,7 +115,7 @@ theorem mul_divide_intersection (i j : T.Component) :
   Int.mul_ediv_cancel' (dvd_trans (by exact_mod_cast hw i) (T.weight_dvd i j))
 
 /-- Dividing common factors preserves adjacency of components. This is not a simp lemma:
-`adj_iff` already expands its left-hand side to inequalities of intersection numbers. -/
+{name}`adj_iff` already expands its left-hand side to inequalities of intersection numbers. -/
 theorem adj_divide_iff (i j : T.Component) :
     (T.divide m w hm hw).Adj i j ↔ T.Adj i j := by
   simp only [adj_iff]

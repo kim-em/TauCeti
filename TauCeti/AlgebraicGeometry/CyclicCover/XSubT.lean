@@ -16,23 +16,30 @@ import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.RelNorm
 import TauCeti.RingTheory.ClassGroup.Basic
 import TauCeti.RingTheory.Ideal.Norm.FittingIdeal
 import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The x − T map for a cyclic cover
 
-Suppose `y ^ n = f(x)` has Dedekind coordinate ring over a field, `f` is monic, and
-`n` is odd and coprime to its degree. The homomorphism `xSubT` evaluates the monic
-ideal norm generator at the class of `T` in `K[T]/(f)` on representatives away from
-`y = 0`. Passing to units modulo nth powers makes the result independent of the
-representative. The norm calculation in `TauCeti.AlgebraicGeometry.CyclicCover.Norm`
-shows that the image has trivial norm on power classes
-(`powerClassMap_normUnits_xSubT_eq_one`). The divisor and branch formulas are
-`exists_xSubT_prod_mk0_zpow_eq` and `exists_xSubT_mk0_eq_powerClassHom_of_eq_span_pair`.
+Suppose $`y^n = f(x)` has Dedekind coordinate ring over a field, $`f` is monic, and $`n` is odd and
+coprime to its degree. The homomorphism {forward (full := TauCeti.CyclicCover.xSubT)}`xSubT`
+evaluates the monic ideal norm generator at the class of $`T` in $`K[T]/(f)` on representatives away
+from $`y = 0`. Passing to units modulo nth powers makes the result independent of the
+representative. The norm calculation in {module}`TauCeti.AlgebraicGeometry.CyclicCover.Norm` shows
+that the image has trivial norm on power classes
+({forward (full := TauCeti.CyclicCover.powerClassMap_normUnits_xSubT_eq_one)}`powerClassMap_normUnits_xSubT_eq_one`).
+The divisor and branch formulas are
+{forward (full := TauCeti.CyclicCover.exists_xSubT_prod_mk0_zpow_eq)}`exists_xSubT_prod_mk0_zpow_eq`
+and
+{forward (full := TauCeti.CyclicCover.exists_xSubT_mk0_eq_powerClassHom_of_eq_span_pair)}`exists_xSubT_mk0_eq_powerClassHom_of_eq_span_pair`.
 
-For divisors supported on affine `K`-rational points away from `y = 0`,
-`exists_xSubT_prod_mk0_pointIdeal_zpow_eq` gives the factors `x(P) − T` in `K[T]/(f)` itself.
+For divisors supported on affine $`K`-rational points away from $`y = 0`,
+{forward (full := TauCeti.CyclicCover.exists_xSubT_prod_mk0_pointIdeal_zpow_eq)}`exists_xSubT_prod_mk0_pointIdeal_zpow_eq`
+gives the factors $`x(P) - T` in $`K[T]/(f)` itself.
 
-See E. F. Schaefer, *Computing a Selmer group of a Jacobian using functions on the curve*,
+See E. F. Schaefer, _Computing a Selmer group of a Jacobian using functions on the curve_,
 Math. Ann. 310 (1998), 447–471, Lemma 2.1 and Proposition 3.3.
 -/
 
@@ -95,9 +102,9 @@ private theorem exists_powerClass_eq_of_mk0_eq (hn : Odd n) (hf : f.Monic)
   exact ⟨t • reduceModY K n f a, he.symm⟩
 
 /-- The x − T homomorphism from ideal classes of the affine cyclic cover to units of
-`K[T]/(f)` modulo nth powers. If `g` is a monic generator of the norm of a nonzero ideal
-`I` and `g(T)` is a unit, `xSubT` sends the class of `I` to the power class of `g(T)`
-(see `xSubT_mk0`). -/
+$`K[T]/(f)` modulo nth powers. If $`g` is a monic generator of the norm of a nonzero ideal
+$`I` and $`g(T)` is a unit, {name}`xSubT` sends the class of $`I` to the power class of $`g(T)`
+(see {forward}`xSubT_mk0`). -/
 noncomputable def xSubT (hn : Odd n) (hf : f.Monic) (hc : n.Coprime f.natDegree) :
     ClassGroup (CoordinateRing K n f) →* powerClassQuotient (AdjoinRoot f)ˣ n :=
   MonoidHom.mk' (fun c ↦ (exists_powerClass_eq_of_mk0_eq hn hf hc c).choose) fun c d ↦ by
@@ -142,13 +149,13 @@ theorem powerClassMap_normUnits_xSubT_eq_one (hn : Odd n) (hf : f.Monic)
   rw [xSubT_mk0 hn hf hc I hm hg hu]
   simpa only [powerClassHom_apply, powerClassMap_mk] using H
 
-/-- There are units `u i` of `K[T]/(f)` such that `xSubT` sends the class of the divisor
-with multiplicities `m i` at the closed points `P i` away from `y = 0` to the power class
-of `∏ i, u i ^ m i`. Let `q i` generate the contraction of `P i` to `K[X]` and let
-`σ : K → E` map into a domain where each `q i` splits. Under the induced map
-`K[T]/(f) → E[T]/(f^σ)`, the image of `u i` is the product of `x − T` over the roots `x`
-of `(q i).map σ`, counted with multiplicity, raised to the residue degree of `P i` over
-`(q i)`. -/
+/-- There are units $`u(i)` of $`K[T]/(f)` such that {name}`xSubT` sends the class of the divisor
+with multiplicities $`m(i)` at the closed points $`P(i)` away from $`y = 0` to the power class of
+$`\prod_i u(i)^{m(i)}`. Let $`q(i)` generate the contraction of $`P(i)` to $`K[X]` and let
+$`\sigma : K \to E` map into a domain where each $`q(i)` splits. Under the induced map
+$`K[T]/(f) \to E[T]/(f^{\sigma})`, the image of $`u(i)` is the product of $`x - T` over the roots
+$`x` of $`q(i)` mapped along $`\sigma`, counted with multiplicity, raised to the residue degree of
+$`P(i)` over $`(q(i))`. -/
 theorem exists_xSubT_prod_mk0_zpow_eq (hn : Odd n) (hf : f.Monic) (hc : n.Coprime f.natDegree)
     {ι : Type*} [Fintype ι] (P : ι → (Ideal (CoordinateRing K n f))⁰)
     (hP : ∀ i, (P i).val.IsPrime) (hy : ∀ i, IsCoprime (P i).val (Ideal.span {root _}))
@@ -189,11 +196,11 @@ theorem exists_xSubT_prod_mk0_zpow_eq (hn : Odd n) (hf : f.Monic) (hc : n.Coprim
     rw [← AdjoinRoot.aeval_eq, aeval_def, AdjoinRoot.algebraMap_eq, hs'.eval₂_eq_prod_roots,
       ((hm i).map σ).leadingCoeff, map_one, one_mul, ha.roots_eq]
 
-/-- Suppose the coordinate ring is Dedekind, `f` is monic and `n` is odd and coprime to
-`f.natDegree`. For a finite family of `K`-rational points `(a i, b i)` on `y ^ n = f(x)`
-with `b i ≠ 0` and integer multiplicities `m i`, x − T sends the product of their ideal
-classes with these multiplicities to the class of `∏ i, (a i − T) ^ m i` modulo nth powers.
-Each `a i − T` is a unit in `K[T]/(f)`. -/
+/-- Suppose the coordinate ring is Dedekind, {lean}`f` is monic and {lean}`n` is odd and coprime to
+{lean}`f.natDegree`. For a finite family of {lean}`K`-rational points $`(a(i), b(i))` on
+$`y^n = f(x)` with $`b i \ne 0` and integer multiplicities $`m(i)`, x − T sends the product of their
+ideal classes with these multiplicities to the class of $`\prod_i (a(i) - T)^{m(i)}` modulo nth
+powers. Each $`a i - T` is a unit in $`K[T]/(f)`. -/
 theorem exists_xSubT_prod_mk0_pointIdeal_zpow_eq (hn : Odd n) (hf : f.Monic)
     (hc : n.Coprime f.natDegree) {ι : Type*} [Fintype ι] {a b : ι → K}
     (h : ∀ i, b i ^ n = f.eval (a i)) (hb : ∀ i, b i ≠ 0) (m : ι → ℤ) :
@@ -257,9 +264,9 @@ private theorem exists_mul_eq_principal_branch [IsDedekindDomain (CoordinateRing
   rw [Subtype.coe_mk]
   exact hjn
 
-/-- Schaefer's branch formula. If `f = g * h` with coprime monic factors, `xSubT` sends
-the class of `(g, y)` to the power class of a unit of `K[T]/(f)` that equals the inverse
-of `h` modulo `g` and equals `g` modulo `h`. -/
+/-- Schaefer's branch formula. If $`f = g \cdot h` with coprime monic factors, {name}`xSubT` sends
+the class of $`(g, y)` to the power class of a unit of $`K[T]/(f)` that equals the inverse
+of {lean}`h` modulo {lean}`g` and equals {lean}`g` modulo {lean}`h`. -/
 theorem exists_xSubT_mk0_eq_powerClassHom_of_eq_span_pair [IsDedekindDomain (CoordinateRing K n f)]
     (hn : Odd n) (hf : f.Monic) (hc : n.Coprime f.natDegree)
     (hfgh : f = g * h) (hg : g.Monic) (hgh : IsCoprime g h)

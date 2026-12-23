@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.SectionDegree
 public import TauCeti.AlgebraicGeometry.Cohomology.Genus.GeometricallyIntegral
 public import TauCeti.AlgebraicGeometry.Cohomology.Proper.Basic
 
+set_option doc.verso true
+
 /-!
 # A nonspecial effective divisor of degree equal to the genus
 

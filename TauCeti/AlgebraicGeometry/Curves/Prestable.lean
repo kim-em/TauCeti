@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.Family
 public import TauCeti.AlgebraicGeometry.Curves.Node.Fiber
 public import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prestable families of curves
@@ -24,7 +27,7 @@ again prestable. Smooth proper geometrically connected relative curves provide e
 Over a local domain of Krull dimension at most one, for instance a discrete valuation ring, a
 morphism is a prestable family exactly when it is proper, flat and locally of finite presentation
 and its generic and special fibres are prestable curves
-(`TauCeti.AlgebraicGeometry.prestableFamily_iff_genericFiber_and_specialFiber`).
+({forward}`TauCeti.AlgebraicGeometry.prestableFamily_iff_genericFiber_and_specialFiber`).
 
 ## References
 
@@ -134,7 +137,7 @@ variable {R : CommRingCat.{u}} [IsLocalRing R] [IsDomain R] [Ring.DimensionLEOne
 variable (K : Type u) [CommRing K] [Algebra R K] [IsFractionRing R K]
 variable (toBase : X ⟶ Spec R)
 
-/-- **The two-fibre criterion for prestable families.** Over a local domain of dimension at most
+/-- *The two-fibre criterion for prestable families.* Over a local domain of dimension at most
 one, for instance a discrete valuation ring, a morphism is a prestable family exactly when it is
 proper, flat and locally of finite presentation and both its generic fibre over the fraction field
 and its special fibre over the residue field are prestable curves. -/

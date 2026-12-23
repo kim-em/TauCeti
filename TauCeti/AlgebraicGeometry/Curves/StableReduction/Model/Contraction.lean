@@ -15,6 +15,9 @@ import TauCeti.AlgebraicGeometry.Fibers.Composition
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.AlgebraicGeometry.SpecialFiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting a model over a discrete valuation ring
@@ -26,16 +29,16 @@ identification. Properness passes to this model. If the source is regular, regul
 of the target needs to be checked only at the centre.
 
 Combined with Castelnuovo's contraction
-(`IsExceptionalCurveOfFirstKind.exists_contraction_of_isAmple`),
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.exists_contraction_of_isAmple)}`IsExceptionalCurveOfFirstKind.exists_contraction_of_isAmple`),
 this contracts an exceptional curve of the first kind in the special fibre of an integral, regular,
 proper model carrying an ample line bundle, to a regular proper model
-(`TauCeti.Model.exists_hom_isContraction_of_isExceptionalCurveOfFirstKind`).
+({forward}`TauCeti.Model.exists_hom_isContraction_of_isExceptionalCurveOfFirstKind`).
 
 ## References
 
 * [The Stacks Project, Lemmas 54.16.4](https://stacks.math.columbia.edu/tag/0C2L) and
   [54.16.8](https://stacks.math.columbia.edu/tag/0C2M).
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.3.2, Castelnuovo's criterion.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.3.2, Castelnuovo's criterion.
 -/
 
 public section
@@ -144,12 +147,12 @@ theorem isRegular_total_ofContraction [IsRegular M.total]
   exact f.isRegular_of_isRegularLocalRing_of_mem_centre h
 
 omit f g [IsContraction f] [LocallyOfFiniteType g] in
-/-- **Castelnuovo's contraction of models.** Let `M` be an integral, regular, proper model over a
-discrete valuation ring whose total space carries an ample line bundle, and let `E` be an
+/-- *Castelnuovo's contraction of models.* Let {lean}`M` be an integral, regular, proper model over
+a discrete valuation ring whose total space carries an ample line bundle, and let {lean}`E` be an
 exceptional curve of the first kind lying in the special fibre. Then there is a morphism of models
-`φ : M ⟶ M'` to a regular proper model `M'` which is a contraction, with centre a single closed
-point `q` whose scheme-theoretic fibre is `E`; in particular `φ` is an isomorphism away from
-`E`. -/
+$`\varphi : M \longrightarrow M'` to a regular proper model $`M'` which is a contraction, with
+centre a single closed point $`q` whose scheme-theoretic fibre is {lean}`E`; in particular
+$`\varphi` is an isomorphism away from {lean}`E`. -/
 theorem exists_hom_isContraction_of_isExceptionalCurveOfFirstKind [M.IsProper]
     [IsIntegral M.total] [IsRegular M.total] {E : M.total.IdealSheafData}
     (hE : E.IsExceptionalCurveOfFirstKind)

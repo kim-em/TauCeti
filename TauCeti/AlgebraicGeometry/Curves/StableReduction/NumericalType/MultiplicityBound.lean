@@ -10,52 +10,57 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Min
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounding multiplicities along `(-2)`-configurations
+# Bounding multiplicities along $`(-2)`-configurations
 
-In a minimal numerical type of genus `g ≥ 2`, every multiplicity-weighted intersection number
-`mᵢ|aᵢⱼ|` is at most `768g` ([Stacks, Lemma 55.7.3](https://stacks.math.columbia.edu/tag/0C9W)),
-and in fact at most `768g - 768`.
-The components that are not `(-2)`-indices already satisfy `mⱼ|aⱼⱼ| ≤ 6g - 6`
-(`TauCeti.NumericalType.IsMinimal.multiplicity_mul_abs_intersection_self_le`). The work is to
-propagate a bound into the configurations of `(-2)`-indices, which the classification of
-[Stacks, Section 0C7L](https://stacks.math.columbia.edu/tag/0C7L) shows to be of Dynkin shape.
-This file supplies the two propagation mechanisms of the Stacks proof, and combines them with the
-classification of connected proper sets of `(-2)`-indices into the bound itself.
+In a minimal numerical type of genus $`g \ge 2`, every multiplicity-weighted intersection number
+$`m_i|a_{ij}|` is at most $`768g` ([Stacks, Lemma
+55.7.3](https://stacks.math.columbia.edu/tag/0C9W)), and in fact at most $`768g - 768`. The
+components that are not $`(-2)`-indices already satisfy $`m_j|a_{jj}| \le 6g - 6`
+({name}`TauCeti.NumericalType.IsMinimal.multiplicity_mul_abs_intersection_self_le`). The work is to
+propagate a bound into the configurations of $`(-2)`-indices, which the classification of [Stacks,
+Section 0C7L](https://stacks.math.columbia.edu/tag/0C7L) shows to be of Dynkin shape. This file
+supplies the two propagation mechanisms of the Stacks proof, and combines them with the
+classification of connected proper sets of $`(-2)`-indices into the bound itself.
 
-* **Doubling along a walk.** If a component `i` with `aᵢᵢ = -2wᵢ` meets `k`, then
-  `mᵢ|aᵢᵢ| = 2mᵢwᵢ ≤ 2mₖ|aₖₖ|`. Along a walk of such components starting at a component that is
-  not a `(-2)`-index, the weighted self-intersection at most doubles at each step. This handles
-  the small configurations, where every component is close to a component outside them.
-* **A weighted maximum principle.** Let `S` be a nonempty proper set of components and `v` a vector,
-  positive on `S`, with `∑_{k ∈ S} aᵢₖvₖ ≤ 0` for every `i ∈ S`. Then the ratio `mᵢ/vᵢ` attains
-  its maximum over `S` at a component meeting a component outside `S`. This is the concavity
-  argument of the Stacks proof, and it handles the long configurations. For a chain of the
-  shape of [Stacks, Lemma 55.5.8](https://stacks.math.columbia.edu/tag/0C89) and a fork of the
-  shape of [Stacks, Lemma 55.5.9](https://stacks.math.columbia.edu/tag/0C8D) there is such a
-  `v` with values `1` and `2`. When every component meeting the configuration from outside is
-  not a `(-2)`-index, this gives `mᵢ|aᵢᵢ| ≤ 24g - 24` along the whole configuration, however
-  long it is.
+* *Doubling along a walk.* If a component $`i` with $`a_{ii} = -2w_i` meets $`k`, then
+  $`m_i|a_{ii}| = 2m_iw_i \le 2m_k|a_{kk}|`. Along a walk of such components starting at a component
+  that is not a $`(-2)`-index, the weighted self-intersection at most doubles at each step. This
+  handles the small configurations, where every component is close to a component outside them.
+* *A weighted maximum principle.* Let $`S` be a nonempty proper set of components and $`v` a vector,
+  positive on $`S`, with $`\sum_{k \in S} a_{ik}v_k \le 0` for every $`i \in S`. Then the ratio
+  $`m_i/v_i` attains its maximum over $`S` at a component meeting a component outside $`S`. This is
+  the concavity argument of the Stacks proof, and it handles the long configurations. For a chain of
+  the shape of [Stacks, Lemma 55.5.8](https://stacks.math.columbia.edu/tag/0C89) and a fork of the
+  shape of [Stacks, Lemma 55.5.9](https://stacks.math.columbia.edu/tag/0C8D) there is such a $`v`
+  with values $`1` and $`2`. When every component meeting the configuration from outside is not a
+  $`(-2)`-index, this gives $`m_i|a_{ii}| \le 24g - 24` along the whole configuration, however long
+  it is.
 
 ## Main results
 
-* `TauCeti.NumericalType.exists_adj_notMem_forall_multiplicity_mul_le`: the weighted maximum
-  principle.
-* `TauCeti.NumericalType.IsMinimal.exists_forall_multiplicity_mul_weight_mul_le`: its form in a
-  minimal numerical type, when every component meeting `S` from outside is not a `(-2)`-index.
-* `TauCeti.NumericalType.multiplicity_mul_abs_intersection_self_le_two_pow_mul` and
-  `TauCeti.NumericalType.IsMinimal.multiplicity_mul_abs_intersection_self_le_two_pow_mul`: the
-  doubling bound along a walk of components of self-intersection `-2w`.
-* `IsSelfIntersectionMinusTwoChain.multiplicity_mul_abs_intersection_self_le`:
-  `mᵢ|aᵢᵢ| ≤ 24g - 24` along a chain of at least five components of self-intersection `-2w`
-  that meets no `(-2)`-index outside itself.
-* `IsSelfIntersectionMinusTwoFork.multiplicity_mul_abs_intersection_self_le` and
-  `IsSelfIntersectionMinusTwoFork.multiplicity_mul_abs_intersection_self_le_branch`:
+* {forward}`TauCeti.NumericalType.exists_adj_notMem_forall_multiplicity_mul_le`: the weighted
+  maximum principle.
+* {forward}`TauCeti.NumericalType.IsMinimal.exists_forall_multiplicity_mul_weight_mul_le`: its form
+  in a minimal numerical type, when every component meeting $`S` from outside is not a
+  $`(-2)`-index.
+* {forward}`TauCeti.NumericalType.multiplicity_mul_abs_intersection_self_le_two_pow_mul` and
+  {forward}`TauCeti.NumericalType.IsMinimal.multiplicity_mul_abs_intersection_self_le_two_pow_mul`:
+  the doubling bound along a walk of components of self-intersection $`-2w`.
+* {forward (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.multiplicity_mul_abs_intersection_self_le)}`IsSelfIntersectionMinusTwoChain.multiplicity_mul_abs_intersection_self_le`:
+  $`m_i|a_{ii}| \le 24g - 24` along a chain of at least five components of self-intersection $`-2w`
+  that meets no $`(-2)`-index outside itself.
+* {forward (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.multiplicity_mul_abs_intersection_self_le)}`IsSelfIntersectionMinusTwoFork.multiplicity_mul_abs_intersection_self_le`
+  and
+  {forward (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.multiplicity_mul_abs_intersection_self_le_branch)}`IsSelfIntersectionMinusTwoFork.multiplicity_mul_abs_intersection_self_le_branch`:
   the same bound on a fork.
-* `TauCeti.NumericalType.IsMinimal.multiplicity_mul_abs_intersection_le`:
-  `mᵢ|aᵢⱼ| ≤ 768g - 768` for all components `i`, `j` of a minimal numerical type of genus
-  `g ≥ 2`.
+* {forward}`TauCeti.NumericalType.IsMinimal.multiplicity_mul_abs_intersection_le`:
+  $`m_i|a_{ij}| \le 768g - 768` for all components $`i`, $`j` of a minimal numerical type of genus
+  $`g \ge 2`.
 
 ## References
 
@@ -63,7 +68,7 @@ The doubling argument is the second paragraph and the concavity argument the las
 paragraphs of the proof of [Stacks, Lemma 55.7.3](https://stacks.math.columbia.edu/tag/0C9W).
 The Stacks Project writes out the concavity argument for a simply laced chain only and leaves the
 chains with a double edge and the forks to the reader. Here the three cases are treated uniformly
-through the weighted maximum principle, and the constant `24g - 24` covers all of them.
+through the weighted maximum principle, and the constant $`24g - 24` covers all of them.
 -/
 
 public section
@@ -80,8 +85,9 @@ variable (T : NumericalType.{u})
 
 /-! ### The weighted maximum principle -/
 
-/-- The equality case of the weighted maximum principle: if `i ∈ S` maximizes `mⱼ/vⱼ` over `S`
-and meets no component outside `S`, then every component of `S` meeting `i` maximizes it too. -/
+/-- The equality case of the weighted maximum principle: if $`i \in S` maximizes $`m_j/v_j` over
+{lean}`S` and meets no component outside {lean}`S`, then every component of {lean}`S` meeting
+{lean}`i` maximizes it too. -/
 private lemma multiplicity_mul_eq_of_forall_le {S : Finset T.Component} {v : T.Component → ℤ}
     (hrow : ∀ i ∈ S, ∑ k ∈ S, T.intersection i k * v k ≤ 0) {i : T.Component} (hi : i ∈ S)
     (hmax : ∀ j ∈ S, (T.multiplicity j : ℤ) * v i ≤ T.multiplicity i * v j)
@@ -127,17 +133,18 @@ private lemma multiplicity_mul_eq_of_forall_le {S : Finset T.Component} {v : T.C
   have := (mul_eq_zero.mp hterm).resolve_left hpos.ne'
   linarith
 
-/-- **The weighted maximum principle for multiplicities.** Let `S` be a nonempty proper set of
-components of a numerical type and `v` an integer vector, positive on `S`, with
-`∑_{k ∈ S} aᵢₖvₖ ≤ 0` for every `i ∈ S`. Then the ratio `mᵢ/vᵢ` attains its maximum over `S` at a
-component `i ∈ S` meeting a component outside `S`. The conclusion is stated without division:
-`mⱼvᵢ ≤ mᵢvⱼ` for every `j ∈ S`.
+/-- *The weighted maximum principle for multiplicities.* Let {lean}`S` be a nonempty proper set of
+components of a numerical type and {lean}`v` an integer vector, positive on {lean}`S`, with
+$`\sum_{k \in S} a_{ik}v_k \le 0` for every $`i \in S`. Then the ratio $`m_i/v_i` attains its
+maximum over {lean}`S` at a component $`i \in S` meeting a component outside {lean}`S`. The
+conclusion is stated without division: $`m_jv_i \le m_iv_j` for every $`j \in S`.
 
-For a proper chain of components of a common weight `w`, each of self-intersection `-2w`, in
-which consecutive components meet with intersection number `w` and no other two components meet,
-the constant vector `v = 1` satisfies the hypothesis, and the statement says that the
-multiplicities along the chain are largest at a component meeting something outside the chain:
-this is the concavity argument in the proof of [Stacks, Lemma 55.7.3](https://stacks.math.columbia.edu/tag/0C9W). -/
+For a proper chain of components of a common weight $`w`, each of self-intersection $`-2w`, in which
+consecutive components meet with intersection number $`w` and no other two components meet, the
+constant vector $`v = 1` satisfies the hypothesis, and the statement says that the multiplicities
+along the chain are largest at a component meeting something outside the chain: this is the
+concavity argument in the proof of [Stacks, Lemma
+55.7.3](https://stacks.math.columbia.edu/tag/0C9W). -/
 theorem exists_adj_notMem_forall_multiplicity_mul_le {S : Finset T.Component} (hS : S.Nonempty)
     (hSu : ∃ k, k ∉ S) {v : T.Component → ℤ} (hv : ∀ i ∈ S, 0 < v i)
     (hrow : ∀ i ∈ S, ∑ k ∈ S, T.intersection i k * v k ≤ 0) :
@@ -179,11 +186,11 @@ namespace IsMinimal
 
 variable {T}
 
-/-- The weighted maximum principle in a minimal numerical type `T` of genus `g` with more than one
-component. Let `S` and `v` be as in
-`TauCeti.NumericalType.exists_adj_notMem_forall_multiplicity_mul_le`, and suppose that every
-component meeting `S` from outside is not a `(-2)`-index. Then some `i ∈ S` satisfies
-`mⱼwᵢvᵢ ≤ (6g - 6)vⱼ` for every `j ∈ S`. -/
+/-- The weighted maximum principle in a minimal numerical type {lean}`T` of genus $`g` with more
+than one component. Let {lean}`S` and {lean}`v` be as in
+{name}`TauCeti.NumericalType.exists_adj_notMem_forall_multiplicity_mul_le`, and suppose that every
+component meeting {lean}`S` from outside is not a $`(-2)`-index. Then some $`i \in S` satisfies
+$`m_jw_iv_i \le (6g - 6)v_j` for every $`j \in S`. -/
 theorem exists_forall_multiplicity_mul_weight_mul_le (hT : T.IsMinimal)
     {S : Finset T.Component} (hS : S.Nonempty) (hSu : ∃ k, k ∉ S)
     {v : T.Component → ℤ} (hv : ∀ i ∈ S, 0 < v i)
@@ -211,8 +218,8 @@ end IsMinimal
 
 /-! ### Doubling along a walk -/
 
-/-- A component with self-intersection `aᵢᵢ = -2wᵢ` meeting a component `k` has weighted
-self-intersection `mᵢ|aᵢᵢ|` at most twice that of `k`. -/
+/-- A component with self-intersection $`a_{ii} = -2w_i` meeting a component {lean}`k` has weighted
+self-intersection $`m_i|a_{ii}|` at most twice that of {lean}`k`. -/
 lemma multiplicity_mul_abs_intersection_self_le_two_mul {i k : T.Component}
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ))) (hik : 0 < T.intersection i k) :
     (T.multiplicity i : ℤ) * |T.intersection i i| ≤
@@ -221,9 +228,9 @@ lemma multiplicity_mul_abs_intersection_self_le_two_mul {i k : T.Component}
   rw [hi, abs_neg, abs_of_nonneg (by positivity)]
   linarith
 
-/-- Along a walk `c 0, c 1, …, c n` of consecutively meeting components in which every component
-after the first has self-intersection `-2w`, the weighted self-intersection `mᵢ|aᵢᵢ|` at most
-doubles at each step. -/
+/-- Along a walk $`c 0, c 1, \ldots, c n` of consecutively meeting components in which every
+component after the first has self-intersection $`-2w`, the weighted self-intersection
+$`m_i|a_{ii}|` at most doubles at each step. -/
 theorem multiplicity_mul_abs_intersection_self_le_two_pow_mul (c : ℕ → T.Component) (n : ℕ)
     (hself : ∀ r, 0 < r → r ≤ n → T.intersection (c r) (c r) = -(2 * (T.weight (c r) : ℤ)))
     (hsucc : ∀ r < n, 0 < T.intersection (c r) (c (r + 1))) :
@@ -239,11 +246,11 @@ theorem multiplicity_mul_abs_intersection_self_le_two_pow_mul (c : ℕ → T.Com
     rw [pow_succ]
     linarith
 
-/-- In a minimal numerical type `T` of genus `g` with more than one component, along a walk
-`c 0, c 1, …, c n` of consecutively meeting components starting at a component that is not a
-`(-2)`-index, in which every later component has self-intersection `-2w`, the weighted
-self-intersection at the end is `m|a| ≤ 2ⁿ(6g - 6)`. This is the second paragraph of the proof of
-[Stacks, Lemma 55.7.3](https://stacks.math.columbia.edu/tag/0C9W). -/
+/-- In a minimal numerical type {lean}`T` of genus $`g` with more than one component, along a walk
+$`c 0, c 1, \ldots, c n` of consecutively meeting components starting at a component that is not a
+$`(-2)`-index, in which every later component has self-intersection $`-2w`, the weighted
+self-intersection at the end is $`m|a| \le 2^n(6g - 6)`. This is the second paragraph of the proof
+of [Stacks, Lemma 55.7.3](https://stacks.math.columbia.edu/tag/0C9W). -/
 theorem IsMinimal.multiplicity_mul_abs_intersection_self_le_two_pow_mul {T : NumericalType.{u}}
     (hT : T.IsMinimal) (h : 1 < Fintype.card T.Component) (c : ℕ → T.Component) (n : ℕ)
     (h₀ : ¬ T.IsMinusTwoIndex (c 0))
@@ -273,12 +280,12 @@ private lemma exists_notMem_of_card_lt {S : Finset T.Component}
   obtain ⟨k, -, hk⟩ := Finset.exists_mem_notMem_of_card_lt_card (t := univ) (by simpa using hS)
   exact ⟨k, hk⟩
 
-/-- The test vector for a chain: `1` at a component of twice the common interior weight `W`, and
-`2` elsewhere. -/
+/-- The test vector for a chain: $`1` at a component of twice the common interior weight {lean}`W`,
+and $`2` elsewhere. -/
 private def chainTest (W : ℤ) (k : T.Component) : ℤ :=
   if (T.weight k : ℤ) = 2 * W then 1 else 2
 
-/-- Along a chain of at least five components of self-intersection `-2w`, in a numerical type
+/-- Along a chain of at least five components of self-intersection $`-2w`, in a numerical type
 with more components than the chain has length, the chain test vector satisfies the hypothesis of
 the weighted maximum principle. -/
 private lemma sum_intersection_mul_chainTest_nonpos (hc : T.IsSelfIntersectionMinusTwoChain t c)
@@ -318,13 +325,14 @@ private lemma sum_intersection_mul_chainTest_nonpos (hc : T.IsSelfIntersectionMi
     simp only [chainTest, max_def]
     split_ifs <;> omega
 
-/-- In a minimal numerical type `T` of genus `g`, let `c 0, …, c (t - 1)` be a chain of at least
-five components of self-intersection `-2w`, with `T` having more components than the chain, and
-suppose that every component outside the chain meeting it is not a `(-2)`-index. Then
-`mᵢ|aᵢᵢ| ≤ 24g - 24` for every component `i` of the chain.
+/-- In a minimal numerical type {lean}`T` of genus $`g`, let $`c 0, \ldots, c (t - 1)` be a chain of
+at least five components of self-intersection $`-2w`, with {lean}`T` having more components than the
+chain, and suppose that every component outside the chain meeting it is not a $`(-2)`-index. Then
+$`m_i|a_{ii}| \le 24g - 24` for every component $`i` of the chain.
 
-For chains of length greater than five, see [Stacks, Lemma 55.5.8](https://stacks.math.columbia.edu/tag/0C89).
-The bound is the chain case of [Stacks, Lemma 55.7.3](https://stacks.math.columbia.edu/tag/0C9W). -/
+For chains of length greater than five, see [Stacks, Lemma
+55.5.8](https://stacks.math.columbia.edu/tag/0C89). The bound is the chain case of [Stacks, Lemma
+55.7.3](https://stacks.math.columbia.edu/tag/0C9W). -/
 theorem IsSelfIntersectionMinusTwoChain.multiplicity_mul_abs_intersection_self_le
     (hT : T.IsMinimal) (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcard : t < Fintype.card T.Component) (ht : 4 < t)
@@ -393,12 +401,12 @@ section Fork
 
 variable {T} {t : ℕ} {c : ℕ → T.Component} {branch : T.Component}
 
-/-- The test vector for a fork: `1` at the two leaves `c (t - 1)` and `branch` at the forked end,
-and `2` elsewhere. -/
+/-- The test vector for a fork: $`1` at the two leaves {lean}`c (t - 1)` and {lean}`branch` at the
+forked end, and $`2` elsewhere. -/
 private def forkTest (c : ℕ → T.Component) (t : ℕ) (branch k : T.Component) : ℤ :=
   if k = c (t - 1) ∨ k = branch then 1 else 2
 
-/-- The fork test vector takes values between `1` and `2`. -/
+/-- The fork test vector takes values between $`1` and $`2`. -/
 private lemma one_le_forkTest_le_two (c : ℕ → T.Component) (t : ℕ) (branch k : T.Component) :
     1 ≤ forkTest c t branch k ∧ forkTest c t branch k ≤ 2 := by
   unfold forkTest
@@ -406,8 +414,9 @@ private lemma one_le_forkTest_le_two (c : ℕ → T.Component) (t : ℕ) (branch
 
 namespace IsSelfIntersectionMinusTwoFork
 
-/-- The row sum `∑ₖ aᵢₖ vₖ` of the fork test vector over a fork splits into the `branch` term and
-a sum along the chain with weight `1` at `c (t - 1)` and `2` elsewhere. -/
+/-- The row sum $`\sum_k a_{ik} v_k` of the fork test vector over a fork splits into the
+{lean}`branch` term and a sum along the chain with weight $`1` at {lean}`c (t - 1)` and $`2`
+elsewhere. -/
 private lemma sum_intersection_mul_forkTest_eq
     (hf : T.IsSelfIntersectionMinusTwoFork t c branch) (i : T.Component) :
     ∑ k ∈ insert branch ((range t).image c), T.intersection i k * forkTest c t branch k =
@@ -429,7 +438,7 @@ private lemma sum_intersection_mul_forkTest_eq
   exact Finset.sum_congr rfl fun s hs ↦ by rw [hvc s (Finset.mem_range.mp hs)]
 
 /-- The row of the fork test sum at the extra leaf is nonpositive: it meets the chain only at
-`c (t - 2)`. -/
+{lean}`c (t - 2)`. -/
 private lemma branch_row_forkTest_nonpos (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     {W : ℕ+} (hwb : (T.weight branch : ℤ) = W) (hbranch : T.intersection (c (t - 2)) branch = W) :
     T.intersection branch branch + ∑ s ∈ range t,
@@ -448,7 +457,7 @@ private lemma branch_row_forkTest_nonpos (hf : T.IsSelfIntersectionMinusTwoFork 
   · intro h
     exact absurd (Finset.mem_range.mpr (by omega)) h
 
-/-- The row of the fork test sum at a component `c r` of the chain is nonpositive. -/
+/-- The row of the fork test sum at a component {lean}`c r` of the chain is nonpositive. -/
 private lemma chain_row_forkTest_nonpos
     (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     (hcard : t + 1 < Fintype.card T.Component) {W : ℕ+}
@@ -583,12 +592,13 @@ private lemma forall_mem_multiplicity_mul_abs_intersection_self_le (hT : T.IsMin
   have h₂ := mul_le_mul_of_nonneg_left hvj hgenus
   linarith
 
-/-- In a minimal numerical type `T` of genus `g`, let `c 0, …, c (t - 1)` together with `branch`
-be a fork of components of self-intersection `-2w`, with `T` having more components than the
-fork, and suppose that every component outside the fork meeting it is not a `(-2)`-index. Then
-`mᵢ|aᵢᵢ| ≤ 24g - 24` for every component `c r` of the chain of the fork.
+/-- In a minimal numerical type {lean}`T` of genus $`g`, let $`c 0, \ldots, c (t - 1)` together with
+{lean}`branch` be a fork of components of self-intersection $`-2w`, with {lean}`T` having more
+components than the fork, and suppose that every component outside the fork meeting it is not a
+$`(-2)`-index. Then $`m_i|a_{ii}| \le 24g - 24` for every component {lean}`c r` of the chain of the
+fork.
 
-For forks with `t > 4`, see [Stacks, Lemma 55.5.9](https://stacks.math.columbia.edu/tag/0C8D).
+For forks with $`t > 4`, see [Stacks, Lemma 55.5.9](https://stacks.math.columbia.edu/tag/0C8D).
 The bound is the fork case of [Stacks, Lemma 55.7.3](https://stacks.math.columbia.edu/tag/0C9W). -/
 theorem multiplicity_mul_abs_intersection_self_le (hT : T.IsMinimal)
     (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
@@ -600,9 +610,9 @@ theorem multiplicity_mul_abs_intersection_self_le (hT : T.IsMinimal)
   forall_mem_multiplicity_mul_abs_intersection_self_le hT hf hcard hclosed (c r)
     (Finset.mem_insert_of_mem (Finset.mem_image_of_mem c (Finset.mem_range.mpr hr)))
 
-/-- The bound `m|a| ≤ 24g - 24` of
-`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.multiplicity_mul_abs_intersection_self_le`
-at the extra leaf `branch` of the fork. -/
+/-- The bound $`m|a| \le 24g - 24` of
+{name}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.multiplicity_mul_abs_intersection_self_le`
+at the extra leaf {lean}`branch` of the fork. -/
 theorem multiplicity_mul_abs_intersection_self_le_branch (hT : T.IsMinimal)
     (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     (hcard : t + 1 < Fintype.card T.Component)
@@ -623,8 +633,8 @@ section Minimal
 
 variable {T}
 
-/-- One doubling step: a component `y` of self-intersection `-2w` meeting a component `z` with
-`m_z|a_zz| ≤ 2ⁿB` has `m_y|a_yy| ≤ 2ⁿ⁺¹B`. -/
+/-- One doubling step: a component {lean}`y` of self-intersection $`-2w` meeting a component
+{lean}`z` with $`m_z|a_{zz}| \le 2^n B` has $`m_y|a_{yy}| \le 2^{n+1} B`. -/
 private lemma le_two_pow_succ_mul {y z : T.Component} {n : ℕ} {B : ℤ}
     (hy : T.intersection y y = -(2 * (T.weight y : ℤ))) (hyz : 0 < T.intersection y z)
     (hz : (T.multiplicity z : ℤ) * |T.intersection z z| ≤ 2 ^ n * B) :
@@ -633,8 +643,8 @@ private lemma le_two_pow_succ_mul {y z : T.Component} {n : ℕ} {B : ℤ}
   rw [pow_succ]
   linarith
 
-/-- Along a chain of components of self-intersection `-2w`, a bound `m|a| ≤ 2ⁿB` at position `r`
-gives `m|a| ≤ 2ⁿ⁺ᵈB` at every position at distance `d` from `r`. -/
+/-- Along a chain of components of self-intersection $`-2w`, a bound $`m|a| \le 2^nB` at position
+{lean}`r` gives $`m|a| \le 2^{n+d}B` at every position at distance {lean}`d` from {lean}`r`. -/
 private lemma IsSelfIntersectionMinusTwoChain.le_two_pow_add_mul {t : ℕ} {c : ℕ → T.Component}
     (hc : T.IsSelfIntersectionMinusTwoChain t c) {n r : ℕ} {B : ℤ} (hrt : r < t)
     (hr : (T.multiplicity (c r) : ℤ) * |T.intersection (c r) (c r)| ≤ 2 ^ n * B) (d : ℕ) :
@@ -656,9 +666,9 @@ private lemma IsSelfIntersectionMinusTwoChain.le_two_pow_add_mul {t : ℕ} {c : 
       rw [T.intersection_comm]
       exact hc.intersection_pos (by omega) hst
 
-/-- In a numerical type of genus at least two with more than one component, the
-`(-2)`-indices connected to a given `(-2)`-index through `(-2)`-indices form a proper connected set
-of `(-2)`-indices that no further `(-2)`-index meets. -/
+/-- In a numerical type of genus at least two with more than one component, the $`(-2)`-indices
+connected to a given $`(-2)`-index through $`(-2)`-indices form a proper connected set of
+$`(-2)`-indices that no further $`(-2)`-index meets. -/
 private lemma exists_finset_of_isMinusTwoIndex (hg : 2 ≤ T.arithmeticGenus)
     (h : 1 < Fintype.card T.Component) {i : T.Component} (hi : T.IsMinusTwoIndex i) :
     ∃ S : Finset T.Component, i ∈ S ∧ (∀ x ∈ S, T.IsMinusTwoIndex x) ∧
@@ -710,7 +720,7 @@ private lemma exists_finset_of_isMinusTwoIndex (hg : 2 ≤ T.arithmeticGenus)
   · rintro rfl
     exact hk hx
 
-/-- A bound `m|a| ≤ 2ⁿ(6g - 6)` with `n ≤ 7` implies the bound `m|a| ≤ 768g - 768`. -/
+/-- A bound $`m|a| \le 2^n(6g - 6)` with $`n \le 7` implies the bound $`m|a| \le 768g - 768`. -/
 private lemma le_768_of_le_two_pow_mul (hg : 2 ≤ T.arithmeticGenus) {n : ℕ} {z : T.Component}
     (hn : n ≤ 7) (hz : (T.multiplicity z : ℤ) * |T.intersection z z| ≤
       2 ^ n * (6 * T.arithmeticGenus - 6)) :
@@ -718,8 +728,9 @@ private lemma le_768_of_le_two_pow_mul (hg : 2 ≤ T.arithmeticGenus) {n : ℕ} 
   have hpow : (2 : ℤ) ^ n ≤ 2 ^ 7 := pow_le_pow_right₀ (by norm_num) hn
   nlinarith
 
-/-- A fork of components of self-intersection `-2w`, with the components outside it meeting it
-only in non-`(-2)`-indices, satisfies the bound `mᵢ|aᵢᵢ| ≤ 768g - 768` at each of its components. -/
+/-- A fork of components of self-intersection $`-2w`, with the components outside it meeting it only
+in non-$`(-2)`-indices, satisfies the bound $`m_i|a_{ii}| \le 768g - 768` at each of its components.
+-/
 private lemma IsMinimal.multiplicity_mul_abs_intersection_self_le_of_fork (hT : T.IsMinimal)
     (hg : 2 ≤ T.arithmeticGenus) {t : ℕ} {c : ℕ → T.Component} {b : T.Component}
     (hf : T.IsSelfIntersectionMinusTwoFork t c b)
@@ -748,9 +759,9 @@ private lemma IsMinimal.multiplicity_mul_abs_intersection_self_le_of_fork (hT : 
     have := hf.multiplicity_mul_abs_intersection_self_le hT hcard' hfclosed (mem_range.mp hs)
     linarith
 
-/-- An exceptional configuration (a chain of five to seven components with a leaf `b` meeting
-`c (t - 3)`) satisfies the bound `mᵢ|aᵢᵢ| ≤ 768g - 768` at each component, given the doubling bound
-`2 · (6g - 6)` at a component `x` of it. -/
+/-- An exceptional configuration (a chain of five to seven components with a leaf {lean}`b` meeting
+{lean}`c (t - 3)`) satisfies the bound $`m_i|a_{ii}| \le 768g - 768` at each component, given the
+doubling bound $`2 \cdot (6g - 6)` at a component {lean}`x` of it. -/
 private lemma multiplicity_mul_abs_intersection_self_le_of_exceptional
     (hg : 2 ≤ T.arithmeticGenus) {t : ℕ} {c : ℕ → T.Component} {b x : T.Component}
     (hc : T.IsSelfIntersectionMinusTwoChain t c) (ht5 : 5 ≤ t) (ht7 : t ≤ 7)
@@ -781,8 +792,8 @@ private lemma multiplicity_mul_abs_intersection_self_le_of_exceptional
       exact le_768_of_le_two_pow_mul hg (by omega)
         (hc.le_two_pow_add_mul hr hx (r - s + (s - r)) s (by omega) hs)
 
-/-- In a minimal numerical type of genus `g ≥ 2`, every `(-2)`-index `i` satisfies
-`mᵢ|aᵢᵢ| ≤ 768g - 768`. -/
+/-- In a minimal numerical type of genus $`g \ge 2`, every $`(-2)`-index {lean}`i` satisfies
+$`m_i|a_{ii}| \le 768g - 768`. -/
 private lemma IsMinimal.multiplicity_mul_abs_intersection_self_le_of_isMinusTwoIndex
     (hT : T.IsMinimal) (hg : 2 ≤ T.arithmeticGenus) {i : T.Component}
     (hi : T.IsMinusTwoIndex i) :
@@ -829,9 +840,9 @@ private lemma IsMinimal.multiplicity_mul_abs_intersection_self_le_of_isMinusTwoI
     exact multiplicity_mul_abs_intersection_self_le_of_exceptional hg hc ht5 ht7
       (hself b (mem_insert_self _ _)) hbpos hxS hx hiS
 
-/-- **The multiplicities of a minimal numerical type are bounded.** In a minimal numerical type of
-genus `g ≥ 2`, every multiplicity-weighted intersection number satisfies
-`mᵢ|aᵢⱼ| ≤ 768g - 768`. In particular `mᵢ|aᵢⱼ| ≤ 768g`, which is
+/-- *The multiplicities of a minimal numerical type are bounded.* In a minimal numerical type of
+genus $`g \ge 2`, every multiplicity-weighted intersection number satisfies
+$`m_i|a_{ij}| \le 768g - 768`. In particular $`m_i|a_{ij}| \le 768g`, which is
 [Stacks, Lemma 55.7.3](https://stacks.math.columbia.edu/tag/0C9W). -/
 theorem IsMinimal.multiplicity_mul_abs_intersection_le (hT : T.IsMinimal)
     (hg : 2 ≤ T.arithmeticGenus) (i j : T.Component) :

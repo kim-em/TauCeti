@@ -12,63 +12,72 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Polynomial.Quotient
 public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 import Mathlib.Algebra.MvPolynomial.Division
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective plane curves
 
-Let `R` be a commutative ring and `G ∈ R[X₀, X₁, X₂]` a homogeneous polynomial of degree `d`. The
-**projective plane curve** `G = 0` is the scheme
+Let $`R` be a commutative ring and $`G \in R[X_0, X_1, X_2]` a homogeneous polynomial of degree
+$`d`. The *projective plane curve* $`G = 0` is the scheme
 
-`C_G = Proj (R[X₀, X₁, X₂] ⧸ (G))`,
+$`C_G = \operatorname{Proj} (R[X_0, X_1, X_2] / (G))`,
 
-with the grading of the homogeneous coordinate ring by total degree. As the `Proj` of a quotient of
-a polynomial ring by a homogeneous ideal, it is a proper scheme over `Spec R`, covered by the three
-standard affine charts `D₊(Xᵢ)` (`HomogeneousIdeal.iSup_basicOpen_eq_top`). By
-`HomogeneousIdeal.awayEquivDehomogenize`, the functions on `D₊(Xᵢ)` form the affine coordinate ring
+with the grading of the homogeneous coordinate ring by total degree. As the $`\operatorname{Proj}`
+of a quotient of a polynomial ring by a homogeneous ideal, it is a proper scheme over
+$`\operatorname{Spec} R`, covered by the three standard affine charts $`D_+(X_i)`
+({name}`HomogeneousIdeal.iSup_basicOpen_eq_top`). By {name}`HomogeneousIdeal.awayEquivDehomogenize`,
+the functions on $`D_+(X_i)` form the affine coordinate ring
 
-`R[Y₀, Y₁] ⧸ (G|_{Xᵢ = 1})`
+$`R[Y_0, Y_1] / (G|_{X_i = 1})`
 
-of the dehomogenized equation, in the remaining coordinates taken in increasing order: for `i = 2`
-this is `R[x, y] ⧸ (G(x, y, 1))`. On each chart, the functions pulled back from `Spec R` are the
-constants.
+of the dehomogenized equation, in the remaining coordinates taken in increasing order: for $`i = 2`
+this is $`R[x, y] / (G(x, y, 1))`. On each chart, the functions pulled back from
+$`\operatorname{Spec} R` are the constants.
 
-Over a field `k`, the curve of an irreducible `G` is an integral scheme, and its function field is,
-as a `k`-algebra, the fraction field of the coordinate ring of each chart `D₊(Xᵢ)` with `Xᵢ` not
-divisible by `G`. This holds for every chart once `d ≥ 2` (`MvPolynomial.IsHomogeneous.not_dvd_X`).
-It identifies the function field of the projective curve with the field of rational functions of
-an affine equation `G(x, y, 1) = 0`, the form in which the function-field theory of plane curves
-states its results.
+Over a field $`k`, the curve of an irreducible $`G` is an integral scheme, and its function field
+is, as a $`k`-algebra, the fraction field of the coordinate ring of each chart $`D_+(X_i)` with
+$`X_i` not divisible by $`G`. This holds for every chart once $`d \ge 2`
+({name}`MvPolynomial.IsHomogeneous.not_dvd_X`). It identifies the function field of the projective
+curve with the field of rational functions of an affine equation $`G(x, y, 1) = 0`, the form in
+which the function-field theory of plane curves states its results.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.projectivePlaneCurve.ideal hG`: the homogeneous ideal `(G)`.
-* `TauCeti.AlgebraicGeometry.projectivePlaneCurve hG`: the projective plane curve `G = 0`.
-* `TauCeti.AlgebraicGeometry.projectivePlaneCurve.chartSectionsEquiv hG i`: the functions on the
-  chart `D₊(Xᵢ)` are `R[Y₀, Y₁] ⧸ (G|_{Xᵢ = 1})`; its inverse sends the coordinate `Yⱼ` to the
-  function `X_{i.succAbove j} / Xᵢ` (`chartSectionsEquiv_symm_mk_X`).
-* `TauCeti.AlgebraicGeometry.projectivePlaneCurve.functionFieldEquiv hG i hi`: over a field `k`,
-  for irreducible `G` (supplied as `Fact (Irreducible G)`) and `Xᵢ` not divisible by `G`, the
-  function field of the curve is the fraction field of `k[Y₀, Y₁] ⧸ (G|_{Xᵢ = 1})`, as a
-  `k`-algebra.
+* {forward}`TauCeti.AlgebraicGeometry.projectivePlaneCurve.ideal` applied to $`hG`: the homogeneous
+  ideal $`(G)`.
+* {forward}`TauCeti.AlgebraicGeometry.projectivePlaneCurve` applied to $`hG`: the projective plane
+  curve $`G = 0`.
+* {forward}`TauCeti.AlgebraicGeometry.projectivePlaneCurve.chartSectionsEquiv` applied to $`hG` and
+  $`i`: the functions on the chart $`D_+(X_i)` are $`R[Y_0, Y_1] / (G|_{X_i = 1})`; its inverse
+  sends the coordinate $`Y_j` to the function $`X_{\operatorname{succAbove}(i, j)} / X_i`
+  ({forward (full := TauCeti.AlgebraicGeometry.projectivePlaneCurve.chartSectionsEquiv_symm_mk_X)}`chartSectionsEquiv_symm_mk_X`).
+* {forward}`TauCeti.AlgebraicGeometry.projectivePlaneCurve.functionFieldEquiv` applied to the
+  homogeneity hypothesis hG, $`i` and the hypothesis hi: over a field $`k`, for irreducible $`G`
+  (supplied as {name}`Fact` of {name}`Irreducible` $`G`) and $`X_i` not divisible by $`G`, the
+  function field of the curve is the fraction field of $`k[Y_0, Y_1] / (G|_{X_i = 1})`, as a
+  $`k`-algebra.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.projectivePlaneCurve.chartSectionsEquiv_appLE`: on a chart, the
-  functions pulled back from `Spec R` are the constants.
-* `TauCeti.AlgebraicGeometry.projectivePlaneCurve.exists_not_dvd_X`: an irreducible `G` divides
-  at most one coordinate, so some chart `D₊(Xᵢ)` has `Xᵢ` not divisible by `G`.
-* the instance `TauCeti.AlgebraicGeometry.projectivePlaneCurve.isIntegral`: over a field, the curve
-  of an irreducible `G` is integral.
-* `TauCeti.AlgebraicGeometry.projectivePlaneCurve.functionFieldEquiv_germToFunctionField_mk`: the
-  identification of function fields sends the rational function `p / Xᵢᵐ` on `D₊(Xᵢ)` to the
-  class of `p` with `Xᵢ` set to `1`; `functionFieldEquiv_symm_algebraMap_mk_X` describes the
-  inverse on the coordinates `Yⱼ`.
+* {forward}`TauCeti.AlgebraicGeometry.projectivePlaneCurve.chartSectionsEquiv_appLE`: on a chart,
+  the functions pulled back from $`\operatorname{Spec} R` are the constants.
+* {forward}`TauCeti.AlgebraicGeometry.projectivePlaneCurve.exists_not_dvd_X`: an irreducible $`G`
+  divides at most one coordinate, so some chart $`D_+(X_i)` has $`X_i` not divisible by $`G`.
+* the instance {forward}`TauCeti.AlgebraicGeometry.projectivePlaneCurve.isIntegral`: over a field,
+  the curve of an irreducible $`G` is integral.
+* {forward}`TauCeti.AlgebraicGeometry.projectivePlaneCurve.functionFieldEquiv_germToFunctionField_mk`:
+  the identification of function fields sends the rational function $`p / X_i^m` on $`D_+(X_i)` to
+  the class of $`p` with $`X_i` set to $`1`;
+  {forward (full := TauCeti.AlgebraicGeometry.projectivePlaneCurve.functionFieldEquiv_symm_algebraMap_mk_X)}`functionFieldEquiv_symm_algebraMap_mk_X`
+  describes the inverse on the coordinates $`Y_j`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition II.2.5 and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition II.2.5 and
   Exercise I.2.9.
-* W. Fulton, *Algebraic Curves*, Chapter 4, Sections 2 and 3, and Chapter 5, Section 1.
+* W. Fulton, _Algebraic Curves_, Chapter 4, Sections 2 and 3, and Chapter 5, Section 1.
 -/
 
 public section
@@ -85,7 +94,8 @@ section CommRing
 
 variable {R : Type u} [CommRing R] {G : MvPolynomial (Fin 3) R} {d : ℕ}
 
-/-- The homogeneous ideal `(G)` of `R[X₀, X₁, X₂]` generated by a homogeneous polynomial `G`. -/
+/-- The homogeneous ideal $`(G)` of $`R[X_0, X_1, X_2]` generated by a homogeneous polynomial
+{lean}`G`. -/
 noncomputable def projectivePlaneCurve.ideal (hG : G.IsHomogeneous d) :
     HomogeneousIdeal (homogeneousSubmodule (Fin 3) R) where
   toSubmodule := Ideal.span {G}
@@ -96,8 +106,9 @@ theorem projectivePlaneCurve.toIdeal_ideal (hG : G.IsHomogeneous d) :
     (projectivePlaneCurve.ideal hG).toIdeal = Ideal.span {G} :=
   (rfl)
 
-/-- **The projective plane curve** `G = 0` of a homogeneous polynomial `G ∈ R[X₀, X₁, X₂]`: the
-`Proj` of the homogeneous coordinate ring `R[X₀, X₁, X₂] ⧸ (G)`, graded by total degree. -/
+/-- *The projective plane curve* $`G = 0` of a homogeneous polynomial $`G \in R[X_0, X_1, X_2]`: the
+{name}`Proj` of the homogeneous coordinate ring $`R[X_0, X_1, X_2] / (G)`, graded by total degree.
+-/
 noncomputable abbrev projectivePlaneCurve (hG : G.IsHomogeneous d) : Scheme.{u} :=
   Proj (projectivePlaneCurve.ideal hG).quotientGrading
 
@@ -105,14 +116,16 @@ namespace projectivePlaneCurve
 
 variable (hG : G.IsHomogeneous d)
 
-/-- Setting `Xᵢ = 1` in the ideal `(G)` gives the ideal generated by the dehomogenized equation. -/
+/-- Setting $`X_i = 1` in the ideal $`(G)` gives the ideal generated by the dehomogenized equation.
+-/
 theorem map_dehomogenize_ideal (i : Fin 3) :
     (ideal hG).toIdeal.map (dehomogenize (R := R) i : MvPolynomial (Fin 3) R →+* _) =
       Ideal.span {dehomogenize i G} := by
   rw [toIdeal_ideal, Ideal.map_span, Set.image_singleton, RingHom.coe_coe]
 
-/-- **The functions on the chart `D₊(Xᵢ)`** form the coordinate ring `R[Y₀, Y₁] ⧸ (G|_{Xᵢ = 1})` of
-the dehomogenized equation, in the remaining coordinates taken in increasing order. -/
+/-- *The functions on the chart $`D_+(X_i)`* form the coordinate ring
+$`R[Y_0, Y_1] / (G|_{X_i = 1})` of the dehomogenized equation, in the remaining coordinates taken in
+increasing order. -/
 noncomputable def chartSectionsEquiv (i : Fin 3) :
     Γ(projectivePlaneCurve hG,
         Proj.basicOpen (ideal hG).quotientGrading (Ideal.Quotient.mk (ideal hG).toIdeal (X i))) ≃+*
@@ -122,8 +135,8 @@ noncomputable def chartSectionsEquiv (i : Fin 3) :
     (((ideal hG).awayEquivDehomogenize i).trans
       (Ideal.quotientEquivAlgOfEq R (map_dehomogenize_ideal hG i))).toRingEquiv
 
-/-- On the chart `D₊(Xᵢ)`, `chartSectionsEquiv` agrees with the chart isomorphism
-`HomogeneousIdeal.awayEquivDehomogenize` on the fractions `Proj.awayToSection a`. -/
+/-- On the chart $`D_+(X_i)`, {name}`chartSectionsEquiv` agrees with the chart isomorphism
+{name}`HomogeneousIdeal.awayEquivDehomogenize` on the fractions {lean}`Proj.awayToSection _ _ a`. -/
 @[simp]
 theorem chartSectionsEquiv_awayToSection (i : Fin 3)
     (a : Away (ideal hG).quotientGrading (Ideal.Quotient.mk (ideal hG).toIdeal (X i))) :
@@ -135,8 +148,8 @@ theorem chartSectionsEquiv_awayToSection (i : Fin 3)
     ((ideal hG).awayEquivDehomogenize i a)) ((Proj.basicOpenIsoAway _ _
       ((ideal hG).mk_X_mem_quotientGrading i) one_pos).commRingCatIsoToRingEquiv.symm_apply_apply a)
 
-/-- On the chart `D₊(Xᵢ)`, `chartSectionsEquiv` sends the function `p / Xᵢᵐ` to the class of `p`
-with `Xᵢ` set to `1`. -/
+/-- On the chart $`D_+(X_i)`, {name}`chartSectionsEquiv` sends the function $`p / X_i^m` to the
+class of {lean}`p` with $`X_i` set to $`1`. -/
 @[simp]
 theorem chartSectionsEquiv_awayToSection_mk (i : Fin 3) {m : ℕ} {p : MvPolynomial (Fin 3) R}
     (hp : Ideal.Quotient.mk (ideal hG).toIdeal p ∈ (ideal hG).quotientGrading (m • 1)) :
@@ -146,8 +159,8 @@ theorem chartSectionsEquiv_awayToSection_mk (i : Fin 3) {m : ℕ} {p : MvPolynom
   rw [chartSectionsEquiv_awayToSection, HomogeneousIdeal.awayEquivDehomogenize_mk,
     Ideal.quotientEquivAlgOfEq_mk]
 
-/-- The inverse of `chartSectionsEquiv` sends the class of the `j`-th remaining coordinate to the
-function `X_{i.succAbove j} / Xᵢ` on the chart `D₊(Xᵢ)`. -/
+/-- The inverse of {name}`chartSectionsEquiv` sends the class of the {lean}`j`-th remaining
+coordinate to the function $`X_{\operatorname{succAbove}(i, j)} / X_i` on the chart $`D_+(X_i)`. -/
 @[simp]
 theorem chartSectionsEquiv_symm_mk_X (i : Fin 3) (j : Fin 2) :
     (chartSectionsEquiv hG i).symm (Ideal.Quotient.mk _ (X j)) =
@@ -157,8 +170,8 @@ theorem chartSectionsEquiv_symm_mk_X (i : Fin 3) (j : Fin 2) :
   rw [RingEquiv.symm_apply_eq, chartSectionsEquiv_awayToSection_mk, dehomogenize_X,
     Fin.insertNth_apply_succAbove]
 
-/-- On the chart `D₊(Xᵢ)`, the functions pulled back from `Spec R` along the structure morphism are
-the constants of `R[Y₀, Y₁] ⧸ (G|_{Xᵢ = 1})`. -/
+/-- On the chart $`D_+(X_i)`, the functions pulled back from $`\operatorname{Spec} R` along the
+structure morphism are the constants of $`R[Y_0, Y_1] / (G|_{X_i = 1})`. -/
 @[simp]
 theorem chartSectionsEquiv_appLE (i : Fin 3) (a : Γ(Spec (.of R), ⊤)) :
     chartSectionsEquiv hG i ((projectivePlaneCurve hG ↘ Spec (.of R)).appLE ⊤ _ le_top a) =
@@ -179,14 +192,14 @@ theorem chartSectionsEquiv_appLE (i : Fin 3) (a : Γ(Spec (.of R), ⊤)) :
   rw [h, CommRingCat.comp_apply, CommRingCat.comp_apply, CommRingCat.ofHom_apply,
     chartSectionsEquiv_awayToSection, AlgEquiv.commutes, AlgEquiv.commutes]
 
-/-- The class of `Xᵢ` in the homogeneous coordinate ring is nonzero exactly when `G` does not divide
-`Xᵢ`. -/
+/-- The class of $`X_i` in the homogeneous coordinate ring is nonzero exactly when {lean}`G` does
+not divide $`X_i`. -/
 theorem mk_X_ne_zero_iff {hG : G.IsHomogeneous d} {i : Fin 3} :
     Ideal.Quotient.mk (ideal hG).toIdeal (X i) ≠ 0 ↔ ¬ G ∣ X i := by
   rw [ne_eq, Ideal.Quotient.eq_zero_iff_mem, toIdeal_ideal, Ideal.mem_span_singleton]
 
-/-- Over a domain, an irreducible `G` divides at most one of the coordinates, so the curve `G = 0`
-has a standard chart `D₊(Xᵢ)` with `Xᵢ` not divisible by `G`. -/
+/-- Over a domain, an irreducible {lean}`G` divides at most one of the coordinates, so the curve
+$`G = 0` has a standard chart $`D_+(X_i)` with $`X_i` not divisible by {lean}`G`. -/
 theorem exists_not_dvd_X [IsDomain R] (hirr : Irreducible G) : ∃ i : Fin 3, ¬ G ∣ X i := by
   by_contra! h
   -- otherwise `G` would be associated to both `X₀` and `X₁`
@@ -204,13 +217,13 @@ namespace projectivePlaneCurve
 
 variable {k : Type u} [Field k] {G : MvPolynomial (Fin 3) k} {d : ℕ} {hG : G.IsHomogeneous d}
 
-/-- The homogeneous coordinate ring of an irreducible `G` is a domain. -/
+/-- The homogeneous coordinate ring of an irreducible {lean}`G` is a domain. -/
 theorem isDomain_quotient (hirr : Irreducible G) :
     IsDomain (MvPolynomial (Fin 3) k ⧸ (ideal hG).toIdeal) := by
   rw [toIdeal_ideal, Ideal.Quotient.isDomain_iff_prime, Ideal.span_singleton_prime hirr.ne_zero]
   exact hirr.prime
 
-/-- **The projective plane curve of an irreducible polynomial is integral.** -/
+/-- *The projective plane curve of an irreducible polynomial is integral.* -/
 instance isIntegral [Fact (Irreducible G)] : IsIntegral (projectivePlaneCurve hG) := by
   have := isDomain_quotient (hG := hG) Fact.out
   obtain ⟨i, hi⟩ := exists_not_dvd_X (G := G) Fact.out
@@ -222,8 +235,8 @@ instance isIntegral [Fact (Irreducible G)] : IsIntegral (projectivePlaneCurve hG
 
 variable [Fact (Irreducible G)] {i : Fin 3}
 
-/-- On a chart `D₊(Xᵢ)` of the curve of an irreducible `G` with `Xᵢ` not divisible by `G`, the
-degree-zero part of the localization away from `Xᵢ` is a domain. -/
+/-- On a chart $`D_+(X_i)` of the curve of an irreducible {lean}`G` with $`X_i` not divisible by
+{lean}`G`, the degree-zero part of the localization away from $`X_i` is a domain. -/
 theorem isDomain_away (hi : ¬ G ∣ X i) :
     IsDomain (Away (ideal hG).quotientGrading (Ideal.Quotient.mk (ideal hG).toIdeal (X i))) := by
   have := isDomain_quotient (hG := hG) Fact.out
@@ -233,8 +246,8 @@ theorem isDomain_away (hi : ¬ G ∣ X i) :
   exact Function.Injective.isDomain (algebraMap (Away _ _)
     (Localization.Away (Ideal.Quotient.mk (ideal hG).toIdeal (X i)))) (val_injective _)
 
-/-- On the curve of an irreducible `G`, a chart `D₊(Xᵢ)` with `Xᵢ` not divisible by `G` is
-nonempty. -/
+/-- On the curve of an irreducible {lean}`G`, a chart $`D_+(X_i)` with $`X_i` not divisible by
+{lean}`G` is nonempty. -/
 theorem nonempty_basicOpen (hi : ¬ G ∣ X i) :
     Nonempty (Proj.basicOpen (ideal hG).quotientGrading
       (Ideal.Quotient.mk (ideal hG).toIdeal (X i))) :=
@@ -243,16 +256,16 @@ theorem nonempty_basicOpen (hi : ¬ G ∣ X i) :
   .map (Proj.basicOpenIsoSpec _ _ ((ideal hG).mk_X_mem_quotientGrading i) one_pos).inv.base <|
     PrimeSpectrum.nonempty_iff_nontrivial.mpr (inferInstanceAs (Nontrivial (Away _ _)))
 
-/-- The coordinate ring `k[Y₀, Y₁] ⧸ (G|_{Xᵢ = 1})` of a chart `D₊(Xᵢ)` of the curve of an
-irreducible homogeneous `G`, with `Xᵢ` not divisible by `G`, is a domain. -/
+/-- The coordinate ring $`k[Y_0, Y_1] / (G|_{X_i = 1})` of a chart $`D_+(X_i)` of the curve of an
+irreducible homogeneous {lean}`G`, with $`X_i` not divisible by {lean}`G`, is a domain. -/
 theorem isDomain_quotient_dehomogenize (hG : G.IsHomogeneous d) (hi : ¬ G ∣ X i) :
     IsDomain (MvPolynomial (Fin 2) k ⧸ Ideal.span {dehomogenize i G}) :=
   have := isDomain_away (hG := hG) hi
   (((ideal hG).awayEquivDehomogenize i).trans
     (Ideal.quotientEquivAlgOfEq k (map_dehomogenize_ideal hG i))).symm.injective.isDomain _
 
-/-- On the curve of an irreducible `G`, the function field is the fraction field of the functions
-on a chart `D₊(Xᵢ)` with `Xᵢ` not divisible by `G`. -/
+/-- On the curve of an irreducible {lean}`G`, the function field is the fraction field of the
+functions on a chart $`D_+(X_i)` with $`X_i` not divisible by {lean}`G`. -/
 theorem isFractionRing_functionField (hi : ¬ G ∣ X i) :
     haveI := nonempty_basicOpen (hG := hG) hi
     IsFractionRing Γ(projectivePlaneCurve hG,
@@ -265,9 +278,10 @@ theorem isFractionRing_functionField (hi : ¬ G ∣ X i) :
     Proj.isAffineOpen_basicOpen _ _ ((ideal hG).mk_X_mem_quotientGrading i) one_pos
 
 variable (hG i) in
-/-- **The function field of a projective plane curve.** For an irreducible `G` and a coordinate
-`Xᵢ` not divisible by `G`, the function field of the curve `G = 0` is, as a `k`-algebra, the
-fraction field of the coordinate ring `k[Y₀, Y₁] ⧸ (G|_{Xᵢ = 1})` of the affine chart `D₊(Xᵢ)`. -/
+/-- *The function field of a projective plane curve.* For an irreducible {lean}`G` and a coordinate
+$`X_i` not divisible by {lean}`G`, the function field of the curve $`G = 0` is, as a
+{lean}`k`-algebra, the fraction field of the coordinate ring $`k[Y_0, Y_1] / (G|_{X_i = 1})` of the
+affine chart $`D_+(X_i)`. -/
 noncomputable def functionFieldEquiv (hi : ¬ G ∣ X i) :
     (projectivePlaneCurve hG).functionField ≃ₐ[k]
       FractionRing (MvPolynomial (Fin 2) k ⧸ Ideal.span {dehomogenize i G}) :=
@@ -284,8 +298,8 @@ noncomputable def functionFieldEquiv (hi : ¬ G ∣ X i) :
       rw [CommRingCat.hom_comp, RingHom.comp_apply, chartSectionsEquiv_appLE, Iso.inv_hom_id_apply,
         ← IsScalarTower.algebraMap_apply]
 
-/-- On the chart `D₊(Xᵢ)`, `functionFieldEquiv` sends the rational function `p / Xᵢᵐ` to the class
-of `p` with `Xᵢ` set to `1`. -/
+/-- On the chart $`D_+(X_i)`, {name}`functionFieldEquiv` sends the rational function $`p / X_i^m` to
+the class of {lean}`p` with $`X_i` set to $`1`. -/
 @[simp]
 theorem functionFieldEquiv_germToFunctionField_mk (hi : ¬ G ∣ X i) {m : ℕ}
     {p : MvPolynomial (Fin 3) k}
@@ -301,8 +315,9 @@ theorem functionFieldEquiv_germToFunctionField_mk (hi : ¬ G ∣ X i) {m : ℕ}
   exact (IsFractionRing.ringEquivOfRingEquiv_algebraMap _ _).trans <|
     congrArg _ (chartSectionsEquiv_awayToSection_mk hG i hp)
 
-/-- The inverse of `functionFieldEquiv` sends the class of the `j`-th remaining coordinate to the
-rational function `X_{i.succAbove j} / Xᵢ`, the germ of that function on the chart `D₊(Xᵢ)`. -/
+/-- The inverse of {name}`functionFieldEquiv` sends the class of the {lean}`j`-th remaining
+coordinate to the rational function $`X_{\operatorname{succAbove}(i, j)} / X_i`, the germ of that
+function on the chart $`D_+(X_i)`. -/
 @[simp]
 theorem functionFieldEquiv_symm_algebraMap_mk_X (hi : ¬ G ∣ X i) (j : Fin 2) :
     haveI := nonempty_basicOpen (hG := hG) hi

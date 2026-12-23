@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.DifferenceConnection.Relative
 import TauCeti.AlgebraicGeometry.Modules.Pullback.Coherence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality and coherence for relative difference connections
@@ -14,18 +17,25 @@ import TauCeti.AlgebraicGeometry.Modules.Pullback.Coherence
 Divisor enlargement and equivariant pullback of relative difference connections are
 compatible in the following ways.
 
-* `enlargeId` and `enlargeComp` show that enlarging along the identity inclusion or composing
-  two enlargements agrees with the identity and composite enlargement functors.
-* `enlargeEquivOfComplEq` turns two ideal sheaves with the same open complement into an
-  equivalence of categories. This applies in particular to thickening a pole divisor,
-  since positive powers of an ideal sheaf have the same support.
-* `enlargePullbackIso` commutes divisor enlargement with equivariant pullback.
-* `pullbackCongr` and `pullbackId` give the congruence and identity comparisons for equivariant
-  pullback.
+* {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.enlargeId)}`enlargeId`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.enlargeComp)}`enlargeComp`
+  show that enlarging along the identity inclusion or composing two enlargements agrees with the
+  identity and composite enlargement functors.
+* {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.enlargeEquivOfComplEq)}`enlargeEquivOfComplEq`
+  turns two ideal sheaves with the same open complement into an equivalence of categories. This
+  applies in particular to thickening a pole divisor, since positive powers of an ideal sheaf have
+  the same support.
+* {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.enlargePullbackIso)}`enlargePullbackIso`
+  commutes divisor enlargement with equivariant pullback.
+* {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.pullbackCongr)}`pullbackCongr`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.pullbackId)}`pullbackId`
+  give the congruence and identity comparisons for equivariant pullback.
 
 ## References
 
-* A. Knizel, *Moduli spaces of q-connections and gap probabilities*, IMRN **2016**, 6921–6954,
+* A. Knizel, _Moduli spaces of q-connections and gap probabilities_, IMRN *2016*, 6921–6954,
   Definition 1.5 (arXiv:1506.06718v2).
 -/
 
@@ -551,8 +561,8 @@ private lemma pullbackId_hom_eq {X : Scheme.{u}} (σ : X ⟶ X) (I : X.IdealShea
   -- Only proof arguments of the remaining sheaf transports differ.
   rfl
 
-/-- Pulling back along the identity endomorphism of `X` is naturally isomorphic to the identity
-functor on relative difference connections. -/
+/-- Pulling back along the identity endomorphism of {lean}`X` is naturally isomorphic to the
+identity functor on relative difference connections. -/
 def pullbackId {X : Scheme.{u}} (σ : X ⟶ X) (I : X.IdealSheafData)
     (hcomm : 𝟙 X ≫ σ = σ ≫ 𝟙 X := by simp) :
     pullback (𝟙 X) hcomm I ⋙

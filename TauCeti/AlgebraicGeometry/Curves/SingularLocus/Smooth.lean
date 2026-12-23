@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Curves.SingularLocus.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.Basic
 public import TauCeti.RingTheory.Syntomic.FittingIdeal
 
+set_option doc.verso true
+
 /-!
 # The singular subscheme detects nonsmooth points
 

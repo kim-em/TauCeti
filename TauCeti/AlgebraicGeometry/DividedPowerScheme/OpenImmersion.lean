@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.DividedPowerScheme.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Restriction
 import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 
+set_option doc.verso true
+
 /-!
 # Restricting divided power schemes along open immersions
 

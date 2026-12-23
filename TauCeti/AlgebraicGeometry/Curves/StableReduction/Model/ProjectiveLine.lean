@@ -7,28 +7,32 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Fibers
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective line as a model of the projective line
 
-Let `R` be a discrete valuation ring with fraction field `K`. The projective line `ℙ¹_R` is a
-smooth proper model over `R` of the projective line `ℙ¹_K`: its generic fibre is `ℙ¹_K`, since the
-formation of `ℙ¹` commutes with base change
-(`TauCeti.AlgebraicGeometry.projectiveLine.isPullback_baseChangeProjection`).
+Let $`R` be a discrete valuation ring with fraction field $`K`. The projective line
+$`\mathbb{P}^1_R` is a smooth proper model over $`R` of the projective line $`\mathbb{P}^1_K`: its
+generic fibre is $`\mathbb{P}^1_K`, since the formation of $`\mathbb{P}^1` commutes with base change
+({name}`TauCeti.AlgebraicGeometry.projectiveLine.isPullback_baseChangeProjection`).
 
 ## Main definitions
 
-* `TauCeti.Model.projectiveLine R K`: the projective line `ℙ¹_R`, as a model of `ℙ¹_K` over `R`.
+* {forward}`TauCeti.Model.projectiveLine` applied to $`R` and $`K`: the projective line
+  $`\mathbb{P}^1_R`, as a model of $`\mathbb{P}^1_K` over $`R`.
 
 ## Main results
 
-* `TauCeti.Model.smoothOfRelativeDimension_projectiveLine` and
-  `TauCeti.Model.isProper_projectiveLine`: this model is smooth of relative dimension one and
-  proper.
+* {forward}`TauCeti.Model.smoothOfRelativeDimension_projectiveLine` and
+  {forward}`TauCeti.Model.isProper_projectiveLine`: this model is smooth of relative dimension one
+  and proper.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford University Press, 2002,
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford University Press, 2002,
   Section 10.1: models of curves.
 -/
 
@@ -48,8 +52,8 @@ section BaseChange
 
 variable (R K : Type u) [CommRing R] [CommRing K] [Algebra R K]
 
-/-- The identification of the scalar-extended fibre of `ℙ¹_R` along `R → K` with `ℙ¹_K`, over
-`K`. -/
+/-- The identification of the scalar-extended fibre of $`\mathbb{P}^1_R` along $`R \to K` with
+$`\mathbb{P}^1_K`, over {lean}`K`. -/
 def projectiveLineGenericFiberIso :
     genericFiber R K (AlgebraicGeometry.projectiveLine R ↘ Spec (.of R)) ≅
       Over.mk (AlgebraicGeometry.projectiveLine K ↘ Spec (.of K)) :=
@@ -68,8 +72,9 @@ end BaseChange
 variable (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 variable [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **The projective line `ℙ¹_R` as a model of `ℙ¹_K`**: its generic fibre is identified with
-`ℙ¹_K` through the base change of the projective line along `R → K`. -/
+/-- *The projective line $`\mathbb{P}^1_R` as a model of $`\mathbb{P}^1_K`*: its generic fibre is
+identified with $`\mathbb{P}^1_K` through the base change of the projective line along $`R \to K`.
+-/
 def projectiveLine :
     Model R K (AlgebraicGeometry.projectiveLine K)
       (AlgebraicGeometry.projectiveLine K ↘ Spec (.of K)) where
@@ -81,12 +86,13 @@ def projectiveLine :
   quasiSeparated := inferInstance
   genericFiberIso := projectiveLineGenericFiberIso R K
 
-/-- The total space of the model `ℙ¹_R` is the projective line over `R`. -/
+/-- The total space of the model $`\mathbb{P}^1_R` is the projective line over {lean}`R`. -/
 @[simp]
 lemma projectiveLine_total : (projectiveLine R K).total = AlgebraicGeometry.projectiveLine R :=
   (rfl)
 
-/-- The structure morphism of the model `ℙ¹_R` is that of the projective line over `R`. -/
+/-- The structure morphism of the model $`\mathbb{P}^1_R` is that of the projective line over
+{lean}`R`. -/
 @[simp]
 lemma projectiveLine_toBase :
     (projectiveLine R K).toBase =
@@ -101,12 +107,13 @@ lemma genericι_projectiveLine :
         eqToHom (projectiveLine_total R K).symm := by
   simp [genericι_def, projectiveLine, projectiveLineGenericFiberIso_inv_left]
 
-/-- The model `ℙ¹_R` of `ℙ¹_K` is smooth of relative dimension one over `R`. -/
+/-- The model $`\mathbb{P}^1_R` of $`\mathbb{P}^1_K` is smooth of relative dimension one over
+{lean}`R`. -/
 instance smoothOfRelativeDimension_projectiveLine :
     SmoothOfRelativeDimension 1 (projectiveLine R K).toBase :=
   inferInstanceAs (SmoothOfRelativeDimension 1 (AlgebraicGeometry.projectiveLine R ↘ Spec (.of R)))
 
-/-- The model `ℙ¹_R` of `ℙ¹_K` is proper over `R`. -/
+/-- The model $`\mathbb{P}^1_R` of $`\mathbb{P}^1_K` is proper over {lean}`R`. -/
 lemma isProper_projectiveLine : (projectiveLine R K).IsProper :=
   inferInstanceAs
     (_root_.AlgebraicGeometry.IsProper (AlgebraicGeometry.projectiveLine R ↘ Spec (.of R)))

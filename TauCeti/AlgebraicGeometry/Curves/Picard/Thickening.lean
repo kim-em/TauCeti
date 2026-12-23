@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.AffineCover
 public import TauCeti.AlgebraicGeometry.LineBundle.Thickening
 
+set_option doc.verso true
+
 /-!
 # Lifting line bundles on a curve through nilpotent thickenings
 
@@ -29,8 +31,8 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry.LineBundleClass
 
-/-- For a nilpotent thickening `T ⟶ T'` with `T'` affine over `k`, every line-bundle class
-on `C ×ₖ T` lifts to `C ×ₖ T'`. -/
+/-- For a nilpotent thickening $`T \longrightarrow T'` with {lean}`T'` affine over {lean}`k`, every
+line-bundle class on $`C \times_k T` lifts to $`C \times_k T'`. -/
 theorem pullback_surjective_of_curve_baseChange {k : Type u} [Field k]
     (C : Scheme.{u}) [C.Over (Spec (.of k))] [C.IsCurveOver k]
     [∀ y : CodimensionOnePoint C, IsDiscreteValuationRing (C.presheaf.stalk (y : C))]
@@ -52,8 +54,9 @@ theorem pullback_surjective_of_curve_baseChange {k : Type u} [Field k]
   rw [← Scheme.Hom.preimage_inf]
   exact hUV.preimage p
 
-/-- For a smooth proper connected curve `C` over `k` and a nilpotent thickening `T ⟶ T'`
-with `T'` affine over `k`, every line-bundle class on `C ×ₖ T` lifts to `C ×ₖ T'`. -/
+/-- For a smooth proper connected curve {lean}`C` over {lean}`k` and a nilpotent thickening
+$`T \longrightarrow T'` with {lean}`T'` affine over {lean}`k`, every line-bundle class on
+$`C \times_k T` lifts to $`C \times_k T'`. -/
 theorem pullback_surjective_of_smooth_curve_baseChange {k : Type u} [Field k]
     (C : Scheme.{u}) [C.Over (Spec (.of k))]
     [IsProper (C ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (C ↘ Spec (.of k))]

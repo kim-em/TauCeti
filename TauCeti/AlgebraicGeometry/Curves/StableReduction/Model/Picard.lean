@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Fibers
 public import TauCeti.AlgebraicGeometry.CartierDivisor.Excision
 
+set_option doc.verso true
+
 /-!
 # Restriction of line-bundle classes on a regular model to its generic fibre
 
@@ -18,7 +20,7 @@ the special fibre. Regularity supplies factoriality of the stalks.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.6.5 and Corollary II.6.16.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.6.5 and Corollary II.6.16.
 * [The Stacks Project, Section 55.9 (0C5Y)](https://stacks.math.columbia.edu/tag/0C5Y).
 -/
 

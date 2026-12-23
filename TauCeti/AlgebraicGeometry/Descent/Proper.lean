@@ -12,22 +12,24 @@ public import Mathlib.CategoryTheory.MorphismProperty.Descent
 import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 import TauCeti.AlgebraicGeometry.Descent.MorphismProperty
 
+set_option doc.verso true
+
 /-!
 # fpqc descent of separated and proper morphisms
 
-Separatedness and properness descend along surjective, flat, quasi-compact morphisms of schemes.
-The instances here allow the generic `MorphismProperty` descent API to recover these properties
-from a base change over any base scheme.
+Separatedness and properness descend along surjective, flat, quasi-compact morphisms of schemes. The
+instances here allow the generic {name (full := CategoryTheory.MorphismProperty)}`MorphismProperty`
+descent API to recover these properties from a base change over any base scheme.
 
 Separatedness uses Tau Ceti's
-`IsClosedImmersion.descendsAlong_surjective_inf_flat_inf_quasiCompact` from
-`TauCeti.AlgebraicGeometry.Descent.MorphismProperty`, together with Mathlib's diagonal descent
-instance from `Mathlib.CategoryTheory.MorphismProperty.Descent`.
-Properness combines descent of separatedness, universal closedness and local finite type using
-Mathlib's `MorphismProperty.DescendsAlong.inf`. The latter two descent instances come from
-`Mathlib.AlgebraicGeometry.Morphisms.FlatDescent` and
-`Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent`, respectively. Universal closedness already
-implies quasi-compactness.
+{name (full := AlgebraicGeometry.IsClosedImmersion.descendsAlong_surjective_inf_flat_inf_quasiCompact)}`IsClosedImmersion.descendsAlong_surjective_inf_flat_inf_quasiCompact`
+from {module}`TauCeti.AlgebraicGeometry.Descent.MorphismProperty`, together with Mathlib's diagonal
+descent instance from {module}`Mathlib.CategoryTheory.MorphismProperty.Descent`. Properness combines
+descent of separatedness, universal closedness and local finite type using Mathlib's
+{name (full := CategoryTheory.MorphismProperty.DescendsAlong.inf)}`MorphismProperty.DescendsAlong.inf`.
+The latter two descent instances come from {module}`Mathlib.AlgebraicGeometry.Morphisms.FlatDescent`
+and {module}`Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent`, respectively. Universal
+closedness already implies quasi-compactness.
 
 ## References
 

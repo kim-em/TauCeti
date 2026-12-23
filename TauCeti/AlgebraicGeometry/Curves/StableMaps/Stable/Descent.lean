@@ -10,46 +10,54 @@ public import TauCeti.AlgebraicGeometry.Curves.StableMaps.Stable.Basic
 import TauCeti.AlgebraicGeometry.ResidueField
 import TauCeti.AlgebraicGeometry.Scheme.Basic
 import TauCeti.AlgebraicGeometry.Scheme.ConstantOnClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of stability along surjective base change
 
-Let `F : C ⟶ V` be a prestable map to a target `q : V ⟶ S` that is locally of finite type.
-Stability of `F` (`TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap`) is a condition on the
-geometric fibres of `F`, so it is stable under base change
-(`TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap.pullback`). This file proves the converse
-along a surjective morphism `g : T ⟶ S`: if the base change of `F` to `T` is stable, so is `F`.
+Let $`F : C \longrightarrow V` be a prestable map to a target $`q : V \longrightarrow S` that is
+locally of finite type. Stability of $`F`
+({name}`TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap`) is a condition on the geometric fibres
+of $`F`, so it is stable under base change
+({name}`TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap.pullback`). This file proves the converse
+along a surjective morphism $`g : T \longrightarrow S`: if the base change of $`F` to $`T` is
+stable, so is $`F`.
 
-The proof compares a geometric fibre of `F` with a geometric fibre of its base change. Over an
-algebraically closed field `K`, extending scalars to a separably closed field `L` does not change
+The proof compares a geometric fibre of $`F` with a geometric fibre of its base change. Over an
+algebraically closed field $`K`, extending scalars to a separably closed field $`L` does not change
 the marked dual graph of a pointed prestable curve
-(`TauCeti.AlgebraicGeometry.PointedPrestableFamily.dualGraphPullbackIso`, from
-`CategoryTheory.IsPullback.dualGraphIsoOfMarking`): its components correspond by preimage under
-the induced map of blowups. When the target is locally of finite type over `K`, the map is
+({name}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.dualGraphPullbackIso`, from
+{name}`CategoryTheory.IsPullback.dualGraphIsoOfMarking`): its components correspond by preimage
+under the induced map of blowups. When the target is locally of finite type over $`K`, the map is
 constant on a component exactly when it is constant on the corresponding component after the
-extension: a contracted component is mapped to a closed point, which is a `K`-point of the target,
-and the fibre of the base-changed target over a `K`-point is a single point. So being a stable
+extension: a contracted component is mapped to a closed point, which is a $`K`-point of the target,
+and the fibre of the base-changed target over a $`K`-point is a single point. So being a stable
 fibre is invariant under the extension
-(`TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_pullback_iff`). A geometric point
-`x : Spec Ω ⟶ S` lifts along `g` after passing to an algebraically closed extension `Ω'` of `Ω`:
-the algebraic closure of the residue field of a point of `Spec Ω ×_S T`, which is nonempty since
-`g` is surjective.
+({forward}`TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_pullback_iff`). A geometric point
+$`x : \operatorname{Spec} \Omega \longrightarrow S` lifts along $`g` after passing to an
+algebraically closed extension $`\Omega'` of $`\Omega`: the algebraic closure of the residue field
+of a point of $`\operatorname{Spec} \Omega \times_S T`, which is nonempty since $`g` is surjective.
 
 ## Main results
 
-In the namespace `TauCeti.AlgebraicGeometry.PrestableMap`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.PrestableMap`:
 
-* `isContractedVertex_pullback_iff`: under extension of scalars from an algebraically closed
-  field, a vertex of the dual graph of the base change is contracted exactly when the
-  corresponding vertex of `F` is.
-* `isStableFiber_pullback_iff`: extension of scalars from an algebraically closed field to a
-  separably closed field does not change being a stable fibre.
-* `IsStableMap.of_pullback` and `isStableMap_pullback_iff`: stability descends along a surjective
-  base change.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedVertex_pullback_iff)}`isContractedVertex_pullback_iff`:
+  under extension of scalars from an algebraically closed field, a vertex of the dual graph of the
+  base change is contracted exactly when the corresponding vertex of $`F` is.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_pullback_iff)}`isStableFiber_pullback_iff`:
+  extension of scalars from an algebraically closed field to a separably closed field does not
+  change being a stable fibre.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap.of_pullback)}`IsStableMap.of_pullback`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_pullback_iff)}`isStableMap_pullback_iff`:
+  stability descends along a surjective base change.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov–Witten invariants*,
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov–Witten invariants_,
   Duke Math. J. 85 (1996), 1–60, Definition 2.1.
 -/
 
@@ -89,8 +97,8 @@ private theorem surjective_blowupMapOfEq_pullback (P : PointedPrestableFamily (S
   exact Scheme.Hom.surjective _
 
 omit [IsAlgClosed K] [IsSepClosed L] [LocallyOfFiniteType q] in
-/-- The map of the base change of `F`, composed with the projection to the target, is the map of
-`F` composed with the induced map of blowups. -/
+/-- The map of the base change of {lean}`F`, composed with the projection to the target, is the map
+of {lean}`F` composed with the induced map of blowups. -/
 private theorem pullback_fst_map_pullback_blowupToBase
     (y : ((F.curve.pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))).total.singularLocus
       L).blowup) :
@@ -114,10 +122,11 @@ private theorem pullback_fst_map_pullback_blowupToBase
             ((F.curve.total.singularLocus K).blowupMapOfEq_blowupToBase_apply _ y)).symm.trans
             (Scheme.Hom.comp_apply _ _ _).symm
 
-/-- **Contraction of vertices is invariant under extension of an algebraically closed field.**
-Over an algebraically closed field `K`, with the target locally of finite type over `K`, a vertex
-of the dual graph of the source curve of the base change of `F` to a separably closed field `L` is
-contracted exactly when the corresponding vertex of the dual graph of the source curve of `F` is.
+/-- *Contraction of vertices is invariant under extension of an algebraically closed field.* Over an
+algebraically closed field {lean}`K`, with the target locally of finite type over {lean}`K`, a
+vertex of the dual graph of the source curve of the base change of {lean}`F` to a separably closed
+field {lean}`L` is contracted exactly when the corresponding vertex of the dual graph of the source
+curve of {lean}`F` is.
 -/
 theorem isContractedVertex_pullback_iff
     (w : (F.pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))).curve.dualGraph.Vertex) :
@@ -162,9 +171,10 @@ theorem isContractedVertex_pullback_iff
     refine ⟨νY y, ⟨b y, (hW.symm ▸ hy : y ∈ b ⁻¹' Z), ?_⟩, rfl⟩
     exact (P.total.singularLocus K).blowupMapOfEq_blowupToBase_apply _ y
 
-/-- **Being a stable fibre is invariant under extension of an algebraically closed field.** Over
-an algebraically closed field `K`, with the target locally of finite type over `K`, the base change
-of `F` to a separably closed field `L` is a stable fibre exactly when `F` is. -/
+/-- *Being a stable fibre is invariant under extension of an algebraically closed field.* Over an
+algebraically closed field {lean}`K`, with the target locally of finite type over {lean}`K`, the
+base change of {lean}`F` to a separably closed field {lean}`L` is a stable fibre exactly when
+{lean}`F` is. -/
 theorem isStableFiber_pullback_iff :
     (F.pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))).IsStableFiber ↔
       F.IsStableFiber := by
@@ -189,9 +199,9 @@ namespace PrestableMap
 
 variable {V S T : Scheme.{u}} {q : V ⟶ S} [LocallyOfFiniteType q] {n : ℕ}
 
-/-- **Stability descends along surjective base change.** For a target locally of finite type, if
-the base change of a prestable map along a surjective morphism `g : T ⟶ S` is stable, so is the
-map. -/
+/-- *Stability descends along surjective base change.* For a target locally of finite type, if the
+base change of a prestable map along a surjective morphism $`g : T \longrightarrow S` is stable, so
+is the map. -/
 theorem IsStableMap.of_pullback {F : PrestableMap q n} (g : T ⟶ S) [Surjective g]
     (hF : (F.pullback g).IsStableMap) : F.IsStableMap := by
   -- A geometric point `x : Spec Ω ⟶ S` lifts to `T` after an extension `Ω ⟶ Ω'` of algebraically

@@ -18,25 +18,30 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Gen
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.Star
 import Mathlib.Tactic.ITauto
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of minimal numerical types of genus one
 
-This file combines the structural classification imported from `NumericalType.Classification`
-with the per-shape classifications of paths, forks, stars, cycles, and affine `D` and `E` diagrams.
-It yields the full list of minimal numerical types of arithmetic genus one
-([Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T)), together with uniform
-divisibility and ratio bounds on their multiplicities and weights.
+This file combines the structural classification imported from
+{module}`TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Classification` with the
+per-shape classifications of paths, forks, stars, cycles, and affine $`D` and $`E` diagrams. It
+yields the full list of minimal numerical types of arithmetic genus one ([Stacks, Lemma
+55.6.2](https://stacks.math.columbia.edu/tag/0C8T)), together with uniform divisibility and ratio
+bounds on their multiplicities and weights.
 
 ## Main results
 
-* `TauCeti.NumericalType.IsGenusOneMinimalShape` and
-  `TauCeti.NumericalType.isGenusOneMinimalShape_iff_isMinimal_and_arithmeticGenus_eq_one`:
-  the complete classification of minimal numerical types of arithmetic genus one ([Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T)).
-* `TauCeti.NumericalType.IsMinimal.exists_multiplicity_dvd_and_le_six_mul` and
-  `TauCeti.NumericalType.IsMinimal.exists_weight_dvd_and_le_four_mul`: in a minimal numerical type
-  of genus one, the minimum multiplicity divides every multiplicity with quotient at most `6`, and
-  the minimum weight divides every weight with quotient at most `4`.
+* {forward}`TauCeti.NumericalType.IsGenusOneMinimalShape` and
+  {forward}`TauCeti.NumericalType.isGenusOneMinimalShape_iff_isMinimal_and_arithmeticGenus_eq_one`:
+  the complete classification of minimal numerical types of arithmetic genus one ([Stacks, Lemma
+  55.6.2](https://stacks.math.columbia.edu/tag/0C8T)).
+* {forward}`TauCeti.NumericalType.IsMinimal.exists_multiplicity_dvd_and_le_six_mul` and
+  {forward}`TauCeti.NumericalType.IsMinimal.exists_weight_dvd_and_le_four_mul`: in a minimal
+  numerical type of genus one, the minimum multiplicity divides every multiplicity with quotient at
+  most $`6`, and the minimum weight divides every weight with quotient at most $`4`.
 -/
 
 public section
@@ -55,25 +60,28 @@ variable {T : NumericalType.{u}}
 ([Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T)) organize:
 
 * Case (1): a single component of component genus one;
-* Cases (2)--(3): two rational components of shape `IsGenusOnePairShape`;
-* Cases (4), (10), (16), (25): a cycle of rational components (`0 < T.topologicalGenus`) with
+* Cases (2)--(3): two rational components of shape {name}`IsGenusOnePairShape`;
+* Cases (4), (10), (16), (25): a cycle of rational components ({lean}`0 < T.topologicalGenus`) with
   constant weights and multiplicities, each meeting two others with intersection number equal to
   the common weight;
-* Cases (5)--(9): three rational components forming a chain of shape `IsGenusOneChainShape`;
-* Cases (11)--(13): four rational components forming a path of shape `IsGenusOneFourPathShape`;
+* Cases (5)--(9): three rational components forming a chain of shape {name}`IsGenusOneChainShape`;
+* Cases (11)--(13): four rational components forming a path of shape
+  {name}`IsGenusOneFourPathShape`;
 * Cases (14)--(15): four rational components forming a three-leaf star of shape
-  `IsGenusOneFourStarShape`;
-* Cases (17)--(21): five rational components forming a path of shape `IsGenusOneFivePathShape`;
-* Case (22): five rational components forming a four-leaf star (affine `D₄`);
+  {name}`IsGenusOneFourStarShape`;
+* Cases (17)--(21): five rational components forming a path of shape
+  {name}`IsGenusOneFivePathShape`;
+* Case (22): five rational components forming a four-leaf star (affine $`D_4`);
 * Cases (23)--(24): five rational components forming a fork;
-* Cases (26)--(28): `n ≥ 6` rational components forming a path of shape `IsGenusOneLongPathShape`;
-* Cases (29)--(30): `t + 1 ≥ 6` rational components forming a fork of shape
-  `IsGenusOneLongForkShape`;
-* Case (31): `t + 2 ≥ 6` rational components forming a double fork of shape
-  `IsGenusOneAffineDShape`;
-* Case (32): seven rational components forming an affine `E₆` configuration;
-* Case (33): eight rational components forming an affine `E₇` configuration;
-* Case (34): nine rational components forming an affine `E₈` configuration. -/
+* Cases (26)--(28): $`n \ge 6` rational components forming a path of shape
+  {name}`IsGenusOneLongPathShape`;
+* Cases (29)--(30): $`t + 1 \ge 6` rational components forming a fork of shape
+  {name}`IsGenusOneLongForkShape`;
+* Case (31): $`t + 2 \ge 6` rational components forming a double fork of shape
+  {name}`IsGenusOneAffineDShape`;
+* Case (32): seven rational components forming an affine $`E_6` configuration;
+* Case (33): eight rational components forming an affine $`E_7` configuration;
+* Case (34): nine rational components forming an affine $`E_8` configuration. -/
 def IsGenusOneMinimalShape (T : NumericalType.{u}) : Prop :=
   (Fintype.card T.Component = 1 ∧ ∀ i, T.genus i = 1 ∧ T.intersection i i = 0) ∨
   ((∀ i, T.genus i = 0 ∧ T.intersection i i = -(2 * (T.weight i : ℤ))) ∧
@@ -404,10 +412,10 @@ lemma IsGenusOneMinimalShape.of_exhaustive_fork {t : ℕ} {c : ℕ → T.Compone
     exact IsGenusOneMinimalShape.of_longFork hindices
       ⟨t, c, b, ht5, hcard, hf, hf.isGenusOneLongForkShape hcard (by omega)⟩
 
-/-- **Classification of minimal numerical types of genus one**
+/-- *Classification of minimal numerical types of genus one*
 ([Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T)). Every minimal numerical type
 of arithmetic genus one belongs to one of the shape families of
-`TauCeti.NumericalType.IsGenusOneMinimalShape`. -/
+{name}`TauCeti.NumericalType.IsGenusOneMinimalShape`. -/
 theorem IsMinimal.isGenusOneMinimalShape (hT : T.IsMinimal) (hg : T.arithmeticGenus = 1) :
     T.IsGenusOneMinimalShape := by
   classical
@@ -479,9 +487,9 @@ theorem isGenusOneMinimalShape_iff_isMinimal_and_arithmeticGenus_eq_one :
 
 /-! ### Divisibility and ratio bounds for weights and multiplicities -/
 
-/-- Every shape in `IsGenusOneMinimalShape` has a minimum-weight component dividing all weights
-with quotient at most `4`, and a minimum-multiplicity component dividing all multiplicities with
-quotient at most `6`. -/
+/-- Every shape in {name}`IsGenusOneMinimalShape` has a minimum-weight component dividing all
+weights with quotient at most $`4`, and a minimum-multiplicity component dividing all multiplicities
+with quotient at most $`6`. -/
 private lemma exists_weight_and_multiplicity_dvd_and_le (h : T.IsGenusOneMinimalShape) :
     (∃ j, ∀ i, (T.weight j : ℕ) ∣ T.weight i ∧ (T.weight i : ℕ) ≤ 4 * T.weight j) ∧
       (∃ j, ∀ i, (T.multiplicity j : ℕ) ∣ T.multiplicity i ∧
@@ -526,15 +534,15 @@ private lemma exists_weight_and_multiplicity_dvd_and_le (h : T.IsGenusOneMinimal
   · exact hE7.exists_weight_and_multiplicity_dvd_and_le
   · exact hE8.exists_weight_and_multiplicity_dvd_and_le
 
-/-- In any numerical type satisfying `IsGenusOneMinimalShape`, there is a component whose weight
-divides every component's weight with quotient at most `4`. -/
+/-- In any numerical type satisfying {name}`IsGenusOneMinimalShape`, there is a component whose
+weight divides every component's weight with quotient at most $`4`. -/
 theorem IsGenusOneMinimalShape.exists_weight_dvd_and_le_four_mul
     (h : T.IsGenusOneMinimalShape) :
     ∃ j, ∀ i, (T.weight j : ℕ) ∣ T.weight i ∧ (T.weight i : ℕ) ≤ 4 * T.weight j :=
   (exists_weight_and_multiplicity_dvd_and_le h).1
 
-/-- In any numerical type satisfying `IsGenusOneMinimalShape`, there is a component whose
-multiplicity divides every component's multiplicity with quotient at most `6`. -/
+/-- In any numerical type satisfying {name}`IsGenusOneMinimalShape`, there is a component whose
+multiplicity divides every component's multiplicity with quotient at most $`6`. -/
 theorem IsGenusOneMinimalShape.exists_multiplicity_dvd_and_le_six_mul
     (h : T.IsGenusOneMinimalShape) :
     ∃ j, ∀ i, (T.multiplicity j : ℕ) ∣ T.multiplicity i ∧
@@ -542,7 +550,7 @@ theorem IsGenusOneMinimalShape.exists_multiplicity_dvd_and_le_six_mul
   (exists_weight_and_multiplicity_dvd_and_le h).2
 
 /-- In a minimal numerical type of arithmetic genus one, there is a component whose weight divides
-every component's weight with quotient at most `4`
+every component's weight with quotient at most $`4`
 ([Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T)). -/
 theorem IsMinimal.exists_weight_dvd_and_le_four_mul
     (hT : T.IsMinimal) (hg : T.arithmeticGenus = 1) :
@@ -550,7 +558,7 @@ theorem IsMinimal.exists_weight_dvd_and_le_four_mul
   (hT.isGenusOneMinimalShape hg).exists_weight_dvd_and_le_four_mul
 
 /-- In a minimal numerical type of arithmetic genus one, there is a component whose multiplicity
-divides every component's multiplicity with quotient at most `6`
+divides every component's multiplicity with quotient at most $`6`
 ([Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T)). -/
 theorem IsMinimal.exists_multiplicity_dvd_and_le_six_mul
     (hT : T.IsMinimal) (hg : T.arithmeticGenus = 1) :

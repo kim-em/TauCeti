@@ -11,15 +11,19 @@ public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Rank
 import TauCeti.Algebra.Module.Submodule.Finite
 import TauCeti.Algebra.Module.Torsion.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime torsion for a numerical type
 
-For a numerical type `T`, this file equips the subgroups `Pic(T)[ℓ]` and `Coker(A)[ℓ]` killed by a
-natural number `ℓ` with their canonical `ZMod ℓ`-module structures.  When `ℓ` is prime,
-`Pic(T)[ℓ]` is a finite-dimensional vector space.  Its cardinality is therefore `ℓ` raised to its
-dimension, which is the form of the torsion invariant used when comparing a numerical type with
-torsion line bundles on a regular model.
+For a numerical type $`T`, this file equips the subgroups $`\operatorname{Pic}(T)[\mathcal{l}]` and
+$`\operatorname{Coker}(A)[\ell]` killed by a natural number $`\mathcal{l}` with their canonical
+{forward_lean}`ZMod ℓ`-module structures. When $`\mathcal{l}` is prime,
+$`\operatorname{Pic}(T)[\mathcal{l}]` is a finite-dimensional vector space. Its cardinality is
+therefore $`\mathcal{l}` raised to its dimension, which is the form of the torsion invariant used
+when comparing a numerical type with torsion line bundles on a regular model.
 
 The total degree of every nonzero-order torsion class vanishes.  Equivalences of numerical types
 carry torsion classes to torsion classes and induce linear equivalences on the corresponding
@@ -40,37 +44,42 @@ universe u v
 
 variable (T : NumericalType.{u})
 
-/-- The subgroup `Pic(T)[ℓ]` of Picard classes killed by `ℓ`.
+/-- The subgroup $`\operatorname{Pic}(T)[\mathcal{l}]` of Picard classes killed by {lean}`ℓ`.
 
-Although the main application takes `ℓ` prime, the subgroup is useful for every natural number.
-For prime `ℓ`, it carries the canonical vector-space structure over `ZMod ℓ`. -/
+Although the main application takes {lean}`ℓ` prime, the subgroup is useful for every natural
+number. For prime {lean}`ℓ`, it carries the canonical vector-space structure over {lean}`ZMod ℓ`. -/
 abbrev torsion (ℓ : ℕ) : AddSubgroup T.Pic :=
   AddSubgroup.torsionBy T.Pic (ℓ : ℤ)
 
-/-- The canonical `ZMod ℓ`-module structure on the `ℓ`-torsion of `Pic(T)`. -/
+/-- The canonical {lean}`ZMod ℓ`-module structure on the {lean}`ℓ`-torsion of
+$`\operatorname{Pic}(T)`. -/
 noncomputable instance torsionModule (ℓ : ℕ) : Module (ZMod ℓ) (T.torsion ℓ) :=
   AddSubgroup.torsionBy.zmodModule
 
-/-- The subgroup `Coker(A)[ℓ]` of classes in the cokernel of the intersection matrix killed by
-`ℓ`. -/
+/-- The subgroup $`\operatorname{Coker}(A)[\ell]` of classes in the cokernel of the intersection
+matrix killed by {lean}`ℓ`. -/
 abbrev cokerTorsion (ℓ : ℕ) : AddSubgroup T.Coker :=
   AddSubgroup.torsionBy T.Coker (ℓ : ℤ)
 
-/-- The canonical `ZMod ℓ`-module structure on the `ℓ`-torsion of `Coker(A)`. -/
+/-- The canonical {lean}`ZMod ℓ`-module structure on the {lean}`ℓ`-torsion of
+$`\operatorname{Coker}(A)`. -/
 noncomputable instance cokerTorsionModule (ℓ : ℕ) : Module (ZMod ℓ) (T.cokerTorsion ℓ) :=
   AddSubgroup.torsionBy.zmodModule
 
-/-- If `ℓ` is nonzero, then the `ℓ`-torsion subgroup of `Pic(T)` is finite.
+/-- If {lean}`ℓ` is nonzero, then the {lean}`ℓ`-torsion subgroup of $`\operatorname{Pic}(T)` is
+finite.
 
-The ambient Picard group is finitely generated because it is a quotient of the finite free module
-of multidegrees.  Its `ℓ`-torsion subgroup is therefore a finitely generated torsion abelian group.
+The ambient Picard group is finitely generated because it is a quotient of the finite free module of
+multidegrees. Its {lean}`ℓ`-torsion subgroup is therefore a finitely generated torsion abelian
+group.
 -/
 theorem finite_torsion {ℓ : ℕ} (hℓ : ℓ ≠ 0) : Finite (T.torsion ℓ) := by
   apply Module.finite_of_fg_torsion
   exact Submodule.torsionBy_isTorsion_nonZeroDivisor (ℓ : ℤ) (by simp [hℓ])
 
-/-- The `ℓ`-torsion subgroup of `Pic(T)` is finitely generated over `ZMod ℓ`, for every `ℓ`:
-it is a finitely generated abelian group, as a subgroup of the finitely generated group `Pic(T)`.
+/-- The {lean}`ℓ`-torsion subgroup of $`\operatorname{Pic}(T)` is finitely generated over
+{lean}`ZMod ℓ`, for every {lean}`ℓ`: it is a finitely generated abelian group, as a subgroup of the
+finitely generated group $`\operatorname{Pic}(T)`.
 -/
 noncomputable instance torsionModuleFinite (ℓ : ℕ) : Module.Finite (ZMod ℓ) (T.torsion ℓ) :=
   Module.Finite.of_restrictScalars_finite ℤ _ _
@@ -119,13 +128,14 @@ namespace Equiv
 
 variable {T} {T' : NumericalType.{v}} {T'' : NumericalType}
 
-/-- An equivalence of numerical types induces a `ZMod ℓ`-linear equivalence on their
-`ℓ`-torsion Picard subgroups. -/
+/-- An equivalence of numerical types induces a {lean}`ZMod ℓ`-linear equivalence on their
+{lean}`ℓ`-torsion Picard subgroups. -/
 noncomputable def torsionCongr (f : T.Equiv T') (ℓ : ℕ) :
     T.torsion ℓ ≃ₗ[ZMod ℓ] T'.torsion ℓ :=
   f.picCongr.toAddEquiv.torsionByZModLinearEquiv ℓ
 
-/-- The underlying Picard class of a transported torsion class is transported by `picCongr`. -/
+/-- The underlying Picard class of a transported torsion class is transported by {name}`picCongr`.
+-/
 @[simp]
 lemma coe_torsionCongr (f : T.Equiv T') (ℓ : ℕ) (x : T.torsion ℓ) :
     (f.torsionCongr ℓ x : T'.Pic) = f.picCongr x :=

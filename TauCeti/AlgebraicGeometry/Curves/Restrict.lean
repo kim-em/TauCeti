@@ -12,38 +12,42 @@ import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Place.Hom
 import TauCeti.AlgebraicGeometry.Scheme.Place.Injective
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of regular proper curves act on points by restricting places
 
-Let `f : X ⟶ Y` be a dominant `k`-morphism of regular proper curves over a field `k`, with
-pullback of rational functions `f^* : k(Y) → k(X)`. A codimension-one point `x` of `X` has a place
-`P_x` of `k(X)`, whose valuation ring is the local ring of `X` at `x`. This file proves that `f`
-sends `x` to the codimension-one point `y` of `Y` exactly when the valuation of `P_x`, restricted
-to `k(Y)` along `f^*`, is equivalent to the valuation of `P_y`; that is, when `P_x` lies over
-`P_y`.
+Let $`f : X \longrightarrow Y` be a dominant $`k`-morphism of regular proper curves over a field
+$`k`, with pullback of rational functions $`f^* : k(Y) \to k(X)`. A codimension-one point $`x` of
+$`X` has a place $`P_x` of $`k(X)`, whose valuation ring is the local ring of $`X` at $`x`. This
+file proves that $`f` sends $`x` to the codimension-one point $`y` of $`Y` exactly when the
+valuation of $`P_x`, restricted to $`k(Y)` along $`f^*`, is equivalent to the valuation of $`P_y`;
+that is, when $`P_x` lies over $`P_y`.
 
-A function regular at `f x` pulls back to a function regular at `x`, so the valuation ring at
-`f x` is carried into the valuation ring of `P_x`, which characterizes the place below `P_x`
-(`TauCeti.Place.restrict_eq_iff_integers_le`). The point `f x` is not the generic point of `Y`,
-because `k(X)` is algebraic over `f^* k(Y)` and so some function of `k(Y)` pulls back to one with a
-pole at `x`. Distinct codimension-one points of the separated scheme `Y` have distinct places.
+A function regular at $`f(x)` pulls back to a function regular at $`x`, so the valuation ring at
+$`f(x)` is carried into the valuation ring of $`P_x`, which characterizes the place below $`P_x`
+({name}`TauCeti.Place.restrict_eq_iff_integers_le`). The point $`f(x)` is not the generic point of
+$`Y`, because $`k(X)` is algebraic over $`f^* k(Y)` and so some function of $`k(Y)` pulls back to
+one with a pole at $`x`. Distinct codimension-one points of the separated scheme $`Y` have distinct
+places.
 
-This is Stichtenoth's dictionary between places and points, for morphisms: on points, the
-morphism of curves induced by an embedding of function fields is restriction of places. The
-special case of the two-chart model is
-`TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom_equivPlace_symm`.
+This is Stichtenoth's dictionary between places and points, for morphisms: on points, the morphism
+of curves induced by an embedding of function fields is restriction of places. The special case of
+the two-chart model is
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Restrict")}`TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom_equivPlace_symm`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.hom_apply_eq_iff_isEquiv_comap`: `f x = y`
-  exactly when the valuation of the place of `x`, restricted along `f^*`, is equivalent to the
-  valuation of the place of `y`.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProperCurveCat.hom_apply_eq_iff_isEquiv_comap`:
+  $`f(x) = y` exactly when the valuation of the place of $`x`, restricted along $`f^*`, is
+  equivalent to the valuation of the place of $`y`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Section I.6.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Section I.6.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.1 and Appendix B.
 -/
 
@@ -57,10 +61,10 @@ universe u
 
 variable {k : Type u} [Field k] {X Y : RegularProperCurveCat k}
 
-/-- **A morphism of regular proper curves restricts places**: a dominant `k`-morphism
-`f : X ⟶ Y` sends the codimension-one point `x` to the codimension-one point `y` exactly when the
-valuation of the place of `x`, restricted to `k(Y)` along the pullback of rational functions `f^*`,
-is equivalent to the valuation of the place of `y`. -/
+/-- *A morphism of regular proper curves restricts places*: a dominant {lean}`k`-morphism
+$`f : X \longrightarrow Y` sends the codimension-one point {lean}`x` to the codimension-one point
+{lean}`y` exactly when the valuation of the place of {lean}`x`, restricted to $`k(Y)` along the
+pullback of rational functions $`f^*`, is equivalent to the valuation of the place of {lean}`y`. -/
 theorem hom_apply_eq_iff_isEquiv_comap (f : X ⟶ Y) (x : CodimensionOnePoint X.toScheme)
     (y : CodimensionOnePoint Y.toScheme) :
     f.hom (x : X.toScheme) = y ↔

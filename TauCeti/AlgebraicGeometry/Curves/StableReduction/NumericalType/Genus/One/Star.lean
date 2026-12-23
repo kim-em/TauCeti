@@ -8,25 +8,29 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.Basic
 import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.ProperSubgraph
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The four-leaf star in a numerical type
 
-Five components of self-intersection `-2w`, one meeting the other four, exhaust a numerical
+Five components of self-intersection $`-2w`, one meeting the other four, exhaust a numerical
 type. All five weights agree, the leaves are disjoint, and the centre has twice the
 multiplicity of each leaf. Thus a vertex of degree at least four in a minimal numerical type
-of genus one forces the entire affine `D₄` configuration, rather than just a subgraph.
+of genus one forces the entire affine $`D_4` configuration, rather than just a subgraph.
 
-The classification is expressed by an equivalence from `Option (Fin 4)`, with `none` the
-centre and `some i` the leaves. It records the whole intersection matrix and multiplicity
-vector, allowing the configuration to be used without choosing an ordering of the components.
+The classification is expressed by an equivalence from {lean}`Option (Fin 4)`, with {name}`none` the
+centre and {forward_lean}`some i` the leaves. It records the whole intersection matrix and
+multiplicity vector, allowing the configuration to be used without choosing an ordering of the
+components.
 
 ## References
 
 * [Stacks Project, Lemma 55.6.2, case (22), Tag 0C8T](https://stacks.math.columbia.edu/tag/0C8T).
 * The proof uses the three-leaf classification
-  `TauCeti.NumericalType.exists_weight_intersection_star_four_eq` and the exclusion of a
-  proper four-leaf star `TauCeti.NumericalType.intersection_eq_zero_of_star_five`.
+  {name}`TauCeti.NumericalType.exists_weight_intersection_star_four_eq` and the exclusion of a
+  proper four-leaf star {name}`TauCeti.NumericalType.intersection_eq_zero_of_star_five`.
 -/
 
 public section
@@ -52,7 +56,7 @@ def IsGenusOneFourLeafStarShape (T : NumericalType.{u}) : Prop :=
     if v = w then -(2 * (T.weight (e none) : ℤ))
     else if v = none ∨ w = none then T.weight (e none) else 0)
 
-/-- The complete numerical data recorded by `IsGenusOneFourLeafStarShape`. -/
+/-- The complete numerical data recorded by {name}`IsGenusOneFourLeafStarShape`. -/
 theorem isGenusOneFourLeafStarShape_iff : T.IsGenusOneFourLeafStarShape ↔
   ∃ e : Option (Fin 4) ≃ T.Component,
   (∀ v, T.weight (e v) = T.weight (e none)) ∧
@@ -63,7 +67,7 @@ theorem isGenusOneFourLeafStarShape_iff : T.IsGenusOneFourLeafStarShape ↔
     if v = w then -(2 * (T.weight (e none) : ℤ))
     else if v = none ∨ w = none then T.weight (e none) else 0) := Iff.rfl
 
-/-- Four distinct leaves of self-intersection `-2w` meeting a centre of self-intersection `-2w`
+/-- Four distinct leaves of self-intersection $`-2w` meeting a centre of self-intersection $`-2w`
 exhaust the numerical type. No hypothesis on its other components or on its genus is needed. -/
 private lemma card_eq_five_of_fourLeafStar {c : T.Component} {l : Fin 4 → T.Component}
     (hl : Function.Injective l) (hc : ∀ i, c ≠ l i)
@@ -119,9 +123,9 @@ private lemma fourLeafStar_weights_intersections {c : T.Component} {l : Fin 4 �
   · intro i j hij
     fin_cases i <;> fin_cases j <;> grind [T.intersection_comm]
 
-/-- **The four-leaf star classification.** A centre and four distinct leaves, all of
-self-intersection `-2w`, that meet as displayed force the whole numerical type to be the
-simply laced affine `D₄` configuration. The equivalence preserves the given leaf labels.
+/-- *The four-leaf star classification.* A centre and four distinct leaves, all of
+self-intersection $`-2w`, that meet as displayed force the whole numerical type to be the
+simply laced affine $`D_4` configuration. The equivalence preserves the given leaf labels.
 The centre has twice the common leaf multiplicity; all weights agree. -/
 theorem exists_equiv_fourLeafStar (c : T.Component) (l : Fin 4 → T.Component)
     (hl : Function.Injective l)
@@ -180,9 +184,9 @@ theorem exists_equiv_fourLeafStar (c : T.Component) (l : Fin 4 → T.Component)
         rw [hlself, hw]
       · exact hz _ _ h
 
-/-- **The high-degree case of the genus-one classification.** If a component of a minimal
+/-- *The high-degree case of the genus-one classification.* If a component of a minimal
 numerical type of genus one has at least four neighbours, the whole type is the five-component
-four-leaf star, with weight `w`, multiplicities `(2m; m, m, m, m)`, and zero component genera.
+four-leaf star, with weight $`w`, multiplicities $`(2m; m, m, m, m)`, and zero component genera.
 This is case (22) of Stacks, Tag 0C8T. No component count or tree hypothesis is assumed. -/
 theorem IsMinimal.exists_equiv_fourLeafStar_of_four_le_ncard_neighborSet (hT : T.IsMinimal)
     (hg : T.arithmeticGenus = 1) (c : T.Component)

@@ -8,44 +8,54 @@ module
 public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Basic
 public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
 public import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting morphisms of pullbacks of modules
 
-The restriction maps of Mathlib's presheaves of morphisms `Pseudofunctor.presheafHom` of the
-pullback pseudofunctor of modules `TauCeti.AlgebraicGeometry.Descent.modulesPseudofunctor` are
-`Pseudofunctor.LocallyDiscreteOpToCat.pullHom`: a morphism `φ : f^* M ⟶ f'^* N` restricts along
-`g` to `g^* φ`, read through the composition isomorphisms of pullback. This file records how
-`pullHom` interacts with multiplication by global functions (`Scheme.Modules.globalSectionsSmul`),
+The restriction maps of Mathlib's presheaves of morphisms
+{name (full := CategoryTheory.Pseudofunctor.presheafHom)}`Pseudofunctor.presheafHom` of the pullback
+pseudofunctor of modules {name}`TauCeti.AlgebraicGeometry.Descent.modulesPseudofunctor` are
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`Pseudofunctor.LocallyDiscreteOpToCat.pullHom`:
+a morphism $`\varphi : f^* M \to f'^* N` restricts along $`g` to $`g^* \varphi`, read through the
+composition isomorphisms of pullback. This file records how
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom` interacts with
+multiplication by global functions
+({name (full := AlgebraicGeometry.Scheme.Modules.globalSectionsSmul)}`Scheme.Modules.globalSectionsSmul`),
 with pullbacks of morphisms of the modules themselves and with tensor products, and how composites
 of restrictions act on sections.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.pullHom_globalSectionsSmul`: restricting multiplication by
-  `r` along `g` gives multiplication by `g^♯ r`.
-* `AlgebraicGeometry.Scheme.Modules.pullHom_globalSectionsSmul_comp`: the same, composed with a
-  morphism `φ`.
-* `AlgebraicGeometry.Scheme.Modules.pullHom_comp_pullback_map`: restricting `φ ≫ f'^* ψ` gives the
-  restriction of `φ` followed by the pullback of `ψ`.
-* `AlgebraicGeometry.Scheme.Modules.modulesPullHom_app_modulesPullHom_app_of_comp_eq`,
-  `AlgebraicGeometry.Scheme.Modules.modulesPullHom_app_of_eq_id`: a cocycle or unit condition on
-  restrictions, read on sections.
-* `AlgebraicGeometry.Scheme.Modules.pullHom_pullbackObjUnitIso`: restricting the identification
-  `f₁^* 𝒪 ≅ 𝒪 ≅ f₂^* 𝒪` of two pullbacks of the structure sheaf gives the corresponding
-  identification, so that these identifications satisfy the cocycle condition
-  (`AlgebraicGeometry.Scheme.Modules.pullHom_pullbackObjUnitIso_comp_pullHom`).
-* `AlgebraicGeometry.Scheme.Modules.pullHom_δ_comp_tensorHom_comp_μ`: restricting `φ₁ ⊗ φ₂`, read
-  through the tensor comparisons of pullback, gives the tensor product of the restrictions.
-* `AlgebraicGeometry.Scheme.Modules.pullHom_tensor_comp_pullHom_tensor` and
-  `AlgebraicGeometry.Scheme.Modules.pullHom_tensor_eq_id`: tensor products preserve cocycle
+* {forward}`AlgebraicGeometry.Scheme.Modules.pullHom_globalSectionsSmul`: restricting multiplication
+  by $`r` along $`g` gives multiplication by $`g^\sharp r`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.pullHom_globalSectionsSmul_comp`: the same, composed
+  with a morphism $`\varphi`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.pullHom_comp_pullback_map`: restricting
+  $`\varphi \gg f'^* \psi` gives the restriction of $`\varphi` followed by the pullback of $`\psi`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.modulesPullHom_app_modulesPullHom_app_of_comp_eq`,
+  {forward}`AlgebraicGeometry.Scheme.Modules.modulesPullHom_app_of_eq_id`: a cocycle or unit
+  condition on restrictions, read on sections.
+* {forward}`AlgebraicGeometry.Scheme.Modules.pullHom_pullbackObjUnitIso`: restricting the
+  identification $`f_1^* \mathcal{O} \cong \mathcal{O} \cong f_2^* \mathcal{O}` of two pullbacks of
+  the structure sheaf gives the corresponding identification, so that these identifications satisfy
+  the cocycle condition
+  ({forward}`AlgebraicGeometry.Scheme.Modules.pullHom_pullbackObjUnitIso_comp_pullHom`).
+* {forward}`AlgebraicGeometry.Scheme.Modules.pullHom_δ_comp_tensorHom_comp_μ`: restricting
+  $`\varphi_1 \otimes \varphi_2`, read through the tensor comparisons of pullback, gives the tensor
+  product of the restrictions.
+* {forward}`AlgebraicGeometry.Scheme.Modules.pullHom_tensor_comp_pullHom_tensor` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.pullHom_tensor_eq_id`: tensor products preserve cocycle
   and unit equations for these restrictions.
-* `TauCeti.AlgebraicGeometry.qcohSmul`: multiplication by a global function on a quasi-coherent
-  module, as a morphism in the categories of
-  `TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor`, with the same interaction with `pullHom`
-  (`TauCeti.AlgebraicGeometry.pullHom_qcohSmul`, `TauCeti.AlgebraicGeometry.pullHom_qcohSmul_comp`)
-  and with the gluing morphisms of descent data
-  (`TauCeti.AlgebraicGeometry.qcohSmul_eq_hom_comp`).
+* {forward}`TauCeti.AlgebraicGeometry.qcohSmul`: multiplication by a global function on a
+  quasi-coherent module, as a morphism in the categories of
+  {name}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor`, with the same interaction with
+  {name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom`
+  ({forward}`TauCeti.AlgebraicGeometry.pullHom_qcohSmul`,
+  {forward}`TauCeti.AlgebraicGeometry.pullHom_qcohSmul_comp`) and with the gluing morphisms of
+  descent data ({forward}`TauCeti.AlgebraicGeometry.qcohSmul_eq_hom_comp`).
 -/
 
 public section
@@ -58,9 +68,9 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 open Pseudofunctor.LocallyDiscreteOpToCat TauCeti.AlgebraicGeometry.Descent
 
-/-- Multiplication by a global function commutes with the restriction maps `pullHom` of the
+/-- Multiplication by a global function commutes with the restriction maps {name}`pullHom` of the
 presheaves of morphisms of the pullback pseudofunctor of modules: restricting multiplication by
-`r` on `f^* M` along `g` gives multiplication by `g^♯ r` on `(g ≫ f)^* M`. -/
+{lean}`r` on $`f^* M` along {lean}`g` gives multiplication by $`g^\sharp r` on $`(g \gg f)^* M`. -/
 lemma pullHom_globalSectionsSmul {X Y Y' : Scheme.{u}} {M : X.Modules} (f : Y ⟶ X)
     (r : Γ(Y, ⊤)) (g : Y' ⟶ Y) (gf : Y' ⟶ X) (hgf : g ≫ f = gf) :
     pullHom (F := modulesPseudofunctor) (M₁ := M) (M₂ := M) (f₁ := f) (f₂ := f)
@@ -73,8 +83,8 @@ lemma pullHom_globalSectionsSmul {X Y Y' : Scheme.{u}} {M : X.Modules} (f : Y �
       Iso.inv_hom_id_assoc]
   exact key ((pullbackComp g f).app M) ((pullbackCongr hgf).app M) _
 
-/-- Restricting a morphism `φ` composed with multiplication by a global function `r` gives the
-restriction of `φ` composed with multiplication by the pullback of `r`. -/
+/-- Restricting a morphism {lean}`φ` composed with multiplication by a global function {lean}`r`
+gives the restriction of {lean}`φ` composed with multiplication by the pullback of {lean}`r`. -/
 lemma pullHom_globalSectionsSmul_comp {X X' Y Y' : Scheme.{u}} {M : X.Modules} {N : X'.Modules}
     {f : Y ⟶ X} {f' : Y ⟶ X'} (r : Γ(Y, ⊤)) (φ : (pullback f).obj M ⟶ (pullback f').obj N)
     (g : Y' ⟶ Y) (gf : Y' ⟶ X) (gf' : Y' ⟶ X') (hgf : g ≫ f = gf) (hgf' : g ≫ f' = gf') :
@@ -86,8 +96,8 @@ lemma pullHom_globalSectionsSmul_comp {X X' Y Y' : Scheme.{u}} {M : X.Modules} {
   (Pseudofunctor.pullHom_comp _ _ g gf gf gf' hgf hgf hgf').trans
     (congrArg (· ≫ _) (pullHom_globalSectionsSmul f r g gf hgf))
 
-/-- Restricting a morphism `φ` followed by the pullback of a morphism `ψ` gives the restriction of
-`φ` followed by the pullback of `ψ`. -/
+/-- Restricting a morphism {lean}`φ` followed by the pullback of a morphism {lean}`ψ` gives the
+restriction of {lean}`φ` followed by the pullback of {lean}`ψ`. -/
 lemma pullHom_comp_pullback_map {X X' Y Y' : Scheme.{u}} {M : X.Modules} {N N' : X'.Modules}
     {f : Y ⟶ X} {f' : Y ⟶ X'} (φ : (pullback f).obj M ⟶ (pullback f').obj N) (ψ : N ⟶ N')
     (g : Y' ⟶ Y) (gf : Y' ⟶ X) (gf' : Y' ⟶ X') (hgf : g ≫ f = gf) (hgf' : g ≫ f' = gf') :
@@ -99,9 +109,9 @@ lemma pullHom_comp_pullback_map {X X' Y Y' : Scheme.{u}} {M : X.Modules} {N N' :
     (f₁ := f) (f₂ := f') (f₃ := f') φ ((pullback f').map ψ) g gf gf' gf' hgf hgf' hgf').trans
       (congrArg (_ ≫ ·) (Pseudofunctor.pullHom_map (F := modulesPseudofunctor) ψ f' g gf' hgf'))
 
-/-- If the restrictions of `φ : f₁^* M ⟶ f₂^* M` along `g` and then along `g'` compose to its
-restriction along `g''`, as in a cocycle condition, then on sections applying the first two
-restrictions in turn is applying the third. -/
+/-- If the restrictions of $`\varphi : f_1^* M \to f_2^* M` along {lean}`g` and then along
+{lean}`g'` compose to its restriction along {lean}`g''`, as in a cocycle condition, then on sections
+applying the first two restrictions in turn is applying the third. -/
 lemma modulesPullHom_app_modulesPullHom_app_of_comp_eq {Y Z T : Scheme.{u}} {f₁ f₂ : Y ⟶ Z}
     {M : Z.Modules} (φ : (pullback f₁).obj M ⟶ (pullback f₂).obj M)
     {g g' g'' : T ⟶ Y} {gf₁ gf gf₂ : T ⟶ Z} {h₁ : g ≫ f₁ = gf₁} {h₂ : g ≫ f₂ = gf}
@@ -118,8 +128,8 @@ lemma modulesPullHom_app_modulesPullHom_app_of_comp_eq {Y Z T : Scheme.{u}} {f�
   -- morphisms of sheaves of modules.
   rfl
 
-/-- If the restriction of `φ : f₁^* M ⟶ f₂^* M` along `g` is the identity, as in a unit
-condition, then it acts as the identity on sections. -/
+/-- If the restriction of $`\varphi : f_1^* M \to f_2^* M` along {lean}`g` is the identity, as in a
+unit condition, then it acts as the identity on sections. -/
 lemma modulesPullHom_app_of_eq_id {Y Z T : Scheme.{u}} {f₁ f₂ : Y ⟶ Z} {M : Z.Modules}
     (φ : (pullback f₁).obj M ⟶ (pullback f₂).obj M) {g : T ⟶ Y} {gf : T ⟶ Z}
     {h₁ : g ≫ f₁ = gf} {h₂ : g ≫ f₂ = gf}
@@ -132,8 +142,9 @@ lemma modulesPullHom_app_of_eq_id {Y Z T : Scheme.{u}} {f₁ f₂ : Y ⟶ Z} {M 
   rfl
 
 open MonoidalCategory in
-/-- Restricting the identification `f₁^* 𝒪 ≅ 𝒪 ≅ f₂^* 𝒪` of two pullbacks of the structure sheaf
-along `g` gives the identification `gf₁^* 𝒪 ≅ 𝒪 ≅ gf₂^* 𝒪`. -/
+/-- Restricting the identification $`f_1^* \mathcal{O} \cong \mathcal{O} \cong f_2^* \mathcal{O}` of
+two pullbacks of the structure sheaf along {lean}`g` gives the identification
+$`gf_1^* \mathcal{O} \cong \mathcal{O} \cong gf_2^* \mathcal{O}`. -/
 lemma pullHom_pullbackObjUnitIso {X₁ X₂ Y Y' : Scheme.{u}} (f₁ : Y ⟶ X₁) (f₂ : Y ⟶ X₂)
     (g : Y' ⟶ Y) (gf₁ : Y' ⟶ X₁) (gf₂ : Y' ⟶ X₂) (hgf₁ : g ≫ f₁ = gf₁) (hgf₂ : g ≫ f₂ = gf₂) :
     pullHom (F := modulesPseudofunctor) (M₁ := (𝟙_ X₁.Modules)) (M₂ := (𝟙_ X₂.Modules))
@@ -151,9 +162,9 @@ lemma pullHom_pullbackObjUnitIso {X₁ X₂ Y Y' : Scheme.{u}} (f₁ : Y ⟶ X�
   -- categories of `modulesPseudofunctor`, which is by definition that of `Y'.Modules`.
   rfl
 
-/-- The identifications `r^* 𝒪 ≅ 𝒪 ≅ b^* 𝒪` of two pullbacks of the structure sheaf satisfy the
-cocycle condition: restricting along `d₁` and then along `d₂` composes to restricting along `d₀`,
-whenever the endpoints match. -/
+/-- The identifications $`r^* \mathcal{O} \cong \mathcal{O} \cong b^* \mathcal{O}` of two pullbacks
+of the structure sheaf satisfy the cocycle condition: restricting along {lean}`d₁` and then along
+{lean}`d₂` composes to restricting along {lean}`d₀`, whenever the endpoints match. -/
 lemma pullHom_pullbackObjUnitIso_comp_pullHom {Y Z T : Scheme.{u}} (r b : Y ⟶ Z)
     (d₁ d₂ d₀ : T ⟶ Y) (A B C : T ⟶ Z) (h₁ : d₁ ≫ r = A) (h₂ : d₁ ≫ b = B) (h₃ : d₂ ≫ r = B)
     (h₄ : d₂ ≫ b = C) (h₅ : d₀ ≫ r = A) (h₆ : d₀ ≫ b = C) :
@@ -168,9 +179,9 @@ lemma pullHom_pullbackObjUnitIso_comp_pullHom {Y Z T : Scheme.{u}} (r b : Y ⟶ 
   exact (Category.assoc _ _ _).trans (congrArg _ (Iso.inv_hom_id_assoc _ _))
 
 open Functor.LaxMonoidal Functor.OplaxMonoidal MonoidalCategory in
-/-- Restriction commutes with tensor products: restricting `φ₁ ⊗ φ₂`, read through the tensor
-comparisons `f^* (M₁ ⊗ M₂) ≅ f^* M₁ ⊗ f^* M₂` of the strong monoidal pullback, gives the tensor
-product of the restrictions of `φ₁` and `φ₂`. -/
+/-- Restriction commutes with tensor products: restricting $`\varphi_1 \otimes \varphi_2`, read
+through the tensor comparisons $`f^* (M_1 \otimes M_2) \cong f^* M_1 \otimes f^* M_2` of the strong
+monoidal pullback, gives the tensor product of the restrictions of {lean}`φ₁` and {lean}`φ₂`. -/
 lemma pullHom_δ_comp_tensorHom_comp_μ {X X' Y Y' : Scheme.{u}} {M₁ M₂ : X.Modules}
     {N₁ N₂ : X'.Modules} {f : Y ⟶ X} {f' : Y ⟶ X'}
     (φ₁ : (pullback f).obj M₁ ⟶ (pullback f').obj N₁)
@@ -284,7 +295,7 @@ namespace TauCeti.AlgebraicGeometry
 /-! ### Multiplication by functions on quasi-coherent modules -/
 
 /-- Multiplication by a global function on a quasi-coherent module, as a morphism in the
-categories of the pseudofunctor `qcohPseudofunctor`. -/
+categories of the pseudofunctor {name}`qcohPseudofunctor`. -/
 noncomputable abbrev qcohSmul {Y : Scheme.{u}} (M : qcohPseudofunctor.obj (.mk (op Y)))
     (r : Γ(Y, ⊤)) : M ⟶ M :=
   ObjectProperty.homMk (globalSectionsSmul (M : QuasicoherentSheaf Y).obj r)
@@ -312,7 +323,8 @@ lemma qcohSmul_mul {Y : Scheme.{u}} (M : qcohPseudofunctor.obj (.mk (op Y))) (r 
     qcohSmul M (r * s) = qcohSmul M r ≫ qcohSmul M s :=
   ObjectProperty.hom_ext _ ((congrArg _ (mul_comm r s)).trans (globalSectionsSmul_mul _ s r))
 
-/-- Restricting multiplication by `r` on a pullback along `g` is multiplication by `g^♯ r`. -/
+/-- Restricting multiplication by {lean}`r` on a pullback along {lean}`g` is multiplication by
+$`g^\sharp r`. -/
 lemma pullHom_qcohSmul {X₁ Y Y' : Scheme.{u}} {M : qcohPseudofunctor.obj (.mk (op X₁))}
     {f₁ : Y ⟶ X₁} (r : Γ(Y, ⊤)) (g : Y' ⟶ Y) (gf₁ : Y' ⟶ X₁) (hgf₁ : g ≫ f₁ = gf₁) :
     pullHom (qcohSmul ((qcohPseudofunctor.map f₁.op.toLoc).toFunctor.obj M) r) g gf₁ gf₁ hgf₁
@@ -321,8 +333,8 @@ lemma pullHom_qcohSmul {X₁ Y Y' : Scheme.{u}} {M : qcohPseudofunctor.obj (.mk 
   rw [qcohPseudofunctor_pullHom_hom]
   exact pullHom_globalSectionsSmul f₁ r g gf₁ hgf₁
 
-/-- Restricting `φ` composed with multiplication by `r` gives the restriction of `φ` composed with
-multiplication by the pullback of `r`. -/
+/-- Restricting {lean}`φ` composed with multiplication by {lean}`r` gives the restriction of
+{lean}`φ` composed with multiplication by the pullback of {lean}`r`. -/
 lemma pullHom_qcohSmul_comp {X₁ X₂ Y Y' : Scheme.{u}}
     {M₁ : qcohPseudofunctor.obj (.mk (op X₁))} {M₂ : qcohPseudofunctor.obj (.mk (op X₂))}
     {f₁ : Y ⟶ X₁} {f₂ : Y ⟶ X₂} (r : Γ(Y, ⊤))

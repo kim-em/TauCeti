@@ -11,29 +11,32 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Int.MulEqTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Proper subgraphs of `(-2)`-indices in a numerical type
+# Proper subgraphs of $`(-2)`-indices in a numerical type
 
-A `(-2)`-index of a numerical type is a component `i` with `gᵢ = 0` and `aᵢᵢ = -2wᵢ`. The
-connected configurations of `(-2)`-indices that can occur as proper subsets of the components
+A $`(-2)`-index of a numerical type is a component $`i` with $`g_i = 0` and $`a_{ii} = -2w_i`. The
+connected configurations of $`(-2)`-indices that can occur as proper subsets of the components
 of a numerical type form a short explicit list, of Dynkin-diagram shape
 ([Stacks, Section 0C7L](https://stacks.math.columbia.edu/tag/0C7L)). This classification is
-what bounds the multiplicities along chains of `(-2)`-indices in a minimal numerical type, and
+what bounds the multiplicities along chains of $`(-2)`-indices in a minimal numerical type, and
 hence its Picard group.
 
 This file classifies the configurations on two, three, four, and five components. If a numerical
-type has
-more than two components and two `(-2)`-indices `i` and `j` meet, then up to swapping `i` and `j`,
+type has more than two components and two $`(-2)`-indices $`i` and $`j` meet, then up to swapping
+$`i` and $`j`,
 
-`(wᵢ, wⱼ, aᵢⱼ) = (w, w, w)`, `(w, 2w, 2w)` or `(w, 3w, 3w)`
+$`(w_i, w_j, a_{ij}) = (w, w, w)`, $`(w, 2w, 2w)` or $`(w, 3w, 3w)`
 
-for some positive integer `w` ([Stacks, Tag 0C7M](https://stacks.math.columbia.edu/tag/0C7M)). If
-a numerical type has more than three components and two distinct `(-2)`-indices `i` and `k` both
-meet a `(-2)`-index `j`, then `i` and `k` do not meet, so that the configuration is a chain, and
+for some positive integer $`w` ([Stacks, Tag 0C7M](https://stacks.math.columbia.edu/tag/0C7M)). If
+a numerical type has more than three components and two distinct $`(-2)`-indices $`i` and $`k` both
+meet a $`(-2)`-index $`j`, then $`i` and $`k` do not meet, so that the configuration is a chain, and
 up to reversing it
 
-`(wᵢ, wⱼ, wₖ, aᵢⱼ, aⱼₖ) = (w, w, w, w, w)`, `(w, w, 2w, w, 2w)` or `(2w, 2w, w, 2w, 2w)`
+$`(w_i, w_j, w_k, a_{ij}, a_{jk}) = (w, w, w, w, w)`, $`(w, w, 2w, w, 2w)` or $`(2w, 2w, w, 2w, 2w)`
 
 ([Stacks, Tag 0C7R](https://stacks.math.columbia.edu/tag/0C7R)).
 
@@ -45,8 +48,8 @@ On five components a chain has only three unoriented weight patterns: all five w
 four equal weights together with, at one end of the chain, their double or their half
 ([Stacks, Tag 0C82](https://stacks.math.columbia.edu/tag/0C82)). In particular a double edge can
 occur only at an end, so the two middle edges are simply laced, and again no intersection outside
-the chain is nonzero: five `(-2)`-indices never form a pentagon. Likewise, a component meeting
-three other `(-2)`-indices cannot meet a fourth one
+the chain is nonzero: five $`(-2)`-indices never form a pentagon. Likewise, a component meeting
+three other $`(-2)`-indices cannot meet a fourth one
 ([Stacks, Lemma 55.5.6](https://stacks.math.columbia.edu/tag/0C86)).
 
 The remaining five-component tree has a chain of length three ending in a fork. All five weights
@@ -58,18 +61,19 @@ where the endpoint may have twice or half the common interior weight. This is th
 the arbitrary-length chain classification of
 [Stacks, Lemma 55.5.8](https://stacks.math.columbia.edu/tag/0C89).
 
-These arguments use only the self-intersections `aᵢᵢ = -2wᵢ`, not the genera. For a pair, negative
-definiteness of the principal `2 × 2` submatrix gives `aᵢⱼ² < 4wᵢwⱼ`, and `lcm(wᵢ, wⱼ) ∣ aᵢⱼ`
-leaves only the three solutions above. For a triple, negative definiteness of the principal
-`3 × 3` submatrix says that
+These arguments use only the self-intersections $`a_{ii} = -2w_i`, not the genera. For a pair,
+negative definiteness of the principal $`2 \times 2` submatrix gives $`a_{ij}^2 < 4w_iw_j`, and
+$`\operatorname{lcm}(w_i, w_j) \mid a_{ij}` leaves only the three solutions above. For a triple,
+negative definiteness of the principal $`3 \times 3` submatrix says that
 
-`p₁q₁ + p₂q₂ + p₃q₃ + q₁q₂p₃ < 4`
+$`p_1q_1 + p_2q_2 + p_3q_3 + q_1q_2p_3 < 4`
 
-where `aᵢⱼ = wᵢp₁ = wⱼq₁`, `aⱼₖ = wⱼp₂ = wₖq₂` and `aᵢₖ = wᵢp₃ = wₖq₃` are the factorisations
-supplied by the divisibility axiom. All four summands are nonnegative integers and the first two
-are positive, so the last two vanish; in particular `aᵢₖ = 0` and `p₁q₁ + p₂q₂ ≤ 3`. The constraints
-`aᵢⱼ mⱼ ≤ 2wᵢ mᵢ` and `aᵢⱼ mᵢ ≤ 2wⱼ mⱼ` on the multiplicities listed alongside the Stacks
-statements are instances of `TauCeti.NumericalType.multiplicity_mul_intersection_le`.
+where $`a_{ij} = w_ip_1 = w_jq_1`, $`a_{jk} = w_jp_2 = w_kq_2` and $`a_{ik} = w_ip_3 = w_kq_3` are
+the factorisations supplied by the divisibility axiom. All four summands are nonnegative integers
+and the first two are positive, so the last two vanish; in particular $`a_{ik} = 0` and
+$`p_1q_1 + p_2q_2 \le 3`. The constraints $`a_{ij} m_j \le 2w_i m_i` and $`a_{ij} m_i \le 2w_j m_j`
+on the multiplicities listed alongside the Stacks statements are instances of
+{name}`TauCeti.NumericalType.multiplicity_mul_intersection_le`.
 
 Beyond four components the principal determinants become unwieldy, and the five-component
 classification instead evaluates the intersection form at an explicit positive integral vector.
@@ -79,35 +83,35 @@ intersection form on the vectors supported on a proper subset of the components 
 
 ## Main results
 
-* `TauCeti.NumericalType.exists_weight_intersection_triple_mem`: the classification of the
-  weights and the intersection number of two meeting `(-2)`-indices.
-* `TauCeti.NumericalType.intersection_eq_max_weight`: two meeting `(-2)`-indices have
+* {forward}`TauCeti.NumericalType.exists_weight_intersection_triple_mem`: the classification of the
+  weights and the intersection number of two meeting $`(-2)`-indices.
+* {forward}`TauCeti.NumericalType.intersection_eq_max_weight`: two meeting $`(-2)`-indices have
   intersection number the larger of their two weights.
-* `TauCeti.NumericalType.exists_genusOneEdgeFactors`: the intersection number of two meeting
-  `(-2)`-indices factors through their two weights by one of the five pairs
-  `IsGenusOneEdgeFactor`.
-* `TauCeti.NumericalType.intersection_eq_zero_of_intersection_pos_of_intersection_pos`: two
-  `(-2)`-indices meeting a common third one do not meet each other.
-* `TauCeti.NumericalType.exists_weight_intersection_quintuple_mem`: the classification of the
-  weights and the intersection numbers of a chain of three `(-2)`-indices.
-* `TauCeti.NumericalType.exists_intersection_ratio_chain_four_mem`: the classification of a chain
-  of four `(-2)`-indices by its normalized adjacent intersection ratios.
-* `TauCeti.NumericalType.exists_weight_intersection_star_four_eq`: the classification of the
-  four-component star.
-* `TauCeti.NumericalType.exists_intersection_ratio_chain_five_mem`: the classification of a chain
-  of five `(-2)`-indices by its normalized adjacent intersection ratios.
-* `TauCeti.NumericalType.intersection_eq_weight_of_chain_five`: the two middle edges of a chain of
-  five `(-2)`-indices are simply laced.
-* `TauCeti.NumericalType.intersection_eq_zero_of_chain_five`: a chain of five `(-2)`-indices does
-  not close up into a pentagon.
-* `TauCeti.NumericalType.intersection_eq_zero_of_star_five`: a `(-2)`-index meeting three others
-  meets no fourth one.
-* `TauCeti.NumericalType.exists_weight_intersection_fork_five_eq`: the five-component fork is
-  simply laced, with equal weights and no additional edges.
-* `TauCeti.NumericalType.intersection_eq_zero_of_chain_six`: a chain of six `(-2)`-indices has no
-  intersections outside its five displayed edges.
-* `TauCeti.NumericalType.exists_intersection_ratio_chain_six_mem`: a six-component chain has at
-  most one nonsimple edge, and only at an end.
+* {forward}`TauCeti.NumericalType.exists_genusOneEdgeFactors`: the intersection number of two
+  meeting $`(-2)`-indices factors through their two weights by one of the five pairs
+  {forward (full := TauCeti.NumericalType.IsGenusOneEdgeFactor)}`IsGenusOneEdgeFactor`.
+* {forward}`TauCeti.NumericalType.intersection_eq_zero_of_intersection_pos_of_intersection_pos`: two
+  $`(-2)`-indices meeting a common third one do not meet each other.
+* {forward}`TauCeti.NumericalType.exists_weight_intersection_quintuple_mem`: the classification of
+  the weights and the intersection numbers of a chain of three $`(-2)`-indices.
+* {forward}`TauCeti.NumericalType.exists_intersection_ratio_chain_four_mem`: the classification of a
+  chain of four $`(-2)`-indices by its normalized adjacent intersection ratios.
+* {forward}`TauCeti.NumericalType.exists_weight_intersection_star_four_eq`: the classification of
+  the four-component star.
+* {forward}`TauCeti.NumericalType.exists_intersection_ratio_chain_five_mem`: the classification of a
+  chain of five $`(-2)`-indices by its normalized adjacent intersection ratios.
+* {forward}`TauCeti.NumericalType.intersection_eq_weight_of_chain_five`: the two middle edges of a
+  chain of five $`(-2)`-indices are simply laced.
+* {forward}`TauCeti.NumericalType.intersection_eq_zero_of_chain_five`: a chain of five
+  $`(-2)`-indices does not close up into a pentagon.
+* {forward}`TauCeti.NumericalType.intersection_eq_zero_of_star_five`: a $`(-2)`-index meeting three
+  others meets no fourth one.
+* {forward}`TauCeti.NumericalType.exists_weight_intersection_fork_five_eq`: the five-component fork
+  is simply laced, with equal weights and no additional edges.
+* {forward}`TauCeti.NumericalType.intersection_eq_zero_of_chain_six`: a chain of six $`(-2)`-indices
+  has no intersections outside its five displayed edges.
+* {forward}`TauCeti.NumericalType.exists_intersection_ratio_chain_six_mem`: a six-component chain
+  has at most one nonsimple edge, and only at an end.
 -/
 
 public section
@@ -120,11 +124,11 @@ universe u
 
 variable (T : NumericalType.{u})
 
-/-- Two meeting components `i` and `j` of self-intersections `aᵢᵢ = -2wᵢ` and `aⱼⱼ = -2wⱼ`, such
-as two `(-2)`-indices, in a numerical type with more than two components have
-`(wᵢ, wⱼ, aᵢⱼ)` equal to `(w, w, w)`, `(w, 2w, 2w)`, `(2w, w, 2w)`, `(w, 3w, 3w)` or
-`(3w, w, 3w)` for some positive integer `w`
-([Stacks, Tag 0C7M](https://stacks.math.columbia.edu/tag/0C7M)). -/
+/-- Two meeting components {lean}`i` and {lean}`j` of self-intersections $`a_{ii} = -2w_i` and
+$`a_{jj} = -2w_j`, such as two $`(-2)`-indices, in a numerical type with more than two components
+have $`(w_i, w_j, a_{ij})` equal to $`(w, w, w)`, $`(w, 2w, 2w)`, $`(2w, w, 2w)`, $`(w, 3w, 3w)` or
+$`(3w, w, 3w)` for some positive integer $`w` ([Stacks, Tag
+0C7M](https://stacks.math.columbia.edu/tag/0C7M)). -/
 theorem exists_weight_intersection_triple_mem (hcard : 2 < Fintype.card T.Component)
     {i j : T.Component} (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
     (hj : T.intersection j j = -(2 * (T.weight j : ℤ))) (hij : 0 < T.intersection i j) :
@@ -156,10 +160,10 @@ theorem exists_weight_intersection_triple_mem (hcard : 2 < Fintype.card T.Compon
     | (refine ⟨T.weight i, ?_⟩; omega)
     | (refine ⟨T.weight j, ?_⟩; omega)
 
-/-- Two meeting components `i` and `j` of self-intersections `aᵢᵢ = -2wᵢ` and `aⱼⱼ = -2wⱼ` in a
-numerical type with more than two components have `aᵢⱼ = max(wᵢ, wⱼ)`. This is the uniform
-reading of the five weight patterns of
-[Stacks, Tag 0C7M](https://stacks.math.columbia.edu/tag/0C7M). -/
+/-- Two meeting components {lean}`i` and {lean}`j` of self-intersections $`a_{ii} = -2w_i` and
+$`a_{jj} = -2w_j` in a numerical type with more than two components have $`a_{ij} = \max(w_i, w_j)`.
+This is the uniform reading of the five weight patterns of [Stacks, Tag
+0C7M](https://stacks.math.columbia.edu/tag/0C7M). -/
 theorem intersection_eq_max_weight (hcard : 2 < Fintype.card T.Component)
     {i j : T.Component} (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
     (hj : T.intersection j j = -(2 * (T.weight j : ℤ))) (hij : 0 < T.intersection i j) :
@@ -170,7 +174,7 @@ theorem intersection_eq_max_weight (hcard : 2 < Fintype.card T.Component)
   rcases hmem with ⟨h₁, h₂, h₃⟩ | ⟨h₁, h₂, h₃⟩ | ⟨h₁, h₂, h₃⟩ | ⟨h₁, h₂, h₃⟩ | ⟨h₁, h₂, h₃⟩ <;>
     rw [h₁, h₂, h₃] <;> omega
 
-/-- The endpoint-factor pairs allowed by the proper two-vertex `(-2)` subgraph classification. -/
+/-- The endpoint-factor pairs allowed by the proper two-vertex $`(-2)` subgraph classification. -/
 def IsGenusOneEdgeFactor (p q : ℤ) : Prop :=
   (p = 1 ∧ q = 1) ∨ (p = 2 ∧ q = 1) ∨ (p = 1 ∧ q = 2) ∨
     (p = 3 ∧ q = 1) ∨ (p = 1 ∧ q = 3)
@@ -183,7 +187,7 @@ theorem isGenusOneEdgeFactor_iff {p q : ℤ} :
         (p = 3 ∧ q = 1) ∨ (p = 1 ∧ q = 3) :=
   Iff.rfl
 
-/-- A positive intersection between two components of self-intersection `-2w` has one of the five
+/-- A positive intersection between two components of self-intersection $`-2w` has one of the five
 endpoint-factor pairs used in the genus-one classification. -/
 theorem exists_genusOneEdgeFactors (hcard : 2 < Fintype.card T.Component)
     {i j : T.Component}
@@ -204,9 +208,9 @@ theorem exists_genusOneEdgeFactors (hcard : 2 < Fintype.card T.Component)
 
 /-! ### Three components -/
 
-/-- The determinant inequality for three distinct components with `aᵢᵢ = -2wᵢ`, divided by
-`2wᵢwⱼwₖ` and written in terms of factorisations `aᵢⱼ = wᵢp₁ = wⱼq₁`, `aⱼₖ = wⱼp₂ = wₖq₂` and
-`aᵢₖ = wᵢp₃ = wₖq₃` of the three intersection numbers. -/
+/-- The determinant inequality for three distinct components with $`a_{ii} = -2w_i`, divided by
+$`2w_iw_jw_k` and written in terms of factorisations $`a_{ij} = w_ip_1 = w_jq_1`,
+$`a_{jk} = w_jp_2 = w_kq_2` and $`a_{ik} = w_ip_3 = w_kq_3` of the three intersection numbers. -/
 private lemma sum_lt_four (hcard : 3 < Fintype.card T.Component) {i j k : T.Component}
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
     (hj : T.intersection j j = -(2 * (T.weight j : ℤ)))
@@ -242,13 +246,13 @@ private lemma sum_lt_four (hcard : 3 < Fintype.card T.Component) {i j k : T.Comp
     (mul_pos (mul_pos hwi hwj) hwk).le
   linarith
 
-/-- Two components of a numerical type with more than three components whose self-intersections
-are `aᵢᵢ = -2wᵢ` and `aₖₖ = -2wₖ`, and which both meet a third component `j` with `aⱼⱼ = -2wⱼ`, do
-not meet each other, and the two factorisations of the two positive intersection numbers satisfy
-`p₁q₁ + p₂q₂ < 4`.
+/-- Two components of a numerical type with more than three components whose self-intersections are
+$`a_{ii} = -2w_i` and $`a_{kk} = -2w_k`, and which both meet a third component {lean}`j` with
+$`a_{jj} = -2w_j`, do not meet each other, and the two factorisations of the two positive
+intersection numbers satisfy $`p_1q_1 + p_2q_2 < 4`.
 
 Both conclusions come from the four-summand inequality above: its first two summands are positive,
-so its last two vanish, which forces `aᵢₖ = 0`. -/
+so its last two vanish, which forces $`a_{ik} = 0`. -/
 private lemma intersection_eq_zero_and_exists_factors (hcard : 3 < Fintype.card T.Component)
     {i j k : T.Component}
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
@@ -287,10 +291,11 @@ private lemma intersection_eq_zero_and_exists_factors (hcard : 3 < Fintype.card 
   exact ⟨haik, p₁, q₁, p₂, q₂, by omega, by omega, by omega, by omega, hp₁, hq₁, hp₂, hq₂,
     by linarith⟩
 
-/-- Two components `i` and `k` of a numerical type with more than three components whose
-self-intersections are `aᵢᵢ = -2wᵢ` and `aₖₖ = -2wₖ`, such as two `(-2)`-indices, and which both
-meet a third component `j` with `aⱼⱼ = -2wⱼ`, do not meet each other: such a configuration is a
-chain, never a triangle ([Stacks, Tag 0C7R](https://stacks.math.columbia.edu/tag/0C7R)). -/
+/-- Two components {lean}`i` and {lean}`k` of a numerical type with more than three components whose
+self-intersections are $`a_{ii} = -2w_i` and $`a_{kk} = -2w_k`, such as two $`(-2)`-indices, and
+which both meet a third component {lean}`j` with $`a_{jj} = -2w_j`, do not meet each other: such a
+configuration is a chain, never a triangle ([Stacks, Tag
+0C7R](https://stacks.math.columbia.edu/tag/0C7R)). -/
 theorem intersection_eq_zero_of_intersection_pos_of_intersection_pos
     (hcard : 3 < Fintype.card T.Component) {i j k : T.Component}
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
@@ -300,14 +305,15 @@ theorem intersection_eq_zero_of_intersection_pos_of_intersection_pos
     T.intersection i k = 0 :=
   (T.intersection_eq_zero_and_exists_factors hcard hi hj hk hik hij hjk).1
 
-/-- Three components `i`, `j`, `k` of self-intersections `aᵢᵢ = -2wᵢ`, `aⱼⱼ = -2wⱼ` and
-`aₖₖ = -2wₖ`, such as three `(-2)`-indices, in a numerical type with more than three components,
-with `i` and `k` distinct and both meeting `j`, have `(wᵢ, wⱼ, wₖ, aᵢⱼ, aⱼₖ)` equal to
-`(w, w, w, w, w)`, `(w, w, 2w, w, 2w)`, `(2w, w, w, 2w, w)`, `(2w, 2w, w, 2w, 2w)` or
-`(w, 2w, 2w, 2w, 2w)` for some positive integer `w`. The first, second and fourth of these are the
-three chains of [Stacks, Tag 0C7R](https://stacks.math.columbia.edu/tag/0C7R), the remaining two
-their reverses. The intersection number `aᵢₖ` of the two ends vanishes by
-`TauCeti.NumericalType.intersection_eq_zero_of_intersection_pos_of_intersection_pos`. -/
+/-- Three components {lean}`i`, {lean}`j`, {lean}`k` of self-intersections $`a_{ii} = -2w_i`,
+$`a_{jj} = -2w_j` and $`a_{kk} = -2w_k`, such as three $`(-2)`-indices, in a numerical type with
+more than three components, with {lean}`i` and {lean}`k` distinct and both meeting {lean}`j`, have
+$`(w_i, w_j, w_k, a_{ij}, a_{jk})` equal to $`(w, w, w, w, w)`, $`(w, w, 2w, w, 2w)`,
+$`(2w, w, w, 2w, w)`, $`(2w, 2w, w, 2w, 2w)` or $`(w, 2w, 2w, 2w, 2w)` for some positive integer
+$`w`. The first, second and fourth of these are the three chains of [Stacks, Tag
+0C7R](https://stacks.math.columbia.edu/tag/0C7R), the remaining two their reverses. The intersection
+number $`a_{ik}` of the two ends vanishes by
+{name}`TauCeti.NumericalType.intersection_eq_zero_of_intersection_pos_of_intersection_pos`. -/
 theorem exists_weight_intersection_quintuple_mem (hcard : 3 < Fintype.card T.Component)
     {i j k : T.Component}
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
@@ -341,10 +347,10 @@ theorem exists_weight_intersection_quintuple_mem (hcard : 3 < Fintype.card T.Com
 
 /-! ### Four components -/
 
-/-- The positive determinant inequality for four distinct components in a cyclic ordering,
-divided by `wᵢwⱼwₖwₗ`. The opposite intersections `aᵢₖ` and `aⱼₗ` vanish, while the four
-remaining off-diagonal intersections are expressed using the divisibility of each row by its
-weight. -/
+/-- The positive determinant inequality for four distinct components in a cyclic ordering, divided
+by $`w_iw_jw_kw_l`. The opposite intersections $`a_{ik}` and $`a_{jl}` vanish, while the four
+remaining off-diagonal intersections are expressed using the divisibility of each row by its weight.
+-/
 private lemma chain_sum_lt_sixteen (hcard : 4 < Fintype.card T.Component)
     {i j k l : T.Component}
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
@@ -462,7 +468,7 @@ private lemma chain_four_factors (hcard : 4 < Fintype.card T.Component)
     hp₂1, hp₂2, hq₂1, hq₂2, hp₃1, hp₃2, hq₃1, hq₃2, hp₁, hq₁, hp₂, hq₂,
     hp₃, hq₃, hquad0⟩
 
-/-- In a chain of four components of self-intersection `-2w`, every nonconsecutive intersection
+/-- In a chain of four components of self-intersection $`-2w`, every nonconsecutive intersection
 vanishes. This is the graph-shape part of
 [Stacks, Lemma 55.5.3](https://stacks.math.columbia.edu/tag/0C7V). -/
 theorem intersection_eq_zero_of_chain_four (hcard : 4 < Fintype.card T.Component)
@@ -478,9 +484,9 @@ theorem intersection_eq_zero_of_chain_four (hcard : 4 < Fintype.card T.Component
   have h := T.chain_four_factors hcard hi hj hk hl hik hjl hij hjk hkl
   exact ⟨h.1, h.2.1, h.2.2.1⟩
 
-/-- For four components in a chain, all of self-intersection `-2w`, the three normalized adjacent
-intersection ratios are `(1, 1, 1)`, `(1, 1, 2)`, `(1, 2, 1)`, or `(2, 1, 1)`. The factors in
-the statement express `aᵢⱼ²/(wᵢwⱼ)` without division and recover the four unoriented weight
+/-- For four components in a chain, all of self-intersection $`-2w`, the three normalized adjacent
+intersection ratios are $`(1, 1, 1)`, $`(1, 1, 2)`, $`(1, 2, 1)`, or $`(2, 1, 1)`. The factors in
+the statement express $`a_{ij}^2/(w_iw_j)` without division and recover the four unoriented weight
 patterns of [Stacks, Lemma 55.5.3](https://stacks.math.columbia.edu/tag/0C7V). -/
 theorem exists_intersection_ratio_chain_four_mem (hcard : 4 < Fintype.card T.Component)
     {i j k l : T.Component}
@@ -509,7 +515,7 @@ theorem exists_intersection_ratio_chain_four_mem (hcard : 4 < Fintype.card T.Com
     interval_cases p₃ <;> interval_cases q₃ <;> norm_num at hdet
   all_goals norm_num
 
-/-- Four components of self-intersection `-2w` forming a three-legged star all have the same
+/-- Four components of self-intersection $`-2w` forming a three-legged star all have the same
 weight, and every displayed intersection equals that weight
 ([Stacks, Lemma 55.5.4](https://stacks.math.columbia.edu/tag/0C80)). -/
 theorem exists_weight_intersection_star_four_eq (hcard : 4 < Fintype.card T.Component)
@@ -575,11 +581,11 @@ theorem exists_weight_intersection_star_four_eq (hcard : 4 < Fintype.card T.Comp
 /-! ### Five components -/
 
 /-- The intersection form of a numerical type at an integral vector supported on five distinct
-components `h`, `i`, `j`, `k`, `l` whose intersection numbers vanish on all nonconsecutive pairs
-of the chain `h - i - j - k - l` except possibly the pair of ends. Retaining the intersection
-number of the two ends lets the statement cover a chain that closes up into a pentagon. The form
-is negative as soon as the first entry is nonzero, since the vector is then nonzero and vanishes
-at a sixth component. -/
+components {lean}`h`, {lean}`i`, {lean}`j`, {lean}`k`, {lean}`l` whose intersection numbers vanish
+on all nonconsecutive pairs of the chain $`h - i - j - k - l` except possibly the pair of ends.
+Retaining the intersection number of the two ends lets the statement cover a chain that closes up
+into a pentagon. The form is negative as soon as the first entry is nonzero, since the vector is
+then nonzero and vanishes at a sixth component. -/
 private lemma chain_five_form_neg (hcard : 5 < Fintype.card T.Component)
     {h i j k l : T.Component}
     (hhi : h ≠ i) (hhj : h ≠ j) (hhk : h ≠ k) (hhl : h ≠ l) (hij : i ≠ j) (hik : i ≠ k)
@@ -600,7 +606,7 @@ private lemma chain_five_form_neg (hcard : 5 < Fintype.card T.Component)
   exact hneg
 
 /-- The intersection form of a numerical type at an integral vector supported on five distinct
-components forming the fork with edges `h - i - j - k` and `j - l` is negative when its first
+components forming the fork with edges $`h - i - j - k` and $`j - l` is negative when its first
 entry is nonzero and the fork is a proper subgraph. -/
 private lemma fork_five_form_neg (hcard : 5 < Fintype.card T.Component)
     {h i j k l : T.Component}
@@ -671,13 +677,13 @@ private lemma chain_five_factors (hcard : 5 < Fintype.card T.Component)
     hp₂1, hp₂2, hq₂1, hq₂2, hp₃1, hp₃2, hq₃1, hq₃2, hp₄1, hp₄2, hq₄1, hq₄2, hp₁, hq₁, hp₂, hq₂,
     hp₃, hq₃, hp₄, hq₄, hdet₁, hdet₂⟩
 
-/-- For five components in a chain, all of self-intersection `-2w`, the four normalized adjacent
-intersection ratios are `(1, 1, 1, 1)`, `(1, 1, 1, 2)` or `(2, 1, 1, 1)`: a double edge occurs
-only at one of the two ends of the chain, and a triple edge not at all. The factors in the
-statement express `aᵢⱼ²/(wᵢwⱼ)` without division, and together with the divisibility of each row
-by its weight they give the weight patterns of
-[Stacks, Lemma 55.5.5](https://stacks.math.columbia.edu/tag/0C82): all five weights equal, or
-four equal weights together with, at one end, their double or their half.
+/-- For five components in a chain, all of self-intersection $`-2w`, the four normalized adjacent
+intersection ratios are $`(1, 1, 1, 1)`, $`(1, 1, 1, 2)` or $`(2, 1, 1, 1)`: a double edge occurs
+only at one of the two ends of the chain, and a triple edge not at all. The factors in the statement
+express $`a_{ij}^2/(w_iw_j)` without division, and together with the divisibility of each row by its
+weight they give the weight patterns of [Stacks, Lemma
+55.5.5](https://stacks.math.columbia.edu/tag/0C82): all five weights equal, or four equal weights
+together with, at one end, their double or their half.
 
 The two windows of four consecutive components leave three further ratio patterns, carrying a
 double edge in the middle of the chain or double edges at both of its ends. Each is ruled out by
@@ -734,7 +740,7 @@ theorem exists_intersection_ratio_chain_five_mem (hcard : 5 < Fintype.card T.Com
       | (exfalso; linarith [key 2 2 2 2 1 (by norm_num)])
       | (exfalso; linarith [key 1 2 2 2 2 one_ne_zero])
 
-/-- In a chain of five components of self-intersection `-2w`, the two middle edges are simply
+/-- In a chain of five components of self-intersection $`-2w`, the two middle edges are simply
 laced: the three middle components share a weight, and it is the intersection number of both
 middle pairs. This is the part of
 [Stacks, Lemma 55.5.5](https://stacks.math.columbia.edu/tag/0C82) common to its three cases, in
@@ -779,7 +785,7 @@ theorem intersection_eq_weight_of_chain_five (hcard : 5 < Fintype.card T.Compone
   rw [hq₃1, mul_one] at hq₃
   exact ⟨hp₂, hq₂, hp₃, hq₃⟩
 
-/-- In a chain of five components of self-intersection `-2w`, every nonconsecutive intersection
+/-- In a chain of five components of self-intersection $`-2w`, every nonconsecutive intersection
 vanishes: in particular the chain does not close up into a pentagon. This is the graph-shape part
 of [Stacks, Lemma 55.5.5](https://stacks.math.columbia.edu/tag/0C82). -/
 theorem intersection_eq_zero_of_chain_five (hcard : 5 < Fintype.card T.Component)
@@ -819,9 +825,9 @@ theorem intersection_eq_zero_of_chain_five (hcard : 5 < Fintype.card T.Component
   linarith [T.chain_five_form_neg hcard hhi' hhj hhk hhl hij' hik hil hjk' hjl hkl'
     hhj0 hhk0 hik0 hil0 hjl0 1 1 1 1 1 one_ne_zero]
 
-/-- A component of self-intersection `-2w` meeting three others of self-intersection `-2w` meets
+/-- A component of self-intersection $`-2w` meeting three others of self-intersection $`-2w` meets
 no fourth such component, in a numerical type with more than five components. In particular, the
-four-legged star does not occur as a proper subgraph of `(-2)`-indices
+four-legged star does not occur as a proper subgraph of $`(-2)`-indices
 ([Stacks, Lemma 55.5.6](https://stacks.math.columbia.edu/tag/0C86)). -/
 theorem intersection_eq_zero_of_star_five (hcard : 5 < Fintype.card T.Component)
     {c₁ c₂ c₃ c₄ c₅ : T.Component}
@@ -857,15 +863,15 @@ theorem intersection_eq_zero_of_star_five (hcard : 5 < Fintype.card T.Component)
   rw [hw, hw₂, hw₃, hw₄, hw₅] at hneg
   linarith
 
-/-- Five components of self-intersection `-2w` in a numerical type with more than five components
+/-- Five components of self-intersection $`-2w` in a numerical type with more than five components
 forming the fork
 
-`h - i - j - k`, with a second leaf `l` at `j`,
+$`h - i - j - k`, with a second leaf {lean}`l` at {lean}`j`,
 
 all have the same weight, every displayed intersection equals that weight, and every other
 intersection vanishes. This is the classification of
 [Stacks, Lemma 55.5.7](https://stacks.math.columbia.edu/tag/0C87). The corresponding inequalities
-on the multiplicities follow from `TauCeti.NumericalType.multiplicity_mul_intersection_le`. -/
+on the multiplicities follow from {name}`TauCeti.NumericalType.multiplicity_mul_intersection_le`. -/
 theorem exists_weight_intersection_fork_five_eq (hcard : 5 < Fintype.card T.Component)
     {h i j k l : T.Component}
     (hh : T.intersection h h = -(2 * (T.weight h : ℤ)))
@@ -934,7 +940,7 @@ theorem exists_weight_intersection_fork_five_eq (hcard : 5 < Fintype.card T.Comp
 
 /-! ### Six components -/
 
-/-- Six components of self-intersection `-2w` forming a chain in a numerical type with more than
+/-- Six components of self-intersection $`-2w` forming a chain in a numerical type with more than
 six components have no additional intersections. This is the graph-shape part of the
 six-component base case for
 [Stacks, Lemma 55.5.8](https://stacks.math.columbia.edu/tag/0C89). -/
@@ -992,7 +998,7 @@ theorem intersection_eq_zero_of_chain_six (hcard : 6 < Fintype.card T.Component)
     linarith
   exact ⟨zgi, zgj, zgk, zgl, zhj, zhk, zhl, zik, zil, zjl⟩
 
-/-- The intersection form of a chain `g - h - i - j - k - l` of six components in a numerical type
+/-- The intersection form of a chain $`g - h - i - j - k - l` of six components in a numerical type
 with more than six components is negative on nonzero vectors once the non-adjacent intersections
 vanish. Since self-intersections are negative, these hypotheses already force the six components
 to be distinct. -/
@@ -1024,8 +1030,8 @@ private theorem chain_six_form_neg (hcard : 6 < Fintype.card T.Component)
   ring_nf at hneg ⊢
   exact hneg
 
-/-- In a chain of six components of self-intersection `-2w` with simple middle edges and
-negative-definite intersection form, the end ratios `p₁ q₁` and `p₅ q₅` are not both `2`. -/
+/-- In a chain of six components of self-intersection $`-2w` with simple middle edges and
+negative-definite intersection form, the end ratios $`p_1 q_1` and $`p_5 q_5` are not both $`2`. -/
 private theorem chain_six_end_ratios_not_both_two
     {g h i j k l : T.Component}
     (hg : T.intersection g g = -(2 * (T.weight g : ℤ)))
@@ -1141,9 +1147,9 @@ private theorem chain_six_factors (hcard : 6 < Fintype.card T.Component)
       aq₂ ap₃ aq₃ ap₄ aq₄ ap₅ aq₅ hmids hform hbad
   · rcases hm₁ with h₁ | h₁ | h₁ <;> rcases hm₂ with h₂ | h₂ | h₂ <;> omega
 
-/-- In a chain of six components of self-intersection `-2w`, all adjacent normalized intersection
+/-- In a chain of six components of self-intersection $`-2w`, all adjacent normalized intersection
 ratios are one except possibly a ratio two at one end. Equivalently, their ratio pattern is
-`(1,1,1,1,1)`, `(2,1,1,1,1)`, or `(1,1,1,1,2)`. This is the numerical classification in the
+$`(1,1,1,1,1)`, $`(2,1,1,1,1)`, or $`(1,1,1,1,2)`. This is the numerical classification in the
 six-component base case for
 [Stacks, Lemma 55.5.8](https://stacks.math.columbia.edu/tag/0C89). -/
 theorem exists_intersection_ratio_chain_six_mem (hcard : 6 < Fintype.card T.Component)

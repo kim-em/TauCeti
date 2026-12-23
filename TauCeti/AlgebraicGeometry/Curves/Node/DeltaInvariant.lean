@@ -25,11 +25,12 @@ set_option doc.verso true
 Let $`X` be a proper nodal curve over a field $`K`, with singular subscheme $`\Sigma`, and let
 $`\nu : X^{\nu} \longrightarrow X` be the blowup of $`\Sigma`, the finite modification separating
 the branches at every node. The *$`\delta`-invariant* of $`X` is $`\delta = \dim_K \Gamma(X, Q)` for
-the cokernel $`Q` of `𝒪_X ⟶ ν_* 𝒪_{X^ν}`; it is the correction term
-$`\chi(\mathcal{O}_{X^{\nu}}) = \chi(\mathcal{O}_X) + \delta` comparing the Euler characteristics of
-$`X` and of $`X^{\nu}`
+the cokernel $`Q` of $`\mathcal{O}_X \longrightarrow \nu_* \mathcal{O}_{X^{\nu}}`; it is the
+correction term $`\chi(\mathcal{O}_{X^{\nu}}) = \chi(\mathcal{O}_X) + \delta` comparing the Euler
+characteristics of $`X` and of $`X^{\nu}`
 ({name}`AlgebraicGeometry.Scheme.Modules.eulerCharBelow_trivial_eq_add_of_isModification`), used in
-the genus formula `AlgebraicGeometry.Scheme.genus_add_card_vertex_dualGraph`.
+the genus formula
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.Node.DualGraph.Genus")}`AlgebraicGeometry.Scheme.genus_add_card_vertex_dualGraph`.
 
 This file proves that $`\delta` is the degree $`\dim_K \Gamma(\Sigma, \mathcal{O}_{\Sigma})` of the
 singular subscheme
@@ -38,7 +39,7 @@ every node contributes the degree of its residue field. The conductor of $`\nu` 
 $`\Sigma` ({name}`AlgebraicGeometry.Scheme.conductor_blowupToBase_singularLocus`), and its inverse
 image cuts out the branch scheme of $`X`, which is finite étale of rank two over $`\Sigma`
 ({name}`AlgebraicGeometry.Scheme.finrank_branchSchemeToSingularLocus`). The conductor count
-`δ + dim_K Γ(Σ, 𝒪_Σ) = dim_K Γ(branches)`
+$`\delta + \dim_K \Gamma(\Sigma, \mathcal{O}_{\Sigma}) = \dim_K \Gamma(\mathrm{branches})`
 ({name}`AlgebraicGeometry.Scheme.Hom.finrank_globalSections_cokernel_add_finrank_conductor`) then
 reads $`\delta + \deg \Sigma = 2 \deg \Sigma`. Over a separably closed field every node is a
 rational point, and $`\delta` is the number of nodes
@@ -74,9 +75,9 @@ variable [IsProper (X ↘ Spec (.of K))]
 
 /-- *The $`\delta`-invariant of a proper nodal curve is the degree of its singular subscheme.* Let
 {lean}`X` be a proper nodal curve over a field {lean}`K`, with singular subscheme $`\Sigma`, and let
-$`Q` be the cokernel of `𝒪_X ⟶ ν_* 𝒪` for the blowup $`\nu` of $`\Sigma`. Then
-$`\dim_K \Gamma(X, Q) = \dim_K \Gamma(\Sigma, \mathcal{O}_{\Sigma})`, the dimension of
-$`\Gamma(\Sigma, \mathcal{O}_{\Sigma})` written as the rank of $`\Sigma` over
+$`Q` be the cokernel of $`\mathcal{O}_X \longrightarrow \nu_* \mathcal{O}` for the blowup $`\nu` of
+$`\Sigma`. Then $`\dim_K \Gamma(X, Q) = \dim_K \Gamma(\Sigma, \mathcal{O}_{\Sigma})`, the dimension
+of $`\Gamma(\Sigma, \mathcal{O}_{\Sigma})` written as the rank of $`\Sigma` over
 $`\operatorname{Spec} K` at its point {lean}`s`. -/
 theorem finrank_globalSections_cokernel_blowupToBase_singularLocus
     (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of K))) (s : Spec (.of K)) :

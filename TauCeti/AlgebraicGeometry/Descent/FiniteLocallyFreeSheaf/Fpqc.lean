@@ -16,6 +16,8 @@ import TauCeti.AlgebraicGeometry.Descent.FiniteLocallyFreeSheaf.Affine
 import TauCeti.AlgebraicGeometry.Sites.BigZariski
 import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
 
+set_option doc.verso true
+
 /-!
 # Fpqc descent of invertible sheaves
 

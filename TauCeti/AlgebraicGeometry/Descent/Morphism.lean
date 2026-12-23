@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.CategoryTheory.EffectiveEpi.Basic
 
+set_option doc.verso true
+
 /-!
 # Factorization of scheme morphisms after flat base change
 

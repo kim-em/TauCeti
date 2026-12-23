@@ -9,61 +9,70 @@ public import TauCeti.AlgebraicGeometry.Curves.Category
 public import TauCeti.AlgebraicGeometry.Curves.Projectivity
 public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Classification
 import TauCeti.CategoryTheory.Equivalence.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular proper and projective curves are anti-equivalent to algebraic function fields
 
-Let `k` be a field. This file proves that the function-field functor
-`X ↦ k(X)` from regular proper curves over `k` (with dominant `k`-morphisms) to algebraic
-function fields of one variable over `k` (with `k`-embeddings) is an anti-equivalence of
-categories. Its inverse is the **model functor**: a function field `F` goes to its two-chart
-model, the normalization of the projective line in `F` glued from the normalizations of `k[x]`
-and `k[x⁻¹]` for a transcendental `x ∈ F` chosen once and for all, and a `k`-embedding
-`φ : F → F'` goes to the unique dominant `k`-morphism of models whose pullback of rational functions
-is `φ` (`TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom`).
+Let $`k` be a field. This file proves that the function-field functor $`X \mapsto k(X)` from regular
+proper curves over $`k` (with dominant $`k`-morphisms) to algebraic function fields of one variable
+over $`k` (with $`k`-embeddings) is an anti-equivalence of categories. Its inverse is the *model
+functor*: a function field $`F` goes to its two-chart model, the normalization of the projective
+line in $`F` glued from the normalizations of $`k[x]` and $`k[x^{-1}]` for a transcendental
+$`x \in F` chosen once and for all, and a $`k`-embedding $`\varphi : F \to F'` goes to the unique
+dominant $`k`-morphism of models whose pullback of rational functions is $`\varphi`
+({name}`TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom`).
 
 The two natural isomorphisms are the ones already constructed object by object:
 
-* the function field of the model of `F` is `F`
-  (`TauCeti.AlgebraicGeometry.twoChartModel.functionFieldEquiv`), naturally in `F` because the
-  pullback along `homOfAlgHom φ` is `φ`;
-* a regular proper curve `X` is the model of its function field
-  (`AlgebraicGeometry.Scheme.isoTwoChartModel`), naturally in `X` because a dominant
-  `k`-morphism into a separated scheme is determined by its pullback of rational functions.
+* the function field of the model of $`F` is $`F`
+  ({name}`TauCeti.AlgebraicGeometry.twoChartModel.functionFieldEquiv`), naturally in $`F` because
+  the pullback along $`\operatorname{homOfAlgHom}(\varphi)` is $`\varphi`;
+* a regular proper curve $`X` is the model of its function field
+  ({name}`AlgebraicGeometry.Scheme.isoTwoChartModel`), naturally in $`X` because a dominant
+  $`k`-morphism into a separated scheme is determined by its pullback of rational functions.
 
 Every regular proper curve is projective
-(`AlgebraicGeometry.Scheme.isProjectiveOver_of_isCurveOver`), so the regular projective curves, a
-full subcategory of the regular proper curves, are all of them. The anti-equivalence therefore also
-holds with regular projective curves on the geometric side, as in Hartshorne's Corollary I.6.12.
+({name}`AlgebraicGeometry.Scheme.isProjectiveOver_of_isCurveOver`), so the regular projective
+curves, a full subcategory of the regular proper curves, are all of them. The anti-equivalence
+therefore also holds with regular projective curves on the geometric side, as in Hartshorne's
+Corollary I.6.12.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.twoChartModelFunctor`: the model functor
-  `F ↦ twoChartModel F`.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.twoChartModelFunctorCompFunctionFieldFunctorIso`:
-  the function field of the model of `F` is `F`, naturally in `F`.
-* `RegularProperCurveCat.idIsoFunctionFieldFunctorCompTwoChartModelFunctor`: a regular proper
-  curve is the model of its function field, naturally in the curve.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.equivFunctionFieldCat`: **the anti-equivalence**
-  `RegularProperCurveCat k ≌ (FunctionFieldCat k)ᵒᵖ`, with functor the function-field functor,
-  inverse the model functor, and the two natural isomorphisms above as counit and unit.
-* `TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat.equivRegularProperCurveCat`: regarding a
-  regular projective curve as a regular proper curve is an equivalence of categories.
-* `TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat.equivFunctionFieldCat`: **the
-  anti-equivalence** `RegularProjectiveCurveCat k ≌ (FunctionFieldCat k)ᵒᵖ` between regular
-  projective curves and algebraic function fields.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProperCurveCat.twoChartModelFunctor`: the model functor
+  $`F \mapsto \operatorname{twoChartModel}(F)`.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProperCurveCat.twoChartModelFunctorCompFunctionFieldFunctorIso`:
+  the function field of the model of $`F` is $`F`, naturally in $`F`.
+* {forward (full := TauCeti.AlgebraicGeometry.RegularProperCurveCat.idIsoFunctionFieldFunctorCompTwoChartModelFunctor)}`RegularProperCurveCat.idIsoFunctionFieldFunctorCompTwoChartModelFunctor`:
+  a regular proper curve is the model of its function field, naturally in the curve.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProperCurveCat.equivFunctionFieldCat`: *the
+  anti-equivalence*
+  $`\operatorname{RegularProperCurveCat}(k) \simeq \operatorname{FunctionFieldCat}(k)^{\mathrm{op}}`,
+  with functor the function-field functor, inverse the model functor, and the two natural
+  isomorphisms above as counit and unit.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat.equivRegularProperCurveCat`:
+  regarding a regular projective curve as a regular proper curve is an equivalence of categories.
+* {forward}`TauCeti.AlgebraicGeometry.RegularProjectiveCurveCat.equivFunctionFieldCat`: *the
+  anti-equivalence*
+  $`\operatorname{RegularProjectiveCurveCat}(k) \simeq \operatorname{FunctionFieldCat}(k)^{\mathrm{op}}`
+  between regular projective curves and algebraic function fields.
 
 ## Main results
 
-* the instances `(functionFieldFunctor k).IsEquivalence`,
-  `(twoChartModelFunctor k).IsEquivalence` and
-  `(RegularProjectiveCurveCat.toRegularProperCurveCat k).IsEquivalence`.
+* the instances
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.RegularProperCurveCat)}`∀ (k : Type*) [Field k], (functionFieldFunctor k).IsEquivalence`,
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.RegularProperCurveCat)}`∀ (k : Type*) [Field k], (twoChartModelFunctor k).IsEquivalence`
+  and
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`∀ (k : Type*) [Field k], (RegularProjectiveCurveCat.toRegularProperCurveCat k).IsEquivalence`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Corollary I.6.12.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford GTM 6, 2002, Section 7.3.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Corollary I.6.12.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford GTM 6, 2002, Section 7.3.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Appendix B.
 -/
 
@@ -79,38 +88,40 @@ namespace RegularProperCurveCat
 
 variable {k : Type u} [Field k]
 
-/-- The transcendental function of `F` from which the model of `F` is built. -/
+/-- The transcendental function of {lean}`F` from which the model of {lean}`F` is built. -/
 noncomputable def modelGenerator (F : FunctionFieldCat k) : F :=
   F.isFunctionField.exists_transcendental.choose
 
-/-- The function `modelGenerator F` is transcendental over `k`. -/
+/-- The function {lean}`modelGenerator F` is transcendental over {lean}`k`. -/
 theorem transcendental_modelGenerator (F : FunctionFieldCat k) :
     Transcendental k (modelGenerator F) :=
   F.isFunctionField.exists_transcendental.choose_spec
 
-/-- The function `modelGenerator F` is nonzero. -/
+/-- The function {lean}`modelGenerator F` is nonzero. -/
 theorem modelGenerator_ne_zero (F : FunctionFieldCat k) : modelGenerator F ≠ 0 :=
   (transcendental_modelGenerator F).ne_zero
 
-/-! The private abbreviations `modelObj` and `modelHom` below are the object and morphism parts
-of `twoChartModelFunctor`, whose `obj` and `map` fields are the same terms, so the two agree by
-`rfl`. The unit, the counit and their naturality proofs go through these abbreviations because
-they are reducible: instance search sees the `k`-algebra and over-`k` instances of
-`twoChartModel` through them, but does not unfold the fields of the functor. Being private, they
-cannot appear in the exposed body of `twoChartModelFunctor` itself. -/
+/-! The private abbreviations {forward}`TauCeti.AlgebraicGeometry.RegularProperCurveCat.modelObj`
+and {forward}`TauCeti.AlgebraicGeometry.RegularProperCurveCat.modelHom` below are the object and
+morphism parts of {forward}`twoChartModelFunctor`, whose {name (full := Prefunctor.obj)}`obj` and
+{attr}`map` fields are the same terms, so the two agree by {name}`rfl`. The unit, the counit and
+their naturality proofs go through these abbreviations because they are reducible: instance search
+sees the $`k`-algebra and over-$`k` instances of {name}`twoChartModel` through them, but does not
+unfold the fields of the functor. Being private, they cannot appear in the exposed body of
+{forward}`twoChartModelFunctor` itself. -/
 
-/-- The two-chart model of `F`, built from the chosen transcendental function, as a regular proper
-curve over `k`. -/
+/-- The two-chart model of {lean}`F`, built from the chosen transcendental function, as a regular
+proper curve over {lean}`k`. -/
 private noncomputable abbrev modelObj (F : FunctionFieldCat k) : RegularProperCurveCat k where
   toScheme := twoChartModel F.isFunctionField (modelGenerator_ne_zero F)
   isCurveOver := twoChartModel.isCurveOver (transcendental_modelGenerator F)
 
-/-- The identification of the function field of the model of `F` with `F`. -/
+/-- The identification of the function field of the model of {lean}`F` with {lean}`F`. -/
 private noncomputable abbrev modelEquiv (F : FunctionFieldCat k) :
     (twoChartModel F.isFunctionField (modelGenerator_ne_zero F)).functionField ≃ₐ[k] F :=
   twoChartModel.functionFieldEquiv (transcendental_modelGenerator F)
 
-/-- The morphism of models induced by a `k`-embedding of function fields. -/
+/-- The morphism of models induced by a {lean}`k`-embedding of function fields. -/
 private noncomputable abbrev modelHom {F G : FunctionFieldCat k} (φ : F ⟶ G) :
     modelObj G ⟶ modelObj F :=
   ⟨twoChartModel.homOfAlgHom F.isFunctionField G.isFunctionField (modelGenerator_ne_zero F)
@@ -118,10 +129,10 @@ private noncomputable abbrev modelHom {F G : FunctionFieldCat k} (φ : F ⟶ G) 
     φ.hom⟩
 
 variable (k) in
-/-- **The model functor**: the contravariant functor from algebraic function fields over `k` to
-regular proper curves over `k` sending `F` to its two-chart model (the normalization of the
-projective line in `F`) and a `k`-embedding `φ : F → F'` to the unique dominant `k`-morphism of
-models whose pullback of rational functions is `φ`. -/
+/-- *The model functor*: the contravariant functor from algebraic function fields over {lean}`k` to
+regular proper curves over {lean}`k` sending $`F` to its two-chart model (the normalization of the
+projective line in $`F`) and a {lean}`k`-embedding $`\varphi : F \to F'` to the unique dominant
+{lean}`k`-morphism of models whose pullback of rational functions is $`\varphi`. -/
 @[expose] noncomputable def twoChartModelFunctor :
     (FunctionFieldCat k)ᵒᵖ ⥤ RegularProperCurveCat k where
   obj F :=
@@ -137,15 +148,16 @@ models whose pullback of rational functions is `φ`. -/
     ext1
     exact (twoChartModel.homOfAlgHom_comp ..).symm
 
-/-- The model functor sends `F` to the two-chart model of `F` built from `modelGenerator F`. -/
+/-- The model functor sends {lean}`F` to the two-chart model of {lean}`F` built from
+{lean}`RegularProperCurveCat.modelGenerator F.unop`. -/
 @[simp]
 lemma twoChartModelFunctor_obj_toScheme (F : (FunctionFieldCat k)ᵒᵖ) :
     ((twoChartModelFunctor k).obj F).toScheme =
       twoChartModel F.unop.isFunctionField (modelGenerator_ne_zero F.unop) :=
   (rfl)
 
-/-- The model functor sends a `k`-embedding `φ` to the morphism of two-chart models induced
-by `φ`. -/
+/-- The model functor sends a {lean}`k`-embedding {lean}`φ` to the morphism of two-chart models
+induced by {lean}`φ`. -/
 lemma twoChartModelFunctor_map_hom {F G : (FunctionFieldCat k)ᵒᵖ} (φ : F ⟶ G) :
     ((twoChartModelFunctor k).map φ).hom =
       twoChartModel.homOfAlgHom G.unop.isFunctionField F.unop.isFunctionField
@@ -153,8 +165,9 @@ lemma twoChartModelFunctor_map_hom {F G : (FunctionFieldCat k)ᵒᵖ} (φ : F �
         (transcendental_modelGenerator G.unop) (transcendental_modelGenerator F.unop) φ.unop.hom :=
   (rfl)
 
-/-- The pullback of rational functions along the morphism of models induced by `φ : G → F` is
-`φ`, read through the identifications of the function fields of the models with `G` and `F`. -/
+/-- The pullback of rational functions along the morphism of models induced by $`\varphi : G \to F`
+is {lean}`φ`, read through the identifications of the function fields of the models with {lean}`G`
+and {lean}`F`. -/
 @[simp]
 lemma functionFieldEquiv_functionFieldMap_twoChartModelFunctor_map
     {F G : (FunctionFieldCat k)ᵒᵖ} (φ : F ⟶ G) (z : G.unop) :
@@ -164,20 +177,21 @@ lemma functionFieldEquiv_functionFieldMap_twoChartModelFunctor_map
       φ.unop.hom z :=
   twoChartModel.functionFieldEquiv_functionFieldMap_homOfAlgHom ..
 
-/-- `functionFieldEquiv_functionFieldMap_twoChartModelFunctor_map`, stated for `modelHom`, the
-reducible form in which instance search finds the instances needed to rewrite with it. -/
+/-- {name}`functionFieldEquiv_functionFieldMap_twoChartModelFunctor_map`, stated for
+{name}`modelHom`, the reducible form in which instance search finds the instances needed to rewrite
+with it. -/
 private lemma functionFieldMap_modelHom {F G : FunctionFieldCat k} (φ : F ⟶ G) (z : F) :
     (modelHom φ).hom.functionFieldMap ((modelEquiv F).symm z) = (modelEquiv G).symm (φ.hom z) :=
   (AlgEquiv.eq_symm_apply _).mpr
     (functionFieldEquiv_functionFieldMap_twoChartModelFunctor_map φ.op z)
 
-/-- The function field of the model of `F` is `F`. -/
+/-- The function field of the model of {lean}`F` is {lean}`F`. -/
 private noncomputable def modelFunctionFieldIso (F : (FunctionFieldCat k)ᵒᵖ) :
     (twoChartModelFunctor k ⋙ functionFieldFunctor k).obj F ≅ F :=
   (FunctionFieldCat.isoMk (modelEquiv F.unop).symm).op
 
 variable (k) in
-/-- The function field of the model of `F` is `F`, naturally in `F`. -/
+/-- The function field of the model of $`F` is $`F`, naturally in $`F`. -/
 noncomputable def twoChartModelFunctorCompFunctionFieldFunctorIso :
     twoChartModelFunctor k ⋙ functionFieldFunctor k ≅ 𝟭 (FunctionFieldCat k)ᵒᵖ :=
   NatIso.ofComponents modelFunctionFieldIso fun φ ↦
@@ -186,9 +200,9 @@ noncomputable def twoChartModelFunctorCompFunctionFieldFunctorIso :
       -- are the two sides of `functionFieldMap_modelHom`.
       (Scheme.Hom.functionFieldAlgHom_apply k _ _).trans (functionFieldMap_modelHom φ.unop z)
 
-/-- The component at `F` of the natural isomorphism
-`twoChartModelFunctorCompFunctionFieldFunctorIso` is the identification of `F` with the function
-field of its model. -/
+/-- The component at {lean}`F` of the natural isomorphism
+{name}`twoChartModelFunctorCompFunctionFieldFunctorIso` is the identification of {lean}`F` with the
+function field of its model. -/
 @[simp]
 lemma twoChartModelFunctorCompFunctionFieldFunctorIso_hom_app (F : (FunctionFieldCat k)ᵒᵖ) :
     (twoChartModelFunctorCompFunctionFieldFunctorIso k).hom.app F =
@@ -199,9 +213,9 @@ lemma twoChartModelFunctorCompFunctionFieldFunctorIso_hom_app (F : (FunctionFiel
           ((twoChartModelFunctor k ⋙ functionFieldFunctor k).obj F).unop).op :=
   (rfl)
 
-/-- The inverse component at `F` of the natural isomorphism
-`twoChartModelFunctorCompFunctionFieldFunctorIso` is the identification of the function field of
-the model of `F` with `F`. -/
+/-- The inverse component at {lean}`F` of the natural isomorphism
+{name}`twoChartModelFunctorCompFunctionFieldFunctorIso` is the identification of the function field
+of the model of {lean}`F` with {lean}`F`. -/
 @[simp]
 lemma twoChartModelFunctorCompFunctionFieldFunctorIso_inv_app (F : (FunctionFieldCat k)ᵒᵖ) :
     (twoChartModelFunctorCompFunctionFieldFunctorIso k).inv.app F =
@@ -212,20 +226,21 @@ lemma twoChartModelFunctorCompFunctionFieldFunctorIso_inv_app (F : (FunctionFiel
           ((𝟭 (FunctionFieldCat k)ᵒᵖ).obj F).unop).op :=
   (rfl)
 
-/-- The function field of a regular proper curve, as an object of `FunctionFieldCat k`. This is
-`((functionFieldFunctor k).obj X).unop` by `rfl`, in the reducible form that instance search needs
-to find the over-`k` instances of the model of `X`. -/
+/-- The function field of a regular proper curve, as an object of {lean}`FunctionFieldCat k`. This
+is {lean}`((functionFieldFunctor k).obj X).unop` by {name}`rfl`, in the reducible form that instance
+search needs to find the over-{lean}`k` instances of the model of {lean}`X`. -/
 private noncomputable abbrev functionFieldObj (X : RegularProperCurveCat k) : FunctionFieldCat k :=
   .of X.toScheme.functionField Scheme.IsCurveOver.isFunctionField
 
-/-- A regular proper curve `X` is the model of its function field. -/
+/-- A regular proper curve {lean}`X` is the model of its function field. -/
 private noncomputable def isoModel (X : RegularProperCurveCat k) :
     X ≅ modelObj (functionFieldObj X) :=
   isoMk (X.toScheme.isoTwoChartModel (modelGenerator_ne_zero (functionFieldObj X))
     (transcendental_modelGenerator (functionFieldObj X)))
 
-/-- The isomorphism `isoModel` is natural: for a dominant `k`-morphism `f : X ⟶ Y`, it intertwines
-`f` with the morphism of models induced by the pullback of rational functions along `f`. -/
+/-- The isomorphism {name}`isoModel` is natural: for a dominant {lean}`k`-morphism
+$`f : X \longrightarrow Y`, it intertwines {lean}`f` with the morphism of models induced by the
+pullback of rational functions along {lean}`f`. -/
 private lemma isoModel_hom_naturality {X Y : RegularProperCurveCat k} (f : X ⟶ Y) :
     f.hom ≫ (isoModel Y).hom.hom = (isoModel X).hom.hom ≫
       (modelHom (FunctionFieldCat.ofHom (f.hom.functionFieldAlgHom k) :
@@ -246,9 +261,9 @@ noncomputable def idIsoFunctionFieldFunctorCompTwoChartModelFunctor :
     𝟭 (RegularProperCurveCat k) ≅ functionFieldFunctor k ⋙ twoChartModelFunctor k :=
   NatIso.ofComponents isoModel fun f ↦ hom_ext (isoModel_hom_naturality f)
 
-/-- The component at `X` of the natural isomorphism
-`idIsoFunctionFieldFunctorCompTwoChartModelFunctor` is the isomorphism of `X` with the two-chart
-model of its function field. -/
+/-- The component at {lean}`X` of the natural isomorphism
+{name}`idIsoFunctionFieldFunctorCompTwoChartModelFunctor` is the isomorphism of {lean}`X` with the
+two-chart model of its function field. -/
 @[simp]
 lemma idIsoFunctionFieldFunctorCompTwoChartModelFunctor_hom_app_hom (X : RegularProperCurveCat k) :
     ((idIsoFunctionFieldFunctorCompTwoChartModelFunctor k).hom.app X).hom =
@@ -258,9 +273,9 @@ lemma idIsoFunctionFieldFunctorCompTwoChartModelFunctor_hom_app_hom (X : Regular
           (.of X.toScheme.functionField Scheme.IsCurveOver.isFunctionField))).hom :=
   (rfl)
 
-/-- The inverse component at `X` of the natural isomorphism
-`idIsoFunctionFieldFunctorCompTwoChartModelFunctor` is the isomorphism of the two-chart model of
-the function field of `X` with `X`. -/
+/-- The inverse component at {lean}`X` of the natural isomorphism
+{name}`idIsoFunctionFieldFunctorCompTwoChartModelFunctor` is the isomorphism of the two-chart model
+of the function field of {lean}`X` with {lean}`X`. -/
 @[simp]
 lemma idIsoFunctionFieldFunctorCompTwoChartModelFunctor_inv_app_hom (X : RegularProperCurveCat k) :
     ((idIsoFunctionFieldFunctorCompTwoChartModelFunctor k).inv.app X).hom =
@@ -270,8 +285,8 @@ lemma idIsoFunctionFieldFunctorCompTwoChartModelFunctor_inv_app_hom (X : Regular
           (.of X.toScheme.functionField Scheme.IsCurveOver.isFunctionField))).inv :=
   (rfl)
 
-/-- The triangle law for the unit `idIsoFunctionFieldFunctorCompTwoChartModelFunctor` and the
-counit `twoChartModelFunctorCompFunctionFieldFunctorIso`. -/
+/-- The triangle law for the unit {name}`idIsoFunctionFieldFunctorCompTwoChartModelFunctor` and the
+counit {name}`twoChartModelFunctorCompFunctionFieldFunctorIso`. -/
 lemma functionFieldFunctor_map_unit_comp_counit (X : RegularProperCurveCat k) :
     (functionFieldFunctor k).map ((idIsoFunctionFieldFunctorCompTwoChartModelFunctor k).hom.app X) ≫
       (twoChartModelFunctorCompFunctionFieldFunctorIso k).hom.app ((functionFieldFunctor k).obj X) =
@@ -284,10 +299,10 @@ lemma functionFieldFunctor_map_unit_comp_counit (X : RegularProperCurveCat k) :
       (Scheme.functionFieldMap_isoTwoChartModel_hom X.toScheme _ _ z)
 
 variable (k) in
-/-- **The anti-equivalence between regular proper curves and algebraic function fields** over a
-field `k`: the function-field functor `X ↦ k(X)` is an equivalence
-`RegularProperCurveCat k ≌ (FunctionFieldCat k)ᵒᵖ` with inverse the model functor
-`F ↦ twoChartModel F`. -/
+/-- *The anti-equivalence between regular proper curves and algebraic function fields* over a
+field {lean}`k`: the function-field functor $`X \mapsto k(X)` is an equivalence
+{lean}`RegularProperCurveCat k ≌ (FunctionFieldCat k)ᵒᵖ` with inverse the model functor
+$`F \mapsto \operatorname{twoChartModel}(F)`. -/
 @[expose] noncomputable def equivFunctionFieldCat :
     RegularProperCurveCat k ≌ (FunctionFieldCat k)ᵒᵖ where
   functor := functionFieldFunctor k
@@ -328,8 +343,8 @@ namespace RegularProjectiveCurveCat
 
 variable {k : Type u} [Field k]
 
-/-- A regular proper curve, as a regular projective curve: it is projective over `k` by
-`AlgebraicGeometry.Scheme.isProjectiveOver_of_isCurveOver`. -/
+/-- A regular proper curve, as a regular projective curve: it is projective over {lean}`k` by
+{name}`AlgebraicGeometry.Scheme.isProjectiveOver_of_isCurveOver`. -/
 @[expose] noncomputable def ofRegularProperCurveCat (X : RegularProperCurveCat k) :
     RegularProjectiveCurveCat k where
   toScheme := X.toScheme
@@ -341,7 +356,7 @@ lemma ofRegularProperCurveCat_toScheme (X : RegularProperCurveCat k) :
   (rfl)
 
 variable (k) in
-/-- **Regular projective curves are regular proper curves**: regarding a regular projective curve
+/-- *Regular projective curves are regular proper curves*: regarding a regular projective curve
 as a regular proper curve is an equivalence of categories, because every regular proper curve is
 projective. -/
 @[expose] noncomputable def equivRegularProperCurveCat :
@@ -384,11 +399,11 @@ instance : (toRegularProperCurveCat k).IsEquivalence :=
   (equivRegularProperCurveCat k).isEquivalence_functor
 
 variable (k) in
-/-- **The anti-equivalence between regular projective curves and algebraic function fields** over
-a field `k`: the functor sending a regular projective curve `X` to its function field `k(X)` and a
-dominant `k`-morphism to the pullback of rational functions along it is an equivalence
-`RegularProjectiveCurveCat k ≌ (FunctionFieldCat k)ᵒᵖ`. Its inverse sends a function field to its
-two-chart model, the normalization of the projective line in it. -/
+/-- *The anti-equivalence between regular projective curves and algebraic function fields* over a
+field {lean}`k`: the functor sending a regular projective curve $`X` to its function field $`k(X)`
+and a dominant {lean}`k`-morphism to the pullback of rational functions along it is an equivalence
+{lean}`RegularProjectiveCurveCat k ≌ (FunctionFieldCat k)ᵒᵖ`. Its inverse sends a function field to
+its two-chart model, the normalization of the projective line in it. -/
 @[expose] noncomputable def equivFunctionFieldCat :
     RegularProjectiveCurveCat k ≌ (FunctionFieldCat k)ᵒᵖ :=
   (equivRegularProperCurveCat k).trans (RegularProperCurveCat.equivFunctionFieldCat k)
@@ -400,7 +415,7 @@ lemma equivFunctionFieldCat_functor_obj (X : RegularProjectiveCurveCat k) :
       op (.of X.toScheme.functionField Scheme.IsCurveOver.isFunctionField) :=
   (rfl)
 
-/-- The anti-equivalence sends a dominant `k`-morphism to the pullback of rational functions
+/-- The anti-equivalence sends a dominant {lean}`k`-morphism to the pullback of rational functions
 along it. -/
 @[simp]
 lemma equivFunctionFieldCat_functor_map_unop_hom {X Y : RegularProjectiveCurveCat k}
@@ -408,8 +423,8 @@ lemma equivFunctionFieldCat_functor_map_unop_hom {X Y : RegularProjectiveCurveCa
     ((equivFunctionFieldCat k).functor.map f).unop.hom = f.hom.hom.functionFieldAlgHom k :=
   (rfl)
 
-/-- The inverse of the anti-equivalence sends a function field `F` to the two-chart model of `F`
-built from `modelGenerator F`. -/
+/-- The inverse of the anti-equivalence sends a function field {lean}`F` to the two-chart model of
+{lean}`F` built from {lean}`RegularProperCurveCat.modelGenerator F.unop`. -/
 @[simp]
 lemma equivFunctionFieldCat_inverse_obj_toScheme (F : (FunctionFieldCat k)ᵒᵖ) :
     ((equivFunctionFieldCat k).inverse.obj F).toScheme =
@@ -417,16 +432,16 @@ lemma equivFunctionFieldCat_inverse_obj_toScheme (F : (FunctionFieldCat k)ᵒᵖ
         (RegularProperCurveCat.modelGenerator_ne_zero F.unop) :=
   (rfl)
 
-/-- The inverse of the anti-equivalence sends a `k`-embedding of function fields to the induced
-dominant `k`-morphism of two-chart models. -/
+/-- The inverse of the anti-equivalence sends a {lean}`k`-embedding of function fields to the
+induced dominant {lean}`k`-morphism of two-chart models. -/
 @[simp]
 lemma equivFunctionFieldCat_inverse_map_hom {F G : (FunctionFieldCat k)ᵒᵖ} (φ : F ⟶ G) :
     ((equivFunctionFieldCat k).inverse.map φ).hom =
       (RegularProperCurveCat.twoChartModelFunctor k).map φ :=
   (rfl)
 
-/-- The unit of the anti-equivalence at `X` is the isomorphism of `X` with the two-chart model of
-its function field. -/
+/-- The unit of the anti-equivalence at {lean}`X` is the isomorphism of {lean}`X` with the two-chart
+model of its function field. -/
 @[simp]
 lemma equivFunctionFieldCat_unitIso_hom_app_hom (X : RegularProjectiveCurveCat k) :
     ((equivFunctionFieldCat k).unitIso.hom.app X).hom =
@@ -438,8 +453,8 @@ lemma equivFunctionFieldCat_unitIso_hom_app_hom (X : RegularProjectiveCurveCat k
     RegularProperCurveCat.equivFunctionFieldCat_unitIso, equivRegularProperCurveCat_inverse_map_hom]
   exact Category.id_comp _
 
-/-- The inverse of the unit of the anti-equivalence at `X` is the isomorphism of the two-chart
-model of the function field of `X` with `X`. -/
+/-- The inverse of the unit of the anti-equivalence at {lean}`X` is the isomorphism of the two-chart
+model of the function field of {lean}`X` with {lean}`X`. -/
 @[simp]
 lemma equivFunctionFieldCat_unitIso_inv_app_hom (X : RegularProjectiveCurveCat k) :
     ((equivFunctionFieldCat k).unitIso.inv.app X).hom =
@@ -451,8 +466,8 @@ lemma equivFunctionFieldCat_unitIso_inv_app_hom (X : RegularProjectiveCurveCat k
     RegularProperCurveCat.equivFunctionFieldCat_unitIso, equivRegularProperCurveCat_inverse_map_hom]
   exact Category.comp_id _
 
-/-- The counit of the anti-equivalence at `F` identifies the function field of the two-chart model
-of `F` with `F`. -/
+/-- The counit of the anti-equivalence at {lean}`F` identifies the function field of the two-chart
+model of {lean}`F` with {lean}`F`. -/
 @[simp]
 lemma equivFunctionFieldCat_counitIso_hom_app (F : (FunctionFieldCat k)ᵒᵖ) :
     (equivFunctionFieldCat k).counitIso.hom.app F =
@@ -464,8 +479,8 @@ lemma equivFunctionFieldCat_counitIso_hom_app (F : (FunctionFieldCat k)ᵒᵖ) :
   refine (congrArg (· ≫ _) ?_).trans (Category.id_comp _)
   exact CategoryTheory.Functor.map_id _ _
 
-/-- The inverse of the counit of the anti-equivalence at `F` identifies `F` with the function
-field of the two-chart model of `F`. -/
+/-- The inverse of the counit of the anti-equivalence at {lean}`F` identifies {lean}`F` with the
+function field of the two-chart model of {lean}`F`. -/
 @[simp]
 lemma equivFunctionFieldCat_counitIso_inv_app (F : (FunctionFieldCat k)ᵒᵖ) :
     (equivFunctionFieldCat k).counitIso.inv.app F =

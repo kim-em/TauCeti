@@ -9,13 +9,15 @@ public import TauCeti.AlgebraicGeometry.Curves.SingularLocus.Basic
 public import TauCeti.RingTheory.Kaehler.UnramifiedBase
 import TauCeti.AlgebraicGeometry.Curves.SingularLocus.Etale
 
+set_option doc.verso true
+
 /-!
 # Independence of the singular locus from an unramified base
 
-Let `X → Spec S → Spec R` be a compatible pair of structure morphisms, with `S/R`
-formally unramified. When both structure morphisms define relative curves, their
-singular ideal sheaves on `X` agree: `Ω[A⁄R] ≃ Ω[A⁄S]` on every affine open of `X`,
-so their first Fitting ideals agree.
+Let $`X \to \operatorname{Spec} S \to \operatorname{Spec} R` be a compatible pair of structure
+morphisms, with $`S/R` formally unramified. When both structure morphisms define relative curves,
+their singular ideal sheaves on $`X` agree: $`\Omega_{A/R} \simeq \Omega_{A/S}` on every affine open
+of $`X`, so their first Fitting ideals agree.
 
 Together with restriction on the source, this comparison identifies singular loci
 computed on overlapping affine base charts. The equality is scheme-theoretic and

@@ -9,36 +9,45 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Cha
 import TauCeti.Data.Fintype.Card.LT
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Forks of `(-2)`-indices of arbitrary length
+# Forks of $`(-2)`-indices of arbitrary length
 
-A fork consists of a chain of at least three components of self-intersection `-2w`, together with
-a distinct extra component of self-intersection `-2w` meeting the component indexed by `t - 2`.
+A fork consists of a chain of at least three components of self-intersection $`-2w`, together with
+a distinct extra component of self-intersection $`-2w` meeting the component indexed by $`t - 2`.
 The extra component meets no other component of the chain.  When the numerical type has components
 outside the fork, every component in the fork has the same weight and the displayed intersections
 equal that weight.  Together with the chain's no-chord theorem, this identifies the induced
 intersection graph with a simply-laced fork.
 
 This is [Stacks, Lemma 55.5.9](https://stacks.math.columbia.edu/tag/0C8D).  It is one of the
-families in the classification of proper connected subgraphs of `(-2)`-indices used to bound the
+families in the classification of proper connected subgraphs of $`(-2)`-indices used to bound the
 multiplicities of a minimal numerical type.  The chain-length-three and chain-length-four cases
 subsumed here are respectively [Stacks, Lemma 55.5.4](https://stacks.math.columbia.edu/tag/0C80)
 and [Stacks, Lemma 55.5.7](https://stacks.math.columbia.edu/tag/0C87).
 
 ## Main results
 
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork`: a chain of length at least three with a
-  distinct extra component of self-intersection `-2w` meeting the component indexed by `t - 2`.
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.branch_intersection_eq_zero`: the extra
-  component meets no other component of the chain, without a properness assumption.
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.exists_weight_intersection_eq`: the
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork`: a chain of length at least three
+  with a distinct extra component of self-intersection $`-2w` meeting the component indexed by
+  $`t - 2`.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.branch_intersection_eq_zero`: the
+  extra component meets no other component of the chain, without a properness assumption.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.exists_weight_intersection_eq`: the
   weights and intersections of a proper fork whose chain has length at least three are all the
   simply-laced ones.
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.fiber_relation` and its row versions
-  `left_fiber_relation`, `interior_fiber_relation`, `fork_fiber_relation`,
-  `right_fiber_relation` and `branch_fiber_relation`: the fibre relations of a fork exhausting a
-  numerical type.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.fiber_relation` and its row
+  versions
+  {forward (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.left_fiber_relation)}`left_fiber_relation`,
+  {forward (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.interior_fiber_relation)}`interior_fiber_relation`,
+  {forward (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.fork_fiber_relation)}`fork_fiber_relation`,
+  {forward (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.right_fiber_relation)}`right_fiber_relation`
+  and
+  {forward (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.branch_fiber_relation)}`branch_fiber_relation`:
+  the fibre relations of a fork exhausting a numerical type.
 -/
 
 public section
@@ -53,16 +62,16 @@ universe u
 
 variable (T : NumericalType.{u})
 
-/-- A chain `c 0 - ... - c (t - 1)` of at least three components of self-intersection `-2w`,
-together with a distinct extra component `branch`, also of self-intersection `-2w`, meeting
-`c (t - 2)`.  The no-extra-intersection theorem shows that `branch` is a leaf. -/
+/-- A chain $`c(0) - \cdots - c(t - 1)` of at least three components of self-intersection $`-2w`,
+together with a distinct extra component {lean}`branch`, also of self-intersection $`-2w`, meeting
+{lean}`c (t - 2)`.  The no-extra-intersection theorem shows that {lean}`branch` is a leaf. -/
 structure IsSelfIntersectionMinusTwoFork (t : ℕ) (c : ℕ → T.Component)
     (branch : T.Component) : Prop extends T.IsSelfIntersectionMinusTwoChain t c where
   /-- The chain contains at least three components. -/
   two_lt : 2 < t
   /-- The extra component is not one of the chain components. -/
   branch_ne : ∀ i < t, branch ≠ c i
-  /-- The extra component has self-intersection `-2w`. -/
+  /-- The extra component has self-intersection $`-2w`. -/
   branch_intersection_self :
     T.intersection branch branch = -(2 * (T.weight branch : ℤ))
   /-- The extra component meets the penultimate chain component. -/
@@ -111,7 +120,7 @@ private lemma chain_branch_last (hf : T.IsSelfIntersectionMinusTwoFork t c branc
       exact hf.toIsSelfIntersectionMinusTwoChain.intersection_succ_pos j hj
 
 /-- The extra leaf of a fork whose chain has length at least three meets no chain component other
-than the one indexed by `t - 2`. -/
+than the one indexed by $`t - 2`. -/
 lemma branch_intersection_eq_zero (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     {i : ℕ} (hi : i < t) (hne : i ≠ t - 2) :
     T.intersection (c i) branch = 0 := by
@@ -136,7 +145,7 @@ lemma branch_intersection_eq_zero (hf : T.IsSelfIntersectionMinusTwoFork t c bra
     rw [hd_lt hi', hd_last] at h
     exact h
 
-/-- On the chain part, sums against `d` and `c` agree. -/
+/-- On the chain part, sums against {lean}`d` and {lean}`c` agree. -/
 private lemma sum_range_intersection_d_eq {t : ℕ} {c d : ℕ → T.Component} (y : ℕ → ℤ)
     (hd_lt : ∀ {i}, i < t → d i = c i) (a : T.Component) :
     (∑ j ∈ range t, T.intersection a (d j) * y j) =
@@ -211,7 +220,7 @@ private lemma affine_next_left_row_nonneg (hf : T.IsSelfIntersectionMinusTwoFork
   rw [hf.branch_intersection_eq_zero (by omega) (by omega), zero_mul, add_zero]
   exact hrow1.ge
 
-/-- The row of the affine fork certificate at the branch point `c (t - 2)` is nonnegative. -/
+/-- The row of the affine fork certificate at the branch point {lean}`c (t - 2)` is nonnegative. -/
 private lemma affine_fork_row_nonneg (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     (ht : 4 < t) {w : ℕ+} (d : ℕ → T.Component)
     (y : ℕ → ℤ) (hd_lt : ∀ {i}, i < t → d i = c i) (hd_t : d t = branch)
@@ -286,9 +295,9 @@ private lemma affine_sum_nonneg (hf : T.IsSelfIntersectionMinusTwoFork t c branc
   exact Eq.ge (affine_interior_sum_eq_zero hf d y hd_lt hd_t hyInterior
     hinterior hedge hi1 hit hic hilast)
 
-/-- If the first chain component has an exceptional weight, there is a positive `α` for which the
-first row of the affine fork certificate vanishes, with `α` times the first intersection number
-equal to `2 * w`. -/
+/-- If the first chain component has an exceptional weight, there is a positive $`\alpha` for which
+the first row of the affine fork certificate vanishes, with $`\alpha` times the first intersection
+number equal to $`2 \cdot w`. -/
 private lemma exists_left_certificate (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     (ht : 4 < t) {w : ℕ+}
     (hinterior : ∀ i, 0 < i → i + 1 < t → (T.weight (c i) : ℤ) = w)
@@ -472,8 +481,8 @@ private theorem exists_weight_intersection_eq_four
 
 /-- A proper fork whose chain has length at least three is simply laced: all its component
 weights agree and each displayed intersection is that common weight.  Together with
-`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.branch_intersection_eq_zero` and
-`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.intersection_eq_zero`, this is the full
+{name}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.branch_intersection_eq_zero` and
+{name}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.intersection_eq_zero`, this is the full
 classification of [Stacks, Lemma 55.5.9](https://stacks.math.columbia.edu/tag/0C8D). -/
 theorem exists_weight_intersection_eq (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     (hcard : t + 1 < Fintype.card T.Component) :
@@ -503,7 +512,7 @@ lemma tail (hf : T.IsSelfIntersectionMinusTwoFork t c branch) (ht : 3 < t) :
     simpa only [ht₂] using hf.branch_intersection_pos
 
 /-- The chain components of a fork together with its extra leaf exhaust a numerical type with
-`t + 1` components. -/
+$`t + 1` components. -/
 lemma insert_image_range_eq_univ (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     (hcard : Fintype.card T.Component = t + 1) :
     insert branch ((range t).image c) = (univ : Finset T.Component) := by
@@ -561,7 +570,7 @@ lemma interior_fiber_relation (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     hf.branch_intersection_eq_zero (by omega) hifork] at h
   linarith
 
-/-- For a fork exhausting a numerical type, the fibre relation at the branch point `c (t - 2)`
+/-- For a fork exhausting a numerical type, the fibre relation at the branch point {lean}`c (t - 2)`
 has its diagonal term, its two chain neighbours and the extra leaf. -/
 lemma fork_fiber_relation (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     (hcard : Fintype.card T.Component = t + 1) :
@@ -603,8 +612,8 @@ lemma branch_fiber_relation (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
 
 end IsSelfIntersectionMinusTwoFork
 
-/-- Every component of a numerical type exhausted by a fork `(c, b)` of chain length `t` is either
-`b` or `c i` for some `i < t`. -/
+/-- Every component of a numerical type exhausted by a fork $`(c, b)` of chain length {lean}`t` is
+either {lean}`b` or $`c(i)` for some $`i < t`. -/
 lemma IsSelfIntersectionMinusTwoFork.eq_or_exists_lt_eq_of_card_eq {t : ℕ} {c : ℕ → T.Component}
     {b : T.Component} (hf : T.IsSelfIntersectionMinusTwoFork t c b)
     (hcard : Fintype.card T.Component = t + 1) (v : T.Component) :

@@ -7,32 +7,37 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Iso
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.DualGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving degree decorations along isomorphisms of dual graphs
 
-An isomorphism `f : G.Iso H` of dual graphs carries a degree decoration of `G` to one of `H`, by
-giving the component `f.vertexEquiv v` the degree of `v`. Since `f` preserves log-canonical
-degrees, the moved decoration has the same total degree and is stable exactly when the original
-one is.
+An isomorphism {forward_lean (ns := TauCeti)}`(f : DualGraph.Iso G H)` of dual graphs carries a
+degree decoration of $`G` to one of $`H`, by giving the component
+{name}`TauCeti.DualGraph.Iso.vertexEquiv` of $`f` applied to $`v` the degree of $`v`. Since $`f`
+preserves log-canonical degrees, the moved decoration has the same total degree and is stable
+exactly when the original one is.
 
 ## Main definitions
 
-* `TauCeti.DualGraph.DegreeDecoration.transport`: the decoration of `H` obtained from a
-  decoration of `G` along `f : G.Iso H`.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.transport`: the decoration of $`H` obtained from a
+  decoration of $`G` along {forward_lean (ns := TauCeti)}`(f : DualGraph.Iso G H)`.
 
 ## Main results
 
-* `TauCeti.DualGraph.DegreeDecoration.eq_transport_iff`: the moved decoration is characterized by
-  its component degrees at the images `f.vertexEquiv v`.
-* `TauCeti.DualGraph.DegreeDecoration.totalDegree_transport`: moving a decoration preserves its
-  total degree.
-* `TauCeti.DualGraph.DegreeDecoration.isStable_transport_iff`: moving a decoration preserves
-  stability.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.eq_transport_iff`: the moved decoration is
+  characterized by its component degrees at the images {name}`TauCeti.DualGraph.Iso.vertexEquiv` of
+  $`f` applied to $`v`.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.totalDegree_transport`: moving a decoration preserves
+  its total degree.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.isStable_transport_iff`: moving a decoration
+  preserves stability.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, Proc. Sympos.
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, Proc. Sympos.
   Pure Math. 62 (1997), Part 2, 45--96, Section 1, on degree-decorated graphs of stable maps.
 -/
 
@@ -51,8 +56,9 @@ universe u u' u'' v
 variable {ι : Type v} {G : DualGraph.{u} ι} {H : DualGraph.{u'} ι} {K : DualGraph.{u''} ι}
   (D : G.DegreeDecoration) (f : G.Iso H)
 
-/-- The decoration of `H` obtained by moving `D` along the isomorphism `f : G.Iso H`: the
-component `f.vertexEquiv v` gets the degree of `v`. -/
+/-- The decoration of {lean}`H` obtained by moving {lean}`D` along the isomorphism
+{lean}`f : G.Iso H`: the component {name}`TauCeti.DualGraph.Iso.vertexEquiv` of $`f` applied to $`v`
+gets the degree of $`v`. -/
 def transport : H.DegreeDecoration :=
   ⟨fun w ↦ D.componentDegree (f.vertexEquiv.symm w)⟩
 
@@ -65,8 +71,8 @@ lemma componentDegree_transport_vertexEquiv (v : G.Vertex) :
     (D.transport f).componentDegree (f.vertexEquiv v) = D.componentDegree v := by
   simp [componentDegree_transport]
 
-/-- A decoration of `H` is the one moved from `D` along `f` exactly when `f` carries each
-component degree of `D` to it. -/
+/-- A decoration of {lean}`H` is the one moved from {lean}`D` along {lean}`f` exactly when {lean}`f`
+carries each component degree of {lean}`D` to it. -/
 theorem eq_transport_iff {D' : H.DegreeDecoration} :
     D' = D.transport f ↔ ∀ v, D'.componentDegree (f.vertexEquiv v) = D.componentDegree v := by
   refine ⟨fun h v ↦ h ▸ D.componentDegree_transport_vertexEquiv f v, fun h ↦ ?_⟩

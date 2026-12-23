@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Closure
 
+set_option doc.verso true
+
 /-!
 # Common refinements of models
 
@@ -19,12 +21,14 @@ If both models are proper, their generic fibre is separated and the common refin
 This gives the common-domination step in comparing regular proper models; no regularity or
 resolution is asserted here.
 
-The construction uses `Model.isPullback_genericι` to identify the generic fibre of the fibre
-product and `Model.closure` for flatness and the generic-fibre identification of the closure.
+The construction uses {name (full := TauCeti.Model.isPullback_genericι)}`Model.isPullback_genericι`
+to identify the generic fibre of the fibre product and
+{name (full := TauCeti.Model.closure)}`Model.closure` for flatness and the generic-fibre
+identification of the closure.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Chapter 10, comparison of models.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Chapter 10, comparison of models.
 * The Stacks Project, Section 55.8, Models, and Lemma 38.32.1 (Tag 0ATU), common refinements
   of compactifications.
 -/

@@ -11,49 +11,53 @@ public import TauCeti.AlgebraicGeometry.Morphisms.IsoLocus
 
 import TauCeti.AlgebraicGeometry.Blowup.Restriction
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized blowups of models of curves
 
-Let `R` be a discrete valuation ring with fraction field `K`, and let `M` be a model over `R` of a
-smooth curve `C` over `K`, with total space `X`. For a point `x` of the special fibre, typically a
-closed point, the **normalized blowup** of `M` in `x` blows up `X` along the closure of `x`, with
-its reduced structure, and then normalizes the result in the generic fibre. It is again a model of
-`C`, proper when `M` is, its total space is normal with finitely many singular points, and when `X`
-is normal the normalized blowup changes nothing away from the closure of `x`.
+Let $`R` be a discrete valuation ring with fraction field $`K`, and let $`M` be a model over $`R` of
+a smooth curve $`C` over $`K`, with total space $`X`. For a point $`x` of the special fibre,
+typically a closed point, the *normalized blowup* of $`M` in $`x` blows up $`X` along the closure of
+$`x`, with its reduced structure, and then normalizes the result in the generic fibre. It is again a
+model of $`C`, proper when $`M` is, its total space is normal with finitely many singular points,
+and when $`X` is normal the normalized blowup changes nothing away from the closure of $`x`.
 
 These are the steps of Lipman's resolution of the singularities of a normal model: starting from a
 normal proper model, repeatedly take normalized blowups in its finitely many singular points until
 the total space is regular. Over an arbitrary, possibly non-excellent, discrete valuation ring each
 step is a model because the generic fibre is smooth
-(`TauCeti.Model.isFinite_fromNormalization_genericι`).
+({name}`TauCeti.Model.isFinite_fromNormalization_genericι`).
 
-Normalizing does nothing over a normal open of `X`
-(`TauCeti.Model.le_isoLocus_fromNormalization_genericι`), so when `X` is normal the normalized
-blowup is the blowup away from the closure of `x`.
+Normalizing does nothing over a normal open of $`X`
+({name}`TauCeti.Model.le_isoLocus_fromNormalization_genericι`), so when $`X` is normal the
+normalized blowup is the blowup away from the closure of $`x`.
 
 ## Main definitions
 
-* `TauCeti.Model.normalizedBlowup M x hx`: the normalized blowup of `M` in a point `x` of the
-  special fibre, as a model of `C`.
-* `TauCeti.Model.normalizedBlowupHom M x hx`: the normalized blowup morphism, as a morphism of
-  models.
+* {forward}`TauCeti.Model.normalizedBlowup` applied to $`M`, $`x` and $`hx`: the normalized blowup
+  of $`M` in a point $`x` of the special fibre, as a model of $`C`.
+* {forward}`TauCeti.Model.normalizedBlowupHom` applied to $`M`, $`x` and $`hx`: the normalized
+  blowup morphism, as a morphism of models.
 
 ## Main results
 
-* `TauCeti.Model.isProper_normalizedBlowup`, `TauCeti.Model.isNormalScheme_normalizedBlowup` and
-  `TauCeti.Model.finite_compl_regularLocus_normalizedBlowup`: a normalized blowup of a proper model
-  is a proper normal model with finitely many singular points.
-* `TauCeti.Model.centre_normalizedBlowupHom_subset`: a normalized blowup of a normal model in `x`
-  is an isomorphism away from the closure of `x`.
+* {forward}`TauCeti.Model.isProper_normalizedBlowup`,
+  {forward}`TauCeti.Model.isNormalScheme_normalizedBlowup` and
+  {forward}`TauCeti.Model.finite_compl_regularLocus_normalizedBlowup`: a normalized blowup of a
+  proper model is a proper normal model with finitely many singular points.
+* {forward}`TauCeti.Model.centre_normalizedBlowupHom_subset`: a normalized blowup of a normal model
+  in $`x` is an isomorphism away from the closure of $`x`.
 
 ## References
 
 * The Stacks Project, Section 54.14 (resolution of two-dimensional schemes by normalized
   blowups, Theorem 0BGP) and Lemma 55.8.3 (0C2U).
-* J. Lipman, *Desingularization of two-dimensional schemes*, Ann. of Math. (2) 107 (1978),
+* J. Lipman, _Desingularization of two-dimensional schemes_, Ann. of Math. (2) 107 (1978),
   151–207.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford University Press, 2002, Section 8.3
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford University Press, 2002, Section 8.3
   (desingularization of arithmetic surfaces).
 -/
 
@@ -94,15 +98,15 @@ lemma disjoint_range_genericι_support_vanishingIdeal (hx : M.toBase x = closedP
 
 variable [SmoothOfRelativeDimension 1 toK]
 
-/-- **The normalized blowup of a model in a point of its special fibre.** For a point `x` of the
-special fibre of a model `M` of a smooth curve, blow up the total space along the closure of `x`,
-with its reduced structure, and normalize the result in the generic fibre. -/
+/-- *The normalized blowup of a model in a point of its special fibre.* For a point {lean}`x` of the
+special fibre of a model {lean}`M` of a smooth curve, blow up the total space along the closure of
+{lean}`x`, with its reduced structure, and normalize the result in the generic fibre. -/
 abbrev normalizedBlowup (x : M.total) (hx : M.toBase x = closedPoint R) : Model R K C toK :=
   (M.blowup (Scheme.IdealSheafData.vanishingIdeal ⟨closure {x}, isClosed_closure⟩)
     (M.disjoint_range_genericι_support_vanishingIdeal hx)).normalization
 
-/-- **The normalized blowup morphism.** The normalization morphism followed by the blowup
-morphism, as a morphism of models from the normalized blowup of `M` to `M`. -/
+/-- *The normalized blowup morphism.* The normalization morphism followed by the blowup
+morphism, as a morphism of models from the normalized blowup of {lean}`M` to {lean}`M`. -/
 def normalizedBlowupHom (x : M.total) (hx : M.toBase x = closedPoint R) :
     M.normalizedBlowup x hx ⟶ M :=
   normalizationHom _ ≫ blowupHom _ _ _
@@ -133,10 +137,10 @@ theorem finite_compl_regularLocus_normalizedBlowup (hx : M.toBase x = closedPoin
     (M.normalizedBlowup x hx).total.regularLocusᶜ.Finite :=
   finite_compl_regularLocus_normalization _
 
-/-- **A normalized blowup of a normal model changes nothing away from its centre.** If the total
-space of `M` is normal, the normalized blowup of `M` in a point `x` of the special fibre is an
-isomorphism over the complement of the closure of `x`; for a closed point `x`, over the complement
-of `x`. -/
+/-- *A normalized blowup of a normal model changes nothing away from its centre.* If the total space
+of {lean}`M` is normal, the normalized blowup of {lean}`M` in a point {lean}`x` of the special fibre
+is an isomorphism over the complement of the closure of {lean}`x`; for a closed point {lean}`x`,
+over the complement of {lean}`x`. -/
 theorem centre_normalizedBlowupHom_subset [IsNormalScheme M.total]
     (hx : M.toBase x = closedPoint R) :
     (M.normalizedBlowupHom x hx).hom.centre ⊆ closure {x} := by

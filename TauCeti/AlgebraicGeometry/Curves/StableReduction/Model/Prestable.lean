@@ -7,35 +7,41 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.Prestable
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nodal and prestable models are detected on two fibres
 
-Let `R` be a discrete valuation ring with fraction field `K` and residue field `k`. Every point of
-`Spec R` is its generic or its closed point, so a flat morphism `X ⟶ Spec R` locally of finite
-presentation is at worst nodal of relative dimension one exactly when its generic fibre
-`X_K ⟶ Spec K` and its special fibre `X_k ⟶ Spec k` are
-(`TauCeti.AlgebraicGeometry.atWorstNodalOfRelativeDimensionOne_iff_genericFiber_and_specialFiber`),
+Let $`R` be a discrete valuation ring with fraction field $`K` and residue field $`k`. Every point
+of $`\operatorname{Spec} R` is its generic or its closed point, so a flat morphism
+$`X \longrightarrow \operatorname{Spec} R` locally of finite presentation is at worst nodal of
+relative dimension one exactly when its generic fibre $`X_K \longrightarrow \operatorname{Spec} K`
+and its special fibre $`X_k \longrightarrow \operatorname{Spec} k` are
+({name}`TauCeti.AlgebraicGeometry.atWorstNodalOfRelativeDimensionOne_iff_genericFiber_and_specialFiber`),
 and similarly for prestable families
-(`TauCeti.AlgebraicGeometry.prestableFamily_iff_genericFiber_and_specialFiber`).
+({name}`TauCeti.AlgebraicGeometry.prestableFamily_iff_genericFiber_and_specialFiber`).
 
-For a model `M` of a curve `C ⟶ Spec K` over `R`, flatness and finite presentation are part of the
-data and the generic fibre is identified with `C`. Hence `M` is a nodal model exactly when `C` is a
-nodal curve and the special fibre of `M` is a nodal curve over `k`, and `M` is a prestable model
-exactly when it is proper and `C` and the special fibre are prestable curves.
+For a model $`M` of a curve $`C \longrightarrow \operatorname{Spec} K` over $`R`, flatness and
+finite presentation are part of the data and the generic fibre is identified with $`C`. Hence $`M`
+is a nodal model exactly when $`C` is a nodal curve and the special fibre of $`M` is a nodal curve
+over $`k`, and $`M` is a prestable model exactly when it is proper and $`C` and the special fibre
+are prestable curves.
 
 ## Main results
 
-* `TauCeti.Model.atWorstNodalOfRelativeDimensionOne_toBase_iff`: a model is at worst nodal exactly
-  when its generic curve and its special fibre are.
-* `TauCeti.Model.prestableFamily_toBase_iff`: a model is prestable exactly when it is proper and
-  its generic curve and its special fibre are prestable.
-* `TauCeti.Model.prestableFamily_toBase_iff_atWorstNodal`: a proper model of a prestable curve is
-  prestable exactly when its special fibre is geometrically connected and at worst nodal.
+* {forward}`TauCeti.Model.atWorstNodalOfRelativeDimensionOne_toBase_iff`: a model is at worst nodal
+  exactly when its generic curve and its special fibre are.
+* {forward}`TauCeti.Model.prestableFamily_toBase_iff`: a model is prestable exactly when it is
+  proper and its generic curve and its special fibre are prestable.
+* {forward}`TauCeti.Model.prestableFamily_toBase_iff_atWorstNodal`: a proper model of a prestable
+  curve is prestable exactly when its special fibre is geometrically connected and at worst nodal.
 
 ## References
 
-* [The Stacks Project, Section 55.18, Semistable reduction](https://stacks.math.columbia.edu/tag/0CDL)
+* [The Stacks Project, Section 55.18, Semistable
+  reduction](https://stacks.math.columbia.edu/tag/0CDL)
 * [The Stacks Project, Lemma 53.20.1, Tag 0C58](https://stacks.math.columbia.edu/tag/0C58)
 -/
 

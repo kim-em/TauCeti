@@ -14,76 +14,85 @@ import Mathlib.Combinatorics.SimpleGraph.Star
 import Mathlib.Tactic.ITauto
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Structural classification of `(-2)`-indices
+# Structural classification of $`(-2)`-indices
 
-Let `S` be a set of components of a numerical type, each of self-intersection `aᵢᵢ = -2wᵢ`, which
-is connected, in the sense that no nonempty proper subset of `S` is disjoint from the rest of
-`S`, and which is a proper subset of the components. This file proves that the configuration
-formed by `S` has Dynkin-diagram shape
-([Stacks, Proposition 55.5.17](https://stacks.math.columbia.edu/tag/0C8Q)): one of the following
-holds.
+Let $`S` be a set of components of a numerical type, each of self-intersection $`a_{ii} = -2w_i`,
+which is connected, in the sense that no nonempty proper subset of $`S` is disjoint from the rest of
+$`S`, and which is a proper subset of the components. This file proves that the configuration formed
+by $`S` has Dynkin-diagram shape ([Stacks, Proposition
+55.5.17](https://stacks.math.columbia.edu/tag/0C8Q)): one of the following holds.
 
-* `S` is the set of components of a chain `c 0 - c 1 - ⋯ - c (t - 1)`
-  (`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain`), the types `A`, `B`, `C`, `F₄` and
-  `G₂`.
-* `S` is the set of components of a fork, a chain of at least three components together with a
-  leaf meeting its penultimate component (`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork`),
-  the type `D`.
-* `S` consists of a chain of five, six or seven components together with a leaf meeting the
-  component `c (t - 3)` and no other component of the chain: the types `E₆`, `E₇` and `E₈`.
+* $`S` is the set of components of a chain $`c 0 - c 1 - \cdots - c (t - 1)`
+  ({name}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain`), the types $`A`, $`B`, $`C`,
+  $`F_4` and $`G_2`.
+* $`S` is the set of components of a fork, a chain of at least three components together with a leaf
+  meeting its penultimate component ({name}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork`),
+  the type $`D`.
+* $`S` consists of a chain of five, six or seven components together with a leaf meeting the
+  component $`c(t - 3)` and no other component of the chain: the types $`E_6`, $`E_7` and $`E_8`.
 
-Since the exceptional sets have at most eight elements, a connected proper set of at least nine
-such components is a chain or a fork. The
-weights and intersection numbers of each shape are determined by the classifications already
-available: `IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end` for chains,
-`IsSelfIntersectionMinusTwoFork.exists_weight_intersection_eq` for forks, and
-`exists_weight_intersection_branch_six_eq`, `exists_weight_intersection_branch_seven_eq` and
-`IsSelfIntersectionMinusTwoChain.exists_weight_intersection_branch_eight_eq` for the exceptional
-types. This is the input for the bound on the multiplicities of a minimal numerical type in
-[Stacks, Lemma 55.7.3](https://stacks.math.columbia.edu/tag/0C9W), where a maximal connected set
-of `(-2)`-indices is either small or a chain or a fork, the two shapes treated in
-`TauCeti/AlgebraicGeometry/Curves/StableReduction/NumericalType/MultiplicityBound.lean`.
+Since the exceptional sets have at most eight elements, a connected proper set of at least nine such
+components is a chain or a fork. The weights and intersection numbers of each shape are determined
+by the classifications already available:
+{name (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end)}`IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end`
+for chains,
+{name (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.exists_weight_intersection_eq)}`IsSelfIntersectionMinusTwoFork.exists_weight_intersection_eq`
+for forks, and
+{name (full := TauCeti.NumericalType.exists_weight_intersection_branch_six_eq)}`exists_weight_intersection_branch_six_eq`,
+{name (full := TauCeti.NumericalType.exists_weight_intersection_branch_seven_eq)}`exists_weight_intersection_branch_seven_eq`
+and
+{name (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.exists_weight_intersection_branch_eight_eq)}`IsSelfIntersectionMinusTwoChain.exists_weight_intersection_branch_eight_eq`
+for the exceptional types. This is the input for the bound on the multiplicities of a minimal
+numerical type in [Stacks, Lemma 55.7.3](https://stacks.math.columbia.edu/tag/0C9W), where a maximal
+connected set of $`(-2)`-indices is either small or a chain or a fork, the two shapes treated in
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.MultiplicityBound`.
 
 ## Main results
 
-* `TauCeti.NumericalType.exists_chain_or_fork_or_exceptional`: the classification above.
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.card_ne_add_one_of_branch_two`: the
-  exceptional configuration of `5 ≤ t ≤ 7` chain components with a leaf at `c 2` cannot exhaust a
-  numerical type.
-* `TauCeti.NumericalType.topologicalGenus_pos_or_exists_chain_or_fork_or_star_or_affine` and
-  `TauCeti.NumericalType.exists_chain_or_fork_or_star_or_affine_of_topologicalGenus_eq_zero`:
-  classification when every component has self-intersection `-2w`, without requiring a proper
-  subset. These supply the structural part of the minimal genus-one classification
-  ([Stacks, Lemma 55.6.2](https://stacks.math.columbia.edu/tag/0C8T)).
+* {forward}`TauCeti.NumericalType.exists_chain_or_fork_or_exceptional`: the classification above.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.card_ne_add_one_of_branch_two`:
+  the exceptional configuration of $`5 \le t \le 7` chain components with a leaf at $`c(2)` cannot
+  exhaust a numerical type.
+* {forward}`TauCeti.NumericalType.topologicalGenus_pos_or_exists_chain_or_fork_or_star_or_affine`
+  and
+  {forward}`TauCeti.NumericalType.exists_chain_or_fork_or_star_or_affine_of_topologicalGenus_eq_zero`:
+  classification when every component has self-intersection $`-2w`, without requiring a proper
+  subset. These supply the structural part of the minimal genus-one classification ([Stacks, Lemma
+  55.6.2](https://stacks.math.columbia.edu/tag/0C8T)).
 
 ## Exhaustive configurations
 
-Let `T` be a numerical type in which every component has self-intersection `aᵢᵢ = -2wᵢ`. Starting
-from a longest chain `c 0 - c 1 - ⋯ - c (t - 1)` of components, there are three possibilities for
-the set `A` of components in the chain:
+Let $`T` be a numerical type in which every component has self-intersection $`a_{ii} = -2w_i`.
+Starting from a longest chain $`c 0 - c 1 - \cdots - c (t - 1)` of components, there are three
+possibilities for the set $`A` of components in the chain:
 
-* `A` is the whole component set. Any chord other than `c 0 - c (t - 1)` would bound a proper
-  subchain whose ends meet, which `IsSelfIntersectionMinusTwoChain.intersection_eq_zero` excludes.
-  If `c 0` and `c (t - 1)` meet and `t ≥ 3`, every vertex has at least two neighbours, so the
-  topological genus is positive and the cycle classification applies; otherwise `c` is an
-  exhaustive chordless path.
-* `A` together with a single component `x` outside `A` is the whole component set. By maximality of
-  `c`, `x` only meets the interior subchain `c 1, …, c (t - 2)`, which is at least two components
-  shorter than `T`, so `x` meets a unique component `c r` (`0 < r` and `r + 1 < t`). When `r = 1`
-  or `r = t - 2`, `(c, x)` is an exhaustive fork. Otherwise, after orienting `c` so that
-  `2 ≤ r` and `2r + 1 ≤ t`, `r ≥ 3` gives the affine `E₇` configuration, `r = 2` with `t ≥ 8`
-  gives the affine `E₈` configuration, and `r = 2` with `5 ≤ t ≤ 7` is excluded by the fibre
-  relations because the proper five-component subfork and the proper chain fix the weights while the
-  multiplicities have no positive kernel solution.
-* There is a further component `y` outside `insert x A` meeting `insert x A`. If `y` meets `x`,
-  maximality of `c` gives at least two chain components on each side of `c r`, producing the
-  affine `E₆` configuration. If `y` meets `c r`, `c r` has four neighbours `c (r - 1)`,
-  `c (r + 1)`, `x` and `y`, producing the four-leaf star (affine `D₄`). If `y` meets `c s` with
-  `r ≠ s`, the subchain between `r - 1` and `s + 1` with leaves `x` and `y` is a double fork,
-  which `IsSelfIntersectionMinusTwoFork.not_oppositeFork` forces to exhaust `T`, producing the
-  affine `D` configuration.
+* $`A` is the whole component set. Any chord other than $`c(0) - c(t - 1)` would bound a proper
+  subchain whose ends meet, which
+  {name (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.intersection_eq_zero)}`IsSelfIntersectionMinusTwoChain.intersection_eq_zero`
+  excludes. If $`c(0)` and $`c(t - 1)` meet and $`t \ge 3`, every vertex has at least two
+  neighbours, so the topological genus is positive and the cycle classification applies; otherwise
+  $`c` is an exhaustive chordless path.
+* $`A` together with a single component $`x` outside $`A` is the whole component set. By maximality
+  of $`c`, $`x` only meets the interior subchain $`c 1, \ldots, c (t - 2)`, which is at least two
+  components shorter than $`T`, so $`x` meets a unique component $`c(r)` ($`0 < r` and
+  $`r + 1 < t`). When $`r = 1` or $`r = t - 2`, $`(c, x)` is an exhaustive fork. Otherwise, after
+  orienting $`c` so that $`2 \le r` and $`2r + 1 \le t`, $`r \ge 3` gives the affine $`E_7`
+  configuration, $`r = 2` with $`t \ge 8` gives the affine $`E_8` configuration, and $`r = 2` with
+  $`5 \le t \le 7` is excluded by the fibre relations because the proper five-component subfork and
+  the proper chain fix the weights while the multiplicities have no positive kernel solution.
+* There is a further component $`y` outside $`A \cup \{x\}` meeting $`A \cup \{x\}`. If $`y` meets
+  $`x`, maximality of $`c` gives at least two chain components on each side of $`c(r)`, producing
+  the affine $`E_6` configuration. If $`y` meets $`c(r)`, $`c(r)` has four neighbours $`c(r - 1)`,
+  $`c(r + 1)`, $`x` and $`y`, producing the four-leaf star (affine $`D_4`). If $`y` meets $`c(s)`
+  with $`r \ne s`, the subchain between $`r - 1` and $`s + 1` with leaves $`x` and $`y` is a double
+  fork, which
+  {name (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.not_oppositeFork)}`IsSelfIntersectionMinusTwoFork.not_oppositeFork`
+  forces to exhaust $`T`, producing the affine $`D` configuration.
 
 -/
 
@@ -134,9 +143,9 @@ private lemma false_of_two_leaves (hc : T.IsSelfIntersectionMinusTwoChain t c)
     · exact ⟨hd.reverse, by omega, fun i hi ↦ hx_ne _ (by omega), hx_self, by
         simpa [show r - 1 + 1 = r by omega] using hx⟩
 
-/-- A leaf meeting a chain at the position `r`, with `2 ≤ r` and at least `r` further
-components after position `r`, can only sit at position `2` of a chain of at most seven
-components: otherwise the chain and the leaf contain an affine `E₇` or `E₈` diagram. -/
+/-- A leaf meeting a chain at the position {lean}`r`, with $`2 \le r` and at least {lean}`r` further
+components after position {lean}`r`, can only sit at position $`2` of a chain of at most seven
+components: otherwise the chain and the leaf contain an affine $`E_7` or $`E_8` diagram. -/
 private lemma eq_two_and_le_seven (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcard : t + 1 < Fintype.card T.Component) {x : T.Component} (hx_ne : ∀ i < t, x ≠ c i)
     (hx_self : T.intersection x x = -(2 * (T.weight x : ℤ))) {r : ℕ} (hr : 2 ≤ r)
@@ -155,10 +164,10 @@ private lemma eq_two_and_le_seven (hc : T.IsSelfIntersectionMinusTwoChain t c)
   exact (hc.mono (s := 8) (by omega)).reverse.not_affineE8 (by omega)
     (fun i hi ↦ hx_ne _ (by omega)) hx_self (by simpa using hx)
 
-/-- A leaf `x` meeting a chain at the position `r`, with at least two components of the chain on
-either side, meets no further component `y` outside the chain, provided the numerical type has a
-component besides `x`, `y` and those of the chain: `c (r - 2), …, c (r + 2)`, `x`, `y` would be an
-affine `E₆` diagram. -/
+/-- A leaf {lean}`x` meeting a chain at the position {lean}`r`, with at least two components of the
+chain on either side, meets no further component {lean}`y` outside the chain, provided the numerical
+type has a component besides {lean}`x`, {lean}`y` and those of the chain:
+$`c (r - 2), \ldots, c (r + 2)`, {lean}`x`, {lean}`y` would be an affine $`E_6` diagram. -/
 private lemma intersection_eq_zero_of_leaf (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcard : t + 2 < Fintype.card T.Component) {x y : T.Component} (hxy : x ≠ y)
     (hx_ne : ∀ i < t, x ≠ c i) (hy_ne : ∀ i < t, y ≠ c i)
@@ -177,8 +186,8 @@ private lemma intersection_eq_zero_of_leaf (hc : T.IsSelfIntersectionMinusTwoCha
 
 variable {S : Finset T.Component}
 
-/-- A component of `S` outside a longest chain in `S` does not meet the first component of the
-chain, since prepending it would give a longer chain. -/
+/-- A component of {lean}`S` outside a longest chain in {lean}`S` does not meet the first component
+of the chain, since prepending it would give a longer chain. -/
 private lemma not_intersection_pos_zero (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcS : ∀ i < t, c i ∈ S)
     (hmax : ∀ t' c', T.IsSelfIntersectionMinusTwoChain t' c' → (∀ i < t', c' i ∈ S) → t' ≤ t)
@@ -194,8 +203,8 @@ private lemma not_intersection_pos_zero (hc : T.IsSelfIntersectionMinusTwoChain 
     fun i hi ↦ by split_ifs; exacts [hxS, hcS _ (by omega)]
   omega
 
-/-- A component of `S` outside a longest chain in `S` can only meet interior components of the
-chain. -/
+/-- A component of {lean}`S` outside a longest chain in {lean}`S` can only meet interior components
+of the chain. -/
 lemma pos_and_lt_of_intersection_pos (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcS : ∀ i < t, c i ∈ S)
     (hmax : ∀ t' c', T.IsSelfIntersectionMinusTwoChain t' c' → (∀ i < t', c' i ∈ S) → t' ≤ t)
@@ -209,9 +218,9 @@ lemma pos_and_lt_of_intersection_pos (hc : T.IsSelfIntersectionMinusTwoChain t c
   -- The first position of the reversed chain is the original last position `r`.
   simpa [show t - 1 = r by omega] using hx
 
-/-- A component of `S` outside a longest chain in `S` meets at most one component of the chain:
-it can only meet the interior subchain `c 1, …, c (t - 2)`, which has at least two fewer
-components than the numerical type. -/
+/-- A component of {lean}`S` outside a longest chain in {lean}`S` meets at most one component of the
+chain: it can only meet the interior subchain $`c 1, \ldots, c (t - 2)`, which has at least two
+fewer components than the numerical type. -/
 lemma intersection_eq_zero_of_ne_of_intersection_pos (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcS : ∀ i < t, c i ∈ S)
     (hmax : ∀ t' c', T.IsSelfIntersectionMinusTwoChain t' c' → (∀ i < t', c' i ∈ S) → t' ≤ t)
@@ -259,9 +268,9 @@ lemma two_le_of_intersection_pos (hc : T.IsSelfIntersectionMinusTwoChain t c)
     fun i hi ↦ by split_ifs; exacts [hyS, hxS, hcS _ (by omega)]
   omega
 
-/-- The fibre relation of a numerical type exhausted by a chain `c` and one further component
-`x`: the multiplicities of the chain and of `x` are annihilated by every row of the intersection
-matrix. -/
+/-- The fibre relation of a numerical type exhausted by a chain {lean}`c` and one further component
+{lean}`x`: the multiplicities of the chain and of {lean}`x` are annihilated by every row of the
+intersection matrix. -/
 private lemma sum_range_intersection_mul_multiplicity_add_eq_zero
     (hc : T.IsSelfIntersectionMinusTwoChain t c) {x : T.Component}
     (hx_ne : ∀ i < t, x ≠ c i) (hcard : Fintype.card T.Component = t + 1) (z : T.Component) :
@@ -271,7 +280,8 @@ private lemma sum_range_intersection_mul_multiplicity_add_eq_zero
     (S := {x}) (fun i hi h ↦ hx_ne i hi (mem_singleton.mp h).symm)
     (by simpa using hcard) z
 
-/-- Fibre relation at the leaf `x` attached at `c 2` of an exhaustive chain with a leaf. -/
+/-- Fibre relation at the leaf {lean}`x` attached at {lean}`c 2` of an exhaustive chain with a leaf.
+-/
 private lemma multiplicity_eq_two_mul_of_branch_two
     (hc : T.IsSelfIntersectionMinusTwoChain t c) (ht : 3 ≤ t) {x : T.Component}
     (hx_ne : ∀ i < t, x ≠ c i) (hx_self : T.intersection x x = -(2 * (T.weight x : ℤ)))
@@ -285,9 +295,9 @@ private lemma multiplicity_eq_two_mul_of_branch_two
     T.intersection_comm x (c 2), h2x, hx_self, hwx] at h
   exact mul_left_cancel₀ hw_ne (by linear_combination h)
 
-/-- For an exhaustive chain `c` with one extra component `x` not meeting `c 0`, where every chain
-component except the last has weight `w`, the fibre relation at `c 0` gives
-`m (c 1) = 2 * m (c 0)`. -/
+/-- For an exhaustive chain {lean}`c` with one extra component {lean}`x` not meeting {lean}`c 0`,
+where every chain component except the last has weight {lean}`w`, the fibre relation at {lean}`c 0`
+gives $`m(c(1)) = 2 \cdot m(c(0))`. -/
 private lemma multiplicity_eq_two_mul_of_left_end
     (hc : T.IsSelfIntersectionMinusTwoChain t c) (ht : 5 ≤ t) {x : T.Component}
     (hx_ne : ∀ i < t, x ≠ c i) (hcard : Fintype.card T.Component = t + 1) {w : ℤ}
@@ -303,10 +313,10 @@ private lemma multiplicity_eq_two_mul_of_left_end
     hw 0 (by omega), hedge, hx0, zero_mul, add_zero] at h
   exact mul_left_cancel₀ hw_ne (by linear_combination h)
 
-/-- A chain `c 0, …, c (t - 1)` of length `5 ≤ t ≤ 7` together with a single leaf `x` at `c 2`
-cannot exhaust a numerical type: the five-component subfork on `c 0, c 1, c 2, c 3, x` and the
-chain classification fix all weights below `t - 1`, and the resulting fibre relations on the
-multiplicities are incompatible at the right end of the chain. -/
+/-- A chain $`c 0, \ldots, c (t - 1)` of length $`5 \le t \le 7` together with a single leaf
+{lean}`x` at {lean}`c 2` cannot exhaust a numerical type: the five-component subfork on
+$`c(0), c(1), c(2), c(3), x` and the chain classification fix all weights below $`t - 1`, and the
+resulting fibre relations on the multiplicities are incompatible at the right end of the chain. -/
 lemma card_ne_add_one_of_branch_two (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (ht5 : 5 ≤ t) (ht7 : t ≤ 7) {x : T.Component}
     (hx_self : T.intersection x x = -(2 * (T.weight x : ℤ)))
@@ -367,10 +377,12 @@ lemma card_ne_add_one_of_branch_two (hc : T.IsSelfIntersectionMinusTwoChain t c)
     norm_num only at h4 h5 hendRel
     omega
 
-/-- A component `x` outside a longest chain `c` in `S`, attached to the interior position `r`,
-and a further component `y` meeting `b`, where `b` is `x` or a chain component: either `x` has at
-least two chain components on either side and `b = x`, or `y` meets a chain component `c s` at an
-interior position `s` and `b = c s`. -/
+/-- A component {lean}`x` outside a longest chain {lean}`c` in {lean}`S`, attached to the interior
+position {lean}`r`, and a further component {lean}`y` meeting {lean}`b`, where {lean}`b` is
+{lean}`x` or a chain component: either {lean}`x` has at least two chain components on either side
+and $`b = x`, or {lean}`y` meets a chain component $`c(s)` at an interior position $`s` and
+$`b = c(s)`.
+-/
 private lemma two_le_or_exists_leaf_position (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcS : ∀ i < t, c i ∈ S)
     (hmax : ∀ t' c', T.IsSelfIntersectionMinusTwoChain t' c' → (∀ i < t', c' i ∈ S) → t' ≤ t)
@@ -393,9 +405,9 @@ private lemma two_le_or_exists_leaf_position (hc : T.IsSelfIntersectionMinusTwoC
   · obtain ⟨hs0, hst⟩ := hc.pos_and_lt_of_intersection_pos hcS hmax hyS hy_ne hy_self hs hby
     exact .inr ⟨s, hs0, hst, rfl⟩
 
-/-- A leaf `x` attached at the interior position `r` of a chain `c` is a fork in one of the two
-orientations of the chain, or sits at a position `p` with `2 ≤ p` and `2 * p + 1 ≤ t`, namely `r`
-itself or the reflected position `t - 1 - r`. -/
+/-- A leaf {lean}`x` attached at the interior position {lean}`r` of a chain {lean}`c` is a fork in
+one of the two orientations of the chain, or sits at a position $`p` with $`2 \le p` and
+$`2 \cdot p + 1 \le t`, namely {lean}`r` itself or the reflected position $`t - 1 - r`. -/
 private lemma isFork_or_two_le_of_leaf (hc : T.IsSelfIntersectionMinusTwoChain t c)
     {x : T.Component} (hx_ne : ∀ i < t, x ≠ c i)
     (hx_self : T.intersection x x = -(2 * (T.weight x : ℤ))) {r : ℕ} (hr0 : 0 < r)
@@ -416,9 +428,10 @@ private lemma isFork_or_two_le_of_leaf (hc : T.IsSelfIntersectionMinusTwoChain t
   · have hreverse : t - 1 - (t - 1 - r) = r := by omega
     exact .inr (.inr (.inr ⟨by omega, by omega, by simpa [hreverse] using hpos⟩))
 
-/-- In a connected proper set `S` of `(-2)`-indices, a longest chain `c` together with a component
-`x` of `S` outside it, attached at the interior position `r`, exhausts `S`: a further component
-would give a four-legged star, a chain with leaves at both ends, or an affine `E₆` diagram. -/
+/-- In a connected proper set {lean}`S` of $`(-2)`-indices, a longest chain {lean}`c` together with
+a component {lean}`x` of {lean}`S` outside it, attached at the interior position {lean}`r`, exhausts
+{lean}`S`: a further component would give a four-legged star, a chain with leaves at both ends, or
+an affine $`E_6` diagram. -/
 private lemma insert_eq_of_connected (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcS : ∀ i < t, c i ∈ S)
     (hmax : ∀ t' c', T.IsSelfIntersectionMinusTwoChain t' c' → (∀ i < t', c' i ∈ S) → t' ≤ t)
@@ -463,9 +476,9 @@ private lemma insert_eq_of_connected (hc : T.IsSelfIntersectionMinusTwoChain t c
         hpos hby
     · exact hc.false_of_two_leaves hcard₂ hyx hy_ne hx_ne hy_self hx_self hs0 hsr hrt hby hpos
 
-/-- If a chain `c` and a single leaf `x` at the interior position `r` exhaust `S`, then `S` is a
-fork, or a chain of length `5` to `7` with a leaf at `c (t - 3)`, with the chain read in the
-appropriate direction. -/
+/-- If a chain {lean}`c` and a single leaf {lean}`x` at the interior position {lean}`r` exhaust
+{lean}`S`, then {lean}`S` is a fork, or a chain of length $`5` to $`7` with a leaf at
+{lean}`c (t - 3)`, with the chain read in the appropriate direction. -/
 private lemma exists_fork_or_exceptional_of_insert_eq
     (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcard₁ : t + 1 < Fintype.card T.Component) {x : T.Component}
@@ -514,13 +527,13 @@ end IsSelfIntersectionMinusTwoChain
 -- `S` is the chain together with at most one leaf. A leaf at the second or penultimate component
 -- gives a fork, and the affine `E₇` and `E₈` diagrams (Stacks, Lemmas 55.5.15 and 55.5.16)
 -- confine every other position of the leaf to the exceptional types.
-/-- **Classification of connected proper sets of `(-2)`-indices.** Let `S` be a proper subset of
-the components of a numerical type, each of self-intersection `-2w`, which is connected: every
-nonempty proper subset of `S` meets a component of `S` outside it. Then `S` is the set of
-components of a chain, or of a fork, or of a chain of five, six or seven components together with
-a leaf meeting `c (t - 3)` and no other component of the chain. These are the Dynkin diagrams of
-types `A` (with `B`, `C`, `F₄` and `G₂`), `D` and `E₆`, `E₇`, `E₈`
-([Stacks, Proposition 55.5.17](https://stacks.math.columbia.edu/tag/0C8Q)). -/
+/-- *Classification of connected proper sets of $`(-2)`-indices.* Let {lean}`S` be a proper subset
+of the components of a numerical type, each of self-intersection $`-2w`, which is connected: every
+nonempty proper subset of {lean}`S` meets a component of {lean}`S` outside it. Then {lean}`S` is the
+set of components of a chain, or of a fork, or of a chain of five, six or seven components together
+with a leaf meeting $`c(t - 3)` and no other component of the chain. These are the Dynkin diagrams
+of types $`A` (with $`B`, $`C`, $`F_4` and $`G_2`), $`D` and $`E_6`, $`E_7`, $`E_8` ([Stacks,
+Proposition 55.5.17](https://stacks.math.columbia.edu/tag/0C8Q)). -/
 theorem exists_chain_or_fork_or_exceptional {S : Finset T.Component}
     (hS : ∀ i ∈ S, T.intersection i i = -(2 * (T.weight i : ℤ)))
     (hcard : #S < Fintype.card T.Component)
@@ -573,7 +586,7 @@ namespace IsSelfIntersectionMinusTwoChain
 
 variable {t : ℕ} {c : ℕ → T.Component}
 
-/-! ### Exhibiting star and affine `E` configurations -/
+/-! ### Exhibiting star and affine $`E` configurations -/
 
 /-- A chain and an injective family outside it give an injective map from their disjoint sum. -/
 private lemma injective_sumElim (hc : T.IsSelfIntersectionMinusTwoChain t c)
@@ -626,8 +639,9 @@ private lemma exists_graph_map_sumElim (hc : T.IsSelfIntersectionMinusTwoChain t
   exact T.intersection_pos_of_adj_of_forall_lt
     (fun u v huv huv_adj ↦ hc.intersection_pos_sumElim b (p u) (p v) (h u v huv huv_adj)) hij
 
-/-- A chain component `c r` (`0 < r` and `r + 1 < t`) meeting two distinct components `x` and `y`
-outside the chain forms a four-leaf star with leaves `c (r - 1)`, `c (r + 1)`, `x` and `y`. -/
+/-- A chain component {lean}`c r` ($`0 < r` and $`r + 1 < t`) meeting two distinct components
+{lean}`x` and {lean}`y` outside the chain forms a four-leaf star with leaves {lean}`c (r - 1)`,
+{lean}`c (r + 1)`, {lean}`x` and {lean}`y`. -/
 private lemma exists_fourLeafStar (hc : T.IsSelfIntersectionMinusTwoChain t c) {r : ℕ}
     (hr0 : 0 < r) (hrt : r + 1 < t) {x y : T.Component} (hxy : x ≠ y)
     (hx_ne : ∀ i < t, x ≠ c i) (hy_ne : ∀ i < t, y ≠ c i)
@@ -653,8 +667,9 @@ private lemma exists_fourLeafStar (hc : T.IsSelfIntersectionMinusTwoChain t c) {
   exact ⟨l 0, fun i ↦ l i.succ, hl.comp (Fin.succ_injective 4),
     fun i ↦ hadj 0 i.succ (SimpleGraph.starGraph_center_adj (Fin.succ_ne_zero i).symm)⟩
 
-/-- A chain component `c r` (`2 ≤ r` and `r + 3 ≤ t`) meeting `x` outside the chain, which in turn
-meets `y` outside the chain, produces the seven-component affine `E₆` configuration. -/
+/-- A chain component {lean}`c r` ($`2 \le r` and $`r + 3 \le t`) meeting {lean}`x` outside the
+chain, which in turn meets {lean}`y` outside the chain, produces the seven-component affine $`E_6`
+configuration. -/
 private lemma exists_affineE6 (hc : T.IsSelfIntersectionMinusTwoChain t c) {r : ℕ}
     (hr : 2 ≤ r) (hrt : r + 3 ≤ t) {x y : T.Component} (hxy : x ≠ y)
     (hx_ne : ∀ i < t, x ≠ c i) (hy_ne : ∀ i < t, y ≠ c i)
@@ -680,8 +695,8 @@ private lemma exists_affineE6 (hc : T.IsSelfIntersectionMinusTwoChain t c) {r : 
   all_goals simp [p]
   all_goals omega
 
-/-- A chain component `c r` (`3 ≤ r` and `r + 4 ≤ t`) meeting `x` outside the chain produces the
-eight-component affine `E₇` configuration. -/
+/-- A chain component {lean}`c r` ($`3 \le r` and $`r + 4 \le t`) meeting {lean}`x` outside the
+chain produces the eight-component affine $`E_7` configuration. -/
 private lemma exists_affineE7 (hc : T.IsSelfIntersectionMinusTwoChain t c) {r : ℕ}
     (hr : 3 ≤ r) (hrt : r + 4 ≤ t) {x : T.Component} (hx_ne : ∀ i < t, x ≠ c i)
     (hx : 0 < T.intersection (c r) x) :
@@ -709,8 +724,8 @@ private lemma exists_affineE7 (hc : T.IsSelfIntersectionMinusTwoChain t c) {r : 
   all_goals simp [p]
   all_goals omega
 
-/-- A chain `c 0, …, c (t - 1)` of length `8 ≤ t` with a leaf `x` outside the chain meeting `c 2`
-produces the nine-component affine `E₈` configuration. -/
+/-- A chain $`c 0, \ldots, c (t - 1)` of length $`8 \le t` with a leaf {lean}`x` outside the chain
+meeting {lean}`c 2` produces the nine-component affine $`E_8` configuration. -/
 private lemma exists_affineE8 (hc : T.IsSelfIntersectionMinusTwoChain t c) (ht : 8 ≤ t)
     {x : T.Component} (hx_ne : ∀ i < t, x ≠ c i) (hx : 0 < T.intersection (c 2) x) :
     ∃ l : Fin 9 → T.Component, Function.Injective l ∧
@@ -738,10 +753,10 @@ private lemma exists_affineE8 (hc : T.IsSelfIntersectionMinusTwoChain t c) (ht :
   all_goals simp [p]
   omega
 
-/-- Two distinct leaves `x` and `y` outside a chain `c` meeting interior chain components `c r`
-and `c s` (`0 < r ≤ s` and `s + 1 < t`) either sit at the same component (forming a four-leaf
-star) or sit at `c 1` and `c (t - 2)` of a chain of length `t ≥ 4` with `Fintype.card = t + 2`
-(forming an exhaustive double fork). -/
+/-- Two distinct leaves {lean}`x` and {lean}`y` outside a chain {lean}`c` meeting interior chain
+components {lean}`c r` and {lean}`c s` ($`0 < r \le s` and $`s + 1 < t`) either sit at the same
+component (forming a four-leaf star) or sit at {lean}`c 1` and {lean}`c (t - 2)` of a chain of
+length $`t \ge 4` with {lean}`Fintype.card = t + 2` (forming an exhaustive double fork). -/
 private lemma exists_fourLeafStar_or_doubleFork (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcard : t + 2 ≤ Fintype.card T.Component) {x y : T.Component} (hxy : x ≠ y)
     (hx_ne : ∀ i < t, x ≠ c i) (hy_ne : ∀ i < t, y ≠ c i)
@@ -770,8 +785,9 @@ private lemma exists_fourLeafStar_or_doubleFork (hc : T.IsSelfIntersectionMinusT
       hrf.not_oppositeFork hlf (by omega)
     exact .inr ⟨s - r + 3, fun k ↦ c (r - 1 + k), x, y, by omega, by omega, hrf, hlf⟩
 
-/-- An exhaustive configuration consisting of a chain `c` and a single leaf `x` at `c r`
-(`2 ≤ r` and `2 * r + 1 ≤ t`) is either an affine `E₇` or an affine `E₈` configuration. -/
+/-- An exhaustive configuration consisting of a chain {lean}`c` and a single leaf {lean}`x` at
+{lean}`c r` ($`2 \le r` and $`2 \cdot r + 1 \le t`) is either an affine $`E_7` or an affine $`E_8`
+configuration. -/
 private lemma exists_affineE7_or_affineE8_of_card_eq_succ
     (hc : T.IsSelfIntersectionMinusTwoChain t c) (hcard : Fintype.card T.Component = t + 1)
     {x : T.Component} (hx_ne : ∀ i < t, x ≠ c i)
@@ -790,8 +806,8 @@ private lemma exists_affineE7_or_affineE8_of_card_eq_succ
   · exact (hc.card_ne_add_one_of_branch_two (by omega) (by omega)
       hx_self hx hx_zero hcard).elim
 
-/-- If a chain `c` exhausts a numerical type with at least two components, then either the
-topological genus is positive or `c` is a chordless chain. -/
+/-- If a chain {lean}`c` exhausts a numerical type with at least two components, then either the
+topological genus is positive or {lean}`c` is a chordless chain. -/
 private lemma topologicalGenus_pos_or_chain_of_card_eq
     (hc : T.IsSelfIntersectionMinusTwoChain t c) (h2 : 1 < Fintype.card T.Component)
     (hcard : Fintype.card T.Component = t) :
@@ -805,8 +821,8 @@ private lemma topologicalGenus_pos_or_chain_of_card_eq
     have hle : T.intersection (c 0) (c (t - 1)) ≤ 0 := not_lt.mp fun h ↦ hends ⟨ht2, h⟩
     exact le_antisymm hle (T.offDiagonal_nonneg _ _ (hc.ne (by omega) (by omega) (by omega)))
 
-/-- An exhaustive configuration consisting of a chain `c` and a single leaf `x` at the interior
-component `c r` is a fork, an affine `E₇` or an affine `E₈` configuration. -/
+/-- An exhaustive configuration consisting of a chain {lean}`c` and a single leaf {lean}`x` at the
+interior component {lean}`c r` is a fork, an affine $`E_7` or an affine $`E_8` configuration. -/
 private lemma exists_fork_or_affineE7_or_affineE8_of_card_eq_succ
     (hc : T.IsSelfIntersectionMinusTwoChain t c) (hcard : Fintype.card T.Component = t + 1)
     {x : T.Component} (hx_ne : ∀ i < t, x ≠ c i)
@@ -828,9 +844,9 @@ private lemma exists_fork_or_affineE7_or_affineE8_of_card_eq_succ
       (fun i hi ↦ hx_ne _ (by omega)) hx_self hr2 hdir hpos'
       fun i hi hir ↦ hx_zero _ (by omega) (by omega))
 
-/-- Two components `x` and `y` outside a longest chain `c` of a numerical type, with `x` meeting
-the interior component `c r` and `y` meeting `x` or the chain, give an affine `E₆` configuration,
-a four-leaf star or an exhaustive double fork. -/
+/-- Two components {lean}`x` and {lean}`y` outside a longest chain {lean}`c` of a numerical type,
+with {lean}`x` meeting the interior component {lean}`c r` and {lean}`y` meeting {lean}`x` or the
+chain, give an affine $`E_6` configuration, a four-leaf star or an exhaustive double fork. -/
 private lemma exists_affineE6_or_fourLeafStar_or_doubleFork
     (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hmax : ∀ t' c', T.IsSelfIntersectionMinusTwoChain t' c' →
@@ -861,23 +877,27 @@ private lemma exists_affineE6_or_fourLeafStar_or_doubleFork
 
 end IsSelfIntersectionMinusTwoChain
 
-/-! ### Structural classification of numerical types with self-intersections `-2w` -/
+/-! ### Structural classification of numerical types with self-intersections $`-2w` -/
 
-/-- **Structural classification of numerical types with self-intersections `-2w`.**
-If every component of a numerical type `T` has self-intersection `aᵢᵢ = -2wᵢ`, then one of the
+/-- *Structural classification of numerical types with self-intersections $`-2w`.* If every
+component of a numerical type {lean}`T` has self-intersection $`a_{ii} = -2w_i`, then one of the
 following holds:
 
-* `0 < T.topologicalGenus` (the intersection graph contains a cycle, so by
-  `TauCeti.NumericalType.weight_eq_of_topologicalGenus_pos` and its companions it is a single cycle
-  with constant weights and multiplicities);
-* `T` is exhausted by a chordless chain of at least two components;
-* `T` is exhausted by a fork of chain length at least three;
-* `T` contains (and hence, by `TauCeti.NumericalType.exists_equiv_fourLeafStar`, is exhausted by) a
-  four-leaf star (affine `D₄`);
-* `T` is exhausted by a double fork of chain length at least four (affine `Dₙ`, `n ≥ 5`);
-* `T` contains (and hence, by `TauCeti.NumericalType.exists_equiv_affineE6`,
-  `exists_equiv_affineE7`, or `exists_equiv_affineE8`, is exhausted by) an affine `E₆`, `E₇`, or
-  `E₈` configuration. -/
+* {lean}`0 < T.topologicalGenus` (the intersection graph contains a cycle, so by
+  {name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.Basic")}`TauCeti.NumericalType.weight_eq_of_topologicalGenus_pos`
+  and its companions it is a single cycle with constant weights and multiplicities);
+* {lean}`T` is exhausted by a chordless chain of at least two components;
+* {lean}`T` is exhausted by a fork of chain length at least three;
+* {lean}`T` contains (and hence, by
+  {name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.Star")}`TauCeti.NumericalType.exists_equiv_fourLeafStar`,
+  is exhausted by) a four-leaf star (affine $`D_4`);
+* {lean}`T` is exhausted by a double fork of chain length at least four (affine $`D_n`, $`n \ge 5`);
+* {lean}`T` contains (and hence, by
+  {name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.AffineE6")}`TauCeti.NumericalType.exists_equiv_affineE6`,
+  {name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.AffineE7")}`TauCeti.NumericalType.exists_equiv_affineE7`,
+  or
+  {name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.AffineE8")}`TauCeti.NumericalType.exists_equiv_affineE8`,
+  is exhausted by) an affine $`E_6`, $`E_7`, or $`E_8` configuration. -/
 theorem topologicalGenus_pos_or_exists_chain_or_fork_or_star_or_affine
     (hself : ∀ i, T.intersection i i = -(2 * (T.weight i : ℤ))) :
     0 < T.topologicalGenus ∨
@@ -944,10 +964,10 @@ theorem topologicalGenus_pos_or_exists_chain_or_fork_or_star_or_affine
       (hself y) hr0 hrt hpos ((mem_insert.mp hb).imp_right mem_A.mp) hby
     itauto
 
-/-- **Structural classification of tree-shaped numerical types with self-intersections `-2w`.**
-If every component of `T` has self-intersection `-2w` and `T.topologicalGenus = 0` (so the
-intersection graph is a tree), then `T` is a chordless path, a fork, a four-leaf star, a double
-fork, or an affine `E₆`, `E₇`, or `E₈` configuration. -/
+/-- *Structural classification of tree-shaped numerical types with self-intersections $`-2w`.* If
+every component of {lean}`T` has self-intersection $`-2w` and {lean}`T.topologicalGenus = 0` (so the
+intersection graph is a tree), then {lean}`T` is a chordless path, a fork, a four-leaf star, a
+double fork, or an affine $`E_6`, $`E_7`, or $`E_8` configuration. -/
 theorem exists_chain_or_fork_or_star_or_affine_of_topologicalGenus_eq_zero
     (hself : ∀ i, T.intersection i i = -(2 * (T.weight i : ℤ)))
     (htop : T.topologicalGenus = 0) :

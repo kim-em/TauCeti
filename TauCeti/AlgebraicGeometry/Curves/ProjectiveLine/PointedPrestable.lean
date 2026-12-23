@@ -9,28 +9,31 @@ public import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveLine.Basic
 public import TauCeti.AlgebraicGeometry.Curves.Node.DualGraph.Smooth
 public import TauCeti.AlgebraicGeometry.Curves.PointedPrestable.DualGraph
 public import TauCeti.AlgebraicGeometry.Curves.ProjectiveLine.Prestable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed prestable families with total space the projective line
 
-Formation of `ℙ¹` commutes with base change
-(`TauCeti.AlgebraicGeometry.projectiveLine.isPullback_baseChangeProjection`), so a pointed
-prestable family over `Spec R` whose total space is `ℙ¹_R` has base change to `Spec S` with total
-space `ℙ¹_S`. Over a separably closed field, `ℙ¹` is smooth and irreducible of genus zero, so its
-dual graph with `n` markings has a single vertex of log-canonical degree `n - 2`, and is stable
-exactly when `3 ≤ n`.
+Formation of $`\mathbb{P}^1` commutes with base change
+({name}`TauCeti.AlgebraicGeometry.projectiveLine.isPullback_baseChangeProjection`), so a pointed
+prestable family over $`\operatorname{Spec} R` whose total space is $`\mathbb{P}^1_R` has base
+change to $`\operatorname{Spec} S` with total space $`\mathbb{P}^1_S`. Over a separably closed
+field, $`\mathbb{P}^1` is smooth and irreducible of genus zero, so its dual graph with $`n` markings
+has a single vertex of log-canonical degree $`n - 2`, and is stable exactly when $`3 \le n`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackIsoProjectiveLine`: the total space of
-  the base change along `Spec S ⟶ Spec R` of a pointed prestable family with total space `ℙ¹_R`
-  is `ℙ¹_S`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackIsoProjectiveLine`: the total
+  space of the base change along $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` of a
+  pointed prestable family with total space $`\mathbb{P}^1_R` is $`\mathbb{P}^1_S`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.isStable_dualGraph_iff_of_iso_projectiveLine`:
-  over a separably closed field, the dual graph of `ℙ¹` with `n` markings is stable exactly when
-  `3 ≤ n`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isStable_dualGraph_iff_of_iso_projectiveLine`:
+  over a separably closed field, the dual graph of $`\mathbb{P}^1` with $`n` markings is stable
+  exactly when $`3 \le n`.
 -/
 
 public section
@@ -52,8 +55,9 @@ section BaseChange
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
   (P : PointedPrestableFamily (Spec (.of R)) n)
 
-/-- **The base change of a pointed prestable family with total space `ℙ¹_R` along
-`Spec S ⟶ Spec R` has total space `ℙ¹_S`.** -/
+/-- *The base change of a pointed prestable family with total space $`\mathbb{P}^1_R` along
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` has total space $`\mathbb{P}^1_S`.*
+-/
 def pullbackIsoProjectiveLine (e : P.total ≅ projectiveLine R)
     (he : e.hom ≫ (projectiveLine R ↘ Spec (.of R)) = P.toBase) :
     (P.pullback (Spec.map (CommRingCat.ofHom (algebraMap R S)))).total ≅ projectiveLine S :=
@@ -64,7 +68,7 @@ def pullbackIsoProjectiveLine (e : P.total ≅ projectiveLine R)
     (by simp) (by simp) (by simp [he]) (by simp)).isoIsPullback _ _
     (projectiveLine.isPullback_baseChangeProjection R S)
 
-/-- The identification of the base change with `ℙ¹_S` lies over `ℙ¹_R`. -/
+/-- The identification of the base change with $`\mathbb{P}^1_S` lies over $`\mathbb{P}^1_R`. -/
 @[reassoc (attr := simp)]
 theorem pullbackIsoProjectiveLine_hom_baseChangeProjection (e : P.total ≅ projectiveLine R)
     (he : e.hom ≫ (projectiveLine R ↘ Spec (.of R)) = P.toBase) :
@@ -72,7 +76,8 @@ theorem pullbackIsoProjectiveLine_hom_baseChangeProjection (e : P.total ≅ proj
       Limits.pullback.fst P.toBase (Spec.map (CommRingCat.ofHom (algebraMap R S))) ≫ e.hom :=
   IsPullback.isoIsPullback_hom_fst ..
 
-/-- The identification of the base change with `ℙ¹_S` lies over `Spec S`. -/
+/-- The identification of the base change with $`\mathbb{P}^1_S` lies over $`\operatorname{Spec} S`.
+-/
 @[reassoc (attr := simp)]
 theorem pullbackIsoProjectiveLine_hom_comp (e : P.total ≅ projectiveLine R)
     (he : e.hom ≫ (projectiveLine R ↘ Spec (.of R)) = P.toBase) :
@@ -82,8 +87,8 @@ theorem pullbackIsoProjectiveLine_hom_comp (e : P.total ≅ projectiveLine R)
 
 end BaseChange
 
-/-- **Over a separably closed field, the dual graph of the projective line with `n` markings is
-stable exactly when `3 ≤ n`.** -/
+/-- *Over a separably closed field, the dual graph of the projective line with {lean}`n` markings is
+stable exactly when $`3 \le n`.* -/
 theorem isStable_dualGraph_iff_of_iso_projectiveLine {K : Type u} [Field K] [IsSepClosed K]
     (P : PointedPrestableFamily (Spec (.of K)) n) (e : P.total ≅ projectiveLine K)
     (he : e.hom ≫ (projectiveLine K ↘ Spec (.of K)) = P.toBase) :

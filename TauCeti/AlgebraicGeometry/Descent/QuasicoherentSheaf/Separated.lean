@@ -7,19 +7,25 @@ module
 
 public import TauCeti.AlgebraicGeometry.Sites.Big.Sheaf.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Cokernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of fpqc descent for module morphisms
 
-Morphisms into a quasi-coherent module are determined by their pullbacks along an fpqc
-covering family, on arbitrary schemes. The source module need not be quasi-coherent.
-Isomorphisms of quasi-coherent modules can also be detected on such a family. On the big site
-`Over S`, morphisms are therefore determined by their pullbacks to any family of `S`-schemes
-covering it for a topology coarser than the fpqc topology (`Hom.ext_of_coversTop`).
+Morphisms into a quasi-coherent module are determined by their pullbacks along an fpqc covering
+family, on arbitrary schemes. The source module need not be quasi-coherent. Isomorphisms of
+quasi-coherent modules can also be detected on such a family. On the big site
+{forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.Over (S : Scheme)`, morphisms are therefore
+determined by their pullbacks to any family of $`S`-schemes covering it for a topology coarser than
+the fpqc topology
+({forward (full := AlgebraicGeometry.Scheme.Modules.Hom.ext_of_coversTop)}`Hom.ext_of_coversTop`).
 
-The argument uses `Scheme.Modules.isSheaf_bigPresheaf_comp_forget_fpqcTopology`: sections of the
-target module on the big site form an fpqc sheaf. Equality of sections can therefore be checked
-on a covering sieve, including after pulling that sieve back to any open subscheme.
+The argument uses
+{name (full := AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_comp_forget_fpqcTopology)}`Scheme.Modules.isSheaf_bigPresheaf_comp_forget_fpqcTopology`:
+sections of the target module on the big site form an fpqc sheaf. Equality of sections can therefore
+be checked on a covering sieve, including after pulling that sieve back to any open subscheme.
 
 ## References
 
@@ -91,8 +97,9 @@ theorem Hom.isIso_of_fpqc {S : Scheme.{u}} {M N : S.Modules}
       simp [← Functor.map_comp])
   exact isIso_of_mono_of_epi φ
 
-/-- Morphisms into a quasi-coherent module are equal if their pullbacks to a family of `S`-schemes
-covering the big site of `S` for a topology coarser than the fpqc topology are equal. -/
+/-- Morphisms into a quasi-coherent module are equal if their pullbacks to a family of
+{lean}`S`-schemes covering the big site of {lean}`S` for a topology coarser than the fpqc topology
+are equal. -/
 theorem Hom.ext_of_coversTop {S : Scheme.{u}} {M N : S.Modules} [N.IsQuasicoherent]
     {J : GrothendieckTopology Scheme.{u}} (hJ : J ≤ fpqcTopology) (φ ψ : M ⟶ N) {ι : Type v}
     {Y : ι → Over S} (hY : (J.over S).CoversTop Y)

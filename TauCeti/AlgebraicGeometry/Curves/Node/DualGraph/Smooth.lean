@@ -6,32 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Curves.Node.DualGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual graph of a smooth curve
 
-Let `X` be a prestable curve over a field `K` that is smooth, that is, whose smooth locus is all
-of `X`. Its singular subscheme is empty, so blowing it up changes nothing: the blowup morphism is
-an isomorphism (`AlgebraicGeometry.Scheme.isIso_blowupToBase_singularLocus_of_smoothLocus_eq_top`,
-from `AlgebraicGeometry.Scheme.isIso_blowupToBase_singularLocus_restrict_smoothLocus`). Over a
-separably closed field the dual graph `AlgebraicGeometry.Scheme.dualGraph` of `X` therefore has no
-edges, and when `X` is irreducible it has a single vertex, of genus the genus of `X`, carrying
-every marking. Its log-canonical degree is `2g(X) - 2 + n` for `n` markings, so the dual graph is
-stable exactly when `2 < 2g(X) + n`.
+Let $`X` be a prestable curve over a field $`K` that is smooth, that is, whose smooth locus is all
+of $`X`. Its singular subscheme is empty, so blowing it up changes nothing: the blowup morphism is
+an isomorphism
+({name}`AlgebraicGeometry.Scheme.isIso_blowupToBase_singularLocus_of_smoothLocus_eq_top`, from
+{name}`AlgebraicGeometry.Scheme.isIso_blowupToBase_singularLocus_restrict_smoothLocus`). Over a
+separably closed field the dual graph {name}`AlgebraicGeometry.Scheme.dualGraph` of $`X` therefore
+has no edges, and when $`X` is irreducible it has a single vertex, of genus the genus of $`X`,
+carrying every marking. Its log-canonical degree is $`2g(X) - 2 + n` for $`n` markings, so the dual
+graph is stable exactly when $`2 < 2g(X) + n`.
 
 ## Main results
 
-In the namespace `AlgebraicGeometry.Scheme`:
+In the namespace {name}`AlgebraicGeometry.Scheme`:
 
-* `isEmpty_dualGraph_edge_of_smoothLocus_eq_top` and
-  `valence_dualGraph_eq_zero_of_smoothLocus_eq_top`: a smooth curve has no nodes, so every
-  component has valence zero.
-* `subsingleton_dualGraph_vertex_of_smoothLocus_eq_top`: a smooth irreducible curve has a single
-  component.
-* `dualGraph_genus_of_smoothLocus_eq_top`: that component has the genus of the curve.
-* `logCanonicalDegree_dualGraph_of_smoothLocus_eq_top` and
-  `isStable_dualGraph_iff_of_smoothLocus_eq_top`: its log-canonical degree is `2g - 2 + n`, and the
-  dual graph is stable exactly when `2 < 2g + n`.
+* {forward (full := AlgebraicGeometry.Scheme.isEmpty_dualGraph_edge_of_smoothLocus_eq_top)}`isEmpty_dualGraph_edge_of_smoothLocus_eq_top`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.valence_dualGraph_eq_zero_of_smoothLocus_eq_top)}`valence_dualGraph_eq_zero_of_smoothLocus_eq_top`:
+  a smooth curve has no nodes, so every component has valence zero.
+* {forward (full := AlgebraicGeometry.Scheme.subsingleton_dualGraph_vertex_of_smoothLocus_eq_top)}`subsingleton_dualGraph_vertex_of_smoothLocus_eq_top`:
+  a smooth irreducible curve has a single component.
+* {forward (full := AlgebraicGeometry.Scheme.dualGraph_genus_of_smoothLocus_eq_top)}`dualGraph_genus_of_smoothLocus_eq_top`:
+  that component has the genus of the curve.
+* {forward (full := AlgebraicGeometry.Scheme.logCanonicalDegree_dualGraph_of_smoothLocus_eq_top)}`logCanonicalDegree_dualGraph_of_smoothLocus_eq_top`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.isStable_dualGraph_iff_of_smoothLocus_eq_top)}`isStable_dualGraph_iff_of_smoothLocus_eq_top`:
+  its log-canonical degree is $`2g - 2 + n`, and the dual graph is stable exactly when
+  $`2 < 2g + n`.
 -/
 
 public section
@@ -47,18 +55,18 @@ namespace AlgebraicGeometry.Scheme
 variable {K : Type u} [Field K] [IsSepClosed K] (X : Scheme.{u}) [X.Over (Spec (.of K))]
   [PrestableFamily (X ↘ Spec (.of K))] {ι : Type v} (p : ι → (X ↘ Spec (.of K)).smoothLocus)
 
-/-- **A smooth curve has no nodes**: its dual graph has no edges. -/
+/-- *A smooth curve has no nodes*: its dual graph has no edges. -/
 theorem isEmpty_dualGraph_edge_of_smoothLocus_eq_top (hs : (X ↘ Spec (.of K)).smoothLocus = ⊤) :
     IsEmpty (X.dualGraph p).Edge :=
   (X.dualGraphEdgeEquiv p).isEmpty_congr.2 ⟨fun x ↦ by simpa [hs] using x.property⟩
 
-/-- **Every component of a smooth curve has valence zero**: its dual graph has no edges. -/
+/-- *Every component of a smooth curve has valence zero*: its dual graph has no edges. -/
 theorem valence_dualGraph_eq_zero_of_smoothLocus_eq_top (hs : (X ↘ Spec (.of K)).smoothLocus = ⊤)
     (v : (X.dualGraph p).Vertex) : (X.dualGraph p).valence v = 0 :=
   have := X.isEmpty_dualGraph_edge_of_smoothLocus_eq_top p hs
   (X.dualGraph p).valence_eq_zero_iff.2 fun e ↦ isEmptyElim e
 
-/-- **A smooth irreducible curve has a single component**: its dual graph has one vertex. -/
+/-- *A smooth irreducible curve has a single component*: its dual graph has one vertex. -/
 theorem subsingleton_dualGraph_vertex_of_smoothLocus_eq_top [IrreducibleSpace X]
     (hs : (X ↘ Spec (.of K)).smoothLocus = ⊤) : Subsingleton (X.dualGraph p).Vertex := by
   have := X.irreducibleSpace_blowup_singularLocus_of_smoothLocus_eq_top hs
@@ -66,8 +74,8 @@ theorem subsingleton_dualGraph_vertex_of_smoothLocus_eq_top [IrreducibleSpace X]
   rw [irreducibleComponents_eq_singleton]
   infer_instance
 
-/-- **The component of a smooth irreducible curve has the genus of the curve**: it is the whole
-blowup, which is isomorphic to the curve over `K`. -/
+/-- *The component of a smooth irreducible curve has the genus of the curve*: it is the whole
+blowup, which is isomorphic to the curve over {lean}`K`. -/
 theorem dualGraph_genus_of_smoothLocus_eq_top [IrreducibleSpace X]
     [FiniteDimensional K (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
     (hs : (X ↘ Spec (.of K)).smoothLocus = ⊤) (v : (X.dualGraph p).Vertex) :
@@ -89,8 +97,8 @@ theorem dualGraph_genus_of_smoothLocus_eq_top [IrreducibleSpace X]
 
 variable [Fintype ι]
 
-/-- **The log-canonical degree of a smooth irreducible curve** with `n` markings is
-`2g - 2 + n`: its single component has no branches over nodes and carries every marking. -/
+/-- *The log-canonical degree of a smooth irreducible curve* with $`n` markings is
+$`2g - 2 + n`: its single component has no branches over nodes and carries every marking. -/
 theorem logCanonicalDegree_dualGraph_of_smoothLocus_eq_top [IrreducibleSpace X]
     [FiniteDimensional K (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
     (hs : (X ↘ Spec (.of K)).smoothLocus = ⊤) (v : (X.dualGraph p).Vertex) :
@@ -101,7 +109,7 @@ theorem logCanonicalDegree_dualGraph_of_smoothLocus_eq_top [IrreducibleSpace X]
     DualGraph.valence_def, DualGraph.numMarkings_def]
   simp [Subsingleton.elim _ v]
 
-/-- **The dual graph of a smooth irreducible curve is stable exactly when `2 < 2g + n`**, for `n`
+/-- *The dual graph of a smooth irreducible curve is stable exactly when $`2 < 2g + n`*, for $`n`
 markings. -/
 theorem isStable_dualGraph_iff_of_smoothLocus_eq_top [IrreducibleSpace X]
     [FiniteDimensional K (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]

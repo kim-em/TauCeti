@@ -9,46 +9,56 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Top
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Torsion.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounding prime torsion by the topological genus
 
-Let `T` be a numerical type with `n` components, intersection matrix `A` and multiplicities `mᵢ`,
-and let `e` be the number of edges of its intersection graph, so that the topological genus
-`g_top = 1 - n + e` is the first Betti number of that graph. This file proves that for a prime `ℓ`
-dividing no multiplicity and no intersection number of two distinct meeting components,
+Let $`T` be a numerical type with $`n` components, intersection matrix $`A` and multiplicities
+$`m_i`, and let $`e` be the number of edges of its intersection graph, so that the topological genus
+$`g_{\mathrm{top}} = 1 - n + e` is the first Betti number of that graph. This file proves that for a
+prime $`\mathcal{l}` dividing no multiplicity and no intersection number of two distinct meeting
+components,
 
-`dim_{𝔽_ℓ} Coker(A)[ℓ] ≤ g_top` and hence `dim_{𝔽_ℓ} Pic(T)[ℓ] ≤ g_top`,
+$`\dim_{\mathbb{F}_\ell} \operatorname{Coker}(A)[\ell] \le g_{\mathrm{top}}` and hence
+$`\dim_{\mathbb{F}_\ell} \operatorname{Pic}(T)[\ell] \le g_{\mathrm{top}}`,
 
-the second bound following from the first through the injection `Pic(T) → Coker(A)`
-([Stacks, Tag 0CE7](https://stacks.math.columbia.edu/tag/0CE7)). This is
-[Stacks, Lemma 55.2.6](https://stacks.math.columbia.edu/tag/0C6X), the combinatorial input for the
-bound `dim Pic(T)[ℓ] ≤ g_top` on minimal numerical types in
-[Stacks, Proposition 55.7.4](https://stacks.math.columbia.edu/tag/0C9X), which in turn is what
-forces a reduced nodal special fibre in the proof of semistable reduction.
+the second bound following from the first through the injection
+$`\operatorname{Pic}(T) \to \operatorname{Coker}(A)` ([Stacks, Tag
+0CE7](https://stacks.math.columbia.edu/tag/0CE7)). This is [Stacks, Lemma
+55.2.6](https://stacks.math.columbia.edu/tag/0C6X), the combinatorial input for the bound
+$`\dim \operatorname{Pic}(T)[\ell] \le g_{\mathrm{top}}` on minimal numerical types in [Stacks,
+Proposition 55.7.4](https://stacks.math.columbia.edu/tag/0C9X), which in turn is what forces a
+reduced nodal special fibre in the proof of semistable reduction.
 
 ## Main results
 
-* `TauCeti.NumericalType.finrank_cokerTorsion_le_topologicalGenus`:
-  `dim_{𝔽_ℓ} Coker(A)[ℓ] ≤ g_top`.
-* `TauCeti.NumericalType.finrank_torsion_le_topologicalGenus`: `dim_{𝔽_ℓ} Pic(T)[ℓ] ≤ g_top`.
+* {forward}`TauCeti.NumericalType.finrank_cokerTorsion_le_topologicalGenus`:
+  $`\dim_{\mathbb{F}_\ell} \operatorname{Coker}(A)[\ell] \le g_{\mathrm{top}}`.
+* {forward}`TauCeti.NumericalType.finrank_torsion_le_topologicalGenus`:
+  $`\dim_{\mathbb{F}_\ell} \operatorname{Pic}(T)[\ell] \le g_{\mathrm{top}}`.
 
 ## Implementation notes
 
 The Stacks Project argues with dual lattices. The proof here is instead linear algebra over
-`𝔽_ℓ`, in two steps.
+$`\mathbb{F}_{\mathcal{l}}`, in two steps.
 
-* Lifting kernel vectors of `A` modulo `ℓ` to `ℤ` and dividing their images under `A` by `ℓ`
-  gives a surjection from the kernel of `A` over `𝔽_ℓ` onto `Coker(A)[ℓ]`. It kills the
-  multiplicity vector, which is nonzero modulo `ℓ`, so
-  `dim Coker(A)[ℓ] + 1 ≤ dim ker (A mod ℓ)`.
-* Rescaling by the multiplicities, which are units modulo `ℓ`, turns `A` into the Laplacian
-  `Bᵀ W B` of the intersection graph, where `B` is an oriented incidence matrix and `W` is the
-  diagonal matrix of the edge weights `-mᵢ aᵢⱼ mⱼ`, again units modulo `ℓ`. Connectedness gives
-  `rank B ≥ n - 1`, and Sylvester's rank inequality
-  `Matrix.rank_mul_ge` then gives `rank (A mod ℓ) ≥ 2(n - 1) - e`.
+* Lifting kernel vectors of $`A` modulo $`\mathcal{l}` to $`\mathbb{Z}` and dividing their images
+  under $`A` by $`\mathcal{l}` gives a surjection from the kernel of $`A` over
+  $`\mathbb{F}_{\mathcal{l}}` onto $`\operatorname{Coker}(A)[\ell]`. It kills the multiplicity
+  vector, which is nonzero modulo $`\mathcal{l}`, so
+  $`\dim \operatorname{Coker}(A)[\ell] + 1 \le \dim \ker(A \bmod \ell)`.
+* Rescaling by the multiplicities, which are units modulo $`\mathcal{l}`, turns $`A` into the
+  Laplacian $`B^T W B` of the intersection graph, where $`B` is an oriented incidence matrix and
+  $`W` is the diagonal matrix of the edge weights $`-m_i a_{ij} m_j`, again units modulo
+  $`\mathcal{l}`. Connectedness gives $`\operatorname{rank} B \ge n - 1`, and Sylvester's rank
+  inequality {name}`Matrix.rank_mul_ge` then gives
+  $`\operatorname{rank}(A \bmod \ell) \ge 2(n - 1) - e`.
 
-Together these give `dim Coker(A)[ℓ] ≤ n - rank (A mod ℓ) - 1 ≤ 1 - n + e`.
+Together these give
+$`\dim \operatorname{Coker}(A)[\ell] \le n - \operatorname{rank}(A \bmod \ell) - 1 \le 1 - n + e`.
 -/
 
 public section
@@ -63,10 +73,10 @@ universe u
 
 variable {T : NumericalType.{u}} {ℓ : ℕ}
 
-/-! ### Torsion classes from the kernel of the intersection matrix modulo `ℓ` -/
+/-! ### Torsion classes from the kernel of the intersection matrix modulo $`\mathcal{l}` -/
 
-/-- Two solutions of `ℓ q = y A` whose `y` agree modulo `ℓ` define the same class in
-`Coker(A)`. -/
+/-- Two solutions of $`\mathcal{l} q = y A` whose {lean}`y` agree modulo {lean}`ℓ` define the same
+class in $`\operatorname{Coker}(A)`. -/
 private lemma mk_eq_mk_of_intCast_eq (hℓ : ℓ ≠ 0) {y y' q q' : T.Component → ℤ}
     (hq : (ℓ : ℤ) • q = y ᵥ* T.intersection) (hq' : (ℓ : ℤ) • q' = y' ᵥ* T.intersection)
     (hy : ∀ i, (y i : ZMod ℓ) = y' i) :
@@ -82,7 +92,7 @@ private lemma mk_eq_mk_of_intCast_eq (hℓ : ℓ ≠ 0) {y y' q q' : T.Component
   funext i
   simp [hz i]
 
-/-- The integral lift of a vector modulo `ℓ`. -/
+/-- The integral lift of a vector modulo {lean}`ℓ`. -/
 private def intLift (x : T.Component → ZMod ℓ) : T.Component → ℤ :=
   fun i ↦ (x i).cast
 
@@ -90,7 +100,7 @@ private lemma intCast_intLift (x : T.Component → ZMod ℓ) (i : T.Component) :
     ((intLift x i : ℤ) : ZMod ℓ) = x i :=
   ZMod.intCast_zmod_cast (x i)
 
-/-- The intersection matrix reduced modulo `ℓ`. -/
+/-- The intersection matrix reduced modulo {lean}`ℓ`. -/
 private abbrev intersectionMod (T : NumericalType.{u}) (ℓ : ℕ) :
     Matrix T.Component T.Component (ZMod ℓ) :=
   T.intersection.map (Int.castRingHom (ZMod ℓ))
@@ -107,8 +117,8 @@ private lemma dvd_intLift_vecMul {x : T.Component → ZMod ℓ}
   rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, intCast_vecMul, funext (intCast_intLift x), hx,
     Pi.zero_apply]
 
-/-- The quotient `(y A) / ℓ` attached to a kernel vector `x` of `A` modulo `ℓ`, with `y` the
-integral lift of `x`. -/
+/-- The quotient $`(y A) / \mathcal{l}` attached to a kernel vector {lean}`x` of $`A` modulo
+{lean}`ℓ`, with $`y` the integral lift of {lean}`x`. -/
 private def liftQuot (x : T.Component → ZMod ℓ) : T.Component → ℤ :=
   fun j ↦ (intLift x ᵥ* T.intersection) j / ℓ
 
@@ -126,8 +136,9 @@ private lemma mem_cokerTorsion_mk_iff {q : T.Component → ℤ} :
     Submodule.Quotient.mk_eq_zero, mem_intersectionRelations_iff, ← Nat.cast_smul_eq_nsmul ℤ]
 
 variable (T ℓ) in
-/-- The torsion class `[(y A) / ℓ]` of `Coker(A)` attached to a kernel vector of the intersection
-matrix modulo `ℓ`, where `y` is any integral lift of that vector. -/
+/-- The torsion class $`[(y A) / \mathcal{l}]` of $`\operatorname{Coker}(A)` attached to a kernel
+vector of the intersection matrix modulo {lean}`ℓ`, where $`y` is any integral lift of that vector.
+-/
 private noncomputable def kerToCokerTorsion (hℓ : ℓ ≠ 0) :
     LinearMap.ker (intersectionMod T ℓ).vecMulLinear →+ T.cokerTorsion ℓ where
   toFun x := ⟨Submodule.Quotient.mk (liftQuot x.val),
@@ -164,8 +175,9 @@ private lemma multiplicityMod_mem_ker :
   rw [← intCast_vecMul, T.multiplicity_vecMul_intersection]
   simp
 
-/-- The `ℓ`-torsion of `Coker(A)` has dimension at most one less than the kernel of the
-intersection matrix modulo `ℓ`, provided `ℓ` does not divide some multiplicity. -/
+/-- The {lean}`ℓ`-torsion of $`\operatorname{Coker}(A)` has dimension at most one less than the
+kernel of the intersection matrix modulo {lean}`ℓ`, provided {lean}`ℓ` does not divide some
+multiplicity. -/
 private lemma finrank_cokerTorsion_add_one_le [Fact ℓ.Prime] {i : T.Component}
     (hi : ¬ ℓ ∣ (T.multiplicity i : ℕ)) :
     Module.finrank (ZMod ℓ) (T.cokerTorsion ℓ) + 1 ≤
@@ -191,11 +203,11 @@ private lemma finrank_cokerTorsion_add_one_le [Fact ℓ.Prime] {i : T.Component}
   rw [hrange, finrank_top] at this
   omega
 
-/-! ### The intersection matrix modulo `ℓ` as a weighted graph Laplacian -/
+/-! ### The intersection matrix modulo $`\mathcal{l}` as a weighted graph Laplacian -/
 
 variable (T) in
-/-- The pair `(a, b)` is an edge of the intersection graph oriented from `a` to `b`: the two
-components meet, and `a` comes first in a fixed enumeration of the components. -/
+/-- The pair $`(a, b)` is an edge of the intersection graph oriented from {lean}`a` to {lean}`b`:
+the two components meet, and {lean}`a` comes first in a fixed enumeration of the components. -/
 private def IsOriented (a b : T.Component) : Prop :=
   Fintype.equivFin T.Component a < Fintype.equivFin T.Component b ∧ T.Adj a b
 
@@ -222,7 +234,7 @@ private lemma sum_orientedEdge {M : Type*} [AddCommMonoid M] (f : T.Component �
   exact (Finset.sum_subtype _ (by simp) fun p : T.Component × T.Component ↦ f p.1 p.2).symm
 
 variable (T ℓ) in
-/-- The weight `mₐ aₐᵦ mᵦ` of a pair of components, modulo `ℓ`. -/
+/-- The weight $`m_a a_{ab} m_b` of a pair of components, modulo {lean}`ℓ`. -/
 private def edgeWeight (a b : T.Component) : ZMod ℓ :=
   ((T.multiplicity a * T.intersection a b * T.multiplicity b : ℤ) : ZMod ℓ)
 
@@ -250,14 +262,15 @@ private lemma edgeWeight_orient_add (a b : T.Component) :
     simp only [IsOriented, hadj, hadj', and_false, ↓reduceIte, add_zero, edgeWeight, hzero,
       mul_zero, zero_mul, Int.cast_zero]
 
-/-- The fibre relation, weighted by the multiplicities: every row of `(mₐ aₐᵦ mᵦ)` sums to zero. -/
+/-- The fibre relation, weighted by the multiplicities: every row of $`(m_a a_{ab} m_b)` sums to
+zero. -/
 private lemma sum_edgeWeight (a : T.Component) : ∑ b, edgeWeight T ℓ a b = 0 := by
   have h : ∑ b, (T.multiplicity a * T.intersection a b * T.multiplicity b : ℤ) = 0 := by
     simp_rw [mul_assoc, ← Finset.mul_sum, mul_comm (T.intersection a _), T.fiber_relation a,
       mul_zero]
   simp only [edgeWeight, ← Int.cast_sum, h, Int.cast_zero]
 
-/-- The `(j, k)` entry of `∑ₐ,ᵦ gₐᵦ (eₐ - eᵦ)(eₐ - eᵦ)ᵀ`. -/
+/-- The $`(j, k)` entry of $`\sum_{a,b} g_{ab} (e_a - e_b)(e_a - e_b)^T`. -/
 private lemma sum_sum_incidence_mul (g : T.Component → T.Component → ZMod ℓ)
     (j k : T.Component) :
     ∑ a, ∑ b, ((if j = a then (1 : ZMod ℓ) else 0) - if j = b then 1 else 0) *
@@ -274,23 +287,23 @@ private lemma sum_sum_incidence_mul (g : T.Component → T.Component → ZMod �
     ring
 
 variable (T ℓ) in
-/-- The oriented incidence matrix of the intersection graph, with entries in `ZMod ℓ`: the row of
-the edge from `a` to `b` is `eₐ - eᵦ`. -/
+/-- The oriented incidence matrix of the intersection graph, with entries in {lean}`ZMod ℓ`: the row
+of the edge from $`a` to $`b` is $`e_a - e_b`. -/
 private def incidence : Matrix (OrientedEdge T) T.Component (ZMod ℓ) :=
   .of fun p i ↦ (if i = p.val.1 then 1 else 0) - if i = p.val.2 then 1 else 0
 
 variable (T ℓ) in
-/-- The diagonal matrix of the negated edge weights `-mₐ aₐᵦ mᵦ`. -/
+/-- The diagonal matrix of the negated edge weights $`-m_a a_{ab} m_b`. -/
 private def edgeWeightDiagonal : Matrix (OrientedEdge T) (OrientedEdge T) (ZMod ℓ) :=
   diagonal fun p ↦ -edgeWeight T ℓ p.val.1 p.val.2
 
 variable (T ℓ) in
-/-- The diagonal matrix of the multiplicities modulo `ℓ`. -/
+/-- The diagonal matrix of the multiplicities modulo {lean}`ℓ`. -/
 private def multiplicityDiagonal : Matrix T.Component T.Component (ZMod ℓ) :=
   diagonal fun i ↦ ((T.multiplicity i : ℤ) : ZMod ℓ)
 
-/-- After rescaling by the multiplicities, the intersection matrix modulo `ℓ` is the Laplacian
-of the intersection graph weighted by the numbers `mₐ aₐᵦ mᵦ`. -/
+/-- After rescaling by the multiplicities, the intersection matrix modulo {lean}`ℓ` is the Laplacian
+of the intersection graph weighted by the numbers $`m_a a_{ab} m_b`. -/
 private lemma multiplicityDiagonal_mul_mul :
     multiplicityDiagonal T ℓ * intersectionMod T ℓ * multiplicityDiagonal T ℓ =
       (incidence T ℓ)ᵀ * edgeWeightDiagonal T ℓ * incidence T ℓ := by
@@ -385,8 +398,9 @@ private lemma card_orientedEdge :
         · exact ⟨⟨(b, a), h, hab.symm⟩, Subtype.ext Sym2.eq_swap⟩
   rw [← Nat.card_eq_fintype_card, Nat.card_eq_of_bijective f hf, Nat.card_coe_set_eq]
 
-/-- Modulo a prime `ℓ` dividing no multiplicity and no nonzero off-diagonal intersection number,
-the kernel of the intersection matrix has dimension at most `1 + (1 - #components + #edges)`. -/
+/-- Modulo a prime {lean}`ℓ` dividing no multiplicity and no nonzero off-diagonal intersection
+number, the kernel of the intersection matrix has dimension at most
+$`1 + (1 - \#\text{components} + \#\text{edges})`. -/
 private lemma finrank_ker_intersectionMod_add_card_le [Fact ℓ.Prime]
     (hm : ∀ i, ¬ ℓ ∣ (T.multiplicity i : ℕ))
     (ha : ∀ i j, T.Adj i j → ¬ (ℓ : ℤ) ∣ T.intersection i j) :
@@ -425,9 +439,10 @@ private lemma finrank_ker_intersectionMod_add_card_le [Fact ℓ.Prime]
 /-! ### The bound -/
 
 variable (T) in
-/-- **The `ℓ`-torsion of `Coker(A)` is bounded by the topological genus.** If the prime `ℓ`
-divides no multiplicity and no intersection number of two distinct meeting components, then
-`dim_{𝔽_ℓ} Coker(A)[ℓ] ≤ 1 - n + e`, the first Betti number of the intersection graph. -/
+/-- *The {lean}`ℓ`-torsion of $`\operatorname{Coker}(A)` is bounded by the topological genus.* If
+the prime {lean}`ℓ` divides no multiplicity and no intersection number of two distinct meeting
+components, then $`\dim_{\mathbb{F}_\ell} \operatorname{Coker}(A)[\ell] \le 1 - n + e`, the first
+Betti number of the intersection graph. -/
 theorem finrank_cokerTorsion_le_topologicalGenus (ℓ : ℕ) [Fact ℓ.Prime]
     (hm : ∀ i, ¬ ℓ ∣ (T.multiplicity i : ℕ))
     (ha : ∀ i j, T.Adj i j → ¬ (ℓ : ℤ) ∣ T.intersection i j) :
@@ -439,16 +454,17 @@ theorem finrank_cokerTorsion_le_topologicalGenus (ℓ : ℕ) [Fact ℓ.Prime]
   omega
 
 variable (T) in
-/-- The comparison map `Pic(T) → Coker(A)` restricted to `ℓ`-torsion. -/
+/-- The comparison map $`\operatorname{Pic}(T) \to \operatorname{Coker}(A)` restricted to
+{lean}`ℓ`-torsion. -/
 private def torsionToCokerTorsion (ℓ : ℕ) : T.torsion ℓ →+ T.cokerTorsion ℓ :=
   (T.picToCoker.toAddMonoidHom.comp (T.torsion ℓ).subtype).codRestrict _ fun x ↦ by
     rw [AddSubgroup.torsionBy.nsmul_iff]
     simp [← map_nsmul, AddSubgroup.torsionBy.nsmul_iff.1 x.property]
 
 variable (T) in
-/-- **The `ℓ`-torsion of `Pic(T)` is bounded by the topological genus.** If the prime `ℓ` divides
-no multiplicity and no intersection number of two distinct meeting components, then
-`dim_{𝔽_ℓ} Pic(T)[ℓ] ≤ g_top`. -/
+/-- *The {lean}`ℓ`-torsion of $`\operatorname{Pic}(T)` is bounded by the topological genus.* If the
+prime {lean}`ℓ` divides no multiplicity and no intersection number of two distinct meeting
+components, then $`\dim_{\mathbb{F}_\ell} \operatorname{Pic}(T)[\ell] \le g_{\mathrm{top}}`. -/
 theorem finrank_torsion_le_topologicalGenus (ℓ : ℕ) [Fact ℓ.Prime]
     (hm : ∀ i, ¬ ℓ ∣ (T.multiplicity i : ℕ))
     (ha : ∀ i j, T.Adj i j → ¬ (ℓ : ℤ) ∣ T.intersection i j) :

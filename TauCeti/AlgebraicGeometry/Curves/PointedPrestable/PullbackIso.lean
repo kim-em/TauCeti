@@ -7,24 +7,34 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import TauCeti.AlgebraicGeometry.Curves.PointedPrestable.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of pointed prestable families along an isomorphism is fully faithful
 
-Let `g : T ⟶ S` be a morphism of schemes. Base change of pointed prestable families along `g` is
-faithful as soon as the projections `C ×_S T ⟶ C` of total spaces are epimorphisms
-(`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackMap_injective_of_epi`), in particular
-when `g` is flat and surjective. When `g` is an isomorphism these projections are isomorphisms,
-and every morphism `φ : C ×_S T ⟶ D ×_S T` of base changes is the base change of
-`pr₁ ∘ φ ∘ pr₁⁻¹ : C ⟶ D`, so base change is also full.
+Let $`g : T \longrightarrow S` be a morphism of schemes. Base change of pointed prestable families
+along $`g` is faithful as soon as the projections $`C \times_S T \longrightarrow C` of total spaces
+are epimorphisms
+({name}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackMap_injective_of_epi`), in
+particular when $`g` is flat and surjective. When $`g` is an isomorphism these projections are
+isomorphisms, and every morphism $`\varphi : C \times_S T \longrightarrow D \times_S T` of base
+changes is the base change of $`pr_1 \circ \varphi \circ pr_1^{-1} : C \longrightarrow D`, so base
+change is also full.
 
 ## Main results
 
-* The instances `(PointedPrestableFamily.pullbackFunctor g).Faithful` for a flat surjective `g`
-  and `(PointedPrestableFamily.pullbackFunctor g).Full` for an isomorphism `g`.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.unpullbackMap`: the preimage of a morphism of
-  base changes along an isomorphism, with `pullbackMap_unpullbackMap` and
-  `unpullbackMap_pullbackMap`.
+* The instances
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.PointedPrestableFamily)}`(PointedPrestableFamily.pullbackFunctor g).Faithful`
+  for a flat surjective $`g` and
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.PointedPrestableFamily)}`(PointedPrestableFamily.pullbackFunctor g).Full`
+  for an isomorphism $`g`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.unpullbackMap`: the preimage of a
+  morphism of base changes along an isomorphism, with
+  {forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackMap_unpullbackMap)}`pullbackMap_unpullbackMap`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.unpullbackMap_pullbackMap)}`unpullbackMap_pullbackMap`.
 -/
 
 public section
@@ -51,12 +61,13 @@ instance faithful_pullbackFunctor (g : T ⟶ S) [Flat g] [Surjective g] :
 
 variable (g : T ⟶ S) [IsIso g]
 
-/-! The total space of `P.pullback g` is only definitionally, not reducibly, the pullback
-`P ×_S T`, so the computations are done for morphisms `ψ : P ×_S T ⟶ Q ×_S T` of chosen pullbacks
-and then applied to `φ.hom`. -/
+/-! The total space of {lean}`P.pullback g` is only definitionally, not reducibly, the pullback
+$`P \times_S T`, so the computations are done for morphisms
+$`\psi : P \times_S T \longrightarrow Q \times_S T` of chosen pullbacks and then applied to the
+morphism of total spaces underlying $`\varphi`. -/
 
-/-- For an isomorphism `g`, the conjugate `pr₁ ∘ ψ ∘ pr₁⁻¹` of a morphism `ψ : P ×_S T ⟶ Q ×_S T`
-over `T` lies over `S`. -/
+/-- For an isomorphism {lean}`g`, the conjugate $`pr_1 \circ \psi \circ pr_1^{-1}` of a morphism
+$`\psi : P \times_S T \longrightarrow Q \times_S T` over {lean}`T` lies over {lean}`S`. -/
 private lemma inv_fst_comp_fst_comp_toBase
     (ψ : Limits.pullback P.toBase g ⟶ Limits.pullback Q.toBase g)
     (h : ψ ≫ pullback.snd Q.toBase g = pullback.snd P.toBase g) :
@@ -64,8 +75,9 @@ private lemma inv_fst_comp_fst_comp_toBase
   rw [Category.assoc, Category.assoc, pullback.condition, reassoc_of% h, ← pullback.condition,
     IsIso.inv_hom_id_assoc]
 
-/-- For an isomorphism `g`, the conjugate `pr₁ ∘ ψ ∘ pr₁⁻¹` of a morphism `ψ : P ×_S T ⟶ Q ×_S T`
-preserving the markings preserves the markings. -/
+/-- For an isomorphism {lean}`g`, the conjugate $`pr_1 \circ \psi \circ pr_1^{-1}` of a morphism
+$`\psi : P \times_S T \longrightarrow Q \times_S T` preserving the markings preserves the markings.
+-/
 private lemma marking_comp_inv_fst_comp_fst
     (ψ : Limits.pullback P.toBase g ⟶ Limits.pullback Q.toBase g) (i : Fin n)
     (h : pullback.lift (g ≫ P.marking i) (𝟙 T) (by simp) ≫ ψ =
@@ -86,8 +98,9 @@ private lemma map_unpullback (ψ : Limits.pullback P.toBase g ⟶ Limits.pullbac
   · rw [pullback.lift_fst, IsIso.hom_inv_id_assoc]
   · rw [pullback.lift_snd, Category.comp_id, h]
 
-/-- The morphism `P ⟶ Q` whose base change along an isomorphism `g` is a given morphism
-`φ : P ×_S T ⟶ Q ×_S T`: on total spaces it is `pr₁ ∘ φ ∘ pr₁⁻¹`. -/
+/-- The morphism $`P \longrightarrow Q` whose base change along an isomorphism {lean}`g` is a given
+morphism $`\varphi : P \times_S T \longrightarrow Q \times_S T`: on total spaces it is
+$`pr_1 \circ \varphi \circ pr_1^{-1}`. -/
 def unpullbackMap (φ : P.pullback g ⟶ Q.pullback g) : P ⟶ Q where
   hom := inv (pullback.fst P.toBase g) ≫ φ.hom ≫ pullback.fst Q.toBase g
   hom_comp_toBase := inv_fst_comp_fst_comp_toBase g φ.hom φ.hom_comp_toBase
@@ -98,13 +111,13 @@ theorem unpullbackMap_hom (φ : P.pullback g ⟶ Q.pullback g) :
     (unpullbackMap g φ).hom = inv (pullback.fst P.toBase g) ≫ φ.hom ≫ pullback.fst Q.toBase g :=
   (rfl)
 
-/-- The base change of `unpullbackMap g φ` is `φ`. -/
+/-- The base change of {lean}`unpullbackMap g φ` is {lean}`φ`. -/
 @[simp]
 theorem pullbackMap_unpullbackMap (φ : P.pullback g ⟶ Q.pullback g) :
     pullbackMap g (unpullbackMap g φ) = φ :=
   hom_ext ((pullbackMap_hom g _).trans (map_unpullback g φ.hom φ.hom_comp_toBase))
 
-/-- `unpullbackMap g` recovers a morphism from its base change. -/
+/-- {lean}`unpullbackMap g` recovers a morphism from its base change. -/
 @[simp]
 theorem unpullbackMap_pullbackMap (f : P ⟶ Q) : unpullbackMap g (pullbackMap g f) = f :=
   pullbackMap_injective_of_epi g (pullbackMap_unpullbackMap g _)

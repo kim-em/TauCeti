@@ -14,68 +14,85 @@ import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 import TauCeti.AlgebraicGeometry.Scheme.HomExt
 import TauCeti.AlgebraicGeometry.Sites.Big.Module
 import TauCeti.RingTheory.Flat.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent data on sheaves of modules over a descent datum
 
-Let `p : S' ⟶ S` be a morphism of schemes and `D` a descent datum relative to `p` on a scheme
-`π : X ⟶ S'`, in action form `D.act : S' ×_S X ⟶ X`, `(s, x) ↦ s · x`, with second projection
-`pr₂ : S' ×_S X ⟶ X`. A descent datum on a sheaf of modules `M` on `X`, compatible with `D`
-(`TauCeti.DescentDatum.ModuleDatum`), is an isomorphism `φ : D.act^* M ≅ pr₂^* M`, identifying
-the fibre of `M` at `s · x` with its fibre at `x`, subject to
+Let $`p : S' \longrightarrow S` be a morphism of schemes and $`D` a descent datum relative to $`p`
+on a scheme $`\pi : X \longrightarrow S'`, in action form
+$`\operatorname{act}_D : S' \times_S X \longrightarrow X`, $`(s, x) \mapsto s \cdot x`, with second
+projection $`pr_2 : S' \times_S X \longrightarrow X`. A descent datum on a sheaf of modules $`M` on
+$`X`, compatible with $`D` ({forward}`TauCeti.DescentDatum.ModuleDatum`), is an isomorphism
+$`\varphi : \operatorname{act}_D^* M \cong pr_2^* M`, identifying the fibre of $`M` at $`s \cdot x`
+with its fibre at $`x`, subject to
 
-* the cocycle condition on `S' ×_S (S' ×_S X)`: at `(s₁, (s₂, x))`, the composite
-  `M(s₁ · (s₂ · x)) ≅ M(s₂ · x) ≅ M(x)` is the identification `M(s₁ · x) ≅ M(x)`, the two
-  source points agreeing by the cocycle condition of `D`;
-* the unit condition: along `x ↦ (π x, x)`, where both `D.act` and `pr₂` restrict to the
-  identity of `X`, the isomorphism `φ` restricts to the identity of `M`.
+* the cocycle condition on $`S' \times_S (S' \times_S X)`: at $`(s_1, (s_2, x))`, the composite
+  $`M(s_1 \cdot (s_2 \cdot x)) \cong M(s_2 \cdot x) \cong M(x)` is the identification
+  $`M(s_1 \cdot x) \cong M(x)`, the two source points agreeing by the cocycle condition of $`D`;
+* the unit condition: along $`x \mapsto (\pi x, x)`, where both {name}`TauCeti.DescentDatum.act` of
+  $`D` and $`pr_2` restrict to the identity of $`X`, the isomorphism $`\varphi` restricts to the
+  identity of $`M`.
 
-As for linearisations (`TauCeti.SchemeAction.Linearization`), the restrictions of `φ` are
-Mathlib's `Pseudofunctor.LocallyDiscreteOpToCat.pullHom` for the pseudofunctor of sheaves of
-modules, so both conditions are plain equations of morphisms of sheaves of modules. The structure
-sheaf carries the trivial datum `D.act^* 𝒪_X ≅ 𝒪 ≅ pr₂^* 𝒪_X`
-(`TauCeti.DescentDatum.ModuleDatum.trivial`). Tensor products and tensor powers preserve compatible
-descent data (`TauCeti.DescentDatum.ModuleDatum.tensor`,
-`TauCeti.DescentDatum.ModuleDatum.tensorPow`), including both the cocycle and unit conditions.
+As for linearisations
+({name (scope := "TauCeti.AlgebraicGeometry.GroupAction.Linearization")}`TauCeti.SchemeAction.Linearization`),
+the restrictions of $`\varphi` are Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`Pseudofunctor.LocallyDiscreteOpToCat.pullHom`
+for the pseudofunctor of sheaves of modules, so both conditions are plain equations of morphisms of
+sheaves of modules. The structure sheaf carries the trivial datum
+$`\operatorname{act}_D^* \mathcal{O}_X \cong \mathcal{O} \cong pr_2^* \mathcal{O}_X`
+({forward}`TauCeti.DescentDatum.ModuleDatum.trivial`). Tensor products and tensor powers preserve
+compatible descent data ({forward}`TauCeti.DescentDatum.ModuleDatum.tensor`,
+{forward}`TauCeti.DescentDatum.ModuleDatum.tensorPow`), including both the cocycle and unit
+conditions.
 
-A global section `s` of `M` is *invariant* under `φ` when `φ (D.act^* s) = pr₂^* s`
-(`TauCeti.DescentDatum.ModuleDatum.invariants`). The main result is that invariant sections
-exist in abundance when the bases are affine:
-if `S` and `S'` are affine, `p` is flat, `X` is quasi-compact and quasi-separated and `M` is
-quasi-coherent, then the invariant global sections span `Γ(X, M)` over `Γ(X, 𝒪_X)`
-(`TauCeti.DescentDatum.ModuleDatum.span_invariants_eq_top`). This is the input that produces,
-from a compatibly descended line bundle, the invariant sections along which a polarised scheme
-descends (SGA 1, Exposé VIII, §7).
+A global section $`s` of $`M` is _invariant_ under $`\varphi` when
+$`\varphi(\operatorname{act}_D^* s) = pr_2^* s`
+({forward}`TauCeti.DescentDatum.ModuleDatum.invariants`). The main result is that invariant sections
+exist in abundance when the bases are affine: if $`S` and $`S'` are affine, $`p` is flat, $`X` is
+quasi-compact and quasi-separated and $`M` is quasi-coherent, then the invariant global sections
+span $`\Gamma(X, M)` over $`\Gamma(X, \mathcal{O}_X)`
+({forward}`TauCeti.DescentDatum.ModuleDatum.span_invariants_eq_top`). This is the input that
+produces, from a compatibly descended line bundle, the invariant sections along which a polarised
+scheme descends (SGA 1, Exposé VIII, §7).
 
-The proof is faithfully flat descent for the module `Γ(X, M)` over `Γ(S', 𝒪)`. Write
-`α s = φ (D.act^* s)` and `β s = pr₂^* s`, two maps `Γ(X, M) ⟶ Γ(S' ×_S X, pr₂^* M)` whose
-equalizer is the module of invariant sections. Since `S' ×_S X ⟶ X` and
-`S' ×_S (S' ×_S X) ⟶ S' ×_S X` are base changes of `p`, flat base change of sections
-(`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSectionsLEBaseLinear_of_isQuasiSeparated`)
-identifies the base changes of `α` and `β` along `Γ(S, 𝒪) ⟶ Γ(S', 𝒪)` with maps defined by
-pulling back along `(s₁, (s₂, x)) ↦ (s₁, s₂ · x)` and `(s₁, (s₂, x)) ↦ (s₁, x)`. Equalizers commute
-with flat base change (`IsBaseChange.eqLocus_eq_span_image_of_flat`), and the cocycle condition
-says that `α t` is equalised by these maps for every global section `t`. So `α t` is a
-`Γ(S', 𝒪)`-linear combination of pullbacks `pr₂^* m` of invariant sections `m`. Restricting along
-`x ↦ (π x, x)` and using the unit condition writes `t` as a combination of the `m`.
+The proof is faithfully flat descent for the module $`\Gamma(X, M)` over $`\Gamma(S', \mathcal{O})`.
+Write $`\alpha(s) = \varphi(\operatorname{act}_D^* s)` and $`\beta(s) = pr_2^* s`, two maps
+$`\Gamma(X, M) \longrightarrow \Gamma(S' \times_S X, pr_2^* M)` whose equalizer is the module of
+invariant sections. Since $`S' \times_S X \longrightarrow X` and
+$`S' \times_S (S' \times_S X) \longrightarrow S' \times_S X` are base changes of $`p`, flat base
+change of sections
+({name}`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSectionsLEBaseLinear_of_isQuasiSeparated`)
+identifies the base changes of $`\alpha` and $`\beta` along
+$`\Gamma(S, \mathcal{O}) \longrightarrow \Gamma(S', \mathcal{O})` with maps defined by pulling back
+along $`(s_1, (s_2, x)) \mapsto (s_1, s_2 \cdot x)` and $`(s_1, (s_2, x)) \mapsto (s_1, x)`.
+Equalizers commute with flat base change ({name}`IsBaseChange.eqLocus_eq_span_image_of_flat`), and
+the cocycle condition says that $`\alpha t` is equalised by these maps for every global section
+$`t`. So $`\alpha t` is a $`\Gamma(S', \mathcal{O})`-linear combination of pullbacks $`pr_2^* m` of
+invariant sections $`m`. Restricting along $`x \mapsto (\pi x, x)` and using the unit condition
+writes $`t` as a combination of the $`m`.
 
 ## Main declarations
 
-* `TauCeti.DescentDatum.ModuleDatum D M`: a descent datum on the sheaf of modules `M`, compatible
-  with the descent datum `D` on `X`.
-* `TauCeti.DescentDatum.ModuleDatum.trivial`: the trivial descent datum on the structure sheaf.
-* `TauCeti.DescentDatum.ModuleDatum.tensor` and `TauCeti.DescentDatum.ModuleDatum.tensorPow`:
-  compatible descent data on tensor products and powers.
-* `TauCeti.DescentDatum.ModuleDatum.invariants`: its invariant global sections.
-* `TauCeti.DescentDatum.ModuleDatum.span_invariants_eq_top`: over affine bases with `p` flat,
-  the invariant global sections of a quasi-coherent sheaf on a quasi-compact quasi-separated `X`
-  span its global sections.
+* {forward_lean}`TauCeti.DescentDatum.ModuleDatum D M`: a descent datum on the sheaf of modules
+  $`M`, compatible with the descent datum $`D` on $`X`.
+* {forward}`TauCeti.DescentDatum.ModuleDatum.trivial`: the trivial descent datum on the structure
+  sheaf.
+* {forward}`TauCeti.DescentDatum.ModuleDatum.tensor` and
+  {forward}`TauCeti.DescentDatum.ModuleDatum.tensorPow`: compatible descent data on tensor products
+  and powers.
+* {forward}`TauCeti.DescentDatum.ModuleDatum.invariants`: its invariant global sections.
+* {forward}`TauCeti.DescentDatum.ModuleDatum.span_invariants_eq_top`: over affine bases with $`p`
+  flat, the invariant global sections of a quasi-coherent sheaf on a quasi-compact quasi-separated
+  $`X` span its global sections.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §1 and §7.
-* The Stacks Project, Chapter *Descent*, Sections *Descent of quasi-coherent sheaves* and
-  *Descent data for schemes over schemes*.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §1 and §7.
+* The Stacks Project, Chapter _Descent_, Sections _Descent of quasi-coherent sheaves_ and
+  _Descent data for schemes over schemes_.
 -/
 
 public noncomputable section
@@ -97,13 +114,15 @@ local notation "pr₂" => pullback.snd p (X.hom ≫ p)
 local notation "q₁" => pullback.fst p (pullback.fst p (X.hom ≫ p) ≫ p)
 /-- The second projection `S' ×_S (S' ×_S X) ⟶ S' ×_S X`, `(s₁, (s₂, x)) ↦ (s₂, x)`. -/
 local notation "q₂" => pullback.snd p (pullback.fst p (X.hom ≫ p) ≫ p)
-/-- On `S' ×_S (S' ×_S X)`, the points `s₁` and `s₂ · x` lie over the same point of `S`. -/
+/-- On $`S' \times_S (S' \times_S X)`, the points $`s_1` and $`s_2 \cdot x` lie over the same point
+of {lean}`S`. -/
 theorem fst_comp_eq_snd_act_comp (D : DescentDatum p X) : q₁ ≫ p = (q₂ ≫ D.act) ≫ X.hom ≫ p := by
   rw [Category.assoc, D.act_hom_assoc]
   exact pullback.condition
 
 variable (p X) in
-/-- On `S' ×_S (S' ×_S X)`, the points `s₁` and `x` lie over the same point of `S`. -/
+/-- On $`S' \times_S (S' \times_S X)`, the points $`s_1` and $`x` lie over the same point of
+{lean}`S`. -/
 theorem fst_comp_eq_snd_snd_comp : q₁ ≫ p = (q₂ ≫ pr₂) ≫ X.hom ≫ p := by
   rw [Category.assoc, ← pullback.condition (f := p) (g := X.hom ≫ p)]
   exact pullback.condition
@@ -116,21 +135,24 @@ local notation "ρ" => pullback.lift q₁ (q₂ ≫ pr₂) (DescentDatum.fst_com
 /-- The section `X ⟶ S' ×_S X`, `x ↦ (π x, x)`. -/
 local notation "ε" => pullback.lift X.hom (𝟙 X.left) (Eq.symm (Category.id_comp (X.hom ≫ p)))
 
-/-- A descent datum on a sheaf of modules `M` on `X`, compatible with a descent datum `D` on `X`
-relative to `p : S' ⟶ S`: an isomorphism `φ : D.act^* M ≅ pr₂^* M` of sheaves of modules on
-`S' ×_S X`, identifying the fibre of `M` at `s · x` with its fibre at `x`, satisfying the cocycle
-condition on `S' ×_S (S' ×_S X)` and the unit condition along the section `x ↦ (π x, x)` of
-`pr₂`.
+/-- A descent datum on a sheaf of modules {lean}`M` on {lean}`X`, compatible with a descent datum
+{lean}`D` on {lean}`X` relative to $`p : S' \longrightarrow S`: an isomorphism
+$`\varphi : \operatorname{act}_D^* M \cong pr_2^* M` of sheaves of modules on $`S' \times_S X`,
+identifying the fibre of {lean}`M` at $`s \cdot x` with its fibre at $`x`, satisfying the cocycle
+condition on $`S' \times_S (S' \times_S X)` and the unit condition along the section
+$`x \mapsto (\pi x, x)` of $`pr_2`.
 
-The restrictions of `φ` are `Pseudofunctor.LocallyDiscreteOpToCat.pullHom` for the pseudofunctor
-of sheaves of modules: the restriction of `φ` along `d : T ⟶ S' ×_S X` is a morphism
-`(d ≫ D.act)^* M ⟶ (d ≫ pr₂)^* M`. The cocycle condition says that at `(s₁, (s₂, x))` the
-restriction along `(s₁, (s₂, x)) ↦ (s₁, s₂ · x)` followed by the restriction along
-`(s₁, (s₂, x)) ↦ (s₂, x)` is the restriction along `(s₁, (s₂, x)) ↦ (s₁, x)`. -/
+The restrictions of $`\varphi` are {name}`Pseudofunctor.LocallyDiscreteOpToCat.pullHom` for the
+pseudofunctor of sheaves of modules: the restriction of $`\varphi` along
+$`d : T \longrightarrow S' \times_S X` is a morphism
+$`(\operatorname{act}_D \circ d)^* M \longrightarrow (pr_2 \circ d)^* M`. The cocycle condition says
+that at $`(s_1, (s_2, x))` the restriction along $`(s_1, (s_2, x)) \mapsto (s_1, s_2 \cdot x)`
+followed by the restriction along $`(s_1, (s_2, x)) \mapsto (s_2, x)` is the restriction along
+$`(s_1, (s_2, x)) \mapsto (s_1, x)`. -/
 structure ModuleDatum (D : DescentDatum p X) (M : X.left.Modules) where
-  /-- The isomorphism `D.act^* M ≅ pr₂^* M` on `S' ×_S X`. -/
+  /-- The isomorphism $`\operatorname{act}_D^* M \cong pr_2^* M` on $`S' \times_S X`. -/
   iso : (Scheme.Modules.pullback D.act).obj M ≅ (Scheme.Modules.pullback pr₂).obj M
-  /-- The cocycle condition on `S' ×_S (S' ×_S X)`. -/
+  /-- The cocycle condition on $`S' \times_S (S' \times_S X)`. -/
   cocycle :
     pullHom (F := modulesPseudofunctor) (X₁ := X.left) (X₂ := X.left) iso.hom μ[D]
         (μ[D] ≫ D.act) (μ[D] ≫ pr₂) rfl rfl ≫
@@ -138,7 +160,7 @@ structure ModuleDatum (D : DescentDatum p X) (M : X.left.Modules) where
         (μ[D] ≫ pr₂) (q₂ ≫ pr₂) (pullback.lift_snd _ _ _).symm rfl =
     pullHom (F := modulesPseudofunctor) (X₁ := X.left) (X₂ := X.left) iso.hom ρ
       (μ[D] ≫ D.act) (q₂ ≫ pr₂) D.act_assoc.symm (pullback.lift_snd _ _ _)
-  /-- The unit condition along `x ↦ (π x, x)`. -/
+  /-- The unit condition along $`x \mapsto (\pi x, x)`. -/
   unit :
     pullHom (F := modulesPseudofunctor) (X₁ := X.left) (X₂ := X.left) iso.hom ε (𝟙 X.left)
       (𝟙 X.left) D.lift_act (pullback.lift_snd _ _ _) = 𝟙 _
@@ -147,9 +169,11 @@ section RestrictSection
 
 variable {Y Z T : Scheme.{u}}
 
-/-- `Scheme.Modules.bigSectionsRestrictLE` on global sections (`restrictSection_apply`), bundled as
-a map semilinear over `g^♯ : Γ(Y, ⊤) ⟶ Γ(T, ⊤)`: the pullback along `g : T ⟶ Y` of a global
-section of `f^* M`, read as a global section of `gf^* M` through `g^* f^* M ≅ (g ≫ f)^* M`. -/
+/-- {name}`Scheme.Modules.bigSectionsRestrictLE` on global sections
+({forward}`TauCeti.DescentDatum.restrictSection_apply`), bundled as a map semilinear over
+$`g^\sharp : \Gamma(Y, \top) \longrightarrow \Gamma(T, \top)`: the pullback along
+$`g : T \longrightarrow Y` of a global section of $`f^* M`, read as a global section of $`gf^* M`
+through $`g^* f^* M \cong (f \circ g)^* M`. -/
 private def restrictSection (f : Y ⟶ Z) (M : Z.Modules) (g : T ⟶ Y) (gf : T ⟶ Z)
     (h : g ≫ f = gf) :
     Γ((Scheme.Modules.pullback f).obj M, ⊤) →ₛₗ[(g.appLE ⊤ ⊤ g.preimage_top.ge).hom]
@@ -158,7 +182,8 @@ private def restrictSection (f : Y ⟶ Z) (M : Z.Modules) (g : T ⟶ Y) (gf : T 
     (Scheme.Modules.pullbackCongr h).hom.app M).appₗ ⊤).comp
       (g.pullbackSectionsLE _ ⊤ ⊤ g.preimage_top.ge)
 
-/-- The values of `restrictSection` are those of `Scheme.Modules.bigSectionsRestrictLE`. -/
+/-- The values of {name}`restrictSection` are those of {name}`Scheme.Modules.bigSectionsRestrictLE`.
+-/
 private theorem restrictSection_apply (f : Y ⟶ Z) (M : Z.Modules) (g : T ⟶ Y) (gf : T ⟶ Z)
     (h : g ≫ f = gf) (u : Γ((Scheme.Modules.pullback f).obj M, ⊤)) :
     restrictSection f M g gf h u =
@@ -166,7 +191,7 @@ private theorem restrictSection_apply (f : Y ⟶ Z) (M : Z.Modules) (g : T ⟶ Y
   simp only [restrictSection, LinearMap.coe_comp, Function.comp_apply,
     Scheme.Modules.Hom.coe_appₗ, Scheme.Modules.bigSectionsRestrictLE_apply]
 
-/-- `Scheme.Modules.bigSectionsRestrictLE_pullbackSectionsLE` for `restrictSection`. -/
+/-- {name}`Scheme.Modules.bigSectionsRestrictLE_pullbackSectionsLE` for {name}`restrictSection`. -/
 private theorem restrictSection_pullbackSectionsLE (f : Y ⟶ Z) (M : Z.Modules) (g : T ⟶ Y)
     (gf : T ⟶ Z) (h : g ≫ f = gf) (s : Γ(M, ⊤)) :
     restrictSection f M g gf h (f.pullbackSectionsLE M ⊤ ⊤ f.preimage_top.ge s) =
@@ -174,7 +199,7 @@ private theorem restrictSection_pullbackSectionsLE (f : Y ⟶ Z) (M : Z.Modules)
   rw [restrictSection_apply]
   exact Scheme.Modules.bigSectionsRestrictLE_pullbackSectionsLE M g h ⊤ ⊤ ⊤ _ _ _ s
 
-/-- `Scheme.Modules.bigSectionsRestrictLE_app` for `restrictSection`. -/
+/-- {name}`Scheme.Modules.bigSectionsRestrictLE_app` for {name}`restrictSection`. -/
 private theorem restrictSection_app {f₁ f₂ : Y ⟶ Z} {M : Z.Modules}
     (φ : (Scheme.Modules.pullback f₁).obj M ⟶ (Scheme.Modules.pullback f₂).obj M) (g : T ⟶ Y)
     (gf₁ gf₂ : T ⟶ Z) (h₁ : g ≫ f₁ = gf₁) (h₂ : g ≫ f₂ = gf₂)
@@ -184,7 +209,8 @@ private theorem restrictSection_app {f₁ f₂ : Y ⟶ Z} {M : Z.Modules}
   rw [restrictSection_apply, restrictSection_apply]
   exact Scheme.Modules.bigSectionsRestrictLE_app g h₁ h₂ φ ⊤ ⊤ _ u
 
-/-- `Scheme.Modules.pullbackComp_inv_app_bigSectionsRestrictLE` for `restrictSection`. -/
+/-- {name}`Scheme.Modules.pullbackComp_inv_app_bigSectionsRestrictLE` for {name}`restrictSection`.
+-/
 private theorem pullbackComp_inv_restrictSection (f : Y ⟶ Z) (M : Z.Modules) (g : T ⟶ Y)
     (u : Γ((Scheme.Modules.pullback f).obj M, ⊤)) :
     ((Scheme.Modules.pullbackComp g f).inv.app M).app ⊤ (restrictSection f M g (g ≫ f) rfl u) =
@@ -207,14 +233,16 @@ theorem ext {φ ψ : D.ModuleDatum M} (h : φ.iso.hom = ψ.iso.hom) : φ = ψ :=
   rfl
 
 variable (D) in
-/-- The trivial descent datum on the structure sheaf, `D.act^* 𝒪_X ≅ 𝒪 ≅ pr₂^* 𝒪_X`. -/
+/-- The trivial descent datum on the structure sheaf,
+$`\operatorname{act}_D^* \mathcal{O}_X \cong \mathcal{O} \cong pr_2^* \mathcal{O}_X`. -/
 def trivial : D.ModuleDatum (𝟙_ X.left.Modules) where
   iso := Scheme.Modules.pullbackObjUnitIso D.act ≪≫ (Scheme.Modules.pullbackObjUnitIso pr₂).symm
   cocycle := Scheme.Modules.pullHom_pullbackObjUnitIso_comp_pullHom _ _ _ _ _ _ _ _ _ _ _ _ _ _
   unit := (Scheme.Modules.pullHom_pullbackObjUnitIso _ _ _ _ _ _ _).trans (Iso.hom_inv_id _)
 
 variable (D) in
-/-- The isomorphism of the trivial descent datum is `D.act^* 𝒪_X ≅ 𝒪 ≅ pr₂^* 𝒪_X`. -/
+/-- The isomorphism of the trivial descent datum is
+$`\operatorname{act}_D^* \mathcal{O}_X \cong \mathcal{O} \cong pr_2^* \mathcal{O}_X`. -/
 @[simp]
 lemma trivial_iso :
     (trivial D).iso =
@@ -260,9 +288,9 @@ theorem tensorPow_succ (φ : D.ModuleDatum M) (n : ℕ) :
     φ.tensorPow (n + 1) = φ.tensor (φ.tensorPow n) :=
   (rfl)
 
-/-- The global sections of `M` invariant under a descent datum `φ` on `M`: those `s` with
-`φ (D.act^* s) = pr₂^* s`, that is, whose value at `s · x` is identified by `φ` with their value at
-`x`. -/
+/-- The global sections of {lean}`M` invariant under a descent datum {lean}`φ` on {lean}`M`: those
+$`s` with $`\varphi(\operatorname{act}_D^* s) = pr_2^* s`, that is, whose value at $`s \cdot x` is
+identified by {lean}`φ` with their value at $`x`. -/
 def invariants (φ : D.ModuleDatum M) : AddSubgroup Γ(M, ⊤) :=
   AddMonoidHom.eqLocus
     ((φ.iso.hom.app ⊤).hom.comp (D.act.pullbackSections M ⊤).toAddMonoidHom)
@@ -280,9 +308,10 @@ section Sections
 
 variable {D : DescentDatum p X} {M : X.left.Modules} (φ : D.ModuleDatum M)
 
-/-- The cocycle condition on sections: restricting `φ (D.act^* t)` along
-`(s₁, (s₂, x)) ↦ (s₁, s₂ · x)` and then applying the restriction of `φ` along
-`(s₁, (s₂, x)) ↦ (s₂, x)` is restricting `φ (D.act^* t)` along `(s₁, (s₂, x)) ↦ (s₁, x)`. -/
+/-- The cocycle condition on sections: restricting $`\varphi(\operatorname{act}_D^* t)` along
+$`(s_1, (s_2, x)) \mapsto (s_1, s_2 \cdot x)` and then applying the restriction of {lean}`φ` along
+$`(s_1, (s_2, x)) \mapsto (s_2, x)` is restricting $`\varphi(\operatorname{act}_D^* t)` along
+$`(s_1, (s_2, x)) \mapsto (s_1, x)`. -/
 private theorem pullHom_restrictSection_app_pullbackSectionsLE (t : Γ(M, ⊤)) :
     (modulesPullHom φ.iso.hom q₂ (μ[D] ≫ pr₂) (q₂ ≫ pr₂) (pullback.lift_snd _ _ _).symm rfl).app ⊤
       (restrictSection pr₂ M μ[D] (μ[D] ≫ pr₂) rfl
@@ -295,8 +324,9 @@ private theorem pullHom_restrictSection_app_pullbackSectionsLE (t : Γ(M, ⊤)) 
     restrictSection_pullbackSectionsLE, restrictSection_pullbackSectionsLE]
   rw [Scheme.Modules.modulesPullHom_app_modulesPullHom_app_of_comp_eq φ.iso.hom φ.cocycle]
 
-/-- Restricting `pr₂^* s` along `(s₁, (s₂, x)) ↦ (s₁, s₂ · x)` and applying the restriction of `φ`
-along `(s₁, (s₂, x)) ↦ (s₂, x)` is restricting `φ (D.act^* s)` along `(s₁, (s₂, x)) ↦ (s₂, x)`. -/
+/-- Restricting $`pr_2^* s` along $`(s_1, (s_2, x)) \mapsto (s_1, s_2 \cdot x)` and applying the
+restriction of {lean}`φ` along $`(s_1, (s_2, x)) \mapsto (s_2, x)` is restricting
+$`\varphi(\operatorname{act}_D^* s)` along $`(s_1, (s_2, x)) \mapsto (s_2, x)`. -/
 private theorem pullHom_restrictSection_pullbackSectionsLE (s : Γ(M, ⊤)) :
     (modulesPullHom φ.iso.hom q₂ (μ[D] ≫ pr₂) (q₂ ≫ pr₂) (pullback.lift_snd _ _ _).symm rfl).app ⊤
       (restrictSection pr₂ M μ[D] (μ[D] ≫ pr₂) rfl
@@ -307,8 +337,8 @@ private theorem pullHom_restrictSection_pullbackSectionsLE (s : Γ(M, ⊤)) :
       (pullback.lift_snd _ _ _).symm rfl,
     restrictSection_pullbackSectionsLE, restrictSection_pullbackSectionsLE]
 
-/-- The unit condition on sections: restricting `φ (D.act^* t)` along `x ↦ (π x, x)` gives back
-`t`. -/
+/-- The unit condition on sections: restricting $`\varphi(\operatorname{act}_D^* t)` along
+$`x \mapsto (\pi x, x)` gives back {lean}`t`. -/
 private theorem pullbackId_restrictSection_app_pullbackSectionsLE (t : Γ(M, ⊤)) :
     ((Scheme.Modules.pullbackId X.left).hom.app M).app ⊤
       (restrictSection pr₂ M ε (𝟙 X.left) (pullback.lift_snd _ _ _)
@@ -319,8 +349,9 @@ private theorem pullbackId_restrictSection_app_pullbackSectionsLE (t : Γ(M, ⊤
     Scheme.Hom.pullbackSectionsLE_top,
     Scheme.Hom.pullbackSections_id]
 
-/-- If `φ (D.act^* t)` is a combination of pullbacks `pr₂^* m` of invariant sections `m`, then `t`
-is a combination of the `m`: restrict along `x ↦ (π x, x)`. -/
+/-- If $`\varphi(\operatorname{act}_D^* t)` is a combination of pullbacks $`pr_2^* m` of invariant
+sections $`m`, then {lean}`t` is a combination of the $`m`: restrict along $`x \mapsto (\pi x, x)`.
+-/
 private theorem mem_span_invariants_of_mem_span (t : Γ(M, ⊤))
     (h : φ.iso.hom.app ⊤ (D.act.pullbackSectionsLE M ⊤ ⊤ D.act.preimage_top.ge t) ∈
       Submodule.span Γ(pullback p (X.hom ≫ p), ⊤)
@@ -352,10 +383,11 @@ section Span
 variable [IsAffine S] [IsAffine S'] [Flat p] [CompactSpace X.left] [QuasiSeparatedSpace X.left]
   {D : DescentDatum p X} {M : X.left.Modules} [M.IsQuasicoherent]
 
-/-- **Invariant sections span.** Let `p : S' ⟶ S` be a flat morphism of affine schemes, `D` a
-descent datum relative to `p` on a quasi-compact quasi-separated scheme `X` over `S'`, and `φ` a
-compatible descent datum on a quasi-coherent sheaf `M` on `X`. Then the global sections of `M`
-invariant under `φ` span `Γ(X, M)` over `Γ(X, 𝒪_X)`. -/
+/-- *Invariant sections span.* Let $`p : S' \longrightarrow S` be a flat morphism of affine schemes,
+{lean}`D` a descent datum relative to {lean}`p` on a quasi-compact quasi-separated scheme {lean}`X`
+over {lean}`S'`, and {lean}`φ` a compatible descent datum on a quasi-coherent sheaf {lean}`M` on
+{lean}`X`. Then the global sections of {lean}`M` invariant under {lean}`φ` span $`\Gamma(X, M)` over
+$`\Gamma(X, \mathcal{O}_X)`. -/
 theorem ModuleDatum.span_invariants_eq_top (φ : D.ModuleDatum M) :
     Submodule.span Γ(X.left, ⊤) (φ.invariants : Set Γ(M, ⊤)) = ⊤ := by
   -- `S' ×_S X ⟶ X` and `S' ×_S (S' ×_S X) ⟶ S' ×_S X` are base changes of `p`.

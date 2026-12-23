@@ -7,46 +7,57 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Contraction
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Picard group under contraction of a `(-1)`-index
+# The Picard group under contraction of a $`(-1)`-index
 
-Let `e` be a `(-1)`-index of a numerical type `T` and let `T'` be the contracted numerical type
-`TauCeti.NumericalType.contract`, with components those of `T` other than `e`, weights `w'ᵢ` and
-intersection numbers `a'ᵢⱼ = aᵢⱼ + aᵢₑaⱼₑ / wₑ`. The map of multidegrees
+Let $`e` be a $`(-1)`-index of a numerical type $`T` and let $`T'` be the contracted numerical type
+{name}`TauCeti.NumericalType.contract`, with components those of $`T` other than $`e`, weights
+$`w'_i` and intersection numbers $`a'_{ij} = a_{ij} + a_{ie}a_{je} / w_e`. The map of multidegrees
 
-`p(d)ⱼ = dⱼ (wⱼ / w'ⱼ) + dₑ (aₑⱼ / w'ⱼ)`
+$`p(d)_j = d_j (w_j / w'_j) + d_e (a_{ej} / w'_j)`
 
-carries the multidegree of each component `i ≠ e` of `T` to that of `i` in `T'`, and the
-multidegree of `e` to zero. It therefore descends to a homomorphism `Pic(T) → Pic(T')`, which is
-injective and whose cokernel is killed by `2`, since each ratio `wⱼ / w'ⱼ` is `1` or `2`
-([Stacks, Lemma 55.4.4](https://stacks.math.columbia.edu/tag/0C7J)).
+carries the multidegree of each component $`i \ne e` of $`T` to that of $`i` in $`T'`, and the
+multidegree of $`e` to zero. It therefore descends to a homomorphism
+$`\operatorname{Pic}(T) \to \operatorname{Pic}(T')`, which is injective and whose cokernel is killed
+by $`2`, since each ratio $`w_j / w'_j` is $`1` or $`2` ([Stacks, Lemma
+55.4.4](https://stacks.math.columbia.edu/tag/0C7J)).
 
-This reduces questions about the torsion of `Pic(T)` to minimal numerical types: for every `ℓ`, the
-`ZMod ℓ`-module rank (`Module.finrank`) of the `ℓ`-torsion of `Pic(T)` is at most that of
-`Pic(T')`, so for prime `ℓ` the `𝔽_ℓ`-dimension of `Pic(T)[ℓ]` is at most that of `Pic(T')[ℓ]`.
-It also shows that the Picard group of a numerical type of nonpositive genus is infinite cyclic
-([Stacks, Lemma 55.4.5](https://stacks.math.columbia.edu/tag/0C7K)): such a type with more than
-one component is not minimal, and contracting a `(-1)`-index preserves the genus.
+This reduces questions about the torsion of $`\operatorname{Pic}(T)` to minimal numerical types: for
+every $`\mathcal{l}`, the {forward_lean}`ZMod ℓ`-module rank ({name}`Module.finrank`) of the
+$`\mathcal{l}`-torsion of $`\operatorname{Pic}(T)` is at most that of $`\operatorname{Pic}(T')`, so
+for prime $`\mathcal{l}` the $`\mathbb{F}_{\mathcal{l}}`-dimension of
+$`\operatorname{Pic}(T)[\mathcal{l}]` is at most that of $`\operatorname{Pic}(T')[\mathcal{l}]`. It
+also shows that the Picard group of a numerical type of nonpositive genus is infinite cyclic
+([Stacks, Lemma 55.4.5](https://stacks.math.columbia.edu/tag/0C7K)): such a type with more than one
+component is not minimal, and contracting a $`(-1)`-index preserves the genus.
 
 ## Main definitions
 
-* `TauCeti.NumericalType.contractMultidegree`: the map of multidegrees `p` above.
-* `TauCeti.NumericalType.picContract`: the induced homomorphism `Pic(T) → Pic(T')`.
+* {forward}`TauCeti.NumericalType.contractMultidegree`: the map of multidegrees $`p` above.
+* {forward}`TauCeti.NumericalType.picContract`: the induced homomorphism
+  $`\operatorname{Pic}(T) \to \operatorname{Pic}(T')`.
 
 ## Main results
 
-* `TauCeti.NumericalType.picContract_injective`: `Pic(T) → Pic(T')` is injective.
-* `TauCeti.NumericalType.two_smul_mem_range_picContract`: its cokernel is killed by `2`.
-* `TauCeti.NumericalType.finrank_torsion_le_contract`: for every `ℓ`, the `ZMod ℓ`-module rank
-  `Module.finrank (ZMod ℓ)` of `Pic(T)[ℓ]` is at most that of `Pic(T')[ℓ]`; for prime `ℓ`, this
-  is `dim Pic(T)[ℓ] ≤ dim Pic(T')[ℓ]` over `𝔽_ℓ`.
-* `TauCeti.NumericalType.nonempty_pic_linearEquiv_int`: if the genus of `T` is at most zero,
-  then `Pic(T) ≅ ℤ`.
+* {forward}`TauCeti.NumericalType.picContract_injective`:
+  $`\operatorname{Pic}(T) \to \operatorname{Pic}(T')` is injective.
+* {forward}`TauCeti.NumericalType.two_smul_mem_range_picContract`: its cokernel is killed by $`2`.
+* {forward}`TauCeti.NumericalType.finrank_torsion_le_contract`: for every $`\mathcal{l}`, the
+  {forward_lean}`ZMod ℓ`-module rank {forward_lean}`Module.finrank (ZMod ℓ)` of
+  $`\operatorname{Pic}(T)[\mathcal{l}]` is at most that of $`\operatorname{Pic}(T')[\mathcal{l}]`;
+  for prime $`\mathcal{l}`, this is
+  $`\dim \operatorname{Pic}(T)[\mathcal{l}] \le \dim \operatorname{Pic}(T')[\mathcal{l}]` over
+  $`\mathbb{F}_{\mathcal{l}}`.
+* {forward}`TauCeti.NumericalType.nonempty_pic_linearEquiv_int`: if the genus of $`T` is at most
+  zero, then $`\operatorname{Pic}(T) \cong \mathbb{Z}`.
 
 ## References
 
-The map `p` and the proofs of injectivity and of the bound on the cokernel follow
+The map $`p` and the proofs of injectivity and of the bound on the cokernel follow
 [Stacks, Lemma 55.4.4](https://stacks.math.columbia.edu/tag/0C7J), and the induction on the number
 of components that of [Stacks, Lemma 55.4.5](https://stacks.math.columbia.edu/tag/0C7K), in
 [Stacks, Section 55.4](https://stacks.math.columbia.edu/tag/0C7G).
@@ -66,29 +77,29 @@ variable {T : NumericalType.{u}} {e : T.Component} (he : T.IsMinusOneIndex e)
 
 /-! ### The map of multidegrees -/
 
-/-- The contracted weight `w'ⱼ` divides `aₑⱼ`, since it divides `wⱼ`. -/
+/-- The contracted weight $`w'_j` divides $`a_{ej}`, since it divides $`w_j`. -/
 private lemma contractWeight_dvd_intersection (j : {i // i ≠ e}) :
     (T.contractWeight e j : ℤ) ∣ T.intersection e j :=
   (contractWeight_dvd_weight (e := e) j).trans (T.weight_dvd_intersection e j)
 
-/-- The map of multidegrees `p(d)ⱼ = dⱼ (wⱼ / w'ⱼ) + dₑ (aₑⱼ / w'ⱼ)` from a numerical type to its
-contraction along the `(-1)`-index `e`. It sends the multidegree of every component `i ≠ e` to the
-multidegree of `i` in the contraction and the multidegree of `e` to zero; see
-`TauCeti.NumericalType.contractMultidegree_vecMul_weightedIntersection`. -/
+/-- The map of multidegrees $`p(d)_j = d_j (w_j / w'_j) + d_e (a_{ej} / w'_j)` from a numerical type
+to its contraction along the $`(-1)`-index {lean}`e`. It sends the multidegree of every component
+$`i \ne e` to the multidegree of $`i` in the contraction and the multidegree of {lean}`e` to zero;
+see {forward}`TauCeti.NumericalType.contractMultidegree_vecMul_weightedIntersection`. -/
 def contractMultidegree : (T.Component → ℤ) →ₗ[ℤ] (T.contract he).Component → ℤ :=
   LinearMap.pi fun j : {i // i ≠ e} ↦
     ((T.weight j : ℤ) / T.contractWeight e j) • LinearMap.proj (R := ℤ) (j : T.Component) +
       (T.intersection e j / T.contractWeight e j) • LinearMap.proj (R := ℤ) e
 
-/-- The coordinates of `TauCeti.NumericalType.contractMultidegree`. -/
+/-- The coordinates of {name}`TauCeti.NumericalType.contractMultidegree`. -/
 @[simp]
 lemma contractMultidegree_apply (d : T.Component → ℤ) (j : {i // i ≠ e}) :
     T.contractMultidegree he d j = (T.weight j : ℤ) / T.contractWeight e j * d j +
       T.intersection e j / T.contractWeight e j * d e :=
   (rfl)
 
-/-- The coordinates of `TauCeti.NumericalType.contractMultidegree` with the exact divisions by
-`w'ⱼ` cleared: `p(d)ⱼ w'ⱼ = dⱼwⱼ + dₑaₑⱼ`. -/
+/-- The coordinates of {name}`TauCeti.NumericalType.contractMultidegree` with the exact divisions by
+$`w'_j` cleared: $`p(d)_j w'_j = d_jw_j + d_ea_{ej}`. -/
 lemma contractMultidegree_mul_contractWeight (d : T.Component → ℤ)
     (j : {i // i ≠ e}) :
     T.contractMultidegree he d j * T.contractWeight e j =
@@ -100,13 +111,13 @@ lemma contractMultidegree_mul_contractWeight (d : T.Component → ℤ)
   ring
 
 /-- Two multidegrees of the contraction agree once their coordinates agree after multiplication by
-the weights `w'ⱼ`; this clears the exact divisions in `contractMultidegree`. -/
+the weights $`w'_j`; this clears the exact divisions in {name}`contractMultidegree`. -/
 private lemma eq_of_mul_contractWeight {x y : {i // i ≠ e} → ℤ}
     (h : ∀ j, x j * T.contractWeight e j = y j * T.contractWeight e j) : x = y :=
   funext fun j ↦ mul_right_cancel₀ (by positivity) (h j)
 
-/-- The map of multidegrees sends the multidegree of a component `i ≠ e` to the multidegree of
-`i` in the contraction. -/
+/-- The map of multidegrees sends the multidegree of a component $`i \ne e` to the multidegree of
+{lean}`i` in the contraction. -/
 @[simp]
 lemma contractMultidegree_row (i : {i // i ≠ e}) :
     T.contractMultidegree he (T.weightedIntersection i) = (T.contract he).weightedIntersection i :=
@@ -121,7 +132,7 @@ lemma contractMultidegree_row (i : {i // i ≠ e}) :
     refine mul_left_cancel₀ (a := (T.weight e : ℤ)) (by positivity) ?_
     linear_combination (T.intersection j e) * hie - hcontract
 
-/-- The map of multidegrees kills the multidegree of the contracted component `e`. -/
+/-- The map of multidegrees kills the multidegree of the contracted component {lean}`e`. -/
 @[simp]
 lemma contractMultidegree_row_self :
     T.contractMultidegree he (T.weightedIntersection e) = 0 :=
@@ -135,8 +146,9 @@ lemma contractMultidegree_row_self :
     exact (by ring : _ = (0 : ℤ)).trans (zero_mul _).symm
 
 /-- The map of multidegrees intertwines the weighted intersection matrices: the image of a
-combination `v` of the multidegrees of the components of `T` is the same combination, with the
-coefficient of `e` dropped, of the multidegrees of the components of the contraction. -/
+combination {lean}`v` of the multidegrees of the components of {lean}`T` is the same combination,
+with the coefficient of {lean}`e` dropped, of the multidegrees of the components of the contraction.
+-/
 @[simp]
 lemma contractMultidegree_vecMul_weightedIntersection (v : T.Component → ℤ) :
     T.contractMultidegree he (v ᵥ* T.weightedIntersection) =
@@ -150,7 +162,7 @@ lemma contractMultidegree_vecMul_weightedIntersection (v : T.Component → ℤ) 
   exact Finset.sum_congr rfl fun i _ ↦ by rw [map_smul, contractMultidegree_row]
 
 /-- A multidegree killed by the map of multidegrees is principal: it is a multiple of the
-multidegree of `e`. -/
+multidegree of {lean}`e`. -/
 lemma mem_principalDivisors_of_contractMultidegree_eq_zero {d : T.Component → ℤ}
     (hd : T.contractMultidegree he d = 0) : d ∈ T.principalDivisors := by
   refine T.mem_principalDivisors_iff.mpr ⟨Pi.single e (-d e), funext fun j ↦ ?_⟩
@@ -171,7 +183,7 @@ lemma mem_principalDivisors_of_contractMultidegree_eq_zero {d : T.Component → 
 
 /-! ### The homomorphism of Picard groups -/
 
-/-- The principal multidegrees of `T` map to principal multidegrees of its contraction. -/
+/-- The principal multidegrees of {lean}`T` map to principal multidegrees of its contraction. -/
 lemma principalDivisors_le_comap_contractMultidegree :
     T.principalDivisors ≤ (T.contract he).principalDivisors.comap (T.contractMultidegree he) := by
   intro d hd
@@ -179,9 +191,10 @@ lemma principalDivisors_le_comap_contractMultidegree :
   rw [Submodule.mem_comap, contractMultidegree_vecMul_weightedIntersection]
   exact (T.contract he).mem_principalDivisors_iff.mpr ⟨_, rfl⟩
 
-/-- The homomorphism `Pic(T) → Pic(T')` from the Picard group of a numerical type to that of its
-contraction along a `(-1)`-index, induced by `TauCeti.NumericalType.contractMultidegree`
-([Stacks, Lemma 55.4.4](https://stacks.math.columbia.edu/tag/0C7J)). -/
+/-- The homomorphism $`\operatorname{Pic}(T) \to \operatorname{Pic}(T')` from the Picard group of a
+numerical type to that of its contraction along a $`(-1)`-index, induced by
+{name}`TauCeti.NumericalType.contractMultidegree` ([Stacks, Lemma
+55.4.4](https://stacks.math.columbia.edu/tag/0C7J)). -/
 def picContract : T.Pic →ₗ[ℤ] (T.contract he).Pic :=
   Submodule.mapQ _ _ (T.contractMultidegree he)
     (T.principalDivisors_le_comap_contractMultidegree he)
@@ -193,7 +206,7 @@ lemma picContract_mk (d : T.Component → ℤ) :
       Submodule.Quotient.mk (T.contractMultidegree he d) :=
   (rfl)
 
-/-- The homomorphism `Pic(T) → Pic(T')` is injective
+/-- The homomorphism $`\operatorname{Pic}(T) \to \operatorname{Pic}(T')` is injective
 ([Stacks, Lemma 55.4.4](https://stacks.math.columbia.edu/tag/0C7J)). -/
 theorem picContract_injective : Function.Injective (T.picContract he) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -215,8 +228,9 @@ theorem picContract_injective : Function.Injective (T.picContract he) := by
     rw [Submodule.Quotient.mk_eq_zero]
     simpa using T.principalDivisors.add_mem hmem (T.mem_principalDivisors_iff.mpr ⟨v, rfl⟩)
 
-/-- The cokernel of `Pic(T) → Pic(T')` is killed by `2`: twice every class of the contraction
-comes from `Pic(T)` ([Stacks, Lemma 55.4.4](https://stacks.math.columbia.edu/tag/0C7J)). -/
+/-- The cokernel of $`\operatorname{Pic}(T) \to \operatorname{Pic}(T')` is killed by $`2`: twice
+every class of the contraction comes from $`\operatorname{Pic}(T)` ([Stacks, Lemma
+55.4.4](https://stacks.math.columbia.edu/tag/0C7J)). -/
 theorem two_smul_mem_range_picContract (y : (T.contract he).Pic) :
     (2 : ℤ) • y ∈ LinearMap.range (T.picContract he) := by
   induction y using Submodule.Quotient.induction_on with
@@ -244,11 +258,12 @@ theorem two_smul_mem_range_picContract (y : (T.contract he).Pic) :
 
 /-! ### Consequences -/
 
-/-- For every `ℓ`, the `ZMod ℓ`-module rank (`Module.finrank`) of the `ℓ`-torsion of `Pic(T)` is
-at most that of `Pic(T')`. Since `ZMod ℓ` need not be a field, this is a vector-space dimension
-only for prime `ℓ`, where it bounds the `𝔽_ℓ`-dimension of `Pic(T)[ℓ]` by that of `Pic(T')[ℓ]`.
-This reduces bounds on the prime torsion of Picard groups of numerical types to minimal numerical
-types. -/
+/-- For every {lean}`ℓ`, the {lean}`ZMod ℓ`-module rank ({name}`Module.finrank`) of the
+{lean}`ℓ`-torsion of $`\operatorname{Pic}(T)` is at most that of $`\operatorname{Pic}(T')`. Since
+{lean}`ZMod ℓ` need not be a field, this is a vector-space dimension only for prime {lean}`ℓ`, where
+it bounds the $`\mathbb{F}_{\mathcal{l}}`-dimension of $`\operatorname{Pic}(T)[\mathcal{l}]` by that
+of $`\operatorname{Pic}(T')[\mathcal{l}]`. This reduces bounds on the prime torsion of Picard groups
+of numerical types to minimal numerical types. -/
 theorem finrank_torsion_le_contract (ℓ : ℕ) :
     Module.finrank (ZMod ℓ) (T.torsion ℓ) ≤
       Module.finrank (ZMod ℓ) ((T.contract he).torsion ℓ) := by

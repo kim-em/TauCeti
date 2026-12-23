@@ -10,55 +10,75 @@ public import TauCeti.CategoryTheory.Sites.Descent.DescentData
 public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.BaseChange
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.QuasiSeparated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent data of quasi-coherent modules as coalgebras
 
-Let `f : X ⟶ S` be a flat, quasi-compact and quasi-separated morphism of schemes, with projections
-`p₁, p₂ : X ×_S X ⟶ X`. A descent datum `D` for quasi-coherent modules along `f` (Mathlib's
-`Pseudofunctor.DescentData` for `qcohPseudofunctor` and the single morphism `f`) consists of a
-quasi-coherent module `E` on `X` and gluing isomorphisms `u^* E ⟶ v^* E` for all `u v : Y ⟶ X` with
-`u ≫ f = v ≫ f`, compatible with pullback and composition (`qcohDescentDataHom`, in
-`TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Basic`). By flat base change
-`f^* f_* E ≅ p₂_* p₁^* E` (`Scheme.Modules.isIso_pushforwardBaseChange_app`), the adjunct
-`E ⟶ p₂_* p₁^* E` of the gluing isomorphism `p₂^* E ⟶ p₁^* E` is a morphism `E ⟶ f^* f_* E`
-(`qcohDescentDataCoaction`). It is a coalgebra structure for the comonad `f^* f_*`: the counit law
-comes from the normalisation of `D` on the diagonal of `X ×_S X`, and coassociativity from the
-cocycle condition on `X ×_S X ×_S X`. This is the object part of the Bénabou–Roubaud theorem: when
-base change holds, descent data along `f` are coalgebras for `f^* f_*`. The functor is fully
-faithful: a morphism of modules intertwines the coactions exactly when it commutes with the gluing
-isomorphisms on `X ×_S X` (`qcohDescentDataCoaction_comp_map_iff`), and a morphism commuting with
-the gluing isomorphisms on `X ×_S X` commutes with all gluing morphisms, which are pulled back from
-them (`CategoryTheory.Pseudofunctor.DescentData.homMkOfIsPullback`).
+Let $`f : X \longrightarrow S` be a flat, quasi-compact and quasi-separated morphism of schemes,
+with projections $`p_1, p_2 : X \times_S X \longrightarrow X`. A descent datum $`D` for
+quasi-coherent modules along $`f` (Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.DescentData)}`Pseudofunctor.DescentData` for
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Descent)}`qcohPseudofunctor` and the single morphism
+$`f`) consists of a quasi-coherent module $`E` on $`X` and gluing isomorphisms
+$`u^* E \longrightarrow v^* E` for all $`u v : Y \longrightarrow X` with $`u \gg f = v \gg f`,
+compatible with pullback and composition
+({forward_lean (ns := TauCeti.AlgebraicGeometry.Descent)}`qcohDescentDataHom`, in
+{module}`TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Basic`). By flat base change
+$`f^* f_* E \cong p_{2*} p_1^* E`
+({name (full := AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app)}`Scheme.Modules.isIso_pushforwardBaseChange_app`),
+the adjunct $`E \longrightarrow p_{2*} p_1^* E` of the gluing isomorphism
+$`p_2^* E \longrightarrow p_1^* E` is a morphism $`E \longrightarrow f^* f_* E`
+({forward (full := TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction)}`qcohDescentDataCoaction`).
+It is a coalgebra structure for the comonad $`f^* f_*`: the counit law comes from the normalisation
+of $`D` on the diagonal of $`X \times_S X`, and coassociativity from the cocycle condition on
+$`X \times_S X \times_S X`. This is the object part of the Bénabou–Roubaud theorem: when base change
+holds, descent data along $`f` are coalgebras for $`f^* f_*`. The functor is fully faithful: a
+morphism of modules intertwines the coactions exactly when it commutes with the gluing isomorphisms
+on $`X \times_S X`
+({forward (full := TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction_comp_map_iff)}`qcohDescentDataCoaction_comp_map_iff`),
+and a morphism commuting with the gluing isomorphisms on $`X \times_S X` commutes with all gluing
+morphisms, which are pulled back from them
+({name}`CategoryTheory.Pseudofunctor.DescentData.homMkOfIsPullback`).
 
-For the descent datum of the pullback `f^* M` of a quasi-coherent module `M` on `S`, the coaction is
-`f^*` of the unit `M ⟶ f_* f^* M` (`qcohDescentDataCoaction_ofObj`): the coalgebra that Beck's
-comparison functor attaches to `M`. For faithfully flat `f` between affine schemes, pullback of
-quasi-coherent modules is comonadic (`QuasicoherentSheaf.comonadicPullbackSpecMap`), so every such
-coalgebra comes from a quasi-coherent module on `S`; with full faithfulness, this makes descent data
-along such `f` effective (`TauCeti.AlgebraicGeometry.Descent.isEquivalence_toDescentData_specMap`).
+For the descent datum of the pullback $`f^* M` of a quasi-coherent module $`M` on $`S`, the coaction
+is $`f^*` of the unit $`M \longrightarrow f_* f^* M`
+({forward (full := TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction_ofObj)}`qcohDescentDataCoaction_ofObj`):
+the coalgebra that Beck's comparison functor attaches to $`M`. For faithfully flat $`f` between
+affine schemes, pullback of quasi-coherent modules is comonadic
+({name (scope := "TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Affine")}`TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.comonadicPullbackSpecMap`),
+so every such coalgebra comes from a quasi-coherent module on $`S`; with full faithfulness, this
+makes descent data along such $`f` effective
+({name (scope := "TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Affine")}`TauCeti.AlgebraicGeometry.Descent.isEquivalence_toDescentData_specMap`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction`: the coaction `E ⟶ f^* f_* E`, with
-  the counit law `qcohDescentDataCoaction_counit`, coassociativity
-  `qcohDescentDataCoaction_coassoc` and naturality `qcohDescentDataCoaction_comp_map`;
-* `TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction_comp_map_iff`: a morphism of modules
-  intertwines the coactions iff it commutes with the gluing isomorphisms on `X ×_S X`;
-* `TauCeti.AlgebraicGeometry.Descent.qcohDescentDataToCoalgebra`: the functor from descent data
-  along `f` to coalgebras for the comonad `f^* f_*` on `X.Modules`, fully faithful by
-  `fullyFaithfulQcohDescentDataToCoalgebra`;
-* `TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction_ofObj`: on the descent datum of `f^* M`
-  the coaction is `f^*` of the unit of `f^* ⊣ f_*`.
+* {forward}`TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction`: the coaction
+  $`E \longrightarrow f^* f_* E`, with the counit law
+  {forward (full := TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction_counit)}`qcohDescentDataCoaction_counit`,
+  coassociativity
+  {forward (full := TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction_coassoc)}`qcohDescentDataCoaction_coassoc`
+  and naturality
+  {forward (full := TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction_comp_map)}`qcohDescentDataCoaction_comp_map`;
+* {forward}`TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction_comp_map_iff`: a morphism of
+  modules intertwines the coactions iff it commutes with the gluing isomorphisms on $`X \times_S X`;
+* {forward}`TauCeti.AlgebraicGeometry.Descent.qcohDescentDataToCoalgebra`: the functor from descent
+  data along $`f` to coalgebras for the comonad $`f^* f_*` on
+  {name}`AlgebraicGeometry.Scheme.Modules` of $`X`, fully faithful by
+  {forward (full := TauCeti.AlgebraicGeometry.Descent.fullyFaithfulQcohDescentDataToCoalgebra)}`fullyFaithfulQcohDescentDataToCoalgebra`;
+* {forward}`TauCeti.AlgebraicGeometry.Descent.qcohDescentDataCoaction_ofObj`: on the descent datum
+  of $`f^* M` the coaction is $`f^*` of the unit of $`f^* \dashv f_*`.
 
 ## References
 
-* J. Bénabou, J. Roubaud, *Monades et descente*, C. R. Acad. Sci. Paris Sér. A-B 270 (1970),
+* J. Bénabou, J. Roubaud, _Monades et descente_, C. R. Acad. Sci. Paris Sér. A-B 270 (1970),
   A96–A98.
-* G. Janelidze, W. Tholen, *Facets of descent, I*, Appl. Categ. Structures 2 (1994), 245–281.
+* G. Janelidze, W. Tholen, _Facets of descent, I_, Appl. Categ. Structures 2 (1994), 245–281.
 * The Stacks Project, Section 35.3 (descent for modules along faithfully flat ring maps) and
   Proposition 35.5.2 (023T), descent of quasi-coherent modules along fpqc coverings.
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII.
 -/
 
 public section
@@ -78,10 +98,10 @@ variable {X S : Scheme.{u}} {f : X ⟶ S}
 
 section Aux
 
-/-! The coalgebra laws are proved for an arbitrary module `E` with gluing morphisms `δ`
-satisfying the axioms of descent data. Stated on `(D.obj PUnit.unit).obj` directly, the
-morphisms of `X.Modules` involved are typed through `qcohPseudofunctor`, and `rw` cannot match
-them. -/
+/-! The coalgebra laws are proved for an arbitrary module $`E` with gluing morphisms $`\delta`
+satisfying the axioms of descent data. Stated on {lean}`(D.obj PUnit.unit).obj` directly, the
+morphisms of {lean}`X.Modules` involved are typed through {name}`qcohPseudofunctor`, and
+{tactic}`rw` cannot match them. -/
 
 variable {E : X.Modules}
   (δ : ∀ ⦃Y : Scheme.{u}⦄ (u v : Y ⟶ X), u ≫ f = v ≫ f →
@@ -130,8 +150,9 @@ private lemma counit_aux (hself : ∀ ⦃Y : Scheme.{u}⦄ (u : Y ⟶ X), δ u u
   rw [hσ']
   simp [Scheme.Modules.pullbackCongr]
 
-/-- The cocycle condition on `X ×_S X ×_S X`, written as `Z = (X ×_S X) ×_X (X ×_S X)` with its
-two projections `g' f' : Z ⟶ X ×_S X` and the projection `p₁₃` to the outer factors. -/
+/-- The cocycle condition on $`X \times_S X \times_S X`, written as
+$`Z = (X \times_S X) \times_X (X \times_S X)` with its two projections
+$`g', f' : Z \longrightarrow X \times_S X` and the projection {lean}`p₁₃` to the outer factors. -/
 private lemma cocycle_aux
     (hcomp : ∀ ⦃Y : Scheme.{u}⦄ (u v w : Y ⟶ X) (h : u ≫ f = v ≫ f) (h' : v ≫ f = w ≫ f),
       δ u v h ≫ δ v w h' = δ u w (h.trans h'))
@@ -171,9 +192,9 @@ private lemma cocycle_aux
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
   simp [Scheme.Modules.pullbackCongr, reassoc_of% hcomp]
 
-/-- Pulled back along either projection of `X ×_S X`, the base change morphism of `f` along `f`
-composes with a further base change on `Z = X ×_S X ×_S X` to the same morphism: the two ways of
-pasting squares over the outer square of `Z` agree. -/
+/-- Pulled back along either projection of $`X \times_S X`, the base change morphism of {lean}`f`
+along {lean}`f` composes with a further base change on $`Z = X \times_S X \times_S X` to the same
+morphism: the two ways of pasting squares over the outer square of {lean}`Z` agree. -/
 private lemma paste_aux {Z : Scheme.{u}} {g' f' p₁₃ : Z ⟶ pullback f f}
     (w' : CommSq g' f' (pullback.snd f f) (pullback.fst f f))
     (h₁ : p₁₃ ≫ pullback.fst f f = g' ≫ pullback.fst f f)
@@ -205,9 +226,12 @@ private lemma paste_aux {Z : Scheme.{u}} {g' f' p₁₃ : Z ⟶ pullback f f}
   rw [← P1, ← reassoc_of% P2, reassoc_of% C, ← Functor.map_comp]
   simp [Scheme.Modules.pullbackCongr]
 
-/-- The left side `σ ≫ p₁^* a` of `comp_pullback_map_aux`, followed by the base change morphisms
-`p₁^* f^* f_* E ⟶ p₁^* p₂_* p₁^* E ⟶ q₂_* q₁^* p₁^* E` on `Z = (X ×_S X) ×_X (X ×_S X)`, is the
-adjunct of the left side of the cocycle condition `cocycle_aux`. -/
+/-- The left side $`\sigma \gg p_1^* a` of
+{forward}`TauCeti.AlgebraicGeometry.Descent.comp_pullback_map_aux`, followed by the base change
+morphisms
+$`p_1^* f^* f_* E \longrightarrow p_1^* p_{2*} p_1^* E \longrightarrow q_{2*} q_1^* p_1^* E` on
+$`Z = (X \times_S X) \times_X (X \times_S X)`, is the adjunct of the left side of the cocycle
+condition {name}`cocycle_aux`. -/
 private lemma comp_pullback_map_left_aux
     (a : E ⟶ (Scheme.Modules.pushforward f ⋙ Scheme.Modules.pullback f).obj E)
     (ha : a ≫
@@ -253,9 +277,11 @@ private lemma comp_pullback_map_left_aux
   -- Naturality of the unit of `q₂^* ⊣ q₂_*` in the gluing morphism.
   rw [reassoc_of% hu']
 
-/-- The right side `p₂^* a ≫ c` of `comp_pullback_map_aux`, followed by the base change morphisms
-as in `comp_pullback_map_left_aux`, is the adjunct of the right side of the cocycle condition
-`cocycle_aux`, for `p₁₃ : Z ⟶ X ×_S X` the projection to the outer factors. -/
+/-- The right side $`p_2^* a \gg c` of
+{forward}`TauCeti.AlgebraicGeometry.Descent.comp_pullback_map_aux`, followed by the base change
+morphisms as in {name}`comp_pullback_map_left_aux`, is the adjunct of the right side of the cocycle
+condition {name}`cocycle_aux`, for $`p_{13} : Z \longrightarrow X \times_S X` the projection to the
+outer factors. -/
 private lemma comp_pullback_map_right_aux
     {p₁₃ : pullback (pullback.snd f f) (pullback.fst f f) ⟶ pullback f f}
     (h₁ : p₁₃ ≫ pullback.fst f f = pullback.fst _ _ ≫ pullback.fst f f)
@@ -311,9 +337,9 @@ private lemma comp_pullback_map_right_aux
   -- Base change turns the pulled-back unit of `p₂^* ⊣ p₂_*` into the unit of `q₂^* ⊣ q₂_*`.
   rw [reassoc_of% hu]
 
-/-- The coaction `a` is a morphism of descent data from `δ` to the canonical descent datum of
-`f_* E`: `σ ≫ p₁^* a = p₂^* a ≫ c`, for `σ` the gluing isomorphism and `c` the identification
-`p₂^* f^* ≅ p₁^* f^*`. -/
+/-- The coaction {lean}`a` is a morphism of descent data from {lean}`δ` to the canonical descent
+datum of $`f_* E`: $`\sigma \gg p_1^* a = p_2^* a \gg c`, for $`\sigma` the gluing isomorphism and
+$`c` the identification $`p_2^* f^* \cong p_1^* f^*`. -/
 private lemma comp_pullback_map_aux [E.IsQuasicoherent] [QuasiCompact f] [QuasiSeparated f]
     [Flat f]
     (hcomp : ∀ ⦃Y : Scheme.{u}⦄ (u v w : Y ⟶ X) (h : u ≫ f = v ≫ f) (h' : v ≫ f = w ≫ f),
@@ -456,10 +482,11 @@ private lemma eq_pullback_map_unit_aux [QuasiCompact f] [QuasiSeparated f] [Flat
 end Aux
 
 variable (f D) in
-/-- The **coaction** `E ⟶ f^* f_* E` of a descent datum `D` along a flat, quasi-compact and
-quasi-separated morphism `f : X ⟶ S`, where `E` is the module of `D`: the adjunct
-`E ⟶ p₂_* p₁^* E` of the gluing isomorphism `p₂^* E ⟶ p₁^* E` on `X ×_S X`, read through the flat
-base change isomorphism `f^* f_* E ≅ p₂_* p₁^* E`. -/
+/-- The *coaction* $`E \longrightarrow f^* f_* E` of a descent datum {lean}`D` along a flat,
+quasi-compact and quasi-separated morphism $`f : X \longrightarrow S`, where $`E` is the module of
+{lean}`D`: the adjunct $`E \longrightarrow p_{2*} p_1^* E` of the gluing isomorphism
+$`p_2^* E \longrightarrow p_1^* E` on $`X \times_S X`, read through the flat base change isomorphism
+$`f^* f_* E \cong p_{2*} p_1^* E`. -/
 def qcohDescentDataCoaction [QuasiCompact f] [QuasiSeparated f] [Flat f] :
     (D.obj PUnit.unit).obj ⟶
       (Scheme.Modules.pushforward f ⋙ Scheme.Modules.pullback f).obj (D.obj PUnit.unit).obj :=
@@ -474,7 +501,8 @@ def qcohDescentDataCoaction [QuasiCompact f] [QuasiSeparated f] [Flat f] :
 variable [QuasiCompact f] [QuasiSeparated f] [Flat f]
 
 /-- The coaction of a descent datum followed by the base change isomorphism
-`f^* f_* E ≅ p₂_* p₁^* E` is the adjunct of the gluing isomorphism `p₂^* E ⟶ p₁^* E`. -/
+$`f^* f_* E \cong p_{2*} p_1^* E` is the adjunct of the gluing isomorphism
+$`p_2^* E \longrightarrow p_1^* E`. -/
 @[reassoc]
 lemma qcohDescentDataCoaction_comp_pushforwardBaseChange_app :
     qcohDescentDataCoaction f D ≫
@@ -491,8 +519,9 @@ lemma qcohDescentDataCoaction_comp_pushforwardBaseChange_app :
 
 
 
-/-- **Counit law.** The coaction of a descent datum followed by the counit `f^* f_* E ⟶ E` is the
-identity: on the diagonal of `X ×_S X` the gluing isomorphism is the identity. -/
+/-- *Counit law.* The coaction of a descent datum followed by the counit
+$`f^* f_* E \longrightarrow E` is the identity: on the diagonal of $`X \times_S X` the gluing
+isomorphism is the identity. -/
 @[reassoc, simp]
 theorem qcohDescentDataCoaction_counit :
     qcohDescentDataCoaction f D ≫
@@ -502,8 +531,9 @@ theorem qcohDescentDataCoaction_counit :
     (fun _ _ g u v h ↦ pullbackComp_inv_app_comp_pullback_map_qcohDescentDataHom g u v h) _
     qcohDescentDataCoaction_comp_pushforwardBaseChange_app
 
-/-- **Coassociativity.** The coaction `a` of a descent datum satisfies `a ≫ f^* f_* a = a ≫ f^* η`,
-for `η` the unit of `f^* ⊣ f_*` at `f_* E`: this is the cocycle condition on `X ×_S X ×_S X`. -/
+/-- *Coassociativity.* The coaction $`a` of a descent datum satisfies
+$`a \gg f^* f_* a = a \gg f^* \eta`, for $`\eta` the unit of $`f^* \dashv f_*` at $`f_* E`: this is
+the cocycle condition on $`X \times_S X \times_S X`. -/
 @[reassoc]
 theorem qcohDescentDataCoaction_coassoc :
     qcohDescentDataCoaction f D ≫
@@ -518,9 +548,9 @@ theorem qcohDescentDataCoaction_coassoc :
     (fun _ _ g u v h ↦ pullbackComp_inv_app_comp_pullback_map_qcohDescentDataHom g u v h) _
     qcohDescentDataCoaction_comp_pushforwardBaseChange_app
 
-/-- A morphism `φ` between the modules of two descent data intertwines their coactions,
-`a₁ ≫ f^* f_* φ = φ ≫ a₂`, exactly when it commutes with their gluing isomorphisms on `X ×_S X`:
-`p₂^* φ ≫ σ₂ = σ₁ ≫ p₁^* φ`. -/
+/-- A morphism {lean}`φ` between the modules of two descent data intertwines their coactions,
+$`a_1 \gg f^* f_* \varphi = \varphi \gg a_2`, exactly when it commutes with their gluing
+isomorphisms on $`X \times_S X`: $`p_2^* \varphi \gg \sigma_2 = \sigma_1 \gg p_1^* \varphi`. -/
 theorem qcohDescentDataCoaction_comp_map_iff
     {D₁ D₂ : qcohPseudofunctor.DescentData (fun _ : PUnit ↦ f)}
     (φ : (D₁.obj PUnit.unit).obj ⟶ (D₂.obj PUnit.unit).obj) :
@@ -537,7 +567,7 @@ theorem qcohDescentDataCoaction_comp_map_iff
     _ qcohDescentDataCoaction_comp_pushforwardBaseChange_app
     _ qcohDescentDataCoaction_comp_pushforwardBaseChange_app
 
-/-- A morphism of descent data intertwines the coactions: `a₁ ≫ f^* f_* ψ = ψ ≫ a₂`. -/
+/-- A morphism of descent data intertwines the coactions: $`a_1 \gg f^* f_* \psi = \psi \gg a_2`. -/
 @[reassoc]
 theorem qcohDescentDataCoaction_comp_map
     {D₁ D₂ : qcohPseudofunctor.DescentData (fun _ : PUnit ↦ f)} (ψ : D₁ ⟶ D₂) :
@@ -551,10 +581,10 @@ theorem qcohDescentDataCoaction_comp_map
     (i₂ := PUnit.unit) (pullback.snd f f) (pullback.fst f f) rfl pullback.condition)
 
 variable (f) in
-/-- **Descent data as coalgebras.** For a flat, quasi-compact and quasi-separated morphism
-`f : X ⟶ S`, a descent datum for quasi-coherent modules along `f` is a coalgebra for the comonad
-`f^* f_*` on `X.Modules`, with the coaction `qcohDescentDataCoaction`; a morphism of descent data
-is a morphism of coalgebras. -/
+/-- *Descent data as coalgebras.* For a flat, quasi-compact and quasi-separated morphism
+$`f : X \longrightarrow S`, a descent datum for quasi-coherent modules along {lean}`f` is a
+coalgebra for the comonad $`f^* f_*` on {lean}`X.Modules`, with the coaction
+{name}`qcohDescentDataCoaction`; a morphism of descent data is a morphism of coalgebras. -/
 @[expose, simps]
 def qcohDescentDataToCoalgebra :
     qcohPseudofunctor.DescentData (fun _ : PUnit ↦ f) ⥤
@@ -569,12 +599,13 @@ def qcohDescentDataToCoalgebra :
       h := qcohDescentDataCoaction_comp_map ψ }
 
 variable (f) in
-/-- **Descent data embed fully faithfully into coalgebras.** For a flat, quasi-compact and
-quasi-separated morphism `f : X ⟶ S`, the functor `qcohDescentDataToCoalgebra f` from descent data
-for quasi-coherent modules along `f` to coalgebras for the comonad `f^* f_*` is fully faithful: a
-morphism of modules intertwining the coactions commutes with the gluing isomorphisms on `X ×_S X`
-(`qcohDescentDataCoaction_comp_map_iff`), hence with all gluing morphisms
-(`Pseudofunctor.DescentData.homMkOfIsPullback`). -/
+/-- *Descent data embed fully faithfully into coalgebras.* For a flat, quasi-compact and
+quasi-separated morphism $`f : X \longrightarrow S`, the functor
+{lean}`qcohDescentDataToCoalgebra f` from descent data for quasi-coherent modules along {lean}`f` to
+coalgebras for the comonad $`f^* f_*` is fully faithful: a morphism of modules intertwining the
+coactions commutes with the gluing isomorphisms on $`X \times_S X`
+({name}`qcohDescentDataCoaction_comp_map_iff`), hence with all gluing morphisms
+({name}`Pseudofunctor.DescentData.homMkOfIsPullback`). -/
 def fullyFaithfulQcohDescentDataToCoalgebra : (qcohDescentDataToCoalgebra f).FullyFaithful where
   preimage g := Pseudofunctor.DescentData.homMkOfIsPullback
     (fun _ ↦ ObjectProperty.homMk g.f) (fun _ _ ↦ (IsPullback.of_hasPullback f f).flip)
@@ -590,8 +621,9 @@ def fullyFaithfulQcohDescentDataToCoalgebra : (qcohDescentDataToCoalgebra f).Ful
   preimage_map _ := Pseudofunctor.DescentData.hom_ext fun _ ↦
     (Pseudofunctor.DescentData.homMkOfIsPullback_hom ..).trans rfl
 
-/-- On the descent datum of the pullback `f^* M` of a quasi-coherent module `M` on `S`, the
-coaction is `f^*` of the unit `M ⟶ f_* f^* M`: the coalgebra of Beck's comparison functor. -/
+/-- On the descent datum of the pullback $`f^* M` of a quasi-coherent module {lean}`M` on {lean}`S`,
+the coaction is $`f^*` of the unit $`M \longrightarrow f_* f^* M`: the coalgebra of Beck's
+comparison functor. -/
 theorem qcohDescentDataCoaction_ofObj (M : QuasicoherentSheaf S) :
     qcohDescentDataCoaction f (.ofObj M) = (Scheme.Modules.pullback f).map
       ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M.obj) :=

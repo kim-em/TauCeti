@@ -7,42 +7,45 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Finite
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.DualGraph.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many combinatorial types of stable maps
 
-For a fixed finite marking set, arithmetic genus `g` and bound `d` on the total degree there are
+For a fixed finite marking set, arithmetic genus $`g` and bound $`d` on the total degree there are
 only finitely many stable degree-decorated dual graphs up to isomorphism. This is the discrete
 finiteness behind Gromov compactness: a sequence of stable maps of bounded energy has a
 subsequence of constant combinatorial type.
 
-In the symplectic setting the degree is not measured by an ample polarization. One decorates
-instead by `1` on the components on which the map is nonconstant and `0` on the contracted ones.
-By `TauCeti.DualGraph.DegreeDecoration.isStable_congr` only the set of contracted components
-matters for stability, and the total degree of that decoration is the number `a` of nonconstant
-components. An energy threshold `ε > 0` for nonconstant components bounds `a` by the energy
-divided by `ε`, so the theorem below with `d` that bound applies.
+In the symplectic setting the degree is not measured by an ample polarization. One decorates instead
+by $`1` on the components on which the map is nonconstant and $`0` on the contracted ones. By
+{name}`TauCeti.DualGraph.DegreeDecoration.isStable_congr` only the set of contracted components
+matters for stability, and the total degree of that decoration is the number $`a` of nonconstant
+components. An energy threshold $`\varepsilon > 0` for nonconstant components bounds $`a` by the
+energy divided by $`\varepsilon`, so the theorem below with $`d` that bound applies.
 
-The argument follows the pointed `TauCeti.DualGraph.exists_finset_stable_representatives`, with
-the decoration moved along the isomorphism by `TauCeti.DualGraph.DegreeDecoration.transport`.
-The vertex and edge bounds come from
-`TauCeti.DualGraph.DegreeDecoration.IsStable.card_vertex_le` and
-`TauCeti.DualGraph.DegreeDecoration.IsStable.card_edge_le`, and the underlying graphs are
-enumerated by `TauCeti.DualGraph.exists_finset_representatives_of_bounds`. Every component degree
-is at most the total degree, so the decorations of each representative are drawn from a finite
-set.
+The argument follows the pointed {name}`TauCeti.DualGraph.exists_finset_stable_representatives`,
+with the decoration moved along the isomorphism by
+{name}`TauCeti.DualGraph.DegreeDecoration.transport`. The vertex and edge bounds come from
+{name}`TauCeti.DualGraph.DegreeDecoration.IsStable.card_vertex_le` and
+{name}`TauCeti.DualGraph.DegreeDecoration.IsStable.card_edge_le`, and the underlying graphs are
+enumerated by {name}`TauCeti.DualGraph.exists_finset_representatives_of_bounds`. Every component
+degree is at most the total degree, so the decorations of each representative are drawn from a
+finite set.
 
 ## Main results
 
-* `TauCeti.DualGraph.DegreeDecoration.exists_finset_stable_representatives`: finitely many stable
-  decorated graphs of genus `g` and total degree at most `d` represent every such decorated graph
-  up to a degree-preserving isomorphism.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.exists_finset_stable_representatives`: finitely many
+  stable decorated graphs of genus $`g` and total degree at most $`d` represent every such decorated
+  graph up to a degree-preserving isomorphism.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, Proc. Sympos.
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, Proc. Sympos.
   Pure Math. 62 (1997), Part 2, 45--96, Section 1, on degree-decorated graphs of stable maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Chapter 5, on stable maps and the number of their components.
 -/
 
@@ -56,11 +59,12 @@ universe u v
 
 variable {ι : Type v}
 
-/-- For fixed arithmetic genus `g`, bound `d` on the total degree, and finite marking set,
-finitely many stable decorated graphs represent all stable decorated graphs of genus `g` and total
-degree at most `d`, up to a label-preserving isomorphism of graphs carrying one decoration to the
-other. Every representative is itself stable, of genus `g` and of total degree at most `d`. The
-input graphs may have vertex and edge types in an arbitrary universe. -/
+/-- For fixed arithmetic genus {lean}`g`, bound {lean}`d` on the total degree, and finite marking
+set, finitely many stable decorated graphs represent all stable decorated graphs of genus {lean}`g`
+and total degree at most {lean}`d`, up to a label-preserving isomorphism of graphs carrying one
+decoration to the other. Every representative is itself stable, of genus {lean}`g` and of total
+degree at most {lean}`d`. The input graphs may have vertex and edge types in an arbitrary universe.
+-/
 theorem exists_finset_stable_representatives [Fintype ι] (g d : ℕ) :
     ∃ S : Finset (Σ H : DualGraph.{0} ι, H.DegreeDecoration),
       (∀ x ∈ S, x.2.IsStable ∧ x.1.arithmeticGenus = g ∧ x.2.totalDegree ≤ d) ∧

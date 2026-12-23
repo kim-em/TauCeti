@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicGeometry.Curves.SingularLocus.Etale
 import TauCeti.AlgebraicGeometry.Morphisms.FormallyUnramified.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.SourceDescent
 import TauCeti.AlgebraicGeometry.Morphisms.Unramified.SourceDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Source locality of nodal relative curves
@@ -22,18 +25,18 @@ including the three charts of the blowup of a node.
 
 Conversely, nodality can be checked after an étale surjection of the source. Syntomicity
 descends along that surjection
-(`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.of_comp_surjective`), the singular
+({name}`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.of_comp_surjective`), the singular
 subscheme pulls back along it, and unramifiedness descends along the resulting flat surjection of
 singular subschemes.
 
 ## Main results
 
-* `AffineAtWorstNodalOfRelativeDimensionOne.comp_of_etale`: an étale neighbourhood of a nodal
-  relative curve is nodal.
-* `affineAtWorstNodalOfRelativeDimensionOne_iff_of_openCover`: nodality is local on the source for
-  open covers.
-* `affineAtWorstNodalOfRelativeDimensionOne_iff_comp_of_etale_of_surjective`: nodality is detected
-  by étale surjections of the source.
+* {forward (full := TauCeti.AlgebraicGeometry.AffineAtWorstNodalOfRelativeDimensionOne.comp_of_etale)}`AffineAtWorstNodalOfRelativeDimensionOne.comp_of_etale`:
+  an étale neighbourhood of a nodal relative curve is nodal.
+* {forward (full := TauCeti.AlgebraicGeometry.affineAtWorstNodalOfRelativeDimensionOne_iff_of_openCover)}`affineAtWorstNodalOfRelativeDimensionOne_iff_of_openCover`:
+  nodality is local on the source for open covers.
+* {forward (full := TauCeti.AlgebraicGeometry.affineAtWorstNodalOfRelativeDimensionOne_iff_comp_of_etale_of_surjective)}`affineAtWorstNodalOfRelativeDimensionOne_iff_comp_of_etale_of_surjective`:
+  nodality is detected by étale surjections of the source.
 
 ## References
 

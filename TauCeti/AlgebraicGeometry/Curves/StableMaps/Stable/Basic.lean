@@ -7,33 +7,39 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.Category
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.Contracted.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable maps
 
-Let `F : C ⟶ V` be a prestable map to a target `q : V ⟶ S`. Stability of `F` is a condition on
-its geometric fibres: on every geometric fibre, every irreducible component on which `F` is
-constant must have positive **log-canonical degree** `2g(E^ν) - 2 + #(special flags on E^ν)`,
-where `E^ν` is the normalization of the component and its special flags are the markings on `E^ν`
-together with the points of `E^ν` above nodes of the curve, a self-node contributing two flags.
-Components on which `F` is not constant impose no condition, so the pointed source curve of a
-stable map need not be stable.
+Let $`F : C \longrightarrow V` be a prestable map to a target $`q : V \longrightarrow S`. Stability
+of $`F` is a condition on its geometric fibres: on every geometric fibre, every irreducible
+component on which $`F` is constant must have positive *log-canonical degree*
+$`2g(E^{\nu}) - 2 + \#(\text{special flags on } E^{\nu})`, where $`E^{\nu}` is the normalization of
+the component and its special flags are the markings on $`E^{\nu}` together with the points of
+$`E^{\nu}` above nodes of the curve, a self-node contributing two flags. Components on which $`F` is
+not constant impose no condition, so the pointed source curve of a stable map need not be stable.
 
-Over a separably closed field `K`, these numbers are read off the dual graph of the pointed source
-curve (`TauCeti.AlgebraicGeometry.PointedPrestableFamily.dualGraph`, built from
-`AlgebraicGeometry.Scheme.dualGraph`). Its vertices are the irreducible components of the blowup
-`ν : C^ν ⟶ C` of `C` along its singular subscheme, which separates the branches at every node; the
-genus of a vertex is the genus of its component, the valence counts the points of the component
-over nodes, and the markings sit on the components carrying the points over them. Its
-log-canonical degree `TauCeti.DualGraph.logCanonicalDegree` is the degree above. A vertex `v` is
-**contracted** by `F` when `ν ≫ F` is constant on `v`, that is, when `F` is constant on the
-component `ν(v)` of `C` (`TauCeti.AlgebraicGeometry.PrestableMap.IsContractedVertex`). The map
-is a **stable fibre** when every contracted vertex has positive log-canonical degree
-(`TauCeti.AlgebraicGeometry.PrestableMap.IsStableFiber`).
+Over a separably closed field $`K`, these numbers are read off the dual graph of the pointed source
+curve ({name}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.dualGraph`, built from
+{name}`AlgebraicGeometry.Scheme.dualGraph`). Its vertices are the irreducible components of the
+blowup $`\nu : C^{\nu} \longrightarrow C` of $`C` along its singular subscheme, which separates the
+branches at every node; the genus of a vertex is the genus of its component, the valence counts the
+points of the component over nodes, and the markings sit on the components carrying the points over
+them. Its log-canonical degree {name}`TauCeti.DualGraph.logCanonicalDegree` is the degree above. A
+vertex $`v` is *contracted* by $`F` when $`\nu \gg F` is constant on $`v`, that is, when $`F` is
+constant on the component $`\nu(v)` of $`C`
+({name}`TauCeti.AlgebraicGeometry.PrestableMap.IsContractedVertex`). The map is a *stable fibre*
+when every contracted vertex has positive log-canonical degree
+({forward}`TauCeti.AlgebraicGeometry.PrestableMap.IsStableFiber`).
 
-Over an arbitrary base, `F` is **stable** (`TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap`)
-when its base change `F.pullback x` to every geometric point `x : Spec Ω ⟶ S`, with `Ω`
-algebraically closed, is a stable fibre.
+Over an arbitrary base, $`F` is *stable*
+({forward}`TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap`) when its base change
+{name}`TauCeti.AlgebraicGeometry.PrestableMap.pullback` of $`F` along $`x` to every geometric point
+$`x : \operatorname{Spec} \Omega \longrightarrow S`, with $`\Omega` algebraically closed, is a
+stable fibre.
 
 A constant map contracts every component of a curve over a field, so it is stable exactly when
 the dual graphs of the geometric fibres of its pointed source are stable. Postcomposition with a
@@ -44,40 +50,55 @@ universally injective.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PrestableMap.IsStableFiber`: over a separably closed field, every
-  contracted vertex has positive log-canonical degree.
-* `TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap`: every geometric fibre is stable.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.IsStableFiber`: over a separably closed field,
+  every contracted vertex has positive log-canonical degree.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap`: every geometric fibre is stable.
 
 ## Main results
 
-In the namespace `TauCeti.AlgebraicGeometry.PrestableMap`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.PrestableMap`:
 
-* `isStableFiber_const_iff` and `isStableMap_const_iff`: a constant map is stable exactly when the
-  dual graphs of the geometric fibres of its pointed source are stable.
-* `IsStableFiber.of_postcomp` and `IsStableMap.of_postcomp`: if the postcomposition of a map with
-  a morphism of targets is stable, so is the map.
-* `isStableFiber_postcomp_iff_of_isDiscrete`: over a separably closed field, postcomposition with
-  a morphism of targets with discrete fibres does not change being a stable fibre;
-  `isStableFiber_postcomp_iff_of_injective`, `isStableFiber_postcomp_iff_of_locallyQuasiFinite`
-  and `isStableFiber_postcomp_iff` are the injective, locally quasi-finite and universally
-  injective cases.
-* `isStableMap_postcomp_iff_of_isDiscrete`: postcomposition with a morphism of targets whose base
-  changes to the geometric points have discrete fibres does not change stability;
-  `isStableMap_postcomp_iff_of_locallyQuasiFinite` and `isStableMap_postcomp_iff` are the locally
-  quasi-finite and universally injective cases.
-* `isStableFiber_iff_of_iso` and `isStableMap_iff_of_iso`: being a stable fibre and being stable
-  are invariant under isomorphism of prestable maps: over a field, the isomorphism of dual graphs
-  `PointedPrestableFamily.dualGraphIsoOfIso` of the source curves matches the contracted vertices
-  and their log-canonical degrees.
-* `IsStableMap.pullback`: the base change of a stable map along any morphism of bases is stable.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_const_iff)}`isStableFiber_const_iff`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_const_iff)}`isStableMap_const_iff`:
+  a constant map is stable exactly when the dual graphs of the geometric fibres of its pointed
+  source are stable.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.IsStableFiber.of_postcomp)}`IsStableFiber.of_postcomp`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap.of_postcomp)}`IsStableMap.of_postcomp`:
+  if the postcomposition of a map with a morphism of targets is stable, so is the map.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_postcomp_iff_of_isDiscrete)}`isStableFiber_postcomp_iff_of_isDiscrete`:
+  over a separably closed field, postcomposition with a morphism of targets with discrete fibres
+  does not change being a stable fibre;
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_postcomp_iff_of_injective)}`isStableFiber_postcomp_iff_of_injective`,
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_postcomp_iff_of_locallyQuasiFinite)}`isStableFiber_postcomp_iff_of_locallyQuasiFinite`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_postcomp_iff)}`isStableFiber_postcomp_iff`
+  are the injective, locally quasi-finite and universally injective cases.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_postcomp_iff_of_isDiscrete)}`isStableMap_postcomp_iff_of_isDiscrete`:
+  postcomposition with a morphism of targets whose base changes to the geometric points have
+  discrete fibres does not change stability;
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_postcomp_iff_of_locallyQuasiFinite)}`isStableMap_postcomp_iff_of_locallyQuasiFinite`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_postcomp_iff)}`isStableMap_postcomp_iff`
+  are the locally quasi-finite and universally injective cases.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_iff_of_iso)}`isStableFiber_iff_of_iso`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableMap_iff_of_iso)}`isStableMap_iff_of_iso`:
+  being a stable fibre and being stable are invariant under isomorphism of prestable maps: over a
+  field, the isomorphism of dual graphs
+  {name (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.dualGraphIsoOfIso)}`PointedPrestableFamily.dualGraphIsoOfIso`
+  of the source curves matches the contracted vertices and their log-canonical degrees.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap.pullback)}`IsStableMap.pullback`:
+  the base change of a stable map along any morphism of bases is stable.
 
 ## References
 
-* M. Kontsevich, *Enumeration of rational curves via torus actions*, in *The moduli space of
+* M. Kontsevich, _Enumeration of rational curves via torus actions_, in *The moduli space of
   curves*, Progr. Math. 129 (1995), 335–368, where stable maps were introduced.
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov–Witten invariants*,
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov–Witten invariants_,
   Duke Math. J. 85 (1996), 1–60, Definition 2.1.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
   Proc. Sympos. Pure Math. 62 (1997), Part 2, 45–96, Section 1.
 -/
 
@@ -99,7 +120,7 @@ section Fiber
 
 variable {K : Type u} [Field K] [IsSepClosed K] {q : V ⟶ Spec (.of K)} (F : PrestableMap q n)
 
-/-- A prestable map over a separably closed field is a **stable fibre** when every vertex of the
+/-- A prestable map over a separably closed field is a *stable fibre* when every vertex of the
 dual graph of its source curve that it contracts has positive log-canonical degree. -/
 def IsStableFiber : Prop :=
   ∀ v, F.IsContractedVertex v → 0 < F.curve.dualGraph.logCanonicalDegree v
@@ -175,10 +196,10 @@ end Fiber
 
 variable {q : V ⟶ S}
 
-/-- A prestable map is **stable** when each of its geometric fibres is: for every algebraically
-closed field `Ω` and every geometric point `x : Spec Ω ⟶ S`, the base change of the map to `x` is a
-stable fibre, that is, every component of the geometric fibre on which the map is constant has
-positive log-canonical degree. -/
+/-- A prestable map is *stable* when each of its geometric fibres is: for every algebraically closed
+field $`\Omega` and every geometric point $`x : \operatorname{Spec} \Omega \longrightarrow S`, the
+base change of the map to $`x` is a stable fibre, that is, every component of the geometric fibre on
+which the map is constant has positive log-canonical degree. -/
 def IsStableMap (F : PrestableMap q n) : Prop :=
   ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (x : Spec (.of Ω) ⟶ S), (F.pullback x).IsStableFiber
 
@@ -207,8 +228,8 @@ theorem IsStableMap.of_postcomp {F : PrestableMap q n} {r : W ⟶ S} (h : V ⟶ 
   exact this.of_postcomp _ _
 
 /-- Postcomposition with a morphism of targets does not change stability when the base change
-`V ×_S Spec Ω ⟶ W ×_S Spec Ω` of the morphism of targets to every geometric point has discrete
-fibres. -/
+$`V \times_S \operatorname{Spec} \Omega \longrightarrow W \times_S \operatorname{Spec} \Omega` of
+the morphism of targets to every geometric point has discrete fibres. -/
 theorem isStableMap_postcomp_iff_of_isDiscrete (F : PrestableMap q n) {r : W ⟶ S}
     (h : V ⟶ W) (hh : h ≫ r = q)
     (hdisc : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (x : Spec (.of Ω) ⟶ S) w,
@@ -249,7 +270,7 @@ section Invariance
 
 variable {T : Scheme.{u}}
 
-/-- **Stability is invariant under isomorphism.** Isomorphic prestable maps have isomorphic base
+/-- *Stability is invariant under isomorphism.* Isomorphic prestable maps have isomorphic base
 changes to every geometric point, so they are stable simultaneously. -/
 theorem isStableMap_iff_of_iso {F G : PrestableMap q n} (e : F ≅ G) :
     F.IsStableMap ↔ G.IsStableMap :=
@@ -260,11 +281,11 @@ theorem IsStableMap.of_iso {F G : PrestableMap q n} (e : F ≅ G) (hF : F.IsStab
     G.IsStableMap :=
   (isStableMap_iff_of_iso e).mp hF
 
-/-- **Stability is stable under base change.** If a prestable map is stable, so is its base
-change along any morphism `g : T ⟶ S`: a geometric point `x` of `T` gives the geometric point
-`x ≫ g` of `S`, and the base change of `F.pullback g` to `x` is canonically isomorphic, after
-postcomposition with the canonical isomorphism of targets, to the base change of `F` to
-`x ≫ g`. -/
+/-- *Stability is stable under base change.* If a prestable map is stable, so is its base change
+along any morphism $`g : T \longrightarrow S`: a geometric point {lean}`x` of {lean}`T` gives the
+geometric point $`x \gg g` of {lean}`S`, and the base change of {lean}`F.pullback g` to {lean}`x` is
+canonically isomorphic, after postcomposition with the canonical isomorphism of targets, to the base
+change of {lean}`F` to $`x \gg g`. -/
 theorem IsStableMap.pullback {F : PrestableMap q n} (hF : F.IsStableMap) (g : T ⟶ S) :
     (F.pullback g).IsStableMap := by
   intro Ω _ _ x

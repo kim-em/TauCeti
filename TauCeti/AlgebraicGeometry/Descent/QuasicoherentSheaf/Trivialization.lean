@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Prestack
 import TauCeti.CategoryTheory.Sites.Descent.DescentData
 
+set_option doc.verso true
+
 /-!
 # Quasi-coherent descent of trivializations
 

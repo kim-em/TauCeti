@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.Node.Locality
 import TauCeti.AlgebraicGeometry.Curves.SingularLocus.Base
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nodal relative curves over an arbitrary base
@@ -23,16 +26,16 @@ smooth morphisms of relative dimension one.  These are the closure properties ne
 nodal curves in families over nonaffine bases.
 
 Étale neighbourhoods of nodal relative curves are nodal
-(`TauCeti.AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne.comp_of_etale`). Conversely,
+({forward}`TauCeti.AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne.comp_of_etale`). Conversely,
 nodality can be checked after an étale surjection of the source, so it is local on the source for
 the étale topology
-(`TauCeti.AlgebraicGeometry.atWorstNodalOfRelativeDimensionOne_iff_comp_of_etale_of_surjective`),
+({forward}`TauCeti.AlgebraicGeometry.atWorstNodalOfRelativeDimensionOne_iff_comp_of_etale_of_surjective`),
 and more generally after a jointly surjective family of étale maps to the source
-(`TauCeti.AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne.of_etale_cover`).
+({forward}`TauCeti.AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne.of_etale_cover`).
 
-On an affine open `U` of a nodal relative curve over `Spec R`, the quotient of `Γ(X, U)` by the
-ideal of the singular locus is unramified over `R`
-(`AlgebraicGeometry.Scheme.formallyUnramified_quotient_singularLocus_ideal`).
+On an affine open $`U` of a nodal relative curve over $`\operatorname{Spec} R`, the quotient of
+$`\Gamma(X, U)` by the ideal of the singular locus is unramified over $`R`
+({forward}`AlgebraicGeometry.Scheme.formallyUnramified_quotient_singularLocus_ideal`).
 
 ## References
 
@@ -108,9 +111,10 @@ theorem affineAtWorstNodalOfRelativeDimensionOne_iff_isoSpec
     exact h.of_target_iso φ (f ≫ Y.isoSpec.hom) (by simp [φ])
   · exact fun h ↦ ⟨Γ(Y, ⊤), inferInstance, Y.isoSpec, h⟩
 
-/-- Composing with an étale change of affine base `Spec S ⟶ Spec R` preserves the nodal-curve
-criterion: syntomicity of relative dimension one is preserved, and the singular subscheme relative
-to `R` is the one relative to `S`, since `Ω[X⁄R] = Ω[X⁄S]`. -/
+/-- Composing with an étale change of affine base
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` preserves the nodal-curve criterion:
+syntomicity of relative dimension one is preserved, and the singular subscheme relative to {lean}`R`
+is the one relative to {lean}`S`, since $`\Omega_{X/R} = \Omega_{X/S}`. -/
 theorem AffineAtWorstNodalOfRelativeDimensionOne.comp_specAlgebraMap {R S : Type u}
     [CommRing R] [CommRing S] [Algebra R S] [Algebra.Etale R S] {X : Scheme.{u}}
     {f : X ⟶ Spec (.of S)} (h : AffineAtWorstNodalOfRelativeDimensionOne f) :
@@ -346,7 +350,7 @@ theorem AtWorstNodalOfRelativeDimensionOne.of_comp_surjective
   rw [← Category.assoc]
   exact hU'
 
-/-- **Nodality is detected by étale surjections of the source.** Over an arbitrary base, a
+/-- *Nodality is detected by étale surjections of the source.* Over an arbitrary base, a
 relative curve is nodal if and only if its composite with an étale surjection onto its source is.
 No quasi-compactness condition is imposed on the cover. -/
 theorem atWorstNodalOfRelativeDimensionOne_iff_comp_of_etale_of_surjective
@@ -354,9 +358,9 @@ theorem atWorstNodalOfRelativeDimensionOne_iff_comp_of_etale_of_surjective
     AtWorstNodalOfRelativeDimensionOne f ↔ AtWorstNodalOfRelativeDimensionOne (g ≫ f) :=
   ⟨fun h ↦ h.comp_of_etale g, fun h ↦ h.of_comp_surjective g⟩
 
-/-- **Nodality is étale local on the source.** If a family of étale morphisms `e i : U i ⟶ X`
-jointly covers `X` and every composite `e i ≫ f` is at worst nodal of relative dimension one, then
-so is `f`. -/
+/-- *Nodality is étale local on the source.* If a family of étale morphisms
+$`e i : U i \longrightarrow X` jointly covers {lean}`X` and every composite $`e i \gg f` is at worst
+nodal of relative dimension one, then so is {lean}`f`. -/
 theorem AtWorstNodalOfRelativeDimensionOne.of_etale_cover
     {X S : Scheme.{u}} (f : X ⟶ S) {ι : Type*} [Small.{u} ι] {U : ι → Scheme.{u}}
     (e : ∀ i, U i ⟶ X)
@@ -372,9 +376,9 @@ theorem AtWorstNodalOfRelativeDimensionOne.of_etale_cover
   rw [this]
   exact IsZariskiLocalAtSource.sigmaDesc h
 
-/-- Over an affine open `U` of a nodal relative curve over `Spec R`, the quotient of `Γ(X, U)` by
-the ideal of the singular locus is unramified over `R`: it is the ring of functions of the
-singular subscheme over `U`. -/
+/-- Over an affine open {lean}`U` of a nodal relative curve over $`\operatorname{Spec} R`, the
+quotient of $`\Gamma(X, U)` by the ideal of the singular locus is unramified over {lean}`R`: it is
+the ring of functions of the singular subscheme over {lean}`U`. -/
 theorem _root_.AlgebraicGeometry.Scheme.formallyUnramified_quotient_singularLocus_ideal
     {R : Type u} [CommRing R] (X : Scheme.{u}) [X.Over (Spec (.of R))]
     (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of R))) (U : X.affineOpens) :

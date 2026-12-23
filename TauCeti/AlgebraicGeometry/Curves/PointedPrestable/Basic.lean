@@ -9,55 +9,61 @@ public import TauCeti.AlgebraicGeometry.Curves.Prestable
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Section
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.PureRelativeDimension
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed prestable families of curves
 
-An `n`-pointed prestable family over a scheme `S` is a prestable family `π : X ⟶ S` together with
-`n` ordered sections `s₁, …, sₙ` of `π`, the markings, whose images are pairwise disjoint and lie
-in the smooth locus of `π`. No genus bound, stability condition, projectivity hypothesis, or
-choice of polarization is part of the data.
+An $`n`-pointed prestable family over a scheme $`S` is a prestable family
+$`\pi : X \longrightarrow S` together with $`n` ordered sections $`s_1, \ldots, s_n` of $`\pi`, the
+markings, whose images are pairwise disjoint and lie in the smooth locus of $`\pi`. No genus bound,
+stability condition, projectivity hypothesis, or choice of polarization is part of the data.
 
-Since `π` is proper, each marking is a closed immersion. Since `π` is nodal, it has pure relative
-dimension one, so it is smooth of relative dimension one on its smooth locus; hence each marking
-is a relative effective Cartier divisor on `X`, and so is the divisor `s₁ + ⋯ + sₙ`. This is the
-divisor in the log-canonical sheaf `ω_{X/S}(s₁ + ⋯ + sₙ)` that governs pointed stability.
+Since $`\pi` is proper, each marking is a closed immersion. Since $`\pi` is nodal, it has pure
+relative dimension one, so it is smooth of relative dimension one on its smooth locus; hence each
+marking is a relative effective Cartier divisor on $`X`, and so is the divisor
+$`s_1 + \cdots + s_n`. This is the divisor in the log-canonical sheaf
+$`\omega_{X/S}(s_1 + \cdots + s_n)` that governs pointed stability.
 
-Pointed prestable families pull back along arbitrary morphisms `T ⟶ S`: the base change of the
-markings stays pairwise disjoint and in the smooth locus. Markings can be reindexed along an
-injection `Fin m ↪ Fin n`, which covers both reordering and forgetting markings. A smooth proper
-relative curve with geometrically connected fibres and pairwise disjoint sections is a pointed
-prestable family, and so is a prestable family with no markings.
+Pointed prestable families pull back along arbitrary morphisms $`T \longrightarrow S`: the base
+change of the markings stays pairwise disjoint and in the smooth locus. Markings can be reindexed
+along an injection {forward_lean}`Fin m ↪ Fin n`, which covers both reordering and forgetting
+markings. A smooth proper relative curve with geometrically connected fibres and pairwise disjoint
+sections is a pointed prestable family, and so is a prestable family with no markings.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily S n`: an `n`-pointed prestable family of
-  curves over `S`.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullback`: base change along `T ⟶ S`.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.reindex`: reindexing the markings.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.ofSmooth`: a smooth proper relative curve with
-  geometrically connected fibres and pairwise disjoint sections.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.ofPrestableFamily`: a prestable family with no
-  markings.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.markingPoint`: the point of a pointed
+* {forward_lean}`TauCeti.AlgebraicGeometry.PointedPrestableFamily S n`: an $`n`-pointed prestable
+  family of curves over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullback`: base change along
+  $`T \longrightarrow S`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.reindex`: reindexing the markings.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.ofSmooth`: a smooth proper relative
+  curve with geometrically connected fibres and pairwise disjoint sections.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.ofPrestableFamily`: a prestable family
+  with no markings.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.markingPoint`: the point of a pointed
   prestable curve over a field at a marking, as a point of the smooth locus.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.isRelativeEffectiveCartier_ker_marking`: each
-  marking is a relative effective Cartier divisor.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.isRelativeEffectiveCartier_prod_ker_marking`:
-  the divisor `s₁ + ⋯ + sₙ` is a relative effective Cartier divisor.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.isPullback_pullback_scalarMap` and
-  `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullback_fst_markingPoint`: the base change of
-  a pointed prestable curve over a field `K` to an extension `L` is a pullback square of total
-  spaces over `Spec L ⟶ Spec K`, carrying its marked points to those of the curve.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isRelativeEffectiveCartier_ker_marking`:
+  each marking is a relative effective Cartier divisor.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isRelativeEffectiveCartier_prod_ker_marking`:
+  the divisor $`s_1 + \cdots + s_n` is a relative effective Cartier divisor.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isPullback_pullback_scalarMap` and
+  {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullback_fst_markingPoint`: the base
+  change of a pointed prestable curve over a field $`K` to an extension $`L` is a pullback square of
+  total spaces over $`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K`, carrying its
+  marked points to those of the curve.
 
 ## References
 
 * [The Stacks Project, Section 109.20, Prestable curves](https://stacks.math.columbia.edu/tag/0E6S)
 * F. F. Knudsen, *The projectivity of the moduli space of stable curves, II: The stacks
-  `M_{g,n}`*, Math. Scand. 52 (1983), 161–199, Definition 1.1.
+  $`M_{g,n}`*, Math. Scand. 52 (1983), 161–199, Definition 1.1.
 -/
 
 public section
@@ -70,9 +76,12 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- An **`n`-pointed prestable family** of curves over `S`: a prestable family
-`toBase : total ⟶ S` with `n` ordered sections, the markings, whose images are pairwise disjoint
-and contained in the smooth locus of `toBase`. -/
+/-- An *{lean}`n`-pointed prestable family* of curves over {lean}`S`: a prestable family
+{forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.toBase)}`toBase` $`:`
+{forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.total)}`total`
+$`\longrightarrow S` with {lean}`n` ordered sections, the markings, whose images are pairwise
+disjoint and contained in the smooth locus of
+{forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.toBase)}`toBase`. -/
 structure PointedPrestableFamily (S : Scheme.{u}) (n : ℕ) where
   /-- The total space of the family. -/
   total : Scheme.{u}
@@ -103,7 +112,7 @@ morphism. -/
 instance instOverTotal : P.total.Over S :=
   ⟨P.toBase⟩
 
-/-- The structure morphism of the total space as a scheme over the base is `toBase`. -/
+/-- The structure morphism of the total space as a scheme over the base is {name}`toBase`. -/
 @[simp]
 theorem over_eq_toBase : P.total ↘ S = P.toBase :=
   (rfl)
@@ -137,15 +146,16 @@ theorem isRelativeEffectiveCartier_ker_marking (i : Fin n) :
   Scheme.Hom.isRelativeEffectiveCartier_ker_of_comp_eq_id (P.marking i) (P.marking_comp_toBase i)
     _ (P.range_marking_subset_smoothLocus i)
 
-/-- The divisor `s₁ + ⋯ + sₙ` of the markings is a relative effective Cartier divisor on the
+/-- The divisor $`s_1 + \cdots + s_n` of the markings is a relative effective Cartier divisor on the
 total space. -/
 theorem isRelativeEffectiveCartier_prod_ker_marking :
     (∏ i, (P.marking i).ker).IsRelativeEffectiveCartier P.toBase :=
   isRelativeEffectiveCartier_prod fun i _ ↦ P.isRelativeEffectiveCartier_ker_marking i
 
-/-- The base change of a pointed prestable family along `g : T ⟶ S`. Its total space is the
-pullback of the structure morphism along `g`, and its `i`th marking is the base change of the
-`i`th marking: the section of `X ×_S T ⟶ T` with first component `g ≫ sᵢ`. -/
+/-- The base change of a pointed prestable family along $`g : T \longrightarrow S`. Its total space
+is the pullback of the structure morphism along {lean}`g`, and its $`i`th marking is the base change
+of the $`i`th marking: the section of $`X \times_S T \longrightarrow T` with first component
+$`g \gg s_i`. -/
 @[expose, simps total toBase]
 def pullback (g : T ⟶ S) : PointedPrestableFamily T n where
   total := Limits.pullback P.toBase g
@@ -169,21 +179,22 @@ def pullback (g : T ⟶ S) : PointedPrestableFamily T n where
     rw [Scheme.Hom.mem_preimage, ← Scheme.Hom.comp_apply, Limits.pullback.lift_fst]
     exact P.range_marking_subset_smoothLocus i ⟨g t, rfl⟩
 
-/-- The first projection carries the base-changed `i`th marking to `g` followed by the `i`th
-marking. -/
+/-- The first projection carries the base-changed {lean}`i`th marking to {lean}`g` followed by the
+{lean}`i`th marking. -/
 @[simp, reassoc]
 theorem pullback_marking_fst (g : T ⟶ S) (i : Fin n) :
     (P.pullback g).marking i ≫ Limits.pullback.fst P.toBase g = g ≫ P.marking i :=
   Limits.pullback.lift_fst _ _ _
 
-/-- The base-changed markings are sections of the second projection `X ×_S T ⟶ T`. -/
+/-- The base-changed markings are sections of the second projection
+$`X \times_S T \longrightarrow T`. -/
 @[simp, reassoc]
 theorem pullback_marking_snd (g : T ⟶ S) (i : Fin n) :
     (P.pullback g).marking i ≫ Limits.pullback.snd P.toBase g = 𝟙 T :=
   (P.pullback g).marking_comp_toBase i
 
 /-- The base-changed markings and the original markings form pullback squares with the first
-projection `X ×_S T ⟶ X`. -/
+projection $`X \times_S T \longrightarrow X`. -/
 theorem isPullback_pullback_marking (g : T ⟶ S) (i : Fin n) :
     IsPullback ((P.pullback g).marking i) g (Limits.pullback.fst P.toBase g) (P.marking i) :=
   -- Paste with the pullback square of `P.toBase` and `g`; both horizontal composites are
@@ -191,9 +202,10 @@ theorem isPullback_pullback_marking (g : T ⟶ S) (i : Fin n) :
   .of_right (by simpa only [pullback_marking_snd, marking_comp_toBase] using IsPullback.id_horiz g)
     (P.pullback_marking_fst g i) (IsPullback.of_hasPullback P.toBase g).flip
 
-/-- Reindex the markings of a pointed prestable family along an injection `e : Fin m ↪ Fin n`:
-the `i`th marking of the result is the `e i`th marking of `P`. Reindexing along an equivalence
-reorders the markings, and reindexing along `Fin.castSuccEmb` forgets the last marking. -/
+/-- Reindex the markings of a pointed prestable family along an injection {lean}`e : Fin m ↪ Fin n`:
+the $`i`th marking of the result is the $`e(i)`th marking of {lean}`P`. Reindexing along an
+equivalence reorders the markings, and reindexing along {name}`Fin.castSuccEmb` forgets the last
+marking. -/
 @[expose, simps]
 def reindex (e : Fin m ↪ Fin n) : PointedPrestableFamily S m where
   total := P.total
@@ -219,8 +231,8 @@ def ofPrestableFamily {X : Scheme.{u}} (f : X ⟶ S) [PrestableFamily f] :
   pairwise_disjoint_range i := i.elim0
   range_marking_subset_smoothLocus i := i.elim0
 
-/-- A smooth proper relative curve with geometrically connected fibres, equipped with `n`
-sections with pairwise disjoint images, is an `n`-pointed prestable family. -/
+/-- A smooth proper relative curve with geometrically connected fibres, equipped with {lean}`n`
+sections with pairwise disjoint images, is an {lean}`n`-pointed prestable family. -/
 @[expose, simps]
 def ofSmooth {X : Scheme.{u}} (f : X ⟶ S) [IsProper f] [SmoothOfRelativeDimension 1 f]
     [GeometricallyConnected f] (s : Fin n → (S ⟶ X)) (hs : ∀ i, s i ≫ f = 𝟙 S)
@@ -236,13 +248,14 @@ def ofSmooth {X : Scheme.{u}} (f : X ⟶ S) [IsProper f] [SmoothOfRelativeDimens
     have := SmoothOfRelativeDimension.smooth 1 f
     simp [Scheme.Hom.smoothLocus_eq_top]
 
-/-- The point of a pointed prestable curve over a field at its `i`th marking, as a point of the
-smooth locus. -/
+/-- The point of a pointed prestable curve over a field at its {lean}`i`th marking, as a point of
+the smooth locus. -/
 def markingPoint {K : Type u} [Field K] (P : PointedPrestableFamily (Spec (.of K)) n) (i : Fin n) :
     (P.total ↘ Spec (.of K)).smoothLocus :=
   ⟨P.marking i default, P.range_marking_subset_smoothLocus i ⟨default, rfl⟩⟩
 
-/-- The point at the `i`th marking is the value of the `i`th section at the point of `Spec K`. -/
+/-- The point at the {lean}`i`th marking is the value of the {lean}`i`th section at the point of
+$`\operatorname{Spec} K`. -/
 @[simp]
 theorem coe_markingPoint {K : Type u} [Field K] (P : PointedPrestableFamily (Spec (.of K)) n)
     (i : Fin n) : (P.markingPoint i : P.total) = P.marking i default :=
@@ -260,8 +273,9 @@ section FieldExtension
 variable {K : Type u} [Field K] (L : Type u) [Field L] [Algebra K L]
   (P : PointedPrestableFamily (Spec (.of K)) n)
 
-/-- The base change of a pointed prestable curve along `Spec L ⟶ Spec K` is a pullback square of
-total spaces over the scalar extension. -/
+/-- The base change of a pointed prestable curve along
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K` is a pullback square of total spaces
+over the scalar extension. -/
 theorem isPullback_pullback_scalarMap :
     IsPullback (P := (P.pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))).total)
       (Limits.pullback.fst P.toBase (Spec.map (CommRingCat.ofHom (algebraMap K L))))

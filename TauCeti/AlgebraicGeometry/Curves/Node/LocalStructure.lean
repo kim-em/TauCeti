@@ -10,44 +10,50 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Unramified.LocalStructure
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.Etale
 import TauCeti.RingTheory.Spectrum.Prime.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular locus of a nodal curve is étale locally a closed subscheme of the base
 
-Let `X` be a nodal relative curve over `Spec R`. Its singular subscheme `Sing(X/R)` is unramified
-over `Spec R`, so by the étale local structure of unramified morphisms it becomes, near any of its
-points and after an étale extension `R → E`, a closed subscheme of the base `Spec E`. Here the
-singular subscheme of the base change `X_E` is the base change of `Sing(X/R)`
-(`AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι`).
+Let $`X` be a nodal relative curve over $`\operatorname{Spec} R`. Its singular subscheme
+$`\operatorname{Sing}(X/R)` is unramified over $`\operatorname{Spec} R`, so by the étale local
+structure of unramified morphisms it becomes, near any of its points and after an étale extension
+$`R \to E`, a closed subscheme of the base $`\operatorname{Spec} E`. Here the singular subscheme of
+the base change $`X_E` is the base change of $`\operatorname{Sing}(X/R)`
+({name}`AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι`).
 
 The first theorem below shows that the singular subscheme of every nodal curve is, near each of its
 points and after an étale extension of the base, a closed subscheme of the base.
 
-Over a discrete valuation ring `R` with uniformizer `π`, and at a point of the special fibre, the
-étale extension can be taken to be a discrete valuation ring `R'`, étale and local over `R`, in
-which `π` remains a uniformizer. The closed subscheme is then identified: it is `Spec R'/(h)` with
-`h = 0` or `h = πⁿ` for some `n > 0`, because every proper ideal of a discrete valuation ring is
-zero or a positive power of the maximal ideal. These are the two shapes `uv = 0` and `uv = πⁿ` of
-the étale local normal form of a node: for the node chart `R'[u,v]/(uv - h)` the singular
-subscheme is the same closed subscheme `Spec R'/(h)` of the base
-(`TauCeti.NodeAlgebra.singularLocusIso`). That a nodal curve is étale locally such a chart is
-`Scheme.exists_etale_nodeAlgebra_of_notMem_smoothLocus_of_isDiscreteValuationRing`.
+Over a discrete valuation ring $`R` with uniformizer $`\pi`, and at a point of the special fibre,
+the étale extension can be taken to be a discrete valuation ring $`R'`, étale and local over $`R`,
+in which $`\pi` remains a uniformizer. The closed subscheme is then identified: it is
+$`\operatorname{Spec} R'/(h)` with $`h = 0` or $`h = \pi^n` for some $`n > 0`, because every proper
+ideal of a discrete valuation ring is zero or a positive power of the maximal ideal. These are the
+two shapes $`uv = 0` and $`uv = \pi^n` of the étale local normal form of a node: for the node chart
+$`R'[u,v]/(uv - h)` the singular subscheme is the same closed subscheme
+$`\operatorname{Spec} R'/(h)` of the base ({name}`TauCeti.NodeAlgebra.singularLocusIso`). That a
+nodal curve is étale locally such a chart is
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.Node.LocalNormalForm")}`AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_of_notMem_smoothLocus_of_isDiscreteValuationRing`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_isClosedImmersion_singularLocus_of_isPullback_etale`: after an
-  étale extension of the base, an open neighbourhood of a singular point in the singular subscheme
-  is an open subscheme of the original singular subscheme and a closed subscheme of the base.
-* `AlgebraicGeometry.Scheme.exists_singularLocus_iso_Spec_quotient_of_isPullback_etale`: over a
-  discrete valuation ring, near a singular point of the special fibre and after an étale extension
-  of discrete valuation rings `R → R'`, this closed subscheme is `Spec R'/(h)` with `h = 0` or
-  `h = πⁿ`, `n > 0`.
+* {forward}`AlgebraicGeometry.Scheme.exists_isClosedImmersion_singularLocus_of_isPullback_etale`:
+  after an étale extension of the base, an open neighbourhood of a singular point in the singular
+  subscheme is an open subscheme of the original singular subscheme and a closed subscheme of the
+  base.
+* {forward}`AlgebraicGeometry.Scheme.exists_singularLocus_iso_Spec_quotient_of_isPullback_etale`:
+  over a discrete valuation ring, near a singular point of the special fibre and after an étale
+  extension of discrete valuation rings $`R \to R'`, this closed subscheme is
+  $`\operatorname{Spec} R'/(h)` with $`h = 0` or $`h = \pi^n`, $`n > 0`.
 
 ## References
 
 * [Stacks Project, Section 53.20, Tag 0C58](https://stacks.math.columbia.edu/tag/0C58): families
   of nodal curves.
-* The Stacks Project, Chapter *Étale Morphisms of Schemes*, Section *Étale local structure of
+* The Stacks Project, Chapter _Étale Morphisms of Schemes_, Section *Étale local structure of
   unramified morphisms*.
 -/
 
@@ -61,12 +67,15 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- **The singular locus of a nodal curve is étale locally a closed subscheme of the base.** Let
-`X` be a nodal relative curve over `Spec R` and `z` a point of its singular subscheme. There is an
-étale `R`-algebra `E` such that, for every base change `X'` of `X` along `Spec E ⟶ Spec R` with
-projection `g : X' ⟶ X`, some open subscheme `σ : W ⟶ Sing(X'/E)` containing a point above `z`
-maps isomorphically onto an open subscheme of `Sing(X/R)` under the projection
-`q : Sing(X'/E) ⟶ Sing(X/R)` and is a closed subscheme of `Spec E`. -/
+/-- *The singular locus of a nodal curve is étale locally a closed subscheme of the base.* Let
+{lean}`X` be a nodal relative curve over $`\operatorname{Spec} R` and {lean}`z` a point of its
+singular subscheme. There is an étale {lean}`R`-algebra $`E` such that, for every base change $`X'`
+of {lean}`X` along $`\operatorname{Spec} E \longrightarrow \operatorname{Spec} R` with projection
+$`g : X' \longrightarrow X`, some open subscheme
+$`\sigma : W \longrightarrow \operatorname{Sing}(X'/E)` containing a point above {lean}`z` maps
+isomorphically onto an open subscheme of $`\operatorname{Sing}(X/R)` under the projection
+$`q : \operatorname{Sing}(X'/E) \longrightarrow \operatorname{Sing}(X/R)` and is a closed subscheme
+of $`\operatorname{Spec} E`. -/
 theorem _root_.AlgebraicGeometry.Scheme.exists_isClosedImmersion_singularLocus_of_isPullback_etale
     (X : Scheme.{u}) [X.Over (Spec (.of R))]
     (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of R))) :
@@ -99,14 +108,18 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_isClosedImmersion_singularLocus_o
   obtain ⟨W, σ, w, hσ, hσq, hσg, hw⟩ := hE _ _ (Hsing.flip.paste_vert H)
   exact ⟨W, σ, _, w, Hsing.w.symm, hσ, hσq, by simpa using hσg, hw⟩
 
-/-- **The singular locus of a nodal curve over a discrete valuation ring, étale locally.** Let `R`
-be a discrete valuation ring with uniformizer `π`, `X` a nodal relative curve over `Spec R`, and
-`z` a point of its singular subscheme lying over the closed point of `Spec R`. There is a discrete
-valuation ring `R'`, étale over `R` with `R → R'` local and `π` a uniformizer of `R'`, such that
-for every base change `X'` of `X` along `Spec R' ⟶ Spec R`, with projection `g : X' ⟶ X`, some
-open subscheme `σ : W ⟶ Sing(X'/R')` containing a point above `z` maps isomorphically onto an open
-subscheme of `Sing(X/R)` under the projection `q : Sing(X'/R') ⟶ Sing(X/R)`, and is isomorphic
-over `Spec R'` to `Spec R'/(h)`, where `h = 0` or `h = πⁿ` for some `n > 0`. -/
+/-- *The singular locus of a nodal curve over a discrete valuation ring, étale locally.* Let
+{lean}`R` be a discrete valuation ring with uniformizer {lean}`π`, {lean}`X` a nodal relative curve
+over $`\operatorname{Spec} R`, and {lean}`z` a point of its singular subscheme lying over the closed
+point of $`\operatorname{Spec} R`. There is a discrete valuation ring $`R'`, étale over {lean}`R`
+with $`R \to R'` local and {lean}`π` a uniformizer of $`R'`, such that for every base change $`X'`
+of {lean}`X` along $`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`, with projection
+$`g : X' \longrightarrow X`, some open subscheme
+$`\sigma : W \longrightarrow \operatorname{Sing}(X'/R')` containing a point above {lean}`z` maps
+isomorphically onto an open subscheme of $`\operatorname{Sing}(X/R)` under the projection
+$`q : \operatorname{Sing}(X'/R') \longrightarrow \operatorname{Sing}(X/R)`, and is isomorphic over
+$`\operatorname{Spec} R'` to $`\operatorname{Spec} R'/(h)`, where $`h = 0` or $`h = \pi^n` for some
+$`n > 0`. -/
 theorem _root_.AlgebraicGeometry.Scheme.exists_singularLocus_iso_Spec_quotient_of_isPullback_etale
     [IsDomain R] [IsDiscreteValuationRing R] {π : R} (hπ : Irreducible π)
     (X : Scheme.{u}) [X.Over (Spec (.of R))]

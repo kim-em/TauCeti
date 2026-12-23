@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.AlgHom
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Galois
 import TauCeti.AlgebraicGeometry.Scheme.Place.Hom
 
+set_option doc.verso true
+
 /-!
 # Equivariance of the point–place dictionary
 
@@ -22,8 +24,8 @@ exceptional orbit on a regular model to be used in the study of function-field a
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Section I.6.
-* M. Rosenlicht, *Automorphisms of function fields*, Trans. Amer. Math. Soc. 79 (1955),
+* R. Hartshorne, _Algebraic Geometry_, Section I.6.
+* M. Rosenlicht, _Automorphisms of function fields_, Trans. Amer. Math. Soc. 79 (1955),
   1–11, §3, p. 5.
 -/
 
@@ -40,7 +42,7 @@ variable {k F F' : Type u} [Field k] [Field F] [Field F'] [Algebra k F] [Algebra
   {x' : F'} {hx' : x' ≠ 0} (hxt : Transcendental k x) (hx't : Transcendental k x')
 
 /-- The point–place dictionary carries the image of a closed point under the model isomorphism
-induced by `e : F ≃ₐ[k] F'` to its place transported along `e.symm`. -/
+induced by {lean}`e : F ≃ₐ[k] F'` to its place transported along {lean}`e.symm`. -/
 theorem equivPlace_mapOfIsOpenImmersion_isoOfAlgEquiv (e : F ≃ₐ[k] F')
     (p : CodimensionOnePoint (twoChartModel hF' hx')) :
     equivPlace (hF := hF) (hx := hx) hxt
@@ -69,8 +71,8 @@ theorem equivPlace_mapOfIsOpenImmersion_isoOfAlgEquiv (e : F ≃ₐ[k] F')
     functionFieldEquiv_functionFieldMap_homOfAlgHom, AlgEquiv.toAlgHom_apply,
     AlgEquiv.apply_symm_apply]
 
-/-- The model isomorphism induced by `e` sends the point of `P` to the point of
-`P.map e.symm`. -/
+/-- The model isomorphism induced by {lean}`e` sends the point of {lean}`P` to the point of
+{lean}`P.map e.symm`. -/
 @[simp]
 theorem homOfAlgHom_algEquiv_equivPlace_symm (e : F ≃ₐ[k] F') (P : Place k F') :
     homOfAlgHom hF hF' hx hx' hxt hx't e
@@ -83,8 +85,8 @@ theorem homOfAlgHom_algEquiv_equivPlace_symm (e : F ≃ₐ[k] F') (P : Place k F
     isoOfAlgEquiv_hom] using
     congrArg (fun Q ↦ ((equivPlace hxt).symm Q : twoChartModel hF hx)) h
 
-/-- A finite orbit of a closed point under geometric automorphisms gives a finite orbit of its
-place under field automorphisms. No rationality of the point or perfectness of `k` is required. -/
+/-- A finite orbit of a closed point under geometric automorphisms gives a finite orbit of its place
+under field automorphisms. No rationality of the point or perfectness of {lean}`k` is required. -/
 theorem finite_orbit_of_finite_setOf_exists_iso
     (p : CodimensionOnePoint (twoChartModel hF hx))
     (hfin : {y : twoChartModel hF hx | ∃ e : twoChartModel hF hx ≅ twoChartModel hF hx,

@@ -8,47 +8,60 @@ module
 public import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 public import TauCeti.AlgebraicGeometry.Descent.Affine
 import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant functions of a descent datum
 
-Let `p : S' ⟶ S` be a morphism of schemes and `D` a descent datum relative to `p` on a scheme
-`X ⟶ S'`, with action `D.act : S' ×_S X ⟶ X`. A global function `b` on `X` is *invariant* under
-`D` when its pullbacks along the action and along the second projection `S' ×_S X ⟶ X` agree:
-`b (s · x) = b x`. The invariant functions form a subring `D.invariants` of `Γ(X, ⊤)`, which
-contains the functions pulled back from `S`.
+Let $`p : S' \longrightarrow S` be a morphism of schemes and $`D` a descent datum relative to $`p`
+on a scheme $`X \longrightarrow S'`, with action $`S' \times_S X \longrightarrow X`. A global
+function $`b` on $`X` is _invariant_ under $`D` when its pullbacks along the action and along the
+second projection $`S' \times_S X \longrightarrow X` agree: $`b (s \cdot x) = b x`. The invariant
+functions form a subring {forward_lean}`TauCeti.DescentDatum.invariants D` of $`\Gamma(X, \top)`,
+which contains the functions pulled back from $`S`.
 
 For affine schemes this is the descended algebra of the dictionary
-`TauCeti.Algebra.DescentDatum.specEquiv` between descent data on `Spec B` and coactions on `B`
-(`TauCeti.Algebra.DescentDatum.ΓSpecIso_inv_mem_invariants_spec_iff`). Hence effective descent
-for algebras along a flat map gives the following form of effective descent for affine schemes:
-if `S`, `S'` and `X` are affine and `p` is flat, then
-`Γ(S, ⊤) ⟶ Γ(S', ⊤)`, `Γ(S, ⊤) ⟶ D.invariants`, `D.invariants ⟶ Γ(X, ⊤)` and
-`Γ(S', ⊤) ⟶ Γ(X, ⊤)` form a pushout square of rings
-(`TauCeti.DescentDatum.isPushout_invariants`): `Γ(X, ⊤) = Γ(S', ⊤) ⊗[Γ(S, ⊤)] D.invariants`.
-Unlike `TauCeti.DescentDatum.exists_isAffine_baseChange_hom_isIso`, this names the descended ring
-intrinsically in terms of `D`, so that it can be compared with the descended scheme
-`TauCeti.DescentDatum.descended` of a descent datum on an affine morphism.
+{name}`TauCeti.Algebra.DescentDatum.specEquiv` between descent data on $`\operatorname{Spec} B` and
+coactions on $`B` ({forward}`TauCeti.Algebra.DescentDatum.ΓSpecIso_inv_mem_invariants_spec_iff`).
+Hence effective descent for algebras along a flat map gives the following form of effective descent
+for affine schemes: if $`S`, $`S'` and $`X` are affine and $`p` is flat, then
+$`\Gamma(S, \top) \longrightarrow \Gamma(S', \top)`, $`\Gamma(S, \top) \longrightarrow`
+{forward_lean}`TauCeti.DescentDatum.invariants D`, the inclusion of
+{forward}`TauCeti.DescentDatum.invariants` of $`D` into $`\Gamma(X, \top)` and
+$`\Gamma(S', \top) \longrightarrow \Gamma(X, \top)` form a pushout square of rings
+({forward}`TauCeti.DescentDatum.isPushout_invariants`):
+$`\Gamma(X, \top) = \Gamma(S', \top) \otimes_{\Gamma(S, \top)}`
+{forward_lean}`TauCeti.DescentDatum.invariants D`. Unlike
+{name}`TauCeti.DescentDatum.exists_isAffine_baseChange_hom_isIso`, this names the descended ring
+intrinsically in terms of $`D`, so that it can be compared with the descended scheme
+{name (scope := "TauCeti.AlgebraicGeometry.Descent.AffineMorphism")}`TauCeti.DescentDatum.descended`
+of a descent datum on an affine morphism.
 
 ## Main declarations
 
-* `TauCeti.DescentDatum.invariants D`: the ring of global functions on `X` invariant under `D`;
-* `TauCeti.DescentDatum.mem_invariants_iff_of_isIso`: invariance tested on an isomorphic copy
-  of the action space;
-* `TauCeti.DescentDatum.Hom.appTop_mem_invariants_iff` and
-  `TauCeti.DescentDatum.mem_invariants_transportArrow_iff`: invariance of `D.invariants` under
-  isomorphisms of descent data and under transport along isomorphisms of arrows;
-* `TauCeti.Algebra.DescentDatum.ΓSpecIso_inv_mem_invariants_spec_iff`: the invariant functions
-  of the descent datum on `Spec B` defined by a coaction on `B` form the descended algebra;
-* `TauCeti.DescentDatum.toInvariants D`: the functions on `S`, as invariant functions on `X`;
-* `TauCeti.DescentDatum.isPushout_invariants`: **effective descent for affine schemes**, in terms
-  of invariant functions.
+* {forward_lean}`TauCeti.DescentDatum.invariants D`: the ring of global functions on $`X` invariant
+  under $`D`;
+* {forward}`TauCeti.DescentDatum.mem_invariants_iff_of_isIso`: invariance tested on an isomorphic
+  copy of the action space;
+* {forward}`TauCeti.DescentDatum.Hom.appTop_mem_invariants_iff` and
+  {forward}`TauCeti.DescentDatum.mem_invariants_transportArrow_iff`: invariance of
+  {forward_lean}`TauCeti.DescentDatum.invariants D` under isomorphisms of descent data and under
+  transport along isomorphisms of arrows;
+* {forward}`TauCeti.Algebra.DescentDatum.ΓSpecIso_inv_mem_invariants_spec_iff`: the invariant
+  functions of the descent datum on $`\operatorname{Spec} B` defined by a coaction on $`B` form the
+  descended algebra;
+* {forward_lean}`TauCeti.DescentDatum.toInvariants D`: the functions on $`S`, as invariant functions
+  on $`X`;
+* {forward}`TauCeti.DescentDatum.isPushout_invariants`: *effective descent for affine schemes*, in
+  terms of invariant functions.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII,
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII,
   Théorème 2.1.
-* The Stacks Project, Chapter *Descent*, Section *Descent data for schemes over schemes*.
+* The Stacks Project, Chapter _Descent_, Section _Descent data for schemes over schemes_.
 -/
 
 public section
@@ -63,8 +76,9 @@ namespace DescentDatum
 
 variable {S S' : Scheme.{u}} {p : S' ⟶ S} {X Y : Over S'}
 
-/-- The global functions on `X` invariant under a descent datum `D`: those whose pullbacks along
-the action `S' ×_S X ⟶ X` and along the second projection `S' ×_S X ⟶ X` agree. -/
+/-- The global functions on {lean}`X` invariant under a descent datum {lean}`D`: those whose
+pullbacks along the action $`S' \times_S X \longrightarrow X` and along the second projection
+$`S' \times_S X \longrightarrow X` agree. -/
 noncomputable def invariants (D : DescentDatum p X) : Subring Γ(X.left, ⊤) :=
   RingHom.eqLocus D.act.appTop.hom (pullback.snd p (X.hom ≫ p)).appTop.hom
 
@@ -74,7 +88,7 @@ theorem mem_invariants_iff {D : DescentDatum p X} {b : Γ(X.left, ⊤)} :
   Iff.rfl
 
 /-- Invariance can be tested after precomposing the action and the projection with an
-isomorphism onto the action space `S' ×_S X`. -/
+isomorphism onto the action space $`S' \times_S X`. -/
 theorem mem_invariants_iff_of_isIso {D : DescentDatum p X} {b : Γ(X.left, ⊤)} {Z : Scheme.{u}}
     (g : Z ⟶ pullback p (X.hom ≫ p)) [IsIso g] :
     b ∈ D.invariants ↔ (g ≫ D.act).appTop b = (g ≫ pullback.snd p (X.hom ≫ p)).appTop b := by
@@ -82,13 +96,13 @@ theorem mem_invariants_iff_of_isIso {D : DescentDatum p X} {b : Γ(X.left, ⊤)}
   simp only [mem_invariants_iff, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
     (ConcreteCategory.bijective_of_isIso g.appTop).injective.eq_iff]
 
-/-- A function on `X` pulled back from `S` is invariant. -/
+/-- A function on {lean}`X` pulled back from {lean}`S` is invariant. -/
 theorem hom_comp_appTop_mem_invariants (D : DescentDatum p X) (r : Γ(S, ⊤)) :
     (X.hom ≫ p).appTop r ∈ D.invariants := by
   simpa only [mem_invariants_iff, Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using
     congr(Scheme.Hom.appTop $(D.act_comp_hom_comp) r)
 
-/-- The functions on `S`, as invariant functions on `X`. -/
+/-- The functions on {lean}`S`, as invariant functions on {lean}`X`. -/
 noncomputable def toInvariants (D : DescentDatum p X) : Γ(S, ⊤) →+* D.invariants :=
   (X.hom ≫ p).appTop.hom.codRestrict D.invariants D.hom_comp_appTop_mem_invariants
 
@@ -127,8 +141,9 @@ namespace Algebra.DescentDatum
 variable {R S B : Type u} [CommRing R] [CommRing S] [Algebra R S]
   [CommRing B] [Algebra R B] [Algebra S B] [IsScalarTower R S B]
 
-/-- The invariant functions of the descent datum `E.spec` on `Spec B` defined by a descent datum
-`E` on the algebra `B` are the elements of the descended algebra `E.descended`. -/
+/-- The invariant functions of the descent datum {lean}`E.spec` on $`\operatorname{Spec} B` defined
+by a descent datum {lean}`E` on the algebra {lean}`B` are the elements of the descended algebra
+{lean}`E.descended`. -/
 theorem ΓSpecIso_inv_mem_invariants_spec_iff (E : DescentDatum R S B) {b : B} :
     (Scheme.ΓSpecIso (.of B)).inv b ∈ E.spec.invariants ↔ b ∈ E.descended := by
   have hsq := isPullback_spec_tensorProduct R S B
@@ -154,11 +169,12 @@ namespace DescentDatum
 
 variable {S S' : Scheme.{u}} {p : S' ⟶ S} {X : Over S'}
 
-/-- **Effective descent for affine schemes, in terms of invariant functions.** Let `p : S' ⟶ S`
-be a flat morphism of affine schemes and `D` a descent datum relative to `p` on an affine scheme
-`X` over `S'`. Then `Γ(X, ⊤)` is the base change `Γ(S', ⊤) ⊗[Γ(S, ⊤)] D.invariants` of the ring
-of invariant functions: the square formed by `D.toInvariants`, `p.appTop`, the inclusion of the
-invariant functions and `X.hom.appTop` is a pushout square of rings. -/
+/-- *Effective descent for affine schemes, in terms of invariant functions.* Let
+$`p : S' \longrightarrow S` be a flat morphism of affine schemes and {lean}`D` a descent datum
+relative to {lean}`p` on an affine scheme {lean}`X` over {lean}`S'`. Then $`\Gamma(X, \top)` is the
+base change $`\Gamma(S', \top) \otimes_{\Gamma(S, \top)}` {lean}`D.invariants` of the ring of
+invariant functions: the square formed by {lean}`D.toInvariants`, {lean}`p.appTop`, the inclusion of
+the invariant functions and {lean}`X.hom.appTop` is a pushout square of rings. -/
 theorem isPushout_invariants [IsAffine S] [IsAffine S'] [Flat p] [IsAffine X.left]
     (D : DescentDatum p X) :
     IsPushout (CommRingCat.ofHom D.toInvariants) p.appTop

@@ -10,27 +10,30 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Dou
 import TauCeti.Algebra.Group.AffineSequence
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine D numerical types
 
-This file classifies the numerical data on a numerical type whose components form a double fork
-of at least six components, all of self-intersection `-2w`. A double fork is a chain
-`c 0 - ⋯ - c (t - 1)` with extra leaves `left` and `right` attached to `c 1` and to `c (t - 2)`.
-If these `t + 2` components exhaust the numerical type and `t ≥ 4`, all weights agree, every
-displayed intersection number is the common weight, the two extra leaves do not meet, and the
-multiplicities are `m` at the four ends and `2m` elsewhere. This is the affine `D` configuration
-on `t + 2` components in the classification of minimal numerical types of genus one. Its
-five-component member, the four-leaf star, is treated in
-`TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.Star`.
+This file classifies the numerical data on a numerical type whose components form a double fork of
+at least six components, all of self-intersection $`-2w`. A double fork is a chain
+$`c 0 - \cdots - c (t - 1)` with extra leaves {tactic}`left` and {tactic}`right` attached to $`c(1)`
+and to $`c(t - 2)`. If these $`t + 2` components exhaust the numerical type and $`t \ge 4`, all
+weights agree, every displayed intersection number is the common weight, the two extra leaves do not
+meet, and the multiplicities are $`m` at the four ends and $`2m` elsewhere. This is the affine $`D`
+configuration on $`t + 2` components in the classification of minimal numerical types of genus one.
+Its five-component member, the four-leaf star, is treated in
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.Star`.
 
 ## Main results
 
-* `TauCeti.NumericalType.IsGenusOneAffineDShape`: the numerical pattern of affine `D`.
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.isGenusOneAffineDShape`: a double fork of
-  at least six components exhausting a numerical type has the affine `D` shape.
-* `TauCeti.NumericalType.IsMinimal.isGenusOneAffineDShape`: the same for a minimal numerical type
-  of genus one.
+* {forward}`TauCeti.NumericalType.IsGenusOneAffineDShape`: the numerical pattern of affine $`D`.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.isGenusOneAffineDShape`: a double
+  fork of at least six components exhausting a numerical type has the affine $`D` shape.
+* {forward}`TauCeti.NumericalType.IsMinimal.isGenusOneAffineDShape`: the same for a minimal
+  numerical type of genus one.
 
 ## References
 
@@ -49,12 +52,12 @@ universe u
 
 variable {T : NumericalType.{u}}
 
-/-- The numerical data of the affine `D` shape among the minimal numerical types of genus one,
-for the chain `c 0, …, c (t - 1)` together with the leaves `left` meeting `c 1` and `right`
-meeting `c (t - 2)`: all weights and displayed intersection numbers equal a common `w`, the two
-leaves do not meet, and the multiplicities are `m` at the four ends and `2m` elsewhere. This
-predicate records only these numerical patterns; the double fork structure must be supplied
-separately. -/
+/-- The numerical data of the affine $`D` shape among the minimal numerical types of genus one, for
+the chain $`c 0, \ldots, c (t - 1)` together with the leaves {lean}`left` meeting {lean}`c 1` and
+{lean}`right` meeting {lean}`c (t - 2)`: all weights and displayed intersection numbers equal a
+common $`w`, the two leaves do not meet, and the multiplicities are $`m` at the four ends and $`2m`
+elsewhere. This predicate records only these numerical patterns; the double fork structure must be
+supplied separately. -/
 def IsGenusOneAffineDShape (T : NumericalType) (t : ℕ) (c : ℕ → T.Component)
     (left right : T.Component) : Prop :=
   ∃ w m : ℤ, 0 < w ∧ 0 < m ∧
@@ -66,8 +69,8 @@ def IsGenusOneAffineDShape (T : NumericalType) (t : ℕ) (c : ℕ → T.Componen
     T.intersection (c 1) left = w ∧ T.intersection (c (t - 2)) right = w ∧
     T.intersection left right = 0
 
-/-- Unfold `IsGenusOneAffineDShape` into the weight, multiplicity and intersection pattern of
-the affine `D` case in the genus-one classification. -/
+/-- Unfold {name}`IsGenusOneAffineDShape` into the weight, multiplicity and intersection pattern of
+the affine $`D` case in the genus-one classification. -/
 theorem isGenusOneAffineDShape_iff {t : ℕ} {c : ℕ → T.Component} {left right : T.Component} :
     T.IsGenusOneAffineDShape t c left right ↔
       ∃ w m : ℤ, 0 < w ∧ 0 < m ∧
@@ -80,10 +83,10 @@ theorem isGenusOneAffineDShape_iff {t : ℕ} {c : ℕ → T.Component} {left rig
         T.intersection left right = 0 :=
   Iff.rfl
 
-/-- If the multiplicities along `c 1, …, c (t - 2)` have vanishing second differences, as the
+/-- If the multiplicities along $`c 1, \ldots, c (t - 2)` have vanishing second differences, as the
 interior fibre relations of a simply laced chain give, they are affine there: the multiplicity at
-`c i` is the one at `c 1` plus `i - 1` times the common difference, which is also the difference
-of the multiplicities at `c (t - 2)` and `c (t - 3)`. -/
+$`c(i)` is the one at {lean}`c 1` plus $`i - 1` times the common difference, which is also the
+difference of the multiplicities at {lean}`c (t - 2)` and {lean}`c (t - 3)`. -/
 private lemma multiplicity_eq_add_of_add_eq_two_mul {t : ℕ} {c : ℕ → T.Component}
     (ht : 4 ≤ t)
     (hrec : ∀ i, 1 < i → i + 2 < t →
@@ -114,7 +117,7 @@ namespace IsSelfIntersectionMinusTwoFork
 
 variable {t : ℕ} {c : ℕ → T.Component} {left right : T.Component}
 
-/-- The fibre relation at `x` for a double fork exhausting the numerical type. -/
+/-- The fibre relation at {lean}`x` for a double fork exhausting the numerical type. -/
 private lemma sum_add_add_eq_zero (hr : T.IsSelfIntersectionMinusTwoFork t c right)
     (hleft_ne : ∀ i < t, left ≠ c i) (hleftRight : left ≠ right)
     (hcard : Fintype.card T.Component = t + 2) (x : T.Component) :
@@ -129,10 +132,10 @@ private lemma sum_add_add_eq_zero (hr : T.IsSelfIntersectionMinusTwoFork t c rig
     (by rw [card_pair hleftRight]; exact hcard) x
   rwa [sum_pair hleftRight] at h
 
-/-- The fibre relations at the last chain component and at the extra leaf `right` of one fork of a
-double fork exhausting the numerical type, with the weights and edges evaluated: the multiplicity
-doubles from `c (t - 1)` to `c (t - 2)`, and the leaf relation involves the other leaf `left` only
-through `right · left`. -/
+/-- The fibre relations at the last chain component and at the extra leaf {lean}`right` of one fork
+of a double fork exhausting the numerical type, with the weights and edges evaluated: the
+multiplicity doubles from {lean}`c (t - 1)` to {lean}`c (t - 2)`, and the leaf relation involves the
+other leaf {lean}`left` only through {lean}`T.intersection right left`. -/
 private lemma end_and_branch_fiber_relations (hr : T.IsSelfIntersectionMinusTwoFork t c right)
     (hleft_ne : ∀ i < t, left ≠ c i) (hleftRight : left ≠ right)
     (hcard : Fintype.card T.Component = t + 2) (hlast : T.intersection (c (t - 1)) left = 0)
@@ -159,10 +162,10 @@ private lemma end_and_branch_fiber_relations (hr : T.IsSelfIntersectionMinusTwoF
   exact ⟨mul_left_cancel₀ (by simp : (w : ℤ) ≠ 0) (by linear_combination h),
     by linear_combination hR⟩
 
-/-- A double fork of at least six components exhausting a numerical type, all of
-self-intersection `-2w`, is the affine `D` configuration: all weights and displayed intersection
-numbers agree, the two extra leaves do not meet, and the multiplicities are `m` at the four ends
-and `2m` elsewhere. Here `right` meets `c (t - 2)`, and `left` meets `c 1`, the penultimate
+/-- A double fork of at least six components exhausting a numerical type, all of self-intersection
+$`-2w`, is the affine $`D` configuration: all weights and displayed intersection numbers agree, the
+two extra leaves do not meet, and the multiplicities are $`m` at the four ends and $`2m` elsewhere.
+Here {lean}`right` meets {lean}`c (t - 2)`, and {lean}`left` meets {lean}`c 1`, the penultimate
 component of the reversed chain. -/
 theorem isGenusOneAffineDShape (hr : T.IsSelfIntersectionMinusTwoFork t c right)
     (hl : T.IsSelfIntersectionMinusTwoFork t (fun i ↦ c (t - 1 - i)) left)
@@ -230,8 +233,8 @@ theorem isGenusOneAffineDShape (hr : T.IsSelfIntersectionMinusTwoFork t c right)
 end IsSelfIntersectionMinusTwoFork
 
 /-- A minimal numerical type of genus one whose components form a double fork of at least six
-components, a chain `c 0 - ⋯ - c (t - 1)` with extra leaves `left` meeting `c 1` and `right`
-meeting `c (t - 2)`, is the affine `D` configuration. -/
+components, a chain $`c 0 - \cdots - c (t - 1)` with extra leaves {lean}`left` meeting {lean}`c 1`
+and {lean}`right` meeting {lean}`c (t - 2)`, is the affine $`D` configuration. -/
 theorem IsMinimal.isGenusOneAffineDShape (hT : T.IsMinimal) (hg : T.arithmeticGenus = 1)
     {t : ℕ} (hcard : Fintype.card T.Component = t + 2) (ht : 4 ≤ t)
     {c : ℕ → T.Component} {left right : T.Component}
@@ -250,7 +253,7 @@ theorem IsMinimal.isGenusOneAffineDShape (hT : T.IsMinimal) (hg : T.arithmeticGe
       simpa only [show t - 1 - (t - 2) = 1 by omega] using hleft_pos⟩
     hcard ht
 
-/-- For a genus-one affine `D` shape whose chain and two branch vertices exhaust all components,
+/-- For a genus-one affine $`D` shape whose chain and two branch vertices exhaust all components,
 some component's weight divides every weight with quotient at most four, and some component's
 multiplicity divides every multiplicity with quotient at most six. -/
 lemma IsGenusOneAffineDShape.exists_weight_and_multiplicity_dvd_and_le

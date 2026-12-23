@@ -9,54 +9,62 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Bas
 public import TauCeti.LinearAlgebra.Matrix.NegSemidef
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intersection form of a numerical type
 
-The intersection matrix `A = (aᵢⱼ)` of a numerical type is symmetric, has nonnegative
-off-diagonal entries and a connected graph, and kills the positive multiplicity vector `m`. Its
-quadratic form `x ↦ xᵀ A x` is therefore negative semidefinite, and it vanishes exactly on the
-rational multiples of `m` ([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)).
-Since `m` has no zero entry, the form is negative definite on the vectors that vanish at some
-component, that is, on the vectors supported on a proper subset of the components. In
-particular every proper principal submatrix of `A` is negative definite. Written out, this gives
-`aᵢⱼ² < aᵢᵢ aⱼⱼ` for two distinct components `i` and `j` of a numerical type with more than two
-components, a negative determinant for the `3 × 3` submatrix on three distinct components of a
-numerical type with more than three components, and a positive determinant for the `4 × 4`
-submatrix on four distinct components of a numerical type with more than four components. On five
-components the determinant is not the convenient form: what the classification uses there is the
-value of the form itself at an explicit vector.
+The intersection matrix $`A = (a_{ij})` of a numerical type is symmetric, has nonnegative
+off-diagonal entries and a connected graph, and kills the positive multiplicity vector $`m`. Its
+quadratic form $`x \mapsto x^T A x` is therefore negative semidefinite, and it vanishes exactly on
+the rational multiples of $`m` ([Stacks, Tag 0C5X](https://stacks.math.columbia.edu/tag/0C5X)).
+Since $`m` has no zero entry, the form is negative definite on the vectors that vanish at some
+component, that is, on the vectors supported on a proper subset of the components. In particular
+every proper principal submatrix of $`A` is negative definite. Written out, this gives
+$`a_{ij}^2 < a_{ii} a_{jj}` for two distinct components $`i` and $`j` of a numerical type with more
+than two components, a negative determinant for the $`3 \times 3` submatrix on three distinct
+components of a numerical type with more than three components, and a positive determinant for the
+$`4 \times 4` submatrix on four distinct components of a numerical type with more than four
+components. On five components the determinant is not the convenient form: what the classification
+uses there is the value of the form itself at an explicit vector.
 
-These are the inputs of the classification of configurations of `(-2)`-indices in
+These are the inputs of the classification of configurations of $`(-2)`-indices in
 [Stacks, Section 0C7L](https://stacks.math.columbia.edu/tag/0C7L), which in turn bounds the
 multiplicities of a minimal numerical type.
 
 ## Main results
 
-* `TauCeti.NumericalType.dotProduct_intersection_mulVec_nonpos`: `xᵀ A x ≤ 0`.
-* `TauCeti.NumericalType.dotProduct_intersection_mulVec_eq_zero_iff`: `xᵀ A x = 0` exactly when
-  the cross-products `mⱼ xᵢ = mᵢ xⱼ` agree, i.e. when `x` is proportional to `m`.
-* `TauCeti.NumericalType.dotProduct_intersection_mulVec_neg`: `xᵀ A x < 0` for a nonzero `x`
-  vanishing at some component.
-* `TauCeti.NumericalType.dotProduct_intersection_mulVec_of_support_subset`: `xᵀ A x` is the sum
-  over the principal submatrix carrying the support of `x`.
-* `TauCeti.NumericalType.sum_sum_intersection_mul_neg`: the same sum is negative for a nonzero
-  vector on a proper finite set of components.
-* `TauCeti.NumericalType.not_forall_fintype_sum_intersection_mul_nonneg_of_pos`: a nonnegative,
-  nonzero vector on a finite family of components missing some component has a row with negative
-  intersection sum. `Fintype.exists_forall_ne_of_card_lt` gives the hypothesis
-  from a cardinality bound.
-* `TauCeti.NumericalType.not_forall_sum_intersection_mul_nonneg_of_pos`: the specialization to a
-  family indexed by an initial segment of the natural numbers.
-* `TauCeti.NumericalType.intersection_sq_lt_intersection_mul_intersection`: `aᵢⱼ² < aᵢᵢ aⱼⱼ` for
-  distinct components when there are more than two components.
-* `TauCeti.NumericalType.intersection_det_triple_neg`: the determinant of the principal `3 × 3`
-  submatrix on three distinct components is negative when there are more than three components.
-* `TauCeti.NumericalType.intersection_det_four_pos`: the determinant of the principal `4 × 4`
-  submatrix on four distinct components is positive when there are more than four components.
-* `TauCeti.NumericalType.intersection_five_neg`: the intersection form at a vector supported on
-  five distinct components, written out, is negative when there are more than five components.
-* `TauCeti.NumericalType.intersection_six_neg`: the analogous formula for six components.
+* {forward}`TauCeti.NumericalType.dotProduct_intersection_mulVec_nonpos`: $`x^T A x \le 0`.
+* {forward}`TauCeti.NumericalType.dotProduct_intersection_mulVec_eq_zero_iff`: $`x^T A x = 0`
+  exactly when the cross-products $`m_j x_i = m_i x_j` agree, i.e. when $`x` is proportional to
+  $`m`.
+* {forward}`TauCeti.NumericalType.dotProduct_intersection_mulVec_neg`: $`x^T A x < 0` for a nonzero
+  $`x` vanishing at some component.
+* {forward}`TauCeti.NumericalType.dotProduct_intersection_mulVec_of_support_subset`: $`x^T A x` is
+  the sum over the principal submatrix carrying the support of $`x`.
+* {forward}`TauCeti.NumericalType.sum_sum_intersection_mul_neg`: the same sum is negative for a
+  nonzero vector on a proper finite set of components.
+* {forward}`TauCeti.NumericalType.not_forall_fintype_sum_intersection_mul_nonneg_of_pos`: a
+  nonnegative, nonzero vector on a finite family of components missing some component has a row with
+  negative intersection sum.
+  {name (scope := "TauCeti.Data.Fintype.Card.LT")}`Fintype.exists_forall_ne_of_card_lt` gives the
+  hypothesis from a cardinality bound.
+* {forward}`TauCeti.NumericalType.not_forall_sum_intersection_mul_nonneg_of_pos`: the specialization
+  to a family indexed by an initial segment of the natural numbers.
+* {forward}`TauCeti.NumericalType.intersection_sq_lt_intersection_mul_intersection`:
+  $`a_{ij}^2 < a_{ii} a_{jj}` for distinct components when there are more than two components.
+* {forward}`TauCeti.NumericalType.intersection_det_triple_neg`: the determinant of the principal
+  $`3 \times 3` submatrix on three distinct components is negative when there are more than three
+  components.
+* {forward}`TauCeti.NumericalType.intersection_det_four_pos`: the determinant of the principal
+  $`4 \times 4` submatrix on four distinct components is positive when there are more than four
+  components.
+* {forward}`TauCeti.NumericalType.intersection_five_neg`: the intersection form at a vector
+  supported on five distinct components, written out, is negative when there are more than five
+  components.
+* {forward}`TauCeti.NumericalType.intersection_six_neg`: the analogous formula for six components.
 -/
 
 public section
@@ -89,9 +97,9 @@ theorem dotProduct_intersection_mulVec_eq_zero_iff (x : T.Component → ℤ) :
   dotProduct_mulVec_eq_zero_iff_of_mulVec_eq_zero T.offDiagonal_nonneg T.connected
     (fun i ↦ by simp) T.intersection_mulVec_multiplicity T.multiplicity_vecMul_intersection x
 
-/-- If an equivalence identifies the intersection matrix with a scalar multiple of a matrix
-having an integral null vector `y`, and `y i₀ = 1`, then the multiplicities are `y` times the
-multiplicity at `i₀`. This determines multiplicities from the affine Cartan marks. -/
+/-- If an equivalence identifies the intersection matrix with a scalar multiple of a matrix having
+an integral null vector {lean}`y`, and {lean}`y i₀ = 1`, then the multiplicities are {lean}`y` times
+the multiplicity at {lean}`i₀`. This determines multiplicities from the affine Cartan marks. -/
 theorem multiplicity_eq_mul_of_equiv_intersection {I : Type*} [Fintype I]
     (e : I ≃ T.Component) (A : Matrix I I ℤ) (c : ℤ)
     (hmatrix : ∀ i j, T.intersection (e i) (e j) = c * A i j)
@@ -133,8 +141,9 @@ theorem dotProduct_intersection_mulVec_of_support_subset {s : Finset T.Component
   exact sum_congr rfl fun j _ ↦ by ring
 
 /-- The intersection form of a numerical type is negative definite on the vectors supported on a
-proper subset of the components: if `s` is a finite set of components which is not all of them
-and `y` does not vanish identically on `s`, then `∑_{i, j ∈ s} aᵢⱼ yᵢ yⱼ < 0`. -/
+proper subset of the components: if {lean}`s` is a finite set of components which is not all of them
+and {lean}`y` does not vanish identically on {lean}`s`, then
+$`\sum_{i, j \in s} a_{ij} y_i y_j < 0`. -/
 theorem sum_sum_intersection_mul_neg {s : Finset T.Component} (hs : s ≠ univ)
     {y : T.Component → ℤ} (hy : ∃ i ∈ s, y i ≠ 0) :
     ∑ i ∈ s, ∑ j ∈ s, T.intersection i j * y i * y j < 0 := by
@@ -224,9 +233,9 @@ private lemma dotProduct_intersection_mulVec_of_support_pair {i j : T.Component}
   simp only [sum_pair hij, T.intersection_comm j i]
   ring
 
-/-- In a numerical type with more than two components, the intersection numbers of two
-distinct components satisfy `aᵢⱼ² < aᵢᵢ aⱼⱼ`: the principal `2 × 2` submatrix on `{i, j}` is
-negative definite. -/
+/-- In a numerical type with more than two components, the intersection numbers of two distinct
+components satisfy $`a_{ij}^2 < a_{ii} a_{jj}`: the principal $`2 \times 2` submatrix on
+{lean}`({i, j} : Finset T.Component)` is negative definite. -/
 theorem intersection_sq_lt_intersection_mul_intersection (hcard : 2 < Fintype.card T.Component)
     {i j : T.Component} (hij : i ≠ j) :
     T.intersection i j ^ 2 < T.intersection i i * T.intersection j j := by
@@ -266,10 +275,11 @@ private lemma dotProduct_intersection_mulVec_of_support_triple {i j k : T.Compon
     T.intersection_comm j i, T.intersection_comm k i, T.intersection_comm k j]
   ring
 
-/-- In a numerical type with more than three components, the principal `3 × 3` submatrix of the
-intersection matrix on three distinct components `i`, `j`, `k` is negative definite, so its
-determinant `aᵢᵢaⱼⱼaₖₖ - aᵢᵢaⱼₖ² - aⱼⱼaᵢₖ² - aₖₖaᵢⱼ² + 2aᵢⱼaᵢₖaⱼₖ`, written out on the left below,
-is negative. -/
+/-- In a numerical type with more than three components, the principal $`3 \times 3` submatrix of
+the intersection matrix on three distinct components {lean}`i`, {lean}`j`, {lean}`k` is negative
+definite, so its determinant
+$`a_{ii}a_{jj}a_{kk} - a_{ii}a_{jk}^2 - a_{jj}a_{ik}^2 - a_{kk}a_{ij}^2 + 2a_{ij}a_{ik}a_{jk}`,
+written out on the left below, is negative. -/
 theorem intersection_det_triple_neg (hcard : 3 < Fintype.card T.Component)
     {i j k : T.Component} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
     T.intersection i i * T.intersection j j * T.intersection k k -
@@ -333,10 +343,10 @@ private lemma dotProduct_intersection_mulVec_of_support_four {i j k l : T.Compon
     T.intersection_comm k j, T.intersection_comm l j, T.intersection_comm l k]
   ring
 
-/-- For the ten entries `aa, …, cd` on and above the diagonal of a symmetric `4 × 4` integer
-matrix, some integer vector has last entry equal to the leading `3 × 3` minor, and the quadratic
-form of the matrix at it equals that entry times the `4 × 4` determinant, written out below. The
-last column of the adjugate is such a vector. -/
+/-- For the ten entries $`aa, \ldots, cd` on and above the diagonal of a symmetric $`4 \times 4`
+integer matrix, some integer vector has last entry equal to the leading $`3 \times 3` minor, and the
+quadratic form of the matrix at it equals that entry times the $`4 \times 4` determinant, written
+out below. The last column of the adjugate is such a vector. -/
 private lemma exists_adjugate_column_four (aa bb cc dd ab ac ad bc bd cd : ℤ) :
     ∃ xi xj xk xl : ℤ, xl = aa * bb * cc - aa * bc ^ 2 - bb * ac ^ 2 - cc * ab ^ 2 +
         2 * ab * ac * bc ∧
@@ -356,10 +366,10 @@ private lemma exists_adjugate_column_four (aa bb cc dd ab ac ad bc bd cd : ℤ) 
     aa * bb * cc - aa * bc ^ 2 - bb * ac ^ 2 - cc * ab ^ 2 + 2 * ab * ac * bc, rfl, ?_⟩
   ring
 
-/-- In a numerical type with more than four components, the principal `4 × 4` submatrix of the
-intersection matrix on four distinct components `i`, `j`, `k`, `l` is negative definite, so its
-determinant is positive. The displayed expression is the determinant written in terms of the ten
-entries on and above the diagonal. -/
+/-- In a numerical type with more than four components, the principal $`4 \times 4` submatrix of the
+intersection matrix on four distinct components {lean}`i`, {lean}`j`, {lean}`k`, {lean}`l` is
+negative definite, so its determinant is positive. The displayed expression is the determinant
+written in terms of the ten entries on and above the diagonal. -/
 theorem intersection_det_four_pos (hcard : 4 < Fintype.card T.Component)
     {i j k l : T.Component} (hij : i ≠ j) (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k)
     (hjl : j ≠ l) (hkl : k ≠ l) :
@@ -420,9 +430,9 @@ theorem intersection_det_four_pos (hcard : 4 < Fintype.card T.Component)
 /-! ### Five components -/
 
 /-- In a numerical type with more than five components, the intersection form is negative definite
-on the vectors supported on five distinct components `c₁, …, c₅`: its value at the vector taking
-the values `y₁, …, y₅` there and vanishing elsewhere, written out below, is negative unless all
-five values vanish. -/
+on the vectors supported on five distinct components $`c_1, \ldots, c_5`: its value at the vector
+taking the values $`y_1, \ldots, y_5` there and vanishing elsewhere, written out below, is negative
+unless all five values vanish. -/
 theorem intersection_five_neg (hcard : 5 < Fintype.card T.Component)
     {c₁ c₂ c₃ c₄ c₅ : T.Component}
     (h₁₂ : c₁ ≠ c₂) (h₁₃ : c₁ ≠ c₃) (h₁₄ : c₁ ≠ c₄) (h₁₅ : c₁ ≠ c₅)

@@ -8,36 +8,42 @@ module
 public import Mathlib.AlgebraicGeometry.Cover.Directed
 public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Prestack
 import TauCeti.AlgebraicGeometry.Modules.Pullback.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing morphisms of quasi-coherent modules along a covering family
 
 Morphisms of quasi-coherent modules descend along fpqc coverings
-(`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isPrestack_fpqcTopology`). This file states
-the descent in the form used to glue morphisms from local data: for an fpqc covering family
-`gᵢ : Uᵢ ⟶ X` and quasi-coherent modules `M`, `N` on `X`, morphisms `φᵢ : gᵢ^* M ⟶ gᵢ^* N` which
-agree on the fibre products `Uᵢ ×_X Uⱼ` are the pullbacks of a unique morphism `M ⟶ N`
-(`TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_ofArrows_mem_fpqcTopology`).
+({name}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isPrestack_fpqcTopology`). This file
+states the descent in the form used to glue morphisms from local data: for an fpqc covering family
+$`g_i : U_i \longrightarrow X` and quasi-coherent modules $`M`, $`N` on $`X`, morphisms
+$`\varphi_i : g_i^* M \longrightarrow g_i^* N` which agree on the fibre products $`U_i \times_X U_j`
+are the pullbacks of a unique morphism $`M \longrightarrow N`
+({forward}`TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_ofArrows_mem_fpqcTopology`).
 
-For a locally directed open cover `𝒰` of `X` (Mathlib's `Scheme.Cover.LocallyDirected`), such as
-the cover of a scheme by its affine opens, the agreement on the fibre products follows from the
-agreement along the transition maps `𝒰.X i ⟶ 𝒰.X j`, `i ⟶ j`: the fibre product `Uᵢ ×_X Uⱼ` is
-covered by the `Uₖ` mapping to both `Uᵢ` and `Uⱼ`, on which both restrictions are `φₖ`
-(`TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_locallyDirected`).
+For a locally directed open cover $`\mathcal{U}` of $`X` (Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Cover.LocallyDirected)}`Scheme.Cover.LocallyDirected`), such
+as the cover of a scheme by its affine opens, the agreement on the fibre products follows from the
+agreement along the transition maps $`\mathcal{U}_i \longrightarrow \mathcal{U}_j`,
+$`i \longrightarrow j`: the fibre product $`U_i \times_X U_j` is covered by the $`U_k` mapping to
+both $`U_i` and $`U_j`, on which both restrictions are $`\varphi_k`
+({forward}`TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_locallyDirected`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_ofArrows_mem_fpqcTopology`:
+* {forward}`TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_ofArrows_mem_fpqcTopology`:
   morphisms of quasi-coherent modules glue along an fpqc covering family from local morphisms
   agreeing on the pairwise fibre products.
-* `TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_locallyDirected`: morphisms
-  of quasi-coherent modules glue along a locally directed open cover from local morphisms
+* {forward}`TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_locallyDirected`:
+  morphisms of quasi-coherent modules glue along a locally directed open cover from local morphisms
   compatible with the transition maps.
 
 ## References
 
 * The Stacks Project, Proposition 35.5.2 (023T), descent of quasi-coherent modules along fpqc
-  coverings, and Section 6.33, *Glueing sheaves*.
+  coverings, and Section 6.33, _Glueing sheaves_.
 -/
 
 public section
@@ -50,8 +56,8 @@ namespace TauCeti.AlgebraicGeometry.Descent
 
 variable {X : Scheme.{u}} {M N : X.Modules}
 
-/-- The family `φ` is a morphism of the canonical descent data of `M` and `N` along `g`, once it
-agrees on the pairwise fibre products. -/
+/-- The family {lean}`φ` is a morphism of the canonical descent data of {lean}`M` and {lean}`N`
+along {lean}`g`, once it agrees on the pairwise fibre products. -/
 private noncomputable def descentHom [M.IsQuasicoherent] [N.IsQuasicoherent] {ι : Type v}
     {U : ι → Scheme.{u}} (g : ∀ i, U i ⟶ X)
     (φ : ∀ i, (Scheme.Modules.pullback (g i)).obj M ⟶ (Scheme.Modules.pullback (g i)).obj N)
@@ -68,11 +74,12 @@ private noncomputable def descentHom [M.IsQuasicoherent] [N.IsQuasicoherent] {ι
       rw [qcohPseudofunctor_toDescentData_obj_hom]
       exact hφ i j
 
-/-- **Morphisms of quasi-coherent modules glue along fpqc covering families.** Let
-`gᵢ : Uᵢ ⟶ X` be a family generating an fpqc covering sieve and `M`, `N` quasi-coherent modules on
-`X`. Morphisms `φᵢ : gᵢ^* M ⟶ gᵢ^* N` whose pullbacks to every fibre product `Uᵢ ×_X Uⱼ` agree,
-through the comparison of the two composite pullbacks, are the pullbacks of a unique morphism
-`M ⟶ N`. -/
+/-- *Morphisms of quasi-coherent modules glue along fpqc covering families.* Let
+$`g_i : U_i \longrightarrow X` be a family generating an fpqc covering sieve and {lean}`M`,
+{lean}`N` quasi-coherent modules on {lean}`X`. Morphisms
+$`\varphi_i : g_i^* M \longrightarrow g_i^* N` whose pullbacks to every fibre product
+$`U_i \times_X U_j` agree, through the comparison of the two composite pullbacks, are the pullbacks
+of a unique morphism $`M \longrightarrow N`. -/
 theorem existsUnique_pullback_map_eq_of_ofArrows_mem_fpqcTopology [M.IsQuasicoherent]
     [N.IsQuasicoherent] {ι : Type v}
     {U : ι → Scheme.{u}} (g : ∀ i, U i ⟶ X) (hg : Sieve.ofArrows U g ∈ Scheme.fpqcTopology X)
@@ -98,8 +105,9 @@ section LocallyDirected
 variable (𝒰 : X.OpenCover)
   (φ : ∀ i, (Scheme.Modules.pullback (𝒰.f i)).obj M ⟶ (Scheme.Modules.pullback (𝒰.f i)).obj N)
 
-/-- If the restriction of `φ j` along every transition map is `φ i`, then restricting `φ j` along
-`a` and then along `b` gives `φ k` whenever `b ≫ a` is a transition map `𝒰.X k ⟶ 𝒰.X j`. -/
+/-- If the restriction of {lean}`φ j` along every transition map is $`\varphi i`, then restricting
+{lean}`φ j` along {lean}`a` and then along {lean}`b` gives {lean}`φ k` whenever $`b \gg a` is a
+transition map {lean}`𝒰.X k ⟶ 𝒰.X j`. -/
 private lemma modulesPullHom_modulesPullHom_eq [Category* 𝒰.I₀] [𝒰.LocallyDirected]
     (hφ : ∀ {i j : 𝒰.I₀} (h : i ⟶ j),
       modulesPullHom (φ j) (𝒰.trans h) (𝒰.f i) (𝒰.f i) (𝒰.trans_map h) (𝒰.trans_map h) = φ i)
@@ -117,11 +125,13 @@ private lemma modulesPullHom_modulesPullHom_eq [Category* 𝒰.I₀] [𝒰.Local
     exact hφ h
   exact key _ hab _ _
 
-/-- **Morphisms of quasi-coherent modules glue along a locally directed open cover.** Let `𝒰` be
-a locally directed open cover of `X` and `M`, `N` quasi-coherent modules on `X`. Morphisms
-`φᵢ : (𝒰.f i)^* M ⟶ (𝒰.f i)^* N` such that for every `h : i ⟶ j` the pullback of `φⱼ` along the
-transition map `𝒰.X i ⟶ 𝒰.X j` is `φᵢ`, through the identification of the two pullbacks of `M` and
-of `N` to `𝒰.X i`, are the pullbacks of a unique morphism `M ⟶ N`. -/
+/-- *Morphisms of quasi-coherent modules glue along a locally directed open cover.* Let {lean}`𝒰` be
+a locally directed open cover of {lean}`X` and {lean}`M`, {lean}`N` quasi-coherent modules on
+{lean}`X`. Morphisms $`\varphi_i : f_i^* M \longrightarrow f_i^* N` along the cover maps {lean}`𝒰.f`
+such that for every $`h : i \longrightarrow j` the pullback of $`\varphi_j` along the transition map
+$`\mathcal{U}_i \longrightarrow \mathcal{U}_j` is $`\varphi_i`, through the identification of the
+two pullbacks of {lean}`M` and of {lean}`N` to $`\mathcal{U}_i`, are the pullbacks of a unique
+morphism $`M \longrightarrow N`. -/
 theorem existsUnique_pullback_map_eq_of_locallyDirected [M.IsQuasicoherent] [N.IsQuasicoherent]
     [Category* 𝒰.I₀] [𝒰.LocallyDirected]
     (hφ : ∀ {i j : 𝒰.I₀} (h : i ⟶ j),

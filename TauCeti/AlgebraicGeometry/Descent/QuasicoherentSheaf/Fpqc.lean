@@ -14,26 +14,29 @@ import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Affine
 import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Zariski
 import TauCeti.AlgebraicGeometry.Sites.StackQuasiCompact
 import TauCeti.CategoryTheory.Sites.Descent.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fpqc descent of quasi-coherent modules
 
 The pseudofunctor of quasi-coherent modules is a stack for the fpqc topology. Thus its canonical
 functor to descent data along any fpqc covering family is an equivalence of categories, by
-`CategoryTheory.Pseudofunctor.isEquivalence_toDescentData`.
+{name}`CategoryTheory.Pseudofunctor.isEquivalence_toDescentData`.
 
-The proof uses `TauCeti.AlgebraicGeometry.isStack_propQCTopology_iff` to reduce to Zariski
+The proof uses {name}`TauCeti.AlgebraicGeometry.isStack_propQCTopology_iff` to reduce to Zariski
 descent and faithfully flat descent between affine schemes, both established in the preceding
 modules.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isStack_fpqcTopology`: the stack property
-  for quasi-coherent modules in the fpqc topology.
-* `TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isStack_fppfTopology`: the stack property
-  in the coarser fppf topology.
-* `TauCeti.AlgebraicGeometry.Descent.nonempty_iso_of_pair`: gluing isomorphisms on an fpqc cover
-  by two monomorphisms.
+* {forward}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isStack_fpqcTopology`: the stack
+  property for quasi-coherent modules in the fpqc topology.
+* {forward}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isStack_fppfTopology`: the stack
+  property in the coarser fppf topology.
+* {forward}`TauCeti.AlgebraicGeometry.Descent.nonempty_iso_of_pair`: gluing isomorphisms on an fpqc
+  cover by two monomorphisms.
 
 ## References
 

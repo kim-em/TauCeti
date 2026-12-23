@@ -10,34 +10,42 @@ public import TauCeti.Algebra.DualNumber.TensorProduct
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
 public import TauCeti.RingTheory.Derivation.DualNumber
 
+set_option doc.verso true
+
 /-!
 # Infinitesimal automorphisms of a scheme over the dual numbers
 
-Let `X` be a scheme with a morphism `f : X ⟶ Spec R`. Its trivial first-order deformation is the
-base change `X[ε] = X ×_{Spec R} Spec R[ε]`, a scheme over `Spec R[ε]`, and `X` sits inside it
-over the section `ε ↦ 0`. The **infinitesimal automorphisms** of `X` are the automorphisms of
-`X[ε]` over `Spec R[ε]` that restrict to the identity of `X`.
+Let $`X` be a scheme with a morphism $`f : X \longrightarrow \operatorname{Spec} R`. Its trivial
+first-order deformation is the base change
+$`X[\varepsilon] = X \times_{\operatorname{Spec} R} \operatorname{Spec} R[\varepsilon]`, a scheme
+over $`\operatorname{Spec} R[\varepsilon]`, and $`X` sits inside it over the section
+$`\varepsilon \mapsto 0`. The *infinitesimal automorphisms* of $`X` are the automorphisms of
+$`X[\varepsilon]` over $`\operatorname{Spec} R[\varepsilon]` that restrict to the identity of $`X`.
 
-For an affine scheme `X = Spec A` over `Spec R`, these are the `R`-derivations of `A`: the
-derivation `d` gives the spectrum of the automorphism `a + b ε ↦ a + (b + d a) ε` of
-`A[ε] ≅ A ⊗[R] R[ε]`, and addition of derivations corresponds to composition. This is the
-affine case of the identification of infinitesimal automorphisms with global derivations of
-the structure sheaf; the algebra is `TauCeti.derivationEquivInfinitesimalDualNumberAut`.
+For an affine scheme $`X = \operatorname{Spec} A` over $`\operatorname{Spec} R`, these are the
+$`R`-derivations of $`A`: the derivation $`d` gives the spectrum of the automorphism
+$`a + b \varepsilon \mapsto a + (b + d a) \varepsilon` of
+$`A[\varepsilon] \cong A \otimes_{R} R[\varepsilon]`, and addition of derivations corresponds to
+composition. This is the affine case of the identification of infinitesimal automorphisms with
+global derivations of the structure sheaf; the algebra is
+{name}`TauCeti.derivationEquivInfinitesimalDualNumberAut`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.dualNumberDeformation f`: the base change of `f : X ⟶ Spec R` to
-  `Spec R[ε]`, as a scheme over `Spec R[ε]`.
-* `TauCeti.AlgebraicGeometry.dualNumberDeformationι f`: the inclusion of `X` over `ε ↦ 0`.
-* `TauCeti.AlgebraicGeometry.infinitesimalAut f`: the automorphisms of the base change over
-  `Spec R[ε]` that restrict to the identity of `X`.
-* `TauCeti.AlgebraicGeometry.derivationMulEquivInfinitesimalAut R A`: for `X = Spec A`, the
-  derivations `Der_R(A, A)`, with addition written multiplicatively, are the infinitesimal
-  automorphisms.
+* {forward}`TauCeti.AlgebraicGeometry.dualNumberDeformation` of $`f`: the base change of
+  $`f : X \longrightarrow \operatorname{Spec} R` to $`\operatorname{Spec} R[\varepsilon]`, as a
+  scheme over $`\operatorname{Spec} R[\varepsilon]`.
+* {forward}`TauCeti.AlgebraicGeometry.dualNumberDeformationι` of $`f`: the inclusion of $`X` over
+  $`\varepsilon \mapsto 0`.
+* {forward}`TauCeti.AlgebraicGeometry.infinitesimalAut` of $`f`: the automorphisms of the base
+  change over $`\operatorname{Spec} R[\varepsilon]` that restrict to the identity of $`X`.
+* {forward}`TauCeti.AlgebraicGeometry.derivationMulEquivInfinitesimalAut` of $`R` and $`A`:
+  for $`X = \operatorname{Spec} A`, the derivations $`\operatorname{Der}_R(A, A)`, with addition
+  written multiplicatively, are the infinitesimal automorphisms.
 
 ## References
 
-* R. Hartshorne, *Deformation Theory*, Graduate Texts in Mathematics 257, Springer, 2010,
+* R. Hartshorne, _Deformation Theory_, Graduate Texts in Mathematics 257, Springer, 2010,
   Chapter 1, for infinitesimal automorphisms as derivations.
 -/
 
@@ -59,12 +67,16 @@ section Deformation
 
 variable {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
 
-/-- The **trivial first-order deformation** `X[ε] = X ×_{Spec R} Spec R[ε]` of a scheme `X` over
-`Spec R`, as a scheme over `Spec R[ε]` through the second projection. -/
+/-- The *trivial first-order deformation*
+$`X[\varepsilon] = X \times_{\operatorname{Spec} R} \operatorname{Spec} R[\varepsilon]` of a scheme
+{lean}`X` over $`\operatorname{Spec} R`, as a scheme over $`\operatorname{Spec} R[\varepsilon]`
+through the second projection. -/
 abbrev dualNumberDeformation : Over (Spec (.of R[ε])) :=
   (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R R[ε])))).obj (Over.mk f)
 
-/-- The inclusion `X ⟶ X[ε]` over the section `Spec R ⟶ Spec R[ε]`, `ε ↦ 0`. -/
+/-- The inclusion $`X \longrightarrow X[\varepsilon]` over the section
+$`\operatorname{Spec} R \longrightarrow \operatorname{Spec} R[\varepsilon]`,
+$`\varepsilon \mapsto 0`. -/
 def dualNumberDeformationι : X ⟶ (dualNumberDeformation f).left :=
   pullback.lift (𝟙 X) (f ≫ Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom R R R : R[ε] →+* R)))
     (by simp [← AlgHom.specSplitEpi_section])
@@ -82,9 +94,10 @@ theorem dualNumberDeformationι_snd :
       f ≫ Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom R R R : R[ε] →+* R)) :=
   pullback.lift_snd _ _ _
 
-/-- The **infinitesimal automorphisms** of a scheme `X` over `Spec R`: the automorphisms of its
-trivial first-order deformation `X[ε]` over `Spec R[ε]` that restrict to the identity of `X`
-along the inclusion over `ε ↦ 0`. -/
+/-- The *infinitesimal automorphisms* of a scheme {lean}`X` over $`\operatorname{Spec} R`: the
+automorphisms of its trivial first-order deformation $`X[\varepsilon]` over
+$`\operatorname{Spec} R[\varepsilon]` that restrict to the identity of {lean}`X` along the inclusion
+over $`\varepsilon \mapsto 0`. -/
 def infinitesimalAut : Subgroup (Aut (dualNumberDeformation f)) where
   carrier := {e | dualNumberDeformationι f ≫ e.asIso.hom.left = dualNumberDeformationι f}
   one_mem' := by simp
@@ -109,26 +122,30 @@ section Affine
 
 variable (R) (A : Type u) [CommRing A] [Algebra R A]
 
-/-- The base change `A ⊗[R] R[ε] ≃ₐ[R] A[ε]`, specialized to the base ring. -/
+/-- The base change {lean}`A ⊗[R] R[ε] ≃ₐ[R] A[ε]`, specialized to the base ring. -/
 private abbrev tensorEquiv : A ⊗[R] R[ε] ≃ₐ[R] A[ε] :=
   dualNumberAlgebraTensorAlgEquiv R R A
 
-/-- The reduction `A ⊗[R] R[ε] → A`, `a ⊗ x ↦ a x₀`, along `ε ↦ 0`. -/
+/-- The reduction $`A \otimes_{R} R[\varepsilon] \to A`, $`a \otimes x \mapsto a x_0`, along
+$`\varepsilon \mapsto 0`. -/
 private abbrev reduction : A ⊗[R] R[ε] →+* A :=
   (TrivSqZeroExt.fstHom R A A : A[ε] →+* A).comp (tensorEquiv R A : A ⊗[R] R[ε] →+* A[ε])
 
-/-- The ring automorphism of `A ⊗[R] R[ε]` corresponding to an automorphism of `A[ε]`. -/
+/-- The ring automorphism of $`A \otimes_{R} R[\varepsilon]` corresponding to an automorphism of
+$`A[\varepsilon]`. -/
 private abbrev tensorConj (τ : A[ε] ≃ₐ[R] A[ε]) : A ⊗[R] R[ε] ≃ₐ[R] A ⊗[R] R[ε] :=
   ((tensorEquiv R A).trans τ).trans (tensorEquiv R A).symm
 
-/-- The trivial first-order deformation `(Spec A)[ε]` of `Spec A` over `Spec R`. -/
+/-- The trivial first-order deformation $`(\operatorname{Spec} A)[\varepsilon]` of
+$`\operatorname{Spec} A` over $`\operatorname{Spec} R`. -/
 abbrev affineDualNumberDeformation : Over (Spec (.of R[ε])) :=
   dualNumberDeformation (Spec.map (CommRingCat.ofHom (algebraMap R A)))
 
 variable {A}
 
-/-- The inclusion over `ε ↦ 0`, read in `Spec (A ⊗[R] R[ε])`, is the spectrum of the reduction
-`a ⊗ x ↦ a x₀`. -/
+/-- The inclusion over $`\varepsilon \mapsto 0`, read in
+$`\operatorname{Spec} (A \otimes_{R} R[\varepsilon])`, is the spectrum of the reduction
+$`a \otimes x \mapsto a x_0`. -/
 private theorem dualNumberDeformationι_pullbackSpecIso_hom :
     dualNumberDeformationι (Spec.map (CommRingCat.ofHom (algebraMap R A))) ≫
         (pullbackSpecIso R A R[ε]).hom =
@@ -147,16 +164,18 @@ private theorem dualNumberDeformationι_pullbackSpecIso_hom :
     ext x <;> simp
 
 variable (A) in
-/-- An automorphism of `(Spec A)[ε]` over `Spec R[ε]`, read through `pullbackSpecIso`, as an
-automorphism of `A ⊗[R] R[ε]` in `CommRingCatᵒᵖ`, using that `Spec` is fully faithful. -/
+/-- An automorphism of $`(\operatorname{Spec} A)[\varepsilon]` over
+$`\operatorname{Spec} R[\varepsilon]`, read through {name}`pullbackSpecIso`, as an automorphism of
+$`A \otimes_{R} R[\varepsilon]` in {lean}`CommRingCatᵒᵖ`, using that {name}`Spec` is fully faithful.
+-/
 private def tensorAut :
     Aut (affineDualNumberDeformation R A) →* Aut (Opposite.op (CommRingCat.of (A ⊗[R] R[ε]))) :=
   (Spec.fullyFaithful.autMulEquivOfFullyFaithful _).symm.toMonoidHom.comp <|
     (Aut.autMulEquivOfIso (pullbackSpecIso R A R[ε])).toMonoidHom.comp
       ((Over.forget _).mapAut _)
 
-/-- The ring endomorphism of `A ⊗[R] R[ε]` whose spectrum is an endomorphism of `(Spec A)[ε]`,
-read through `pullbackSpecIso`. -/
+/-- The ring endomorphism of $`A \otimes_{R} R[\varepsilon]` whose spectrum is an endomorphism of
+$`(\operatorname{Spec} A)[\varepsilon]`, read through {name}`pullbackSpecIso`. -/
 private def tensorHom (e : Aut (affineDualNumberDeformation R A)) :
     CommRingCat.of (A ⊗[R] R[ε]) ⟶ CommRingCat.of (A ⊗[R] R[ε]) :=
   (tensorAut R A e).asIso.hom.unop
@@ -174,7 +193,8 @@ private theorem tensorHom_one :
     tensorHom R (1 : Aut (affineDualNumberDeformation R A)) = 𝟙 _ := by
   simp [tensorHom]
 
-/-- An automorphism of `(Spec A)[ε]` over `Spec R[ε]` fixes the coefficients `1 ⊗ x`. -/
+/-- An automorphism of $`(\operatorname{Spec} A)[\varepsilon]` over
+$`\operatorname{Spec} R[\varepsilon]` fixes the coefficients $`1 \otimes x`. -/
 private theorem tensorHom_tmul (e : Aut (affineDualNumberDeformation R A)) (x : R[ε]) :
     (tensorHom R e).hom (1 ⊗ₜ x) = 1 ⊗ₜ x := by
   have h : Spec.map (tensorHom R e) ≫ Spec.map (CommRingCat.ofHom (R := R[ε])
@@ -187,7 +207,8 @@ private theorem tensorHom_tmul (e : Aut (affineDualNumberDeformation R A)) (x : 
   rw [← Spec.map_comp] at h
   exact congr($(Spec.map_injective h).hom x)
 
-/-- The ring automorphism of `A ⊗[R] R[ε]` underlying an automorphism of `(Spec A)[ε]`. -/
+/-- The ring automorphism of $`A \otimes_{R} R[\varepsilon]` underlying an automorphism of
+$`(\operatorname{Spec} A)[\varepsilon]`. -/
 private def tensorAlgEquiv (e : Aut (affineDualNumberDeformation R A)) :
     A ⊗[R] R[ε] ≃ₐ[R] A ⊗[R] R[ε] :=
   AlgEquiv.ofCommutes (e := (tensorAut R A e).asIso.unop.commRingCatIsoToRingEquiv) fun r ↦ by
@@ -199,7 +220,8 @@ private theorem tensorAlgEquiv_apply (e : Aut (affineDualNumberDeformation R A))
     (x : A ⊗[R] R[ε]) : tensorAlgEquiv R e x = (tensorHom R e).hom x :=
   rfl
 
-/-- The automorphism of `A[ε]` underlying an automorphism of `(Spec A)[ε]` over `Spec R[ε]`. -/
+/-- The automorphism of $`A[\varepsilon]` underlying an automorphism of
+$`(\operatorname{Spec} A)[\varepsilon]` over $`\operatorname{Spec} R[\varepsilon]`. -/
 def toDualNumberAlgEquiv (e : Aut (affineDualNumberDeformation R A)) :
     A[ε] ≃ₐ[R] A[ε] :=
   ((tensorEquiv R A).symm.trans (tensorAlgEquiv R e)).trans (tensorEquiv R A)
@@ -209,8 +231,9 @@ private theorem toDualNumberAlgEquiv_apply (e : Aut (affineDualNumberDeformation
     toDualNumberAlgEquiv R e z = tensorEquiv R A ((tensorHom R e).hom ((tensorEquiv R A).symm z)) :=
   rfl
 
-/-- Read back through `A ⊗[R] R[ε] ≃ A[ε]`, `toDualNumberAlgEquiv e` is the ring endomorphism of
-`A ⊗[R] R[ε]` underlying `e`. -/
+/-- Read back through $`A \otimes_{R} R[\varepsilon] \simeq A[\varepsilon]`,
+{lean}`toDualNumberAlgEquiv R e` is the ring endomorphism of $`A \otimes_{R} R[\varepsilon]`
+underlying {lean}`e`. -/
 private theorem ofHom_tensorConj_toDualNumberAlgEquiv
     (e : Aut (affineDualNumberDeformation R A)) :
     CommRingCat.ofHom (tensorConj R A (toDualNumberAlgEquiv R e) :
@@ -218,15 +241,18 @@ private theorem ofHom_tensorConj_toDualNumberAlgEquiv
   refine CommRingCat.hom_ext (RingHom.ext fun x ↦ ?_)
   simp [toDualNumberAlgEquiv_apply]
 
-/-- The automorphism of `A[ε]` underlying an automorphism of `(Spec A)[ε]` fixes `ε`. -/
+/-- The automorphism of $`A[\varepsilon]` underlying an automorphism of
+$`(\operatorname{Spec} A)[\varepsilon]` fixes $`\varepsilon`. -/
 @[simp]
 theorem toDualNumberAlgEquiv_eps (e : Aut (affineDualNumberDeformation R A)) :
     toDualNumberAlgEquiv R e ε = ε := by
   have h := tensorHom_tmul R e ε
   simp [toDualNumberAlgEquiv_apply, h]
 
-/-- The automorphism of `(Spec A)[ε]` over `Spec R[ε]` given by an automorphism of `A[ε]`
-fixing `ε`: its spectrum, read through `A ⊗[R] R[ε] ≅ A[ε]` and `pullbackSpecIso`. -/
+/-- The automorphism of $`(\operatorname{Spec} A)[\varepsilon]` over
+$`\operatorname{Spec} R[\varepsilon]` given by an automorphism of $`A[\varepsilon]` fixing
+$`\varepsilon`: its spectrum, read through $`A \otimes_{R} R[\varepsilon] \cong A[\varepsilon]` and
+{name}`pullbackSpecIso`. -/
 def ofDualNumberAlgEquiv (τ : A[ε] ≃ₐ[R] A[ε]) (hτ : τ ε = ε) :
     Aut (affineDualNumberDeformation R A) :=
   .of <| Over.isoMk (pullbackSpecIso R A R[ε] ≪≫
@@ -243,8 +269,8 @@ def ofDualNumberAlgEquiv (τ : A[ε] ≃ₐ[R] A[ε]) (hτ : τ ε = ε) :
       fun r : R ↦ ((tensorEquiv R A).symm.commutes r).trans
         (Algebra.TensorProduct.algebraMap_apply r)]
 
-/-- On the underlying scheme, `ofDualNumberAlgEquiv τ` is the spectrum of `τ`, read through
-`A ⊗[R] R[ε] ≃ A[ε]` and `pullbackSpecIso`. -/
+/-- On the underlying scheme, {lean}`ofDualNumberAlgEquiv R τ hτ` is the spectrum of {lean}`τ`, read
+through $`A \otimes_{R} R[\varepsilon] \simeq A[\varepsilon]` and {name}`pullbackSpecIso`. -/
 theorem ofDualNumberAlgEquiv_asIso_hom_left (τ : A[ε] ≃ₐ[R] A[ε]) (hτ : τ ε = ε) :
     (ofDualNumberAlgEquiv R τ hτ).asIso.hom.left =
       (pullbackSpecIso R A R[ε]).hom ≫ Spec.map (CommRingCat.ofHom
@@ -282,8 +308,9 @@ private theorem hom_left_comp_pullbackSpecIso_hom (e : Aut (affineDualNumberDefo
       (pullbackSpecIso R A R[ε]).hom ≫ Spec.map (tensorHom R e) := by
   rw [spec_map_tensorHom, Iso.hom_inv_id_assoc]
 
-/-- The restriction of an automorphism `e` of `(Spec A)[ε]` to `Spec A`, read in
-`Spec (A ⊗[R] R[ε])`, is the spectrum of the reduction precomposed with `tensorHom e`. -/
+/-- The restriction of an automorphism {lean}`e` of $`(\operatorname{Spec} A)[\varepsilon]` to
+$`\operatorname{Spec} A`, read in $`\operatorname{Spec} (A \otimes_{R} R[\varepsilon])`, is the
+spectrum of the reduction precomposed with {lean}`tensorHom R e`. -/
 private theorem dualNumberDeformationι_hom_left_pullbackSpecIso_hom
     (e : Aut (affineDualNumberDeformation R A)) :
     dualNumberDeformationι (Spec.map (CommRingCat.ofHom (algebraMap R A))) ≫
@@ -292,8 +319,10 @@ private theorem dualNumberDeformationι_hom_left_pullbackSpecIso_hom
   rw [hom_left_comp_pullbackSpecIso_hom, reassoc_of% dualNumberDeformationι_pullbackSpecIso_hom,
     Spec.map_comp]
 
-/-- An automorphism `e` of `(Spec A)[ε]` over `Spec R[ε]`, read through `pullbackSpecIso`, is the
-spectrum of `toDualNumberAlgEquiv e`, read through `A ⊗[R] R[ε] ≃ A[ε]`. -/
+/-- An automorphism {lean}`e` of $`(\operatorname{Spec} A)[\varepsilon]` over
+$`\operatorname{Spec} R[\varepsilon]`, read through {name}`pullbackSpecIso`, is the spectrum of
+{lean}`toDualNumberAlgEquiv R e`, read through
+$`A \otimes_{R} R[\varepsilon] \simeq A[\varepsilon]`. -/
 theorem spec_map_toDualNumberAlgEquiv (e : Aut (affineDualNumberDeformation R A)) :
     Spec.map (CommRingCat.ofHom
         ((((dualNumberAlgebraTensorAlgEquiv R R A).trans (toDualNumberAlgEquiv R e)).trans
@@ -302,8 +331,10 @@ theorem spec_map_toDualNumberAlgEquiv (e : Aut (affineDualNumberDeformation R A)
       (pullbackSpecIso R A R[ε]).inv ≫ e.asIso.hom.left ≫ (pullbackSpecIso R A R[ε]).hom := by
   rw [← spec_map_tensorHom, ← ofHom_tensorConj_toDualNumberAlgEquiv]
 
-/-- An automorphism of `(Spec A)[ε]` over `Spec R[ε]` restricts to the identity of `Spec A` exactly
-when the corresponding automorphism of `A[ε]` reduces to the identity modulo `ε`. -/
+/-- An automorphism of $`(\operatorname{Spec} A)[\varepsilon]` over
+$`\operatorname{Spec} R[\varepsilon]` restricts to the identity of $`\operatorname{Spec} A` exactly
+when the corresponding automorphism of $`A[\varepsilon]` reduces to the identity modulo
+$`\varepsilon`. -/
 theorem mem_infinitesimalAut_iff_fst (e : Aut (affineDualNumberDeformation R A)) :
     e ∈ infinitesimalAut (Spec.map (CommRingCat.ofHom (algebraMap R A))) ↔
       ∀ z, (toDualNumberAlgEquiv R e z).fst = z.fst := by
@@ -317,8 +348,8 @@ theorem mem_infinitesimalAut_iff_fst (e : Aut (affineDualNumberDeformation R A))
     refine CommRingCat.hom_ext (RingHom.ext fun x ↦ ?_)
     simpa [toDualNumberAlgEquiv_apply] using h (tensorEquiv R A x)
 
-/-- Composition of automorphisms of `(Spec A)[ε]` corresponds to composition of the automorphisms
-of `A[ε]` in the opposite order. -/
+/-- Composition of automorphisms of $`(\operatorname{Spec} A)[\varepsilon]` corresponds to
+composition of the automorphisms of $`A[\varepsilon]` in the opposite order. -/
 @[simp]
 theorem toDualNumberAlgEquiv_mul (e e' : Aut (affineDualNumberDeformation R A)) :
     toDualNumberAlgEquiv R (e * e') = toDualNumberAlgEquiv R e' * toDualNumberAlgEquiv R e := by
@@ -342,16 +373,17 @@ theorem toDualNumberAlgEquiv_injective :
     ← ofDualNumberAlgEquiv_toDualNumberAlgEquiv R e']
   congr 1
 
-/-- The infinitesimal automorphism of `(Spec A)[ε]` attached to a derivation `d` of `A`: the
-spectrum of `a + b ε ↦ a + (b + d a) ε`. -/
+/-- The infinitesimal automorphism of $`(\operatorname{Spec} A)[\varepsilon]` attached to a
+derivation {lean}`d` of {lean}`A`: the spectrum of
+$`a + b \varepsilon \mapsto a + (b + d a) \varepsilon`. -/
 def infinitesimalAutOfDerivation (d : Derivation R A A) :
     infinitesimalAut (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
   ⟨ofDualNumberAlgEquiv R d.toDualNumberAut (by simp),
     (mem_infinitesimalAut_iff_fst R _).2 fun z ↦ by
       rw [toDualNumberAlgEquiv_ofDualNumberAlgEquiv, Derivation.toDualNumberAut_fst]⟩
 
-/-- The automorphism of `A[ε]` underlying the infinitesimal automorphism attached to `d` is
-`a + b ε ↦ a + (b + d a) ε`. -/
+/-- The automorphism of $`A[\varepsilon]` underlying the infinitesimal automorphism attached to
+{lean}`d` is $`a + b \varepsilon \mapsto a + (b + d a) \varepsilon`. -/
 @[simp]
 theorem toDualNumberAlgEquiv_infinitesimalAutOfDerivation (d : Derivation R A A) :
     toDualNumberAlgEquiv R (infinitesimalAutOfDerivation R d).val = d.toDualNumberAut := by
@@ -375,10 +407,11 @@ private def infinitesimalAutOfDerivationHom :
     rw [add_comm, Derivation.toDualNumberAut_add]
 
 variable (A) in
-/-- **Infinitesimal automorphisms of an affine scheme are derivations.** For an `R`-algebra `A`,
-the `R`-derivations of `A`, with addition written multiplicatively, are the automorphisms of the
-trivial first-order deformation `(Spec A)[ε]` over `Spec R[ε]` that restrict to the identity of
-`Spec A`: a derivation `d` gives the spectrum of `a + b ε ↦ a + (b + d a) ε`. -/
+/-- *Infinitesimal automorphisms of an affine scheme are derivations.* For an {lean}`R`-algebra
+{lean}`A`, the {lean}`R`-derivations of {lean}`A`, with addition written multiplicatively, are the
+automorphisms of the trivial first-order deformation $`(\operatorname{Spec} A)[\varepsilon]` over
+$`\operatorname{Spec} R[\varepsilon]` that restrict to the identity of $`\operatorname{Spec} A`: a
+derivation $`d` gives the spectrum of $`a + b \varepsilon \mapsto a + (b + d a) \varepsilon`. -/
 def derivationMulEquivInfinitesimalAut :
     Multiplicative (Derivation R A A) ≃*
       infinitesimalAut (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
@@ -403,8 +436,9 @@ theorem derivationMulEquivInfinitesimalAut_apply (d : Multiplicative (Derivation
     derivationMulEquivInfinitesimalAut R A d = infinitesimalAutOfDerivation R d.toAdd := by
   simp [derivationMulEquivInfinitesimalAut, infinitesimalAutOfDerivationHom]
 
-/-- The derivation of an infinitesimal automorphism `e` of `(Spec A)[ε]` sends `a` to the
-`ε`-coefficient of the image of `a` under the corresponding automorphism of `A[ε]`. -/
+/-- The derivation of an infinitesimal automorphism {lean}`e` of
+$`(\operatorname{Spec} A)[\varepsilon]` sends {lean}`a` to the $`\varepsilon`-coefficient of the
+image of {lean}`a` under the corresponding automorphism of $`A[\varepsilon]`. -/
 @[simp]
 theorem derivationMulEquivInfinitesimalAut_symm_apply
     (e : infinitesimalAut (Spec.map (CommRingCat.ofHom (algebraMap R A)))) (a : A) :

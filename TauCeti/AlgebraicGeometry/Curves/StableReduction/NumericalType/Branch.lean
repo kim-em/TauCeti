@@ -8,35 +8,38 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.ProperSubgraph
 import TauCeti.Data.Fintype.Card.LT
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Branched chains of `(-2)`-indices in a numerical type
+# Branched chains of $`(-2)`-indices in a numerical type
 
-A `(-2)`-index of a numerical type is a component `i` with `gᵢ = 0` and `aᵢᵢ = -2wᵢ`. The
-configurations that `(-2)`-indices can form inside a numerical type with strictly more components
+A $`(-2)`-index of a numerical type is a component $`i` with $`g_i = 0` and $`a_{ii} = -2w_i`. The
+configurations that $`(-2)`-indices can form inside a numerical type with strictly more components
 are of Dynkin-diagram shape. This file treats the six components obtained by attaching a branch
 to the middle of a chain of five,
 
-`c₁ - c₂ - c₃ - c₄ - c₅`, with a branch `c₆` at `c₃`,
+$`c_1 - c_2 - c_3 - c_4 - c_5`, with a branch $`c_6` at $`c_3`,
 
-that is, the diagram `E₆`. All six weights are equal, each of the five displayed intersection
+that is, the diagram $`E_6`. All six weights are equal, each of the five displayed intersection
 numbers equals that common weight, and every other intersection number vanishes
 ([Stacks, Lemma 55.5.10](https://stacks.math.columbia.edu/tag/0C8F)).
 
-The free end `c₆` of the branch meets no seventh component of self-intersection `-2w`: adding one
-would lengthen the branch into the affine diagram of type `E₆`, whose intersection matrix is
+The free end $`c_6` of the branch meets no seventh component of self-intersection $`-2w`: adding one
+would lengthen the branch into the affine diagram of type $`E_6`, whose intersection matrix is
 singular ([Stacks, Lemma 55.5.12](https://stacks.math.columbia.edu/tag/0C8I)). The vector taking
-the value three at the trivalent component `c₃`, two at its three neighbours and one at the three
+the value three at the trivalent component $`c_3`, two at its three neighbours and one at the three
 ends spans the kernel, so the intersection form vanishes at it, which negative definiteness on
 the vectors supported on a proper subset of the components forbids.
 
 ## Main results
 
-* `TauCeti.NumericalType.exists_weight_intersection_branch_six_eq`: a chain of five
-  `(-2)`-indices with a branch at its middle component is simply laced, with equal weights and no
+* {forward}`TauCeti.NumericalType.exists_weight_intersection_branch_six_eq`: a chain of five
+  $`(-2)`-indices with a branch at its middle component is simply laced, with equal weights and no
   further edges.
-* `TauCeti.NumericalType.intersection_eq_zero_of_branch_six`: the free end of that branch meets no
-  seventh component of self-intersection `-2w`.
+* {forward}`TauCeti.NumericalType.intersection_eq_zero_of_branch_six`: the free end of that branch
+  meets no seventh component of self-intersection $`-2w`.
 -/
 
 public section
@@ -49,10 +52,10 @@ universe u
 
 variable (T : NumericalType.{u})
 
-/-- Six components of self-intersection `-2w` in a numerical type with more than six components
+/-- Six components of self-intersection $`-2w` in a numerical type with more than six components
 forming the branched chain
 
-`c₁ - c₂ - c₃ - c₄ - c₅`, with a branch `c₆` at `c₃`,
+$`c_1 - c_2 - c_3 - c_4 - c_5`, with a branch {lean}`c₆` at {lean}`c₃`,
 
 all have the same weight, every displayed intersection equals that weight, and every other
 intersection vanishes. This is the classification of
@@ -97,11 +100,12 @@ theorem exists_weight_intersection_branch_six_eq (hcard : 6 < Fintype.card T.Com
   exact ⟨w, hw₁, hw₂, hw₃, hw₄, hw₅'.trans hww, hw₆, a₁₂, a₂₃, a₃₄, a₄₅, a₃₆,
     z₁₃, z₁₄, z₁₅, z₁₆, z₂₄, z₂₅, z₂₆, z₃₅, z₄₆, z₅₆⟩
 
-/-- Seven distinct components of self-intersection `-2w` forming the affine diagram of type `E₆`
-(the chain `c₁ - c₂ - c₃ - c₄ - c₅` with the branch `c₆ - c₇` at `c₃`, every displayed
-intersection equal to `w` and every other one zero) cannot lie in a numerical type with more than
-seven components: the marks `1, 2, 3, 2, 1, 2, 1` span the kernel of the intersection form, which
-negative definiteness on the vectors supported on a proper subset forbids. -/
+/-- Seven distinct components of self-intersection $`-2w` forming the affine diagram of type $`E_6`
+(the chain $`c_1 - c_2 - c_3 - c_4 - c_5` with the branch $`c_6 - c_7` at {lean}`c₃`, every
+displayed intersection equal to {lean}`w` and every other one zero) cannot lie in a numerical type
+with more than seven components: the marks $`1, 2, 3, 2, 1, 2, 1` span the kernel of the
+intersection form, which negative definiteness on the vectors supported on a proper subset forbids.
+-/
 private theorem false_of_affine_e6 (hcard : 7 < Fintype.card T.Component)
     {c₁ c₂ c₃ c₄ c₅ c₆ c₇ : T.Component} {w : ℤ}
     (h₁ : T.intersection c₁ c₁ = -(2 * (T.weight c₁ : ℤ)))
@@ -156,12 +160,12 @@ private theorem false_of_affine_e6 (hcard : 7 < Fintype.card T.Component)
         z₅₇] <;>
       omega
 
-/-- The free end `c₆` of the branched chain
+/-- The free end {lean}`c₆` of the branched chain
 
-`c₁ - c₂ - c₃ - c₄ - c₅`, with a branch `c₆` at `c₃`,
+$`c_1 - c_2 - c_3 - c_4 - c_5`, with a branch {lean}`c₆` at {lean}`c₃`,
 
-of components of self-intersection `-2w` meets no seventh component of self-intersection `-2w`,
-in a numerical type with more than seven components. In particular a chain of five `(-2)`-indices
+of components of self-intersection $`-2w` meets no seventh component of self-intersection $`-2w`,
+in a numerical type with more than seven components. In particular a chain of five $`(-2)`-indices
 with a leg of length two at its middle component does not occur as a proper subgraph
 ([Stacks, Lemma 55.5.12](https://stacks.math.columbia.edu/tag/0C8I)). -/
 theorem intersection_eq_zero_of_branch_six (hcard : 7 < Fintype.card T.Component)

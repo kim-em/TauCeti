@@ -8,14 +8,17 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.Basic
 public import TauCeti.AlgebraicGeometry.Curves.Smooth
 public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-chart model is a curve
 
-The two-chart model of an algebraic function field is an example of a proper integral curve.
-Over a perfect field it is moreover smooth of relative dimension one
-(`TauCeti.AlgebraicGeometry.twoChartModel.smoothOfRelativeDimension_one_of_perfectField`), being a
-regular curve.
+The two-chart model of an algebraic function field is an example of a proper integral curve. Over a
+perfect field it is moreover smooth of relative dimension one
+({forward}`TauCeti.AlgebraicGeometry.twoChartModel.smoothOfRelativeDimension_one_of_perfectField`),
+being a regular curve.
 -/
 
 public section
@@ -34,8 +37,8 @@ theorem isCurveOver (hxt : Transcendental k x) :
     (twoChartModel hF hx).IsCurveOver k :=
   ⟨topologicalKrullDim_eq_one hxt⟩
 
-/-- **Over a perfect field the two-chart model is smooth** of relative dimension one, for `x`
-transcendental over `k`: it is a regular curve. -/
+/-- *Over a perfect field the two-chart model is smooth* of relative dimension one, for {lean}`x`
+transcendental over {lean}`k`: it is a regular curve. -/
 theorem smoothOfRelativeDimension_one_of_perfectField [PerfectField k]
     (hxt : Transcendental k x) :
     SmoothOfRelativeDimension 1 (twoChartModel hF hx ↘ Spec (.of k)) := by

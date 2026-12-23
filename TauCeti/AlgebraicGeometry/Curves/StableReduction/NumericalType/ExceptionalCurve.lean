@@ -9,8 +9,10 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Min
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.RegularModel
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Numerical.Basic
 
+set_option doc.verso true
+
 /-!
-# Exceptional components and numerical `(-1)`-indices
+# Exceptional components and numerical $`(-1)`-indices
 
 A reduced component of the special fibre of a regular model is an exceptional curve of the first
 kind exactly when its numerical index has genus zero and self-intersection minus its weight.
@@ -18,17 +20,17 @@ The weight is the degree of the component's constant field over the residue fiel
 does not require the component to have a point rational over the residue field of the base.
 
 This connects the possible exceptional-curve contractions of a regular model with the
-`(-1)`-indices of its numerical type, as in
+$`(-1)`-indices of its numerical type, as in
 [Stacks, Section 55.9](https://stacks.math.columbia.edu/tag/0C5Y).
 
 ## References
 
 * [The Stacks Project, Section 55.9](https://stacks.math.columbia.edu/tag/0C5Y), for the
   numerical type of a regular model, and
-  [Tag 0C76](https://stacks.math.columbia.edu/tag/0C76) for `(-1)`-indices.
+  [Tag 0C76](https://stacks.math.columbia.edu/tag/0C76) for $`(-1)`-indices.
 * [The Stacks Project, Lemma 55.11.5 (Tag 0CA6)](https://stacks.math.columbia.edu/tag/0CA6),
   comparing minimal models with minimal numerical types componentwise.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.3.1.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.3.1.
 -/
 
 public section

@@ -10,31 +10,34 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Descent
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 public import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 
+set_option doc.verso true
+
 /-!
 # Effective fpqc descent of finite locally free schemes
 
-Let `p : S' ⟶ S` be surjective, flat and quasi-compact, over an arbitrary base `S`. A finite
-locally free scheme over `S'`, equipped with a descent datum relative to `p`, descends to a finite
-locally free scheme over `S`. Here finite local freeness means finite, flat, and locally of finite
-presentation; no Noetherian hypothesis is imposed. The comparison is an isomorphism of descent
-data, so it retains the cocycle, rather than just identifying the underlying schemes.
+Let $`p : S' \longrightarrow S` be surjective, flat and quasi-compact, over an arbitrary base $`S`.
+A finite locally free scheme over $`S'`, equipped with a descent datum relative to $`p`, descends to
+a finite locally free scheme over $`S`. Here finite local freeness means finite, flat, and locally
+of finite presentation; no Noetherian hypothesis is imposed. The comparison is an isomorphism of
+descent data, so it retains the cocycle, rather than just identifying the underlying schemes.
 
-The rank function of the descended scheme pulls back to the original rank function. In
-particular, prescribed ranks of finite subgroup schemes can be retained during descent.
-Uniqueness and descent of morphisms are supplied by `DescentDatum.baseChangeHomEquiv`
-and `DescentDatum.Hom.descendIso`.
+The rank function of the descended scheme pulls back to the original rank function. In particular,
+prescribed ranks of finite subgroup schemes can be retained during descent. Uniqueness and descent
+of morphisms are supplied by
+{name (full := TauCeti.DescentDatum.baseChangeHomEquiv)}`DescentDatum.baseChangeHomEquiv` and
+{name (full := TauCeti.DescentDatum.Hom.descendIso)}`DescentDatum.Hom.descendIso`.
 
 A finite scheme is affine over its base, so effective descent for schemes affine over the cover
-(`TauCeti.DescentDatum.exists_isAffineHom_baseChange_hom_isIso_of_quasiCompact`) supplies the
+({name}`TauCeti.DescentDatum.exists_isAffineHom_baseChange_hom_isIso_of_quasiCompact`) supplies the
 descended scheme. Finiteness, flatness and local finite presentation each satisfy fpqc descent,
-so they pass to it (`TauCeti.DescentDatum.Hom.mem_of_descendsAlong`), and the rank of a base
-change is the pulled-back rank (`AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd`).
+so they pass to it ({name}`TauCeti.DescentDatum.Hom.mem_of_descendsAlong`), and the rank of a base
+change is the pulled-back rank ({name}`AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd`).
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII,
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII,
   Théorème 2.1 and Corollaire 2.2.
-* The Stacks Project, *Descent*, Section 35.23 (properties local in the fpqc topology).
+* The Stacks Project, _Descent_, Section 35.23 (properties local in the fpqc topology).
 -/
 
 public section
@@ -47,10 +50,11 @@ universe u
 
 variable {S S' : Scheme.{u}} {p : S' ⟶ S} [Surjective p] [Flat p] [QuasiCompact p]
 
-/-- **Effective fpqc descent of finite locally free schemes.** Let `p : S' ⟶ S` be surjective,
-flat and quasi-compact. Every descent datum relative to `p` on a finite locally free `X ⟶ S'` is
-isomorphic to the canonical datum on the base change of a finite locally free `X₀ ⟶ S`, and the
-rank of `X` is the rank of `X₀` pulled back along `p`. -/
+/-- *Effective fpqc descent of finite locally free schemes.* Let $`p : S' \longrightarrow S` be
+surjective, flat and quasi-compact. Every descent datum relative to {lean}`p` on a finite locally
+free $`X \longrightarrow S'` is isomorphic to the canonical datum on the base change of a finite
+locally free $`X_0 \longrightarrow S`, and the rank of {lean}`X` is the rank of $`X_0` pulled back
+along {lean}`p`. -/
 theorem exists_finiteLocallyFree_baseChange_hom_isIso {X : Over S'} [IsFinite X.hom]
     [Flat X.hom] [LocallyOfFinitePresentation X.hom] (D : DescentDatum p X) :
     ∃ X₀ : Over S, IsFinite X₀.hom ∧ Flat X₀.hom ∧ LocallyOfFinitePresentation X₀.hom ∧

@@ -10,47 +10,68 @@ public import Mathlib.CategoryTheory.Sites.SheafHom
 public import Mathlib.CategoryTheory.Sites.Subsheaf
 public import TauCeti.AlgebraicGeometry.Modules.Sections
 public import TauCeti.RingTheory.Derivation.DifferentialOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of differential operators on a scheme
 
-Let `k` be a commutative ring and `X` a scheme over `Spec k`. The sections of `O_X` over each
-open `U` form a `k`-algebra (`Scheme.algebraOfOver`, through
-`Scheme.baseRingToStructurePresheaf`), compatibly with restriction, so `O_X` is a
-sheaf of `k`-modules: the presheaf of `k`-modules of sections
-`(Scheme.Modules.sectionsBasePresheafFunctor k).obj (SheafOfModules.unit X.ringCatSheaf)` of the
-unit sheaf of modules. A section of the sheaf of `k`-linear
-endomorphisms of `O_X` over `U` is an element `D` of the ring `X.StructureEnd k U`: a family of
-`k`-linear maps `Γ(X, V) → Γ(X, V)` for the opens `V ⊆ U`, compatible with restriction, and
-multiplied by composition. Its component on `V` is `Scheme.endApp D V`.
+Let $`k` be a commutative ring and $`X` a scheme over $`\operatorname{Spec} k`. The sections of
+$`O_X` over each open $`U` form a $`k`-algebra
+({name (full := AlgebraicGeometry.Scheme.algebraOfOver)}`Scheme.algebraOfOver`, through
+{name (full := AlgebraicGeometry.Scheme.baseRingToStructurePresheaf)}`Scheme.baseRingToStructurePresheaf`),
+compatibly with restriction, so $`O_X` is a sheaf of $`k`-modules: the presheaf of $`k`-modules of
+sections of the unit sheaf of modules, the image of {name}`SheafOfModules.unit` under
+{name (full := AlgebraicGeometry.Scheme.Modules.sectionsBasePresheafFunctor)}`Scheme.Modules.sectionsBasePresheafFunctor`.
+A section of the sheaf of $`k`-linear endomorphisms of $`O_X` over $`U` is an element $`D` of the
+ring {forward (full := AlgebraicGeometry.Scheme.StructureEnd)}`Scheme.StructureEnd` of $`X`,
+$`k` and $`U`: a family of $`k`-linear maps
+$`\Gamma(X, V) \to \Gamma(X, V)` for the opens $`V \subseteq U`, compatible with restriction, and
+multiplied by composition. Its component on $`V` is
+{forward (full := AlgebraicGeometry.Scheme.endApp)}`Scheme.endApp` applied to $`D` and $`V`.
 
-Following Grothendieck (EGA IV₄, §16.8), `D` has order at most `m` when every component
-`Scheme.endApp D V` lies in `TauCeti.differentialOperators k Γ(X, V) Γ(X, V) Γ(X, V) m`, that
-is, when its iterated commutators with `m + 1` sections of `O_X` over `V` vanish. These form
-the subsheaf `F_m D_X = X.differentialOperators k m` of the sheaf of endomorphisms
-(`Scheme.isSheaf_differentialOperators`). The sheaf of differential operators `D_X` consists of
-the endomorphisms that are locally of order at most some `m`; it is a sheaf of rings
-`X.sheafOfDifferentialOperators k` under composition, with the ring map
-`X.toPresheafOfDifferentialOperators k` from `O_X` sending a section to multiplication by it.
+Following Grothendieck (EGA IV₄, §16.8), $`D` has order at most $`m` when every component
+{forward (full := AlgebraicGeometry.Scheme.endApp)}`Scheme.endApp` applied to $`D` and $`V` lies in
+{name}`TauCeti.differentialOperators` of order $`m` of the $`k`-algebra $`\Gamma(X, V)` acting on
+itself, that is, when its iterated commutators with $`m + 1` sections of $`O_X` over $`V` vanish.
+These form the subsheaf $`F_m D_X`
+({forward (full := AlgebraicGeometry.Scheme.differentialOperators)}`Scheme.differentialOperators`)
+of the sheaf of endomorphisms
+({forward (full := AlgebraicGeometry.Scheme.isSheaf_differentialOperators)}`Scheme.isSheaf_differentialOperators`).
+The sheaf of differential operators $`D_X` consists of the endomorphisms that are locally of order
+at most some $`m`; it is a sheaf of rings
+({forward (full := AlgebraicGeometry.Scheme.sheafOfDifferentialOperators)}`Scheme.sheafOfDifferentialOperators`)
+under composition, with the ring map
+{forward (full := AlgebraicGeometry.Scheme.toPresheafOfDifferentialOperators)}`Scheme.toPresheafOfDifferentialOperators`
+from $`O_X` sending a section to multiplication by it.
 
 ## Main results
 
-* `Scheme.differentialOperators_mono`, `Scheme.mul_mem_differentialOperators`: the filtration
-  `F_m D_X` is increasing and `F_p D_X ⬝ F_q D_X ⊆ F_(p+q) D_X`; restriction to smaller opens
-  preserves the order (`Scheme.restrictEnd_mem_differentialOperators`).
-* `Scheme.mem_differentialOperators_zero_iff`, `Scheme.toStructureEnd_injective` and
-  `Scheme.differentialOperatorsZeroIso`: the operators of order zero are exactly the
-  multiplications by sections of `O_X`, so `F_0 D_X = O_X`.
-* `Scheme.isSheaf_differentialOperators`: the order of an operator is local on `X`.
-* `Scheme.sheafOfDifferentialOperators`: the sheaf of rings `D_X`, with the ring map
-  `Scheme.toPresheafOfDifferentialOperators` from `O_X`.
+* {forward (full := AlgebraicGeometry.Scheme.differentialOperators_mono)}`Scheme.differentialOperators_mono`,
+  {forward (full := AlgebraicGeometry.Scheme.mul_mem_differentialOperators)}`Scheme.mul_mem_differentialOperators`:
+  the filtration $`F_m D_X` is increasing and $`F_p D_X \cdot F_q D_X \subseteq F_{p+q} D_X`;
+  restriction to smaller opens preserves the order
+  ({forward (full := AlgebraicGeometry.Scheme.restrictEnd_mem_differentialOperators)}`Scheme.restrictEnd_mem_differentialOperators`).
+* {forward (full := AlgebraicGeometry.Scheme.mem_differentialOperators_zero_iff)}`Scheme.mem_differentialOperators_zero_iff`,
+  {forward (full := AlgebraicGeometry.Scheme.toStructureEnd_injective)}`Scheme.toStructureEnd_injective`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.differentialOperatorsZeroIso)}`Scheme.differentialOperatorsZeroIso`:
+  the operators of order zero are exactly the multiplications by sections of $`O_X`, so
+  $`F_0 D_X = O_X`.
+* {forward (full := AlgebraicGeometry.Scheme.isSheaf_differentialOperators)}`Scheme.isSheaf_differentialOperators`:
+  the order of an operator is local on $`X`.
+* {forward (full := AlgebraicGeometry.Scheme.sheafOfDifferentialOperators)}`Scheme.sheafOfDifferentialOperators`:
+  the sheaf of rings $`D_X`, with the ring map
+  {forward (full := AlgebraicGeometry.Scheme.toPresheafOfDifferentialOperators)}`Scheme.toPresheafOfDifferentialOperators`
+  from $`O_X`.
 
-The `k`-algebra structure on sections is a definition rather than a global instance (see
-`TauCeti.AlgebraicGeometry.Modules.GlobalSections`), activated locally in this file.
+The $`k`-algebra structure on sections is a definition rather than a global instance (see
+{module}`TauCeti.AlgebraicGeometry.Modules.GlobalSections`), activated locally in this file.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -65,17 +86,17 @@ variable (X : Scheme.{u}) (k : Type u) [CommRing k] [X.Over (Spec (.of k))]
 
 attribute [local instance] algebraOfOver
 
-/-- The ring of `k`-linear endomorphisms of the structure sheaf restricted to an open `U`: a
-family of `k`-linear maps `Γ(X, V) → Γ(X, V)` for the opens `V ⊆ U`, compatible with restriction.
-Multiplication is composition. -/
+/-- The ring of {lean}`k`-linear endomorphisms of the structure sheaf restricted to an open
+{lean}`U`: a family of {lean}`k`-linear maps $`\Gamma(X, V) \to \Gamma(X, V)` for the opens
+$`V \subseteq U`, compatible with restriction. Multiplication is composition. -/
 abbrev StructureEnd (U : X.Opens) : Type u :=
   End ((Over.forget U).op ⋙
     (Modules.sectionsBasePresheafFunctor k).obj (SheafOfModules.unit X.ringCatSheaf))
 
 variable {X k}
 
-/-- The component on the sections over `V` of an endomorphism `D` of the structure sheaf
-restricted to `U`, for `V` an open subset of `U`. -/
+/-- The component on the sections over {lean}`V` of an endomorphism {lean}`D` of the structure sheaf
+restricted to {lean}`U`, for {lean}`V` an open subset of {lean}`U`. -/
 noncomputable def endApp {U : X.Opens} (D : X.StructureEnd k U) (V : Over U) :
     Γ(X, V.left) →ₗ[k] Γ(X, V.left) :=
   (D.asHom.app (op V)).hom
@@ -117,8 +138,8 @@ theorem StructureEnd.ext {D E : X.StructureEnd k U} (h : ∀ V, endApp D V = end
     D = E :=
   End.ext (NatTrans.ext (funext fun V ↦ ModuleCat.hom_ext (h V.unop)))
 
-/-- An endomorphism of the structure sheaf restricted to `U`, from its components on the opens
-`V ⊆ U`, given compatibility with restriction. -/
+/-- An endomorphism of the structure sheaf restricted to {lean}`U`, from its components on the opens
+$`V \subseteq U`, given compatibility with restriction. -/
 noncomputable def StructureEnd.ofApp (app : ∀ V : Over U, Γ(X, V.left) →ₗ[k] Γ(X, V.left))
     (naturality : ∀ {V W : Over U} (j : W ⟶ V) (f : Γ(X, V.left)),
       X.presheaf.map j.left.op (app V f) = app W (X.presheaf.map j.left.op f)) :
@@ -139,25 +160,27 @@ theorem endApp_ofApp (app : ∀ V : Over U, Γ(X, V.left) →ₗ[k] Γ(X, V.left
 end endApp
 
 variable (X k) in
-/-- The presheaf of `k`-linear endomorphisms of the structure sheaf: its sections over `U` are
-the endomorphisms of `O_X` restricted to `U`, and restriction restricts the family of components.
-It is the internal hom `presheafHom` of the structure sheaf as a presheaf of `k`-modules
-(`Scheme.Modules.sectionsBasePresheafFunctor` applied to the unit sheaf of modules) with itself,
-with sections viewed as elements of the ring `X.StructureEnd k U`. -/
+/-- The presheaf of {lean}`k`-linear endomorphisms of the structure sheaf: its sections over $`U`
+are the endomorphisms of $`O_X` restricted to $`U`, and restriction restricts the family of
+components. It is the internal hom {name}`presheafHom` of the structure sheaf as a presheaf of
+{lean}`k`-modules ({name}`Scheme.Modules.sectionsBasePresheafFunctor` applied to the unit sheaf of
+modules) with itself, with sections over $`U` viewed as elements of the ring
+{lean}`X.StructureEnd k` applied to $`U`. -/
 noncomputable abbrev endPresheaf : X.Opensᵒᵖ ⥤ Type u :=
   (presheafHom ((Modules.sectionsBasePresheafFunctor k).obj (SheafOfModules.unit X.ringCatSheaf))
     ((Modules.sectionsBasePresheafFunctor k).obj (SheafOfModules.unit X.ringCatSheaf))).copyObj
     (fun U ↦ X.StructureEnd k U.unop) fun _ ↦ Equiv.toIso End.homEquiv.symm
 
 variable (X k) in
-/-- The endomorphisms of the structure sheaf form a sheaf: they glue, since `O_X` does. -/
+/-- The endomorphisms of the structure sheaf form a sheaf: they glue, since $`O_X` does. -/
 theorem isSheaf_endPresheaf :
     Presieve.IsSheaf (Opens.grothendieckTopology X) (X.endPresheaf k) :=
   Presieve.isSheaf_iso _ (Functor.isoCopyObj _ _ _) ((isSheaf_iff_isSheaf_of_type _ _).1
     (Presheaf.IsSheaf.hom _ _ (Modules.isSheaf_sectionsBasePresheafFunctor_obj k _)))
 
 variable (k) in
-/-- Restriction of endomorphisms of the structure sheaf from `U` to an open subset `U'`. -/
+/-- Restriction of endomorphisms of the structure sheaf from {lean}`U` to an open subset {lean}`U'`.
+-/
 noncomputable def restrictEnd {U U' : X.Opens} (i : U' ⟶ U) :
     X.StructureEnd k U →+* X.StructureEnd k U' where
   toFun D := (X.endPresheaf k).map i.op D
@@ -185,10 +208,10 @@ theorem restrictEnd_restrictEnd {U U' U'' : X.Opens} (i : U' ⟶ U) (j : U'' ⟶
 /-! ### The order filtration -/
 
 variable (X k) in
-/-- The subsheaf `F_m D_X` of differential operators of order at most `m`: an endomorphism of
-the structure sheaf restricted to `U` has order at most `m` when its component on every open
-`V ⊆ U` has order at most `m` over `Γ(X, V)`, that is, when its iterated commutators with
-`m + 1` sections of `O_X` over `V` vanish. -/
+/-- The subsheaf $`F_m D_X` of differential operators of order at most {lean}`m`: an endomorphism of
+the structure sheaf restricted to $`U` has order at most {lean}`m` when its component on every open
+$`V \subseteq U` has order at most {lean}`m` over $`\Gamma(X, V)`, that is, when its iterated
+commutators with $`m + 1` sections of $`O_X` over $`V` vanish. -/
 noncomputable def differentialOperators (m : ℕ) : Subfunctor (X.endPresheaf k) where
   obj U := {D : X.StructureEnd k U.unop | ∀ V : Over U.unop,
     endApp D V ∈ TauCeti.differentialOperators k Γ(X, V.left) Γ(X, V.left) Γ(X, V.left) m}
@@ -211,7 +234,7 @@ theorem one_mem_differentialOperators (m : ℕ) (U : X.Opens) :
   fun _ ↦ TauCeti.differentialOperators_mono (Nat.zero_le m)
     (TauCeti.mem_differentialOperators_zero_iff.2 fun _ _ ↦ rfl)
 
-/-- Sums of operators of order at most `m` have order at most `m`. -/
+/-- Sums of operators of order at most {lean}`m` have order at most {lean}`m`. -/
 theorem add_mem_differentialOperators {m : ℕ} {U : X.Opens} {D E : X.StructureEnd k U}
     (hD : D ∈ (X.differentialOperators k m).obj (op U))
     (hE : E ∈ (X.differentialOperators k m).obj (op U)) :
@@ -223,8 +246,8 @@ theorem neg_mem_differentialOperators {m : ℕ} {U : X.Opens} {D : X.StructureEn
     -D ∈ (X.differentialOperators k m).obj (op U) :=
   fun V ↦ neg_mem (hD V)
 
-/-- The composite of an operator of order at most `p` with one of order at most `q` has order
-at most `p + q`. -/
+/-- The composite of an operator of order at most {lean}`p` with one of order at most {lean}`q` has
+order at most $`p + q`. -/
 theorem mul_mem_differentialOperators {p q : ℕ} {U : X.Opens} {D E : X.StructureEnd k U}
     (hD : D ∈ (X.differentialOperators k p).obj (op U))
     (hE : E ∈ (X.differentialOperators k q).obj (op U)) :
@@ -239,8 +262,8 @@ theorem restrictEnd_mem_differentialOperators {m : ℕ} {U U' : X.Opens} (i : U'
     X.restrictEnd k i D ∈ (X.differentialOperators k m).obj (op U') :=
   (X.differentialOperators k m).map i.op hD
 
-/-- The order of an endomorphism of the structure sheaf on `V ⊆ U` is detected on any family of
-open subsets covering `V`. -/
+/-- The order of an endomorphism of the structure sheaf on $`V \subseteq U` is detected on any
+family of open subsets covering {lean}`V`. -/
 theorem endApp_mem_differentialOperators_of_le_iSup {m : ℕ} {U : X.Opens}
     (D : X.StructureEnd k U) (V : Over U) {ι : Type*} (W : ι → Over U) (hWV : ∀ i, W i ⟶ V)
     (hV : V.left ≤ ⨆ i, (W i).left)
@@ -259,7 +282,7 @@ theorem endApp_mem_differentialOperators_of_le_iSup {m : ℕ} {U : X.Opens}
   exact ⟨(W i).left, (hWV i).left.le, hi, by rw [map_zero]; exact hy i⟩
 
 variable (X k) in
-/-- The order of an operator is local: `F_m D_X` is a subsheaf of the sheaf of endomorphisms of
+/-- The order of an operator is local: $`F_m D_X` is a subsheaf of the sheaf of endomorphisms of
 the structure sheaf. -/
 theorem isSheaf_differentialOperators (m : ℕ) :
     Presieve.IsSheaf (Opens.grothendieckTopology X) (X.differentialOperators k m).toFunctor := by
@@ -277,7 +300,8 @@ theorem isSheaf_differentialOperators (m : ℕ) :
 
 /-! ### Multiplication by sections -/
 
-/-- Restricting `f * g` along `W ⟶ V` over `U` multiplies the restrictions. -/
+/-- Restricting $`f \cdot g` along $`W \longrightarrow V` over {lean}`U` multiplies the
+restrictions. -/
 private theorem presheaf_map_mul_restrict {U : X.Opens} (f : Γ(X, U)) {V W : Over U} (j : W ⟶ V)
     (g : Γ(X, V.left)) :
     X.presheaf.map j.left.op (X.presheaf.map V.hom.op f * g) =
@@ -285,8 +309,8 @@ private theorem presheaf_map_mul_restrict {U : X.Opens} (f : Γ(X, U)) {V W : Ov
   rw [map_mul, ← CommRingCat.comp_apply, ← Functor.map_comp, ← op_comp, Over.w j]
 
 variable (X k) in
-/-- Multiplication by a section `f` of `O_X` over `U`, as an endomorphism of the structure sheaf
-restricted to `U`: on `V ⊆ U` it multiplies by the restriction of `f`. -/
+/-- Multiplication by a section $`f` of $`O_X` over {lean}`U`, as an endomorphism of the structure
+sheaf restricted to {lean}`U`: on $`V \subseteq U` it multiplies by the restriction of $`f`. -/
 noncomputable def toStructureEnd (U : X.Opens) : Γ(X, U) →+* X.StructureEnd k U where
   toFun f := StructureEnd.ofApp (fun V ↦ LinearMap.mulLeft k (X.presheaf.map V.hom.op f))
     fun j g ↦ presheaf_map_mul_restrict f j g
@@ -321,7 +345,7 @@ theorem toStructureEnd_mem_differentialOperators_zero {U : X.Opens} (f : Γ(X, U
   fun _ ↦ TauCeti.mem_differentialOperators_zero_iff.2 fun _ _ ↦ by
     simp only [endApp_toStructureEnd, smul_eq_mul, mul_left_comm]
 
-/-- The operators of order zero are exactly the multiplications by sections of `O_X`. -/
+/-- The operators of order zero are exactly the multiplications by sections of $`O_X`. -/
 theorem mem_differentialOperators_zero_iff {U : X.Opens} {D : X.StructureEnd k U} :
     D ∈ (X.differentialOperators k 0).obj (op U) ↔ ∃ f, X.toStructureEnd k U f = D := by
   refine ⟨fun hD ↦ ⟨endApp D (Over.mk (𝟙 U)) 1, ?_⟩, ?_⟩
@@ -336,7 +360,7 @@ theorem mem_differentialOperators_zero_iff {U : X.Opens} {D : X.StructureEnd k U
     exact toStructureEnd_mem_differentialOperators_zero f
 
 variable (X k) in
-/-- `F_0 D_X = O_X`: multiplication identifies the structure sheaf with the sheaf of
+/-- $`F_0 D_X = O_X`: multiplication identifies the structure sheaf with the sheaf of
 differential operators of order zero. -/
 noncomputable def differentialOperatorsZeroIso :
     X.presheaf ⋙ CategoryTheory.forget CommRingCat ≅ (X.differentialOperators k 0).toFunctor :=
@@ -351,7 +375,7 @@ noncomputable def differentialOperatorsZeroIso :
 -- The sources and targets of the components of `differentialOperatorsZeroIso` are spelled out in
 -- their simp-normal form (without `Functor.comp_obj` and `Subfunctor.toFunctor_obj`), so that the
 -- left-hand sides of the two lemmas below pass the `simpNF` linter.
-/-- The operator of order zero corresponding to a section of `O_X` is multiplication by it. -/
+/-- The operator of order zero corresponding to a section of $`O_X` is multiplication by it. -/
 @[simp]
 theorem coe_differentialOperatorsZeroIso_hom_app_apply (U : X.Opensᵒᵖ) (f : Γ(X, U.unop)) :
     (ConcreteCategory.hom (C := Type u) (X := ToType (X.presheaf.obj U))
@@ -359,7 +383,7 @@ theorem coe_differentialOperatorsZeroIso_hom_app_apply (U : X.Opensᵒᵖ) (f : 
       ((X.differentialOperatorsZeroIso k).hom.app U) f).val = X.toStructureEnd k U.unop f :=
   (rfl)
 
-/-- The section of `O_X` corresponding to an operator of order zero is its value on `1`. -/
+/-- The section of $`O_X` corresponding to an operator of order zero is its value on $`1`. -/
 @[simp]
 theorem differentialOperatorsZeroIso_inv_app_apply (U : X.Opensᵒᵖ)
     (D : (X.differentialOperators k 0).obj U) :
@@ -376,8 +400,8 @@ theorem differentialOperatorsZeroIso_inv_app_apply (U : X.Opensᵒᵖ)
 
 /-! ### The sheaf of rings of differential operators -/
 
-/-- If `D` restricts to an operator of order at most `m` on `V ⊆ U`, it does so on every open
-`V' ⊆ V`. -/
+/-- If {lean}`D` restricts to an operator of order at most {lean}`m` on $`V \subseteq U`, it does so
+on every open $`V' \subseteq V`. -/
 private theorem restrictEnd_mem_differentialOperators_of_le {m : ℕ} {U V V' : X.Opens}
     (hV : V ≤ U) (h : V' ≤ V) {D : X.StructureEnd k U}
     (hD : X.restrictEnd k (homOfLE hV) D ∈ (X.differentialOperators k m).obj (op V)) :
@@ -387,10 +411,10 @@ private theorem restrictEnd_mem_differentialOperators_of_le {m : ℕ} {U V V' : 
   exact this
 
 variable (X k) in
-/-- The sections over `U` of the sheaf of differential operators `D_X`: the endomorphisms of
-the structure sheaf restricted to `U` that are locally of finite order, that is, every point of
-`U` has an open neighbourhood `V ⊆ U` on which the endomorphism has order at most some `m`.
-They form a subring under composition. -/
+/-- The sections over {lean}`U` of the sheaf of differential operators $`D_X`: the endomorphisms of
+the structure sheaf restricted to {lean}`U` that are locally of finite order, that is, every point
+of {lean}`U` has an open neighbourhood $`V \subseteq U` on which the endomorphism has order at most
+some $`m`. They form a subring under composition. -/
 noncomputable def differentialOperatorsSubring (U : X.Opens) : Subring (X.StructureEnd k U) where
   carrier := {D | ∀ x ∈ U, ∃ (V : X.Opens) (h : V ≤ U) (m : ℕ),
     x ∈ V ∧ X.restrictEnd k (homOfLE h) D ∈ (X.differentialOperators k m).obj (op V)}
@@ -424,7 +448,7 @@ theorem mem_differentialOperatorsSubring_iff {U : X.Opens} {D : X.StructureEnd k
       x ∈ V ∧ X.restrictEnd k (homOfLE h) D ∈ (X.differentialOperators k m).obj (op V) :=
   Iff.rfl
 
-/-- An operator of order at most `m` is a differential operator. -/
+/-- An operator of order at most {lean}`m` is a differential operator. -/
 theorem mem_differentialOperatorsSubring_of_mem {m : ℕ} {U : X.Opens} {D : X.StructureEnd k U}
     (hD : D ∈ (X.differentialOperators k m).obj (op U)) : D ∈ X.differentialOperatorsSubring k U :=
   fun x hx ↦ ⟨U, le_rfl, m, hx, by simpa using hD⟩
@@ -439,8 +463,8 @@ theorem restrictEnd_mem_differentialOperatorsSubring {U U' : X.Opens} (i : U' �
   exact restrictEnd_mem_differentialOperators_of_le hV (inf_le_left : V ⊓ U' ≤ V) hD
 
 variable (X k) in
-/-- The sheaf of differential operators `D_X` as a presheaf of types, the subpresheaf of
-`X.endPresheaf k` cut out by `differentialOperatorsSubring`. -/
+/-- The sheaf of differential operators $`D_X` as a presheaf of types, the subpresheaf of
+{lean}`X.endPresheaf k` cut out by {name}`differentialOperatorsSubring`. -/
 private noncomputable def differentialOperatorsSubfunctor : Subfunctor (X.endPresheaf k) where
   obj U := (X.differentialOperatorsSubring k U.unop : Set (X.StructureEnd k U.unop))
   map i _ hD := restrictEnd_mem_differentialOperatorsSubring i.unop hD
@@ -456,7 +480,7 @@ private theorem isSheaf_differentialOperatorsSubfunctor :
     (restrictEnd_restrictEnd f (homOfLE hV) D)).mp hDV
 
 variable (X k) in
-/-- The presheaf of rings of differential operators on `X`, with multiplication given by
+/-- The presheaf of rings of differential operators on {lean}`X`, with multiplication given by
 composition. -/
 @[expose] noncomputable def presheafOfDifferentialOperators : X.Opensᵒᵖ ⥤ RingCat.{u} where
   obj U := RingCat.of (X.differentialOperatorsSubring k U.unop)
@@ -482,7 +506,8 @@ theorem isSheaf_presheafOfDifferentialOperators :
     ((isSheaf_iff_isSheaf_of_type _ _).2 (isSheaf_differentialOperatorsSubfunctor (k := k)))
 
 variable (X k) in
-/-- The sheaf of rings `D_X` of differential operators on a scheme `X` over `Spec k`. -/
+/-- The sheaf of rings $`D_X` of differential operators on a scheme {lean}`X` over
+$`\operatorname{Spec} k`. -/
 noncomputable def sheafOfDifferentialOperators : TopCat.Sheaf RingCat.{u} X :=
   ⟨X.presheafOfDifferentialOperators k, X.isSheaf_presheafOfDifferentialOperators k⟩
 
@@ -494,7 +519,7 @@ theorem sheafOfDifferentialOperators_obj :
   (rfl)
 
 variable (X k) in
-/-- The ring map `O_X → D_X` sending a section to multiplication by it. -/
+/-- The ring map $`O_X \to D_X` sending a section to multiplication by it. -/
 noncomputable def toPresheafOfDifferentialOperators :
     X.presheaf ⋙ forget₂ CommRingCat RingCat ⟶ X.presheafOfDifferentialOperators k where
   app U := RingCat.ofHom ((X.toStructureEnd k U.unop).codRestrict _ fun f ↦

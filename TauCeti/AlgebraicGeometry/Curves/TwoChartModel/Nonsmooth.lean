@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.Genus.Nonsmooth
 public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Curve
 
+set_option doc.verso true
+
 /-!
 # Nonsmooth places on a regular model when the genus drops
 
@@ -22,7 +24,7 @@ generation: it produces an exceptional place whenever the genus drops.
 
 ## References
 
-* M. Rosenlicht, *Automorphisms of function fields*, Trans. Amer. Math. Soc. 79 (1955),
+* M. Rosenlicht, _Automorphisms of function fields_, Trans. Amer. Math. Soc. 79 (1955),
   1–11, §3, p. 5.
 -/
 
@@ -42,7 +44,7 @@ variable {k F : Type u} [Field k] [Field F] [Algebra k F]
 
 /-- If the genus drops under an algebraic extension of constants, some place has a nonsmooth
 closed point on the regular proper model. Exactness of the constants suffices; the place need
-not be rational, and `F / k` need not be separably generated. -/
+not be rational, and $`F / k` need not be separably generated. -/
 theorem exists_place_notMem_smoothLocus_of_genus_lt (hxt : Transcendental k x)
     (hk : IsIntegrallyClosedIn k F) (h : constantCompositum F K E = ⊤)
     (hlt : genus K E < genus k F) :

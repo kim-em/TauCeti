@@ -28,8 +28,8 @@ The *isotropy group* of $`u` is the subgroup
 {forward (full := TauCeti.NodalGluing.AuxiliaryAut.isotropy)}`AuxiliaryAut.isotropy` (at $`I`,
 $`n`, $`m`, $`u`) of automorphisms $`e` of the marked curve with $`u \circ e = u`: the stabilizer
 of $`u` for the action of the automorphisms by precomposition. For pseudoholomorphic maps from
-nodal Riemann surfaces these are the automorphism groups of prestable maps, whose finiteness is the stability condition of
-Gromov–Witten theory.
+nodal Riemann surfaces these are the automorphism groups of prestable maps, whose finiteness is
+the stability condition of Gromov–Witten theory.
 
 That condition is a condition on the constant components only. One half of it holds for maps into
 any set: if $`u` is constant on a component $`i`, then every diffeomorphism of $`X(i)` fixing its
@@ -341,7 +341,8 @@ $`N`, $`R`, $`Y` is a curve {lean}`p.obj` with $`N` ordered and $`R` auxiliary m
 map {lean}`p.val` from its normalization to $`Y`; an arrow $`p \longrightarrow q` is an arrow $`e` :
 {lean}`p.obj ⟶ q.obj` of marked curves with $`q.\mathrm{val} \circ e = p.\mathrm{val}`. Since
 the curves form a groupoid, so does this category of elements
-({name}`CategoryTheory.Functor.Elements.groupoid`): it is the groupoid of maps out of marked nodal curves, with the composition and inverses of marked curves. -/
+({name}`CategoryTheory.Functor.Elements.groupoid`): it is the groupoid of maps out of marked nodal
+curves, with the composition and inverses of marked curves. -/
 
 /-- *An arrow of maps intertwines them.* The underlying arrow $`e` of marked curves of an arrow
 $`p \longrightarrow q` in the groupoid of maps satisfies {lean}`q.val` at $`e(x)` equals

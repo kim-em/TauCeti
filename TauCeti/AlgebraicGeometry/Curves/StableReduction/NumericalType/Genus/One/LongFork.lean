@@ -10,14 +10,17 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.For
 import TauCeti.Algebra.Group.AffineSequence
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Long forks of minimal numerical types of genus one
 
 This file classifies the two arbitrary-length fork families among minimal numerical types of
-genus one.  A fork consists of a chain `c 0, ..., c (t - 1)` and an extra leaf at `c (t - 2)`.
-When these `t + 1` components exhaust the type and `t >= 5`, the subfork obtained by removing
-`c 0` is proper.  Its weights and intersections are therefore simply laced.  The remaining
+genus one.  A fork consists of a chain $`c(0), \ldots, c(t - 1)` and an extra leaf at $`c(t - 2)`.
+When these $`t + 1` components exhaust the type and $`t \ge 5`, the subfork obtained by removing
+$`c(0)` is proper.  Its weights and intersections are therefore simply laced.  The remaining
 endpoint has either twice or half the common weight; the fibre relations determine all
 multiplicities.
 
@@ -28,19 +31,20 @@ same multiplicity.
 
 ## Main results
 
-* `TauCeti.NumericalType.IsGenusOneLongForkShape` records the two numerical patterns.
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.isGenusOneLongForkShape` classifies an
-  exhaustive fork of length at least five.
-* `TauCeti.NumericalType.IsMinimal.isGenusOneLongForkShape` specializes the classification to
-  minimal numerical types of arithmetic genus one and also identifies all component genera.
+* {forward}`TauCeti.NumericalType.IsGenusOneLongForkShape` records the two numerical patterns.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.isGenusOneLongForkShape` classifies
+  an exhaustive fork of length at least five.
+* {forward}`TauCeti.NumericalType.IsMinimal.isGenusOneLongForkShape` specializes the classification
+  to minimal numerical types of arithmetic genus one and also identifies all component genera.
 
 ## References
 
-* [Stacks Project, Lemma 55.6.2, cases (29)--(30), Tag 0C8T](https://stacks.math.columbia.edu/tag/0C8T).
+* [Stacks Project, Lemma 55.6.2, cases (29)--(30), Tag
+  0C8T](https://stacks.math.columbia.edu/tag/0C8T).
 * The proper-subfork input is
   [Stacks Project, Lemma 55.5.9, Tag 0C8D](https://stacks.math.columbia.edu/tag/0C8D),
   formalized by
-  `TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.exists_weight_intersection_eq`.
+  {name}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.exists_weight_intersection_eq`.
 -/
 
 public section
@@ -53,8 +57,8 @@ variable {T : NumericalType.{u}} {t : ℕ} {c : ℕ → T.Component} {branch : T
 
 /-- The two arbitrary-length fork shapes among the minimal numerical types of genus one.
 
-The chain is indexed from its unbranched end; `branch` is the second leaf attached to
-`c (t - 2)`, alongside the terminal chain component `c (t - 1)`. -/
+The chain is indexed from its unbranched end; {lean}`branch` is the second leaf attached to
+{lean}`c (t - 2)`, alongside the terminal chain component {lean}`c (t - 1)`. -/
 def IsGenusOneLongForkShape (T : NumericalType) (t : ℕ) (c : ℕ → T.Component)
     (branch : T.Component) : Prop :=
   ∃ w m : ℤ, 0 < w ∧ 0 < m ∧
@@ -74,7 +78,7 @@ def IsGenusOneLongForkShape (T : NumericalType) (t : ℕ) (c : ℕ → T.Compone
         (∀ i, i + 1 < t → T.intersection (c i) (c (i + 1)) = 2 * w) ∧
         T.intersection (c (t - 2)) branch = 2 * w))
 
-/-- Unfold `IsGenusOneLongForkShape` into the two weight, multiplicity and intersection
+/-- Unfold {name}`IsGenusOneLongForkShape` into the two weight, multiplicity and intersection
 patterns of the arbitrary-length fork cases. -/
 theorem isGenusOneLongForkShape_iff : T.IsGenusOneLongForkShape t c branch ↔
     ∃ w m : ℤ, 0 < w ∧ 0 < m ∧
@@ -131,9 +135,9 @@ private lemma end_multiplicities (hf : T.IsSelfIntersectionMinusTwoFork t c bran
     nlinarith [hforkRel, hpenultimate, hlast]
   exact ⟨hpenultimate, hlast, hprevious⟩
 
-/-- In an exhaustive fork with all interior weights and intersections equal to `W`, the
+/-- In an exhaustive fork with all interior weights and intersections equal to {lean}`W`, the
 multiplicities satisfy the discrete Laplace recurrence along the chain, as long as the left edge
-of the triple has intersection `W`. -/
+of the triple has intersection {lean}`W`. -/
 private lemma multiplicity_add_add_two_eq (hf : T.IsSelfIntersectionMinusTwoFork t c branch)
     (hcard : Fintype.card T.Component = t + 1) {W : ℤ} (hW : 0 < W)
     (hw : ∀ i, 0 < i → i < t → (T.weight (c i) : ℤ) = W)

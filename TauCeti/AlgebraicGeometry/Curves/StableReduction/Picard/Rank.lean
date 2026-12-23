@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Basic
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Span.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank of the Picard group of a numerical type
@@ -19,24 +22,26 @@ input is that the kernel of the intersection matrix has rank one: its positive-e
 connected and its strictly positive multiplicity vector lies in the kernel, so the weighted
 maximum principle shows that every rational kernel vector is proportional to that vector.
 
-The weighted intersection matrix defining `Pic(T)` differs from the intersection matrix by the
-injective rescaling of each coordinate by its positive weight. Consequently it has the same
-kernel rank. Rank-nullity then computes the rank of its cokernel.
+The weighted intersection matrix defining $`\operatorname{Pic}(T)` differs from the intersection
+matrix by the injective rescaling of each coordinate by its positive weight. Consequently it has the
+same kernel rank. Rank-nullity then computes the rank of its cokernel.
 
 ## Main results
 
-* `TauCeti.NumericalType.vecMul_intersection_eq_zero_iff`: an integral row vector is killed by
-  the intersection matrix exactly when its cross-products with the multiplicity vector agree.
-* `TauCeti.NumericalType.ker_vecMulLinear_intersection_eq_span`: the kernel of the intersection
-  matrix is spanned over `ℤ` by the primitive multiplicity vector `i ↦ mᵢ / gcd(m)`.
-* `TauCeti.NumericalType.ker_vecMulLinear_intersection_eq_span_of_gcd_eq_one`: when the
-  multiplicities are coprime (`gcd = 1`), the kernel is spanned over `ℤ` by `i ↦ mᵢ`.
-* `TauCeti.NumericalType.finrank_ker_vecMulLinear_intersection`: the kernel of the intersection
-  matrix has rank one over `ℤ`.
-* `TauCeti.NumericalType.finrank_pic`: the Picard group has rank one over `ℤ`.
+* {forward}`TauCeti.NumericalType.vecMul_intersection_eq_zero_iff`: an integral row vector is killed
+  by the intersection matrix exactly when its cross-products with the multiplicity vector agree.
+* {forward}`TauCeti.NumericalType.ker_vecMulLinear_intersection_eq_span`: the kernel of the
+  intersection matrix is spanned over $`\mathbb{Z}` by the primitive multiplicity vector
+  $`i \mapsto m_i / \gcd(m)`.
+* {forward}`TauCeti.NumericalType.ker_vecMulLinear_intersection_eq_span_of_gcd_eq_one`: when the
+  multiplicities are coprime ($`\gcd = 1`), the kernel is spanned over $`\mathbb{Z}` by
+  $`i \mapsto m_i`.
+* {forward}`TauCeti.NumericalType.finrank_ker_vecMulLinear_intersection`: the kernel of the
+  intersection matrix has rank one over $`\mathbb{Z}`.
+* {forward}`TauCeti.NumericalType.finrank_pic`: the Picard group has rank one over $`\mathbb{Z}`.
 
 The kernel argument is the weighted maximum principle in
-`Matrix.eq_smul_of_mulVec_eq_zero`. The rank-one conclusion is
+{name}`Matrix.eq_smul_of_mulVec_eq_zero`. The rank-one conclusion is
 [Stacks, Tag 0C7I](https://stacks.math.columbia.edu/tag/0C7I).
 -/
 
@@ -105,7 +110,7 @@ private lemma intersectionRat_connected (i j : T.Component) :
 /-- An integral row vector is killed by the intersection matrix of a numerical type exactly when
 its cross-products with the multiplicity vector agree. Thus, over the fraction field, every
 kernel vector is proportional to the multiplicity vector. The cross-product formulation remains
-exact over `ℤ` even when the multiplicities have a nontrivial common factor. -/
+exact over $`\mathbb{Z}` even when the multiplicities have a nontrivial common factor. -/
 theorem vecMul_intersection_eq_zero_iff (v : T.Component → ℤ) :
     v ᵥ* T.intersection = 0 ↔
       ∀ i j, (T.multiplicity j : ℤ) * v i = (T.multiplicity i : ℤ) * v j := by
@@ -162,8 +167,8 @@ lemma ker_vecMulLinear_intersection_apply_injective (i : T.Component) :
   exact (mul_eq_zero.mp hcross.symm).resolve_left
     (Int.natCast_ne_zero.mpr (T.multiplicity i).ne_zero)
 
-/-- The kernel of `T.intersection.vecMulLinear` is spanned over `ℤ` by the primitive multiplicity
-vector `i ↦ mᵢ / gcd(m)`. -/
+/-- The kernel of {lean}`T.intersection.vecMulLinear` is spanned over $`\mathbb{Z}` by the primitive
+multiplicity vector $`i \mapsto m_i / \gcd(m)`. -/
 theorem ker_vecMulLinear_intersection_eq_span :
     LinearMap.ker T.intersection.vecMulLinear =
       Submodule.span ℤ {fun i ↦
@@ -174,15 +179,16 @@ theorem ker_vecMulLinear_intersection_eq_span :
   exact forall_natCast_mul_eq_iff_mem_span_div_gcd (fun i ↦ (T.multiplicity i : ℕ))
     ⟨Classical.choice inferInstance, (T.multiplicity _).ne_zero⟩ v
 
-/-- When the multiplicities of `T` are coprime (`gcd = 1`), the kernel of
-`T.intersection.vecMulLinear` is spanned over `ℤ` by the multiplicity vector `i ↦ mᵢ`. -/
+/-- When the multiplicities of {lean}`T` are coprime ($`\gcd = 1`), the kernel of
+{lean}`T.intersection.vecMulLinear` is spanned over $`\mathbb{Z}` by the multiplicity vector
+$`i \mapsto m_i`. -/
 theorem ker_vecMulLinear_intersection_eq_span_of_gcd_eq_one
     (hgcd : Finset.univ.gcd (fun i : T.Component ↦ (T.multiplicity i : ℕ)) = 1) :
     LinearMap.ker T.intersection.vecMulLinear =
       Submodule.span ℤ {fun i ↦ (T.multiplicity i : ℤ)} := by
   simpa only [hgcd, Nat.div_one] using T.ker_vecMulLinear_intersection_eq_span
 
-/-- The kernel of the intersection matrix of a numerical type has rank one over `ℤ`. -/
+/-- The kernel of the intersection matrix of a numerical type has rank one over $`\mathbb{Z}`. -/
 theorem finrank_ker_vecMulLinear_intersection :
     Module.finrank ℤ (LinearMap.ker T.intersection.vecMulLinear) = 1 := by
   have hle : Module.finrank ℤ (LinearMap.ker T.intersection.vecMulLinear) ≤ 1 := by
@@ -201,7 +207,7 @@ theorem finrank_ker_vecMulLinear_intersection :
     Module.finrank_pos_iff_exists_ne_zero.mpr ⟨_, hm_ne⟩
   omega
 
-/-- The Picard group of a numerical type has rank one over `ℤ`. -/
+/-- The Picard group of a numerical type has rank one over $`\mathbb{Z}`. -/
 theorem finrank_pic : Module.finrank ℤ T.Pic = 1 := by
   have hker_weighted : LinearMap.ker T.weightedIntersection.vecMulLinear =
       LinearMap.ker T.intersection.vecMulLinear := by

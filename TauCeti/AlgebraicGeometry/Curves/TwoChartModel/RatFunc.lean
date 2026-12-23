@@ -8,17 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.FiniteChart
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 
+set_option doc.verso true
+
 /-!
 # The finite chart of the rational function field model
 
-The functions in `k(X)` regular at every place where `X` is regular are exactly the
-polynomials in `X`. Thus the finite chart of the two-chart model of `k(X)` is the usual
+The functions in $`k(X)` regular at every place where $`X` is regular are exactly the
+polynomials in $`X`. Thus the finite chart of the two-chart model of $`k(X)` is the usual
 affine line. This identification is the base chart for the finite normalization map
 from the two-chart model of a function field to the rational model.
 
-The mathematical input is the classification of the places of `k(X)` and the criterion
+The mathematical input is the classification of the places of $`k(X)` and the criterion
 that a rational function regular at all finite places is a polynomial (Stichtenoth,
-*Algebraic Function Fields and Codes*, second edition, Section I.2).
+_Algebraic Function Fields and Codes_, second edition, Section I.2).
 -/
 
 public section
@@ -27,7 +29,7 @@ namespace TauCeti.AlgebraicGeometry.twoChartModel
 
 variable (k : Type*) [Field k]
 
-/-- Evaluation at `X` identifies the polynomial ring with the finite holomorphy chart
+/-- Evaluation at $`X` identifies the polynomial ring with the finite holomorphy chart
 of the rational function field. -/
 noncomputable def polynomialChartEquivRatFunc :
     Polynomial k ≃ₐ[k] (holomorphyRing
@@ -47,7 +49,7 @@ noncomputable def polynomialChartEquivRatFunc :
       refine ⟨p, Subtype.ext ?_⟩
       simpa only [coe_polynomialChartMap, RatFunc.aeval_X_left_eq_algebraMap] using hp⟩
 
-/-- On a polynomial, the finite-chart equivalence is evaluation in `k(X)`. -/
+/-- On a polynomial, the finite-chart equivalence is evaluation in $`k(X)`. -/
 @[simp] theorem coe_polynomialChartEquivRatFunc_apply (p : Polynomial k) :
     ((polynomialChartEquivRatFunc k p :
       holomorphyRing {P : Place k (RatFunc k) | (RatFunc.X : RatFunc k) ∈ P.integers}) :

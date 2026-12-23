@@ -9,24 +9,27 @@ public import TauCeti.AlgebraicGeometry.Curves.Node.SingularLocus
 public import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.PureRelativeDimension
 public import TauCeti.AlgebraicGeometry.Morphisms.Unramified.Basic
 import TauCeti.RingTheory.Node.Syntomic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nodal relative curves over an affine base
 
-A relative curve over `Spec R` is at worst nodal when it is syntomic of relative dimension one
-and its relative singular subscheme is unramified over `Spec R`. The singular subscheme is a
-closed subscheme and its structure morphism is locally of finite type, so this condition amounts
-to formal unramifiedness in the criterion.
+A relative curve over $`\operatorname{Spec} R` is at worst nodal when it is syntomic of relative
+dimension one and its relative singular subscheme is unramified over $`\operatorname{Spec} R`. The
+singular subscheme is a closed subscheme and its structure morphism is locally of finite type, so
+this condition amounts to formal unramifiedness in the criterion.
 
-The standard chart `xy = a` satisfies the criterion for every commutative ring and every
-smoothing parameter. In particular this includes the smooth charts where `a` is a unit.
+The standard chart $`xy = a` satisfies the criterion for every commutative ring and every
+smoothing parameter. In particular this includes the smooth charts where $`a` is a unit.
 
 Smooth relative curves satisfy the same criterion: their singular subscheme is empty.
 
 ## Main result
 
-* `AffineAtWorstNodalOfRelativeDimensionOne.of_smooth`: smooth morphisms of relative dimension one
-  over an affine base are at worst nodal.
+* {forward (full := TauCeti.AlgebraicGeometry.AffineAtWorstNodalOfRelativeDimensionOne.of_smooth)}`AffineAtWorstNodalOfRelativeDimensionOne.of_smooth`:
+  smooth morphisms of relative dimension one over an affine base are at worst nodal.
 
 ## References
 
@@ -149,7 +152,7 @@ theorem AffineAtWorstNodalOfRelativeDimensionOne.of_smooth
   refine ⟨inferInstance, ?_⟩
   exact smooth_unramified_singularLocus (R := R) (X := X)
 
-/-- The local model `xy = a` is a nodal relative curve over `Spec R`. -/
+/-- The local model $`xy = a` is a nodal relative curve over $`\operatorname{Spec} R`. -/
 theorem _root_.TauCeti.NodeAlgebra.affineAtWorstNodalOfRelativeDimensionOne (a : R) :
     AffineAtWorstNodalOfRelativeDimensionOne
       (Spec.map (CommRingCat.ofHom (algebraMap R (NodeAlgebra R a)))) := by

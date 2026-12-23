@@ -7,60 +7,67 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-decorated dual graphs of stable maps
 
 The dual graph of a prestable map carries, in addition to the genera, nodes, and markings of its
 source curve, the degree of the map on each irreducible component. This file packages those
-component degrees as `TauCeti.DualGraph.DegreeDecoration` and develops the numerical stability
-criterion.
+component degrees as {forward}`TauCeti.DualGraph.DegreeDecoration` and develops the numerical
+stability criterion.
 
 For degrees measured by an ample polarization, a component has degree zero exactly when it is
 contracted by the map, so it must have positive log-canonical degree. Positive-degree components
-impose no stability condition. Equivalently, every vertex has positive **weighted log-canonical
-degree**
+impose no stability condition. Equivalently, every vertex has positive *weighted log-canonical
+degree*
 
-`2g(v) - 2 + val(v) + n(v) + 3d(v)`.
+$`2g(v) - 2 + \operatorname{val}(v) + n(v) + 3d(v)`.
 
-Summing over the graph gives `2g - 2 + n + 3d`, where `d` is the total degree. In particular, a
+Summing over the graph gives $`2g - 2 + n + 3d`, where $`d` is the total degree. In particular, a
 stable degree-decorated graph lies in the corresponding stable range. The stability condition
 depends only on which components have degree zero; this is the combinatorial reason it is
 independent of the chosen ample polarization.
 
-Counting instead the number `a` of components of positive degree bounds the size of a stable
-decorated graph: every degree-zero component has log-canonical degree at least `1` and every other
-component at least `-2`. These bounds do not involve the degrees themselves, so they also apply to
-stable maps into a symplectic manifold, decorated by `1` on the nonconstant components.
+Counting instead the number $`a` of components of positive degree bounds the size of a stable
+decorated graph: every degree-zero component has log-canonical degree at least $`1` and every other
+component at least $`-2`. These bounds do not involve the degrees themselves, so they also apply to
+stable maps into a symplectic manifold, decorated by $`1` on the nonconstant components.
 
 ## Main definitions
 
-* `TauCeti.DualGraph.DegreeDecoration`: component degrees on a dual graph.
-* `TauCeti.DualGraph.DegreeDecoration.totalDegree`: the sum of the component degrees.
-* `TauCeti.DualGraph.DegreeDecoration.weightedLogCanonicalDegree`: the value
-  `2g(v) - 2 + val(v) + n(v) + 3d(v)` at a vertex.
-* `TauCeti.DualGraph.DegreeDecoration.IsStable`: the stable-map component criterion.
+* {forward}`TauCeti.DualGraph.DegreeDecoration`: component degrees on a dual graph.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.totalDegree`: the sum of the component degrees.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.weightedLogCanonicalDegree`: the value
+  $`2g(v) - 2 + \operatorname{val}(v) + n(v) + 3d(v)` at a vertex.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.IsStable`: the stable-map component criterion.
 
 ## Main results
 
-* `TauCeti.DualGraph.DegreeDecoration.isStable_iff_weightedLogCanonicalDegree_pos`: the
+* {forward}`TauCeti.DualGraph.DegreeDecoration.isStable_iff_weightedLogCanonicalDegree_pos`: the
   contracted-component criterion is equivalent to positivity of every weighted degree.
-* `TauCeti.DualGraph.DegreeDecoration.sum_weightedLogCanonicalDegree`: the weighted degrees sum
-  to `2g - 2 + n + 3d`.
-* `IsStable.two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_totalDegree_pos` (in
-  `TauCeti.DualGraph.DegreeDecoration`): the numerical stable range `2g - 2 + n + 3d > 0`.
-* `TauCeti.DualGraph.DegreeDecoration.isStable_congr`: stability depends only on the degree-zero
-  components.
-* `IsStable.card_filter_componentDegree_eq_zero_le`, `IsStable.card_vertex_le` and
-  `IsStable.card_edge_le` (in `TauCeti.DualGraph.DegreeDecoration`): with `a` components of
-  positive degree, a stable decorated graph has at most `2g - 2 + n + 2a` components of degree
-  zero, `2g - 2 + n + 3a` vertices and `3g - 3 + n + 3a` edges.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.sum_weightedLogCanonicalDegree`: the weighted degrees
+  sum to $`2g - 2 + n + 3d`.
+* {forward (full := TauCeti.DualGraph.DegreeDecoration.IsStable.two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_totalDegree_pos)}`IsStable.two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_totalDegree_pos`
+  (in {forward}`TauCeti.DualGraph.DegreeDecoration`): the numerical stable range
+  $`2g - 2 + n + 3d > 0`.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.isStable_congr`: stability depends only on the
+  degree-zero components.
+* {forward (full := TauCeti.DualGraph.DegreeDecoration.IsStable.card_filter_componentDegree_eq_zero_le)}`IsStable.card_filter_componentDegree_eq_zero_le`,
+  {forward (full := TauCeti.DualGraph.DegreeDecoration.IsStable.card_vertex_le)}`IsStable.card_vertex_le`
+  and
+  {forward (full := TauCeti.DualGraph.DegreeDecoration.IsStable.card_edge_le)}`IsStable.card_edge_le`
+  (in {forward}`TauCeti.DualGraph.DegreeDecoration`): with $`a` components of positive degree, a
+  stable decorated graph has at most $`2g - 2 + n + 2a` components of degree zero,
+  $`2g - 2 + n + 3a` vertices and $`3g - 3 + n + 3a` edges.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov--Witten invariants*, Duke Math. J.
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov--Witten invariants_, Duke Math. J.
   85 (1996), 1--60, Section 2.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, Proc. Sympos.
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, Proc. Sympos.
   Pure Math. 62 (1997), Part 2, 45--96, Section 1.
 -/
 
@@ -78,8 +85,9 @@ variable {ι : Type v} (G : DualGraph.{u} ι)
 
 /-- A decoration of a dual graph by the nonnegative degree of the map on each component.
 
-For a map to a projective target with a chosen ample invertible sheaf, `componentDegree v` is the
-degree of its pullback to the normalized component represented by `v`. -/
+For a map to a projective target with a chosen ample invertible sheaf,
+{forward_lean (ns := TauCeti.DualGraph.DegreeDecoration.IsStable)}`componentDegree v` is the degree
+of its pullback to the normalized component represented by $`v`. -/
 @[ext]
 structure DegreeDecoration where
   /-- The degree of the map on each component. -/
@@ -106,7 +114,7 @@ theorem componentDegree_le_totalDegree (v : G.Vertex) : D.componentDegree v ≤ 
   single_le_sum (fun w _ ↦ Nat.zero_le (D.componentDegree w)) (mem_univ v)
 
 /-- The weighted log-canonical degree at a vertex:
-`2g(v) - 2 + val(v) + n(v) + 3d(v)`. -/
+$`2g(v) - 2 + \operatorname{val}(v) + n(v) + 3d(v)`. -/
 def weightedLogCanonicalDegree [Fintype ι] (v : G.Vertex) : ℤ :=
   G.logCanonicalDegree v + 3 * (D.componentDegree v : ℤ)
 
@@ -144,7 +152,7 @@ theorem weightedLogCanonicalDegree_eq_of_componentDegree_eq_zero [Fintype ι] {v
   simp [weightedLogCanonicalDegree_def, hv]
 
 /-- The contracted-component stability criterion is equivalent to positivity of
-`2g(v) - 2 + val(v) + n(v) + 3d(v)` at every vertex. -/
+$`2g(v) - 2 + \operatorname{val}(v) + n(v) + 3d(v)` at every vertex. -/
 theorem isStable_iff_weightedLogCanonicalDegree_pos [Fintype ι] :
     D.IsStable ↔ ∀ v, 0 < D.weightedLogCanonicalDegree v := by
   constructor
@@ -155,7 +163,7 @@ theorem isStable_iff_weightedLogCanonicalDegree_pos [Fintype ι] :
   · intro hD v hv
     simpa [weightedLogCanonicalDegree_def, hv] using hD v
 
-/-- The weighted log-canonical degrees add up to `2g - 2 + n + 3d`. -/
+/-- The weighted log-canonical degrees add up to $`2g - 2 + n + 3d`. -/
 theorem sum_weightedLogCanonicalDegree [Fintype ι] :
     ∑ v, D.weightedLogCanonicalDegree v =
       2 * G.arithmeticGenus - 2 + Fintype.card ι + 3 * D.totalDegree := by
@@ -271,7 +279,7 @@ theorem isStable_smul_iff [Fintype ι] {m : ℕ} (hm : 0 < m) :
   (m • D).isStable_congr (D' := D) fun v ↦ by
     simp [Nat.ne_of_gt hm]
 
-/-- A stable decorated dual graph satisfies `2g - 2 + n + 3d > 0`. -/
+/-- A stable decorated dual graph satisfies $`2g - 2 + n + 3d > 0`. -/
 theorem IsStable.two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_totalDegree_pos [Fintype ι]
     (hD : D.IsStable) :
     0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι + 3 * D.totalDegree := by
@@ -290,11 +298,11 @@ theorem card_filter_componentDegree_ne_zero_le_totalDegree :
       sum_le_sum fun v hv ↦ Nat.one_le_iff_ne_zero.mpr (mem_filter.mp hv).2
     _ ≤ D.totalDegree := sum_le_sum_of_subset (filter_subset _ _)
 
-/-- **The ghost bound.** A stable decorated graph of arithmetic genus `g` with `n` markings and
-`a` components of positive degree has at most `2g - 2 + n + 2a` components of degree zero.
+/-- *The ghost bound.* A stable decorated graph of arithmetic genus $`g` with $`n` markings and
+$`a` components of positive degree has at most $`2g - 2 + n + 2a` components of degree zero.
 
-Every degree-zero component has log-canonical degree at least `1` and every other component at
-least `-2`, and the log-canonical degrees add up to `2g - 2 + n`. -/
+Every degree-zero component has log-canonical degree at least $`1` and every other component at
+least $`-2`, and the log-canonical degrees add up to $`2g - 2 + n`. -/
 theorem IsStable.card_filter_componentDegree_eq_zero_le [Fintype ι] (hD : D.IsStable) :
     (#{v | D.componentDegree v = 0} : ℤ) ≤
       2 * G.arithmeticGenus - 2 + Fintype.card ι + 2 * #{v | D.componentDegree v ≠ 0} := by
@@ -308,9 +316,9 @@ theorem IsStable.card_filter_componentDegree_eq_zero_le [Fintype ι] (hD : D.IsS
   simp only [nsmul_eq_mul, mul_one] at h₀ h₁
   linarith
 
-/-- A stable decorated graph of arithmetic genus `g` with `n` markings and `a` components of
-positive degree has at most `2g - 2 + n + 3a` vertices. For the zero decoration this is
-`TauCeti.DualGraph.IsStable.card_vertex_le`. -/
+/-- A stable decorated graph of arithmetic genus $`g` with $`n` markings and $`a` components of
+positive degree has at most $`2g - 2 + n + 3a` vertices. For the zero decoration this is
+{name}`TauCeti.DualGraph.IsStable.card_vertex_le`. -/
 theorem IsStable.card_vertex_le [Fintype ι] (hD : D.IsStable) :
     (Fintype.card G.Vertex : ℤ) ≤
       2 * G.arithmeticGenus - 2 + Fintype.card ι + 3 * #{v | D.componentDegree v ≠ 0} := by
@@ -319,9 +327,9 @@ theorem IsStable.card_vertex_le [Fintype ι] (hD : D.IsStable) :
   have := hD.card_filter_componentDegree_eq_zero_le
   omega
 
-/-- A stable decorated graph of arithmetic genus `g` with `n` markings and `a` components of
-positive degree has at most `3g - 3 + n + 3a` edges. For the zero decoration this is
-`TauCeti.DualGraph.IsStable.card_edge_le`. -/
+/-- A stable decorated graph of arithmetic genus $`g` with $`n` markings and $`a` components of
+positive degree has at most $`3g - 3 + n + 3a` edges. For the zero decoration this is
+{name}`TauCeti.DualGraph.IsStable.card_edge_le`. -/
 theorem IsStable.card_edge_le [Fintype ι] (hD : D.IsStable) :
     (Fintype.card G.Edge : ℤ) ≤
       3 * G.arithmeticGenus - 3 + Fintype.card ι + 3 * #{v | D.componentDegree v ≠ 0} := by
@@ -331,9 +339,9 @@ theorem IsStable.card_edge_le [Fintype ι] (hD : D.IsStable) :
 
 namespace IsStable
 
-/-- A stable decorated graph satisfies `2g - 2 + n + 3a > 0`, where `a` is the number of
-components of positive degree. Since `a` is at most the total degree, this sharpens
-`IsStable.two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_totalDegree_pos`. -/
+/-- A stable decorated graph satisfies $`2g - 2 + n + 3a > 0`, where $`a` is the number of
+components of positive degree. Since $`a` is at most the total degree, this sharpens
+{name}`IsStable.two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_totalDegree_pos`. -/
 theorem
     two_mul_arithmeticGenus_sub_two_add_card_add_three_mul_card_filter_componentDegree_ne_zero_pos
     [Fintype ι] (hD : D.IsStable) :

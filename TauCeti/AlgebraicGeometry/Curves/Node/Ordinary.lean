@@ -13,53 +13,58 @@ import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.PureRelativeDimension
 import TauCeti.RingTheory.Etale.Field
 import TauCeti.RingTheory.Node.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves with only ordinary nodes
 
-Let `X` be a scheme over a field `F`. A point `x` of `X` is an **ordinary node or smooth point**
-(`TauCeti.AlgebraicGeometry.IsOrdinaryNodeOrSmoothAt`) if it lies in the image of an étale
-neighbourhood `U ⟶ X` that admits an étale morphism over `F` to the split node chart
-`Spec F[u, v] ⧸ (uv)`. Smooth points of a curve have such charts. The étale neighbourhood may
-enlarge the residue field, so the two branches at a node need not be defined over its residue
-field: for a finite separable extension `L` of `F`, `Spec L[u, v] ⧸ (uv) ⟶ Spec F[u, v] ⧸ (uv)` is
-étale, so the origin of `u² + v² = 0` over `ℝ` is an ordinary node through
-`Spec ℂ[u, v] ⧸ (u² + v²) ≅ Spec ℂ[u, v] ⧸ (uv)`. Over a separably closed field, the nodes are
-split.
+Let $`X` be a scheme over a field $`F`. A point $`x` of $`X` is an *ordinary node or smooth point*
+({forward}`TauCeti.AlgebraicGeometry.IsOrdinaryNodeOrSmoothAt`) if it lies in the image of an étale
+neighbourhood $`U \longrightarrow X` that admits an étale morphism over $`F` to the split node chart
+$`\operatorname{Spec} F[u, v] / (uv)`. Smooth points of a curve have such charts. The étale
+neighbourhood may enlarge the residue field, so the two branches at a node need not be defined over
+its residue field: for a finite separable extension $`L` of $`F`,
+$`\operatorname{Spec} L[u, v] / (uv) \longrightarrow \operatorname{Spec} F[u, v] / (uv)` is étale,
+so the origin of $`u^2 + v^2 = 0` over $`\mathbb{R}` is an ordinary node through
+$`\operatorname{Spec} \mathbb{C}[u, v] / (u^2 + v^2) \cong \operatorname{Spec} \mathbb{C}[u, v] / (uv)`.
+Over a separably closed field, the nodes are split.
 
-This file shows that a scheme over `F` is at worst nodal of relative dimension one exactly when
+This file shows that a scheme over $`F` is at worst nodal of relative dimension one exactly when
 each of its points is an ordinary node or a smooth point. The proof of the converse constructs the
-chart at a singular point `x` after a finite separable extension of `F` depending on `x`, and then
-descends it to `F` (`TauCeti.AlgebraicGeometry.IsOrdinaryNodeOrSmoothAt.of_pullback_fst`). The
-file also records the criteria in these terms: with finite separable extensions at each point, or
-only at the points outside the smooth locus, and after base change to any field extension of `F`,
-for instance an algebraic closure.
+chart at a singular point $`x` after a finite separable extension of $`F` depending on $`x`, and
+then descends it to $`F`
+({forward}`TauCeti.AlgebraicGeometry.IsOrdinaryNodeOrSmoothAt.of_pullback_fst`). The file also
+records the criteria in these terms: with finite separable extensions at each point, or only at the
+points outside the smooth locus, and after base change to any field extension of $`F`, for instance
+an algebraic closure.
 
 The chart construction uses the étale local normal form of a nodal curve
-(`AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_of_notMem_smoothLocus`): at a non-smooth
-point the chart is `uv = h` over an étale `F`-algebra `R'`, and `h` vanishes in the residue field
-of `R'` at the point below, which is a finite separable extension of `F`.
+({name}`AlgebraicGeometry.Scheme.exists_etale_nodeAlgebra_of_notMem_smoothLocus`): at a non-smooth
+point the chart is $`uv = h` over an étale $`F`-algebra $`R'`, and $`h` vanishes in the residue
+field of $`R'` at the point below, which is a finite separable extension of $`F`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.IsOrdinaryNodeOrSmoothAt`: a point is an ordinary node or a smooth
-  point of a scheme over a field.
+* {forward}`TauCeti.AlgebraicGeometry.IsOrdinaryNodeOrSmoothAt`: a point is an ordinary node or a
+  smooth point of a scheme over a field.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isOrdinaryNodeOrSmoothAt_of_mem_smoothLocus`: points of the smooth
-  locus of a curve are smooth points.
-* `TauCeti.AlgebraicGeometry.IsOrdinaryNodeOrSmoothAt.of_pullback_fst`: ordinary node charts
-  descend along étale field extensions.
-* `atWorstNodalOfRelativeDimensionOne_iff_forall_isOrdinaryNodeOrSmoothAt`:
+* {forward}`TauCeti.AlgebraicGeometry.isOrdinaryNodeOrSmoothAt_of_mem_smoothLocus`: points of the
+  smooth locus of a curve are smooth points.
+* {forward}`TauCeti.AlgebraicGeometry.IsOrdinaryNodeOrSmoothAt.of_pullback_fst`: ordinary node
+  charts descend along étale field extensions.
+* {forward (full := TauCeti.AlgebraicGeometry.atWorstNodalOfRelativeDimensionOne_iff_forall_isOrdinaryNodeOrSmoothAt)}`atWorstNodalOfRelativeDimensionOne_iff_forall_isOrdinaryNodeOrSmoothAt`:
   a scheme over a field is at worst nodal exactly when all its points are ordinary nodes or smooth
   points.
-* `atWorstNodalOfRelativeDimensionOne_iff_forall_exists_isSeparable`: the same with a point above
-  each point after a finite separable extension.
-* `atWorstNodalOfRelativeDimensionOne_iff_forall_notMem_smoothLocus_exists_isSeparable`: for a
-  curve, the same with extensions only at the points outside the smooth locus.
-* `atWorstNodalOfRelativeDimensionOne_iff_forall_baseChange_isOrdinaryNodeOrSmoothAt`: the same
-  after base change to any field extension, for instance an algebraic closure.
+* {forward (full := TauCeti.AlgebraicGeometry.atWorstNodalOfRelativeDimensionOne_iff_forall_exists_isSeparable)}`atWorstNodalOfRelativeDimensionOne_iff_forall_exists_isSeparable`:
+  the same with a point above each point after a finite separable extension.
+* {forward (full := TauCeti.AlgebraicGeometry.atWorstNodalOfRelativeDimensionOne_iff_forall_notMem_smoothLocus_exists_isSeparable)}`atWorstNodalOfRelativeDimensionOne_iff_forall_notMem_smoothLocus_exists_isSeparable`:
+  for a curve, the same with extensions only at the points outside the smooth locus.
+* {forward (full := TauCeti.AlgebraicGeometry.atWorstNodalOfRelativeDimensionOne_iff_forall_baseChange_isOrdinaryNodeOrSmoothAt)}`atWorstNodalOfRelativeDimensionOne_iff_forall_baseChange_isOrdinaryNodeOrSmoothAt`:
+  the same after base change to any field extension, for instance an algebraic closure.
 
 ## References
 
@@ -81,18 +86,20 @@ universe u
 
 variable {F : Type u} [Field F] {X : Scheme.{u}}
 
-/-- A point `x` of a scheme `X` over a field `F` is an **ordinary node or a smooth point** if some
-étale neighbourhood of `x` is étale over the split node chart `Spec F[u, v] ⧸ (uv)` compatibly
-with the maps to `Spec F`. The neighbourhood may enlarge the residue field of `x`, so the branches
-at a node need not be defined over it. -/
+/-- A point {lean}`x` of a scheme {lean}`X` over a field {lean}`F` is an *ordinary node or a smooth
+point* if some étale neighbourhood of {lean}`x` is étale over the split node chart
+$`\operatorname{Spec} F[u, v] / (uv)` compatibly with the maps to $`\operatorname{Spec} F`. The
+neighbourhood may enlarge the residue field of {lean}`x`, so the branches at a node need not be
+defined over it. -/
 def IsOrdinaryNodeOrSmoothAt (f : X ⟶ Spec (.of F)) (x : X) : Prop :=
   ∃ (U : Scheme.{u}) (e : U ⟶ X) (c : U ⟶ Spec (.of (NodeAlgebra F 0))),
     Etale e ∧ Etale c ∧ x ∈ Set.range e ∧ c ≫ Spec.algebraMap F (NodeAlgebra F 0) = e ≫ f
 
-/-- Unfolding `IsOrdinaryNodeOrSmoothAt`: a point is an ordinary node or a smooth point exactly
-when it lies in the image of an étale morphism `e : U ⟶ X` admitting an étale morphism
-`c : U ⟶ Spec F[u, v] ⧸ (uv)` over `F`. This characterization makes the chart data accessible
-to importing modules while keeping the definition's body unexposed. -/
+/-- Unfolding {name}`IsOrdinaryNodeOrSmoothAt`: a point is an ordinary node or a smooth point
+exactly when it lies in the image of an étale morphism $`e : U \longrightarrow X` admitting an étale
+morphism $`c : U \longrightarrow \operatorname{Spec} F[u, v] / (uv)` over {lean}`F`. This
+characterization makes the chart data accessible to importing modules while keeping the definition's
+body unexposed. -/
 theorem isOrdinaryNodeOrSmoothAt_def (f : X ⟶ Spec (.of F)) (x : X) :
     IsOrdinaryNodeOrSmoothAt f x ↔
       ∃ (U : Scheme.{u}) (e : U ⟶ X) (c : U ⟶ Spec (.of (NodeAlgebra F 0))),
@@ -100,7 +107,7 @@ theorem isOrdinaryNodeOrSmoothAt_def (f : X ⟶ Spec (.of F)) (x : X) :
           c ≫ Spec.algebraMap F (NodeAlgebra F 0) = e ≫ f :=
   Iff.rfl
 
-/-- The image of an ordinary node or smooth point under an étale morphism over `F` is an
+/-- The image of an ordinary node or smooth point under an étale morphism over {lean}`F` is an
 ordinary node or a smooth point. -/
 theorem IsOrdinaryNodeOrSmoothAt.of_comp {X' : Scheme.{u}} {φ : X' ⟶ X} [Etale φ]
     {f : X ⟶ Spec (.of F)} {x : X'} (h : IsOrdinaryNodeOrSmoothAt (φ ≫ f) x) :
@@ -120,8 +127,8 @@ theorem isOrdinaryNodeOrSmoothAt_of_mem_smoothLocus (f : X ⟶ Spec (.of F))
     X.exists_etale_nodeAlgebra_zero_of_mem_smoothLocus (R := F) hx
   exact ⟨_, g, ψ, hg, hψ, ⟨y, hgy⟩, hbase.symm⟩
 
-/-- After any field extension `F ⟶ L`, a point of the base change lying over a point of the
-smooth locus is a smooth point, hence an ordinary node or a smooth point. -/
+/-- After any field extension $`F \longrightarrow L`, a point of the base change lying over a point
+of the smooth locus is a smooth point, hence an ordinary node or a smooth point. -/
 theorem isOrdinaryNodeOrSmoothAt_pullback_fst_of_mem_smoothLocus (L : Type u) [Field L]
     [Algebra F L] (f : X ⟶ Spec (.of F)) [LocallyOfFinitePresentation f]
     [PureRelativeDimension 1 f] {y : ↥(pullback (Spec.algebraMap F L) f)}
@@ -158,9 +165,9 @@ theorem AtWorstNodalOfRelativeDimensionOne.of_isOrdinaryNodeOrSmoothAt (f : X �
   choose U e he hx hU using fun x ↦ (h x).exists_etale
   exact AtWorstNodalOfRelativeDimensionOne.of_etale_cover f e (fun x ↦ ⟨x, hx x⟩) hU
 
-/-- A scheme over a field `F` is at worst nodal of relative dimension one if, after some field
-extension `F ⟶ L`, all points of its base change are ordinary nodes or smooth points. For
-instance `L` may be an algebraic closure of `F`. -/
+/-- A scheme over a field {lean}`F` is at worst nodal of relative dimension one if, after some field
+extension $`F \longrightarrow L`, all points of its base change are ordinary nodes or smooth points.
+For instance {lean}`L` may be an algebraic closure of {lean}`F`. -/
 theorem AtWorstNodalOfRelativeDimensionOne.of_baseChange_isOrdinaryNodeOrSmoothAt
     (L : Type u) [Field L] [Algebra F L] (f : X ⟶ Spec (.of F))
     (h : ∀ x, IsOrdinaryNodeOrSmoothAt (pullback.fst (Spec.algebraMap F L) f) x) :
@@ -173,9 +180,9 @@ theorem AtWorstNodalOfRelativeDimensionOne.of_baseChange_isOrdinaryNodeOrSmoothA
   exact MorphismProperty.of_pullback_fst_of_descendsAlong hL
     (AtWorstNodalOfRelativeDimensionOne.of_isOrdinaryNodeOrSmoothAt _ h)
 
-/-- A scheme over a field `F` is at worst nodal of relative dimension one if each point `x` has,
-after some finite separable extension `F ⟶ L` depending on `x`, a point above it in the base
-change that is an ordinary node or a smooth point. -/
+/-- A scheme over a field {lean}`F` is at worst nodal of relative dimension one if each point $`x`
+has, after some finite separable extension $`F \longrightarrow L` depending on $`x`, a point above
+it in the base change that is an ordinary node or a smooth point. -/
 private theorem AtWorstNodalOfRelativeDimensionOne.of_forall_exists_isSeparable
     (f : X ⟶ Spec (.of F))
     (h : ∀ x, ∃ (L : Type u) (_ : Field L) (_ : Algebra F L) (_ : FiniteDimensional F L)
@@ -192,9 +199,10 @@ private theorem AtWorstNodalOfRelativeDimensionOne.of_forall_exists_isSeparable
   · rw [Category.assoc, ← pullback.condition, ← Category.assoc]
     exact (hU x).comp_specAlgebraMap (R := F)
 
-/-- Base change of an étale chart of the node `uv = h` over `R'` along an étale map `R' → L`:
-the fibre product `Spec T ×_{Spec R'} Spec L` is étale over the node chart `uv = h` over `L`,
-compatibly with the projections to `Spec L`. -/
+/-- Base change of an étale chart of the node $`uv = h` over {lean}`R'` along an étale map
+$`R' \to L`: the fibre product
+$`\operatorname{Spec} T \times_{\operatorname{Spec} R'} \operatorname{Spec} L` is étale over the
+node chart $`uv = h` over {lean}`L`, compatibly with the projections to $`\operatorname{Spec} L`. -/
 private theorem exists_etale_nodeAlgebra_pullback {R' T L : Type u} [CommRing R'] [CommRing T]
     [Field L] [Algebra R' L] [Algebra.Etale R' L] {h : R'}
     (ψ : Spec (.of T) ⟶ Spec (.of (NodeAlgebra R' h))) [Etale ψ] :
@@ -223,11 +231,13 @@ private theorem exists_etale_nodeAlgebra_pullback {R' T L : Type u} [CommRing R'
   simp only [Spec.algebraMap, Category.assoc, ← Spec.map_comp, hr, pullbackSpecIso_hom_fst']
   exact (pullback.lift_fst _ _ _).trans (Category.comp_id _)
 
-/-- The chart construction behind the converse criteria. Let `g : Spec T ⟶ X` and
-`ψ : Spec T ⟶ Spec R'[u, v] ⧸ (uv - h)` be étale, over an étale `F`-algebra `R'`, and let
-`χ : R' →ₐ[F] L` be a map to an étale field extension of `F` whose kernel is the prime of `R'`
-below `ψ y` and which kills `h`. Base changing the chart along `χ` gives an étale chart of
-`X_L` over `Spec L[u, v] ⧸ (uv)` through a point above `g y`. -/
+/-- The chart construction behind the converse criteria. Let
+$`g : \operatorname{Spec} T \longrightarrow X` and
+$`\psi : \operatorname{Spec} T \longrightarrow \operatorname{Spec} R'[u, v] / (uv - h)` be étale,
+over an étale {lean}`F`-algebra {lean}`R'`, and let {lean}`χ : R' →ₐ[F] L` be a map to an étale
+field extension of {lean}`F` whose kernel is the prime of {lean}`R'` below {lean}`ψ y` and which
+kills {lean}`h`. Base changing the chart along {lean}`χ` gives an étale chart of $`X_L` over
+$`\operatorname{Spec} L[u, v] / (uv)` through a point above {lean}`g y`. -/
 private theorem exists_isOrdinaryNodeOrSmoothAt_pullback_of_chart (f : X ⟶ Spec (.of F))
     {R' T : Type u} [CommRing R'] [CommRing T] [Algebra F R'] [Algebra.Etale F R'] {h : R'}
     (g : Spec (.of T) ⟶ X) (ψ : Spec (.of T) ⟶ Spec (.of (NodeAlgebra R' h))) [Etale g]
@@ -268,10 +278,10 @@ private theorem exists_isOrdinaryNodeOrSmoothAt_pullback_of_chart (f : X ⟶ Spe
   · rw [← Scheme.Hom.comp_apply, pullback.lift_snd, Scheme.Hom.comp_apply, hz]
   · rw [hce, pullback.lift_fst]
 
-/-- The residue fields at the nodes of a nodal curve. At a point `x` outside the smooth locus of
-a nodal curve over a field `F`, there are a finite separable extension `K` of `F` (the residue
-field of the chart below `x`) and a point above `x` in the base change to `K` that is an ordinary
-node or a smooth point. -/
+/-- The residue fields at the nodes of a nodal curve. At a point {lean}`x` outside the smooth locus
+of a nodal curve over a field {lean}`F`, there are a finite separable extension $`K` of {lean}`F`
+(the residue field of the chart below {lean}`x`) and a point above {lean}`x` in the base change to
+$`K` that is an ordinary node or a smooth point. -/
 private theorem AtWorstNodalOfRelativeDimensionOne.exists_isSeparable_of_notMem_smoothLocus
     {f : X ⟶ Spec (.of F)} (hf : AtWorstNodalOfRelativeDimensionOne f) {x : X}
     (hx : letI := hf.syntomic; x ∉ f.smoothLocus) :
@@ -297,8 +307,8 @@ private theorem AtWorstNodalOfRelativeDimensionOne.exists_isSeparable_of_notMem_
     (Ideal.Quotient.mkₐ F p) hχ (by simp [Ideal.Quotient.eq_zero_iff_mem.mpr hh])
   exact ⟨R' ⧸ p, _, _, inferInstance, inferInstance, z, hz.trans hgy, hzo⟩
 
-/-- A point of the smooth locus of a curve over `F` is itself a smooth point of the base change
-along the trivial extension `F = F`. -/
+/-- A point of the smooth locus of a curve over {lean}`F` is itself a smooth point of the base
+change along the trivial extension $`F = F`. -/
 private theorem exists_isSeparable_of_mem_smoothLocus (f : X ⟶ Spec (.of F))
     [LocallyOfFinitePresentation f] [PureRelativeDimension 1 f] {x : X}
     (hx : x ∈ f.smoothLocus) :
@@ -312,11 +322,11 @@ private theorem exists_isSeparable_of_mem_smoothLocus (f : X ⟶ Spec (.of F))
   exact ⟨F, inferInstance, inferInstance, inferInstance, inferInstance, y, hy,
     isOrdinaryNodeOrSmoothAt_pullback_fst_of_mem_smoothLocus F f (hy ▸ hx)⟩
 
-/-- At each point `x` of a nodal curve over a field `F` there are a finite separable extension `L`
-of `F` and a point above `x` in the base change to `L` that is an ordinary node or a smooth point.
-The extension can always be taken trivial
-(`AtWorstNodalOfRelativeDimensionOne.isOrdinaryNodeOrSmoothAt`); this is the form in which the
-chart at a singular point is constructed. -/
+/-- At each point {lean}`x` of a nodal curve over a field {lean}`F` there are a finite separable
+extension $`L` of {lean}`F` and a point above {lean}`x` in the base change to $`L` that is an
+ordinary node or a smooth point. The extension can always be taken trivial
+({forward}`AtWorstNodalOfRelativeDimensionOne.isOrdinaryNodeOrSmoothAt`); this is the form in which
+the chart at a singular point is constructed. -/
 theorem AtWorstNodalOfRelativeDimensionOne.exists_isSeparable_isOrdinaryNodeOrSmoothAt
     {f : X ⟶ Spec (.of F)} (hf : AtWorstNodalOfRelativeDimensionOne f) (x : X) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra F L) (_ : FiniteDimensional F L)
@@ -328,9 +338,11 @@ theorem AtWorstNodalOfRelativeDimensionOne.exists_isSeparable_isOrdinaryNodeOrSm
   · exact exists_isSeparable_of_mem_smoothLocus f hx
   · exact hf.exists_isSeparable_of_notMem_smoothLocus hx
 
-/-- Changing the coefficients of the split node chart along an étale field extension `F ⟶ L`
-gives an étale morphism `Spec L[u, v] ⧸ (uv) ⟶ Spec F[u, v] ⧸ (uv)` over `F`: it is the base
-change of `Spec L ⟶ Spec F`. -/
+/-- Changing the coefficients of the split node chart along an étale field extension
+$`F \longrightarrow L` gives an étale morphism
+$`\operatorname{Spec} L[u, v] / (uv) \longrightarrow \operatorname{Spec} F[u, v] / (uv)` over
+{lean}`F`: it is the base change of $`\operatorname{Spec} L \longrightarrow \operatorname{Spec} F`.
+-/
 private theorem exists_etale_nodeAlgebra_zero_baseChange (L : Type u) [Field L] [Algebra F L]
     [Algebra.Etale F L] :
     ∃ φ : Spec (.of (NodeAlgebra L (0 : L))) ⟶ Spec (.of (NodeAlgebra F (0 : F))), Etale φ ∧
@@ -357,10 +369,11 @@ private theorem exists_etale_nodeAlgebra_zero_baseChange (L : Type u) [Field L] 
       pullbackSpecIso_inv_fst'_assoc, ← Spec.map_comp, hr]
   rwa [map_zero] at H
 
-/-- **Ordinary node charts descend along étale field extensions.** If a point of the base change
-of `X` to an étale field extension `L` of `F` is an ordinary node or a smooth point over `L`, then
-so is its image in `X` over `F`: the chart over `Spec L[u, v] ⧸ (uv)` composes with the étale
-coefficient change to `Spec F[u, v] ⧸ (uv)`. -/
+/-- *Ordinary node charts descend along étale field extensions.* If a point of the base change of
+{lean}`X` to an étale field extension {lean}`L` of {lean}`F` is an ordinary node or a smooth point
+over {lean}`L`, then so is its image in {lean}`X` over {lean}`F`: the chart over
+$`\operatorname{Spec} L[u, v] / (uv)` composes with the étale coefficient change to
+$`\operatorname{Spec} F[u, v] / (uv)`. -/
 theorem IsOrdinaryNodeOrSmoothAt.of_pullback_fst (L : Type u) [Field L] [Algebra F L]
     [Algebra.Etale F L] {f : X ⟶ Spec (.of F)} {y : ↥(pullback (Spec.algebraMap F L) f)}
     (h : IsOrdinaryNodeOrSmoothAt (pullback.fst _ f) y) :
@@ -370,9 +383,9 @@ theorem IsOrdinaryNodeOrSmoothAt.of_pullback_fst (L : Type u) [Field L] [Algebra
   refine ⟨U, e ≫ pullback.snd _ f, c ≫ φ, inferInstance, inferInstance, ⟨u, rfl⟩, ?_⟩
   rw [Category.assoc, hφF, reassoc_of% hce, Category.assoc, pullback.condition]
 
-/-- **Every point of a nodal curve is an ordinary node or a smooth point.** Over any field `F`,
+/-- *Every point of a nodal curve is an ordinary node or a smooth point.* Over any field {lean}`F`,
 each point of a scheme at worst nodal of relative dimension one is an ordinary node or a smooth
-point in the étale-local sense of `IsOrdinaryNodeOrSmoothAt`, whose charts may enlarge residue
+point in the étale-local sense of {name}`IsOrdinaryNodeOrSmoothAt`, whose charts may enlarge residue
 fields. -/
 theorem AtWorstNodalOfRelativeDimensionOne.isOrdinaryNodeOrSmoothAt
     {f : X ⟶ Spec (.of F)} (hf : AtWorstNodalOfRelativeDimensionOne f) (x : X) :
@@ -381,7 +394,7 @@ theorem AtWorstNodalOfRelativeDimensionOne.isOrdinaryNodeOrSmoothAt
   have := Algebra.Etale.of_isSeparable F L
   exact hy.of_pullback_fst L
 
-/-- **The ordinary-node criterion.** A scheme over a field is at worst nodal of relative dimension
+/-- *The ordinary-node criterion.* A scheme over a field is at worst nodal of relative dimension
 one if and only if each of its points is an ordinary node or a smooth point. -/
 theorem atWorstNodalOfRelativeDimensionOne_iff_forall_isOrdinaryNodeOrSmoothAt
     (f : X ⟶ Spec (.of F)) :
@@ -389,10 +402,10 @@ theorem atWorstNodalOfRelativeDimensionOne_iff_forall_isOrdinaryNodeOrSmoothAt
   ⟨fun hf ↦ hf.isOrdinaryNodeOrSmoothAt,
     AtWorstNodalOfRelativeDimensionOne.of_isOrdinaryNodeOrSmoothAt f⟩
 
-/-- **The criterion with finite separable residue extensions.** A scheme over a field `F` is at
-worst nodal of relative dimension one if and only if each point `x` has, after some finite
-separable extension `F ⟶ L` depending on `x`, a point above it in the base change that is an
-ordinary node or a smooth point. -/
+/-- *The criterion with finite separable residue extensions.* A scheme over a field {lean}`F` is at
+worst nodal of relative dimension one if and only if each point $`x` has, after some finite
+separable extension $`F \longrightarrow L` depending on $`x`, a point above it in the base change
+that is an ordinary node or a smooth point. -/
 theorem atWorstNodalOfRelativeDimensionOne_iff_forall_exists_isSeparable (f : X ⟶ Spec (.of F)) :
     AtWorstNodalOfRelativeDimensionOne f ↔
       ∀ x, ∃ (L : Type u) (_ : Field L) (_ : Algebra F L) (_ : FiniteDimensional F L)
@@ -401,11 +414,11 @@ theorem atWorstNodalOfRelativeDimensionOne_iff_forall_exists_isSeparable (f : X 
   ⟨fun hf ↦ hf.exists_isSeparable_isOrdinaryNodeOrSmoothAt,
     AtWorstNodalOfRelativeDimensionOne.of_forall_exists_isSeparable f⟩
 
-/-- **The criterion with finite separable residue extensions at singular points.** A curve over a
-field `F`, locally of finite presentation and of pure relative dimension one, is at worst nodal if
-and only if each point outside its smooth locus has, after some finite separable extension
-`F ⟶ L` depending on the point, a point above it in the base change that is an ordinary node or a
-smooth point. -/
+/-- *The criterion with finite separable residue extensions at singular points.* A curve over a
+field {lean}`F`, locally of finite presentation and of pure relative dimension one, is at worst
+nodal if and only if each point outside its smooth locus has, after some finite separable extension
+$`F \longrightarrow L` depending on the point, a point above it in the base change that is an
+ordinary node or a smooth point. -/
 theorem atWorstNodalOfRelativeDimensionOne_iff_forall_notMem_smoothLocus_exists_isSeparable
     (f : X ⟶ Spec (.of F)) [LocallyOfFinitePresentation f] [PureRelativeDimension 1 f] :
     AtWorstNodalOfRelativeDimensionOne f ↔
@@ -419,9 +432,10 @@ theorem atWorstNodalOfRelativeDimensionOne_iff_forall_notMem_smoothLocus_exists_
   · exact exists_isSeparable_of_mem_smoothLocus f hx
   · exact h x hx
 
-/-- **The criterion after a field extension.** A scheme over a field `F` is at worst nodal of
-relative dimension one if and only if, for a field extension `L` of `F` such as an algebraic
-closure, every point of its base change to `L` is an ordinary node or a smooth point. -/
+/-- *The criterion after a field extension.* A scheme over a field {lean}`F` is at worst nodal of
+relative dimension one if and only if, for a field extension {lean}`L` of {lean}`F` such as an
+algebraic closure, every point of its base change to {lean}`L` is an ordinary node or a smooth
+point. -/
 theorem atWorstNodalOfRelativeDimensionOne_iff_forall_baseChange_isOrdinaryNodeOrSmoothAt
     (L : Type u) [Field L] [Algebra F L] (f : X ⟶ Spec (.of F)) :
     AtWorstNodalOfRelativeDimensionOne f ↔

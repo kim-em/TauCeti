@@ -11,15 +11,17 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Representable
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 import TauCeti.CategoryTheory.Yoneda
 
+set_option doc.verso true
+
 /-!
 # Adding relative effective Cartier divisors
 
 The product of the ideals defines addition on representing schemes of fixed-degree relative
-effective Cartier divisors. For a proper smooth relative curve, adding the graph of a point
-gives a morphism from
-`Divᵈ ×_S X` to `Divᵈ⁺¹`, whenever these divisor functors are represented. The source identifies
-with the universal divisor over `Divᵈ⁺¹`: the inverse removes the chosen point by colon
-subtraction. Consequently addition is finite flat of degree `d + 1`.
+effective Cartier divisors. For a proper smooth relative curve, adding the graph of a point gives a
+morphism from $`\operatorname{Div}^{d} \times_S X` to $`\operatorname{Div}^{d+1}`, whenever these
+divisor functors are represented. The source identifies with the universal divisor over
+$`\operatorname{Div}^{d+1}`: the inverse removes the chosen point by colon subtraction. Consequently
+addition is finite flat of degree $`d + 1`.
 
 ## References
 
@@ -42,7 +44,8 @@ section Sum
 variable {X S : Scheme.{u}} {f : X ⟶ S} [IsProper f] [RelativeDimensionLE 1 f]
   {m n : ℕ} {M N P : Over S}
 
-/-- The morphism adding divisors of degrees `m` and `n`, defined by the product of their ideals. -/
+/-- The morphism adding divisors of degrees {lean}`m` and {lean}`n`, defined by the product of their
+ideals. -/
 def effectiveCartierSum
     (em : (relativeEffectiveCartierDegreeSubfunctor f m).toFunctor.RepresentableBy M)
     (en : (relativeEffectiveCartierDegreeSubfunctor f n).toFunctor.RepresentableBy N)
@@ -86,7 +89,7 @@ end Sum
 variable {X S : Scheme.{u}} {f : X ⟶ S} [IsProper f] [SmoothOfRelativeDimension 1 f]
   {d : ℕ} {H H' : Over S}
 
-/-- Add the graph of a point to the universal degree-`d` divisor. -/
+/-- Add the graph of a point to the universal degree-{lean}`d` divisor. -/
 def effectiveCartierAddition
     (e : (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor.RepresentableBy H)
     (e' : (relativeEffectiveCartierDegreeSubfunctor f (d + 1)).toFunctor.RepresentableBy H') :
@@ -202,7 +205,7 @@ theorem homEquiv_effectiveCartierUniversalProjection_le_graphDivisorDegreeOne
   rw [graphDivisorDegreeOne_app_apply_val, graphDivisor_app_apply_val]
   exact r.homEquiv_effectiveCartierUniversalProjection_le_ker_graphSection
 
-/-- Remove the marked point of the universal degree-`d+1` divisor. -/
+/-- Remove the marked point of the universal degree-$`d+1` divisor. -/
 def effectiveCartierUniversalResidual :
     (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor.obj
       (op e'.effectiveCartierUniversalDivisor) :=
@@ -236,7 +239,8 @@ theorem effectiveCartierUniversalResidual_mul :
         e'.effectiveCartierUniversalPoint)
       _
 
-/-- The universal divisor maps to `Divᵈ ×_S X` by removing and remembering its marked point. -/
+/-- The universal divisor maps to $`\operatorname{Div}^{d} \times_S X` by removing and remembering
+its marked point. -/
 def effectiveCartierUniversalToAddition :
     e'.effectiveCartierUniversalDivisor ⟶ H ⊗ Over.mk f :=
   lift (e.homEquiv.symm e'.effectiveCartierUniversalResidual) e'.effectiveCartierUniversalPoint
@@ -301,8 +305,9 @@ private theorem additionToUniversal_comp_universalToAddition :
   rw [effectiveCartierUniversalToAddition, comp_lift, additionToUniversal_residual,
     effectiveCartierAdditionToUniversal_point, lift_fst_snd]
 
-/-- Adding a point identifies `Divᵈ ×_S X` with the total space of the universal divisor over
-`Divᵈ⁺¹`. Its inverse sends a marked divisor to its residual and its marked point. -/
+/-- Adding a point identifies $`\operatorname{Div}^{d} \times_S X` with the total space of the
+universal divisor over $`\operatorname{Div}^{d+1}`. Its inverse sends a marked divisor to its
+residual and its marked point. -/
 def effectiveCartierAdditionUniversalIso :
     H ⊗ Over.mk f ≅ e'.effectiveCartierUniversalDivisor where
   hom := e.effectiveCartierAdditionToUniversal e'
@@ -339,7 +344,7 @@ instance : LocallyOfFinitePresentation (e.effectiveCartierAddition e').left := b
   rw [effectiveCartierAddition_left_eq]
   infer_instance
 
-/-- The fiber of the addition map over each point of `H'` has rank `d + 1`. -/
+/-- The fiber of the addition map over each point of {lean}`H'` has rank $`d + 1`. -/
 @[simp]
 theorem finrank_effectiveCartierAddition_left (t : H'.left) :
     (e.effectiveCartierAddition e').left.finrank t = d + 1 := by

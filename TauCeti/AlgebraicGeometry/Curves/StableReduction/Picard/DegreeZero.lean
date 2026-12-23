@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Rank
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 
+set_option doc.verso true
+
 /-!
 # The degree-zero numerical Picard group
 
@@ -17,11 +19,13 @@ Its total-degree map is nonzero, so its kernel has rank zero and is finite. Thus
 degree-zero classes are precisely the torsion classes. This is the finite group to which the
 degree-zero part of the Picard group of a special fibre is compared in stable reduction.
 
-The rank-one input is `NumericalType.finrank_pic`; the degree map and its value on a unit
-multidegree are in `Picard.Basic`.
+The rank-one input is {name (full := TauCeti.NumericalType.finrank_pic)}`NumericalType.finrank_pic`;
+the degree map and its value on a unit multidegree are in
+{module}`TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Basic`.
 
-The numerical Picard construction follows [Stacks, Tag 0C7H](https://stacks.math.columbia.edu/tag/0C7H),
-and its finite generation and rank follow [Stacks, Tag 0C7I](https://stacks.math.columbia.edu/tag/0C7I).
+The numerical Picard construction follows [Stacks, Tag
+0C7H](https://stacks.math.columbia.edu/tag/0C7H), and its finite generation and rank follow [Stacks,
+Tag 0C7I](https://stacks.math.columbia.edu/tag/0C7I).
 -/
 
 public section

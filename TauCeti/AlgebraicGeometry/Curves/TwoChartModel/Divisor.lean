@@ -9,39 +9,53 @@ public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Proper
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PicZero
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Finiteness
 public import TauCeti.FieldTheory.FunctionField.Divisor.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weil divisors, the Picard group, and `Pic⁰` of the two-chart model
+# Weil divisors, the Picard group, and $`\operatorname{Pic}^0` of the two-chart model
 
-Let `F / k` be an algebraic function field over an arbitrary field `k`, and let
-`X_F = TauCeti.AlgebraicGeometry.twoChartModel hF hx` be its regular proper curve over `k` built
-from an element `x ∈ F` transcendental over `k`. Because the codimension-one points of `X_F` are in
-canonical bijection with the normalized places of `F / k` (`twoChartModel.equivPlace`), reindexing
-identifies scheme-theoretic Weil divisors on `X_F` with function-field divisors on `F`.
+Let $`F / k` be an algebraic function field over an arbitrary field $`k`, and let $`X_F`, defined as
+{name}`TauCeti.AlgebraicGeometry.twoChartModel` applied to $`hF` and $`hx`, be its regular proper
+curve over $`k` built from an element $`x \in F` transcendental over $`k`. Because the
+codimension-one points of $`X_F` are in canonical bijection with the normalized places of $`F / k`
+({name (full := TauCeti.AlgebraicGeometry.twoChartModel.equivPlace)}`twoChartModel.equivPlace`),
+reindexing identifies scheme-theoretic Weil divisors on $`X_F` with function-field divisors on $`F`.
 
-This file establishes the complete divisor- and class-group dictionary between `X_F` and `F / k`,
-with no assumption on the constant field `k`:
+This file establishes the complete divisor- and class-group dictionary between $`X_F` and $`F / k`,
+with no assumption on the constant field $`k`:
 
-* `twoChartModel.equivDivisor`: the order-preserving additive equivalence
-  `SchemeWeilDivisor X_F ≃+ Divisor k F`, compatible with coefficients, prime divisors, and
-  effectivity;
-* `twoChartModel.degree_equivDivisor` and `twoChartModel.relativeDegree_equivDivisor_symm`: the
-  residue-degree-weighted degree on `X_F` agrees with the place-degree-weighted degree on `F`;
-* `twoChartModel.equivDivisor_principal`, `twoChartModel.equivDivisor_symm_principal`, and
-  `twoChartModel.linearlyEquivalent_equivDivisor_iff`: principal divisors on `X_F` correspond to
-  principal divisors of `F` under `k(X_F) ≃ₐ[k] F`, so linear equivalence is preserved;
-* `twoChartModel.classGroupEquiv` and `twoChartModel.picardEquivClassGroup`: the induced
-  isomorphisms `Cl(X_F) ≃+ Cl(F)` and `Pic(X_F) ≃+ Cl(F)`, intertwining the Euler-characteristic
-  degree on `Pic(X_F)` with `Divisor.degreeClass`
-  (`twoChartModel.degreeClass_picardEquivClassGroup`);
-* `twoChartModel.picZeroEquivDegreeZeroClassGroup`: the restricted isomorphism
-  `Pic⁰(X_F) ≃+ Cl⁰(F)` between the degree-zero Picard group of `X_F` and the degree-zero divisor
-  class group of `F`.
+* {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.equivDivisor)}`twoChartModel.equivDivisor`:
+  the order-preserving additive equivalence
+  $`\operatorname{SchemeWeilDivisor}(X_F) \simeq_{+} \operatorname{Divisor}(k, F)`, compatible with
+  coefficients, prime divisors, and effectivity;
+* {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.degree_equivDivisor)}`twoChartModel.degree_equivDivisor`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.relativeDegree_equivDivisor_symm)}`twoChartModel.relativeDegree_equivDivisor_symm`:
+  the residue-degree-weighted degree on $`X_F` agrees with the place-degree-weighted degree on $`F`;
+* {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.equivDivisor_principal)}`twoChartModel.equivDivisor_principal`,
+  {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.equivDivisor_symm_principal)}`twoChartModel.equivDivisor_symm_principal`,
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.linearlyEquivalent_equivDivisor_iff)}`twoChartModel.linearlyEquivalent_equivDivisor_iff`:
+  principal divisors on $`X_F` correspond to principal divisors of $`F` under the $`k`-algebra
+  isomorphism $`k(X_F) \simeq F`, so linear equivalence is preserved;
+* {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.classGroupEquiv)}`twoChartModel.classGroupEquiv`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.picardEquivClassGroup)}`twoChartModel.picardEquivClassGroup`:
+  the induced isomorphisms $`\operatorname{Cl}(X_F) \simeq_{+} \operatorname{Cl}(F)` and
+  $`\operatorname{Pic}(X_F) \simeq_{+} \operatorname{Cl}(F)`, intertwining the Euler-characteristic
+  degree on $`\operatorname{Pic}(X_F)` with
+  {name (full := TauCeti.Divisor.degreeClass)}`Divisor.degreeClass`
+  ({forward (full := TauCeti.AlgebraicGeometry.twoChartModel.degreeClass_picardEquivClassGroup)}`twoChartModel.degreeClass_picardEquivClassGroup`);
+* {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.picZeroEquivDegreeZeroClassGroup)}`twoChartModel.picZeroEquivDegreeZeroClassGroup`:
+  the restricted isomorphism $`\operatorname{Pic}^0(X_F) \simeq_{+} \operatorname{Cl}^0(F)` between
+  the degree-zero Picard group of $`X_F` and the degree-zero divisor class group of $`F`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Section II.6 and Section IV.1.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Section II.6 and Section IV.1.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.4 and Appendix B.
 -/
 
@@ -56,22 +70,22 @@ universe u
 variable {k F : Type u} [Field k] [Field F] [Algebra k F] {hF : IsFunctionField k F} {x : F}
   {hx : x ≠ 0}
 
-/-! ### Reindexing Weil divisors along `equivPlace` -/
+/-! ### Reindexing Weil divisors along {name}`equivPlace` -/
 
-/-- **Weil divisors on the two-chart model are divisors of `F / k`**: reindexing along
-`twoChartModel.equivPlace` identifies `SchemeWeilDivisor (twoChartModel hF hx)` with
-`Divisor k F`. -/
+/-- *Weil divisors on the two-chart model are divisors of $`F / k`*: reindexing along
+{name}`twoChartModel.equivPlace` identifies {lean}`SchemeWeilDivisor (twoChartModel hF hx)` with
+{lean}`Divisor k F`. -/
 noncomputable def equivDivisor (hxt : Transcendental k x) :
     SchemeWeilDivisor (twoChartModel hF hx) ≃+ Divisor k F :=
   Finsupp.domCongr (equivPlace hxt)
 
-/-- `equivDivisor` is reindexing along `equivPlace`. -/
+/-- {name}`equivDivisor` is reindexing along {name}`equivPlace`. -/
 theorem equivDivisor_eq_domCongr (hxt : Transcendental k x) :
     equivDivisor (hF := hF) (hx := hx) hxt = Finsupp.domCongr (equivPlace hxt) :=
   (rfl)
 
-/-- `equivDivisor` factors as `SchemeWeilDivisor.equivFunctionFieldDivisor` followed by divisor
-transport along `functionFieldEquiv`. -/
+/-- {name}`equivDivisor` factors as {name}`SchemeWeilDivisor.equivFunctionFieldDivisor` followed by
+divisor transport along {name}`functionFieldEquiv`. -/
 theorem equivDivisor_eq_trans (hxt : Transcendental k x) :
     equivDivisor hxt =
       (SchemeWeilDivisor.equivFunctionFieldDivisor (valuativeCriterion_existence hF hx)
@@ -86,8 +100,8 @@ theorem equivDivisor_eq_trans (hxt : Transcendental k x) :
   rw [equivDivisor_eq_domCongr, heq, ← Finsupp.domCongr_trans,
     ← SchemeWeilDivisor.equivFunctionFieldDivisor_eq_domCongr]
 
-/-- Transporting `SchemeWeilDivisor.equivFunctionFieldDivisor` along `functionFieldEquiv` gives
-`equivDivisor`. -/
+/-- Transporting {name}`SchemeWeilDivisor.equivFunctionFieldDivisor` along
+{name}`functionFieldEquiv` gives {name}`equivDivisor`. -/
 theorem domCongr_equivOfRingEquiv_equivFunctionFieldDivisor (hxt : Transcendental k x)
     (D : SchemeWeilDivisor (twoChartModel hF hx)) :
     Finsupp.domCongr
@@ -98,24 +112,26 @@ theorem domCongr_equivOfRingEquiv_equivFunctionFieldDivisor (hxt : Transcendenta
       equivDivisor hxt D := by
   rw [equivDivisor_eq_trans hxt, AddEquiv.trans_apply, Place.mapEquiv_eq_equivOfRingEquiv]
 
-/-- The coefficient of `equivDivisor hxt D` at a place `P` is the coefficient of `D` at the
-corresponding codimension-one point of `X_F`. -/
+/-- The coefficient of {lean}`equivDivisor hxt D` at a place {lean}`P` is the coefficient of
+{lean}`D` at the corresponding codimension-one point of $`X_F`. -/
 @[simp]
 theorem coeff_equivDivisor (hxt : Transcendental k x)
     (D : SchemeWeilDivisor (twoChartModel hF hx)) (P : Place k F) :
     WeilDivisor.coeff (equivDivisor hxt D) P = WeilDivisor.coeff D ((equivPlace hxt).symm P) := by
   simp only [equivDivisor, Finsupp.domCongr_apply, WeilDivisor.coeff, Finsupp.equivMapDomain_apply]
 
-/-- The coefficient of `equivDivisor hxt D` at the place of `p` is the coefficient of `D` at `p`.
+/-- The coefficient of {lean}`equivDivisor hxt D` at the place of {lean}`p` is the coefficient of
+{lean}`D` at {lean}`p`.
 
-Not `@[simp]`: `coeff_equivDivisor` already simplifies the left-hand side. -/
+Not {attr}`@[simp]`: {name}`coeff_equivDivisor` already simplifies the left-hand side. -/
 theorem coeff_equivDivisor_equivPlace (hxt : Transcendental k x)
     (D : SchemeWeilDivisor (twoChartModel hF hx))
     (p : CodimensionOnePoint (twoChartModel hF hx)) :
     WeilDivisor.coeff (equivDivisor hxt D) (equivPlace hxt p) = WeilDivisor.coeff D p := by
   rw [coeff_equivDivisor, Equiv.symm_apply_apply]
 
-/-- Pulling a divisor of `F` back to `X_F` reads its coefficient at `p` at `equivPlace hxt p`. -/
+/-- Pulling a divisor of {lean}`F` back to $`X_F` reads its coefficient at {lean}`p` at
+{lean}`equivPlace hxt p`. -/
 @[simp]
 theorem coeff_equivDivisor_symm (hxt : Transcendental k x) (D : Divisor k F)
     (p : CodimensionOnePoint (twoChartModel hF hx)) :
@@ -124,16 +140,16 @@ theorem coeff_equivDivisor_symm (hxt : Transcendental k x) (D : Divisor k F)
   simp only [equivDivisor, Finsupp.domCongr_symm, Finsupp.domCongr_apply, WeilDivisor.coeff,
     Finsupp.equivMapDomain_apply, Equiv.symm_symm]
 
-/-- `equivDivisor` sends the prime divisor of a codimension-one point to the prime divisor of its
-place. -/
+/-- {name}`equivDivisor` sends the prime divisor of a codimension-one point to the prime divisor of
+its place. -/
 @[simp]
 theorem equivDivisor_ofPoint (hxt : Transcendental k x)
     (p : CodimensionOnePoint (twoChartModel hF hx)) :
     equivDivisor hxt (WeilDivisor.ofPoint p) = WeilDivisor.ofPoint (equivPlace hxt p) :=
   WeilDivisor.domCongr_ofPoint (equivPlace hxt) p
 
-/-- Pulling back a prime divisor of `F` gives the prime divisor at the corresponding point of
-`X_F`. -/
+/-- Pulling back a prime divisor of {lean}`F` gives the prime divisor at the corresponding point of
+$`X_F`. -/
 @[simp]
 theorem equivDivisor_symm_ofPoint (hxt : Transcendental k x) (P : Place k F) :
     (equivDivisor (hF := hF) (hx := hx) hxt).symm (WeilDivisor.ofPoint P) =
@@ -141,7 +157,7 @@ theorem equivDivisor_symm_ofPoint (hxt : Transcendental k x) (P : Place k F) :
   apply (equivDivisor (hF := hF) (hx := hx) hxt).injective
   rw [AddEquiv.apply_symm_apply, equivDivisor_ofPoint, Equiv.apply_symm_apply]
 
-/-- `equivDivisor` preserves coefficientwise inequalities. -/
+/-- {name}`equivDivisor` preserves coefficientwise inequalities. -/
 @[simp]
 theorem equivDivisor_le_iff (hxt : Transcendental k x)
     {D E : SchemeWeilDivisor (twoChartModel hF hx)} :
@@ -149,7 +165,7 @@ theorem equivDivisor_le_iff (hxt : Transcendental k x)
   simpa only [equivDivisor, Finsupp.domCongr_apply, Finsupp.equivMapDomain_eq_mapDomain] using
     Finsupp.mapDomain_le_mapDomain_iff_le (equivPlace hxt).injective D E
 
-/-- `(equivDivisor hxt).symm` preserves coefficientwise inequalities. -/
+/-- {lean}`(equivDivisor hxt).symm` preserves coefficientwise inequalities. -/
 @[simp]
 theorem equivDivisor_symm_le_iff (hxt : Transcendental k x) {D E : Divisor k F} :
     (equivDivisor (hF := hF) (hx := hx) hxt).symm D ≤
@@ -158,14 +174,14 @@ theorem equivDivisor_symm_le_iff (hxt : Transcendental k x) {D E : Divisor k F} 
   rw [← equivDivisor_le_iff (hF := hF) (hx := hx) hxt, AddEquiv.apply_symm_apply,
     AddEquiv.apply_symm_apply]
 
-/-- `equivDivisor` preserves effective divisors. -/
+/-- {name}`equivDivisor` preserves effective divisors. -/
 @[simp]
 theorem equivDivisor_nonneg_iff (hxt : Transcendental k x)
     {D : SchemeWeilDivisor (twoChartModel hF hx)} :
     0 ≤ equivDivisor hxt D ↔ 0 ≤ D := by
   rw [← map_zero (equivDivisor hxt), equivDivisor_le_iff]
 
-/-- `(equivDivisor hxt).symm` preserves effective divisors. -/
+/-- {lean}`(equivDivisor hxt).symm` preserves effective divisors. -/
 @[simp]
 theorem equivDivisor_symm_nonneg_iff (hxt : Transcendental k x) {D : Divisor k F} :
     0 ≤ (equivDivisor (hF := hF) (hx := hx) hxt).symm D ↔ 0 ≤ D := by
@@ -173,8 +189,8 @@ theorem equivDivisor_symm_nonneg_iff (hxt : Transcendental k x) {D : Divisor k F
 
 /-! ### Degrees, principal divisors, and linear equivalence -/
 
-/-- **Degree comparison**: the function-field degree of `equivDivisor hxt D` equals the
-residue-degree-weighted degree of `D` on `X_F`. -/
+/-- *Degree comparison*: the function-field degree of {lean}`equivDivisor hxt D` equals the
+residue-degree-weighted degree of {lean}`D` on $`X_F`. -/
 @[simp]
 theorem degree_equivDivisor (hxt : Transcendental k x)
     (D : SchemeWeilDivisor (twoChartModel hF hx)) :
@@ -183,8 +199,8 @@ theorem degree_equivDivisor (hxt : Transcendental k x)
   rw [← domCongr_equivOfRingEquiv_equivFunctionFieldDivisor hxt D,
     Divisor.degree_domCongr_equivOfRingEquiv, SchemeWeilDivisor.degree_equivFunctionFieldDivisor]
 
-/-- The scheme-theoretic degree of `(equivDivisor hxt).symm D` equals the function-field degree of
-`D`. -/
+/-- The scheme-theoretic degree of {lean}`(equivDivisor hxt).symm D` equals the function-field
+degree of {lean}`D`. -/
 @[simp]
 theorem relativeDegree_equivDivisor_symm (hxt : Transcendental k x) (D : Divisor k F) :
     SchemeWeilDivisor.relativeDegree (twoChartModel hF hx ↘ Spec (.of k))
@@ -192,8 +208,8 @@ theorem relativeDegree_equivDivisor_symm (hxt : Transcendental k x) (D : Divisor
       Divisor.degree D := by
   rw [← degree_equivDivisor hxt, AddEquiv.apply_symm_apply]
 
-/-- **Principal divisors on `X_F` become principal divisors of `F`** under `equivDivisor` and
-`functionFieldEquiv`. -/
+/-- *Principal divisors on $`X_F` become principal divisors of {lean}`F`* under {name}`equivDivisor`
+and {name}`functionFieldEquiv`. -/
 @[simp]
 theorem equivDivisor_principal (hxt : Transcendental k x)
     (z : (twoChartModel hF hx).functionFieldˣ) :
@@ -209,8 +225,8 @@ theorem equivDivisor_principal (hxt : Transcendental k x)
       (isFunctionField_functionField hxt) hF]
   exact congrArg _ (Units.ext (by simp))
 
-/-- Pulling back the principal divisor of `z ∈ Fˣ` gives the scheme-theoretic principal divisor of
-its preimage in `k(X_F)ˣ`. -/
+/-- Pulling back the principal divisor of $`z \in F^x` gives the scheme-theoretic principal divisor
+of its preimage in $`k(X_F)^x`. -/
 @[simp]
 theorem equivDivisor_symm_principal (hxt : Transcendental k x) (z : Fˣ) :
     (equivDivisor (hF := hF) (hx := hx) hxt).symm (Divisor.principal hF z) =
@@ -221,7 +237,7 @@ theorem equivDivisor_symm_principal (hxt : Transcendental k x) (z : Fˣ) :
   rw [AddEquiv.apply_symm_apply, equivDivisor_principal hxt]
   exact congrArg _ (Units.ext (by simp))
 
-/-- **Linear equivalence on `X_F` is linear equivalence in `F`.** -/
+/-- *Linear equivalence on $`X_F` is linear equivalence in {lean}`F`.* -/
 @[simp]
 theorem linearlyEquivalent_equivDivisor_iff (hxt : Transcendental k x)
     {D E : SchemeWeilDivisor (twoChartModel hF hx)} :
@@ -239,7 +255,7 @@ theorem linearlyEquivalent_equivDivisor_iff (hxt : Transcendental k x)
     domCongr_equivOfRingEquiv_equivFunctionFieldDivisor,
     domCongr_equivOfRingEquiv_equivFunctionFieldDivisor]
 
-/-- Pulling back divisors along `equivDivisor` preserves and reflects linear equivalence. -/
+/-- Pulling back divisors along {name}`equivDivisor` preserves and reflects linear equivalence. -/
 @[simp]
 theorem linearlyEquivalent_equivDivisor_symm_iff (hxt : Transcendental k x) {D E : Divisor k F} :
     (WeilDivisor.OrderSystem.ofScheme (twoChartModel hF hx)).LinearlyEquivalent
@@ -249,9 +265,11 @@ theorem linearlyEquivalent_equivDivisor_symm_iff (hxt : Transcendental k x) {D E
   rw [← linearlyEquivalent_equivDivisor_iff (hF := hF) (hx := hx) hxt, AddEquiv.apply_symm_apply,
     AddEquiv.apply_symm_apply]
 
-/-! ### The divisor class group, the Picard group, and `Pic⁰` -/
+/-! ### The divisor class group, the Picard group, and $`\operatorname{Pic}^0` -/
 
-/-- **The divisor class group of `X_F` is the divisor class group of `F`**: `Cl(X_F) ≃+ Cl(F)`. -/
+/-- *The divisor class group of $`X_F` is the divisor class group of {lean}`F`*:
+$`\operatorname{Cl}(X_F) \simeq_{+} \operatorname{Cl}(F)`.
+-/
 noncomputable def classGroupEquiv (hxt : Transcendental k x) :
     (WeilDivisor.OrderSystem.ofScheme (twoChartModel hF hx)).ClassGroup ≃+
       (Place.orderSystem hF).ClassGroup :=
@@ -260,7 +278,7 @@ noncomputable def classGroupEquiv (hxt : Transcendental k x) :
     (Divisor.classGroupEquivOfRingEquiv (RingEquiv.refl k) (functionFieldEquiv hxt).toRingEquiv
       (id (functionFieldEquiv hxt).commutes) (isFunctionField_functionField hxt) hF)
 
-/-- `classGroupEquiv` sends `[D]` on `X_F` to `[equivDivisor hxt D]` on `F`. -/
+/-- {name}`classGroupEquiv` sends $`[D]` on $`X_F` to {lean}`[equivDivisor hxt D]` on {lean}`F`. -/
 @[simp]
 theorem classGroupEquiv_divisorClass (hxt : Transcendental k x)
     (D : SchemeWeilDivisor (twoChartModel hF hx)) :
@@ -271,7 +289,8 @@ theorem classGroupEquiv_divisorClass (hxt : Transcendental k x)
     Divisor.classGroupEquivOfRingEquiv_divisorClass,
     domCongr_equivOfRingEquiv_equivFunctionFieldDivisor]
 
-/-- `(classGroupEquiv hxt).symm` sends `[E]` on `F` to `[(equivDivisor hxt).symm E]` on `X_F`. -/
+/-- {lean}`(classGroupEquiv hxt).symm` sends $`[E]` on {lean}`F` to
+{lean}`[(equivDivisor hxt).symm E]` on $`X_F`. -/
 @[simp]
 theorem classGroupEquiv_symm_divisorClass (hxt : Transcendental k x) (E : Divisor k F) :
     (classGroupEquiv (hF := hF) (hx := hx) hxt).symm ((Place.orderSystem hF).divisorClass E) =
@@ -280,15 +299,16 @@ theorem classGroupEquiv_symm_divisorClass (hxt : Transcendental k x) (E : Diviso
   apply (classGroupEquiv (hF := hF) (hx := hx) hxt).injective
   rw [AddEquiv.apply_symm_apply, classGroupEquiv_divisorClass, AddEquiv.apply_symm_apply]
 
-/-- **The Picard group of `X_F` is the divisor class group of `F`**:
-`Pic(X_F) ≃+ Cl(F)`, sending `[𝒪_{X_F}(D)]` to `[equivDivisor hxt D]`. -/
+/-- *The Picard group of $`X_F` is the divisor class group of {lean}`F`*:
+$`\operatorname{Pic}(X_F) \simeq_{+} \operatorname{Cl}(F)`, sending $`[\mathcal{O}_{X_F}(D)]` to
+$`[\operatorname{equivDivisor}(hxt, D)]`. -/
 noncomputable def picardEquivClassGroup (hxt : Transcendental k x) :
     Additive (LineBundleClass (twoChartModel hF hx)) ≃+ (Place.orderSystem hF).ClassGroup :=
   (SchemeWeilDivisor.classGroupAddEquivLineBundleClass (twoChartModel hF hx)).symm.trans
     (classGroupEquiv hxt)
 
-/-- `picardEquivClassGroup` sends the line-bundle class `[𝒪_{X_F}(D)]` to the divisor class of
-`equivDivisor hxt D`. -/
+/-- {name}`picardEquivClassGroup` sends the line-bundle class $`[\mathcal{O}_{X_F}(D)]` to the
+divisor class of {lean}`equivDivisor hxt D`. -/
 @[simp]
 theorem picardEquivClassGroup_toLineBundleClass (hxt : Transcendental k x)
     (D : SchemeWeilDivisor (twoChartModel hF hx)) :
@@ -299,8 +319,9 @@ theorem picardEquivClassGroup_toLineBundleClass (hxt : Transcendental k x)
     ← SchemeWeilDivisor.classGroupAddEquivLineBundleClass_apply, picardEquivClassGroup,
     AddEquiv.trans_apply, AddEquiv.symm_apply_apply, classGroupEquiv_divisorClass]
 
-/-- `(picardEquivClassGroup hxt).symm` sends the divisor class of `E` in `Cl(F)` to the line-bundle
-class `[𝒪_{X_F}((equivDivisor hxt).symm E)]`. -/
+/-- {lean}`(picardEquivClassGroup hxt).symm` sends the divisor class of {lean}`E` in
+$`\operatorname{Cl}(F)` to the line-bundle class $`[\mathcal{O}_{X_F}(D)]` with $`D` =
+{lean}`(equivDivisor hxt).symm E`. -/
 @[simp]
 theorem picardEquivClassGroup_symm_divisorClass (hxt : Transcendental k x) (E : Divisor k F) :
     (picardEquivClassGroup (hF := hF) (hx := hx) hxt).symm ((Place.orderSystem hF).divisorClass E) =
@@ -309,7 +330,8 @@ theorem picardEquivClassGroup_symm_divisorClass (hxt : Transcendental k x) (E : 
   apply (picardEquivClassGroup (hF := hF) (hx := hx) hxt).injective
   rw [AddEquiv.apply_symm_apply, picardEquivClassGroup_toLineBundleClass, AddEquiv.apply_symm_apply]
 
-/-- **`Pic(X_F) ≃+ Cl(F)` intertwines the Euler-characteristic degree with divisor degree.** -/
+/-- *$`\operatorname{Pic}(X_F) \simeq_{+} \operatorname{Cl}(F)` intertwines the Euler-characteristic
+degree with divisor degree.* -/
 @[simp]
 theorem degreeClass_picardEquivClassGroup (hxt : Transcendental k x)
     (a : Additive (LineBundleClass (twoChartModel hF hx))) :
@@ -323,8 +345,8 @@ theorem degreeClass_picardEquivClassGroup (hxt : Transcendental k x)
   rw [ha, picardEquivClassGroup_toLineBundleClass, Divisor.degreeClass_divisorClass,
     degree_equivDivisor, toMul_ofMul, LineBundleClass.eulerDegree_toLineBundleClass]
 
-/-- `(picardEquivClassGroup hxt).symm` sends a divisor class of degree `d` to a line-bundle class of
-Euler-characteristic degree `d`. -/
+/-- {lean}`(picardEquivClassGroup hxt).symm` sends a divisor class of degree $`d` to a line-bundle
+class of Euler-characteristic degree $`d`. -/
 @[simp]
 theorem eulerDegree_picardEquivClassGroup_symm (hxt : Transcendental k x)
     (c : (Place.orderSystem hF).ClassGroup) :
@@ -332,8 +354,9 @@ theorem eulerDegree_picardEquivClassGroup_symm (hxt : Transcendental k x)
       Divisor.degreeClass hF c := by
   rw [← degreeClass_picardEquivClassGroup hxt, AddEquiv.apply_symm_apply]
 
-/-- **`Pic⁰` of the two-chart model is the degree-zero divisor class group of `F`**:
-`Pic⁰(X_F) ≃+ Cl⁰(F)`, obtained by restricting `picardEquivClassGroup`. -/
+/-- *$`\operatorname{Pic}^0` of the two-chart model is the degree-zero divisor class group of
+{lean}`F`*: $`\operatorname{Pic}^0(X_F) \simeq_{+} \operatorname{Cl}^0(F)`, obtained by restricting
+{name}`picardEquivClassGroup`. -/
 noncomputable def picZeroEquivDegreeZeroClassGroup (hxt : Transcendental k x) :
     haveI := finiteDimensional_cohomology_one_trivial_of_isProper k (X := twoChartModel hF hx)
       (topologicalKrullDim_eq_one hxt)
@@ -346,7 +369,7 @@ noncomputable def picZeroEquivDegreeZeroClassGroup (hxt : Transcendental k x) :
       (functionFieldEquiv hxt).toRingEquiv (id (functionFieldEquiv hxt).commutes)
       (isFunctionField_functionField hxt) hF)
 
-/-- `picZeroEquivDegreeZeroClassGroup` is the restriction of `picardEquivClassGroup`. -/
+/-- {name}`picZeroEquivDegreeZeroClassGroup` is the restriction of {name}`picardEquivClassGroup`. -/
 @[simp]
 theorem coe_picZeroEquivDegreeZeroClassGroup_apply (hxt : Transcendental k x) :
     haveI := finiteDimensional_cohomology_one_trivial_of_isProper k (X := twoChartModel hF hx)
@@ -363,8 +386,8 @@ theorem coe_picZeroEquivDegreeZeroClassGroup_apply (hxt : Transcendental k x) :
       (valuativeCriterion_existence hF hx),
     picardEquivClassGroup, AddEquiv.trans_apply, classGroupEquiv, AddEquiv.trans_apply]
 
-/-- `(picZeroEquivDegreeZeroClassGroup hxt).symm` is the restriction of
-`(picardEquivClassGroup hxt).symm`. -/
+/-- {lean}`(picZeroEquivDegreeZeroClassGroup hxt).symm` is the restriction of
+{lean}`(picardEquivClassGroup hxt).symm`. -/
 @[simp]
 theorem coe_picZeroEquivDegreeZeroClassGroup_symm_apply (hxt : Transcendental k x)
     (c : (Divisor.degreeClass hF).ker) :

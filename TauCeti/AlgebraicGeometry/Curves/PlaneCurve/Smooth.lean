@@ -10,34 +10,41 @@ public import TauCeti.AlgebraicGeometry.Curves.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 public import TauCeti.RingTheory.Smooth.Hypersurface
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth projective plane curves
 
-Let `G` be a homogeneous polynomial over a field `k`. If every projective zero of `G` over
+Let $`G` be a homogeneous polynomial over a field $`k`. If every projective zero of $`G` over
 an algebraically closed extension has a nonzero partial derivative, then the scheme
-`projectivePlaneCurve hG` is smooth of relative dimension one over `k`.
+$`\operatorname{projectivePlaneCurve}(hG)` is smooth of relative dimension one over $`k`.
 
 For an irreducible equation this gives a regular proper integral curve, whose function field
 is an algebraic function field of one variable. Its codimension-one local rings are DVRs, so
-its closed points can be used in the point–place dictionary. No perfectness assumption on `k`
+its closed points can be used in the point–place dictionary. No perfectness assumption on $`k`
 or restriction on the degree or characteristic is needed.
 
 ## Main results
 
-* `projectivePlaneCurve.smoothOfRelativeDimension`: nonsingularity of the homogeneous equation
-  gives scheme-theoretic smoothness of relative dimension one.
-* `projectivePlaneCurve.isCurveOver`: an irreducible nonsingular equation defines a curve.
-* `projectivePlaneCurve.isDiscreteValuationRing_stalk`: the codimension-one local rings are DVRs.
-* `projectivePlaneCurve.isFunctionField`: the scheme's function field is a function field.
+* {forward (full := TauCeti.AlgebraicGeometry.projectivePlaneCurve.smoothOfRelativeDimension)}`projectivePlaneCurve.smoothOfRelativeDimension`:
+  nonsingularity of the homogeneous equation gives scheme-theoretic smoothness of relative dimension
+  one.
+* {forward (full := TauCeti.AlgebraicGeometry.projectivePlaneCurve.isCurveOver)}`projectivePlaneCurve.isCurveOver`:
+  an irreducible nonsingular equation defines a curve.
+* {forward (full := TauCeti.AlgebraicGeometry.projectivePlaneCurve.isDiscreteValuationRing_stalk)}`projectivePlaneCurve.isDiscreteValuationRing_stalk`:
+  the codimension-one local rings are DVRs.
+* {forward (full := TauCeti.AlgebraicGeometry.projectivePlaneCurve.isFunctionField)}`projectivePlaneCurve.isFunctionField`:
+  the scheme's function field is a function field.
 
 ## References
 
-* W. Fulton, *Algebraic Curves*, Chapter 5, Section 1.
+* W. Fulton, _Algebraic Curves_, Chapter 5, Section 1.
 * Stacks Project, Tag 00T7.
 
-The chart argument uses `HomogeneousIdeal.awayEquivDehomogenize` and the affine gradient
-criterion `TauCeti.span_insert_range_pderiv_dehomogenize_eq_top`.
+The chart argument uses {name}`HomogeneousIdeal.awayEquivDehomogenize` and the affine gradient
+criterion {name}`TauCeti.span_insert_range_pderiv_dehomogenize_eq_top`.
 -/
 
 public section
@@ -86,8 +93,8 @@ private theorem smoothOfRelativeDimension_awayι (i : Fin 3) :
     HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 1)]
   exact locally_isStandardSmoothOfRelativeDimension_away hG hsm i
 
-/-- **A nonsingular projective plane equation defines a smooth scheme of relative dimension
-one.** Nonsingularity is tested over any algebraically closed extension of the base field.
+/-- *A nonsingular projective plane equation defines a smooth scheme of relative dimension
+one.* Nonsingularity is tested over any algebraically closed extension of the base field.
 The characteristic may divide the degree. -/
 theorem smoothOfRelativeDimension :
     SmoothOfRelativeDimension 1 (projectivePlaneCurve hG ↘ Spec (.of k)) := by

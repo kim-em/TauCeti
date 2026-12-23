@@ -10,72 +10,82 @@ public import TauCeti.AlgebraicGeometry.Geometrically.Irreducible
 public import TauCeti.AlgebraicGeometry.Scheme.ConstantOnClosed
 import TauCeti.AlgebraicGeometry.Scheme.Basic
 import TauCeti.Topology.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components contracted by a prestable map
 
-Let `F : C ⟶ V` be a prestable map to a target `q : V ⟶ S`. An irreducible component `E` of the
-source curve `C` is **contracted** by `F` when `F` is constant on `E`, that is, when `F` maps `E`
-to a single point. Stability of a prestable map asks for positivity of the log-canonical degree
-only on the contracted components of its geometric fibres, so this is the notion the stability
-condition is built from. It is meant for fibres: over a geometric point `Spec Ω ⟶ S`, the
-components of the geometric fibre contracted by `F` are those of the base change `F.pullback`.
+Let $`F : C \longrightarrow V` be a prestable map to a target $`q : V \longrightarrow S`. An
+irreducible component $`E` of the source curve $`C` is *contracted* by $`F` when $`F` is constant on
+$`E`, that is, when $`F` maps $`E` to a single point. Stability of a prestable map asks for
+positivity of the log-canonical degree only on the contracted components of its geometric fibres, so
+this is the notion the stability condition is built from. It is meant for fibres: over a geometric
+point $`\operatorname{Spec} \Omega \longrightarrow S`, the components of the geometric fibre
+contracted by $`F` are those of the base change $`F` along this point.
 
-When the base `S` is a Jacobson scheme (for instance the spectrum of a field) and the target is
-locally of finite type over `S`, contraction of a component `E` has the following equivalent
-forms (the map `F` itself is always locally of finite type, as the source curve is proper):
+When the base $`S` is a Jacobson scheme (for instance the spectrum of a field) and the target is
+locally of finite type over $`S`, contraction of a component $`E` has the following equivalent
+forms (the map $`F` itself is always locally of finite type, as the source curve is proper):
 
-* `F` maps `E` to a closed point of `V`;
-* the closure of the set-theoretic image `F(E)` has Krull dimension zero;
-* the restriction of `F` to the reduced induced closed subscheme on `E` factors through
-  `Spec κ(v) ⟶ V` for a point `v` of `V`;
-* over an algebraically closed field `K`, the restriction of `F` to `E` is the constant map
-  through a `K`-point of `V`, exactly as the constant prestable map
-  (`TauCeti.AlgebraicGeometry.PrestableMap.const`) is.
+* $`F` maps $`E` to a closed point of $`V`;
+* the closure of the set-theoretic image $`F(E)` has Krull dimension zero;
+* the restriction of $`F` to the reduced induced closed subscheme on $`E` factors through
+  $`\operatorname{Spec} \kappa(v) \longrightarrow V` for a point $`v` of $`V`;
+* over an algebraically closed field $`K`, the restriction of $`F` to $`E` is the constant map
+  through a $`K`-point of $`V`, exactly as the constant prestable map
+  ({name}`TauCeti.AlgebraicGeometry.PrestableMap.const`) is.
 
 Postcomposition with a morphism of targets can only contract more components, and contracts the
 same components when the morphism of targets has discrete fibres, for instance when it is
 injective on points, such as an immersion (an isomorphism or a closed immersion). A constant
 map contracts every component of a curve over a one-point base.
 
-Contraction is invariant under extension of the algebraically closed base field. Let `F` be a
-prestable map over an algebraically closed field `K`, with target locally of finite type, and let
-`F_L` be its base change to a field extension `L` of `K`, with projection `p : C_L ⟶ C` of source
-curves. Since `Spec L ⟶ Spec K` is geometrically irreducible and open, the irreducible components
-of `C_L` are the preimages `p ⁻¹' E` of the irreducible components `E` of `C`, and `p` maps them
-back onto `E`. A component `E'` of `C_L` is contracted by `F_L` exactly when `p '' E'` is contracted
-by `F`. So the contracted components of a geometric fibre do not depend on the chosen
-algebraically closed field.
+Contraction is invariant under extension of the algebraically closed base field. Let $`F` be a
+prestable map over an algebraically closed field $`K`, with target locally of finite type, and let
+$`F_L` be its base change to a field extension $`L` of $`K`, with projection
+$`p : C_L \longrightarrow C` of source curves. Since
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K` is geometrically irreducible and
+open, the irreducible components of $`C_L` are the preimages {forward_lean}`p ⁻¹' E` of the
+irreducible components $`E` of $`C`, and $`p` maps them back onto $`E`. A component $`E'` of $`C_L`
+is contracted by $`F_L` exactly when $`p '' E'` is contracted by $`F`. So the contracted components
+of a geometric fibre do not depend on the chosen algebraically closed field.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PrestableMap.IsContractedComponent`: an irreducible component of
-  the source curve on which the map is constant.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.IsContractedComponent`: an irreducible component
+  of the source curve on which the map is constant.
 
 ## Main results
 
-In the namespace `TauCeti.AlgebraicGeometry.PrestableMap`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.PrestableMap`:
 
-* `isContractedComponent_iff_topologicalKrullDim_closure_eq_zero`: contraction is dimension zero
-  of the image.
-* `isContractedComponent_iff_exists_subschemeι_comp_eq`: contraction is factorization of the
-  restriction through the residue field of a point.
-* `isContractedComponent_iff_exists_subschemeι_comp_eq_section`: over an algebraically closed
-  field, contraction is constancy through a rational point.
-* `isContractedComponent_postcomp_iff_of_isDiscrete`: postcomposition with a morphism of targets
-  with discrete fibres contracts the same components;
-  `isContractedComponent_postcomp_iff_of_injective` and `isContractedComponent_postcomp_iff` are
-  the cases of a morphism injective on points and of an immersion.
-* `isContractedComponent_const_iff`: a constant map over a one-point base contracts every
-  component.
-* `isContractedComponent_pullback_iff` and `isContractedComponent_pullback_preimage_iff`: over an
-  algebraically closed field, contraction is invariant under base change to a field extension.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedComponent_iff_topologicalKrullDim_closure_eq_zero)}`isContractedComponent_iff_topologicalKrullDim_closure_eq_zero`:
+  contraction is dimension zero of the image.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedComponent_iff_exists_subschemeι_comp_eq)}`isContractedComponent_iff_exists_subschemeι_comp_eq`:
+  contraction is factorization of the restriction through the residue field of a point.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedComponent_iff_exists_subschemeι_comp_eq_section)}`isContractedComponent_iff_exists_subschemeι_comp_eq_section`:
+  over an algebraically closed field, contraction is constancy through a rational point.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedComponent_postcomp_iff_of_isDiscrete)}`isContractedComponent_postcomp_iff_of_isDiscrete`:
+  postcomposition with a morphism of targets with discrete fibres contracts the same components;
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedComponent_postcomp_iff_of_injective)}`isContractedComponent_postcomp_iff_of_injective`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedComponent_postcomp_iff)}`isContractedComponent_postcomp_iff`
+  are the cases of a morphism injective on points and of an immersion.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedComponent_const_iff)}`isContractedComponent_const_iff`:
+  a constant map over a one-point base contracts every component.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedComponent_pullback_iff)}`isContractedComponent_pullback_iff`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedComponent_pullback_preimage_iff)}`isContractedComponent_pullback_preimage_iff`:
+  over an algebraically closed field, contraction is invariant under base change to a field
+  extension.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov–Witten invariants*,
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov–Witten invariants_,
   Duke Math. J. 85 (1996), 1–60, Definition 2.1, for the components contracted by a stable map.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
   Proc. Sympos. Pure Math. 62 (1997), Part 2, 45–96, Section 1.
 -/
 
@@ -91,10 +101,10 @@ namespace PrestableMap
 
 variable {V W S : Scheme.{u}} {q : V ⟶ S} {n : ℕ} (F : PrestableMap q n)
 
-/-- An irreducible component `E` of the total space of the source curve is **contracted** by the
-prestable map `F` when `F` is constant on `E`, that is, maps `E` to at most one point. This is
-meant for the components of geometric fibres, that is, for prestable maps over the spectrum of an
-algebraically closed field. -/
+/-- An irreducible component {lean}`E` of the total space of the source curve is *contracted* by the
+prestable map {lean}`F` when {lean}`F` is constant on {lean}`E`, that is, maps {lean}`E` to at most
+one point. This is meant for the components of geometric fibres, that is, for prestable maps over
+the spectrum of an algebraically closed field. -/
 def IsContractedComponent (E : Set F.curve.total) : Prop :=
   E ∈ irreducibleComponents F.curve.total ∧ (F.map '' E).Subsingleton
 
@@ -138,9 +148,10 @@ theorem isContractedComponent_iff_topologicalKrullDim_closure_eq_zero {E : Set F
   (and_iff_right hE).trans <| F.map.subsingleton_image_iff_topologicalKrullDim_closure_eq_zero
     (isClosed_of_mem_irreducibleComponents E hE).isLocallyClosed hE.1
 
-/-- Over a Jacobson base, for instance the spectrum of a field, an irreducible component `E` is
-contracted exactly when the restriction of the map to the reduced induced closed subscheme on `E`
-factors through `Spec κ(v) ⟶ V` for some point `v` of the target. -/
+/-- Over a Jacobson base, for instance the spectrum of a field, an irreducible component {lean}`E`
+is contracted exactly when the restriction of the map to the reduced induced closed subscheme on
+{lean}`E` factors through $`\operatorname{Spec} \kappa(v) \longrightarrow V` for some point $`v` of
+the target. -/
 theorem isContractedComponent_iff_exists_subschemeι_comp_eq {E : Closeds F.curve.total}
     (hE : (E : Set F.curve.total) ∈ irreducibleComponents F.curve.total) :
     F.IsContractedComponent E ↔ ∃ (v : V) (g : (Scheme.IdealSheafData.vanishingIdeal E).subscheme ⟶
@@ -153,9 +164,10 @@ theorem isContractedComponent_iff_exists_subschemeι_comp_eq {E : Closeds F.curv
 
 end Jacobson
 
-/-- Over an algebraically closed field `K`, with the target locally of finite type over `K`, an
-irreducible component `E` is contracted exactly when the restriction of the map to the reduced
-induced closed subscheme on `E` is the constant map through a `K`-point `σ` of the target. -/
+/-- Over an algebraically closed field {lean}`K`, with the target locally of finite type over
+{lean}`K`, an irreducible component {lean}`E` is contracted exactly when the restriction of the map
+to the reduced induced closed subscheme on {lean}`E` is the constant map through a {lean}`K`-point
+$`\sigma` of the target. -/
 theorem isContractedComponent_iff_exists_subschemeι_comp_eq_section {K : Type u} [Field K]
     [IsAlgClosed K] {q : V ⟶ Spec (.of K)} [LocallyOfFiniteType q] (F : PrestableMap q n)
     {E : Closeds F.curve.total}
@@ -221,11 +233,12 @@ section FieldExtension
 variable {K L : Type u} [Field K] [IsAlgClosed K] [Field L] {q : V ⟶ Spec (.of K)}
   [LocallyOfFiniteType q] (F : PrestableMap q n) (g : Spec (.of L) ⟶ Spec (.of K))
 
-/-- **Contraction is invariant under extension of an algebraically closed base field.** Over an
-algebraically closed field `K`, with the target locally of finite type over `K`, an irreducible
-component `E` of the source curve of the base change of `F` to a field extension `L` of `K` is
-contracted exactly when its image in the source curve of `F` is contracted by `F`. That image is an
-irreducible component, as the projection of source curves is geometrically irreducible and open. -/
+/-- *Contraction is invariant under extension of an algebraically closed base field.* Over an
+algebraically closed field {lean}`K`, with the target locally of finite type over {lean}`K`, an
+irreducible component {lean}`E` of the source curve of the base change of {lean}`F` to a field
+extension {lean}`L` of {lean}`K` is contracted exactly when its image in the source curve of
+{lean}`F` is contracted by {lean}`F`. That image is an irreducible component, as the projection of
+source curves is geometrically irreducible and open. -/
 theorem isContractedComponent_pullback_iff {E : Set (F.pullback g).curve.total}
     (hE : E ∈ irreducibleComponents (F.pullback g).curve.total) :
     (F.pullback g).IsContractedComponent E ↔
@@ -251,10 +264,10 @@ theorem isContractedComponent_pullback_iff {E : Set (F.pullback g).curve.total}
       (F.pullback_map_fst g)
       (isClosed_of_mem_irreducibleComponents _ (e ⟨E, hE⟩).property).isLocallyClosed h
 
-/-- Over an algebraically closed field `K`, with the target locally of finite type over `K`, an
-irreducible component `E` of the source curve of `F` is contracted by `F` exactly when its preimage
-in the source curve of the base change of `F` to a field extension of `K` is contracted. That
-preimage is an irreducible component. -/
+/-- Over an algebraically closed field {lean}`K`, with the target locally of finite type over
+{lean}`K`, an irreducible component {lean}`E` of the source curve of {lean}`F` is contracted by
+{lean}`F` exactly when its preimage in the source curve of the base change of {lean}`F` to a field
+extension of {lean}`K` is contracted. That preimage is an irreducible component. -/
 theorem isContractedComponent_pullback_preimage_iff {E : Set F.curve.total}
     (hE : E ∈ irreducibleComponents F.curve.total) :
     (F.pullback g).IsContractedComponent (Limits.pullback.fst F.curve.toBase g ⁻¹' E) ↔

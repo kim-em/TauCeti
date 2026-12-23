@@ -12,61 +12,67 @@ public import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Basic
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.XPowSubCX
 import TauCeti.RingTheory.DedekindDomain.Basic
 import TauCeti.RingTheory.RegularLocalRing.Hypersurface
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The affine ring of the cyclic cover `y ^ n = f(x)` of the line
+# The affine ring of the cyclic cover $`y^n = f(x)` of the line
 
-For a field `K`, a natural number `n` and `f ∈ K[x]`, the ring
-`TauCeti.CyclicCover.CoordinateRing K n f = K[x][y] ⧸ (y ^ n - f(x))` is the coordinate ring of
-the affine curve `y ^ n = f(x)`, a cyclic cover of the affine line. It is the affine root chart
-`TauCeti.rootChart K[x] f n`, so its root `y` satisfies `y ^ n = f(x)`
-(`AdjoinRoot.root_X_pow_sub_C_pow`). When `n = p` is an odd prime
-not dividing `deg f`, `f` is separable and `K` has characteristic zero, it is the coordinate ring
-of the complement of the unique point at infinity on the smooth projective curve
-`y ^ p = f(x)`. The rational points of the Jacobian of that curve are then the ideal classes of
-this ring, which is the setting of descent by `1 - ζ` for Jacobians of such curves (Schaefer).
+For a field $`K`, a natural number $`n` and $`f \in K[x]`, the ring
+{forward}`TauCeti.CyclicCover.CoordinateRing` of $`K`, $`n` and $`f`, namely
+$`K[x][y] / (y^n - f(x))` is the coordinate ring of the affine curve $`y^n = f(x)`, a cyclic cover
+of the affine line. It is the affine root chart {name}`TauCeti.rootChart` of $`K[x]`, $`f` and $`n`,
+so its root $`y` satisfies $`y^n = f(x)` ({name}`AdjoinRoot.root_X_pow_sub_C_pow`). When $`n = p` is
+an odd prime not dividing $`\deg f`, $`f` is separable and $`K` has characteristic zero, it is the
+coordinate ring of the complement of the unique point at infinity on the smooth projective curve
+$`y^p = f(x)`. The rational points of the Jacobian of that curve are then the ideal classes of this
+ring, which is the setting of descent by $`1 - \zeta` for Jacobians of such curves (Schaefer).
 
-The equation `y ^ n - f` is monic in `y`, so for `n ≠ 0` the ring is free of rank `n` over `K[x]`,
-with basis `1, y, …, y ^ (n - 1)`. The ring is also the standard tame cover
-`TauCeti.standardTameCover K[x] f n`, a reducible abbreviation of the same `AdjoinRoot`, so its
-`Module.Finite` and `Module.Free` instances and its rank (`TauCeti.standardTameCover_free`) apply
-here.
+The equation $`y^n - f` is monic in $`y`, so for $`n \ne 0` the ring is free of rank $`n` over
+$`K[x]`, with basis $`1, y, \ldots, y^{n - 1}`. The ring is also the standard tame cover
+{name}`TauCeti.standardTameCover` of $`K[x]`, $`f` and $`n`, a reducible abbreviation of the same
+{name}`AdjoinRoot`, so its {name}`Module.Finite` and {name}`Module.Free` instances and its rank
+({name}`TauCeti.standardTameCover_free`) apply here.
 
-If `n ≠ 0` is coprime to `deg f`, then `y ^ n - f` is irreducible over `K[x]`
-(`TauCeti.irreducible_X_pow_sub_C_of_coprime_natDegree`).
+If $`n \ne 0` is coprime to $`\deg f`, then $`y^n - f` is irreducible over $`K[x]`
+({name}`TauCeti.irreducible_X_pow_sub_C_of_coprime_natDegree`).
 
-If `n` is invertible in `K` and `f` is separable, the curve `y ^ n = f(x)` is smooth: the equation
-and its partial derivatives `-f'(x)` and `n y ^ (n - 1)` generate the unit ideal, because
-`y ^ (n - 1)`, hence `y ^ n` and `f`, lie in the ideal they generate, and `f` and `f'` are
-coprime. The Jacobian criterion for plane curves
-(`MvPolynomial.isDedekindDomain_quotient_span_singleton`) then makes the ring a Dedekind domain
-once the equation is irreducible.
+If $`n` is invertible in $`K` and $`f` is separable, the curve $`y^n = f(x)` is smooth: the equation
+and its partial derivatives $`-f'(x)` and $`n y^{n - 1}` generate the unit ideal, because
+$`y^{n - 1}`, hence $`y^n` and $`f`, lie in the ideal they generate, and $`f` and $`f'` are coprime.
+The Jacobian criterion for plane curves
+({name}`MvPolynomial.isDedekindDomain_quotient_span_singleton`) then makes the ring a Dedekind
+domain once the equation is irreducible.
 
-For `n ≠ 0`, reduction modulo `y` (`TauCeti.CyclicCover.reduceModY`) is the `K`-algebra map from
-the ring to `K[T]/(f(T))`, the algebra of functions on the points `(α, 0)` of the curve with
-`f(α) = 0`, sending `x` to `T` and `y` to `0`; its kernel is the ideal `(y)`.
+For $`n \ne 0`, reduction modulo $`y` ({forward}`TauCeti.CyclicCover.reduceModY`) is the
+$`K`-algebra map from the ring to $`K[T]/(f(T))`, the algebra of functions on the points
+$`(\alpha, 0)` of the curve with $`f(\alpha) = 0`, sending $`x` to $`T` and $`y` to $`0`; its kernel
+is the ideal $`(y)`.
 
 ## Main definitions
 
-* `TauCeti.CyclicCover.CoordinateRing K n f`: the ring `K[x][y] ⧸ (y ^ n - f(x))`.
-* `TauCeti.CyclicCover.reduceModY`: the reduction `K[x][y] ⧸ (y ^ n - f(x)) → K[T]/(f(T))`
-  modulo `y`.
+* {forward}`TauCeti.CyclicCover.CoordinateRing` of $`K`, $`n` and $`f`: the ring
+  $`K[x][y] / (y^n - f(x))`.
+* {forward}`TauCeti.CyclicCover.reduceModY`: the reduction $`K[x][y] / (y^n - f(x)) \to K[T]/(f(T))`
+  modulo $`y`.
 
 ## Main results
 
-* `TauCeti.CyclicCover.finrank_coordinateRing`: for `n ≠ 0`, the ring is free of rank `n` over
-  `K[x]`.
-* `TauCeti.CyclicCover.isDedekindDomain_coordinateRing`: if `n` is invertible in `K`, `f` is
-  separable and `y ^ n - f(x)` is irreducible, then the ring is a Dedekind domain.
-* `TauCeti.CyclicCover.isDedekindDomain_coordinateRing_of_coprime`: in particular it is a Dedekind
-  domain when `n` is invertible in `K`, `f` is separable and `n` is coprime to `deg f`.
-* `TauCeti.CyclicCover.ker_reduceModY`: the kernel of reduction modulo `y` is `(y)`.
+* {forward}`TauCeti.CyclicCover.finrank_coordinateRing`: for $`n \ne 0`, the ring is free of rank
+  $`n` over $`K[x]`.
+* {forward}`TauCeti.CyclicCover.isDedekindDomain_coordinateRing`: if $`n` is invertible in $`K`,
+  $`f` is separable and $`y^n - f(x)` is irreducible, then the ring is a Dedekind domain.
+* {forward}`TauCeti.CyclicCover.isDedekindDomain_coordinateRing_of_coprime`: in particular it is a
+  Dedekind domain when $`n` is invertible in $`K`, $`f` is separable and $`n` is coprime to
+  $`\deg f`.
+* {forward}`TauCeti.CyclicCover.ker_reduceModY`: the kernel of reduction modulo $`y` is $`(y)`.
 
 ## References
 
-* E. F. Schaefer, *Computing a Selmer group of a Jacobian using functions on the curve*,
+* E. F. Schaefer, _Computing a Selmer group of a Jacobian using functions on the curve_,
   Math. Ann. 310 (1998), 447–471, Section 3.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.3.
 -/
 
@@ -80,21 +86,22 @@ namespace CyclicCover
 
 variable (K : Type*) [Field K] (n : ℕ) (f : K[X])
 
-/-- **The affine ring of the cyclic cover `y ^ n = f(x)`**: the ring `K[x][y] ⧸ (y ^ n - f(x))`,
-with `x` the variable of `K[x]` and `y` the adjoined root. -/
+/-- *The affine ring of the cyclic cover $`y^n = f(x)`*: the ring $`K[x][y] / (y^n - f(x))`,
+with $`x` the variable of $`K[x]` and $`y` the adjoined root. -/
 abbrev CoordinateRing : Type _ :=
   rootChart K[X] f n
 
-/-- **The affine ring of `y ^ n = f(x)` has rank `n` over `K[x]`**, with basis
-`1, y, …, y ^ (n - 1)`. -/
+/-- *The affine ring of $`y^n = f(x)` has rank {lean}`n` over $`K[x]`*, with basis
+$`1, y, \ldots, y^{n - 1}`. -/
 theorem finrank_coordinateRing [NeZero n] :
     Module.finrank K[X] (CoordinateRing K n f) = n :=
   (standardTameCover_free K[X] f n NeZero.one_le).2
 
 variable {K n f}
 
-/-- **The cyclic cover `y ^ n = f(x)` is smooth** when `n` is invertible in `K` and `f` is
-separable: the equation and its two partial derivatives generate the unit ideal of `K[x, y]`. -/
+/-- *The cyclic cover $`y^n = f(x)` is smooth* when {lean}`n` is invertible in {lean}`K` and
+{lean}`f` is separable: the equation and its two partial derivatives generate the unit ideal of
+$`K[x, y]`. -/
 private theorem span_equivMvPolynomial_pderiv_eq_top (hn : (n : K) ≠ 0) (hf : f.Separable) :
     Ideal.span {Bivariate.equivMvPolynomial K (X ^ n - C f),
       MvPolynomial.pderiv 0 (Bivariate.equivMvPolynomial K (X ^ n - C f)),
@@ -128,9 +135,9 @@ private theorem span_equivMvPolynomial_pderiv_eq_top (hn : (n : K) ≠ 0) (hf : 
     (Bivariate.equivMvPolynomial K : K[X][X] →+* MvPolynomial (Fin 2) K), ← hJ, Ideal.map_span]
   simp [Set.image_insert_eq]
 
-/-- **The affine ring of a smooth cyclic cover is a Dedekind domain.** If `n` is invertible in
-`K`, `f` is separable and `y ^ n - f(x)` is irreducible over `K[x]`, then
-`K[x][y] ⧸ (y ^ n - f(x))` is a Dedekind domain. -/
+/-- *The affine ring of a smooth cyclic cover is a Dedekind domain.* If {lean}`n` is invertible in
+{lean}`K`, {lean}`f` is separable and $`y^n - f(x)` is irreducible over $`K[x]`, then
+$`K[x][y] / (y^n - f(x))` is a Dedekind domain. -/
 theorem isDedekindDomain_coordinateRing (hn : (n : K) ≠ 0) (hf : f.Separable)
     (hirr : Irreducible (X ^ n - C f : K[X][X])) :
     IsDedekindDomain (CoordinateRing K n f) := by
@@ -145,8 +152,9 @@ theorem isDedekindDomain_coordinateRing (hn : (n : K) ≠ 0) (hf : f.Separable)
         simp [Ideal.map_span]
   exact .of_ringEquiv e.symm
 
-/-- **The affine ring of `y ^ n = f(x)` is a Dedekind domain** when `n` is invertible in `K`, `f`
-is separable and `n` is coprime to `deg f`. For a prime `n = p`, coprimality says `p ∤ deg f`. -/
+/-- *The affine ring of $`y^n = f(x)` is a Dedekind domain* when {lean}`n` is invertible in
+{lean}`K`, {lean}`f` is separable and {lean}`n` is coprime to $`\deg f`. For a prime $`n = p`,
+coprimality says $`p \nmid \deg f`. -/
 theorem isDedekindDomain_coordinateRing_of_coprime (hn : (n : K) ≠ 0) (hf : f.Separable)
     (hcop : n.Coprime f.natDegree) :
     IsDedekindDomain (CoordinateRing K n f) :=
@@ -157,11 +165,11 @@ section ReduceModY
 
 variable (K n f) [NeZero n]
 
-/-- **Reduction modulo `y`**: the `K`-algebra map from the affine ring `K[x][y]/(y ^ n - f(x))`
-to `K[T]/(f(T))` sending `x` to `T` and `y` to `0`: the quotient by `(y)` followed by
-`TauCeti.standardTameCoverQuotientSpanRootAlgEquiv` and
-`Polynomial.quotientSpanAlgEquivAdjoinRoot`. Its kernel is the ideal `(y)`
-(`TauCeti.CyclicCover.ker_reduceModY`). -/
+/-- *Reduction modulo $`y`*: the {lean}`K`-algebra map from the affine ring $`K[x][y]/(y^n - f(x))`
+to $`K[T]/(f(T))` sending $`x` to $`T` and $`y` to $`0`: the quotient by $`(y)` followed by
+{name}`TauCeti.standardTameCoverQuotientSpanRootAlgEquiv` and
+{name}`Polynomial.quotientSpanAlgEquivAdjoinRoot`. Its kernel is the ideal $`(y)`
+({forward}`TauCeti.CyclicCover.ker_reduceModY`). -/
 noncomputable def reduceModY : CoordinateRing K n f →ₐ[K] AdjoinRoot f :=
   (quotientSpanAlgEquivAdjoinRoot f).toAlgHom.comp
     (((standardTameCoverQuotientSpanRootAlgEquiv f (NeZero.ne n)).toAlgHom.comp
@@ -169,29 +177,29 @@ noncomputable def reduceModY : CoordinateRing K n f →ₐ[K] AdjoinRoot f :=
 
 variable {K n f}
 
-/-- Reduction modulo `y` is the quotient by `(y)` followed by
-`TauCeti.standardTameCoverQuotientSpanRootAlgEquiv` and
-`Polynomial.quotientSpanAlgEquivAdjoinRoot`. -/
+/-- Reduction modulo $`y` is the quotient by $`(y)` followed by
+{name}`TauCeti.standardTameCoverQuotientSpanRootAlgEquiv` and
+{name}`Polynomial.quotientSpanAlgEquivAdjoinRoot`. -/
 theorem reduceModY_apply (r : CoordinateRing K n f) :
     reduceModY K n f r = quotientSpanAlgEquivAdjoinRoot f
       (standardTameCoverQuotientSpanRootAlgEquiv f (NeZero.ne n) (Ideal.Quotient.mk _ r)) := by
   -- unfold the composite and the scalar restriction that define `reduceModY`
   rfl
 
-/-- Reduction modulo `y` sends a polynomial `a(x)` to its class `a(T)`. -/
+/-- Reduction modulo $`y` sends a polynomial $`a(x)` to its class $`a(T)`. -/
 @[simp]
 theorem reduceModY_of (a : K[X]) :
     reduceModY K n f (AdjoinRoot.of _ a) = AdjoinRoot.mk f a := by
   rw [reduceModY_apply, standardTameCoverQuotientSpanRootAlgEquiv_mk_of,
     quotientSpanAlgEquivAdjoinRoot_mk]
 
-/-- Reduction modulo `y` sends `y` to `0`. -/
+/-- Reduction modulo $`y` sends $`y` to $`0`. -/
 @[simp]
 theorem reduceModY_root : reduceModY K n f (AdjoinRoot.root _) = 0 := by
   rw [reduceModY_apply, Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _),
     map_zero, map_zero]
 
-/-- Reduction modulo `y` sends the class of a polynomial in `y` to the class of its constant
+/-- Reduction modulo $`y` sends the class of a polynomial in $`y` to the class of its constant
 term. -/
 @[simp]
 theorem reduceModY_mk (P : K[X][X]) :
@@ -200,19 +208,19 @@ theorem reduceModY_mk (P : K[X][X]) :
   simp only [map_add, map_mul, AdjoinRoot.mk_X, AdjoinRoot.mk_C, reduceModY_root, reduceModY_of,
     zero_mul, zero_add]
 
-/-- Reduction modulo `y` is the class of the coordinate of `r` at `1` in the basis
-`1, y, …, y ^ (n - 1)`. -/
+/-- Reduction modulo $`y` is the class of the coordinate of {lean}`r` at $`1` in the basis
+$`1, y, \ldots, y^{n - 1}`. -/
 theorem reduceModY_eq_mk_repr_zero (r : CoordinateRing K n f) :
     reduceModY K n f r = AdjoinRoot.mk f ((AdjoinRoot.basisXPowSubC n f).repr r 0) := by
   rw [AdjoinRoot.apply_eq_apply_repr_zero_of_apply_root_eq_zero r (reduceModY K n f)
     reduceModY_root, reduceModY_of]
 
-/-- Reduction modulo `y` is surjective: `a(T)` is the reduction of `a(x)`. -/
+/-- Reduction modulo $`y` is surjective: $`a(T)` is the reduction of $`a(x)`. -/
 theorem reduceModY_surjective : Function.Surjective (reduceModY K n f) := fun a ↦ by
   obtain ⟨a, rfl⟩ := AdjoinRoot.mk_surjective a
   exact ⟨AdjoinRoot.of _ a, reduceModY_of a⟩
 
-/-- The kernel of reduction modulo `y` is the ideal `(y)`. -/
+/-- The kernel of reduction modulo $`y` is the ideal $`(y)`. -/
 theorem ker_reduceModY :
     RingHom.ker (reduceModY K n f : CoordinateRing K n f →+* AdjoinRoot f) =
       Ideal.span {AdjoinRoot.root (X ^ n - C f)} := by

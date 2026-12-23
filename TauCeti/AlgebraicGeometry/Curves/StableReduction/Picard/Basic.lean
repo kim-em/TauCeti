@@ -9,70 +9,79 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Picard group of a numerical type
 
-Let `T` be a numerical type, with components `i`, multiplicities `mᵢ`, weights `wᵢ` and
-intersection matrix `A = (aᵢⱼ)`. A *multidegree* of `T` is a tuple `d : T.Component → ℤ`, and the
-Picard group of `T` is the cokernel of
+Let $`T` be a numerical type, with components $`i`, multiplicities $`m_i`, weights $`w_i` and
+intersection matrix $`A = (a_{ij})`. A _multidegree_ of $`T` is a tuple
+$`d \colon \operatorname{Component}(T) \to \mathbb{Z}`, and the Picard group of $`T` is the cokernel
+of
 
-`eᵢ ↦ ∑ⱼ (aᵢⱼ / wⱼ) eⱼ`,
+$`e_i \mapsto \sum_j (a_{ij} / w_j) e_j`,
 
 as in [Stacks, Tag 0C7H](https://stacks.math.columbia.edu/tag/0C7H). Everything in this file is
-purely numerical: it is a construction on the combinatorial datum `T` alone, and no model, line
+purely numerical: it is a construction on the combinatorial datum $`T` alone, and no model, line
 bundle or realisation statement occurs in any definition or proof below.
 
 The geometry the construction abstracts, and from which the terminology is borrowed, is the
-following. On the special fibre of a regular model realising `T`, a line bundle has a multidegree:
+following. On the special fibre of a regular model realising $`T`, a line bundle has a multidegree:
 the tuple of the degrees of its restrictions to the components, each taken over the constant field
-`κᵢ` of its own component. The degree over `κⱼ` of the restriction to `Cⱼ` of the line bundle
-attached to `Cᵢ` is `aᵢⱼ / wⱼ`, so the bundles coming from the components themselves have
-multidegrees spanning the image of the map above.
+$`\kappa_i` of its own component. The degree over $`\kappa_j` of the restriction to $`C_j` of the
+line bundle attached to $`C_i` is $`a_{ij} / w_j`, so the bundles coming from the components
+themselves have multidegrees spanning the image of the map above.
 
-The divisions `aᵢⱼ / wⱼ` are exact: the defining axiom of a numerical type gives `wⱼ ∣ aⱼᵢ`, and
-the intersection matrix is symmetric. Performing them is not cosmetic. The cokernel `Coker(A)` of
-the intersection matrix itself is a *different* group, and the comparison map `Pic(T) → Coker(A)`
-induced by `eⱼ ↦ wⱼeⱼ` is injective but, as soon as one weight exceeds one, not surjective. Both
+The divisions $`a_{ij} / w_j` are exact: the defining axiom of a numerical type gives
+$`w_j \mid a_{ji}`, and the intersection matrix is symmetric. Performing them is not cosmetic. The
+cokernel $`\operatorname{Coker}(A)` of the intersection matrix itself is a _different_ group, and
+the comparison map $`\operatorname{Pic}(T) \to \operatorname{Coker}(A)` induced by
+$`e_j \mapsto w_je_j` is injective but, as soon as one weight exceeds one, not surjective. Both
 halves of that statement are proved below.
 
 ## Main definitions
 
-* `TauCeti.NumericalType.weightedIntersection`: the matrix `a'ᵢⱼ = aᵢⱼ / wⱼ`.
-* `TauCeti.NumericalType.principalDivisors`: the subgroup of multidegrees spanned by the rows of
-  `A'`, and `TauCeti.NumericalType.intersectionRelations`, the subgroup spanned by the rows of `A`
-  itself.
-* `TauCeti.NumericalType.Pic`: the Picard group of a numerical type, the cokernel of `A'`, and
-  `TauCeti.NumericalType.Coker`, the cokernel of `A`.
-* `TauCeti.NumericalType.picToCoker`: the comparison map `Pic(T) → Coker(A)` induced by
-  `eⱼ ↦ wⱼeⱼ`.
-* `TauCeti.NumericalType.degree`: the total degree `∑ⱼ mⱼwⱼdⱼ` of a multidegree, as a homomorphism
-  on `Pic(T)`.
-* `TauCeti.NumericalType.Equiv.picCongr`: the isomorphism of Picard groups induced by an
+* {forward}`TauCeti.NumericalType.weightedIntersection`: the matrix $`a'_{ij} = a_{ij} / w_j`.
+* {forward}`TauCeti.NumericalType.principalDivisors`: the subgroup of multidegrees spanned by the
+  rows of $`A'`, and {forward}`TauCeti.NumericalType.intersectionRelations`, the subgroup spanned by
+  the rows of $`A` itself.
+* {forward}`TauCeti.NumericalType.Pic`: the Picard group of a numerical type, the cokernel of $`A'`,
+  and {forward}`TauCeti.NumericalType.Coker`, the cokernel of $`A`.
+* {forward}`TauCeti.NumericalType.picToCoker`: the comparison map
+  $`\operatorname{Pic}(T) \to \operatorname{Coker}(A)` induced by $`e_j \mapsto w_je_j`.
+* {forward}`TauCeti.NumericalType.degree`: the total degree $`\sum_j m_j w_j d_j` of a multidegree,
+  as a homomorphism on $`\operatorname{Pic}(T)`.
+* {forward}`TauCeti.NumericalType.Equiv.picCongr`: the isomorphism of Picard groups induced by an
   equivalence of numerical types.
 
 ## Main results
 
-* `TauCeti.NumericalType.picToCoker_injective`: the comparison map is injective, which is the
-  assertion of [Stacks, Tag 0CE7](https://stacks.math.columbia.edu/tag/0CE7).
-* `TauCeti.NumericalType.picToCoker_surjective_iff`: it is surjective exactly when every weight is
-  one, so `Pic(T)` is a strictly finer invariant than `Coker(A)`.
-* `TauCeti.NumericalType.smul_ne_zero_of_degree_ne_zero`: a class of nonzero total degree has
-  infinite order, and `TauCeti.NumericalType.smul_mk_single_ne_zero`, its special case for the
-  class of the unit multidegree supported at a component, whose total degree is `mᵢwᵢ ≠ 0`. With
-  the finite generation that `Pic(T)` inherits from `ℤ^Component` this is half of the assertion
-  that `Pic(T)` is finitely generated of rank one.
-* `TauCeti.NumericalType.Equiv.picCongr` and `TauCeti.NumericalType.Equiv.degree_picCongr`: the
-  Picard group and the total degree do not depend on the chosen indexing of the components.
+* {forward}`TauCeti.NumericalType.picToCoker_injective`: the comparison map is injective, which is
+  the assertion of [Stacks, Tag 0CE7](https://stacks.math.columbia.edu/tag/0CE7).
+* {forward}`TauCeti.NumericalType.picToCoker_surjective_iff`: it is surjective exactly when every
+  weight is one, so $`\operatorname{Pic}(T)` is a strictly finer invariant than
+  $`\operatorname{Coker}(A)`.
+* {forward}`TauCeti.NumericalType.smul_ne_zero_of_degree_ne_zero`: a class of nonzero total degree
+  has infinite order, and {forward}`TauCeti.NumericalType.smul_mk_single_ne_zero`, its special case
+  for the class of the unit multidegree supported at a component, whose total degree is
+  $`m_iw_i \ne 0`. With the finite generation that $`\operatorname{Pic}(T)` inherits from
+  $`\mathbb{Z}^{\operatorname{Component}}` this is half of the assertion that
+  $`\operatorname{Pic}(T)` is finitely generated of rank one.
+* {forward}`TauCeti.NumericalType.Equiv.picCongr` and
+  {forward}`TauCeti.NumericalType.Equiv.degree_picCongr`: the Picard group and the total degree do
+  not depend on the chosen indexing of the components.
 
 ## Implementation notes
 
-Multidegrees are plain functions `T.Component → ℤ`, and the two relation subgroups are ranges of
-`Matrix.vecMulLinear`, so `Pic(T)` and `Coker(A)` are literally cokernels of `ℤ`-linear maps and
-inherit their module structure from `Submodule.Quotient`. Invariance under reindexing of the
-component set, in the sense of `TauCeti.NumericalType.reindex`, is the special case of
-`TauCeti.NumericalType.Equiv.picCongr` at `TauCeti.NumericalType.equivReindex`; it is transport
-along `LinearEquiv.funCongrLeft`.
+Multidegrees are plain functions $`\operatorname{Component}(T) \to \mathbb{Z}`, and the two relation
+subgroups are ranges of {name}`Matrix.vecMulLinear`, so $`\operatorname{Pic}(T)` and
+$`\operatorname{Coker}(A)` are literally cokernels of $`\mathbb{Z}`-linear maps and inherit their
+module structure from {name}`Submodule.Quotient.module`. Invariance under reindexing of the
+component set, in the sense of {name}`TauCeti.NumericalType.reindex`, is the special case of
+{forward}`TauCeti.NumericalType.Equiv.picCongr` at {name}`TauCeti.NumericalType.equivReindex`; it is
+transport along {name}`LinearEquiv.funCongrLeft`.
 -/
 
 public section
@@ -89,13 +98,13 @@ variable (T : NumericalType.{u})
 
 /-! ### The weighted intersection matrix -/
 
-/-- The weighted intersection matrix `a'ᵢⱼ = aᵢⱼ / wⱼ` of a numerical type. Its `i`-th row is the
-multidegree attached to the `i`-th component: geometrically, the `j`-th entry is the degree, over
-the constant field `κⱼ` of the `j`-th component, of the restriction to `Cⱼ` of the line bundle
-attached to `Cᵢ`.
+/-- The weighted intersection matrix $`a'_{ij} = a_{ij} / w_j` of a numerical type. Its $`i`-th row
+is the multidegree attached to the $`i`-th component: geometrically, the $`j`-th entry is the
+degree, over the constant field $`\kappa_j` of the $`j`-th component, of the restriction to $`C_j`
+of the line bundle attached to $`C_i`.
 
-The division is exact by `TauCeti.NumericalType.weight_dvd_intersection`; see
-`TauCeti.NumericalType.weightedIntersection_mul_weight`. -/
+The division is exact by {name}`TauCeti.NumericalType.weight_dvd_intersection`; see
+{forward}`TauCeti.NumericalType.weightedIntersection_mul_weight`. -/
 def weightedIntersection : Matrix T.Component T.Component ℤ :=
   .of fun i j ↦ T.intersection i j / (T.weight j : ℤ)
 
@@ -106,8 +115,9 @@ lemma weightedIntersection_apply (i j : T.Component) :
 
 /-- The division defining the weighted intersection matrix is exact.
 
-This is not a `simp` lemma: `TauCeti.NumericalType.weightedIntersection_apply` rewrites the
-left-hand side to `aᵢⱼ / wⱼ * wⱼ`, so the statement is not in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`TauCeti.NumericalType.weightedIntersection_apply`
+rewrites the left-hand side to $`a_{ij} / w_j \cdot w_j`, so the statement is not in
+{tactic}`simp`-normal form. -/
 lemma weightedIntersection_mul_weight (i j : T.Component) :
     T.weightedIntersection i j * (T.weight j : ℤ) = T.intersection i j :=
   Int.ediv_mul_cancel (T.weight_dvd_intersection i j)
@@ -121,9 +131,9 @@ lemma weightedIntersection_mul_diagonal :
 
 /-! ### Multidegrees and the two relation subgroups -/
 
-/-- Rescaling the `j`-th coordinate of a multidegree by the weight `wⱼ`, that is, the map
-`eⱼ ↦ wⱼeⱼ`. Geometrically it converts a degree measured over the constant field `κⱼ` into a
-degree measured over the residue field. -/
+/-- Rescaling the $`j`-th coordinate of a multidegree by the weight $`w_j`, that is, the map
+$`e_j \mapsto w_je_j`. Geometrically it converts a degree measured over the constant field
+$`\kappa_j` into a degree measured over the residue field. -/
 def weightScaling : (T.Component → ℤ) →ₗ[ℤ] T.Component → ℤ :=
   (Matrix.diagonal fun i ↦ (T.weight i : ℤ)).vecMulLinear
 
@@ -149,13 +159,13 @@ lemma weightScaling_comp_weightedIntersection :
       Matrix.vecMul_vecMul, weightedIntersection_mul_diagonal, Matrix.vecMulLinear_apply]
 
 /-- The principal multidegrees of a numerical type: the subgroup spanned by the rows
-`j ↦ aᵢⱼ / wⱼ` of the weighted intersection matrix, that is, by the multidegrees attached to the
-components. -/
+$`j \mapsto a_{ij} / w_j` of the weighted intersection matrix, that is, by the multidegrees attached
+to the components. -/
 def principalDivisors : Submodule ℤ (T.Component → ℤ) :=
   LinearMap.range T.weightedIntersection.vecMulLinear
 
 /-- The subgroup spanned by the rows of the intersection matrix itself, the unweighted analogue of
-`TauCeti.NumericalType.principalDivisors`. -/
+{name}`TauCeti.NumericalType.principalDivisors`. -/
 def intersectionRelations : Submodule ℤ (T.Component → ℤ) :=
   LinearMap.range T.intersection.vecMulLinear
 
@@ -183,24 +193,26 @@ lemma intersectionRelations_le_range_weightScaling :
   rw [← map_weightScaling_principalDivisors]
   exact LinearMap.map_le_range
 
-/-- Rescaling by the weights descends to the quotients defining `Pic(T)` and `Coker(A)`. -/
+/-- Rescaling by the weights descends to the quotients defining $`\operatorname{Pic}(T)` and
+$`\operatorname{Coker}(A)`. -/
 lemma principalDivisors_le_comap_intersectionRelations :
     T.principalDivisors ≤ T.intersectionRelations.comap T.weightScaling :=
   Submodule.map_le_iff_le_comap.mp T.map_weightScaling_principalDivisors.le
 
 /-! ### The Picard group and the cokernel of the intersection matrix -/
 
-/-- The Picard group of a numerical type: the cokernel of `eᵢ ↦ ∑ⱼ (aᵢⱼ/wⱼ)eⱼ`, as in
-[Stacks, Tag 0C7H](https://stacks.math.columbia.edu/tag/0C7H). Its elements are multidegrees
-`T.Component → ℤ` modulo the principal ones, the rows of the weighted intersection matrix. -/
+/-- The Picard group of a numerical type: the cokernel of $`e_i \mapsto \sum_j (a_{ij}/w_j) e_j`, as
+in [Stacks, Tag 0C7H](https://stacks.math.columbia.edu/tag/0C7H). Its elements are multidegrees
+{lean}`T.Component → ℤ` modulo the principal ones, the rows of the weighted intersection matrix. -/
 abbrev Pic := (T.Component → ℤ) ⧸ T.principalDivisors
 
 /-- The cokernel of the intersection matrix of a numerical type. It is a coarser invariant than
-`TauCeti.NumericalType.Pic`; see `TauCeti.NumericalType.picToCoker_surjective_iff`. -/
+{name}`TauCeti.NumericalType.Pic`; see {forward}`TauCeti.NumericalType.picToCoker_surjective_iff`.
+-/
 abbrev Coker := (T.Component → ℤ) ⧸ T.intersectionRelations
 
-/-- The comparison map `Pic(T) → Coker(A)` induced by `eⱼ ↦ wⱼeⱼ`, from
-[Stacks, Tag 0CE7](https://stacks.math.columbia.edu/tag/0CE7). -/
+/-- The comparison map $`\operatorname{Pic}(T) \to \operatorname{Coker}(A)` induced by
+$`e_j \mapsto w_je_j`, from [Stacks, Tag 0CE7](https://stacks.math.columbia.edu/tag/0CE7). -/
 def picToCoker : T.Pic →ₗ[ℤ] T.Coker :=
   Submodule.mapQ _ _ T.weightScaling T.principalDivisors_le_comap_intersectionRelations
 
@@ -210,8 +222,8 @@ lemma picToCoker_mk (d : T.Component → ℤ) :
     T.picToCoker (Submodule.Quotient.mk d) = Submodule.Quotient.mk (T.weightScaling d) := (rfl)
 
 /-- The comparison map of [Stacks, Tag 0CE7](https://stacks.math.columbia.edu/tag/0CE7) is
-injective: a multidegree whose weight rescaling is a combination of the rows of `A` is itself the
-same combination of the rows of `A'`. -/
+injective: a multidegree whose weight rescaling is a combination of the rows of $`A` is itself the
+same combination of the rows of $`A'`. -/
 theorem picToCoker_injective : Function.Injective T.picToCoker := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro x hx
@@ -231,9 +243,9 @@ lemma range_picToCoker :
       (LinearMap.range T.weightScaling).map T.intersectionRelations.mkQ :=
   Submodule.range_mapQ _ _ _ _
 
-/-- The comparison map `Pic(T) → Coker(A)` is surjective exactly when every component has weight
-one, that is, exactly when no division by a weight took place. So the weighted cokernel is a
-strictly finer invariant than the cokernel of the intersection matrix. -/
+/-- The comparison map $`\operatorname{Pic}(T) \to \operatorname{Coker}(A)` is surjective exactly
+when every component has weight one, that is, exactly when no division by a weight took place. So
+the weighted cokernel is a strictly finer invariant than the cokernel of the intersection matrix. -/
 theorem picToCoker_surjective_iff :
     Function.Surjective T.picToCoker ↔ ∀ i, T.weight i = 1 := by
   rw [← LinearMap.range_eq_top, range_picToCoker, Submodule.map_mkQ_eq_top,
@@ -251,12 +263,13 @@ theorem picToCoker_surjective_iff :
 
 /-! ### The total degree -/
 
-/-- The total degree `∑ⱼ mⱼwⱼdⱼ` of a multidegree `d`, before passing to the Picard group.
+/-- The total degree $`\sum_j m_j w_j d_j` of a multidegree $`d`, before passing to the Picard
+group.
 
-The `j`-th component contributes its multiplicity times its coordinate, rescaled by `wⱼ` so as to
-be measured over the residue field rather than over the constant field `κⱼ`. This is the numerical
-counterpart of the degree over the residue field of a line bundle on the whole special fibre
-`∑ⱼ mⱼCⱼ`. -/
+The $`j`-th component contributes its multiplicity times its coordinate, rescaled by $`w_j` so as to
+be measured over the residue field rather than over the constant field $`\kappa_j`. This is the
+numerical counterpart of the degree over the residue field of a line bundle on the whole special
+fibre $`\sum_j m_j C_j`. -/
 def totalDegree : (T.Component → ℤ) →ₗ[ℤ] ℤ :=
   Fintype.linearCombination ℤ fun j ↦ (T.multiplicity j : ℤ) * (T.weight j : ℤ)
 
@@ -266,7 +279,7 @@ lemma totalDegree_apply (d : T.Component → ℤ) :
   simp [totalDegree, Fintype.linearCombination_apply]
 
 /-- The total degree kills the multidegrees coming from the components: this is exactly the fibre
-relation `∑ⱼ mⱼaᵢⱼ = 0` of a numerical type. -/
+relation $`\sum_j m_j a_{ij} = 0` of a numerical type. -/
 lemma totalDegree_comp_weightedIntersection :
     T.totalDegree ∘ₗ T.weightedIntersection.vecMulLinear = 0 := by
   refine LinearMap.ext fun v ↦ ?_
@@ -281,8 +294,8 @@ lemma totalDegree_comp_weightedIntersection :
   rw [Finset.sum_congr rfl fun j _ ↦ key j, ← Finset.mul_sum, T.fiber_relation i, mul_zero]
 
 /-- The total degree of a class in the Picard group of a numerical type. The fibre relation makes
-`TauCeti.NumericalType.totalDegree` vanish on the principal multidegrees, so it descends to
-`Pic(T)`. -/
+{name}`TauCeti.NumericalType.totalDegree` vanish on the principal multidegrees, so it descends to
+$`\operatorname{Pic}(T)`. -/
 def degree : T.Pic →ₗ[ℤ] ℤ :=
   Submodule.liftQ _ T.totalDegree <| by
     rw [principalDivisors, LinearMap.range_le_ker_iff]
@@ -299,8 +312,8 @@ lemma degree_mk_single (i : T.Component) :
       (T.multiplicity i : ℤ) * (T.weight i : ℤ) := by
   rw [degree_mk, totalDegree, Fintype.linearCombination_apply_single, smul_eq_mul, one_mul]
 
-/-- A class of nonzero total degree has infinite order in `Pic(T)`: no nonzero multiple of it
-vanishes. -/
+/-- A class of nonzero total degree has infinite order in $`\operatorname{Pic}(T)`: no nonzero
+multiple of it vanishes. -/
 theorem smul_ne_zero_of_degree_ne_zero {x : T.Pic} (hx : T.degree x ≠ 0) {n : ℤ} (hn : n ≠ 0) :
     n • x ≠ 0 := by
   intro h
@@ -309,13 +322,14 @@ theorem smul_ne_zero_of_degree_ne_zero {x : T.Pic} (hx : T.degree x ≠ 0) {n : 
     rwa [map_smul, map_zero, smul_eq_mul] at this
   exact (mul_eq_zero.mp hdeg).elim hn hx
 
-/-- No nonzero multiple of the class of the unit multidegree supported at the `i`-th component
-vanishes in `Pic(T)`, because its total degree is `mᵢwᵢ ≠ 0`. This class is not the class of the
-`i`-th component itself: that is the `i`-th row of the weighted intersection matrix, hence
-principal and zero in `Pic(T)`.
+/-- No nonzero multiple of the class of the unit multidegree supported at the {lean}`i`-th component
+vanishes in $`\operatorname{Pic}(T)`, because its total degree is $`m_iw_i \ne 0`. This class is not
+the class of the {lean}`i`-th component itself: that is the {lean}`i`-th row of the weighted
+intersection matrix, hence principal and zero in $`\operatorname{Pic}(T)`.
 
-Together with the finite generation that `Pic(T)` inherits from `ℤ^Component`, this is half of the
-assertion that `Pic(T)` is a finitely generated abelian group of rank one. -/
+Together with the finite generation that $`\operatorname{Pic}(T)` inherits from
+$`\mathbb{Z}^{\operatorname{Component}}`, this is half of the assertion that
+$`\operatorname{Pic}(T)` is a finitely generated abelian group of rank one. -/
 theorem smul_mk_single_ne_zero (i : T.Component) {n : ℤ} (hn : n ≠ 0) :
     n • (Submodule.Quotient.mk (Pi.single i 1) : T.Pic) ≠ 0 := by
   refine T.smul_ne_zero_of_degree_ne_zero ?_ hn
@@ -401,8 +415,8 @@ lemma picCongr_symm (f : T.Equiv T') : f.picCongr.symm = f.symm.picCongr := by
   rw [Submodule.Quotient.equiv_symm]
   simp only [symm_toEquiv, LinearEquiv.funCongrLeft_symm, _root_.Equiv.symm_symm]
 
-/-- The total degree of a class in `Pic(T)` does not change under transport along an equivalence of
-numerical types. -/
+/-- The total degree of a class in $`\operatorname{Pic}(T)` does not change under transport along an
+equivalence of numerical types. -/
 @[simp]
 lemma degree_picCongr (f : T.Equiv T') (x : T.Pic) : T'.degree (f.picCongr x) = T.degree x := by
   induction x using Submodule.Quotient.induction_on with

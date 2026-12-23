@@ -15,48 +15,52 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the arithmetic and topological genera of a numerical type
 
-For a component `i` of a numerical type, put
+For a component $`i` of a numerical type, put
 
-`qᵢ = mᵢwᵢ` and `rᵢ = ∑_{j ≠ i} aᵢⱼ / wᵢ`.
+$`q_i = m_iw_i` and $`r_i = \sum_{j \ne i} a_{ij} / w_i`.
 
 The local genus defect
 
-`qᵢ (-1 + gᵢ + rᵢ / 2) - (-1 + degree(i) / 2)`
+$`q_i(-1 + g_i + r_i / 2) - (-1 + \operatorname{degree}(i) / 2)`
 
-compares the contribution of `i` to the arithmetic genus with its contribution to the first
+compares the contribution of $`i` to the arithmetic genus with its contribution to the first
 Betti number of the intersection graph.  Summing these defects gives exactly
-`arithmeticGenus - topologicalGenus`.
+{forward_lean (ns := TauCeti.NumericalType.IsMinimal)}`arithmeticGenus - topologicalGenus`.
 
-The divisibility axiom for a numerical type implies that `rᵢ` is at least the ordinary valence
-of `i`.  Consequently the local defect is nonnegative whenever `gᵢ` is positive, `i` has at
-least two neighbours, or `qᵢ = 1`.  This proves the arithmetic/topological genus comparison
+The divisibility axiom for a numerical type implies that $`r_i` is at least the ordinary valence
+of $`i`.  Consequently the local defect is nonnegative whenever $`g_i` is positive, $`i` has at
+least two neighbours, or $`q_i = 1`.  This proves the arithmetic/topological genus comparison
 whenever every component satisfies one of those conditions, in particular when the intersection
 graph has minimum valence at least two.
 
 For a minimal numerical type with more than one component the comparison holds without further
-hypotheses: `g_top ≤ g`
+hypotheses: $`g_{\mathrm{top}} \le g`
 ([Stacks, Lemma 55.3.14](https://stacks.math.columbia.edu/tag/0C7C)).  The proof here differs
-from the chain argument of the Stacks Project.  For a set `S` of components, put
+from the chain argument of the Stacks Project.  For a set $`S` of components, put
 
-`E(S) = ∑_{i ∈ S} (Φᵢ + 1 - vᵢ(S) / 2)`,
+$`E(S) = \sum_{i \in S} (\Phi_i + 1 - v_i(S) / 2)`,
 
-where `Φᵢ` is the genus contribution of `i` and `vᵢ(S)` is the number of components of `S`
-meeting `i`, so that `E` of the set of all components is `g - g_top`.  Deleting `i` from `S`
-lowers `E(S)` by `Φᵢ + 1 - vᵢ(S)`, which is nonnegative when `vᵢ(S) ≤ 1` because minimality makes
-`Φᵢ` nonnegative.  Once every remaining component meets at least two others, the fibre relation
-bounds `E(S)` below by a sum of nonnegative terms.
+where $`\Phi_i` is the genus contribution of $`i` and $`v_i(S)` is the number of components of $`S`
+meeting $`i`, so that $`E` of the set of all components is $`g - g_{\mathrm{top}}`. Deleting $`i`
+from $`S` lowers $`E(S)` by $`\Phi_i + 1 - v_i(S)`, which is nonnegative when $`v_i(S) \le 1`
+because minimality makes $`\Phi_i` nonnegative. Once every remaining component meets at least two
+others, the fibre relation bounds $`E(S)` below by a sum of nonnegative terms.
 
 ## Main results
 
-* `TauCeti.NumericalType.sum_genusDefect`: the local defects sum to `g - g_top`.
-* `TauCeti.NumericalType.topologicalGenus_le_arithmeticGenus_of_two_le_valence`: `g_top ≤ g`
-  when every component has at least two neighbours.
-* `TauCeti.NumericalType.IsMinimal.topologicalGenus_le_arithmeticGenus`: `g_top ≤ g` for a
-  minimal numerical type with more than one component.
+* {forward}`TauCeti.NumericalType.sum_genusDefect`: the local defects sum to
+  $`g - g_{\mathrm{top}}`.
+* {forward}`TauCeti.NumericalType.topologicalGenus_le_arithmeticGenus_of_two_le_valence`:
+  $`g_{\mathrm{top}} \le g` when every component has at least two neighbours.
+* {forward}`TauCeti.NumericalType.IsMinimal.topologicalGenus_le_arithmeticGenus`:
+  $`g_{\mathrm{top}} \le g` for a minimal numerical type with more than one component.
 -/
 
 public section
@@ -71,8 +75,8 @@ universe u
 
 variable (T : NumericalType.{u})
 
-/-- The sum `∑_{j ≠ i} aᵢⱼ / wᵢ` of the normalized intersections of a component with all other
-components. Each summand is a nonnegative integer by the axioms of a numerical type. -/
+/-- The sum $`\sum_{j \ne i} a_{ij} / w_i` of the normalized intersections of a component with all
+other components. Each summand is a nonnegative integer by the axioms of a numerical type. -/
 noncomputable def normalizedValence (i : T.Component) : ℚ :=
   ∑ j ∈ Finset.univ.erase i, (T.intersection i j : ℚ) / (T.weight i : ℚ)
 
@@ -324,18 +328,18 @@ theorem topologicalGenus_le_arithmeticGenus_of_two_le_valence
 
 /-! ### Minimal numerical types -/
 
-/-- The number of components of `S`, other than `i`, that meet `i`. -/
+/-- The number of components of {lean}`S`, other than {lean}`i`, that meet {lean}`i`. -/
 private def valenceIn (S : Finset T.Component) (i : T.Component) : ℕ :=
   #{j ∈ S | j ≠ i ∧ 0 < T.intersection i j}
 
-/-- The quantity `∑_{i ∈ S} (Φᵢ + 1 - vᵢ / 2)`, where `vᵢ` is the number of components of `S`
-meeting `i`. For `S` the set of all components it is the difference between the arithmetic and
-the topological genus. -/
+/-- The quantity $`\sum_{i \in S} (\Phi_i + 1 - v_i / 2)`, where $`v_i` is the number of components
+of {lean}`S` meeting $`i`. For {lean}`S` the set of all components it is the difference between the
+arithmetic and the topological genus. -/
 private def excess (S : Finset T.Component) : ℚ :=
   ∑ i ∈ S, (T.genusContribution i + 1 - (T.valenceIn S i : ℚ) / 2)
 
-/-- Removing a component `i` from `S` lowers the valence of `l ≠ i` by one exactly when `l`
-meets `i`. -/
+/-- Removing a component {lean}`i` from {lean}`S` lowers the valence of $`l \ne i` by one exactly
+when {lean}`l` meets {lean}`i`. -/
 private lemma valenceIn_eq_valenceIn_erase_add {S : Finset T.Component} {i l : T.Component}
     (hi : i ∈ S) (hl : l ≠ i) :
     (T.valenceIn S l : ℚ) =
@@ -351,8 +355,8 @@ private lemma valenceIn_eq_valenceIn_erase_add {S : Finset T.Component} {i l : T
       simp [h]
     rw [Finset.erase_eq_of_notMem hmem, add_zero]
 
-/-- Summing, over the other components of `S`, the indicator of meeting `i` gives the valence
-of `i` in `S`. -/
+/-- Summing, over the other components of {lean}`S`, the indicator of meeting {lean}`i` gives the
+valence of {lean}`i` in {lean}`S`. -/
 private lemma sum_erase_ite_intersection_pos (S : Finset T.Component) (i : T.Component) :
     ∑ l ∈ S.erase i, (if 0 < T.intersection l i then 1 else 0 : ℚ) = T.valenceIn S i := by
   rw [Finset.sum_boole, valenceIn]
@@ -361,7 +365,7 @@ private lemma sum_erase_ite_intersection_pos (S : Finset T.Component) (i : T.Com
   simp only [Finset.mem_filter, Finset.mem_erase, T.intersection_comm l i]
   tauto
 
-/-- Removing a component `i` from `S` changes the excess by `Φᵢ + 1 - vᵢ`. -/
+/-- Removing a component {lean}`i` from {lean}`S` changes the excess by $`\Phi_i + 1 - v_i`. -/
 private lemma excess_eq_excess_erase_add {S : Finset T.Component} {i : T.Component}
     (hi : i ∈ S) :
     T.excess S =
@@ -387,8 +391,8 @@ private lemma genusContribution_eq_add_sum (i : T.Component) :
   rw [genusContribution_def]
   linarith
 
-/-- The multiplicity-weighted intersections of `i` with the other components are at least the
-sum of `mₗwₗ` over the components `l` of `S` that meet `i`. -/
+/-- The multiplicity-weighted intersections of {lean}`i` with the other components are at least the
+sum of $`m_lw_l` over the components $`l` of {lean}`S` that meet {lean}`i`. -/
 private lemma sum_multiplicity_mul_weight_le (S : Finset T.Component) (i : T.Component) :
     ∑ l ∈ S, (if l ≠ i ∧ 0 < T.intersection i l then
         (T.multiplicity l : ℚ) * (T.weight l : ℚ) else 0) ≤
@@ -406,8 +410,8 @@ private lemma sum_multiplicity_mul_weight_le (S : Finset T.Component) (i : T.Com
   · have hmul := T.multiplicity_mul_intersection_nonneg (Finset.ne_of_mem_erase hl).symm
     exact_mod_cast hmul
 
-/-- If every component of `S` meets at least two other components of `S`, the excess of `S` is
-nonnegative. -/
+/-- If every component of {lean}`S` meets at least two other components of {lean}`S`, the excess of
+{lean}`S` is nonnegative. -/
 private lemma excess_nonneg_of_two_le_valenceIn {S : Finset T.Component}
     (hS : ∀ i ∈ S, 2 ≤ T.valenceIn S i) : 0 ≤ T.excess S := by
   let q : T.Component → ℚ := fun l ↦ (T.multiplicity l : ℚ) * (T.weight l : ℚ)

@@ -6,32 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Curves.PointedPrestable.PullbackIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of pointed prestable families along an isomorphism is essentially surjective
 
-For an isomorphism of bases `g : T ⟶ S`, every pointed prestable family `Q` over `T` is isomorphic
-to the base change along `g` of its base change along `g⁻¹`. The isomorphism is the composite of
-the canonical isomorphism `pullbackCompIso` to the base change along `g ≫ g⁻¹ = 𝟙 T` with
-`pullbackIdIso`. So base change along an isomorphism is essentially surjective; together with
-full faithfulness (`TauCeti.AlgebraicGeometry.PointedPrestableFamily.full_pullbackFunctor` and
-`TauCeti.AlgebraicGeometry.PointedPrestableFamily.faithful_pullbackFunctor`) it is an equivalence
-of categories.
+For an isomorphism of bases $`g : T \longrightarrow S`, every pointed prestable family $`Q` over
+$`T` is isomorphic to the base change along $`g` of its base change along $`g^{-1}`. The isomorphism
+is the composite of the canonical isomorphism
+{forward_lean (ns := TauCeti.AlgebraicGeometry.PointedPrestableFamily)}`pullbackCompIso` to the base
+change along $`g \gg g^{-1} = 𝟙 T` with
+{forward_lean (ns := TauCeti.AlgebraicGeometry.PointedPrestableFamily)}`pullbackIdIso`. So base
+change along an isomorphism is essentially surjective; together with full faithfulness
+({name}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.full_pullbackFunctor` and
+{name}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.faithful_pullbackFunctor`) it is an
+equivalence of categories.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackInvIso`:
-  `(Q.pullback g⁻¹).pullback g ≅ Q` for an isomorphism `g`.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackEquivalence`: base change along an
-  isomorphism `g`, as an equivalence of categories with inverse the base change along `g⁻¹` and
-  counit `pullbackInvIso`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackInvIso`:
+  $`\operatorname{pullback}(\operatorname{pullback}(Q, g^{-1}), g) \cong Q` for an isomorphism $`g`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackEquivalence`: base change along
+  an isomorphism $`g`, as an equivalence of categories with inverse the base change along $`g^{-1}`
+  and counit
+  {forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackInvIso)}`pullbackInvIso`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.essSurj_pullbackFunctor`: base change along an
-  isomorphism of bases is essentially surjective on pointed prestable families.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.isEquivalence_pullbackFunctor`: base change
-  along an isomorphism of bases is an equivalence of categories.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.essSurj_pullbackFunctor`: base change
+  along an isomorphism of bases is essentially surjective on pointed prestable families.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isEquivalence_pullbackFunctor`: base
+  change along an isomorphism of bases is an equivalence of categories.
 -/
 
 public section
@@ -48,10 +55,11 @@ namespace PointedPrestableFamily
 
 variable {S T : Scheme.{u}} {n : ℕ} (g : T ⟶ S) [IsIso g] (Q : PointedPrestableFamily T n)
 
-/-- For an isomorphism `g`, base change along `g` of the base change along `g⁻¹` is isomorphic to
-the original family: the composite of `pullbackCompIso`, the identification of the base changes
-along `g ≫ g⁻¹` and `𝟙 T`, and `pullbackIdIso`. On total spaces it is the composite of the first
-projections `(X ×_T S) ×_S T ⟶ X ×_T S ⟶ X` (`pullbackInvIso_hom_hom`). -/
+/-- For an isomorphism {lean}`g`, base change along {lean}`g` of the base change along $`g^{-1}` is
+isomorphic to the original family: the composite of {name}`pullbackCompIso`, the identification of
+the base changes along $`g \gg g^{-1}` and {lean}`𝟙 T`, and {name}`pullbackIdIso`. On total spaces
+it is the composite of the first projections $`(X \times_T S) \times_S T \to X \times_T S \to X`
+({forward}`pullbackInvIso_hom_hom`). -/
 def pullbackInvIso : (Q.pullback (inv g)).pullback g ≅ Q :=
   Q.pullbackCompIso (inv g) g ≪≫ eqToIso (congrArg Q.pullback (IsIso.hom_inv_id g)) ≪≫
     Q.pullbackIdIso
@@ -84,7 +92,7 @@ theorem pullbackInvIso_inv_hom :
     (IsIso.eq_inv_of_inv_hom_id ?_).symm
   simp
 
-/-- The isomorphism `pullbackInvIso` is natural in the family. -/
+/-- The isomorphism {name}`pullbackInvIso` is natural in the family. -/
 @[reassoc]
 theorem pullbackInvIso_hom_naturality {Q Q' : PointedPrestableFamily T n} (f : Q ⟶ Q') :
     pullbackMap g (pullbackMap (inv g) f) ≫ (pullbackInvIso g Q').hom =
@@ -97,21 +105,21 @@ theorem pullbackInvIso_hom_naturality {Q Q' : PointedPrestableFamily T n} (f : Q
     (congrArg (_ ≫ ·) (isPullback_pullbackMap_hom (inv g) f).w.symm) |>.trans
     (Category.assoc _ _ _).symm
 
-/-- **Base change along an isomorphism of bases is essentially surjective** on pointed prestable
+/-- *Base change along an isomorphism of bases is essentially surjective* on pointed prestable
 families. -/
 instance essSurj_pullbackFunctor : (pullbackFunctor (n := n) g).EssSurj where
   mem_essImage Q := ⟨Q.pullback (inv g), ⟨pullbackInvIso g Q⟩⟩
 
-/-- **Base change along an isomorphism of bases is an equivalence of categories** of pointed
+/-- *Base change along an isomorphism of bases is an equivalence of categories* of pointed
 prestable families: it is full, faithful and essentially surjective. -/
 instance isEquivalence_pullbackFunctor : (pullbackFunctor (n := n) g).IsEquivalence where
 
 -- The body is exposed because the statement of `pullbackEquivalence_counitIso_app` only
 -- typechecks after unfolding it: `pullbackInvIso g Q` has the type of a counit component
 -- only up to unfolding the functor and inverse of the equivalence.
-/-- Base change along an isomorphism of bases `g : T ⟶ S`, as an equivalence between pointed
-prestable families over `S` and over `T`. Its inverse is base change along `g⁻¹` and its counit
-is `pullbackInvIso`. -/
+/-- Base change along an isomorphism of bases $`g : T \longrightarrow S`, as an equivalence between
+pointed prestable families over {lean}`S` and over {lean}`T`. Its inverse is base change along
+$`g^{-1}` and its counit is {name}`pullbackInvIso`. -/
 @[expose]
 def pullbackEquivalence : PointedPrestableFamily S n ≌ PointedPrestableFamily T n :=
   -- The counit is `pullbackInvIso`; the unit is its preimage under the fully faithful base change.

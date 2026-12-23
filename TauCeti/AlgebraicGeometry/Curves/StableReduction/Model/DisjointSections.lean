@@ -12,28 +12,32 @@ import TauCeti.AlgebraicGeometry.Blowup.Separation.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.IsoLocus
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.AlgebraicGeometry.RationalPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating extended markings by blowing up a model
 
-Let `M` be a proper model over a discrete valuation ring `R` of a scheme `C` over the fraction
-field `K`. Every `K`-rational point `p` of `C` extends uniquely to a section `σ_p` of `M`
-(`TauCeti.Model.extendSection`). Distinct rational points have distinct generic values, but their
-extensions can meet in the special fibre. This file shows that blowing up centres in the special
-fibre makes the extensions of finitely many distinct rational points pairwise disjoint, without
-changing the generic fibre or its identification with `C`.
+Let $`M` be a proper model over a discrete valuation ring $`R` of a scheme $`C` over the fraction
+field $`K`. Every $`K`-rational point $`p` of $`C` extends uniquely to a section $`\sigma_p` of $`M`
+({name}`TauCeti.Model.extendSection`). Distinct rational points have distinct generic values, but
+their extensions can meet in the special fibre. This file shows that blowing up centres in the
+special fibre makes the extensions of finitely many distinct rational points pairwise disjoint,
+without changing the generic fibre or its identification with $`C`.
 
-For two distinct rational points `p ≠ q`, the intersection of the images of `σ_p` and `σ_q` is the
-support of the ideal sheaf `ker σ_p ⊔ ker σ_q`. It misses the generic fibre, so the blowup of `M`
-along this ideal sheaf is again a proper model of `C` (`TauCeti.Model.blowup`). On that blowup the
-extensions of `p` and `q` are disjoint. The extension of `p` is contained in the closure of its
-generic value, which lies off the centre, so it lies in the strict transform of the image of
-`σ_p`, and similarly for `q`. Blowing up `I ⊔ J` separates the strict transforms of `V(I)` and
-`V(J)` (`AlgebraicGeometry.Scheme.IdealSheafData.disjoint_closure_preimage_support_sdiff_blowup`).
+For two distinct rational points $`p \ne q`, the intersection of the images of $`\sigma_p` and
+$`\sigma_q` is the support of the ideal sheaf $`\ker \sigma_p \sqcup \ker \sigma_q`. It misses the
+generic fibre, so the blowup of $`M` along this ideal sheaf is again a proper model of $`C`
+({name}`TauCeti.Model.blowup`). On that blowup the extensions of $`p` and $`q` are disjoint. The
+extension of $`p` is contained in the closure of its generic value, which lies off the centre, so it
+lies in the strict transform of the image of $`\sigma_p`, and similarly for $`q`. Blowing up
+$`I \sqcup J` separates the strict transforms of $`V(I)` and $`V(J)`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.disjoint_closure_preimage_support_sdiff_blowup`).
 
 A morphism of proper models carries extended sections to extended sections
-(`TauCeti.Model.extendSection_hom`), so extensions that are disjoint on a model stay disjoint on
-every proper model mapping to it. Blowing up once for each pair of points therefore separates the
+({name}`TauCeti.Model.extendSection_hom`), so extensions that are disjoint on a model stay disjoint
+on every proper model mapping to it. Blowing up once for each pair of points therefore separates the
 extensions of finitely many distinct rational points at once.
 
 The extensions on the resulting model need not pass through the smooth locus of its structure
@@ -41,24 +45,24 @@ morphism.
 
 ## Main results
 
-* `TauCeti.Model.disjoint_range_genericι_support_ker_sup_ker`: the extensions of two distinct
-  rational points meet only in the special fibre.
-* `TauCeti.Model.range_extendSection_blowup`: on a blowup of `M` in a centre of the special fibre,
-  the image of an extended section is the strict transform of the image of the extended section on
-  `M`.
-* `TauCeti.Model.disjoint_range_extendSection_blowup`: on the blowup of their intersection, the
-  extensions of two distinct rational points are disjoint.
-* `TauCeti.Model.disjoint_range_extendSection_of_hom`: disjointness of extensions pulls back along
-  morphisms of proper models.
-* `TauCeti.Model.exists_hom_pairwise_disjoint_range_extendSection`: finitely many distinct
-  rational points have pairwise disjoint extensions on some proper model mapping to `M`.
+* {forward}`TauCeti.Model.disjoint_range_genericι_support_ker_sup_ker`: the extensions of two
+  distinct rational points meet only in the special fibre.
+* {forward}`TauCeti.Model.range_extendSection_blowup`: on a blowup of $`M` in a centre of the
+  special fibre, the image of an extended section is the strict transform of the image of the
+  extended section on $`M`.
+* {forward}`TauCeti.Model.disjoint_range_extendSection_blowup`: on the blowup of their intersection,
+  the extensions of two distinct rational points are disjoint.
+* {forward}`TauCeti.Model.disjoint_range_extendSection_of_hom`: disjointness of extensions pulls
+  back along morphisms of proper models.
+* {forward}`TauCeti.Model.exists_hom_pairwise_disjoint_range_extendSection`: finitely many distinct
+  rational points have pairwise disjoint extensions on some proper model mapping to $`M`.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford University Press, 2002, Section 8.1
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford University Press, 2002, Section 8.1
   (blowing up) and Chapter 10 (models of curves).
 * [The Stacks Project, Section 31.32, Tag 01OF](https://stacks.math.columbia.edu/tag/01OF),
-  *Blowing up*.
+  _Blowing up_.
 -/
 
 public section
@@ -75,9 +79,10 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 variable [Field K] [Algebra R K] [IsFractionRing R K]
 variable {C : Scheme.{u}} {toK : C ⟶ Spec (.of K)}
 
-/-- **Disjointness of extended sections pulls back along morphisms of proper models.** A morphism
-`f : M ⟶ N` of proper models carries the extension of each rational point on `M` to its extension
-on `N`, so rational points with disjoint extensions on `N` have disjoint extensions on `M`. -/
+/-- *Disjointness of extended sections pulls back along morphisms of proper models.* A morphism
+$`f : M \longrightarrow N` of proper models carries the extension of each rational point on
+{lean}`M` to its extension on {lean}`N`, so rational points with disjoint extensions on {lean}`N`
+have disjoint extensions on {lean}`M`. -/
 theorem disjoint_range_extendSection_of_hom {M N : Model R K C toK} [M.IsProper] [N.IsProper]
     (f : M ⟶ N) {p q : Spec (.of K) ⟶ C} (hp : p ≫ toK = 𝟙 _) (hq : q ≫ toK = 𝟙 _)
     (h : Disjoint (Set.range (N.extendSection p hp)) (Set.range (N.extendSection q hq))) :
@@ -88,10 +93,10 @@ theorem disjoint_range_extendSection_of_hom {M N : Model R K C toK} [M.IsProper]
     exact ⟨x, (extendSection_hom_apply f r hr x).symm⟩
   exact (h.preimage _).mono (hsub p hp) (hsub q hq)
 
-/-- **The extensions of two distinct rational points meet only in the special fibre.** The
-intersection of the images of the extensions, the support of `ker σ_p ⊔ ker σ_q`, does not meet the
-generic fibre. This is the hypothesis under which blowing up this intersection gives a model of
-`C` (`TauCeti.Model.blowup`). -/
+/-- *The extensions of two distinct rational points meet only in the special fibre.* The
+intersection of the images of the extensions, the support of $`\ker \sigma_p \sqcup \ker \sigma_q`,
+does not meet the generic fibre. This is the hypothesis under which blowing up this intersection
+gives a model of {lean}`C` ({name}`TauCeti.Model.blowup`). -/
 theorem disjoint_range_genericι_support_ker_sup_ker (M : Model R K C toK) [M.IsProper]
     {p q : Spec (.of K) ⟶ C} (hp : p ≫ toK = 𝟙 _) (hq : q ≫ toK = 𝟙 _) (hpq : p ≠ q) :
     Disjoint (Set.range M.genericι)
@@ -117,8 +122,8 @@ theorem disjoint_range_genericι_support_ker_sup_ker (M : Model R K C toK) [M.Is
   rw [specMap_extendSection, specMap_extendSection, cancel_mono] at h
   exact hpq h
 
-/-- The blowup morphism carries the extension of a rational point on the blowup of `M` to its
-extension on `M`. -/
+/-- The blowup morphism carries the extension of a rational point on the blowup of {lean}`M` to its
+extension on {lean}`M`. -/
 @[reassoc (attr := simp)]
 theorem extendSection_blowupToBase (M : Model R K C toK) [M.IsProper]
     (I : M.total.IdealSheafData) (hC : Disjoint (Set.range M.genericι) (I.support : Set M.total))
@@ -127,7 +132,7 @@ theorem extendSection_blowupToBase (M : Model R K C toK) [M.IsProper]
   rw [← blowupHom_hom M I hC, extendSection_hom]
 
 /-- The blowup morphism carries each value of the extension of a rational point on the blowup of
-`M` to the corresponding value of its extension on `M`. -/
+{lean}`M` to the corresponding value of its extension on {lean}`M`. -/
 @[simp]
 theorem extendSection_blowupToBase_apply (M : Model R K C toK) [M.IsProper]
     (I : M.total.IdealSheafData) (hC : Disjoint (Set.range M.genericι) (I.support : Set M.total))
@@ -135,10 +140,10 @@ theorem extendSection_blowupToBase_apply (M : Model R K C toK) [M.IsProper]
     I.blowupToBase ((M.blowup I hC).extendSection p hp x) = M.extendSection p hp x := by
   rw [← Scheme.Hom.comp_apply, extendSection_blowupToBase]
 
-/-- **Extended sections of a blowup are strict transforms.** On the blowup of `M` along an ideal
-sheaf `I` whose support misses the generic fibre, the image of the extension of a rational point is
-the strict transform of the image of its extension on `M`: the closure of the inverse image of the
-part of that image off the centre. -/
+/-- *Extended sections of a blowup are strict transforms.* On the blowup of {lean}`M` along an ideal
+sheaf {lean}`I` whose support misses the generic fibre, the image of the extension of a rational
+point is the strict transform of the image of its extension on {lean}`M`: the closure of the inverse
+image of the part of that image off the centre. -/
 theorem range_extendSection_blowup (M : Model R K C toK) [M.IsProper]
     (I : M.total.IdealSheafData) (hC : Disjoint (Set.range M.genericι) (I.support : Set M.total))
     {r : Spec (.of K) ⟶ C} (hr : r ≫ toK = 𝟙 _) :
@@ -166,9 +171,9 @@ theorem range_extendSection_blowup (M : Model R K C toK) [M.IsProper]
   rw [Set.mem_preimage, extendSection_blowupToBase_apply, hy]
   exact hz'
 
-/-- **Blowing up the intersection separates the extensions of two distinct rational points.** On
-the blowup of a proper model along `ker σ_p ⊔ ker σ_q`, the extensions of the distinct rational
-points `p` and `q` are disjoint. -/
+/-- *Blowing up the intersection separates the extensions of two distinct rational points.* On the
+blowup of a proper model along $`\ker \sigma_p \sqcup \ker \sigma_q`, the extensions of the distinct
+rational points {lean}`p` and {lean}`q` are disjoint. -/
 theorem disjoint_range_extendSection_blowup (M : Model R K C toK) [M.IsProper]
     {p q : Spec (.of K) ⟶ C} (hp : p ≫ toK = 𝟙 _) (hq : q ≫ toK = 𝟙 _) (hpq : p ≠ q) :
     Disjoint
@@ -204,9 +209,9 @@ private lemma exists_hom_forall_mem_disjoint_range_extendSection (M : Model R K 
     · exact N.disjoint_range_extendSection_blowup _ _ (hs _ (Finset.mem_insert_self _ s))
     · exact disjoint_range_extendSection_of_hom (N.blowupHom _ hC) _ _ (hN kl hkl)
 
-/-- **Separating finitely many extended markings.** For finitely many distinct rational points
-`p i` of `C`, there is a proper model `N` of `C` with a morphism of models `N ⟶ M` on which the
-extensions of the `p i` have pairwise disjoint images. -/
+/-- *Separating finitely many extended markings.* For finitely many distinct rational points $`p(i)`
+of {lean}`C`, there is a proper model $`N` of {lean}`C` with a morphism of models
+$`N \longrightarrow M` on which the extensions of the $`p(i)` have pairwise disjoint images. -/
 theorem exists_hom_pairwise_disjoint_range_extendSection (M : Model R K C toK) [M.IsProper]
     {ι : Type*} [Finite ι] (p : ι → (Spec (.of K) ⟶ C)) (hp : ∀ i, p i ≫ toK = 𝟙 _)
     (hinj : Function.Injective p) :

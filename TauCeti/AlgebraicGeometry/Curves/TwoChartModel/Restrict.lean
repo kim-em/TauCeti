@@ -9,41 +9,46 @@ public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.AlgHom
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Basic
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Place.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of two-chart models act on points by restricting places
 
-Let `F' / F` be an extension of algebraic function fields over `k`, and `x ∈ F`, `x' ∈ F'`
-transcendental over `k`. Such an extension is always algebraic
-(`TauCeti.IsFunctionField.isAlgebraic_of_isFunctionField`); the statements carry this as the
-hypothesis `Algebra.IsIntegral F F'`, under which the place `P'.restrict k F` below a place `P'` of
-`F'` is defined. The embedding `F → F'` induces the dominant `k`-morphism
-`homOfAlgHom : X' ⟶ X` of the two-chart models `X' = twoChartModel hF' hx'` and
-`X = twoChartModel hF hx`, and the codimension-one points of `X'` and `X` are the places of `F'`
-and `F` (`TauCeti.AlgebraicGeometry.twoChartModel.equivPlace`). This file proves that under these
-identifications the morphism sends the point of a place `P'` of `F'` to the point of the place
-`P'.restrict k F` of `F` that `P'` lies over.
+Let $`F' / F` be an extension of algebraic function fields over $`k`, and $`x \in F`, $`x' \in F'`
+transcendental over $`k`. Such an extension is always algebraic
+({name}`TauCeti.IsFunctionField.isAlgebraic_of_isFunctionField`); the statements carry this as the
+hypothesis {name}`Algebra.IsIntegral` for the extension $`F'/F` (that is, $`F'` integral over $`F`),
+under which the place $`\operatorname{restrict}(P', k, F)` below a place $`P'` of $`F'` is defined.
+The embedding $`F \to F'` induces the dominant $`k`-morphism
+{name (full := TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom)}`homOfAlgHom` $`\colon X' \to X`
+of the two-chart models $`X' = \operatorname{twoChartModel}(hF', hx')` and
+$`X = \operatorname{twoChartModel}(hF, hx)`, and the codimension-one points of $`X'` and $`X` are
+the places of $`F'` and $`F` ({name}`TauCeti.AlgebraicGeometry.twoChartModel.equivPlace`). This file
+proves that under these identifications the morphism sends the point of a place $`P'` of $`F'` to
+the point of the place $`\operatorname{restrict}(P', k, F)` of $`F` that $`P'` lies over.
 
-A function of `F` regular at the image point pulls back to a function regular at the point of
-`P'`, so the valuation ring of the image point is carried into the valuation ring of `P'`, which
-characterizes the place below `P'` (`TauCeti.Place.restrict_eq_iff_integers_le`). The image point
-is not the generic point, because `F'` is algebraic over `F` and so some function of `F` has a
-pole at `P'`.
+A function of $`F` regular at the image point pulls back to a function regular at the point of
+$`P'`, so the valuation ring of the image point is carried into the valuation ring of $`P'`, which
+characterizes the place below $`P'` ({name}`TauCeti.Place.restrict_eq_iff_integers_le`). The image
+point is not the generic point, because $`F'` is algebraic over $`F` and so some function of $`F`
+has a pole at $`P'`.
 
 Thus on points the morphism of curves induced by an extension of function fields is restriction
 of places, as in Stichtenoth's dictionary between places and points.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom_equivPlace_symm`: the point of `P'` is
-  sent to the point of `P'.restrict k F`.
-* `TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom_equivPlace_symm_eq_iff`: the point of `P'`
-  is sent to the point of `P` exactly when `P'` lies over `P`.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom_equivPlace_symm`: the point of $`P'`
+  is sent to the point of $`\operatorname{restrict}(P', k, F)`.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom_equivPlace_symm_eq_iff`: the point
+  of $`P'` is sent to the point of $`P` exactly when $`P'` lies over $`P`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Section I.6.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Section I.6.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.1 and Appendix B.
 -/
 
@@ -60,9 +65,9 @@ variable {k F F' : Type u} [Field k] [Field F] [Field F'] [Algebra k F] [Algebra
   (hF : IsFunctionField k F) (hF' : IsFunctionField k F') {x : F} (hx : x ≠ 0) {x' : F'}
   (hx' : x' ≠ 0) {hxt : Transcendental k x} {hx't : Transcendental k x'}
 
-/-- **The morphism of two-chart models induced by `F → F'` restricts places**: it sends the
-codimension-one point of a place `P'` of `F'` to the codimension-one point of the place
-`P'.restrict k F` of `F` that `P'` lies over. -/
+/-- *The morphism of two-chart models induced by $`F \to F'` restricts places*: it sends the
+codimension-one point of a place {lean}`P'` of {lean}`F'` to the codimension-one point of the place
+{lean}`P'.restrict k F` of {lean}`F` that {lean}`P'` lies over. -/
 @[simp]
 theorem homOfAlgHom_equivPlace_symm (P' : Place k F') :
     homOfAlgHom hF hF' hx hx' hxt hx't (IsScalarTower.toAlgHom k F F')
@@ -98,8 +103,8 @@ theorem homOfAlgHom_equivPlace_symm (P' : Place k F') :
     exact f.functionFieldMap_algebraMap_mem_toPlace_integers p' a
   rw [← hq, Equiv.symm_apply_apply]
 
-/-- **The point of `P'` is sent to the point of `P` exactly when `P'` lies over `P`**, for the
-morphism of two-chart models induced by `F → F'`. -/
+/-- *The point of {lean}`P'` is sent to the point of {lean}`P` exactly when {lean}`P'` lies over
+{lean}`P`*, for the morphism of two-chart models induced by $`F \to F'`. -/
 theorem homOfAlgHom_equivPlace_symm_eq_iff (P' : Place k F') (P : Place k F) :
     homOfAlgHom hF hF' hx hx' hxt hx't (IsScalarTower.toAlgHom k F F')
         ((equivPlace hx't).symm P' : twoChartModel hF' hx') =

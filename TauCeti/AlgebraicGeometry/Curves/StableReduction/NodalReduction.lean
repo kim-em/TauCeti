@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Prestable
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nodal reduction of curves
@@ -16,12 +19,12 @@ a proper model whose structure morphism is at worst nodal of relative dimension 
 reduction condition used before unstable components are contracted; it does not impose the
 stronger semistability or stability conditions on the special fibre.
 
-The predicate remembers the prescribed generic-fibre identification through `TauCeti.Model`.
+The predicate remembers the prescribed generic-fibre identification through {name}`TauCeti.Model`.
 It is invariant under isomorphism of that generic fibre. A prestable or smooth proper model is a
 witness, and a witness remains one after passage to the chosen place of a finite separable field
-extension. Nodal reduction after a chosen extension `E` is moreover inherited by every chosen
-extension `F` receiving a map `E ⟶ F`, that is, after any further finite separable extension of
-the field together with a place above the chosen one.
+extension. Nodal reduction after a chosen extension $`E` is moreover inherited by every chosen
+extension $`F` receiving a map $`E \longrightarrow F`, that is, after any further finite separable
+extension of the field together with a place above the chosen one.
 
 Nodal reduction is a condition on the special fibre of a proper model alone: a nodal curve has
 nodal reduction as soon as it has a proper model whose special fibre is at worst nodal. This is how
@@ -30,16 +33,18 @@ yields nodal reduction.
 
 ## Main declarations
 
-* `TauCeti.HasNodalReduction`: existence of a proper at-worst-nodal model.
-* `TauCeti.HasNodalReduction.of_iso`: invariance under isomorphism of the generic curve.
-* `TauCeti.HasNodalReduction.baseChange`: preservation under a chosen finite DVR extension.
-* `TauCeti.HasNodalReduction.map`: preservation under a map of chosen finite DVR extensions.
-* `TauCeti.hasNodalReduction_iff_exists_specialFiber`: a curve has nodal reduction exactly when it
-  is at worst nodal and has a proper model whose special fibre is at worst nodal.
+* {forward}`TauCeti.HasNodalReduction`: existence of a proper at-worst-nodal model.
+* {forward}`TauCeti.HasNodalReduction.of_iso`: invariance under isomorphism of the generic curve.
+* {forward}`TauCeti.HasNodalReduction.baseChange`: preservation under a chosen finite DVR extension.
+* {forward}`TauCeti.HasNodalReduction.map`: preservation under a map of chosen finite DVR
+  extensions.
+* {forward}`TauCeti.hasNodalReduction_iff_exists_specialFiber`: a curve has nodal reduction exactly
+  when it is at worst nodal and has a proper model whose special fibre is at worst nodal.
 
 ## References
 
-* [The Stacks Project, Section 55.18, Semistable reduction](https://stacks.math.columbia.edu/tag/0CDL)
+* [The Stacks Project, Section 55.18, Semistable
+  reduction](https://stacks.math.columbia.edu/tag/0CDL)
 -/
 
 public section
@@ -52,8 +57,8 @@ namespace TauCeti
 
 universe u
 
-/-- A curve over the fraction field `K` of a discrete valuation ring `R` has nodal reduction if
-it has a proper model over `R` which is at worst nodal of relative dimension one.
+/-- A curve over the fraction field {lean}`K` of a discrete valuation ring {lean}`R` has nodal
+reduction if it has a proper model over {lean}`R` which is at worst nodal of relative dimension one.
 
 This is an existence predicate: the model and its identification with the prescribed generic
 fibre are not chosen data. It is deliberately weaker than the prestable, semistable, and stable
@@ -98,7 +103,7 @@ theorem of_smooth_model (M : Model R K C toK) (hproper : M.IsProper)
     (AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne.of_smooth M.toBase)
 
 /-- Nodal reduction is preserved when the prescribed generic curve is replaced by an isomorphic
-object over `Spec K`. -/
+object over $`\operatorname{Spec} K`. -/
 theorem of_iso (h : HasNodalReduction R K C toK) (e : Over.mk toK ≅ Over.mk toK') :
     HasNodalReduction R K D toK' := by
   rw [hasNodalReduction_iff] at h ⊢
@@ -130,10 +135,10 @@ theorem baseChange (h : HasNodalReduction R K C toK) (E : FiniteDVRExtension R K
     (.of_hasPullback M.toBase
       (Spec.map (CommRingCat.ofHom (algebraMap R E.localRing)))) hnodal
 
-/-- **Nodal reduction after further finite base extension.** If the scalar extension of `C` to the
-field of a chosen extension `E` has nodal reduction over the local ring of `E`, then for every map
-of chosen extensions `E ⟶ F` the scalar extension of `C` to the field of `F` has nodal reduction
-over the local ring of `F`. -/
+/-- *Nodal reduction after further finite base extension.* If the scalar extension of {lean}`C` to
+the field of a chosen extension {lean}`E` has nodal reduction over the local ring of {lean}`E`, then
+for every map of chosen extensions $`E \longrightarrow F` the scalar extension of {lean}`C` to the
+field of {lean}`F` has nodal reduction over the local ring of {lean}`F`. -/
 theorem map {E F : FiniteDVRExtension R K}
     (h : HasNodalReduction E.localRing E.extensionField (genericFiber K E.extensionField toK).left
       (genericFiber K E.extensionField toK).hom) (T : E ⟶ F) :
@@ -143,16 +148,16 @@ theorem map {E F : FiniteDVRExtension R K}
   exact ⟨M.mapExtension T, M.isProper_mapExtension T hproper,
     M.toBase_mapExtension_of_isStableUnderBaseChange T _ hnodal⟩
 
-/-- A nodal curve over `K` has nodal reduction if it has a proper model whose special fibre is at
-worst nodal. -/
+/-- A nodal curve over {lean}`K` has nodal reduction if it has a proper model whose special fibre is
+at worst nodal. -/
 theorem of_specialFiber (M : Model R K C toK) (hproper : M.IsProper)
     (hC : AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne toK)
     (hs : AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne (specialFiber R M.toBase).hom) :
     HasNodalReduction R K C toK :=
   of_model M hproper (M.atWorstNodalOfRelativeDimensionOne_toBase_iff.mpr ⟨hC, hs⟩)
 
-/-- A smooth curve over `K` has nodal reduction if it has a proper model whose special fibre is at
-worst nodal. -/
+/-- A smooth curve over {lean}`K` has nodal reduction if it has a proper model whose special fibre
+is at worst nodal. -/
 theorem of_smooth_of_specialFiber [SmoothOfRelativeDimension 1 toK] (M : Model R K C toK)
     (hproper : M.IsProper)
     (hs : AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne (specialFiber R M.toBase).hom) :
@@ -167,7 +172,7 @@ theorem atWorstNodalOfRelativeDimensionOne (h : HasNodalReduction R K C toK) :
 
 end HasNodalReduction
 
-/-- **Nodal reduction is a condition on the special fibre.** A curve over the fraction field of a
+/-- *Nodal reduction is a condition on the special fibre.* A curve over the fraction field of a
 discrete valuation ring has nodal reduction exactly when it is at worst nodal and has a proper
 model whose special fibre is at worst nodal. -/
 theorem hasNodalReduction_iff_exists_specialFiber (R K : Type u) [CommRing R] [IsDomain R]

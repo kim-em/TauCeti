@@ -13,17 +13,20 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Chains of `(-2)`-indices of arbitrary length
+# Chains of $`(-2)`-indices of arbitrary length
 
-A `(-2)`-index of a numerical type is a component `i` with `gᵢ = 0` and `aᵢᵢ = -2wᵢ`. The
-configurations that a set of `(-2)`-indices can form inside a numerical type with strictly more
+A $`(-2)`-index of a numerical type is a component $`i` with $`g_i = 0` and $`a_{ii} = -2w_i`. The
+configurations that a set of $`(-2)`-indices can form inside a numerical type with strictly more
 components are of Dynkin-diagram shape, and
-`TauCeti/AlgebraicGeometry/Curves/StableReduction/NumericalType/ProperSubgraph.lean` classifies
+{module}`TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.ProperSubgraph` classifies
 those on at most six components. This file treats the one infinite family, a chain
-`i₁ - i₂ - ⋯ - i_t` of any length, packaged as
-`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain`.
+$`i_1 - i_2 - \cdots - i_t` of any length, packaged as
+{forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain`.
 
 The underlying adjacency graph of such a chain in a numerical type with more components is a
 path: no two of its components meet except along the chain, so in particular the chain never
@@ -31,22 +34,23 @@ closes up into a cycle.
 From five components on, it also has at most one nonsimple edge, and that edge is at an end: all
 its weights are equal except possibly at one end, where the weight may be the double or the half
 of the common weight, and every edge has intersection number the larger of the weights of its two
-endpoints by `TauCeti.NumericalType.intersection_eq_max_weight`. This is
+endpoints by {name}`TauCeti.NumericalType.intersection_eq_max_weight`. This is
 [Stacks, Lemma 55.5.8](https://stacks.math.columbia.edu/tag/0C89), whose source statement is
 restricted to more than five components because the five-component case is its Lemma 55.5.5.
 
 ## Main results
 
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain`: the predicate recording a chain of
-  components of self-intersection `-2w`.
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.intersection_eq_zero`: two components of
-  such a chain which are not consecutive do not meet, provided the numerical type has more
-  components than the chain has length.
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end`: the
-  weights along such a chain of at least five components are constant except possibly at one
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain`: the predicate recording a chain
+  of components of self-intersection $`-2w`.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.intersection_eq_zero`: two
+  components of such a chain which are not consecutive do not meet, provided the numerical type has
+  more components than the chain has length.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end`:
+  the weights along such a chain of at least five components are constant except possibly at one
   end.
-* `TauCeti.NumericalType.left_fiber_relation`, `TauCeti.NumericalType.interior_fiber_relation`
-  and `TauCeti.NumericalType.right_fiber_relation`: the fibre relations along a sequence of
+* {forward}`TauCeti.NumericalType.left_fiber_relation`,
+  {forward}`TauCeti.NumericalType.interior_fiber_relation` and
+  {forward}`TauCeti.NumericalType.right_fiber_relation`: the fibre relations along a sequence of
   distinct components exhausting all components whose nonconsecutive members do not meet.
 -/
 
@@ -62,20 +66,21 @@ universe u
 
 variable (T : NumericalType.{u})
 
-/-- `T.IsSelfIntersectionMinusTwoChain t c` says that `c 0, …, c (t - 1)` are `t` distinct
-components of the numerical type `T`, each of self-intersection `aᵢᵢ = -2wᵢ`, in which
-consecutive components meet.
-Positions are indexed by `ℕ`, with only the values below `t` constrained, so that a block of
-consecutive positions is again a chain for the shifted index function.
+/-- {lean}`T.IsSelfIntersectionMinusTwoChain t c` says that $`c 0, \ldots, c (t - 1)` are {lean}`t`
+distinct components of the numerical type {lean}`T`, each of self-intersection $`a_{ii} = -2w_i`, in
+which consecutive components meet. Positions are indexed by $`\mathbb{N}`, with only the values
+below {lean}`t` constrained, so that a block of consecutive positions is again a chain for the
+shifted index function.
 
-This is weaker than asking each `c i` to be a `TauCeti.NumericalType.IsMinusTwoIndex`, which
-also requires `gᵢ = 0`: the genus plays no role in the classification of the configurations that
-`(-2)`-indices form, exactly as in the fixed-length classifications of
-[Stacks, Section 0C7L](https://stacks.math.columbia.edu/tag/0C7L) already available. -/
+This is weaker than asking each $`c(i)` to be a
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Minimal")}`TauCeti.NumericalType.IsMinusTwoIndex`,
+which also requires $`g_i = 0`: the genus plays no role in the classification of the configurations
+that $`(-2)`-indices form, exactly as in the fixed-length classifications of [Stacks, Section
+0C7L](https://stacks.math.columbia.edu/tag/0C7L) already available. -/
 structure IsSelfIntersectionMinusTwoChain (t : ℕ) (c : ℕ → T.Component) : Prop where
   /-- The components of the chain are pairwise distinct. -/
   injOn : ∀ i < t, ∀ j < t, c i = c j → i = j
-  /-- Every component of the chain has self-intersection `-2w`. -/
+  /-- Every component of the chain has self-intersection $`-2w`. -/
   intersection_self : ∀ i < t, T.intersection (c i) (c i) = -(2 * (T.weight (c i) : ℤ))
   /-- Consecutive components of the chain meet. -/
   intersection_succ_pos : ∀ i, i + 1 < t → 0 < T.intersection (c i) (c (i + 1))
@@ -113,7 +118,7 @@ lemma shift (hc : T.IsSelfIntersectionMinusTwoChain t c) {r s : ℕ} (hrs : r + 
   intersection_self i hi := hc.intersection_self (r + i) (by omega)
   intersection_succ_pos i hi := hc.intersection_succ_pos (r + i) (by omega)
 
-/-- A chain followed by a component outside the chain is injective on its first `t + 1` terms. -/
+/-- A chain followed by a component outside the chain is injective on its first $`t + 1` terms. -/
 lemma injOn_snoc (hc : T.IsSelfIntersectionMinusTwoChain t c) {branch : T.Component}
     (hbranch_ne : ∀ i < t, branch ≠ c i) :
     ∀ i < t + 1, ∀ j < t + 1,
@@ -130,7 +135,7 @@ lemma injOn_snoc (hc : T.IsSelfIntersectionMinusTwoChain t c) {branch : T.Compon
     · simp only [hit, hjt, ↓reduceIte] at hij
       exact hc.injOn i (by omega) j (by omega) hij
 
-/-- A chain and a further distinct component contain at least `t + 1` components. -/
+/-- A chain and a further distinct component contain at least $`t + 1` components. -/
 lemma le_card_snoc (hc : T.IsSelfIntersectionMinusTwoChain t c) {branch : T.Component}
     (hbranch_ne : ∀ i < t, branch ≠ c i) :
     t + 1 ≤ Fintype.card T.Component := by
@@ -151,7 +156,7 @@ lemma reverse (hc : T.IsSelfIntersectionMinusTwoChain t c) :
     rw [T.intersection_comm]
     exact hc.intersection_pos (by omega) (by omega)
 
-/-- Prepending a component of self-intersection `-2w` which is not in a chain and, when the chain
+/-- Prepending a component of self-intersection $`-2w` which is not in a chain and, when the chain
 is nonempty, meets its first component gives a chain one component longer. -/
 lemma cons (hc : T.IsSelfIntersectionMinusTwoChain t c) {x : T.Component}
     (hx_ne : ∀ i < t, x ≠ c i) (hx_self : T.intersection x x = -(2 * (T.weight x : ℤ)))
@@ -177,14 +182,14 @@ lemma cons (hc : T.IsSelfIntersectionMinusTwoChain t c) {x : T.Component}
     · simpa only [hi0.ne', Nat.add_one_ne_zero, ↓reduceIte, Nat.add_sub_cancel] using
         hc.intersection_pos (i := i - 1) (by omega) (by omega)
 
-/-- The components of a chain of length `t` form a set of `t` components. -/
+/-- The components of a chain of length {lean}`t` form a set of {lean}`t` components. -/
 @[simp]
 lemma card_image_range (hc : T.IsSelfIntersectionMinusTwoChain t c) :
     #((range t).image c) = t := by
   rw [card_image_of_injOn fun i hi j hj h ↦
     hc.injOn i (mem_range.mp hi) j (mem_range.mp hj) h, card_range]
 
-/-- A chain of length `t` has at most as many components as the numerical type. -/
+/-- A chain of length {lean}`t` has at most as many components as the numerical type. -/
 lemma le_card (hc : T.IsSelfIntersectionMinusTwoChain t c) : t ≤ Fintype.card T.Component := by
   classical
   simpa [hc.card_image_range] using card_le_univ ((range t).image c)
@@ -219,8 +224,8 @@ lemma exists_chain_forall_le (S : Finset T.Component) :
   exact ⟨_, c, hc, hcS, fun t' c' hc' hc'S ↦
     Nat.le_findGreatest (hle t' ⟨c', hc', hc'S⟩) ⟨c', hc', hc'S⟩⟩
 
-/-- If two meeting components of a numerical type have intersection number `aᵢⱼ = wᵢp = wⱼq`
-with `pq = 1`, then they have equal weights. -/
+/-- If two meeting components of a numerical type have intersection number $`a_{ij} = w_ip = w_jq`
+with $`pq = 1`, then they have equal weights. -/
 private lemma weight_eq_of_ratio_eq_one {i j : T.Component} {p q : ℤ}
     (hp : T.intersection i j = (T.weight i : ℤ) * p)
     (hq : T.intersection i j = (T.weight j : ℤ) * q) (hij : 0 < T.intersection i j)
@@ -237,8 +242,8 @@ private lemma weight_eq_of_ratio_eq_one {i j : T.Component} {p q : ℤ}
   rw [hq1, mul_one] at hq
   rw [← hp, hq]
 
-/-- If two meeting components of a numerical type have intersection number `aᵢⱼ = wᵢp = wⱼq`
-with `pq = 2`, then one of their weights is twice the other. -/
+/-- If two meeting components of a numerical type have intersection number $`a_{ij} = w_ip = w_jq`
+with $`pq = 2`, then one of their weights is twice the other. -/
 private lemma weight_eq_of_ratio_eq_two {i j : T.Component} {p q : ℤ}
     (hp : T.intersection i j = (T.weight i : ℤ) * p)
     (hq : T.intersection i j = (T.weight j : ℤ) * q) (hij : 0 < T.intersection i j)
@@ -261,7 +266,7 @@ private lemma weight_eq_of_ratio_eq_two {i j : T.Component} {p q : ℤ}
   · exact absurd hpq (by norm_num)
 
 /-- The two ends of a chain of at least three and at most six components of self-intersection
-`-2w` do not meet, as soon as the numerical type has more components than the chain has length.
+$`-2w` do not meet, as soon as the numerical type has more components than the chain has length.
 This is the case of short chains, which the classification of proper subgraphs settles. -/
 private lemma IsSelfIntersectionMinusTwoChain.intersection_ends_eq_zero_of_lt_seven
     {t : ℕ} {c : ℕ → T.Component} (hc : T.IsSelfIntersectionMinusTwoChain t c)
@@ -298,8 +303,8 @@ private lemma IsSelfIntersectionMinusTwoChain.intersection_ends_eq_zero_of_lt_se
       (hc.intersection_pos (by omega) (by omega)) (hc.intersection_pos (by omega) (by omega))
       (hc.intersection_pos (by omega) (by omega))).2.2.2.1
 
-/-- Five positions `a, b, d, e, f` of a long chain, whose consecutive members meet, give two simply
-laced edges `b d` and `d e`: their intersection numbers equal the weights of both endpoints. The
+/-- Five positions $`a, b, d, e, f` of a long chain, whose consecutive members meet, give two simply
+laced edges $`b\,d` and $`d\,e`: their intersection numbers equal the weights of both endpoints. The
 positions are given as explicit indices, so that windows wrapping around the closing edge of a
 cycle can use it too. -/
 private lemma IsSelfIntersectionMinusTwoChain.window_eq_weight {t : ℕ} {c : ℕ → T.Component}
@@ -338,7 +343,7 @@ private lemma IsSelfIntersectionMinusTwoChain.interior_edge_eq_weight {t : ℕ} 
       (hc.intersection_pos (by omega) (by omega)) (hc.intersection_pos (by omega) (by omega))
     exact ⟨key.2.2.1, key.2.2.2⟩
 
-/-- The weights of the interior components of a long chain are all equal to the weight `W` of
+/-- The weights of the interior components of a long chain are all equal to the weight {lean}`W` of
 the second component. -/
 private lemma IsSelfIntersectionMinusTwoChain.weight_eq_of_interior {t : ℕ} {c : ℕ → T.Component}
     (hc : T.IsSelfIntersectionMinusTwoChain t c) (hcard : t < Fintype.card T.Component)
@@ -356,7 +361,7 @@ private lemma IsSelfIntersectionMinusTwoChain.weight_eq_of_interior {t : ℕ} {c
       rw [← ih hn0 (by omega), ← key.1, key.2]
 
 /-- If the two ends of a long chain meet, all weights and all edges are equal to the common
-weight `W` of the interior, including the closing edge. -/
+weight {lean}`W` of the interior, including the closing edge. -/
 private lemma IsSelfIntersectionMinusTwoChain.cycle_data {t : ℕ} {c : ℕ → T.Component}
     (hc : T.IsSelfIntersectionMinusTwoChain t c) (hcard : t < Fintype.card T.Component)
     (h5 : 5 ≤ t) {W : ℤ} (hW : (T.weight (c 1) : ℤ) = W)
@@ -404,7 +409,7 @@ private lemma IsSelfIntersectionMinusTwoChain.cycle_data {t : ℕ} {c : ℕ → 
     exact hedge i hj
   exact ⟨hwtall, hedgeW, hclose⟩
 
-/-- A long chain whose closing edge has weight `W` and whose other chords vanish is an affine
+/-- A long chain whose closing edge has weight {lean}`W` and whose other chords vanish is an affine
 diagram: the all-ones vector makes every row of the intersection form vanish, which negative
 definiteness on a proper subset of the components forbids. -/
 private lemma IsSelfIntersectionMinusTwoChain.false_of_cycle {t : ℕ} {c : ℕ → T.Component}
@@ -448,7 +453,7 @@ private lemma IsSelfIntersectionMinusTwoChain.false_of_cycle {t : ℕ} {c : ℕ 
         hedgeW i (i + 1) rfl (by omega), hc.intersection_self i (by omega),
         hwtall i (by omega)]; ring))
 
-/-- The two ends of a chain of components of self-intersection `-2w` do not meet, as soon as the
+/-- The two ends of a chain of components of self-intersection $`-2w` do not meet, as soon as the
 numerical type has more components than the chain has length. -/
 private lemma intersection_ends_eq_zero (T : NumericalType.{u}) (t : ℕ) :
     ∀ c : ℕ → T.Component, T.IsSelfIntersectionMinusTwoChain t c →
@@ -474,7 +479,7 @@ private lemma intersection_ends_eq_zero (T : NumericalType.{u}) (t : ℕ) :
     obtain ⟨hwtall, hedgeW, hclose⟩ := hc.cycle_data hcard (by omega) rfl hpos'
     exact hc.false_of_cycle hcard (by omega) hsub hwtall hedgeW hclose
 
-/-- Two components of a chain of components of self-intersection `-2w` which are not consecutive
+/-- Two components of a chain of components of self-intersection $`-2w` which are not consecutive
 in the chain do not meet, as soon as the numerical type has more components than the chain has
 length. In particular such a chain is never a cycle and has no chords: its underlying adjacency
 graph is a path.
@@ -522,7 +527,7 @@ lemma eq_of_intersection_pos {t : ℕ} {c : ℕ → T.Component}
   rw [T.intersection_comm] at h
   omega
 
-/-- The intersection entries of a proper simply laced chain with common weight `w`. -/
+/-- The intersection entries of a proper simply laced chain with common weight {lean}`w`. -/
 theorem intersection_eq_ite {t : ℕ} {c : ℕ → T.Component} {w : ℤ}
     (hc : T.IsSelfIntersectionMinusTwoChain t c) (hcard : t < Fintype.card T.Component)
     (hweight : ∀ i < t, (T.weight (c i) : ℤ) = w)
@@ -597,8 +602,8 @@ theorem IsSelfIntersectionMinusTwoChain.right_sum_eq {t : ℕ} {c : ℕ → T.Co
     rfl
 
 /-- At a constant-weight interior triple of a chain, a fibre relation with an
-external contribution `w * b` gives the unweighted multiplicity recurrence. The coefficients
-`y` may be any integers satisfying that relation. -/
+external contribution $`w \cdot b` gives the unweighted multiplicity recurrence. The coefficients
+{lean}`y` may be any integers satisfying that relation. -/
 lemma IsSelfIntersectionMinusTwoChain.interior_relation_of_weight_eq
     {t : ℕ} {c : ℕ → T.Component} (hc : T.IsSelfIntersectionMinusTwoChain t c)
     {i : ℕ} (hi : 0 < i) (hit : i + 1 < t)
@@ -666,8 +671,8 @@ lemma IsSelfIntersectionMinusTwoChain.right_end_relation_of_weight_eq
     exact mul_left_cancel₀ hw_ne
       (by linear_combination hfib_pen + hfib_last + y (t - 1) * hright)
 
-/-- For a sequence of components which are distinct below `t` and exhaust a numerical type, the
-fibre relation at any position is a sum over the positions below `t`. -/
+/-- For a sequence of components which are distinct below {lean}`t` and exhaust a numerical type,
+the fibre relation at any position is a sum over the positions below {lean}`t`. -/
 theorem sum_range_multiplicity_mul_intersection_eq_zero {t : ℕ} {c : ℕ → T.Component}
     (hinj : ∀ i < t, ∀ j < t, c i = c j → i = j) (hcard : Fintype.card T.Component = t)
     (i : ℕ) :
@@ -683,10 +688,10 @@ theorem sum_range_multiplicity_mul_intersection_eq_zero {t : ℕ} {c : ℕ → T
   · intro a ha b hb hab
     exact hinj a (mem_range.mp ha) b (mem_range.mp hb) hab
 
-/-- For a sequence of components `c 0, …, c (t - 1)` which are distinct below `t`, together with
-a finite set `S` of further components disjoint from them, when these exhaust a numerical type,
-the fibre relation at any component splits into a sum over the positions below `t` and a sum
-over `S`. -/
+/-- For a sequence of components $`c 0, \ldots, c (t - 1)` which are distinct below {lean}`t`,
+together with a finite set {lean}`S` of further components disjoint from them, when these exhaust a
+numerical type, the fibre relation at any component splits into a sum over the positions below
+{lean}`t` and a sum over {lean}`S`. -/
 theorem sum_range_add_sum_intersection_mul_multiplicity_eq_zero {t : ℕ} {c : ℕ → T.Component}
     (hinj : ∀ i < t, ∀ j < t, c i = c j → i = j) {S : Finset T.Component}
     (hS : ∀ i < t, c i ∉ S) (hcard : Fintype.card T.Component = t + #S) (x : T.Component) :
@@ -708,7 +713,7 @@ theorem sum_range_add_sum_intersection_mul_multiplicity_eq_zero {t : ℕ} {c : �
   rw [← h]
   congr 1 <;> exact sum_congr rfl fun _ _ ↦ mul_comm _ _
 
-/-- For a nonempty sequence of components which are distinct below `t`, exhaust a numerical
+/-- For a nonempty sequence of components which are distinct below {lean}`t`, exhaust a numerical
 type and meet only when consecutive, the fibre relation at the left end has only its diagonal
 and adjacent terms. -/
 theorem left_fiber_relation {t : ℕ} {c : ℕ → T.Component}
@@ -726,8 +731,8 @@ theorem left_fiber_relation {t : ℕ} {c : ℕ → T.Component}
     rfl] at h
   exact h
 
-/-- For a sequence of components which are distinct below `t`, exhaust a numerical type and meet
-only when consecutive, the fibre relation at an interior position has only its diagonal and two
+/-- For a sequence of components which are distinct below {lean}`t`, exhaust a numerical type and
+meet only when consecutive, the fibre relation at an interior position has only its diagonal and two
 adjacent terms. -/
 theorem interior_fiber_relation {t : ℕ} {c : ℕ → T.Component}
     (hinj : ∀ i < t, ∀ j < t, c i = c j → i = j)
@@ -744,7 +749,7 @@ theorem interior_fiber_relation {t : ℕ} {c : ℕ → T.Component}
       rw [hzero i (by omega) j hj hself.symm (by omega) (by omega), mul_zero]) rfl] at h
   exact h
 
-/-- For a nonempty sequence of components which are distinct below `t`, exhaust a numerical
+/-- For a nonempty sequence of components which are distinct below {lean}`t`, exhaust a numerical
 type and meet only when consecutive, the fibre relation at the right end has only its diagonal
 and adjacent terms. -/
 theorem right_fiber_relation {t : ℕ} {c : ℕ → T.Component}
@@ -763,7 +768,7 @@ theorem right_fiber_relation {t : ℕ} {c : ℕ → T.Component}
       rw [hzero (t - 1) (by omega) j hj hself.symm (by omega) (by omega), mul_zero]) rfl] at h
   exact h
 
-/-- The weight classification of a chain of five components of self-intersection `-2w`. -/
+/-- The weight classification of a chain of five components of self-intersection $`-2w`. -/
 private lemma IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end_five
     {c : ℕ → T.Component} (hc : T.IsSelfIntersectionMinusTwoChain 5 c)
     (hcard : 5 < Fintype.card T.Component) :
@@ -820,7 +825,7 @@ private lemma IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end_fi
           (hc.intersection_pos (by omega) (by omega)) h
         omega)
 
-/-- If all interior weights of a chain are `W`, then so are the intersection numbers of
+/-- If all interior weights of a chain are {lean}`W`, then so are the intersection numbers of
 consecutive interior components. -/
 private lemma IsSelfIntersectionMinusTwoChain.intersection_eq_of_interior_weight
     {t : ℕ} {c : ℕ → T.Component} (hc : T.IsSelfIntersectionMinusTwoChain t c)
@@ -835,7 +840,8 @@ private lemma IsSelfIntersectionMinusTwoChain.intersection_eq_of_interior_weight
     (hc.intersection_self (i + 1) (by omega)) (hc.intersection_succ_pos i (by omega))]
   omega
 
-/-- At an exceptional end of a chain the intersection form has a kernel entry `α ∈ {1, 2}`. -/
+/-- At an exceptional end of a chain the intersection form has a kernel entry
+$`\alpha \in \{1, 2\}`. -/
 private lemma IsSelfIntersectionMinusTwoChain.exists_end_factor
     {t : ℕ} {c : ℕ → T.Component} (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hcard : t < Fintype.card T.Component) (h2 : 2 ≤ t) {W : ℤ} :
@@ -936,7 +942,7 @@ private lemma IsSelfIntersectionMinusTwoChain.false_of_end_factors
     rw [hi_last, hyₗ]
     exact hγ.le
 
-/-- The weight classification of a chain of components of self-intersection `-2w`. -/
+/-- The weight classification of a chain of components of self-intersection $`-2w`. -/
 private lemma exists_weight_eq_except_one_end_aux (T : NumericalType.{u}) (t : ℕ) :
     ∀ c : ℕ → T.Component, T.IsSelfIntersectionMinusTwoChain t c →
       t < Fintype.card T.Component → 4 < t →
@@ -987,11 +993,11 @@ private lemma exists_weight_eq_except_one_end_aux (T : NumericalType.{u}) (t : �
       (by rw [T.intersection_comm]; exact hc.intersection_pos (by omega) (by omega)) hcaseₗ
     exact hc.false_of_end_factors hcard (by omega) hα hγ hint hα₁ hα₂ hγ₁ hγ₂
 
-/-- The weights along a chain of components of self-intersection `-2w` in a numerical type with
+/-- The weights along a chain of components of self-intersection $`-2w` in a numerical type with
 more components than the chain has length are constant except possibly at one end, where the
 weight may be twice or half the common interior weight. Together with
-`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.intersection_eq_zero` and
-`TauCeti.NumericalType.intersection_eq_max_weight`, which turn these weights into the
+{name}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.intersection_eq_zero` and
+{name}`TauCeti.NumericalType.intersection_eq_max_weight`, which turn these weights into the
 intersection numbers, this is
 [Stacks, Lemma 55.5.8](https://stacks.math.columbia.edu/tag/0C89). -/
 theorem IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end {t : ℕ}
@@ -1007,7 +1013,7 @@ theorem IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end {t : ℕ
 
 /-- In a chain, any two nonconsecutive components
 other than the pair of endpoints do not meet, because the subchain between them is proper. If the
-endpoints do not meet when `2 < t`, then no two nonconsecutive components meet. -/
+endpoints do not meet when $`2 < t`, then no two nonconsecutive components meet. -/
 lemma IsSelfIntersectionMinusTwoChain.intersection_eq_zero_of_endpoints_eq_zero
     {t : ℕ} {c : ℕ → T.Component} (hc : T.IsSelfIntersectionMinusTwoChain t c)
     (hends : 2 < t → T.intersection (c 0) (c (t - 1)) = 0) (i : ℕ) (hi : i < t) (j : ℕ)
@@ -1028,8 +1034,8 @@ lemma IsSelfIntersectionMinusTwoChain.intersection_eq_zero_of_endpoints_eq_zero
   · rw [T.intersection_comm]
     exact hlt j i (by omega) hi
 
-/-- Every component of a numerical type exhausted by a chain `c` of length `t` has the form `c i`
-for some `i < t`. -/
+/-- Every component of a numerical type exhausted by a chain {lean}`c` of length {lean}`t` has the
+form $`c(i)` for some $`i < t`. -/
 lemma IsSelfIntersectionMinusTwoChain.exists_lt_eq_of_card_eq {t : ℕ} {c : ℕ → T.Component}
     (hc : T.IsSelfIntersectionMinusTwoChain t c) (hcard : Fintype.card T.Component = t)
     (v : T.Component) : ∃ i < t, c i = v := by

@@ -10,73 +10,82 @@ public import Mathlib.GroupTheory.GroupExtension.Basic
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.Category
 public import TauCeti.AlgebraicGeometry.Deformation.InfinitesimalAut.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal automorphisms of prestable maps
 
-Let `F` be a prestable map to `q : V ⟶ S` and let `p : T ⟶ S` be a morphism with a section
-`i : S ⟶ T`. Base change along `i` undoes base change along `p`, so a morphism `F_T ⟶ G_T` between
-base changes along `p` *restricts* along `i` to a morphism `F ⟶ G`. On total spaces, the
-restriction of `f` is the unique morphism `g` with `g ≫ ι = ι ≫ f`, where `ι : C ⟶ C ×_S T` is the
-inclusion of the total space over the section. Restriction is functorial and is a left inverse of
-base change along `p`.
+Let $`F` be a prestable map to $`q : V \longrightarrow S` and let $`p : T \longrightarrow S` be a
+morphism with a section $`i : S \longrightarrow T`. Base change along $`i` undoes base change along
+$`p`, so a morphism $`F_T \longrightarrow G_T` between base changes along $`p` _restricts_ along
+$`i` to a morphism $`F \longrightarrow G`. On total spaces, the restriction of $`f` is the unique
+morphism $`g` with $`g \gg \iota = \iota \gg f`, where $`\iota : C \longrightarrow C \times_S T` is
+the inclusion of the total space over the section. Restriction is functorial and is a left inverse
+of base change along $`p`.
 
-In particular every automorphism of `F_T = F.pullback p` restricts to an automorphism of `F`.
-Restriction is a surjective group homomorphism `Aut F_T →* Aut F`, split by base change along
-`p`. Its kernel consists of the automorphisms of `F_T` that restrict to the identity of `F`, and
+In particular every automorphism of $`F_T`, the base change
+{name}`TauCeti.AlgebraicGeometry.PrestableMap.pullback` of $`F` along $`p`,
+restricts to an automorphism of $`F`.
+Restriction is a surjective group homomorphism $`\operatorname{Aut} F_T \to \operatorname{Aut} F`,
+split by base change along $`p`. Its kernel consists of the automorphisms of $`F_T` that restrict to
+the identity of $`F`, and
 
-`Aut F_T ≃* ker ⋊ Aut F`.
+$`\operatorname{Aut} F_T \simeq_{*} \ker \rtimes \operatorname{Aut} F`.
 
-For `S = Spec R`, base change along `Spec R[ε] ⟶ Spec R` with the section `ε ↦ 0` gives the
-**infinitesimal automorphisms** of `F`: the automorphisms of the trivial first-order deformation
-`F_{R[ε]}` of `F` that reduce to the identity modulo `ε`. Being automorphisms of a prestable map,
-they fix every marking and commute with the map to the target. Over an algebraically closed field,
-these are the infinitesimal automorphisms of stable-map theory: a stable map has finitely many
-automorphisms, and, under a generic separability hypothesis, no infinitesimal ones.
+For $`S = \operatorname{Spec} R`, base change along
+$`\operatorname{Spec} R[\varepsilon] \longrightarrow \operatorname{Spec} R` with the section
+$`\varepsilon \mapsto 0` gives the *infinitesimal automorphisms* of $`F`: the automorphisms of the
+trivial first-order deformation $`F_{R[\varepsilon]}` of $`F` that reduce to the identity modulo
+$`\varepsilon`. Being automorphisms of a prestable map, they fix every marking and commute with the
+map to the target. Over an algebraically closed field, these are the infinitesimal automorphisms of
+stable-map theory: a stable map has finitely many automorphisms, and, under a generic separability
+hypothesis, no infinitesimal ones.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackSectionι`: the inclusion `C ⟶ C ×_S T` of the
-  total space of `F` over the section of `p`.
-* `TauCeti.AlgebraicGeometry.PrestableMap.restrictHom`: restriction of morphisms of base changes
-  along the section.
-* `TauCeti.AlgebraicGeometry.PrestableMap.restrictAut`: restriction of automorphisms of `F_T`
-  along the section.
-* `TauCeti.AlgebraicGeometry.PrestableMap.autPullbackExtension`,
-  `TauCeti.AlgebraicGeometry.PrestableMap.autPullbackSplitting`: `Aut F_T` as a split extension
-  of `Aut F` by the kernel of restriction.
-* `TauCeti.AlgebraicGeometry.PrestableMap.autPullbackMulEquiv`: the resulting decomposition of
-  `Aut F_T` as a semidirect product.
-* `TauCeti.AlgebraicGeometry.PrestableMap.infinitesimalAut`: the infinitesimal automorphisms of
-  a prestable map over `Spec R`.
-* `TauCeti.AlgebraicGeometry.PrestableMap.infinitesimalAutToTotal`: forgetting the map and the
-  markings, an infinitesimal automorphism of `F` is one of its total space,
-  `TauCeti.AlgebraicGeometry.infinitesimalAut`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackSectionι`: the inclusion
+  $`C \longrightarrow C \times_S T` of the total space of $`F` over the section of $`p`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.restrictHom`: restriction of morphisms of base
+  changes along the section.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.restrictAut`: restriction of automorphisms of
+  $`F_T` along the section.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.autPullbackExtension`,
+  {forward}`TauCeti.AlgebraicGeometry.PrestableMap.autPullbackSplitting`: $`\operatorname{Aut} F_T`
+  as a split extension of $`\operatorname{Aut} F` by the kernel of restriction.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.autPullbackMulEquiv`: the resulting decomposition
+  of $`\operatorname{Aut} F_T` as a semidirect product.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.infinitesimalAut`: the infinitesimal
+  automorphisms of a prestable map over $`\operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.infinitesimalAutToTotal`: forgetting the map and
+  the markings, an infinitesimal automorphism of $`F` is one of its total space,
+  {name}`TauCeti.AlgebraicGeometry.infinitesimalAut`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PrestableMap.restrictHom_eq_iff`,
-  `TauCeti.AlgebraicGeometry.PrestableMap.restrictAut_eq_iff`: the restriction is characterized by
-  compatibility with `ι`.
-* `TauCeti.AlgebraicGeometry.PrestableMap.restrictHom_pullbackMap`,
-  `TauCeti.AlgebraicGeometry.PrestableMap.restrictAut_pullbackAut`: restriction is a left inverse
-  of base change along `p`.
-* `TauCeti.AlgebraicGeometry.PrestableMap.mem_ker_restrictAut_iff`: an automorphism of `F_T`
-  restricts to the identity exactly when it fixes the total space of `F` along `ι`.
-* `TauCeti.AlgebraicGeometry.PrestableMap.mem_infinitesimalAut_iff`: the same description of
-  infinitesimal automorphisms.
-* `TauCeti.AlgebraicGeometry.PrestableMap.infinitesimalAutToTotal_injective`: an infinitesimal
-  automorphism of a prestable map is determined by the one of its total space.
-* `TauCeti.AlgebraicGeometry.PrestableMap.autConstMulEquiv_symm_mem_infinitesimalAut_iff`:
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.restrictHom_eq_iff`,
+  {forward}`TauCeti.AlgebraicGeometry.PrestableMap.restrictAut_eq_iff`: the restriction is
+  characterized by compatibility with $`\iota`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.restrictHom_pullbackMap`,
+  {forward}`TauCeti.AlgebraicGeometry.PrestableMap.restrictAut_pullbackAut`: restriction is a left
+  inverse of base change along $`p`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.mem_ker_restrictAut_iff`: an automorphism of
+  $`F_T` restricts to the identity exactly when it fixes the total space of $`F` along $`\iota`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.mem_infinitesimalAut_iff`: the same description
+  of infinitesimal automorphisms.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.infinitesimalAutToTotal_injective`: an
+  infinitesimal automorphism of a prestable map is determined by the one of its total space.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.autConstMulEquiv_symm_mem_infinitesimalAut_iff`:
   the infinitesimal automorphisms of a constant map are the automorphisms of the trivial
-  first-order deformation of its source curve that reduce to the identity modulo `ε`.
+  first-order deformation of its source curve that reduce to the identity modulo $`\varepsilon`.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov–Witten invariants*,
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov–Witten invariants_,
   Duke Math. J. 85 (1996), 1–60, for automorphisms and infinitesimal automorphisms of prestable
   maps.
-* R. Hartshorne, *Deformation Theory*, Graduate Texts in Mathematics 257, Springer, 2010,
+* R. Hartshorne, _Deformation Theory_, Graduate Texts in Mathematics 257, Springer, 2010,
   Chapter 1, for first-order deformations over the dual numbers.
 -/
 
@@ -100,9 +109,10 @@ section SectionInclusion
 
 variable (F : PrestableMap q n) (h : SplitEpi p)
 
-/-- The inclusion `C ⟶ C ×_S T` of the total space of `F` into the total space of its base
-change along `p`, over the section of `p`: its projections are `𝟙 C` and `π ≫ i`, where `π` is the
-structure morphism of `F` and `i` the section. -/
+/-- The inclusion $`C \longrightarrow C \times_S T` of the total space of {lean}`F` into the total
+space of its base change along {lean}`p`, over the section of {lean}`p`: its projections are
+$`\mathbb{1}_C` and $`\pi \gg i`, where $`\pi` is the structure morphism of {lean}`F` and $`i` the
+section. -/
 def pullbackSectionι : F.curve.total ⟶ (F.pullback p).curve.total :=
   -- The ascription presents the total space of the base change as the chosen pullback.
   (Limits.pullback.lift (𝟙 F.curve.total) (F.curve.toBase ≫ h.section_) (by simp) :
@@ -122,7 +132,7 @@ theorem pullbackSectionι_snd :
 instance : IsSplitMono (F.pullbackSectionι h) :=
   .mk' ⟨Limits.pullback.fst F.curve.toBase p, F.pullbackSectionι_fst h⟩
 
-/-- The inclusion over the section carries each marking of `F` to the section followed by the
+/-- The inclusion over the section carries each marking of {lean}`F` to the section followed by the
 corresponding marking of the base change. -/
 @[reassoc (attr := simp)]
 theorem marking_comp_pullbackSectionι (i : Fin n) :
@@ -138,10 +148,12 @@ section RestrictHom
 
 variable {F G H : PrestableMap q n} (h : SplitEpi p)
 
-/-- **Restriction along the section.** A morphism `f : F_T ⟶ G_T` of base changes along `p`
-restricts, along the section of `p`, to a morphism `F ⟶ G`: on total spaces it is the composite
-`C ⟶ C ×_S T ⟶ D ×_S T ⟶ D` of the inclusion over the section, `f` and the first projection. It
-is characterized by `restrictHom_eq_iff`. -/
+/-- *Restriction along the section.* A morphism $`f : F_T \longrightarrow G_T` of base changes along
+{lean}`p` restricts, along the section of {lean}`p`, to a morphism $`F \longrightarrow G`: on total
+spaces it is the composite
+$`C \longrightarrow C \times_S T \longrightarrow D \times_S T \longrightarrow D` of the inclusion
+over the section, {lean}`f` and the first projection. It is characterized by
+{forward}`restrictHom_eq_iff`. -/
 def restrictHom (f : F.pullback p ⟶ G.pullback p) : F ⟶ G where
   curve :=
     { hom := F.pullbackSectionι h ≫ f.curve.hom ≫ Limits.pullback.fst G.curve.toBase p
@@ -160,7 +172,7 @@ def restrictHom (f : F.pullback p ⟶ G.pullback p) : F ⟶ G where
     simp only [Category.assoc, Limits.pullback.lift_fst] at hf ⊢
     rw [hf, Limits.pullback.lift_fst_assoc, Category.id_comp]
 
-/-- The restriction of `f` agrees with `f` along the inclusions over the section. -/
+/-- The restriction of {lean}`f` agrees with {lean}`f` along the inclusions over the section. -/
 @[reassoc]
 theorem restrictHom_hom_comp_pullbackSectionι (f : F.pullback p ⟶ G.pullback p) :
     (restrictHom h f).curve.hom ≫ G.pullbackSectionι h = F.pullbackSectionι h ≫ f.curve.hom := by
@@ -170,9 +182,9 @@ theorem restrictHom_hom_comp_pullbackSectionι (f : F.pullback p ⟶ G.pullback 
   · simp
   · simp [Limits.pullback.condition_assoc, hf, reassoc_of% hf, h.id_assoc]
 
-/-- **Characterization of the restriction.** The restriction of `f : F_T ⟶ G_T` is the unique
-morphism `g : F ⟶ G` with `g ≫ ι = ι ≫ f` on total spaces, where `ι` denotes the inclusions over
-the section. -/
+/-- *Characterization of the restriction.* The restriction of $`f : F_T \longrightarrow G_T` is the
+unique morphism $`g : F \longrightarrow G` with $`g \gg \iota = \iota \gg f` on total spaces, where
+$`\iota` denotes the inclusions over the section. -/
 theorem restrictHom_eq_iff (f : F.pullback p ⟶ G.pullback p) (g : F ⟶ G) :
     restrictHom h f = g ↔
       g.curve.hom ≫ G.pullbackSectionι h = F.pullbackSectionι h ≫ f.curve.hom := by
@@ -191,7 +203,7 @@ theorem restrictHom_comp (f : F.pullback p ⟶ G.pullback p) (g : G.pullback p �
   simp [restrictHom_eq_iff, restrictHom_hom_comp_pullbackSectionι,
     restrictHom_hom_comp_pullbackSectionι_assoc]
 
-/-- Restriction along the section is a left inverse of base change along `p`. -/
+/-- Restriction along the section is a left inverse of base change along {lean}`p`. -/
 @[simp]
 theorem restrictHom_pullbackMap (f : F ⟶ G) : restrictHom h (pullbackMap p f) = f := by
   rw [restrictHom_eq_iff, pullbackMap_curve, PointedPrestableFamily.pullbackMap_hom]
@@ -207,8 +219,8 @@ section RestrictAut
 
 variable (F : PrestableMap q n) (h : SplitEpi p)
 
-/-- **Restriction of automorphisms along the section**: an automorphism of the base change
-`F.pullback p` restricts, along the section of `p`, to an automorphism of `F`. -/
+/-- *Restriction of automorphisms along the section*: an automorphism of the base change
+{lean}`F.pullback p` restricts, along the section of {lean}`p`, to an automorphism of {lean}`F`. -/
 def restrictAut : Aut (F.pullback p) →* Aut F where
   toFun e := .of
     { hom := restrictHom h e.asIso.hom
@@ -223,8 +235,9 @@ theorem restrictAut_apply_asIso_hom (e : Aut (F.pullback p)) :
     (F.restrictAut h e).asIso.hom = restrictHom h e.asIso.hom :=
   (rfl)
 
-/-- The restriction of an automorphism `e` of `F.pullback p` is the unique automorphism `g` of
-`F` with `g ≫ ι = ι ≫ e` on total spaces, where `ι` is the inclusion over the section. -/
+/-- The restriction of an automorphism {lean}`e` of {lean}`F.pullback p` is the unique automorphism
+{lean}`g` of {lean}`F` with $`g \gg \iota = \iota \gg e` on total spaces, where $`\iota` is the
+inclusion over the section. -/
 theorem restrictAut_eq_iff (e : Aut (F.pullback p)) (g : Aut F) :
     F.restrictAut h e = g ↔
       g.asIso.hom.curve.hom ≫ F.pullbackSectionι h =
@@ -232,20 +245,20 @@ theorem restrictAut_eq_iff (e : Aut (F.pullback p)) (g : Aut F) :
   rw [← restrictHom_eq_iff, ← restrictAut_apply_asIso_hom]
   exact ⟨fun he ↦ he ▸ rfl, fun hg ↦ Aut.ext (Iso.ext hg)⟩
 
-/-- Restriction along the section is a left inverse of base change along `p`. -/
+/-- Restriction along the section is a left inverse of base change along {lean}`p`. -/
 @[simp]
 theorem restrictAut_pullbackAut (g : Aut F) :
     F.restrictAut h (F.pullbackAut p g) = g :=
   Aut.ext (Iso.ext (by rw [restrictAut_apply_asIso_hom, pullbackAut_apply_asIso_hom,
     restrictHom_pullbackMap]))
 
-/-- Every automorphism of `F` is the restriction of an automorphism of `F.pullback p`, namely of
-its base change. -/
+/-- Every automorphism of {lean}`F` is the restriction of an automorphism of {lean}`F.pullback p`,
+namely of its base change. -/
 theorem restrictAut_surjective : Function.Surjective (F.restrictAut h) :=
   fun g ↦ ⟨_, F.restrictAut_pullbackAut h g⟩
 
-/-- An automorphism of `F.pullback p` restricts to the identity of `F` exactly when it fixes the
-total space of `F`, included over the section. -/
+/-- An automorphism of {lean}`F.pullback p` restricts to the identity of {lean}`F` exactly when it
+fixes the total space of {lean}`F`, included over the section. -/
 theorem mem_ker_restrictAut_iff (e : Aut (F.pullback p)) :
     e ∈ (F.restrictAut h).ker ↔
       F.pullbackSectionι h ≫ e.asIso.hom.curve.hom = F.pullbackSectionι h := by
@@ -254,8 +267,8 @@ theorem mem_ker_restrictAut_iff (e : Aut (F.pullback p)) :
 
 /-! ### The semidirect product decomposition -/
 
-/-- The automorphism group of `F.pullback p` is an extension of the automorphism group of `F` by
-the automorphisms restricting to the identity along the section. -/
+/-- The automorphism group of {lean}`F.pullback p` is an extension of the automorphism group of
+{lean}`F` by the automorphisms restricting to the identity along the section. -/
 def autPullbackExtension :
     GroupExtension (F.restrictAut h).ker (Aut (F.pullback p)) (Aut F) where
   inl := (F.restrictAut h).ker.subtype
@@ -276,7 +289,7 @@ theorem autPullbackExtension_rightHom :
     (F.autPullbackExtension h).rightHom = F.restrictAut h :=
   (rfl)
 
-/-- Base change along `p` splits the extension `autPullbackExtension`. -/
+/-- Base change along {lean}`p` splits the extension {name}`autPullbackExtension`. -/
 def autPullbackSplitting : (F.autPullbackExtension h).Splitting where
   toMonoidHom := F.pullbackAut p
   rightInverse_rightHom := F.restrictAut_pullbackAut h
@@ -294,7 +307,7 @@ theorem autPullbackSplitting_apply (g : Aut F) :
   (rfl)
 
 /-- The conjugation action of the automorphism extension on the restriction kernel is
-conjugation in `Aut (F.pullback p)`. -/
+conjugation in {lean}`Aut (F.pullback p)`. -/
 @[simp]
 theorem autPullbackExtension_conjAct_apply_coe (e : Aut (F.pullback p))
     (x : (F.restrictAut h).ker) :
@@ -309,9 +322,9 @@ theorem autPullbackSplitting_conjAct_apply_coe (g : Aut F) (x : (F.restrictAut h
       F.pullbackAut p g * (x : Aut (F.pullback p)) * (F.pullbackAut p g)⁻¹ :=
   F.autPullbackExtension_conjAct_apply_coe h (F.pullbackAut p g) x
 
-/-- The automorphism group of `F.pullback p` is the semidirect product of the automorphisms
-restricting to the identity along the section and the base changes of the automorphisms of `F`,
-which act by conjugation. -/
+/-- The automorphism group of {lean}`F.pullback p` is the semidirect product of the automorphisms
+restricting to the identity along the section and the base changes of the automorphisms of
+{lean}`F`, which act by conjugation. -/
 def autPullbackMulEquiv :
     (F.restrictAut h).ker ⋊[(F.autPullbackSplitting h).conjAct] Aut F ≃* Aut (F.pullback p) :=
   (F.autPullbackSplitting h).semidirectProductMulEquiv
@@ -330,16 +343,18 @@ section Infinitesimal
 
 variable {R : Type u} [CommRing R] {V : Scheme.{u}} {q : V ⟶ Spec (.of R)}
 
-/-- The **infinitesimal automorphisms** of a prestable map `F` over `Spec R`: the automorphisms of
-its base change along `Spec R[ε] ⟶ Spec R` to the dual numbers that reduce to the identity modulo
-`ε`, that is, restrict to the identity of `F` along `ε ↦ 0`. As automorphisms of a prestable map,
-they fix every marking and commute with the map to the target. -/
+/-- The *infinitesimal automorphisms* of a prestable map {lean}`F` over $`\operatorname{Spec} R`:
+the automorphisms of its base change along
+$`\operatorname{Spec} R[\varepsilon] \longrightarrow \operatorname{Spec} R` to the dual numbers that
+reduce to the identity modulo $`\varepsilon`, that is, restrict to the identity of {lean}`F` along
+$`\varepsilon \mapsto 0`. As automorphisms of a prestable map, they fix every marking and commute
+with the map to the target. -/
 def infinitesimalAut (F : PrestableMap q n) :
     Subgroup (Aut (F.pullback (Spec.map (CommRingCat.ofHom (algebraMap R (DualNumber R)))))) :=
   (F.restrictAut (TrivSqZeroExt.fstHom R R R).specSplitEpi).ker
 
-/-- An automorphism of the base change of `F` to the dual numbers is infinitesimal exactly when it
-fixes the total space of `F`, included over `ε ↦ 0`. -/
+/-- An automorphism of the base change of {lean}`F` to the dual numbers is infinitesimal exactly
+when it fixes the total space of {lean}`F`, included over $`\varepsilon \mapsto 0`. -/
 theorem mem_infinitesimalAut_iff (F : PrestableMap q n)
     (e : Aut (F.pullback (Spec.map (CommRingCat.ofHom (algebraMap R (DualNumber R)))))) :
     e ∈ F.infinitesimalAut ↔
@@ -347,9 +362,9 @@ theorem mem_infinitesimalAut_iff (F : PrestableMap q n)
         F.pullbackSectionι (TrivSqZeroExt.fstHom R R R).specSplitEpi :=
   F.mem_ker_restrictAut_iff _ e
 
-/-- The inclusion over `ε ↦ 0` of the total space of `F` into its base change to the dual numbers
-is the inclusion `TauCeti.AlgebraicGeometry.dualNumberDeformationι` of the total space over
-`Spec R`. -/
+/-- The inclusion over $`\varepsilon \mapsto 0` of the total space of {lean}`F` into its base change
+to the dual numbers is the inclusion {name}`TauCeti.AlgebraicGeometry.dualNumberDeformationι` of the
+total space over $`\operatorname{Spec} R`. -/
 theorem pullbackSectionι_fstHom_specSplitEpi (F : PrestableMap q n) :
     F.pullbackSectionι (TrivSqZeroExt.fstHom R R R).specSplitEpi =
       dualNumberDeformationι F.curve.toBase := by
@@ -359,8 +374,8 @@ theorem pullbackSectionι_fstHom_specSplitEpi (F : PrestableMap q n) :
     rw [AlgHom.specSplitEpi_section]
     exact (dualNumberDeformationι_snd _).symm
 
-/-- Forgetting the map and the markings, from the automorphisms of the base change of `F` to the
-dual numbers to the automorphisms of the base change of its total space. -/
+/-- Forgetting the map and the markings, from the automorphisms of the base change of {lean}`F` to
+the dual numbers to the automorphisms of the base change of its total space. -/
 private def autPullbackToTotal (F : PrestableMap q n) :
     Aut (F.pullback (Spec.map (CommRingCat.ofHom (algebraMap R (DualNumber R))))) →*
       Aut (dualNumberDeformation F.curve.toBase) :=
@@ -373,7 +388,8 @@ private theorem autPullbackToTotal_apply_asIso_hom_left (F : PrestableMap q n)
     congr(PointedPrestableFamily.Hom.hom $(autToCurve_apply_asIso_hom e))
 
 /-- Forgetting the map and the markings, an infinitesimal automorphism of a prestable map over
-`Spec R` is an infinitesimal automorphism of its total space over `Spec R`. -/
+$`\operatorname{Spec} R` is an infinitesimal automorphism of its total space over
+$`\operatorname{Spec} R`. -/
 def infinitesimalAutToTotal (F : PrestableMap q n) :
     F.infinitesimalAut →* TauCeti.AlgebraicGeometry.infinitesimalAut F.curve.toBase :=
   (F.autPullbackToTotal.comp F.infinitesimalAut.subtype).codRestrict _ fun e ↦ by
@@ -401,9 +417,9 @@ end Infinitesimal
 
 section Const
 
-/-- **Infinitesimal automorphisms of a constant map.** An automorphism of the base change of the
+/-- *Infinitesimal automorphisms of a constant map.* An automorphism of the base change of the
 source curve to the dual numbers is an infinitesimal automorphism of the constant map exactly when
-it reduces to the identity modulo `ε`. -/
+it reduces to the identity modulo $`\varepsilon`. -/
 theorem autConstMulEquiv_symm_mem_infinitesimalAut_iff {R : Type u} [CommRing R]
     {q : V ⟶ Spec (.of R)} (P : PointedPrestableFamily (Spec (.of R)) n)
     (σ : Spec (.of R) ⟶ V) (hσ : σ ≫ q = 𝟙 _)

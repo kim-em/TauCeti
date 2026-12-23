@@ -16,6 +16,8 @@ import TauCeti.AlgebraicGeometry.Descent.Proper
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Coordinate.Ratio
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.FiniteSet
 
+set_option doc.verso true
+
 /-!
 # Projectivity descent along finite locally free covers
 

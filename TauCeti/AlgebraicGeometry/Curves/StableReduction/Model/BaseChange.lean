@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.DVRExtension.Tower
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Fibers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of models over discrete valuation rings
@@ -20,13 +23,13 @@ This file constructs base change on both models and their morphisms and packages
 The construction retains the chosen generic-fibre identification, so it can be iterated when
 comparing models after a common finite extension.
 
-A map `T : E ⟶ F` of chosen finite extensions carries a model over the local ring of `E` of the
-scalar extension `C_E` of a curve `C` to a model over the local ring of `F` of its scalar extension
-`C_F` (`TauCeti.Model.mapExtension`). The total space is the base change along the local-ring map
-of `T`, and the generic fibre is identified with `C_F` because `C_F` is the base change of `C_E`
-along the field embedding of `T`, which restricts to the local-ring map. Every property of the
-structure morphism that is stable under base change, such as properness or being at worst nodal,
-passes to the new model.
+A map $`T : E \longrightarrow F` of chosen finite extensions carries a model over the local ring of
+$`E` of the scalar extension $`C_E` of a curve $`C` to a model over the local ring of $`F` of its
+scalar extension $`C_F` ({forward}`TauCeti.Model.mapExtension`). The total space is the base change
+along the local-ring map of $`T`, and the generic fibre is identified with $`C_F` because $`C_F` is
+the base change of $`C_E` along the field embedding of $`T`, which restricts to the local-ring map.
+Every property of the structure morphism that is stable under base change, such as properness or
+being at worst nodal, passes to the new model.
 -/
 
 public section
@@ -335,7 +338,8 @@ lemma _root_.TauCeti.FiniteDVRExtension.Hom.SpecMap_field_comp_SpecMap_algebraMa
 variable (M : Model E.localRing E.extensionField (genericFiber K E.extensionField toK).left
   (genericFiber K E.extensionField toK).hom) (T : E ⟶ F)
 
-/-- The inclusion of `C_F` into the base change of `M` along the local-ring map of `T`. -/
+/-- The inclusion of $`C_F` into the base change of {lean}`M` along the local-ring map of {lean}`T`.
+-/
 private noncomputable def mapExtensionGenericι :
     (genericFiber K F.extensionField toK).left ⟶
       pullback M.toBase (Spec.map (CommRingCat.ofHom T.localMap.toRingHom)) :=
@@ -356,10 +360,10 @@ private lemma isPullback_mapExtensionGenericι :
       exact (isPullback_genericFiberMap K T.field toK).paste_horiz M.isPullback_genericι)
     (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback _ _)
 
-/-- **Base change of a model along a map of chosen extensions.** A model over the local ring of
-`E` of the scalar extension `C_E` gives a model over the local ring of `F` of `C_F`: its total
-space is the base change along the local-ring map of `T`, and its generic fibre is identified with
-`C_F` through the field embedding of `T`. -/
+/-- *Base change of a model along a map of chosen extensions.* A model over the local ring of
+{lean}`E` of the scalar extension $`C_E` gives a model over the local ring of {lean}`F` of $`C_F`:
+its total space is the base change along the local-ring map of {lean}`T`, and its generic fibre is
+identified with $`C_F` through the field embedding of {lean}`T`. -/
 noncomputable def mapExtension :
     Model F.localRing F.extensionField (genericFiber K F.extensionField toK).left
       (genericFiber K F.extensionField toK).hom :=

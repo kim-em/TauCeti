@@ -8,42 +8,49 @@ module
 public import Mathlib.CategoryTheory.Sites.Descent.DescentData
 public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of quasi-coherent descent data as coalgebra morphisms
 
-Let `f : X ⟶ S` be a morphism of schemes, with projections `p₁, p₂ : X ×_S X ⟶ X`, and let `A`, `B`
-be modules on `S`. A morphism `g : f^* A ⟶ f^* B` satisfies the descent condition if it is
-compatible with the canonical identifications `p₂^* f^* M ≅ p₁^* f^* M` for `M = A, B`; every
-morphism of descent data for `Descent.qcohPseudofunctor` along `f` does
-(`Descent.qcohPseudofunctor_descentData_hom_comm`). When `f` is flat, quasi-compact and
-quasi-separated and `B` is quasi-coherent, flat base change identifies `f^* f_* f^* B` with
-`p₂_* p₁^* f^* B`, and under this identification the pullback of the unit `B ⟶ f_* f^* B` becomes
-the adjunct of the canonical identification. So `g` satisfies the descent condition if and only if
-it is a morphism of coalgebras for the comonad `f^* f_*`
-(`Scheme.Modules.comp_pullback_map_unit_app_eq_iff`).
+Let $`f : X \longrightarrow S` be a morphism of schemes, with projections
+$`p_1, p_2 : X \times_S X \longrightarrow X`, and let $`A`, $`B` be modules on $`S`. A morphism
+$`g : f^{*} A \longrightarrow f^{*} B` satisfies the descent condition if it is compatible with the
+canonical identifications $`p_2^{*} f^{*} M \cong p_1^{*} f^{*} M` for $`M = A, B`; every morphism
+of descent data for
+{name (full := TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor)}`Descent.qcohPseudofunctor`
+along $`f` does
+({forward (full := TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_descentData_hom_comm)}`Descent.qcohPseudofunctor_descentData_hom_comm`).
+When $`f` is flat, quasi-compact and quasi-separated and $`B` is quasi-coherent, flat base change
+identifies $`f^{*} f_{*} f^{*} B` with $`p_{2*} p_1^{*} f^{*} B`, and under this identification the
+pullback of the unit $`B \longrightarrow f_{*} f^{*} B` becomes the adjunct of the canonical
+identification. So $`g` satisfies the descent condition if and only if it is a morphism of
+coalgebras for the comonad $`f^{*} f_{*}`
+({forward (full := AlgebraicGeometry.Scheme.Modules.comp_pullback_map_unit_app_eq_iff)}`Scheme.Modules.comp_pullback_map_unit_app_eq_iff`).
 
 Descent of morphisms along arbitrary fpqc coverings is
-`Descent.qcohPseudofunctor_isPrestack_fpqcTopology`; effectivity of descent data is not treated
-here.
+{name (scope := "TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Prestack")}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isPrestack_fpqcTopology`;
+effectivity of descent data is not treated here.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.comp_pullback_map_unit_app_eq_iff`: for `f` flat,
-  quasi-compact and quasi-separated, a morphism `f^* A ⟶ f^* B` with `B` quasi-coherent is a
-  coalgebra morphism for `f^* f_*` iff it satisfies the descent condition.
-* `TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_descentData_hom_comm`: morphisms of descent
-  data along a single morphism satisfy the descent condition on underlying modules.
+* {forward}`AlgebraicGeometry.Scheme.Modules.comp_pullback_map_unit_app_eq_iff`: for $`f` flat,
+  quasi-compact and quasi-separated, a morphism $`f^{*} A \longrightarrow f^{*} B` with $`B`
+  quasi-coherent is a coalgebra morphism for $`f^{*} f_{*}` iff it satisfies the descent condition.
+* {forward}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_descentData_hom_comm`: morphisms of
+  descent data along a single morphism satisfy the descent condition on underlying modules.
 
 ## References
 
 * The Stacks Project, Section 35.3 (descent for modules along faithfully flat ring maps) and
   Proposition 35.5.2 (023T), descent of quasi-coherent modules along fpqc coverings.
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII,
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII,
   Théorème 1.1.
-* J. Bénabou, J. Roubaud, *Monades et descente*, C. R. Acad. Sci. Paris Sér. A-B 270 (1970),
-  A96–A98: with base change, descent data are coalgebras for the comonad `f^* f_*`.
-* G. Janelidze, W. Tholen, *Facets of descent, I*, Appl. Categ. Structures 2 (1994), 245–281.
+* J. Bénabou, J. Roubaud, _Monades et descente_, C. R. Acad. Sci. Paris Sér. A-B 270 (1970),
+  A96–A98: with base change, descent data are coalgebras for the comonad $`f^{*} f_{*}`.
+* G. Janelidze, W. Tholen, _Facets of descent, I_, Appl. Categ. Structures 2 (1994), 245–281.
 -/
 
 public section
@@ -58,12 +65,13 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 
-/-- **Descent of morphisms as coalgebra morphisms.** For `f : X ⟶ S` flat, quasi-compact and
-quasi-separated, and modules `A`, `B` on `S` with `B` quasi-coherent, a morphism
-`g : f^* A ⟶ f^* B` is a morphism of coalgebras for the comonad `f^* f_*` if and only if it is
-compatible with the canonical isomorphisms `p₂^* f^* M ≅ (p₂ ≫ f)^* M = (p₁ ≫ f)^* M ≅ p₁^* f^* M`
-on `X ×_S X`, for `M = A, B`. This is the morphism-level case of the Bénabou–Roubaud theorem:
-when base change holds, descent data along `f` are coalgebras for `f^* f_*`. -/
+/-- *Descent of morphisms as coalgebra morphisms.* For $`f : X \longrightarrow S` flat,
+quasi-compact and quasi-separated, and modules {lean}`A`, {lean}`B` on {lean}`S` with {lean}`B`
+quasi-coherent, a morphism $`g : f^{*} A \longrightarrow f^{*} B` is a morphism of coalgebras for
+the comonad $`f^{*} f_{*}` if and only if it is compatible with the canonical isomorphisms
+$`p_2^{*} f^{*} M \cong (f \circ p_2)^{*} M = (f \circ p_1)^{*} M \cong p_1^{*} f^{*} M` on
+$`X \times_S X`, for $`M = A, B`. This is the morphism-level case of the Bénabou–Roubaud theorem:
+when base change holds, descent data along {lean}`f` are coalgebras for $`f^{*} f_{*}`. -/
 theorem comp_pullback_map_unit_app_eq_iff [QuasiCompact f] [QuasiSeparated f] [Flat f]
     {A B : S.Modules} [B.IsQuasicoherent] (g : (pullback f).obj A ⟶ (pullback f).obj B) :
     g ≫ (pullback f).map ((pullbackPushforwardAdjunction f).unit.app B) =
@@ -98,10 +106,11 @@ namespace TauCeti.AlgebraicGeometry.Descent
 
 open _root_.AlgebraicGeometry
 
-/-- A morphism `ψ` of descent data for `qcohPseudofunctor` along a single morphism `f : X ⟶ Y`,
-between the descent data of quasi-coherent modules `A` and `B` on `Y`, is compatible, on underlying
-modules, with the canonical isomorphisms `p₂^* f^* M ≅ (p₂ ≫ f)^* M = (p₁ ≫ f)^* M ≅ p₁^* f^* M`
-on `X ×_Y X`, for `M = A, B`. -/
+/-- A morphism {lean}`ψ` of descent data for {name}`qcohPseudofunctor` along a single morphism
+$`f : X \longrightarrow Y`, between the descent data of quasi-coherent modules {lean}`A` and
+{lean}`B` on {lean}`Y`, is compatible, on underlying modules, with the canonical isomorphisms
+$`p_2^{*} f^{*} M \cong (f \circ p_2)^{*} M = (f \circ p_1)^{*} M \cong p_1^{*} f^{*} M` on
+$`X \times_Y X`, for $`M = A, B`. -/
 theorem qcohPseudofunctor_descentData_hom_comm {X Y : Scheme.{u}} (f : X ⟶ Y)
     {A B : QuasicoherentSheaf Y}
     (ψ : Pseudofunctor.DescentData.ofObj (F := qcohPseudofunctor) (f := fun _ : PUnit ↦ f) A ⟶

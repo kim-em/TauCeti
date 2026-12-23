@@ -12,65 +12,79 @@ public import TauCeti.AlgebraicGeometry.IntersectionNumber.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.BaseChange
 import TauCeti.AlgebraicGeometry.Curves.Node.Reduced
 import TauCeti.AlgebraicGeometry.IntersectionNumber.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polarization degree of a prestable map
 
-Let `F : C ⟶ V` be a prestable map over a field `K`, with target `q : V ⟶ Spec K`, and let `a`
-be the class of a line bundle `L` on `V`, typically a relatively ample one chosen as a
-polarization of the target. The **degree** of `F` with respect to `a` is the degree of the
-pullback `F^* L` on the proper curve `C`, and its **degree on a component** `E` of `C` is the degree
-of the restriction of `F^* L` to `E`, with its reduced structure:
+Let $`F : C \longrightarrow V` be a prestable map over a field $`K`, with target
+$`q : V \longrightarrow \operatorname{Spec} K`, and let $`a` be the class of a line bundle $`L` on
+$`V`, typically a relatively ample one chosen as a polarization of the target. The *degree* of $`F`
+with respect to $`a` is the degree of the pullback $`F^* L` on the proper curve $`C`, and its
+*degree on a component* $`E` of $`C` is the degree of the restriction of $`F^* L` to $`E`, with its
+reduced structure:
 
-`deg_a F = deg_K (F^* L)`, `deg_a(F|_E) = deg_K (F^* L|_E)`.
+$`\deg_a F = \deg_K(F^* L)`, $`\deg_a(F|_E) = \deg_K(F^* L|_E)`.
 
-Degrees are the Euler-characteristic degrees `deg L = χ(L) - χ(𝒪)` of
-`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree`; the degree on a component is the
-intersection number `(F^* a · E)` of `TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber`.
-For a polarization these are the numerical invariants of a stable map: the stability condition
-of a map compares the log-canonical degree of a component with three times its polarization
-degree, and the decorated dual graph of a stable map records the degree of every component.
-The polarization is not part of the data of a prestable map, so it is an argument here. No
-ampleness is needed for the results of this file.
+Degrees are the Euler-characteristic degrees $`\deg L = \chi(L) - \chi(\mathcal{O})` of
+{name}`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree`; the degree on a component is the
+intersection number $`(F^* a \cdot E)` of
+{name}`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber`. For a polarization these are
+the numerical invariants of a stable map: the stability condition of a map compares the
+log-canonical degree of a component with three times its polarization degree, and the decorated dual
+graph of a stable map records the degree of every component. The polarization is not part of the
+data of a prestable map, so it is an argument here. No ampleness is needed for the results of this
+file.
 
-A component contracted by `F` has degree zero for every line bundle: the restriction of `F` to
-it factors through the spectrum of the residue field of a point of `V`, on which every line bundle
-is trivial. So a component of nonzero degree is never contracted. A constant map has degree zero,
-in total and on every component. Postcomposing `F` with a morphism of targets `h : V ⟶ W` gives
-the degrees of `F` with respect to pulled-back classes `h^* a`.
+A component contracted by $`F` has degree zero for every line bundle: the restriction of $`F` to it
+factors through the spectrum of the residue field of a point of $`V`, on which every line bundle is
+trivial. So a component of nonzero degree is never contracted. A constant map has degree zero, in
+total and on every component. Postcomposing $`F` with a morphism of targets
+$`h : V \longrightarrow W` gives the degrees of $`F` with respect to pulled-back classes $`h^* a`.
 
 The total degree is an invariant of the prestable map: isomorphic prestable maps have the same
-degree, and the degree does not change under base change along any field extension `L / K`,
-because the cohomology of a proper scheme over a field commutes with field extension
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree_pullback`). In particular it is the same
-for every geometric fibre.
+degree, and the degree does not change under base change along any field extension $`L / K`, because
+the cohomology of a proper scheme over a field commutes with field extension
+({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree_pullback`). In particular it is the
+same for every geometric fibre.
 
 ## Main definitions
 
-In the namespace `TauCeti.AlgebraicGeometry.PrestableMap`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.PrestableMap`:
 
-* `degree K F a`: the degree of `F^* a` on the source curve.
-* `componentDegree K F E a`: the degree of `F^* a` on the reduced closed subscheme on `E`, meant
-  for the irreducible components `E` of the source curve.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.degree` of $`F` over $`K` with respect to $`a`:
+  the degree of $`F^* a` on the source curve.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.componentDegree` of $`F` on $`E` over $`K` with
+  respect to $`a`: the degree of $`F^* a` on the reduced closed subscheme on $`E`, meant for the
+  irreducible components $`E` of the source curve.
 
 ## Main results
 
-In the namespace `TauCeti.AlgebraicGeometry.PrestableMap`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.PrestableMap`:
 
-* `componentDegree_top`: the degree on the whole source curve `⊤` is the total degree.
-* `IsContractedComponent.componentDegree_eq_zero`: a contracted component has degree zero.
-* `degree_const`, `componentDegree_const`: a constant map has degree zero, in total and on every
-  component.
-* `degree_postcomp`, `componentDegree_postcomp`: degrees of a postcomposed map.
-* `degree_eq_of_iso`: isomorphic prestable maps have the same degree.
-* `degree_pullback`: the degree is invariant under extension of the base field.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.componentDegree_top)}`componentDegree_top`:
+  the degree on the whole source curve $`\top` is the total degree.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.IsContractedComponent.componentDegree_eq_zero)}`IsContractedComponent.componentDegree_eq_zero`:
+  a contracted component has degree zero.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.degree_const)}`degree_const`,
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.componentDegree_const)}`componentDegree_const`:
+  a constant map has degree zero, in total and on every component.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.degree_postcomp)}`degree_postcomp`,
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.componentDegree_postcomp)}`componentDegree_postcomp`:
+  degrees of a postcomposed map.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.degree_eq_of_iso)}`degree_eq_of_iso`:
+  isomorphic prestable maps have the same degree.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.degree_pullback)}`degree_pullback`: the
+  degree is invariant under extension of the base field.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
   Proc. Sympos. Pure Math. 62 (1997), Part 2, 45–96, Section 1, for the degree of a stable map
   with respect to a polarization and the stability criterion that uses it.
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov–Witten invariants*,
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov–Witten invariants_,
   Duke Math. J. 85 (1996), 1–60, Section 1, for the degrees decorating the components of a
   stable map.
 -/
@@ -92,13 +106,15 @@ variable (K : Type u) [Field K] {V W : Scheme.{u}} {q : V ⟶ Spec (.of K)} {n :
 
 /-! ### The total degree -/
 
-/-- The **degree** of a prestable map `F` over a field `K` with respect to the class `a` of a line
-bundle `L` on the target: the Euler-characteristic degree over `K` of `F^* L` on the source curve.
-When `L` is a polarization of the target, this is the degree of the map. -/
+/-- The *degree* of a prestable map {lean}`F` over a field {lean}`K` with respect to the class
+{lean}`a` of a line bundle $`L` on the target: the Euler-characteristic degree over {lean}`K` of
+$`F^* L` on the source curve. When $`L` is a polarization of the target, this is the degree of the
+map. -/
 def degree (a : LineBundleClass V) : ℤ :=
   LineBundleClass.intersectionNumber K F.map a
 
-/-- The degree of `F` with respect to `a` is the degree of the pulled-back class `F^* a`. -/
+/-- The degree of {lean}`F` with respect to {lean}`a` is the degree of the pulled-back class
+$`F^* a`. -/
 lemma degree_def (a : LineBundleClass V) :
     F.degree K a = LineBundleClass.eulerDegree K (LineBundleClass.pullback F.map a) :=
   LineBundleClass.intersectionNumber_def K F.map a
@@ -108,8 +124,8 @@ lemma degree_def (a : LineBundleClass V) :
 lemma degree_one : F.degree K 1 = 0 :=
   LineBundleClass.intersectionNumber_one K F.map
 
-/-- The degree of a postcomposed map `F ≫ h` with respect to `a` is the degree of `F` with respect
-to the pulled-back class `h^* a`. -/
+/-- The degree of a postcomposed map $`F \gg h` with respect to {lean}`a` is the degree of {lean}`F`
+with respect to the pulled-back class $`h^* a`. -/
 @[simp]
 lemma degree_postcomp {r : W ⟶ Spec (.of K)} (h : V ⟶ W) (hh : h ≫ r = q)
     (a : LineBundleClass W) :
@@ -118,7 +134,7 @@ lemma degree_postcomp {r : W ⟶ Spec (.of K)} (h : V ⟶ W) (hh : h ≫ r = q)
   -- (`postcomp_curve`, `postcomp_map`).
   (LineBundleClass.intersectionNumber_pullback K F.map h a).symm
 
-/-- **A constant map has degree zero.** -/
+/-- *A constant map has degree zero.* -/
 @[simp]
 lemma degree_const (P : PointedPrestableFamily (Spec (.of K)) n) (σ : Spec (.of K) ⟶ V)
     (hσ : σ ≫ q = 𝟙 _) (a : LineBundleClass V) :
@@ -126,16 +142,16 @@ lemma degree_const (P : PointedPrestableFamily (Spec (.of K)) n) (σ : Spec (.of
   LineBundleClass.intersectionNumber_eq_zero_of_eq_comp K _ P.toBase σ (const_map P σ hσ)
     IsLocalRing.specializes_closedPoint a
 
-/-- **Isomorphic prestable maps have the same degree.** -/
+/-- *Isomorphic prestable maps have the same degree.* -/
 theorem degree_eq_of_iso {G : PrestableMap q n} (e : F ≅ G) (a : LineBundleClass V) :
     F.degree K a = G.degree K a := by
   -- `e` gives an isomorphism of source curves over `Spec K`.
   rw [degree_def, degree_def, ← e.hom.hom_comp_map, ← LineBundleClass.pullback_comp]
   exact LineBundleClass.eulerDegree_pullback_of_isIso e.hom.curve.hom (by simp) _
 
-/-- **The degree is invariant under extension of the base field.** The degree over a field
-extension `L` of `K` of the base change of `F` to `L`, with respect to the pullback of `a` to the
-base-changed target, is the degree of `F` with respect to `a`. -/
+/-- *The degree is invariant under extension of the base field.* The degree over a field extension
+{lean}`L` of {lean}`K` of the base change of {lean}`F` to {lean}`L`, with respect to the pullback of
+{lean}`a` to the base-changed target, is the degree of {lean}`F` with respect to {lean}`a`. -/
 theorem degree_pullback {L : Type u} [Field L] [Algebra K L] (a : LineBundleClass V) :
     (F.pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))).degree L
         (LineBundleClass.pullback (Limits.pullback.fst q _) a) =
@@ -148,24 +164,25 @@ theorem degree_pullback {L : Type u} [Field L] [Algebra K L] (a : LineBundleClas
 
 /-! ### The degree on a component -/
 
-/-- The **degree on a component** `E` of a prestable map `F` over a field `K` with respect to the
-class `a` of a line bundle `L` on the target: the degree over `K` of the restriction of `F^* L` to
-the reduced induced closed subscheme on `E`, that is, the intersection number `(F^* a · E)`. It is
-meant for the irreducible components `E` of the source curve. -/
+/-- The *degree on a component* {lean}`E` of a prestable map {lean}`F` over a field {lean}`K` with
+respect to the class {lean}`a` of a line bundle $`L` on the target: the degree over {lean}`K` of the
+restriction of $`F^* L` to the reduced induced closed subscheme on {lean}`E`, that is, the
+intersection number $`(F^* a \cdot E)`. It is meant for the irreducible components {lean}`E` of the
+source curve. -/
 def componentDegree (E : Closeds F.curve.total) (a : LineBundleClass V) : ℤ :=
   LineBundleClass.intersectionNumber K ((Scheme.IdealSheafData.vanishingIdeal E).subschemeι ≫ F.map)
     a
 
-/-- The degree on `E` is the intersection number of `a` with the reduced closed subscheme on `E`,
-mapped to the target by `F`. -/
+/-- The degree on {lean}`E` is the intersection number of {lean}`a` with the reduced closed
+subscheme on {lean}`E`, mapped to the target by {lean}`F`. -/
 lemma componentDegree_def (E : Closeds F.curve.total) (a : LineBundleClass V) :
     F.componentDegree K E a = LineBundleClass.intersectionNumber K
       ((Scheme.IdealSheafData.vanishingIdeal E).subschemeι ≫ F.map) a :=
   (rfl)
 
-/-- **The degree on the whole curve is the total degree.** A prestable curve over a field is
-nodal, hence reduced, so the reduced closed subscheme on `⊤` is the source curve itself. For an
-irreducible source, its only component, the degree on that component is the degree of `F`. -/
+/-- *The degree on the whole curve is the total degree.* A prestable curve over a field is
+nodal, hence reduced, so the reduced closed subscheme on $`\top` is the source curve itself. For an
+irreducible source, its only component, the degree on that component is the degree of {lean}`F`. -/
 @[simp]
 theorem componentDegree_top (a : LineBundleClass V) :
     F.componentDegree K ⊤ a = F.degree K a := by
@@ -179,8 +196,8 @@ theorem componentDegree_top (a : LineBundleClass V) :
 lemma componentDegree_one (E : Closeds F.curve.total) : F.componentDegree K E 1 = 0 :=
   LineBundleClass.intersectionNumber_one K _
 
-/-- The degree on `E` of a postcomposed map `F ≫ h` with respect to `a` is the degree on `E` of
-`F` with respect to the pulled-back class `h^* a`. -/
+/-- The degree on {lean}`E` of a postcomposed map $`F \gg h` with respect to {lean}`a` is the degree
+on {lean}`E` of {lean}`F` with respect to the pulled-back class $`h^* a`. -/
 @[simp]
 lemma componentDegree_postcomp {r : W ⟶ Spec (.of K)} (h : V ⟶ W) (hh : h ≫ r = q)
     (E : Closeds F.curve.total) (a : LineBundleClass W) :
@@ -195,10 +212,10 @@ lemma componentDegree_postcomp {r : W ⟶ Spec (.of K)} (h : V ⟶ W) (hh : h �
     _ = F.componentDegree K E (LineBundleClass.pullback h a) := by
       rw [componentDegree_def, LineBundleClass.intersectionNumber_pullback, Category.assoc]
 
-/-- **A contracted component has degree zero.** If the prestable map `F` over a field, with target
-locally of finite type, contracts the irreducible component `E`, then every line-bundle class has
-degree zero on `E`. Hence a component of nonzero degree, for instance of positive degree with
-respect to a polarization, is never contracted. -/
+/-- *A contracted component has degree zero.* If the prestable map {lean}`F` over a field, with
+target locally of finite type, contracts the irreducible component {lean}`E`, then every line-bundle
+class has degree zero on {lean}`E`. Hence a component of nonzero degree, for instance of positive
+degree with respect to a polarization, is never contracted. -/
 theorem IsContractedComponent.componentDegree_eq_zero [LocallyOfFiniteType q]
     {E : Closeds F.curve.total} (hE : F.IsContractedComponent E) (a : LineBundleClass V) :
     F.componentDegree K E a = 0 := by
@@ -208,7 +225,7 @@ theorem IsContractedComponent.componentDegree_eq_zero [LocallyOfFiniteType q]
   exact LineBundleClass.intersectionNumber_eq_zero_of_eq_comp K _ g _ hg
     IsLocalRing.specializes_closedPoint a
 
-/-- **A constant map has degree zero on every component.** -/
+/-- *A constant map has degree zero on every component.* -/
 @[simp]
 lemma componentDegree_const (P : PointedPrestableFamily (Spec (.of K)) n)
     (σ : Spec (.of K) ⟶ V) (hσ : σ ≫ q = 𝟙 _) (E : Closeds P.total) (a : LineBundleClass V) :

@@ -16,54 +16,67 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical classes of coherent sheaves on a curve
 
-A coherent sheaf `F` on a smooth projective geometrically connected curve `X` of genus `g` over a
-field has a numerical class `(rk F, deg F)`, with `rk F ≥ 0`. This file develops the numerical
-side of slope theory and of the Euler form on these classes, independently of any sheaf.
+A coherent sheaf $`F` on a smooth projective geometrically connected curve $`X` of genus $`g` over a
+field has a numerical class $`(\operatorname{rk}(F), \deg F)`, with $`rk F \ge 0`. This file
+develops the numerical side of slope theory and of the Euler form on these classes, independently of
+any sheaf.
 
-* The *slope* of a class is `deg / rk` when the rank is positive and `+∞` (the top element `⊤`
-  of `WithTop ℚ`) when the rank is zero. Torsion sheaves therefore have slope `+∞`. The zero
-  class also receives the value `⊤`; this only totalizes the function, since the zero sheaf has
-  no slope.
-* A class is *nonzero effective* when it has positive rank, or rank zero and positive degree.
-  These are the numerical conditions satisfied by the class of a nonzero coherent sheaf, whose
-  torsion part has degree equal to its length weighted by residue degrees. On nonzero effective
-  classes, slopes compare by cross-multiplication (`slope_le_slope_iff`), and the slope of a sum
-  lies between the slopes of the summands (the see-saw property, `slope_le_slope_add_iff` and
-  `slope_add_le_slope_iff`). These are the numerical inputs of every Harder–Narasimhan argument.
-* Tensoring by a line bundle of degree `a` acts on classes by `twist a`, which adds `a` to the
+* The _slope_ of a class is $`\deg / \operatorname{rk}` when the rank is positive and $`+\infty`
+  (the top element {lean}`(⊤ : WithTop ℚ)` of {lean}`WithTop ℚ`) when the rank is zero. Torsion
+  sheaves therefore have slope $`+\infty`. The zero class also receives the value
+  {lean}`(⊤ : WithTop ℚ)`; this only totalizes the function, since the zero sheaf has no slope.
+* A class is _nonzero effective_ when it has positive rank, or rank zero and positive degree. These
+  are the numerical conditions satisfied by the class of a nonzero coherent sheaf, whose torsion
+  part has degree equal to its length weighted by residue degrees. On nonzero effective classes,
+  slopes compare by cross-multiplication
+  ({forward (full := TauCeti.CurveSheafClass.slope_le_slope_iff)}`slope_le_slope_iff`), and the
+  slope of a sum lies between the slopes of the summands (the see-saw property,
+  {forward (full := TauCeti.CurveSheafClass.slope_le_slope_add_iff)}`slope_le_slope_add_iff` and
+  {forward (full := TauCeti.CurveSheafClass.slope_add_le_slope_iff)}`slope_add_le_slope_iff`). These
+  are the numerical inputs of every Harder–Narasimhan argument.
+* Tensoring by a line bundle of degree $`a` acts on classes by
+  {forward_lean (ns := TauCeti.CurveSheafClass.IsNonzeroEffective)}`twist a`, which adds $`a` to the
   slope.
-* The *Euler form* `χ(c, c') = (1 - g) rk c rk c' + rk c deg c' - rk c' deg c` is the value of
-  `dim Hom(F, F') - dim Ext¹(F, F')` given by Riemann–Roch for sheaves of classes `c` and `c'`.
-  It is additive in each variable, invariant under simultaneous twisting, satisfies the numerical
-  form of Serre duality `χ(c, c') = -χ(c', c ⊗ ω)` with `deg ω = 2g - 2`, and its antisymmetric
-  part `2 (rk c deg c' - rk c' deg c)` detects the order of slopes.
-* A *Harder–Narasimhan type* is a list of nonzero effective classes with strictly decreasing
+* The _Euler form_ $`\chi(c, c') = (1 - g) rk c rk c' + rk c \deg c' - rk c' \deg c` is the value of
+  $`\dim \operatorname{Hom}(F, F') - \dim \operatorname{Ext}^1(F, F')` given by Riemann–Roch for
+  sheaves of classes $`c` and $`c'`. It is additive in each variable, invariant under simultaneous
+  twisting, satisfies the numerical form of Serre duality
+  $`\chi(c, c') = -\chi(c', c \otimes \omega)` with $`\deg \omega = 2g - 2`, and its antisymmetric
+  part $`2(\operatorname{rk}(c) \deg c' - \operatorname{rk}(c') \deg c)` detects the order of
+  slopes.
+* A _Harder–Narasimhan type_ is a list of nonzero effective classes with strictly decreasing
   slopes, the classes of the successive quotients of a Harder–Narasimhan filtration. For a fixed
   total class only finitely many types have all slopes nonnegative.
 
 ## Main declarations
 
-* `TauCeti.CurveSheafClass`: the classes `(rank, degree)`, an additive commutative monoid.
-* `TauCeti.CurveSheafClass.slope`: the slope, with values in `WithTop ℚ`.
-* `TauCeti.CurveSheafClass.slope_le_slope_iff`: comparison of slopes by cross-multiplication.
-* `TauCeti.CurveSheafClass.slope_le_slope_add_iff` and
-  `TauCeti.CurveSheafClass.slope_add_le_slope_iff`: the see-saw property.
-* `TauCeti.CurveSheafClass.eulerForm`: the Euler form on a curve of genus `g`.
-* `TauCeti.CurveSheafClass.eulerForm_twist_swap`: numerical Serre duality.
-* `TauCeti.CurveSheafClass.HNType`: numerical Harder–Narasimhan types.
-* `TauCeti.CurveSheafClass.HNType.finite_setOf_total_eq_and_slope_nonneg`: finiteness of the
-  types of a fixed class with nonnegative slopes.
+* {forward}`TauCeti.CurveSheafClass`: the classes
+  {forward_lean (ns := TauCeti.CurveSheafClass.IsNonzeroEffective)}`(rank, degree)`, an additive
+  commutative monoid.
+* {forward}`TauCeti.CurveSheafClass.slope`: the slope, with values in {lean}`WithTop ℚ`.
+* {forward}`TauCeti.CurveSheafClass.slope_le_slope_iff`: comparison of slopes by
+  cross-multiplication.
+* {forward}`TauCeti.CurveSheafClass.slope_le_slope_add_iff` and
+  {forward}`TauCeti.CurveSheafClass.slope_add_le_slope_iff`: the see-saw property.
+* {forward}`TauCeti.CurveSheafClass.eulerForm`: the Euler form on a curve of genus $`g`.
+* {forward}`TauCeti.CurveSheafClass.eulerForm_twist_swap`: numerical Serre duality.
+* {forward}`TauCeti.CurveSheafClass.HNType`: numerical Harder–Narasimhan types.
+* {forward}`TauCeti.CurveSheafClass.HNType.finite_setOf_total_eq_and_slope_nonneg`: finiteness of
+  the types of a fixed class with nonnegative slopes.
 
 ## References
 
-* C. Schiffmann, *Lectures on Hall algebras*, §2.1 and §4.2, for the Euler form on classes of
+* C. Schiffmann, _Lectures on Hall algebras_, §2.1 and §4.2, for the Euler form on classes of
   coherent sheaves on a curve, the slope convention for torsion sheaves and the
   Harder–Narasimhan filtration.
-* S. S. Shatz, *The decomposition and specialization of algebraic families of vector bundles*,
+* S. S. Shatz, _The decomposition and specialization of algebraic families of vector bundles_,
   Compositio Math. 35 (1977), §1, for the see-saw property and Harder–Narasimhan types.
 -/
 
@@ -71,8 +84,8 @@ public section
 
 namespace TauCeti
 
-/-- The numerical class `(rk F, deg F)` of a coherent sheaf `F` on a curve: a natural number,
-the rank, and an integer, the degree. -/
+/-- The numerical class $`(\operatorname{rk}(F), \deg F)` of a coherent sheaf $`F` on a curve: a
+natural number, the rank, and an integer, the degree. -/
 @[ext]
 structure CurveSheafClass where
   /-- The rank of the class. -/
@@ -128,7 +141,7 @@ theorem degree_list_sum (l : List CurveSheafClass) : l.sum.degree = (l.map degre
 
 /-! ### Nonzero effective classes -/
 
-/-- A class is *nonzero effective* when it has positive rank, or rank zero and positive degree.
+/-- A class is _nonzero effective_ when it has positive rank, or rank zero and positive degree.
 The class of a nonzero coherent sheaf on a curve is nonzero effective: a torsion sheaf has as
 degree its length weighted by residue degrees, which is positive unless the sheaf is zero. -/
 def IsNonzeroEffective (c : CurveSheafClass) : Prop :=
@@ -168,8 +181,9 @@ theorem IsNonzeroEffective.add (hc : c.IsNonzeroEffective) (hc' : c'.IsNonzeroEf
 
 /-! ### Slopes -/
 
-/-- The slope `deg c / rk c` of a class of positive rank, and `⊤`, standing for `+∞`, for a
-class of rank zero. The zero class also has slope `⊤`. -/
+/-- The slope $`\deg c / \operatorname{rk}(c)` of a class of positive rank, and
+{lean}`(⊤ : WithTop ℚ)`, standing for $`+\infty`, for a class of rank zero. The zero class also has
+slope {lean}`(⊤ : WithTop ℚ)`. -/
 def slope (c : CurveSheafClass) : WithTop ℚ :=
   if c.rank = 0 then ⊤ else ((c.degree / c.rank : ℚ) : WithTop ℚ)
 
@@ -194,7 +208,7 @@ theorem slope_zero : (0 : CurveSheafClass).slope = ⊤ :=
   slope_of_rank_eq_zero rfl
 
 /-- Slopes of nonzero effective classes compare by cross-multiplication:
-`μ(c) ≤ μ(c')` if and only if `rk c' deg c ≤ rk c deg c'`. -/
+$`\mu(c) \le \mu(c')` if and only if $`rk c' \deg c \le rk c \deg c'`. -/
 theorem slope_le_slope_iff (hc : c.IsNonzeroEffective) (hc' : c'.IsNonzeroEffective) :
     c.slope ≤ c'.slope ↔ (c'.rank : ℤ) * c.degree ≤ c.rank * c'.degree := by
   by_cases h : c.rank = 0
@@ -211,13 +225,15 @@ theorem slope_le_slope_iff (hc : c.IsNonzeroEffective) (hc' : c'.IsNonzeroEffect
   constructor <;> intro <;> linarith
 
 /-- Slopes of nonzero effective classes compare strictly by cross-multiplication:
-`μ(c) < μ(c')` if and only if `rk c' deg c < rk c deg c'`. -/
+$`\mu(c) < \mu(c')` if and only if $`\operatorname{rk}(c') \deg c < \operatorname{rk}(c) \deg c'`.
+-/
 theorem slope_lt_slope_iff (hc : c.IsNonzeroEffective) (hc' : c'.IsNonzeroEffective) :
     c.slope < c'.slope ↔ (c'.rank : ℤ) * c.degree < c.rank * c'.degree := by
   rw [← not_le, slope_le_slope_iff hc' hc, not_le]
 
-/-- **See-saw**: if `c'` is nonzero effective, then `μ(c) ≤ μ(c + c')` if and only if
-`μ(c) ≤ μ(c')`. When `c` has rank zero, both sides say that `c'` has rank zero. -/
+/-- *See-saw*: if {lean}`c'` is nonzero effective, then $`\mu(c) \le \mu(c + c')` if and only if
+$`\mu(c) \le \mu(c')`. When {lean}`c` has rank zero, both sides say that {lean}`c'` has rank zero.
+-/
 theorem slope_le_slope_add_iff (hc' : c'.IsNonzeroEffective) :
     c.slope ≤ (c + c').slope ↔ c.slope ≤ c'.slope := by
   by_cases h : c.rank = 0
@@ -227,8 +243,8 @@ theorem slope_le_slope_add_iff (hc' : c'.IsNonzeroEffective) :
   push_cast
   constructor <;> intro <;> linarith
 
-/-- **See-saw**: if `c` is nonzero effective, then `μ(c + c') ≤ μ(c')` if and only if
-`μ(c) ≤ μ(c')`. When `c'` has rank zero, both sides hold. -/
+/-- *See-saw*: if {lean}`c` is nonzero effective, then $`\mu(c + c') \le \mu(c')` if and only if
+$`\mu(c) \le \mu(c')`. When {lean}`c'` has rank zero, both sides hold. -/
 theorem slope_add_le_slope_iff (hc : c.IsNonzeroEffective) :
     (c + c').slope ≤ c'.slope ↔ c.slope ≤ c'.slope := by
   by_cases h : c'.rank = 0
@@ -238,14 +254,14 @@ theorem slope_add_le_slope_iff (hc : c.IsNonzeroEffective) :
   push_cast
   constructor <;> intro <;> linarith
 
-/-- **See-saw**, strict form: if `c'` is nonzero effective, then `μ(c) < μ(c + c')` if and only
-if `μ(c) < μ(c')`. -/
+/-- *See-saw*, strict form: if {lean}`c'` is nonzero effective, then $`\mu(c) < \mu(c + c')` if and
+only if $`\mu(c) < \mu(c')`. -/
 theorem slope_lt_slope_add_iff (hc' : c'.IsNonzeroEffective) :
     c.slope < (c + c').slope ↔ c.slope < c'.slope := by
   rw [← not_le, ← not_le, add_comm, slope_add_le_slope_iff hc']
 
-/-- **See-saw**, strict form: if `c` is nonzero effective, then `μ(c + c') < μ(c')` if and only
-if `μ(c) < μ(c')`. -/
+/-- *See-saw*, strict form: if {lean}`c` is nonzero effective, then $`\mu(c + c') < \mu(c')` if and
+only if $`\mu(c) < \mu(c')`. -/
 theorem slope_add_lt_slope_iff (hc : c.IsNonzeroEffective) :
     (c + c').slope < c'.slope ↔ c.slope < c'.slope := by
   rw [← not_le, ← not_le, add_comm, slope_le_slope_add_iff hc]
@@ -284,8 +300,8 @@ theorem slope_nonneg_iff (hc : c.IsNonzeroEffective) : 0 ≤ c.slope ↔ 0 ≤ c
 
 /-! ### Twisting by a line bundle -/
 
-/-- The class `(rk c, deg c + a rk c)` of `F ⊗ L` for a sheaf `F` of class `c` and a line bundle
-`L` of degree `a`. -/
+/-- The class $`(\operatorname{rk}(c), \deg c + a \operatorname{rk}(c))` of $`F \otimes L` for a
+sheaf $`F` of class {lean}`c` and a line bundle $`L` of degree {lean}`a`. -/
 def twist (a : ℤ) (c : CurveSheafClass) : CurveSheafClass :=
   ⟨c.rank, c.degree + c.rank * a⟩
 
@@ -317,7 +333,7 @@ theorem isNonzeroEffective_twist (a : ℤ) :
   simp only [isNonzeroEffective_iff, rank_twist, degree_twist]
   rcases Nat.eq_zero_or_pos c.rank with h | h <;> simp [h]
 
-/-- Twisting by a line bundle of degree `a` adds `a` to the slope. -/
+/-- Twisting by a line bundle of degree {lean}`a` adds {lean}`a` to the slope. -/
 @[simp]
 theorem slope_twist (a : ℤ) (c : CurveSheafClass) :
     (twist a c).slope = c.slope + ((a : ℚ) : WithTop ℚ) := by
@@ -333,10 +349,11 @@ theorem slope_twist (a : ℤ) (c : CurveSheafClass) :
 
 /-! ### The Euler form -/
 
-/-- The Euler form `χ(c, c') = (1 - g) rk c rk c' + rk c deg c' - rk c' deg c` on classes of
-coherent sheaves on a curve of genus `g`. By Riemann–Roch and Serre duality on a smooth projective
-geometrically connected curve of genus `g` over a field, this is
-`dim Hom(F, F') - dim Ext¹(F, F')` for coherent sheaves `F` and `F'` of classes `c` and `c'`. -/
+/-- The Euler form $`\chi(c, c') = (1 - g) rk c rk c' + rk c \deg c' - rk c' \deg c` on classes of
+coherent sheaves on a curve of genus {lean}`g`. By Riemann–Roch and Serre duality on a smooth
+projective geometrically connected curve of genus {lean}`g` over a field, this is
+$`\dim \operatorname{Hom}(F, F') - \dim \operatorname{Ext}^1(F, F')` for coherent sheaves $`F` and
+$`F'` of classes {lean}`c` and {lean}`c'`. -/
 def eulerForm (g : ℕ) (c c' : CurveSheafClass) : ℤ :=
   (1 - g) * c.rank * c'.rank + c.rank * c'.degree - c'.rank * c.degree
 
@@ -364,7 +381,7 @@ theorem eulerForm_add_right (g : ℕ) (c c₁ c₂ : CurveSheafClass) :
   push_cast
   ring
 
-/-- **Riemann–Roch**, numerically: `χ(𝒪_X, c) = deg c + (1 - g) rk c`. -/
+/-- *Riemann–Roch*, numerically: $`\chi(\mathcal{O}_X, c) = \deg c + (1 - g) rk c`. -/
 @[simp]
 theorem eulerForm_structureSheaf_left (g : ℕ) (c : CurveSheafClass) :
     eulerForm g ⟨1, 0⟩ c = c.degree + (1 - g) * c.rank := by
@@ -372,14 +389,16 @@ theorem eulerForm_structureSheaf_left (g : ℕ) (c : CurveSheafClass) :
   push_cast
   ring
 
-/-- The Euler form of a class with itself depends only on the rank: `χ(c, c) = (1 - g) rk c ²`. -/
+/-- The Euler form of a class with itself depends only on the rank:
+$`\chi(c, c) = (1 - g) \operatorname{rk}(c)^2`. -/
 @[simp]
 theorem eulerForm_self (g : ℕ) (c : CurveSheafClass) :
     eulerForm g c c = (1 - g) * c.rank ^ 2 := by
   simp only [eulerForm_def]
   ring
 
-/-- The antisymmetric part of the Euler form: `χ(c, c') - χ(c', c) = 2 (rk c deg c' - rk c' deg c)`.
+/-- The antisymmetric part of the Euler form:
+$`\chi(c, c') - \chi(c', c) = 2 (rk c \deg c' - rk c' \deg c)`.
 -/
 theorem eulerForm_sub_eulerForm_swap (g : ℕ) (c c' : CurveSheafClass) :
     eulerForm g c c' - eulerForm g c' c = 2 * (c.rank * c'.degree - c'.rank * c.degree) := by
@@ -393,30 +412,30 @@ theorem eulerForm_twist (g : ℕ) (a : ℤ) (c c' : CurveSheafClass) :
   simp only [eulerForm_def, rank_twist, degree_twist]
   ring
 
-/-- Twisting the first class by a line bundle of degree `a` is twisting the second by its
-inverse: `χ(c ⊗ L, c') = χ(c, c' ⊗ L⁻¹)`. -/
+/-- Twisting the first class by a line bundle of degree {lean}`a` is twisting the second by its
+inverse: $`\chi(c \otimes L, c') = \chi(c, c' \otimes L^{-1})`. -/
 theorem eulerForm_twist_left (g : ℕ) (a : ℤ) (c c' : CurveSheafClass) :
     eulerForm g (twist a c) c' = eulerForm g c (twist (-a) c') := by
   simp only [eulerForm_def, rank_twist, degree_twist]
   ring
 
-/-- **Serre duality**, numerically: `χ(c', c ⊗ ω) = -χ(c, c')` for a canonical bundle `ω` of
-degree `2g - 2`. -/
+/-- *Serre duality*, numerically: $`\chi(c', c \otimes \omega) = -\chi(c, c')` for a canonical
+bundle $`\omega` of degree $`2g - 2`. -/
 theorem eulerForm_twist_swap (g : ℕ) (c c' : CurveSheafClass) :
     eulerForm g c' (twist (2 * g - 2) c) = -eulerForm g c c' := by
   simp only [eulerForm_def, rank_twist, degree_twist]
   ring
 
-/-- For nonzero effective classes, `χ(c, c') ≤ (1 - g) rk c rk c'` exactly when
-`μ(c') ≤ μ(c)`. -/
+/-- For nonzero effective classes, $`\chi(c, c') \le (1 - g) rk c rk c'` exactly when
+$`\mu(c') \le \mu(c)`. -/
 theorem eulerForm_le_iff_slope_le (g : ℕ) (hc : c.IsNonzeroEffective)
     (hc' : c'.IsNonzeroEffective) :
     eulerForm g c c' ≤ (1 - g) * c.rank * c'.rank ↔ c'.slope ≤ c.slope := by
   rw [slope_le_slope_iff hc' hc, eulerForm_def]
   constructor <;> intro <;> linarith
 
-/-- For nonzero effective classes, `χ(c, c') < (1 - g) rk c rk c'` exactly when
-`μ(c') < μ(c)`. -/
+/-- For nonzero effective classes, $`\chi(c, c') < (1 - g) rk c rk c'` exactly when
+$`\mu(c') < \mu(c)`. -/
 theorem eulerForm_lt_iff_slope_lt (g : ℕ) (hc : c.IsNonzeroEffective)
     (hc' : c'.IsNonzeroEffective) :
     eulerForm g c c' < (1 - g) * c.rank * c'.rank ↔ c'.slope < c.slope := by
@@ -425,7 +444,7 @@ theorem eulerForm_lt_iff_slope_lt (g : ℕ) (hc : c.IsNonzeroEffective)
 
 /-! ### Harder–Narasimhan types -/
 
-/-- A *Harder–Narasimhan type*: a list of nonzero effective classes with strictly decreasing
+/-- A _Harder–Narasimhan type_: a list of nonzero effective classes with strictly decreasing
 slopes. The classes of the successive quotients of the Harder–Narasimhan filtration of a
 coherent sheaf on a curve form such a list; the zero sheaf has the empty type. -/
 @[ext]
@@ -466,8 +485,8 @@ private theorem bounds_of_mem_classes {τ : HNType} (hτ : ∀ a ∈ τ.classes,
   · rw [total_def, degree_list_sum]
     exact List.single_le_sum (by simpa using hdeg) _ (List.mem_map_of_mem ha)
 
-/-- For a fixed class `c`, only finitely many Harder–Narasimhan types with nonnegative slopes
-have total class `c`. -/
+/-- For a fixed class {lean}`c`, only finitely many Harder–Narasimhan types with nonnegative slopes
+have total class {lean}`c`. -/
 theorem finite_setOf_total_eq_and_slope_nonneg (c : CurveSheafClass) :
     {τ : HNType | τ.total = c ∧ ∀ a ∈ τ.classes, 0 ≤ a.slope}.Finite := by
   -- The possible classes of the quotients form a finite set `S`.

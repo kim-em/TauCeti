@@ -9,19 +9,25 @@ public import TauCeti.AlgebraicGeometry.Curves.Node.Basic
 public import TauCeti.AlgebraicGeometry.Curves.SingularLocus.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 public import TauCeti.RingTheory.Node.Jacobian.Locus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular subscheme of a node chart
 
-For every commutative ring `R` and smoothing parameter `a : R`, the relative singular
-subscheme of `Spec R[x,y]/(xy-a)` is canonically `Spec R/(a)` over `Spec R`.
-In particular its structure morphism is a closed immersion and is unramified. This
-supplies the singular-locus condition in the scheme-theoretic criterion for nodal curves.
-The identification retains the scheme structure even when `a` is nilpotent or a zero divisor.
+For every commutative ring $`R` and smoothing parameter $`a : R`, the relative singular subscheme of
+$`\operatorname{Spec} R[x,y]/(xy-a)` is canonically $`\operatorname{Spec} R/(a)` over
+$`\operatorname{Spec} R`. In particular its structure morphism is a closed immersion and is
+unramified. This supplies the singular-locus condition in the scheme-theoretic criterion for nodal
+curves. The identification retains the scheme structure even when $`a` is nilpotent or a zero
+divisor.
 
-The relative singular locus is cut out by the two coordinates `x` and `y`
-(`NodeAlgebra.singularLocus_ideal_top`). The construction uses the first Fitting ideal
-of the relative differentials and the algebraic identification `NodeAlgebra.jacobianQuotientEquiv`.
+The relative singular locus is cut out by the two coordinates $`x` and $`y`
+({forward (full := TauCeti.NodeAlgebra.singularLocus_ideal_top)}`NodeAlgebra.singularLocus_ideal_top`).
+The construction uses the first Fitting ideal of the relative differentials and the algebraic
+identification
+{name (full := TauCeti.NodeAlgebra.jacobianQuotientEquiv)}`NodeAlgebra.jacobianQuotientEquiv`.
 
 ## References
 
@@ -41,8 +47,8 @@ universe u
 
 variable {R : Type u} [CommRing R] (a : R)
 
-/-- The direct structure morphism on the node chart, used to avoid the `Spec`-over-`Spec`
-instance diamond when applying the singular-locus API. -/
+/-- The direct structure morphism on the node chart, used to avoid the
+{name}`Spec`-over-{name}`Spec` instance diamond when applying the singular-locus API. -/
 local instance (priority := high) nodeSpecOverSpec :
     (Spec (.of (NodeAlgebra R a))).Over (Spec (.of R)) where
   hom := Spec.map (CommRingCat.ofHom (algebraMap R (NodeAlgebra R a)))
@@ -58,8 +64,9 @@ local instance :
     PureRelativeDimension 1 (Spec (.of (NodeAlgebra R a)) ↘ Spec (.of R)) :=
   pureRelativeDimension_spec a
 
-/-- The relative singular locus of the local model of a node `Spec R[x, y] ⧸ (xy - a)` over `R`
-is cut out by the ideal `(x, y)` of the two coordinates. -/
+/-- The relative singular locus of the local model of a node
+$`\operatorname{Spec} R[x, y] / (xy - a)` over {lean}`R` is cut out by the ideal $`(x, y)` of the
+two coordinates. -/
 theorem singularLocus_ideal_top :
     ((Spec (.of (NodeAlgebra R a))).singularLocus R).ideal ⟨⊤, isAffineOpen_top _⟩ =
       (Ideal.span {coord a 0, coord a 1}).map
@@ -102,7 +109,7 @@ private def singularQuotientEquiv :
       (by rw [fittingIdeal_differential_one]; exact singularLocus_ideal_top a))).symm.trans
     (differentialFittingQuotientEquiv a).toRingEquiv
 
-/-- The relative singular subscheme of the node chart `xy = a` is `Spec R/(a)`. -/
+/-- The relative singular subscheme of the node chart $`xy = a` is $`\operatorname{Spec} R/(a)`. -/
 def singularLocusIso :
     ((Spec (.of (NodeAlgebra R a))).singularLocus R).subscheme ≅
       Spec (.of (R ⧸ Ideal.span {a})) :=
@@ -140,7 +147,7 @@ theorem singularLocusIso_inv_subschemeι :
     ext <;> simp
   exact AlgHom.congr_fun h z
 
-/-- The singular-locus identification is an isomorphism over `Spec R`. -/
+/-- The singular-locus identification is an isomorphism over $`\operatorname{Spec} R`. -/
 @[reassoc]
 theorem singularLocusIso_inv_comp :
     (singularLocusIso a).inv ≫
@@ -152,7 +159,7 @@ theorem singularLocusIso_inv_comp :
   ext r
   exact (evalZero a).commutes r
 
-/-- The forward singular-locus identification commutes with the maps to `Spec R`. -/
+/-- The forward singular-locus identification commutes with the maps to $`\operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem singularLocusIso_hom_comp :
     (singularLocusIso a).hom ≫
@@ -161,8 +168,8 @@ theorem singularLocusIso_hom_comp :
         Spec.map (CommRingCat.ofHom (algebraMap R (NodeAlgebra R a))) := by
   rw [← singularLocusIso_inv_comp a, Iso.hom_inv_id_assoc]
 
-/-- The singular subscheme of `xy = a` maps to `Spec R` by a closed immersion.
-Consequently it is unramified over `R`, as required by the nodal-curve criterion. -/
+/-- The singular subscheme of $`xy = a` maps to $`\operatorname{Spec} R` by a closed immersion.
+Consequently it is unramified over {lean}`R`, as required by the nodal-curve criterion. -/
 instance isClosedImmersion_singularLocus :
     IsClosedImmersion
       (((Spec (.of (NodeAlgebra R a))).singularLocus R).subschemeι ≫

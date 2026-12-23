@@ -12,61 +12,67 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal numerical types and their genus contributions
 
-The signed genus of a numerical type `T` is a sum of contributions of its components,
+The signed genus of a numerical type $`T` is a sum of contributions of its components,
 
-`g(T) = 1 + ∑ᵢ Φᵢ`, where `Φᵢ = mᵢ (wᵢ (gᵢ - 1) - aᵢᵢ / 2)`.
+$`g(T) = 1 + \sum_i \Phi_i`, where $`\Phi_i = m_i (w_i (g_i - 1) - a_{ii} / 2)`.
 
-As soon as `T` has more than one component, the sign of a single contribution is controlled by
-the component alone: `Φᵢ < 0` exactly when `gᵢ = 0` and `aᵢᵢ = -wᵢ`, a *`(-1)`-index*, and
-`Φᵢ = 0` exactly when `gᵢ = 0` and `aᵢᵢ = -2wᵢ`, a *`(-2)`-index*. On a proper regular model
-these are the numerical shadows of exceptional curves of the first kind and of `(-2)`-curves.
-A numerical type is *minimal* when it has no `(-1)`-index, so that every contribution is
+As soon as $`T` has more than one component, the sign of a single contribution is controlled by the
+component alone: $`\Phi_i < 0` exactly when $`g_i = 0` and $`a_{ii} = -w_i`, a _$`(-1)`-index_, and
+$`\Phi_i = 0` exactly when $`g_i = 0` and $`a_{ii} = -2w_i`, a _$`(-2)`-index_. On a proper regular
+model these are the numerical shadows of exceptional curves of the first kind and of $`(-2)`-curves.
+A numerical type is _minimal_ when it has no $`(-1)`-index, so that every contribution is
 nonnegative.
 
-This file develops that analysis and the resulting bounds on minimal numerical types: in a
-minimal type of genus `g` with more than one component, there are at most `2g - 2` components
-that are not `(-2)`-indices, every component genus is below `g`, and the multiplicity-weighted
-self-intersection and pairwise intersection numbers at a component that is not a `(-2)`-index
-are at most `6g - 6`. These are the first steps of the bound on the multiplicities of a minimal
-numerical type which, in the Artin–Winters argument, bounds the `ℓ`-torsion of its Picard group.
+This file develops that analysis and the resulting bounds on minimal numerical types: in a minimal
+type of genus $`g` with more than one component, there are at most $`2g - 2` components that are not
+$`(-2)`-indices, every component genus is below $`g`, and the multiplicity-weighted
+self-intersection and pairwise intersection numbers at a component that is not a $`(-2)`-index are
+at most $`6g - 6`. These are the first steps of the bound on the multiplicities of a minimal
+numerical type which, in the Artin–Winters argument, bounds the $`\mathcal{l}`-torsion of its Picard
+group.
 
 ## Main definitions
 
-* `TauCeti.NumericalType.IsMinusOneIndex`: `gᵢ = 0` and `aᵢᵢ = -wᵢ`.
-* `TauCeti.NumericalType.IsMinusTwoIndex`: `gᵢ = 0` and `aᵢᵢ = -2wᵢ`.
-* `TauCeti.NumericalType.IsMinimal`: there is no `(-1)`-index.
-* `TauCeti.NumericalType.genusContribution`: the contribution `Φᵢ` of a component to the signed
-  genus, a rational number which need not be an integer.
+* {forward}`TauCeti.NumericalType.IsMinusOneIndex`: $`g_i = 0` and $`a_{ii} = -w_i`.
+* {forward}`TauCeti.NumericalType.IsMinusTwoIndex`: $`g_i = 0` and $`a_{ii} = -2w_i`.
+* {forward}`TauCeti.NumericalType.IsMinimal`: there is no $`(-1)`-index.
+* {forward}`TauCeti.NumericalType.genusContribution`: the contribution $`\Phi_i` of a component to
+  the signed genus, a rational number which need not be an integer.
 
 ## Main results
 
-* `TauCeti.NumericalType.arithmeticGenus_eq_one_add_sum_genusContribution`: `g = 1 + ∑ᵢ Φᵢ`.
-* `TauCeti.NumericalType.genusContribution_neg_iff` and
-  `TauCeti.NumericalType.genusContribution_eq_zero_iff`: with more than one component, the
-  negative contributions are those of the `(-1)`-indices and the zero contributions those of the
-  `(-2)`-indices ([Stacks, Tag 0C75](https://stacks.math.columbia.edu/tag/0C75) and
+* {forward}`TauCeti.NumericalType.arithmeticGenus_eq_one_add_sum_genusContribution`:
+  $`g = 1 + \sum_i \Phi_i`.
+* {forward}`TauCeti.NumericalType.genusContribution_neg_iff` and
+  {forward}`TauCeti.NumericalType.genusContribution_eq_zero_iff`: with more than one component, the
+  negative contributions are those of the $`(-1)`-indices and the zero contributions those of the
+  $`(-2)`-indices ([Stacks, Tag 0C75](https://stacks.math.columbia.edu/tag/0C75) and
   [Stacks, Tag 0C7D](https://stacks.math.columbia.edu/tag/0C7D)).
-* `TauCeti.NumericalType.IsMinimal.one_le_arithmeticGenus`: a minimal numerical type with more
-  than one component has genus at least one
-  ([Stacks, Tag 0C7B](https://stacks.math.columbia.edu/tag/0C7B)).
-* `TauCeti.NumericalType.IsMinimal.card_filter_not_isMinusTwoIndex_le`,
-  `TauCeti.NumericalType.IsMinimal.genus_lt_arithmeticGenus`,
-  `TauCeti.NumericalType.IsMinimal.multiplicity_mul_abs_intersection_self_le` and
-  `TauCeti.NumericalType.IsMinimal.multiplicity_mul_intersection_le`: the four bounds on a minimal
-  numerical type listed above ([Stacks, Tag 0C9V](https://stacks.math.columbia.edu/tag/0C9V)).
+* {forward}`TauCeti.NumericalType.IsMinimal.one_le_arithmeticGenus`: a minimal numerical type with
+  more than one component has genus at least one ([Stacks, Tag
+  0C7B](https://stacks.math.columbia.edu/tag/0C7B)).
+* {forward}`TauCeti.NumericalType.IsMinimal.card_filter_not_isMinusTwoIndex_le`,
+  {forward}`TauCeti.NumericalType.IsMinimal.genus_lt_arithmeticGenus`,
+  {forward}`TauCeti.NumericalType.IsMinimal.multiplicity_mul_abs_intersection_self_le` and
+  {forward}`TauCeti.NumericalType.IsMinimal.multiplicity_mul_intersection_le`: the four bounds on a
+  minimal numerical type listed above ([Stacks, Tag
+  0C9V](https://stacks.math.columbia.edu/tag/0C9V)).
 
 ## References
 
-The statements follow the sections [*Numerical types*](https://stacks.math.columbia.edu/tag/0C6Y)
-and [*Bounding invariants of numerical types*](https://stacks.math.columbia.edu/tag/0C9T) of the
+The statements follow the sections [_Numerical types_](https://stacks.math.columbia.edu/tag/0C6Y)
+and [_Bounding invariants of numerical types_](https://stacks.math.columbia.edu/tag/0C9T) of the
 Stacks Project chapter on semistable reduction. The bounds of
 [Stacks, Tag 0C9V](https://stacks.math.columbia.edu/tag/0C9V) are stated there for genus at least
 two; the arguments do not use that hypothesis, and the second bound is stated there only for
-components that are not `(-2)`-indices, which is not needed either.
+components that are not $`(-2)`-indices, which is not needed either.
 -/
 
 public section
@@ -83,27 +89,27 @@ variable (T : NumericalType.{u})
 
 /-! ### Special indices and minimality -/
 
-/-- A component of a numerical type is a `(-1)`-index when its genus is zero and its
+/-- A component of a numerical type is a $`(-1)`-index when its genus is zero and its
 self-intersection is minus its weight
 ([Stacks, Tag 0C76](https://stacks.math.columbia.edu/tag/0C76)). -/
 def IsMinusOneIndex (i : T.Component) : Prop :=
   T.genus i = 0 ∧ T.intersection i i = -(T.weight i : ℤ)
 
-/-- A component of a numerical type is a `(-2)`-index when its genus is zero and its
+/-- A component of a numerical type is a $`(-2)`-index when its genus is zero and its
 self-intersection is minus twice its weight
 ([Stacks, Tag 0C7E](https://stacks.math.columbia.edu/tag/0C7E)). -/
 def IsMinusTwoIndex (i : T.Component) : Prop :=
   T.genus i = 0 ∧ T.intersection i i = -(2 * (T.weight i : ℤ))
 
-/-- A numerical type is minimal when it has no `(-1)`-index
+/-- A numerical type is minimal when it has no $`(-1)`-index
 ([Stacks, Tag 0C7A](https://stacks.math.columbia.edu/tag/0C7A)). -/
 def IsMinimal : Prop := ∀ i, ¬ T.IsMinusOneIndex i
 
-/-- Unfolding of `TauCeti.NumericalType.IsMinusOneIndex`. -/
+/-- Unfolding of {name}`TauCeti.NumericalType.IsMinusOneIndex`. -/
 lemma isMinusOneIndex_iff {i : T.Component} :
     T.IsMinusOneIndex i ↔ T.genus i = 0 ∧ T.intersection i i = -(T.weight i : ℤ) := Iff.rfl
 
-/-- Unfolding of `TauCeti.NumericalType.IsMinusTwoIndex`. -/
+/-- Unfolding of {name}`TauCeti.NumericalType.IsMinusTwoIndex`. -/
 lemma isMinusTwoIndex_iff {i : T.Component} :
     T.IsMinusTwoIndex i ↔ T.genus i = 0 ∧ T.intersection i i = -(2 * (T.weight i : ℤ)) :=
   Iff.rfl
@@ -112,17 +118,17 @@ instance : DecidablePred T.IsMinusOneIndex := fun _ ↦ decidable_of_iff _ T.isM
 
 instance : DecidablePred T.IsMinusTwoIndex := fun _ ↦ decidable_of_iff _ T.isMinusTwoIndex_iff.symm
 
-/-- Unfolding of `TauCeti.NumericalType.IsMinimal`. -/
+/-- Unfolding of {name}`TauCeti.NumericalType.IsMinimal`. -/
 lemma isMinimal_iff : T.IsMinimal ↔ ∀ i, ¬ T.IsMinusOneIndex i := Iff.rfl
 
 variable {C : Type v} (e : T.Component ≃ C)
 
-/-- Reindexing preserves and reflects `(-1)`-indices. -/
+/-- Reindexing preserves and reflects $`(-1)`-indices. -/
 @[simp]
 lemma isMinusOneIndex_reindex (i : C) :
     (T.reindex e).IsMinusOneIndex i ↔ T.IsMinusOneIndex (e.symm i) := Iff.rfl
 
-/-- Reindexing preserves and reflects `(-2)`-indices. -/
+/-- Reindexing preserves and reflects $`(-2)`-indices. -/
 @[simp]
 lemma isMinusTwoIndex_reindex (i : C) :
     (T.reindex e).IsMinusTwoIndex i ↔ T.IsMinusTwoIndex (e.symm i) := Iff.rfl
@@ -136,7 +142,7 @@ lemma isMinimal_reindex : (T.reindex e).IsMinimal ↔ T.IsMinimal := by
   · intro h i hi
     exact h (e.symm i) ((T.isMinusOneIndex_reindex e i).mp hi)
 
-/-- A `(-2)`-index is not a `(-1)`-index. -/
+/-- A $`(-2)`-index is not a $`(-1)`-index. -/
 lemma IsMinusTwoIndex.not_isMinusOneIndex {i : T.Component} (h : T.IsMinusTwoIndex i) :
     ¬ T.IsMinusOneIndex i := fun h' ↦ by
   have hw : (0 : ℤ) < T.weight i := Int.natCast_pos.mpr (T.weight i).pos
@@ -151,7 +157,7 @@ lemma isMinimal_of_card_eq_one (h : Fintype.card T.Component = 1) : T.IsMinimal 
   have := hi.2.symm.trans (T.intersection_eq_zero_of_card_eq_one h i i)
   linarith
 
-/-- A numerical type with a `(-1)`-index has more than one component. -/
+/-- A numerical type with a $`(-1)`-index has more than one component. -/
 lemma IsMinusOneIndex.one_lt_card {i : T.Component} (h : T.IsMinusOneIndex i) :
     1 < Fintype.card T.Component :=
   T.one_lt_card_of_intersection_self_ne_zero <| by
@@ -161,8 +167,8 @@ lemma IsMinusOneIndex.one_lt_card {i : T.Component} (h : T.IsMinusOneIndex i) :
 
 /-! ### Genus contributions -/
 
-/-- The contribution `mᵢ (wᵢ (gᵢ - 1) - aᵢᵢ / 2)` of a component to the signed genus of a numerical
-type. It is a half-integer, which need not be an integer. -/
+/-- The contribution $`m_i (w_i (g_i - 1) - a_{ii} / 2)` of a component to the signed genus of a
+numerical type. It is a half-integer, which need not be an integer. -/
 def genusContribution (i : T.Component) : ℚ :=
   (T.multiplicity i : ℚ) * ((T.weight i : ℚ) * ((T.genus i : ℚ) - 1) - (T.intersection i i : ℚ) / 2)
 
@@ -192,7 +198,7 @@ lemma arithmeticGenus_eq_one_add_sum_genusContribution :
   rw [hsum]
   linarith
 
-/-- Twice the contribution of a component whose self-intersection is `-k` times its weight. -/
+/-- Twice the contribution of a component whose self-intersection is $`-k` times its weight. -/
 private lemma two_mul_genusContribution_eq {i : T.Component} {k : ℕ}
     (hk : T.intersection i i = -((k : ℤ) * (T.weight i : ℤ))) :
     2 * T.genusContribution i =
@@ -202,7 +208,7 @@ private lemma two_mul_genusContribution_eq {i : T.Component} {k : ℕ}
   ring
 
 /-- With more than one component, the contribution of a component to the signed genus is negative
-exactly when it is a `(-1)`-index ([Stacks, Tag 0C75](https://stacks.math.columbia.edu/tag/0C75)).
+exactly when it is a $`(-1)`-index ([Stacks, Tag 0C75](https://stacks.math.columbia.edu/tag/0C75)).
 -/
 theorem genusContribution_neg_iff (h : 1 < Fintype.card T.Component) (i : T.Component) :
     T.genusContribution i < 0 ↔ T.IsMinusOneIndex i := by
@@ -232,7 +238,7 @@ theorem genusContribution_neg_iff (h : 1 < Fintype.card T.Component) (i : T.Comp
     nlinarith
 
 /-- With more than one component, the contribution of a component to the signed genus is zero
-exactly when it is a `(-2)`-index ([Stacks, Tag 0C7D](https://stacks.math.columbia.edu/tag/0C7D)).
+exactly when it is a $`(-2)`-index ([Stacks, Tag 0C7D](https://stacks.math.columbia.edu/tag/0C7D)).
 -/
 theorem genusContribution_eq_zero_iff (h : 1 < Fintype.card T.Component) (i : T.Component) :
     T.genusContribution i = 0 ↔ T.IsMinusTwoIndex i := by
@@ -261,13 +267,13 @@ theorem genusContribution_eq_zero_iff (h : 1 < Fintype.card T.Component) (i : T.
     linarith
 
 /-- With more than one component, the contribution of a component to the signed genus is
-nonnegative exactly when it is not a `(-1)`-index. -/
+nonnegative exactly when it is not a $`(-1)`-index. -/
 lemma genusContribution_nonneg_iff (h : 1 < Fintype.card T.Component) (i : T.Component) :
     0 ≤ T.genusContribution i ↔ ¬ T.IsMinusOneIndex i := by
   rw [← T.genusContribution_neg_iff h, not_lt]
 
-/-- With more than one component, a component that is neither a `(-1)`-index nor a `(-2)`-index
-contributes at least `1 / 2` to the signed genus. -/
+/-- With more than one component, a component that is neither a $`(-1)`-index nor a $`(-2)`-index
+contributes at least $`1 / 2` to the signed genus. -/
 lemma one_half_le_genusContribution (h : 1 < Fintype.card T.Component) {i : T.Component}
     (h₁ : ¬ T.IsMinusOneIndex i) (h₂ : ¬ T.IsMinusTwoIndex i) :
     1 / 2 ≤ T.genusContribution i := by
@@ -301,7 +307,7 @@ lemma genusContribution_nonneg (hT : T.IsMinimal) (h : 1 < Fintype.card T.Compon
     (i : T.Component) : 0 ≤ T.genusContribution i :=
   (T.genusContribution_nonneg_iff h i).mpr (hT i)
 
-/-- In a minimal numerical type, every contribution to the signed genus is at most `g - 1`. -/
+/-- In a minimal numerical type, every contribution to the signed genus is at most $`g - 1`. -/
 lemma genusContribution_le (hT : T.IsMinimal) (i : T.Component) :
     T.genusContribution i ≤ T.arithmeticGenus - 1 := by
   rw [T.arithmeticGenus_eq_one_add_sum_genusContribution, add_sub_cancel_left]
@@ -319,8 +325,8 @@ theorem one_le_arithmeticGenus (hT : T.IsMinimal) (h : 1 < Fintype.card T.Compon
     linarith [Finset.sum_nonneg fun i (_ : i ∈ univ) ↦ hT.genusContribution_nonneg h i]
   exact_mod_cast hq
 
-/-- A minimal numerical type of genus `g` with more than one component has at most `2g - 2`
-components that are not `(-2)`-indices. -/
+/-- A minimal numerical type of genus $`g` with more than one component has at most $`2g - 2`
+components that are not $`(-2)`-indices. -/
 theorem card_filter_not_isMinusTwoIndex_le (hT : T.IsMinimal) (h : 1 < Fintype.card T.Component) :
     (#{i | ¬ T.IsMinusTwoIndex i} : ℤ) ≤ 2 * T.arithmeticGenus - 2 := by
   have hq : ((#{i | ¬ T.IsMinusTwoIndex i} : ℕ) : ℚ) ≤ 2 * T.arithmeticGenus - 2 := by
@@ -358,8 +364,8 @@ theorem genus_lt_arithmeticGenus (hT : T.IsMinimal) (h : 1 < Fintype.card T.Comp
     have hq : (T.genus i : ℚ) < T.arithmeticGenus := by linarith
     exact_mod_cast hq
 
-/-- In a minimal numerical type of genus `g` with more than one component, the weighted
-self-intersection `mⱼ|aⱼⱼ|` of a component that is not a `(-2)`-index is at most `6g - 6`. -/
+/-- In a minimal numerical type of genus $`g` with more than one component, the weighted
+self-intersection $`m_j|a_{jj}|` of a component that is not a $`(-2)`-index is at most $`6g - 6`. -/
 theorem multiplicity_mul_abs_intersection_self_le (hT : T.IsMinimal)
     (h : 1 < Fintype.card T.Component) {j : T.Component} (hj : ¬ T.IsMinusTwoIndex j) :
     (T.multiplicity j : ℤ) * |T.intersection j j| ≤ 6 * T.arithmeticGenus - 6 := by
@@ -396,9 +402,9 @@ theorem multiplicity_mul_abs_intersection_self_le (hT : T.IsMinimal)
     have : (0 : ℤ) ≤ k := Int.natCast_nonneg k
     nlinarith
 
-/-- In a minimal numerical type of genus `g` with more than one component, every
-multiplicity-weighted intersection number `mᵢaᵢⱼ` with a component `j` that is not a
-`(-2)`-index is at most `6g - 6`. -/
+/-- In a minimal numerical type of genus $`g` with more than one component, every
+multiplicity-weighted intersection number $`m_ia_{ij}` with a component {lean}`j` that is not a
+$`(-2)`-index is at most $`6g - 6`. -/
 theorem multiplicity_mul_intersection_le (hT : T.IsMinimal) (h : 1 < Fintype.card T.Component)
     {j : T.Component} (hj : ¬ T.IsMinusTwoIndex j) (i : T.Component) :
     (T.multiplicity i : ℤ) * T.intersection i j ≤ 6 * T.arithmeticGenus - 6 :=

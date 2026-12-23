@@ -12,41 +12,48 @@ import TauCeti.AlgebraicGeometry.Cohomology.Clopen
 import TauCeti.AlgebraicGeometry.Curves.Node.DeltaInvariant
 import TauCeti.AlgebraicGeometry.Curves.Node.Reduced
 import TauCeti.AlgebraicGeometry.Geometrically.GlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arithmetic genus of a prestable curve and its dual graph
 
-Let `X` be a prestable curve over a field `K`, a proper connected curve with at worst nodes, and
-let `ν : X^ν ⟶ X` be the blowup of its singular subscheme, the finite modification separating the
-branches at every node (`AlgebraicGeometry.Scheme.isModification_blowupToBase_singularLocus`). The
-structure sheaf sequence `0 ⟶ 𝒪_X ⟶ ν_* 𝒪_{X^ν} ⟶ Q ⟶ 0` compares the cohomology of `X` with
-that of the regular curve `X^ν`, whose components are the vertices of the dual graph of `X`
-(`AlgebraicGeometry.Scheme.dualGraph`). Its cokernel `Q` is supported at the nodes, and the
-dimension `δ = dim_K Γ(X, Q)` of its global sections is the total `δ`-invariant of `X`.
+Let $`X` be a prestable curve over a field $`K`, a proper connected curve with at worst nodes, and
+let $`\nu : X^{\nu} \longrightarrow X` be the blowup of its singular subscheme, the finite
+modification separating the branches at every node
+({name}`AlgebraicGeometry.Scheme.isModification_blowupToBase_singularLocus`). The structure sheaf
+sequence
+$`0 \longrightarrow \mathcal{O}_X \longrightarrow \nu_* \mathcal{O}_{X^{\nu}} \longrightarrow Q \longrightarrow 0`
+compares the cohomology of $`X` with that of the regular curve $`X^{\nu}`, whose components are the
+vertices of the dual graph of $`X` ({name}`AlgebraicGeometry.Scheme.dualGraph`). Its cokernel $`Q`
+is supported at the nodes, and the dimension $`\delta = \dim_K \Gamma(X, Q)` of its global sections
+is the total $`\delta`-invariant of $`X`.
 
 This file proves:
 
-* `AlgebraicGeometry.Scheme.genus_add_card_vertex_dualGraph`: over an algebraically closed
-  field, the **genus formula with `δ`-invariant**
+* {forward}`AlgebraicGeometry.Scheme.genus_add_card_vertex_dualGraph`: over an algebraically closed
+  field, the *genus formula with $`\delta`-invariant*
 
-  `pₐ(X) + #V = Σ_v g_v + 1 + δ`,
+  $`p_a(X) + \#V = \Sigma_v g_v + 1 + \delta`,
 
-  where `V` is the set of vertices of the dual graph and `g_v` the genus of the component of
-  `X^ν` at `v`. The global functions on `X` and on each component of `X^ν` are the constants, so
-  `χ(𝒪_X) = 1 - pₐ(X)` and `χ(𝒪_{X^ν}) = Σ_v (1 - g_v)`, and the structure sheaf sequence gives
-  `χ(𝒪_{X^ν}) = χ(𝒪_X) + δ`.
-* `AlgebraicGeometry.Scheme.genus_eq_arithmeticGenus_dualGraph`: the **genus formula**
-  `pₐ(X) = Σ_v g_v + b₁`, the arithmetic genus `TauCeti.DualGraph.arithmeticGenus` of the dual
-  graph. Each node contributes one to `δ`
-  (`Scheme.finrank_globalSections_cokernel_blowupToBase_singularLocus_eq_natCard`), so that `δ`
-  is the number of edges of the dual graph, and `b₁ = #E - #V + 1`.
+  where $`V` is the set of vertices of the dual graph and $`g_v` the genus of the component of
+  $`X^{\nu}` at $`v`. The global functions on $`X` and on each component of $`X^{\nu}` are the
+  constants, so $`\chi(\mathcal{O}_X) = 1 - p_a(X)` and
+  $`\chi(\mathcal{O}_{X^{\nu}}) = \Sigma_v (1 - g_v)`, and the structure sheaf sequence gives
+  $`\chi(\mathcal{O}_{X^{\nu}}) = \chi(\mathcal{O}_X) + \delta`.
+* {forward}`AlgebraicGeometry.Scheme.genus_eq_arithmeticGenus_dualGraph`: the *genus formula*
+  $`p_a(X) = \Sigma_v g_v + b_1`, the arithmetic genus {name}`TauCeti.DualGraph.arithmeticGenus` of
+  the dual graph. Each node contributes one to $`\delta`
+  ({name (full := AlgebraicGeometry.Scheme.finrank_globalSections_cokernel_blowupToBase_singularLocus_eq_natCard)}`Scheme.finrank_globalSections_cokernel_blowupToBase_singularLocus_eq_natCard`),
+  so that $`\delta` is the number of edges of the dual graph, and $`b_1 = \#E - \#V + 1`.
 
 ## References
 
 * [The Stacks Project, Lemma 53.19.3](https://stacks.math.columbia.edu/tag/0CE4) and
   [Lemma 33.41.1](https://stacks.math.columbia.edu/tag/0C45).
-* R. Hartshorne, *Algebraic Geometry*, Exercise IV.1.8.
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter IV, §1, Proposition 1.
+* R. Hartshorne, _Algebraic Geometry_, Exercise IV.1.8.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter IV, §1, Proposition 1.
 -/
 
 public section
@@ -66,7 +73,7 @@ variable {K : Type u} [Field K] (X : Scheme.{u}) [X.Over (Spec (.of K))]
 variable {ι : Type v} (p : ι → (X ↘ Spec (.of K)).smoothLocus)
 
 /-- Over an algebraically closed field, the Euler characteristic of the structure sheaf of the
-blowup is the sum of `1 - g_v` over the vertices of the dual graph. -/
+blowup is the sum of $`1 - g_v` over the vertices of the dual graph. -/
 private theorem eulerCharBelow_blowup [IsAlgClosed K] :
     let := X.singularLocusBlowupOver K
     Modules.eulerCharBelow K (X.singularLocus K).blowup
@@ -90,10 +97,12 @@ private theorem eulerCharBelow_blowup [IsAlgClosed K] :
     (IsAlgClosed.ringHom_bijective_of_isIntegral _
       (Modules.isIntegral_baseRingToGlobalSections _ K)).2
 
-/-- **The genus formula with `δ`-invariant.** For a prestable curve `X` over an algebraically
-closed field `K`, with dual graph of vertex set `V` and vertex genera `g_v`, let `ν : X^ν ⟶ X` be
-the blowup of the singular subscheme and `δ = dim_K Γ(X, Q)` for the cokernel `Q` of
-`𝒪_X ⟶ ν_* 𝒪_{X^ν}`. Then `pₐ(X) + #V = Σ_v g_v + 1 + δ`. -/
+/-- *The genus formula with $`\delta`-invariant.* For a prestable curve {lean}`X` over an
+algebraically closed field {lean}`K`, with dual graph of vertex set $`V` and vertex genera $`g_v`,
+let $`\nu : X^{\nu} \longrightarrow X` be the blowup of the singular subscheme and
+$`\delta = \dim_K \Gamma(X, Q)` for the cokernel $`Q` of
+$`\mathcal{O}_X \longrightarrow \nu_* \mathcal{O}_{X^{\nu}}`. Then
+$`p_a(X) + \#V = \Sigma_v g_v + 1 + \delta`. -/
 theorem genus_add_card_vertex_dualGraph [IsAlgClosed K] :
     X.genus K + Fintype.card (X.dualGraph p).Vertex =
       ∑ v, (X.dualGraph p).genus v + 1 +
@@ -127,10 +136,10 @@ theorem genus_add_card_vertex_dualGraph [IsAlgClosed K] :
   zify
   linarith
 
-/-- **The genus formula.** For a prestable curve `X` over an algebraically closed field `K`, the
-arithmetic genus `pₐ(X) = dim_K H¹(X, 𝒪_X)` is the arithmetic genus `Σ_v g_v + b₁` of its dual
-graph, where `g_v` is the genus of the component of the normalization at the vertex `v` and `b₁`
-is the first Betti number of the graph. -/
+/-- *The genus formula.* For a prestable curve {lean}`X` over an algebraically closed field
+{lean}`K`, the arithmetic genus $`p_a(X) = \dim_K H^1(X, \mathcal{O}_X)` is the arithmetic genus
+$`\Sigma_v g_v + b_1` of its dual graph, where $`g_v` is the genus of the component of the
+normalization at the vertex $`v` and $`b_1` is the first Betti number of the graph. -/
 theorem genus_eq_arithmeticGenus_dualGraph [IsAlgClosed K] :
     X.genus K = (X.dualGraph p).arithmeticGenus := by
   have hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of K)) :=

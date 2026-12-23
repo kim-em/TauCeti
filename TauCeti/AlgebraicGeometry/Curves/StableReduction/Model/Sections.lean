@@ -12,6 +12,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import TauCeti.AlgebraicGeometry.IdealSheaf.Section
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Section
 import TauCeti.AlgebraicGeometry.Scheme.Regular.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending markings to proper models
@@ -21,18 +24,19 @@ ring extends uniquely to a section. The extension uses the model's chosen generi
 identification, and is compatible with morphisms of proper models. Equivalently, sections of the
 model are in bijection with rational points of that generic fibre.
 
-This extends each marking separately. Distinct generic markings can meet on the special fibre,
-and their extensions need not pass through the relative smooth locus: on the node `xy = π²` the
-section `x = y = π` passes through the singular point. On a model whose total space is regular,
+This extends each marking separately. Distinct generic markings can meet on the special fibre, and
+their extensions need not pass through the relative smooth locus: on the node $`xy = \pi^2` the
+section $`x = y = \pi` passes through the singular point. On a model whose total space is regular,
 however, every extended marking lies in the smooth locus of the structure morphism
-(`TauCeti.Model.range_extendSection_subset_smoothLocus`), so the special fibre is smooth along it.
+({forward}`TauCeti.Model.range_extendSection_subset_smoothLocus`), so the special fibre is smooth
+along it.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Chapter 10.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1 (sections of regular fibred
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Chapter 10.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1 (sections of regular fibred
   surfaces).
-* R. Hartshorne, *Algebraic Geometry*, Theorem II.4.7 (the valuative criterion of properness).
+* R. Hartshorne, _Algebraic Geometry_, Theorem II.4.7 (the valuative criterion of properness).
 -/
 
 public section
@@ -95,8 +99,9 @@ theorem specMap_extendSection (M : Model R K C toK) [M.IsProper]
     Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ M.extendSection p hp = p ≫ M.genericι :=
   (M.existsUnique_section p hp).choose_spec.1.2
 
-/-- At the image in `Spec R` of a point `x` of `Spec K`, the extension takes the value of the
-rational point at `x`, viewed in the total space through `genericι`. -/
+/-- At the image in $`\operatorname{Spec} R` of a point {lean}`x` of $`\operatorname{Spec} K`, the
+extension takes the value of the rational point at {lean}`x`, viewed in the total space through
+{name}`genericι`. -/
 @[simp]
 theorem extendSection_specMap_apply (M : Model R K C toK) [M.IsProper]
     (p : Spec (.of K) ⟶ C) (hp : p ≫ toK = 𝟙 _) (x : Spec (.of K)) :
@@ -197,7 +202,7 @@ theorem extendSection_hom_apply {M N : Model R K C toK} [M.IsProper] [N.IsProper
     f.hom (M.extendSection p hp x) = N.extendSection p hp x := by
   rw [← Scheme.Hom.comp_apply, extendSection_hom]
 
-/-- **Extended markings of a regular model are smooth points.** If the total space of a proper
+/-- *Extended markings of a regular model are smooth points.* If the total space of a proper
 model is regular, then the extension of every rational point of the generic fibre lies in the
 smooth locus of the structure morphism. -/
 theorem range_extendSection_subset_smoothLocus (M : Model R K C toK) [M.IsProper]

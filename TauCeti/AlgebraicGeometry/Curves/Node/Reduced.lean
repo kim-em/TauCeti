@@ -10,12 +10,14 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Reduced
 import TauCeti.RingTheory.Node.Reduced
 
+set_option doc.verso true
+
 /-!
 # Nodal curves have geometrically reduced fibres
 
 A nodal relative curve over a reduced base is reduced. At every point, an étale
 neighbourhood maps étale to a standard
-node `xy = a`; these charts are reduced over a reduced base, and reducedness descends to the
+node $`xy = a`; these charts are reduced over a reduced base, and reducedness descends to the
 original stalk by faithful flatness. Base change to fields then shows that a nodal relative
 curve over an arbitrary base has geometrically reduced fibres.
 
@@ -25,8 +27,8 @@ passing from a nodal curve to its normalization and conductor sequence.
 
 ## References
 
-* The Stacks Project, Section 53.20, *Families of nodal curves*, Tag 0C58.
-* The Stacks Project, Section 53.19, *Nodal curves*, Tag 0C46.
+* The Stacks Project, Section 53.20, _Families of nodal curves_, Tag 0C58.
+* The Stacks Project, Section 53.19, _Nodal curves_, Tag 0C46.
 -/
 
 public section

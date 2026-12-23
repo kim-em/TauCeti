@@ -8,99 +8,105 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import TauCeti.AlgebraicGeometry.Curves.PointedPrestable.Category
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms and isomorphisms of prestable maps
 
-Fix a target `q : V ⟶ S`. A morphism of prestable maps `F ⟶ G` to `q` is a morphism of their
-pointed source curves over `S` that commutes with the maps to `V`. With these morphisms the
-prestable maps to `q` with `n` markings form a category. Its isomorphisms are the isomorphisms of
-pointed source curves commuting with the maps, and the automorphism group of a prestable map is
-the ordinary group `CategoryTheory.Aut F`. A morphism of prestable maps preserves evaluations.
+Fix a target $`q : V \longrightarrow S`. A morphism of prestable maps $`F \longrightarrow G` to $`q`
+is a morphism of their pointed source curves over $`S` that commutes with the maps to $`V`. With
+these morphisms the prestable maps to $`q` with $`n` markings form a category. Its isomorphisms are
+the isomorphisms of pointed source curves commuting with the maps, and the automorphism group of a
+prestable map is the ordinary group {name}`CategoryTheory.Aut` $`F`. A morphism of prestable maps
+preserves evaluations.
 
 Forgetting the map is a faithful functor to pointed prestable families that reflects
 isomorphisms, so a morphism of prestable maps is an isomorphism exactly when its map of total
 spaces is one. Automorphisms of a prestable map are thereby identified with the automorphisms of
 its pointed source curve that commute with the map.
 
-Postcomposition with a morphism of targets over `S`, base change along `g : T ⟶ S` and
-reindexing the markings are functors. Postcomposition is faithful, it is full for a monomorphism
-of targets, and it is an equivalence of categories for an isomorphism of targets: an isomorphism
-of targets over `S` transports prestable maps and their isomorphisms. In particular, for a
-monomorphism of targets the automorphisms of a prestable map are those of its postcomposition.
-Base change of morphisms, and so of automorphisms, is injective when the projection of source
-curves is an epimorphism, for instance along a flat surjective morphism.
+Postcomposition with a morphism of targets over $`S`, base change along $`g : T \longrightarrow S`
+and reindexing the markings are functors. Postcomposition is faithful, it is full for a monomorphism
+of targets, and it is an equivalence of categories for an isomorphism of targets: an isomorphism of
+targets over $`S` transports prestable maps and their isomorphisms. In particular, for a
+monomorphism of targets the automorphisms of a prestable map are those of its postcomposition. Base
+change of morphisms, and so of automorphisms, is injective when the projection of source curves is
+an epimorphism, for instance along a flat surjective morphism.
 
-Base change also changes the target, from `q` to `V ×_S T ⟶ T`, so its coherence is stated after
-transporting along the canonical isomorphisms of targets. Base change along the identity and along
-a composite agree with the identity and with iterated base change up to canonical natural
-isomorphisms. Base change does not depend on the chosen pullbacks: any prestable map over `T`
-whose source curve and target are fibre products, compatibly with the markings and the maps, is
-canonically isomorphic to the chosen base change.
+Base change also changes the target, from $`q` to $`V \times_S T \longrightarrow T`, so its
+coherence is stated after transporting along the canonical isomorphisms of targets. Base change
+along the identity and along a composite agree with the identity and with iterated base change up to
+canonical natural isomorphisms. Base change does not depend on the chosen pullbacks: any prestable
+map over $`T` whose source curve and target are fibre products, compatibly with the markings and the
+maps, is canonically isomorphic to the chosen base change.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PrestableMap.Hom`: morphisms of prestable maps to a fixed target.
-* `TauCeti.AlgebraicGeometry.PrestableMap.toCurve`: the functor forgetting the map.
-* `TauCeti.AlgebraicGeometry.PrestableMap.isoMk`: an isomorphism of prestable maps from an
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.Hom`: morphisms of prestable maps to a fixed
+  target.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.toCurve`: the functor forgetting the map.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.isoMk`: an isomorphism of prestable maps from an
   isomorphism of pointed source curves commuting with the maps.
-* `TauCeti.AlgebraicGeometry.PrestableMap.autToCurve`: the injective homomorphism from the
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.autToCurve`: the injective homomorphism from the
   automorphism group of a prestable map to that of its pointed source curve.
-* `TauCeti.AlgebraicGeometry.PrestableMap.autConstMulEquiv`: the automorphisms of a prestable
-  map constant through a section of the target are those of its source curve.
-* `TauCeti.AlgebraicGeometry.PrestableMap.postcompFunctor`: postcomposition as a functor.
-* `TauCeti.AlgebraicGeometry.PrestableMap.postcompAut`: for a monomorphism of targets `h`, the
-  identification `Aut F ≃* Aut (F ≫ h)`.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackFunctor`: base change as a functor.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackAut`: base change of automorphisms.
-* `TauCeti.AlgebraicGeometry.PrestableMap.reindexFunctor`: reindexing as a functor.
-* `TauCeti.AlgebraicGeometry.PrestableMap.isoPullback`: the canonical isomorphism from a prestable
-  map over `T` presented by fibre products to the chosen base change.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackIdIso`,
-  `TauCeti.AlgebraicGeometry.PrestableMap.pullbackCompIso`: the canonical isomorphisms for base
-  change along the identity and along a composite.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackPostcompIso`: base change commutes with
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.autConstMulEquiv`: the automorphisms of a
+  prestable map constant through a section of the target are those of its source curve.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.postcompFunctor`: postcomposition as a functor.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.postcompAut`: for a monomorphism of targets $`h`,
+  the identification $`\operatorname{Aut}(F) \simeq_{*} \operatorname{Aut}(F \gg h)`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackFunctor`: base change as a functor.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackAut`: base change of automorphisms.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.reindexFunctor`: reindexing as a functor.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.isoPullback`: the canonical isomorphism from a
+  prestable map over $`T` presented by fibre products to the chosen base change.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackIdIso`,
+  {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackCompIso`: the canonical isomorphisms for
+  base change along the identity and along a composite.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackPostcompIso`: base change commutes with
   postcomposition.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackFunctorId`,
-  `TauCeti.AlgebraicGeometry.PrestableMap.pullbackFunctorComp`,
-  `TauCeti.AlgebraicGeometry.PrestableMap.pullbackFunctorPostcomp`: the corresponding natural
-  isomorphisms of functors.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackFunctorId`,
+  {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackFunctorComp`,
+  {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackFunctorPostcomp`: the corresponding
+  natural isomorphisms of functors.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PrestableMap.ev_eq_of_hom`: morphisms of prestable maps preserve
-  evaluations.
-* `TauCeti.AlgebraicGeometry.PrestableMap.Hom.factorsThrough_map`: the map of a prestable map
-  is constant on the fibres of every morphism of source curves out of it.
-* `TauCeti.AlgebraicGeometry.PrestableMap.isIso_iff_isIso_hom`: a morphism of prestable maps is
-  an isomorphism exactly when its map of total spaces is one.
-* `TauCeti.AlgebraicGeometry.PrestableMap.mem_range_autToCurve_iff`: an automorphism of the
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.ev_eq_of_hom`: morphisms of prestable maps
+  preserve evaluations.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.Hom.factorsThrough_map`: the map of a prestable
+  map is constant on the fibres of every morphism of source curves out of it.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.isIso_iff_isIso_hom`: a morphism of prestable
+  maps is an isomorphism exactly when its map of total spaces is one.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.mem_range_autToCurve_iff`: an automorphism of the
   pointed source curve comes from the prestable map exactly when it commutes with the map.
-* `TauCeti.AlgebraicGeometry.PrestableMap.subsingleton_hom_of_mono`: there is at most one morphism
-  into a prestable map whose map is a monomorphism.
-* `TauCeti.AlgebraicGeometry.PrestableMap.subsingleton_aut_of_mono`: a prestable map whose map is
-  a monomorphism has no nontrivial automorphisms.
-* The instances `(postcompFunctor h hh).Full` for a monomorphism `h` and
-  `(postcompFunctor h hh).IsEquivalence` for an isomorphism `h`.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackMap_injective_of_epi`: base change is injective
-  on morphisms when the projection of source curves is an epimorphism.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackAut_injective_of_epi`,
-  `TauCeti.AlgebraicGeometry.PrestableMap.pullbackAut_injective`: base change is injective on
-  automorphisms when the projection of source curves is an epimorphism, in particular along a
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.subsingleton_hom_of_mono`: there is at most one
+  morphism into a prestable map whose map is a monomorphism.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.subsingleton_aut_of_mono`: a prestable map whose
+  map is a monomorphism has no nontrivial automorphisms.
+* The instances that {forward}`TauCeti.AlgebraicGeometry.PrestableMap.postcompFunctor` along
+  $`h` is {name}`CategoryTheory.Functor.Full` for a monomorphism $`h` and
+  {name}`CategoryTheory.Functor.IsEquivalence` for an isomorphism $`h`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackMap_injective_of_epi`: base change is
+  injective on morphisms when the projection of source curves is an epimorphism.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackAut_injective_of_epi`,
+  {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackAut_injective`: base change is injective
+  on automorphisms when the projection of source curves is an epimorphism, in particular along a
   flat surjective morphism.
 
 ## Implementation notes
 
 The morphisms, the category instance, the isomorphism criterion and the automorphism groups
 follow the category API for pointed prestable families in
-`TauCeti.AlgebraicGeometry.Curves.PointedPrestable.Category`, to which they reduce.
+{module}`TauCeti.AlgebraicGeometry.Curves.PointedPrestable.Category`, to which they reduce.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov–Witten invariants*,
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov–Witten invariants_,
   Duke Math. J. 85 (1996), 1–60, Definition 1.1 and Section 2, for prestable maps to a
   target over an arbitrary base and their isomorphisms.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
   Proc. Sympos. Pure Math. 62 (1997), Part 2, 45–96, Section 1.
 -/
 
@@ -118,8 +124,8 @@ namespace PrestableMap
 
 variable {V W S T U : Scheme.{u}} {q : V ⟶ S} {m n : ℕ}
 
-/-- A **morphism of prestable maps** to the target `q`: a morphism of pointed source curves over
-`S` that commutes with the maps to the target. -/
+/-- A *morphism of prestable maps* to the target {lean}`q`: a morphism of pointed source curves over
+{lean}`S` that commutes with the maps to the target. -/
 @[ext]
 structure Hom (F G : PrestableMap q n) where
   /-- The morphism of pointed source curves. -/
@@ -129,7 +135,7 @@ structure Hom (F G : PrestableMap q n) where
 
 attribute [reassoc (attr := simp)] Hom.hom_comp_map
 
-/-- The prestable maps to `q` with `n` markings form a category. -/
+/-- The prestable maps to {lean}`q` with {lean}`n` markings form a category. -/
 instance category : Category (PrestableMap q n) where
   Hom := Hom
   id F := ⟨𝟙 F.curve, by simp⟩
@@ -243,34 +249,35 @@ instance subsingleton_hom_of_mono (F G : PrestableMap q n) [Mono G.map] : Subsin
   ⟨fun f g ↦ hom_ext <| PointedPrestableFamily.hom_ext <|
     (cancel_mono G.map).1 <| f.hom_comp_map.trans g.hom_comp_map.symm⟩
 
-/-- **A prestable map whose map is a monomorphism has no nontrivial automorphisms**: an
+/-- *A prestable map whose map is a monomorphism has no nontrivial automorphisms*: an
 automorphism of the source curve commuting with a monomorphism to the target is the identity. -/
 theorem subsingleton_aut_of_mono (F : PrestableMap q n) [Mono F.map] : Subsingleton (Aut F) :=
   ⟨fun _ _ ↦ Aut.ext <| Iso.ext <| Subsingleton.elim _ _⟩
 
 /-- Every automorphism of the source curve of a prestable map that is constant through a section
-`σ` of the target commutes with the map, so comes from an automorphism of the prestable map. -/
+{lean}`σ` of the target commutes with the map, so comes from an automorphism of the prestable map.
+-/
 theorem autToCurve_const_surjective (F : PrestableMap q n) (σ : S ⟶ V)
     (hF : F.map = F.curve.toBase ≫ σ) : Function.Surjective (autToCurve F) :=
   fun e ↦ (mem_range_autToCurve_iff e).2 <| by
     rw [hF]
     exact e.asIso.hom.hom_comp_toBase_assoc σ
 
-/-- **The automorphisms of a constant prestable map are those of its source curve**: for a
-prestable map `F` constant through a section `σ` of the target, such as `const P σ`, forgetting
-the map is an isomorphism `Aut F ≃* Aut F.curve`. -/
+/-- *The automorphisms of a constant prestable map are those of its source curve*: for a prestable
+map {lean}`F` constant through a section {lean}`σ` of the target, such as {forward_lean}`const P σ`,
+forgetting the map is an isomorphism {lean}`Aut F ≃* Aut F.curve`. -/
 def autConstMulEquiv (F : PrestableMap q n) (σ : S ⟶ V) (hF : F.map = F.curve.toBase ≫ σ) :
     Aut F ≃* Aut F.curve :=
   MulEquiv.ofBijective (autToCurve F) ⟨autToCurve_injective _, autToCurve_const_surjective F σ hF⟩
 
-/-- `autConstMulEquiv` keeps the automorphism of the source curve. -/
+/-- {name}`autConstMulEquiv` keeps the automorphism of the source curve. -/
 @[simp]
 theorem autConstMulEquiv_apply_asIso_hom (F : PrestableMap q n) (σ : S ⟶ V)
     (hF : F.map = F.curve.toBase ≫ σ) (e : Aut F) :
     (autConstMulEquiv F σ hF e).asIso.hom = e.asIso.hom.curve :=
   autToCurve_apply_asIso_hom e
 
-/-- The inverse of `autConstMulEquiv` keeps the automorphism of the source curve. -/
+/-- The inverse of {name}`autConstMulEquiv` keeps the automorphism of the source curve. -/
 @[simp]
 theorem autConstMulEquiv_symm_apply_asIso_hom_curve (F : PrestableMap q n) (σ : S ⟶ V)
     (hF : F.map = F.curve.toBase ≫ σ) (e : Aut F.curve) :
@@ -279,8 +286,8 @@ theorem autConstMulEquiv_symm_apply_asIso_hom_curve (F : PrestableMap q n) (σ :
 
 /-! ### Postcomposition -/
 
-/-- Postcomposition with a morphism of targets `h : V ⟶ W` over `S`, as a functor from prestable
-maps to `q` to prestable maps to `r`. -/
+/-- Postcomposition with a morphism of targets $`h : V \longrightarrow W` over {lean}`S`, as a
+functor from prestable maps to {lean}`q` to prestable maps to {lean}`r`. -/
 @[expose, simps! obj_curve obj_map map_curve]
 def postcompFunctor {r : W ⟶ S} (h : V ⟶ W) (hh : h ≫ r = q) :
     PrestableMap q n ⥤ PrestableMap r n where
@@ -302,28 +309,28 @@ instance {r : W ⟶ S} (h : V ⟶ W) (hh : h ≫ r = q) [Mono h] :
     ⟨⟨f.curve, (cancel_mono h).1 ((Category.assoc _ _ _).trans f.hom_comp_map)⟩, rfl⟩
 
 /-- Postcomposition with an isomorphism of targets is an equivalence of categories: every
-prestable map to `r` is the postcomposition of its postcomposition with the inverse. -/
+prestable map to {lean}`r` is the postcomposition of its postcomposition with the inverse. -/
 instance {r : W ⟶ S} (h : V ⟶ W) (hh : h ≫ r = q) [IsIso h] :
     (postcompFunctor (n := n) h hh).IsEquivalence where
   essSurj := Functor.essSurj_of_surj fun G ↦
     ⟨G.postcomp (inv h) (by simp [← hh]), (G.postcomp_postcomp _ _ h hh).trans (by simp)⟩
 
-/-- For a monomorphism of targets `h : V ⟶ W` over `S`, the automorphisms of a prestable map `F`
-are those of its postcomposition `F ≫ h`: an automorphism of the source curve commutes with
-`F ≫ h` exactly when it commutes with `F`. -/
+/-- For a monomorphism of targets $`h : V \longrightarrow W` over {lean}`S`, the automorphisms of a
+prestable map {lean}`F` are those of its postcomposition $`F \gg h`: an automorphism of the source
+curve commutes with $`F \gg h` exactly when it commutes with {lean}`F`. -/
 def postcompAut (F : PrestableMap q n) {r : W ⟶ S} (h : V ⟶ W) (hh : h ≫ r = q) [Mono h] :
     Aut F ≃* Aut (F.postcomp h hh) :=
   (Functor.FullyFaithful.ofFullyFaithful
     (postcompFunctor (n := n) h hh)).autMulEquivOfFullyFaithful F
 
-/-- `postcompAut` keeps the automorphism of the source curve. -/
+/-- {name}`postcompAut` keeps the automorphism of the source curve. -/
 @[simp]
 theorem postcompAut_apply_asIso_hom_curve (F : PrestableMap q n) {r : W ⟶ S} (h : V ⟶ W)
     (hh : h ≫ r = q) [Mono h] (e : Aut F) :
     (F.postcompAut h hh e).asIso.hom.curve = e.asIso.hom.curve :=
   (rfl)
 
-/-- The inverse of `postcompAut` keeps the automorphism of the source curve. -/
+/-- The inverse of {name}`postcompAut` keeps the automorphism of the source curve. -/
 @[simp]
 theorem postcompAut_symm_apply_asIso_hom_curve (F : PrestableMap q n) {r : W ⟶ S} (h : V ⟶ W)
     (hh : h ≫ r = q) [Mono h] (e : Aut (F.postcomp h hh)) :
@@ -332,8 +339,8 @@ theorem postcompAut_symm_apply_asIso_hom_curve (F : PrestableMap q n) {r : W ⟶
 
 /-! ### Base change and reindexing -/
 
-/-- The base change along `g : T ⟶ S` of a morphism of prestable maps to `q`: the base change of
-the morphism of pointed source curves. -/
+/-- The base change along $`g : T \longrightarrow S` of a morphism of prestable maps to {lean}`q`:
+the base change of the morphism of pointed source curves. -/
 def pullbackMap (g : T ⟶ S) (f : F ⟶ G) : F.pullback g ⟶ G.pullback g where
   curve := PointedPrestableFamily.pullbackMap g f.curve
   hom_comp_map := by
@@ -348,8 +355,8 @@ theorem pullbackMap_curve (g : T ⟶ S) (f : F ⟶ G) :
     (pullbackMap g f).curve = PointedPrestableFamily.pullbackMap g f.curve :=
   (rfl)
 
-/-- Base change along `g : T ⟶ S` as a functor from prestable maps to `q` to prestable maps to
-the base-changed target `V ×_S T ⟶ T`. -/
+/-- Base change along $`g : T \longrightarrow S` as a functor from prestable maps to {lean}`q` to
+prestable maps to the base-changed target $`V \times_S T \longrightarrow T`. -/
 @[expose, simps]
 def pullbackFunctor (g : T ⟶ S) :
     PrestableMap q n ⥤ PrestableMap (Limits.pullback.snd q g) n where
@@ -364,8 +371,8 @@ def pullbackFunctor (g : T ⟶ S) :
     ext1
     exact (PointedPrestableFamily.pullbackFunctor g).map_comp f.curve f'.curve
 
-/-- Base change along `g : T ⟶ S`, as a group homomorphism from the automorphisms of a prestable
-map to the automorphisms of its base change. -/
+/-- Base change along $`g : T \longrightarrow S`, as a group homomorphism from the automorphisms of
+a prestable map to the automorphisms of its base change. -/
 def pullbackAut (F : PrestableMap q n) (g : T ⟶ S) : Aut F →* Aut (F.pullback g) :=
   (pullbackFunctor g).mapAut F
 
@@ -374,29 +381,30 @@ theorem pullbackAut_apply_asIso_hom (F : PrestableMap q n) (g : T ⟶ S) (e : Au
     (F.pullbackAut g e).asIso.hom = pullbackMap g e.asIso.hom :=
   (rfl)
 
-/-- Base change along `g` is injective on morphisms `F ⟶ G` of prestable maps when the projection
-`C ×_S T ⟶ C` of total spaces of source curves is an epimorphism. -/
+/-- Base change along {lean}`g` is injective on morphisms $`F \longrightarrow G` of prestable maps
+when the projection $`C \times_S T \longrightarrow C` of total spaces of source curves is an
+epimorphism. -/
 theorem pullbackMap_injective_of_epi (g : T ⟶ S) [Epi (Limits.pullback.fst F.curve.toBase g)] :
     Function.Injective (pullbackMap g : (F ⟶ G) → (F.pullback g ⟶ G.pullback g)) :=
   fun f f' hff' ↦ hom_ext (PointedPrestableFamily.pullbackMap_injective_of_epi g
     ((pullbackMap_curve g f).symm.trans ((congrArg Hom.curve hff').trans (pullbackMap_curve g f'))))
 
-/-- Base change along `g : T ⟶ S` is injective on automorphisms when the projection
-`C ×_S T ⟶ C` of source curves is an epimorphism of schemes: an automorphism of `F` is determined
-by its composite with this projection. -/
+/-- Base change along $`g : T \longrightarrow S` is injective on automorphisms when the projection
+$`C \times_S T \longrightarrow C` of source curves is an epimorphism of schemes: an automorphism of
+{lean}`F` is determined by its composite with this projection. -/
 theorem pullbackAut_injective_of_epi (F : PrestableMap q n) (g : T ⟶ S)
     [Epi (Limits.pullback.fst F.curve.toBase g)] : Function.Injective (F.pullbackAut g) :=
   fun _ _ hee' ↦ Aut.ext (Iso.ext (pullbackMap_injective_of_epi g congr(($hee').asIso.hom)))
 
-/-- **Base change along a flat surjective morphism is injective on automorphisms.** The
-projection `C ×_S T ⟶ C` of source curves is then flat and surjective, hence an epimorphism of
-schemes. -/
+/-- *Base change along a flat surjective morphism is injective on automorphisms.* The projection
+$`C \times_S T \longrightarrow C` of source curves is then flat and surjective, hence an epimorphism
+of schemes. -/
 theorem pullbackAut_injective (F : PrestableMap q n) (g : T ⟶ S) [Flat g] [Surjective g] :
     Function.Injective (F.pullbackAut g) :=
   have := Flat.epi_of_flat_of_surjective (Limits.pullback.fst F.curve.toBase g)
   F.pullbackAut_injective_of_epi g
 
-/-- Reindexing the markings along an injection `e : Fin m ↪ Fin n` as a functor; a morphism of
+/-- Reindexing the markings along an injection {lean}`e : Fin m ↪ Fin n` as a functor; a morphism of
 prestable maps preserves in particular the reindexed markings. -/
 @[expose, simps]
 def reindexFunctor (e : Fin m ↪ Fin n) : PrestableMap q n ⥤ PrestableMap q m where
@@ -408,23 +416,24 @@ def reindexFunctor (e : Fin m ↪ Fin n) : PrestableMap q n ⥤ PrestableMap q m
 
 /-! ### Canonical isomorphisms of base change
 
-Base change along `g : T ⟶ S` also changes the target, from `q` to `V ×_S T ⟶ T`. The canonical
-isomorphisms below therefore compare prestable maps after postcomposing with the corresponding
-canonical isomorphism of targets.
+Base change along $`g : T \longrightarrow S` also changes the target, from $`q` to
+$`V \times_S T \longrightarrow T`. The canonical isomorphisms below therefore compare prestable maps
+after postcomposing with the corresponding canonical isomorphism of targets.
 
 The total space of a base-changed source curve is only definitionally, not reducibly, the chosen
-pullback `C ×_S T`, so a compatibility goal mixes several spellings of the same object and the
-pullback API does not match it. The proofs below therefore first unfold `postcomp`, `pullback`
-and `PointedPrestableFamily.pullback` with `dsimp only`, which writes every such object as the
-chosen pullback, and then close the goal with `simp`. -/
+pullback $`C \times_S T`, so a compatibility goal mixes several spellings of the same object and the
+pullback API does not match it. The proofs below therefore first unfold {name}`postcomp`,
+{name}`pullback` and {name}`PointedPrestableFamily.pullback` with {tactic}`dsimp only`, which writes
+every such object as the chosen pullback, and then close the goal with {tactic}`simp`. -/
 
-/-- **Base change does not depend on the chosen pullbacks.** Let `G` be a prestable map to
-`q' : V' ⟶ T`, where `V'` with `b : V' ⟶ V` is a fibre product of `q` and `g : T ⟶ S`. Suppose
-that the total space of `G` with `a : G.total ⟶ F.total` is a fibre product of the structure
-morphism of `F` and `g`, that `a` carries the markings of `G` to `g` followed by those of `F`,
-and that `a` and `b` intertwine the maps. Then `G` is canonically isomorphic to the chosen base
-change `F.pullback g`, transported to the target `q'` along the canonical isomorphism
-`V ×_S T ≅ V'`. -/
+/-- *Base change does not depend on the chosen pullbacks.* Let {lean}`G` be a prestable map to
+$`q' : V' \longrightarrow T`, where {lean}`V'` with $`b : V' \longrightarrow V` is a fibre product
+of {lean}`q` and $`g : T \longrightarrow S`. Suppose that the total space of {lean}`G` with
+{lean}`(a : G.curve.total ⟶ F.curve.total)` is a fibre product of the structure morphism of
+{lean}`F` and {lean}`g`, that {lean}`a` carries the markings of {lean}`G` to {lean}`g` followed by
+those of {lean}`F`, and that {lean}`a` and {lean}`b` intertwine the maps. Then {lean}`G` is
+canonically isomorphic to the chosen base change {lean}`F.pullback g`, transported to the target
+{lean}`q'` along the canonical isomorphism $`V \times_S T \cong V'`. -/
 def isoPullback (F : PrestableMap q n) (g : T ⟶ S) {V' : Scheme.{u}} {q' : V' ⟶ T}
     (b : V' ⟶ V) (hb : IsPullback b q' q g) (G : PrestableMap q' n)
     (a : G.curve.total ⟶ F.curve.total) (ha : IsPullback a G.curve.toBase F.curve.toBase g)
@@ -450,9 +459,10 @@ theorem isoPullback_inv_curve (F : PrestableMap q n) (g : T ⟶ S) {V' : Scheme.
     (isoPullback F g b hb G a ha hm hab).inv.curve = (F.curve.isoPullback g G.curve a ha hm).inv :=
   (rfl)
 
-/-- The canonical isomorphism from the base change of a prestable map along the identity of `S`,
-transported back to the target `q` along the first projection `V ×_S S ⟶ V`, to the map itself;
-on total spaces it is the first projection `C ×_S S ⟶ C`. -/
+/-- The canonical isomorphism from the base change of a prestable map along the identity of
+{lean}`S`, transported back to the target {lean}`q` along the first projection
+$`V \times_S S \longrightarrow V`, to the map itself; on total spaces it is the first projection
+$`C \times_S S \longrightarrow C`. -/
 def pullbackIdIso (F : PrestableMap q n) :
     (F.pullback (𝟙 S)).postcomp (Limits.pullback.fst q (𝟙 S))
       (Limits.pullback.condition.trans (Category.comp_id _)) ≅ F :=
@@ -470,7 +480,7 @@ theorem pullbackIdIso_inv_curve (F : PrestableMap q n) :
     (pullbackIdIso F).inv.curve = F.curve.pullbackIdIso.inv :=
   (rfl)
 
-/-- The canonical isomorphism `pullbackIdIso` is natural in the prestable map. -/
+/-- The canonical isomorphism {name}`pullbackIdIso` is natural in the prestable map. -/
 @[reassoc]
 theorem pullbackIdIso_hom_naturality (f : F ⟶ G) :
     (postcompFunctor (Limits.pullback.fst q (𝟙 S))
@@ -479,8 +489,8 @@ theorem pullbackIdIso_hom_naturality (f : F ⟶ G) :
       (pullbackIdIso F).hom ≫ f :=
   hom_ext (PointedPrestableFamily.pullbackIdIso_hom_naturality f.curve)
 
-/-- Base change along the identity of `S`, followed by postcomposition with the first projection
-`V ×_S S ⟶ V`, is canonically isomorphic to the identity functor. -/
+/-- Base change along the identity of {lean}`S`, followed by postcomposition with the first
+projection $`V \times_S S \longrightarrow V`, is canonically isomorphic to the identity functor. -/
 def pullbackFunctorId :
     pullbackFunctor (𝟙 S) ⋙ postcompFunctor (Limits.pullback.fst q (𝟙 S))
         (Limits.pullback.condition.trans (Category.comp_id _)) ≅ 𝟭 (PrestableMap q n) :=
@@ -492,9 +502,10 @@ theorem pullbackFunctorId_app (F : PrestableMap q n) :
   (rfl)
 
 /-- The canonical isomorphism from the iterated base change of a prestable map along
-`g : T ⟶ S` and `h : U ⟶ T`, transported to the target `V ×_S U ⟶ U` along the canonical
-isomorphism `(V ×_S T) ×_T U ≅ V ×_S U`, to its base change along `h ≫ g`; on total spaces it is
-the canonical isomorphism `(C ×_S T) ×_T U ≅ C ×_S U`. -/
+$`g : T \longrightarrow S` and $`h : U \longrightarrow T`, transported to the target
+$`V \times_S U \longrightarrow U` along the canonical isomorphism
+$`(V \times_S T) \times_T U \cong V \times_S U`, to its base change along $`h \gg g`; on total
+spaces it is the canonical isomorphism $`(C \times_S T) \times_T U \cong C \times_S U`. -/
 def pullbackCompIso (F : PrestableMap q n) (g : T ⟶ S) (h : U ⟶ T) :
     ((F.pullback g).pullback h).postcomp (pullbackLeftPullbackSndIso q g h).hom
         (pullbackLeftPullbackSndIso_hom_snd q g h) ≅ F.pullback (h ≫ g) :=
@@ -512,7 +523,7 @@ theorem pullbackCompIso_inv_curve (F : PrestableMap q n) (g : T ⟶ S) (h : U �
     (pullbackCompIso F g h).inv.curve = (F.curve.pullbackCompIso g h).inv :=
   (rfl)
 
-/-- The canonical isomorphism `pullbackCompIso` is natural in the prestable map. -/
+/-- The canonical isomorphism {name}`pullbackCompIso` is natural in the prestable map. -/
 @[reassoc]
 theorem pullbackCompIso_inv_naturality (g : T ⟶ S) (h : U ⟶ T) (f : F ⟶ G) :
     pullbackMap (h ≫ g) f ≫ (pullbackCompIso G g h).inv =
@@ -521,9 +532,9 @@ theorem pullbackCompIso_inv_naturality (g : T ⟶ S) (h : U ⟶ T) (f : F ⟶ G)
           (pullbackLeftPullbackSndIso_hom_snd q g h)).map (pullbackMap h (pullbackMap g f)) :=
   hom_ext (PointedPrestableFamily.pullbackCompIso_inv_naturality g h f.curve)
 
-/-- Base change along a composite `h ≫ g` is canonically isomorphic to base change along `g`
-followed by base change along `h` and postcomposition with the canonical isomorphism
-`(V ×_S T) ×_T U ≅ V ×_S U` of targets. -/
+/-- Base change along a composite $`h \gg g` is canonically isomorphic to base change along
+{lean}`g` followed by base change along {lean}`h` and postcomposition with the canonical isomorphism
+$`(V \times_S T) \times_T U \cong V \times_S U` of targets. -/
 def pullbackFunctorComp (g : T ⟶ S) (h : U ⟶ T) :
     pullbackFunctor (q := q) (n := n) (h ≫ g) ≅
       pullbackFunctor g ⋙ pullbackFunctor h ⋙
@@ -537,9 +548,9 @@ theorem pullbackFunctorComp_app (g : T ⟶ S) (h : U ⟶ T) (F : PrestableMap q 
     (pullbackFunctorComp g h).app F = (pullbackCompIso F g h).symm :=
   (rfl)
 
-/-- Base change commutes with postcomposition: the base change along `x : T ⟶ S` of `F ≫ h` is
-the base change of `F`, postcomposed with the base change `V ×_S T ⟶ W ×_S T` of `h`. The two
-have the same source curve. -/
+/-- Base change commutes with postcomposition: the base change along $`x : T \longrightarrow S` of
+$`F \gg h` is the base change of {lean}`F`, postcomposed with the base change
+$`V \times_S T \longrightarrow W \times_S T` of {lean}`h`. The two have the same source curve. -/
 def pullbackPostcompIso (F : PrestableMap q n) {r : W ⟶ S} (h : V ⟶ W) (hh : h ≫ r = q)
     (x : T ⟶ S) :
     (F.postcomp h hh).pullback x ≅
@@ -547,7 +558,7 @@ def pullbackPostcompIso (F : PrestableMap q n) {r : W ⟶ S} (h : V ⟶ W) (hh :
         (Limits.pullback.map q x r x h (𝟙 T) (𝟙 S) (by simp [hh]) (by simp)) (by simp) :=
   eqToIso (F.pullback_postcomp h hh x)
 
-/-- `pullbackPostcompIso` is the identity on source curves. -/
+/-- {name}`pullbackPostcompIso` is the identity on source curves. -/
 @[simp]
 theorem pullbackPostcompIso_hom_curve (F : PrestableMap q n) {r : W ⟶ S} (h : V ⟶ W)
     (hh : h ≫ r = q) (x : T ⟶ S) :
@@ -558,7 +569,7 @@ theorem pullbackPostcompIso_hom_curve (F : PrestableMap q n) {r : W ⟶ S} (h : 
   -- `F.pullback x`, and `eqToHom_refl` identifies it with the identity.
   (eqToHom_map toCurve _).trans (eqToHom_refl _ _)
 
-/-- `pullbackPostcompIso` is the identity on source curves. -/
+/-- {name}`pullbackPostcompIso` is the identity on source curves. -/
 @[simp]
 theorem pullbackPostcompIso_inv_curve (F : PrestableMap q n) {r : W ⟶ S} (h : V ⟶ W)
     (hh : h ≫ r = q) (x : T ⟶ S) :
@@ -566,7 +577,7 @@ theorem pullbackPostcompIso_inv_curve (F : PrestableMap q n) {r : W ⟶ S} (h : 
   -- As for `pullbackPostcompIso_hom_curve`, with the inverse equality of prestable maps.
   (eqToHom_map toCurve _).trans (eqToHom_refl _ _)
 
-/-- The canonical isomorphism `pullbackPostcompIso` is natural in the prestable map. -/
+/-- The canonical isomorphism {name}`pullbackPostcompIso` is natural in the prestable map. -/
 @[reassoc]
 theorem pullbackPostcompIso_hom_naturality {r : W ⟶ S} (h : V ⟶ W) (hh : h ≫ r = q)
     (x : T ⟶ S) (f : F ⟶ G) :
@@ -582,11 +593,12 @@ theorem pullbackPostcompIso_hom_naturality {r : W ⟶ S} (h : V ⟶ W) (hh : h �
   -- `(postcompFunctor h hh).obj F` to `F.postcomp h hh`, so the curves are matched up to defeq.
   exact (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- **Base change commutes with postcomposition, as functors.** Postcomposition with a morphism of
-targets `h : V ⟶ W` over `S` followed by base change along `x : T ⟶ S` is canonically isomorphic
-to base change along `x` followed by postcomposition with the base change `V ×_S T ⟶ W ×_S T` of
-`h`. In particular, base change is compatible with the transport of prestable maps along an
-isomorphism of targets. -/
+/-- *Base change commutes with postcomposition, as functors.* Postcomposition with a morphism of
+targets $`h : V \longrightarrow W` over {lean}`S` followed by base change along
+$`x : T \longrightarrow S` is canonically isomorphic to base change along {lean}`x` followed by
+postcomposition with the base change $`V \times_S T \longrightarrow W \times_S T` of {lean}`h`. In
+particular, base change is compatible with the transport of prestable maps along an isomorphism of
+targets. -/
 def pullbackFunctorPostcomp {r : W ⟶ S} (h : V ⟶ W) (hh : h ≫ r = q) (x : T ⟶ S) :
     postcompFunctor (n := n) h hh ⋙ pullbackFunctor x ≅
       pullbackFunctor x ⋙

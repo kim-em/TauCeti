@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Fibers
 public import TauCeti.AlgebraicGeometry.Fibers.SchematicDensity
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of morphisms to separated models
 
@@ -17,7 +19,7 @@ identification, when it exists, is unique. This does not assert existence of an 
 
 Flatness makes the generic fibre schematically dense, so the total spaces need not be reduced.
 Proper models are separated and hence satisfy the uniqueness statement. This is the separatedness
-argument for morphisms of models in Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Chapter 10.
+argument for morphisms of models in Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Chapter 10.
 -/
 
 public section

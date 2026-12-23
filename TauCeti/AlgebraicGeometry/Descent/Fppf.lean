@@ -9,42 +9,45 @@ public import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import TauCeti.AlgebraicGeometry.Descent.MorphismProperty
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite locally free morphisms satisfy fppf descent
 
 A morphism whose base change along a surjective, flat morphism locally of finite presentation is
 locally of finite presentation is itself locally of finite presentation (the instance
-`descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation` in the namespace
-`AlgebraicGeometry.LocallyOfFinitePresentation`).
-Being locally of finite presentation is local on the target, so this is Mathlib's fpqc descent of
-local finite presentation in `Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent`, through
-Mathlib's fpqc-to-fppf descent instance in `Mathlib.AlgebraicGeometry.Morphisms.FlatDescent`.
+{forward (full := AlgebraicGeometry.LocallyOfFinitePresentation.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation)}`descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation`
+in the namespace {name}`AlgebraicGeometry.LocallyOfFinitePresentation`). Being locally of finite
+presentation is local on the target, so this is Mathlib's fpqc descent of local finite presentation
+in {module}`Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent`, through Mathlib's fpqc-to-fppf
+descent instance in {module}`Mathlib.AlgebraicGeometry.Morphisms.FlatDescent`.
 
 Together with fppf descent of finite morphisms
-(`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation`)
+({name}`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation`)
 and of flat morphisms
-(`AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation`), this
-gives fppf descent of finite locally free morphisms, that is of morphisms which are finite, flat
-and locally of finite presentation
-(`AlgebraicGeometry.descendsAlong_isFinite_inf_flat_inf_locallyOfFinitePresentation`).
+({name}`AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation`),
+this gives fppf descent of finite locally free morphisms, that is of morphisms which are finite,
+flat and locally of finite presentation
+({forward}`AlgebraicGeometry.descendsAlong_isFinite_inf_flat_inf_locallyOfFinitePresentation`).
 
-A property which is local on the target and descends along single fppf coverings also descends
-along fppf covering families
-(`CategoryTheory.MorphismProperty.of_pullback_snd_of_fppfCover`): the members `Uᵢ ⟶ S` of the
-family assemble into the single fppf covering `∐ Uᵢ ⟶ S`, over whose open pieces `Uᵢ` the base
-change is the base change to `Uᵢ`. The same argument works for covers by any property local on
-the source (`CategoryTheory.MorphismProperty.of_pullback_snd_of_cover`). Hence a property local on
-the target, stable under base change along morphisms with a property `Q` local on the source and
-descending along surjective morphisms with `Q` is local at the target for the precoverage
-`Scheme.precoverage Q`
-(`CategoryTheory.MorphismProperty.isLocalAtTarget_precoverage_of_descendsAlong`).
-Fppf descent gives descent along étale surjections
-(`CategoryTheory.MorphismProperty.descendsAlong_surjective_inf_etale`).
+A property which is local on the target and descends along single fppf coverings also descends along
+fppf covering families ({forward}`CategoryTheory.MorphismProperty.of_pullback_snd_of_fppfCover`):
+the members $`U_i \longrightarrow S` of the family assemble into the single fppf covering
+$`\coprod_i U_i \longrightarrow S`, over whose open pieces $`U_i` the base change is the base change
+to $`U_i`. The same argument works for covers by any property local on the source
+({forward}`CategoryTheory.MorphismProperty.of_pullback_snd_of_cover`). Hence a property local on the
+target, stable under base change along morphisms with a property $`Q` local on the source and
+descending along surjective morphisms with $`Q` is local at the target for the precoverage
+{forward_lean (ns := AlgebraicGeometry.LocallyOfFinitePresentation)}`Scheme.precoverage Q`
+({forward}`CategoryTheory.MorphismProperty.isLocalAtTarget_precoverage_of_descendsAlong`). Fppf
+descent gives descent along étale surjections
+({forward}`CategoryTheory.MorphismProperty.descendsAlong_surjective_inf_etale`).
 
 ## References
 
-* The Stacks Project, *Descent*, Section 35.23 (properties local in the fpqc topology).
+* The Stacks Project, _Descent_, Section 35.23 (properties local in the fpqc topology).
 -/
 
 public section
@@ -57,7 +60,7 @@ universe u
 
 namespace LocallyOfFinitePresentation
 
-/-- **Morphisms locally of finite presentation satisfy fppf descent.** A morphism whose base change
+/-- *Morphisms locally of finite presentation satisfy fppf descent.* A morphism whose base change
 along a surjective, flat morphism locally of finite presentation is locally of finite presentation
 is itself locally of finite presentation. -/
 instance descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation :
@@ -74,7 +77,7 @@ instance descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation :
 
 end LocallyOfFinitePresentation
 
-/-- **Finite locally free morphisms satisfy fppf descent.** A morphism whose base change along a
+/-- *Finite locally free morphisms satisfy fppf descent.* A morphism whose base change along a
 surjective, flat morphism locally of finite presentation is finite, flat and locally of finite
 presentation is itself so. -/
 instance descendsAlong_isFinite_inf_flat_inf_locallyOfFinitePresentation :
@@ -91,10 +94,10 @@ namespace CategoryTheory.MorphismProperty
 
 open AlgebraicGeometry Limits
 
-/-- **Descent along covering families.** Let `Q` be a property of morphisms of schemes which is
-local on the source, and `P` one which is local on the target and descends along surjective
-morphisms with `Q`. If the base changes of `g : X ⟶ S` to the members of a `Q`-cover of `S` have
-`P`, then so does `g`. -/
+/-- *Descent along covering families.* Let {name}`Q` be a property of morphisms of schemes which is
+local on the source, and {lean}`P` one which is local on the target and descends along surjective
+morphisms with {name}`Q`. If the base changes of $`g : X \longrightarrow S` to the members of a
+{name}`Q`-cover of {lean}`S` have {lean}`P`, then so does {lean}`g`. -/
 theorem of_pullback_snd_of_cover {P Q : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
     [IsZariskiLocalAtSource Q] [P.DescendsAlong (@Surjective ⊓ @Q)] {X S : Scheme.{u}}
     (g : X ⟶ S) (𝒰 : Scheme.Cover.{u} (Scheme.precoverage Q) S)
@@ -117,10 +120,11 @@ theorem of_pullback_snd_of_cover {P Q : MorphismProperty Scheme.{u}} [IsZariskiL
   -- agrees with `𝒰.I₀` up to unfolding, so the motive would not typecheck.
   exact key
 
-/-- **Locality at the target from descent.** Let `Q` be a property of morphisms of schemes which is
-local on the source, and `P` one which is local on the target, stable under base change along
-morphisms with `Q` and descends along surjective morphisms with `Q`. Then `P` is local at the target
-for the precoverage `Scheme.precoverage Q` of jointly surjective families of morphisms with `Q`. -/
+/-- *Locality at the target from descent.* Let {name}`Q` be a property of morphisms of schemes which
+is local on the source, and {lean}`P` one which is local on the target, stable under base change
+along morphisms with {name}`Q` and descends along surjective morphisms with {name}`Q`. Then
+{lean}`P` is local at the target for the precoverage {lean}`Scheme.precoverage Q` of jointly
+surjective families of morphisms with {name}`Q`. -/
 theorem isLocalAtTarget_precoverage_of_descendsAlong (P Q : MorphismProperty Scheme.{u})
     [IsZariskiLocalAtTarget P] [P.IsStableUnderBaseChangeAgainst Q] [IsZariskiLocalAtSource Q]
     [P.DescendsAlong (@Surjective ⊓ @Q)] : P.IsLocalAtTarget (Scheme.precoverage Q) :=
@@ -131,7 +135,7 @@ theorem isLocalAtTarget_precoverage_of_descendsAlong (P Q : MorphismProperty Sch
       P.pullback_snd _ _ hf)
     fun 𝒰 h ↦ of_pullback_snd_of_cover _ 𝒰 h
 
-/-- **Fppf descent gives étale descent.** A property of morphisms of schemes which descends along
+/-- *Fppf descent gives étale descent.* A property of morphisms of schemes which descends along
 surjective, flat morphisms locally of finite presentation descends along surjective étale
 morphisms. -/
 theorem descendsAlong_surjective_inf_etale (P : MorphismProperty Scheme.{u})
@@ -144,10 +148,10 @@ theorem descendsAlong_surjective_inf_etale (P : MorphismProperty Scheme.{u})
       ⟨⟨h₁, inferInstance⟩, inferInstance⟩
   .of_le hle
 
-/-- **Descent along fppf covering families.** Let `P` be a property of morphisms of schemes which
-is local on the target and descends along surjective, flat morphisms locally of finite
-presentation. If the base changes of `g : X ⟶ S` to the members of an fppf cover of `S` have `P`,
-then so does `g`. -/
+/-- *Descent along fppf covering families.* Let {lean}`P` be a property of morphisms of schemes
+which is local on the target and descends along surjective, flat morphisms locally of finite
+presentation. If the base changes of $`g : X \longrightarrow S` to the members of an fppf cover of
+{lean}`S` have {lean}`P`, then so does {lean}`g`. -/
 theorem of_pullback_snd_of_fppfCover {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
     [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)] {X S : Scheme.{u}}
     (g : X ⟶ S) (𝒰 : Scheme.Cover.{u} Scheme.fppfPrecoverage S)

@@ -17,6 +17,9 @@ import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.Dense
 import TauCeti.AlgebraicGeometry.Pullback.Carrier
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating the branches of a nodal curve
@@ -30,26 +33,27 @@ Cartier divisor to the ambient blowup. Thus a single finite modification resolve
 These results supply the finite regular scheme used to construct the normalization of a nodal
 curve and its normalization exact sequence.
 
-Over a separably closed field the blowup separates the branches point by point: exactly one
-point lies over each smooth point
-(`AlgebraicGeometry.Scheme.natCard_preimage_blowupToBase_singularLocus_eq_one_of_mem_smoothLocus`),
+Over a separably closed field the blowup separates the branches point by point: exactly one point
+lies over each smooth point
+({name}`AlgebraicGeometry.Scheme.natCard_preimage_blowupToBase_singularLocus_eq_one_of_mem_smoothLocus`),
 and exactly two lie over each node, one on each branch. Over a node, these are the points of the
 branch scheme, which is finite étale of rank two over the singular subscheme. These counts are the
 incidence data of the dual graph of the curve.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.isFinite_blowupToBase_singularLocus`,
-  `AlgebraicGeometry.Scheme.surjective_blowupToBase_singularLocus` and
-  `AlgebraicGeometry.Scheme.isRegular_blowup_singularLocus`: blowing up the singular subscheme is
-  a finite surjective morphism from a regular scheme; for a prestable curve, regularity is the
-  instance `AlgebraicGeometry.Scheme.isRegular_blowup_singularLocus_of_prestableFamily`.
-* `AlgebraicGeometry.Scheme.isModification_blowupToBase_singularLocus`: it is a modification,
-  since the smooth locus over which it is an isomorphism is dense.
-* `AlgebraicGeometry.Scheme.isProper_blowup_singularLocus`: the blowup of a proper nodal curve,
-  a scheme over the field through the blowup morphism
-  (`AlgebraicGeometry.Scheme.singularLocusBlowupOver`), is proper over the field.
-* `AlgebraicGeometry.Scheme.natCard_preimage_blowupToBase_singularLocus_eq_two_of_mem_support`:
+* {forward}`AlgebraicGeometry.Scheme.isFinite_blowupToBase_singularLocus`,
+  {forward}`AlgebraicGeometry.Scheme.surjective_blowupToBase_singularLocus` and
+  {forward}`AlgebraicGeometry.Scheme.isRegular_blowup_singularLocus`: blowing up the singular
+  subscheme is a finite surjective morphism from a regular scheme; for a prestable curve, regularity
+  is the instance
+  {forward}`AlgebraicGeometry.Scheme.isRegular_blowup_singularLocus_of_prestableFamily`.
+* {forward}`AlgebraicGeometry.Scheme.isModification_blowupToBase_singularLocus`: it is a
+  modification, since the smooth locus over which it is an isomorphism is dense.
+* {forward}`AlgebraicGeometry.Scheme.isProper_blowup_singularLocus`: the blowup of a proper nodal
+  curve, a scheme over the field through the blowup morphism
+  ({forward}`AlgebraicGeometry.Scheme.singularLocusBlowupOver`), is proper over the field.
+* {forward}`AlgebraicGeometry.Scheme.natCard_preimage_blowupToBase_singularLocus_eq_two_of_mem_support`:
   over a separably closed field, two points of the blowup lie over each node.
 
 ## References
@@ -175,21 +179,21 @@ variable [Flat (X ↘ Spec (.of K))] [LocallyOfFinitePresentation (X ↘ Spec (.
   [PureRelativeDimension 1 (X ↘ Spec (.of K))]
 
 variable (K) in
-/-- The blowup `X^ν` of a curve `X` along its singular subscheme, as a scheme over `K` through the
-blowup morphism `X^ν ⟶ X`. -/
+/-- The blowup $`X^{\nu}` of a curve {lean}`X` along its singular subscheme, as a scheme over
+{lean}`K` through the blowup morphism $`X^{\nu} \longrightarrow X`. -/
 abbrev singularLocusBlowupOver : (X.singularLocus K).blowup.Over (Spec (.of K)) :=
   ⟨(X.singularLocus K).blowupToBase ≫ X ↘ Spec (.of K)⟩
 
-/-- With the structure `AlgebraicGeometry.Scheme.singularLocusBlowupOver` of a scheme over `K`
-on the blowup, the blowup morphism is a morphism over `K`. -/
+/-- With the structure {name}`AlgebraicGeometry.Scheme.singularLocusBlowupOver` of a scheme over
+{lean}`K` on the blowup, the blowup morphism is a morphism over {lean}`K`. -/
 theorem isOver_blowupToBase_singularLocus :
     letI := X.singularLocusBlowupOver K
     (X.singularLocus K).blowupToBase.IsOver (Spec (.of K)) :=
   letI := X.singularLocusBlowupOver K
   ⟨rfl⟩
 
-/-- The blowup of a proper nodal curve along its singular subscheme is proper over `K`, being
-finite over `X`. -/
+/-- The blowup of a proper nodal curve along its singular subscheme is proper over {lean}`K`, being
+finite over {lean}`X`. -/
 theorem isProper_blowup_singularLocus [IsProper (X ↘ Spec (.of K))]
     (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of K)))
     [(X.singularLocus K).blowup.Over (Spec (.of K))]
@@ -245,7 +249,7 @@ instance isRegular_blowup_singularLocus_of_prestableFamily
     [PrestableFamily (X ↘ Spec (.of K))] : IsRegular (X.singularLocus K).blowup :=
   X.isRegular_blowup_singularLocus PrestableFamily.atWorstNodalOfRelativeDimensionOne
 
-/-- **Two points of the blowup lie over each node.** Over a separably closed field, the
+/-- *Two points of the blowup lie over each node.* Over a separably closed field, the
 points of the blowup of a nodal curve along its singular subscheme lying over a node are the two
 points of the branch scheme over it, one on each branch. -/
 theorem natCard_preimage_blowupToBase_singularLocus_eq_two_of_mem_support [IsSepClosed K]

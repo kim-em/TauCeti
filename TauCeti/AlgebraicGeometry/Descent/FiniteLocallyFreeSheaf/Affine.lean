@@ -11,6 +11,9 @@ import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Pullback
 import TauCeti.RingTheory.Finiteness.Descent
 import TauCeti.RingTheory.Flat.ProjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine faithfully flat descent of finite locally free sheaves
@@ -24,10 +27,14 @@ a sheaf with the same property on the base, compatibly with its coaction.
 
 ## Main declarations
 
-* `isFiniteLocallyFree_pullback_specMap_iff`: reflection of finite local freeness;
-* `isInvertible_pullback_specMap_iff`: reflection of invertibility;
-* `QuasicoherentSheaf.exists_finiteLocallyFree_of_coalgebra` and
-  `QuasicoherentSheaf.exists_invertible_of_coalgebra`: effective affine descent.
+* {forward (full := TauCeti.AlgebraicGeometry.isFiniteLocallyFree_pullback_specMap_iff)}`isFiniteLocallyFree_pullback_specMap_iff`:
+  reflection of finite local freeness;
+* {forward (full := TauCeti.AlgebraicGeometry.isInvertible_pullback_specMap_iff)}`isInvertible_pullback_specMap_iff`:
+  reflection of invertibility;
+* {forward (full := TauCeti.AlgebraicGeometry.QuasicoherentSheaf.exists_finiteLocallyFree_of_coalgebra)}`QuasicoherentSheaf.exists_finiteLocallyFree_of_coalgebra`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.QuasicoherentSheaf.exists_invertible_of_coalgebra)}`QuasicoherentSheaf.exists_invertible_of_coalgebra`:
+  effective affine descent.
 
 ## References
 

@@ -14,58 +14,64 @@ import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 import TauCeti.RingTheory.AdjoinRoot.Norm
 import TauCeti.RingTheory.Ideal.Norm.FittingIdeal
 import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norms of functions on the cyclic cover `y ^ n = f(x)`
+# Norms of functions on the cyclic cover $`y^n = f(x)`
 
-Let `R = K[x][y]/(y ^ n - f(x))` be the affine ring of the cyclic cover
-(`TauCeti.CyclicCover.CoordinateRing`) and `L = K[T]/(f(T))`, the algebra of functions on the
-points `(α, 0)` of the curve with `f(α) = 0`. Reduction modulo `y`
-(`TauCeti.CyclicCover.reduceModY`, in `TauCeti.AlgebraicGeometry.CyclicCover.CoordinateRing`) is
-the `K`-algebra map `R → L` sending `x` to `T` and `y` to `0`.
+Let $`R = K[x][y]/(y^n - f(x))` be the affine ring of the cyclic cover
+({name}`TauCeti.CyclicCover.CoordinateRing`) and $`L = K[T]/(f(T))`, the algebra of functions on the
+points $`(\alpha, 0)` of the curve with $`f(\alpha) = 0`. Reduction modulo $`y`
+({name}`TauCeti.CyclicCover.reduceModY`, in
+{module}`TauCeti.AlgebraicGeometry.CyclicCover.CoordinateRing`) is the $`K`-algebra map $`R \to L`
+sending $`x` to $`T` and $`y` to $`0`.
 
-The norm `N(r) ∈ K[x]` of a function `r ∈ R` is the determinant of multiplication by `r` on the
-basis `1, y, …, y ^ (n - 1)`. This file proves the two facts that make the `x - T` map of descent
-on the Jacobian of `y ^ p = f(x)` (Schaefer, Section 3) send principal ideals to `p`-th powers:
+The norm $`N(r) \in K[x]` of a function $`r \in R` is the determinant of multiplication by $`r` on
+the basis $`1, y, \ldots, y^{n - 1}`. This file proves the two facts that make the $`x - T` map of
+descent on the Jacobian of $`y^p = f(x)` (Schaefer, Section 3) send principal ideals to $`p`-th
+powers:
 
-* `N(r)(T)` is the `n`-th power of the reduction of `r` modulo `y`, for every `n ≠ 0` and every
-  `f`: modulo `f`, multiplication by `r` is triangular with diagonal `r(x, 0)`.
-* If `n` is odd and prime to `deg f`, and `f` is monic, then the leading coefficient of `N(r)`
-  is an `n`-th power in `K`; this holds with `K` replaced by any integral domain. Weight `x` by
-  `n` and `y` by `deg f`. The coordinates `c_k y ^ k` of `r` then have pairwise distinct weights,
-  so exactly one of them, say for `k = k₀`, has the largest weight. The top-degree part of the
-  multiplication matrix is `lc(c_(k₀))` times the permutation matrix of the translation by `k₀`
-  on `Fin n`, which is even since `n` is odd.
+* $`N(r)(T)` is the $`n`-th power of the reduction of $`r` modulo $`y`, for every $`n \ne 0` and
+  every $`f`: modulo $`f`, multiplication by $`r` is triangular with diagonal $`r(x, 0)`.
+* If $`n` is odd and prime to $`\deg f`, and $`f` is monic, then the leading coefficient of $`N(r)`
+  is an $`n`-th power in $`K`; this holds with $`K` replaced by any integral domain. Weight $`x` by
+  $`n` and $`y` by $`\deg f`. The coordinates $`c_k y^k` of $`r` then have pairwise distinct
+  weights, so exactly one of them, say for $`k = k_0`, has the largest weight. The top-degree part
+  of the multiplication matrix is $`lc(c_{k_0})` times the permutation matrix of the translation by
+  $`k_0` on {forward_lean}`Fin n`, which is even since $`n` is odd.
 
-Together they say that the monic generator `g` of the relative norm of a principal ideal `(r)`
-satisfies `g(T) = (c r(T, 0)) ^ n` in `L` for some `c ∈ K`. Neither hypothesis on `n` can be
-dropped: for `n = 2` and `f = x`, the norm of `y` is `-x`, whose leading coefficient `-1` need not
-be a square, and over `ℚ`, for `n = 3` and `f = x ^ 3 + 2x`, the norm of `y - x` is
-`f - x ^ 3 = 2x`, whose leading coefficient `2` is not a cube.
+Together they say that the monic generator $`g` of the relative norm of a principal ideal $`(r)`
+satisfies $`g(T) = (c r(T, 0))^n` in $`L` for some $`c \in K`. Neither hypothesis on $`n` can be
+dropped: for $`n = 2` and $`f = x`, the norm of $`y` is $`-x`, whose leading coefficient $`-1` need
+not be a square, and over $`\mathbb{Q}`, for $`n = 3` and $`f = x^3 + 2x`, the norm of $`y - x` is
+$`f - x^3 = 2x`, whose leading coefficient $`2` is not a cube.
 
-For odd `n` and monic `f`, the norm from `L` to `K` of the value at `T` of the monic norm
-generator of any nonzero ideal of a Dedekind coordinate ring is an `n`-th power. For prime
+For odd $`n` and monic $`f`, the norm from $`L` to $`K` of the value at $`T` of the monic norm
+generator of any nonzero ideal of a Dedekind coordinate ring is an $`n`-th power. For prime
 ideals this follows by taking norms of the cover equation in the residue fields.
 
 ## Main results
 
-* `TauCeti.CyclicCover.mk_norm_eq_reduceModY_pow`: `N(r)(T) = r(T, 0) ^ n`.
-* `TauCeti.CyclicCover.exists_leadingCoeff_norm_eq_pow`: over an integral domain, for odd `n`
-  prime to `deg f` and monic `f`, the leading coefficient of `N(r)`, `r ≠ 0`, is an `n`-th power.
-* `TauCeti.CyclicCover.exists_mk_eq_smul_reduceModY_pow`: under the same hypotheses, if the
-  relative norm of `(r)` is generated by the monic `g`, then `g(T) = (c r(T, 0)) ^ n` for some
-  `c ∈ K`.
-* `TauCeti.CyclicCover.exists_pow_eq_norm_mk_pow_inertiaDeg`: for odd `n`, monic `f` and an
-  ideal `P` contracting to `(q)` with `q` monic, `N_{L/K}(q(T)) ^ P.inertiaDeg K[X]` is an
-  `n`-th power in `K`. The exponent is the residue degree of `P` over `(q)` for prime `P`
-  and zero otherwise.
-* `TauCeti.CyclicCover.exists_monic_relNorm_eq_span_and_exists_pow_eq_norm_mk`: for odd `n`
-  and monic `f`, every nonzero ideal of a Dedekind coordinate ring has a monic norm generator
-  `g` with `N_{L/K}(g(T))` an `n`-th power in `K`.
+* {forward}`TauCeti.CyclicCover.mk_norm_eq_reduceModY_pow`: $`N(r)(T) = r(T, 0)^n`.
+* {forward}`TauCeti.CyclicCover.exists_leadingCoeff_norm_eq_pow`: over an integral domain, for odd
+  $`n` prime to $`\deg f` and monic $`f`, the leading coefficient of $`N(r)`, $`r \ne 0`, is an
+  $`n`-th power.
+* {forward}`TauCeti.CyclicCover.exists_mk_eq_smul_reduceModY_pow`: under the same hypotheses, if the
+  relative norm of $`(r)` is generated by the monic $`g`, then $`g(T) = (c r(T, 0))^n` for some
+  $`c \in K`.
+* {forward}`TauCeti.CyclicCover.exists_pow_eq_norm_mk_pow_inertiaDeg`: for odd $`n`, monic $`f` and
+  an ideal $`P` contracting to $`(q)` with $`q` monic, $`N_{L/K}(q(T))` raised to the power
+  {name}`Ideal.inertiaDeg` of $`P` over $`K[X]` is an $`n`-th power in $`K`. The exponent is the
+  residue degree of $`P` over $`(q)` for prime $`P` and zero otherwise.
+* {forward}`TauCeti.CyclicCover.exists_monic_relNorm_eq_span_and_exists_pow_eq_norm_mk`: for odd
+  $`n` and monic $`f`, every nonzero ideal of a Dedekind coordinate ring has a monic norm generator
+  $`g` with $`N_{L/K}(g(T))` an $`n`-th power in $`K`.
 
 ## References
 
-* E. F. Schaefer, *Computing a Selmer group of a Jacobian using functions on the curve*,
+* E. F. Schaefer, _Computing a Selmer group of a Jacobian using functions on the curve_,
   Math. Ann. 310 (1998), 447–471, Section 3.
 -/
 
@@ -83,9 +89,11 @@ section LeadingCoeff
 
 variable {A : Type*} [CommRing A] [IsDomain A] [NeZero n] {f : A[X]}
 
-/-- The entries of the matrix of multiplication by `r = ∑ c_k y ^ k`, after substituting `x ^ n`
-for `x` and multiplying row `i` by `x ^ (i deg f)`: if `c_(i - j) ≠ 0`, the entry at `(i, j)` has
-degree `n deg c_(i - j) + (i - j) deg f + j deg f` and leading coefficient `lc(c_(i - j))`. -/
+/-- The entries of the matrix of multiplication by $`r = \sum c_k y^k`, after substituting $`x^n`
+for $`x` and multiplying row {lean}`i` by $`x^{i \deg f}`: if $`c_{i - j} \ne 0`, the entry at
+$`(i, j)` has degree $`n \deg c_{i - j} + (i - j) \deg f + j \deg f` and leading coefficient
+$`lc(c_{i - j})`.
+-/
 private theorem natDegree_leadingCoeff_X_pow_mul_expand (hf : f.Monic) (c : Fin n → A[X])
     (i j : Fin n) (hc : c (i - j) ≠ 0) :
     (X ^ (i * f.natDegree) * expand A n ((if j ≤ i then 1 else f) * c (i - j))).natDegree =
@@ -116,10 +124,10 @@ private theorem natDegree_leadingCoeff_X_pow_mul_expand (hf : f.Monic) (c : Fin 
       _ = _ := by rw [hidx]; ring
   · rw [leadingCoeff_mul, leadingCoeff_X_pow, one_mul, leadingCoeff_expand hn, hq.2]
 
-/-- Let `k₀` be the index of largest weight `n deg c_k + k deg f` among the nonzero `c_k`. Then the
-entry at `(i, j)` of the matrix of `natDegree_leadingCoeff_X_pow_mul_expand` has degree at most
-`w + j deg f`, where `w` is the weight of `k₀`, and its coefficient in that degree is the entry of
-`lc(c_(k₀))` times the translation matrix by `k₀`. -/
+/-- Let {lean}`k₀` be the index of largest weight $`n \deg c_k + k \deg f` among the nonzero $`c_k`.
+Then the entry at $`(i, j)` of the matrix of {name}`natDegree_leadingCoeff_X_pow_mul_expand` has
+degree at most $`w + j \deg f`, where $`w` is the weight of {lean}`k₀`, and its coefficient in that
+degree is the entry of $`lc(c_{k_0})` times the translation matrix by {lean}`k₀`. -/
 private theorem natDegree_le_and_coeff_X_pow_mul_expand (hf : f.Monic)
     (hcop : n.Coprime f.natDegree) (c : Fin n → A[X]) {k₀ : Fin n} (hk₀ : c k₀ ≠ 0)
     (hmax : ∀ k, c k ≠ 0 →
@@ -145,10 +153,10 @@ private theorem natDegree_le_and_coeff_X_pow_mul_expand (hf : f.Monic)
         ((Nat.mul_add_mul_eq_mul_add_mul_iff_of_coprime hcop (i - j).isLt k₀.isLt).mp h).2) _
 
 omit [NeZero n] in
-/-- **The leading coefficient of a norm on the cyclic cover is an `n`-th power.** Let `A` be an
-integral domain. If `n` is odd and prime to `deg f`, and `f ∈ A[x]` is monic, then for every
-nonzero `r` in `A[x][y]/(y ^ n - f(x))` the leading coefficient of the norm `N(r) ∈ A[x]` is
-`c ^ n` for some nonzero `c ∈ A`. -/
+/-- *The leading coefficient of a norm on the cyclic cover is an {lean}`n`-th power.* Let {lean}`A`
+be an integral domain. If {lean}`n` is odd and prime to $`\deg f`, and $`f \in A[x]` is monic, then
+for every nonzero {lean}`r` in $`A[x][y]/(y^n - f(x))` the leading coefficient of the norm
+$`N(r) \in A[x]` is $`c^n` for some nonzero $`c \in A`. -/
 theorem exists_leadingCoeff_norm_eq_pow (hn : Odd n) (hf : f.Monic)
     (hcop : n.Coprime f.natDegree) {r : AdjoinRoot (X ^ n - C f)} (hr : r ≠ 0) :
     ∃ c : A, c ≠ 0 ∧ (Algebra.norm A[X] r).leadingCoeff = c ^ n := by
@@ -199,18 +207,19 @@ end LeadingCoeff
 
 variable {K : Type*} [Field K] [NeZero n] {f : K[X]}
 
-/-- **The norm of a function on the cyclic cover, at the roots of `f`.** For `r` in
-`K[x][y]/(y ^ n - f(x))`, the norm `N(r) ∈ K[x]` evaluated at the root `T` of `f` is the `n`-th
-power of `r(T, 0)`. -/
+/-- *The norm of a function on the cyclic cover, at the roots of {lean}`f`.* For {lean}`r` in
+$`K[x][y]/(y^n - f(x))`, the norm $`N(r) \in K[x]` evaluated at the root $`T` of {lean}`f` is the
+{lean}`n`-th power of $`r(T, 0)`. -/
 theorem mk_norm_eq_reduceModY_pow (r : CoordinateRing K n f) :
     AdjoinRoot.mk f (Algebra.norm K[X] r) = reduceModY K n f r ^ n := by
   rw [reduceModY_eq_mk_repr_zero, ← map_pow, AdjoinRoot.mk_eq_mk]
   exact AdjoinRoot.dvd_norm_sub_repr_zero_pow n f r
 
-/-- **Principal ideals have `n`-th power norms at the roots of `f`.** Let `n` be odd and prime to
-`deg f`, with `f` monic and the affine ring `R = K[x][y]/(y ^ n - f(x))` a Dedekind domain. If
-the relative norm to `K[x]` of a principal ideal `(r)` of `R` is generated by the monic
-polynomial `g`, then `g(T) = (c r(T, 0)) ^ n` in `K[T]/(f(T))` for some `c ∈ K`. -/
+/-- *Principal ideals have {lean}`n`-th power norms at the roots of {lean}`f`.* Let {lean}`n` be odd
+and prime to $`\deg f`, with {lean}`f` monic and the affine ring $`R = K[x][y]/(y^n - f(x))` a
+Dedekind domain. If the relative norm to $`K[x]` of a principal ideal $`(r)` of $`R` is generated by
+the monic polynomial {lean}`g`, then $`g(T) = (c r(T, 0))^n` in $`K[T]/(f(T))` for some $`c \in K`.
+-/
 theorem exists_mk_eq_smul_reduceModY_pow (hn : Odd n) (hf : f.Monic)
     (hcop : n.Coprime f.natDegree) [IsDedekindDomain (CoordinateRing K n f)]
     (r : CoordinateRing K n f) {g : K[X]} (hg : g.Monic)
@@ -240,8 +249,8 @@ theorem exists_mk_eq_smul_reduceModY_pow (hn : Odd n) (hf : f.Monic)
 open AdjoinRoot
 
 omit [NeZero n] in
-/-- For a closed point over the monic polynomial `q`, the norm of `q(T)` raised to the
-residue degree is an nth power in `K`. This also holds for nonprime ideals, whose
+/-- For a closed point over the monic polynomial {lean}`q`, the norm of $`q(T)` raised to the
+residue degree is an nth power in {lean}`K`. This also holds for nonprime ideals, whose
 inertia degree is zero. -/
 theorem exists_pow_eq_norm_mk_pow_inertiaDeg (hn : Odd n) (hf : f.Monic)
     (P : Ideal (CoordinateRing K n f)) {q : K[X]} (hq : q.Monic)

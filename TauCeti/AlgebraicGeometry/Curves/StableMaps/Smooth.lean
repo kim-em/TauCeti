@@ -7,32 +7,37 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.Stable.Basic
 public import TauCeti.AlgebraicGeometry.Curves.Node.DualGraph.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable maps from smooth irreducible curves
 
-Let `F : C ⟶ V` be a prestable map over a separably closed field `K` whose source `C` is smooth
-and irreducible. The blowup of `C` along its singular subscheme is then an isomorphism, so the
-dual graph of `C` has a single vertex, whose component is all of `C`. That vertex is contracted
-exactly when `F` is constant, and its log-canonical degree is `2g(C) - 2 + n` for `n` markings.
-So `F` is a stable fibre exactly when, if `F` is constant, `2 < 2g(C) + n`.
+Let $`F : C \longrightarrow V` be a prestable map over a separably closed field $`K` whose source
+$`C` is smooth and irreducible. The blowup of $`C` along its singular subscheme is then an
+isomorphism, so the dual graph of $`C` has a single vertex, whose component is all of $`C`. That
+vertex is contracted exactly when $`F` is constant, and its log-canonical degree is $`2g(C) - 2 + n`
+for $`n` markings. So $`F` is a stable fibre exactly when, if $`F` is constant, $`2 < 2g(C) + n`.
 
 ## Main results
 
-In the namespace `TauCeti.AlgebraicGeometry.PrestableMap`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.PrestableMap`:
 
-* `isContractedVertex_iff_of_smoothLocus_eq_top`: with a smooth irreducible source over a
-  separably closed field, a vertex is contracted exactly when the map is constant.
-* `isStableFiber_iff_isStable_of_smoothLocus_eq_top`: such a map is a stable fibre exactly when,
-  if it is constant, the dual graph of its source is stable.
-* `isStableFiber_iff_of_smoothLocus_eq_top`: such a map is a stable fibre exactly when, if it is
-  constant, `2 < 2g + n`.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedVertex_iff_of_smoothLocus_eq_top)}`isContractedVertex_iff_of_smoothLocus_eq_top`:
+  with a smooth irreducible source over a separably closed field, a vertex is contracted exactly
+  when the map is constant.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_iff_isStable_of_smoothLocus_eq_top)}`isStableFiber_iff_isStable_of_smoothLocus_eq_top`:
+  such a map is a stable fibre exactly when, if it is constant, the dual graph of its source is
+  stable.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isStableFiber_iff_of_smoothLocus_eq_top)}`isStableFiber_iff_of_smoothLocus_eq_top`:
+  such a map is a stable fibre exactly when, if it is constant, $`2 < 2g + n`.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov–Witten invariants*,
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov–Witten invariants_,
   Duke Math. J. 85 (1996), 1–60, Definition 3.2.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
   Proc. Sympos. Pure Math. 62 (1997), Part 2, 45–96, Section 1.1.
 -/
 
@@ -51,8 +56,8 @@ namespace PrestableMap
 variable {n : ℕ} {V : Scheme.{u}} {K : Type u} [Field K] [IsSepClosed K] {q : V ⟶ Spec (.of K)}
   (F : PrestableMap q n)
 
-/-- **With a smooth irreducible source, a vertex is contracted exactly when the map is
-constant.** -/
+/-- *With a smooth irreducible source, a vertex is contracted exactly when the map is
+constant.* -/
 theorem isContractedVertex_iff_of_smoothLocus_eq_top [IrreducibleSpace F.curve.total]
     (hs : F.curve.toBase.smoothLocus = ⊤) (v : F.curve.dualGraph.Vertex) :
     F.IsContractedVertex v ↔ (Set.range F.map).Subsingleton := by
@@ -74,8 +79,8 @@ theorem isContractedVertex_iff_of_smoothLocus_eq_top [IrreducibleSpace F.curve.t
   · rintro h _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
     exact h ⟨_, (Scheme.Hom.comp_apply _ _ x).symm⟩ ⟨_, (Scheme.Hom.comp_apply _ _ y).symm⟩
 
-/-- **A prestable map with a smooth irreducible source is a stable fibre exactly when, if it is
-constant, the dual graph of its source is stable.** -/
+/-- *A prestable map with a smooth irreducible source is a stable fibre exactly when, if it is
+constant, the dual graph of its source is stable.* -/
 theorem isStableFiber_iff_isStable_of_smoothLocus_eq_top [IrreducibleSpace F.curve.total]
     (hs : F.curve.toBase.smoothLocus = ⊤) :
     F.IsStableFiber ↔ ((Set.range F.map).Subsingleton → F.curve.dualGraph.IsStable) := by
@@ -84,8 +89,8 @@ theorem isStableFiber_iff_isStable_of_smoothLocus_eq_top [IrreducibleSpace F.cur
     DualGraph.isStable_iff]
   exact ⟨fun h hF v ↦ h v hF, fun h v hF ↦ h hF v⟩
 
-/-- **A prestable map with a smooth irreducible source of genus `g` and `n` markings is a stable
-fibre exactly when, if it is constant, `2 < 2g + n`.** -/
+/-- *A prestable map with a smooth irreducible source of genus $`g` and {lean}`n` markings is a
+stable fibre exactly when, if it is constant, $`2 < 2g + n`.* -/
 theorem isStableFiber_iff_of_smoothLocus_eq_top [IrreducibleSpace F.curve.total]
     [FiniteDimensional K
       (Scheme.Modules.Cohomology (InvertibleSheaf.trivial F.curve.total).obj 1)]

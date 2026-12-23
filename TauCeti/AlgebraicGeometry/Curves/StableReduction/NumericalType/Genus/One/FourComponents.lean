@@ -8,25 +8,29 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.Basic
 import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.ProperSubgraph
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal numerical types of genus one with four components
 
 This file classifies the numerical data of a minimal numerical type of genus one once its four
 components have been exhibited as a path or a three-leaf star. Together with the cycle
-classification in `TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.Basic`,
-these are cases (10)--(15) of the Stacks Project's classification.
+classification in
+{module}`TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.Basic`, these are
+cases (10)--(15) of the Stacks Project's classification.
 
-A tree on four vertices is either a path or a three-leaf star. For a path `x - y - z - t`, the
+A tree on four vertices is either a path or a three-leaf star. For a path $`x - y - z - t`, the
 three possible unoriented weight patterns are
 
-* `(w, 2w, 2w, 4w)`, with multiplicities `(2m, 2m, 2m, m)`;
-* `(w, 2w, 2w, w)`, with constant multiplicity;
-* `(2w, w, w, 2w)`, with multiplicities `(m, 2m, 2m, m)`.
+* $`(w, 2w, 2w, 4w)`, with multiplicities $`(2m, 2m, 2m, m)`;
+* $`(w, 2w, 2w, w)`, with constant multiplicity;
+* $`(2w, w, w, 2w)`, with multiplicities $`(m, 2m, 2m, m)`.
 
-For a star with centre `c`, the two possibilities have weights and multiplicities
-`(w; w, w, 2w)` and `(2w; 2w, 2w, w)`, with the corresponding affine-Dynkin kernel vectors.
-The proofs use the existing two-component `(-2)` classification to factor every positive
+For a star with centre $`c`, the two possibilities have weights and multiplicities
+$`(w; w, w, 2w)` and $`(2w; 2w, 2w, w)`, with the corresponding affine-Dynkin kernel vectors.
+The proofs use the existing two-component $`(-2)` classification to factor every positive
 intersection number by the weights at its endpoints. The fibre relations then leave exactly the
 displayed possibilities.
 
@@ -75,7 +79,7 @@ def IsGenusOneFourPathShape (T : NumericalType) (x y z t : T.Component) : Prop :
       T.intersection y z = T.weight y ∧
       T.intersection z t = 2 * T.weight y)
 
-/-- Unfold `IsGenusOneFourPathShape` into its three weight, multiplicity and intersection
+/-- Unfold {name}`IsGenusOneFourPathShape` into its three weight, multiplicity and intersection
 patterns. -/
 theorem isGenusOneFourPathShape_iff {x y z t : T.Component} :
     T.IsGenusOneFourPathShape x y z t ↔
@@ -163,8 +167,8 @@ private lemma star_factor_cases {m₀ m₁ m₂ m₃ p₁ q₁ p₂ q₂ p₃ q�
     rcases h₃ with (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;>
     omega
 
-/-- Four components forming a path and having self-intersection `-2w` have one of the three
-path shapes in `IsGenusOneFourPathShape`, after possibly reversing the path. -/
+/-- Four components forming a path and having self-intersection $`-2w` have one of the three
+path shapes in {name}`IsGenusOneFourPathShape`, after possibly reversing the path. -/
 theorem isGenusOneFourPathShape_or_isGenusOneFourPathShape
     (hcard : Fintype.card T.Component = 4)
     {i j k l : T.Component} (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))
@@ -251,7 +255,7 @@ def IsGenusOneFourStarShape (T : NumericalType) (c x y z : T.Component) : Prop :
       T.intersection c x = T.weight c ∧ T.intersection c y = T.weight c ∧
       T.intersection c z = T.weight c)
 
-/-- Unfold `IsGenusOneFourStarShape` into its two weight, multiplicity and intersection
+/-- Unfold {name}`IsGenusOneFourStarShape` into its two weight, multiplicity and intersection
 patterns. -/
 theorem isGenusOneFourStarShape_iff {c x y z : T.Component} :
     T.IsGenusOneFourStarShape c x y z ↔
@@ -271,10 +275,10 @@ theorem isGenusOneFourStarShape_iff {c x y z : T.Component} :
           T.intersection c z = T.weight c) :=
   Iff.rfl
 
-/-- The bookkeeping step of `exists_isGenusOneFourStarShape`: if some ordering `x, y, z` of the
-three leaves `i, j, k` of a four-component star with centre `c` has a star shape, then the ordering
-also exhausts the components together with `c` and consists of distinct, pairwise disjoint leaves,
-which gives the full conclusion. -/
+/-- The bookkeeping step of {forward}`exists_isGenusOneFourStarShape`: if some ordering $`x, y, z`
+of the three leaves $`i, j, k` of a four-component star with centre {lean}`c` has a star shape, then
+the ordering also exhausts the components together with {lean}`c` and consists of distinct, pairwise
+disjoint leaves, which gives the full conclusion. -/
 private theorem exists_isGenusOneFourStarShape_of_exists_shape
     (hcard : Fintype.card T.Component = 4) {c i j k : T.Component}
     (hci : c ≠ i) (hcj : c ≠ j) (hck : c ≠ k) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
@@ -308,8 +312,8 @@ private theorem exists_isGenusOneFourStarShape_of_exists_shape
     hzero x z (by simp) (by simp) hxyz.2.1,
     hzero y z (by simp) (by simp) hxyz.2.2, hshape⟩
 
-/-- Four components forming a three-leaf star and having self-intersection `-2w` have one of the
-two star shapes in `IsGenusOneFourStarShape`, after designating a suitable leaf. -/
+/-- Four components forming a three-leaf star and having self-intersection $`-2w` have one of the
+two star shapes in {name}`IsGenusOneFourStarShape`, after designating a suitable leaf. -/
 theorem exists_isGenusOneFourStarShape (hcard : Fintype.card T.Component = 4)
     {c i j k : T.Component} (hc : T.intersection c c = -(2 * (T.weight c : ℤ)))
     (hi : T.intersection i i = -(2 * (T.weight i : ℤ)))

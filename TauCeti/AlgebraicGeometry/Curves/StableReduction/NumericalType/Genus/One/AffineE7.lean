@@ -9,24 +9,26 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Gen
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Exceptional
 
+set_option doc.verso true
+
 /-!
 # Affine E₇ numerical types
 
-Eight distinct components of self-intersection `-2w` containing the edges of affine E₇
+Eight distinct components of self-intersection $`-2w` containing the edges of affine E₇
 exhaust a numerical type. Their weights agree, their intersection matrix is the negative
 affine Cartan matrix times the common weight, and their multiplicities are a positive
 integer multiple of the affine marks. For a minimal numerical type of genus one, every
 component genus is zero. The equivalence with the component set preserves the given labels.
 
-The numbering is that of `TauCeti.AffineDynkinType.E7`: node `0` is trivalent, node `1`
-is its short leaf, and the other arms are `2 - 3 - 4` and `5 - 6 - 7`.
-The marks are `(4, 2, 3, 2, 1, 3, 2, 1)`.
+The numbering is that of {name}`TauCeti.AffineDynkinType.E7`: node $`0` is trivalent, node $`1`
+is its short leaf, and the other arms are $`2 - 3 - 4` and $`5 - 6 - 7`.
+The marks are $`(4, 2, 3, 2, 1, 3, 2, 1)`.
 
 ## References
 
 * [Stacks Project, Lemma 55.6.2, case (33), Tag 0C8T](https://stacks.math.columbia.edu/tag/0C8T).
 * The finite E₇ classification and affine exclusion in
-  `TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Exceptional` determine
+  {module}`TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Exceptional` determine
   the weights and intersections. The intersection-form kernel criterion and the affine
   Cartan marks then determine the multiplicities.
 -/
@@ -52,7 +54,7 @@ def IsGenusOneAffineE7Shape (T : NumericalType.{u}) : Prop :=
   (∀ i j, T.intersection (e i) (e j) =
     -(T.weight (e 0) : ℤ) * AffineDynkinType.E7.cartanMatrix i j)
 
-/-- The complete numerical data recorded by `IsGenusOneAffineE7Shape`. -/
+/-- The complete numerical data recorded by {name}`IsGenusOneAffineE7Shape`. -/
 theorem isGenusOneAffineE7Shape_iff : T.IsGenusOneAffineE7Shape ↔
   ∃ e : Fin 8 ≃ T.Component,
   (∀ i, T.weight (e i) = T.weight (e 0)) ∧
@@ -61,9 +63,9 @@ theorem isGenusOneAffineE7Shape_iff : T.IsGenusOneAffineE7Shape ↔
   (∀ i j, T.intersection (e i) (e j) =
     -(T.weight (e 0) : ℤ) * AffineDynkinType.E7.cartanMatrix i j) := Iff.rfl
 
-/-- The relabelling step of `affineE7_weights_intersections`: once the weights and intersections
-of the chain `c` and of the branch `l 1` are known, those of `l` follow in the canonical
-numbering. -/
+/-- The relabelling step of {forward}`TauCeti.NumericalType.affineE7_weights_intersections`: once
+the weights and intersections of the chain {lean}`c` and of the branch {lean}`l 1` are known, those
+of {lean}`l` follow in the canonical numbering. -/
 private lemma affineE7_weights_intersections_of_chain (l : Fin 8 → T.Component)
     (c : ℕ → T.Component) (hc0 : l 4 = c 0) (hc1 : l 3 = c 1) (hc2 : l 2 = c 2)
     (hc3 : l 0 = c 3) (hc4 : l 5 = c 4) (hc5 : l 6 = c 5) (hc6 : l 7 = c 6)
@@ -149,9 +151,9 @@ private lemma affineE7_weights_intersections (l : Fin 8 → T.Component)
   exact ⟨hcard, T.affineE7_weights_intersections_of_chain l c rfl rfl rfl rfl rfl rfl rfl (hself 1)
     hwb hweight hentry hbentry⟩
 
-/-- Eight distinct components of self-intersection `-2w` containing the affine E₇ edges
+/-- Eight distinct components of self-intersection $`-2w` containing the affine E₇ edges
 are the entire numerical type. All weights agree, all intersections are determined, and
-the multiplicities are the affine marks times the multiplicity at node `4`.
+the multiplicities are the affine marks times the multiplicity at node $`4`.
 Only the displayed edges are assumed; absence of other edges and exhaustion are conclusions.
 No minimality or genus assumption is needed. -/
 theorem exists_equiv_affineE7 (l : Fin 8 → T.Component)
@@ -183,7 +185,7 @@ theorem exists_equiv_affineE7 (l : Fin 8 → T.Component)
 
 variable {T}
 
-/-- **The affine E₇ case of the minimal genus-one classification.** Eight distinct components
+/-- *The affine E₇ case of the minimal genus-one classification.* Eight distinct components
 containing the affine E₇ edges exhaust the type, have genus zero and constant weight, and
 have the affine Cartan intersection matrix and the affine marks as multiplicity ratios.
 The equivalence preserves all supplied labels. This is case (33) of Stacks, Tag 0C8T. -/

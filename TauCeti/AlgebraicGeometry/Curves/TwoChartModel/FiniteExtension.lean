@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Map
 public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.FiniteChart
 import TauCeti.RingTheory.Algebraic.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite chart maps induced by an extension of function fields
 
-An embedding of function fields over `k` induces maps between their two normalization charts.
-When the chosen function is transcendental over `k`, each map is finite: the larger chart is
+An embedding of function fields over $`k` induces maps between their two normalization charts.
+When the chosen function is transcendental over $`k`, each map is finite: the larger chart is
 finite over the polynomial ring in the chosen function, and therefore finite over the intermediate
 normalization chart. The induced maps of affine schemes on both charts are also finite.
 
 The argument uses finiteness of polynomial normalization, including inseparable extensions,
 and does not assume that the function-field extension is separable.
 
-See Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.2 and
+See Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.2 and
 Appendix B.
 -/
 

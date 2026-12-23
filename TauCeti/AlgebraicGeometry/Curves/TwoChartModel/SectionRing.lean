@@ -13,56 +13,63 @@ public import TauCeti.FieldTheory.FunctionField.RiemannRoch.SectionRing
 import Mathlib.AlgebraicGeometry.Morphisms.IsIso
 import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The two-chart model is `Proj` of a section ring
+# The two-chart model is $`\operatorname{Proj}` of a section ring
 
-Let `F / k` be an algebraic function field and let `z ∈ Fˣ`. The degree-one sections `1` and
-`z` of the pole divisor `(z)_∞` define two standard opens in `Proj` of its section ring
-`⨁ₙ L(n (z)_∞)`. This file identifies their homogeneous coordinate rings with the holomorphy rings
-used to construct the two-chart model:
+Let $`F / k` be an algebraic function field and let $`z \in F^x`. The degree-one sections $`1` and
+$`z` of the pole divisor $`(z)_{\infty}` define two standard opens in $`\operatorname{Proj}` of its
+section ring $`\bigoplus_n L(n (z)_{\infty})`. This file identifies their homogeneous coordinate
+rings with the holomorphy rings used to construct the two-chart model:
 
-* localization at `X` gives the finite chart, where `z` is regular;
-* localization at `z X` gives the infinity chart, where `z⁻¹` is regular.
+* localization at $`X` gives the finite chart, where $`z` is regular;
+* localization at $`z X` gives the infinity chart, where $`z^{-1}` is regular.
 
 Thus each standard open is canonically isomorphic to the corresponding affine chart of
-`TauCeti.AlgebraicGeometry.twoChartModel`. The ring identifications are
-`TauCeti.Divisor.sectionRingAwayOneEquiv` and `TauCeti.Divisor.sectionRingAwayGeneratorEquiv`;
-this file composes them with Mathlib's `AlgebraicGeometry.Proj.basicOpenIsoSpec`.
+{name}`TauCeti.AlgebraicGeometry.twoChartModel`. The ring identifications are
+{name}`TauCeti.Divisor.sectionRingAwayOneEquiv` and
+{name}`TauCeti.Divisor.sectionRingAwayGeneratorEquiv`; this file composes them with Mathlib's
+{name}`AlgebraicGeometry.Proj.basicOpenIsoSpec`.
 
-The two chart isomorphisms glue to an isomorphism of `Proj` of the section ring with the whole
-two-chart model. On the overlap `Spec 𝒪_{z, z⁻¹}` both charts give the point of `Proj` whose
-homogeneous coordinates send `∑ fₙ Xⁿ` to `∑ fₙ`, so they define a morphism out of the pushout
-of the two charts. Each chart maps isomorphically onto its standard open, the two standard opens
-cover `Proj`, and a point of the chart at infinity landing in `D₊(X)` lies where `X / (z X) = z⁻¹`
-is invertible, that is, in the overlap; so the morphism is a bijective open immersion.
+The two chart isomorphisms glue to an isomorphism of $`\operatorname{Proj}` of the section ring with
+the whole two-chart model. On the overlap $`\operatorname{Spec} \mathcal{O}_{z, z^{-1}}` both charts
+give the point of $`\operatorname{Proj}` whose homogeneous coordinates send $`\sum f_n X^n` to
+$`\sum f_n`, so they define a morphism out of the pushout of the two charts. Each chart maps
+isomorphically onto its standard open, the two standard opens cover $`\operatorname{Proj}`, and a
+point of the chart at infinity landing in $`D_+(X)` lies where $`X / (z X) = z^{-1}` is invertible,
+that is, in the overlap; so the morphism is a bijective open immersion.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjFiniteChartIso`: the resulting
-  isomorphism from the standard open `D₊(X)` to the finite chart.
-* `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjInfinityChartIso`: the resulting
-  isomorphism from the standard open `D₊(z X)` to the infinity chart.
-* `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso`: the isomorphism of `Proj` of the
-  section ring of `(z)_∞` with the two-chart model built from `z`.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjFiniteChartIso`: the resulting
+  isomorphism from the standard open $`D_+(X)` to the finite chart.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjInfinityChartIso`: the resulting
+  isomorphism from the standard open $`D_+(z X)` to the infinity chart.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso`: the isomorphism of
+  $`\operatorname{Proj}` of the section ring of $`(z)_{\infty}` with the two-chart model built from
+  $`z`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjFiniteChartIso_hom` and
-  `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjInfinityChartIso_hom`: the chart
-  isomorphisms are the canonical maps `D₊(f) ⟶ Spec A₍f₎` followed by the ring identifications.
-* `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjChart_cover`: the two standard opens
-  cover `Proj`.
-* `TauCeti.AlgebraicGeometry.twoChartModel.ιFinite_sectionRingProjIso_inv` and
-  `TauCeti.AlgebraicGeometry.twoChartModel.ιInfinity_sectionRingProjIso_inv`: on each chart, the
-  isomorphism with `Proj` is the inverse of the chart isomorphism.
-* `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso_hom_over`: the isomorphism with
-  `Proj` lies over `Spec k`.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjFiniteChartIso_hom` and
+  {forward}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjInfinityChartIso_hom`: the chart
+  isomorphisms are the canonical maps $`D_+(f) \longrightarrow \operatorname{Spec} A_(f_)` followed
+  by the ring identifications.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjChart_cover`: the two standard
+  opens cover $`\operatorname{Proj}`.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.ιFinite_sectionRingProjIso_inv` and
+  {forward}`TauCeti.AlgebraicGeometry.twoChartModel.ιInfinity_sectionRingProjIso_inv`: on each
+  chart, the isomorphism with $`\operatorname{Proj}` is the inverse of the chart isomorphism.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso_hom_over`: the isomorphism
+  with $`\operatorname{Proj}` lies over $`\operatorname{Spec} k`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Section II.2.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Section II.2.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.2 and Appendix B.
 -/
 
@@ -82,8 +89,8 @@ namespace AlgebraicGeometry.twoChartModel
 
 open Divisor
 
-/-- The standard open `D₊(X)` of `Proj` of the section ring of `(z)_∞` is the finite affine
-chart of the two-chart model. -/
+/-- The standard open $`D_+(X)` of {name}`Proj` of the section ring of $`(z)_{\infty}` is the finite
+affine chart of the two-chart model. -/
 noncomputable def sectionRingProjFiniteChartIso (hF : IsFunctionField k F) (z : Fˣ) :
     (Proj.basicOpen (sectionRingGrade (poles hF z))
       (polesSectionOne hF z)).toScheme ≅
@@ -92,9 +99,10 @@ noncomputable def sectionRingProjFiniteChartIso (hF : IsFunctionField k F) (z : 
       (polesSectionOne hF z) (monomialDegreeOne_mem_sectionRingGrade _) (by simp) ≪≫
     Scheme.Spec.mapIso (sectionRingAwayOneEquiv hF z).toRingEquiv.toCommRingCatIso.symm.op
 
-/-- The chart isomorphism `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjFiniteChartIso`
-is Mathlib's isomorphism `D₊(X) ≅ Spec A₍X₎` followed by the map induced by
-`TauCeti.Divisor.sectionRingAwayOneEquiv`. -/
+/-- The chart isomorphism
+{name}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjFiniteChartIso` is Mathlib's
+isomorphism $`D_+(X) \cong \operatorname{Spec} A_(X_)` followed by the map induced by
+{name}`TauCeti.Divisor.sectionRingAwayOneEquiv`. -/
 theorem sectionRingProjFiniteChartIso_hom (hF : IsFunctionField k F) (z : Fˣ) :
     (sectionRingProjFiniteChartIso hF z).hom =
       (Proj.basicOpenIsoSpec (sectionRingGrade (poles hF z)) (polesSectionOne hF z)
@@ -102,8 +110,8 @@ theorem sectionRingProjFiniteChartIso_hom (hF : IsFunctionField k F) (z : Fˣ) :
         Spec.map (CommRingCat.ofHom (sectionRingAwayOneEquiv hF z).symm.toRingHom) := by
   rfl
 
-/-- The standard open `D₊(z X)` of `Proj` of the section ring of `(z)_∞` is the affine chart
-at infinity of the two-chart model. -/
+/-- The standard open $`D_+(z X)` of {name}`Proj` of the section ring of $`(z)_{\infty}` is the
+affine chart at infinity of the two-chart model. -/
 noncomputable def sectionRingProjInfinityChartIso (hF : IsFunctionField k F) (z : Fˣ) :
     (Proj.basicOpen (sectionRingGrade (poles hF z))
       (polesSectionGenerator hF z)).toScheme ≅
@@ -113,9 +121,9 @@ noncomputable def sectionRingProjInfinityChartIso (hF : IsFunctionField k F) (z 
     Scheme.Spec.mapIso (sectionRingAwayGeneratorEquiv hF z).toRingEquiv.toCommRingCatIso.symm.op
 
 /-- The chart isomorphism
-`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjInfinityChartIso` is Mathlib's isomorphism
-`D₊(z X) ≅ Spec A₍z X₎` followed by the map induced by
-`TauCeti.Divisor.sectionRingAwayGeneratorEquiv`. -/
+{name}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjInfinityChartIso` is Mathlib's
+isomorphism $`D_+(z X) \cong \operatorname{Spec} A_(z X_)` followed by the map induced by
+{name}`TauCeti.Divisor.sectionRingAwayGeneratorEquiv`. -/
 theorem sectionRingProjInfinityChartIso_hom (hF : IsFunctionField k F) (z : Fˣ) :
     (sectionRingProjInfinityChartIso hF z).hom =
       (Proj.basicOpenIsoSpec (sectionRingGrade (poles hF z)) (polesSectionGenerator hF z)
@@ -123,7 +131,8 @@ theorem sectionRingProjInfinityChartIso_hom (hF : IsFunctionField k F) (z : Fˣ)
         Spec.map (CommRingCat.ofHom (sectionRingAwayGeneratorEquiv hF z).symm.toRingHom) := by
   rfl
 
-/-- The standard opens `D₊(X)` and `D₊(z X)` cover `Proj` of the section ring of `(z)_∞`. -/
+/-- The standard opens $`D_+(X)` and $`D_+(z X)` cover {name}`Proj` of the section ring of
+$`(z)_{\infty}`. -/
 theorem sectionRingProjChart_cover (hF : IsFunctionField k F) (z : Fˣ) :
     Proj.basicOpen (sectionRingGrade (poles hF z)) (polesSectionOne hF z) ⊔
       Proj.basicOpen (sectionRingGrade (poles hF z)) (polesSectionGenerator hF z) = ⊤ := by
@@ -142,9 +151,10 @@ theorem sectionRingProjChart_cover (hF : IsFunctionField k F) (z : Fˣ) :
 
 /-! ### The global isomorphism -/
 
-/-- The inverse of `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjFiniteChartIso`,
-followed by the inclusion of `D₊(X)`, is Mathlib's chart `Spec A₍X₎ ⟶ Proj` precomposed with the
-map induced by `TauCeti.Divisor.sectionRingAwayOneEquiv`. -/
+/-- The inverse of {name}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjFiniteChartIso`,
+followed by the inclusion of $`D_+(X)`, is Mathlib's chart
+$`\operatorname{Spec} A_(X_) \longrightarrow \operatorname{Proj}` precomposed with the map induced
+by {name}`TauCeti.Divisor.sectionRingAwayOneEquiv`. -/
 theorem sectionRingProjFiniteChartIso_inv_ι (hF : IsFunctionField k F) (z : Fˣ) :
     (sectionRingProjFiniteChartIso hF z).inv ≫
         (Proj.basicOpen (sectionRingGrade (poles hF z)) (polesSectionOne hF z)).ι =
@@ -154,9 +164,10 @@ theorem sectionRingProjFiniteChartIso_inv_ι (hF : IsFunctionField k F) (z : Fˣ
   -- identification, and `Proj.awayι` as the inverse of `Proj.basicOpenIsoSpec` followed by `ι`.
   rfl
 
-/-- The inverse of `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjInfinityChartIso`,
-followed by the inclusion of `D₊(z X)`, is Mathlib's chart `Spec A₍z X₎ ⟶ Proj` precomposed with
-the map induced by `TauCeti.Divisor.sectionRingAwayGeneratorEquiv`. -/
+/-- The inverse of {name}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjInfinityChartIso`,
+followed by the inclusion of $`D_+(z X)`, is Mathlib's chart
+$`\operatorname{Spec} A_(z X_) \longrightarrow \operatorname{Proj}` precomposed with the map induced
+by {name}`TauCeti.Divisor.sectionRingAwayGeneratorEquiv`. -/
 theorem sectionRingProjInfinityChartIso_inv_ι (hF : IsFunctionField k F) (z : Fˣ) :
     (sectionRingProjInfinityChartIso hF z).inv ≫
         (Proj.basicOpen (sectionRingGrade (poles hF z)) (polesSectionGenerator hF z)).ι =
@@ -166,9 +177,10 @@ theorem sectionRingProjInfinityChartIso_inv_ι (hF : IsFunctionField k F) (z : F
   -- identification, and `Proj.awayι` as the inverse of `Proj.basicOpenIsoSpec` followed by `ι`.
   rfl
 
-/-- Evaluation at `X = 1`, `TauCeti.Divisor.evalOne`, on the section ring of `(z)_∞`, viewed as
-landing in the functions regular wherever `z` is a unit: each `fₙ ∈ L(n (z)_∞)` is regular
-wherever `z` is. These are the homogeneous coordinates of the overlap of the two charts. -/
+/-- Evaluation at $`X = 1`, {name}`TauCeti.Divisor.evalOne`, on the section ring of $`(z)_{\infty}`,
+viewed as landing in the functions regular wherever {lean}`z` is a unit: each
+$`f_n \in L(n (z)_{\infty})` is regular wherever {lean}`z` is. These are the homogeneous coordinates
+of the overlap of the two charts. -/
 private noncomputable def overlapEvalOne (hF : IsFunctionField k F) (z : Fˣ) :
     sectionRing (poles hF z) →ₐ[k]
       holomorphyRing ({P : Place k F | (z : F) ∈ P.integers} ∩
@@ -209,8 +221,8 @@ private theorem isUnit_overlapEvalOne_polesSectionGenerator (hF : IsFunctionFiel
   isUnit_iff_exists_inv.mpr ⟨⟨(z : F)⁻¹, mem_holomorphyRing_iff.mpr fun _ hP ↦ hP.2⟩,
     Subtype.ext (by simp [coe_overlapEvalOne_polesSectionGenerator])⟩
 
-/-- On the overlap, the finite chart `A₍X₎ ≅ 𝒪_z` is read through the homogeneous coordinates
-`overlapEvalOne`. -/
+/-- On the overlap, the finite chart $`A_(X_) \cong \mathcal{O}_z` is read through the homogeneous
+coordinates {name}`overlapEvalOne`. -/
 private theorem finiteChartRestriction_comp_sectionRingAwayOneEquiv (hF : IsFunctionField k F)
     (z : Fˣ) :
     (finiteChartRestriction (k := k) (z : F)).toRingHom.comp
@@ -225,8 +237,8 @@ private theorem finiteChartRestriction_comp_sectionRingAwayOneEquiv (hF : IsFunc
   rw [Away.lift_mk, hu]
   simp [sectionRingAwayOneEquiv_mk hF z r g hg', coe_overlapEvalOne, evalOne_of_mem hg']
 
-/-- On the overlap, the chart at infinity `A₍z X₎ ≅ 𝒪_{z⁻¹}` is read through the homogeneous
-coordinates `overlapEvalOne`. -/
+/-- On the overlap, the chart at infinity $`A_(z X_) \cong \mathcal{O}_{z^{-1}}` is read through the
+homogeneous coordinates {name}`overlapEvalOne`. -/
 private theorem infinityChartRestriction_comp_sectionRingAwayGeneratorEquiv
     (hF : IsFunctionField k F) (z : Fˣ) :
     (infinityChartRestriction (k := k) (z : F)).toRingHom.comp
@@ -244,8 +256,9 @@ private theorem infinityChartRestriction_comp_sectionRingAwayGeneratorEquiv
   rw [Away.lift_mk, MulMemClass.coe_mul, hinv]
   simp [sectionRingAwayGeneratorEquiv_mk hF z r g hg', coe_overlapEvalOne, evalOne_of_mem hg']
 
-/-- The inverses of the two chart isomorphisms agree on the overlap `Spec 𝒪_{z, z⁻¹}` of the
-two-chart model: both give the point of `Proj` with homogeneous coordinates `overlapEvalOne`. -/
+/-- The inverses of the two chart isomorphisms agree on the overlap
+$`\operatorname{Spec} \mathcal{O}_{z, z^{-1}}` of the two-chart model: both give the point of
+{name}`Proj` with homogeneous coordinates {name}`overlapEvalOne`. -/
 private theorem specMap_chartIso_inv_ι_condition (hF : IsFunctionField k F) (z : Fˣ) :
     Spec.map (CommRingCat.ofHom (finiteChartRestriction (k := k) (z : F)).toRingHom) ≫
         (sectionRingProjFiniteChartIso hF z).inv ≫
@@ -259,8 +272,8 @@ private theorem specMap_chartIso_inv_ι_condition (hF : IsFunctionField k F) (z 
     infinityChartRestriction_comp_sectionRingAwayGeneratorEquiv]
   exact Proj.SpecMap_awayLift_awayι_eq _ _ Nat.one_pos _ Nat.one_pos _ _
 
-/-- The morphism from the two-chart model to `Proj` of the section ring of `(z)_∞`, given on
-each chart by the inverse of the corresponding chart isomorphism. -/
+/-- The morphism from the two-chart model to {name}`Proj` of the section ring of $`(z)_{\infty}`,
+given on each chart by the inverse of the corresponding chart isomorphism. -/
 private noncomputable def toSectionRingProj (hF : IsFunctionField k F) (z : Fˣ) :
     twoChartModel hF z.ne_zero ⟶ Proj (sectionRingGrade (poles hF z)) :=
   (isPushout hF z.ne_zero).desc
@@ -296,8 +309,9 @@ private theorem range_ιInfinity_toSectionRingProj (hF : IsFunctionField k F) (z
   exact congrArg SetLike.coe
     ((Scheme.Hom.opensRange_comp_of_isIso _ _).trans (Scheme.Opens.opensRange_ι _))
 
-/-- A point of the chart at infinity which is sent into `D₊(X)` lies in the overlap of the two
-charts: on the chart at infinity, `D₊(X)` is the locus where `X / (z X) = z⁻¹` is invertible. -/
+/-- A point of the chart at infinity which is sent into $`D_+(X)` lies in the overlap of the two
+charts: on the chart at infinity, $`D_+(X)` is the locus where $`X / (z X) = z^{-1}` is invertible.
+-/
 private theorem mem_range_specMap_infinityChartRestriction (hF : IsFunctionField k F) (z : Fˣ)
     {b : Spec (.of (holomorphyRing {P : Place k F | (z : F)⁻¹ ∈ P.integers}))}
     (hb : (ιInfinity hF z.ne_zero ≫ toSectionRingProj hF z) b ∈
@@ -398,18 +412,21 @@ private instance (hF : IsFunctionField k F) (z : Fˣ) : IsIso (toSectionRingProj
     rw [ιInfinity_toSectionRingProj]
     infer_instance
 
-/-- **The two-chart model is `Proj` of the section ring of a pole divisor.** For `z ∈ Fˣ`, the
-scheme glued from `Spec 𝒪_z` and `Spec 𝒪_{z⁻¹}` along `Spec 𝒪_{z, z⁻¹}` is isomorphic to `Proj`
-of the section ring `⨁ₙ L(n (z)_∞)`, compatibly with the chart isomorphisms
-`D₊(X) ≅ Spec 𝒪_z` and `D₊(z X) ≅ Spec 𝒪_{z⁻¹}`
-(`TauCeti.AlgebraicGeometry.twoChartModel.ιFinite_sectionRingProjIso_inv` and
-`TauCeti.AlgebraicGeometry.twoChartModel.ιInfinity_sectionRingProjIso_inv`). -/
+/-- *The two-chart model is {name}`Proj` of the section ring of a pole divisor.* For $`z \in F^x`,
+the scheme glued from $`\operatorname{Spec} \mathcal{O}_z` and
+$`\operatorname{Spec} \mathcal{O}_{z^{-1}}` along $`\operatorname{Spec} \mathcal{O}_{z, z^{-1}}` is
+isomorphic to {name}`Proj` of the section ring $`\bigoplus_n L(n (z)_{\infty})`, compatibly with the
+chart isomorphisms $`D_+(X) \cong \operatorname{Spec} \mathcal{O}_z` and
+$`D_+(z X) \cong \operatorname{Spec} \mathcal{O}_{z^{-1}}`
+({forward}`TauCeti.AlgebraicGeometry.twoChartModel.ιFinite_sectionRingProjIso_inv` and
+{forward}`TauCeti.AlgebraicGeometry.twoChartModel.ιInfinity_sectionRingProjIso_inv`). -/
 noncomputable def sectionRingProjIso (hF : IsFunctionField k F) (z : Fˣ) :
     Proj (sectionRingGrade (poles hF z)) ≅ twoChartModel hF z.ne_zero :=
   (asIso (toSectionRingProj hF z)).symm
 
-/-- On the finite chart, the inverse of `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso`
-is the inverse of the chart isomorphism `D₊(X) ≅ Spec 𝒪_z`. -/
+/-- On the finite chart, the inverse of
+{name}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso` is the inverse of the chart
+isomorphism $`D_+(X) \cong \operatorname{Spec} \mathcal{O}_z`. -/
 @[reassoc (attr := simp)]
 theorem ιFinite_sectionRingProjIso_inv (hF : IsFunctionField k F) (z : Fˣ) :
     ιFinite hF z.ne_zero ≫ (sectionRingProjIso hF z).inv =
@@ -418,8 +435,8 @@ theorem ιFinite_sectionRingProjIso_inv (hF : IsFunctionField k F) (z : Fˣ) :
   ιFinite_toSectionRingProj hF z
 
 /-- On the chart at infinity, the inverse of
-`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso` is the inverse of the chart
-isomorphism `D₊(z X) ≅ Spec 𝒪_{z⁻¹}`. -/
+{name}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso` is the inverse of the chart
+isomorphism $`D_+(z X) \cong \operatorname{Spec} \mathcal{O}_{z^{-1}}`. -/
 @[reassoc (attr := simp)]
 theorem ιInfinity_sectionRingProjIso_inv (hF : IsFunctionField k F) (z : Fˣ) :
     ιInfinity hF z.ne_zero ≫ (sectionRingProjIso hF z).inv =
@@ -427,8 +444,8 @@ theorem ιInfinity_sectionRingProjIso_inv (hF : IsFunctionField k F) (z : Fˣ) :
         (Proj.basicOpen (sectionRingGrade (poles hF z)) (polesSectionGenerator hF z)).ι :=
   ιInfinity_toSectionRingProj hF z
 
-/-- On `D₊(X)`, `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso` is the chart
-isomorphism `D₊(X) ≅ Spec 𝒪_z` followed by the finite chart. -/
+/-- On $`D_+(X)`, {name}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso` is the chart
+isomorphism $`D_+(X) \cong \operatorname{Spec} \mathcal{O}_z` followed by the finite chart. -/
 @[reassoc (attr := simp)]
 theorem basicOpen_polesSectionOne_ι_sectionRingProjIso_hom (hF : IsFunctionField k F) (z : Fˣ) :
     (Proj.basicOpen (sectionRingGrade (poles hF z)) (polesSectionOne hF z)).ι ≫
@@ -437,8 +454,9 @@ theorem basicOpen_polesSectionOne_ι_sectionRingProjIso_hom (hF : IsFunctionFiel
   rw [← Iso.inv_comp_eq, ← Category.assoc, ← ιFinite_sectionRingProjIso_inv, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 
-/-- On `D₊(z X)`, `TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso` is the chart
-isomorphism `D₊(z X) ≅ Spec 𝒪_{z⁻¹}` followed by the chart at infinity. -/
+/-- On $`D_+(z X)`, {name}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso` is the chart
+isomorphism $`D_+(z X) \cong \operatorname{Spec} \mathcal{O}_{z^{-1}}` followed by the chart at
+infinity. -/
 @[reassoc (attr := simp)]
 theorem basicOpen_polesSectionGenerator_ι_sectionRingProjIso_hom (hF : IsFunctionField k F)
     (z : Fˣ) :
@@ -448,9 +466,10 @@ theorem basicOpen_polesSectionGenerator_ι_sectionRingProjIso_hom (hF : IsFuncti
   rw [← Iso.inv_comp_eq, ← Category.assoc, ← ιInfinity_sectionRingProjIso_inv, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 
-/-- **The isomorphism with `Proj` lies over `k`**: under
-`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso`, the structure morphism of the
-two-chart model to `Spec k` is the coefficient morphism of `Proj` of the section ring. -/
+/-- *The isomorphism with {name}`Proj` lies over {lean}`k`*: under
+{name}`TauCeti.AlgebraicGeometry.twoChartModel.sectionRingProjIso`, the structure morphism of the
+two-chart model to $`\operatorname{Spec} k` is the coefficient morphism of {name}`Proj` of the
+section ring. -/
 @[reassoc (attr := simp)]
 theorem sectionRingProjIso_hom_over (hF : IsFunctionField k F) (z : Fˣ) :
     (sectionRingProjIso hF z).hom ≫ (twoChartModel hF z.ne_zero ↘ Spec (.of k)) =

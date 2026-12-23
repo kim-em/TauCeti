@@ -10,19 +10,28 @@ public import TauCeti.AlgebraicGeometry.Blowup.Pullback
 import TauCeti.AlgebraicGeometry.Curves.Genus.BaseChange
 import TauCeti.AlgebraicGeometry.Geometrically.Irreducible
 import TauCeti.AlgebraicGeometry.Scheme.ConstantOnClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual graphs under field extension
 
-`CategoryTheory.IsPullback.dualGraphIso` identifies the unmarked dual graphs of a prestable curve
-over an algebraically closed field `K` and its scalar extension to a separably closed field `L`,
-using `IdealSheafData.isPullback_blowupMapOfEq_of_flat` for the node blowup
-(`CategoryTheory.IsPullback.isPullback_blowupMapOfEq_singularLocus`) and flat base change for `H¹`.
-`CategoryTheory.IsPullback.dualGraphIsoOfMarking` is the same isomorphism between the dual graphs
-with markings, when `g` carries the marked points of `Y` to those of `X`.
-The componentwise invariance in `Scheme.isRationalTail_iff_of_isPullback` and
-`Scheme.isRationalBridge_iff_of_isPullback` uses `DualGraph.Iso.isRationalTail_vertexEquiv_iff`
-and `DualGraph.Iso.isRationalBridge_vertexEquiv_iff`.
+{forward}`CategoryTheory.IsPullback.dualGraphIso` identifies the unmarked dual graphs of a prestable
+curve over an algebraically closed field $`K` and its scalar extension to a separably closed field
+$`L`, using
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.isPullback_blowupMapOfEq_of_flat)}`IdealSheafData.isPullback_blowupMapOfEq_of_flat`
+for the node blowup ({forward}`CategoryTheory.IsPullback.isPullback_blowupMapOfEq_singularLocus`)
+and flat base change for $`H^1`. {forward}`CategoryTheory.IsPullback.dualGraphIsoOfMarking` is the
+same isomorphism between the dual graphs with markings, when $`g` carries the marked points of $`Y`
+to those of $`X`. The componentwise invariance in
+{forward (full := AlgebraicGeometry.Scheme.isRationalTail_iff_of_isPullback)}`Scheme.isRationalTail_iff_of_isPullback`
+and
+{forward (full := AlgebraicGeometry.Scheme.isRationalBridge_iff_of_isPullback)}`Scheme.isRationalBridge_iff_of_isPullback`
+uses
+{name (full := TauCeti.DualGraph.Iso.isRationalTail_vertexEquiv_iff)}`DualGraph.Iso.isRationalTail_vertexEquiv_iff`
+and
+{name (full := TauCeti.DualGraph.Iso.isRationalBridge_vertexEquiv_iff)}`DualGraph.Iso.isRationalBridge_vertexEquiv_iff`.
 -/
 
 public section
@@ -172,7 +181,7 @@ end
 include H in
 omit [IsSepClosed L] in
 /-- A scalar-extension pullback square of curves induces a pullback square of the blowups along
-their singular loci: the blowup commutes with the flat base change `g`. -/
+their singular loci: the blowup commutes with the flat base change {lean}`g`. -/
 theorem _root_.CategoryTheory.IsPullback.isPullback_blowupMapOfEq_singularLocus :
     IsPullback (Y.singularLocus L).blowupToBase
       ((X.singularLocus K).blowupMapOfEq (singularLocus_eq_comap_of_isPullback H))
@@ -186,9 +195,9 @@ theorem _root_.CategoryTheory.IsPullback.isPullback_blowupMapOfEq_singularLocus 
 
 variable [IsAlgClosed K]
 
-/-- From an algebraically closed field `K` to a separably closed extension `L`, a scalar-extension
-pullback of prestable curves identifies their unmarked dual graphs. The canonical map of blowups
-identifies vertices by preimage, and `g` identifies nodes by image. -/
+/-- From an algebraically closed field {lean}`K` to a separably closed extension {lean}`L`, a
+scalar-extension pullback of prestable curves identifies their unmarked dual graphs. The canonical
+map of blowups identifies vertices by preimage, and {lean}`g` identifies nodes by image. -/
 def _root_.CategoryTheory.IsPullback.dualGraphIso :
     (Y.dualGraph (K := L) Empty.elim).Iso (X.dualGraph (K := K) Empty.elim) where
   vertexEquiv := vertexEquivOfIsPullback H H.isPullback_blowupMapOfEq_singularLocus
@@ -205,7 +214,8 @@ def _root_.CategoryTheory.IsPullback.dualGraphIso :
           (Y.dualGraph_genus Empty.elim w).symm
   vertexEquiv_marking i := i.elim
 
-/-- The edge map of `dualGraphIso` sends a node to its image under `g`. -/
+/-- The edge map of {name (full := CategoryTheory.IsPullback.dualGraphIso)}`dualGraphIso` sends a
+node to its image under {lean}`g`. -/
 @[simp]
 theorem _root_.CategoryTheory.IsPullback.dualGraphIso_edgeEquiv_apply
     (y : (Y.dualGraph (K := L) Empty.elim).Edge) :
@@ -213,8 +223,8 @@ theorem _root_.CategoryTheory.IsPullback.dualGraphIso_edgeEquiv_apply
       g (Y.dualGraphEdgeEquiv Empty.elim y) :=
   nodeEquivOfIsPullback_apply H y
 
-/-- The vertex map of `dualGraphIso` identifies components of the blowups by
-preimage under the induced map of blowups. -/
+/-- The vertex map of {name (full := CategoryTheory.IsPullback.dualGraphIso)}`dualGraphIso`
+identifies components of the blowups by preimage under the induced map of blowups. -/
 @[simp]
 theorem _root_.CategoryTheory.IsPullback.dualGraphIso_vertexEquiv_coe
     (w : (Y.dualGraph (K := L) Empty.elim).Vertex) :
@@ -228,20 +238,23 @@ section Marking
 variable {ι : Type*} (pY : ι → (Y ↘ Spec (.of L)).smoothLocus)
   (pX : ι → (X ↘ Spec (.of K)).smoothLocus)
 
-/-- The vertex map of `dualGraphIso`, between the dual graphs with markings `pY` and `pX`. -/
+/-- The vertex map of {name (full := CategoryTheory.IsPullback.dualGraphIso)}`dualGraphIso`, between
+the dual graphs with markings {lean}`pY` and {lean}`pX`. -/
 private def markedVertexEquiv : (Y.dualGraph pY).Vertex ≃ (X.dualGraph pX).Vertex :=
   (Y.dualGraphVertexEquiv pY).trans <| (Y.dualGraphVertexEquiv (K := L) Empty.elim).symm.trans <|
     H.dualGraphIso.vertexEquiv.trans <|
       (X.dualGraphVertexEquiv (K := K) Empty.elim).trans (X.dualGraphVertexEquiv pX).symm
 
-/-- The edge map of `dualGraphIso`, between the dual graphs with markings `pY` and `pX`. -/
+/-- The edge map of {name (full := CategoryTheory.IsPullback.dualGraphIso)}`dualGraphIso`, between
+the dual graphs with markings {lean}`pY` and {lean}`pX`. -/
 private def markedEdgeEquiv : (Y.dualGraph pY).Edge ≃ (X.dualGraph pX).Edge :=
   (Y.dualGraphEdgeEquiv pY).trans <| (Y.dualGraphEdgeEquiv (K := L) Empty.elim).symm.trans <|
     H.dualGraphIso.edgeEquiv.trans <|
       (X.dualGraphEdgeEquiv (K := K) Empty.elim).trans (X.dualGraphEdgeEquiv pX).symm
 
-/-- The edge map `markedEdgeEquiv` carries the ends of an edge to the ends of its image under
-`markedVertexEquiv`, after mapping the vertices of `X` to the components of its blowup. -/
+/-- The edge map {name}`markedEdgeEquiv` carries the ends of an edge to the ends of its image under
+{name}`markedVertexEquiv`, after mapping the vertices of {lean}`X` to the components of its blowup.
+-/
 private theorem map_ends_markedEdgeEquiv (e : (Y.dualGraph pY).Edge) :
     ((X.dualGraph pX).ends (markedEdgeEquiv H pY pX e)).map (X.dualGraphVertexEquiv pX) =
       ((Y.dualGraph pY).ends e).map
@@ -269,7 +282,7 @@ private theorem map_ends_markedEdgeEquiv (e : (Y.dualGraph pY).Edge) :
   funext v
   simp only [Function.comp_apply, Equiv.symm_apply_apply]
 
-/-- The vertex map `markedVertexEquiv` preserves genera. -/
+/-- The vertex map {name}`markedVertexEquiv` preserves genera. -/
 private theorem genus_markedVertexEquiv (w : (Y.dualGraph pY).Vertex) :
     (X.dualGraph pX).genus (markedVertexEquiv H pY pX w) = (Y.dualGraph pY).genus w := by
   have h := H.dualGraphIso.genus_vertexEquiv
@@ -284,8 +297,8 @@ private theorem genus_markedVertexEquiv (w : (Y.dualGraph pY).Vertex) :
   exact (congrArg (fun a ↦ (X.blowupComponent a).toScheme.genus K) hv).trans <| h.trans <|
     congrArg (fun a ↦ (Y.blowupComponent a).toScheme.genus L) (Equiv.apply_symm_apply _ _)
 
-/-- When `g` carries the marked points of `Y` to those of `X`, the vertex map `markedVertexEquiv`
-carries the markings of `Y` to those of `X`. -/
+/-- When {lean}`g` carries the marked points of {lean}`Y` to those of {lean}`X`, the vertex map
+{name}`markedVertexEquiv` carries the markings of {lean}`Y` to those of {lean}`X`. -/
 private theorem markedVertexEquiv_marking (hp : ∀ i, g (pY i) = pX i) (i : ι) :
     X.dualGraphVertexEquiv pX ((X.dualGraph pX).marking i) =
       X.dualGraphVertexEquiv pX (markedVertexEquiv H pY pX ((Y.dualGraph pY).marking i)) := by
@@ -304,9 +317,11 @@ private theorem markedVertexEquiv_marking (hp : ∀ i, g (pY i) = pX i) (i : ι)
   simp only [markedVertexEquiv, Equiv.trans_apply, Equiv.apply_symm_apply]
   exact (X.dualGraphVertexEquiv_marking_eq_iff pX i hb _).2 hcw
 
-/-- The isomorphism `dualGraphIso` with markings: when `g` carries the marked points `pY i` of `Y`
-to the marked points `pX i` of `X`, it carries the component through the point over `pY i` to the
-component through the point over `pX i`, so it is an isomorphism of marked dual graphs. -/
+/-- The isomorphism {name (full := CategoryTheory.IsPullback.dualGraphIso)}`dualGraphIso` with
+markings: when {lean}`g` carries the marked points $`\operatorname{pY}(i)` of {lean}`Y` to the
+marked points $`\operatorname{pX}(i)` of {lean}`X`, it carries the component through the point over
+$`\operatorname{pY}(i)` to the component through the point over $`\operatorname{pX}(i)`, so it is an
+isomorphism of marked dual graphs. -/
 def _root_.CategoryTheory.IsPullback.dualGraphIsoOfMarking (hp : ∀ i, g (pY i) = pX i) :
     (Y.dualGraph pY).Iso (X.dualGraph pX) :=
   DualGraph.Iso.ofInjective
@@ -315,8 +330,9 @@ def _root_.CategoryTheory.IsPullback.dualGraphIsoOfMarking (hp : ∀ i, g (pY i)
     (markedEdgeEquiv H pY pX) (map_ends_markedEdgeEquiv H pY pX)
     (genus_markedVertexEquiv H pY pX) (markedVertexEquiv_marking H pY pX hp)
 
-/-- The vertex map of `dualGraphIsoOfMarking` identifies components of the blowups by preimage
-under the induced map of blowups. -/
+/-- The vertex map of
+{name (full := CategoryTheory.IsPullback.dualGraphIsoOfMarking)}`dualGraphIsoOfMarking` identifies
+components of the blowups by preimage under the induced map of blowups. -/
 @[simp]
 theorem _root_.CategoryTheory.IsPullback.dualGraphIsoOfMarking_vertexEquiv_coe
     (hp : ∀ i, g (pY i) = pX i) (w : (Y.dualGraph pY).Vertex) :
@@ -329,7 +345,9 @@ theorem _root_.CategoryTheory.IsPullback.dualGraphIsoOfMarking_vertexEquiv_coe
   simpa only [IsPullback.dualGraphIsoOfMarking, DualGraph.Iso.ofInjective_vertexEquiv,
     markedVertexEquiv, Equiv.trans_apply, Equiv.apply_symm_apply] using h
 
-/-- The edge map of `dualGraphIsoOfMarking` sends a node to its image under `g`. -/
+/-- The edge map of
+{name (full := CategoryTheory.IsPullback.dualGraphIsoOfMarking)}`dualGraphIsoOfMarking` sends a node
+to its image under {lean}`g`. -/
 @[simp]
 theorem _root_.CategoryTheory.IsPullback.dualGraphIsoOfMarking_edgeEquiv_apply
     (hp : ∀ i, g (pY i) = pX i) (y : (Y.dualGraph pY).Edge) :

@@ -9,41 +9,49 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.EulerCharacteristic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.MulSequence
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Invertible
 public import TauCeti.AlgebraicGeometry.LineBundle.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology on a sum of divisors
 
-Let `X` be a scheme over a field `k`, let `J` be the ideal sheaf of an effective Cartier divisor
-`D` and `I` an ideal sheaf, for instance that of a second effective Cartier divisor `E`, so that
-`V(I * J)` is the possibly nonreduced divisor `D + E`. Twisting the exact sequence
-`0 ⟶ J ⊗ ι_* 𝒪_{V(I)} ⟶ ι_* 𝒪_{V(I * J)} ⟶ ι_* 𝒪_{V(J)} ⟶ 0`
-(`Scheme.IdealSheafData.shortExact_mulSequence`) by a vector bundle `F` on `X` and applying the
-projection formula identifies its terms with the direct images of the restrictions of `F ⊗ J`,
-`F` and `F` to `V(I)`, `V(I * J)` and `V(J)`; here `F ⊗ J` is a vector bundle because `J` is
-invertible. So, degree by degree, if the restrictions of `F` to `V(J)` and of `F ⊗ J` to `V(I)`
-have finite-dimensional `H^i` then so does the restriction of `F` to `V(I * J)`
-(`FiniteLocallyFreeSheaf.finiteDimensional_cohomology_pullback_subschemeι_mul`).
+Let $`X` be a scheme over a field $`k`, let $`J` be the ideal sheaf of an effective Cartier divisor
+$`D` and $`I` an ideal sheaf, for instance that of a second effective Cartier divisor $`E`, so that
+$`V(I \cdot J)` is the possibly nonreduced divisor $`D + E`. Twisting the exact sequence
+$`0 \to J \otimes \iota_* \mathcal{O}_{V(I)} \to \iota_* \mathcal{O}_{V(I \cdot J)} \to \iota_* \mathcal{O}_{V(J)} \to 0`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mulSequence)}`Scheme.IdealSheafData.shortExact_mulSequence`)
+by a vector bundle $`F` on $`X` and applying the projection formula identifies its terms with the
+direct images of the restrictions of $`F \otimes J`, $`F` and $`F` to $`V(I)`, $`V(I \cdot J)` and
+$`V(J)`; here $`F \otimes J` is a vector bundle because $`J` is invertible. So, degree by degree, if
+the restrictions of $`F` to $`V(J)` and of $`F \otimes J` to $`V(I)` have finite-dimensional $`H^i`
+then so does the restriction of $`F` to $`V(I \cdot J)`
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.finiteDimensional_cohomology_pullback_subschemeι_mul)}`FiniteLocallyFreeSheaf.finiteDimensional_cohomology_pullback_subschemeι_mul`).
 
-If these restrictions have finite-dimensional `H^i` for all `i < n`, and `Hⁿ` of the restriction
-of `F ⊗ J` to `V(I)` vanishes, then the Euler characteristics truncated at `n` satisfy
+If these restrictions have finite-dimensional $`H^i` for all $`i < n`, and $`H^n` of the restriction
+of $`F \otimes J` to $`V(I)` vanishes, then the Euler characteristics truncated at $`n` satisfy
 
-  `χ(F|_{V(I * J)}) = χ(F|_{V(J)}) + χ((F ⊗ J)|_{V(I)})`
+  $`\chi(F|_{V(I \cdot J)}) = \chi(F|_{V(J)}) + \chi((F \otimes J)|_{V(I)})`
 
-(`FiniteLocallyFreeSheaf.eulerCharBelow_pullback_subschemeι_mul`). For curves this is used with
-`n = 2`, where `χ = dim H⁰ - dim H¹`. The line-bundle cases, with `F ⊗ J` written as the tensor
-product of line bundles, are `InvertibleSheaf.finiteDimensional_cohomology_pullback_subschemeι_mul`
-and `InvertibleSheaf.eulerCharBelow_pullback_subschemeι_mul`.
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.eulerCharBelow_pullback_subschemeι_mul)}`FiniteLocallyFreeSheaf.eulerCharBelow_pullback_subschemeι_mul`).
+For curves this is used with $`n = 2`, where $`\chi = \dim H^0 - \dim H^1`. The line-bundle cases,
+with $`F \otimes J` written as the tensor product of line bundles, are
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.finiteDimensional_cohomology_pullback_subschemeι_mul)}`InvertibleSheaf.finiteDimensional_cohomology_pullback_subschemeι_mul`
+and
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerCharBelow_pullback_subschemeι_mul)}`InvertibleSheaf.eulerCharBelow_pullback_subschemeι_mul`.
 
-When `X` lies over a commutative ring `R` rather than a field, the same sequence gives the same
-relations between the `R`-lengths of the cohomology groups, with no finiteness hypotheses:
-`FiniteLocallyFreeSheaf.length_cohomology_pullback_subschemeι_mul_le` bounds the length of
-`Hⁱ(F|_{V(I * J)})`, and `FiniteLocallyFreeSheaf.length_cohomology_pullback_subschemeι_mul` is the
-additivity of `χ = ℓ H⁰ - ℓ H¹` written without subtraction, given the vanishing of `H²` of the
-restriction of `F ⊗ J` to `V(I)`; the line-bundle cases are
-`InvertibleSheaf.length_cohomology_pullback_subschemeι_mul_le` and
-`InvertibleSheaf.length_cohomology_pullback_subschemeι_mul`. This is the form needed for divisors
-inside the special fibre of a scheme over a local ring, which are schemes over the residue field
-although `X` is not.
+When $`X` lies over a commutative ring $`R` rather than a field, the same sequence gives the same
+relations between the $`R`-lengths of the cohomology groups, with no finiteness hypotheses:
+{forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.length_cohomology_pullback_subschemeι_mul_le)}`FiniteLocallyFreeSheaf.length_cohomology_pullback_subschemeι_mul_le`
+bounds the length of $`H^i(F|_{V(I \cdot J)})`, and
+{forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.length_cohomology_pullback_subschemeι_mul)}`FiniteLocallyFreeSheaf.length_cohomology_pullback_subschemeι_mul`
+is the additivity of $`\chi = \mathcal{l} H^0 - \mathcal{l} H^1` written without subtraction, given
+the vanishing of $`H^2` of the restriction of $`F \otimes J` to $`V(I)`; the line-bundle cases are
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.length_cohomology_pullback_subschemeι_mul_le)}`InvertibleSheaf.length_cohomology_pullback_subschemeι_mul_le`
+and
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.length_cohomology_pullback_subschemeι_mul)}`InvertibleSheaf.length_cohomology_pullback_subschemeι_mul`.
+This is the form needed for divisors inside the special fibre of a scheme over a local ring, which
+are schemes over the residue field although $`X` is not.
 
 ## References
 
@@ -82,7 +90,7 @@ namespace FiniteLocallyFreeSheaf
 variable (F : FiniteLocallyFreeSheaf X) (I : X.IdealSheafData) {J : X.IdealSheafData}
   (hJ : J.IsEffectiveCartier)
 
-/-- The exact sequence of the product `I * J` of ideal sheaves, twisted by `F`. -/
+/-- The exact sequence of the product $`I \cdot J` of ideal sheaves, twisted by {lean}`F`. -/
 private abbrev twistedMulSequence (J : X.IdealSheafData) : ShortComplex X.Modules :=
   (mulSequence I J).map (tensorLeft F.obj)
 
@@ -90,7 +98,8 @@ private lemma shortExact_twistedMulSequence (J : X.IdealSheafData) :
     (twistedMulSequence F I J).ShortExact :=
   Scheme.Modules.shortExact_map_tensorLeft F.obj (shortExact_mulSequence I J)
 
-/-- The first term of the twisted sequence is `(F ⊗ J) ⊗ ι_* 𝒪_{V(I)}`. -/
+/-- The first term of the twisted sequence is $`(F \otimes J) \otimes \iota_* \mathcal{O}_{V(I)}`.
+-/
 private def twistedMulSequenceX₁Iso : (twistedMulSequence F I J).X₁ ≅
     (F ⊗ (InvertibleSheaf.toFiniteLocallyFree X).obj hJ.toInvertibleSheaf).obj ⊗
       I.pushforwardSubscheme :=
@@ -110,9 +119,10 @@ private lemma finiteDimensional_cohomology_twistedMulSequence_X₂ {i : ℕ}
     (J.finiteDimensional_cohomology_tensor_pushforwardSubscheme_iff k F i).mpr hJF
   exact finite_cohomology_X₂ k X (shortExact_twistedMulSequence F I J) i
 
-/-- **Finiteness of cohomology on a sum of divisors.** Let `J` be the ideal sheaf of an effective
-Cartier divisor and `F` a vector bundle. If the restrictions of `F` to `V(J)` and of `F ⊗ J` to
-`V(I)` have finite-dimensional `H^i`, then so does the restriction of `F` to `V(I * J)`. -/
+/-- *Finiteness of cohomology on a sum of divisors.* Let {lean}`J` be the ideal sheaf of an
+effective Cartier divisor and {lean}`F` a vector bundle. If the restrictions of {lean}`F` to $`V(J)`
+and of $`F \otimes J` to $`V(I)` have finite-dimensional $`H^i`, then so does the restriction of
+{lean}`F` to $`V(I \cdot J)`. -/
 theorem finiteDimensional_cohomology_pullback_subschemeι_mul {i : ℕ}
     (hI : FiniteDimensional k (Cohomology ((FiniteLocallyFreeSheaf.pullback I.subschemeι).obj
       (F ⊗ (InvertibleSheaf.toFiniteLocallyFree X).obj hJ.toInvertibleSheaf)).obj i))
@@ -123,11 +133,12 @@ theorem finiteDimensional_cohomology_pullback_subschemeι_mul {i : ℕ}
   ((I * J).finiteDimensional_cohomology_tensor_pushforwardSubscheme_iff k F i).mp
     (finiteDimensional_cohomology_twistedMulSequence_X₂ k F I hJ hI hJF)
 
-/-- **Euler characteristics on a sum of divisors.** Let `J` be the ideal sheaf of an effective
-Cartier divisor on a scheme `X` over `k`, `I` an ideal sheaf and `F` a vector bundle. If the
-restrictions of `F` to `V(J)` and of `F ⊗ J` to `V(I)` have finite-dimensional `H^i` for `i < n`,
-and `Hⁿ` of the restriction of `F ⊗ J` to `V(I)` vanishes, then the Euler characteristics
-truncated at `n` satisfy `χ(F|_{V(I * J)}) = χ(F|_{V(J)}) + χ((F ⊗ J)|_{V(I)})`. -/
+/-- *Euler characteristics on a sum of divisors.* Let {lean}`J` be the ideal sheaf of an effective
+Cartier divisor on a scheme {lean}`X` over {lean}`k`, {lean}`I` an ideal sheaf and {lean}`F` a
+vector bundle. If the restrictions of {lean}`F` to $`V(J)` and of $`F \otimes J` to $`V(I)` have
+finite-dimensional $`H^i` for $`i < n`, and $`H^n` of the restriction of $`F \otimes J` to $`V(I)`
+vanishes, then the Euler characteristics truncated at {lean}`n` satisfy
+$`\chi(F|_{V(I \cdot J)}) = \chi(F|_{V(J)}) + \chi((F \otimes J)|_{V(I)})`. -/
 theorem eulerCharBelow_pullback_subschemeι_mul (n : ℕ)
     (hI : ∀ i < n, FiniteDimensional k (Cohomology ((FiniteLocallyFreeSheaf.pullback
       I.subschemeι).obj (F ⊗ (InvertibleSheaf.toFiniteLocallyFree X).obj hJ.toInvertibleSheaf)).obj
@@ -167,8 +178,8 @@ section Length
 
 variable (R : Type u) [CommRing R] [X.Over (Spec (.of R))]
 
-/-- The first term of the twisted sequence has the cohomology, as an `R`-module, of the
-restriction of `F ⊗ J` to `V(I)`. -/
+/-- The first term of the twisted sequence has the cohomology, as an {lean}`R`-module, of the
+restriction of $`F \otimes J` to $`V(I)`. -/
 private lemma length_cohomology_twistedMulSequence_X₁ (i : ℕ) :
     Module.length R (Cohomology (twistedMulSequence F I J).X₁ i) =
       Module.length R (Cohomology ((FiniteLocallyFreeSheaf.pullback I.subschemeι).obj
@@ -177,8 +188,8 @@ private lemma length_cohomology_twistedMulSequence_X₁ (i : ℕ) :
     I.tensorPushforwardSubschemeIso _) i).trans
       (I.subschemeι.cohomologyPushforwardBaseLinearEquiv R _ i)).length_eq
 
-/-- `F ⊗ ι_* 𝒪_{V(K)}` has the cohomology, as an `R`-module, of the restriction of `F` to
-`V(K)`. -/
+/-- $`F \otimes \iota_* \mathcal{O}_{V(K)}` has the cohomology, as an {lean}`R`-module, of the
+restriction of {lean}`F` to $`V(K)`. -/
 private lemma length_cohomology_tensor_pushforwardSubscheme (K : X.IdealSheafData) (i : ℕ) :
     Module.length R (Cohomology (F.obj ⊗ K.pushforwardSubscheme) i) =
       Module.length R
@@ -186,26 +197,28 @@ private lemma length_cohomology_tensor_pushforwardSubscheme (K : X.IdealSheafDat
   ((cohomologyBaseLinearEquivOfIso R (K.tensorPushforwardSubschemeIso F) i).trans
     (K.subschemeι.cohomologyPushforwardBaseLinearEquiv R _ i)).length_eq
 
-/-- The middle term of the twisted sequence has the cohomology, as an `R`-module, of the
-restriction of `F` to `V(I * J)`. The term unfolds to `F ⊗ ι_* 𝒪_{V(I * J)}`. -/
+/-- The middle term of the twisted sequence has the cohomology, as an {lean}`R`-module, of the
+restriction of {lean}`F` to $`V(I \cdot J)`. The term unfolds to
+$`F \otimes \iota_* \mathcal{O}_{V(I \cdot J)}`. -/
 private lemma length_cohomology_twistedMulSequence_X₂ (i : ℕ) :
     Module.length R (Cohomology (twistedMulSequence F I J).X₂ i) =
       Module.length R
         (Cohomology ((FiniteLocallyFreeSheaf.pullback (I * J).subschemeι).obj F).obj i) :=
   length_cohomology_tensor_pushforwardSubscheme F R (I * J) i
 
-/-- The last term of the twisted sequence has the cohomology, as an `R`-module, of the
-restriction of `F` to `V(J)`. The term unfolds to `F ⊗ ι_* 𝒪_{V(J)}`. -/
+/-- The last term of the twisted sequence has the cohomology, as an {lean}`R`-module, of the
+restriction of {lean}`F` to $`V(J)`. The term unfolds to $`F \otimes \iota_* \mathcal{O}_{V(J)}`. -/
 private lemma length_cohomology_twistedMulSequence_X₃ (i : ℕ) :
     Module.length R (Cohomology (twistedMulSequence F I J).X₃ i) =
       Module.length R
         (Cohomology ((FiniteLocallyFreeSheaf.pullback J.subschemeι).obj F).obj i) :=
   length_cohomology_tensor_pushforwardSubscheme F R J i
 
-/-- **Lengths of cohomology on a sum of divisors.** Let `X` be a scheme over a commutative ring
-`R`, `J` the ideal sheaf of an effective Cartier divisor, `I` an ideal sheaf and `F` a vector
-bundle. Then the `R`-length of `Hⁱ` of the restriction of `F` to `V(I * J)` is at most the sum of
-those of the restrictions of `F ⊗ J` to `V(I)` and of `F` to `V(J)`. -/
+/-- *Lengths of cohomology on a sum of divisors.* Let {lean}`X` be a scheme over a commutative ring
+{lean}`R`, {lean}`J` the ideal sheaf of an effective Cartier divisor, {lean}`I` an ideal sheaf and
+{lean}`F` a vector bundle. Then the {lean}`R`-length of $`H^i` of the restriction of {lean}`F` to
+$`V(I \cdot J)` is at most the sum of those of the restrictions of $`F \otimes J` to $`V(I)` and of
+{lean}`F` to $`V(J)`. -/
 theorem length_cohomology_pullback_subschemeι_mul_le (i : ℕ) :
     Module.length R
         (Cohomology ((FiniteLocallyFreeSheaf.pullback (I * J).subschemeι).obj F).obj i) ≤
@@ -217,15 +230,16 @@ theorem length_cohomology_pullback_subschemeι_mul_le (i : ℕ) :
   rwa [length_cohomology_twistedMulSequence_X₁ F I hJ R, length_cohomology_twistedMulSequence_X₂,
     length_cohomology_twistedMulSequence_X₃] at h
 
-/-- **Euler characteristics on a sum of divisors, over a base ring.** Let `X` be a scheme over a
-commutative ring `R`, `J` the ideal sheaf of an effective Cartier divisor, `I` an ideal sheaf and
-`F` a vector bundle, and suppose that `H²` of the restriction of `F ⊗ J` to `V(I)` vanishes. Then
-the `R`-lengths `ℓ` of the cohomology of the restrictions satisfy
-`ℓ H⁰((F ⊗ J)|_{V(I)}) + ℓ H⁰(F|_{V(J)}) + ℓ H¹(F|_{V(I * J)}) =
-  ℓ H⁰(F|_{V(I * J)}) + ℓ H¹((F ⊗ J)|_{V(I)}) + ℓ H¹(F|_{V(J)})`,
-that is, `χ(F|_{V(I * J)}) = χ(F|_{V(J)}) + χ((F ⊗ J)|_{V(I)})` for `χ = ℓ H⁰ - ℓ H¹` when these
-lengths are finite. Unlike `FiniteLocallyFreeSheaf.eulerCharBelow_pullback_subschemeι_mul`, `X`
-need not lie over a field. -/
+/-- *Euler characteristics on a sum of divisors, over a base ring.* Let {lean}`X` be a scheme over a
+commutative ring {lean}`R`, {lean}`J` the ideal sheaf of an effective Cartier divisor, {lean}`I` an
+ideal sheaf and {lean}`F` a vector bundle, and suppose that $`H^2` of the restriction of
+$`F \otimes J` to $`V(I)` vanishes. Then the {lean}`R`-lengths $`\mathcal{l}` of the cohomology of
+the restrictions satisfy
+$`\ell H^0((F \otimes J)|_{V(I)}) + \ell H^0(F|_{V(J)}) + \ell H^1(F|_{V(I \cdot J)}) = \ell H^0(F|_{V(I \cdot J)}) + \ell H^1((F \otimes J)|_{V(I)}) + \ell H^1(F|_{V(J)})`,
+that is, $`\chi(F|_{V(I \cdot J)}) = \chi(F|_{V(J)}) + \chi((F \otimes J)|_{V(I)})` for
+$`\chi = \mathcal{l} H^0 - \mathcal{l} H^1` when these lengths are finite. Unlike
+{name}`FiniteLocallyFreeSheaf.eulerCharBelow_pullback_subschemeι_mul`, {lean}`X` need not lie over a
+field. -/
 theorem length_cohomology_pullback_subschemeι_mul
     (hI₂ : Subsingleton (Cohomology ((FiniteLocallyFreeSheaf.pullback I.subschemeι).obj
       (F ⊗ (InvertibleSheaf.toFiniteLocallyFree X).obj hJ.toInvertibleSheaf)).obj 2)) :
@@ -259,9 +273,10 @@ namespace InvertibleSheaf
 variable (L : InvertibleSheaf X) (I : X.IdealSheafData) {J : X.IdealSheafData}
   (hJ : J.IsEffectiveCartier)
 
-/-- **Finiteness of cohomology on a sum of divisors**, for a line bundle `L`: if the restrictions of
-`L` to `V(J)` and of `L ⊗ J` to `V(I)` have finite-dimensional `H^i`, where `J` is the ideal sheaf
-of an effective Cartier divisor, then so does the restriction of `L` to `V(I * J)`. -/
+/-- *Finiteness of cohomology on a sum of divisors*, for a line bundle {lean}`L`: if the
+restrictions of {lean}`L` to $`V(J)` and of $`L \otimes J` to $`V(I)` have finite-dimensional
+$`H^i`, where {lean}`J` is the ideal sheaf of an effective Cartier divisor, then so does the
+restriction of {lean}`L` to $`V(I \cdot J)`. -/
 theorem finiteDimensional_cohomology_pullback_subschemeι_mul {i : ℕ}
     (hI : FiniteDimensional k
       (Cohomology ((pullback I.subschemeι).obj (L.tensorProduct hJ.toInvertibleSheaf)).obj i))
@@ -274,11 +289,12 @@ theorem finiteDimensional_cohomology_pullback_subschemeι_mul {i : ℕ}
     (by rwa [pullback_toFiniteLocallyFree_obj_obj])
   rwa [pullback_toFiniteLocallyFree_obj_obj] at h
 
-/-- **Euler characteristics on a sum of divisors**, for a line bundle `L`: if the restrictions of
-`L` to `V(J)` and of `L ⊗ J` to `V(I)` have finite-dimensional `H^i` for `i < n`, where `J` is the
-ideal sheaf of an effective Cartier divisor, and `Hⁿ` of the restriction of `L ⊗ J` to `V(I)`
-vanishes, then `χ(L|_{V(I * J)}) = χ(L|_{V(J)}) + χ((L ⊗ J)|_{V(I)})` for the Euler
-characteristics truncated at `n`. -/
+/-- *Euler characteristics on a sum of divisors*, for a line bundle {lean}`L`: if the restrictions
+of {lean}`L` to $`V(J)` and of $`L \otimes J` to $`V(I)` have finite-dimensional $`H^i` for
+$`i < n`, where {lean}`J` is the ideal sheaf of an effective Cartier divisor, and $`H^n` of the
+restriction of $`L \otimes J` to $`V(I)` vanishes, then
+$`\chi(L|_{V(I \cdot J)}) = \chi(L|_{V(J)}) + \chi((L \otimes J)|_{V(I)})` for the Euler
+characteristics truncated at {lean}`n`. -/
 theorem eulerCharBelow_pullback_subschemeι_mul (n : ℕ)
     (hI : ∀ i < n, FiniteDimensional k
       (Cohomology ((pullback I.subschemeι).obj (L.tensorProduct hJ.toInvertibleSheaf)).obj i))
@@ -302,10 +318,10 @@ section Length
 
 variable (R : Type u) [CommRing R] [X.Over (Spec (.of R))]
 
-/-- **Lengths of cohomology on a sum of divisors**, for a line bundle `L` on a scheme over a
-commutative ring `R`: the `R`-length of `Hⁱ` of the restriction of `L` to `V(I * J)` is at most
-the sum of those of the restrictions of `L ⊗ J` to `V(I)` and of `L` to `V(J)`, where `J` is the
-ideal sheaf of an effective Cartier divisor. -/
+/-- *Lengths of cohomology on a sum of divisors*, for a line bundle {lean}`L` on a scheme over a
+commutative ring {lean}`R`: the {lean}`R`-length of $`H^i` of the restriction of {lean}`L` to
+$`V(I \cdot J)` is at most the sum of those of the restrictions of $`L \otimes J` to $`V(I)` and of
+{lean}`L` to $`V(J)`, where {lean}`J` is the ideal sheaf of an effective Cartier divisor. -/
 theorem length_cohomology_pullback_subschemeι_mul_le (i : ℕ) :
     Module.length R (Cohomology ((pullback (I * J).subschemeι).obj L).obj i) ≤
       Module.length R
@@ -317,12 +333,12 @@ theorem length_cohomology_pullback_subschemeι_mul_le (i : ℕ) :
   rwa [(cohomologyBaseLinearEquivOfIso R e i).length_eq, pullback_toFiniteLocallyFree_obj_obj,
     pullback_toFiniteLocallyFree_obj_obj] at h
 
-/-- **Euler characteristics on a sum of divisors, over a base ring**, for a line bundle `L`: if
-`J` is the ideal sheaf of an effective Cartier divisor on a scheme over a commutative ring `R` and
-`H²` of the restriction of `L ⊗ J` to `V(I)` vanishes, then the `R`-lengths `ℓ` of the cohomology
-of the restrictions satisfy
-`ℓ H⁰((L ⊗ J)|_{V(I)}) + ℓ H⁰(L|_{V(J)}) + ℓ H¹(L|_{V(I * J)}) =
-  ℓ H⁰(L|_{V(I * J)}) + ℓ H¹((L ⊗ J)|_{V(I)}) + ℓ H¹(L|_{V(J)})`. -/
+/-- *Euler characteristics on a sum of divisors, over a base ring*, for a line bundle {lean}`L`: if
+{lean}`J` is the ideal sheaf of an effective Cartier divisor on a scheme over a commutative ring
+{lean}`R` and $`H^2` of the restriction of $`L \otimes J` to $`V(I)` vanishes, then the
+{lean}`R`-lengths $`\mathcal{l}` of the cohomology of the restrictions satisfy
+$`\ell H^0((L \otimes J)|_{V(I)}) + \ell H^0(L|_{V(J)}) + \ell H^1(L|_{V(I \cdot J)}) = \ell H^0(L|_{V(I \cdot J)}) + \ell H^1((L \otimes J)|_{V(I)}) + \ell H^1(L|_{V(J)})`.
+-/
 theorem length_cohomology_pullback_subschemeι_mul
     (hI₂ : Subsingleton
       (Cohomology ((pullback I.subschemeι).obj (L.tensorProduct hJ.toInvertibleSheaf)).obj 2)) :

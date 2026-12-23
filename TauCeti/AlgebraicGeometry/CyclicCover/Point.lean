@@ -9,20 +9,26 @@ public import Mathlib.RingTheory.RamificationInertia.Inertia
 public import TauCeti.Algebra.Polynomial.Bivariate.Basic
 public import TauCeti.AlgebraicGeometry.CyclicCover.CoordinateRing
 import TauCeti.RingTheory.RamificationInertia.Bijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points of an affine cyclic cover
 
-For a point `(a, b)` on `y ^ n = f(x)` over a field `K`, `pointIdeal` is the kernel of
-Mathlib's `AdjoinRoot.evalEval`. The criterion `mem_pointIdeal_iff` tests vanishing at
-`(a, b)` without choosing a polynomial representative. This nonzero maximal ideal lies
-over `(X - a)` with residue degree one and is coprime to `(y)` exactly when `b ≠ 0`.
-It is a non-zero-divisor in the semiring of ideals (`pointIdeal_mem_nonZeroDivisors`).
+For a point $`(a, b)` on $`y^n = f(x)` over a field $`K`,
+{forward (full := TauCeti.CyclicCover.pointIdeal)}`pointIdeal` is the kernel of Mathlib's
+{name}`AdjoinRoot.evalEval`. The criterion
+{forward (full := TauCeti.CyclicCover.mem_pointIdeal_iff)}`mem_pointIdeal_iff` tests vanishing at
+$`(a, b)` without choosing a polynomial representative. This nonzero maximal ideal lies over
+$`(X - a)` with residue degree one and is coprime to $`(y)` exactly when $`b \ne 0`. It is a
+non-zero-divisor in the semiring of ideals
+({forward (full := TauCeti.CyclicCover.pointIdeal_mem_nonZeroDivisors)}`pointIdeal_mem_nonZeroDivisors`).
 
-`TauCeti.AlgebraicGeometry.CyclicCover.XSubT` uses these facts to evaluate the x − T
-map on divisors supported on affine `K`-rational points away from `y = 0`. For the map see
-E. F. Schaefer, *Computing a Selmer group of a Jacobian using functions on the curve*,
-Math. Ann. 310 (1998), 447–471, Lemma 2.1 and Proposition 3.3.
+{module -checked}`TauCeti.AlgebraicGeometry.CyclicCover.XSubT` uses these facts to evaluate the x −
+T map on divisors supported on affine $`K`-rational points away from $`y = 0`. For the map see E. F.
+Schaefer, _Computing a Selmer group of a Jacobian using functions on the curve_, Math. Ann. 310
+(1998), 447–471, Lemma 2.1 and Proposition 3.3.
 -/
 
 public section
@@ -34,11 +40,11 @@ namespace TauCeti.CyclicCover
 
 variable {K : Type*} [Field K] {n : ℕ} {f : K[X]} {a b : K} (h : b ^ n = f.eval a)
 
-/-- The ideal of functions on `y ^ n = f(x)` vanishing at the rational point `(a, b)`. -/
+/-- The ideal of functions on $`y^n = f(x)` vanishing at the rational point $`(a, b)`. -/
 noncomputable def pointIdeal : Ideal (CoordinateRing K n f) :=
   RingHom.ker (AdjoinRoot.evalEval (evalEval_X_pow_sub_C_eq_zero h))
 
-/-- The point ideal is the kernel of evaluation at `(a, b)`. -/
+/-- The point ideal is the kernel of evaluation at $`(a, b)`. -/
 theorem pointIdeal_def :
     pointIdeal h = RingHom.ker (AdjoinRoot.evalEval (evalEval_X_pow_sub_C_eq_zero h)) := (rfl)
 
@@ -54,7 +60,7 @@ theorem mk_mem_pointIdeal_iff (g : K[X][X]) :
   rw [mem_pointIdeal_iff, AdjoinRoot.evalEval_mk]
 
 -- Give these cases priority because the general rule runs before mk_C and mk_self.
-/-- A coefficient represents an element of the point ideal iff it vanishes at `a`. -/
+/-- A coefficient represents an element of the point ideal iff it vanishes at {lean}`a`. -/
 @[simp↓ high]
 theorem mk_C_mem_pointIdeal_iff (g : K[X]) :
     mk _ (C g) ∈ pointIdeal h ↔ g.eval a = 0 := by
@@ -66,13 +72,13 @@ theorem mk_self_mem_pointIdeal : mk _ (X ^ n - C f) ∈ pointIdeal h := by
   rw [mk_self]
   exact Ideal.zero_mem _
 
-/-- A polynomial in the first coordinate belongs to the point ideal iff it vanishes at `a`. -/
+/-- A polynomial in the first coordinate belongs to the point ideal iff it vanishes at {lean}`a`. -/
 @[simp↓]
 theorem of_mem_pointIdeal_iff (g : K[X]) :
     of _ g ∈ pointIdeal h ↔ g.eval a = 0 := by
   rw [← mk_C, mk_C_mem_pointIdeal_iff]
 
-/-- The coordinate `y` belongs to the point ideal exactly when `b = 0`. -/
+/-- The coordinate $`y` belongs to the point ideal exactly when $`b = 0`. -/
 @[simp]
 theorem root_mem_pointIdeal_iff : root _ ∈ pointIdeal h ↔ b = 0 := by
   rw [← mk_X, mk_mem_pointIdeal_iff, evalEval_X]
@@ -84,14 +90,14 @@ instance isMaximal_pointIdeal : (pointIdeal h).IsMaximal := by
   apply Function.Surjective.of_comp (g := mk (X ^ n - C f))
   simpa only [Function.comp_def, AdjoinRoot.evalEval_mk] using evalEval_surjective a b
 
-/-- The point ideal is coprime to `(y)` exactly when the second coordinate is nonzero. -/
+/-- The point ideal is coprime to $`(y)` exactly when the second coordinate is nonzero. -/
 @[simp]
 theorem isCoprime_pointIdeal_span_root_iff :
     IsCoprime (pointIdeal h) (Ideal.span {root _}) ↔ b ≠ 0 := by
   rw [Ideal.isCoprime_iff_codisjoint, ← (isMaximal_pointIdeal h).out.not_le_iff_codisjoint,
     Ideal.span_singleton_le_iff_mem, root_mem_pointIdeal_iff]
 
-/-- The point `(a, b)` lies over the point `a` of the affine line. -/
+/-- The point $`(a, b)` lies over the point {lean}`a` of the affine line. -/
 @[simp]
 theorem under_pointIdeal :
     (pointIdeal h).under K[X] = Ideal.span {X - C a} := by

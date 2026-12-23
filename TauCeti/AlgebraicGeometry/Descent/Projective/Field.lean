@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.Descent.Projective.Basic
 
+set_option doc.verso true
+
 /-!
 # Projectivity descends along finite extensions of fields
 

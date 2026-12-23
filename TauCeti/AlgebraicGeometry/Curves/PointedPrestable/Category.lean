@@ -9,80 +9,99 @@ public import TauCeti.AlgebraicGeometry.Curves.PointedPrestable.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Map
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms and isomorphisms of pointed prestable families
 
-A morphism of `n`-pointed prestable families over `S` is a morphism of total spaces over `S`
-that carries the `i`th marking of the source to the `i`th marking of the target. With these
-morphisms the `n`-pointed prestable families over `S` form a category. Its isomorphisms are the
+A morphism of $`n`-pointed prestable families over $`S` is a morphism of total spaces over $`S`
+that carries the $`i`th marking of the source to the $`i`th marking of the target. With these
+morphisms the $`n`-pointed prestable families over $`S` form a category. Its isomorphisms are the
 isomorphisms of pointed curves used to compare families, and the automorphism group of a family
-is the ordinary group `CategoryTheory.Aut P`.
+is the ordinary group {name}`CategoryTheory.Aut` of $`P`.
 
-Forgetting the markings is a faithful functor to schemes over `S` that reflects isomorphisms, so
+Forgetting the markings is a faithful functor to schemes over $`S` that reflects isomorphisms, so
 a morphism of pointed families is an isomorphism exactly when its map of total spaces is one.
 Automorphisms of a pointed family are thereby identified with the automorphisms of its total
-space over `S` that fix every marking.
+space over $`S` that fix every marking.
 
-Base change along `g : T ⟶ S` and reindexing the markings are functors. Base change along the
-identity and along a composite agree with the identity and with iterated base change up to
+Base change along $`g : T \longrightarrow S` and reindexing the markings are functors. Base change
+along the identity and along a composite agree with the identity and with iterated base change up to
 canonical natural isomorphisms, built from the canonical isomorphisms of pullbacks; these are
 specified isomorphisms, not equalities of chosen pullbacks. Base change does not depend on the
-chosen pullback either: a pointed family over `T` whose total space is a fibre product, compatibly
+chosen pullback either: a pointed family over $`T` whose total space is a fibre product, compatibly
 with the markings, is canonically isomorphic to the chosen base change.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.Hom`: morphisms of pointed prestable families.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.toOver`: the functor forgetting the markings.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.isoMk`: an isomorphism of pointed families
-  from an isomorphism of total spaces over `S` preserving the markings.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.autToOver`: the injective homomorphism from
-  the automorphism group of a pointed family to that of its total space over `S`.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackFunctor`: base change as a functor.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackIdIso`,
-  `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackCompIso`: the canonical isomorphisms
-  `X ×_S S ≅ X` and `(X ×_S T) ×_T U ≅ X ×_S U` of pointed families.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackFunctorId`,
-  `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackFunctorComp`: the canonical
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.Hom`: morphisms of pointed prestable
+  families.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.toOver`: the functor forgetting the
+  markings.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isoMk`: an isomorphism of pointed
+  families from an isomorphism of total spaces over $`S` preserving the markings.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.autToOver`: the injective homomorphism
+  from the automorphism group of a pointed family to that of its total space over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackFunctor`: base change as a
+  functor.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackIdIso`,
+  {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackCompIso`: the canonical
+  isomorphisms $`X \times_S S \cong X` and $`(X \times_S T) \times_T U \cong X \times_S U` of
+  pointed families.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackFunctorId`,
+  {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackFunctorComp`: the canonical
   isomorphisms for base change along the identity and along a composite.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.isoPullback`: the canonical isomorphism from
-  a pointed family over `T` presented by a fibre product to the chosen base change.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.reindexFunctor`: reindexing as a functor.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isoPullback`: the canonical isomorphism
+  from a pointed family over $`T` presented by a fibre product to the chosen base change.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.reindexFunctor`: reindexing as a
+  functor.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.isIso_iff_isIso_hom`: a morphism of pointed
-  families is an isomorphism exactly when its map of total spaces is one.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.isProper_hom`: the map of total spaces of a
-  morphism of pointed families is proper.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.Hom.hom_markingPoint`: over a field, a
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isIso_iff_isIso_hom`: a morphism of
+  pointed families is an isomorphism exactly when its map of total spaces is one.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isProper_hom`: the map of total spaces
+  of a morphism of pointed families is proper.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.Hom.hom_markingPoint`: over a field, a
   morphism of pointed prestable families matches the marked points.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.isPullback_pullbackMap_hom`: the base change of
-  a morphism of pointed families is a base change of its map of total spaces, so it stays
-  surjective (`TauCeti.AlgebraicGeometry.PointedPrestableFamily.surjective_pullbackMap_hom`).
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackMap_injective_of_epi`: base change
-  is injective on morphisms when the projection of total spaces is an epimorphism.
-* `TauCeti.AlgebraicGeometry.PointedPrestableFamily.mem_range_autToOver_iff`: an automorphism of
-  the total space over `S` comes from the pointed family exactly when it fixes every marking.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.isPullback_pullbackMap_hom`: the base
+  change of a morphism of pointed families is a base change of its map of total spaces, so it stays
+  surjective
+  ({forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.surjective_pullbackMap_hom`).
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackMap_injective_of_epi`: base
+  change is injective on morphisms when the projection of total spaces is an epimorphism.
+* {forward}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.mem_range_autToOver_iff`: an
+  automorphism of the total space over $`S` comes from the pointed family exactly when it fixes
+  every marking.
 
 ## Implementation notes
 
-The morphisms, the category instance and the isomorphism criterion follow the existing
-category API for models in `TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Basic` and
-`TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Isomorphism`. The functoriality of base
-change follows Mathlib's `CategoryTheory.Over.pullback` and uses its canonical isomorphism
-`CategoryTheory.Limits.pullbackLeftPullbackSndIso`.
+The morphisms, the category instance and the isomorphism criterion follow the existing category API
+for models in {module -checked}`TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Basic` and
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Isomorphism`. The
+functoriality of base change follows Mathlib's {name}`CategoryTheory.Over.pullback` and uses its
+canonical isomorphism {name}`CategoryTheory.Limits.pullbackLeftPullbackSndIso`.
 
-Only the functors `toOver`, `pullbackFunctor` and `reindexFunctor` expose their bodies, so that
-their `simps` lemmas are definitional and the statements about `pullbackFunctor` typecheck.
-`isoMk`, `pullbackMap`, the canonical isomorphisms, `isoPullback` and `autToOver` keep their
+Only the functors
+{forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.toOver)}`toOver`,
+{forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackFunctor)}`pullbackFunctor`
+and
+{forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.reindexFunctor)}`reindexFunctor`
+expose their bodies, so that their {attr}`simps` lemmas are definitional and the statements about
+{forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackFunctor)}`pullbackFunctor`
+typecheck. {forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.isoMk)}`isoMk`,
+{forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackMap)}`pullbackMap`, the
+canonical isomorphisms,
+{forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.isoPullback)}`isoPullback` and
+{forward (full := TauCeti.AlgebraicGeometry.PointedPrestableFamily.autToOver)}`autToOver` keep their
 bodies private and are used through their characteristic lemmas.
 
 ## References
 
 * F. F. Knudsen, *The projectivity of the moduli space of stable curves, II: The stacks
-  `M_{g,n}`*, Math. Scand. 52 (1983), 161–199, Definition 1.1.
+  $`M_{g,n}`*, Math. Scand. 52 (1983), 161–199, Definition 1.1.
 -/
 
 public section
@@ -99,20 +118,20 @@ namespace PointedPrestableFamily
 
 variable {S T U : Scheme.{u}} {m n : ℕ}
 
-/-- A **morphism of `n`-pointed prestable families** over `S`: a morphism of total spaces over
-`S` carrying the `i`th marking of the source to the `i`th marking of the target. -/
+/-- A *morphism of {lean}`n`-pointed prestable families* over {lean}`S`: a morphism of total spaces
+over {lean}`S` carrying the $`i`th marking of the source to the $`i`th marking of the target. -/
 @[ext]
 structure Hom (P Q : PointedPrestableFamily S n) where
   /-- The morphism of total spaces. -/
   hom : P.total ⟶ Q.total
-  /-- The morphism of total spaces lies over `S`. -/
+  /-- The morphism of total spaces lies over {lean}`S`. -/
   hom_comp_toBase : hom ≫ Q.toBase = P.toBase
   /-- The morphism of total spaces carries each marking to the corresponding marking. -/
   marking_comp_hom (i : Fin n) : P.marking i ≫ hom = Q.marking i
 
 attribute [reassoc (attr := simp)] Hom.hom_comp_toBase Hom.marking_comp_hom
 
-/-- The `n`-pointed prestable families over `S` form a category. -/
+/-- The {lean}`n`-pointed prestable families over {lean}`S` form a category. -/
 instance category : Category (PointedPrestableFamily S n) where
   Hom := Hom
   id P := ⟨𝟙 P.total, by simp, by simp⟩
@@ -143,7 +162,7 @@ instance isProper_hom (f : P ⟶ Q) : IsProper f.hom :=
   have : IsProper (f.hom ≫ Q.toBase) := f.hom_comp_toBase ▸ inferInstance
   IsProper.of_comp f.hom Q.toBase
 
-/-- The functor sending a pointed prestable family to its total space over `S`, forgetting the
+/-- The functor sending a pointed prestable family to its total space over {lean}`S`, forgetting the
 markings. -/
 @[expose, simps]
 def toOver : PointedPrestableFamily S n ⥤ Over S where
@@ -153,7 +172,7 @@ def toOver : PointedPrestableFamily S n ⥤ Over S where
 instance : (toOver (S := S) (n := n)).Faithful where
   map_injective h := hom_ext congr(($h).left)
 
-/-- An isomorphism of pointed prestable families from an isomorphism of total spaces over `S`
+/-- An isomorphism of pointed prestable families from an isomorphism of total spaces over {lean}`S`
 carrying each marking to the corresponding marking. -/
 def isoMk (e : P.total ≅ Q.total) (he : e.hom ≫ Q.toBase = P.toBase)
     (hm : ∀ i, P.marking i ≫ e.hom = Q.marking i) : P ≅ Q where
@@ -194,7 +213,7 @@ theorem Hom.hom_markingPoint {K : Type u} [Field K]
   rw [coe_markingPoint, coe_markingPoint, ← Scheme.Hom.comp_apply, Hom.marking_comp_hom]
 
 /-- Forgetting the markings, as a group homomorphism from the automorphisms of a pointed
-prestable family to the automorphisms of its total space over `S`. -/
+prestable family to the automorphisms of its total space over {lean}`S`. -/
 def autToOver (P : PointedPrestableFamily S n) : Aut P →* Aut (Over.mk P.toBase) :=
   toOver.mapAut P
 
@@ -210,7 +229,7 @@ theorem autToOver_injective (P : PointedPrestableFamily S n) :
     Function.Injective (autToOver P) :=
   fun _ _ h ↦ Aut.ext (Iso.ext (toOver.map_injective congr(($h).asIso.hom)))
 
-/-- An automorphism of the total space of a pointed prestable family over `S` comes from an
+/-- An automorphism of the total space of a pointed prestable family over {lean}`S` comes from an
 automorphism of the pointed family exactly when it fixes every marking. -/
 theorem mem_range_autToOver_iff (e : Aut (Over.mk P.toBase)) :
     e ∈ (autToOver P).range ↔ ∀ i, P.marking i ≫ e.asIso.hom.left = P.marking i := by
@@ -220,11 +239,13 @@ theorem mem_range_autToOver_iff (e : Aut (Over.mk P.toBase)) :
     exact e.asIso.hom.marking_comp_hom i
   · exact Aut.ext (Iso.ext (Over.OverMorphism.ext rfl))
 
-/-! The proofs below about base change first unfold `PointedPrestableFamily.pullback`: the total
-space `(P.pullback g).total` is only definitionally, not reducibly, equal to
-`Limits.pullback P.toBase g`, so the pullback API does not apply to it before unfolding. -/
+/-! The proofs below about base change first unfold {name}`PointedPrestableFamily.pullback`: the
+total space {lean}`fun (g : T ⟶ S) => (P.pullback g).total` is only definitionally, not reducibly,
+equal to {lean}`fun (g : T ⟶ S) => Limits.pullback P.toBase g`, so the pullback API does not apply
+to it before unfolding. -/
 
-/-- The base change along `g : T ⟶ S` of a morphism of pointed prestable families over `S`. -/
+/-- The base change along $`g : T \longrightarrow S` of a morphism of pointed prestable families
+over {lean}`S`. -/
 def pullbackMap (g : T ⟶ S) (f : P ⟶ Q) : P.pullback g ⟶ Q.pullback g where
   hom := pullback.map P.toBase g Q.toBase g f.hom (𝟙 T) (𝟙 S) (by simp) (by simp)
   hom_comp_toBase := by
@@ -240,8 +261,8 @@ theorem pullbackMap_hom (g : T ⟶ S) (f : P ⟶ Q) :
       (by simp) (by simp) :=
   (rfl)
 
-/-- The base change of a morphism `f` of pointed prestable families is a base change of its map
-of total spaces: `X ×_S T` is the fibre product of `X` and `Y ×_S T` over `Y`. -/
+/-- The base change of a morphism {lean}`f` of pointed prestable families is a base change of its
+map of total spaces: $`X \times_S T` is the fibre product of $`X` and $`Y \times_S T` over $`Y`. -/
 theorem isPullback_pullbackMap_hom (g : T ⟶ S) (f : P ⟶ Q) :
     IsPullback (pullback.fst P.toBase g) (pullbackMap g f).hom f.hom (pullback.fst Q.toBase g) := by
   rw [pullbackMap_hom]
@@ -257,8 +278,8 @@ instance surjective_pullbackMap_hom (g : T ⟶ S) (f : P ⟶ Q) [Surjective f.ho
     Surjective (pullbackMap g f).hom :=
   MorphismProperty.of_isPullback (P := @Surjective) (isPullback_pullbackMap_hom g f) ‹_›
 
-/-- Base change along `g` is injective on morphisms `P ⟶ Q` when the projection
-`P ×_S T ⟶ P` of total spaces is an epimorphism. -/
+/-- Base change along {lean}`g` is injective on morphisms $`P \longrightarrow Q` when the projection
+$`P \times_S T \longrightarrow P` of total spaces is an epimorphism. -/
 theorem pullbackMap_injective_of_epi (g : T ⟶ S) [Epi (pullback.fst P.toBase g)] :
     Function.Injective (pullbackMap g : (P ⟶ Q) → (P.pullback g ⟶ Q.pullback g)) := by
   intro f f' hff'
@@ -266,8 +287,8 @@ theorem pullbackMap_injective_of_epi (g : T ⟶ S) [Epi (pullback.fst P.toBase g
   rw [← cancel_epi (pullback.fst P.toBase g), (isPullback_pullbackMap_hom g f).w,
     (isPullback_pullbackMap_hom g f').w, hff']
 
-/-- Base change along `g : T ⟶ S` as a functor from pointed prestable families over `S` to
-pointed prestable families over `T`. -/
+/-- Base change along $`g : T \longrightarrow S` as a functor from pointed prestable families over
+{lean}`S` to pointed prestable families over {lean}`T`. -/
 @[expose, simps]
 def pullbackFunctor (g : T ⟶ S) : PointedPrestableFamily S n ⥤ PointedPrestableFamily T n where
   obj P := P.pullback g
@@ -283,8 +304,8 @@ def pullbackFunctor (g : T ⟶ S) : PointedPrestableFamily S n ⥤ PointedPresta
     ext <;> simp
 
 /-- The canonical isomorphism from the base change of a pointed prestable family along the
-identity of `S` to the family itself; on total spaces it is the first projection
-`X ×_S S ⟶ X`. -/
+identity of {lean}`S` to the family itself; on total spaces it is the first projection
+$`X \times_S S \longrightarrow X`. -/
 def pullbackIdIso (P : PointedPrestableFamily S n) : P.pullback (𝟙 S) ≅ P :=
   isoMk (IsPullback.id_horiz P.toBase).isoPullback.symm
     (by
@@ -307,7 +328,7 @@ theorem pullbackIdIso_inv_hom (P : PointedPrestableFamily S n) :
   unfold pullbackIdIso
   rfl
 
-/-- The canonical isomorphism `pullbackIdIso` is natural in the family. -/
+/-- The canonical isomorphism {name}`pullbackIdIso` is natural in the family. -/
 @[reassoc]
 theorem pullbackIdIso_hom_naturality (f : P ⟶ Q) :
     pullbackMap (𝟙 S) f ≫ (pullbackIdIso Q).hom = (pullbackIdIso P).hom ≫ f := by
@@ -316,7 +337,8 @@ theorem pullbackIdIso_hom_naturality (f : P ⟶ Q) :
   dsimp only [pullback]
   simp
 
-/-- Base change along the identity of `S` is canonically isomorphic to the identity functor. -/
+/-- Base change along the identity of {lean}`S` is canonically isomorphic to the identity functor.
+-/
 def pullbackFunctorId : pullbackFunctor (𝟙 S) ≅ 𝟭 (PointedPrestableFamily S n) :=
   NatIso.ofComponents pullbackIdIso pullbackIdIso_hom_naturality
 
@@ -327,8 +349,8 @@ theorem pullbackFunctorId_app (P : PointedPrestableFamily S n) :
   rfl
 
 /-- The canonical isomorphism from the iterated base change of a pointed prestable family along
-`g : T ⟶ S` and `h : U ⟶ T` to its base change along `h ≫ g`; on total spaces it is the canonical
-isomorphism `(X ×_S T) ×_T U ≅ X ×_S U`. -/
+$`g : T \longrightarrow S` and $`h : U \longrightarrow T` to its base change along $`h \gg g`; on
+total spaces it is the canonical isomorphism $`(X \times_S T) \times_T U \cong X \times_S U`. -/
 def pullbackCompIso (P : PointedPrestableFamily S n) (g : T ⟶ S) (h : U ⟶ T) :
     (P.pullback g).pullback h ≅ P.pullback (h ≫ g) :=
   isoMk (pullbackLeftPullbackSndIso P.toBase g h)
@@ -351,7 +373,7 @@ theorem pullbackCompIso_inv_hom (P : PointedPrestableFamily S n) (g : T ⟶ S) (
   unfold pullbackCompIso
   rfl
 
-/-- The canonical isomorphism `pullbackCompIso` is natural in the family. -/
+/-- The canonical isomorphism {name}`pullbackCompIso` is natural in the family. -/
 @[reassoc]
 theorem pullbackCompIso_inv_naturality (g : T ⟶ S) (h : U ⟶ T) (f : P ⟶ Q) :
     pullbackMap (h ≫ g) f ≫ (pullbackCompIso Q g h).inv =
@@ -359,8 +381,8 @@ theorem pullbackCompIso_inv_naturality (g : T ⟶ S) (h : U ⟶ T) (f : P ⟶ Q)
   exact hom_ext (pullbackLeftPullbackSndIso_inv_naturality
     P.toBase Q.toBase g h f.hom f.hom_comp_toBase)
 
-/-- Base change along a composite `h ≫ g` is canonically isomorphic to base change along `g`
-followed by base change along `h`. -/
+/-- Base change along a composite $`h \gg g` is canonically isomorphic to base change along
+{lean}`g` followed by base change along {lean}`h`. -/
 def pullbackFunctorComp (g : T ⟶ S) (h : U ⟶ T) :
     pullbackFunctor (n := n) (h ≫ g) ≅ pullbackFunctor g ⋙ pullbackFunctor h :=
   NatIso.ofComponents (fun P ↦ (pullbackCompIso P g h).symm)
@@ -372,11 +394,12 @@ theorem pullbackFunctorComp_app (g : T ⟶ S) (h : U ⟶ T) (P : PointedPrestabl
   unfold pullbackFunctorComp
   rfl
 
-/-- **Base change does not depend on the chosen pullback.** Let `Q` be a pointed prestable family
-over `T` and `a : Q.total ⟶ P.total` a morphism making `Q.total` a fibre product of `P.toBase`
-and `g : T ⟶ S`, which carries each marking of `Q` to `g` followed by the corresponding marking
-of `P`. Then `Q` is canonically isomorphic to the chosen base change `P.pullback g`; on total
-spaces the isomorphism is the canonical isomorphism of fibre products. -/
+/-- *Base change does not depend on the chosen pullback.* Let {lean}`Q` be a pointed prestable
+family over {lean}`T` and {lean}`a : Q.total ⟶ P.total` a morphism making {lean}`Q.total` a fibre
+product of {lean}`P.toBase` and $`g : T \longrightarrow S`, which carries each marking of {lean}`Q`
+to {lean}`g` followed by the corresponding marking of {lean}`P`. Then {lean}`Q` is canonically
+isomorphic to the chosen base change {lean}`P.pullback g`; on total spaces the isomorphism is the
+canonical isomorphism of fibre products. -/
 def isoPullback (P : PointedPrestableFamily S n) (g : T ⟶ S) (Q : PointedPrestableFamily T n)
     (a : Q.total ⟶ P.total) (ha : IsPullback a Q.toBase P.toBase g)
     (hm : ∀ i, Q.marking i ≫ a = g ≫ P.marking i) : Q ≅ P.pullback g :=
@@ -404,7 +427,7 @@ theorem isoPullback_inv_hom (P : PointedPrestableFamily S n) (g : T ⟶ S)
   unfold isoPullback
   rfl
 
-/-- Reindexing the markings along an injection `e : Fin m ↪ Fin n` as a functor; a morphism of
+/-- Reindexing the markings along an injection {lean}`e : Fin m ↪ Fin n` as a functor; a morphism of
 pointed families preserves in particular the reindexed markings. -/
 @[expose, simps]
 def reindexFunctor (e : Fin m ↪ Fin n) :

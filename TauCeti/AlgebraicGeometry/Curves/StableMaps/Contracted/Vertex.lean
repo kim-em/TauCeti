@@ -9,47 +9,59 @@ public import TauCeti.AlgebraicGeometry.Curves.PointedPrestable.DualGraph
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Basic
 import TauCeti.Topology.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertices of the dual graph contracted by a prestable map
 
-Let `F : C ⟶ V` be a prestable map over a separably closed field `K`. The vertices of the dual
-graph of its pointed source curve (`TauCeti.AlgebraicGeometry.PointedPrestableFamily.dualGraph`)
-are the irreducible components of the blowup `ν : C^ν ⟶ C` of `C` along its singular subscheme. A
-vertex `v` is **contracted** by `F` when `ν ≫ F` is constant on `v`, that is, when `F` is constant
-on the image `ν(v)`, an irreducible component of `C`.
+Let $`F : C \longrightarrow V` be a prestable map over a separably closed field $`K`. The vertices
+of the dual graph of its pointed source curve
+({name}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.dualGraph`) are the irreducible components
+of the blowup $`\nu : C^{\nu} \longrightarrow C` of $`C` along its singular subscheme. A vertex $`v`
+is *contracted* by $`F` when $`\nu \gg F` is constant on $`v`, that is, when $`F` is constant on the
+image $`\nu(v)`, an irreducible component of $`C`.
 
-A constant map contracts every vertex. Postcomposition with a morphism of targets `h` contracts
-every vertex the map contracts, and exactly those when the fibres of `h` are discrete, for
-instance when `h` is locally quasi-finite or injective on points: the image of a vertex is
+A constant map contracts every vertex. Postcomposition with a morphism of targets $`h` contracts
+every vertex the map contracts, and exactly those when the fibres of $`h` are discrete, for
+instance when $`h` is locally quasi-finite or injective on points: the image of a vertex is
 irreducible, and an irreducible subset of a discrete set has at most one point.
 
-The image `ν(v)` is irreducible (`isIrreducible_image_blowupToBase`), and the contraction
-criterion is stated on it (`isContractedVertex_iff_image`). That `ν(v)` is moreover an irreducible
-component of `C`, so that the component lemmas of the curve apply to it, is not proved here: it
-needs `ν` to be an isomorphism over the smooth locus, and the smooth locus to be dense in every
-component of `C`, neither of which the nodal blowup API provides yet.
+The image $`\nu(v)` is irreducible
+({forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isIrreducible_image_blowupToBase)}`isIrreducible_image_blowupToBase`),
+and the contraction criterion is stated on it
+({forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedVertex_iff_image)}`isContractedVertex_iff_image`).
+That $`\nu(v)` is moreover an irreducible component of $`C`, so that the component lemmas of the
+curve apply to it, is not proved here: it needs $`\nu` to be an isomorphism over the smooth locus,
+and the smooth locus to be dense in every component of $`C`, neither of which the nodal blowup API
+provides yet.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PrestableMap.IsContractedVertex`: a vertex of the dual graph of the
-  source curve whose component is contracted by the map.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.IsContractedVertex`: a vertex of the dual graph
+  of the source curve whose component is contracted by the map.
 
 ## Main results
 
-In the namespace `TauCeti.AlgebraicGeometry.PrestableMap`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.PrestableMap`:
 
-* `isContractedVertex_iff_image`: a vertex is contracted when the map is constant on its image
-  in the source curve.
-* `isContractedVertex_const`: a constant map contracts every vertex.
-* `IsContractedVertex.postcomp`: postcomposition contracts every vertex the map contracts.
-* `isContractedVertex_postcomp_iff_of_isDiscrete`: postcomposition with a morphism of targets with
-  discrete fibres contracts the same vertices; `isContractedVertex_postcomp_iff_of_injective`,
-  `isContractedVertex_postcomp_iff_of_locallyQuasiFinite` and `isContractedVertex_postcomp_iff`
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedVertex_iff_image)}`isContractedVertex_iff_image`:
+  a vertex is contracted when the map is constant on its image in the source curve.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedVertex_const)}`isContractedVertex_const`:
+  a constant map contracts every vertex.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.IsContractedVertex.postcomp)}`IsContractedVertex.postcomp`:
+  postcomposition contracts every vertex the map contracts.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedVertex_postcomp_iff_of_isDiscrete)}`isContractedVertex_postcomp_iff_of_isDiscrete`:
+  postcomposition with a morphism of targets with discrete fibres contracts the same vertices;
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedVertex_postcomp_iff_of_injective)}`isContractedVertex_postcomp_iff_of_injective`,
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedVertex_postcomp_iff_of_locallyQuasiFinite)}`isContractedVertex_postcomp_iff_of_locallyQuasiFinite`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedVertex_postcomp_iff)}`isContractedVertex_postcomp_iff`
   are the cases of a morphism injective on points, locally quasi-finite, or universally injective.
-* `isContractedVertex_dualGraphIsoOfIso_vertexEquiv_iff`: an isomorphism of source curves
-  commuting with the maps, such as one coming from an isomorphism of prestable maps, matches the
-  contracted vertices.
+* {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.isContractedVertex_dualGraphIsoOfIso_vertexEquiv_iff)}`isContractedVertex_dualGraphIsoOfIso_vertexEquiv_iff`:
+  an isomorphism of source curves commuting with the maps, such as one coming from an isomorphism of
+  prestable maps, matches the contracted vertices.
 -/
 
 public section
@@ -67,10 +79,11 @@ namespace PrestableMap
 variable {V W : Scheme.{u}} {n : ℕ} {K : Type u} [Field K] [IsSepClosed K]
   {q : V ⟶ Spec (.of K)} (F : PrestableMap q n)
 
-/-- A vertex `v` of the dual graph of the source curve of a prestable map over a separably closed
-field is **contracted** by the map when the composite of the blowup `ν` of the curve along its
-singular subscheme with the map is constant on the component `v` of the blowup, that is, when the
-map is constant on the image `ν(v)` of `v`, an irreducible component of the curve. -/
+/-- A vertex {lean}`v` of the dual graph of the source curve of a prestable map over a separably
+closed field is *contracted* by the map when the composite of the blowup $`\nu` of the curve along
+its singular subscheme with the map is constant on the component {lean}`v` of the blowup, that is,
+when the map is constant on the image $`\nu(v)` of {lean}`v`, an irreducible component of the curve.
+-/
 def IsContractedVertex (v : F.curve.dualGraph.Vertex) : Prop :=
   (((F.curve.total.singularLocus K).blowupToBase ≫ F.map) ''
     (F.curve.total.dualGraphVertexEquiv F.curve.markingPoint v : Set _)).Subsingleton
@@ -82,14 +95,15 @@ theorem isContractedVertex_iff (v : F.curve.dualGraph.Vertex) :
         (F.curve.total.dualGraphVertexEquiv F.curve.markingPoint v : Set _)).Subsingleton :=
   Iff.rfl
 
-/-- The image `ν(v)` in the source curve of the component `v` of the blowup is irreducible. -/
+/-- The image $`\nu(v)` in the source curve of the component {lean}`v` of the blowup is irreducible.
+-/
 theorem isIrreducible_image_blowupToBase (v : F.curve.dualGraph.Vertex) :
     IsIrreducible ((F.curve.total.singularLocus K).blowupToBase ''
       (F.curve.total.dualGraphVertexEquiv F.curve.markingPoint v : Set _)) :=
   (F.curve.total.dualGraphVertexEquiv F.curve.markingPoint v).prop.1.image _
     (Scheme.Hom.continuous _).continuousOn
 
-/-- A vertex `v` is contracted exactly when the map is constant on the image `ν(v)` of its
+/-- A vertex {lean}`v` is contracted exactly when the map is constant on the image $`\nu(v)` of its
 component in the source curve. -/
 theorem isContractedVertex_iff_image (v : F.curve.dualGraph.Vertex) :
     F.IsContractedVertex v ↔
@@ -174,10 +188,11 @@ section Iso
 variable {F} {G : PrestableMap q n}
 
 /-- An isomorphism of the source curves of prestable maps over a separably closed field that
-commutes with the maps, for instance the one underlying an isomorphism `e : F ≅ G` of prestable
-maps (`toCurve.mapIso e`), matches the contracted vertices: under the induced isomorphism
-`PointedPrestableFamily.dualGraphIsoOfIso` of dual graphs, the map `G` is constant on the image of
-the component corresponding to `v` exactly when `F` is constant on the image of `v`. -/
+commutes with the maps, for instance the one underlying an isomorphism $`e : F \cong G` of prestable
+maps ({name}`CategoryTheory.Functor.mapIso` of the functor toCurve applied to $`e`), matches the
+contracted vertices: under the induced isomorphism {name}`PointedPrestableFamily.dualGraphIsoOfIso`
+of dual graphs, the map {lean}`G` is constant on the image of the component corresponding to
+{lean}`v` exactly when {lean}`F` is constant on the image of {lean}`v`. -/
 @[simp]
 theorem isContractedVertex_dualGraphIsoOfIso_vertexEquiv_iff (e : F.curve ≅ G.curve)
     (he : e.hom.hom ≫ G.map = F.map) (v : F.curve.dualGraph.Vertex) :

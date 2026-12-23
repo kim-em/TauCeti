@@ -7,19 +7,22 @@ module
 
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Subtraction
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Picard-group classes of differences of effective Cartier divisors
 
-This file supplements `TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Subtraction` with the
-Picard-group identity `[(I : J)] = [I] * [J]⁻¹`
-(`TauCeti.AlgebraicGeometry.LineBundleClass.mk_toInvertibleSheaf_colon`) for nested effective
-Cartier divisors `I ≤ J`.
+This file supplements {module}`TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Subtraction` with
+the Picard-group identity $`[(I : J)] = [I] \cdot [J]^{-1}`
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mk_toInvertibleSheaf_colon`) for nested
+effective Cartier divisors $`I \le J`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.mk_toInvertibleSheaf_colon`:
-  `[(I : J)] = [I] * [J]⁻¹` in the Picard group.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mk_toInvertibleSheaf_colon`:
+  $`[(I : J)] = [I] \cdot [J]^{-1}` in the Picard group.
 
 ## References
 
@@ -39,8 +42,8 @@ open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}} {I J : X.IdealSheafData}
 
-/-- The line-bundle class of the quotient `(I : J)` of two effective Cartier divisors with `I ≤ J`
-is `[I] * [J]⁻¹` in the Picard group. -/
+/-- The line-bundle class of the quotient $`(I : J)` of two effective Cartier divisors with
+$`I \le J` is $`[I] \cdot [J]^{-1}` in the Picard group. -/
 theorem mk_toInvertibleSheaf_colon (hI : I.IsEffectiveCartier) (hJ : J.IsEffectiveCartier)
     (hIJ : I ≤ J) :
     mk (hI.colon hJ.locallyPrincipal hIJ).toInvertibleSheaf =

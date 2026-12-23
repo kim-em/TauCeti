@@ -13,40 +13,45 @@ import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.LocalIso
 import TauCeti.AlgebraicGeometry.Scheme.DiscreteValuationStalk
 import TauCeti.AlgebraicGeometry.Scheme.FunctionField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A normal curve is open in the projective model of its function field
 
-Let `X` be a normal integral scheme, separated and locally of finite type over a field `k`, whose
-function field `F = k(X)` is an algebraic function field of one variable over `k` (equivalently,
-`X` has dimension one): a normal curve over `k`, neither assumed affine nor proper. This file shows
-that `X` is an open subscheme over `k` of the two-chart model `X_F` of `F`, the regular proper curve
-obtained by normalizing the projective line in `F`
-(`AlgebraicGeometry.Scheme.exists_isOpenImmersion_twoChartModel`). For affine `X` this is
-`TauCeti.AlgebraicGeometry.twoChartModel.exists_isOpenImmersion_finite_compl_range`. It is the
+Let $`X` be a normal integral scheme, separated and locally of finite type over a field $`k`, whose
+function field $`F = k(X)` is an algebraic function field of one variable over $`k` (equivalently,
+$`X` has dimension one): a normal curve over $`k`, neither assumed affine nor proper. This file
+shows that $`X` is an open subscheme over $`k` of the two-chart model $`X_F` of $`F`, the regular
+proper curve obtained by normalizing the projective line in $`F`
+({forward}`AlgebraicGeometry.Scheme.exists_isOpenImmersion_twoChartModel`). For affine $`X` this is
+{name}`TauCeti.AlgebraicGeometry.twoChartModel.exists_isOpenImmersion_finite_compl_range`. It is the
 input of the affine-or-proper dichotomy for curves: a normal curve which is not proper is an open
-subscheme of `X_F` other than the whole model, hence affine.
+subscheme of $`X_F` other than the whole model, hence affine.
 
-Every nonempty affine open `U` of `X` is a normal affine curve, hence an open subscheme of a
-two-chart model of `F`. Fix one such `U₀ ⟶ X_F`. The local rings of `X` are valuation rings and
-`X_F` is proper over `k`, so this open immersion extends to a `k`-morphism `φ : X ⟶ X_F`
-(`AlgebraicGeometry.Scheme.exists_isOver_and_comp_eq_of_isOpenImmersion`). For any other nonempty
-affine open `U`, with its open immersion into a two-chart model `X_F'` of `F`, the two models are
-identified by the isomorphism compatible with the open immersions of `U ∩ U₀`
-(`AlgebraicGeometry.Scheme.existsUnique_iso_comp_hom_eq_of_isOpenImmersion`). On `U`, the morphism
-`φ` is the open immersion `U ⟶ X_F'` followed by this isomorphism, since both agree on the dense
-open `U ∩ U₀` and `X_F` is separated. So `φ` is a local isomorphism, hence an open immersion because
-`X` is integral and separated over `k` (`AlgebraicGeometry.IsOpenImmersion.of_isLocalIso`).
+Every nonempty affine open $`U` of $`X` is a normal affine curve, hence an open subscheme of a
+two-chart model of $`F`. Fix one such $`U_0 \longrightarrow X_F`. The local rings of $`X` are
+valuation rings and $`X_F` is proper over $`k`, so this open immersion extends to a $`k`-morphism
+$`\varphi : X \longrightarrow X_F`
+({name}`AlgebraicGeometry.Scheme.exists_isOver_and_comp_eq_of_isOpenImmersion`). For any other
+nonempty affine open $`U`, with its open immersion into a two-chart model $`X_F'` of $`F`, the two
+models are identified by the isomorphism compatible with the open immersions of $`U \cap U_0`
+({name}`AlgebraicGeometry.Scheme.existsUnique_iso_comp_hom_eq_of_isOpenImmersion`). On $`U`, the
+morphism $`\varphi` is the open immersion $`U \longrightarrow X_F'` followed by this isomorphism,
+since both agree on the dense open $`U \cap U_0` and $`X_F` is separated. So $`\varphi` is a local
+isomorphism, hence an open immersion because $`X` is integral and separated over $`k`
+({name}`AlgebraicGeometry.IsOpenImmersion.of_isLocalIso`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_isOpenImmersion_twoChartModel`: a normal curve over `k` is an
-  open subscheme over `k` of the two-chart model of its function field.
+* {forward}`AlgebraicGeometry.Scheme.exists_isOpenImmersion_twoChartModel`: a normal curve over $`k`
+  is an open subscheme over $`k` of the two-chart model of its function field.
 
 ## References
 
 * [Stacks Project, Tag 0BY1](https://stacks.math.columbia.edu/tag/0BY1).
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Section I.6.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Section I.6.
 -/
 
 public section
@@ -60,9 +65,9 @@ namespace AlgebraicGeometry.Scheme
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsIntegral X]
   [IsNormalScheme X] [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
-/-- A nonempty affine open of a normal curve is an open subscheme over `k` of a two-chart model of
-the function field: its ring of sections is a finitely generated integrally closed `k`-domain with
-fraction field `k(X)`. -/
+/-- A nonempty affine open of a normal curve is an open subscheme over {lean}`k` of a two-chart
+model of the function field: its ring of sections is a finitely generated integrally closed
+{lean}`k`-domain with fraction field $`k(X)`. -/
 private theorem exists_isOpenImmersion_of_isAffineOpen (hF : IsFunctionField k X.functionField)
     {U : X.Opens} (hU : IsAffineOpen U) [Nonempty U] :
     ∃ (x : X.functionField) (hxt : Transcendental k x)
@@ -89,10 +94,10 @@ private theorem exists_isOpenImmersion_of_isAffineOpen (hF : IsFunctionField k X
 
 variable [IsSeparated (X ↘ Spec (.of k))]
 
-/-- **A normal curve is open in the projective model of its function field**: a normal integral
-scheme `X`, separated and locally of finite type over a field `k`, whose function field `F` is an
-algebraic function field of one variable over `k`, is an open subscheme over `k` of the two-chart
-model of `F` built from some `x ∈ F` transcendental over `k`. -/
+/-- *A normal curve is open in the projective model of its function field*: a normal integral scheme
+{lean}`X`, separated and locally of finite type over a field {lean}`k`, whose function field $`F` is
+an algebraic function field of one variable over {lean}`k`, is an open subscheme over {lean}`k` of
+the two-chart model of $`F` built from some $`x \in F` transcendental over {lean}`k`. -/
 theorem exists_isOpenImmersion_twoChartModel (hF : IsFunctionField k X.functionField) :
     ∃ (x : X.functionField) (hxt : Transcendental k x)
       (φ : X ⟶ twoChartModel hF hxt.ne_zero), IsOpenImmersion φ ∧ φ.IsOver (Spec (.of k)) := by

@@ -10,30 +10,33 @@ public import TauCeti.AlgebraicGeometry.Curves.Basic
 import TauCeti.AlgebraicGeometry.IrreducibleOfConnectedDomainStalk
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth curves
 
-A scheme `X` smooth of relative dimension one over a field `k` has dimension one
-(`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension`). So if it is
-moreover integral and proper over `k`, it is a curve over `k`. Its local rings at codimension-one
+A scheme $`X` smooth of relative dimension one over a field $`k` has dimension one
+({name}`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension`). So if it is
+moreover integral and proper over $`k`, it is a curve over $`k`. Its local rings at codimension-one
 points are discrete valuation rings by
-`TauCeti.AlgebraicGeometry.isDiscreteValuationRing_stalk_of_smooth`.
+{name}`TauCeti.AlgebraicGeometry.isDiscreteValuationRing_stalk_of_smooth`.
 
-Conversely, over a perfect field `k` a curve whose local rings at codimension-one points are
-discrete valuation rings is smooth of relative dimension one over `k`: all its local rings are
-then regular (`AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`). So over a
+Conversely, over a perfect field $`k` a curve whose local rings at codimension-one points are
+discrete valuation rings is smooth of relative dimension one over $`k`: all its local rings are
+then regular ({name}`AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`). So over a
 perfect field the regular proper curves are exactly the smooth ones. Over an imperfect field a
 regular curve need not be smooth.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IsCurveOver.of_smooth`: an integral proper scheme smooth of relative
-  dimension one over `k` is a curve over `k`.
-* `AlgebraicGeometry.Scheme.IsCurveOver.of_smooth_of_connected`: a connected proper scheme smooth
-  of relative dimension one over `k` is a curve over `k`.
-* `AlgebraicGeometry.Scheme.IsCurveOver.smoothOfRelativeDimension_one_of_perfectField`: a regular
-  curve over a perfect field is smooth of relative dimension one.
+* {forward}`AlgebraicGeometry.Scheme.IsCurveOver.of_smooth`: an integral proper scheme smooth of
+  relative dimension one over $`k` is a curve over $`k`.
+* {forward}`AlgebraicGeometry.Scheme.IsCurveOver.of_smooth_of_connected`: a connected proper scheme
+  smooth of relative dimension one over $`k` is a curve over $`k`.
+* {forward}`AlgebraicGeometry.Scheme.IsCurveOver.smoothOfRelativeDimension_one_of_perfectField`: a
+  regular curve over a perfect field is smooth of relative dimension one.
 -/
 
 public section
@@ -47,7 +50,8 @@ namespace AlgebraicGeometry.Scheme
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
 variable (k X) in
-/-- An integral proper scheme smooth of relative dimension one over `k` is a curve over `k`. -/
+/-- An integral proper scheme smooth of relative dimension one over {lean}`k` is a curve over
+{lean}`k`. -/
 theorem IsCurveOver.of_smooth [IsIntegral X] [IsProper (X ↘ Spec (.of k))]
     [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))] : X.IsCurveOver k :=
   ⟨topologicalKrullDim_eq_of_smoothOfRelativeDimension (X ↘ Spec (.of k))⟩
@@ -65,9 +69,9 @@ theorem IsCurveOver.of_smooth_of_connected [IsProper (X ↘ Spec (.of k))]
   exact IsCurveOver.of_smooth k X
 
 variable (k X) in
-/-- **A regular curve over a perfect field is smooth**: if the local rings of a curve `X` over a
-perfect field `k` at its codimension-one points are discrete valuation rings, then `X` is smooth
-of relative dimension one over `k`. -/
+/-- *A regular curve over a perfect field is smooth*: if the local rings of a curve {lean}`X` over a
+perfect field {lean}`k` at its codimension-one points are discrete valuation rings, then {lean}`X`
+is smooth of relative dimension one over {lean}`k`. -/
 theorem IsCurveOver.smoothOfRelativeDimension_one_of_perfectField [PerfectField k]
     [X.IsCurveOver k]
     [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))] :

@@ -14,41 +14,46 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Contracting a `(-1)`-index of a numerical type
+# Contracting a $`(-1)`-index of a numerical type
 
-Let `e` be a `(-1)`-index of a numerical type `T`, so that `gₑ = 0` and `aₑₑ = -wₑ`. On a proper
-regular model this is the numerical shadow of an exceptional curve of the first kind, and
-contracting that curve produces a new regular model. This file constructs the numerical type
-`T'` of the contracted model ([Stacks, Tag 0C77](https://stacks.math.columbia.edu/tag/0C77)).
-Its components are those of `T` other than `e`, and for such components `i`, `j`:
+Let $`e` be a $`(-1)`-index of a numerical type $`T`, so that $`g_e = 0` and $`a_{ee} = -w_e`. On a
+proper regular model this is the numerical shadow of an exceptional curve of the first kind, and
+contracting that curve produces a new regular model. This file constructs the numerical type $`T'`
+of the contracted model ([Stacks, Tag 0C77](https://stacks.math.columbia.edu/tag/0C77)). Its
+components are those of $`T` other than $`e`, and for such components $`i`, $`j`:
 
-* `m'ᵢ = mᵢ`;
-* `a'ᵢⱼ = aᵢⱼ - aᵢₑaⱼₑ / aₑₑ = aᵢⱼ + aᵢₑaⱼₑ / wₑ`;
-* `w'ᵢ = wᵢ / 2` if `aᵢₑ / wₑ` is even and `aᵢₑ / wᵢ` is odd, and `w'ᵢ = wᵢ` otherwise;
-* `g'ᵢ = (wᵢ / w'ᵢ) (gᵢ - 1) + 1 + (aᵢₑ² - wₑaᵢₑ) / (2w'ᵢwₑ)`.
+* $`m'_i = m_i`;
+* $`a'_{ij} = a_{ij} - a_{ie}a_{je} / a_{ee} = a_{ij} + a_{ie}a_{je} / w_e`;
+* $`w'_i = w_i / 2` if $`a_{ie} / w_e` is even and $`a_{ie} / w_i` is odd, and $`w'_i = w_i`
+  otherwise;
+* $`g'_i = (w_i / w'_i) (g_i - 1) + 1 + (a_{ie}^2 - w_ea_{ie}) / (2w'_iw_e)`.
 
-All divisions are exact, and the choice of `w'ᵢ` is exactly what makes `g'ᵢ` a nonnegative
-integer. The contraction has the same signed genus as `T`.
+All divisions are exact, and the choice of $`w'_i` is exactly what makes $`g'_i` a nonnegative
+integer. The contraction has the same signed genus as $`T`.
 
 ## Main definitions
 
-* `TauCeti.NumericalType.contract`: the numerical type obtained by contracting a `(-1)`-index.
+* {forward}`TauCeti.NumericalType.contract`: the numerical type obtained by contracting a
+  $`(-1)`-index.
 
 ## Main results
 
-* `TauCeti.NumericalType.contractGenus_eq`: the formula for `g'ᵢ` above.
-* `TauCeti.NumericalType.genusContribution_contract`: the genus contribution of a remaining
-  component drops by `mᵢaᵢₑ / 2`.
-* `TauCeti.NumericalType.arithmeticGenus_contract`: contracting a `(-1)`-index does not change
-  the signed genus.
+* {forward}`TauCeti.NumericalType.contractGenus_eq`: the formula for $`g'_i` above.
+* {forward}`TauCeti.NumericalType.genusContribution_contract`: the genus contribution of a remaining
+  component drops by $`m_ia_{ie} / 2`.
+* {forward}`TauCeti.NumericalType.arithmeticGenus_contract`: contracting a $`(-1)`-index does not
+  change the signed genus.
 
 ## References
 
-[Stacks, Lemma 55.3.9](https://stacks.math.columbia.edu/tag/0C77). The weight condition is
-stated here without divisions: `aᵢₑ / wₑ` is even exactly when `2wₑ ∣ aᵢₑ`, and `aᵢₑ / wᵢ` is odd
-exactly when `2wᵢ ∤ aᵢₑ`.
+[Stacks, Lemma 55.3.9](https://stacks.math.columbia.edu/tag/0C77). The weight condition is stated
+here without divisions: $`a_{ie} / w_e` is even exactly when $`2w_e \mid a_{ie}`, and
+$`a_{ie} / w_i` is odd exactly when $`2w_i \nmid a_{ie}`.
 -/
 
 public section
@@ -72,8 +77,8 @@ private lemma intersection_nonneg_of_ne {i : T.Component} (hi : i ≠ e) :
     0 ≤ T.intersection i e :=
   T.offDiagonal_nonneg i e hi
 
-/-- The condition under which contracting the `(-1)`-index `e` halves the weight of the
-component `i`: `aᵢₑ / wₑ` is even and `aᵢₑ / wᵢ` is odd. -/
+/-- The condition under which contracting the $`(-1)`-index {lean}`e` halves the weight of the
+component {lean}`i`: $`a_{ie} / w_e` is even and $`a_{ie} / w_i` is odd. -/
 def ContractHalvesWeight (e : T.Component) (i : {i // i ≠ e}) : Prop :=
   2 * (T.weight e : ℤ) ∣ T.intersection i e ∧ ¬ 2 * (T.weight i : ℤ) ∣ T.intersection i e
 
@@ -91,7 +96,7 @@ lemma ContractHalvesWeight.two_dvd_weight {i : {i // i ≠ e}} (h : T.ContractHa
   exact (Int.even_mul.mp (even_iff_two_dvd.mpr h2)).resolve_right
     fun h ↦ hodd (even_iff_two_dvd.mp h)
 
-/-- The weight `w'ᵢ` of a component `i` after contracting the `(-1)`-index `e`. -/
+/-- The weight $`w'_i` of a component {lean}`i` after contracting the $`(-1)`-index {lean}`e`. -/
 def contractWeight (e : T.Component) (i : {i // i ≠ e}) : ℕ+ :=
   if h : T.ContractHalvesWeight e i then
     (⟨(T.weight i : ℕ) / 2, Nat.div_pos (Nat.le_of_dvd (T.weight i).pos h.two_dvd_weight)
@@ -117,13 +122,15 @@ lemma contractWeight_dvd_weight (i : {i // i ≠ e}) :
   · exact ⟨2, by rw [← two_mul_contractWeight h, mul_comm]⟩
   · rw [contractWeight_of_not h]
 
-/-- The numerator `2wᵢ(gᵢ - 1) + aᵢₑ(aᵢₑ / wₑ - 1)` of `g'ᵢ - 1`, whose denominator is `2w'ᵢ`. -/
+/-- The numerator $`2w_i(g_i - 1) + a_{ie}(a_{ie} / w_e - 1)` of $`g'_i - 1`, whose denominator is
+$`2w'_i`. -/
 private def contractGenusNumerator (e : T.Component) (i : {i // i ≠ e}) : ℤ :=
   2 * T.weight i * ((T.genus i : ℤ) - 1) +
     T.intersection i e * (T.intersection i e / T.weight e - 1)
 
-/-- The halved-weight case of `contractGenusNumerator_spec`, with `aᵢₑ = wₑc = wᵢd`. Here `c` is
-even and `d` odd, so `c ≥ 2`, `d ≥ 1`, and the quotient `2(gᵢ - 1) + d(c - 1)` is at least `-1`. -/
+/-- The halved-weight case of {forward}`TauCeti.NumericalType.contractGenusNumerator_spec`, with
+$`a_{ie} = w_ec = w_id`. Here {lean}`c` is even and {lean}`d` odd, so $`c \ge 2`, $`d \ge 1`, and
+the quotient $`2(g_i - 1) + d(c - 1)` is at least $`-1`. -/
 private lemma contractGenusNumerator_spec_of_halves {i : T.Component} (hi : i ≠ e) {c d : ℤ}
     (hc : T.intersection i e = T.weight e * c) (hd : T.intersection i e = T.weight i * d)
     (hc0 : 0 ≤ c) (hd0 : 0 ≤ d) (hcd : c = 0 → d = 0) (h : T.ContractHalvesWeight e ⟨i, hi⟩) :
@@ -156,8 +163,9 @@ private lemma contractGenusNumerator_spec_of_halves {i : T.Component} (hi : i �
     have : 1 ≤ d * (c - 1) := by nlinarith
     nlinarith [T.genus i]
 
-/-- The unchanged-weight case of `contractGenusNumerator_spec`, with `aᵢₑ = wₑc = wᵢd`. Here `c` is
-odd or `d` is even, so `d(c - 1) = 2k` with `k ≥ 0`, and the quotient is `gᵢ - 1 + k`. -/
+/-- The unchanged-weight case of {forward}`TauCeti.NumericalType.contractGenusNumerator_spec`, with
+$`a_{ie} = w_ec = w_id`. Here {lean}`c` is odd or {lean}`d` is even, so $`d(c - 1) = 2k` with
+$`k \ge 0`, and the quotient is $`g_i - 1 + k`. -/
 private lemma contractGenusNumerator_spec_of_not_halves {i : T.Component} (hi : i ≠ e) {c d : ℤ}
     (hc : T.intersection i e = T.weight e * c) (hd : T.intersection i e = T.weight i * d)
     (hcd' : 0 ≤ d * (c - 1)) (h : ¬ T.ContractHalvesWeight e ⟨i, hi⟩) :
@@ -183,8 +191,8 @@ private lemma contractGenusNumerator_spec_of_not_halves {i : T.Component} (hi : 
     have : 0 ≤ k := by omega
     nlinarith [T.genus i]
 
-/-- The genus numerator is divisible by `2w'ᵢ`, with quotient at least `-1`. This is the choice
-of `w'ᵢ` at work. -/
+/-- The genus numerator is divisible by $`2w'_i`, with quotient at least $`-1`. This is the choice
+of $`w'_i` at work. -/
 private lemma contractGenusNumerator_spec {i : T.Component} (hi : i ≠ e) :
     2 * (T.contractWeight e ⟨i, hi⟩ : ℤ) ∣ T.contractGenusNumerator e ⟨i, hi⟩ ∧
       -(2 * (T.contractWeight e ⟨i, hi⟩ : ℤ)) ≤ T.contractGenusNumerator e ⟨i, hi⟩ := by
@@ -213,12 +221,12 @@ private lemma contractGenusNumerator_spec {i : T.Component} (hi : i ≠ e) :
   · exact contractGenusNumerator_spec_of_halves hi hc hd hc0 hd0 hcd h
   · exact contractGenusNumerator_spec_of_not_halves hi hc hd hcd' h
 
-/-- The genus `g'ᵢ` of a component `i` after contracting the `(-1)`-index `e`. -/
+/-- The genus $`g'_i` of a component {lean}`i` after contracting the $`(-1)`-index {lean}`e`. -/
 def contractGenus (e : T.Component) (i : {i // i ≠ e}) : ℕ :=
   (T.contractGenusNumerator e i / (2 * T.contractWeight e i) + 1).toNat
 
 /-- The genus formula for the contraction with its denominator cleared:
-`2w'ᵢ(g'ᵢ - 1) = 2wᵢ(gᵢ - 1) + aᵢₑ(aᵢₑ / wₑ - 1)`. -/
+$`2w'_i(g'_i - 1) = 2w_i(g_i - 1) + a_{ie}(a_{ie} / w_e - 1)`. -/
 private lemma two_mul_contractWeight_mul_contractGenus_sub_one {i : {i // i ≠ e}} :
     2 * (T.contractWeight e i : ℤ) * ((T.contractGenus e i : ℤ) - 1) =
       T.contractGenusNumerator e i := by
@@ -230,9 +238,9 @@ private lemma two_mul_contractWeight_mul_contractGenus_sub_one {i : {i // i ≠ 
   rw [contractGenus, Int.toNat_of_nonneg (by omega), add_sub_cancel_right,
     Int.mul_ediv_cancel' hdvd]
 
-/-- The genus of a component other than `e` after contracting `e`, in the form of
+/-- The genus of a component other than {lean}`e` after contracting {lean}`e`, in the form of
 [Stacks, Lemma 55.3.9](https://stacks.math.columbia.edu/tag/0C77):
-`g'ᵢ = (wᵢ / w'ᵢ) (gᵢ - 1) + 1 + (aᵢₑ² - wₑaᵢₑ) / (2w'ᵢwₑ)`. -/
+$`g'_i = (w_i / w'_i) (g_i - 1) + 1 + (a_{ie}^2 - w_ea_{ie}) / (2w'_iw_e)`. -/
 lemma contractGenus_eq {i : {i // i ≠ e}} :
     (T.contractGenus e i : ℚ) =
       (T.weight i / T.contractWeight e i : ℚ) * ((T.genus i : ℚ) - 1) + 1 +
@@ -252,19 +260,20 @@ lemma contractGenus_eq {i : {i // i ≠ e}} :
 
 /-! ### Intersection numbers -/
 
-/-- The intersection matrix `a'ᵢⱼ = aᵢⱼ - aᵢₑaⱼₑ / aₑₑ` on the components other than `e`, after
-contracting the `(-1)`-index `e`. Since `aₑₑ = -wₑ` it is written `aᵢⱼ + aᵢₑaⱼₑ / wₑ`. -/
+/-- The intersection matrix $`a'_{ij} = a_{ij} - a_{ie}a_{je} / a_{ee}` on the components other than
+{lean}`e`, after contracting the $`(-1)`-index {lean}`e`. Since $`a_{ee} = -w_e` it is written
+$`a_{ij} + a_{ie}a_{je} / w_e`. -/
 def contractIntersection (e : T.Component) : Matrix {i // i ≠ e} {i // i ≠ e} ℤ :=
   fun i j ↦ T.intersection i j + T.intersection i e * T.intersection j e / T.weight e
 
-/-- Unfolding of `TauCeti.NumericalType.contractIntersection`. -/
+/-- Unfolding of {name}`TauCeti.NumericalType.contractIntersection`. -/
 @[simp]
 lemma contractIntersection_apply (i j : {i // i ≠ e}) :
     T.contractIntersection e i j =
       T.intersection i j + T.intersection i e * T.intersection j e / T.weight e :=
   (rfl)
 
-/-- The contracted intersection numbers with the exact division by `wₑ` cleared. -/
+/-- The contracted intersection numbers with the exact division by $`w_e` cleared. -/
 lemma weight_mul_contractIntersection (i j : {i // i ≠ e}) :
     (T.weight e : ℤ) * T.contractIntersection e i j =
       T.weight e * T.intersection i j + T.intersection i e * T.intersection j e := by
@@ -276,13 +285,14 @@ lemma contractIntersection_isSymm : (T.contractIntersection e).IsSymm :=
   Matrix.IsSymm.ext fun i j ↦ by
     rw [contractIntersection_apply, contractIntersection_apply, T.intersection_comm, mul_comm]
 
-/-- Contracting `e` does not decrease the intersection number of two components other than `e`. -/
+/-- Contracting {lean}`e` does not decrease the intersection number of two components other than
+{lean}`e`. -/
 lemma intersection_le_contractIntersection (i j : {i // i ≠ e}) :
     T.intersection i j ≤ T.contractIntersection e i j :=
   le_add_of_nonneg_right (Int.ediv_nonneg (mul_nonneg (intersection_nonneg_of_ne i.property)
     (intersection_nonneg_of_ne j.property)) (weight_pos e).le)
 
-/-- Two distinct components both meeting `e` meet after contracting `e`. -/
+/-- Two distinct components both meeting {lean}`e` meet after contracting {lean}`e`. -/
 lemma contractIntersection_pos {i j : {i // i ≠ e}} (hij : i ≠ j) (hi : 0 < T.intersection i e)
     (hj : 0 < T.intersection j e) : 0 < T.contractIntersection e i j := by
   have := Int.ediv_pos_of_pos_of_dvd (mul_pos hi hj) (weight_pos e).le
@@ -292,7 +302,7 @@ lemma contractIntersection_pos {i j : {i // i ≠ e}} (hij : i ≠ j) (hi : 0 < 
   omega
 
 /-- The no-disconnected-cut condition for the contracted intersection numbers: every nonempty
-proper set of components other than `e` meets its complement after contracting `e`. -/
+proper set of components other than {lean}`e` meets its complement after contracting {lean}`e`. -/
 lemma exists_contractIntersection_pos (s : Set {i // i ≠ e}) (hne : s.Nonempty)
     (hs : s ≠ Set.univ) : ∃ i ∈ s, ∃ j ∉ s, i ≠ j ∧ 0 < T.contractIntersection e i j := by
   obtain ⟨j₀, hj₀⟩ : ∃ j, j ∉ s := by
@@ -356,14 +366,14 @@ lemma sum_multiplicity_mul_contractIntersection
 
 /-! ### The contracted numerical type -/
 
-/-- The numerical type obtained by contracting a `(-1)`-index `e` of a numerical type `T`
-([Stacks, Lemma 55.3.9](https://stacks.math.columbia.edu/tag/0C77)).
+/-- The numerical type obtained by contracting a $`(-1)`-index {lean}`e` of a numerical type
+{lean}`T` ([Stacks, Lemma 55.3.9](https://stacks.math.columbia.edu/tag/0C77)).
 
-Its components are those of `T` other than `e`, with the same multiplicities, intersection
-matrix `TauCeti.NumericalType.contractIntersection`, weights
-`TauCeti.NumericalType.contractWeight` and genera `TauCeti.NumericalType.contractGenus`. On a
-proper regular model, it is the numerical type of the model obtained by contracting the
-exceptional curve corresponding to `e`. -/
+Its components are those of {lean}`T` other than {lean}`e`, with the same multiplicities,
+intersection matrix {name}`TauCeti.NumericalType.contractIntersection`, weights
+{name}`TauCeti.NumericalType.contractWeight` and genera {name}`TauCeti.NumericalType.contractGenus`.
+On a proper regular model, it is the numerical type of the model obtained by contracting the
+exceptional curve corresponding to {lean}`e`. -/
 @[expose]
 def contract (T : NumericalType.{u}) {e : T.Component} (he : T.IsMinusOneIndex e) :
     NumericalType.{u} where
@@ -407,8 +417,8 @@ lemma contract_intersection (i j : {i // i ≠ e}) :
 lemma contract_genus (i : {i // i ≠ e}) : (T.contract he).genus i = T.contractGenus e i :=
   (rfl)
 
-/-- Contracting `e` lowers the genus contribution of every remaining component `i` by
-`mᵢaᵢₑ / 2`. -/
+/-- Contracting {lean}`e` lowers the genus contribution of every remaining component {lean}`i` by
+$`m_ia_{ie} / 2`. -/
 lemma genusContribution_contract (i : {i // i ≠ e}) :
     (T.contract he).genusContribution i =
       T.genusContribution i - T.multiplicity i * T.intersection i e / 2 := by
@@ -426,7 +436,7 @@ lemma genusContribution_contract (i : {i // i ≠ e}) :
   push_cast
   linear_combination (T.multiplicity i : ℚ) / 2 * h'
 
-/-- Contracting a `(-1)`-index does not change the signed genus
+/-- Contracting a $`(-1)`-index does not change the signed genus
 ([Stacks, Lemma 55.3.9](https://stacks.math.columbia.edu/tag/0C77)). -/
 theorem arithmeticGenus_contract : (T.contract he).arithmeticGenus = T.arithmeticGenus := by
   refine Int.cast_injective (α := ℚ) ?_
@@ -451,9 +461,9 @@ theorem arithmeticGenus_contract : (T.contract he).arithmeticGenus = T.arithmeti
 
 /-! ### A worked example -/
 
-/-- A `(-1)`-index `0` of weight one and multiplicity two meeting, with intersection number two,
-a component `1` of weight two, multiplicity one and genus one. Contracting `0` halves the weight
-of `1`, since `a₁₀ / w₀ = 2` is even and `a₁₀ / w₁ = 1` is odd. -/
+/-- A $`(-1)`-index $`0` of weight one and multiplicity two meeting, with intersection number two,
+a component $`1` of weight two, multiplicity one and genus one. Contracting $`0` halves the weight
+of $`1`, since $`a_{10} / w_0 = 2` is even and $`a_{10} / w_1 = 1` is odd. -/
 private noncomputable abbrev halvingExample : NumericalType.{0} where
   Component := Fin 2
   multiplicity := ![2, 1]

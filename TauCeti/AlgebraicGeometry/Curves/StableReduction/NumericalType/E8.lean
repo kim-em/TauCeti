@@ -10,29 +10,32 @@ import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Branch
 import TauCeti.Data.Fintype.Card.LT
 import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exceptional `E₈` configurations of `(-2)`-indices
+# Exceptional $`E_8` configurations of $`(-2)`-indices
 
-This file treats finite and affine `E₈` configurations of `(-2)`-indices occurring in the
+This file treats finite and affine $`E_8` configurations of $`(-2)`-indices occurring in the
 classification of connected proper subgraphs of a numerical type. A chain of seven components
 with an extra leaf at its fifth component is simply laced: all eight weights and all seven
 displayed intersections agree, and there are no other edges. This is
 [Stacks, Lemma 55.5.14](https://stacks.math.columbia.edu/tag/0C8L).
 
-Extending the long arm by one component produces the affine `E₈` diagram. Its marks form a
+Extending the long arm by one component produces the affine $`E_8` diagram. Its marks form a
 positive kernel vector for the displayed intersection matrix. Negative definiteness on a proper
 family of components therefore rules out this configuration, which is
 [Stacks, Lemma 55.5.16](https://stacks.math.columbia.edu/tag/0C8P).
 
 ## Main results
 
-* `IsSelfIntersectionMinusTwoChain.exists_weight_intersection_branch_eight_eq`: the finite `E₈`
-  configuration is simply laced.
-* `IsSelfIntersectionMinusTwoChain.exists_weight_intersection_affineE8_eq`: the affine
-  configuration is simply laced, even when it exhausts the numerical type.
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.not_affineE8`: the affine `E₈`
-  configuration cannot be a proper subgraph of `(-2)`-indices.
+* {forward (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.exists_weight_intersection_branch_eight_eq)}`IsSelfIntersectionMinusTwoChain.exists_weight_intersection_branch_eight_eq`:
+  the finite $`E_8` configuration is simply laced.
+* {forward (full := TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.exists_weight_intersection_affineE8_eq)}`IsSelfIntersectionMinusTwoChain.exists_weight_intersection_affineE8_eq`:
+  the affine configuration is simply laced, even when it exhausts the numerical type.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.not_affineE8`: the affine $`E_8`
+  configuration cannot be a proper subgraph of $`(-2)`-indices.
 -/
 
 public section
@@ -51,10 +54,10 @@ variable {T}
 
 namespace IsSelfIntersectionMinusTwoChain
 
-/-- A chain `c₀ - c₁ - ⋯ - c₆` of `(-2)`-indices, together with an eighth
-`(-2)`-index meeting `c₄`, is simply laced. Thus all eight weights agree, every displayed
+/-- A chain $`c_0 - c_1 - \cdots - c_6` of $`(-2)`-indices, together with an eighth
+$`(-2)`-index meeting $`c_4`, is simply laced. Thus all eight weights agree, every displayed
 intersection is that common weight, and the eighth component meets no other component of the
-chain. This gives the classification of the `E₈` configuration in
+chain. This gives the classification of the $`E_8` configuration in
 [Stacks, Lemma 55.5.14](https://stacks.math.columbia.edu/tag/0C8L). -/
 theorem exists_weight_intersection_branch_eight_eq
     {c : ℕ → T.Component} (hc : T.IsSelfIntersectionMinusTwoChain 7 c)
@@ -116,10 +119,10 @@ theorem exists_weight_intersection_branch_eight_eq
     · have : i = 6 := by omega
       simpa [this] using hz₆b
 
-/-- Nine distinct components containing the affine `E₈` diagram are simply laced, whether
+/-- Nine distinct components containing the affine $`E_8` diagram are simply laced, whether
 or not they exhaust the numerical type: all their weights and displayed intersections agree,
 and there are no extra intersections. The chain is numbered from the long-arm endpoint,
-with the extra leaf meeting `c₅`. -/
+with the extra leaf meeting $`c_5`. -/
 theorem exists_weight_intersection_affineE8_eq {c : ℕ → T.Component}
     (hc : T.IsSelfIntersectionMinusTwoChain 8 c) {branch : T.Component}
     (hbranch_ne : ∀ i < 8, branch ≠ c i)
@@ -179,9 +182,9 @@ theorem exists_weight_intersection_affineE8_eq {c : ℕ → T.Component}
       simpa [this] using hbranch7
   exact ⟨w, hweight, hwb, hedge', hab, hbranch_zero⟩
 
-/-- The affine `E₈` diagram cannot occur as a proper subgraph of `(-2)`-indices. Concretely,
-a chain of eight `(-2)`-indices cannot have a distinct ninth `(-2)`-index meeting the component
-`c₅` when the numerical type has any further component. This is
+/-- The affine $`E_8` diagram cannot occur as a proper subgraph of $`(-2)`-indices. Concretely,
+a chain of eight $`(-2)`-indices cannot have a distinct ninth $`(-2)`-index meeting the component
+$`c_5` when the numerical type has any further component. This is
 [Stacks, Lemma 55.5.16](https://stacks.math.columbia.edu/tag/0C8P). -/
 theorem not_affineE8 {c : ℕ → T.Component}
     (hc : T.IsSelfIntersectionMinusTwoChain 8 c)

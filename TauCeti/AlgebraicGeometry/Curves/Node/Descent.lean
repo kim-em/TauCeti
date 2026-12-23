@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.Curves.Node.Fiber
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Descent
 public import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Descent
 import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nodal relative curves satisfy fpqc descent
@@ -18,21 +21,22 @@ nodal of relative dimension one is itself at worst nodal of relative dimension o
 with stability under base change, this says that nodality is local on the base for the fpqc
 topology, and hence for the étale and fppf topologies.
 
-Over an affine base and along a faithfully flat ring map `R → R'`, both halves of the nodal
+Over an affine base and along a faithfully flat ring map $`R \to R'`, both halves of the nodal
 criterion descend: syntomicity of relative dimension one by
-`SyntomicOfRelativeDimension.descendsAlong_surjective_inf_flat_inf_quasicompact`, and
-unramifiedness of the singular subscheme because the singular subscheme of the base change is
+{name (full := TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.descendsAlong_surjective_inf_flat_inf_quasicompact)}`SyntomicOfRelativeDimension.descendsAlong_surjective_inf_flat_inf_quasicompact`,
+and unramifiedness of the singular subscheme because the singular subscheme of the base change is
 the base change of the singular subscheme
-(`AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι`). For a general fpqc morphism,
-the fibrewise criterion `atWorstNodalOfRelativeDimensionOne_iff_flat_and_fiberToSpecResidueField`
+({name}`AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι`). For a general fpqc morphism,
+the fibrewise criterion
+{name (full := TauCeti.AlgebraicGeometry.atWorstNodalOfRelativeDimensionOne_iff_flat_and_fiberToSpecResidueField)}`atWorstNodalOfRelativeDimensionOne_iff_flat_and_fiberToSpecResidueField`
 reduces the question to flatness and finite presentation, which descend, and to the fibres, which
 are base changes of each other along extensions of residue fields.
 
 ## Main results
 
-* `AffineAtWorstNodalOfRelativeDimensionOne.of_isPullback_of_faithfullyFlat`: over an affine
-  base, nodality descends along faithfully flat extensions of the base ring.
-* `AtWorstNodalOfRelativeDimensionOne.descendsAlong_surjective_inf_flat_inf_quasicompact`:
+* {forward (full := TauCeti.AlgebraicGeometry.AffineAtWorstNodalOfRelativeDimensionOne.of_isPullback_of_faithfullyFlat)}`AffineAtWorstNodalOfRelativeDimensionOne.of_isPullback_of_faithfullyFlat`:
+  over an affine base, nodality descends along faithfully flat extensions of the base ring.
+* {forward (full := TauCeti.AlgebraicGeometry.AtWorstNodalOfRelativeDimensionOne.descendsAlong_surjective_inf_flat_inf_quasicompact)}`AtWorstNodalOfRelativeDimensionOne.descendsAlong_surjective_inf_flat_inf_quasicompact`:
   nodality descends along surjective, flat, quasi-compact morphisms.
 
 ## References
@@ -51,9 +55,10 @@ universe u
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] {X X' : Scheme.{u}}
 
-/-- Over an affine base, nodality descends along a faithfully flat extension `R → R'` of the base
-ring: if the base change of `X` to `R'` is a nodal relative curve, so is `X`. This is the converse
-of `TauCeti.AlgebraicGeometry.AffineAtWorstNodalOfRelativeDimensionOne.of_isPullback`. -/
+/-- Over an affine base, nodality descends along a faithfully flat extension $`R \to R'` of the base
+ring: if the base change of {lean}`X` to {lean}`R'` is a nodal relative curve, so is {lean}`X`. This
+is the converse of
+{name}`TauCeti.AlgebraicGeometry.AffineAtWorstNodalOfRelativeDimensionOne.of_isPullback`. -/
 theorem AffineAtWorstNodalOfRelativeDimensionOne.of_isPullback_of_faithfullyFlat
     [Module.FaithfullyFlat R R'] [X.Over (Spec (.of R))] [X'.Over (Spec (.of R'))]
     {g : X' ⟶ X}
@@ -76,7 +81,7 @@ theorem AffineAtWorstNodalOfRelativeDimensionOne.of_isPullback_of_faithfullyFlat
   have hs := (Scheme.isPullback_singularLocus_subschemeι (R := R) (R' := R') H).flip.paste_vert H
   exact of_isPullback_of_descendsAlong hs.flip hR h.unramified_singularLocus
 
-/-- **Nodal curves satisfy fpqc descent.** Being at worst nodal of relative dimension one descends
+/-- *Nodal curves satisfy fpqc descent.* Being at worst nodal of relative dimension one descends
 along surjective, flat, quasi-compact morphisms. -/
 instance AtWorstNodalOfRelativeDimensionOne.descendsAlong_surjective_inf_flat_inf_quasicompact :
     MorphismProperty.DescendsAlong @AtWorstNodalOfRelativeDimensionOne.{u}

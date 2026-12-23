@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Division
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Torsion.Basic
 
+set_option doc.verso true
+
 /-!
 # The Picard group after division of common factors
 

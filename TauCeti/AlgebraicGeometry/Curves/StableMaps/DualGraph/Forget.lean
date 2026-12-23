@@ -7,34 +7,39 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Forget
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.DualGraph.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting one marking of a stable degree-decorated graph
 
 After forgetting one marking of a stable map, the bundle
-`ω(Σ retained markings) ⊗ F^*(L^⊗3)` has nonnegative degree on every component. Only the
-component carrying the forgotten marking can have degree zero. Such a component has map degree
-zero; in the numerical stable range it is a rational tail with one retained marking or an
-unmarked rational bridge. Contracting it preserves the weighted degrees of all other components
-and makes the decorated graph stable. Thus stabilization takes at most one step, even when the
-pointed source graph is not stable.
+$`\omega(\Sigma \text{ retained markings}) \otimes F^*(L^{\otimes 3})` has nonnegative degree on
+every component. Only the component carrying the forgotten marking can have degree zero. Such a
+component has map degree zero; in the numerical stable range it is a rational tail with one retained
+marking or an unmarked rational bridge. Contracting it preserves the weighted degrees of all other
+components and makes the decorated graph stable. Thus stabilization takes at most one step, even
+when the pointed source graph is not stable.
 
 This file proves these numerical assertions for dual graphs. It does not construct the
 contraction of a curve or the line bundle on its target.
 
 ## Main results
 
-* `TauCeti.DualGraph.DegreeDecoration.weightedLogCanonicalDegree_forgetMarking`:
+* {forward}`TauCeti.DualGraph.DegreeDecoration.weightedLogCanonicalDegree_forgetMarking`:
   forgetting one marking decreases the weighted degree by one precisely at its vertex.
-* `isRationalTail_or_isRationalBridge_of_weightedLogCanonicalDegree_eq_zero`, in the namespace
-  `TauCeti.DualGraph.DegreeDecoration` (from `Basic`): classification of the component to be
-  contracted, applied to the decoration after forgetting.
-* `IsStable.exists_reflGen_stabilizationStep_forgetMarking_isStable`, in the namespace
-  `TauCeti.DualGraph.DegreeDecoration`: at most one map-aware stabilization step is needed.
+* {name (full := TauCeti.DualGraph.DegreeDecoration.isRationalTail_or_isRationalBridge_of_weightedLogCanonicalDegree_eq_zero)}`isRationalTail_or_isRationalBridge_of_weightedLogCanonicalDegree_eq_zero`,
+  in the namespace {name}`TauCeti.DualGraph.DegreeDecoration` (from
+  {module}`TauCeti.AlgebraicGeometry.Curves.StableMaps.DualGraph.Basic`): classification of the
+  component to be contracted, applied to the decoration after forgetting.
+* {forward (full := TauCeti.DualGraph.DegreeDecoration.IsStable.exists_reflGen_stabilizationStep_forgetMarking_isStable)}`IsStable.exists_reflGen_stabilizationStep_forgetMarking_isStable`,
+  in the namespace {name}`TauCeti.DualGraph.DegreeDecoration`: at most one map-aware stabilization
+  step is needed.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov--Witten invariants*,
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov--Witten invariants_,
   Duke Math. J. 85 (1996), 1--60, Proposition 3.10 and Lemmas 3.11--3.12.
 -/
 
@@ -48,7 +53,7 @@ universe u v
 
 variable {ι : Type v} {G : DualGraph.{u} (Option ι)} (D : G.DegreeDecoration)
 
-/-- Forget the marking `none`, retaining the degree on every vertex. -/
+/-- Forget the marking {name}`none`, retaining the degree on every vertex. -/
 def forgetMarking : (G.reindex some).DegreeDecoration :=
   ⟨D.componentDegree⟩
 
@@ -102,8 +107,8 @@ lemma componentDegree_forgetMarkingAddEquiv_symm_apply (E : (G.reindex some).Deg
 
 variable [Fintype ι]
 
-/-- Forgetting `none` decreases the weighted degree by one at its vertex and leaves it unchanged
-elsewhere. -/
+/-- Forgetting {name}`none` decreases the weighted degree by one at its vertex and leaves it
+unchanged elsewhere. -/
 @[simp]
 theorem weightedLogCanonicalDegree_forgetMarking (x : G.Vertex) :
     D.forgetMarking.weightedLogCanonicalDegree x =
@@ -161,8 +166,8 @@ theorem IsStable.subsingleton_weightedLogCanonicalDegree_forgetMarking_eq_zero
     (hD.weightedLogCanonicalDegree_forgetMarking_eq_zero_iff.mp hx).1.symm.trans
       (hD.weightedLogCanonicalDegree_forgetMarking_eq_zero_iff.mp hy).1
 
-/-- If a vertex `x` has nonpositive weighted degree after forgetting a marking of a stable map,
-every vertex `y ≠ x` has positive weighted degree. -/
+/-- If a vertex {lean}`x` has nonpositive weighted degree after forgetting a marking of a stable
+map, every vertex $`y \ne x` has positive weighted degree. -/
 theorem IsStable.weightedLogCanonicalDegree_forgetMarking_pos_of_ne (hD : D.IsStable)
     {x y : G.Vertex} (hx : D.forgetMarking.weightedLogCanonicalDegree x ≤ 0) (hy : y ≠ x) :
     0 < D.forgetMarking.weightedLogCanonicalDegree y := by
@@ -198,7 +203,7 @@ theorem IsStable.isStable_of_stabilizationStep_forgetMarking (hD : D.IsStable)
     rw [weightedLogCanonicalDegree_contractBridge]
     exact hD.weightedLogCanonicalDegree_forgetMarking_pos_of_ne hweight.le hz
 
-/-- **Forgetting one marking requires at most one contraction.** In the numerical stable range,
+/-- *Forgetting one marking requires at most one contraction.* In the numerical stable range,
 the resulting graph is stable or becomes stable after one degree-zero tail or bridge contraction.
 The step preserves the arithmetic genus and total degree by the stabilization-step API. -/
 theorem IsStable.exists_reflGen_stabilizationStep_forgetMarking_isStable (hD : D.IsStable)

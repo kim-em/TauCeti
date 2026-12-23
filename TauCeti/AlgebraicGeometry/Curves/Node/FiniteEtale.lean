@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 public import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 public import TauCeti.AlgebraicGeometry.Curves.Node.Relative
 import TauCeti.AlgebraicGeometry.Curves.SingularLocus.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular locus of a proper nodal curve
@@ -17,7 +20,7 @@ For a proper nodal curve over a field, the relative singular subscheme is finite
 field. Finiteness follows from properness and the fact that a nodal singular locus is
 unramified; flatness over a field then gives étaleness. This is the scheme that records the
 nodes before passing to a separable extension that labels them. In particular a proper nodal curve
-over a field has finitely many nodes (`AlgebraicGeometry.Scheme.finite_compl_smoothLocus`).
+over a field has finitely many nodes ({forward}`AlgebraicGeometry.Scheme.finite_compl_smoothLocus`).
 
 ## References
 
@@ -71,7 +74,7 @@ theorem _root_.AlgebraicGeometry.Scheme.etale_singularLocus_subschemeι_comp
   exact Etale.of_formallyUnramified_of_flat _
 
 
-/-- **A proper nodal curve over a field has finitely many nodes**: the complement of its smooth
+/-- *A proper nodal curve over a field has finitely many nodes*: the complement of its smooth
 locus is the image of its singular subscheme, which is finite over the field. -/
 theorem _root_.AlgebraicGeometry.Scheme.finite_compl_smoothLocus
     (X : Scheme.{u}) [X.Over (Spec (.of K))] [IsProper (X ↘ Spec (.of K))]

@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Factorial
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.Topology.KrullDimension.Irreducible
 
+set_option doc.verso true
+
 /-!
 # Closed points on regular curves as effective Cartier divisors
 
@@ -21,7 +23,8 @@ codimension one is effective Cartier. In particular a closed point of any ambien
 pulls back to an effective Cartier divisor on an embedded regular irreducible curve. It is
 the empty divisor if the curve misses the point.
 
-Adapted from [QPainleve, EffectiveCartierDivisor/ClosedImmersion](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/ClosedImmersion.lean)
+Adapted from [QPainleve,
+EffectiveCartierDivisor/ClosedImmersion](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/EffectiveCartierDivisor/ClosedImmersion.lean)
 (Apache-2.0).
 -/
 

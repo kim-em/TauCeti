@@ -11,93 +11,107 @@ import TauCeti.AlgebraicGeometry.Descent.ModuleDatum.BaseChange
 import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.FlatBaseChange
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.QuasiAffine
 import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ampleness and descent
 
-Let `p : S' ⟶ S` be a morphism of schemes and `D` a descent datum relative to `p` on a scheme
-`X ⟶ S'`, with action `D.act : S' ×_S X ⟶ X`, `(s, x) ↦ s · x`, and second projection
-`pr₂ : S' ×_S X ⟶ X`. A descent datum on an invertible sheaf `M` on `X`, compatible with `D`,
-includes an isomorphism `φ : D.act^* M ≅ pr₂^* M`, identifying the fibre of `M` at `s · x` with
-its fibre at `x`. A global section `s` of `M` is *invariant* under `φ` when `φ` carries
-`D.act^* s` to `pr₂^* s`. The nonvanishing locus `X_s` of an invariant section is then stable
-under `D` (`TauCeti.DescentDatum.isStable_nonvanishingLocus`): its preimages under `D.act` and
-`pr₂` are the nonvanishing loci of `D.act^* s` and `pr₂^* s`, which `φ` identifies. Only the
-isomorphism `φ` enters here, not its cocycle condition.
+Let $`p : S' \longrightarrow S` be a morphism of schemes and $`D` a descent datum relative to $`p`
+on a scheme $`X \longrightarrow S'`, with action
+$`\operatorname{act}_D : S' \times_S X \longrightarrow X`, $`(s, x) \mapsto s \cdot x`, and second
+projection $`\mathrm{pr}_2 : S' \times_S X \longrightarrow X`. A descent datum on an invertible
+sheaf $`M` on $`X`, compatible with $`D`, includes an isomorphism
+$`\varphi : \operatorname{act}_D^* M \cong \mathrm{pr}_2^* M`, identifying the fibre of $`M` at
+$`s \cdot x` with its fibre at $`x`. A global section $`s` of $`M` is _invariant_ under $`\varphi`
+when $`\varphi` carries $`\operatorname{act}_D^* s` to $`\mathrm{pr}_2^* s`. The nonvanishing locus
+$`X_s` of an invariant section is then stable under $`D`
+({forward}`TauCeti.DescentDatum.isStable_nonvanishingLocus`): its preimages under
+{name}`TauCeti.DescentDatum.act` of $`D` and $`pr_2` are the nonvanishing loci of
+$`\operatorname{act}_D^* s` and $`\mathrm{pr}_2^* s`, which $`\varphi` identifies. Only the
+isomorphism $`\varphi` enters here, not its cocycle condition.
 
-If `M` is a line bundle whose class is a positive power of a class relatively ample for
-`X ⟶ S'`, the nonvanishing locus of each of its global sections is quasi-affine over `S'`
-(`LineBundleClass.IsRelativelyAmple.isRelativelyAmple_one_nonvanishingLocus`).
-Along a surjective, flat and quasi-compact `p`, over an arbitrary base, schemes quasi-affine over
-`S'` descend (`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isQuasiAffine_preimage`), and
-effectivity glues along covers by stable opens
-(`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_iSup_eq_top`). Hence, if the nonvanishing
-loci of invariant global sections of positive powers of a relatively ample class cover `X`, then
-`D` is effective (`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isRelativelyAmple`). Neither
-`S` nor `S'` need be affine. This is the local step of effective descent for schemes with a
-compatibly descended relatively ample line bundle (SGA 1, Exposé VIII, §7). There the invariant
-sections arise by descending the modules of sections of the powers of the line bundle over the
-preimages of affine opens of `S`, and the covering hypothesis is what that descent supplies.
+If $`M` is a line bundle whose class is a positive power of a class relatively ample for
+$`X \longrightarrow S'`, the nonvanishing locus of each of its global sections is quasi-affine over
+$`S'`
+({name (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.isRelativelyAmple_one_nonvanishingLocus)}`LineBundleClass.IsRelativelyAmple.isRelativelyAmple_one_nonvanishingLocus`).
+Along a surjective, flat and quasi-compact $`p`, over an arbitrary base, schemes quasi-affine over
+$`S'` descend ({name}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isQuasiAffine_preimage`),
+and effectivity glues along covers by stable opens
+({name}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_iSup_eq_top`). Hence, if the
+nonvanishing loci of invariant global sections of positive powers of a relatively ample class cover
+$`X`, then $`D` is effective
+({forward}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isRelativelyAmple`). Neither $`S` nor
+$`S'` need be affine. This is the local step of effective descent for schemes with a compatibly
+descended relatively ample line bundle (SGA 1, Exposé VIII, §7). There the invariant sections arise
+by descending the modules of sections of the powers of the line bundle over the preimages of affine
+opens of $`S`, and the covering hypothesis is what that descent supplies.
 
-When `S` and `S'` are affine and `p` is flat, it is supplied by a full descent datum on the line
-bundles, with cocycle and unit conditions (`TauCeti.DescentDatum.ModuleDatum`): their invariant
-global sections span all global sections
-(`TauCeti.DescentDatum.ModuleDatum.span_invariants_eq_top`), so they have the same nonvanishing
-loci (`TauCeti.DescentDatum.ModuleDatum.iSup_nonvanishingLocus_invariants_eq`). Hence, if `p` is
-moreover surjective, `D` is effective as soon as the nonvanishing loci of arbitrary global sections
-of positive powers of the relatively ample class, each with a compatible descent datum, cover `X`
-(`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isRelativelyAmple_of_moduleDatum`).
+When $`S` and $`S'` are affine and $`p` is flat, it is supplied by a full descent datum on the line
+bundles, with cocycle and unit conditions ({name}`TauCeti.DescentDatum.ModuleDatum`): their
+invariant global sections span all global sections
+({name}`TauCeti.DescentDatum.ModuleDatum.span_invariants_eq_top`), so they have the same
+nonvanishing loci
+({forward}`TauCeti.DescentDatum.ModuleDatum.iSup_nonvanishingLocus_invariants_eq`). Hence, if $`p`
+is moreover surjective, $`D` is effective as soon as the nonvanishing loci of arbitrary global
+sections of positive powers of the relatively ample class, each with a compatible descent datum,
+cover $`X`
+({forward}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isRelativelyAmple_of_moduleDatum`).
 
 A datum on a single relatively ample invertible sheaf suffices: tensor powers inherit compatible
-data (`TauCeti.DescentDatum.ModuleDatum.tensorPow`), and over an affine `S'`, ampleness gives a
-positive power whose global sections have nonvanishing loci covering `X`. Thus the covering and
+data ({name}`TauCeti.DescentDatum.ModuleDatum.tensorPow`), and over an affine $`S'`, ampleness gives
+a positive power whose global sections have nonvanishing loci covering $`X`. Thus the covering and
 the data on the powers are consequences, rather than additional hypotheses. Neither base need be
-affine either: along a surjective, flat and quasi-compact `p`, effectivity is local on `S`
-(`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_forall_affineOpens_pullbackAlong`), and over
-an affine `S` it can be checked after refining `S'` by an affine scheme covering it
-(`TauCeti.DescentDatum.exists_baseChange_hom_isIso_iff_refine`). The line bundle, its relative
+affine either: along a surjective, flat and quasi-compact $`p`, effectivity is local on $`S`
+({name}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_forall_affineOpens_pullbackAlong`), and
+over an affine $`S` it can be checked after refining $`S'` by an affine scheme covering it
+({name}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_iff_refine`). The line bundle, its relative
 ampleness and its descent datum all pull back along these reductions
-(`TauCeti.DescentDatum.ModuleDatum.pullbackAlong`, `TauCeti.DescentDatum.ModuleDatum.refine`).
-This is effective descent for schemes with a compatibly descended relatively ample invertible
-sheaf (`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_invertibleSheaf_of_isRelativelyAmple`).
+({name}`TauCeti.DescentDatum.ModuleDatum.pullbackAlong`,
+{name}`TauCeti.DescentDatum.ModuleDatum.refine`). This is effective descent for schemes with a
+compatibly descended relatively ample invertible sheaf
+({forward}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_invertibleSheaf_of_isRelativelyAmple`).
 
 Ampleness itself descends along faithfully flat base change
-(`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_isPullback_of_faithfullyFlat`). Let
-`R → S` be faithfully flat, `X` a scheme over `R` and `g : Y = X ×_R S ⟶ X` the base change. If
-the pullback of a class `a` to `Y` is ample, then so is `a`. The scheme `X` is quasi-compact and
-quasi-separated because `Y` is and `g` is an affine surjection. Pulled-back global sections span
-the global sections after flat base change, so every point `g y` of `X` lies in the nonvanishing
-locus `X_s` of a global section `s` of a positive power of `a` whose pullback does not vanish at
-`y` (`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_mem_nonvanishingLocus_pullbackSections`).
-The nonvanishing locus of that pullback is the base change of `X_s` and is quasi-affine, since the
-pullback of `a` is ample. So `X_s` is quasi-affine
-(`AlgebraicGeometry.Scheme.IsQuasiAffine.of_isPullback_of_surjective_of_flat`), and quasi-affine
-nonvanishing loci suffice for ampleness. For a proper scheme over a field `k`, this shows that a
-line-bundle class defined over `k` is ample, and so gives projectivity, as soon as it becomes
-ample over the algebraic closure of `k`.
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_isPullback_of_faithfullyFlat`). Let
+$`R \to S` be faithfully flat, $`X` a scheme over $`R` and $`g : Y = X \times_R S \longrightarrow X`
+the base change. If the pullback of a class $`a` to $`Y` is ample, then so is $`a`. The scheme $`X`
+is quasi-compact and quasi-separated because $`Y` is and $`g` is an affine surjection. Pulled-back
+global sections span the global sections after flat base change, so every point $`g(y)` of $`X` lies
+in the nonvanishing locus $`X_s` of a global section $`s` of a positive power of $`a` whose pullback
+does not vanish at $`y`
+({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_mem_nonvanishingLocus_pullbackSections`).
+The nonvanishing locus of that pullback is the base change of $`X_s` and is quasi-affine, since the
+pullback of $`a` is ample. So $`X_s` is quasi-affine
+({name}`AlgebraicGeometry.Scheme.IsQuasiAffine.of_isPullback_of_surjective_of_flat`), and
+quasi-affine nonvanishing loci suffice for ampleness. For a proper scheme over a field $`k`, this
+shows that a line-bundle class defined over $`k` is ample, and so gives projectivity, as soon as it
+becomes ample over the algebraic closure of $`k`.
 
 ## Main results
 
-* `TauCeti.DescentDatum.isStable_nonvanishingLocus`: the nonvanishing locus of an invariant global
-  section of an invertible sheaf is stable under the descent datum.
-* `TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isRelativelyAmple`: along a surjective,
-  flat and quasi-compact morphism, a descent datum on a scheme covered by the nonvanishing loci of
-  invariant global sections of positive powers of a relatively ample class is effective.
-* `TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isRelativelyAmple_of_moduleDatum`: along a
-  flat surjective morphism of affine schemes, a descent datum on a scheme covered by the
+* {forward}`TauCeti.DescentDatum.isStable_nonvanishingLocus`: the nonvanishing locus of an invariant
+  global section of an invertible sheaf is stable under the descent datum.
+* {forward}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isRelativelyAmple`: along a
+  surjective, flat and quasi-compact morphism, a descent datum on a scheme covered by the
+  nonvanishing loci of invariant global sections of positive powers of a relatively ample class is
+  effective.
+* {forward}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isRelativelyAmple_of_moduleDatum`:
+  along a flat surjective morphism of affine schemes, a descent datum on a scheme covered by the
   nonvanishing loci of global sections of positive powers of a relatively ample class, each power
   carrying a compatible descent datum, is effective.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_isPullback_of_faithfullyFlat`: ampleness
-  descends along faithfully flat base change.
-* `TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_invertibleSheaf_of_isRelativelyAmple`:
-  **polarised descent**. Along a surjective, flat and quasi-compact morphism, over an arbitrary
-  base, a single relatively ample invertible sheaf with compatible descent datum makes the scheme
-  descent datum effective.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_isPullback_of_faithfullyFlat`:
+  ampleness descends along faithfully flat base change.
+* {forward}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_invertibleSheaf_of_isRelativelyAmple`:
+  *polarised descent*. Along a surjective, flat and quasi-compact morphism, over an arbitrary base,
+  a single relatively ample invertible sheaf with compatible descent datum makes the scheme descent
+  datum effective.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §7.
-* The Stacks Project, Chapter *Descent*, Section *Descent data for schemes over schemes*.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §7.
+* The Stacks Project, Chapter _Descent_, Section _Descent data for schemes over schemes_.
 -/
 
 public section
@@ -112,11 +126,12 @@ open TauCeti.AlgebraicGeometry
 
 variable {S S' : Scheme.{u}} {p : S' ⟶ S} {X : Over S'}
 
-/-- **Invariant sections have stable nonvanishing loci.** Let `M` be an invertible sheaf on the
-carrier of a descent datum `D`, with an isomorphism `φ : D.act^* M ≅ pr₂^* M` on `S' ×_S X`. If a
-global section `s` of `M` is invariant, in that `φ` carries the pullback of `s` along the action
-to its pullback along the second projection, then the nonvanishing locus `X_s` is stable
-under `D`. -/
+/-- *Invariant sections have stable nonvanishing loci.* Let {lean}`M` be an invertible sheaf on the
+carrier of a descent datum {lean}`D`, with an isomorphism
+$`\varphi : \operatorname{act}_D^* M \cong \mathrm{pr}_2^* M` on $`S' \times_S X`. If a global
+section {lean}`s` of {lean}`M` is invariant, in that {lean}`φ` carries the pullback of {lean}`s`
+along the action to its pullback along the second projection, then the nonvanishing locus $`X_s` is
+stable under {lean}`D`. -/
 theorem isStable_nonvanishingLocus (D : DescentDatum p X) {M : X.left.Modules}
     [SheafOfModules.isInvertible X.left M]
     (φ : (Scheme.Modules.pullback D.act).obj M ≅
@@ -128,13 +143,14 @@ theorem isStable_nonvanishingLocus (D : DescentDatum p X) {M : X.left.Modules}
     simpa only [Scheme.Hom.mem_preimage] using
       SetLike.ext_iff.mp (Scheme.Hom.preimage_nonvanishingLocus_eq_of_iso _ _ φ hs) z
 
-/-- **Descent along invariant sections of a relatively ample class.** Let `p : S' ⟶ S` be a
-surjective, flat and quasi-compact morphism, `D` a descent datum relative to `p` on a scheme `X`
-over `S'`, and `a` a line-bundle class on `X` relatively ample for `X ⟶ S'`. Suppose that `X` is
-covered by the nonvanishing loci of global sections `s i` of line bundles `L i` of classes
-`a ^ n i`, with `n i > 0`, each invariant under an isomorphism
-`φ i : D.act^* (L i) ≅ pr₂^* (L i)`. Then `D` is effective: it is isomorphic to the canonical
-descent datum on the base change of a scheme over `S`. -/
+/-- *Descent along invariant sections of a relatively ample class.* Let $`p : S' \longrightarrow S`
+be a surjective, flat and quasi-compact morphism, {lean}`D` a descent datum relative to {lean}`p` on
+a scheme {lean}`X` over {lean}`S'`, and {lean}`a` a line-bundle class on {lean}`X` relatively ample
+for $`X \longrightarrow S'`. Suppose that {lean}`X` is covered by the nonvanishing loci of global
+sections $`s_i` of line bundles $`L_i` of classes $`a^n i`, with $`n_i > 0`, each invariant under an
+isomorphism $`\varphi_i : \operatorname{act}_D^* L_i \cong \mathrm{pr}_2^* L_i`. Then {lean}`D` is
+effective: it is isomorphic to the canonical descent datum on the base change of a scheme over
+{lean}`S`. -/
 theorem exists_baseChange_hom_isIso_of_isRelativelyAmple [Surjective p] [Flat p] [QuasiCompact p]
     (D : DescentDatum p X) {a : LineBundleClass X.left} (ha : a.IsRelativelyAmple X.hom)
     {ι : Type*} (n : ι → ℕ) (hn : ∀ i, 0 < n i) (L : ι → InvertibleSheaf X.left)
@@ -153,11 +169,12 @@ theorem exists_baseChange_hom_isIso_of_isRelativelyAmple [Surjective p] [Flat p]
     (ha.isRelativelyAmple_one_nonvanishingLocus (hn i) (hL i) (s i))
   exact exists_baseChange_hom_isIso_of_isQuasiAffine_preimage _ h
 
-/-- **Invariant sections have the nonvanishing loci of all sections.** Let `p : S' ⟶ S` be a flat
-morphism of affine schemes, `D` a descent datum relative to `p` on a quasi-compact
-quasi-separated scheme `X` over `S'`, and `φ` a compatible descent datum on an invertible sheaf
-`L` on `X`. Every point at which some global section of `L` does not vanish lies in the
-nonvanishing locus of a global section invariant under `φ`. -/
+/-- *Invariant sections have the nonvanishing loci of all sections.* Let $`p : S' \longrightarrow S`
+be a flat morphism of affine schemes, {lean}`D` a descent datum relative to {lean}`p` on a
+quasi-compact quasi-separated scheme {lean}`X` over {lean}`S'`, and {lean}`φ` a compatible descent
+datum on an invertible sheaf {lean}`L` on {lean}`X`. Every point at which some global section of
+{lean}`L` does not vanish lies in the nonvanishing locus of a global section invariant under
+{lean}`φ`. -/
 theorem ModuleDatum.iSup_nonvanishingLocus_invariants_eq [IsAffine S] [IsAffine S'] [Flat p]
     [CompactSpace X.left] [QuasiSeparatedSpace X.left] {D : DescentDatum p X}
     {L : InvertibleSheaf X.left} (φ : D.ModuleDatum L.obj) :
@@ -166,15 +183,16 @@ theorem ModuleDatum.iSup_nonvanishingLocus_invariants_eq [IsAffine S] [IsAffine 
   Scheme.Modules.iSup_nonvanishingLocus_eq_of_span_eq_top _
     ((congrArg (Submodule.span Γ(X.left, ⊤)) Subtype.range_coe).trans φ.span_invariants_eq_top)
 
-/-- **Polarised descent along a faithfully flat morphism of affine schemes.** Let `p : S' ⟶ S` be a
-flat surjective morphism of affine schemes, `D` a descent datum relative to `p` on a scheme `X`
-over `S'`, and `a` a line-bundle class on `X` relatively ample for `X ⟶ S'`. Let `L i` be line
-bundles of classes `a ^ n i`, with `n i > 0`, each with a descent datum `φ i` compatible with `D`,
-and suppose that the nonvanishing loci of the global sections of the `L i` cover `X`. Then `D` is
-effective: it is isomorphic to the canonical descent datum on the base change of a scheme over
-`S`.
+/-- *Polarised descent along a faithfully flat morphism of affine schemes.* Let
+$`p : S' \longrightarrow S` be a flat surjective morphism of affine schemes, {lean}`D` a descent
+datum relative to {lean}`p` on a scheme {lean}`X` over {lean}`S'`, and {lean}`a` a line-bundle class
+on {lean}`X` relatively ample for $`X \longrightarrow S'`. Let $`L_i` be line bundles of classes
+$`a^n i`, with $`n_i > 0`, each with a descent datum $`\varphi i` compatible with {lean}`D`, and
+suppose that the nonvanishing loci of the global sections of the $`L_i` cover {lean}`X`. Then
+{lean}`D` is effective: it is isomorphic to the canonical descent datum on the base change of a
+scheme over {lean}`S`.
 
-Unlike in `TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isRelativelyAmple`, the global
+Unlike in {name}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isRelativelyAmple`, the global
 sections need not be invariant. -/
 theorem exists_baseChange_hom_isIso_of_isRelativelyAmple_of_moduleDatum [IsAffine S] [IsAffine S']
     [Surjective p] [Flat p] (D : DescentDatum p X) {a : LineBundleClass X.left}
@@ -227,11 +245,12 @@ private theorem exists_baseChange_hom_isIso_of_invertibleSheaf_of_isAffine [IsAf
       exact hL.of_isPullback (IsPullback.of_hasPullback X.hom q))
   exact ⟨Y, (D.exists_baseChange_hom_isIso_iff_refine q Y).mpr ⟨f, hf⟩⟩
 
-/-- **Polarised descent.** Let `p : S' ⟶ S` be a surjective, flat and quasi-compact morphism, over
-an arbitrary base `S`, and `D` a descent datum relative to `p` on a scheme `X` over `S'`. If `X`
-carries an invertible sheaf `L`, relatively ample for `X ⟶ S'`, with a descent datum compatible
-with `D` (cocycle and unit conditions included), then `D` is effective: it is isomorphic to the
-canonical descent datum on the base change of a scheme over `S`. -/
+/-- *Polarised descent.* Let $`p : S' \longrightarrow S` be a surjective, flat and quasi-compact
+morphism, over an arbitrary base {lean}`S`, and {lean}`D` a descent datum relative to {lean}`p` on a
+scheme {lean}`X` over {lean}`S'`. If {lean}`X` carries an invertible sheaf {lean}`L`, relatively
+ample for $`X \longrightarrow S'`, with a descent datum compatible with {lean}`D` (cocycle and unit
+conditions included), then {lean}`D` is effective: it is isomorphic to the canonical descent datum
+on the base change of a scheme over {lean}`S`. -/
 theorem exists_baseChange_hom_isIso_of_invertibleSheaf_of_isRelativelyAmple [Surjective p]
     [Flat p] [QuasiCompact p] (D : DescentDatum p X) (L : InvertibleSheaf X.left)
     (φ : D.ModuleDatum L.obj) (hL : (LineBundleClass.mk L).IsRelativelyAmple X.hom) :
@@ -252,9 +271,10 @@ namespace TauCeti.AlgebraicGeometry.LineBundleClass
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of R)} {fY : Y ⟶ Spec (.of S)} {g : Y ⟶ X}
 
-/-- **Ampleness descends along faithfully flat base change.** Let `R → S` be a faithfully flat
-ring map, `X` a scheme over `R` and `g : Y = X ×_R S ⟶ X` the base change. A line-bundle class `a`
-on `X` whose pullback to `Y` is ample is itself ample. -/
+/-- *Ampleness descends along faithfully flat base change.* Let $`R \to S` be a faithfully flat ring
+map, {lean}`X` a scheme over {lean}`R` and $`g : Y = X \times_R S \longrightarrow X` the base
+change. A line-bundle class {lean}`a` on {lean}`X` whose pullback to {lean}`Y` is ample is itself
+ample. -/
 theorem IsAmple.of_isPullback_of_faithfullyFlat [Module.FaithfullyFlat R S]
     (H : IsPullback g fY fX (Spec.map (CommRingCat.ofHom (algebraMap R S))))
     {a : LineBundleClass X} (h : (LineBundleClass.pullback g a).IsAmple) : a.IsAmple := by

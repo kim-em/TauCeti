@@ -9,27 +9,31 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Gen
 public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.E8
 
+set_option doc.verso true
+
 /-!
 # Affine E₈ numerical types
 
-Nine distinct components of self-intersection `-2w` containing the edges of affine E₈
+Nine distinct components of self-intersection $`-2w` containing the edges of affine E₈
 exhaust a numerical type. All weights agree, the intersection matrix is the negative affine
 Cartan matrix times the common weight, and the multiplicities are a positive integer multiple
 of the affine marks. In a minimal numerical type of genus one all component genera are zero.
 The resulting equivalence preserves the supplied component labels.
 
-The numbering is that of `TauCeti.AffineDynkinType.E8`: node `0` is trivalent, node `1` is its
-short leaf, and the other arms are `2 - 3` and `4 - 5 - 6 - 7 - 8`.
-The marks are `(6, 3, 4, 2, 5, 4, 3, 2, 1)`.
+The numbering is that of {name}`TauCeti.AffineDynkinType.E8`: node $`0` is trivalent, node $`1` is
+its short leaf, and the other arms are $`2 - 3` and $`4 - 5 - 6 - 7 - 8`. The marks are
+$`(6, 3, 4, 2, 5, 4, 3, 2, 1)`.
 
 ## References
 
 * [Stacks Project, Lemma 55.6.2, case (34), Tag 0C8T](https://stacks.math.columbia.edu/tag/0C8T).
 * The simply-laced calculation and affine exclusion in
-  `TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.E8` determine the weights,
+  {module}`TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.E8` determine the weights,
   intersections, and exhaustion. The multiplicity argument follows the E₇ construction in
-  `TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.AffineE7`, using
-  `NumericalType.dotProduct_intersection_mulVec_eq_zero_iff` and the affine Cartan marks.
+  {module -checked}`TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Genus.One.AffineE7`,
+  using
+  {name (full := TauCeti.NumericalType.dotProduct_intersection_mulVec_eq_zero_iff)}`NumericalType.dotProduct_intersection_mulVec_eq_zero_iff`
+  and the affine Cartan marks.
 -/
 
 public section
@@ -53,7 +57,7 @@ def IsGenusOneAffineE8Shape (T : NumericalType.{u}) : Prop :=
   (∀ i j, T.intersection (e i) (e j) =
     -(T.weight (e 0) : ℤ) * AffineDynkinType.E8.cartanMatrix i j)
 
-/-- The complete numerical data recorded by `IsGenusOneAffineE8Shape`. -/
+/-- The complete numerical data recorded by {name}`IsGenusOneAffineE8Shape`. -/
 theorem isGenusOneAffineE8Shape_iff : T.IsGenusOneAffineE8Shape ↔
   ∃ e : Fin 9 ≃ T.Component,
   (∀ i, T.weight (e i) = T.weight (e 0)) ∧
@@ -62,9 +66,9 @@ theorem isGenusOneAffineE8Shape_iff : T.IsGenusOneAffineE8Shape ↔
   (∀ i j, T.intersection (e i) (e j) =
     -(T.weight (e 0) : ℤ) * AffineDynkinType.E8.cartanMatrix i j) := Iff.rfl
 
-/-- The relabelling step of `affineE8_weights_intersections`: once the weights and intersections
-of the chain `c` and of the branch `l 1` are known, those of `l` follow in the canonical
-numbering. -/
+/-- The relabelling step of {forward}`TauCeti.NumericalType.affineE8_weights_intersections`: once
+the weights and intersections of the chain {lean}`c` and of the branch {lean}`l 1` are known, those
+of {lean}`l` follow in the canonical numbering. -/
 private lemma affineE8_weights_intersections_of_chain (l : Fin 9 → T.Component)
     (c : ℕ → T.Component) (hc0 : l 8 = c 0) (hc1 : l 7 = c 1) (hc2 : l 6 = c 2)
     (hc3 : l 5 = c 3) (hc4 : l 4 = c 4) (hc5 : l 0 = c 5) (hc6 : l 2 = c 6)
@@ -156,9 +160,9 @@ private lemma affineE8_weights_intersections (l : Fin 9 → T.Component)
   exact ⟨hcard, T.affineE8_weights_intersections_of_chain l c rfl rfl rfl rfl rfl rfl rfl rfl
     (hself 1) hwb hw hentry hbentry⟩
 
-/-- Nine distinct components of self-intersection `-2w` containing the affine E₈ edges
+/-- Nine distinct components of self-intersection $`-2w` containing the affine E₈ edges
 are the entire numerical type. All weights agree, all intersections are determined, and
-the multiplicities are the affine marks times the multiplicity at node `8`.
+the multiplicities are the affine marks times the multiplicity at node $`8`.
 Only the displayed edges are assumed; absence of other edges and exhaustion are conclusions.
 No minimality or genus assumption is needed. -/
 theorem exists_equiv_affineE8 (l : Fin 9 → T.Component)
@@ -190,7 +194,7 @@ theorem exists_equiv_affineE8 (l : Fin 9 → T.Component)
 
 variable {T}
 
-/-- **The affine E₈ case of the minimal genus-one classification.** Nine distinct components
+/-- *The affine E₈ case of the minimal genus-one classification.* Nine distinct components
 containing the affine E₈ edges exhaust the type, have genus zero and constant weight, and
 have the affine Cartan intersection matrix and the affine marks as multiplicity ratios.
 The equivalence preserves all supplied labels. This is case (34) of Stacks, Tag 0C8T. -/

@@ -12,55 +12,70 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
 public import TauCeti.CategoryTheory.EffectiveEpi.Descent
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.DescentDatum
 public import TauCeti.RingTheory.Flat.EffectiveDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective faithfully flat descent for affine schemes
 
-Let `R → S` be a map of commutative rings and `p = Spec.map (algebraMap R S) : Spec S ⟶ Spec R`.
-This file identifies descent data, in the sense of `TauCeti.DescentDatum p`, on an affine scheme
-`Spec B ⟶ Spec S` with descent data on the `S`-algebra `B` relative to `R → S` in the sense of
-`TauCeti.Algebra.DescentDatum R S B`: the action `Spec S ×_{Spec R} Spec B ⟶ Spec B` is `Spec`
-of the coaction `B → S ⊗[R] B`. Through this dictionary, effective descent for algebras gives
-effective descent for affine schemes.
+Let $`R \to S` be a map of commutative rings and
+$`p = \operatorname{Spec}(\operatorname{algebraMap}(R, S)) : \operatorname{Spec} S \longrightarrow \operatorname{Spec} R`.
+This file identifies descent data, in the sense of {name}`TauCeti.DescentDatum` relative to $`p`, on
+an affine scheme $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} S` with descent data on
+the $`S`-algebra $`B` relative to $`R \to S` in the sense of {name}`TauCeti.Algebra.DescentDatum`
+for $`R`, $`S` and $`B`: the action
+$`\operatorname{Spec} S \times_{\operatorname{Spec} R} \operatorname{Spec} B \longrightarrow \operatorname{Spec} B`
+is $`\operatorname{Spec}` of the coaction $`B \to S \otimes_{R} B`. Through this dictionary,
+effective descent for algebras gives effective descent for affine schemes.
 
 ## Main declarations
 
-* `TauCeti.Algebra.DescentDatum.spec`: the descent datum on `Spec B` with action
-  `Spec (S ⊗[R] B) ⟶ Spec B` given by `Spec` of the coaction.
-* `TauCeti.Algebra.DescentDatum.specEquiv`: every descent datum on `Spec B` relative to `p`
-  arises in this way from a unique descent datum on `B`.
-* `TauCeti.Algebra.DescentDatum.Hom.spec`: a morphism of descent data on algebras gives a
-  morphism, in the opposite direction, of the descent data on their spectra; it preserves
-  identities and reverses composition (`Hom.id_spec`, `Hom.comp_spec`).
-* `TauCeti.Algebra.DescentDatum.specBaseChangeHom`: for an `R`-algebra `A`, the canonical
-  descent datum on `Spec A ×_{Spec R} Spec S` is isomorphic to the descent datum on
-  `Spec (S ⊗[R] A)` given by `Spec` of the canonical coaction.
-* `TauCeti.Algebra.DescentDatum.specDescendedHom`: if `S` is flat over `R` (for instance if `p`
-  is faithfully flat), every descent datum on `Spec B` relative to `p` is isomorphic to the
-  canonical descent datum on the base change of the affine scheme `Spec D.descended` over
-  `Spec R`.
-* `TauCeti.DescentDatum.exists_isAffine_baseChange_hom_isIso`: **effective descent for affine
-  schemes.** For a flat morphism `p : S' ⟶ S` of affine schemes, every descent datum on an affine
-  scheme over `S'` relative to `p` is isomorphic to the canonical descent datum on the base change
-  of an affine scheme over `S`.
-* `TauCeti.DescentDatum.exists_isAffine_baseChange_hom_isIso_pullbackAlong`: for an affine flat
-  morphism `p : S' ⟶ S` over an arbitrary base and a descent datum on an affine morphism
-  `X ⟶ S'`, the base change of the datum to any affine scheme over `S`, for instance an affine
-  open of `S`, is effective. This is the local input for effectivity over a non-affine base.
-* `TauCeti.effectiveEpi_pullback_fst_specAlgebraMap`: if `S` is faithfully flat
-  over `R`, every base change of `Spec S ⟶ Spec R` is an effective epimorphism. Hence descent of
-  morphisms applies to `Spec S ⟶ Spec R`, and in particular the **uniqueness** half of effective
-  descent: base change is fully faithful into descent data
-  (`TauCeti.DescentDatum.baseChangeHomEquiv`), so for `p = Spec S ⟶ Spec R` the scheme `X₀`
-  over `Spec R` produced by `exists_isAffine_baseChange_hom_isIso` is unique up to a unique
-  isomorphism compatible with the descent data (`TauCeti.DescentDatum.Hom.descendIso`,
-  `TauCeti.DescentDatum.Hom.eq_descendIso`).
+* {forward}`TauCeti.Algebra.DescentDatum.spec`: the descent datum on $`\operatorname{Spec} B` with
+  action $`\operatorname{Spec} (S \otimes_{R} B) \longrightarrow \operatorname{Spec} B` given by
+  $`\operatorname{Spec}` of the coaction.
+* {forward}`TauCeti.Algebra.DescentDatum.specEquiv`: every descent datum on $`\operatorname{Spec} B`
+  relative to $`p` arises in this way from a unique descent datum on $`B`.
+* {forward}`TauCeti.Algebra.DescentDatum.Hom.spec`: a morphism of descent data on algebras gives a
+  morphism, in the opposite direction, of the descent data on their spectra; it preserves identities
+  and reverses composition
+  ({forward (full := TauCeti.Algebra.DescentDatum.Hom.id_spec)}`Hom.id_spec`,
+  {forward (full := TauCeti.Algebra.DescentDatum.Hom.comp_spec)}`Hom.comp_spec`).
+* {forward}`TauCeti.Algebra.DescentDatum.specBaseChangeHom`: for an $`R`-algebra $`A`, the canonical
+  descent datum on $`\operatorname{Spec} A \times_{\operatorname{Spec} R} \operatorname{Spec} S` is
+  isomorphic to the descent datum on $`\operatorname{Spec} (S \otimes_{R} A)` given by
+  $`\operatorname{Spec}` of the canonical coaction.
+* {forward}`TauCeti.Algebra.DescentDatum.specDescendedHom`: if $`S` is flat over $`R` (for instance
+  if $`p` is faithfully flat), every descent datum on $`\operatorname{Spec} B` relative to $`p` is
+  isomorphic to the canonical descent datum on the base change of the affine scheme
+  $`\operatorname{Spec}` of {name}`TauCeti.Algebra.DescentDatum.descended` of $`D` over
+  $`\operatorname{Spec} R`.
+* {forward}`TauCeti.DescentDatum.exists_isAffine_baseChange_hom_isIso`: *effective descent for
+  affine schemes.* For a flat morphism $`p : S' \longrightarrow S` of affine schemes, every descent
+  datum on an affine scheme over $`S'` relative to $`p` is isomorphic to the canonical descent datum
+  on the base change of an affine scheme over $`S`.
+* {forward}`TauCeti.DescentDatum.exists_isAffine_baseChange_hom_isIso_pullbackAlong`: for an affine
+  flat morphism $`p : S' \longrightarrow S` over an arbitrary base and a descent datum on an affine
+  morphism $`X \longrightarrow S'`, the base change of the datum to any affine scheme over $`S`, for
+  instance an affine open of $`S`, is effective. This is the local input for effectivity over a
+  non-affine base.
+* {forward}`TauCeti.effectiveEpi_pullback_fst_specAlgebraMap`: if $`S` is faithfully flat over $`R`,
+  every base change of $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is an
+  effective epimorphism. Hence descent of morphisms applies to
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, and in particular the *uniqueness*
+  half of effective descent: base change is fully faithful into descent data
+  ({name}`TauCeti.DescentDatum.baseChangeHomEquiv`), so for
+  $`p = \operatorname{Spec} S \longrightarrow \operatorname{Spec} R` the scheme $`X_0` over
+  $`\operatorname{Spec} R` produced by
+  {forward (full := TauCeti.DescentDatum.exists_isAffine_baseChange_hom_isIso)}`exists_isAffine_baseChange_hom_isIso`
+  is unique up to a unique isomorphism compatible with the descent data
+  ({name}`TauCeti.DescentDatum.Hom.descendIso`, {name}`TauCeti.DescentDatum.Hom.eq_descendIso`).
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII,
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII,
   Théorème 2.1.
-* The Stacks Project, Chapter *Descent*, Section *Descent data for schemes over schemes*.
+* The Stacks Project, Chapter _Descent_, Section _Descent data for schemes over schemes_.
 -/
 
 public section
@@ -78,8 +93,10 @@ universe u
 variable {R S B : Type u} [CommRing R] [CommRing S] [Algebra R S]
   [CommRing B] [Algebra R B] [Algebra S B] [IsScalarTower R S B]
 
-/-- `Spec.map` turns a composite of ring homomorphisms into a composite of morphisms of schemes;
-this normalises the `Spec.map (CommRingCat.ofHom _)` chains appearing throughout this file. -/
+/-- {name}`Spec.map` turns a composite of ring homomorphisms into a composite of morphisms of
+schemes; this normalises the chains of {name}`Spec.map` applied to {name}`CommRingCat.ofHom`
+appearing throughout this file.
+-/
 @[reassoc]
 private theorem spec_map_ofHom_comp {A A' A'' : Type u} [CommRing A] [CommRing A'] [CommRing A'']
     (f : A' →+* A'') (g : A →+* A') :
@@ -87,12 +104,15 @@ private theorem spec_map_ofHom_comp {A A' A'' : Type u} [CommRing A] [CommRing A
       Spec.map (CommRingCat.ofHom (f.comp g)) := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
 
-/-- Ring homomorphisms that agree pointwise have the same `Spec.map`. -/
+/-- Ring homomorphisms that agree pointwise have the same {name}`Spec.map`. -/
 private theorem spec_map_ofHom_congr {A A' : Type u} [CommRing A] [CommRing A'] {f g : A →+* A'}
     (h : ∀ a, f a = g a) : Spec.map (CommRingCat.ofHom f) = Spec.map (CommRingCat.ofHom g) := by
   rw [RingHom.ext h]
 
-/-- `Spec (S ⊗[R] B)` is the fibre product of `Spec S ⟶ Spec R` and `Spec B ⟶ Spec S ⟶ Spec R`. -/
+/-- $`\operatorname{Spec} (S \otimes_{R} B)` is the fibre product of
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` and
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} S \longrightarrow \operatorname{Spec} R`.
+-/
 theorem isPullback_spec_tensorProduct (R S B : Type u) [CommRing R] [CommRing S]
     [Algebra R S] [CommRing B] [Algebra R B] [Algebra S B] [IsScalarTower R S B] :
     IsPullback
@@ -106,8 +126,9 @@ theorem isPullback_spec_tensorProduct (R S B : Type u) [CommRing R] [CommRing S]
   exact h
 
 variable (R S B) in
-/-- The identification of `Spec (S ⊗[R] B)` with the fibre product `Spec S ×_{Spec R} Spec B`
-on which descent data act. -/
+/-- The identification of $`\operatorname{Spec} (S \otimes_{R} B)` with the fibre product
+$`\operatorname{Spec} S \times_{\operatorname{Spec} R} \operatorname{Spec} B` on which descent data
+act. -/
 private noncomputable def tensorIso : Spec (.of (S ⊗[R] B)) ≅
     pullback (Spec.algebraMap R S) ((Over.mk (Spec.algebraMap S B)).hom ≫ Spec.algebraMap R S) :=
   (isPullback_spec_tensorProduct R S B).isoPullback
@@ -138,8 +159,8 @@ private theorem tensorIso_inv_snd :
         (Algebra.TensorProduct.includeRight : B →ₐ[R] S ⊗[R] B).toRingHom) = pullback.snd _ _ :=
   IsPullback.isoPullback_inv_snd _
 
-/-- `Spec (S ⊗[R] (S ⊗[R] B))` is the iterated fibre product on which the cocycle condition of a
-descent datum on `Spec B` is stated. -/
+/-- $`\operatorname{Spec} (S \otimes_{R} (S \otimes_{R} B))` is the iterated fibre product on which
+the cocycle condition of a descent datum on $`\operatorname{Spec} B` is stated. -/
 private theorem isPullback_spec_tensorProduct₃ :
     IsPullback
       (Spec.map (CommRingCat.ofHom
@@ -154,16 +175,18 @@ private theorem isPullback_spec_tensorProduct₃ :
     (tensorIso R S B) (Iso.refl _) (by simp) (by simp) (by simp) ?_
   rw [Iso.refl_hom, Category.comp_id, tensorIso_hom_fst_assoc, spec_map_ofHom_comp]
 
-/-- The identification of `Spec (S ⊗[R] (S ⊗[R] B))` with `Spec S ×_{Spec R} (Spec S ×_{Spec R}
-Spec B)`. -/
+/-- The identification of $`\operatorname{Spec} (S \otimes_{R} (S \otimes_{R} B))` with
+$`\operatorname{Spec} S \times_{\operatorname{Spec} R} (\operatorname{Spec} S \times_{\operatorname{Spec} R} \operatorname{Spec} B)`.
+-/
 private noncomputable def tensorIso₃ : Spec (.of (S ⊗[R] (S ⊗[R] B))) ≅
     pullback (Spec.algebraMap R S) (pullback.fst (Spec.algebraMap R S)
       ((Over.mk (Spec.algebraMap S B)).hom ≫ Spec.algebraMap R S) ≫ Spec.algebraMap R S) :=
   (isPullback_spec_tensorProduct₃ (R := R) (S := S) (B := B)).isoPullback
 
-/-- Under the identifications with tensor products, `(s₁, (s₂, x)) ↦ (s₁, a (s₂, x))` is
-`Spec (id ⊗ θ)` when `a : Spec S ×_{Spec R} Spec B ⟶ Spec B` is `Spec` of an `R`-algebra map
-`θ : B → S ⊗[R] B`. -/
+/-- Under the identifications with tensor products, $`(s_1, (s_2, x)) \mapsto (s_1, a (s_2, x))` is
+$`\operatorname{Spec} (id \otimes \theta)` when
+$`a : \operatorname{Spec} S \times_{\operatorname{Spec} R} \operatorname{Spec} B \longrightarrow \operatorname{Spec} B`
+is {name}`Spec` of an {lean}`R`-algebra map $`\theta : B \to S \otimes_{R} B`. -/
 @[reassoc]
 private theorem tensorIso₃_hom_lift (θ : B →ₐ[R] S ⊗[R] B)
     (a : pullback (Spec.algebraMap R S) ((Over.mk (Spec.algebraMap S B)).hom ≫
@@ -181,8 +204,8 @@ private theorem tensorIso₃_hom_lift (θ : B →ₐ[R] S ⊗[R] B)
       Iso.hom_inv_id_assoc, tensorIso_hom_snd, spec_map_ofHom_comp]
     exact spec_map_ofHom_congr fun b ↦ by simp
 
-/-- The normalisation `π x · x = x` of a descent datum on `Spec B` acting through `Spec` of `θ`
-is the counit equation for `θ`. -/
+/-- The normalisation $`\pi x \cdot x = x` of a descent datum on $`\operatorname{Spec} B` acting
+through {name}`Spec` of {lean}`θ` is the counit equation for {lean}`θ`. -/
 private theorem lift_act_iff (θ : B →ₐ[S] S ⊗[R] B) (h) :
     pullback.lift (Over.mk (Spec.algebraMap S B)).hom (𝟙 _) h ≫ (tensorIso R S B).inv ≫
         Spec.map (CommRingCat.ofHom θ.toRingHom) = 𝟙 _ ↔
@@ -204,8 +227,8 @@ private theorem lift_act_iff (θ : B →ₐ[S] S ⊗[R] B) (h) :
   ext b
   exact h b
 
-/-- The cocycle condition of a descent datum on `Spec B` acting through `Spec` of `θ` is the
-coassociativity of `θ`. -/
+/-- The cocycle condition of a descent datum on $`\operatorname{Spec} B` acting through {name}`Spec`
+of {lean}`θ` is the coassociativity of {lean}`θ`. -/
 private theorem act_assoc_iff (θ : B →ₐ[S] S ⊗[R] B)
     (a : pullback (Spec.algebraMap R S) ((Over.mk (Spec.algebraMap S B)).hom ≫
       Spec.algebraMap R S) ⟶ Spec (.of B))
@@ -226,9 +249,11 @@ private theorem act_assoc_iff (θ : B →ₐ[S] S ⊗[R] B)
   ext b
   exact h b
 
-/-- The descent datum on `Spec B ⟶ Spec S` relative to `Spec S ⟶ Spec R` defined by a descent
-datum `D` on `B`: the action `Spec S ×_{Spec R} Spec B = Spec (S ⊗[R] B) ⟶ Spec B` is `Spec` of
-the coaction of `D`. -/
+/-- The descent datum on $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} S` relative to
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` defined by a descent datum {lean}`D`
+on {lean}`B`: the action
+$`\operatorname{Spec} S \times_{\operatorname{Spec} R} \operatorname{Spec} B = \operatorname{Spec} (S \otimes_{R} B) \longrightarrow \operatorname{Spec} B`
+is {name}`Spec` of the coaction of {lean}`D`. -/
 noncomputable def spec (D : DescentDatum R S B) :
     TauCeti.DescentDatum (Spec.algebraMap R S) (Over.mk (Spec.algebraMap S B)) where
   act := (tensorIso R S B).inv ≫ Spec.map (CommRingCat.ofHom D.coaction.toRingHom)
@@ -246,8 +271,10 @@ private theorem spec_act (D : DescentDatum R S B) :
     D.spec.act = (tensorIso R S B).inv ≫ Spec.map (CommRingCat.ofHom D.coaction.toRingHom) :=
   rfl
 
-/-- The action of `D.spec` is `Spec` of the coaction of `D`, through the canonical map
-`Spec (S ⊗[R] B) ⟶ Spec S ×_{Spec R} Spec B`. -/
+/-- The action of {lean}`D.spec` is {name}`Spec` of the coaction of {lean}`D`, through the canonical
+map
+$`\operatorname{Spec} (S \otimes_{R} B) \longrightarrow \operatorname{Spec} S \times_{\operatorname{Spec} R} \operatorname{Spec} B`.
+-/
 @[reassoc (attr := simp)]
 theorem lift_spec_act (D : DescentDatum R S B)
     (h : Spec.map (CommRingCat.ofHom
@@ -262,7 +289,8 @@ theorem lift_spec_act (D : DescentDatum R S B)
     · exact (pullback.lift_snd _ _ _).trans tensorIso_hom_snd.symm
   rw [this, spec_act, Iso.hom_inv_id_assoc]
 
-/-- The coaction `B → S ⊗[R] B` whose `Spec` is the action of a descent datum on `Spec B`. -/
+/-- The coaction $`B \to S \otimes_{R} B` whose {name}`Spec` is the action of a descent datum on
+$`\operatorname{Spec} B`. -/
 private noncomputable def coactionOfSpec
     (D : TauCeti.DescentDatum (Spec.algebraMap R S) (Over.mk (Spec.algebraMap S B))) :
     B →ₐ[S] S ⊗[R] B where
@@ -295,7 +323,8 @@ private theorem inv_spec_coactionOfSpec
       D.act := by
   rw [coactionOfSpec_toRingHom, CommRingCat.ofHom_hom, Spec.map_preimage, Iso.inv_hom_id_assoc]
 
-/-- The descent datum on `B` whose `Spec` is a given descent datum on `Spec B`. -/
+/-- The descent datum on {lean}`B` whose {name}`Spec` is a given descent datum on
+$`\operatorname{Spec} B`. -/
 private noncomputable def ofSpec
     (D : TauCeti.DescentDatum (Spec.algebraMap R S) (Over.mk (Spec.algebraMap S B))) :
     DescentDatum R S B where
@@ -309,8 +338,9 @@ private theorem ofSpec_coaction
   rfl
 
 variable (R S B) in
-/-- Descent data on `Spec B ⟶ Spec S` relative to `Spec S ⟶ Spec R` are the same as descent
-data on the `S`-algebra `B` relative to `R → S`: the action is `Spec` of the coaction. -/
+/-- Descent data on $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} S` relative to
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` are the same as descent data on the
+{lean}`S`-algebra {lean}`B` relative to $`R \to S`: the action is {name}`Spec` of the coaction. -/
 noncomputable def specEquiv :
     DescentDatum R S B ≃
       TauCeti.DescentDatum (Spec.algebraMap R S) (Over.mk (Spec.algebraMap S B)) where
@@ -338,7 +368,9 @@ variable {B' B'' : Type u} [CommRing B'] [Algebra R B'] [Algebra S B'] [IsScalar
   [CommRing B''] [Algebra R B''] [Algebra S B''] [IsScalarTower R S B'']
   {D : DescentDatum R S B} {D' : DescentDatum R S B'} {D'' : DescentDatum R S B''}
 
-/-- Under the identifications with tensor products, `id ×_{Spec R} Spec f` is `Spec (id ⊗ f)`. -/
+/-- Under the identifications with tensor products,
+$`\operatorname{id} \times_{\operatorname{Spec} R} \operatorname{Spec} f` is
+$`\operatorname{Spec} (id \otimes f)`. -/
 @[reassoc]
 private theorem tensorIso_hom_map (f : B →ₐ[S] B')
     (g : (Over.mk (Spec.algebraMap S B')).left ⟶ (Over.mk (Spec.algebraMap S B)).left)
@@ -377,12 +409,12 @@ theorem Hom.spec_hom_left (f : Hom D D') :
   (rfl)
 
 variable (D) in
-/-- `Hom.spec` preserves identities. -/
+/-- {name}`Hom.spec` preserves identities. -/
 @[simp]
 theorem Hom.id_spec : (Hom.id D).spec = TauCeti.DescentDatum.Hom.id D.spec :=
   TauCeti.DescentDatum.Hom.ext (Over.OverMorphism.ext (by simp))
 
-/-- `Hom.spec` reverses composition. -/
+/-- {name}`Hom.spec` reverses composition. -/
 @[simp]
 theorem Hom.comp_spec (g : Hom D' D'') (f : Hom D D') : (g.comp f).spec = f.spec.comp g.spec := by
   refine TauCeti.DescentDatum.Hom.ext (Over.OverMorphism.ext ?_)
@@ -396,9 +428,12 @@ section BaseChange
 
 variable (A : Type u) [CommRing A] [Algebra R A]
 
-/-- The canonical descent datum on the base change `Spec A ×_{Spec R} Spec S` of an affine scheme
-`Spec A` over `Spec R` is `Spec` of the canonical descent datum on `S ⊗[R] A`: the identification
-`Spec A ×_{Spec R} Spec S ≅ Spec (S ⊗[R] A)` is an isomorphism of descent data. -/
+/-- The canonical descent datum on the base change
+$`\operatorname{Spec} A \times_{\operatorname{Spec} R} \operatorname{Spec} S` of an affine scheme
+$`\operatorname{Spec} A` over $`\operatorname{Spec} R` is {name}`Spec` of the canonical descent
+datum on $`S \otimes_{R} A`: the identification
+$`\operatorname{Spec} A \times_{\operatorname{Spec} R} \operatorname{Spec} S \cong \operatorname{Spec} (S \otimes_{R} A)`
+is an isomorphism of descent data. -/
 noncomputable def specBaseChangeHom :
     TauCeti.DescentDatum.Hom
       (TauCeti.DescentDatum.baseChange (Spec.algebraMap R S) (Over.mk (Spec.algebraMap R A)))
@@ -458,9 +493,10 @@ section Effective
 
 variable [Module.Flat R S] (D : DescentDatum R S B)
 
-/-- **Effective descent for affine schemes.** If `S` is flat over `R`, the descent datum
-`D.spec` on `Spec B` is isomorphic (`isIso_specDescendedHom_hom`) to the canonical descent datum
-on the base change of the affine scheme `Spec D.descended` over `Spec R`. -/
+/-- *Effective descent for affine schemes.* If {lean}`S` is flat over {lean}`R`, the descent datum
+{lean}`D.spec` on $`\operatorname{Spec} B` is isomorphic ({forward}`isIso_specDescendedHom_hom`) to
+the canonical descent datum on the base change of the affine scheme $`\operatorname{Spec}` of
+{name}`TauCeti.Algebra.DescentDatum.descended` of $`D` over $`\operatorname{Spec} R`. -/
 noncomputable def specDescendedHom :
     TauCeti.DescentDatum.Hom
       (TauCeti.DescentDatum.baseChange (Spec.algebraMap R S)
@@ -500,9 +536,10 @@ section Spec
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Effective descent for affine schemes over `Spec R` along `Spec S ⟶ Spec R`, for `S` flat
-over `R`: the special case of `exists_isAffine_baseChange_hom_isIso` from which the general case
-is obtained by transport along `S ≅ Spec Γ(S, ⊤)`. -/
+/-- Effective descent for affine schemes over $`\operatorname{Spec} R` along
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, for {lean}`S` flat over {lean}`R`:
+the special case of {forward}`exists_isAffine_baseChange_hom_isIso` from which the general case is
+obtained by transport along $`S \cong \operatorname{Spec} \Gamma(S, \top)`. -/
 private theorem exists_isAffine_baseChange_hom_isIso_spec [Module.Flat R S]
     {X : Over (Spec (.of S))} [IsAffine X.left] (D : DescentDatum (Spec.algebraMap R S) X) :
     ∃ X₀ : Over (Spec (.of R)), IsAffine X₀.left ∧
@@ -526,10 +563,10 @@ private theorem exists_isAffine_baseChange_hom_isIso_spec [Module.Flat R S]
 
 end Spec
 
-/-- **Effective descent for affine schemes.** Let `p : S' ⟶ S` be a flat morphism of affine
-schemes (for instance a faithfully flat one). Every descent datum on an affine scheme `X ⟶ S'`
-relative to `p` is effective: it is isomorphic to the canonical descent datum on the base change
-of an affine scheme over `S`. -/
+/-- *Effective descent for affine schemes.* Let $`p : S' \longrightarrow S` be a flat morphism of
+affine schemes (for instance a faithfully flat one). Every descent datum on an affine scheme
+$`X \longrightarrow S'` relative to {lean}`p` is effective: it is isomorphic to the canonical
+descent datum on the base change of an affine scheme over {lean}`S`. -/
 theorem exists_isAffine_baseChange_hom_isIso {S S' : Scheme.{u}} {p : S' ⟶ S} [IsAffine S]
     [IsAffine S'] [Flat p] {X : Over S'} [IsAffine X.left] (D : DescentDatum p X) :
     ∃ X₀ : Over S, IsAffine X₀.left ∧ ∃ f : Hom (baseChange p X₀) D, IsIso f.hom := by
@@ -548,10 +585,11 @@ theorem exists_isAffine_baseChange_hom_isIso {S S' : Scheme.{u}} {p : S' ⟶ S} 
   obtain ⟨Y₀, hY₀, f, _⟩ := exists_isAffine_baseChange_hom_isIso_spec (D.transportArrow e)
   exact ⟨_, hY₀, exists_baseChange_hom_isIso_of_transportArrow e D f⟩
 
-/-- **Effective descent for affine morphisms, after base change to an affine scheme.** Let
-`p : S' ⟶ S` be an affine flat morphism, and `D` a descent datum relative to `p` on `X ⟶ S'`
-affine. For every morphism `q : T ⟶ S` from an affine scheme, for instance the inclusion of an
-affine open of `S`, the base change `D.pullbackAlong q` of `D` to `T` is effective. -/
+/-- *Effective descent for affine morphisms, after base change to an affine scheme.* Let
+$`p : S' \longrightarrow S` be an affine flat morphism, and {lean}`D` a descent datum relative to
+{lean}`p` on $`X \longrightarrow S'` affine. For every morphism $`q : T \longrightarrow S` from an
+affine scheme, for instance the inclusion of an affine open of {lean}`S`, the base change
+{lean}`D.pullbackAlong q` of {lean}`D` to {lean}`T` is effective. -/
 theorem exists_isAffine_baseChange_hom_isIso_pullbackAlong {S S' T : Scheme.{u}} {p : S' ⟶ S}
     [IsAffineHom p] [Flat p] {X : Over S'} [IsAffineHom X.hom] (D : DescentDatum p X)
     (q : T ⟶ S) [IsAffine T] :
@@ -568,10 +606,13 @@ section FaithfullyFlat
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S]
 
-/-- If `S` is faithfully flat over `R`, then the base change `X ×_{Spec R} Spec S ⟶ X` of
-`Spec S ⟶ Spec R` along any `f : X ⟶ Spec R` is an effective epimorphism, being flat, surjective
-and quasi-compact. This is the hypothesis of descent of morphisms (`TauCeti.homDescentEquiv`,
-`TauCeti.DescentDatum.baseChangeHomEquiv`) along `Spec S ⟶ Spec R`. -/
+/-- If {lean}`S` is faithfully flat over {lean}`R`, then the base change
+$`X \times_{\operatorname{Spec} R} \operatorname{Spec} S \longrightarrow X` of
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` along any
+$`f : X \longrightarrow \operatorname{Spec} R` is an effective epimorphism, being flat, surjective
+and quasi-compact. This is the hypothesis of descent of morphisms ({name}`TauCeti.homDescentEquiv`,
+{name}`TauCeti.DescentDatum.baseChangeHomEquiv`) along
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`. -/
 instance effectiveEpi_pullback_fst_specAlgebraMap {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) :
     EffectiveEpi (pullback.fst f (Spec.algebraMap R S)) :=
   inferInstance

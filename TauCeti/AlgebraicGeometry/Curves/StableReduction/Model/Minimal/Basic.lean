@@ -8,13 +8,15 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Basic
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Basic
 
+set_option doc.verso true
+
 /-!
 # Relative minimality of regular models
 
 A model is relatively minimal when none of the reduced irreducible components of its special fibre
 is an exceptional curve of the first kind. The comparison with minimality of the numerical type
 of a regular model is in
-`TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Minimal.NumericalType`.
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Minimal.NumericalType`.
 
 See [Stacks Project, Definition 55.8.4](https://stacks.math.columbia.edu/tag/0C2V).
 -/

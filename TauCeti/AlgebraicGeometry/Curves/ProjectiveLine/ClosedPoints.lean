@@ -14,17 +14,19 @@ import TauCeti.AlgebraicGeometry.ResidueDegree
 import TauCeti.FieldTheory.Finite.Irreducible.Count
 import TauCeti.Logic.Equiv.Sum
 
+set_option doc.verso true
+
 /-!
 # Closed points of the projective line by degree
 
-The closed points of the projective line over a field `k` are indexed by the monic irreducible
-polynomials of `k[X]` and the place at infinity. The residue degree is the degree of the polynomial
+The closed points of the projective line over a field $`k` are indexed by the monic irreducible
+polynomials of $`k[X]` and the place at infinity. The residue degree is the degree of the polynomial
 at a finite place and one at infinity. Over a finite field this gives the number of closed points
 of each degree and the degree sum over the divisors of an extension degree.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Theorem 1.2.2.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Theorem 1.2.2.
 -/
 
 public section
@@ -57,13 +59,13 @@ theorem degree_equivPlace (x : CodimensionOnePoint (projectiveLine k)) :
   simpa only [CodimensionOnePoint.coe_isoCongr_apply] using h.symm
 
 /-- The monic irreducible polynomials and the infinite place parameterize the closed points of
-the projective line. The infinite place is indexed by `none`. -/
+the projective line. The infinite place is indexed by {name}`none`. -/
 def equivMonicIrreducible : Option (MonicIrreducible k) ≃
     CodimensionOnePoint (projectiveLine k) :=
   (Place.ratFuncEquivMonicIrreducible k).trans (equivPlace k).symm
 
 /-- The point indexed by an optional monic irreducible corresponds to its rational function
-place. The case `none` is the place at infinity. -/
+place. The case {name}`none` is the place at infinity. -/
 @[simp]
 theorem equivPlace_equivMonicIrreducible (q : Option (MonicIrreducible k)) :
     equivPlace k (equivMonicIrreducible k q) = Place.ratFuncEquivMonicIrreducible k q := by
@@ -145,8 +147,8 @@ private theorem degreeSumEquiv_symm_inr {d : ℕ} (o : {_x : PUnit.{u + 1} // 1 
   simp only [degreeSumEquiv, Equiv.symm_trans_apply, Equiv.sumCongr_symm, Equiv.sumCongr_apply,
     Sum.map_inr, Equiv.subtypeSum_symm_apply_inr, Equiv.subtypeEquivRight_symm_apply]
 
-/-- The degree-`d` points are the monic irreducible polynomials of degree `d`, with the infinite
-place included in degree one. -/
+/-- The degree-{lean}`d` points are the monic irreducible polynomials of degree {lean}`d`, with the
+infinite place included in degree one. -/
 def closedPointsOfDegreeEquiv (d : ℕ) : closedPointsOfDegree k d ≃
     monicIrreduciblesOfDegree k d ⊕ {_x : PUnit.{u + 1} // 1 = d} :=
   (closedPointDegreeSumEquiv k d).symm.trans (degreeSumEquiv k d)
@@ -177,8 +179,8 @@ theorem finite_closedPointsOfDegree (d : ℕ) : (closedPointsOfDegree k d).Finit
   have : Finite (closedPointsOfDegree k d) := Finite.of_equiv _ (closedPointsOfDegreeEquiv k d).symm
   exact Set.toFinite _
 
-/-- The number of degree-`d` closed points of the projective line equals the number of monic
-irreducibles of degree `d`, plus one when `d = 1`. -/
+/-- The number of degree-{lean}`d` closed points of the projective line equals the number of monic
+irreducibles of degree {lean}`d`, plus one when $`d = 1`. -/
 theorem ncard_closedPointsOfDegree (d : ℕ) : (closedPointsOfDegree k d).ncard =
     (monicIrreduciblesOfDegree k d).ncard + if d = 1 then 1 else 0 := by
   have : Finite (monicIrreduciblesOfDegree k d) := (finite_monicIrreduciblesOfDegree k d).to_subtype
@@ -190,13 +192,13 @@ theorem ncard_closedPointsOfDegree (d : ℕ) : (closedPointsOfDegree k d).ncard 
   · have : IsEmpty {_x : PUnit.{u + 1} // 1 = d} := ⟨fun x ↦ h x.property.symm⟩
     simp [h]
 
-/-- Over a field of cardinality `q`, the projective line has `q + 1` degree-one closed points. -/
+/-- Over a field of cardinality $`q`, the projective line has $`q + 1` degree-one closed points. -/
 theorem ncard_closedPointsOfDegree_one : (closedPointsOfDegree k 1).ncard = Nat.card k + 1 := by
   rw [ncard_closedPointsOfDegree, ncard_monicIrreduciblesOfDegree_one, ite_eq_left rfl]
 
 /-- The sum of the degrees of closed points of the projective line of degrees dividing a nonzero
-`n` is `q ^ n + 1` over a field of cardinality `q`.
-For `n = 0`, `Nat.divisors 0` is empty, and the corresponding equality would read `0 = 2`. -/
+{lean}`n` is $`q^n + 1` over a field of cardinality $`q`. For $`n = 0`, {lean}`Nat.divisors 0` is
+empty, and the corresponding equality would read $`0 = 2`. -/
 theorem sum_divisors_mul_ncard_closedPointsOfDegree {n : ℕ} (hn : n ≠ 0) :
     ∑ d ∈ n.divisors, d * (closedPointsOfDegree k d).ncard = Nat.card k ^ n + 1 := by
   classical
@@ -205,7 +207,7 @@ theorem sum_divisors_mul_ncard_closedPointsOfDegree {n : ℕ} (hn : n ≠ 0) :
   congr 1
   simp [mul_ite, sum_ite_eq', Nat.one_mem_divisors.mpr hn]
 
-/-- Over a field of cardinality `q`, the projective line has `(q ^ 2 - q) / 2` degree-two
+/-- Over a field of cardinality $`q`, the projective line has $`(q^2 - q) / 2` degree-two
 closed points. -/
 theorem ncard_closedPointsOfDegree_two :
     (closedPointsOfDegree k 2).ncard = (Nat.card k ^ 2 - Nat.card k) / 2 := by

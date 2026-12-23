@@ -8,42 +8,46 @@ module
 public import Mathlib.RingTheory.IsAdjoinRoot
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Relative.Basic
 public import TauCeti.RingTheory.Polynomial.Monic.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisors of fixed degree on the relative affine line
 
-A monic polynomial over an arbitrary ring `R` cuts out a relative effective Cartier divisor on
-`Spec R[X]` over `Spec R`. Its closed subscheme is finite free of degree equal to the degree of
-the polynomial. Lower coefficients give distinct divisors, and arbitrary change of the
-coefficient ring pulls back the divisor by applying that homomorphism to each coefficient.
+A monic polynomial over an arbitrary ring $`R` cuts out a relative effective Cartier divisor on
+$`\operatorname{Spec} R[X]` over $`\operatorname{Spec} R`. Its closed subscheme is finite free of
+degree equal to the degree of the polynomial. Lower coefficients give distinct divisors, and
+arbitrary change of the coefficient ring pulls back the divisor by applying that homomorphism to
+each coefficient.
 
-Conversely, if `R` is nontrivial, every closed subscheme of `Spec R[X]` that is finite and flat
-over `Spec R` of constant rank `n` is cut out by a unique monic polynomial of degree `n`; in
-particular it is a relative effective Cartier divisor. In all cases, the relative effective Cartier
-divisors on the affine line over `Spec R` that are finite of constant degree `n` over `Spec R` are
-parameterized by the `n` lower coefficients of their monic equations, and this parameterization
-commutes with every change of the coefficient ring. This is the affine-base form of the
-identification of the degree-`n` divisors on the affine line with affine `n`-space.
-No reducedness, characteristic, or separability assumption is imposed, and a constant monic
-equation gives the empty divisor.
+Conversely, if $`R` is nontrivial, every closed subscheme of $`\operatorname{Spec} R[X]` that is
+finite and flat over $`\operatorname{Spec} R` of constant rank $`n` is cut out by a unique monic
+polynomial of degree $`n`; in particular it is a relative effective Cartier divisor. In all cases,
+the relative effective Cartier divisors on the affine line over $`\operatorname{Spec} R` that are
+finite of constant degree $`n` over $`\operatorname{Spec} R` are parameterized by the $`n` lower
+coefficients of their monic equations, and this parameterization commutes with every change of the
+coefficient ring. This is the affine-base form of the identification of the degree-$`n` divisors on
+the affine line with affine $`n`-space. No reducedness, characteristic, or separability assumption
+is imposed, and a constant monic equation gives the empty divisor.
 
 ## Main declarations
 
-* `Polynomial.zeroIdealSheaf`: the ideal sheaf of the zero scheme of a polynomial, with
-  `Polynomial.Monic.isRelativeEffectiveCartier_zeroIdealSheaf` and
-  `Polynomial.Monic.finrank_zeroIdealSheaf` for monic polynomials;
-* `AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_monic_zeroIdealSheaf_eq`: over a
-  nontrivial coefficient ring, a finite flat closed subscheme of constant rank `n` has a unique
-  monic equation of degree `n`;
-* `TauCeti.Polynomial.coeffEquivAffineLineDivisor`: the coefficient chart for the finite relative
-  effective Cartier divisors of degree `n` on the affine line over `Spec R`, and
-  `TauCeti.Polynomial.comap_coeffEquivAffineLineDivisor`, its compatibility with change of the
-  coefficient ring.
+* {forward}`Polynomial.zeroIdealSheaf`: the ideal sheaf of the zero scheme of a polynomial, with
+  {forward}`Polynomial.Monic.isRelativeEffectiveCartier_zeroIdealSheaf` and
+  {forward}`Polynomial.Monic.finrank_zeroIdealSheaf` for monic polynomials;
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_monic_zeroIdealSheaf_eq`: over a
+  nontrivial coefficient ring, a finite flat closed subscheme of constant rank $`n` has a unique
+  monic equation of degree $`n`;
+* {forward}`TauCeti.Polynomial.coeffEquivAffineLineDivisor`: the coefficient chart for the finite
+  relative effective Cartier divisors of degree $`n` on the affine line over
+  $`\operatorname{Spec} R`, and {forward}`TauCeti.Polynomial.comap_coeffEquivAffineLineDivisor`, its
+  compatibility with change of the coefficient ring.
 
 ## References
 
-* The Stacks Project, *Hilbert scheme of points*, Section 44.2, Tag 0B94.
-* The Stacks Project, *Effective Cartier divisors*, Tag 01WQ.
+* The Stacks Project, _Hilbert scheme of points_, Section 44.2, Tag 0B94.
+* The Stacks Project, _Effective Cartier divisors_, Tag 01WQ.
 -/
 
 public section
@@ -56,8 +60,8 @@ namespace Polynomial
 
 variable {R : Type u} [CommRing R]
 
-/-- The ideal sheaf of the zero scheme of a polynomial on `Spec R[X]`, using the closed
-immersion `Spec (R[X]/(p)) ⟶ Spec R[X]`. -/
+/-- The ideal sheaf of the zero scheme of a polynomial on $`\operatorname{Spec} R[X]`, using the
+closed immersion $`\operatorname{Spec} (R[X]/(p)) \longrightarrow \operatorname{Spec} R[X]`. -/
 noncomputable def zeroIdealSheaf (p : R[X]) : (Spec (.of R[X])).IdealSheafData :=
   (Spec.map (CommRingCat.ofHom (AdjoinRoot.mk p))).ker
 
@@ -206,12 +210,12 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {R : Type u} [CommRing R]
 
-/-- **Finite flat closed subschemes of the affine line.** When `R` is nontrivial, a closed
-subscheme of `Spec R[X]` that is finite and flat over `Spec R` of constant rank `n` is the zero
-scheme of a unique monic polynomial of degree `n`. In particular it is a relative effective
-Cartier divisor
-(`Polynomial.Monic.isRelativeEffectiveCartier_zeroIdealSheaf`). The closed subscheme need not be
-free over `Spec R`, and `R` need not be reduced. -/
+/-- *Finite flat closed subschemes of the affine line.* When {lean}`R` is nontrivial, a closed
+subscheme of $`\operatorname{Spec} R[X]` that is finite and flat over $`\operatorname{Spec} R` of
+constant rank {lean}`n` is the zero scheme of a unique monic polynomial of degree {lean}`n`. In
+particular it is a relative effective Cartier divisor
+({name}`Polynomial.Monic.isRelativeEffectiveCartier_zeroIdealSheaf`). The closed subscheme need not
+be free over $`\operatorname{Spec} R`, and {lean}`R` need not be reduced. -/
 theorem existsUnique_monic_zeroIdealSheaf_eq [Nontrivial R] {n : ℕ}
     (D : (Spec (.of R[X])).IdealSheafData)
     [Flat (D.subschemeι ≫ Spec.map (CommRingCat.ofHom (algebraMap R R[X])))]
@@ -252,9 +256,10 @@ namespace TauCeti.Polynomial
 variable (R : Type u) [CommRing R] (n : ℕ)
 
 /-- Lower coefficients parameterize the relative effective Cartier divisors on the affine line
-`Spec R[X]` over `Spec R` that are finite of constant degree `n` over `Spec R`. The divisor of a
-tuple `c` is the zero scheme of `X^n + ∑ i, c i * X^i`. Over the zero ring both sides are
-singletons, so no nontriviality assumption is needed. -/
+$`\operatorname{Spec} R[X]` over $`\operatorname{Spec} R` that are finite of constant degree
+{lean}`n` over $`\operatorname{Spec} R`. The divisor of a tuple $`c` is the zero scheme of
+$`X^n + \sum_{i} c(i) X^i`. Over the zero ring both sides are singletons, so no nontriviality
+assumption is needed. -/
 noncomputable def coeffEquivAffineLineDivisor :
     (Fin n → R) ≃ {D : (Spec (.of R[X])).IdealSheafData //
       D.IsRelativeEffectiveCartier (Spec.map (CommRingCat.ofHom (algebraMap R R[X]))) ∧
@@ -306,9 +311,10 @@ lemma coeffEquivAffineLineDivisor_symm_apply
   apply Subtype.ext
   rw [Equiv.apply_symm_apply, coeffEquivAffineLineDivisor_apply, monicOfCoeff_coeff hp hdeg, hpD]
 
-/-- Pulling back along the change of coefficient ring `Spec S[X] ⟶ Spec R[X]` acts coordinatewise
-on the coefficient chart. The ring homomorphism need not be flat or injective, and `S` may be
-the zero ring. -/
+/-- Pulling back along the change of coefficient ring
+$`\operatorname{Spec} S[X] \longrightarrow \operatorname{Spec} R[X]` acts coordinatewise on the
+coefficient chart. The ring homomorphism need not be flat or injective, and {lean}`S` may be the
+zero ring. -/
 -- The left-hand side already simplifies via `coeffEquivAffineLineDivisor_apply`, so a simp
 -- attribute here would fail `simpNF`.
 lemma comap_coeffEquivAffineLineDivisor {S : Type u} [CommRing S] (φ : R →+* S)

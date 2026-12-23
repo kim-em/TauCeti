@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Descent.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturating opens of a descent datum
 
-If the action map is open, for instance when the change of base `p` is universally open, the
-saturation of an open `U` is the image under
-the descent action of the inverse image of `U` along the second projection `S' ×_S X ⟶ X`. It is
-the smallest stable open containing `U`, so `DescentDatum.saturation` is a `ClosureOperator` whose
-closed opens are the stable ones. If `p` is moreover quasi-compact, saturating an affine
-open produces a quasi-compact stable open, as used in [Stacks, Lemma 37.57.1](https://stacks.math.columbia.edu/tag/02W8).
+If the action map is open, for instance when the change of base $`p` is universally open, the
+saturation of an open $`U` is the image under the descent action of the inverse image of $`U` along
+the second projection $`S' \times_S X \to X`. It is the smallest stable open containing $`U`, so
+{forward (full := TauCeti.DescentDatum.saturation)}`DescentDatum.saturation` is a
+{name}`ClosureOperator` whose closed opens are the stable ones. If $`p` is moreover quasi-compact,
+saturating an affine open produces a quasi-compact stable open, as used in [Stacks, Lemma
+37.57.1](https://stacks.math.columbia.edu/tag/02W8).
 -/
 
 public section
@@ -38,8 +42,8 @@ theorem isOpenMap_act [UniversallyOpen p] : IsOpenMap D.act := by
   exact (Scheme.Hom.isOpenMap r).comp D.isEquivalenceRelation.symm.isOpenEmbedding.isOpenMap
 
 /-- The saturation of opens under a descent datum with open action map, as a closure operator
-whose closed opens are the stable ones: the saturation of `U` is the image under the action of the
-arrows whose source lies in `U`, and it is the smallest stable open containing `U`. -/
+whose closed opens are the stable ones: the saturation of $`U` is the image under the action of the
+arrows whose source lies in $`U`, and it is the smallest stable open containing $`U`. -/
 noncomputable def saturation (ha : IsOpenMap D.act) : ClosureOperator X.left.Opens :=
   .ofPred (fun U ↦ ha.functor.obj (r ⁻¹ᵁ U)) D.IsStable
     (fun U x hx ↦ by

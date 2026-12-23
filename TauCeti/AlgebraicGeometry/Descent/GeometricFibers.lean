@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import TauCeti.AlgebraicGeometry.Descent.Contraction
 public import TauCeti.AlgebraicGeometry.ResidueField
 
+set_option doc.verso true
+
 /-!
 # Contraction descent tested on geometric fibres
 
@@ -16,19 +18,20 @@ A morphism out of a contraction descends if it is constant on every geometric fi
 Here constancy means that the image in the target has at most one underlying point; the
 scheme-theoretic factorization is a conclusion, not an additional hypothesis.
 
-For any scheme morphism `c : X ⟶ Y`, constancy on its set-theoretic fibres is equivalent to
-constancy after pulling back to an algebraic closure of each residue field of `Y`. Equivalently,
-one can test all algebraically closed field-valued points of `Y`. This uses the surjectivity
-of a geometric fibre onto the corresponding set-theoretic fibre, and needs no finiteness or
-reducedness hypotheses.
+For any scheme morphism $`c : X \longrightarrow Y`, constancy on its set-theoretic fibres is
+equivalent to constancy after pulling back to an algebraic closure of each residue field of $`Y`.
+Equivalently, one can test all algebraically closed field-valued points of $`Y`. This uses the
+surjectivity of a geometric fibre onto the corresponding set-theoretic fibre, and needs no
+finiteness or reducedness hypotheses.
 
-If `c` is a topological quotient map and `𝒪_Y → c_*𝒪_X` is an isomorphism, this
-criterion gives unique descent of morphisms, including morphisms over a base. These are the
-geometric-fibre versions of `Scheme.Hom.existsUnique_comp_eq_of_isQuotientMap`.
-They apply in particular to universally closed surjective contractions, such as contractions
-of rational tails and bridges; no separatedness of the target is needed. Compatibility of the
-descended morphism with base change is the commutative-square identity
-`Scheme.Hom.descOfIsQuotientMap_of_commSq`.
+If $`c` is a topological quotient map and $`\mathcal{O}_Y \to c_*\mathcal{O}_X` is an isomorphism,
+this criterion gives unique descent of morphisms, including morphisms over a base. These are the
+geometric-fibre versions of
+{name (full := AlgebraicGeometry.Scheme.Hom.existsUnique_comp_eq_of_isQuotientMap)}`Scheme.Hom.existsUnique_comp_eq_of_isQuotientMap`.
+They apply in particular to universally closed surjective contractions, such as contractions of
+rational tails and bridges; no separatedness of the target is needed. Compatibility of the descended
+morphism with base change is the commutative-square identity
+{name (full := AlgebraicGeometry.Scheme.Hom.descOfIsQuotientMap_of_commSq)}`Scheme.Hom.descOfIsQuotientMap_of_commSq`.
 
 ## References
 
@@ -45,7 +48,7 @@ universe u
 
 variable {X Y Z : Scheme.{u}} (c : X ⟶ Y) (h : X ⟶ Z)
 
-/-- A map is constant on the fibres of `c` exactly when its restriction to each geometric
+/-- A map is constant on the fibres of {lean}`c` exactly when its restriction to each geometric
 fibre, formed with an algebraic closure of the residue field, has at most one image point. -/
 theorem factorsThrough_iff_subsingleton_range_geometricFiber :
     Function.FactorsThrough h c ↔ ∀ y : Y,
@@ -63,7 +66,7 @@ theorem factorsThrough_iff_subsingleton_range_geometricFiber :
     exact hh (c a) ⟨a, rfl, rfl⟩ ⟨b, hab.symm, rfl⟩
 
 /-- Constancy on fibres can equivalently be tested after pullback along all algebraically
-closed field-valued points. Only the underlying image in `Z` is required to have at most one
+closed field-valued points. Only the underlying image in {lean}`Z` is required to have at most one
 point. -/
 theorem factorsThrough_iff_forall_isAlgClosed_subsingleton_range :
     Function.FactorsThrough h c ↔
@@ -82,9 +85,9 @@ variable (hq : IsQuotientMap c) (hc : ∀ U, IsIso (c.app U))
 
 include hq hc
 
-/-- **Geometric-fibre criterion for contraction descent.** For a topological quotient map
-`c` with `𝒪_Y ≅ c_*𝒪_X`, a morphism descends uniquely exactly when it is constant on each
-geometric fibre. Proper surjective contractions are a special case. -/
+/-- *Geometric-fibre criterion for contraction descent.* For a topological quotient map {lean}`c`
+with $`\mathcal{O}_Y \cong c_*\mathcal{O}_X`, a morphism descends uniquely exactly when it is
+constant on each geometric fibre. Proper surjective contractions are a special case. -/
 theorem existsUnique_comp_eq_iff_subsingleton_range_geometricFiber :
     (∃! g : Y ⟶ Z, c ≫ g = h) ↔ ∀ y : Y,
       (Set.range (pullback.fst c (Y.fromSpecAlgebraicClosure y) ≫ h)).Subsingleton := by
@@ -95,8 +98,8 @@ theorem existsUnique_comp_eq_iff_subsingleton_range_geometricFiber :
   · intro hh
     exact c.existsUnique_comp_eq_of_isQuotientMap hq hc h hh
 
-/-- **Contraction descent over a base.** A morphism over `S` constant on every geometric fibre
-of a contraction that is a topological quotient map factors uniquely as a morphism over `S`.
+/-- *Contraction descent over a base.* A morphism over {lean}`S` constant on every geometric fibre
+of a contraction that is a topological quotient map factors uniquely as a morphism over {lean}`S`.
 The structure-sheaf isomorphism is required only for this contraction, not universally. -/
 theorem existsUnique_comp_eq_over_of_subsingleton_range_geometricFiber
     {S : Scheme.{u}} (p : Y ⟶ S) (q : Z ⟶ S) (e : h ≫ q = c ≫ p)

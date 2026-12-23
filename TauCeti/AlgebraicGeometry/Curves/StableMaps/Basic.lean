@@ -6,58 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Curves.PointedPrestable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prestable maps
 
-Let `q : V ⟶ S` be a morphism of schemes, the target. A **prestable map** to `q` with `n`
-markings is an `n`-pointed prestable family of curves `π : C ⟶ S` together with a morphism
-`F : C ⟶ V` over `S`, that is, with `F ≫ q = π`. These are the objects whose stability is the
-subject of the theory of stable maps. Stability is a condition on the components of the
-geometric fibres of `π` that `F` contracts, and it is not part of the data. In particular
-the pointed source curve need not be stable, and no projectivity of the target and no choice
-of polarization is part of the data.
+Let $`q : V \longrightarrow S` be a morphism of schemes, the target. A *prestable map* to $`q` with
+$`n` markings is an $`n`-pointed prestable family of curves $`\pi : C \longrightarrow S` together
+with a morphism $`F : C \longrightarrow V` over $`S`, that is, with $`F \gg q = \pi`. These are the
+objects whose stability is the subject of the theory of stable maps. Stability is a condition on the
+components of the geometric fibres of $`\pi` that $`F` contracts, and it is not part of the data. In
+particular the pointed source curve need not be stable, and no projectivity of the target and no
+choice of polarization is part of the data.
 
-The **evaluation** at the `i`th marking `sᵢ` is the section `evᵢ = sᵢ ≫ F` of `q`.
+The *evaluation* at the $`i`th marking $`s_i` is the section $`ev_i = s_i \gg F` of $`q`.
 
-Prestable maps pull back along an arbitrary morphism `g : T ⟶ S`: the source family is the base
-change of `π`, the target is the base change `V ×_S T ⟶ T` of `q`, and the map is the base
-change of `F`. Base change commutes with evaluation, and both the base-changed map and the
-base-changed evaluations form pullback squares with the original ones. Markings can be
-reindexed along an injection, the map can be postcomposed with a morphism of targets over `S`,
-and every section of the target gives a constant prestable map.
+Prestable maps pull back along an arbitrary morphism $`g : T \longrightarrow S`: the source family
+is the base change of $`\pi`, the target is the base change $`V \times_S T \longrightarrow T` of
+$`q`, and the map is the base change of $`F`. Base change commutes with evaluation, and both the
+base-changed map and the base-changed evaluations form pullback squares with the original ones.
+Markings can be reindexed along an injection, the map can be postcomposed with a morphism of targets
+over $`S`, and every section of the target gives a constant prestable map.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PrestableMap q n`: a prestable map to `q` with `n` markings.
-* `TauCeti.AlgebraicGeometry.PrestableMap.ev`: the evaluation at a marking.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullback`: base change along `T ⟶ S`.
-* `TauCeti.AlgebraicGeometry.PrestableMap.reindex`: reindexing the markings.
-* `TauCeti.AlgebraicGeometry.PrestableMap.postcomp`: postcomposition with a morphism of targets.
-* `TauCeti.AlgebraicGeometry.PrestableMap.const`: the constant map through a section of the
+* {forward_lean}`TauCeti.AlgebraicGeometry.PrestableMap q n`: a prestable map to $`q` with $`n`
+  markings.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.ev`: the evaluation at a marking.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullback`: base change along
+  $`T \longrightarrow S`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.reindex`: reindexing the markings.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.postcomp`: postcomposition with a morphism of
+  targets.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.const`: the constant map through a section of the
   target.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PrestableMap.isPullback_pullback_map`: the base change of `F` is
-  the pullback of `F` along `C ×_S T ⟶ C` and `V ×_S T ⟶ V`.
-* `TauCeti.AlgebraicGeometry.PrestableMap.isPullback_pullback_ev`: the base-changed evaluations
-  are the base changes of the evaluations.
-* `TauCeti.AlgebraicGeometry.PrestableMap.image_postcomp_map`: the image of a set under a
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.isPullback_pullback_map`: the base change of $`F`
+  is the pullback of $`F` along $`C \times_S T \longrightarrow C` and
+  $`V \times_S T \longrightarrow V`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.isPullback_pullback_ev`: the base-changed
+  evaluations are the base changes of the evaluations.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.image_postcomp_map`: the image of a set under a
   postcomposed map is the image of its image.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullback_const`: base change of a constant map is the
-  constant map through the base-changed section.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullback_postcomp`: base change of a postcomposed map
-  is the postcomposition of the base change with the base change of the morphism of targets.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullback_const`: base change of a constant map is
+  the constant map through the base-changed section.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullback_postcomp`: base change of a postcomposed
+  map is the postcomposition of the base change with the base change of the morphism of targets.
 
 ## References
 
-* M. Kontsevich, *Enumeration of rational curves via torus actions*, in *The moduli space of
+* M. Kontsevich, _Enumeration of rational curves via torus actions_, in *The moduli space of
   curves*, Progr. Math. 129 (1995), 335–368, where stable maps were introduced.
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov–Witten invariants*,
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov–Witten invariants_,
   Duke Math. J. 85 (1996), 1–60, Definition 1.1 and Section 2, for prestable maps to a
   target over an arbitrary base.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
   Proc. Sympos. Pure Math. 62 (1997), Part 2, 45–96, Section 1.
 -/
 
@@ -71,9 +78,9 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- A **prestable map** to the target `q : V ⟶ S` with `n` markings: an `n`-pointed prestable
-family of curves over `S` together with a morphism from its total space to `V` over `S`.
-No stability condition is part of the data. -/
+/-- A *prestable map* to the target $`q : V \longrightarrow S` with {lean}`n` markings: an
+{lean}`n`-pointed prestable family of curves over {lean}`S` together with a morphism from its total
+space to {lean}`V` over {lean}`S`. No stability condition is part of the data. -/
 structure PrestableMap {V S : Scheme.{u}} (q : V ⟶ S) (n : ℕ) where
   /-- The pointed prestable source curve. -/
   curve : PointedPrestableFamily S n
@@ -88,11 +95,12 @@ namespace PrestableMap
 
 variable {V W S T : Scheme.{u}} {q : V ⟶ S} {m n : ℕ} (F : PrestableMap q n)
 
-/-- The **evaluation** at the `i`th marking: the composite `sᵢ ≫ F : S ⟶ V`. -/
+/-- The *evaluation* at the {lean}`i`th marking: the composite $`s_i \gg F : S \longrightarrow V`.
+-/
 def ev (i : Fin n) : S ⟶ V :=
   F.curve.marking i ≫ F.map
 
-/-- The map carries the `i`th marking to the `i`th evaluation. -/
+/-- The map carries the {lean}`i`th marking to the {lean}`i`th evaluation. -/
 @[reassoc (attr := simp)]
 theorem marking_comp_map (i : Fin n) : F.curve.marking i ≫ F.map = F.ev i :=
   (rfl)
@@ -108,9 +116,10 @@ instance locallyOfFiniteType_map : LocallyOfFiniteType F.map :=
   have : LocallyOfFiniteType (F.map ≫ q) := F.w ▸ inferInstance
   locallyOfFiniteType_of_comp F.map q
 
-/-- The base change of a prestable map along `g : T ⟶ S`. Its source is the base change of
-the pointed source curve, its target is the second projection `V ×_S T ⟶ T`, and its map is
-the base change `C ×_S T ⟶ V ×_S T` of the map. -/
+/-- The base change of a prestable map along $`g : T \longrightarrow S`. Its source is the base
+change of the pointed source curve, its target is the second projection
+$`V \times_S T \longrightarrow T`, and its map is the base change
+$`C \times_S T \longrightarrow V \times_S T` of the map. -/
 @[expose, simps curve]
 def pullback (g : T ⟶ S) : PrestableMap (Limits.pullback.snd q g) n where
   curve := F.curve.pullback g
@@ -130,7 +139,7 @@ theorem pullback_map_fst (g : T ⟶ S) :
   Limits.pullback.lift_fst _ _ _
 
 /-- The base change of the map is the pullback of the map along the first projections:
-`C ×_S T` is the fibre product of `C` and `V ×_S T` over `V`. -/
+$`C \times_S T` is the fibre product of $`C` and $`V \times_S T` over {lean}`V`. -/
 theorem isPullback_pullback_map (g : T ⟶ S) :
     IsPullback (F.pullback g).map (Limits.pullback.fst F.curve.toBase g)
       (Limits.pullback.fst q g) F.map :=
@@ -139,7 +148,7 @@ theorem isPullback_pullback_map (g : T ⟶ S) :
   .of_right (by rw [w, F.w]; exact (IsPullback.of_hasPullback _ g).flip)
     (F.pullback_map_fst g) (IsPullback.of_hasPullback q g).flip
 
-/-- **A map whose base change along a surjection is constant is constant.** -/
+/-- *A map whose base change along a surjection is constant is constant.* -/
 theorem subsingleton_range_map_of_pullback (g : T ⟶ S) [Surjective g]
     (h : (Set.range (F.pullback g).map).Subsingleton) : (Set.range F.map).Subsingleton := by
   have key (c : (F.pullback g).curve.total) :
@@ -161,16 +170,16 @@ theorem pullback_ev_fst (g : T ⟶ S) (i : Fin n) :
   exact F.curve.pullback_marking_fst_assoc g i F.map
 
 /-- The base-changed evaluations and the original evaluations form pullback squares with the
-first projection `V ×_S T ⟶ V`. -/
+first projection $`V \times_S T \longrightarrow V`. -/
 theorem isPullback_pullback_ev (g : T ⟶ S) (i : Fin n) :
     IsPullback ((F.pullback g).ev i) g (Limits.pullback.fst q g) (F.ev i) :=
   -- Paste with the pullback square of `q` and `g`; both horizontal composites are identities.
   .of_right (by simpa only [ev_comp] using IsPullback.id_horiz g) (F.pullback_ev_fst g i)
     (IsPullback.of_hasPullback q g).flip
 
-/-- Reindex the markings of a prestable map along an injection `e : Fin m ↪ Fin n`, keeping the
-map. Reindexing along an equivalence reorders the markings, and reindexing along
-`Fin.castSuccEmb` forgets the last marking. -/
+/-- Reindex the markings of a prestable map along an injection {lean}`e : Fin m ↪ Fin n`, keeping
+the map. Reindexing along an equivalence reorders the markings, and reindexing along
+{name}`Fin.castSuccEmb` forgets the last marking. -/
 @[expose, simps curve map]
 def reindex (e : Fin m ↪ Fin n) : PrestableMap q m where
   curve := F.curve.reindex e
@@ -182,7 +191,8 @@ def reindex (e : Fin m ↪ Fin n) : PrestableMap q m where
 theorem reindex_ev (e : Fin m ↪ Fin n) (i : Fin m) : (F.reindex e).ev i = F.ev (e i) :=
   (rfl)
 
-/-- Postcompose a prestable map with a morphism of targets `h : V ⟶ W` over `S`. -/
+/-- Postcompose a prestable map with a morphism of targets $`h : V \longrightarrow W` over
+{lean}`S`. -/
 @[expose, simps curve map]
 def postcomp {r : W ⟶ S} (h : V ⟶ W) (hh : h ≫ r = q) : PrestableMap r n where
   curve := F.curve
@@ -218,8 +228,8 @@ theorem postcomp_postcomp {X : Scheme.{u}} {r : W ⟶ S} {t : X ⟶ S} (h : V �
     (F.postcomp h hh).postcomp h' hh' = F.postcomp (h ≫ h') (by simp [hh', hh]) := by
   simp [postcomp]
 
-/-- The **constant** prestable map on the pointed prestable family `P` through the section `σ`
-of the target: the composite of the structure morphism of `P` with `σ`. -/
+/-- The *constant* prestable map on the pointed prestable family {lean}`P` through the section
+{lean}`σ` of the target: the composite of the structure morphism of {lean}`P` with {lean}`σ`. -/
 @[expose, simps curve map]
 def const (P : PointedPrestableFamily S n) (σ : S ⟶ V) (hσ : σ ≫ q = 𝟙 S) :
     PrestableMap q n where
@@ -264,7 +274,7 @@ theorem pullback_const_map (P : PointedPrestableFamily S n) (σ : S ⟶ V) (hσ 
   exact const_map _ _ _
 
 /-- The base change of a postcomposed map is the postcomposition of the base change with the base
-change `V ×_S T ⟶ W ×_S T` of the morphism of targets. -/
+change $`V \times_S T \longrightarrow W \times_S T` of the morphism of targets. -/
 theorem pullback_postcomp {r : W ⟶ S} (h : V ⟶ W) (hh : h ≫ r = q) (g : T ⟶ S) :
     (F.postcomp h hh).pullback g =
       (F.pullback g).postcomp (pullback.map q g r g h (𝟙 T) (𝟙 S) (by simp [hh]) (by simp))

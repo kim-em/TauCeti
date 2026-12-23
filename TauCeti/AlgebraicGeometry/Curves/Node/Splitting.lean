@@ -9,48 +9,54 @@ public import TauCeti.AlgebraicGeometry.Curves.Node.Blowup
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Splitting
 public import TauCeti.AlgebraicGeometry.IrreducibleComponents.Geometric
 import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting the nodes, branches and geometric components of a proper nodal curve
 
-Let `X` be a proper nodal curve over a field `K`. Its singular subscheme `Sing(X/K)` is finite
-étale over `K`, and its branch scheme `E` is finite étale of rank two over `Sing(X/K)`
-(`AlgebraicGeometry.Scheme.finrank_branchSchemeToSingularLocus`). After one finite Galois
-extension `L / K`, both become disjoint unions of rational points: the singular subscheme of the
-base change `X_L` is `Spec (Fin n → L)`, a labelling of the `n` nodes, and its branch scheme is
-`Spec (Fin 2 → Fin n → L)` over it, two copies of the nodes. So every node of `X_L` is a rational
-point with two rational branches, labelled by `Fin 2`, and the pairing involution exchanging the
-two branches through each node is the swap of the two copies. The splitting, with the same node
-count, persists over every further field extension of `L`.
+Let $`X` be a proper nodal curve over a field $`K`. Its singular subscheme
+$`\operatorname{Sing}(X/K)` is finite étale over $`K`, and its branch scheme $`E` is finite étale of
+rank two over $`\operatorname{Sing}(X/K)`
+({name}`AlgebraicGeometry.Scheme.finrank_branchSchemeToSingularLocus`). After one finite Galois
+extension $`L / K`, both become disjoint unions of rational points: the singular subscheme of the
+base change $`X_L` is $`\operatorname{Spec}(\operatorname{Fin}(n) \to L)`, a labelling of the $`n`
+nodes, and its branch scheme is
+$`\operatorname{Spec}(\operatorname{Fin}(2) \to \operatorname{Fin}(n) \to L)` over it, two copies of
+the nodes. So every node of $`X_L` is a rational point with two rational branches, labelled by
+{lean}`Fin 2`, and the pairing involution exchanging the two branches through each node is the swap
+of the two copies. The splitting, with the same node count, persists over every further field
+extension of $`L`.
 
 The splitting applies to every chosen base change of the curve: the singular subscheme and the
-branch scheme commute with the flat base change `Spec L → Spec K`
-(`AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι`,
-`AlgebraicGeometry.Scheme.exists_isPullback_branchSchemeToSingularLocus`). Once nodes and branches
-are split over `L`, the branch scheme is the trivial double cover of the singular subscheme
-(`AlgebraicGeometry.Scheme.Hom.exists_split_of_finrank_eq`).
+branch scheme commute with the flat base change $`\operatorname{Spec} L \to \operatorname{Spec} K`
+({name}`AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι`,
+{name}`AlgebraicGeometry.Scheme.exists_isPullback_branchSchemeToSingularLocus`). Once nodes and
+branches are split over $`L`, the branch scheme is the trivial double cover of the singular
+subscheme ({name}`AlgebraicGeometry.Scheme.Hom.exists_split_of_finrank_eq`).
 
 After a further finite separable extension, the irreducible components of the curve become
 geometrically irreducible
-(`AlgebraicGeometry.Scheme.Hom.exists_forall_bijOn_preimage_irreducibleComponents`), so one finite
-separable extension labels the nodes, the branches with their pairing, and the geometric
+({name}`AlgebraicGeometry.Scheme.Hom.exists_forall_bijOn_preimage_irreducibleComponents`), so one
+finite separable extension labels the nodes, the branches with their pairing, and the geometric
 components at once.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_split_branchScheme`: over one finite Galois extension of the
-  base field and every extension of it, the nodes of a proper nodal curve split into rational
+* {forward}`AlgebraicGeometry.Scheme.exists_split_branchScheme`: over one finite Galois extension of
+  the base field and every extension of it, the nodes of a proper nodal curve split into rational
   points and its branch scheme into two copies of them.
-* `AlgebraicGeometry.Scheme.exists_split_branchScheme_irreducibleComponents`: over one finite
-  separable extension and every extension of it, the nodes and branches split and every
+* {forward}`AlgebraicGeometry.Scheme.exists_split_branchScheme_irreducibleComponents`: over one
+  finite separable extension and every extension of it, the nodes and branches split and every
   irreducible component is geometrically irreducible.
 
 ## References
 
-* The Stacks Project, Section 53.19, *Nodal curves*, Tag 0C46.
+* The Stacks Project, Section 53.19, _Nodal curves_, Tag 0C46.
 * The Stacks Project, Tag 0C58 (families of nodal curves).
 * The Stacks Project, Tag 03QR (schemes étale over a point).
-* The Stacks Project, Section 33.8, *Geometrically irreducible schemes*.
+* The Stacks Project, Section 33.8, _Geometrically irreducible schemes_.
 -/
 
 public section
@@ -61,14 +67,15 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- **The nodes and branches of a proper nodal curve split over one finite Galois extension.**
-There are a finite Galois extension `L / K` and `n : ℕ` such that, for every field extension
-`F / L` and every base change `X'` of the curve to `F`, the singular subscheme of `X'` is
-`Spec (Fin n → F)` as a scheme over `F`, and the branch scheme of `X'` is
-`Spec (Fin 2 → Fin n → F)` as a scheme over the singular subscheme, through the diagonal inclusion
-of `Fin n → F` into `Fin 2 → Fin n → F`. Thus the nodes are `n` rational points, each with two
-rational branches indexed by `Fin 2`, and swapping the two indices is the pairing involution of
-the branches. This includes the smooth case `n = 0`. -/
+/-- *The nodes and branches of a proper nodal curve split over one finite Galois extension.* There
+are a finite Galois extension $`L / K` and $`n : \mathbb{N}` such that, for every field extension
+$`F / L` and every base change $`X'` of the curve to $`F`, the singular subscheme of $`X'` is
+$`\operatorname{Spec}(\operatorname{Fin}(n) \to F)` as a scheme over $`F`, and the branch scheme of
+$`X'` is $`\operatorname{Spec}(\operatorname{Fin}(2) \to \operatorname{Fin}(n) \to F)` as a scheme
+over the singular subscheme, through the diagonal inclusion of {forward_lean}`Fin n → F` into
+{forward_lean}`Fin 2 → Fin n → F`. Thus the nodes are $`n` rational points, each with two rational
+branches indexed by {lean}`Fin 2`, and swapping the two indices is the pairing involution of the
+branches. This includes the smooth case $`n = 0`. -/
 theorem exists_split_branchScheme {K : Type u} [Field K]
     (X : Scheme.{u}) [X.Over (Spec (.of K))] [IsProper (X ↘ Spec (.of K))]
     (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of K))) :
@@ -119,17 +126,21 @@ theorem exists_split_branchScheme {K : Type u} [Field K]
     (X'.finrank_branchSchemeToSingularLocus hnodal') e eE (by simp [he, hE])
   exact ⟨e, e', he, he'⟩
 
-/-- **Nodes, branches and geometric components of a proper nodal curve split over one finite
-separable extension.** There are a finite separable extension `L / K` and `n : ℕ` such that for
-every further field extension `F / L`, every base change `X'` of the curve to `F` satisfies:
-* the singular subscheme of `X'` is `Spec (Fin n → F)` over `F`, and the branch scheme of `X'` is
-  `Spec (Fin 2 → Fin n → F)` over the singular subscheme, so the `n` nodes are labelled rational
-  points, each with two rational branches labelled by `Fin 2`, the pairing involution of the
-  branches being the swap of the two indices;
-* every irreducible component of `X'` is geometrically irreducible: for every field extension
-  `M / F` and every base change `h : X'' ⟶ X'` of `Spec M ⟶ Spec F`, the map `Z ↦ h ⁻¹' Z` is a
-  bijection from the irreducible components of `X'` onto those of `X''`. Thus the irreducible
-  components of `X'` label the geometric components of the curve. -/
+/-- *Nodes, branches and geometric components of a proper nodal curve split over one finite
+separable extension.* There are a finite separable extension $`L / K` and $`n : \mathbb{N}` such
+that for every further field extension $`F / L`, every base change $`X'` of the curve to $`F`
+satisfies:
+* the singular subscheme of $`X'` is $`\operatorname{Spec}(\operatorname{Fin}(n) \to F)` over $`F`,
+  and the branch scheme of $`X'` is
+  $`\operatorname{Spec}(\operatorname{Fin}(2) \to \operatorname{Fin}(n) \to F)` over the singular
+  subscheme, so the $`n` nodes are labelled rational points, each with two rational branches
+  labelled by {lean}`Fin 2`, the pairing involution of the branches being the swap of the two
+  indices;
+* every irreducible component of $`X'` is geometrically irreducible: for every field extension
+  $`M / F` and every base change $`h : X'' \longrightarrow X'` of
+  $`\operatorname{Spec} M \longrightarrow \operatorname{Spec} F`, the map $`Z \mapsto h^{-1}(Z)` is
+  a bijection from the irreducible components of $`X'` onto those of $`X''`. Thus the irreducible
+  components of $`X'` label the geometric components of the curve. -/
 theorem exists_split_branchScheme_irreducibleComponents {K : Type u} [Field K]
     (X : Scheme.{u}) [X.Over (Spec (.of K))] [IsProper (X ↘ Spec (.of K))]
     (hnodal : AtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of K))) :

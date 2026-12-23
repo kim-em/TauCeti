@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Invertible
 import TauCeti.AlgebraicGeometry.LineBundle.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective Cartier divisors and invertible ideal sheaves
@@ -24,16 +27,16 @@ hypothesis, so it applies to divisors in families over nonreduced bases as well.
 
 ## Main results
 
-* `Scheme.IdealSheafData.isSMulRegular_trivializationGenerator`: a local basis of an ideal sheaf
-  is a nonzerodivisor in the structure sheaf.
-* `Scheme.IdealSheafData.ideal_eq_span_trivializationGenerator`: that basis generates the ideal
-  on each affine open inside the trivialization.
-* `Scheme.IdealSheafData.isEffectiveCartier_iff_isInvertible_sheaf`: the characterization of
-  effective Cartier divisors by invertible ideal sheaves.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isSMulRegular_trivializationGenerator)}`Scheme.IdealSheafData.isSMulRegular_trivializationGenerator`:
+  a local basis of an ideal sheaf is a nonzerodivisor in the structure sheaf.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.ideal_eq_span_trivializationGenerator)}`Scheme.IdealSheafData.ideal_eq_span_trivializationGenerator`:
+  that basis generates the ideal on each affine open inside the trivialization.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_iff_isInvertible_sheaf)}`Scheme.IdealSheafData.isEffectiveCartier_iff_isInvertible_sheaf`:
+  the characterization of effective Cartier divisors by invertible ideal sheaves.
 
 ## References
 
-* The Stacks Project, *Divisors*, Section *Effective Cartier divisors*, Tag 01WQ.
+* The Stacks Project, _Divisors_, Section _Effective Cartier divisors_, Tag 01WQ.
 -/
 
 public section

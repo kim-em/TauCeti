@@ -8,52 +8,59 @@ module
 public import Mathlib.RingTheory.DedekindDomain.Dvr
 public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite separable extensions of a discrete valuation ring, with a chosen place
 
-Let `R` be a discrete valuation ring with fraction field `K`. A `TauCeti.FiniteDVRExtension R K`
-records a finite separable extension `K'` of `K` together with a *chosen* place of `K'` above the
-closed point of `R`: the integral closure `C` of `R` in `K'`, a maximal ideal `𝔪'` of `C` lying
-over the maximal ideal of `R`, and a ring `R'` presented as the localization of `C` at `𝔪'`.
+Let $`R` be a discrete valuation ring with fraction field $`K`. A
+{forward}`TauCeti.FiniteDVRExtension` $`R` $`K` records a finite separable extension $`K'` of $`K`
+together with a _chosen_ place of $`K'` above the closed point of $`R`: the integral closure $`C` of
+$`R` in $`K'`, a maximal ideal $`\mathfrak{m}'` of $`C` lying over the maximal ideal of $`R`, and a
+ring $`R'` presented as the localization of $`C` at $`\mathfrak{m}'`.
 
-The choice is genuine data. The integral closure `C` is in general semilocal rather than local, so
-`C` is not itself a discrete valuation ring, and the valuation of `R` extends to `K'` in as many
-ways as `C` has maximal ideals; the package fixes one such extension. Accordingly `R'` is not
-required to be `Localization.AtPrime 𝔪'` on the nose: it is any ring carrying
-`IsLocalization.AtPrime`, so that a package can be assembled from whichever model of the local ring
-is already at hand.
+The choice is genuine data. The integral closure $`C` is in general semilocal rather than local, so
+$`C` is not itself a discrete valuation ring, and the valuation of $`R` extends to $`K'` in as many
+ways as $`C` has maximal ideals; the package fixes one such extension. Accordingly $`R'` is not
+required to be {name}`Localization.AtPrime` of $`\mathfrak{m}'` on the nose: it is any ring
+carrying {name}`IsLocalization.AtPrime`, so that a package can be assembled from whichever model
+of the local ring is already at hand.
 
 The package carries only what is not forced: the two type-valued carriers, the algebra maps that
-relate them, the chosen ideal, and the `Ideal.LiesOver` witness pinning it above the closed point
-of `R`. That `R'` is a discrete valuation ring with fraction field `K'` dominating `R` is proved
-here rather than assumed. Domination in particular makes `algebraMap R R'` an `IsLocalHom`, which
-is what lets Mathlib's residue-field machinery view the residue field of `R'` as an extension of
-that of `R`.
+relate them, the chosen ideal, and the {name}`Ideal.LiesOver` witness pinning it above the closed
+point of $`R`. That $`R'` is a discrete valuation ring with fraction field $`K'` dominating $`R` is
+proved here rather than assumed. Domination in particular makes {name}`algebraMap` from $`R` to
+$`R'` an {name}`IsLocalHom`, which is what lets Mathlib's residue-field machinery view the residue
+field of $`R'` as an extension of that of $`R`.
 
 ## Main definitions
 
-* `TauCeti.FiniteDVRExtension`: the package described above.
-* `TauCeti.FiniteDVRExtension.integralClosure`: the integral closure of `R` in the extension field,
-  the ring the chosen place is an ideal of.
-* `TauCeti.FiniteDVRExtension.of`: the package attached to a maximal ideal of that integral closure
-  lying over the maximal ideal of `R`, with `Localization.AtPrime` as its local ring.
+* {forward}`TauCeti.FiniteDVRExtension`: the package described above.
+* {forward}`TauCeti.FiniteDVRExtension.integralClosure`: the integral closure of $`R` in the
+  extension field, the ring the chosen place is an ideal of.
+* {forward}`TauCeti.FiniteDVRExtension.of`: the package attached to a maximal ideal of that integral
+  closure lying over the maximal ideal of $`R`, with {name}`Localization.AtPrime` as its local ring.
 
 ## Main results
 
-* `TauCeti.FiniteDVRExtension.isDiscreteValuationRing_localRing`: the chosen local ring is a
-  discrete valuation ring.
-* `TauCeti.FiniteDVRExtension.isFractionRing_localRing`: its fraction field is the extension field.
-* `TauCeti.FiniteDVRExtension.under_prime`: the chosen place lies over the closed point of `R`.
-* `TauCeti.FiniteDVRExtension.under_maximalIdeal_localRing` and
-  `TauCeti.FiniteDVRExtension.isLocalHom_algebraMap`: the chosen local ring dominates `R`.
-* `TauCeti.FiniteDVRExtension.exists_algEquiv_extensionField`: every finite separable extension of
-  `K` is, as a `K`-algebra, the extension field of such a package, for some place above the closed
-  point of `R`; to fix a specified place, use `TauCeti.FiniteDVRExtension.of`.
+* {forward}`TauCeti.FiniteDVRExtension.isDiscreteValuationRing_localRing`: the chosen local ring is
+  a discrete valuation ring.
+* {forward}`TauCeti.FiniteDVRExtension.isFractionRing_localRing`: its fraction field is the
+  extension field.
+* {forward}`TauCeti.FiniteDVRExtension.under_prime`: the chosen place lies over the closed point of
+  $`R`.
+* {forward}`TauCeti.FiniteDVRExtension.under_maximalIdeal_localRing` and
+  {forward}`TauCeti.FiniteDVRExtension.isLocalHom_algebraMap`: the chosen local ring dominates $`R`.
+* {forward}`TauCeti.FiniteDVRExtension.exists_algEquiv_extensionField`: every finite separable
+  extension of $`K` is, as a $`K`-algebra, the extension field of such a package, for some place
+  above the closed point of $`R`; to fix a specified place, use
+  {forward}`TauCeti.FiniteDVRExtension.of`.
 
 ## References
 
-The mathematics is standard; Q. Liu, *Algebraic Geometry and Arithmetic Curves*, covers reduction
+The mathematics is standard; Q. Liu, _Algebraic Geometry and Arithmetic Curves_, covers reduction
 of curves over a discrete valuation ring.
 -/
 
@@ -65,17 +72,19 @@ namespace TauCeti
 
 open IsLocalRing
 
-/-- A finite separable extension of the fraction field `K` of a discrete valuation ring `R`,
-together with a chosen place of that extension above the closed point of `R`.
+/-- A finite separable extension of the fraction field {lean}`K` of a discrete valuation ring
+{lean}`R`, together with a chosen place of that extension above the closed point of {lean}`R`.
 
-The place is recorded as a maximal ideal `prime` of the integral closure of `R` in the extension
-field, lying over the maximal ideal of `R`, together with a ring `localRing` presented as the
-localization there. See `TauCeti.FiniteDVRExtension.of` for the construction from such an ideal and
-`TauCeti.FiniteDVRExtension.exists_algEquiv_extensionField` for the fact that one always
+The place is recorded as a maximal ideal {forward (full := TauCeti.FiniteDVRExtension.prime)}`prime`
+of the integral closure of {lean}`R` in the extension field, lying over the maximal ideal of
+{lean}`R`, together with a ring {forward (full := TauCeti.FiniteDVRExtension.localRing)}`localRing`
+presented as the localization there. See {forward}`TauCeti.FiniteDVRExtension.of` for the
+construction from such an ideal and
+{forward}`TauCeti.FiniteDVRExtension.exists_algEquiv_extensionField` for the fact that one always
 exists. -/
 structure FiniteDVRExtension (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [Field K] [Algebra R K] [IsFractionRing R K] where
-  /-- The extension field `K'` of `K`. -/
+  /-- The extension field $`K'` of {lean}`K`. -/
   extensionField : Type u
   [extensionFieldInst : Field extensionField]
   [extensionAlgebra : Algebra K extensionField]
@@ -83,11 +92,12 @@ structure FiniteDVRExtension (R K : Type u) [CommRing R] [IsDomain R] [IsDiscret
   [extensionSeparable : Algebra.IsSeparable K extensionField]
   [extensionBaseAlgebra : Algebra R extensionField]
   [extensionTower : IsScalarTower R K extensionField]
-  /-- The chosen place of `K'`, as a maximal ideal of the integral closure of `R` in `K'`. -/
+  /-- The chosen place of $`K'`, as a maximal ideal of the integral closure of {lean}`R` in $`K'`.
+-/
   prime : Ideal (integralClosure R extensionField)
   [prime_isMaximal : prime.IsMaximal]
   [prime_liesOver : prime.LiesOver (maximalIdeal R)]
-  /-- The local ring `R'` of the chosen place. -/
+  /-- The local ring $`R'` of the chosen place. -/
   localRing : Type u
   [localRingInst : CommRing localRing]
   [localRingClosureAlgebra : Algebra (integralClosure R extensionField) localRing]
@@ -107,7 +117,7 @@ attribute [instance] extensionFieldInst extensionAlgebra extensionFinite extensi
 variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   [Field K] [Algebra R K] [IsFractionRing R K] (E : FiniteDVRExtension R K)
 
-/-- The integral closure of `R` in the extension field: the ring the chosen place is an ideal
+/-- The integral closure of {lean}`R` in the extension field: the ring the chosen place is an ideal
 of. -/
 abbrev integralClosure : Type u := _root_.integralClosure R E.extensionField
 
@@ -117,9 +127,9 @@ instance isFractionRing_integralClosure : IsFractionRing E.integralClosure E.ext
 instance isDedekindDomain_integralClosure : IsDedekindDomain E.integralClosure :=
   _root_.integralClosure.isDedekindDomain R K E.extensionField
 
-/-- The integral closure `C` of `R` in `K'` is a Noetherian `R`-module: it is a finite `R`-module,
-because `K'` is a finite separable extension of the fraction field of the Noetherian integrally
-closed domain `R`. -/
+/-- The integral closure $`C` of {lean}`R` in $`K'` is a Noetherian {lean}`R`-module: it is a finite
+{lean}`R`-module, because $`K'` is a finite separable extension of the fraction field of the
+Noetherian integrally closed domain {lean}`R`. -/
 instance isNoetherian_integralClosure : IsNoetherian R E.integralClosure :=
   IsIntegralClosure.isNoetherian R K E.extensionField _
 
@@ -129,13 +139,14 @@ instance faithfulSMul_extensionField : FaithfulSMul R E.extensionField :=
 instance faithfulSMul_integralClosure : FaithfulSMul R E.integralClosure :=
   FaithfulSMul.tower_bot R E.integralClosure E.extensionField
 
-/-- The chosen place lies above the closed point of `R`, spelled as a contraction of ideals. -/
+/-- The chosen place lies above the closed point of {lean}`R`, spelled as a contraction of ideals.
+-/
 @[simp]
 theorem under_prime : E.prime.under R = maximalIdeal R :=
   (Ideal.over_def E.prime _).symm
 
-/-- The chosen place is a nonzero prime: it lies over the maximal ideal of `R`, which is nonzero
-because a discrete valuation ring is not a field. -/
+/-- The chosen place is a nonzero prime: it lies over the maximal ideal of {lean}`R`, which is
+nonzero because a discrete valuation ring is not a field. -/
 theorem prime_ne_bot : E.prime ≠ ⊥ :=
   Ideal.ne_bot_of_liesOver_of_ne_bot (IsDiscreteValuationRing.not_a_field R) E.prime
 
@@ -147,7 +158,7 @@ instance isFractionRing_localRing : IsFractionRing E.localRing E.extensionField 
   IsFractionRing.isFractionRing_of_isDomain_of_isLocalization E.prime.primeCompl _ _
 
 /-- The local ring of the chosen place is a discrete valuation ring: it is the localization of the
-Dedekind domain `C` at the nonzero prime `𝔪'`. -/
+Dedekind domain $`C` at the nonzero prime $`\mathfrak{m}'`. -/
 instance isDiscreteValuationRing_localRing : IsDiscreteValuationRing E.localRing :=
   IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain E.integralClosure
     E.prime_ne_bot _
@@ -165,13 +176,13 @@ theorem under_maximalIdeal_integralClosure :
     (maximalIdeal E.localRing).under E.integralClosure = E.prime :=
   IsLocalization.AtPrime.under_maximalIdeal _ _
 
-/-- The local ring of the chosen place dominates `R`, spelled as a contraction of ideals: the
-closed point of `Spec R'` lies over the closed point of `Spec R`. -/
+/-- The local ring of the chosen place dominates {lean}`R`, spelled as a contraction of ideals: the
+closed point of $`\operatorname{Spec} R'` lies over the closed point of $`\operatorname{Spec} R`. -/
 @[simp]
 theorem under_maximalIdeal_localRing : (maximalIdeal E.localRing).under R = maximalIdeal R := by
   rw [← Ideal.under_under (B := E.integralClosure), under_maximalIdeal_integralClosure, under_prime]
 
-/-- The local ring of the chosen place dominates `R`. -/
+/-- The local ring of the chosen place dominates {lean}`R`. -/
 instance isLocalHom_algebraMap : IsLocalHom (algebraMap R E.localRing) :=
   ((local_hom_tfae _).out 1 5).2 E.under_maximalIdeal_localRing
 
@@ -181,14 +192,15 @@ variable (R K)
 variable (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L] [Algebra.IsSeparable K L]
   [Algebra R L] [IsScalarTower R K L]
 
-/-- The finite extension of the discrete valuation ring `R` cut out by a maximal ideal `P` of the
-integral closure `C` of `R` in a finite separable extension `L` of `K`, provided `P` lies above the
-maximal ideal of `R`. Its local ring is `Localization.AtPrime P`.
+/-- The finite extension of the discrete valuation ring {lean}`R` cut out by a maximal ideal
+{lean}`P` of the integral closure $`C` of {lean}`R` in a finite separable extension {lean}`L` of
+{lean}`K`, provided {lean}`P` lies above the maximal ideal of {lean}`R`. Its local ring is
+{lean}`Localization.AtPrime P`.
 
-The map from that local ring to `L` is Mathlib's canonical comparison
-`IsLocalization.localizationAlgebraOfSubmonoidLe` between the localizations of `C` at the two
-submonoids `P.primeCompl ≤ nonZeroDivisors C`, the second localization being `L` itself because
-`L` is the fraction field of `C`. -/
+The map from that local ring to {lean}`L` is Mathlib's canonical comparison
+{name}`IsLocalization.localizationAlgebraOfSubmonoidLe` between the localizations of $`C` at the two
+submonoids {lean}`P.primeCompl` $`\le` {name}`nonZeroDivisors` $`C`, the second localization being
+{lean}`L` itself because {lean}`L` is the fraction field of $`C`. -/
 noncomputable def of (P : Ideal (_root_.integralClosure R L)) [P.IsPrime]
     [P.LiesOver (maximalIdeal R)] : FiniteDVRExtension R K :=
   haveI : IsFractionRing (_root_.integralClosure R L) L :=
@@ -263,10 +275,10 @@ theorem of_fractionAlgebra (P : Ideal (_root_.integralClosure R L)) [P.IsPrime]
         (nonZeroDivisors _) P.primeCompl_le_nonZeroDivisors) := by
   rw [of]
 
-/-- The algebra-level refinement of `TauCeti.FiniteDVRExtension.of_extensionField` and
-`TauCeti.FiniteDVRExtension.of_prime`: the extension field of the package cut out by `P` is `L`
-itself as a `K`-algebra, not merely as a type, and along that identification the chosen prime of
-the package pulls back to `P`. -/
+/-- The algebra-level refinement of {name}`TauCeti.FiniteDVRExtension.of_extensionField` and
+{name}`TauCeti.FiniteDVRExtension.of_prime`: the extension field of the package cut out by {lean}`P`
+is {lean}`L` itself as a {lean}`K`-algebra, not merely as a type, and along that identification the
+chosen prime of the package pulls back to {lean}`P`. -/
 theorem exists_algEquiv_comap_prime_eq (P : Ideal (_root_.integralClosure R L)) [P.IsPrime]
     [P.LiesOver (maximalIdeal R)] :
     ∃ e : (of R K L P).extensionField ≃ₐ[K] L,
@@ -278,10 +290,10 @@ theorem exists_algEquiv_comap_prime_eq (P : Ideal (_root_.integralClosure R L)) 
   exact ⟨AlgEquiv.refl, Ideal.comap_id P⟩
 
 omit [Algebra R L] [IsScalarTower R K L] in
-/-- Every finite separable extension `L` of `K` underlies a `FiniteDVRExtension R K`: the integral
-closure of `R` in `L` is integral over `R`, so going up produces a maximal ideal above the maximal
-ideal of `R`, and any such ideal cuts out a package whose extension field is `L` as a
-`K`-algebra. -/
+/-- Every finite separable extension {lean}`L` of {lean}`K` underlies a
+{lean}`FiniteDVRExtension R K`: the integral closure of {lean}`R` in {lean}`L` is integral over
+{lean}`R`, so going up produces a maximal ideal above the maximal ideal of {lean}`R`, and any such
+ideal cuts out a package whose extension field is {lean}`L` as a {lean}`K`-algebra. -/
 theorem exists_algEquiv_extensionField :
     ∃ E : FiniteDVRExtension R K, Nonempty (E.extensionField ≃ₐ[K] L) := by
   let : Algebra R L := ((algebraMap K L).comp (algebraMap R K)).toAlgebra
@@ -297,8 +309,8 @@ theorem exists_algEquiv_extensionField :
 
 end Construction
 
-/-- The trivial extension exists: `K` itself is a finite separable extension of `K`, and `R` is
-already local, so `FiniteDVRExtension R K` is never empty. -/
+/-- The trivial extension exists: {lean}`K` itself is a finite separable extension of {lean}`K`, and
+{lean}`R` is already local, so {lean}`FiniteDVRExtension R K` is never empty. -/
 instance : Nonempty (FiniteDVRExtension R K) :=
   ⟨(exists_algEquiv_extensionField R K K).choose⟩
 

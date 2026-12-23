@@ -8,17 +8,24 @@ module
 public import TauCeti.Algebra.Category.FrobeniusModuleCat.ExtendScalars.Subcategory
 public import TauCeti.AlgebraicGeometry.DifferenceConnection.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Scaling.FunctionField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rational `q`-difference connections on the projective line
+# Rational $`q`-difference connections on the projective line
 
-Over a field `K` (for example `K = ℂ`), the automorphism `projectiveLine.qShift K q` (`z ↦ q z`)
-induces on `k(ℙ¹_K) ≃ₐ[K] K(X)` the rescaling `TauCeti.RatFunc.rescale q : K(X) ≃ₐ[K] K(X)`
-(`projectiveLine.functionFieldEquiv_intertwines_qShift`). Composing
-`RationalDifferenceConnection.genericFiberEquivalence` with scalar extension along
-`functionFieldEquiv K` yields an equivalence `projectiveLine.qDifferenceEquivalence` from rational
-`q`-difference connections on `(ℙ¹_K, z ↦ q z)` to finite-dimensional `q`-difference modules over
-`K(X)`.
+Over a field $`K` (for example $`K = \mathbb{C}`), the automorphism
+{name (full := TauCeti.AlgebraicGeometry.projectiveLine.qShift)}`projectiveLine.qShift` applied to
+$`K` and $`q` ($`z \mapsto q z`) induces on $`k(\mathbb{P}^1_K) \simeq_{K\text{-alg}} K(X)` the
+rescaling $`\operatorname{rescale}(q) : K(X) \simeq_{K\text{-alg}} K(X)`
+({name (full := TauCeti.AlgebraicGeometry.projectiveLine.functionFieldEquiv_intertwines_qShift)}`projectiveLine.functionFieldEquiv_intertwines_qShift`).
+Composing
+{name (full := TauCeti.AlgebraicGeometry.RationalDifferenceConnection.genericFiberEquivalence)}`RationalDifferenceConnection.genericFiberEquivalence`
+with scalar extension along $`\operatorname{functionFieldEquiv}(K)` yields an equivalence
+{forward (full := TauCeti.AlgebraicGeometry.projectiveLine.qDifferenceEquivalence)}`projectiveLine.qDifferenceEquivalence`
+from rational $`q`-difference connections on $`(\mathbb{P}^1_K, z \mapsto q z)` to
+finite-dimensional $`q`-difference modules over $`K(X)`.
 -/
 
 public section
@@ -35,9 +42,10 @@ section Equivalence
 
 variable (K : Type u) [Field K]
 
-/-- **Generic fiber equivalence for `q`-difference connections on `ℙ¹_K`.** Rational difference
-connections with rational horizontal morphisms on `(ℙ¹_K, z ↦ q z)` (in particular for `K = ℂ`)
-are equivalent to finite-dimensional `q`-difference modules over `(K(X), z ↦ q z)`. -/
+/-- *Generic fiber equivalence for {lean}`q`-difference connections on $`\mathbb{P}^1_K`.* Rational
+difference connections with rational horizontal morphisms on $`(\mathbb{P}^1_K, z \mapsto q z)` (in
+particular for $`K = \mathbb{C}`) are equivalent to finite-dimensional {lean}`q`-difference modules
+over $`(K(X), z \mapsto q z)`. -/
 def qDifferenceEquivalence (q : Kˣ) :
     RationalDifferenceConnection.WithRationalHom (qShift K q) ≌
       (FrobeniusModuleCat.isFiniteProjective
@@ -46,8 +54,8 @@ def qDifferenceEquivalence (q : Kˣ) :
     (FrobeniusModuleCat.extendScalarsFiniteProjectiveEquivalence
       (functionFieldEquiv K).toRingEquiv (functionFieldEquiv_intertwines_qShift K q))
 
-/-- The forward functor of `qDifferenceEquivalence` takes the generic fiber and transports scalars
-along `functionFieldEquiv K`. -/
+/-- The forward functor of {name}`qDifferenceEquivalence` takes the generic fiber and transports
+scalars along {lean}`functionFieldEquiv K`. -/
 @[simp]
 theorem qDifferenceEquivalence_functor (q : Kˣ) :
     (qDifferenceEquivalence K q).functor =
@@ -59,8 +67,8 @@ theorem qDifferenceEquivalence_functor (q : Kˣ) :
     RationalDifferenceConnection.genericFiberEquivalence_functor,
     FrobeniusModuleCat.extendScalarsFiniteProjectiveEquivalence_functor]
 
-/-- The quasi-inverse of `qDifferenceEquivalence` extends scalars back to `k(ℙ¹_K)` and applies
-the trivial-bundle realization. -/
+/-- The quasi-inverse of {name}`qDifferenceEquivalence` extends scalars back to $`k(\mathbb{P}^1_K)`
+and applies the trivial-bundle realization. -/
 @[simp]
 theorem qDifferenceEquivalence_inverse (q : Kˣ) :
     (qDifferenceEquivalence K q).inverse =

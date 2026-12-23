@@ -10,14 +10,16 @@ public import TauCeti.LinearAlgebra.RootSystem.AffineDynkinType.Basic
 import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Branch
 import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.IntersectionForm
 
+set_option doc.verso true
+
 /-!
 # The affine E₆ configuration in a numerical type
 
-Seven components of self-intersection `-2w` containing the affine E₆ diagram exhaust a
+Seven components of self-intersection $`-2w` containing the affine E₆ diagram exhaust a
 numerical type. Their weights agree, their intersection matrix is minus that common weight
 times the affine Cartan matrix, and their multiplicities are proportional to the affine marks.
-The trivalent component is labelled `0`, with the three arms `1 - 2`, `3 - 4`, and `5 - 6`.
-Thus the marks are `(3, 2, 1, 2, 1, 2, 1)`.
+The trivalent component is labelled $`0`, with the three arms $`1 - 2`, $`3 - 4`, and $`5 - 6`.
+Thus the marks are $`(3, 2, 1, 2, 1, 2, 1)`.
 
 The result does not assume that unspecified intersections vanish, that the seven components
 exhaust the type, or that the type has genus one. Its genus-one specialization also identifies
@@ -27,10 +29,12 @@ classification of minimal genus-one fibres.
 ## References
 
 * [Stacks Project, Lemma 55.6.2, case (32), Tag 0C8T](https://stacks.math.columbia.edu/tag/0C8T).
-* The proper E₆ classification `NumericalType.exists_weight_intersection_branch_six_eq` and
-  its affine exclusion `NumericalType.intersection_eq_zero_of_branch_six` supply the
-  intersection data and exhaustion argument. The Cartan matrix and marks are those of
-  `TauCeti.AffineDynkinType.E6`.
+* The proper E₆ classification
+  {name (full := TauCeti.NumericalType.exists_weight_intersection_branch_six_eq)}`NumericalType.exists_weight_intersection_branch_six_eq`
+  and its affine exclusion
+  {name (full := TauCeti.NumericalType.intersection_eq_zero_of_branch_six)}`NumericalType.intersection_eq_zero_of_branch_six`
+  supply the intersection data and exhaustion argument. The Cartan matrix and marks are those of
+  {name}`TauCeti.AffineDynkinType.E6`.
 -/
 
 public section
@@ -54,7 +58,7 @@ def IsGenusOneAffineE6Shape (T : NumericalType.{u}) : Prop :=
   (∀ i j, T.intersection (e i) (e j) =
     -(T.weight (e 0) : ℤ) * AffineDynkinType.E6.cartanMatrix i j)
 
-/-- The complete numerical data recorded by `IsGenusOneAffineE6Shape`. -/
+/-- The complete numerical data recorded by {name}`IsGenusOneAffineE6Shape`. -/
 theorem isGenusOneAffineE6Shape_iff : T.IsGenusOneAffineE6Shape ↔
   ∃ e : Fin 7 ≃ T.Component,
   (∀ i, T.weight (e i) = T.weight (e 0)) ∧
@@ -118,7 +122,7 @@ private lemma affineE6_weights_intersections (c : Fin 7 → T.Component)
   fin_cases i <;> fin_cases j <;> norm_num
   all_goals grind [T.intersection_comm]
 
-/-- Seven distinct components containing the affine E₆ diagram and of self-intersection `-2w`
+/-- Seven distinct components containing the affine E₆ diagram and of self-intersection $`-2w`
 exhaust the numerical type. -/
 private lemma card_eq_seven_of_affineE6 (c : Fin 7 → T.Component)
     (hc : Function.Injective c)
@@ -140,7 +144,7 @@ private lemma card_eq_seven_of_affineE6 (c : Fin 7 → T.Component)
 
 /-- The affine E₆ configuration exhausts the component set and determines its weights,
 multiplicities, and intersections, preserving the supplied labels. All weights agree;
-the multiplicities are `(3m, 2m, m, 2m, m, 2m, m)` and the
+the multiplicities are $`(3m, 2m, m, 2m, m, 2m, m)` and the
 intersection matrix is minus the common weight times the affine E₆ Cartan matrix. -/
 theorem exists_equiv_affineE6 (c : Fin 7 → T.Component) (hc : Function.Injective c)
     (hself : ∀ i, T.intersection (c i) (c i) = -(2 * (T.weight (c i) : ℤ)))

@@ -13,6 +13,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Stalk
 import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
 
+set_option doc.verso true
+
 /-!
 # The canonical section of a Cartier ideal
 
@@ -23,7 +25,7 @@ a section of the associated line bundle.
 
 ## References
 
-* The Stacks Project, Section 31.14, *Effective Cartier divisors and invertible sheaves*.
+* The Stacks Project, Section 31.14, _Effective Cartier divisors and invertible sheaves_.
 -/
 
 public section

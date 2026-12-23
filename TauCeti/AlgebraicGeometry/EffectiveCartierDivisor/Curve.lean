@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Dimension
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 import TauCeti.RingTheory.DiscreteValuationRing.Length
 
+set_option doc.verso true
+
 /-!
 # Effective Cartier divisors on smooth curves
 
@@ -81,8 +83,8 @@ variable [QuasiCompact f] [SmoothOfRelativeDimension 1 f]
 
 local instance : Smooth f := SmoothOfRelativeDimension.smooth 1 f
 
-/-- The divisor multiplicity is `n` exactly when the stalk ideal is the `n`th power of its
-maximal ideal. -/
+/-- The divisor multiplicity is {lean}`n` exactly when the stalk ideal is the {lean}`n`th power of
+its maximal ideal. -/
 theorem multiplicities_apply_eq_iff {I : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) (x : CodimensionOnePoint X) (n : ℕ) :
     multiplicities f hI x = n ↔ I.stalkIdeal x = maximalIdeal (X.presheaf.stalk (x : X)) ^ n := by
@@ -143,8 +145,8 @@ theorem multiplicities_idealSheafOfMultiplicities (D : CodimensionOnePoint X →
   exact (multiplicities_apply_eq_iff f _ x _).mpr
     (stalkIdeal_idealSheafOfMultiplicities_apply D D.hasFiniteSupport x)
 
-/-- Effective Cartier divisors on `X` correspond to finitely supported natural multiplicities
-on the codimension-one points of `X`. -/
+/-- Effective Cartier divisors on {lean}`X` correspond to finitely supported natural multiplicities
+on the codimension-one points of {lean}`X`. -/
 def equivMultiplicities : {I : X.IdealSheafData // I.IsEffectiveCartier} ≃
     (CodimensionOnePoint X →₀ ℕ) where
   toFun I := multiplicities f I.property

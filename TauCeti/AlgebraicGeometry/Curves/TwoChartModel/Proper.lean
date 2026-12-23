@@ -10,53 +10,59 @@ public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Separated
 public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.UniversallyClosed
 public import TauCeti.AlgebraicGeometry.Scheme.Place.Proper
 public import TauCeti.FieldTheory.FunctionField.Place.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-chart model of a function field is proper, and its points are the places
 
-Let `F / k` be an algebraic function field and `x ∈ F` nonzero. The scheme
-`X = TauCeti.AlgebraicGeometry.twoChartModel hF hx` is glued from `Spec 𝒪_x` and `Spec 𝒪_{x⁻¹}`,
-where `𝒪_x` and `𝒪_{x⁻¹}` are the rings of functions regular wherever `x`, respectively `x⁻¹`, is
-regular. For every nonzero `x` it is separated, universally closed and locally of finite type over
-`k`, so it is **proper over `k`**; this is an instance.
+Let $`F / k` be an algebraic function field and $`x \in F` nonzero. The scheme
+$`X` = {name}`TauCeti.AlgebraicGeometry.twoChartModel` applied to $`hF` and $`hx` is glued from
+$`\operatorname{Spec} \mathcal{O}_x` and $`\operatorname{Spec} \mathcal{O}_{x^{-1}}`, where
+$`\mathcal{O}_x` and $`\mathcal{O}_{x^{-1}}` are the rings of functions regular wherever $`x`,
+respectively $`x^{-1}`, is regular. For every nonzero $`x` it is separated, universally closed and
+locally of finite type over $`k`, so it is *proper over $`k`*; this is an instance.
 
-When `x` is moreover transcendental over `k`, `X` is a regular proper curve over `k` with function
-field `F`. On such a curve every point other than the generic point is the centre of exactly one
-place of its function field (`TauCeti.AlgebraicGeometry.CodimensionOnePoint.equivPlace`).
-Composing with the identification `k(X) ≃ₐ[k] F` gives the equivalence `twoChartModel.equivPlace`
-between the codimension-one points of `X` and the places of `F / k`. The valuation ring of the
+When $`x` is moreover transcendental over $`k`, $`X` is a regular proper curve over $`k` with
+function field $`F`. On such a curve every point other than the generic point is the centre of
+exactly one place of its function field
+({name}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.equivPlace`). Composing with the
+identification the $`k`-algebra isomorphism $`k(X) \simeq_{k\text{-alg}} F` gives the equivalence
+{forward (full := TauCeti.AlgebraicGeometry.twoChartModel.equivPlace)}`twoChartModel.equivPlace`
+between the codimension-one points of $`X` and the places of $`F / k`. The valuation ring of the
 place attached to a point is the local ring there, and its degree is the residue degree of the
 point.
 
-The equivalence is compatible with the two charts: a point lies on the finite chart `Spec 𝒪_x`
-exactly when `x` is regular at its place. So the points of the finite chart are the places at
-which `x` has no pole, as for the normalization of the affine line in `F`, and the remaining
-points, on the chart at infinity, are the poles of `x`.
+The equivalence is compatible with the two charts: a point lies on the finite chart
+$`\operatorname{Spec} \mathcal{O}_x` exactly when $`x` is regular at its place. So the points of the
+finite chart are the places at which $`x` has no pole, as for the normalization of the affine line
+in $`F`, and the remaining points, on the chart at infinity, are the poles of $`x`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.twoChartModel.isProper`: for every nonzero `x`, the structure
-  morphism to `Spec k` is proper; this is an instance.
-* `TauCeti.AlgebraicGeometry.twoChartModel.finite_compl_range_ιFinite`: for every nonzero `x`, the
-  finite chart has finite complement.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.isProper`: for every nonzero $`x`, the structure
+  morphism to $`\operatorname{Spec} k` is proper; this is an instance.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.finite_compl_range_ιFinite`: for every nonzero
+  $`x`, the finite chart has finite complement.
 
-For `x` transcendental over `k`:
+For $`x` transcendental over $`k`:
 
-* `TauCeti.AlgebraicGeometry.twoChartModel.equivPlace`: the codimension-one points of the
-  two-chart model are equivalent to the places of `F / k`.
-* `TauCeti.AlgebraicGeometry.twoChartModel.equivPlace_apply`: the place of a point is the place
-  `AlgebraicGeometry.Scheme.toPlace` attaches to it, transported to `F`.
-* `TauCeti.AlgebraicGeometry.twoChartModel.mem_integers_equivPlace_iff`: the valuation ring of
-  the place attached to a point is the image of the local ring at that point.
-* `TauCeti.AlgebraicGeometry.twoChartModel.degree_equivPlace`: the degree of that place is the
-  residue degree of the point over `k`.
-* `TauCeti.AlgebraicGeometry.twoChartModel.mem_range_ιFinite_iff`: a point lies on the finite
-  chart exactly when `x` is regular at its place.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.equivPlace`: the codimension-one points of the
+  two-chart model are equivalent to the places of $`F / k`.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.equivPlace_apply`: the place of a point is the
+  place {name}`AlgebraicGeometry.Scheme.toPlace` attaches to it, transported to $`F`.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.mem_integers_equivPlace_iff`: the valuation ring
+  of the place attached to a point is the image of the local ring at that point.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.degree_equivPlace`: the degree of that place is
+  the residue degree of the point over $`k`.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.mem_range_ιFinite_iff`: a point lies on the
+  finite chart exactly when $`x` is regular at its place.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Section I.6 and Theorem II.4.7.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Section I.6 and Theorem II.4.7.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Appendix B.
 -/
 
@@ -71,29 +77,31 @@ universe u
 variable {k F : Type u} [Field k] [Field F] [Algebra k F] {hF : IsFunctionField k F} {x : F}
   {hx : x ≠ 0}
 
-/-- **The two-chart model is proper over `k`**: it is separated, universally closed, and locally
-of finite type over `k`. -/
+/-- *The two-chart model is proper over {lean}`k`*: it is separated, universally closed, and locally
+of finite type over {lean}`k`. -/
 instance isProper : IsProper (twoChartModel hF hx ↘ Spec (.of k)) :=
   { }
 
-/-- **The codimension-one points of the two-chart model are the places of `F`**, for `x`
-transcendental over `k`: a point is sent to the place of `k(X) ≃ₐ[k] F` whose valuation ring is
-the local ring at the point. -/
+/-- *The codimension-one points of the two-chart model are the places of {lean}`F`*, for {lean}`x`
+transcendental over {lean}`k`: a point is sent to the place of the $`k`-algebra isomorphism
+$`k(X) \simeq_{k\text{-alg}} F` whose valuation ring is the local ring at the point. -/
 noncomputable def equivPlace (hxt : Transcendental k x) :
     CodimensionOnePoint (twoChartModel hF hx) ≃ Place k F :=
   (CodimensionOnePoint.equivPlace (k := k) (valuativeCriterion_existence hF hx)
     coheight_le_one).trans (Place.mapEquiv (functionFieldEquiv hxt))
 
-/-- `TauCeti.AlgebraicGeometry.twoChartModel.equivPlace` is the place attached to the point by
-`AlgebraicGeometry.Scheme.toPlace`, transported along `k(X) ≃ₐ[k] F`. -/
+/-- {name}`TauCeti.AlgebraicGeometry.twoChartModel.equivPlace` is the place attached to the point by
+{name}`AlgebraicGeometry.Scheme.toPlace`, transported along the $`k`-algebra isomorphism
+$`k(X) \simeq_{k\text{-alg}} F`. -/
 theorem equivPlace_apply (hxt : Transcendental k x)
     (p : CodimensionOnePoint (twoChartModel hF hx)) :
     equivPlace hxt p = ((twoChartModel hF hx).toPlace (k := k) (p : twoChartModel hF hx)).map
       (functionFieldEquiv hxt) := by
   simp [equivPlace]
 
-/-- **The valuation ring of the place of a point is the local ring at the point**: `f ∈ F` is
-regular at `equivPlace hxt p` exactly when it is the image of an element of the stalk at `p`. -/
+/-- *The valuation ring of the place of a point is the local ring at the point*: $`f \in F` is
+regular at {lean}`equivPlace hxt p` exactly when it is the image of an element of the stalk at
+{lean}`p`. -/
 theorem mem_integers_equivPlace_iff (hxt : Transcendental k x)
     (p : CodimensionOnePoint (twoChartModel hF hx)) (f : F) :
     f ∈ (equivPlace hxt p).integers ↔
@@ -103,7 +111,7 @@ theorem mem_integers_equivPlace_iff (hxt : Transcendental k x)
     Scheme.mem_toPlace_integers_iff_exists_stalk]
   exact exists_congr fun a ↦ (functionFieldEquiv hxt).eq_symm_apply
 
-/-- **The degree of the place of a point is the residue degree of the point** over `k`. -/
+/-- *The degree of the place of a point is the residue degree of the point* over {lean}`k`. -/
 @[simp]
 theorem degree_equivPlace (hxt : Transcendental k x)
     (p : CodimensionOnePoint (twoChartModel hF hx)) :
@@ -111,9 +119,9 @@ theorem degree_equivPlace (hxt : Transcendental k x)
       (twoChartModel hF hx ↘ Spec (.of k)).residueDegree (p : twoChartModel hF hx) := by
   rw [equivPlace_apply, Place.degree_map, Scheme.toPlace_degree_eq_residueDegree]
 
-/-- **A point lies on the finite chart exactly when `x` is regular at its place.** Hence the
-points of the finite chart `Spec 𝒪_x` are the places at which `x` has no pole, and the points off
-it are the poles of `x`. -/
+/-- *A point lies on the finite chart exactly when {lean}`x` is regular at its place.* Hence the
+points of the finite chart $`\operatorname{Spec} \mathcal{O}_x` are the places at which {lean}`x`
+has no pole, and the points off it are the poles of {lean}`x`. -/
 theorem mem_range_ιFinite_iff (hxt : Transcendental k x)
     (p : CodimensionOnePoint (twoChartModel hF hx)) :
     (p : twoChartModel hF hx) ∈ Set.range (ιFinite hF hx) ↔
@@ -168,9 +176,10 @@ theorem mem_range_ιFinite_iff (hxt : Transcendental k x)
     rw [toPlace_eq_iff] at hyP
     exact ⟨_, (Scheme.Hom.comp_apply _ _ _).symm.trans (hy.symm.trans hyP)⟩
 
-/-- **The finite chart of the two-chart model has finite complement**: only finitely many points
-of `twoChartModel hF hx` lie off the chart `Spec 𝒪_x`. For `x` transcendental over `k` these are
-the poles of `x` (`TauCeti.AlgebraicGeometry.twoChartModel.mem_range_ιFinite_iff`). -/
+/-- *The finite chart of the two-chart model has finite complement*: only finitely many points of
+{lean}`twoChartModel hF hx` lie off the chart $`\operatorname{Spec} \mathcal{O}_x`. For {lean}`x`
+transcendental over {lean}`k` these are the poles of {lean}`x`
+({name}`TauCeti.AlgebraicGeometry.twoChartModel.mem_range_ιFinite_iff`). -/
 theorem finite_compl_range_ιFinite : (Set.range (ιFinite hF hx))ᶜ.Finite := by
   rw [← Scheme.Hom.coe_opensRange, ← Scheme.Hom.image_top_eq_opensRange]
   exact Scheme.finite_of_isClosed_of_genericPoint_notMem

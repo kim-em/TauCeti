@@ -7,38 +7,46 @@ module
 
 public import TauCeti.AlgebraicGeometry.Sites.Big.FullyFaithful
 public import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of morphisms of quasi-coherent modules along fpqc coverings
 
-This file proves that `TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor`, the pseudofunctor
-`T ↦ QCoh(T)` with pullback, is a prestack for the fpqc topology: for every fpqc covering of a
-scheme `S` and quasi-coherent modules `M`, `N` on `S`, a family of morphisms between the pullbacks
-of `M` and `N` to the members of the covering which agree on the overlaps comes from a unique
-morphism `M ⟶ N`. In terms of Mathlib's descent data, the functor from `QCoh(S)` to descent data
-along any fpqc covering family is fully faithful (`Pseudofunctor.fullyFaithfulToDescentData`).
+This file proves that {name}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor`, the pseudofunctor
+$`T \mapsto \operatorname{QCoh}(T)` with pullback, is a prestack for the fpqc topology: for every
+fpqc covering of a scheme $`S` and quasi-coherent modules $`M`, $`N` on $`S`, a family of morphisms
+between the pullbacks of $`M` and $`N` to the members of the covering which agree on the overlaps
+comes from a unique morphism $`M \longrightarrow N`. In terms of Mathlib's descent data, the functor
+from $`\operatorname{QCoh}(S)` to descent data along any fpqc covering family is fully faithful
+({name (full := CategoryTheory.Pseudofunctor.fullyFaithfulToDescentData)}`Pseudofunctor.fullyFaithfulToDescentData`).
 This is the descent of morphisms in fpqc descent of quasi-coherent modules; the effectivity of
 descent data, which makes the pseudofunctor a stack, is not treated here.
 
-The statement is proved for morphisms of arbitrary `𝒪_S`-modules into a quasi-coherent module
-(`TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_mem_fpqcTopology`). The proof
-glues sections on the big site. Global sections of the pullbacks of `N` to the `S`-schemes form
-an fpqc sheaf on `Over S` (`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_fpqcTopology`,
-Stacks, Lemma 35.8.1). A compatible family of morphisms `m_Z : Z^* M ⟶ Z^* N`, for `Z` in a
-covering sieve, therefore sends a global section of the pullback of `M` to an `S`-scheme `W` to a
-global section of the pullback of `N` to `W`, glued from the sections `m_Z` of its restrictions.
-These glued sections form a morphism `M^a ⟶ N^a` of big-site presheaves of modules. Read off on
-the open subschemes `U` of `S`, whose global sections of the pullbacks are the sections over `U`,
-it defines a morphism `M ⟶ N` (`AlgebraicGeometry.Scheme.Modules.bigOfHom`) whose pullbacks are
-the `m_Z`; uniqueness follows from the uniqueness of the glued sections.
+The statement is proved for morphisms of arbitrary $`\mathcal{O}_S`-modules into a quasi-coherent
+module
+({forward}`TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_mem_fpqcTopology`). The
+proof glues sections on the big site. Global sections of the pullbacks of $`N` to the $`S`-schemes
+form an fpqc sheaf on $`\operatorname{Over} S`
+({name}`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_fpqcTopology`, Stacks, Lemma 35.8.1). A
+compatible family of morphisms $`m_Z : Z^* M \longrightarrow Z^* N`, for $`Z` in a covering sieve,
+therefore sends a global section of the pullback of $`M` to an $`S`-scheme $`W` to a global section
+of the pullback of $`N` to $`W`, glued from the sections $`m_Z` of its restrictions. These glued
+sections form a morphism $`M^a \longrightarrow N^a` of big-site presheaves of modules. Read off on
+the open subschemes $`U` of $`S`, whose global sections of the pullbacks are the sections over $`U`,
+it defines a morphism $`M \longrightarrow N` ({name}`AlgebraicGeometry.Scheme.Modules.bigOfHom`)
+whose pullbacks are the $`m_Z`; uniqueness follows from the uniqueness of the glued sections.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_mem_fpqcTopology`: a
-  compatible family of morphisms from the pullbacks of an `𝒪_S`-module `M` to those of a
-  quasi-coherent `N` over an fpqc covering sieve comes from a unique morphism `M ⟶ N`.
-* `TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isPrestack_fpqcTopology`:
-  `qcohPseudofunctor` is a prestack for `Scheme.fpqcTopology`.
+* {forward}`TauCeti.AlgebraicGeometry.Descent.existsUnique_pullback_map_eq_of_mem_fpqcTopology`: a
+  compatible family of morphisms from the pullbacks of an $`\mathcal{O}_S`-module $`M` to those of a
+  quasi-coherent $`N` over an fpqc covering sieve comes from a unique morphism
+  $`M \longrightarrow N`.
+* {forward}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isPrestack_fpqcTopology`:
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.Descent.PresheafHomGlue)}`qcohPseudofunctor` is a
+  prestack for {name (full := AlgebraicGeometry.Scheme.fpqcTopology)}`Scheme.fpqcTopology`.
 
 ## References
 
@@ -77,8 +85,8 @@ variable (hm : ∀ ⦃Z Z' : Over S⦄ (f : Z' ⟶ Z) (g : Z ⟶ Over.mk (𝟙 S
     (f₁ := Z.hom) (f₂ := Z.hom) (m g hg) f.left Z'.hom Z'.hom (Over.w f) (Over.w f))
 
 variable (m) in
-/-- The family of sections of `N` over the sieve pulled back to `W`, obtained by applying the
-members of `m` to the restrictions of `z`. -/
+/-- The family of sections of {lean}`N` over the sieve pulled back to {lean}`W`, obtained by
+applying the members of {lean}`m` to the restrictions of {lean}`z`. -/
 private noncomputable def fam (W : Over S) (z : Γ((Scheme.Modules.pullback W.hom).obj M, ⊤)) :
     Presieve.FamilyOfElements (N.bigPresheaf.presheaf ⋙ CategoryTheory.forget AddCommGrpCat)
       (R.pullback (Over.mkIdTerminal.from W)).arrows :=
@@ -105,7 +113,7 @@ private lemma isSheafFor (W : Over S) :
     ((Scheme.fpqcTopology.over S).pullback_stable _ hR)
 
 include hR hm in
-/-- The section of `N` over `W` glued from the family `fam m W z`. -/
+/-- The section of {lean}`N` over {lean}`W` glued from the family {lean}`fam m W z`. -/
 private noncomputable def glue (W : Over S) (z : Γ((Scheme.Modules.pullback W.hom).obj M, ⊤)) :
     Γ((Scheme.Modules.pullback W.hom).obj N, ⊤) :=
   (isSheafFor hR W).amalgamate (fam m W z) (fam_compatible hm W z)
@@ -146,10 +154,11 @@ private lemma bigSectionsRestrict_glue_eq_glue {W W' : Over S} (f : W' ⟶ W)
     rw [← bigSectionsRestrict_comp, bigSectionsRestrict_glue hR hm W z (g ≫ f) hgf,
       bigSectionsRestrict_comp, m_congr m hgf hg]
 
-/-- The `S`-scheme given by an open `U` of `S`. -/
+/-- The {lean}`S`-scheme given by an open {lean}`U` of {lean}`S`. -/
 private abbrev opensOver (U : S.Opens) : Over S := Over.mk U.ι
 
-/-- The glued sections as a morphism `M^a ⟶ N^a` of presheaves of modules on the big site. -/
+/-- The glued sections as a morphism $`M^a \longrightarrow N^a` of presheaves of modules on the big
+site. -/
 private noncomputable def glueHom : M.bigPresheaf ⟶ N.bigPresheaf :=
   PresheafOfModules.homMk
     { app W := AddCommGrpCat.ofHom (AddMonoidHom.mk' (glue hR hm W.unop) (glue_add hR hm W.unop))
@@ -162,7 +171,8 @@ private lemma glueHom_app (W : Over S) (z : Γ((Scheme.Modules.pullback W.hom).o
     (glueHom hR hm).app (op W) z = glue hR hm W z :=
   rfl
 
-/-- The glued morphism of modules, read off from `glueHom` on the open subschemes of `S`. -/
+/-- The glued morphism of modules, read off from {name}`glueHom` on the open subschemes of
+{lean}`S`. -/
 private noncomputable def glued : M ⟶ N :=
   bigOfHom (glueHom hR hm)
 
@@ -227,11 +237,12 @@ private lemma existsUnique_pullback_map_eq :
 end PresheafHomGlue
 
 open PresheafHomGlue in
-/-- **Morphisms into a quasi-coherent module glue along fpqc coverings.** Let `R` be an fpqc
-covering sieve of `S`, viewed as a sieve on the terminal object of `Over S`, `M` an `𝒪_S`-module
-and `N` a quasi-coherent `𝒪_S`-module. A family of morphisms `m_Z : Z^* M ⟶ Z^* N`, for the
-`S`-schemes `Z` in `R`, compatible with pullback along morphisms of `S`-schemes, comes from a
-unique morphism `φ : M ⟶ N`: `Z^* φ = m_Z` for every `Z` in `R`. -/
+/-- *Morphisms into a quasi-coherent module glue along fpqc coverings.* Let {lean}`R` be an fpqc
+covering sieve of {lean}`S`, viewed as a sieve on the terminal object of {lean}`Over S`, {lean}`M`
+an $`\mathcal{O}_S`-module and {lean}`N` a quasi-coherent $`\mathcal{O}_S`-module. A family of
+morphisms $`m_Z : Z^* M \longrightarrow Z^* N`, for the {lean}`S`-schemes $`Z` in {lean}`R`,
+compatible with pullback along morphisms of {lean}`S`-schemes, comes from a unique morphism
+$`\varphi : M \longrightarrow N`: $`Z^* \varphi = m_Z` for every $`Z` in {lean}`R`. -/
 theorem existsUnique_pullback_map_eq_of_mem_fpqcTopology [N.IsQuasicoherent]
     {R : Sieve (Over.mk (𝟙 S))} (hR : R ∈ (Scheme.fpqcTopology.over S) (Over.mk (𝟙 S)))
     (m : ∀ ⦃Z : Over S⦄ (g : Z ⟶ Over.mk (𝟙 S)), R g →
@@ -243,10 +254,10 @@ theorem existsUnique_pullback_map_eq_of_mem_fpqcTopology [N.IsQuasicoherent]
       (Scheme.Modules.pullback Z.hom).map φ = m g hg :=
   existsUnique_pullback_map_eq hR hm
 
-/-- **Descent of morphisms of quasi-coherent modules along fpqc coverings.** The pseudofunctor
-`T ↦ QCoh(T)` is a prestack for the fpqc topology: for an fpqc covering of `S`, morphisms of
-quasi-coherent modules on `S` are the families of morphisms between their pullbacks to the members
-of the covering which agree on the overlaps. -/
+/-- *Descent of morphisms of quasi-coherent modules along fpqc coverings.* The pseudofunctor
+$`T \mapsto \operatorname{QCoh}(T)` is a prestack for the fpqc topology: for an fpqc covering of
+$`S`, morphisms of quasi-coherent modules on $`S` are the families of morphisms between their
+pullbacks to the members of the covering which agree on the overlaps. -/
 instance qcohPseudofunctor_isPrestack_fpqcTopology :
     qcohPseudofunctor.{u}.IsPrestack Scheme.fpqcTopology :=
   Pseudofunctor.IsPrestack.of_isPrestackFor fun S R hR ↦ by

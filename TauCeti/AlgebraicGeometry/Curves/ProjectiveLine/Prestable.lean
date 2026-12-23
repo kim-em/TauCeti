@@ -8,18 +8,21 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.Prestable
 public import TauCeti.AlgebraicGeometry.Geometrically.Irreducible
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective line is a prestable curve
 
-Over every commutative ring `R`, the projective line `ℙ¹_R`
-(`TauCeti.AlgebraicGeometry.projectiveLine`) is smooth of relative dimension one, proper and
-geometrically integral over `R`, so it is a prestable family.
+Over every commutative ring $`R`, the projective line $`\mathbb{P}^1_R`
+({name}`TauCeti.AlgebraicGeometry.projectiveLine`) is smooth of relative dimension one, proper and
+geometrically integral over $`R`, so it is a prestable family.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.projectiveLine.prestableFamily`: `ℙ¹_R` is a prestable family over
-  `R`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.prestableFamily`: $`\mathbb{P}^1_R` is a
+  prestable family over $`R`.
 -/
 
 public section

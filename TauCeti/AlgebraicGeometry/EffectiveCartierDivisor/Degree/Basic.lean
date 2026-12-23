@@ -9,33 +9,37 @@ public import TauCeti.AlgebraicGeometry.BaseChangeSection
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Finite
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Functor.Basic
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative effective Cartier divisors of fixed degree
 
-Let `f : X ⟶ S` be a proper family of curves. A relative effective Cartier divisor `D` on
-`X_T = T ×_S X` is finite flat over `T`, so its degree at `t : T` is the rank of its closed
-subscheme over `t`. The degree is preserved by arbitrary base change. Consequently, the divisors
-whose degree is everywhere a fixed natural number `d` form a subfunctor `Div^d_{X/S}` of the
-functor of relative effective Cartier divisors.
+Let $`f : X \longrightarrow S` be a proper family of curves. A relative effective Cartier divisor
+$`D` on $`X_T = T \times_S X` is finite flat over $`T`, so its degree at $`t : T` is the rank of its
+closed subscheme over $`t`. The degree is preserved by arbitrary base change. Consequently, the
+divisors whose degree is everywhere a fixed natural number $`d` form a subfunctor
+$`\operatorname{Div}^d_{X/S}` of the functor of relative effective Cartier divisors.
 
-This fixed-degree functor is the functor represented by the symmetric power `Symᵈ X` when `f` is
-a smooth proper curve. This file constructs the functor; it does not prove representability.
+This fixed-degree functor is the functor represented by the symmetric power
+$`\operatorname{Sym}^d X` when $`f` is a smooth proper curve. This file constructs the functor; it
+does not prove representability.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativeEffectiveCartierDegreeSubfunctor`: the subfunctor
-  `Div^d_{X/S}` of relative effective Cartier divisors of degree `d`;
-* `TauCeti.AlgebraicGeometry.nonempty_relativeEffectiveCartierDegreeSubfunctor_obj_id_iff`:
-  over a field, rational divisors of degree `d` are effective Cartier divisors on `X` itself;
-* `TauCeti.AlgebraicGeometry.relativeEffectiveCartierDegreeOneSection`: the degree-one divisor
-  supplied by a section of a smooth proper relative curve.
+* {forward}`TauCeti.AlgebraicGeometry.relativeEffectiveCartierDegreeSubfunctor`: the subfunctor
+  $`\operatorname{Div}^d_{X/S}` of relative effective Cartier divisors of degree $`d`;
+* {forward}`TauCeti.AlgebraicGeometry.nonempty_relativeEffectiveCartierDegreeSubfunctor_obj_id_iff`:
+  over a field, rational divisors of degree $`d` are effective Cartier divisors on $`X` itself;
+* {forward}`TauCeti.AlgebraicGeometry.relativeEffectiveCartierDegreeOneSection`: the degree-one
+  divisor supplied by a section of a smooth proper relative curve.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.3.
-* The Stacks Project, *Picard Schemes of Curves*, section *Moduli of divisors on smooth curves*.
+* The Stacks Project, _Picard Schemes of Curves_, section _Moduli of divisors on smooth curves_.
 -/
 
 public section
@@ -53,10 +57,11 @@ noncomputable section
 variable {S X : Scheme.{u}} (f : X ⟶ S) [IsProper f]
   [RelativeDimensionLE 1 f]
 
-/-- The subfunctor `Div^d_{X/S}` of relative effective Cartier divisors of degree `d`.
+/-- The subfunctor $`\operatorname{Div}^d_{X/S}` of relative effective Cartier divisors of degree
+{lean}`d`.
 
-At an `S`-scheme `T`, its elements are relative effective Cartier divisors on
-`X_T = T ×_S X` whose finite flat closed subscheme has rank `d` at every point of `T`.
+At an {lean}`S`-scheme $`T`, its elements are relative effective Cartier divisors on
+$`X_T = T \times_S X` whose finite flat closed subscheme has rank {lean}`d` at every point of $`T`.
 Arbitrary base change preserves this condition. -/
 def relativeEffectiveCartierDegreeSubfunctor (d : ℕ) :
     Subfunctor (relativeEffectiveCartierSubfunctor f).toFunctor where
@@ -71,8 +76,8 @@ def relativeEffectiveCartierDegreeSubfunctor (d : ℕ) :
       (Over.isPullback_pullback_map_left f φ.unop) t).trans
       (congrFun hD (φ.unop.left t))
 
-/-- A relative effective Cartier divisor belongs to `Div^d_{X/S}` exactly when the rank of its
-closed subscheme over the base is constantly `d`. -/
+/-- A relative effective Cartier divisor belongs to $`\operatorname{Div}^d_{X/S}` exactly when the
+rank of its closed subscheme over the base is constantly {lean}`d`. -/
 @[simp]
 lemma mem_relativeEffectiveCartierDegreeSubfunctor_obj_iff
     {d : ℕ} {T : (Over S)ᵒᵖ} {D : (relativeEffectiveCartierSubfunctor f).toFunctor.obj T} :
@@ -85,8 +90,8 @@ section Field
 variable {k : Type u} [Field k] (f₀ : X ⟶ Spec (.of k))
   [IsProper f₀] [RelativeDimensionLE 1 f₀]
 
-/-- Over a field, a rational point of the degree-`d` divisor functor exists exactly when
-there is an effective Cartier divisor of degree `d` on `X` itself. -/
+/-- Over a field, a rational point of the degree-{lean}`d` divisor functor exists exactly when
+there is an effective Cartier divisor of degree {lean}`d` on {lean}`X` itself. -/
 theorem nonempty_relativeEffectiveCartierDegreeSubfunctor_obj_id_iff {d : ℕ} :
     ((relativeEffectiveCartierDegreeSubfunctor f₀ d).obj
       (Opposite.op (Over.mk (𝟙 _)))).Nonempty ↔
@@ -123,7 +128,7 @@ theorem nonempty_relativeEffectiveCartierDegreeSubfunctor_obj_id_iff {d : ℕ} :
 
 end Field
 
-/-- A relative effective Cartier divisor of degree `d` determines an ideal sheaf on the
+/-- A relative effective Cartier divisor of degree {lean}`d` determines an ideal sheaf on the
 base-changed source. -/
 def relativeEffectiveCartierDegreeIdealInclusion (d : ℕ) :
     (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor ⟶
@@ -144,8 +149,8 @@ theorem relativeEffectiveCartierDegreeIdealInclusion_app (d : ℕ) (T : (Over S)
 
 variable [SmoothOfRelativeDimension 1 f]
 
-/-- The degree-one relative effective Cartier divisor obtained by pulling a fixed section `x₀`
-back to `X_T` for every `S`-scheme `T`. -/
+/-- The degree-one relative effective Cartier divisor obtained by pulling a fixed section {lean}`x₀`
+back to $`X_T` for every {lean}`S`-scheme {lean}`T`. -/
 def relativeEffectiveCartierDegreeOneSection (x₀ : S ⟶ X) (hx₀ : x₀ ≫ f = 𝟙 S)
     (T : (Over S)ᵒᵖ) :
     (relativeEffectiveCartierDegreeSubfunctor f 1).toFunctor.obj T :=
@@ -169,7 +174,7 @@ lemma relativeEffectiveCartierDegreeOneSection_val (x₀ : S ⟶ X) (hx₀ : x�
       (baseChangeSection f x₀ hx₀ T.unop).ker :=
   (rfl)
 
-/-- Pulling back the degree-one divisor supplied by `x₀` gives the divisor supplied by the
+/-- Pulling back the degree-one divisor supplied by {lean}`x₀` gives the divisor supplied by the
 base-changed section. -/
 lemma relativeEffectiveCartierDegreeOneSection_map {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T')
     (x₀ : S ⟶ X) (hx₀ : x₀ ≫ f = 𝟙 S) :

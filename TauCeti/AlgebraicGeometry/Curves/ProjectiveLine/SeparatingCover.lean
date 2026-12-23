@@ -15,6 +15,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.Etale.Generic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 
+set_option doc.verso true
+
 /-!
 # Separating covers of the projective line
 
@@ -24,7 +26,7 @@ curve over any field admits such a cover.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.10.2 and Appendix B.
 -/
 
@@ -45,7 +47,7 @@ variable [X.IsCurveOver k]
   [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
   {t : X.functionField} (ht : Transcendental k t)
 
-/-- The projective-line morphism is étale near the generic point precisely when `t` is
+/-- The projective-line morphism is étale near the generic point precisely when {lean}`t` is
 separating. -/
 theorem homToProjectiveLine_etaleAt_genericPoint_iff :
     (∃ U : X.Opens, genericPoint X ∈ U ∧ Etale (U.ι ≫ homToProjectiveLine ht)) ↔

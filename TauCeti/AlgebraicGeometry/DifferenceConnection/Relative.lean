@@ -15,30 +15,48 @@ import TauCeti.AlgebraicGeometry.VectorBundle.DenseOpen
 import TauCeti.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 import TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms
 import TauCeti.CategoryTheory.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative difference connections on schemes
 
-Let `X` be a scheme with an endomorphism `σ : X ⟶ X` and an ideal sheaf `I : X.IdealSheafData`
-defining a closed subscheme `D = V(I)`. A *relative difference connection* on `(X, σ, D)` consists
-of a finite locally free `𝒪_X`-module `E` together with an isomorphism `A : E|_U ≅ (σ^* E)|_U` on
-the open complement `U = X ∖ D` (`RelativeDifferenceConnection σ I`).
+Let $`X` be a scheme with an endomorphism $`\sigma : X \longrightarrow X` and an ideal sheaf $`I`, a
+term of {name}`AlgebraicGeometry.Scheme.IdealSheafData` on $`X`, defining a closed subscheme
+$`D = V(I)`. A _relative difference connection_ on $`(X, \sigma, D)` consists of a finite locally
+free $`\mathcal{O}_X`-module $`E` together with an isomorphism $`A : E|_U \cong (\sigma^* E)|_U` on
+the open complement $`U = X \setminus D`
+({forward_lean (ns := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection)}`RelativeDifferenceConnection σ I`).
 
 This file constructs:
-* the category `RelativeDifferenceConnection σ I` of regular horizontal morphisms, its faithful
-  isomorphism-reflecting forgetful functor to `FiniteLocallyFreeSheaf X`, its preadditive
-  structure, zero object, and binary biproducts;
+* the category
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection)}`RelativeDifferenceConnection σ I`
+  of regular horizontal morphisms, its faithful isomorphism-reflecting forgetful functor to
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection)}`FiniteLocallyFreeSheaf X`,
+  its preadditive structure, zero object, and binary biproducts;
 * divisor enlargement functors
-  `enlarge : RelativeDifferenceConnection σ I ⥤ RelativeDifferenceConnection σ I'`
-  for nested complements (fully faithful when
-  `I'` is effective Cartier) and common-divisor comparisons `enlargeMulLeft`, `enlargeMulRight`;
-* equivariant pullback `pullback` along `h : X' ⟶ X` with `h ≫ σ = σ' ≫ h` and base change
-  `baseChange` along `S' ⟶ S`;
-* invariant pullback connections `ofPullbackInvariant` for `σ ≫ π = π`.
+  {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.enlarge)}`enlarge`, a
+  functor from
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection)}`RelativeDifferenceConnection σ I`
+  to
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection)}`RelativeDifferenceConnection σ I'`
+  for nested complements (fully faithful when $`I'` is effective Cartier) and common-divisor
+  comparisons
+  {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.enlargeMulLeft)}`enlargeMulLeft`,
+  {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.enlargeMulRight)}`enlargeMulRight`;
+* equivariant pullback
+  {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.pullback)}`pullback`
+  along $`h : X' \longrightarrow X` with $`h \gg \sigma = \sigma' \gg h` and base change
+  {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.baseChange)}`baseChange`
+  along $`S' \longrightarrow S`;
+* invariant pullback connections
+  {forward (full := TauCeti.AlgebraicGeometry.RelativeDifferenceConnection.ofPullbackInvariant)}`ofPullbackInvariant`
+  for $`\sigma \gg \pi = \pi`.
 
 ## References
 
-* A. Knizel, *Moduli spaces of q-connections and gap probabilities*, IMRN **2016**, 6921–6954,
+* A. Knizel, _Moduli spaces of q-connections and gap probabilities_, IMRN *2016*, 6921–6954,
   Definition 1.5 (arXiv:1506.06718v2).
 -/
 
@@ -57,9 +75,9 @@ universe u
 
 noncomputable section
 
-/-- Relative difference connections on `(X, σ, I)` are the objects of the inserter of
-restriction to `U = X ∖ V(I)` and restriction after pullback by `σ` whose structural map is an
-isomorphism. The inserter morphisms are the regular horizontal morphisms. -/
+/-- Relative difference connections on $`(X, \sigma, I)` are the objects of the inserter of
+restriction to $`U = X \setminus V(I)` and restriction after pullback by {lean}`σ` whose structural
+map is an isomorphism. The inserter morphisms are the regular horizontal morphisms. -/
 abbrev RelativeDifferenceConnection {X : Scheme.{u}} (σ : X ⟶ X) (I : X.IdealSheafData) :=
   ObjectProperty.FullSubcategory (C :=
     Inserter (pullback (Scheme.Opens.ι I.support.compl))
@@ -72,10 +90,11 @@ section Category
 
 variable {X : Scheme.{u}} {σ : X ⟶ X} {I : X.IdealSheafData}
 
-/-- The underlying finite locally free sheaf on `X`. -/
+/-- The underlying finite locally free sheaf on {lean}`X`. -/
 abbrev sheaf (E : RelativeDifferenceConnection σ I) : FiniteLocallyFreeSheaf X := E.obj.obj
 
-/-- The connection isomorphism `E|_U ≅ (σ^* E)|_U` on the complement of the pole divisor. -/
+/-- The connection isomorphism $`E|_U \cong (\sigma^* E)|_U` on the complement of the pole divisor.
+-/
 def iso (E : RelativeDifferenceConnection σ I) :
     (pullback (Scheme.Opens.ι I.support.compl)).obj E.sheaf ≅
       (pullback (Scheme.Opens.ι I.support.compl)).obj ((pullback σ).obj E.sheaf) :=
@@ -131,7 +150,7 @@ def isoMk {E F : RelativeDifferenceConnection σ I} (e : E.sheaf ≅ F.sheaf)
 @[simp] lemma isoMk_inv_hom_hom {E F : RelativeDifferenceConnection σ I} (e : E.sheaf ≅ F.sheaf)
     (h) : (isoMk e h).inv.hom.hom = e.inv := (rfl)
 
-/-- Composing horizontal morphisms with `isoMk` commutes whenever the underlying sheaf square
+/-- Composing horizontal morphisms with {name}`isoMk` commutes whenever the underlying sheaf square
 commutes. -/
 lemma comp_isoMk_hom {E₁ E₂ F₁ F₂ : RelativeDifferenceConnection σ I}
     (f : E₁ ⟶ E₂) (g : F₁ ⟶ F₂) (e₁ : E₁.sheaf ≅ F₁.sheaf) (e₂ : E₂.sheaf ≅ F₂.sheaf)
@@ -246,8 +265,8 @@ lemma enlargeIso_hom {I' I : X.IdealSheafData} (h : I'.support.compl ≤ I.suppo
       (FiniteLocallyFreeSheaf.pullback (X.homOfLE h)).map E.iso.hom ≫
       c.inv.app ((FiniteLocallyFreeSheaf.pullback σ).obj E.sheaf) := (rfl)
 
-/-- The restricted connections intertwine `f` exactly when restriction along `X.homOfLE h`
-identifies the two composites in the original intertwining square. -/
+/-- The restricted connections intertwine {lean}`f` exactly when restriction along
+{lean}`X.homOfLE h` identifies the two composites in the original intertwining square. -/
 lemma enlarge_comm_iff {I' I : X.IdealSheafData} (h : I'.support.compl ≤ I.support.compl)
     {E F : RelativeDifferenceConnection σ I} (f : E.sheaf ⟶ F.sheaf) :
     let R := FiniteLocallyFreeSheaf.pullback (X.homOfLE h)
@@ -265,8 +284,8 @@ lemma enlarge_comm_iff {I' I : X.IdealSheafData} (h : I'.support.compl ≤ I.sup
 
 -- enlarge_obj_iso and enlarge_map_hom compare dependent arrows on the original sheaves.
 -- Their public types require the object projection to reduce.
-/-- For `I'` whose support contains that of `I`, restrict the connection isomorphism
-from `X ∖ V(I)` to `X ∖ V(I')`. -/
+/-- For {lean}`I'` whose support contains that of {lean}`I`, restrict the connection isomorphism
+from $`X \setminus V(I)` to $`X \setminus V(I')`. -/
 @[expose]
 def enlarge {I' I : X.IdealSheafData} (h : I'.support.compl ≤ I.support.compl) :
     RelativeDifferenceConnection σ I ⥤ RelativeDifferenceConnection σ I' where
@@ -317,19 +336,19 @@ theorem enlarge_full {I' I : X.IdealSheafData} (h : I'.support.compl ≤ I.suppo
   have := pullback_homOfLE_faithful_of_isEffectiveCartier h hI'
   exact enlarge_full_of_faithful σ h
 
-/-- Fully faithful enlargement functor when `I'` is effective Cartier. -/
+/-- Fully faithful enlargement functor when {lean}`I'` is effective Cartier. -/
 def fullyFaithfulEnlarge {I' I : X.IdealSheafData} (h : I'.support.compl ≤ I.support.compl)
     (hI' : I'.IsEffectiveCartier) :
     (enlarge σ h).FullyFaithful :=
   haveI := enlarge_full σ h hI'
   Functor.FullyFaithful.ofFullyFaithful _
 
-/-- Enlargement to the common divisor `I * J` (representing `D₁ + D₂`) from `I`. -/
+/-- Enlargement to the common divisor $`I \cdot J` (representing $`D_1 + D_2`) from {lean}`I`. -/
 abbrev enlargeMulLeft (I J : X.IdealSheafData) :
     RelativeDifferenceConnection σ I ⥤ RelativeDifferenceConnection σ (I * J) :=
   enlarge σ ((compl_support_mul I J).le.trans inf_le_left)
 
-/-- Enlargement to the common divisor `I * J` (representing `D₁ + D₂`) from `J`. -/
+/-- Enlargement to the common divisor $`I \cdot J` (representing $`D_1 + D_2`) from {lean}`J`. -/
 abbrev enlargeMulRight (I J : X.IdealSheafData) :
     RelativeDifferenceConnection σ J ⥤ RelativeDifferenceConnection σ (I * J) :=
   enlarge σ ((compl_support_mul I J).le.trans inf_le_right)
@@ -369,8 +388,8 @@ lemma pullbackIso_hom {X X' : Scheme.{u}} {σ : X ⟶ X} {σ' : X' ⟶ X'} (h : 
       (FiniteLocallyFreeSheaf.pullback (Scheme.Opens.ι (I.comap h).support.compl)).map
         ((FiniteLocallyFreeSheaf.pullbackCompIsoOfCommSq ⟨hcomm.symm⟩).inv.app E.sheaf) := (rfl)
 
-/-- The pulled-back connections intertwine the pullback of `f` exactly when pullback along
-`h.resLE` identifies the two composites in the original intertwining square. -/
+/-- The pulled-back connections intertwine the pullback of {lean}`f` exactly when pullback along
+{lean}`h.resLE` identifies the two composites in the original intertwining square. -/
 lemma pullback_comm_iff {X X' : Scheme.{u}} {σ : X ⟶ X} {σ' : X' ⟶ X'} (h : X' ⟶ X)
     (hcomm : h ≫ σ = σ' ≫ h) (I : X.IdealSheafData)
     {E F : RelativeDifferenceConnection σ I} (f : E.sheaf ⟶ F.sheaf) :
@@ -393,8 +412,8 @@ lemma pullback_comm_iff {X X' : Scheme.{u}} {σ : X ⟶ X} {σ' : X' ⟶ X'} (h 
       ((FiniteLocallyFreeSheaf.pullback _).map F.iso.hom) f)
 
 -- pullback_obj_iso and pullback_map_hom require the object projection to reduce in their types.
-/-- Pullback of relative difference connections along an equivariant morphism `h : X' ⟶ X`
-satisfying `h ≫ σ = σ' ≫ h`. -/
+/-- Pullback of relative difference connections along an equivariant morphism
+$`h : X' \longrightarrow X` satisfying $`h \gg \sigma = \sigma' \gg h`. -/
 @[expose]
 def pullback {X X' : Scheme.{u}} {σ : X ⟶ X} {σ' : X' ⟶ X'} (h : X' ⟶ X)
     (hcomm : h ≫ σ = σ' ≫ h) (I : X.IdealSheafData) :
@@ -430,8 +449,9 @@ instance pullback_additive {X X' : Scheme.{u}} {σ : X ⟶ X} {σ' : X' ⟶ X'} 
     (hcomm : h ≫ σ = σ' ≫ h) (I : X.IdealSheafData) : (pullback h hcomm I).Additive where
   map_add := hom_ext ((FiniteLocallyFreeSheaf.pullback h).map_add)
 
-/-- Base change of relative difference connections along `g : S' ⟶ S` for a scheme `X ⟶ B` with
-`B`-endomorphism `σ`, using `X ×_B S' ⟶ X ×_B S`. -/
+/-- Base change of relative difference connections along $`g : S' \longrightarrow S` for a scheme
+$`X \longrightarrow B` with {lean}`B`-endomorphism {lean}`σ`, using
+$`X \times_B S' \longrightarrow X \times_B S`. -/
 abbrev baseChange {B S S' X : Scheme.{u}} (f : X ⟶ B) (s : S ⟶ B) (g : S' ⟶ S)
     (σ : X ⟶ X) (hσ : σ ≫ f = f) (I : (Limits.pullback f s).IdealSheafData) :
     RelativeDifferenceConnection
@@ -449,9 +469,9 @@ lemma baseChange_def {B S S' X : Scheme.{u}} (f : X ⟶ B) (s : S ⟶ B) (g : S'
       pullback (Limits.pullback.mapSnd f s (g ≫ s) g rfl)
         (by ext <;> simp) I := (rfl)
 
-/-- For a projection `π : Y ⟶ B` invariant under `σ : Y ⟶ Y` (`σ ≫ π = π`) and any finite
-locally free sheaf `L` on `B`, the pullback `π^* L` carries a canonical relative difference
-connection on `(Y, σ, I)`. -/
+/-- For a projection $`\pi : Y \longrightarrow B` invariant under $`\sigma : Y \longrightarrow Y`
+($`\sigma \gg \pi = \pi`) and any finite locally free sheaf {lean}`L` on {lean}`B`, the pullback
+$`\pi^* L` carries a canonical relative difference connection on $`(Y, \sigma, I)`. -/
 @[expose]
 def ofPullbackInvariant {Y B : Scheme.{u}} (π : Y ⟶ B) {σ : Y ⟶ Y} (hπ : σ ≫ π = π)
     (I : Y.IdealSheafData) (L : FiniteLocallyFreeSheaf B) :
@@ -465,8 +485,8 @@ def ofPullbackInvariant {Y B : Scheme.{u}} (π : Y ⟶ B) {σ : Y ⟶ Y} (hπ : 
     (hπ : σ ≫ π = π) (I : Y.IdealSheafData) (L : FiniteLocallyFreeSheaf B) :
     (ofPullbackInvariant π hπ I L).sheaf = (FiniteLocallyFreeSheaf.pullback π).obj L := (rfl)
 
-/-- The invariant pullback connection is induced by the composition comparison for `σ` and `π`
-and the equality `σ ≫ π = π`. -/
+/-- The invariant pullback connection is induced by the composition comparison for {lean}`σ` and
+{lean}`π` and the equality $`\sigma \gg \pi = \pi`. -/
 @[simp] lemma ofPullbackInvariant_iso {Y B : Scheme.{u}} (π : Y ⟶ B) {σ : Y ⟶ Y}
     (hπ : σ ≫ π = π) (I : Y.IdealSheafData) (L : FiniteLocallyFreeSheaf B) :
     let R := FiniteLocallyFreeSheaf.pullback (Scheme.Opens.ι I.support.compl)

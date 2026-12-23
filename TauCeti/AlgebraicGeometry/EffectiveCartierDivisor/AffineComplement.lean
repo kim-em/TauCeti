@@ -13,15 +13,16 @@ import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
 
+set_option doc.verso true
+
 /-!
 # Effective Cartier complements of affine open immersions
 
-On a locally Noetherian scheme, the reduced complement of a dense open whose inclusion is
-affine is an effective Cartier divisor if the local rings along its complement are factorial.
-In particular, this holds for a dense affine open when the scheme has affine diagonal.
-The criterion
-`Scheme.IdealSheafData.isEffectiveCartier_of_exists_map_germ_eq_span_singleton` turns the
-nonzero principal stalk ideals into regular equations on affine neighbourhoods.
+On a locally Noetherian scheme, the reduced complement of a dense open whose inclusion is affine is
+an effective Cartier divisor if the local rings along its complement are factorial. In particular,
+this holds for a dense affine open when the scheme has affine diagonal. The criterion
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_of_exists_map_germ_eq_span_singleton)}`Scheme.IdealSheafData.isEffectiveCartier_of_exists_map_germ_eq_span_singleton`
+turns the nonzero principal stalk ideals into regular equations on affine neighbourhoods.
 
 These are the Cartier complements used in translated affine covers in projectivity arguments
 for algebraic groups.

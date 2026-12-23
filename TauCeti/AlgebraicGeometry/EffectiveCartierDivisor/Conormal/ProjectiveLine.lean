@@ -10,18 +10,22 @@ public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveLine.Basic
 import TauCeti.AlgebraicGeometry.Curves.Degree.Power
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conormal powers along the projective line
 
-Let `ι : D ⟶ X` be an effective Cartier divisor cut out by the ideal sheaf `I`. If the conormal
-bundle `ι^* I` pulls back to `𝒪(1)` along a morphism `ℙ¹_κ ⟶ D`, then `ι^* Iⁿ` pulls back to
-`𝒪(n)` (`IsEffectiveCartier.nonempty_iso_pullback_pow_twistingSheaf`).
+Let $`\iota : D \longrightarrow X` be an effective Cartier divisor cut out by the ideal sheaf $`I`.
+If the conormal bundle $`\iota^* I` pulls back to $`\mathcal{O}(1)` along a morphism
+$`\mathbb{P}^1_{\kappa} \longrightarrow D`, then $`\iota^* I^n` pulls back to $`\mathcal{O}(n)`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.nonempty_iso_pullback_pow_twistingSheaf)}`IsEffectiveCartier.nonempty_iso_pullback_pow_twistingSheaf`).
 
 ## References
 
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Conormal.lean`.
+  [QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Conormal.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Conormal.lean).
 -/
 
 public section
@@ -35,9 +39,10 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}} {I : X.IdealSheafData}
 
-/-- Let `ι` be the inclusion of an effective Cartier divisor with ideal sheaf `I`.
-If the conormal bundle pulls back to `𝒪(1)` along `e : ℙ¹_κ ⟶ E`, then `ι^* Iʲ` pulls back
-along `e` to the twisting sheaf `𝒪(j)`. -/
+/-- Let $`\iota` be the inclusion of an effective Cartier divisor with ideal sheaf {lean}`I`. If the
+conormal bundle pulls back to $`\mathcal{O}(1)` along
+$`e : \mathbb{P}^1_{\kappa} \longrightarrow E`, then $`\iota^* I^j` pulls back along {lean}`e` to
+the twisting sheaf $`\mathcal{O}(j)`. -/
 theorem IsEffectiveCartier.nonempty_iso_pullback_pow_twistingSheaf
     (hI : I.IsEffectiveCartier) {κ : Type u} [Field κ] (e : projectiveLine κ ⟶ I.subscheme)
     (ha : Nonempty (((InvertibleSheaf.pullback (e ≫ I.subschemeι)).obj

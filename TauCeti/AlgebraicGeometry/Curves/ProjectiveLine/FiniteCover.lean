@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.ProjectiveLine.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Dominant
 
+set_option doc.verso true
+
 /-!
 # Finite covers of the projective line from rational functions
 
@@ -17,8 +19,8 @@ to the given rational function.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition I.6.8.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition I.6.8.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.10.2 and Appendix B.
 -/
 
@@ -37,7 +39,7 @@ variable [X.IsCurveOver k] {t : X.functionField} (ht : Transcendental k t)
 
 variable [∀ y : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (y : X))]
 
-/-- The morphism to the projective line whose pullback sends the affine coordinate to `t`. -/
+/-- The morphism to the projective line whose pullback sends the affine coordinate to {lean}`t`. -/
 noncomputable def homToProjectiveLine : X ⟶ projectiveLine k :=
   homOfFunctionFieldAlgHom (IsCurveOver.valuationRing_stalk k X)
     ((IntermediateField.val k⟮t⟯).comp (projectiveLine.functionFieldEquivAdjoin k ht).toAlgHom)
@@ -57,8 +59,8 @@ instance : Flat (homToProjectiveLine ht) := by
   have := IsCurveOver.valuationRing_stalk k (projectiveLine k)
   exact (homToProjectiveLine ht).flat_of_isDominant_of_valuationRing
 
-/-- Pullback along the cover identifies the projective-line function field with `k⟮t⟯`
-and includes it into the function field of the curve, as a `k`-algebra map. -/
+/-- Pullback along the cover identifies the projective-line function field with {lean}`k⟮t⟯`
+and includes it into the function field of the curve, as a {lean}`k`-algebra map. -/
 @[simp]
 theorem homToProjectiveLine_functionFieldAlgHom :
     (homToProjectiveLine ht).functionFieldAlgHom k =
@@ -75,14 +77,14 @@ theorem homToProjectiveLine_functionFieldMap_apply (a : (projectiveLine k).funct
       (Hom.functionFieldAlgHom_apply k _ _).symm
     _ = _ := AlgHom.congr_fun (homToProjectiveLine_functionFieldAlgHom ht) a
 
-/-- Pullback to the curve sends the affine coordinate of the projective line to `t`. -/
+/-- Pullback to the curve sends the affine coordinate of the projective line to {lean}`t`. -/
 @[simp]
 theorem homToProjectiveLine_functionFieldMap_coordinateFunction :
     (homToProjectiveLine ht).functionFieldMap (projectiveLine.coordinateFunction k) = t := by
   simp [homToProjectiveLine_functionFieldMap_apply, IntermediateField.algebraMap_apply]
 
-/-- A dominant morphism over `k` is the cover defined by `t` exactly when its pullback
-sends the affine coordinate to `t`. -/
+/-- A dominant morphism over {lean}`k` is the cover defined by {lean}`t` exactly when its pullback
+sends the affine coordinate to {lean}`t`. -/
 theorem eq_homToProjectiveLine_iff (f : X ⟶ projectiveLine k)
     [f.IsOver (Spec (.of k))] [IsDominant f] :
     f = homToProjectiveLine ht ↔

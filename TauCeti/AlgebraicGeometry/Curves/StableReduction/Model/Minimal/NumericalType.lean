@@ -9,12 +9,14 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Minimal.Bas
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.NumericalType
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.ExceptionalCurve
 
+set_option doc.verso true
+
 /-!
 # Relative minimality and minimal numerical types
 
 For a regular proper model with a numerical type, relative minimality is equivalent to numerical
 minimality: a reduced component of the special fibre is an exceptional curve of the first kind
-exactly when its index is a `(-1)`-index. This allows the numerical classification and torsion
+exactly when its index is a $`(-1)`-index. This allows the numerical classification and torsion
 bounds for minimal types to be applied to the model.
 
 ## References
@@ -39,7 +41,7 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 attribute [local instance] Model.isNoetherian_total
 
 /-- A proper regular model with a numerical type is relatively minimal exactly when that type
-has no `(-1)`-index. This is
+has no $`(-1)`-index. This is
 [Stacks, Lemma 55.11.5 (Tag 0CA6)](https://stacks.math.columbia.edu/tag/0CA6). -/
 theorem isRelativelyMinimal_iff_numericalType_isMinimal [M.IsProper] [IsIntegral M.total]
     [TauCeti.AlgebraicGeometry.IsRegular M.total] [ConnectedSpace (specialFiber R M.toBase).left]

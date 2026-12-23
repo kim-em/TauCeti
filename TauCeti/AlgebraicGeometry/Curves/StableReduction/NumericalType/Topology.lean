@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Bas
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # The topological genus of a numerical type
 
@@ -17,13 +19,13 @@ The intersection matrix of a numerical type determines a finite simple graph: it
 the components, and two distinct vertices are joined when the corresponding components meet.  This
 file records the first Betti number of that connected graph,
 
-`g_top = 1 - #components + #edges`,
+$`g_{\mathrm{top}} = 1 - \#\mathrm{components} + \#\mathrm{edges}`,
 
 and proves the elementary graph-theoretic facts needed when comparing it with the arithmetic genus.
 The graph is connected by the defining connectedness condition of a numerical type, so its
 topological genus is nonnegative; it vanishes exactly when the intersection graph is a tree.
 
-The definition uses `Nat.card` for the finite edge type.  This avoids making the combinatorial
+The definition uses {name}`Nat.card` for the finite edge type.  This avoids making the combinatorial
 invariant depend on a chosen finite-type instance for the unordered pairs of components.
 
 The terminology is that of the Stacks Project, Section 55.3, especially Lemma 55.3.10.  The
@@ -41,7 +43,7 @@ universe u
 
 variable (T : NumericalType.{u})
 
-/-! ### The intersection graph -/
+/-! ## The intersection graph -/
 
 /-- The simple graph joining distinct components with positive intersection number. -/
 def intersectionGraph : SimpleGraph T.Component :=
@@ -90,7 +92,7 @@ lemma intersection_pos_of_adj_of_forall_lt {ι : Type*} [LinearOrder ι]
 /-- The topological genus of the intersection graph of a numerical type.
 
 For a connected dual graph this is its first Betti number.  The edge type is the finite type of
-unordered pairs of distinct components that are adjacent in `intersectionGraph`. -/
+unordered pairs of distinct components that are adjacent in {name}`intersectionGraph`. -/
 noncomputable def topologicalGenus : ℤ :=
   1 - (Nat.card T.Component : ℤ) + (T.intersectionGraph.edgeSet.ncard : ℤ)
 

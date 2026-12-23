@@ -9,31 +9,34 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.For
 import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Branch
 import TauCeti.Data.Fintype.Card.LT
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exceptional configurations of `(-2)`-indices
+# Exceptional configurations of $`(-2)`-indices
 
-This file continues the classification of connected proper subgraphs of `(-2)`-indices in a
-numerical type with the exceptional diagram `E₇`.  A chain of six components with an extra leaf
+This file continues the classification of connected proper subgraphs of $`(-2)`-indices in a
+numerical type with the exceptional diagram $`E_7`.  A chain of six components with an extra leaf
 at its fourth component is simply laced: all seven weights and all six displayed intersections
 agree, and there are no other edges.  This gives the weight and intersection part of
 [Stacks, Lemma 55.5.13](https://stacks.math.columbia.edu/tag/0C8J).
 
-Extending the length-two arm of this diagram by one component produces the affine `E₇`
-diagram.  Its marks `(1, 2, 3, 4, 3, 2, 1, 2)` form a positive kernel vector for the displayed
+Extending the length-two arm of this diagram by one component produces the affine $`E_7`
+diagram.  Its marks $`(1, 2, 3, 4, 3, 2, 1, 2)` form a positive kernel vector for the displayed
 intersection matrix.  Negative definiteness on a proper family of components therefore rules
 out this configuration, which is
 [Stacks, Lemma 55.5.15](https://stacks.math.columbia.edu/tag/0C8N).
 
 ## Main results
 
-* `TauCeti.NumericalType.exists_weight_intersection_branch_seven_eq`: the `E₇`
+* {forward}`TauCeti.NumericalType.exists_weight_intersection_branch_seven_eq`: the $`E_7`
   configuration is simply laced.
-* `TauCeti.NumericalType.exists_weight_intersection_branch_eight_eq`: a chain of seven with a
-  distinct leaf at its fourth component is simply laced.
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.intersection_branch_eq_zero`:
-  a distinct eighth `(-2)`-index cannot meet the middle component of the chain, excluding the
-  affine `E₇` configuration.
+* {forward}`TauCeti.NumericalType.exists_weight_intersection_branch_eight_eq`: a chain of seven with
+  a distinct leaf at its fourth component is simply laced.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.intersection_branch_eq_zero`:
+  a distinct eighth $`(-2)`-index cannot meet the middle component of the chain, excluding the
+  affine $`E_7` configuration.
 -/
 
 public section
@@ -48,11 +51,11 @@ universe u
 
 variable (T : NumericalType.{u})
 
-/-- A chain `c₁ - c₂ - c₃ - c₄ - c₅ - c₆` of `(-2)`-indices, together with a
-seventh `(-2)`-index meeting `c₄`, is simply laced.  Thus all seven weights agree, every
+/-- A chain $`c_1 - c_2 - c_3 - c_4 - c_5 - c_6` of $`(-2)`-indices, together with a
+seventh $`(-2)`-index meeting $`c_4`, is simply laced.  Thus all seven weights agree, every
 displayed intersection is that common weight, and the seventh component meets no other component
 of the chain.  Together with the chain's no-chord theorem, this gives the weight and intersection
-claims for the proper `E₇` configuration in
+claims for the proper $`E_7` configuration in
 [Stacks, Lemma 55.5.13](https://stacks.math.columbia.edu/tag/0C8J). -/
 theorem exists_weight_intersection_branch_seven_eq
     {c : ℕ → T.Component} (hc : T.IsSelfIntersectionMinusTwoChain 6 c)
@@ -109,11 +112,11 @@ theorem exists_weight_intersection_branch_seven_eq
     · have : i = 5 := by omega
       simpa [this] using hbranch5
 
-/-- A chain of seven `(-2)`-indices with a distinct extra `(-2)`-index meeting its fourth
+/-- A chain of seven $`(-2)`-indices with a distinct extra $`(-2)`-index meeting its fourth
 component is simply laced: all eight weights agree,
 the chain has the intersections of a path, and the extra component meets only the fourth. This is
-the weight and intersection data of the overlapping finite `E₇` subdiagrams that omit the right,
-respectively left, endpoint of the chain; the affine `E₇` diagram is excluded and classified
+the weight and intersection data of the overlapping finite $`E_7` subdiagrams that omit the right,
+respectively left, endpoint of the chain; the affine $`E_7` diagram is excluded and classified
 from it. -/
 theorem exists_weight_intersection_branch_eight_eq
     {c : ℕ → T.Component} (hc : T.IsSelfIntersectionMinusTwoChain 7 c)
@@ -152,9 +155,9 @@ theorem exists_weight_intersection_branch_eight_eq
 
 namespace IsSelfIntersectionMinusTwoChain
 
-/-- A distinct eighth `(-2)`-index cannot meet the middle component of a chain of seven
-`(-2)`-indices when the numerical type has any further component.  This excludes the affine
-`E₇` diagram as a proper subgraph, as in
+/-- A distinct eighth $`(-2)`-index cannot meet the middle component of a chain of seven
+$`(-2)`-indices when the numerical type has any further component.  This excludes the affine
+$`E_7` diagram as a proper subgraph, as in
 [Stacks, Lemma 55.5.15](https://stacks.math.columbia.edu/tag/0C8N). -/
 theorem intersection_branch_eq_zero {c : ℕ → T.Component}
     (hc : T.IsSelfIntersectionMinusTwoChain 7 c)

@@ -7,50 +7,54 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Clutching
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.DualGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing degree-decorated dual graphs
 
-Stable maps to a common target are glued along markings with equal evaluations, in the same two
-ways as pointed curves. **External gluing** identifies a marking `a` of a map of type
-`(g₁, I ⊔ {a}, d₁)` with a marking `b` of a map of type `(g₂, J ⊔ {b}, d₂)`, giving a map of type
-`(g₁ + g₂, I ⊔ J, d₁ + d₂)`. **Self-gluing** identifies two markings of a map of type
-`(g, I ⊔ {a, b}, d)`, giving a map of type `(g + 1, I, d)`. In both cases the glued map restricts
-to the input maps on the components of the input curves, so the component degrees are unchanged.
+Stable maps to a common target are glued along markings with equal evaluations, in the same two ways
+as pointed curves. *External gluing* identifies a marking $`a` of a map of type
+$`(g_1, I \sqcup \{a\}, d_1)` with a marking $`b` of a map of type $`(g_2, J \sqcup \{b\}, d_2)`,
+giving a map of type $`(g_1 + g_2, I \sqcup J, d_1 + d_2)`. *Self-gluing* identifies two markings of
+a map of type $`(g, I \sqcup \{a, b\}, d)`, giving a map of type $`(g + 1, I, d)`. In both cases the
+glued map restricts to the input maps on the components of the input curves, so the component
+degrees are unchanged.
 
-This file describes the effect of both operations on dual graphs decorated by component degrees.
-The underlying graphs are glued by `TauCeti.DualGraph.clutch` and `TauCeti.DualGraph.selfClutch`,
-and the decorations are carried along unchanged. Since clutching also preserves every
-log-canonical degree, it preserves every weighted log-canonical degree, so a glued decorated graph
-is stable exactly when its inputs are. Every decoration of a clutched graph arises from a unique
-decoration of its inputs.
+This file describes the effect of both operations on dual graphs decorated by component degrees. The
+underlying graphs are glued by {name}`TauCeti.DualGraph.clutch` and
+{name}`TauCeti.DualGraph.selfClutch`, and the decorations are carried along unchanged. Since
+clutching also preserves every log-canonical degree, it preserves every weighted log-canonical
+degree, so a glued decorated graph is stable exactly when its inputs are. Every decoration of a
+clutched graph arises from a unique decoration of its inputs.
 
 ## Main definitions
 
-* `TauCeti.DualGraph.DegreeDecoration.clutch`: the decoration of an externally clutched graph
-  that restricts to given decorations on both halves.
-* `TauCeti.DualGraph.DegreeDecoration.selfClutch`: the decoration of a self-clutched graph with
-  the same component degrees.
-* `TauCeti.DualGraph.DegreeDecoration.clutchAddEquiv` and
-  `TauCeti.DualGraph.DegreeDecoration.selfClutchAddEquiv`: decorations of a clutched graph are
-  decorations of its inputs.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.clutch`: the decoration of an externally clutched
+  graph that restricts to given decorations on both halves.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.selfClutch`: the decoration of a self-clutched graph
+  with the same component degrees.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.clutchAddEquiv` and
+  {forward}`TauCeti.DualGraph.DegreeDecoration.selfClutchAddEquiv`: decorations of a clutched graph
+  are decorations of its inputs.
 
 ## Main results
 
-* `TauCeti.DualGraph.DegreeDecoration.totalDegree_clutch`: external gluing adds the total
+* {forward}`TauCeti.DualGraph.DegreeDecoration.totalDegree_clutch`: external gluing adds the total
   degrees.
-* `TauCeti.DualGraph.DegreeDecoration.totalDegree_selfClutch`: self-gluing preserves the total
-  degree.
-* `TauCeti.DualGraph.DegreeDecoration.isStable_clutch_iff` and
-  `TauCeti.DualGraph.DegreeDecoration.isStable_selfClutch_iff`: a glued decorated graph is stable
-  exactly when its inputs are.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.totalDegree_selfClutch`: self-gluing preserves the
+  total degree.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.isStable_clutch_iff` and
+  {forward}`TauCeti.DualGraph.DegreeDecoration.isStable_selfClutch_iff`: a glued decorated graph is
+  stable exactly when its inputs are.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov--Witten invariants*, Duke Math. J.
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov--Witten invariants_, Duke Math. J.
   85 (1996), 1--60, Sections 1 and 2, for modular graphs of stable maps and their gluing.
 * F. F. Knudsen, *The projectivity of the moduli space of stable curves, II: The stacks
-  `M_{g,n}`*, Math. Scand. 52 (1983), 161--199, §3, for the clutching morphisms.
+  $`M_{g,n}`*, Math. Scand. 52 (1983), 161--199, §3, for the clutching morphisms.
 -/
 
 public section
@@ -73,7 +77,8 @@ variable {G₁ : DualGraph.{u₁} (Option ι)} {G₂ : DualGraph.{u₂} (Option 
   (D₁ D₁' : G₁.DegreeDecoration) (D₂ D₂' : G₂.DegreeDecoration)
 
 /-- The degree decoration of an externally clutched graph whose component degrees are those of
-`D₁` on the components of `G₁` and those of `D₂` on the components of `G₂`. -/
+{lean}`D₁` on the components of {lean}`G₁` and those of {lean}`D₂` on the components of {lean}`G₂`.
+-/
 def clutch : (G₁.clutch G₂).DegreeDecoration :=
   ⟨Sum.elim D₁.componentDegree D₂.componentDegree⟩
 
@@ -173,7 +178,7 @@ section Self
 
 variable {G : DualGraph.{u} (ι ⊕ Fin 2)} (D D' : G.DegreeDecoration)
 
-/-- The degree decoration of a self-clutched graph with the same component degrees as `D`. -/
+/-- The degree decoration of a self-clutched graph with the same component degrees as {lean}`D`. -/
 def selfClutch : G.selfClutch.DegreeDecoration :=
   ⟨D.componentDegree⟩
 

@@ -11,11 +11,13 @@ import TauCeti.Algebra.Group.AffineSequence
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Long paths of minimal numerical types of genus one
 
 This file classifies the numerical data on a numerical type whose components form a path of
-length at least six and all have self-intersection `-2w`. Up to reversing the path, there are
+length at least six and all have self-intersection $`-2w`. Up to reversing the path, there are
 three possibilities. The interior weights are constant, and the endpoint weights are respectively
 half and double, both half, or both double the interior weight. The fibre relations then determine
 the multiplicities.
@@ -25,10 +27,12 @@ types of genus one. They extend the last three five-component path shapes.
 
 ## References
 
-* [Stacks Project, Lemma 55.6.2, cases (26)--(28), Tag 0C8T](https://stacks.math.columbia.edu/tag/0C8T).
+* [Stacks Project, Lemma 55.6.2, cases (26)--(28), Tag
+  0C8T](https://stacks.math.columbia.edu/tag/0C8T).
 * The weight calculation uses
-  `TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end`,
-  which formalizes [Stacks Project, Lemma 55.5.8, Tag 0C89](https://stacks.math.columbia.edu/tag/0C89).
+  {name}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoChain.exists_weight_eq_except_one_end`,
+  which formalizes [Stacks Project, Lemma 55.5.8, Tag
+  0C89](https://stacks.math.columbia.edu/tag/0C89).
 -/
 
 public section
@@ -41,8 +45,8 @@ variable {T : NumericalType.{u}}
 
 /-- The numerical data of the three arbitrary-length path shapes among the minimal numerical
 types of genus one: the weights, multiplicities and consecutive intersection numbers of
-`c 0, …, c (n - 1)` follow one of three patterns. This predicate records only these numerical
-patterns; that `c` is a path of length at least six exhausting the components, with
+$`c 0, \ldots, c (n - 1)` follow one of three patterns. This predicate records only these numerical
+patterns; that {lean}`c` is a path of length at least six exhausting the components, with
 nonconsecutive components not meeting, must be supplied as separate hypotheses. -/
 def IsGenusOneLongPathShape (T : NumericalType) (n : ℕ) (c : ℕ → T.Component) : Prop :=
   ∃ w m : ℤ, 0 < w ∧ 0 < m ∧
@@ -63,7 +67,7 @@ def IsGenusOneLongPathShape (T : NumericalType) (n : ℕ) (c : ℕ → T.Compone
         (∀ i, i + 1 < n → T.intersection (c i) (c (i + 1)) =
           if i = 0 ∨ i + 2 = n then 2 * w else w)))
 
-/-- Unfold `IsGenusOneLongPathShape` into the three weight, multiplicity and intersection
+/-- Unfold {name}`IsGenusOneLongPathShape` into the three weight, multiplicity and intersection
 patterns of the arbitrary-length path cases in the genus-one classification. -/
 theorem isGenusOneLongPathShape_iff {n : ℕ} {c : ℕ → T.Component} :
     T.IsGenusOneLongPathShape n c ↔
@@ -132,8 +136,8 @@ private lemma edge_eq_max_weight {n : ℕ} {c : ℕ → T.Component}
   T.intersection_eq_max_weight (by rw [hcard]; omega) (hc.intersection_self i (by omega))
     (hc.intersection_self (i + 1) hi) (hc.intersection_succ_pos i hi)
 
-/-- The fibre relation at an interior component `c (i + 1)` of constant weight `W`, whose left
-edge has intersection number `W`. -/
+/-- The fibre relation at an interior component {lean}`c (i + 1)` of constant weight {lean}`W`,
+whose left edge has intersection number {lean}`W`. -/
 private lemma multiplicity_add_eq_two_mul {n : ℕ} {c : ℕ → T.Component}
     (hc : T.IsSelfIntersectionMinusTwoChain n c) (hcard : Fintype.card T.Component = n)
     (hn : 6 ≤ n)
@@ -486,7 +490,7 @@ private lemma shape_of_both_double {n : ℕ} {c : ℕ → T.Component}
       exact h
 
 /-- A path of at least six components exhausting a numerical type, with self-intersections
-`-2w`, has one of the three arbitrary-length genus-one path shapes, possibly after reversing its
+$`-2w`, has one of the three arbitrary-length genus-one path shapes, possibly after reversing its
 orientation. This is cases (26)--(28) of Stacks, Tag 0C8T. -/
 theorem isGenusOneLongPathShape_or_isGenusOneLongPathShape {n : ℕ}
     (hcard : Fintype.card T.Component = n) (hn : 6 ≤ n) {c : ℕ → T.Component}

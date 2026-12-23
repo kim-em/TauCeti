@@ -7,35 +7,41 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.PointedPrestable.PullbackEssSurj
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.PullbackIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of prestable maps along an isomorphism is essentially surjective
 
-For an isomorphism of bases `g : T ⟶ S`, every prestable map `G` to the base-changed target
-`V ×_S T ⟶ T` is isomorphic to the base change along `g` of `pullbackInv g G`: the base change of
-`G` along `g⁻¹`, postcomposed with the canonical projection `(V ×_S T) ×_T S ⟶ V`. On source
-curves the isomorphism is `TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackInvIso`, which
-commutes with the maps to `V ×_S T`. So base change along an isomorphism is essentially
-surjective; together with full faithfulness
-(`TauCeti.AlgebraicGeometry.PrestableMap.full_pullbackFunctor` and
-`TauCeti.AlgebraicGeometry.PrestableMap.faithful_pullbackFunctor`) it is an equivalence of
+For an isomorphism of bases $`g : T \longrightarrow S`, every prestable map $`G` to the base-changed
+target $`V \times_S T \longrightarrow T` is isomorphic to the base change along $`g` of
+{name}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackInv` applied to $`g` and $`G`: the base change
+of $`G` along $`g^{-1}`, postcomposed with the canonical projection
+$`(V \times_S T) \times_T S \longrightarrow V`. On source curves the isomorphism is
+{name}`TauCeti.AlgebraicGeometry.PointedPrestableFamily.pullbackInvIso`, which commutes with the
+maps to $`V \times_S T`. So base change along an isomorphism is essentially surjective; together
+with full faithfulness ({name}`TauCeti.AlgebraicGeometry.PrestableMap.full_pullbackFunctor` and
+{name}`TauCeti.AlgebraicGeometry.PrestableMap.faithful_pullbackFunctor`) it is an equivalence of
 categories.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackInv`: the prestable map to `q` attached to a
-  prestable map to `V ×_S T ⟶ T`.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackInvIso`: its base change along `g` is
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackInv`: the prestable map to $`q` attached
+  to a prestable map to $`V \times_S T \longrightarrow T`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackInvIso`: its base change along $`g` is
   isomorphic to the original map.
-* `TauCeti.AlgebraicGeometry.PrestableMap.pullbackEquivalence`: base change along an isomorphism
-  `g`, as an equivalence of categories with inverse `pullbackInv g` and counit `pullbackInvIso`.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackEquivalence`: base change along an
+  isomorphism $`g`, as an equivalence of categories with inverse
+  {forward}`TauCeti.AlgebraicGeometry.PrestableMap.pullbackInv` applied to $`g` and counit
+  {forward (full := TauCeti.AlgebraicGeometry.PrestableMap.pullbackInvIso)}`pullbackInvIso`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PrestableMap.essSurj_pullbackFunctor`: base change along an
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.essSurj_pullbackFunctor`: base change along an
   isomorphism of bases is essentially surjective on prestable maps.
-* `TauCeti.AlgebraicGeometry.PrestableMap.isEquivalence_pullbackFunctor`: base change along an
-  isomorphism of bases is an equivalence of categories.
+* {forward}`TauCeti.AlgebraicGeometry.PrestableMap.isEquivalence_pullbackFunctor`: base change along
+  an isomorphism of bases is an equivalence of categories.
 -/
 
 public section
@@ -53,7 +59,7 @@ namespace PrestableMap
 variable {V S T : Scheme.{u}} {q : V ⟶ S} {n : ℕ} (g : T ⟶ S) [IsIso g]
   (G : PrestableMap (Limits.pullback.snd q g) n)
 
-/-- The projection `(V ×_S T) ×_T S ⟶ V`. -/
+/-- The projection $`(V \times_S T) \times_T S \longrightarrow V`. -/
 abbrev pullbackInvTarget :
     Limits.pullback (Limits.pullback.snd q g) (inv g) ⟶ V :=
   Limits.pullback.fst _ _ ≫ Limits.pullback.fst q g
@@ -62,8 +68,9 @@ theorem pullbackInvTarget_comp :
     pullbackInvTarget g ≫ q = Limits.pullback.snd (Limits.pullback.snd q g) (inv g) := by
   simp [Limits.pullback.condition, Limits.pullback.condition_assoc]
 
-/-- The prestable map to `q` attached to a prestable map `G` to `V ×_S T ⟶ T`: the base change of
-`G` along `g⁻¹`, postcomposed with the projection `(V ×_S T) ×_T S ⟶ V`. -/
+/-- The prestable map to {lean}`q` attached to a prestable map {lean}`G` to
+$`V \times_S T \longrightarrow T`: the base change of {lean}`G` along $`g^{-1}`, postcomposed with
+the projection $`(V \times_S T) \times_T S \longrightarrow V`. -/
 @[expose]
 def pullbackInv : PrestableMap q n :=
   (G.pullback (inv g)).postcomp (pullbackInvTarget g) (pullbackInvTarget_comp g)
@@ -77,9 +84,10 @@ theorem pullbackInv_map :
     (pullbackInv g G).map = (G.pullback (inv g)).map ≫ pullbackInvTarget g :=
   (rfl)
 
-/-- For an isomorphism `g`, the base change along `g` of `pullbackInv g G` is isomorphic to `G`;
-on source curves it is `PointedPrestableFamily.pullbackInvIso`, so on total spaces it is the
-composite of the first projections `(C ×_T S) ×_S T ⟶ C ×_T S ⟶ C`. -/
+/-- For an isomorphism {lean}`g`, the base change along {lean}`g` of {lean}`pullbackInv g G` is
+isomorphic to {lean}`G`; on source curves it is {name}`PointedPrestableFamily.pullbackInvIso`, so on
+total spaces it is the composite of the first projections
+$`(C \times_T S) \times_S T \longrightarrow C \times_T S \longrightarrow C`. -/
 def pullbackInvIso : (pullbackInv g G).pullback g ≅ G :=
   isoMk (G.curve.pullbackInvIso g) (by
     dsimp only [pullbackInv, postcomp, pullback, PointedPrestableFamily.pullback]
@@ -99,20 +107,22 @@ theorem pullbackInvIso_inv_curve :
     (pullbackInvIso g G).inv.curve = (G.curve.pullbackInvIso g).inv :=
   isoMk_inv_curve _ _
 
-/-- **Base change along an isomorphism of bases is essentially surjective** on prestable maps. -/
+/-- *Base change along an isomorphism of bases is essentially surjective* on prestable maps. -/
 instance essSurj_pullbackFunctor : (pullbackFunctor (q := q) (n := n) g).EssSurj where
   mem_essImage G := ⟨pullbackInv g G, ⟨pullbackInvIso g G⟩⟩
 
-/-- **Base change along an isomorphism of bases is an equivalence of categories** of prestable
+/-- *Base change along an isomorphism of bases is an equivalence of categories* of prestable
 maps: it is full, faithful and essentially surjective. -/
 instance isEquivalence_pullbackFunctor : (pullbackFunctor (q := q) (n := n) g).IsEquivalence where
 
 -- The body is exposed because the statement of `pullbackEquivalence_counitIso_app` only
 -- typechecks after unfolding it: `pullbackInvIso g G` has the type of a counit component
 -- only up to unfolding the functor and inverse of the equivalence.
-/-- Base change along an isomorphism of bases `g : T ⟶ S`, as an equivalence between prestable
-maps to `q : V ⟶ S` and prestable maps to the base-changed target `V ×_S T ⟶ T`. Its inverse
-sends `G` to `pullbackInv g G` and its counit is `pullbackInvIso`. -/
+/-- Base change along an isomorphism of bases $`g : T \longrightarrow S`, as an equivalence between
+prestable maps to $`q : V \longrightarrow S` and prestable maps to the base-changed target
+$`V \times_S T \longrightarrow T`. Its inverse is {name}`pullbackInv` on objects and its counit
+is {name}`pullbackInvIso`.
+-/
 @[expose]
 def pullbackEquivalence : PrestableMap q n ≌ PrestableMap (Limits.pullback.snd q g) n :=
   -- The counit is `pullbackInvIso`; the unit is its preimage under the fully faithful base change.

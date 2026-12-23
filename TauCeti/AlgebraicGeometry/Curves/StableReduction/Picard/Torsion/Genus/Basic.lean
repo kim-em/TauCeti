@@ -9,29 +9,36 @@ public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Gen
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.MultiplicityBound
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Contraction
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Picard.Torsion.Bound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounding prime torsion by the genus
 
-Let `T` be a numerical type of genus `g ≥ 2` and `ℓ` a prime with `ℓ > 768g`. Then
+Let $`T` be a numerical type of genus $`g \ge 2` and $`\mathcal{l}` a prime with
+$`\mathcal{l} > 768g`. Then
 
-`dim_{𝔽_ℓ} Pic(T)[ℓ] ≤ g`,
+$`\dim_{\mathbb{F}_{\mathcal{l}}} \operatorname{Pic}(T)[\mathcal{l}] \le g`,
 
-and if `T` is minimal, even `dim_{𝔽_ℓ} Pic(T)[ℓ] ≤ g_top ≤ g`, where `g_top` is the first Betti
-number of the intersection graph
-([Stacks, Proposition 55.7.4](https://stacks.math.columbia.edu/tag/0C9X)). In the proof of
-semistable reduction this is the numerical input which, confronted with the `2g`-dimensional
-`ℓ`-torsion of the Jacobian, forces the special fibre of a minimal regular model to be reduced
-with nodal singularities.
+and if $`T` is minimal, even
+$`\dim_{\mathbb{F}_{\mathcal{l}}} \operatorname{Pic}(T)[\mathcal{l}] \le g_{\mathrm{top}} \le g`,
+where $`g_{\mathrm{top}}` is the first Betti number of the intersection graph ([Stacks, Proposition
+55.7.4](https://stacks.math.columbia.edu/tag/0C9X)). In the proof of semistable reduction this is
+the numerical input which, confronted with the $`2g`-dimensional $`\mathcal{l}`-torsion of the
+Jacobian, forces the special fibre of a minimal regular model to be reduced with nodal
+singularities.
 
-The statements below only require `ℓ > 768g - 768`, which the bound on minimal types permits;
-this contains the hypothesis `ℓ > 768g` of the Stacks Project.
+The statements below only require $`\mathcal{l} > 768g - 768`, which the bound on minimal types
+permits; this contains the hypothesis $`\mathcal{l} > 768g` of the Stacks Project.
 
 ## Main results
 
-* `TauCeti.NumericalType.IsMinimal.finrank_torsion_le_topologicalGenus_of_lt`:
-  `dim_{𝔽_ℓ} Pic(T)[ℓ] ≤ g_top` for a minimal type.
-* `TauCeti.NumericalType.finrank_torsion_le_arithmeticGenus`: `dim_{𝔽_ℓ} Pic(T)[ℓ] ≤ g`.
+* {forward}`TauCeti.NumericalType.IsMinimal.finrank_torsion_le_topologicalGenus_of_lt`:
+  $`\dim_{\mathbb{F}_{\mathcal{l}}} \operatorname{Pic}(T)[\mathcal{l}] \le g_{\mathrm{top}}` for a
+  minimal type.
+* {forward}`TauCeti.NumericalType.finrank_torsion_le_arithmeticGenus`:
+  $`\dim_{\mathbb{F}_{\mathcal{l}}} \operatorname{Pic}(T)[\mathcal{l}] \le g`.
 -/
 
 public section
@@ -50,9 +57,11 @@ namespace IsMinimal
 `ℓ > 768g - 768` of the multiplicities and positive intersection numbers. This permits the
 topological torsion bound; `g_top ≤ g` then gives the genus bound. For a nonminimal type,
 contract a `(-1)`-index and induct on the number of components. -/
-/-- **Prime torsion of a minimal numerical type.** In a minimal numerical type of genus `g ≥ 2`,
-every prime `ℓ > 768g - 768` satisfies `dim_{𝔽_ℓ} Pic(T)[ℓ] ≤ g_top`, the first Betti number of
-the intersection graph ([Stacks, Proposition 55.7.4](https://stacks.math.columbia.edu/tag/0C9X)).
+/-- *Prime torsion of a minimal numerical type.* In a minimal numerical type of genus $`g \ge 2`,
+every prime $`\mathcal{l} > 768g - 768` satisfies
+$`\dim_{\mathbb{F}_{\mathcal{l}}} \operatorname{Pic}(T)[\mathcal{l}] \le g_{\mathrm{top}}`, the
+first Betti number of the intersection graph ([Stacks, Proposition
+55.7.4](https://stacks.math.columbia.edu/tag/0C9X)).
 -/
 theorem finrank_torsion_le_topologicalGenus_of_lt (hT : T.IsMinimal)
     (hg : 2 ≤ T.arithmeticGenus) (ℓ : ℕ) [Fact ℓ.Prime]
@@ -82,8 +91,8 @@ theorem finrank_torsion_le_topologicalGenus_of_lt (hT : T.IsMinimal)
 
 end IsMinimal
 
-/-- A numerical type with `n` components and arithmetic genus `g ≥ 2` has prime
-`ℓ`-torsion rank at most `g` whenever `ℓ > 768g - 768`. -/
+/-- A numerical type with {lean}`n` components and arithmetic genus $`g \ge 2` has prime
+{lean}`ℓ`-torsion rank at most $`g` whenever $`\mathcal{l} > 768g - 768`. -/
 private lemma finrank_torsion_le_arithmeticGenus_of_card_eq (ℓ : ℕ) [Fact ℓ.Prime] {n : ℕ} :
     ∀ T : NumericalType.{u}, Fintype.card T.Component = n → 2 ≤ T.arithmeticGenus →
       768 * T.arithmeticGenus - 768 < ℓ →
@@ -110,9 +119,11 @@ private lemma finrank_torsion_le_arithmeticGenus_of_card_eq (ℓ : ℕ) [Fact �
     Int.ofNat_le.mpr (T.finrank_torsion_le_contract he ℓ)
   omega
 
-/-- **Prime torsion of a numerical type.** In a numerical type of genus `g ≥ 2`, every prime
-`ℓ > 768g - 768` satisfies `dim_{𝔽_ℓ} Pic(T)[ℓ] ≤ g`. In particular this holds for every prime
-`ℓ > 768g`, which is [Stacks, Proposition 55.7.4](https://stacks.math.columbia.edu/tag/0C9X). -/
+/-- *Prime torsion of a numerical type.* In a numerical type of genus $`g \ge 2`, every prime
+$`\mathcal{l} > 768g - 768` satisfies
+$`\dim_{\mathbb{F}_{\mathcal{l}}} \operatorname{Pic}(T)[\mathcal{l}] \le g`. In particular this
+holds for every prime $`\mathcal{l} > 768g`, which is [Stacks, Proposition
+55.7.4](https://stacks.math.columbia.edu/tag/0C9X). -/
 theorem finrank_torsion_le_arithmeticGenus (hg : 2 ≤ T.arithmeticGenus) (ℓ : ℕ) [Fact ℓ.Prime]
     (hℓ : 768 * T.arithmeticGenus - 768 < ℓ) :
     (Module.finrank (ZMod ℓ) (T.torsion ℓ) : ℤ) ≤ T.arithmeticGenus :=

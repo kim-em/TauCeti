@@ -12,18 +12,20 @@ import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
 import TauCeti.RingTheory.Algebraic.Basic
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 
+set_option doc.verso true
+
 /-!
 # The chart at infinity of the rational function field
 
-For the rational function field `k(X)`, the functions regular wherever `X⁻¹` is regular
-are exactly the polynomials in `X⁻¹`. This identifies the second affine chart of the
-two-chart model with an affine line, with its coordinate sent to `X⁻¹`. Together with
+For the rational function field $`k(X)`, the functions regular wherever $`X^{-1}` is regular
+are exactly the polynomials in $`X^{-1}`. This identifies the second affine chart of the
+two-chart model with an affine line, with its coordinate sent to $`X^{-1}`. Together with
 the finite chart, it gives the two standard affine pieces used to identify the model
 with the projective line.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Section I.2.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Section I.2.
 -/
 
 public section
@@ -37,8 +39,8 @@ universe u
 
 variable (k : Type u) [Field k]
 
-/-- The chart at infinity of `k(X)` is `k[X⁻¹]`, with its polynomial coordinate
-identified with `X⁻¹`. -/
+/-- The chart at infinity of $`k(X)` is $`k[X^{-1}]`, with its polynomial coordinate
+identified with $`X^{-1}`. -/
 noncomputable def ratFuncInfinityChartAlgEquiv : Polynomial k ≃ₐ[k]
     holomorphyRing {P : Place k (RatFunc k) | (RatFunc.X : RatFunc k)⁻¹ ∈ P.integers} := by
   let y : RatFunc k := (RatFunc.X : RatFunc k)⁻¹
@@ -72,7 +74,7 @@ theorem ratFuncInfinityChartAlgEquiv_apply (p : Polynomial k) :
   apply Subtype.ext
   simp [ratFuncInfinityChartAlgEquiv, Polynomial.algEquivOfTranscendental]
 
-/-- Every function on the chart at infinity of `k(X)` is a polynomial in `X⁻¹`. -/
+/-- Every function on the chart at infinity of $`k(X)` is a polynomial in $`X^{-1}`. -/
 theorem polynomialChartMap_inv_X_surjective :
     Function.Surjective (polynomialChartMap (k := k) (RatFunc.X : RatFunc k)⁻¹) := by
   simpa only [Function.Surjective, ratFuncInfinityChartAlgEquiv_apply] using

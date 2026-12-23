@@ -23,74 +23,81 @@ import TauCeti.AlgebraicGeometry.PuncturedSpectrum.Normal
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 import TauCeti.RingTheory.IntegralClosure.SeparatingCoordinate
 import TauCeti.RingTheory.Smooth.MinimalPrime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing a model in its generic fibre
 
-Let `R` be a discrete valuation ring with fraction field `K` and uniformizer `π`, and let `M` be a
-model over `R` of a scheme `C` over `K`, with total space `X`. The generic fibre `C ⊆ X` is the
-open subscheme where `π` is invertible, and the inclusion `ι : C ⟶ X` is affine. Let
-`ν : X^ν ⟶ X` be the normalization of `X` in `C` along `ι`: over an affine open `Spec A` of `X`,
-the scheme `X^ν` is the spectrum of the integral closure of `A` in `A[1/π]`. When `ν` is finite,
-`X^ν` is again a model of `C`:
+Let $`R` be a discrete valuation ring with fraction field $`K` and uniformizer $`\pi`, and let $`M`
+be a model over $`R` of a scheme $`C` over $`K`, with total space $`X`. The generic fibre
+$`C \subseteq X` is the open subscheme where $`\pi` is invertible, and the inclusion
+$`\iota : C \longrightarrow X` is affine. Let $`\nu : X^{\nu} \longrightarrow X` be the
+normalization of $`X` in $`C` along $`\iota`: over an affine open $`\operatorname{Spec} A` of $`X`,
+the scheme $`X^{\nu}` is the spectrum of the integral closure of $`A` in $`A[1/\pi]`. When $`\nu` is
+finite, $`X^{\nu}` is again a model of $`C`:
 
-* its generic fibre is still `C`, since normalizing in an open subscheme does not change that
-  open (`AlgebraicGeometry.Scheme.Hom.isPullback_toNormalization`);
-* it is flat over `R`, since `C` is scheme-theoretically dense in `X^ν`, flat over `R`, and `R`
-  is a principal ideal domain
-  (`AlgebraicGeometry.Scheme.Hom.flat_of_isSchemeTheoreticallyDominant_of_flat_comp`);
-* it is of finite presentation over `R`, since `ν` is finite and `X` is locally noetherian.
+* its generic fibre is still $`C`, since normalizing in an open subscheme does not change that
+  open ({name}`AlgebraicGeometry.Scheme.Hom.isPullback_toNormalization`);
+* it is flat over $`R`, since $`C` is scheme-theoretically dense in $`X^{\nu}`, flat over $`R`, and
+  $`R` is a principal ideal domain
+  ({name}`AlgebraicGeometry.Scheme.Hom.flat_of_isSchemeTheoreticallyDominant_of_flat_comp`);
+* it is of finite presentation over $`R`, since $`\nu` is finite and $`X` is locally noetherian.
 
-The morphism `ν` is a morphism of models, proper when `M` is. It is the initial model among
-models integral over `M`: every morphism of models `N ⟶ M` that is integral on total spaces
-receives a unique morphism of models from `X^ν` over `M`. When `X` is reduced and `C` is normal,
-`A[1/π]` is integrally closed in the total ring of fractions of `A`, so `X^ν` is the normalization
-of `X` in the usual sense; normalized blowups of models, which resolve the singularities of a
-model of a smooth curve, alternate this construction with blowups in closed points of the special
-fibre.
+The morphism $`\nu` is a morphism of models, proper when $`M` is. It is the initial model among
+models integral over $`M`: every morphism of models $`N \longrightarrow M` that is integral on total
+spaces receives a unique morphism of models from $`X^{\nu}` over $`M`. When $`X` is reduced and $`C`
+is normal, $`A[1/\pi]` is integrally closed in the total ring of fractions of $`A`, so $`X^{\nu}` is
+the normalization of $`X` in the usual sense; normalized blowups of models, which resolve the
+singularities of a model of a smooth curve, alternate this construction with blowups in closed
+points of the special fibre.
 
-Finiteness of `ν` is a hypothesis of the construction: it is what makes `X^ν` of finite
-presentation over `R`. It holds when `C` is reduced and the rings of sections of `X` are Nagata,
-and over an arbitrary, possibly non-excellent, discrete valuation ring when `C` is smooth of
-relative dimension one over `K` (`TauCeti.Model.isFinite_fromNormalization_genericι`). Over an
-affine open `Spec A` of `X`, the special fibre `A ⧸ πA` then has dimension at most one, since the
-special fibre of a model is no larger than its generic fibre
-(`TauCeti.Model.relativeDimensionLE_toBase`), and at every minimal prime of `A[1/π]` the
-residue field is a function field of one variable over `K` with one-dimensional Kähler
-differentials (`TauCeti.transcendental_and_finrank_kaehlerDifferential_residueField_eq_one`); these
-are the hypotheses of the ring-level finiteness theorem
-`TauCeti.finite_integralClosure_of_forall_transcendental_and_finrank_kaehlerDifferential_eq_one`.
+Finiteness of $`\nu` is a hypothesis of the construction: it is what makes $`X^{\nu}` of finite
+presentation over $`R`. It holds when $`C` is reduced and the rings of sections of $`X` are Nagata,
+and over an arbitrary, possibly non-excellent, discrete valuation ring when $`C` is smooth of
+relative dimension one over $`K` ({forward}`TauCeti.Model.isFinite_fromNormalization_genericι`).
+Over an affine open $`\operatorname{Spec} A` of $`X`, the special fibre $`A / \pi A` then has
+dimension at most one, since the special fibre of a model is no larger than its generic fibre
+({name}`TauCeti.Model.relativeDimensionLE_toBase`), and at every minimal prime of $`A[1/\pi]` the
+residue field is a function field of one variable over $`K` with one-dimensional Kähler
+differentials ({name}`TauCeti.transcendental_and_finrank_kaehlerDifferential_residueField_eq_one`);
+these are the hypotheses of the ring-level finiteness theorem
+{name}`TauCeti.finite_integralClosure_of_forall_transcendental_and_finrank_kaehlerDifferential_eq_one`.
 
 ## Main definitions
 
-* `TauCeti.Model.normalization M`: the normalization of the total space of `M` in its generic
-  fibre, as a model of `C`.
-* `TauCeti.Model.normalizationHom M`: the normalization morphism, as a morphism of models.
-* `TauCeti.Model.normalizationLift`: the morphism of models out of the normalization given by the
-  universal property of relative normalization.
+* {forward}`TauCeti.Model.normalization` applied to $`M`: the normalization of the total space of
+  $`M` in its generic fibre, as a model of $`C`.
+* {forward}`TauCeti.Model.normalizationHom` applied to $`M`: the normalization morphism, as a
+  morphism of models.
+* {forward}`TauCeti.Model.normalizationLift`: the morphism of models out of the normalization given
+  by the universal property of relative normalization.
 
 ## Main results
 
-* `TauCeti.Model.genericι_normalization`: the generic fibre of the normalization is included
-  through the canonical morphism to the normalization.
-* `TauCeti.Model.isProper_normalization`: the normalization of a proper model is a proper model.
-* `TauCeti.Model.normalizationLift_comp` and `TauCeti.Model.eq_normalizationLift`: the universal
-  property of the normalization, in the category of models.
-* `TauCeti.Model.isNormalScheme_normalization_of_smooth`: normalizing a model with smooth
+* {forward}`TauCeti.Model.genericι_normalization`: the generic fibre of the normalization is
+  included through the canonical morphism to the normalization.
+* {forward}`TauCeti.Model.isProper_normalization`: the normalization of a proper model is a proper
+  model.
+* {forward}`TauCeti.Model.normalizationLift_comp` and {forward}`TauCeti.Model.eq_normalizationLift`:
+  the universal property of the normalization, in the category of models.
+* {forward}`TauCeti.Model.isNormalScheme_normalization_of_smooth`: normalizing a model with smooth
   generic fibre gives a normal total space, including for disconnected generic fibres.
-* `TauCeti.Model.isFinite_fromNormalization_genericι`: the normalization of a model whose
+* {forward}`TauCeti.Model.isFinite_fromNormalization_genericι`: the normalization of a model whose
   generic fibre is smooth of relative dimension one is finite, over any discrete valuation ring.
-* `TauCeti.Model.le_isoLocus_fromNormalization_genericι`: normalizing the total space in the
-  generic fibre is an isomorphism over every normal open of the total space. Over an affine open
-  `Spec A` of such an open, the generic fibre is `Spec A[1/π]`, and the normal ring `A` is
-  integrally closed in its localization `A[1/π]` at the nonzerodivisor `π`.
-* `TauCeti.Model.isIso_normalizationHom`: normalizing a normal model changes nothing.
+* {forward}`TauCeti.Model.le_isoLocus_fromNormalization_genericι`: normalizing the total space in
+  the generic fibre is an isomorphism over every normal open of the total space. Over an affine open
+  $`\operatorname{Spec} A` of such an open, the generic fibre is $`\operatorname{Spec} A[1/\pi]`,
+  and the normal ring $`A` is integrally closed in its localization $`A[1/\pi]` at the
+  nonzerodivisor $`\pi`.
+* {forward}`TauCeti.Model.isIso_normalizationHom`: normalizing a normal model changes nothing.
 
 ## References
 
 * The Stacks Project, Tag 035H (relative normalization) and Lemma 29.53.5 (03GV).
 * The Stacks Project, Lemma 55.8.2 (0C2T), for the finiteness of the normalization.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford University Press, 2002, Section 4.1.2
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford University Press, 2002, Section 4.1.2
   (normalization) and Chapter 10 (models of curves); Section 8.3 for desingularization by
   normalized blowups.
 * [Stacks Project, Chapter 55](https://stacks.math.columbia.edu/tag/0C2P), *Semistable
@@ -115,16 +122,16 @@ variable [Field K] [Algebra R K] [IsFractionRing R K]
 variable {C : Scheme.{u}} {toK : C ⟶ Spec (.of K)}
 variable (M : Model R K C toK)
 
-/-- The generic fibre of the normalization of the total space of `M` in `C`, over the fraction
-field, is `C`. -/
+/-- The generic fibre of the normalization of the total space of {lean}`M` in {lean}`C`, over the
+fraction field, is {lean}`C`. -/
 private lemma isPullback_toNormalization_toBase :
     IsPullback M.genericι.toNormalization toK (M.genericι.fromNormalization ≫ M.toBase)
       (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
   have := M.isOpenImmersion_genericι
   simpa using M.genericι.isPullback_toNormalization.paste_vert M.isPullback_genericι
 
-/-- The identification of the generic fibre of the normalization of the total space of `M` in its
-generic fibre with `C`. -/
+/-- The identification of the generic fibre of the normalization of the total space of {lean}`M` in
+its generic fibre with {lean}`C`. -/
 def normalizationGenericFiberIso :
     genericFiber R K (M.genericι.fromNormalization ≫ M.toBase) ≅ Over.mk toK :=
   Over.isoMk (isPullback_toNormalization_toBase M).isoPullback.symm (by simp)
@@ -142,8 +149,8 @@ open _root_.IsLocalRing
 
 variable {M} {U : M.total.Opens}
 
-/-- The two maps from `R` to the sections of the generic fibre over `U ∩ C`, through the sections
-of the total space over `U` and through the fraction field, agree. -/
+/-- The two maps from {lean}`R` to the sections of the generic fibre over $`U \cap C`, through the
+sections of the total space over {lean}`U` and through the fraction field, agree. -/
 private lemma appLE_comp_app_genericι (U : M.total.Opens) :
     (Scheme.ΓSpecIso (.of R)).inv ≫ M.toBase.appLE ⊤ U (le_top.trans M.toBase.preimage_top.ge) ≫
         M.genericι.app U =
@@ -155,9 +162,9 @@ private lemma appLE_comp_app_genericι (U : M.total.Opens) :
   -- The two sides differ only in writing `⊤` as `Spec.map _ ⁻¹ᵁ ⊤`.
   rfl
 
-/-- **The normalization of a model of a smooth curve is finite.** If the generic fibre `C` is
-smooth of relative dimension one over `K`, then the normalization of the total space in `C` is
-finite, over an arbitrary, possibly non-excellent, discrete valuation ring. -/
+/-- *The normalization of a model of a smooth curve is finite.* If the generic fibre {lean}`C` is
+smooth of relative dimension one over {lean}`K`, then the normalization of the total space in
+{lean}`C` is finite, over an arbitrary, possibly non-excellent, discrete valuation ring. -/
 instance isFinite_fromNormalization_genericι [SmoothOfRelativeDimension 1 toK] :
     IsFinite M.genericι.fromNormalization := by
   have := M.isOpenImmersion_genericι
@@ -195,9 +202,9 @@ section Normal
 
 open _root_.IsLocalRing TauCeti.AlgebraicGeometry
 
-/-- **Normalization changes nothing over the normal locus.** Over an open `V` of the total space
-of a model `M` which is a normal scheme, the normalization of the total space in the generic fibre
-is an isomorphism. -/
+/-- *Normalization changes nothing over the normal locus.* Over an open {lean}`V` of the total space
+of a model {lean}`M` which is a normal scheme, the normalization of the total space in the generic
+fibre is an isomorphism. -/
 theorem le_isoLocus_fromNormalization_genericι (V : M.total.Opens) [IsNormalScheme V] :
     V ≤ M.genericι.fromNormalization.isoLocus := by
   intro y hy
@@ -230,9 +237,9 @@ end Normal
 
 variable [IsFinite M.genericι.fromNormalization]
 
-/-- **The normalization of a model in its generic fibre.** When the normalization of the total
-space of `M` in the generic fibre `C` is finite, it is a model of `C`, with structure morphism
-through the normalization morphism. -/
+/-- *The normalization of a model in its generic fibre.* When the normalization of the total space
+of {lean}`M` in the generic fibre {lean}`C` is finite, it is a model of {lean}`C`, with structure
+morphism through the normalization morphism. -/
 abbrev normalization : Model R K C toK where
   total := M.genericι.normalization
   toBase := M.genericι.fromNormalization ≫ M.toBase
@@ -249,8 +256,8 @@ abbrev normalization : Model R K C toK where
   quasiSeparated := inferInstance
   genericFiberIso := M.normalizationGenericFiberIso
 
-/-- The total space of the normalization model is the normalization of the total space of `M` in
-the generic fibre. -/
+/-- The total space of the normalization model is the normalization of the total space of {lean}`M`
+in the generic fibre. -/
 @[simp]
 lemma normalization_total : M.normalization.total = M.genericι.normalization :=
   (rfl)
@@ -263,7 +270,7 @@ lemma normalization_toBase :
   (rfl)
 
 /-- The generic fibre of the normalization model is included through the canonical morphism from
-`C` to the normalization. -/
+{lean}`C` to the normalization. -/
 @[simp]
 lemma genericι_normalization : M.normalization.genericι = M.genericι.toNormalization := by
   simp only [genericι_def, normalization, normalizationGenericFiberIso, Over.isoMk_inv_left,
@@ -276,8 +283,8 @@ lemma isProper_normalization [hM : M.IsProper] : M.normalization.IsProper := by
   rw [Model.IsProper, normalization_toBase]
   infer_instance
 
-/-- **The normalization morphism of models.** The normalization morphism `X^ν ⟶ X` is a morphism
-from the normalization model to `M`. -/
+/-- *The normalization morphism of models.* The normalization morphism $`X^{\nu} \longrightarrow X`
+is a morphism from the normalization model to {lean}`M`. -/
 def normalizationHom : M.normalization ⟶ M where
   hom := M.genericι.fromNormalization
   overBase := (rfl)
@@ -294,10 +301,10 @@ instance isFinite_normalizationHom_hom : IsFinite M.normalizationHom.hom := by
   rw [normalizationHom_hom]
   infer_instance
 
-/-- **The normalization step changes the model exactly when the total space is not integrally
-closed in the generic fibre.** The normalization morphism of models is an isomorphism if and only
-if, over every affine open `U` of the total space of `M`, every section of the generic fibre over
-`U ∩ C` that is integral over `Γ(X, U)` comes from `Γ(X, U)`. -/
+/-- *The normalization step changes the model exactly when the total space is not integrally closed
+in the generic fibre.* The normalization morphism of models is an isomorphism if and only if, over
+every affine open $`U` of the total space of {lean}`M`, every section of the generic fibre over
+$`U \cap C` that is integral over $`\Gamma(X, U)` comes from $`\Gamma(X, U)`. -/
 theorem isIso_normalizationHom_iff : IsIso M.normalizationHom ↔
     ∀ U : M.total.Opens, IsAffineOpen U →
       ∀ s, (M.genericι.app U).hom.IsIntegralElem s → s ∈ (M.genericι.app U).hom.range := by
@@ -305,7 +312,7 @@ theorem isIso_normalizationHom_iff : IsIso M.normalizationHom ↔
   rw [isIso_iff_isIso_hom, normalizationHom_hom, Scheme.Hom.isIso_fromNormalization_iff]
   exact forall₂_congr fun U _ ↦ and_iff_right (M.genericι.app_injective U)
 
-/-- **Normalizing a normal model changes nothing.** If the total space of `M` is normal, the
+/-- *Normalizing a normal model changes nothing.* If the total space of {lean}`M` is normal, the
 normalization morphism of models is an isomorphism. -/
 instance isIso_normalizationHom [AlgebraicGeometry.IsNormalScheme M.total] :
     IsIso M.normalizationHom := by
@@ -314,9 +321,9 @@ instance isIso_normalizationHom [AlgebraicGeometry.IsNormalScheme M.total] :
 
 variable {M} {N : Model R K C toK}
 
-/-- **The universal property of the normalization model: the lift.** A morphism of models
-`f : N ⟶ M` that is integral on total spaces receives a morphism of models from the normalization
-of `M`. -/
+/-- *The universal property of the normalization model: the lift.* A morphism of models
+$`f : N \longrightarrow M` that is integral on total spaces receives a morphism of models from the
+normalization of {lean}`M`. -/
 def normalizationLift (f : N ⟶ M) [IsIntegralHom f.hom] : M.normalization ⟶ N where
   hom := M.genericι.normalizationDesc N.genericι f.hom (genericι_hom f).symm
   overBase := by
@@ -332,15 +339,15 @@ lemma normalizationLift_hom (f : N ⟶ M) [IsIntegralHom f.hom] :
       M.genericι.normalizationDesc N.genericι f.hom (genericι_hom f).symm :=
   (rfl)
 
-/-- The lift out of the normalization model is a morphism over `M`. -/
+/-- The lift out of the normalization model is a morphism over {lean}`M`. -/
 @[reassoc (attr := simp)]
 lemma normalizationLift_comp (f : N ⟶ M) [IsIntegralHom f.hom] :
     normalizationLift f ≫ f = M.normalizationHom :=
   Hom.ext (by simp)
 
-/-- **The universal property of the normalization model: uniqueness.** Every morphism of models
-from the normalization of `M` to a model `N` integral over `M`, lying over `M`, is the lift
-`normalizationLift`. -/
+/-- *The universal property of the normalization model: uniqueness.* Every morphism of models from
+the normalization of {lean}`M` to a model {lean}`N` integral over {lean}`M`, lying over {lean}`M`,
+is the lift {name}`normalizationLift`. -/
 theorem eq_normalizationLift {f : N ⟶ M} [IsIntegralHom f.hom] {g : M.normalization ⟶ N}
     (hg : g ≫ f = M.normalizationHom) : g = normalizationLift f := by
   refine Hom.ext (Scheme.Hom.normalization.hom_ext M.genericι _ _ f.hom ?_ ?_ ?_)

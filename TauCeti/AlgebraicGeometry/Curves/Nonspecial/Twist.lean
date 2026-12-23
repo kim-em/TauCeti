@@ -23,15 +23,18 @@ import TauCeti.AlgebraicGeometry.LineBundle.GroundFieldSection
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RationalPoint
 import TauCeti.AlgebraicGeometry.Curves.Degree.RationalPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ground-field twists with one section and vanishing first cohomology
 
-On a smooth proper geometrically connected curve over a separably closed field, a line bundle
-after any field extension can be twisted by a line bundle from the original curve to have one
-global section and vanishing first cohomology. The one-step theorem
-`exists_groundField_twist_step` lowers any positive section dimension by one while preserving
-vanishing first cohomology.
+On a smooth proper geometrically connected curve over a separably closed field, a line bundle after
+any field extension can be twisted by a line bundle from the original curve to have one global
+section and vanishing first cohomology. The one-step theorem
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_groundField_twist_step)}`exists_groundField_twist_step`
+lowers any positive section dimension by one while preserving vanishing first cohomology.
 -/
 
 public section

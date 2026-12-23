@@ -11,14 +11,17 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.PureRelativeDimension
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.StandardSmooth
 import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 
+set_option doc.verso true
+
 /-!
 # Node charts at smooth points of relative curves
 
-For a morphism locally of finite presentation of pure relative dimension one over `Spec R`,
-a point of the smooth locus has an affine étale neighbourhood mapping étale over `Spec R` to
-`uv = 0`. At the image of the chosen point the first coordinate is nonzero and the second
-vanishes. The construction also applies directly to a smooth morphism of relative dimension
-one. These charts complement the normal form at nonsmooth points of a nodal curve.
+For a morphism locally of finite presentation of pure relative dimension one over
+$`\operatorname{Spec} R`, a point of the smooth locus has an affine étale neighbourhood mapping
+étale over $`\operatorname{Spec} R` to $`uv = 0`. At the image of the chosen point the first
+coordinate is nonzero and the second vanishes. The construction also applies directly to a smooth
+morphism of relative dimension one. These charts complement the normal form at nonsmooth points of a
+nodal curve.
 
 ## References
 
@@ -35,8 +38,8 @@ namespace AlgebraicGeometry.Scheme
 
 universe u
 
-/-- A scheme smooth of relative dimension one over `Spec R` has an affine étale node chart
-at every point, with first coordinate nonzero and second coordinate zero at that point. -/
+/-- A scheme smooth of relative dimension one over $`\operatorname{Spec} R` has an affine étale node
+chart at every point, with first coordinate nonzero and second coordinate zero at that point. -/
 theorem exists_etale_nodeAlgebra_zero_of_smoothOfRelativeDimension_one
     (R : Type u) [CommRing R] (X : Scheme.{u}) [X.Over (Spec (.of R))]
     [SmoothOfRelativeDimension 1 (X ↘ Spec (.of R))] (x : X) :
@@ -93,7 +96,7 @@ theorem exists_etale_nodeAlgebra_zero_of_smoothOfRelativeDimension_one
     simpa using hv ▸ Q.zero_mem
 
 /-- At a smooth point of a relative curve, there is an affine étale neighbourhood mapping
-étale over the base to `uv = 0`, with the first coordinate nonzero at the chosen point and the
+étale over the base to $`uv = 0`, with the first coordinate nonzero at the chosen point and the
 second zero. The base ring is arbitrary. -/
 theorem exists_etale_nodeAlgebra_zero_of_mem_smoothLocus {R : Type u} [CommRing R]
     (X : Scheme.{u}) [X.Over (Spec (.of R))]

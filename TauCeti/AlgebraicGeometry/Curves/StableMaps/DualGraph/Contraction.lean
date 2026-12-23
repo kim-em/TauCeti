@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Contraction
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.DualGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Map-aware stabilization of degree-decorated dual graphs
@@ -18,48 +21,48 @@ component, and an unmarked rational bridge is replaced by a node. Components on 
 positive degree are never contracted, whatever their genus and special points.
 
 On the dual graph of the source curve, decorated by the degree of the map on each component, such a
-contraction is a contraction of the underlying graph (`TauCeti.DualGraph.contractTail` or
-`TauCeti.DualGraph.contractBridge`) at a vertex of degree zero, with the decoration restricted to
-the remaining vertices. This file transports degree decorations along both contractions and
+contraction is a contraction of the underlying graph ({name}`TauCeti.DualGraph.contractTail` or
+{name}`TauCeti.DualGraph.contractBridge`) at a vertex of degree zero, with the decoration restricted
+to the remaining vertices. This file transports degree decorations along both contractions and
 records how the total degree and the weighted log-canonical degrees change. Since only degree-zero
 vertices are contracted, a step preserves the total degree as well as the arithmetic genus.
 
-`TauCeti.DualGraph.DegreeDecoration.StabilizationStep` is the resulting relation on decorated
-graphs. Contracting the tails of a component can make that component unstable, so stabilization
-is iterated, recomputing flags after every step. In the stable range `2g - 2 + n + 3d > 0`, a
-decorated graph admits a step exactly when it is not stable, and iterating steps from any decorated
-graph reaches a stable one of the same genus and total degree. For the zero decoration, which
-describes a constant map, the steps are exactly the stabilization steps of the pointed source
-graph.
+{forward}`TauCeti.DualGraph.DegreeDecoration.StabilizationStep` is the resulting relation on
+decorated graphs. Contracting the tails of a component can make that component unstable, so
+stabilization is iterated, recomputing flags after every step. In the stable range
+$`2g - 2 + n + 3d > 0`, a decorated graph admits a step exactly when it is not stable, and iterating
+steps from any decorated graph reaches a stable one of the same genus and total degree. For the zero
+decoration, which describes a constant map, the steps are exactly the stabilization steps of the
+pointed source graph.
 
 ## Main definitions
 
-* `TauCeti.DualGraph.DegreeDecoration.contractTail` and
-  `TauCeti.DualGraph.DegreeDecoration.contractBridge`: the restriction of a decoration to the
-  contracted graph.
-* `TauCeti.DualGraph.DegreeDecoration.StabilizationStep`: contraction of a degree-zero rational
-  tail with at most one marking or of an unmarked degree-zero rational bridge.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.contractTail` and
+  {forward}`TauCeti.DualGraph.DegreeDecoration.contractBridge`: the restriction of a decoration to
+  the contracted graph.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.StabilizationStep`: contraction of a degree-zero
+  rational tail with at most one marking or of an unmarked degree-zero rational bridge.
 
 ## Main results
 
-* `TauCeti.DualGraph.DegreeDecoration.totalDegree_contractTail` and
-  `TauCeti.DualGraph.DegreeDecoration.totalDegree_contractBridge`: the total degree drops by the
-  degree of the contracted vertex.
-* `TauCeti.DualGraph.DegreeDecoration.isStable_iff_forall_not_stabilizationStep`: in the stable
-  range, a decorated graph is stable exactly when it admits no stabilization step.
-* `TauCeti.DualGraph.DegreeDecoration.exists_reflTransGen_stabilizationStep_isStable`: in the
-  stable range, iterated stabilization steps reach a stable decorated graph.
-* `TauCeti.DualGraph.DegreeDecoration.stabilizationStep_zero_iff`: for the zero decoration,
+* {forward}`TauCeti.DualGraph.DegreeDecoration.totalDegree_contractTail` and
+  {forward}`TauCeti.DualGraph.DegreeDecoration.totalDegree_contractBridge`: the total degree drops
+  by the degree of the contracted vertex.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.isStable_iff_forall_not_stabilizationStep`: in the
+  stable range, a decorated graph is stable exactly when it admits no stabilization step.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.exists_reflTransGen_stabilizationStep_isStable`: in
+  the stable range, iterated stabilization steps reach a stable decorated graph.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.stabilizationStep_zero_iff`: for the zero decoration,
   stabilization steps are the stabilization steps of the underlying graph.
-* `TauCeti.DualGraph.DegreeDecoration.StabilizationStep.labelledStabilizationStep`: a decorated
-  stabilization step is a labelled stabilization step
-  (`TauCeti.DualGraph.LabelledStabilizationStep`) contracting a vertex of degree zero.
+* {forward}`TauCeti.DualGraph.DegreeDecoration.StabilizationStep.labelledStabilizationStep`: a
+  decorated stabilization step is a labelled stabilization step
+  ({name}`TauCeti.DualGraph.LabelledStabilizationStep`) contracting a vertex of degree zero.
 
 ## References
 
-* K. Behrend and Yu. Manin, *Stacks of stable maps and Gromov--Witten invariants*, Duke Math. J.
+* K. Behrend and Yu. Manin, _Stacks of stable maps and Gromov--Witten invariants_, Duke Math. J.
   85 (1996), 1--60, Section 3, for the contraction of unstable components of prestable maps.
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, Proc. Sympos.
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, Proc. Sympos.
   Pure Math. 62 (1997), Part 2, 45--96, Section 1.
 -/
 
@@ -157,7 +160,7 @@ end Bridge
 
 variable [Fintype ι]
 
-/-- A **stabilization step** of degree-decorated dual graphs: the second decorated graph is
+/-- A *stabilization step* of degree-decorated dual graphs: the second decorated graph is
 obtained from the first by contracting a rational tail carrying at most one marking or an unmarked
 rational bridge, on which the map has degree zero, and restricting the decoration. These are the
 contractions of a component on which the map is constant and whose log-canonical degree is
@@ -270,10 +273,10 @@ theorem totalDegree_eq_of_reflTransGen (h : Relation.ReflTransGen StabilizationS
   | refl => rfl
   | tail _ hstep ih => exact hstep.totalDegree_eq.trans ih
 
-/-- In the stable range `2g - 2 + n + 3d > 0`, a decorated graph that is not stable admits a
+/-- In the stable range $`2g - 2 + n + 3d > 0`, a decorated graph that is not stable admits a
 stabilization step. A degree-zero vertex of nonpositive log-canonical degree is a rational tail
 with at most one marking, a rational bridge without markings, or the only vertex; in the last
-case the total degree is zero and its log-canonical degree is `2g - 2 + n`. -/
+case the total degree is zero and its log-canonical degree is $`2g - 2 + n`. -/
 theorem exists_stabilizationStep_of_not_isStable
     (hrange : 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι + 3 * D.totalDegree)
     (hD : ¬ D.IsStable) : ∃ y, StabilizationStep ⟨G, D⟩ y := by
@@ -290,7 +293,7 @@ theorem exists_stabilizationStep_of_not_isStable
   · exact ⟨_, .contractTail D ht hm hd⟩
   · exact ⟨_, .contractBridge D hb hm hd⟩
 
-/-- In the stable range `2g - 2 + n + 3d > 0`, a decorated graph is stable exactly when it admits
+/-- In the stable range $`2g - 2 + n + 3d > 0`, a decorated graph is stable exactly when it admits
 no stabilization step. -/
 theorem isStable_iff_forall_not_stabilizationStep
     (hrange : 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι + 3 * D.totalDegree) :
@@ -299,10 +302,10 @@ theorem isStable_iff_forall_not_stabilizationStep
     have ⟨y, hy⟩ := D.exists_stabilizationStep_of_not_isStable hrange hD
     h y hy⟩
 
-/-- **Map-aware stabilization terminates.** In the stable range `2g - 2 + n + 3d > 0`, iterating
+/-- *Map-aware stabilization terminates.* In the stable range $`2g - 2 + n + 3d > 0`, iterating
 stabilization steps from any decorated graph reaches a stable decorated graph, of the same
-arithmetic genus and total degree by `arithmeticGenus_eq_of_reflTransGen` and
-`totalDegree_eq_of_reflTransGen`. Termination holds because every step removes a vertex. -/
+arithmetic genus and total degree by {name}`arithmeticGenus_eq_of_reflTransGen` and
+{name}`totalDegree_eq_of_reflTransGen`. Termination holds because every step removes a vertex. -/
 theorem exists_reflTransGen_stabilizationStep_isStable
     (hrange : 0 < 2 * (G.arithmeticGenus : ℤ) - 2 + Fintype.card ι + 3 * D.totalDegree) :
     ∃ y, Relation.ReflTransGen StabilizationStep ⟨G, D⟩ y ∧ y.2.IsStable := by

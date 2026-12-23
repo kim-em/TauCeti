@@ -10,29 +10,35 @@ public import TauCeti.FieldTheory.FunctionField.AffineModel.IntegralClosure
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 -- Proof-only: finiteness of normalization of a polynomial chart.
 import TauCeti.RingTheory.IntegralClosure.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite polynomial charts of the two-chart model
 
-For a transcendental function `x` on an algebraic function field `F/k`, the finite chart
-`𝒪_x` is the normalization of `k[x]` in `F`. Evaluation at `x` gives the concrete map
-`k[X] → 𝒪_x`; it is finite without a separability assumption. The same construction at
-`x⁻¹` gives the chart at infinity. These are the affine maps that glue to the finite
+For a transcendental function $`x` on an algebraic function field $`F/k`, the finite chart
+$`\mathcal{O}_x` is the normalization of $`k[x]` in $`F`. Evaluation at $`x` gives the concrete map
+$`k[X] \to \mathcal{O}_x`; it is finite without a separability assumption. The same construction at
+$`x^{-1}` gives the chart at infinity. These are the affine maps that glue to the finite
 map from the two-chart model to the projective line.
 
 ## Main results
 
-* `twoChartModel.polynomialChartMap`: evaluation `k[X] → 𝒪_x`.
-* `twoChartModel.polynomialChartMap_injective`: the map identifies `k[X]` with `k[x]`.
-* `twoChartModel.polynomialChartMap_finite`: the chart map is finite.
-* `twoChartModel.isFinite_specMap_polynomialChartMap`: the induced morphism of affine schemes
-  is finite.
+* {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.polynomialChartMap)}`twoChartModel.polynomialChartMap`:
+  evaluation $`k[X] \to \mathcal{O}_x`.
+* {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.polynomialChartMap_injective)}`twoChartModel.polynomialChartMap_injective`:
+  the map identifies $`k[X]` with $`k[x]`.
+* {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.polynomialChartMap_finite)}`twoChartModel.polynomialChartMap_finite`:
+  the chart map is finite.
+* {forward (full := TauCeti.AlgebraicGeometry.twoChartModel.isFinite_specMap_polynomialChartMap)}`twoChartModel.isFinite_specMap_polynomialChartMap`:
+  the induced morphism of affine schemes is finite.
 
-The finiteness input is `TauCeti.IsIntegralClosure.finite_adjoin`,
-transported across `Polynomial.algEquivOfTranscendental`.
+The finiteness input is {name}`TauCeti.IsIntegralClosure.finite_adjoin`,
+transported across {name}`Polynomial.algEquivOfTranscendental`.
 
 The two affine normalizations are the charts of the projective model in Stichtenoth,
-*Algebraic Function Fields and Codes*, second edition, Section III.2 and Appendix B.
+_Algebraic Function Fields and Codes_, second edition, Section III.2 and Appendix B.
 -/
 
 public section
@@ -47,7 +53,7 @@ universe u
 
 variable {k F : Type u} [Field k] [Field F] [Algebra k F]
 
-/-- Evaluation at `x`, regarded as a map from the polynomial chart of the projective line
+/-- Evaluation at {lean}`x`, regarded as a map from the polynomial chart of the projective line
 to the corresponding normalization chart of the function field. -/
 noncomputable def polynomialChartMap (x : F) : Polynomial k →ₐ[k]
     holomorphyRing {P : Place k F | x ∈ P.integers} :=
@@ -72,7 +78,7 @@ theorem coe_polynomialChartMap (x : F) (p : Polynomial k) :
       holomorphyRing {P : Place k F | x ∈ P.integers}) : F) = Polynomial.aeval x p := by
   simp [polynomialChartMap]
 
-/-- Evaluation into the normalization chart is injective when `x` is transcendental. -/
+/-- Evaluation into the normalization chart is injective when {lean}`x` is transcendental. -/
 theorem polynomialChartMap_injective {x : F} (hx : Transcendental k x) :
     Function.Injective (polynomialChartMap (k := k) x) := by
   intro p q hpq
@@ -81,7 +87,7 @@ theorem polynomialChartMap_injective {x : F} (hx : Transcendental k x) :
     (fun a : holomorphyRing {P : Place k F | x ∈ P.integers} ↦ (a : F)) hpq
 
 /-- The normalization chart is a finite module over the polynomial chart, including for
-inseparable extensions of `k(X)`. -/
+inseparable extensions of $`k(X)`. -/
 theorem polynomialChartMap_finite (hF : IsFunctionField k F) {x : F}
     (hx : Transcendental k x) : (polynomialChartMap (k := k) x).toRingHom.Finite := by
   let A := holomorphyRing {P : Place k F | x ∈ P.integers}
@@ -112,7 +118,7 @@ theorem polynomialChartMap_finite (hF : IsFunctionField k F) {x : F}
   rw [heval]
   exact hfin.comp (Polynomial.algEquivOfTranscendental k x hx).toRingEquiv.finite
 
-/-- The morphism from the normalization chart to the affine chart of `ℙ¹_k` is finite. -/
+/-- The morphism from the normalization chart to the affine chart of $`\mathbb{P}^1_k` is finite. -/
 theorem isFinite_specMap_polynomialChartMap (hF : IsFunctionField k F) {x : F}
     (hx : Transcendental k x) :
     IsFinite (Spec.map (CommRingCat.ofHom (polynomialChartMap (k := k) x).toRingHom)) :=

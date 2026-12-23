@@ -8,24 +8,27 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Fork
 import TauCeti.Data.Fintype.Card.LT
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.AffineD
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Double-ended forks of `(-2)`-indices
+# Double-ended forks of $`(-2)`-indices
 
-A chain of `(-2)`-indices cannot have an additional leaf at both its second and its penultimate
+A chain of $`(-2)`-indices cannot have an additional leaf at both its second and its penultimate
 component while remaining a proper subgraph of a numerical type. The two fork classifications
-make every displayed edge simply laced and all component weights equal. The affine-`D` marks give
+make every displayed edge simply laced and all component weights equal. The affine-$`D` marks give
 zero row sums on the chain and nonnegative row sums on the two leaves; a possible extra intersection
 between the leaves only increases their row sums. This contradicts negative definiteness.
 
 This is [Stacks, Lemma 55.5.11](https://stacks.math.columbia.edu/tag/0C8H). It is part of the
-classification of proper connected subgraphs of `(-2)`-indices used to bound the multiplicities of
+classification of proper connected subgraphs of $`(-2)`-indices used to bound the multiplicities of
 a minimal numerical type.
 
 ## Main result
 
-* `TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.not_oppositeFork`: a proper chain of
-  length at least four cannot carry distinct fork leaves at both ends.
+* {forward}`TauCeti.NumericalType.IsSelfIntersectionMinusTwoFork.not_oppositeFork`: a proper chain
+  of length at least four cannot carry distinct fork leaves at both ends.
 -/
 
 public section
@@ -302,9 +305,9 @@ private lemma intersection_doubleForkEmbedding_eq
   · exact hswap _ _ (hmr l k)
   · exact hrr k l
 
-/-- For a double fork of `(-2)`-indices in a numerical type with at least `t + 2` components, the
-two leaves have a common weight `w`, and the chain-chain and chain-leaf intersection numbers are
-the simply laced entries scaled by `w`. -/
+/-- For a double fork of $`(-2)`-indices in a numerical type with at least $`t + 2` components, the
+two leaves have a common weight $`w`, and the chain-chain and chain-leaf intersection numbers are
+the simply laced entries scaled by $`w`. -/
 private lemma exists_weight_intersection_entries
     (hr : T.IsSelfIntersectionMinusTwoFork t c right)
     (hl : T.IsSelfIntersectionMinusTwoFork t (fun i ↦ c (t - 1 - i)) left)
@@ -346,9 +349,10 @@ private lemma exists_weight_intersection_entries
       exact hleftEdge
     · exact hleftZero hi hi1
 
-/-- If a `doubleForkEmbedding` with distinct leaves misses some component, and its
-intersection numbers are `-w` times the affine-`D` Cartan matrix plus the leaf block
-`doubleForkExtra`, then the affine-`D` marks give nonnegative row sums, which is impossible. -/
+/-- If a {name}`doubleForkEmbedding` with distinct leaves misses some component, and its
+intersection numbers are $`-w` times the affine-$`D` Cartan matrix plus the leaf block
+{name}`doubleForkExtra`, then the affine-$`D` marks give nonnegative row sums, which is impossible.
+-/
 private lemma false_of_intersection_doubleForkEmbedding_eq
     (ht : 3 < t) (hleftRight : left ≠ right)
     (hcard : t + 2 < Fintype.card T.Component) {w : ℤ}
@@ -406,9 +410,9 @@ private lemma false_of_intersection_doubleForkEmbedding_eq
     (Fintype.exists_forall_ne_of_card_lt e (by rw [hindexCard]; exact hcard)) (fun i ↦ by
       rcases i with _ | _ | _ <;> simp [mark]) ⟨Sum.inl 0, by simp [mark]⟩) hrow
 
-/-- A chain of at least four `(-2)`-indices cannot have additional leaves meeting its second and
+/-- A chain of at least four $`(-2)`-indices cannot have additional leaves meeting its second and
 penultimate components when the displayed components form a proper subset of the numerical type.
-The leaves are necessarily distinct, but they may intersect each other; the affine-`D` marks still
+The leaves are necessarily distinct, but they may intersect each other; the affine-$`D` marks still
 give nonnegative row sums ([Stacks, Lemma 55.5.11](https://stacks.math.columbia.edu/tag/0C8H)). -/
 theorem not_oppositeFork (hr : T.IsSelfIntersectionMinusTwoFork t c right)
     (hl : T.IsSelfIntersectionMinusTwoFork t (fun i ↦ c (t - 1 - i)) left)
@@ -423,8 +427,8 @@ theorem not_oppositeFork (hr : T.IsSelfIntersectionMinusTwoFork t c right)
 
 end IsSelfIntersectionMinusTwoFork
 
-/-- Every component of a numerical type exhausted by a double fork `(c, left, right)` of chain
-length `t ≥ 4` is `left`, `right`, or `c i` for some `i < t`. -/
+/-- Every component of a numerical type exhausted by a double fork {lean}`(c, left, right)` of chain
+length $`t \ge 4` is {lean}`left`, {lean}`right`, or $`c(i)` for some $`i < t`. -/
 lemma IsSelfIntersectionMinusTwoFork.eq_or_eq_or_exists_lt_eq_of_card_eq {t : ℕ}
     {c : ℕ → T.Component} {left right : T.Component}
     (hr : T.IsSelfIntersectionMinusTwoFork t c right)

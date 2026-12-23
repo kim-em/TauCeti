@@ -11,59 +11,80 @@ public import TauCeti.AlgebraicGeometry.RelativeSpec.Affine
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Counit
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Equalizer
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The descended scheme of a descent datum on an affine morphism
 
-Let `p : S' ⟶ S` be an affine morphism of schemes and `D` a descent datum relative to `p`, in the
-sense of `TauCeti.DescentDatum p X`, on a scheme `X ⟶ S'` affine over `S'`. Write
-`π = X.hom ≫ p : X ⟶ S`, an affine morphism. The datum gives two morphisms over `S`
-from `S' ×_S X` to `X`: the action `(s, x) ↦ s · x` and the second projection `(s, x) ↦ x`. On
-functions, these are two morphisms of quasi-coherent `𝒪_S`-algebras `π_* 𝒪_X ⟶ (π')_* 𝒪_{S' ×_S X}`,
-and this file defines the *descended scheme* `D.descended` as the relative spectrum over `S` of
-their equalizer (`CommMon.equalizerSubalgebraPresheaf`). Over an affine open `U` of `S` it is
-the spectrum of the functions on `π⁻¹ U` which are invariant under the descent datum
-(`CommMon.SubalgebraPresheaf.isPullback_relativeSpecCover`); this is the global form of the
-invariant subalgebra `TauCeti.Algebra.DescentDatum.descended` used over an affine base.
+Let $`p : S' \longrightarrow S` be an affine morphism of schemes and $`D` a descent datum relative
+to $`p`, in the sense of {name}`TauCeti.DescentDatum` (for $`p` and $`X`), on a scheme
+$`X \longrightarrow S'` affine over $`S'`. Write $`\pi : X \longrightarrow S`, the composite of the
+structure morphism of $`X` with $`p`, an affine morphism. The datum gives two morphisms over $`S`
+from $`S' \times_S X` to $`X`: the action $`(s, x) \mapsto s \cdot x` and the second projection
+$`(s, x) \mapsto x`. On functions, these are two morphisms of quasi-coherent
+$`\mathcal{O}_S`-algebras
+$`\pi_* \mathcal{O}_X \longrightarrow (\pi')_* \mathcal{O}_{S' \times_S X}`, and this file defines
+the _descended scheme_ {forward}`TauCeti.DescentDatum.descended` of $`D` as the relative spectrum
+over $`S` of their equalizer
+({name (full := CategoryTheory.CommMon.equalizerSubalgebraPresheaf)}`CommMon.equalizerSubalgebraPresheaf`).
+Over an affine open $`U` of $`S` it is the spectrum of the functions on $`\pi^{-1} U` which are
+invariant under the descent datum
+({name (full := CategoryTheory.CommMon.SubalgebraPresheaf.isPullback_relativeSpecCover)}`CommMon.SubalgebraPresheaf.isPullback_relativeSpecCover`);
+this is the global form of the invariant subalgebra {name}`TauCeti.Algebra.DescentDatum.descended`
+used over an affine base.
 
-The quotient map `D.toDescended : X ⟶ D.descended` lies over `S` and is invariant under the
-action (`DescentDatum.act_toDescended`). Consequently it induces a morphism of descent data
-`D.toBaseChangeDescended : Hom D (baseChange p D.descended)` from `D` to the canonical descent
-datum on `D.descended ×_S S'`. Faithfully flat descent for affine morphisms asserts that this
-comparison is an isomorphism when `p` is flat, so that `D` is then effective with descended
-scheme `D.descended`.
+The quotient map {forward}`TauCeti.DescentDatum.toDescended` of $`D`, from $`X` to
+{forward}`TauCeti.DescentDatum.descended` of $`D` lies over $`S` and is invariant under the action
+({forward (full := TauCeti.DescentDatum.act_toDescended)}`DescentDatum.act_toDescended`).
+Consequently it induces a morphism of descent data
+{forward}`TauCeti.DescentDatum.toBaseChangeDescended` of $`D` (a
+{name}`TauCeti.DescentDatum.Hom`) from $`D` to the canonical descent datum
+{name}`TauCeti.DescentDatum.baseChange` on the fibre product over $`S` of
+{forward}`TauCeti.DescentDatum.descended` of $`D` with $`S'`. Faithfully flat descent for affine
+morphisms asserts that this comparison is an isomorphism when $`p` is flat,
+so that $`D` is then effective with descended scheme
+{forward}`TauCeti.DescentDatum.descended` of $`D`.
 
-This file constructs the comparison and proves that it is an isomorphism whenever `p` is flat
-(`DescentDatum.isIso_toBaseChangeDescended_hom`), over an arbitrary base `S`. Being an
-isomorphism is local on `S`, so it suffices to work over an affine open `U` of `S`. There the
-descent datum restricts to the descent datum `D.pullbackAlong U.ι` relative to `U ×_S S' ⟶ U`,
-on `X ×_{S'} (U ×_S S')`, the part of `X` over `U`. Its invariant functions are the equalizer
-sections over `U`, by which the chart of `D.descended` over `U` is defined. Effective descent for
-affine schemes in terms of invariant functions (`DescentDatum.isPushout_invariants`) then shows
-that the part of `X` over `U` is the base change of this chart.
+This file constructs the comparison and proves that it is an isomorphism whenever $`p` is flat
+({forward (full := TauCeti.DescentDatum.isIso_toBaseChangeDescended_hom)}`DescentDatum.isIso_toBaseChangeDescended_hom`),
+over an arbitrary base $`S`. Being an isomorphism is local on $`S`, so it suffices to work over an
+affine open $`U` of $`S`. There the descent datum restricts to the descent datum
+{name}`TauCeti.DescentDatum.pullbackAlong` of $`D` along {name}`AlgebraicGeometry.Scheme.Opens.ι` of
+$`U` relative to $`U \times_S S' \longrightarrow U`, on $`X \times_{S'} (U \times_S S')`, the part
+of $`X` over $`U`. Its invariant functions are the equalizer sections over $`U`, by which the chart
+of $`\operatorname{descended}(D)` over $`U` is defined. Effective descent for affine schemes in
+terms of invariant functions
+({name (full := TauCeti.DescentDatum.isPushout_invariants)}`DescentDatum.isPushout_invariants`) then
+shows that the part of $`X` over $`U` is the base change of this chart.
 
 ## Main declarations
 
-* `TauCeti.DescentDatum.actAlgebraMap D` and `TauCeti.DescentDatum.sndAlgebraMap p X`: pullback
-  of functions along the action and along the second projection;
-* `TauCeti.DescentDatum.descended D`: the descended scheme, affine over `S`, identified with the
-  relative spectrum of the equalizer by `TauCeti.DescentDatum.descended_left` and
-  `TauCeti.DescentDatum.descended_hom`;
-* `TauCeti.DescentDatum.toDescended D`: the quotient map `X ⟶ D.descended` over `S`, with
-  `TauCeti.DescentDatum.relativeSpecFunctionsToScheme_toDescended` and
-  `TauCeti.DescentDatum.act_toDescended`;
-* `TauCeti.DescentDatum.toBaseChangeDescended D`: the comparison morphism of descent data from `D`
-  to the canonical descent datum on the base change of `D.descended`;
-* `TauCeti.DescentDatum.isIso_toBaseChangeDescended_hom`: for `p` flat, the comparison is an
-  isomorphism, so that `D` is effective with descended scheme `D.descended`;
-* `TauCeti.DescentDatum.isPullback_toDescended`: for `p` flat, `X` is the base change of
-  `D.descended` along `p`, through the quotient map.
+* {forward_lean}`TauCeti.DescentDatum.actAlgebraMap D` and
+  {forward_lean}`TauCeti.DescentDatum.sndAlgebraMap p X`: pullback of functions along the action and
+  along the second projection;
+* {forward}`TauCeti.DescentDatum.descended` of $`D`: the descended scheme, affine over $`S`,
+  identified with the relative spectrum of the equalizer by
+  {forward}`TauCeti.DescentDatum.descended_left` and {forward}`TauCeti.DescentDatum.descended_hom`;
+* {forward}`TauCeti.DescentDatum.toDescended` of $`D`: the quotient map from $`X` to
+  {forward}`TauCeti.DescentDatum.descended` of $`D` over $`S`, with
+  {forward}`TauCeti.DescentDatum.relativeSpecFunctionsToScheme_toDescended` and
+  {forward}`TauCeti.DescentDatum.act_toDescended`;
+* {forward}`TauCeti.DescentDatum.toBaseChangeDescended` of $`D`: the comparison morphism of descent
+  data from $`D` to the canonical descent datum on the base change of
+  $`\operatorname{descended}(D)`;
+* {forward}`TauCeti.DescentDatum.isIso_toBaseChangeDescended_hom`: for $`p` flat, the comparison is
+  an isomorphism, so that $`D` is effective with descended scheme
+  {forward}`TauCeti.DescentDatum.descended` of $`D`;
+* {forward}`TauCeti.DescentDatum.isPullback_toDescended`: for $`p` flat, $`X` is the base change of
+  $`\operatorname{descended}(D)` along $`p`, through the quotient map.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII,
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII,
   Théorème 2.1.
-* The Stacks Project, Chapter *Descent*, Section *Descent data for schemes over schemes*.
+* The Stacks Project, Chapter _Descent_, Section _Descent data for schemes over schemes_.
 -/
 
 public section
@@ -82,30 +103,32 @@ variable {S S' : Scheme.{u}} {p : S' ⟶ S} [IsAffineHom p] {X : Over S'} [IsAff
   (D : DescentDatum p X)
 
 omit [IsAffineHom X.hom] in
-/-- The structure morphism `S' ×_S X ⟶ S` is affine. -/
+/-- The structure morphism $`S' \times_S X \longrightarrow S` is affine. -/
 instance isAffineHom_pullback_snd_comp :
     IsAffineHom (pullback.snd p (X.hom ≫ p) ≫ X.hom ≫ p) :=
   have : IsAffineHom (pullback.snd p (X.hom ≫ p)) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _) ‹_›
   inferInstance
 
-/-- Pullback of functions along the action of `D`, as a morphism of function algebras over `S`. -/
+/-- Pullback of functions along the action of {lean}`D`, as a morphism of function algebras over
+{lean}`S`. -/
 abbrev actAlgebraMap :
     (X.hom ≫ p).pushforwardStructureAlgebra ⟶
       (pullback.snd p (X.hom ≫ p) ≫ X.hom ≫ p).pushforwardStructureAlgebra :=
   Scheme.Hom.pushforwardStructureAlgebraMap D.act D.act_comp_hom_comp
 
 variable (p X) in
-/-- Pullback of functions along the second projection `S' ×_S X ⟶ X`, as a morphism of function
-algebras over `S`. -/
+/-- Pullback of functions along the second projection $`S' \times_S X \longrightarrow X`, as a
+morphism of function algebras over {lean}`S`. -/
 abbrev sndAlgebraMap :
     (X.hom ≫ p).pushforwardStructureAlgebra ⟶
       (pullback.snd p (X.hom ≫ p) ≫ X.hom ≫ p).pushforwardStructureAlgebra :=
   Scheme.Hom.pushforwardStructureAlgebraMap (pullback.snd p (X.hom ≫ p)) rfl
 
-/-- The scheme descended from a descent datum `D` on an affine morphism `X ⟶ S'`: the relative
-spectrum over `S` of the functions on `X` whose pullbacks along the action and along the second
-projection `S' ×_S X ⟶ X` agree. -/
+/-- The scheme descended from a descent datum {lean}`D` on an affine morphism
+$`X \longrightarrow S'`: the relative spectrum over {lean}`S` of the functions on {lean}`X` whose
+pullbacks along the action and along the second projection $`S' \times_S X \longrightarrow X` agree.
+-/
 -- Implicitly reducible, so that morphisms into `D.descended.left` unify with morphisms into the
 -- relative spectrum of the equalizer, and the equalizer lemmas rewrite them.
 @[expose, implicit_reducible]
@@ -114,7 +137,7 @@ def descended : Over S :=
     (CommMon.equalizerSubalgebraPresheaf D.actAlgebraMap (sndAlgebraMap p X)).relativeSpecToBase
 
 /-- The underlying scheme of the descended scheme is the relative spectrum of the equalizer of
-`D.actAlgebraMap` and `sndAlgebraMap p X`. -/
+{lean}`D.actAlgebraMap` and {lean}`sndAlgebraMap p X`. -/
 theorem descended_left :
     D.descended.left =
       (CommMon.equalizerSubalgebraPresheaf D.actAlgebraMap (sndAlgebraMap p X)).relativeSpec :=
@@ -127,25 +150,25 @@ theorem descended_hom :
       (CommMon.equalizerSubalgebraPresheaf D.actAlgebraMap (sndAlgebraMap p X)) :=
   (rfl)
 
-/-- The descended scheme is affine over `S`. -/
+/-- The descended scheme is affine over {lean}`S`. -/
 instance isAffineHom_descended_hom : IsAffineHom D.descended.hom := by
   rw [descended_hom]
   infer_instance
 
-/-- The quotient map from `X` to the scheme descended from `D`. -/
+/-- The quotient map from {lean}`X` to the scheme descended from {lean}`D`. -/
 def toDescended : X.left ⟶ D.descended.left :=
   inv (X.hom ≫ p).relativeSpecFunctionsToScheme ≫
     (CommMon.equalizerSubalgebraPresheaf D.actAlgebraMap (sndAlgebraMap p X)).relativeSpecπ
 
-/-- Through the identification of `X` with the relative spectrum of its functions over `S`, the
-quotient map is the projection `CommMon.SubalgebraPresheaf.relativeSpecπ`. -/
+/-- Through the identification of {lean}`X` with the relative spectrum of its functions over
+{lean}`S`, the quotient map is the projection {name}`CommMon.SubalgebraPresheaf.relativeSpecπ`. -/
 @[reassoc]
 theorem relativeSpecFunctionsToScheme_toDescended :
     (X.hom ≫ p).relativeSpecFunctionsToScheme ≫ D.toDescended =
       (CommMon.equalizerSubalgebraPresheaf D.actAlgebraMap (sndAlgebraMap p X)).relativeSpecπ := by
   rw [toDescended, IsIso.hom_inv_id_assoc]
 
-/-- The quotient map lies over `S`. -/
+/-- The quotient map lies over {lean}`S`. -/
 @[reassoc (attr := simp)]
 theorem toDescended_hom : D.toDescended ≫ D.descended.hom = X.hom ≫ p := by
   rw [← cancel_epi (X.hom ≫ p).relativeSpecFunctionsToScheme,
@@ -153,7 +176,8 @@ theorem toDescended_hom : D.toDescended ≫ D.descended.hom = X.hom ≫ p := by
     CommMon.SubalgebraPresheaf.relativeSpecπ_relativeSpecToBase,
     Scheme.Hom.relativeSpecFunctionsToScheme_comp]
 
-/-- The quotient map is invariant under the descent datum: `s · x` and `x` have the same image. -/
+/-- The quotient map is invariant under the descent datum: $`s \cdot x` and $`x` have the same
+image. -/
 @[reassoc]
 theorem act_toDescended :
     D.act ≫ D.toDescended = pullback.snd p (X.hom ≫ p) ≫ D.toDescended := by
@@ -165,9 +189,10 @@ theorem act_toDescended :
     Scheme.Hom.inv_relativeSpecFunctionsToScheme_naturality_assoc _ rfl,
     CommMon.relativeSpecMap_equalizerSubalgebraPresheaf_relativeSpecπ]
 
-/-- The comparison morphism from `D` to the canonical descent datum on the base change
-`D.descended ×_S S'` of the descended scheme, `x ↦ (D.toDescended x, X.hom x)`. When it is an
-isomorphism, the descent datum `D` is effective with descended scheme `D.descended`. -/
+/-- The comparison morphism from {lean}`D` to the canonical descent datum on the base change
+$`\operatorname{descended}(D) \times_S S'` of the descended scheme, the map sending $`x` to the pair
+of its images under {lean}`D.toDescended` and {lean}`X.hom`. When it is an isomorphism, the descent
+datum {lean}`D` is effective with descended scheme {lean}`D.descended`. -/
 def toBaseChangeDescended : Hom D (baseChange p D.descended) where
   hom := Over.homMk (pullback.lift D.toDescended X.hom D.toDescended_hom) (pullback.lift_snd _ _ _)
   map_act := by
@@ -187,10 +212,10 @@ open Opposite
 
 omit [IsAffineHom p] [IsAffineHom X.hom] in
 variable {D} in
-/-- Over an open `U` of `S`, the equalizer sections of the function algebra of `X ⟶ S` are the
-functions on the inverse image of `U` which become invariant under the restriction
-`D.pullbackAlong U.ι` of `D` over `U`, once pulled back to its carrier
-`X ×_{S'} (U ×_S S') ≅ (X.hom ≫ p) ⁻¹ᵁ U`. -/
+/-- Over an open {lean}`U` of {lean}`S`, the equalizer sections of the function algebra of
+$`X \longrightarrow S` are the functions on the inverse image of {lean}`U` which become invariant
+under the restriction {lean}`D.pullbackAlong U.ι` of {lean}`D` over {lean}`U`, once pulled back to
+its carrier $`X \times_{S'} (U \times_S S')`, isomorphic to {lean}`(X.hom ≫ p) ⁻¹ᵁ U`. -/
 private theorem mem_equalizerSections_iff {U : S.Opens} {x : Γ(X.left, (X.hom ≫ p) ⁻¹ᵁ U)} :
     ((X.hom ≫ p).pushforwardStructureAlgebraSectionsRingEquiv U).symm x ∈
         CommMon.equalizerSections D.actAlgebraMap (sndAlgebraMap p X) U ↔
@@ -229,8 +254,9 @@ private theorem mem_equalizerSections_iff {U : S.Opens} {x : Γ(X.left, (X.hom �
       ((pullbackAlongActionComparison (p := p) U.ι X).appLE _ ⊤ _)).injective.eq_iff]
 
 omit [IsAffineHom p] [IsAffineHom X.hom] in
-/-- The equalizer sections over an open `U` of `S` are isomorphic to the invariant functions of
-the restriction of `D` over `U`, by pullback along `X ×_{S'} (U ×_S S') ⟶ X`. -/
+/-- The equalizer sections over an open {lean}`U` of {lean}`S` are isomorphic to the invariant
+functions of the restriction of {lean}`D` over {lean}`U`, by pullback along
+$`X \times_{S'} (U \times_S S') \longrightarrow X`. -/
 private noncomputable def equalizerSectionsEquiv (U : S.Opens) :
     (CommMon.equalizerSubalgebraPresheaf D.actAlgebraMap (sndAlgebraMap p X)).sections U ≃+*
       (D.pullbackAlong U.ι).invariants :=
@@ -245,8 +271,8 @@ private noncomputable def equalizerSectionsEquiv (U : S.Opens) :
       rwa [RingEquiv.symm_apply_apply, ← CommMon.equalizerSubalgebraPresheaf_sections] at h
 
 omit [IsAffineHom p] [IsAffineHom X.hom] in
-/-- The isomorphism `equalizerSectionsEquiv` is pullback of functions along the inclusion of the
-part of `X` over `U`. -/
+/-- The isomorphism {name}`equalizerSectionsEquiv` is pullback of functions along the inclusion of
+the part of {lean}`X` over {lean}`U`. -/
 private theorem coe_equalizerSectionsEquiv_apply (U : S.Opens)
     (x : (CommMon.equalizerSubalgebraPresheaf D.actAlgebraMap (sndAlgebraMap p X)).sections U) :
     (D.equalizerSectionsEquiv U x : Γ((pullbackAlongObj (p := p) U.ι X).left, ⊤)) =
@@ -257,23 +283,24 @@ private theorem coe_equalizerSectionsEquiv_apply (U : S.Opens)
 
 omit [IsAffineHom X.hom] in
 variable (p) in
-/-- Over an affine open `U` of `S`, the base change `U ×_S S'` is affine. -/
+/-- Over an affine open {lean}`U` of {lean}`S`, the base change $`U \times_S S'` is affine. -/
 private theorem isAffine_pullback_ι {U : S.Opens} (hU : IsAffineOpen U) :
     IsAffine (pullback U.ι p) :=
   have : IsAffine U := hU
   inferInstance
 
 variable (p X) in
-/-- Over an affine open `U` of `S`, the part `X ×_{S'} (U ×_S S')` of `X` over `U` is affine. -/
+/-- Over an affine open {lean}`U` of {lean}`S`, the part $`X \times_{S'} (U \times_S S')` of
+{lean}`X` over {lean}`U` is affine. -/
 private theorem isAffine_pullbackAlongObj_left {U : S.Opens} (hU : IsAffineOpen U) :
     IsAffine (pullbackAlongObj (p := p) U.ι X).left :=
   have := isAffine_pullback_ι p hU
   inferInstanceAs (IsAffine (pullback X.hom (pullback.snd U.ι p)))
 
-/-- Over an affine open `U` of `S`, effective descent for the restriction `D.pullbackAlong U.ι` of
-`D`, with its invariant functions replaced by the equalizer sections over `U`: the carrier
-`X ×_{S'} (U ×_S S')` is the base change of `Spec` of the equalizer sections along
-`U ×_S S' ⟶ U`. -/
+/-- Over an affine open {lean}`U` of {lean}`S`, effective descent for the restriction
+{lean}`D.pullbackAlong U.ι` of {lean}`D`, with its invariant functions replaced by the equalizer
+sections over {lean}`U`: the carrier $`X \times_{S'} (U \times_S S')` is the base change of
+{name}`Spec` of the equalizer sections along $`U \times_S S' \longrightarrow U`. -/
 private theorem isPullback_spec_equalizerSections [Flat p] {U : S.Opens} (hU : IsAffineOpen U) :
     IsPullback ((pullbackAlongObj (p := p) U.ι X).left.toSpecΓ ≫
         Spec.map (CommRingCat.ofHom (D.pullbackAlong U.ι).invariants.subtype) ≫
@@ -317,9 +344,10 @@ private theorem isPullback_spec_equalizerSections [Flat p] {U : S.Opens} (hU : I
     IsAffineOpen.isoSpec_inv, Scheme.Spec_map, Quiver.Hom.unop_op, Spec.map_comp, Category.assoc]
   rw [Scheme.Opens.topIso_hom, RingEquiv.toCommRingCatIso_hom, RingEquiv.toRingHom_eq_coe]
 
-/-- On the chart of the descended scheme over an affine open `U` of `S`, the quotient map
-`X ⟶ D.descended` restricted to `X ×_{S'} (U ×_S S')` is `Spec` of the inclusion of the
-equalizer sections, read as invariant functions of the restricted datum. -/
+/-- On the chart of the descended scheme over an affine open {lean}`U` of {lean}`S`, the quotient
+map from $`X` to {forward}`TauCeti.DescentDatum.descended` of $`D` restricted to
+$`X \times_{S'} (U \times_S S')` is {name}`Spec` of the inclusion of the equalizer sections, read as
+invariant functions of the restricted datum. -/
 private theorem toSpecΓ_comp_relativeSpecCover {U : S.Opens} (hU : IsAffineOpen U) :
     ((pullbackAlongObj (p := p) U.ι X).left.toSpecΓ ≫
         Spec.map (CommRingCat.ofHom (D.pullbackAlong U.ι).invariants.subtype) ≫
@@ -382,8 +410,9 @@ private theorem toSpecΓ_comp_relativeSpecCover {U : S.Opens} (hU : IsAffineOpen
   simp only [Category.assoc]
   rw [hk, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc, hring]
 
-/-- Over an affine open `U` of `S`, the restriction `X ×_{S'} (U ×_S S')` of `X` is the base
-change of the descended scheme along `U ×_S S' ⟶ S`, through the quotient map. -/
+/-- Over an affine open {lean}`U` of {lean}`S`, the restriction $`X \times_{S'} (U \times_S S')` of
+{lean}`X` is the base change of the descended scheme along $`U \times_S S' \longrightarrow S`,
+through the quotient map. -/
 private theorem isPullback_restrict [Flat p] {U : S.Opens} (hU : IsAffineOpen U) :
     IsPullback (pullback.fst X.hom (pullback.snd U.ι p) ≫ D.toDescended)
       (pullbackAlongObj (p := p) U.ι X).hom D.descended.hom (pullback.snd U.ι p ≫ p) := by
@@ -393,10 +422,11 @@ private theorem isPullback_restrict [Flat p] {U : S.Opens} (hU : IsAffineOpen U)
   have := (D.isPullback_spec_equalizerSections hU).paste_horiz hB.flip
   rwa [D.toSpecΓ_comp_relativeSpecCover hU, pullback.condition] at this
 
-/-- **Effective descent for affine morphisms.** If `p : S' ⟶ S` is affine and flat, the comparison
-from a descent datum `D` on a scheme `X` affine over `S'` to the canonical descent datum on the
-base change of the descended scheme `D.descended` is an isomorphism, over an arbitrary base `S`.
-So `D` is effective, with descended scheme `D.descended`. -/
+/-- *Effective descent for affine morphisms.* If $`p : S' \longrightarrow S` is affine and flat, the
+comparison from a descent datum {lean}`D` on a scheme {lean}`X` affine over {lean}`S'` to the
+canonical descent datum on the base change of the descended scheme {lean}`D.descended` is an
+isomorphism, over an arbitrary base {lean}`S`. So {lean}`D` is effective, with descended scheme
+{lean}`D.descended`. -/
 instance isIso_toBaseChangeDescended_hom [Flat p] : IsIso D.toBaseChangeDescended.hom := by
   suffices IsIso ((Over.forget S').map D.toBaseChangeDescended.hom) from
     isIso_of_reflects_iso _ (Over.forget S')
@@ -424,9 +454,11 @@ instance isIso_toBaseChangeDescended_hom [Flat p] : IsIso D.toBaseChangeDescende
   have : IsIso g := by rw [hg]; infer_instance
   exact hsq.isoPullback_inv_snd ▸ inferInstanceAs (IsIso (hsq.isoPullback.inv ≫ g))
 
-/-- If `p : S' ⟶ S` is affine and flat, `X` is the base change of the descended scheme: the
-square formed by the quotient map `D.toDescended : X ⟶ D.descended`, the structure morphisms
-`X ⟶ S'` and `D.descended ⟶ S`, and `p` is cartesian. -/
+/-- If $`p : S' \longrightarrow S` is affine and flat, {lean}`X` is the base change of the descended
+scheme: the square formed by the quotient map {forward}`TauCeti.DescentDatum.toDescended` of $`D`,
+from $`X` to {forward}`TauCeti.DescentDatum.descended` of $`D`, the structure morphisms
+$`X \longrightarrow S'` and $`\operatorname{descended}(D) \longrightarrow S`, and {lean}`p` is
+cartesian. -/
 theorem isPullback_toDescended [Flat p] : IsPullback D.toDescended X.hom D.descended.hom p := by
   have : IsIso D.toBaseChangeDescended.hom.left :=
     (Over.forget S').map_isIso D.toBaseChangeDescended.hom

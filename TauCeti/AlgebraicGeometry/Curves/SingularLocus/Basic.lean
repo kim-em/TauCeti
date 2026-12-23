@@ -12,49 +12,58 @@ public import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Pullback
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.StandardSmooth
 public import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.PureRelativeDimension
 public import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative singular locus
 
-Let `X` be flat and locally of finite presentation over a commutative ring `R`, with every
-nonempty fibre pure of dimension one. The sheaf of relative differentials `Ω_{X/R}` is
+Let $`X` be flat and locally of finite presentation over a commutative ring $`R`, with every
+nonempty fibre pure of dimension one. The sheaf of relative differentials $`\Omega_{X/R}` is
 quasi-coherent, and its sections over every affine open are finitely generated, so it has Fitting
-ideal sheaves. The **relative singular locus** `Sing(X/R)` is the closed subscheme of `X` cut out
-by the first Fitting ideal sheaf `Fitt₁(Ω_{X/R})`.
+ideal sheaves. The *relative singular locus* $`\operatorname{Sing}(X/R)` is the closed subscheme of
+$`X` cut out by the first Fitting ideal sheaf $`\operatorname{Fitt}_1(\Omega_{X/R})`.
 
-Over an affine open `U` its ideal is the first Fitting ideal of the module of Kähler differentials
-`Ω[Γ(X, U)⁄R]`, and a point `x` lies in `Sing(X/R)` exactly when the fibre `Ω_{X/R} ⊗ κ(x)` has
-dimension at least two, that is, when `Ω_{X/R}` needs at least two generators near `x`. For a
-family of curves this is the closed subscheme in terms of which the Stacks Project defines
-families of nodal curves.
+Over an affine open $`U` its ideal is the first Fitting ideal of the module of Kähler differentials
+$`\Omega_{\Gamma(X, U)/R}`, and a point $`x` lies in $`\operatorname{Sing}(X/R)` exactly when the
+fibre $`\Omega_{X/R} \otimes \kappa(x)` has dimension at least two, that is, when $`\Omega_{X/R}`
+needs at least two generators near $`x`. For a family of curves this is the closed subscheme in
+terms of which the Stacks Project defines families of nodal curves.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.singularLocus R X`: the ideal sheaf `Fitt₁(Ω_{X/R})` of the relative
-  singular locus; its closed subscheme is `(X.singularLocus R).subscheme`.
+* {forward}`AlgebraicGeometry.Scheme.singularLocus` applied to $`R` and $`X`: the ideal sheaf
+  $`\operatorname{Fitt}_1(\Omega_{X/R})` of the relative singular locus; its closed subscheme is
+  {name}`AlgebraicGeometry.Scheme.IdealSheafData.subscheme` of
+  {forward}`AlgebraicGeometry.Scheme.singularLocus` applied to $`R` and $`X`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.singularLocus_ideal`: over an affine open `U`, the ideal of the
-  singular locus is the first Fitting ideal of `Ω[Γ(X, U)⁄R]`.
-* `AlgebraicGeometry.Scheme.mem_support_singularLocus_iff`: a point `x` of an affine open `U` lies
-  in the singular locus exactly when `1 < dim_{κ(x)} κ(x) ⊗ Ω[Γ(X, U)⁄R]`.
-* `AlgebraicGeometry.Scheme.singularLocus_ideal_top_Spec`: on `Spec A`, the ideal of global
-  sections is the image of the first Fitting ideal of `Ω[A⁄R]`.
-* `AlgebraicGeometry.Scheme.singularLocus_eq_top`: a smooth relative curve, smooth of relative
-  dimension one over `Spec R`, has empty singular locus: there `Ω_{X/R}` is locally free of rank
-  one, so its first Fitting ideal sheaf is the unit ideal sheaf.
-* `AlgebraicGeometry.Scheme.singularLocus_eq_comap_of_isPullback`: the formation of the singular
-  locus commutes with base change along `Spec R' → Spec R`: if `X'` is the base change of `X`,
-  then `Sing(X'/R')` is the inverse image of `Sing(X/R)`.
-* `AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι`: the same for the closed
-  subschemes, `Sing(X'/R') = Sing(X/R) ×_X X'`.
+* {forward}`AlgebraicGeometry.Scheme.singularLocus_ideal`: over an affine open $`U`, the ideal of
+  the singular locus is the first Fitting ideal of $`\Omega_{\Gamma(X, U)/R}`.
+* {forward}`AlgebraicGeometry.Scheme.mem_support_singularLocus_iff`: a point $`x` of an affine open
+  $`U` lies in the singular locus exactly when
+  $`1 < \dim_{\kappa(x)} \kappa(x) \otimes \Omega_{\Gamma(X, U)/R}`.
+* {forward}`AlgebraicGeometry.Scheme.singularLocus_ideal_top_Spec`: on $`\operatorname{Spec} A`, the
+  ideal of global sections is the image of the first Fitting ideal of $`\Omega_{A/R}`.
+* {forward}`AlgebraicGeometry.Scheme.singularLocus_eq_top`: a smooth relative curve, smooth of
+  relative dimension one over $`\operatorname{Spec} R`, has empty singular locus: there
+  $`\Omega_{X/R}` is locally free of rank one, so its first Fitting ideal sheaf is the unit ideal
+  sheaf.
+* {forward}`AlgebraicGeometry.Scheme.singularLocus_eq_comap_of_isPullback`: the formation of the
+  singular locus commutes with base change along
+  $`\operatorname{Spec} R' \to \operatorname{Spec} R`: if $`X'` is the base change of $`X`, then
+  $`\operatorname{Sing}(X'/R')` is the inverse image of $`\operatorname{Sing}(X/R)`.
+* {forward}`AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι`: the same for the closed
+  subschemes, $`\operatorname{Sing}(X'/R') = \operatorname{Sing}(X/R) \times_X X'`.
 
 Restriction to open subschemes, and more generally to étale neighbourhoods, is
-`AlgebraicGeometry.Scheme.singularLocus_eq_comap_of_etale`. Together with base change, it lets
-the affine-base singular loci agree on affine overlaps and identifies the singular subscheme after
-extending the ground ring. It is therefore the local input for gluing the relative singular locus
-over a general base and for transporting that locus under base change.
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.SingularLocus.Etale")}`AlgebraicGeometry.Scheme.singularLocus_eq_comap_of_etale`.
+Together with base change, it lets the affine-base singular loci agree on affine overlaps and
+identifies the singular subscheme after extending the ground ring. It is therefore the local input
+for gluing the relative singular locus over a general base and for transporting that locus under
+base change.
 
 ## References
 
@@ -79,11 +88,11 @@ noncomputable section
 
 variable (R : Type u) [CommRing R] (X : Scheme.{u}) [X.Over (Spec (.of R))]
 
-/-- The **relative singular locus** of a flat, locally finitely presented scheme `X` of pure
-relative dimension one over `Spec R`, as an ideal sheaf: the first Fitting ideal sheaf
-`Fitt₁(Ω_{X/R})` of the sheaf of relative differentials. Its support is the set of points at which
-the fibre of `Ω_{X/R}` has dimension at least two
-(`AlgebraicGeometry.Scheme.mem_support_singularLocus_iff`). -/
+/-- The *relative singular locus* of a flat, locally finitely presented scheme {lean}`X` of pure
+relative dimension one over $`\operatorname{Spec} R`, as an ideal sheaf: the first Fitting ideal
+sheaf $`\operatorname{Fitt}_1(\Omega_{X/R})` of the sheaf of relative differentials. Its support is
+the set of points at which the fibre of $`\Omega_{X/R}` has dimension at least two
+({forward}`AlgebraicGeometry.Scheme.mem_support_singularLocus_iff`). -/
 def _root_.AlgebraicGeometry.Scheme.singularLocus
     [_hflat : Flat (X ↘ Spec (.of R))]
     [_hfinite : LocallyOfFinitePresentation (X ↘ Spec (.of R))]
@@ -99,8 +108,8 @@ theorem _root_.AlgebraicGeometry.Scheme.singularLocus_def :
     X.singularLocus R = (X.relativeDifferentials R).fittingIdeal (fun _ ↦ inferInstance) 1 :=
   (rfl)
 
-/-- Over an affine open `U`, the ideal of the singular locus is the first Fitting ideal of the
-module of Kähler differentials `Ω[Γ(X, U)⁄R]`. -/
+/-- Over an affine open {lean}`U`, the ideal of the singular locus is the first Fitting ideal of the
+module of Kähler differentials $`\Omega_{\Gamma(X, U)/R}`. -/
 theorem _root_.AlgebraicGeometry.Scheme.singularLocus_ideal (U : X.affineOpens) :
     letI : Algebra R Γ(X, U) :=
       ((X.baseRingToStructurePresheaf R).app (op U.val)).hom.toAlgebra
@@ -112,9 +121,9 @@ theorem _root_.AlgebraicGeometry.Scheme.singularLocus_ideal (U : X.affineOpens) 
   rw [Scheme.singularLocus_def, Scheme.Modules.fittingIdeal_ideal]
   exact (fittingIdeal_congr (relativeDifferentialsSectionsEquiv R X U) 1).symm
 
-/-- **The support of the singular locus.** A point `x` of an affine open `U` lies in the singular
-locus exactly when the fibre `κ(x) ⊗ Ω[Γ(X, U)⁄R]` of the relative differentials at `x` has
-dimension greater than one. -/
+/-- *The support of the singular locus.* A point {lean}`x` of an affine open {lean}`U` lies in the
+singular locus exactly when the fibre $`\kappa(x) \otimes \Omega_{\Gamma(X, U)/R}` of the relative
+differentials at {lean}`x` has dimension greater than one. -/
 theorem _root_.AlgebraicGeometry.Scheme.mem_support_singularLocus_iff {x : X}
     {U : X.affineOpens} (hx : x ∈ U.val) :
     x ∈ (X.singularLocus R).support ↔
@@ -128,8 +137,9 @@ theorem _root_.AlgebraicGeometry.Scheme.mem_support_singularLocus_iff {x : X}
   rw [Scheme.singularLocus_def, Scheme.Modules.mem_support_fittingIdeal_iff _ _ hx,
     ((relativeDifferentialsSectionsEquiv R X U).baseChange Γ(X, U) _ _ _).finrank_eq]
 
-/-- On an affine scheme `Spec A` of finite type over `R`, the ideal of global sections of the
-singular locus is the image of the first Fitting ideal of `Ω[A⁄R]` under `A ≅ Γ(Spec A, ⊤)`. -/
+/-- On an affine scheme {lean}`Spec A` of finite type over {lean}`R`, the ideal of global sections
+of the singular locus is the image of the first Fitting ideal of {lean}`Ω[A⁄R]` under
+{lean}`A ≅ Γ(Spec A, ⊤)`. -/
 theorem _root_.AlgebraicGeometry.Scheme.singularLocus_ideal_top_Spec (A : CommRingCat.{u})
     [Algebra R A] [Algebra.FiniteType R A]
     [Flat (Spec A ↘ Spec (.of R))]
@@ -157,9 +167,9 @@ theorem _root_.AlgebraicGeometry.Scheme.singularLocus_ideal_top_Spec (A : CommRi
   exact (KaehlerDifferential.isBaseChange_of_formallyEtale R A Γ(Spec A, ⊤)).fittingIdeal_eq_map 1
 
 variable {R X} in
-/-- At a point `x` of an affine open `W` whose ring of functions is standard smooth of relative
-dimension one over `R`, the fibre of `Ω_{X/R}` is one-dimensional, so `x` does not lie in the
-singular locus. -/
+/-- At a point {lean}`x` of an affine open {lean}`W` whose ring of functions is standard smooth of
+relative dimension one over {lean}`R`, the fibre of $`\Omega_{X/R}` is one-dimensional, so {lean}`x`
+does not lie in the singular locus. -/
 private theorem notMem_support_singularLocus_of_isStandardSmooth {x : X} {W : X.affineOpens}
     (hxW : x ∈ W.val)
     (hW : ((X.baseRingToStructurePresheaf R).app (op W.val)).hom.IsStandardSmoothOfRelativeDimension
@@ -184,9 +194,9 @@ section Smooth
 
 variable (R : Type u) [CommRing R] (X : Scheme.{u}) [X.Over (Spec (.of R))]
 
-/-- **A smooth relative curve has empty singular locus.** If `X` is smooth of relative dimension
-one over `Spec R`, then the first Fitting ideal sheaf of `Ω_{X/R}` is the unit ideal sheaf, since
-`Ω_{X/R}` is locally free of rank one. -/
+/-- *A smooth relative curve has empty singular locus.* If {lean}`X` is smooth of relative dimension
+one over $`\operatorname{Spec} R`, then the first Fitting ideal sheaf of $`\Omega_{X/R}` is the unit
+ideal sheaf, since $`\Omega_{X/R}` is locally free of rank one. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.Scheme.singularLocus_eq_top
     [SmoothOfRelativeDimension 1 (X ↘ Spec (.of R))] :
@@ -209,10 +219,11 @@ variable [Flat (X ↘ Spec (.of R))] [LocallyOfFinitePresentation (X ↘ Spec (.
   [Flat (X' ↘ Spec (.of R'))] [LocallyOfFinitePresentation (X' ↘ Spec (.of R'))]
   [PureRelativeDimension 1 (X' ↘ Spec (.of R'))]
 
-/-- **The singular locus commutes with base change.** If `X'` is the base change of `X` along
-`Spec R' → Spec R`, with projection `g : X' ⟶ X`, then the singular locus of `X'` over `R'` is the
-inverse image under `g` of the singular locus of `X` over `R`. For the closed subschemes, see
-`AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι`. -/
+/-- *The singular locus commutes with base change.* If {lean}`X'` is the base change of {lean}`X`
+along $`\operatorname{Spec} R' \to \operatorname{Spec} R`, with projection
+$`g : X' \longrightarrow X`, then the singular locus of {lean}`X'` over {lean}`R'` is the inverse
+image under {lean}`g` of the singular locus of {lean}`X` over {lean}`R`. For the closed subschemes,
+see {forward}`AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι`. -/
 theorem _root_.AlgebraicGeometry.Scheme.singularLocus_eq_comap_of_isPullback
     (H : IsPullback g (X' ↘ Spec (.of R')) (X ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R R')))) :
@@ -239,10 +250,12 @@ theorem _root_.AlgebraicGeometry.Scheme.singularLocus_eq_comap_of_isPullback
     Scheme.singularLocus_ideal, Scheme.singularLocus_ideal,
     Scheme.fittingIdeal_kaehlerDifferential_preimage_eq_map H (hU x) 1]
 
-/-- **The singular subscheme commutes with base change.** If `X'` is the base change of `X` along
-`Spec R' → Spec R`, with projection `g : X' ⟶ X`, then `Sing(X'/R')` is the base change
-`Sing(X/R) ×_X X'` of the closed subscheme `Sing(X/R)`, and hence the base change of `Sing(X/R)`
-along `Spec R' → Spec R`. -/
+/-- *The singular subscheme commutes with base change.* If {lean}`X'` is the base change of
+{lean}`X` along $`\operatorname{Spec} R' \to \operatorname{Spec} R`, with projection
+$`g : X' \longrightarrow X`, then $`\operatorname{Sing}(X'/R')` is the base change
+$`\operatorname{Sing}(X/R) \times_X X'` of the closed subscheme $`\operatorname{Sing}(X/R)`, and
+hence the base change of $`\operatorname{Sing}(X/R)` along
+$`\operatorname{Spec} R' \to \operatorname{Spec} R`. -/
 theorem _root_.AlgebraicGeometry.Scheme.isPullback_singularLocus_subschemeι
     (H : IsPullback g (X' ↘ Spec (.of R')) (X ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R R')))) :

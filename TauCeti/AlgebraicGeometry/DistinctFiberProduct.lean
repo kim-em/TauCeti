@@ -18,28 +18,36 @@ import TauCeti.AlgebraicGeometry.Limits.Coproduct.Basic
 import TauCeti.AlgebraicGeometry.Limits.WidePullback
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Equalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schemes of ordered tuples of distinct branches
 
-Given a separated morphism `ν : Y ⟶ X` and a finite index type `J`,
-`TauCeti.AlgebraicGeometry.distinctFiberProduct ν J` is the open subscheme of
-`sectionTupleScheme ν J = Y ×_X ⋯ ×_X Y` obtained by removing all partial diagonals `Δ_{i, j}`
-(`i ≠ j`), constructing `\tilde{D}_m` (Deligne, *Théorie de Hodge II*, (3.1.4)) for `J = Fin m`.
+Given a separated morphism $`\nu : Y \longrightarrow X` and a finite index type $`J`,
+$`\operatorname{distinctFiberProduct}(\nu, J)` is the open subscheme of
+$`\operatorname{sectionTupleScheme}(\nu, J) = Y \times_X \cdots \times_X Y` obtained by removing all
+partial diagonals $`\Delta_{i, j}` ($`i \ne j`), constructing $`\tilde{D}_m` (Deligne, _Théorie de
+Hodge II_, (3.1.4)) for {forward_lean}`J = Fin m`.
 
 ## Main results
 
-* `distinctFiberProduct.map` forgets factors along an injection. The forgetful and structure
-  maps are finite and unramified when `ν` is finite and unramified.
-* `distinctFiberProductIsoOfEquiv` and `distinctFiberProductPermIso` reindex and permute the
-  factors, with freeness on scheme-valued points expressed by
-  `isEmpty_equalizer_distinctFiberProductPermIso`.
-* `distinctFiberProductSigmaIso` decomposes the tuples for a coproduct of universally injective
-  (hence separated) morphisms into a coproduct of fibre products indexed by injections.
+* {forward (full := TauCeti.AlgebraicGeometry.distinctFiberProduct.map)}`distinctFiberProduct.map`
+  forgets factors along an injection. The forgetful and structure maps are finite and unramified
+  when $`\nu` is finite and unramified.
+* {forward (full := TauCeti.AlgebraicGeometry.distinctFiberProductIsoOfEquiv)}`distinctFiberProductIsoOfEquiv`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.distinctFiberProductPermIso)}`distinctFiberProductPermIso`
+  reindex and permute the factors, with freeness on scheme-valued points expressed by
+  {forward (full := TauCeti.AlgebraicGeometry.isEmpty_equalizer_distinctFiberProductPermIso)}`isEmpty_equalizer_distinctFiberProductPermIso`.
+* {forward (full := TauCeti.AlgebraicGeometry.distinctFiberProductSigmaIso)}`distinctFiberProductSigmaIso`
+  decomposes the tuples for a coproduct of universally injective (hence separated) morphisms into a
+  coproduct of fibre products indexed by injections.
 
 ## References
 
-* P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), (3.1.4).
+* P. Deligne, _Théorie de Hodge II_, Publ. Math. IHÉS 40 (1971), (3.1.4).
 -/
 
 public section
@@ -54,7 +62,7 @@ section DistinctLocus
 
 variable {X Y : Scheme.{u}} (ν : Y ⟶ X) (J : Type) [Finite J]
 
-/-- The `(i, j)`-partial diagonal in `sectionTupleScheme ν J`. -/
+/-- The $`(i, j)`-partial diagonal in {lean}`sectionTupleScheme ν J`. -/
 noncomputable def partialDiagonalSet (i j : J) : Set (sectionTupleScheme ν J) :=
   sectionTuplePair ν J i j ⁻¹' Set.range (pullback.diagonal ν)
 
@@ -63,13 +71,13 @@ theorem mem_partialDiagonalSet_iff (i j : J) (x : sectionTupleScheme ν J) :
     x ∈ partialDiagonalSet ν J i j ↔
       sectionTuplePair ν J i j x ∈ Set.range (pullback.diagonal ν) := Iff.rfl
 
-/-- Each partial diagonal is closed when `ν` is separated. -/
+/-- Each partial diagonal is closed when {lean}`ν` is separated. -/
 theorem isClosed_partialDiagonalSet [IsSeparated ν] (i j : J) :
     IsClosed (partialDiagonalSet ν J i j) :=
   (pullback.diagonal ν).isClosedEmbedding.isClosed_range.preimage
     (sectionTuplePair ν J i j).continuous
 
-/-- Each partial diagonal is open when the diagonal of `ν` is an open immersion. -/
+/-- Each partial diagonal is open when the diagonal of {lean}`ν` is an open immersion. -/
 theorem isOpen_partialDiagonalSet [IsOpenImmersion (pullback.diagonal ν)] (i j : J) :
     IsOpen (partialDiagonalSet ν J i j) :=
   (pullback.diagonal ν).isOpenEmbedding.isOpen_range.preimage
@@ -77,7 +85,7 @@ theorem isOpen_partialDiagonalSet [IsOpenImmersion (pullback.diagonal ν)] (i j 
 
 variable [IsSeparated ν]
 
-/-- The open locus in `sectionTupleScheme ν J` avoiding all partial diagonals `i ≠ j`. -/
+/-- The open locus in {lean}`sectionTupleScheme ν J` avoiding all partial diagonals $`i \ne j`. -/
 noncomputable def distinctLocus : (sectionTupleScheme ν J).Opens where
   carrier := ⋂ (i : J) (j : J) (_ : i ≠ j), (partialDiagonalSet ν J i j)ᶜ
   is_open' := isOpen_iInter_of_finite fun i ↦ isOpen_iInter_of_finite fun j ↦
@@ -88,16 +96,18 @@ theorem mem_distinctLocus_iff (x : sectionTupleScheme ν J) :
     x ∈ distinctLocus ν J ↔ ∀ i j : J, i ≠ j → x ∉ partialDiagonalSet ν J i j := by
   simp [distinctLocus]
 
-/-- When `ν` has an open diagonal, `distinctLocus ν J` is closed in `sectionTupleScheme ν J`. -/
+/-- When {lean}`ν` has an open diagonal, {lean}`distinctLocus ν J` is closed in
+{lean}`sectionTupleScheme ν J`. -/
 theorem isClosed_distinctLocus [IsOpenImmersion (pullback.diagonal ν)] :
     IsClosed (distinctLocus ν J : Set (sectionTupleScheme ν J)) :=
   isClosed_iInter fun _ ↦ isClosed_iInter fun _ ↦ isClosed_iInter fun _ ↦
     (isOpen_partialDiagonalSet ν J _ _).isClosed_compl
 
-/-- **The scheme of ordered `J`-tuples of distinct branches** over `ν : Y ⟶ X`. -/
+/-- *The scheme of ordered {lean}`J`-tuples of distinct branches* over $`\nu : Y \longrightarrow X`.
+-/
 noncomputable abbrev distinctFiberProduct : Scheme.{u} := (distinctLocus ν J).toScheme
 
-/-- The canonical open immersion `distinctFiberProduct ν J ⟶ sectionTupleScheme ν J`. -/
+/-- The canonical open immersion {lean}`distinctFiberProduct ν J ⟶ sectionTupleScheme ν J`. -/
 noncomputable abbrev distinctFiberProduct.toTuple :
     distinctFiberProduct ν J ⟶ sectionTupleScheme ν J := (distinctLocus ν J).ι
 
@@ -113,11 +123,11 @@ theorem distinctFiberProduct.toTuple_apply_mem_distinctLocus (x : distinctFiberP
     distinctFiberProduct.toTuple ν J x ∈ distinctLocus ν J := by
   rw [← SetLike.mem_coe, ← Scheme.Opens.range_ι]; exact ⟨x, rfl⟩
 
-/-- The structure morphism `distinctFiberProduct ν J ⟶ X`. -/
+/-- The structure morphism {lean}`distinctFiberProduct ν J ⟶ X`. -/
 noncomputable def distinctFiberProduct.base : distinctFiberProduct ν J ⟶ X :=
   distinctFiberProduct.toTuple ν J ≫ WidePullback.base _
 
-/-- The `j`-th projection `distinctFiberProduct ν J ⟶ Y`. -/
+/-- The {lean}`j`-th projection {lean}`distinctFiberProduct ν J ⟶ Y`. -/
 noncomputable def distinctFiberProduct.π (j : J) : distinctFiberProduct ν J ⟶ Y :=
   distinctFiberProduct.toTuple ν J ≫ WidePullback.π _ j
 
@@ -144,7 +154,8 @@ theorem distinctFiberProduct.toTuple_sectionTuplePair (i j : J) :
         ((distinctFiberProduct.π_comp ν J i).trans (distinctFiberProduct.π_comp ν J j).symm) := by
   ext1 <;> simp
 
-/-- Two morphisms into `distinctFiberProduct ν J` agree if they agree on the base and factors. -/
+/-- Two morphisms into {lean}`distinctFiberProduct ν J` agree if they agree on the base and factors.
+-/
 @[ext]
 theorem distinctFiberProduct.hom_ext {T : Scheme.{u}} {f g : T ⟶ distinctFiberProduct ν J}
     (hb : f ≫ distinctFiberProduct.base ν J = g ≫ distinctFiberProduct.base ν J)
@@ -159,7 +170,8 @@ section Lift
 variable {T : Scheme.{u}} (b : T ⟶ X) (y : J → (T ⟶ Y)) (hb : ∀ j : J, y j ≫ ν = b)
   (hsep : Set.range (WidePullback.lift b y hb) ⊆ (distinctLocus ν J : Set _))
 
-/-- Lift a `T`-point of `sectionTupleScheme ν J` landing in `distinctLocus ν J`. -/
+/-- Lift a {lean}`T`-point of {lean}`sectionTupleScheme ν J` landing in {lean}`distinctLocus ν J`.
+-/
 noncomputable def distinctFiberProduct.lift : T ⟶ distinctFiberProduct ν J :=
   IsOpenImmersion.lift (distinctLocus ν J).ι (WidePullback.lift b y hb)
     ((distinctLocus ν J).range_ι.symm ▸ hsep)
@@ -181,7 +193,8 @@ theorem distinctFiberProduct.lift_π (j : J) :
 
 end Lift
 
-/-- A morphism into `distinctFiberProduct ν J` equalizing distinct coordinates has empty source. -/
+/-- A morphism into {lean}`distinctFiberProduct ν J` equalizing distinct coordinates has empty
+source. -/
 theorem distinctFiberProduct.isEmpty_of_comp_π_eq {T : Scheme.{u}}
     (f : T ⟶ distinctFiberProduct ν J) {i j : J} (hij : i ≠ j)
     (heq : f ≫ distinctFiberProduct.π ν J i = f ≫ distinctFiberProduct.π ν J j) : IsEmpty T := by
@@ -196,8 +209,8 @@ theorem distinctFiberProduct.isEmpty_of_comp_π_eq {T : Scheme.{u}}
   have hpt := congrArg (fun k ↦ k t) hfac
   simpa only [Scheme.Hom.comp_apply] using hpt.symm
 
-/-- A `T`-point of `sectionTupleScheme ν J` lands in `distinctLocus ν J` if and only if
-the equalizer of any two distinct coordinates is empty. -/
+/-- A {lean}`T`-point of {lean}`sectionTupleScheme ν J` lands in {lean}`distinctLocus ν J` if and
+only if the equalizer of any two distinct coordinates is empty. -/
 theorem range_lift_subset_distinctLocus_iff {T : Scheme.{u}} (b : T ⟶ X) (y : J → (T ⟶ Y))
     (hb : ∀ j : J, y j ≫ ν = b) :
     Set.range (WidePullback.lift b y hb) ⊆ (distinctLocus ν J : Set _) ↔
@@ -220,7 +233,7 @@ theorem range_lift_subset_distinctLocus_iff {T : Scheme.{u}} (b : T ⟶ X) (y : 
     have hp := isPullback_equalizer_diagonal ν ((hb i).trans (hb j).symm)
     exact (hempty i j hij).false (hp.isoPullback.inv w)
 
-/-- If `Y` is empty and `J` is nonempty, `distinctFiberProduct ν J` is empty. -/
+/-- If {lean}`Y` is empty and {lean}`J` is nonempty, {lean}`distinctFiberProduct ν J` is empty. -/
 theorem isEmpty_distinctFiberProduct_of_isEmpty [IsEmpty Y] [Nonempty J] :
     IsEmpty (distinctFiberProduct ν J) :=
   Function.isEmpty (distinctFiberProduct.π ν J (Classical.arbitrary J))
@@ -236,7 +249,8 @@ private theorem range_lift_subset_distinctLocus [Subsingleton J] {T : Scheme.{u}
     Set.range (WidePullback.lift b y hb) ⊆ (distinctLocus ν J : Set _) :=
   fun x _ ↦ (mem_distinctLocus_iff ν J x).mpr fun i j hij ↦ (hij (Subsingleton.elim i j)).elim
 
-/-- For an empty index type, `distinctFiberProduct ν J` is isomorphic to the base `X`. -/
+/-- For an empty index type, {lean}`distinctFiberProduct ν J` is isomorphic to the base {lean}`X`.
+-/
 noncomputable def distinctFiberProductEmptyIso [IsEmpty J] : distinctFiberProduct ν J ≅ X where
   hom := distinctFiberProduct.base ν J
   inv := distinctFiberProduct.lift ν J (𝟙 X) (fun j ↦ IsEmpty.elim ‹_› j)
@@ -257,7 +271,7 @@ theorem distinctFiberProductEmptyIso_inv_base [IsEmpty J] :
     (distinctFiberProductEmptyIso ν J).inv ≫ distinctFiberProduct.base ν J = 𝟙 X :=
   (distinctFiberProductEmptyIso ν J).inv_hom_id
 
-/-- For a singleton index type, `distinctFiberProduct ν J` is isomorphic to `Y`. -/
+/-- For a singleton index type, {lean}`distinctFiberProduct ν J` is isomorphic to {lean}`Y`. -/
 noncomputable def distinctFiberProductUniqueIso [Unique J] : distinctFiberProduct ν J ≅ Y where
   hom := distinctFiberProduct.π ν J default
   inv := distinctFiberProduct.lift ν J ν (fun _ ↦ 𝟙 Y) (fun _ ↦ Category.id_comp ν)
@@ -294,7 +308,7 @@ variable {X Y : Scheme.{u}} (ν : Y ⟶ X) {J J' J'' : Type} [Finite J] [Finite 
 
 variable [IsSeparated ν]
 
-/-- Forgetting branches along an injection `e : J' ↪ J`. -/
+/-- Forgetting branches along an injection $`e : J' \hookrightarrow J`. -/
 noncomputable def distinctFiberProduct.map (e : J' ↪ J) :
     distinctFiberProduct ν J ⟶ distinctFiberProduct ν J' :=
   IsOpenImmersion.lift (distinctLocus ν J').ι
@@ -336,7 +350,8 @@ theorem distinctFiberProduct.map_comp (e : J' ↪ J) (e' : J'' ↪ J') :
     distinctFiberProduct.map ν e ≫ distinctFiberProduct.map ν e' =
       distinctFiberProduct.map ν (e'.trans e) := by ext1 <;> simp
 
-/-- Reindexing the factors of `distinctFiberProduct ν` along an equivalence `e : J' ≃ J`. -/
+/-- Reindexing the factors of {lean}`distinctFiberProduct ν` along an equivalence
+$`e : J' \simeq J`. -/
 noncomputable def distinctFiberProductIsoOfEquiv (e : J' ≃ J) :
     distinctFiberProduct ν J ≅ distinctFiberProduct ν J' where
   hom := distinctFiberProduct.map ν e.toEmbedding
@@ -354,18 +369,18 @@ theorem distinctFiberProductIsoOfEquiv_inv (e : J' ≃ J) :
     (distinctFiberProductIsoOfEquiv ν e).inv = distinctFiberProduct.map ν e.symm.toEmbedding :=
   (rfl)
 
-/-- The automorphism of `distinctFiberProduct ν J` associated to `σ : Equiv.Perm J`. -/
+/-- The automorphism of {lean}`distinctFiberProduct ν J` associated to {lean}`σ : Equiv.Perm J`. -/
 noncomputable def distinctFiberProductPermIso (σ : Equiv.Perm J) :
     distinctFiberProduct ν J ≅ distinctFiberProduct ν J :=
   distinctFiberProductIsoOfEquiv ν σ.symm
 
-/-- The automorphism `distinctFiberProductPermIso ν σ` is reindexing along `σ.symm`. This is not a
-simp lemma: simp keeps the automorphism and evaluates its projections instead. -/
+/-- The automorphism {lean}`distinctFiberProductPermIso ν σ` is reindexing along {lean}`σ.symm`.
+This is not a simp lemma: simp keeps the automorphism and evaluates its projections instead. -/
 theorem distinctFiberProductPermIso_hom (σ : Equiv.Perm J) :
     (distinctFiberProductPermIso ν σ).hom = distinctFiberProduct.map ν σ.symm.toEmbedding :=
   (rfl)
 
-/-- The inverse of `distinctFiberProductPermIso ν σ` is reindexing along `σ`. -/
+/-- The inverse of {lean}`distinctFiberProductPermIso ν σ` is reindexing along {lean}`σ`. -/
 theorem distinctFiberProductPermIso_inv (σ : Equiv.Perm J) :
     (distinctFiberProductPermIso ν σ).inv = distinctFiberProduct.map ν σ.toEmbedding :=
   (rfl)
@@ -403,7 +418,8 @@ theorem distinctFiberProductPermIso_mul (σ τ : Equiv.Perm J) :
   apply Iso.ext
   ext1 <;> simp [Equiv.Perm.mul_def]
 
-/-- Non-identity permutations have empty equalizer with the identity on `distinctFiberProduct`. -/
+/-- Non-identity permutations have empty equalizer with the identity on
+{name}`distinctFiberProduct`. -/
 theorem isEmpty_equalizer_distinctFiberProductPermIso {σ : Equiv.Perm J} (hσ : σ ≠ 1) :
     IsEmpty ↑(equalizer (distinctFiberProductPermIso ν σ).hom
       (𝟙 (distinctFiberProduct ν J))) := by
@@ -413,7 +429,8 @@ theorem isEmpty_equalizer_distinctFiberProductPermIso {σ : Equiv.Perm J} (hσ :
   simpa using (equalizer.condition (distinctFiberProductPermIso ν σ).hom (𝟙 _) =≫
     distinctFiberProduct.π ν J (σ j)).symm
 
-/-- No `T`-point of `distinctFiberProduct ν J` with nonempty `T` is fixed by `σ ≠ 1`. -/
+/-- No {lean}`T`-point of {lean}`distinctFiberProduct ν J` with nonempty {lean}`T` is fixed by
+$`\sigma \ne 1`. -/
 theorem eq_one_of_comp_distinctFiberProductPermIso_eq {T : Scheme.{u}} [Nonempty T]
     {f : T ⟶ distinctFiberProduct ν J} {σ : Equiv.Perm J}
     (h : f ≫ (distinctFiberProductPermIso ν σ).hom = f) : σ = 1 := by
@@ -428,8 +445,8 @@ section MorphismProperties
 variable {X Y : Scheme.{u}} (ν : Y ⟶ X)
 
 /-- A multiplicative morphism property stable under base change passes to every forgetful map
-`distinctFiberProduct.map ν e` once `ν` and the open immersion
-`distinctFiberProduct.toTuple ν J` have it. -/
+{lean}`distinctFiberProduct.map ν e` once {lean}`ν` and the open immersion
+{lean}`distinctFiberProduct.toTuple ν J` have it. -/
 theorem distinctFiberProduct.map_mem [IsSeparated ν] {J J' : Type} [Finite J] [Finite J']
     (P : MorphismProperty Scheme.{u}) [P.IsMultiplicative] [P.IsStableUnderBaseChange]
     (hν : P ν) (hι : P (distinctFiberProduct.toTuple ν J)) (e : J' ↪ J) :
@@ -440,8 +457,8 @@ theorem distinctFiberProduct.map_mem [IsSeparated ν] {J J' : Type} [Finite J] [
   exact P.comp_mem _ _ hι (sectionTupleMapOfFun_mem_of_injective ν P hν e)
 
 /-- A multiplicative morphism property stable under base change passes to the structure morphism
-`distinctFiberProduct.base ν J` once `ν` and the open immersion
-`distinctFiberProduct.toTuple ν J` have it. -/
+{lean}`distinctFiberProduct.base ν J` once {lean}`ν` and the open immersion
+{lean}`distinctFiberProduct.toTuple ν J` have it. -/
 theorem distinctFiberProduct.base_mem [IsSeparated ν] {J : Type} [Finite J]
     (P : MorphismProperty Scheme.{u}) [P.IsMultiplicative] [P.IsStableUnderBaseChange]
     (hν : P ν) (hι : P (distinctFiberProduct.toTuple ν J)) : P (distinctFiberProduct.base ν J) := by
@@ -449,7 +466,7 @@ theorem distinctFiberProduct.base_mem [IsSeparated ν] {J : Type} [Finite J]
   simpa using P.comp_mem _ _ (distinctFiberProduct.map_mem ν P hν hι e)
     (P.of_isIso (distinctFiberProductEmptyIso ν Empty).hom)
 
-/-- If `ν` is finite and unramified, then forgetting branches is finite. -/
+/-- If {lean}`ν` is finite and unramified, then forgetting branches is finite. -/
 instance [IsFinite ν] [Unramified ν] {J J' : Type} [Finite J] [Finite J']
     (e : J' ↪ J) : IsFinite (distinctFiberProduct.map ν e) :=
   distinctFiberProduct.map_mem ν @IsFinite inferInstance inferInstance e
@@ -458,7 +475,8 @@ instance [IsSeparated ν] [Unramified ν] {J J' : Type} [Finite J] [Finite J'] (
     Unramified (distinctFiberProduct.map ν e) :=
   distinctFiberProduct.map_mem ν @Unramified inferInstance inferInstance e
 
-/-- If `ν` is finite and unramified, then the distinct tuple scheme is finite over the base. -/
+/-- If {lean}`ν` is finite and unramified, then the distinct tuple scheme is finite over the base.
+-/
 instance [IsFinite ν] [Unramified ν] (J : Type) [Finite J] :
     IsFinite (distinctFiberProduct.base ν J) :=
   distinctFiberProduct.base_mem ν @IsFinite inferInstance inferInstance
@@ -527,8 +545,8 @@ private instance (c : J ↪ ι) : IsOpenImmersion (branchSummandToDistinct D f J
     rw [branchSummandToDistinct_toTuple]; infer_instance
   exact IsOpenImmersion.of_comp _ (distinctFiberProduct.toTuple (desc D f) J)
 
-/-- A distinct tuple lies in the summand indexed by `c` exactly when each `j`-th factor lies in
-the summand `D (c j)`. -/
+/-- A distinct tuple lies in the summand indexed by {lean}`c` exactly when each $`j`-th factor lies
+in the summand $`D(c(j))`. -/
 private theorem mem_range_branchSummandToDistinct_iff (c : J ↪ ι)
     (z : distinctFiberProduct (desc D f) J) :
     z ∈ Set.range (branchSummandToDistinct D f J c) ↔
@@ -601,9 +619,10 @@ private theorem isIso_sigmaDesc_branchSummandToDistinct :
   exact ⟨Sigma.ι (fun c : J ↪ ι ↦ widePullback X (fun j ↦ D (c j)) (fun j ↦ f (c j))) c w,
     by rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc, hw]⟩
 
-/-- For a family of universally injective (hence separated) morphisms `f a : D a ⟶ X`,
-`distinctFiberProduct (Sigma.desc f) J` is the disjoint union over injections `c : J ↪ ι` of
-the fiber products of `D (c j)` over `X`. -/
+/-- For a family of universally injective (hence separated) morphisms
+$`f a : D a \longrightarrow X`, {lean}`distinctFiberProduct (Sigma.desc f) J` is the disjoint union
+over injections $`c : J \hookrightarrow \iota` of the fiber products of $`D(c(j))` over {lean}`X`.
+-/
 noncomputable def distinctFiberProductSigmaIso :
     (∐ fun c : J ↪ ι ↦ widePullback X (fun j ↦ D (c j)) (fun j ↦ f (c j))) ≅
       distinctFiberProduct (Sigma.desc f : (∐ D) ⟶ X) J :=
@@ -652,7 +671,8 @@ theorem distinctFiberProductPermIso_ne_self {σ : Equiv.Perm J} (hσ : σ ≠ 1)
     rw [← hπ j, ← hcomp, hπj, hπ (σ j)]
   exact c.injective.ne hj.symm (Sigma.mk.inj_iff.mp ((sigmaι_eq_iff ..).mp h)).1
 
-/-- When `ι` is finite with `#ι < #J`, there are no `J`-tuples of distinct branches. -/
+/-- When {lean}`ι` is finite with $`\#\iota < \#J`, there are no {lean}`J`-tuples of distinct
+branches. -/
 theorem isEmpty_distinctFiberProduct_sigmaDesc_of_card_lt [Finite ι]
     (hcard : Nat.card ι < Nat.card J) :
     IsEmpty (distinctFiberProduct (Sigma.desc f : (∐ D) ⟶ X) J) := by

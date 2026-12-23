@@ -9,33 +9,39 @@ public import TauCeti.AlgebraicGeometry.Blowup.Node
 public import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 import TauCeti.AlgebraicGeometry.Gluing.Extension
 import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Resolving the node `xy = πⁿ` by repeated blowups
+# Resolving the node $`xy = \pi^n` by repeated blowups
 
-Let `R` be a discrete valuation ring with uniformizer `π`. The node `A = R[x, y] ⧸ (xy - πⁿ)` is
-the local model of a node of thickness `n` in a family of curves over `R`; its total space is
-regular exactly when `n ≤ 1` (`TauCeti.NodeAlgebra.isRegularRing_pow_iff`). Blowing up the origin
-`(π, x, y)` of `xy = πⁿ⁺²` gives a scheme covered by the `π`-chart `xy = πⁿ` and two regular
-coordinate charts `xt = π` (`TauCeti/AlgebraicGeometry/Blowup/Node.lean`), and the coordinate
-charts meet the `π`-chart exactly where one of its coordinates is invertible. So the only part of
-the blowup that can still be singular is the closed subset `V(x, y)` of the `π`-chart, and
+Let $`R` be a discrete valuation ring with uniformizer $`\pi`. The node
+$`A = R[x, y] / (xy - \pi^n)` is the local model of a node of thickness $`n` in a family of curves
+over $`R`; its total space is regular exactly when $`n \le 1`
+({name}`TauCeti.NodeAlgebra.isRegularRing_pow_iff`). Blowing up the origin $`(\pi, x, y)` of
+$`xy = \pi^{n+2}` gives a scheme covered by the $`\pi`-chart $`xy = \pi^n` and two regular
+coordinate charts $`xt = \pi` ({module}`TauCeti.AlgebraicGeometry.Blowup.Node`), and the coordinate
+charts meet the $`\pi`-chart exactly where one of its coordinates is invertible. So the only part of
+the blowup that can still be singular is the closed subset $`V(x, y)` of the $`\pi`-chart, and
 blowing it up again lowers the thickness by two once more.
 
-This file carries out the induction. For every `n`, the node `xy = πⁿ` has a resolution: a proper
-morphism `Y ⟶ Spec A` from a regular scheme, which is an isomorphism away from `V(x, y)` and whose
-composite to `Spec R` is still a nodal relative curve. When `n ≥ 1`, `V(x, y)` is the single
-closed point `(π, x, y)`, the node of the special fibre, so the resolution changes nothing else.
-For `n ≤ 1` the resolution is the identity. For `n + 2`, it is the blowup at the origin with a
-resolution of its `π`-chart `xy = πⁿ` glued in along the complement of `V(x, y)`
-(`AlgebraicGeometry.Scheme.Hom.exists_isPullback_isIso_morphismRestrict`); the coordinate
+This file carries out the induction. For every $`n`, the node $`xy = \pi^n` has a resolution: a
+proper morphism $`Y \longrightarrow \operatorname{Spec} A` from a regular scheme, which is an
+isomorphism away from $`V(x, y)` and whose composite to $`\operatorname{Spec} R` is still a nodal
+relative curve. When $`n \ge 1`, $`V(x, y)` is the single closed point $`(\pi, x, y)`, the node of
+the special fibre, so the resolution changes nothing else. For $`n \le 1` the resolution is the
+identity. For $`n + 2`, it is the blowup at the origin with a resolution of its $`\pi`-chart
+$`xy = \pi^n` glued in along the complement of $`V(x, y)`
+({name}`AlgebraicGeometry.Scheme.Hom.exists_isPullback_isIso_morphismRestrict`); the coordinate
 charts are already regular.
 
 ## Main results
 
-* `TauCeti.NodeAlgebra.exists_resolution`: for a uniformizer `π` of a discrete valuation ring `R`
-  and every `n`, there is a proper morphism `Y ⟶ Spec R[x, y] ⧸ (xy - πⁿ)` from a regular scheme,
-  an isomorphism over `D(x) ∪ D(y)`, with `Y` at worst nodal of relative dimension one over `R`.
+* {forward}`TauCeti.NodeAlgebra.exists_resolution`: for a uniformizer $`\pi` of a discrete valuation
+  ring $`R` and every $`n`, there is a proper morphism
+  $`Y \longrightarrow \operatorname{Spec} R[x, y] / (xy - \pi^n)` from a regular scheme, an
+  isomorphism over $`D(x) \cup D(y)`, with $`Y` at worst nodal of relative dimension one over $`R`.
 
 ## References
 
@@ -54,8 +60,8 @@ universe u
 
 variable {R : Type u} [CommRing R] {π : R}
 
-/-- The node `xy = a` has a proper resolution by a regular scheme which is nodal over `R` and an
-isomorphism over the open `D(x) ∪ D(y)`. -/
+/-- The node $`xy = a` has a proper resolution by a regular scheme which is nodal over {lean}`R` and
+an isomorphism over the open $`D(x) \cup D(y)`. -/
 private def HasResolution (a : R) : Prop :=
   ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of (NodeAlgebra R a))), IsProper f ∧
     IsIso (f ∣_ (⨆ i, PrimeSpectrum.basicOpen (coord a i) : (Spec (.of (NodeAlgebra R a))).Opens)) ∧
@@ -69,9 +75,11 @@ private theorem hasResolution_of_isRegularRing {a : R} [IsRegularRing (NodeAlgeb
     rw [Category.id_comp]
     exact atWorstNodalOfRelativeDimensionOne a⟩
 
-/-- An extension `f' : Y' ⟶ Proj A[It]` of a nodal `f : Y ⟶ Spec R[x, y] ⧸ (xy - a)` along the
-`π`-chart of the blowup of `xy = π²a`, covered by `Y` and by an open over which `f'` is an
-isomorphism, is nodal over `R`: on `Y` it is `f`, and elsewhere it is an open of the blowup. -/
+/-- An extension $`f' : Y' \longrightarrow \operatorname{Proj} A[It]` of a nodal
+$`f : Y \longrightarrow \operatorname{Spec} R[x, y] / (xy - a)` along the {lean}`π`-chart of the
+blowup of $`xy = \pi^2a`, covered by {lean}`Y` and by an open over which {lean}`f'` is an
+isomorphism, is nodal over {lean}`R`: on {lean}`Y` it is {lean}`f`, and elsewhere it is an open of
+the blowup. -/
 private theorem atWorstNodalOfRelativeDimensionOne_comp_blowupToSpec {a : R}
     (hπ0 : π ∈ nonZeroDivisors R) {Y Y' : Scheme.{u}} {f : Y ⟶ Spec (.of (NodeAlgebra R a))}
     {ι : Y ⟶ Y'} [IsOpenImmersion ι] {f' : Y' ⟶ Proj (grade (originIdeal π (π ^ 2 * a)))}
@@ -93,9 +101,9 @@ private theorem atWorstNodalOfRelativeDimensionOne_comp_blowupToSpec {a : R}
     rw [Scheme.Hom.isoOpensRange_hom_ι_assoc, ← hpb.w_assoc, blowupBaseChartι_blowupToSpec]
     exact hfn
 
-/-- **The induction step.** If the node `xy = a` has a resolution, so does `xy = π²a`: glue the
-resolution of the `π`-chart `xy = a` of the blowup of `xy = π²a` at its origin into the blowup,
-along the union of the two regular coordinate charts. -/
+/-- *The induction step.* If the node $`xy = a` has a resolution, so does $`xy = \pi^2a`: glue the
+resolution of the {lean}`π`-chart $`xy = a` of the blowup of $`xy = \pi^2a` at its origin into the
+blowup, along the union of the two regular coordinate charts. -/
 private theorem hasResolution_pow_two_mul [IsDomain R] [IsDiscreteValuationRing R]
     (hπ : Irreducible π) {a : R} (h : HasResolution a) : HasResolution (π ^ 2 * a) := by
   obtain ⟨Y, f, hfp, hfi, hY, hfn⟩ := h
@@ -151,7 +159,8 @@ private theorem hasResolution_pow_two_mul [IsDomain R] [IsDiscreteValuationRing 
     rw [Category.assoc, hb]
     exact atWorstNodalOfRelativeDimensionOne_comp_blowupToSpec hπ0 hpb hcov hfn
 
-/-- The node `xy = πⁿ` has a resolution for every `n`, by induction on `n` in steps of two. -/
+/-- The node $`xy = \pi^n` has a resolution for every {lean}`n`, by induction on {lean}`n` in steps
+of two. -/
 private theorem hasResolution_pow [IsDomain R] [IsDiscreteValuationRing R] (hπ : Irreducible π) :
     ∀ n : ℕ, HasResolution (π ^ n)
   | 0 => have := (isRegularRing_pow_iff hπ 0).mpr zero_le_one; hasResolution_of_isRegularRing
@@ -160,13 +169,14 @@ private theorem hasResolution_pow [IsDomain R] [IsDiscreteValuationRing R] (hπ 
     rw [pow_add, mul_comm]
     exact hasResolution_pow_two_mul hπ (hasResolution_pow hπ n)
 
-/-- **Resolution of the node `xy = πⁿ`.** Let `π` be a uniformizer of a discrete valuation ring
-`R`. For every `n` there is a proper morphism `f : Y ⟶ Spec R[x, y] ⧸ (xy - πⁿ)` such that
+/-- *Resolution of the node $`xy = \pi^n`.* Let {lean}`π` be a uniformizer of a discrete valuation
+ring {lean}`R`. For every {lean}`n` there is a proper morphism
+$`f : Y \longrightarrow \operatorname{Spec} R[x, y] / (xy - \pi^n)` such that
 
-* `f` is an isomorphism over the open `D(x) ∪ D(y)`, the complement of `V(x, y)`; for `n ≥ 1`
-  this closed subset is the single point `(π, x, y)`, the node of the special fibre;
-* `Y` is a regular scheme;
-* `Y` is at worst nodal of relative dimension one over `Spec R`. -/
+* $`f` is an isomorphism over the open $`D(x) \cup D(y)`, the complement of $`V(x, y)`; for
+  $`n \ge 1` this closed subset is the single point $`(\pi, x, y)`, the node of the special fibre;
+* $`Y` is a regular scheme;
+* $`Y` is at worst nodal of relative dimension one over $`\operatorname{Spec} R`. -/
 theorem exists_resolution [IsDomain R] [IsDiscreteValuationRing R] (hπ : Irreducible π) (n : ℕ) :
     ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of (NodeAlgebra R (π ^ n)))), IsProper f ∧
       IsIso (f ∣_ (⨆ i, PrimeSpectrum.basicOpen (coord (π ^ n) i) :

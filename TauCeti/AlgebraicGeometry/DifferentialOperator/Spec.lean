@@ -9,21 +9,24 @@ public import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 public import TauCeti.AlgebraicGeometry.DifferentialOperator.Basic
 public import TauCeti.RingTheory.Derivation.Localization
 
+set_option doc.verso true
+
 /-!
 # Derivations as differential operators on an affine scheme
 
-Let `k → R` be a map of commutative rings, so that `Spec R` is a scheme over `Spec k`. A
-`k`-derivation `δ` of `R` extends to every localization `R_p` at a prime
-(`Derivation.extendOfIsLocalization`), and applying these extensions pointwise to a section of
-the structure sheaf, a locally constant fraction `r / t`, gives the section locally equal to
-`(t δ r - r δ t) / t ^ 2`. This defines a derivation `Derivation.specSections δ V` of the
-sections over every open `V` of `Spec R`, compatible with restriction, hence a global section
-`Derivation.toStructureEnd δ` of the sheaf of differential operators of `Spec R`, of order at
-most one, which acts on global sections as `δ`.
+Let $`k \to R` be a map of commutative rings, so that $`\operatorname{Spec} R` is a scheme over
+$`\operatorname{Spec} k`. A $`k`-derivation $`\delta` of $`R` extends to every localization $`R_p`
+at a prime ({name}`Derivation.extendOfIsLocalization`), and applying these extensions pointwise to a
+section of the structure sheaf, a locally constant fraction $`r / t`, gives the section locally
+equal to $`(t \delta r - r \delta t) / t^2`. This defines a derivation
+{forward_lean}`Derivation.specSections δ V` of the sections over every open $`V` of
+$`\operatorname{Spec} R`, compatible with restriction, hence a global section
+{forward_lean}`Derivation.toStructureEnd δ` of the sheaf of differential operators of
+$`\operatorname{Spec} R`, of order at most one, which acts on global sections as $`\delta`.
 
-For `R = k[X]` and `δ` the derivative this gives the checks of the sheaf of differential
-operators of `Spec k[X]`: the derivative has order at most one, and not zero unless `k` is the
-zero ring; its square has order at most two, and not one when `2 ≠ 0` in `k`.
+For $`R = k[X]` and $`\delta` the derivative this gives the checks of the sheaf of differential
+operators of $`\operatorname{Spec} k[X]`: the derivative has order at most one, and not zero unless
+$`k` is the zero ring; its square has order at most two, and not one when $`2 \ne 0` in $`k`.
 -/
 
 public section
@@ -42,7 +45,7 @@ variable {k : Type u} [CommRing k] {R : CommRingCat.{u}} [Algebra k R]
 
 variable (δ : Derivation k R R)
 
-/-- The extension of `δ` to the localization of `R` at the prime `x`. -/
+/-- The extension of {lean}`δ` to the localization of {lean}`R` at the prime {lean}`x`. -/
 private noncomputable def stalkDerivation (x : PrimeSpectrum R) :
     Derivation k (Localizations R x) (Localizations R x) :=
   ((Algebra.linearMap R (Localizations R x)).compDer δ).extendOfIsLocalization x.asIdeal.primeCompl
@@ -51,7 +54,7 @@ private theorem stalkDerivation_algebraMap (x : PrimeSpectrum R) (r : R) :
     stalkDerivation δ x (algebraMap R _ r) = algebraMap R _ (δ r) :=
   Derivation.extendOfIsLocalization_algebraMap _ _ _
 
-/-- The quotient rule for the extension of `δ` to a localization at a prime. -/
+/-- The quotient rule for the extension of {lean}`δ` to a localization at a prime. -/
 private theorem stalkDerivation_mk (x : PrimeSpectrum R) (r : R) (t : x.asIdeal.primeCompl) :
     stalkDerivation δ x (LocalizedModule.mk r t) =
       LocalizedModule.mk (t * δ r - r * δ t) (t * t) := by
@@ -68,7 +71,7 @@ private theorem stalkDerivation_mk (x : PrimeSpectrum R) (r : R) (t : x.asIdeal.
   linear_combination (-algebraMap R (Localizations R x) t) * h₁ -
     algebraMap R (Localizations R x) (δ t) * h₂
 
-/-- Applying the extensions of `δ` pointwise to a section over `V`. -/
+/-- Applying the extensions of {lean}`δ` pointwise to a section over {lean}`V`. -/
 private noncomputable def specSectionsFun (V : (Spec R).Opens) (s : Γ(Spec R, V)) :
     Γ(Spec R, V) :=
   ⟨fun x ↦ stalkDerivation δ x.val (s.val x), fun x ↦ by
@@ -77,9 +80,9 @@ private noncomputable def specSectionsFun (V : (Spec R).Opens) (s : Γ(Spec R, V
       ⟨y.val.asIdeal.primeCompl.mul_mem (h y).1 (h y).1,
         (congrArg (stalkDerivation δ _) (h y).2).trans (stalkDerivation_mk δ _ r ⟨t, (h y).1⟩)⟩⟩⟩
 
-/-- The derivation of the sections of the structure sheaf of `Spec R` over `V` induced by a
-`k`-derivation `δ` of `R`: on the germ of a section at a prime `x` it is the extension of `δ` to
-the localization of `R` at `x`. -/
+/-- The derivation of the sections of the structure sheaf of {lean}`Spec R` over {lean}`V` induced
+by a {lean}`k`-derivation {lean}`δ` of {lean}`R`: on the germ of a section at a prime $`x` it is the
+extension of {lean}`δ` to the localization of {lean}`R` at $`x`. -/
 noncomputable def _root_.Derivation.specSections (V : (Spec R).Opens) :
     Derivation k Γ(Spec R, V) Γ(Spec R, V) where
   toFun := specSectionsFun δ V
@@ -91,7 +94,8 @@ noncomputable def _root_.Derivation.specSections (V : (Spec R).Opens) :
   map_one_eq_zero' := Subtype.ext (funext fun x ↦ (stalkDerivation δ x.val).map_one_eq_zero)
   leibniz' _ _ := Subtype.ext (funext fun x ↦ (stalkDerivation δ x.val).leibniz _ _)
 
-/-- On the germ of a section at `x`, `δ.specSections` acts by the extension of `δ` to `R_x`. -/
+/-- On the germ of a section at {lean}`x`, {lean}`δ.specSections` acts by the extension of {lean}`δ`
+to $`R_x`. -/
 @[simp]
 theorem _root_.Derivation.specSections_apply (V : (Spec R).Opens) (s : Γ(Spec R, V)) (x : V) :
     (δ.specSections V s).val x =
@@ -99,20 +103,21 @@ theorem _root_.Derivation.specSections_apply (V : (Spec R).Opens) (s : Γ(Spec R
         (@Ideal.primeCompl R _ x.val.asIdeal x.val.isPrime)) (s.val x) :=
   (rfl)
 
-/-- On the image of `R` in the sections over `V`, `δ.specSections V` is `δ`. -/
+/-- On the image of {lean}`R` in the sections over {lean}`V`, {lean}`δ.specSections V` is {lean}`δ`.
+-/
 theorem _root_.Derivation.specSections_algebraMap (V : (Spec R).Opens) (r : R) :
     δ.specSections V (algebraMap R Γ(Spec R, V) r) = algebraMap R Γ(Spec R, V) (δ r) :=
   Subtype.ext (funext fun x ↦ stalkDerivation_algebraMap δ x.val r)
 
-/-- The derivations `δ.specSections` commute with restriction. -/
+/-- The derivations {lean}`δ.specSections` commute with restriction. -/
 theorem _root_.Derivation.presheaf_map_specSections {V W : (Spec R).Opens} (i : W ⟶ V)
     (s : Γ(Spec R, V)) :
     (Spec R).presheaf.map i.op (δ.specSections V s) =
       δ.specSections W ((Spec R).presheaf.map i.op s) :=
   (rfl)
 
-/-- A `k`-derivation `δ` of `R` as a global differential operator on `Spec R`: its component on
-an open `V` is `δ.specSections V`. -/
+/-- A {lean}`k`-derivation {lean}`δ` of {lean}`R` as a global differential operator on
+{lean}`Spec R`: its component on an open $`V` is {lean}`δ.specSections` applied to $`V`. -/
 noncomputable def _root_.Derivation.toStructureEnd : (Spec R).StructureEnd k ⊤ :=
   .ofApp (fun V ↦ (δ.specSections V.left : Γ(Spec R, V.left) →ₗ[k] Γ(Spec R, V.left)))
     fun j s ↦ δ.presheaf_map_specSections j.left s
@@ -133,15 +138,16 @@ theorem _root_.Derivation.toStructureEnd_mem_differentialOperatorsSubring :
     δ.toStructureEnd ∈ (Spec R).differentialOperatorsSubring k ⊤ :=
   Scheme.mem_differentialOperatorsSubring_of_mem δ.toStructureEnd_mem_differentialOperators_one
 
-/-- On global sections, `δ.toStructureEnd` acts as `δ`. -/
+/-- On global sections, {lean}`δ.toStructureEnd` acts as {lean}`δ`. -/
 theorem _root_.Derivation.endApp_toStructureEnd_algebraMap (r : R) :
     Scheme.endApp δ.toStructureEnd (Over.mk (𝟙 ⊤)) (algebraMap R Γ(Spec R, ⊤) r) =
       algebraMap R Γ(Spec R, ⊤) (δ r) := by
   rw [Derivation.endApp_toStructureEnd]
   exact δ.specSections_algebraMap ⊤ r
 
-/-- An endomorphism of the structure sheaf of `Spec R` of order at most `m`, acting on global
-sections as `P`, makes `P` an operator of order at most `m` on `R`. -/
+/-- An endomorphism of the structure sheaf of {lean}`Spec R` of order at most {lean}`m`, acting on
+global sections as {lean}`P`, makes {lean}`P` an operator of order at most {lean}`m` on {lean}`R`.
+-/
 private theorem mem_differentialOperators_of_endApp_algebraMap {m : ℕ}
     {E : (Spec R).StructureEnd k ⊤} (hE : E ∈ ((Spec R).differentialOperators k m).obj (op ⊤))
     {P : R →ₗ[k] R} (hP : ∀ r, Scheme.endApp E (Over.mk (𝟙 ⊤)) (algebraMap R Γ(Spec R, ⊤) r) =
@@ -161,7 +167,7 @@ private theorem mem_differentialOperators_of_endApp_algebraMap {m : ℕ}
 
 end AlgebraicGeometry
 
-/-! ### The affine line -/
+/-! ## The affine line -/
 
 open _root_.AlgebraicGeometry
 
@@ -169,8 +175,8 @@ namespace TauCeti
 
 attribute [local instance] Scheme.algebraOfOver
 
-/-- The derivative on `k[X]`, as a global differential operator on the affine line
-`Spec k[X]` over `Spec k`. -/
+/-- The derivative on $`k[X]`, as a global differential operator on the affine line
+$`\operatorname{Spec} k[X]` over $`\operatorname{Spec} k`. -/
 noncomputable abbrev derivativeEnd (k : Type u) [CommRing k] :
     (Spec (CommRingCat.of k[X])).StructureEnd k ⊤ :=
   (derivative' : Derivation k k[X] k[X]).toStructureEnd
@@ -196,8 +202,8 @@ theorem derivativeEnd_mul_self_mem_differentialOperators_two (k : Type u) [CommR
   Scheme.mul_mem_differentialOperators (derivativeEnd_mem_differentialOperators_one k)
     (derivativeEnd_mem_differentialOperators_one k)
 
-/-- The second derivative on the affine line does not have order at most one when `2 ≠ 0`
-in `k`. -/
+/-- The second derivative on the affine line does not have order at most one when $`2 \ne 0`
+in {lean}`k`. -/
 theorem derivativeEnd_mul_self_notMem_differentialOperators_one (k : Type u) [CommRing k]
     (h : (2 : k) ≠ 0) :
     derivativeEnd k * derivativeEnd k ∉

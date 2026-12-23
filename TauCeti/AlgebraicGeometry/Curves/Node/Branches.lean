@@ -19,14 +19,14 @@ set_option doc.verso true
 /-!
 # The branch scheme of a split node
 
-The inverse image of the singular subscheme of $`\operatorname{Spec} (R[x,y]/(xy))` in its branch algebra
-$`\operatorname{Spec} (R[t] \times R[t])` is $`\operatorname{Spec} (R \times R)`. Its morphism to
-the actual singular subscheme is finite étale of degree two. This calculation retains the singular
-scheme structure over arbitrary commutative bases, including nonreduced rings.
+The inverse image of the singular subscheme of $`\operatorname{Spec} (R[x,y]/(xy))` in its branch
+algebra $`\operatorname{Spec} (R[t] \times R[t])` is $`\operatorname{Spec} (R \times R)`. Its
+morphism to the actual singular subscheme is finite étale of degree two. This calculation retains
+the singular scheme structure over arbitrary commutative bases, including nonreduced rings.
 
 Over an integrally closed domain the branch inclusion is the normalization inclusion, by
-{name (scope := "TauCeti.RingTheory.Node.Normalization")}`NodeAlgebra.isIntegralClosure_branchFractionMap` in
-{module -checked}`TauCeti.RingTheory.Node.Normalization`. Thus the pullback also describes the
+{name (scope := "TauCeti.RingTheory.Node.Normalization")}`NodeAlgebra.isIntegralClosure_branchFractionMap`
+in {module -checked}`TauCeti.RingTheory.Node.Normalization`. Thus the pullback also describes the
 inverse image of the singular subscheme in that normalization. Over a general base the theorem
 concerns the branch inclusion only.
 

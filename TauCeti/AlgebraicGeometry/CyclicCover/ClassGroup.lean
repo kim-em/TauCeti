@@ -13,34 +13,39 @@ import TauCeti.Algebra.Algebra.Equiv
 import TauCeti.Algebra.Group.End
 import TauCeti.NumberTheory.ClassGroup.Equiv
 import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The relation `1 + ζ + ⋯ + ζ ^ (n - 1) = 0` on the class group of a cyclic cover
+# The relation $`1 + \zeta + \cdots + \zeta^{n - 1} = 0` on the class group of a cyclic cover
 
-Let `K` be a field containing a primitive `n`-th root of unity `ζ`, let `f ∈ K[x]` be nonzero, and
-suppose the affine ring `R = K[x][y] ⧸ (y ^ n - f(x))` of the cyclic cover `y ^ n = f(x)` is a
-Dedekind domain. The automorphism `σ : y ↦ ζ y` of `R` over `K[x]` acts on the ideal class group
-`Cl(R)`, and this action satisfies `1 + σ + ⋯ + σ ^ (n - 1) = 0`: the sum of the conjugates of an
-ideal class is the class of an ideal extended from the principal ideal domain `K[x]`.
+Let $`K` be a field containing a primitive $`n`-th root of unity $`\zeta`, let $`f \in K[x]` be
+nonzero, and suppose the affine ring $`R = K[x][y] / (y^n - f(x))` of the cyclic cover $`y^n = f(x)`
+is a Dedekind domain. The automorphism $`\sigma : y \mapsto \zeta y` of $`R` over $`K[x]` acts on
+the ideal class group $`\operatorname{Cl}(R)`, and this action satisfies
+$`1 + \sigma + \cdots + \sigma^{n - 1} = 0`: the sum of the conjugates of an ideal class is the
+class of an ideal extended from the principal ideal domain $`K[x]`.
 
-When `n = p` is an odd prime not dividing `deg f`, `f` is separable and `K` has characteristic
-zero, `Cl(R)` is the group of rational points of the Jacobian of the smooth projective curve
-`y ^ p = f(x)`, and `σ` corresponds to the automorphism `(x, y) ↦ (x, ζ⁻¹ y)` of the curve. The
-relation says that `ζ` satisfies `1 + t + ⋯ + t ^ (p - 1)` on the Jacobian, which is what makes the
-Jacobian a module over `ℤ[ζ]` and `1 - ζ` an endomorphism with `(1 - ζ) ^ (p - 1)` equal to `p`
+When $`n = p` is an odd prime not dividing $`\deg f`, $`f` is separable and $`K` has characteristic
+zero, $`\operatorname{Cl}(R)` is the group of rational points of the Jacobian of the smooth
+projective curve $`y^p = f(x)`, and $`\sigma` corresponds to the automorphism
+$`(x, y) \mapsto (x, \zeta^{-1} y)` of the curve. The relation says that $`\zeta` satisfies
+$`1 + t + \cdots + t^{p - 1}` on the Jacobian, which is what makes the Jacobian a module over
+$`\mathbb{Z}[\zeta]` and $`1 - \zeta` an endomorphism with $`(1 - \zeta)^{p - 1}` equal to $`p`
 times a unit (Schaefer).
 
-The automorphism `σ` exists: it is `TauCeti.standardTameCoverAut f` applied to `ζ`, viewed as a
-root of unity of `K[x]`.
+The automorphism $`\sigma` exists: it is {name}`TauCeti.standardTameCoverAut` at $`f`, applied to
+$`\zeta`, viewed as a root of unity of $`K[x]`.
 
 ## Main results
 
-* `TauCeti.CyclicCover.sum_pow_classGroupMulEquiv_eq_zero`: in the endomorphisms of `Cl(R)`,
-  written additively, `∑ i < n, σ ^ i = 0`.
+* {forward}`TauCeti.CyclicCover.sum_pow_classGroupMulEquiv_eq_zero`: in the endomorphisms of
+  $`\operatorname{Cl}(R)`, written additively, {forward_lean}`∑ i < n, σ ^ i = 0`.
 
 ## References
 
-* E. F. Schaefer, *Computing a Selmer group of a Jacobian using functions on the curve*,
+* E. F. Schaefer, _Computing a Selmer group of a Jacobian using functions on the curve_,
   Math. Ann. 310 (1998), 447–471, Section 3.
 -/
 
@@ -54,10 +59,11 @@ namespace CyclicCover
 
 variable {K : Type*} [Field K] {n : ℕ} {f : K[X]}
 
-/-- **`1 + σ + ⋯ + σ ^ (n - 1) = 0` on the class group of the cyclic cover `y ^ n = f(x)`.** If `ζ`
-is a primitive `n`-th root of unity in `K`, `f ≠ 0`, the affine ring `R` of `y ^ n = f(x)` is a
-Dedekind domain and `σ` is the automorphism `y ↦ ζ y` of `R` over `K[x]`, then the endomorphism
-`∑ i < n, σ ^ i` of the additively written class group of `R` vanishes. -/
+/-- *$`1 + \sigma + \cdots + \sigma^{n - 1} = 0` on the class group of the cyclic cover
+$`y^n = f(x)`.* If {lean}`ζ` is a primitive {lean}`n`-th root of unity in {lean}`K`, $`f \ne 0`, the
+affine ring $`R` of $`y^n = f(x)` is a Dedekind domain and {lean}`σ` is the automorphism
+$`y \mapsto \zeta y` of $`R` over $`K[x]`, then the endomorphism $`\sum_{i < n} \sigma^i` of the
+additively written class group of $`R` vanishes. -/
 theorem sum_pow_classGroupMulEquiv_eq_zero [NeZero n] [IsDedekindDomain (CoordinateRing K n f)]
     (hf : f ≠ 0) {ζ : K} (hζ : IsPrimitiveRoot ζ n)
     (σ : CoordinateRing K n f ≃ₐ[K[X]] CoordinateRing K n f)

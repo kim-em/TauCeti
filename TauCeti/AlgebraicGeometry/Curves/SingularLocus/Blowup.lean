@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicGeometry.Blowup.Restriction
 public import TauCeti.AlgebraicGeometry.Blowup.Pullback
 import TauCeti.AlgebraicGeometry.Curves.SingularLocus.Etale
 import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blowing up the singular subscheme of a relative curve
@@ -19,30 +22,34 @@ subscheme is an isomorphism over the smooth locus. Thus modifications obtained b
 the singular subscheme preserve the smooth part of the curve: two points of the blowup with the
 same smooth image are equal, and exactly one point of the blowup lies over each smooth point.
 
-An isomorphism `e : X ≅ Y` of relative curves over `Spec R` is étale, so it carries the singular
-locus of `Y` back to that of `X`, and blowing up commutes with flat base change: `e` lifts to an
-isomorphism of the blowups along the singular subschemes, the unique morphism lying over `e`.
+An isomorphism $`e : X \cong Y` of relative curves over $`\operatorname{Spec} R` is étale, so it
+carries the singular locus of $`Y` back to that of $`X`, and blowing up commutes with flat base
+change: $`e` lifts to an isomorphism of the blowups along the singular subschemes, the unique
+morphism lying over $`e`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.isIso_blowupToBase_singularLocus_restrict_smoothLocus`: the blowup is
-  an isomorphism over the smooth locus.
-* `AlgebraicGeometry.Scheme.eq_of_blowupToBase_singularLocus_eq_of_mem_smoothLocus` and
-  `AlgebraicGeometry.Scheme.natCard_preimage_blowupToBase_singularLocus_eq_one_of_mem_smoothLocus`:
+* {forward}`AlgebraicGeometry.Scheme.isIso_blowupToBase_singularLocus_restrict_smoothLocus`: the
+  blowup is an isomorphism over the smooth locus.
+* {forward}`AlgebraicGeometry.Scheme.eq_of_blowupToBase_singularLocus_eq_of_mem_smoothLocus` and
+  {forward}`AlgebraicGeometry.Scheme.natCard_preimage_blowupToBase_singularLocus_eq_one_of_mem_smoothLocus`:
   one point of the blowup lies over each smooth point.
-* `AlgebraicGeometry.Scheme.isIso_blowupToBase_singularLocus_of_smoothLocus_eq_top`: for a smooth
-  curve, the blowup along the singular subscheme is an isomorphism; so it is irreducible when the
-  curve is (`AlgebraicGeometry.Scheme.irreducibleSpace_blowup_singularLocus_of_smoothLocus_eq_top`).
-* `AlgebraicGeometry.Scheme.singularLocusBlowupIso`: the isomorphism of the blowups of two
+* {forward}`AlgebraicGeometry.Scheme.isIso_blowupToBase_singularLocus_of_smoothLocus_eq_top`: for a
+  smooth curve, the blowup along the singular subscheme is an isomorphism; so it is irreducible when
+  the curve is
+  ({forward}`AlgebraicGeometry.Scheme.irreducibleSpace_blowup_singularLocus_of_smoothLocus_eq_top`).
+* {forward}`AlgebraicGeometry.Scheme.singularLocusBlowupIso`: the isomorphism of the blowups of two
   isomorphic relative curves along their singular subschemes, lying over the isomorphism of curves
-  (`AlgebraicGeometry.Scheme.singularLocusBlowupIso_hom_blowupToBase`) and the unique such
-  morphism (`AlgebraicGeometry.Scheme.eq_singularLocusBlowupIso_hom`).
+  ({forward}`AlgebraicGeometry.Scheme.singularLocusBlowupIso_hom_blowupToBase`) and the unique such
+  morphism ({forward}`AlgebraicGeometry.Scheme.eq_singularLocusBlowupIso_hom`).
 
 ## References
 
 * The Stacks Project, Lemma 31.32.4, Tag 02OG (blowups away from their centre).
-* The lift `singularLocusBlowupIso` of an isomorphism of curves to the blowups follows mo271's
-  `blowupSingularLocusMap` in https://github.com/TauCetiProject/TauCeti/pull/42297 and
+* The lift
+  {forward (full := AlgebraicGeometry.Scheme.singularLocusBlowupIso)}`singularLocusBlowupIso` of an
+  isomorphism of curves to the blowups follows mo271's blowup map along the singular locus in
+  https://github.com/TauCetiProject/TauCeti/pull/42297 and
   https://github.com/TauCetiProject/TauCeti/pull/42356.
 -/
 
@@ -64,7 +71,7 @@ theorem isIso_blowupToBase_singularLocus_restrict_smoothLocus
   rw [X.support_singularLocus_eq_compl_smoothLocus]
   exact disjoint_compl_right
 
-/-- **Blowing up the singular subscheme is injective over the smooth locus.** Two points of the
+/-- *Blowing up the singular subscheme is injective over the smooth locus.* Two points of the
 blowup of a syntomic relative curve along its singular subscheme with the same smooth image are
 equal. -/
 theorem eq_of_blowupToBase_singularLocus_eq_of_mem_smoothLocus
@@ -77,7 +84,7 @@ theorem eq_of_blowupToBase_singularLocus_eq_of_mem_smoothLocus
   have : IsIso (f ∣_ U) := X.isIso_blowupToBase_singularLocus_restrict_smoothLocus
   exact (f.existsUnique_apply_eq_of_isIso_morphismRestrict U hb).unique rfl h.symm
 
-/-- **One point of the blowup lies over each smooth point.** Blowing up the singular subscheme of
+/-- *One point of the blowup lies over each smooth point.* Blowing up the singular subscheme of
 a syntomic relative curve changes nothing over its smooth locus. -/
 theorem natCard_preimage_blowupToBase_singularLocus_eq_one_of_mem_smoothLocus
     {R : Type u} [CommRing R] (X : Scheme.{u}) [X.Over (Spec (.of R))]
@@ -94,7 +101,7 @@ theorem natCard_preimage_blowupToBase_singularLocus_eq_one_of_mem_smoothLocus
   exact X.eq_of_blowupToBase_singularLocus_eq_of_mem_smoothLocus (hb'.trans hbx.symm)
     (by rwa [hb'])
 
-/-- **Blowing up the singular subscheme of a smooth curve changes nothing.** If the smooth locus
+/-- *Blowing up the singular subscheme of a smooth curve changes nothing.* If the smooth locus
 of a syntomic relative curve is all of it, the blowup along its singular subscheme is an
 isomorphism. -/
 theorem isIso_blowupToBase_singularLocus_of_smoothLocus_eq_top
@@ -128,18 +135,19 @@ variable {R : Type u} [CommRing R] {X Y Z : Scheme.{u}}
   (e : X ≅ Y) (he : e.hom ≫ Y ↘ Spec (.of R) = X ↘ Spec (.of R))
 
 include he in
-/-- An isomorphism of relative curves over `Spec R` carries the singular locus of the target back
-to that of the source: an isomorphism is étale. -/
+/-- An isomorphism of relative curves over $`\operatorname{Spec} R` carries the singular locus of
+the target back to that of the source: an isomorphism is étale. -/
 private theorem singularLocus_eq_comap_of_iso :
     X.singularLocus R = (Y.singularLocus R).comap e.hom :=
   have : e.hom.IsOver (Spec (.of R)) := ⟨he⟩
   singularLocus_eq_comap_of_etale e.hom
 
-/-- An isomorphism `e : X ≅ Y` of relative curves over `Spec R` lifts to an isomorphism of the
-blowups of `X` and `Y` along their singular subschemes: the singular locus of `X` is the inverse
-image of that of `Y`, as `e` is étale, so this is `IdealSheafData.blowupIso`. It lies over `e`
-(`singularLocusBlowupIso_hom_blowupToBase`), and is the unique morphism doing so
-(`eq_singularLocusBlowupIso_hom`). This follows mo271's `blowupSingularLocusMap`
+/-- An isomorphism $`e : X \cong Y` of relative curves over $`\operatorname{Spec} R` lifts to an
+isomorphism of the blowups of {lean}`X` and {lean}`Y` along their singular subschemes: the singular
+locus of {lean}`X` is the inverse image of that of {lean}`Y`, as {lean}`e` is étale, so this is
+{name}`IdealSheafData.blowupIso`. It lies over {lean}`e`
+({forward}`singularLocusBlowupIso_hom_blowupToBase`), and is the unique morphism doing so
+({forward}`eq_singularLocusBlowupIso_hom`). This follows mo271's blowup map along the singular locus
 (https://github.com/TauCetiProject/TauCeti/pull/42297). -/
 def singularLocusBlowupIso : (X.singularLocus R).blowup ≅ (Y.singularLocus R).blowup :=
   IdealSheafData.blowupIso e (singularLocus_eq_comap_of_iso e he)
@@ -174,8 +182,9 @@ theorem blowupToBase_singularLocusBlowupIso_inv_apply (b : (Y.singularLocus R).b
       e.inv ((Y.singularLocus R).blowupToBase b) := by
   rw [← Scheme.Hom.comp_apply, singularLocusBlowupIso_inv_blowupToBase, Scheme.Hom.comp_apply]
 
-/-- **Uniqueness of the isomorphism of blowups.** Every morphism of the blowups along the singular
-subschemes lying over `e` is `singularLocusBlowupIso e he` (`IdealSheafData.eq_blowupIso_hom`). -/
+/-- *Uniqueness of the isomorphism of blowups.* Every morphism of the blowups along the singular
+subschemes lying over {lean}`e` is {lean}`singularLocusBlowupIso e he`
+({name}`IdealSheafData.eq_blowupIso_hom`). -/
 theorem eq_singularLocusBlowupIso_hom {h : (X.singularLocus R).blowup ⟶ (Y.singularLocus R).blowup}
     (hh : h ≫ (Y.singularLocus R).blowupToBase = (X.singularLocus R).blowupToBase ≫ e.hom) :
     h = (singularLocusBlowupIso e he).hom :=
@@ -188,7 +197,7 @@ theorem singularLocusBlowupIso_refl :
   IdealSheafData.blowupIso_refl _
 
 /-- The isomorphism of blowups induced by the inverse isomorphism is the inverse. The
-compatibility of `e.symm` with the structure morphisms is derived from `he`. -/
+compatibility of {lean}`e.symm` with the structure morphisms is derived from {lean}`he`. -/
 theorem singularLocusBlowupIso_symm :
     singularLocusBlowupIso e.symm (by rw [Iso.symm_hom, Iso.inv_comp_eq, he]) =
       (singularLocusBlowupIso e he).symm :=
@@ -197,7 +206,8 @@ theorem singularLocusBlowupIso_symm :
 variable [Flat (Z ↘ Spec (.of R))] [LocallyOfFinitePresentation (Z ↘ Spec (.of R))]
   [PureRelativeDimension 1 (Z ↘ Spec (.of R))] in
 /-- The isomorphism of blowups induced by a composite of isomorphisms is the composite. The
-compatibility of `e ≪≫ e'` with the structure morphisms is derived from `he` and `he'`. -/
+compatibility of $`e \ll\gg e'` with the structure morphisms is derived from {lean}`he` and
+{lean}`he'`. -/
 theorem singularLocusBlowupIso_trans (e' : Y ≅ Z)
     (he' : e'.hom ≫ Z ↘ Spec (.of R) = Y ↘ Spec (.of R)) :
     singularLocusBlowupIso (e ≪≫ e') (by rw [Iso.trans_hom, Category.assoc, he', he]) =

@@ -8,36 +8,41 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.AlgHom
 import TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Restrict
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper open subsets of the two-chart model are affine
 
-Let `F / k` be an algebraic function field and `X_F` its two-chart model, the regular proper curve
-over `k` obtained by normalizing the projective line in `F`. Every open subset `W ≠ X_F` of `X_F`
-is affine (`TauCeti.AlgebraicGeometry.twoChartModel.isAffineOpen_of_ne_top`): a regular proper
-curve minus a nonempty finite set of closed points is affine.
+Let $`F / k` be an algebraic function field and $`X_F` its two-chart model, the regular proper curve
+over $`k` obtained by normalizing the projective line in $`F`. Every open subset $`W \ne X_F` of
+$`X_F` is affine ({forward}`TauCeti.AlgebraicGeometry.twoChartModel.isAffineOpen_of_ne_top`): a
+regular proper curve minus a nonempty finite set of closed points is affine.
 
-Indeed, the complement of a nonempty `W` is a finite nonempty set of closed points, that is, a
-finite nonempty set `T` of places of `F`. Some `z ∈ F` has its poles exactly at `T`
-(`TauCeti.exists_setOf_mem_integers_eq_compl`), and `z` is transcendental over `k` since it has a
-pole. The two-chart model built from `z` is isomorphic to `X_F`, compatibly with the identification
-of points with places (`TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom_equivPlace_symm`), and
-its finite chart `Spec 𝒪_z`, the integral closure of `k[z]` in `F`, consists of the points at which
-`z` is regular (`TauCeti.AlgebraicGeometry.twoChartModel.mem_range_ιFinite_iff`). So `W` is the
-image of this affine chart.
+Indeed, the complement of a nonempty $`W` is a finite nonempty set of closed points, that is, a
+finite nonempty set $`T` of places of $`F`. Some $`z \in F` has its poles exactly at $`T`
+({name}`TauCeti.exists_setOf_mem_integers_eq_compl`), and $`z` is transcendental over $`k` since it
+has a pole. The two-chart model built from $`z` is isomorphic to $`X_F`, compatibly with the
+identification of points with places
+({name}`TauCeti.AlgebraicGeometry.twoChartModel.homOfAlgHom_equivPlace_symm`), and its finite chart
+$`\operatorname{Spec} \mathcal{O}_z`, the integral closure of $`k[z]` in $`F`, consists of the
+points at which $`z` is regular
+({name}`TauCeti.AlgebraicGeometry.twoChartModel.mem_range_ιFinite_iff`). So $`W` is the image of
+this affine chart.
 
 This is the step of the affine-or-proper dichotomy for curves which uses the function field.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.twoChartModel.isAffineOpen_of_ne_top`: every open subset other than
-  the whole two-chart model is affine.
+* {forward}`TauCeti.AlgebraicGeometry.twoChartModel.isAffineOpen_of_ne_top`: every open subset other
+  than the whole two-chart model is affine.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Exercise IV.1.3.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Exercise IV.1.3.
 * [Stacks Project, Lemma 33.43.4](https://stacks.math.columbia.edu/tag/0A26).
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Appendix B.
 -/
 
@@ -52,9 +57,9 @@ namespace TauCeti.AlgebraicGeometry.twoChartModel
 variable {k F : Type u} [Field k] [Field F] [Algebra k F] {hF : IsFunctionField k F} {x : F}
   {hx : x ≠ 0}
 
-/-- For an open `W ≠ ⊤` of the two-chart model containing the generic point, some function
-transcendental over `k` is regular exactly at the places of the points of `W`: its poles are the
-finitely many points off `W`, and there is at least one. -/
+/-- For an open $`W \ne \top` of the two-chart model containing the generic point, some function
+transcendental over {lean}`k` is regular exactly at the places of the points of {lean}`W`: its poles
+are the finitely many points off {lean}`W`, and there is at least one. -/
 private theorem exists_transcendental_forall_mem_integers_iff (hxt : Transcendental k x)
     {W : (twoChartModel hF hx).Opens} (hW : W ≠ ⊤) (hη : genericPoint (twoChartModel hF hx) ∈ W) :
     ∃ z : F, Transcendental k z ∧
@@ -82,9 +87,9 @@ private theorem exists_transcendental_forall_mem_integers_iff (hxt : Transcenden
   rw [Equiv.symm_apply_apply] at h
   exact hc h
 
-/-- **An open subset of the two-chart model other than the whole curve is affine**: for `x`
-transcendental over `k`, every open subset `W ≠ ⊤` of the two-chart model built from `x` is
-affine. -/
+/-- *An open subset of the two-chart model other than the whole curve is affine*: for {lean}`x`
+transcendental over {lean}`k`, every open subset $`W \ne \top` of the two-chart model built from
+{lean}`x` is affine. -/
 theorem isAffineOpen_of_ne_top (hxt : Transcendental k x) {W : (twoChartModel hF hx).Opens}
     (hW : W ≠ ⊤) : IsAffineOpen W := by
   by_cases hW0 : (W : Set (twoChartModel hF hx)).Nonempty

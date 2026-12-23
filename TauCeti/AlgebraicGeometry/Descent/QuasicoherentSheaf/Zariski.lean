@@ -14,6 +14,9 @@ import TauCeti.AlgebraicGeometry.Sites.Fpqc
 import TauCeti.CategoryTheory.Sites.Descent.DescentData
 import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 import Mathlib.CategoryTheory.Sites.Descent.Precoverage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski descent of quasi-coherent modules
@@ -24,17 +27,20 @@ commute with every comparison map in Mathlib's native descent data.
 
 ## Main declarations
 
-* `ZariskiGlue.exists_module_descentIso` constructs a quasi-coherent module inducing a module
-  descent datum on a covering lower set of opens.
-* `ZariskiGlue.exists_quasicoherentSheaf_descentIso` gives the corresponding isomorphism of
-  quasi-coherent descent data.
-* `ZariskiGlue.isEquivalence_toDescentData_of_iSup_eq_top` is the equivalence for such a family.
-* `ZariskiGlue.isStack_zariskiTopology` proves the Zariski stack property.
+* {forward (full := TauCeti.AlgebraicGeometry.Descent.ZariskiGlue.exists_module_descentIso)}`ZariskiGlue.exists_module_descentIso`
+  constructs a quasi-coherent module inducing a module descent datum on a covering lower set of
+  opens.
+* {forward (full := TauCeti.AlgebraicGeometry.Descent.ZariskiGlue.exists_quasicoherentSheaf_descentIso)}`ZariskiGlue.exists_quasicoherentSheaf_descentIso`
+  gives the corresponding isomorphism of quasi-coherent descent data.
+* {forward (full := TauCeti.AlgebraicGeometry.Descent.ZariskiGlue.isEquivalence_toDescentData_of_iSup_eq_top)}`ZariskiGlue.isEquivalence_toDescentData_of_iSup_eq_top`
+  is the equivalence for such a family.
+* {forward (full := TauCeti.AlgebraicGeometry.Descent.ZariskiGlue.isStack_zariskiTopology)}`ZariskiGlue.isStack_zariskiTopology`
+  proves the Zariski stack property.
 
 ## References
 
-* The Stacks Project, Section 26.24, *Functoriality for quasi-coherent modules*, Tag 01LA.
-* The Stacks Project, Section 35.5, *Descent of quasi-coherent modules*, Tag 023T.
+* The Stacks Project, Section 26.24, _Functoriality for quasi-coherent modules_, Tag 01LA.
+* The Stacks Project, Section 35.5, _Descent of quasi-coherent modules_, Tag 023T.
 -/
 
 public section

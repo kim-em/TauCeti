@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.CanonicalSection
 public import TauCeti.AlgebraicGeometry.LineBundle.Ample
 public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveMap.Embedding
 
+set_option doc.verso true
+
 /-!
 # Affine Cartier covers from a common line-bundle class
 
@@ -19,7 +21,7 @@ projectivity on a proper scheme over an affine base.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, Chapter I, §6, Theorem 6.4.
+* J. S. Milne, _Abelian Varieties_, Chapter I, §6, Theorem 6.4.
 -/
 
 public section

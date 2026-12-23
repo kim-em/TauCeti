@@ -14,42 +14,45 @@ import TauCeti.AlgebraicGeometry.Scheme.Normal
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 import TauCeti.AlgebraicGeometry.SpecialFiber.Components
 import TauCeti.RingTheory.RegularLocalRing.FiniteNonregularLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular points of a normal model of a curve
 
-Let `R` be a discrete valuation ring with fraction field `K`, and let `M` be a model over `R` of a
-scheme `C` over `K` of dimension at most one, for instance a smooth curve. The generic fibre `C`
-is open in the total space `X` of `M`, so `X` is regular along it when `C` is regular. If `X` is
-normal, then `C` is normal of dimension at most one, hence regular, and `X` is regular at the
-generic points of its special fibre as well; it is then regular at all but finitely many points,
-which lie in the special fibre. No excellence assumption on `R` is needed.
+Let $`R` be a discrete valuation ring with fraction field $`K`, and let $`M` be a model over $`R` of
+a scheme $`C` over $`K` of dimension at most one, for instance a smooth curve. The generic fibre
+$`C` is open in the total space $`X` of $`M`, so $`X` is regular along it when $`C` is regular. If
+$`X` is normal, then $`C` is normal of dimension at most one, hence regular, and $`X` is regular at
+the generic points of its special fibre as well; it is then regular at all but finitely many points,
+which lie in the special fibre. No excellence assumption on $`R` is needed.
 
 This is the finiteness of the singular locus in Lipman's criterion for resolving the
 singularities of a two-dimensional scheme by normalized blowups in closed points. The
 normalization of any model of a smooth curve in its generic fibre is such a normal model
-(`TauCeti.Model.isNormalScheme_normalization_of_smooth`), so it has finitely many singular
+({name}`TauCeti.Model.isNormalScheme_normalization_of_smooth`), so it has finitely many singular
 points.
 
-The proof is affine-local. Over an affine open `Spec A` of `X`, with `π` a uniformizer of `R`,
-the image of `π` is a nonzerodivisor of `A` since `A` is flat over `R`, the special fibre
-`A ⧸ π A` is of finite type over the residue field, hence Nagata, of dimension at most one, and
-normality makes `A` regular at the minimal primes of `π A`; the ring-level theorem
-`TauCeti.Excellence.finite_zeroLocus_sdiff_regularLocus` then applies.
+The proof is affine-local. Over an affine open $`\operatorname{Spec} A` of $`X`, with $`\pi` a
+uniformizer of $`R`, the image of $`\pi` is a nonzerodivisor of $`A` since $`A` is flat over $`R`,
+the special fibre $`A / \pi A` is of finite type over the residue field, hence Nagata, of dimension
+at most one, and normality makes $`A` regular at the minimal primes of $`\pi A`; the ring-level
+theorem {name}`TauCeti.Excellence.finite_zeroLocus_sdiff_regularLocus` then applies.
 
 ## Main results
 
-* `TauCeti.Model.range_genericι_subset_regularLocus`: a model is regular along its generic fibre
-  when the generic fibre is regular.
-* `TauCeti.Model.finite_compl_regularLocus`: a normal model of a scheme of dimension at most one
-  over `K` has finitely many non-regular points.
-* `TauCeti.Model.finite_compl_regularLocus_normalization`: the normalization of a model of a
-  smooth curve has finitely many non-regular points.
+* {forward}`TauCeti.Model.range_genericι_subset_regularLocus`: a model is regular along its generic
+  fibre when the generic fibre is regular.
+* {forward}`TauCeti.Model.finite_compl_regularLocus`: a normal model of a scheme of dimension at
+  most one over $`K` has finitely many non-regular points.
+* {forward}`TauCeti.Model.finite_compl_regularLocus_normalization`: the normalization of a model of
+  a smooth curve has finitely many non-regular points.
 
 ## References
 
 * The Stacks Project, Lemma 55.8.3 (0C2U) and Theorem 54.14.5 (0BGP).
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford University Press, 2002, Section 8.3
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford University Press, 2002, Section 8.3
   (desingularization of arithmetic surfaces).
 -/
 
@@ -78,7 +81,8 @@ theorem range_genericι_subset_regularLocus [IsRegular C] :
 
 variable {M}
 
-/-- Over an affine open `U` of a normal model, only finitely many points of `U` are not regular. -/
+/-- Over an affine open {lean}`U` of a normal model, only finitely many points of {lean}`U` are not
+regular. -/
 private lemma finite_compl_regularLocus_inter [IsNormalScheme M.total] [IsRegular C]
     [AlgebraicGeometry.RelativeDimensionLE 1 toK] {U : M.total.Opens} (hU : IsAffineOpen U) :
     (M.total.regularLocusᶜ ∩ U).Finite := by
@@ -113,11 +117,11 @@ private lemma finite_compl_regularLocus_inter [IsNormalScheme M.total] [IsRegula
 
 variable (M)
 
-/-- **A normal model of a curve has finitely many singular points.** If the total space of a
-model `M` is normal and the generic fibre `C` has dimension at most one over `K`, then only
-finitely many points of the total space are not regular; by
-`TauCeti.Model.range_genericι_subset_regularLocus` they lie in the special fibre. This holds over
-any, possibly non-excellent, discrete valuation ring. -/
+/-- *A normal model of a curve has finitely many singular points.* If the total space of a model
+{lean}`M` is normal and the generic fibre {lean}`C` has dimension at most one over {lean}`K`, then
+only finitely many points of the total space are not regular; by
+{name}`TauCeti.Model.range_genericι_subset_regularLocus` they lie in the special fibre. This holds
+over any, possibly non-excellent, discrete valuation ring. -/
 theorem finite_compl_regularLocus [IsNormalScheme M.total]
     [AlgebraicGeometry.RelativeDimensionLE 1 toK] : M.total.regularLocusᶜ.Finite := by
   -- The generic fibre is open in the normal total space, so it is normal of dimension at most one,
@@ -136,9 +140,10 @@ theorem finite_compl_regularLocus [IsNormalScheme M.total]
   obtain ⟨j, z, rfl⟩ := 𝒰.exists_eq y
   exact Set.mem_iUnion.mpr ⟨j, hy, z, rfl⟩
 
-/-- **The normalization of a model of a smooth curve has finitely many singular points.** If the
-generic fibre `C` is smooth of relative dimension one over `K`, the normalization of the total
-space of `M` in `C` is a normal model of `C` with only finitely many non-regular points. -/
+/-- *The normalization of a model of a smooth curve has finitely many singular points.* If the
+generic fibre {lean}`C` is smooth of relative dimension one over {lean}`K`, the normalization of the
+total space of {lean}`M` in {lean}`C` is a normal model of {lean}`C` with only finitely many
+non-regular points. -/
 theorem finite_compl_regularLocus_normalization [SmoothOfRelativeDimension 1 toK] :
     M.normalization.total.regularLocusᶜ.Finite := by
   have := SmoothOfRelativeDimension.smooth 1 toK

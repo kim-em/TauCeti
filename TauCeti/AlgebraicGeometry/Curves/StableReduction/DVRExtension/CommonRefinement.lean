@@ -11,41 +11,43 @@ public import Mathlib.NumberTheory.RamificationInertia.Galois
 public import TauCeti.Algebra.Algebra.Tower
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.DVRExtension.Tower
 public import TauCeti.RingTheory.IntegralClosure.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common refinements of chosen finite DVR extensions
 
-Two chosen finite extensions `E` and `F` of a discrete valuation ring `R` admit a *common
+Two chosen finite extensions $`E` and $`F` of a discrete valuation ring $`R` admit a *common
 refinement*: a third chosen extension receiving maps from both, in the category
-`TauCeti.FiniteDVRExtension.finiteDVRExtensionCategory`. In categorical language this is a
-binary cofan on `E` and `F`; this file proves that one always exists.
+{name}`TauCeti.FiniteDVRExtension.finiteDVRExtensionCategory`. In categorical language this is a
+binary cofan on $`E` and $`F`; this file proves that one always exists.
 
-A common field is easy: embed both extension fields into a separable closure of `K` and take the
-Galois closure `N` of the compositum. The chosen places need more care. Lying over gives primes of
-the integral closure of `R` in `N` above each chosen place separately, but they need not agree,
-and one *cannot* in general keep both embeddings. For example, if `E` and `F` have the same split
-quadratic extension field but different chosen places, one field embedding must be twisted.
-Since `N / K` is Galois, its Galois group acts transitively on the primes above the closed point
-of `R`, so one embedding can be twisted by an automorphism until the two primes coincide.
-The common prime then restricts to both chosen places,
-and `TauCeti.FiniteDVRExtension.Hom.ofAlgHom` upgrades the two field embeddings to maps of chosen
-extensions.
+A common field is easy: embed both extension fields into a separable closure of $`K` and take the
+Galois closure $`N` of the compositum. The chosen places need more care. Lying over gives primes of
+the integral closure of $`R` in $`N` above each chosen place separately, but they need not agree,
+and one _cannot_ in general keep both embeddings. For example, if $`E` and $`F` have the same split
+quadratic extension field but different chosen places, one field embedding must be twisted. Since
+$`N / K` is Galois, its Galois group acts transitively on the primes above the closed point of $`R`,
+so one embedding can be twisted by an automorphism until the two primes coincide. The common prime
+then restricts to both chosen places, and {name}`TauCeti.FiniteDVRExtension.Hom.ofAlgHom` upgrades
+the two field embeddings to maps of chosen extensions.
 
 ## Main results
 
-* `TauCeti.FiniteDVRExtension.exists_isPrime_liesOver_comap_mapIntegralClosure_eq`: the chosen
-  place lifts along any embedding of the extension field.
-* `TauCeti.FiniteDVRExtension.exists_binaryCofan_of_isGalois`: chosen extensions whose fields
-  embed in a common finite Galois extension of `K` admit a common refinement with an explicit
-  identification of its extension field with that field.
-* `TauCeti.FiniteDVRExtension.nonempty_binaryCofan`: any two chosen extensions admit a common
-  refinement.
+* {forward}`TauCeti.FiniteDVRExtension.exists_isPrime_liesOver_comap_mapIntegralClosure_eq`: the
+  chosen place lifts along any embedding of the extension field.
+* {forward}`TauCeti.FiniteDVRExtension.exists_binaryCofan_of_isGalois`: chosen extensions whose
+  fields embed in a common finite Galois extension of $`K` admit a common refinement with an
+  explicit identification of its extension field with that field.
+* {forward}`TauCeti.FiniteDVRExtension.nonempty_binaryCofan`: any two chosen extensions admit a
+  common refinement.
 
 ## References
 
 The Galois-twist argument is the standard proof that some place of a compositum restricts to any
 prescribed pair of places, using transitivity of the Galois group on the places above a fixed one;
-see J. Neukirch, *Algebraic Number Theory*, Chapter II, §§8–9.
+see J. Neukirch, _Algebraic Number Theory_, Chapter II, §§8–9.
 -/
 
 public section
@@ -61,9 +63,10 @@ namespace FiniteDVRExtension
 variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   [Field K] [Algebra R K] [IsFractionRing R K] (E F : FiniteDVRExtension R K)
 
-/-- The chosen place of a chosen extension lifts along any `R`-algebra embedding of its extension
-field into a nontrivial commutative ring `L`: some prime of the integral closure of `R` in `L`
-lies above the closed point of `R` and restricts to the chosen place. -/
+/-- The chosen place of a chosen extension lifts along any {lean}`R`-algebra embedding of its
+extension field into a nontrivial commutative ring {lean}`L`: some prime of the integral closure of
+{lean}`R` in {lean}`L` lies above the closed point of {lean}`R` and restricts to the chosen place.
+-/
 theorem exists_isPrime_liesOver_comap_mapIntegralClosure_eq (L : Type*) [CommRing L] [Nontrivial L]
     [Algebra R L] (k : E.extensionField →ₐ[R] L) :
     ∃ Q : Ideal (_root_.integralClosure R L), Q.IsPrime ∧ Q.LiesOver (maximalIdeal R) ∧
@@ -75,8 +78,9 @@ theorem exists_isPrime_liesOver_comap_mapIntegralClosure_eq (L : Type*) [CommRin
   exact Ideal.ext fun x => by
     simp only [Ideal.under_def, Ideal.mem_comap, RingHom.coe_coe, AlgHom.commutes]
 
-/-- Chosen extensions whose extension fields embed over `K` into a common finite Galois extension
-`N` of `K` admit a common refinement whose extension field is `K`-isomorphic to `N`. -/
+/-- Chosen extensions whose extension fields embed over {lean}`K` into a common finite Galois
+extension {lean}`N` of {lean}`K` admit a common refinement whose extension field is
+{lean}`K`-isomorphic to {lean}`N`. -/
 theorem exists_binaryCofan_of_isGalois (N : Type u) [Field N] [Algebra K N]
     [FiniteDimensional K N] [IsGalois K N] [Algebra R N] [IsScalarTower R K N]
     (k₁ : E.extensionField →ₐ[K] N) (k₂ : F.extensionField →ₐ[K] N) :

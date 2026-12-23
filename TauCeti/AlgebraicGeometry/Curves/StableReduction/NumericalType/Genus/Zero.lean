@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Minimal
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal numerical types of genus zero
@@ -17,30 +20,31 @@ intersection matrix is necessarily zero.
 
 The one-component genus formula is
 
-`g(T) = 1 + mᵢwᵢ(gᵢ - 1)`.
+$`g(T) = 1 + m_iw_i(g_i - 1)`.
 
-Thus genus zero forces `gᵢ = 0` and `mᵢwᵢ = 1`, hence `mᵢ = wᵢ = 1`. Conversely these data have
-genus zero. A minimal numerical type with more than one component has arithmetic genus at least
+Thus genus zero forces $`g_i = 0` and $`m_iw_i = 1`, hence $`m_i = w_i = 1`. Conversely these data
+have genus zero. A minimal numerical type with more than one component has arithmetic genus at least
 one, so the one-component calculation gives the full classification.
 
 ## Main definitions
 
-* `TauCeti.NumericalType.genusZeroType`: the canonical one-component numerical type of genus zero.
+* {forward}`TauCeti.NumericalType.genusZeroType`: the canonical one-component numerical type of
+  genus zero.
 
 ## Main results
 
-* `TauCeti.NumericalType.arithmeticGenus_eq_zero_iff_of_card_eq_one`: a one-component numerical
-  type has genus zero exactly when its multiplicity and weight are one and its component genus is
-  zero.
-* `TauCeti.NumericalType.isMinimal_and_arithmeticGenus_eq_zero_iff`: the intrinsic classification
-  of minimal numerical types of genus zero.
-* `TauCeti.NumericalType.nonempty_equiv_genusZeroType_iff`: a numerical type is equivalent to the
-  canonical genus-zero type exactly when it is minimal and has arithmetic genus zero.
+* {forward}`TauCeti.NumericalType.arithmeticGenus_eq_zero_iff_of_card_eq_one`: a one-component
+  numerical type has genus zero exactly when its multiplicity and weight are one and its component
+  genus is zero.
+* {forward}`TauCeti.NumericalType.isMinimal_and_arithmeticGenus_eq_zero_iff`: the intrinsic
+  classification of minimal numerical types of genus zero.
+* {forward}`TauCeti.NumericalType.nonempty_equiv_genusZeroType_iff`: a numerical type is equivalent
+  to the canonical genus-zero type exactly when it is minimal and has arithmetic genus zero.
 
 ## References
 
 The classification is [Stacks, Lemma 55.6.1](https://stacks.math.columbia.edu/tag/0C8S) in the
-chapter [*Semistable Reduction*](https://stacks.math.columbia.edu/tag/0C2P).
+chapter [_Semistable Reduction_](https://stacks.math.columbia.edu/tag/0C2P).
 -/
 
 public section
@@ -89,8 +93,8 @@ theorem genusZeroType_intersection (i j : genusZeroType.Component) :
 @[simp]
 theorem genusZeroType_genus (i : genusZeroType.Component) : genusZeroType.genus i = 0 := (rfl)
 
-/-- A numerical type with a single component `i` has arithmetic genus zero exactly when `i` has
-multiplicity one, weight one, and component genus zero. -/
+/-- A numerical type with a single component {lean}`i` has arithmetic genus zero exactly when
+{lean}`i` has multiplicity one, weight one, and component genus zero. -/
 theorem arithmeticGenus_eq_zero_iff_of_card_eq_one (h : Fintype.card T.Component = 1)
     (i : T.Component) :
     T.arithmeticGenus = 0 ↔
@@ -123,7 +127,7 @@ theorem arithmeticGenus_eq_zero_iff_of_card_eq_one (h : Fintype.card T.Component
     have hw' : (T.weight i : ℤ) = 1 := by exact_mod_cast congrArg PNat.val hw
     simp [hm', hw', hg]
 
-/-- **Classification of minimal numerical types of genus zero.** A numerical type is minimal and
+/-- *Classification of minimal numerical types of genus zero.* A numerical type is minimal and
 has arithmetic genus zero exactly when it has one component, whose multiplicity and weight are one
 and whose component genus is zero. -/
 theorem isMinimal_and_arithmeticGenus_eq_zero_iff :
