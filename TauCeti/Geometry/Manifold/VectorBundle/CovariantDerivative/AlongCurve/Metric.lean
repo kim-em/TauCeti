@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCu
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.TangentCone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric compatibility along a curve
@@ -16,51 +19,55 @@ import TauCeti.Analysis.Calculus.TangentCone.Basic
 This file proves the product rule for a metric-compatible covariant derivative acting on tangent
 fields along a curve:
 
-`(d/dt) ⟪V, W⟫ = ⟪D V / dt, W⟫ + ⟪V, D W / dt⟫`.
+$`\frac{d}{dt} \langle V, W \rangle = \langle \frac{D V}{dt}, W \rangle + \langle V, \frac{D W}{dt} \rangle`.
 
-The product rule is first proved for an arbitrary pointwise bilinear pairing `b` of tangent
+The product rule is first proved for an arbitrary pointwise bilinear pairing $`b` of tangent
 vectors, neither symmetric nor nondegenerate, which pairs differentiable vector fields to
 differentiable functions and satisfies the ambient product rule
-`v (b(Y, Z)) = b(∇_v Y, Z) + b(Y, ∇_v Z)` at the current point of the curve. Fields pulled back from
-differentiable vector fields satisfy it by the chain rule. A differentiable field along the curve
-is locally a finite linear combination of pullbacks of smooth local-frame fields; the additive and
-scalar Leibniz laws of `CovariantDerivative.alongCurveWithin` finish the argument. The
-Riemannian product rule is the specialization to the inner product, using Mathlib's ambient
-`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_eq`; metrics of other signatures specialize
-the same theorem.
+$`v(b(Y, Z)) = b(\nabla_v Y, Z) + b(Y, \nabla_v Z)` at the current point of the curve. Fields pulled
+back from differentiable vector fields satisfy it by the chain rule. A differentiable field along
+the curve is locally a finite linear combination of pullbacks of smooth local-frame fields; the
+additive and scalar Leibniz laws of {name}`CovariantDerivative.alongCurveWithin` finish the
+argument. The Riemannian product rule is the specialization to the inner product, using Mathlib's
+ambient {name}`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_eq`; metrics of other
+signatures specialize the same theorem.
 
 ## Main results
 
-* `CovariantDerivative.hasDerivWithinAt_apply_alongCurveWithin`: the within-set product rule for
-  a pointwise bilinear pairing satisfying the ambient product rule.
-* `CovariantDerivative.IsMetricCompatible.hasDerivWithinAt_inner_alongCurveWithin`: the
+* {forward}`CovariantDerivative.hasDerivWithinAt_apply_alongCurveWithin`: the within-set product
+  rule for a pointwise bilinear pairing satisfying the ambient product rule.
+* {forward}`CovariantDerivative.IsMetricCompatible.hasDerivWithinAt_inner_alongCurveWithin`: the
   within-set metric product rule for two differentiable tangent fields along a differentiable
   real curve.
-* `CovariantDerivative.IsMetricCompatible.differentiableWithinAt_inner` and
-  `CovariantDerivative.IsMetricCompatible.derivWithin_inner_alongCurveWithin`: its two principal
-  consequences.
-* `CovariantDerivative.IsMetricCompatible.hasDerivAt_inner_alongCurve`: the unrestricted form,
-  with `CovariantDerivative.IsMetricCompatible.differentiableAt_inner` and
-  `CovariantDerivative.IsMetricCompatible.deriv_inner_alongCurve` as consequences.
-* `CovariantDerivative.IsMetricCompatible.inner_alongCurveWithin_self_eq_zero_of_eventually_norm_eq`
-  and `CovariantDerivative.IsMetricCompatible.inner_alongCurve_self_eq_zero_of_eventually_norm_eq`:
+* {forward}`CovariantDerivative.IsMetricCompatible.differentiableWithinAt_inner` and
+  {forward}`CovariantDerivative.IsMetricCompatible.derivWithin_inner_alongCurveWithin`: its two
+  principal consequences.
+* {forward}`CovariantDerivative.IsMetricCompatible.hasDerivAt_inner_alongCurve`: the unrestricted
+  form, with {forward}`CovariantDerivative.IsMetricCompatible.differentiableAt_inner` and
+  {forward}`CovariantDerivative.IsMetricCompatible.deriv_inner_alongCurve` as consequences.
+* {forward}`CovariantDerivative.IsMetricCompatible.inner_alongCurveWithin_self_eq_zero_of_eventually_norm_eq`
+  and
+  {forward}`CovariantDerivative.IsMetricCompatible.inner_alongCurve_self_eq_zero_of_eventually_norm_eq`:
   a field of locally constant length is orthogonal to its covariant derivative.
-* `CovariantDerivative.IsMetricCompatible.inner_eq_of_alongCurveWithin_eq_zero` and
-  `CovariantDerivative.IsMetricCompatible.inner_eq_of_alongCurve_eq_zero`: parallel fields along a
-  curve have constant inner product.
-* `CovariantDerivative.IsMetricCompatible.eq_of_alongCurveWithin_eq_zero` and
-  `CovariantDerivative.IsMetricCompatible.eq_of_alongCurve_eq_zero`: parallel fields that agree at
-  one parameter agree on the whole preconnected parameter set.
+* {forward}`CovariantDerivative.IsMetricCompatible.inner_eq_of_alongCurveWithin_eq_zero` and
+  {forward}`CovariantDerivative.IsMetricCompatible.inner_eq_of_alongCurve_eq_zero`: parallel fields
+  along a curve have constant inner product.
+* {forward}`CovariantDerivative.IsMetricCompatible.eq_of_alongCurveWithin_eq_zero` and
+  {forward}`CovariantDerivative.IsMetricCompatible.eq_of_alongCurve_eq_zero`: parallel fields that
+  agree at one parameter agree on the whole preconnected parameter set.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 2, Proposition 3.2.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 2, Proposition 3.2.
 * The proof organization is adapted from
-  `DoCarmoLib/Riemannian/Connection/MetricCompatibilityAlong.lean` in the Apache-2.0
-  [`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture)
-  repository, revision `24f32e4d600878bfaac6bc2f2f9324175571c321`, replacing its custom connection
-  and metric APIs with Mathlib's `CovariantDerivative.IsMetricCompatible` and Tau Ceti's
-  moving-chart derivative.
+  [DoCarmoLib/Riemannian/Connection/MetricCompatibilityAlong.lean][MetricCompatibilityAlong] in the
+  Apache-2.0 [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture)
+  repository, revision [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4],
+  replacing its custom connection and metric APIs with Mathlib's
+  {name}`CovariantDerivative.IsMetricCompatible` and Tau Ceti's moving-chart derivative.
+
+[MetricCompatibilityAlong]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Connection/MetricCompatibilityAlong.lean
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -84,9 +91,9 @@ variable
 
 section Pairing
 
-/-- The within-set product-rule statement for a pointwise bilinear pairing `B` at one parameter,
-packaged for the local-frame induction. The pairing is only linear, so that exchanging its
-arguments by `LinearMap.flip` stays within the same kind of pairing. -/
+/-- The within-set product-rule statement for a pointwise bilinear pairing {lean}`B` at one
+parameter, packaged for the local-frame induction. The pairing is only linear, so that exchanging
+its arguments by {name}`LinearMap.flip` stays within the same kind of pairing. -/
 private abbrev HasPairingProductRuleWithinAt
     (B : (x : M) → TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (V W : ∀ r, TangentSpace I (γ r)) : Prop :=
@@ -195,7 +202,8 @@ private lemma HasPairingProductRuleWithinAt.finsetSum_right
   (HasPairingProductRuleWithinAt.finsetSum_left
     (hU := fun i hi ↦ (hU i hi).flip) hcoordU).of_flip
 
-/-- The product rule transfers along fields that agree near `t` within `s` and at `t`. -/
+/-- The product rule transfers along fields that agree near {lean}`t` within {lean}`s` and at
+{lean}`t`. -/
 private lemma HasPairingProductRuleWithinAt.congr_of_eventuallyEq
     {V V' W W' : ∀ r, TangentSpace I (γ r)}
     (h : HasPairingProductRuleWithinAt (cov := cov) (s := s) (t := t) B V W)
@@ -239,8 +247,8 @@ private theorem hasPairingProductRuleWithinAt_pullback
   rfl
 
 /-- The product rule along a curve for two fields that are finite combinations, with coefficients
-differentiable within `s` at `t`, of pullbacks of vector fields `X i` that are differentiable at
-`γ t` and whose pullbacks have differentiable coordinate readings. -/
+differentiable within {lean}`s` at {lean}`t`, of pullbacks of vector fields $`X_i` that are
+differentiable at {lean}`γ t` and whose pullbacks have differentiable coordinate readings. -/
 private theorem hasPairingProductRuleWithinAt_frameSum
     (hdiff : ∀ ⦃Y Z : Π x : M, TangentSpace I x⦄, MDiffAt (T% Y) (γ t) →
       MDiffAt (T% Z) (γ t) → MDiffAt (fun y ↦ b y (Y y) (Z y)) (γ t))
@@ -274,14 +282,14 @@ private theorem hasPairingProductRuleWithinAt_frameSum
   exact fun i _ ↦ HasPairingProductRuleWithinAt.finsetSum_right
     (A := Finset.univ) (fun j _ ↦ hterm i j) fun j _ ↦ hcoordTerm haW j
 
-/-- **The product rule along a curve** for a pointwise bilinear pairing `b` of tangent vectors.
-Suppose that `b` pairs vector fields differentiable at `γ t` to a function differentiable at
-`γ t`, and that the covariant derivative satisfies the ambient product rule
-`v (b(Y, Z)) = b(∇_v Y, Z) + b(Y, ∇_v Z)` there. Then for two tangent fields along `γ` whose
-coordinate readings are differentiable within `s` at `t`,
-`(d/dt) b(V, W) = b(D V / dt, W) + b(V, D W / dt)` within `s` at `t`.
+/-- *The product rule along a curve* for a pointwise bilinear pairing {lean}`b` of tangent vectors.
+Suppose that {lean}`b` pairs vector fields differentiable at {lean}`γ t` to a function
+differentiable at {lean}`γ t`, and that the covariant derivative satisfies the ambient product rule
+$`v(b(Y, Z)) = b(\nabla_v Y, Z) + b(Y, \nabla_v Z)` there. Then for two tangent fields along
+{lean}`γ` whose coordinate readings are differentiable within {lean}`s` at {lean}`t`,
+$`\frac{d}{dt} b(V, W) = b(\frac{D V}{dt}, W) + b(V, \frac{D W}{dt})` within {lean}`s` at {lean}`t`.
 
-Neither symmetry nor nondegeneracy of `b` is needed. -/
+Neither symmetry nor nondegeneracy of {lean}`b` is needed. -/
 theorem hasDerivWithinAt_apply_alongCurveWithin
     (hdiff : ∀ ⦃Y Z : Π x : M, TangentSpace I x⦄, MDiffAt (T% Y) (γ t) →
       MDiffAt (T% Z) (γ t) → MDiffAt (fun y ↦ b y (Y y) (Z y)) (γ t))
@@ -437,8 +445,9 @@ theorem IsMetricCompatible.deriv_inner_alongCurve
         inner ℝ (V t) (alongCurve cov γ W t) :=
   (hcov.hasDerivAt_inner_alongCurve hγ hV hW).deriv
 
-/-- For two differentiable tangent fields with constant inner product near `t` within `s`,
-metric compatibility gives `⟪DₜV, W⟫ + ⟪V, DₜW⟫ = 0` at `t`. -/
+/-- For two differentiable tangent fields with constant inner product near {lean}`t` within
+{lean}`s`, metric compatibility gives $`\langle D_t V, W \rangle + \langle V, D_t W \rangle = 0` at
+{lean}`t`. -/
 theorem
   IsMetricCompatible.inner_alongCurveWithin_add_inner_alongCurveWithin_eq_zero_of_eventuallyEq_const
     (hcov : CovariantDerivative.IsMetricCompatible
@@ -457,9 +466,9 @@ theorem
     exact hu.eq_deriv _ hd ((hasDerivWithinAt_const t s c).congr_of_eventuallyEq hc ht)
   · simp [alongCurveWithin_of_not_uniqueDiffWithinAt cov γ _ hu]
 
-/-- For two differentiable tangent fields along a differentiable curve with locally constant
-inner product, metric compatibility gives `⟪DₜV, W⟫ = −⟪V, DₜW⟫` at the evaluation parameter,
-expressed as the vanishing of their sum. -/
+/-- For two differentiable tangent fields along a differentiable curve with locally constant inner
+product, metric compatibility gives $`\langle D_t V, W \rangle = -\langle V, D_t W \rangle` at the
+evaluation parameter, expressed as the vanishing of their sum. -/
 theorem IsMetricCompatible.inner_alongCurve_add_inner_alongCurve_eq_zero_of_eventuallyEq_const
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun x : M ↦ TangentSpace I x) cov)
@@ -475,10 +484,10 @@ theorem IsMetricCompatible.inner_alongCurve_add_inner_alongCurve_eq_zero_of_even
       (s := Set.univ) hγ.mdifferentiableWithinAt hV.differentiableWithinAt hW.differentiableWithinAt
       (by rwa [nhdsWithin_univ])
 
-/-- **A field of locally constant length is orthogonal to its covariant derivative.** If a
-differentiable tangent field `V` along a differentiable real curve has constant metric length on
-the parameter set `s` near `t`, then `D V / dt` is orthogonal to `V` at `t`, for a
-metric-compatible covariant derivative. -/
+/-- *A field of locally constant length is orthogonal to its covariant derivative.* If a
+differentiable tangent field {lean}`V` along a differentiable real curve has constant metric length
+on the parameter set {lean}`s` near {lean}`t`, then $`\frac{D V}{dt}` is orthogonal to {lean}`V` at
+{lean}`t`, for a metric-compatible covariant derivative. -/
 theorem IsMetricCompatible.inner_alongCurveWithin_self_eq_zero_of_eventually_norm_eq
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun x : M ↦ TangentSpace I x) cov)
@@ -493,7 +502,7 @@ theorem IsMetricCompatible.inner_alongCurveWithin_self_eq_zero_of_eventually_nor
       (hnorm.mono fun r hr ↦ by simp only [real_inner_self_eq_norm_sq, hr])
   linarith [real_inner_comm (alongCurveWithin cov γ V s t) (V t)]
 
-/-- **A field of locally constant length is orthogonal to its covariant derivative**, for the
+/-- *A field of locally constant length is orthogonal to its covariant derivative*, for the
 unrestricted covariant derivative along a differentiable real curve. -/
 theorem IsMetricCompatible.inner_alongCurve_self_eq_zero_of_eventually_norm_eq
     (hcov : CovariantDerivative.IsMetricCompatible
@@ -507,10 +516,10 @@ theorem IsMetricCompatible.inner_alongCurve_self_eq_zero_of_eventually_norm_eq
     hcov.inner_alongCurveWithin_self_eq_zero_of_eventually_norm_eq (s := Set.univ)
       hγ.mdifferentiableWithinAt hV.differentiableWithinAt (by rwa [nhdsWithin_univ])
 
-/-- **Parallel transport preserves the inner product.** On a preconnected parameter set, two
-tangent fields along a differentiable curve that have differentiable coordinate readings and are
-parallel, `D V / dt = D W / dt = 0` on `s`, have the same inner product at every two parameters
-of `s`. -/
+/-- *Parallel transport preserves the inner product.* On a preconnected parameter set, two tangent
+fields along a differentiable curve that have differentiable coordinate readings and are parallel,
+$`\frac{D V}{dt} = \frac{D W}{dt} = 0` on {lean}`s`, have the same inner product at every two
+parameters of {lean}`s`. -/
 theorem IsMetricCompatible.inner_eq_of_alongCurveWithin_eq_zero
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun x : M ↦ TangentSpace I x) cov)
@@ -526,7 +535,7 @@ theorem IsMetricCompatible.inner_eq_of_alongCurveWithin_eq_zero
       hcov.hasDerivWithinAt_inner_alongCurveWithin (hγ t ht) (hV t ht) (hW t ht)
   exact IsPreconnected.eq_of_hasDerivWithinAt_zero hconn hderiv ha hb
 
-/-- **Uniqueness of parallel fields.** On a preconnected parameter set, two parallel tangent
+/-- *Uniqueness of parallel fields.* On a preconnected parameter set, two parallel tangent
 fields along a differentiable curve that agree at one parameter agree at every parameter of the
 set. -/
 theorem IsMetricCompatible.eq_of_alongCurveWithin_eq_zero
@@ -548,7 +557,7 @@ theorem IsMetricCompatible.eq_of_alongCurveWithin_eq_zero
   rw [inner_sub_left, inner_sub_right, inner_sub_right, hVV, hVW, hWV, hWW, hinit]
   ring
 
-/-- **Parallel transport preserves the inner product**, for the unrestricted covariant
+/-- *Parallel transport preserves the inner product*, for the unrestricted covariant
 derivative: two parallel tangent fields along a differentiable curve have the same inner product
 at every two parameters of a preconnected parameter set. -/
 theorem IsMetricCompatible.inner_eq_of_alongCurve_eq_zero
@@ -572,7 +581,7 @@ theorem IsMetricCompatible.inner_eq_of_alongCurve_eq_zero
     (fun t ht ↦ by rw [alongCurveWithin_eq_alongCurve cov γ W
       (hconn.uniqueDiffOn ha hb hab t ht) (hγ t ht) (hW t ht), hW₀ t ht]) ha hb
 
-/-- **Uniqueness of parallel fields**, for the unrestricted covariant derivative: two parallel
+/-- *Uniqueness of parallel fields*, for the unrestricted covariant derivative: two parallel
 tangent fields along a differentiable curve that agree at one parameter agree on the whole
 preconnected parameter set. -/
 theorem IsMetricCompatible.eq_of_alongCurve_eq_zero

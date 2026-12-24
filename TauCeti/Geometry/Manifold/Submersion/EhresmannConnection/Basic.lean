@@ -17,60 +17,64 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ehresmann connections on submersions
 
-An **Ehresmann connection** on a map `f : P → B` is a distribution `D` on `P`, the *horizontal*
-distribution, which is complementary to the vertical space `ker (df_x)` at every point `x` of
-a differentiable map with surjective derivative, and is a `C^n` distribution of rank `dim B`
-(`TauCeti.IsEhresmannConnection`). At every point the derivative `df_x` then restricts to a
-linear isomorphism from the horizontal space `D x` onto `T_(f x) B`; its inverse is the
-**horizontal lift** of tangent vectors of the base
-(`TauCeti.IsEhresmannConnection.horizontalLift`). The horizontal part of a tangent vector `v`,
-its projection onto `D x` along the vertical space, is the horizontal lift of `df_x v`
-(`TauCeti.IsEhresmannConnection.projection_apply_eq_horizontalLift`). Integrating these pointwise
-lifts lifts paths of the base horizontally, which is how a connection transports fibres along
-paths.
+An *Ehresmann connection* on a map $`f : P \to B` is a distribution $`D` on $`P`, the _horizontal_
+distribution, which is complementary to the vertical space $`\ker (df_x)` at every point $`x` of a
+differentiable map with surjective derivative, and is a $`C^n` distribution of rank $`\dim B`
+({forward}`TauCeti.IsEhresmannConnection`). At every point the derivative $`df_x` then restricts to
+a linear isomorphism from the horizontal space $`D(x)` onto $`T_{f x} B`; its inverse is the
+*horizontal lift* of tangent vectors of the base
+({forward}`TauCeti.IsEhresmannConnection.horizontalLift`). The horizontal part of a tangent vector
+$`v`, its projection onto $`D(x)` along the vertical space, is the horizontal lift of $`df_x v`
+({forward}`TauCeti.IsEhresmannConnection.projection_apply_eq_horizontalLift`). Integrating these
+pointwise lifts lifts paths of the base horizontally, which is how a connection transports fibres
+along paths.
 
-Every submersion carries Ehresmann connections. For a Riemannian metric on `P`, the orthogonal
-complements `(ker df_x)ᗮ` of the vertical spaces of a `C^n` submersion form a `C^m` Ehresmann
-connection when `m + 1 ≤ n` and the metric is `C^m`
-(`Manifold.IsSubmersion.isEhresmannConnection_orthogonal_ker_mfderiv`): they are the orthogonal
-complements of the kernel distribution of the submersion
-(`TauCeti.IsContMDiffDistribution.orthogonal`). No metric on `B` is used. As a σ-compact
-Hausdorff smooth manifold carries a smooth Riemannian metric, every submersion from such a
-manifold has an Ehresmann connection (`Manifold.IsSubmersion.exists_isEhresmannConnection`).
+Every submersion carries Ehresmann connections. For a Riemannian metric on $`P`, the orthogonal
+complements $`(\ker df_x)^{\perp}` of the vertical spaces of a $`C^n` submersion form a $`C^m`
+Ehresmann connection when $`m + 1 \le n` and the metric is $`C^m`
+({forward}`Manifold.IsSubmersion.isEhresmannConnection_orthogonal_ker_mfderiv`): they are the
+orthogonal complements of the kernel distribution of the submersion
+({name}`TauCeti.IsContMDiffDistribution.orthogonal`). No metric on $`B` is used. As a σ-compact
+Hausdorff smooth manifold carries a smooth Riemannian metric, every submersion from such a manifold
+has an Ehresmann connection ({forward}`Manifold.IsSubmersion.exists_isEhresmannConnection`).
 
 ## Main definitions
 
-* `TauCeti.IsEhresmannConnection I J n f D`: `D` is a `C^n` Ehresmann connection on `f`.
-* `TauCeti.IsEhresmannConnection.horizontalLift`: the horizontal lift `T_(f x) B ≃ D x`, inverse
-  to the restriction of `df_x`.
+* {forward}`TauCeti.IsEhresmannConnection` $`I` $`J` $`n` $`f` $`D`: $`D` is a $`C^n` Ehresmann
+  connection on $`f`.
+* {forward}`TauCeti.IsEhresmannConnection.horizontalLift`: the horizontal lift
+  $`T_{f x} B \simeq D x`, inverse to the restriction of $`df_x`.
 
 ## Main results
 
-* `TauCeti.IsEhresmannConnection.restrictPreimage`: the horizontal distribution restricted to the
-  preimage of an open subset is an Ehresmann connection on the restricted map.
-* `TauCeti.IsEhresmannConnection.bijective_mfderiv_comp`: a map whose differential has image
-  exactly the horizontal space, from a manifold modelled on a space of the base's dimension,
+* {forward}`TauCeti.IsEhresmannConnection.restrictPreimage`: the horizontal distribution restricted
+  to the preimage of an open subset is an Ehresmann connection on the restricted map.
+* {forward}`TauCeti.IsEhresmannConnection.bijective_mfderiv_comp`: a map whose differential has
+  image exactly the horizontal space, from a manifold modelled on a space of the base's dimension,
   projects by a bijective differential.
-* `TauCeti.IsEhresmannConnection.projection_apply_eq_horizontalLift`,
-  `TauCeti.IsEhresmannConnection.projection_ker_apply`: the horizontal part of a tangent vector `v`
-  is the horizontal lift of `df_x v`, and its vertical part is `v` minus that lift.
-* `Manifold.IsSubmersion.isContMDiffDistribution_orthogonal_ker_mfderiv`: the orthogonal
-  complements of the vertical spaces of a submersion form a `C^m` distribution of rank `dim B`.
-* `Manifold.IsSubmersion.isEhresmannConnection_orthogonal_ker_mfderiv`: they form an Ehresmann
-  connection.
-* `Manifold.IsSubmersion.exists_isEhresmannConnection`: every submersion from a σ-compact
+* {forward}`TauCeti.IsEhresmannConnection.projection_apply_eq_horizontalLift`,
+  {forward}`TauCeti.IsEhresmannConnection.projection_ker_apply`: the horizontal part of a tangent
+  vector $`v` is the horizontal lift of $`df_x v`, and its vertical part is $`v` minus that lift.
+* {forward}`Manifold.IsSubmersion.isContMDiffDistribution_orthogonal_ker_mfderiv`: the orthogonal
+  complements of the vertical spaces of a submersion form a $`C^m` distribution of rank $`\dim B`.
+* {forward}`Manifold.IsSubmersion.isEhresmannConnection_orthogonal_ker_mfderiv`: they form an
+  Ehresmann connection.
+* {forward}`Manifold.IsSubmersion.exists_isEhresmannConnection`: every submersion from a σ-compact
   Hausdorff smooth manifold has an Ehresmann connection.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §9.3 (connections on fibred manifolds as horizontal complements of the vertical bundle)
   and §9.4 (their existence, from a Riemannian metric).
-* C. Ehresmann, *Les connexions infinitésimales dans un espace fibré différentiable*, Colloque de
+* C. Ehresmann, _Les connexions infinitésimales dans un espace fibré différentiable_, Colloque de
   topologie (espaces fibrés), Bruxelles (1950), 29–55.
 -/
 
@@ -95,29 +99,30 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {n : ℕ∞ω}
 
 variable (I J n) in
-/-- A distribution `D` on `P` is a `C^n` **Ehresmann connection** on `f : P → B` when `f` is
-differentiable, at every point `x` the derivative `df_x` is surjective and the horizontal space
-`D x` is a complement of the vertical space `ker (df_x)` in `T_x P`, and `D` is a `C^n`
-distribution of rank `dim B`, the dimension of the model space `F` of `B`. -/
+/-- A distribution {lean}`D` on {lean}`P` is a $`C^n` *Ehresmann connection* on $`f : P \to B` when
+{lean}`f` is differentiable, at every point $`x` the derivative $`df_x` is surjective and the
+horizontal space $`D(x)` is a complement of the vertical space $`\ker (df_x)` in $`T_x P`, and
+{lean}`D` is a $`C^n` distribution of rank $`\dim B`, the dimension of the model space {lean}`F` of
+{lean}`B`. -/
 @[mk_iff]
 structure IsEhresmannConnection (f : P → B) (D : Π x : P, Submodule 𝕜 (TangentSpace I x)) :
     Prop where
-  /-- The map `f` is differentiable, so that `df_x` is its actual derivative. -/
+  /-- The map {lean}`f` is differentiable, so that $`df_x` is its actual derivative. -/
   mdifferentiable : MDifferentiable I J f
-  /-- The horizontal space at `x` is a complement of the vertical space `ker (df_x)`. -/
+  /-- The horizontal space at {lean}`x` is a complement of the vertical space $`\ker (df_x)`. -/
   isCompl_ker (x : P) : IsCompl (D x) (mfderiv I J f x).ker
-  /-- The derivative of `f` is surjective at every point, so that every tangent vector of the
+  /-- The derivative of {lean}`f` is surjective at every point, so that every tangent vector of the
   base has a horizontal lift. -/
   surjective_mfderiv (x : P) : Surjective (mfderiv I J f x)
-  /-- The horizontal spaces form a `C^n` distribution of rank `dim B`. -/
+  /-- The horizontal spaces form a $`C^n` distribution of rank $`\dim B`. -/
   isContMDiffDistribution : IsContMDiffDistribution I n (finrank 𝕜 F) D
 
 namespace IsEhresmannConnection
 
 variable {f : P → B} {D : Π x : P, Submodule 𝕜 (TangentSpace I x)}
 
-/-- Restricting an Ehresmann connection over an open subset `U` of the base gives an Ehresmann
-connection on `f ⁻¹' U → U`. Under the tangent-space identifications of open submanifolds, the
+/-- Restricting an Ehresmann connection over an open subset {lean}`U` of the base gives an Ehresmann
+connection on {lean}`f ⁻¹' U → U`. Under the tangent-space identifications of open submanifolds, the
 horizontal spaces are unchanged and still complement the kernel of the differential. -/
 theorem restrictPreimage (hD : IsEhresmannConnection I J n f D) (U : TopologicalSpace.Opens B) :
     IsEhresmannConnection (P := TopologicalSpace.Opens.comap ⟨f, hD.mdifferentiable.continuous⟩ U)
@@ -145,8 +150,8 @@ theorem finiteDimensional (x : P) : FiniteDimensional 𝕜 (D x) := by
 theorem finrank_eq (x : P) : finrank 𝕜 (D x) = finrank 𝕜 F :=
   hD.isContMDiffDistribution.finrank_eq x
 
-/-- The restriction of `df_x` to the horizontal space `D x` is injective, as `D x` meets the
-vertical space only in `0`. -/
+/-- The restriction of $`df_x` to the horizontal space {lean}`D x` is injective, as {lean}`D x`
+meets the vertical space only in $`0`. -/
 theorem injective_mfderiv_comp_subtype (x : P) :
     Injective ((mfderiv I J f x : TangentSpace I x →ₗ[𝕜] TangentSpace J (f x)) ∘ₗ
       (D x).subtype) := by
@@ -155,8 +160,8 @@ theorem injective_mfderiv_comp_subtype (x : P) :
   exact Subtype.ext ((Submodule.disjoint_def.1 (hD.isCompl_ker x).disjoint) w w.property
     (LinearMap.mem_ker.2 hw))
 
-/-- The restriction of `df_x` to the horizontal space `D x` is surjective, as `df_x` is surjective
-and vanishes on the vertical complement of `D x`. -/
+/-- The restriction of $`df_x` to the horizontal space {lean}`D x` is surjective, as $`df_x` is
+surjective and vanishes on the vertical complement of {lean}`D x`. -/
 theorem surjective_mfderiv_comp_subtype (x : P) :
     Surjective ((mfderiv I J f x : TangentSpace I x →ₗ[𝕜] TangentSpace J (f x)) ∘ₗ
       (D x).subtype) := by
@@ -167,8 +172,9 @@ theorem surjective_mfderiv_comp_subtype (x : P) :
   have hk' : mfderiv I J f x k = 0 := LinearMap.mem_ker.1 hk
   exact ⟨⟨w, hw⟩, by simp [hk']⟩
 
-/-- The **horizontal lift** of tangent vectors of the base at a point `x` of `P`: the linear
-isomorphism `T_(f x) B ≃ D x` inverse to the restriction of `df_x` to the horizontal space. -/
+/-- The *horizontal lift* of tangent vectors of the base at a point {lean}`x` of {lean}`P`: the
+linear isomorphism $`T_{f x} B \simeq D x` inverse to the restriction of $`df_x` to the horizontal
+space. -/
 def horizontalLift (x : P) : TangentSpace J (f x) ≃ₗ[𝕜] D x :=
   (LinearEquiv.ofBijective _
     ⟨hD.injective_mfderiv_comp_subtype x, hD.surjective_mfderiv_comp_subtype x⟩).symm
@@ -185,22 +191,22 @@ theorem horizontalLift_mfderiv (x : P) (w : D x) :
     hD.horizontalLift x (mfderiv I J f x w) = w :=
   (hD.horizontalLift x).apply_symm_apply w
 
-/-- The inverse of the horizontal lift is the restriction of `df_x` to the horizontal space. -/
+/-- The inverse of the horizontal lift is the restriction of $`df_x` to the horizontal space. -/
 @[simp]
 theorem horizontalLift_symm_apply (x : P) (w : D x) :
     (hD.horizontalLift x).symm w = mfderiv I J f x w :=
   (LinearEquiv.symm_apply_eq _).2 (hD.horizontalLift_mfderiv x w).symm
 
-/-- The horizontal lift of `v` is the unique horizontal vector projecting to `v`. -/
+/-- The horizontal lift of {lean}`v` is the unique horizontal vector projecting to {lean}`v`. -/
 theorem eq_horizontalLift_iff {x : P} {v : TangentSpace J (f x)} {w : D x} :
     w = hD.horizontalLift x v ↔ mfderiv I J f x w = v := by
   refine ⟨fun h ↦ h ▸ hD.mfderiv_horizontalLift x v, fun h ↦ ?_⟩
   rw [← h, hD.horizontalLift_mfderiv]
 
-/-- **A horizontal map of the dimension of the base projects with bijective differential.** Let `φ`
-be a map from a manifold modelled on a finite-dimensional space of the dimension of the base, whose
-differential at `y` has image exactly the horizontal space `D (φ y)`. Then the differential of
-`f ∘ φ` at `y` is bijective. -/
+/-- *A horizontal map of the dimension of the base projects with bijective differential.* Let
+{lean}`φ` be a map from a manifold modelled on a finite-dimensional space of the dimension of the
+base, whose differential at {lean}`y` has image exactly the horizontal space {lean}`D (φ y)`. Then
+the differential of $`f \circ \varphi` at {lean}`y` is bijective. -/
 theorem bijective_mfderiv_comp {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     [FiniteDimensional 𝕜 E'] {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {φ : N → P} {y : N}
@@ -228,8 +234,8 @@ theorem bijective_mfderiv_comp {E' : Type*} [NormedAddCommGroup E'] [NormedSpace
     rw [ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.coe_coe (mfderiv I' I φ y), ha,
       hD.mfderiv_horizontalLift]
 
-/-- **The horizontal part** of a tangent vector `v`, its projection onto the horizontal space along
-the vertical space, is the horizontal lift of its image `df_x v`. -/
+/-- *The horizontal part* of a tangent vector {lean}`v`, its projection onto the horizontal space
+along the vertical space, is the horizontal lift of its image $`df_x v`. -/
 theorem projection_apply_eq_horizontalLift (x : P) (v : TangentSpace I x) :
     (D x).projection (mfderiv I J f x).ker (hD.isCompl_ker x) v =
       (hD.horizontalLift x (mfderiv I J f x v) : TangentSpace I x) := by
@@ -242,8 +248,8 @@ theorem projection_apply_eq_horizontalLift (x : P) (v : TangentSpace I x) :
   exact congrArg Subtype.val
     ((hD.eq_horizontalLift_iff (w := ⟨_, Submodule.projection_apply_mem _ v⟩)).2 hv)
 
-/-- **The vertical part** of a tangent vector `v`, its projection onto the vertical space along the
-horizontal space, is `v` minus the horizontal lift of `df_x v`. -/
+/-- *The vertical part* of a tangent vector {lean}`v`, its projection onto the vertical space along
+the horizontal space, is {lean}`v` minus the horizontal lift of $`df_x v`. -/
 theorem projection_ker_apply (x : P) (v : TangentSpace I x) :
     (mfderiv I J f x).ker.projection (D x) (hD.isCompl_ker x).symm v =
       v - (hD.horizontalLift x (mfderiv I J f x v) : TangentSpace I x) := by
@@ -272,10 +278,10 @@ section Metric
 
 variable [RiemannianBundle (fun x : P ↦ TangentSpace I x)]
 
-/-- **The horizontal distribution of a submersion.** For a `C^n` submersion `f : P → B` from a
-manifold modelled on a finite-dimensional real space and a `C^m` Riemannian metric on `P`, with
-`m + 1 ≤ n`, the orthogonal complements `(ker df_x)ᗮ` of the vertical spaces form a `C^m`
-distribution of rank `dim B`. -/
+/-- *The horizontal distribution of a submersion.* For a $`C^n` submersion $`f : P \to B` from a
+manifold modelled on a finite-dimensional real space and a $`C^m` Riemannian metric on {lean}`P`,
+with $`m + 1 \le n`, the orthogonal complements $`(\ker df_x)^{\perp}` of the vertical spaces form a
+$`C^m` distribution of rank $`\dim B`. -/
 theorem isContMDiffDistribution_orthogonal_ker_mfderiv [IsManifold I (m + 1) P]
     [IsContMDiffRiemannianBundle I m E (fun x : P ↦ TangentSpace I x)]
     (hf : IsSubmersion I J n f) (hmn : m + 1 ≤ n) :
@@ -294,9 +300,9 @@ theorem isContMDiffDistribution_orthogonal_ker_mfderiv [IsManifold I (m + 1) P]
   rw [Nat.sub_sub_self hle] at hD
   exact isContMDiffDistribution_iff.1 hD x
 
-/-- **Ehresmann connections from metrics.** For a `C^n` submersion `f` and a `C^m` Riemannian
-metric on `P`, with `m + 1 ≤ n`, the orthogonal complements `(ker df_x)ᗮ` of the vertical spaces
-form a `C^m` Ehresmann connection on `f`. -/
+/-- *Ehresmann connections from metrics.* For a $`C^n` submersion {lean}`f` and a $`C^m` Riemannian
+metric on {lean}`P`, with $`m + 1 \le n`, the orthogonal complements $`(\ker df_x)^{\perp}` of the
+vertical spaces form a $`C^m` Ehresmann connection on {lean}`f`. -/
 theorem isEhresmannConnection_orthogonal_ker_mfderiv [IsManifold I (m + 1) P]
     [IsContMDiffRiemannianBundle I m E (fun x : P ↦ TangentSpace I x)]
     (hf : IsSubmersion I J n f) (hmn : m + 1 ≤ n) :
@@ -310,9 +316,9 @@ theorem isEhresmannConnection_orthogonal_ker_mfderiv [IsManifold I (m + 1) P]
 
 end Metric
 
-/-- **Existence of Ehresmann connections.** A `C^n` submersion from a σ-compact Hausdorff smooth
-manifold modelled on a finite-dimensional real space has a `C^m` Ehresmann connection for every
-`m ≤ ∞` with `m + 1 ≤ n`: the orthogonal complements of its vertical spaces for a `C^m`
+/-- *Existence of Ehresmann connections.* A $`C^n` submersion from a σ-compact Hausdorff smooth
+manifold modelled on a finite-dimensional real space has a $`C^m` Ehresmann connection for every
+$`m \le \infty` with $`m + 1 \le n`: the orthogonal complements of its vertical spaces for a $`C^m`
 Riemannian metric. -/
 theorem exists_isEhresmannConnection [T2Space P] [SigmaCompactSpace P] [IsManifold I ∞ P]
     {m : ℕ∞} (hf : IsSubmersion I J n f) (hmn : (m : ℕ∞ω) + 1 ≤ n) :

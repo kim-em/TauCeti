@@ -8,26 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Annihilator
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling annihilating covectors back along local diffeomorphisms
 
-Let `f : M → N` be a local diffeomorphism at `x`, and let `D` and `D'` be distributions on `M`
-and `N` with `D x = (df_x)⁻¹ (D' (f x))`. Composing with `df_x` identifies the annihilator
-`D'⁰_(f x)` with `D⁰_x` (`IsLocalDiffeomorphAt.annihilatorPullback`): a covector vanishing on
-`D' (f x)` pulls back to one vanishing on `D x`, and as `df_x` is invertible every covector
-vanishing on `D x` arises this way.
+Let $`f : M \to N` be a local diffeomorphism at $`x`, and let $`D` and $`D'` be distributions on
+$`M` and $`N` with $`D x = (df_x)^{-1} (D' (f x))`. Composing with $`df_x` identifies the
+annihilator $`D'^0_{f x}` with $`D^0_x` ({forward}`IsLocalDiffeomorphAt.annihilatorPullback`): a
+covector vanishing on $`D'(f(x))` pulls back to one vanishing on $`D(x)`, and as $`df_x` is
+invertible every covector vanishing on $`D(x)` arises this way.
 
-For an open subset `U ⊆ M` this applies to the inclusion of `U`; its inverse is the
-identification of the annihilators of the restriction of `D` to `U` with those of `D`
-(`TauCeti.CotangentBundle.annihilatorOpensEquiv`). Pulling coorientations back along local
-diffeomorphisms transports fibre orientations along these identifications
-(`IsLocalDiffeomorph.pullbackCoorientation`).
+For an open subset $`U \subseteq M` this applies to the inclusion of $`U`; its inverse is the
+identification of the annihilators of the restriction of $`D` to $`U` with those of $`D`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Annihilator.Opens")}`TauCeti.CotangentBundle.annihilatorOpensEquiv`).
+Pulling coorientations back along local diffeomorphisms transports fibre orientations along these
+identifications
+({name (scope := "TauCeti.Geometry.Manifold.Distribution.Coorientation.Pullback")}`IsLocalDiffeomorph.pullbackCoorientation`).
 
 ## Main definitions
 
-* `IsLocalDiffeomorphAt.annihilatorPullback`: the identification `D'⁰_(f x) ≃ D⁰_x`,
-  `p ↦ p ∘ df_x`, for `f` a local diffeomorphism at `x`.
+* {forward}`IsLocalDiffeomorphAt.annihilatorPullback`: the identification
+  $`D'^0_{f x} \simeq D^0_x`, $`p \mapsto p \circ df_x`, for $`f` a local diffeomorphism at $`x`.
 -/
 
 public section
@@ -49,9 +53,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace IsLocalDiffeomorphAt
 
-/-- **Pulling annihilating covectors back along a local diffeomorphism.** If `f` is a local
-diffeomorphism at `x` and `D x` is the preimage of `D' (f x)` under its differential, composing
-with `df_x` identifies the annihilator of `D'` at `f x` with the annihilator of `D` at `x`. -/
+/-- *Pulling annihilating covectors back along a local diffeomorphism.* If {lean}`f` is a local
+diffeomorphism at {lean}`x` and {lean}`D x` is the preimage of {lean}`D' (f x)` under its
+differential, composing with $`df_x` identifies the annihilator of {lean}`D'` at {lean}`f x` with
+the annihilator of {lean}`D` at {lean}`x`. -/
 def annihilatorPullback {n : WithTop ℕ∞} {x : M} (hf : IsLocalDiffeomorphAt I J n f x)
     (hn : n ≠ 0) (hD : (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x) :
     annihilatorSpace J D' (f x) ≃ₗ[𝕜] annihilatorSpace I D x where

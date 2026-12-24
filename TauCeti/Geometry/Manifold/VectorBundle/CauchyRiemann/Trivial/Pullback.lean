@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
 
+set_option doc.verso true
+
 /-!
 # Pullback of the Cauchy–Riemann derivative of a function
 
 The Cauchy–Riemann derivative commutes with precomposition by a pseudoholomorphic map,
 using its tangent map to pull back the resulting one-form. In particular, along any
 complex-differentiable map out of a complex normed space, such as an inverse holomorphic chart
-(whose differentiability is Mathlib's `mdifferentiableAt_atlas_symm` or
-`mdifferentiableAt_symm_of_mem_maximalAtlas`), the native derivative reads as the conjugate
+(whose differentiability is Mathlib's {name}`mdifferentiableAt_atlas_symm` or
+{name}`mdifferentiableAt_symm_of_mem_maximalAtlas`), the native derivative reads as the conjugate
 Wirtinger derivative, with the same normalization as on the complex normed model space.
 -/
 
@@ -53,9 +55,9 @@ variable {E M F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
   [NormedAddCommGroup F] [NormedSpace ℂ F] {f : M → F}
 
-/-- For a complex-differentiable map `g` from a complex normed space, the conjugate Wirtinger
-derivative of `f ∘ g` at `z` is the native Cauchy–Riemann derivative of `f` evaluated on the
-vector carried forward by the derivative of `g`. -/
+/-- For a complex-differentiable map {lean}`g` from a complex normed space, the conjugate Wirtinger
+derivative of $`f \circ g` at {lean}`z` is the native Cauchy–Riemann derivative of {lean}`f`
+evaluated on the vector carried forward by the derivative of {lean}`g`. -/
 theorem conjWirtingerDeriv_comp_apply_of_mdifferentiableAt
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] {g : E' → M} {z : E'}
     (hg : MDifferentiableAt 𝓘(ℂ, E') 𝓘(ℂ, E) g z)

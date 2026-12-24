@@ -7,45 +7,49 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivative.Equivariant
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge covariance of the induced covariant derivative
 
-Let `P → B` be a smooth principal `G`-bundle with a connection form `A`, let `G` act smoothly and
-linearly on a finite-dimensional real normed space `F`, and let `∇^A` be the covariant derivative
-induced by `A` on `V = P ×_G F` (`TauCeti.AssociatedBundle.covariantDerivative`). A gauge
-transformation `u` acts on sections of `V` by `ρ(u) [p, v] = [p, u(p) v]`
-(`TauCeti.AssociatedBundle.gaugeAction`) and on connection forms by the inverse pullback
-`u · A = (Φ_{u⁻¹})^* A`, where `Φ_u (p) = p · u(p)`; for a matrix group this is
-`Ad(u) A - (du) u⁻¹`. The two actions are compatible:
+Let $`P \to B` be a smooth principal $`G`-bundle with a connection form $`A`, let $`G` act smoothly
+and linearly on a finite-dimensional real normed space $`F`, and let $`\nabla^A` be the covariant
+derivative induced by $`A` on $`V = P \times_G F`
+({name}`TauCeti.AssociatedBundle.covariantDerivative`). A gauge transformation $`u` acts on sections
+of $`V` by $`\rho(u) [p, v] = [p, u(p) v]` ({name}`TauCeti.AssociatedBundle.gaugeAction`) and on
+connection forms by the inverse pullback $`u \cdot A = (\Phi_{u^{-1}})^* A`, where
+$`\Phi_u (p) = p \cdot u(p)`; for a matrix group this is $`\operatorname{Ad}(u) A - (du) u^{-1}`.
+The two actions are compatible:
 
-`∇^{u · A} (ρ(u) σ) = ρ(u) (∇^A σ)`
+$`\nabla^{u \cdot A} (\rho(u) \sigma) = \rho(u) (\nabla^A \sigma)`
 
-at every point where `σ` is differentiable
-(`TauCeti.AssociatedBundle.covariantDerivative_mpullback_gaugeMap_inv_gaugeAction`).
+at every point where $`\sigma` is differentiable
+({forward}`TauCeti.AssociatedBundle.covariantDerivative_mpullback_gaugeMap_inv_gaugeAction`).
 
-The proof needs no computation in the Lie algebra. The automorphism `Φ_u` of `P` is equivariant
-along the identity of `G`, `ρ(u)` is the identification `[p, v] ↦ [Φ_u p, v]` it induces, and
-`Φ_u^* (u · A) = A`. So the result is the case of the naturality of induced covariant derivatives
-along morphisms of principal bundles where the structure-group homomorphism `G →* G` is the
-identity (`MonoidHom.id G`) and the bundle map is `Φ_u`
-(`TauCeti.AssociatedBundle.covariantDerivative_equivOfEquivariant`).
+The proof needs no computation in the Lie algebra. The automorphism $`\Phi_u` of $`P` is equivariant
+along the identity of $`G`, $`\rho(u)` is the identification $`[p, v] \mapsto [\Phi_u p, v]` it
+induces, and $`\Phi_u^* (u \cdot A) = A`. So the result is the case of the naturality of induced
+covariant derivatives along morphisms of principal bundles where the structure-group monoid
+homomorphism $`G \to G` is the identity ({name}`MonoidHom.id` of $`G`) and the bundle map is
+$`\Phi_u` ({name}`TauCeti.AssociatedBundle.covariantDerivative_equivOfEquivariant`).
 
 For a commutative structure group, such as the circle group of a Hermitian line bundle, the
-transformed connection is `u · A = A + (u⁻¹)^* θ`
-(`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_gaugeMap_of_isMulCommutative` applied to
-`u⁻¹`), which is `A - u⁻¹ du` in matrix notation.
+transformed connection is $`u \cdot A = A + (u^{-1})^* \theta`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_gaugeMap_of_isMulCommutative` applied to
+$`u^{-1}`), which is $`A - u^{-1} du` in matrix notation.
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.covariantDerivative_mpullback_gaugeMap_inv_gaugeAction`:
-  `∇^{u · A} (ρ(u) σ) = ρ(u) (∇^A σ)`.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_mpullback_gaugeMap_inv_gaugeAction`:
+  $`\nabla^{u \cdot A} (\rho(u) \sigma) = \rho(u) (\nabla^A \sigma)`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §10.14 and §11.8 (the gauge group, and connections induced on associated bundles).
-* D. S. Freed, *Classical Chern–Simons theory, Part 1*, Adv. Math. 113 (1995), equations (1.8)
+* D. S. Freed, _Classical Chern–Simons theory, Part 1_, Adv. Math. 113 (1995), equations (1.8)
   and (1.18)–(1.19) (gauge transformations and their action on connections).
 -/
 
@@ -72,12 +76,13 @@ variable {B G F : Type*}
   [DistribMulAction G F] [SMulCommClass G ℝ F] [ContinuousSMul G F]
   [ContMDiffSMul IG 𝓘(ℝ, F) 1 G F]
 
-/-- **Gauge covariance of the induced covariant derivative.** Let `A` be a connection form, `u` a
-gauge transformation and `σ` a section of `P ×_G F` differentiable at `x`. The covariant derivative
-induced by the transformed connection `u · A = (Φ_{u⁻¹})^* A` of the transformed section
-`y ↦ ρ(u) (σ y)` is the transform of the covariant derivative of `σ`:
+/-- *Gauge covariance of the induced covariant derivative.* Let {lean}`A` be a connection form,
+{lean}`u` a gauge transformation and {lean}`σ` a section of $`P \times_G F` differentiable at
+{lean}`x`. The covariant derivative induced by the transformed connection
+$`u \cdot A = (\Phi_{u^{-1}})^* A` of the transformed section $`y \mapsto \rho(u) (\sigma y)` is the
+transform of the covariant derivative of {lean}`σ`:
 
-`∇^{u · A}_v (ρ(u) σ) = ρ(u) (∇^A_v σ)`. -/
+$`\nabla^{u \cdot A}_v (\rho(u) \sigma) = \rho(u) (\nabla^A_v \sigma)`. -/
 theorem covariantDerivative_mpullback_gaugeMap_inv_gaugeAction
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
     (hA : IsConnectionForm A) (u : gaugeGroup G P IB IG)

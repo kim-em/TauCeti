@@ -9,42 +9,49 @@ public import TauCeti.Geometry.Manifold.TangentCone.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Comp
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting a flattened set by a transverse preimage
 
-Let `F : M → M'` be a `C^n` map (`n ≥ 1`) between manifolds modelled on finite-dimensional spaces
-`E` and `E'`, let `s ⊆ M` be flattened near a point `y` by a chart of the maximal atlas, and let
-`t ⊆ M'` be flattened near `F y` by a chart of the maximal atlas. If the derivative of `F` at `y`
-carries the tangent space of `s` onto a subspace which, together with the tangent space of `t` at
-`F y`, spans `E'`, then a chart of the maximal atlas of `M` flattens `s ∩ F⁻¹ t` near `y` onto the
-subspace of the tangent vectors of `s` that the derivative of `F` carries into the tangent space of
-`t` (`TauCeti.exists_isSliceChart_inter_preimage_of_map_sup_eq_top`). For `s = M` this is the
-local form of the theorem that the preimage of an embedded submanifold under a transverse map is
-an embedded submanifold. That subspace is the tangent space of the cut at `y`
-(`TauCeti.span_mtangentConeAt_inter_preimage_of_map_sup_eq_top`). Both hold for a product `F × M`
-with its product model `𝓘(𝕜, F).prod 𝓘(𝕜, E)`, read through the product charts with values in
-`F × E` (`TauCeti.exists_isSliceChart_inter_preimage_and_span_mtangentConeAt_eq_prod`).
+Let $`F : M \to M'` be a $`C^n` map ($`n \ge 1`) between manifolds modelled on finite-dimensional
+spaces $`E` and $`E'`, let $`s \subseteq M` be flattened near a point $`y` by a chart of the maximal
+atlas, and let $`t \subseteq M'` be flattened near $`F(y)` by a chart of the maximal atlas. If the
+derivative of $`F` at $`y` carries the tangent space of $`s` onto a subspace which, together with
+the tangent space of $`t` at $`F(y)`, spans $`E'`, then a chart of the maximal atlas of $`M`
+flattens $`s \cap F^{-1} t` near $`y` onto the subspace of the tangent vectors of $`s` that the
+derivative of $`F` carries into the tangent space of $`t`
+({forward}`TauCeti.exists_isSliceChart_inter_preimage_of_map_sup_eq_top`). For $`s = M` this is the
+local form of the theorem that the preimage of an embedded submanifold under a transverse map is an
+embedded submanifold. That subspace is the tangent space of the cut at $`y`
+({forward}`TauCeti.span_mtangentConeAt_inter_preimage_of_map_sup_eq_top`). Both hold for a product
+$`F \times M` with its product model $`\mathcal{I}(\Bbbk, F) \times \mathcal{I}(\Bbbk, E)`, read
+through the product charts with values in $`F \times E`
+({forward}`TauCeti.exists_isSliceChart_inter_preimage_and_span_mtangentConeAt_eq_prod`).
 
-Near `F y`, `t` is the zero set of its normal coordinates `P ∘ ψ`, for a slice chart `ψ` of `t`
-and a linear surjection `P` whose kernel is the model subspace of `ψ`. So `s ∩ F⁻¹ t` is the cut of
-`s` by the zero set of `P ∘ ψ ∘ F`, and transversality of `F` makes this cut transverse, so that
-`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top` applies.
+Near $`F(y)`, $`t` is the zero set of its normal coordinates $`P \circ \psi`, for a slice chart
+$`\psi` of $`t` and a linear surjection $`P` whose kernel is the model subspace of $`\psi`. So
+$`s \cap F^{-1} t` is the cut of $`s` by the zero set of $`P \circ \psi \circ F`, and transversality
+of $`F` makes this cut transverse, so that
+{name}`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top` applies.
 
 ## Main results
 
-* `TauCeti.range_eq_top_and_sup_ker_eq_top_of_isSliceChart`: the normal coordinates of a
+* {forward}`TauCeti.range_eq_top_and_sup_ker_eq_top_of_isSliceChart`: the normal coordinates of a
   flattened set, read along a linear map transverse to it, are onto with the expected kernel.
-* `TauCeti.exists_isSliceChart_inter_preimage_of_map_sup_eq_top`: slice charts of the cut of a
-  flattened set by the preimage of a flattened set under a transverse map.
-* `TauCeti.span_mtangentConeAt_inter_preimage_of_map_sup_eq_top`: the tangent space of that cut.
-* `TauCeti.exists_isSliceChart_inter_preimage_and_span_mtangentConeAt_eq_prod`: both, for a cut
-  of a product `F × M` with its product model.
+* {forward}`TauCeti.exists_isSliceChart_inter_preimage_of_map_sup_eq_top`: slice charts of the cut
+  of a flattened set by the preimage of a flattened set under a transverse map.
+* {forward}`TauCeti.span_mtangentConeAt_inter_preimage_of_map_sup_eq_top`: the tangent space of that
+  cut.
+* {forward}`TauCeti.exists_isSliceChart_inter_preimage_and_span_mtangentConeAt_eq_prod`: both, for a
+  cut of a product $`F \times M` with its product model.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
-  Springer, 2013, Chapter 6, *Transversality*.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
+  Springer, 2013, Chapter 6, _Transversality_.
 -/
 
 public section
@@ -61,13 +68,14 @@ variable {𝕜 E E' M M' : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSp
   {t : Set M'} {y : M} {ψ : OpenPartialHomeomorph M' E'} {L' : Submodule 𝕜 E'}
 
 omit [FiniteDimensional 𝕜 E] in
-/-- **The cut is transverse.** Let `ψ` be a slice chart of `t` at `x ∈ t` and `P` a surjection
-whose kernel is its model subspace, so that `t` is the zero set of `P ∘ ψ` near `x`. If a linear
-map `d : E → E'` carries a subspace `W` onto a subspace which, together with the tangent space of
-`t` at `x`, spans `E'`, then `P ∘ dψ ∘ d` is onto, its kernel is the preimage under `d` of the
-tangent space of `t`, and with `W` it spans `E`. For `d` the derivative of a map `F` with
-`F y = x` and `W` the tangent space of a set at `y`, this says that the normal coordinates
-`P ∘ ψ ∘ F` of `t` along `F` cut that set transversely. -/
+/-- *The cut is transverse.* Let {lean}`ψ` be a slice chart of {lean}`t` at $`x \in t` and {lean}`P`
+a surjection whose kernel is its model subspace, so that {lean}`t` is the zero set of
+$`P \circ \psi` near {lean}`x`. If a linear map $`d : E \to E'` carries a subspace {lean}`W` onto a
+subspace which, together with the tangent space of {lean}`t` at {lean}`x`, spans {lean}`E'`, then
+$`P \circ d\psi \circ d` is onto, its kernel is the preimage under {lean}`d` of the tangent space of
+{lean}`t`, and with {lean}`W` it spans {lean}`E`. For {lean}`d` the derivative of a map $`F` with
+$`F(y) = x` and {lean}`W` the tangent space of a set at $`y`, this says that the normal coordinates
+$`P \circ \psi \circ F` of {lean}`t` along $`F` cut that set transversely. -/
 theorem range_eq_top_and_sup_ker_eq_top_of_isSliceChart (hn : 1 ≤ n) {x : M'}
     (hψ : ψ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E') n M') (hxψ : x ∈ ψ.source)
     (ht : IsSliceChart ψ (L' : Set E') t) (hxt : x ∈ t) {W : Submodule 𝕜 E} {d : E →ₗ[𝕜] E'}
@@ -101,13 +109,14 @@ theorem range_eq_top_and_sup_ker_eq_top_of_isSliceChart (hn : 1 ≤ n) {x : M'}
   rw [hker₂] at hsup
   exact ⟨hrange, hsup, hker₂⟩
 
-/-- **Cutting a flattened set by a transverse preimage.** Let `F : M → M'` be `C^n` with `n ≥ 1`,
-let a chart `q` of the maximal atlas of `M` flatten `s` onto a subspace near `y`, and let a chart
-`ψ` of the maximal atlas of `M'` flatten `t` onto a subspace near `F y ∈ t`. If the derivative of
-`F` at `y` carries the tangent space of `s` onto a subspace which, together with the tangent space
-of `t` at `F y`, spans `E'`, then a chart of the maximal atlas of `M` flattens `s ∩ F⁻¹ t` near
-`y` onto the subspace of the tangent vectors of `s` at `y` that the derivative of `F` carries into
-the tangent space of `t` at `F y`. -/
+/-- *Cutting a flattened set by a transverse preimage.* Let $`F : M \to M'` be $`C^n` with
+$`n \ge 1`, let a chart {lean}`q` of the maximal atlas of {lean}`M` flatten {lean}`s` onto a
+subspace near {lean}`y`, and let a chart {lean}`ψ` of the maximal atlas of {lean}`M'` flatten
+{lean}`t` onto a subspace near {lean}`F y ∈ t`. If the derivative of {lean}`F` at {lean}`y` carries
+the tangent space of {lean}`s` onto a subspace which, together with the tangent space of {lean}`t`
+at {lean}`F y`, spans {lean}`E'`, then a chart of the maximal atlas of {lean}`M` flattens
+$`s \cap F^{-1} t` near {lean}`y` onto the subspace of the tangent vectors of {lean}`s` at {lean}`y`
+that the derivative of {lean}`F` carries into the tangent space of {lean}`t` at {lean}`F y`. -/
 theorem exists_isSliceChart_inter_preimage_of_map_sup_eq_top (hn : 1 ≤ n)
     (hF : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n F) {q : OpenPartialHomeomorph M E} {L : Submodule 𝕜 E}
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
@@ -169,11 +178,12 @@ theorem exists_isSliceChart_inter_preimage_of_map_sup_eq_top (hn : 1 ≤ n)
     mem_singleton_iff]
   simp only [g, P, LinearMap.coe_toContinuousLinearMap']
 
-/-- **The tangent space of a transverse preimage cut.** Under the hypotheses of
-`TauCeti.exists_isSliceChart_inter_preimage_of_map_sup_eq_top`, at a point `y ∈ s` the tangent
-cone of `s ∩ F⁻¹ t` spans the subspace of the tangent vectors of `s` at `y` that the derivative of
-`F` carries into the tangent space of `t` at `F y`: the inclusion and `F` carry tangent vectors of
-the cut into these tangent spaces, and the slice chart of the cut gives both the same dimension. -/
+/-- *The tangent space of a transverse preimage cut.* Under the hypotheses of
+{name}`TauCeti.exists_isSliceChart_inter_preimage_of_map_sup_eq_top`, at a point $`y \in s` the
+tangent cone of $`s \cap F^{-1} t` spans the subspace of the tangent vectors of {lean}`s` at
+{lean}`y` that the derivative of {lean}`F` carries into the tangent space of {lean}`t` at
+{lean}`F y`: the inclusion and {lean}`F` carry tangent vectors of the cut into these tangent spaces,
+and the slice chart of the cut gives both the same dimension. -/
 theorem span_mtangentConeAt_inter_preimage_of_map_sup_eq_top (hn : 1 ≤ n)
     (hF : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n F) {q : OpenPartialHomeomorph M E} {L : Submodule 𝕜 E}
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
@@ -204,13 +214,15 @@ theorem span_mtangentConeAt_inter_preimage_of_map_sup_eq_top (hn : 1 ≤ n)
       (Submodule.isClosed_of_finiteDimensional _) hyq' ⟨hys, hyt⟩)
 
 
-/-- **Cutting a flattened set of a product by a transverse preimage.** The two theorems
-`TauCeti.exists_isSliceChart_inter_preimage_of_map_sup_eq_top` and
-`TauCeti.span_mtangentConeAt_inter_preimage_of_map_sup_eq_top` for a set `s` of a product `F × M`
-with its product model `𝓘(𝕜, F).prod 𝓘(𝕜, E)`: if `G : F × M → M'` is `C^n` with `n ≥ 1` and
-transverse at `x ∈ s` to a set `t` flattened near `G x`, then a chart of the maximal atlas of
-`F × M` flattens `s ∩ G⁻¹ t` near `x` onto the subspace of the tangent vectors of `s` that the
-derivative of `G` carries into the tangent space of `t`, which is the tangent space of the cut. -/
+/-- *Cutting a flattened set of a product by a transverse preimage.* The two theorems
+{name}`TauCeti.exists_isSliceChart_inter_preimage_of_map_sup_eq_top` and
+{name}`TauCeti.span_mtangentConeAt_inter_preimage_of_map_sup_eq_top` for a set {lean}`s` of a
+product $`F \times M` with its product model {lean}`𝓘(𝕜, F).prod 𝓘(𝕜, E)`: if
+$`G : F \times M \to M'` is $`C^n` with $`n \ge 1` and transverse at $`x \in s` to a set {lean}`t`
+flattened near {lean}`G x`, then a chart of the maximal atlas of $`F \times M` flattens
+$`s \cap G^{-1} t` near {lean}`x` onto the subspace of the tangent vectors of {lean}`s` that the
+derivative of {lean}`G` carries into the tangent space of {lean}`t`, which is the tangent space of
+the cut. -/
 theorem exists_isSliceChart_inter_preimage_and_span_mtangentConeAt_eq_prod {F : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F] {G : F × M → M'}
     {s : Set (F × M)} {x : F × M} (hn : 1 ≤ n)

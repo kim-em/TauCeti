@@ -19,56 +19,59 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Coor
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat connections and local parallel frames
 
-A smooth connection `∇` on a finite-rank real vector bundle `V → M` is *locally flat* near `x₀`
-when its curvature tensor vanishes on a neighbourhood of `x₀`. Reading `∇` in a vector-bundle
-trivialization and a chart around an interior point `x₀` turns the parallel-section equation
-`∇ σ = 0` into a first-order total differential equation `D u z = -Γ z (u z)` whose Frobenius
-integrability condition (`TauCeti.IsFrobeniusIntegrableAt`) is precisely the vanishing of the
-curvature tensor.
+A smooth connection $`\nabla` on a finite-rank real vector bundle $`V \to M` is _locally flat_ near
+$`x_0` when its curvature tensor vanishes on a neighbourhood of $`x_0`. Reading $`\nabla` in a
+vector-bundle trivialization and a chart around an interior point $`x_0` turns the parallel-section
+equation $`\nabla \sigma = 0` into a first-order total differential equation
+$`D u(z) = -\Gamma(z)(u(z))` whose Frobenius integrability condition
+({name}`TauCeti.IsFrobeniusIntegrableAt`) is precisely the vanishing of the curvature tensor.
 
 Applying the local Frobenius theorem
-(`TauCeti.exists_contDiffOn_solution_family_of_isFrobeniusIntegrableAt`) produces smooth local
-parallel sections with arbitrary prescribed value in `V x₀`, and applying this to a basis of `V x₀`
-produces a smooth local parallel frame (`IsLocalFrameOn`) around `x₀`. Conversely, any local
-parallel frame forces `R(X, Y) σ = ∇_X ∇_Y σ - ∇_Y ∇_X σ - ∇_[X, Y] σ` to vanish on its domain
-without any boundaryless assumption.
+({name}`TauCeti.exists_contDiffOn_solution_family_of_isFrobeniusIntegrableAt`) produces smooth local
+parallel sections with arbitrary prescribed value in $`V x_0`, and applying this to a basis of
+$`V x_0` produces a smooth local parallel frame ({name}`IsLocalFrameOn`) around $`x_0`. Conversely,
+any local parallel frame forces
+$`R(X, Y)\sigma = \nabla_X \nabla_Y \sigma - \nabla_Y \nabla_X \sigma - \nabla_{[X, Y]} \sigma` to
+vanish on its domain without any boundaryless assumption.
 
-When `V` carries a smooth Riemannian bundle metric and `∇` is metric-compatible, parallel sections
-have locally constant pairwise inner products
-(`CovariantDerivative.IsMetricCompatible.eventuallyEq_inner_const_of_cov_eq_zero`), so propagating
-an orthonormal basis of `V x₀` yields a smooth *orthonormal* local parallel frame.
+When $`V` carries a smooth Riemannian bundle metric and $`\nabla` is metric-compatible, parallel
+sections have locally constant pairwise inner products
+({name}`CovariantDerivative.IsMetricCompatible.eventuallyEq_inner_const_of_cov_eq_zero`), so
+propagating an orthonormal basis of $`V x_0` yields a smooth _orthonormal_ local parallel frame.
 
 ## Main results
 
-* `CovariantDerivative.curvatureTensor_eq_zero_of_isLocalFrameOn`: a smooth local parallel frame on
-  an open set forces the curvature tensor to vanish there.
-* `CovariantDerivative.exists_contMDiff_apply_eq_and_eventually_cov_eq_zero_of_isInteriorPoint` and
-  `CovariantDerivative.exists_contMDiff_apply_eq_and_eventually_cov_eq_zero`: if the curvature
-  tensor vanishes near an interior point `x₀`, every vector in `V x₀` extends to a smooth section
-  that is parallel near `x₀`.
-* `CovariantDerivative.eventually_curvatureTensor_eq_zero_iff_forall_exists_parallel` (and its
-  `of_isInteriorPoint` form):
-  vanishing of the curvature tensor near `x₀` is equivalent to the existence of local parallel
-  sections through every vector of `V x₀`.
-* `CovariantDerivative.exists_isLocalFrameOn_parallel_of_isInteriorPoint`,
-  `CovariantDerivative.exists_isLocalFrameOn_parallel`, and
-  `CovariantDerivative.forall_curvatureTensor_eq_zero_iff_exists_isLocalFrameOn_parallel`:
+* {forward}`CovariantDerivative.curvatureTensor_eq_zero_of_isLocalFrameOn`: a smooth local parallel
+  frame on an open set forces the curvature tensor to vanish there.
+* {forward}`CovariantDerivative.exists_contMDiff_apply_eq_and_eventually_cov_eq_zero_of_isInteriorPoint`
+  and {forward}`CovariantDerivative.exists_contMDiff_apply_eq_and_eventually_cov_eq_zero`: if the
+  curvature tensor vanishes near an interior point $`x_0`, every vector in $`V x_0` extends to a
+  smooth section that is parallel near $`x_0`.
+* {forward}`CovariantDerivative.eventually_curvatureTensor_eq_zero_iff_forall_exists_parallel` (and
+  its interior-point form): vanishing of the curvature tensor near $`x_0` is equivalent to the
+  existence of local parallel sections through every vector of $`V x_0`.
+* {forward}`CovariantDerivative.exists_isLocalFrameOn_parallel_of_isInteriorPoint`,
+  {forward}`CovariantDerivative.exists_isLocalFrameOn_parallel`, and
+  {forward}`CovariantDerivative.forall_curvatureTensor_eq_zero_iff_exists_isLocalFrameOn_parallel`:
   characterization of flat connections on open sets by smooth local parallel frames.
-* `CovariantDerivative.IsMetricCompatible.exists_orthonormal_isLocalFrameOn_parallel` (and its
-  `of_isInteriorPoint` form):
-  existence of smooth orthonormal local parallel frames for flat metric-compatible connections.
+* {forward}`CovariantDerivative.IsMetricCompatible.exists_orthonormal_isLocalFrameOn_parallel` (and
+  its interior-point form): existence of smooth orthonormal local parallel frames for flat
+  metric-compatible connections.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience (1963),
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience (1963),
   Chapter II, §9 (Theorem 9.1).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Theorem 7.10 and Proposition 7.11.
-* M. Spivak, *A Comprehensive Introduction to Differential Geometry*, Vol. II, 3rd ed.,
+* M. Spivak, _A Comprehensive Introduction to Differential Geometry_, Vol. II, 3rd ed.,
   Publish or Perish (1999), Chapter 6.
 -/
 
@@ -93,8 +96,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, ContinuousSMul ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- If a section `σ` is parallel near `x`, then `R(X, Y) σ` vanishes at `x` for any vector fields
-`X` and `Y`. -/
+/-- If a section {lean}`σ` is parallel near {lean}`x`, then $`R(X, Y) \sigma` vanishes at {lean}`x`
+for any vector fields {lean}`X` and {lean}`Y`. -/
 theorem curvatureOperator_eq_zero_of_eventually_cov_eq_zero
     (cov : CovariantDerivative I F V) {X Y : Π y : M, TangentSpace I y} {σ : Π y : M, V y}
     {x : M} (hσ : ∀ᶠ y in 𝓝 x, cov σ y = 0) :
@@ -118,8 +121,8 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space M] [IsMani
   [ContMDiffVectorBundle ∞ F V I] (cov : CovariantDerivative I F V)
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- Evaluating the curvature tensor at `x` on a vector `w : V x` gives `0` whenever `w` extends
-to a smooth section on an open neighbourhood of `x` that is parallel there. -/
+/-- Evaluating the curvature tensor at {lean}`x` on a vector $`w \in V(x)` gives $`0` whenever $`w`
+extends to a smooth section on an open neighbourhood of {lean}`x` that is parallel there. -/
 theorem curvatureTensor_apply_eq_zero_of_cov_eq_zero {U : Set M} (hU : IsOpen U) {x : M}
     (hx : x ∈ U) {σ : Π y : M, V y} (hσ : CMDiff[U] ∞ (T% σ))
     (hpar : ∀ y ∈ U, cov σ y = 0) (u v : TangentSpace I x) :
@@ -130,8 +133,8 @@ theorem curvatureTensor_apply_eq_zero_of_cov_eq_zero {U : Set M} (hU : IsOpen U)
   exact cov.curvatureOperator_eq_zero_of_eventually_cov_eq_zero
     (eventually_of_mem (hU.mem_nhds hx) hpar)
 
-/-- If every vector in the fibre `V x` extends to a smooth section parallel near `x`, then the
-curvature tensor of `cov` vanishes at `x`. -/
+/-- If every vector in the fibre {lean}`V x` extends to a smooth section parallel near {lean}`x`,
+then the curvature tensor of {lean}`cov` vanishes at {lean}`x`. -/
 theorem curvatureTensor_eq_zero_of_forall_exists_parallel {x : M}
     (h : ∀ w : V x, ∃ σ : Π y : M, V y, CMDiff ∞ (T% σ) ∧ σ x = w ∧ ∀ᶠ y in 𝓝 x, cov σ y = 0) :
     cov.curvatureTensor x = 0 := by
@@ -140,9 +143,10 @@ theorem curvatureTensor_eq_zero_of_forall_exists_parallel {x : M}
   obtain ⟨U, hUsub, hUopen, hxU⟩ := eventually_nhds_iff.1 hpar
   simpa using cov.curvatureTensor_apply_eq_zero_of_cov_eq_zero hUopen hxU hσ.contMDiffOn hUsub u v
 
-/-- **A local parallel frame forces the curvature tensor to vanish.** If `s` is a smooth local
-frame of `V` on an open set `U` and each frame section is parallel on `U`, then
-`cov.curvatureTensor` vanishes at every point of `U`. No boundaryless assumption is needed. -/
+/-- *A local parallel frame forces the curvature tensor to vanish.* If {lean}`s` is a smooth local
+frame of {lean}`V` on an open set {lean}`U` and each frame section is parallel on {lean}`U`, then
+{lean}`cov.curvatureTensor` vanishes at every point of {lean}`U`. No boundaryless assumption is
+needed. -/
 theorem curvatureTensor_eq_zero_of_isLocalFrameOn {ι : Type*} {s : ι → Π y : M, V y} {U : Set M}
     (hU : IsOpen U) (hs : IsLocalFrameOn I F ∞ s U) (hpar : ∀ i, ∀ y ∈ U, cov (s i) y = 0)
     {x : M} (hx : x ∈ U) :
@@ -189,8 +193,8 @@ private theorem contMDiffOn_bundleChristoffelMap_comp_extChartAt_symm (x₀ : M)
     ((contMDiffOn_extChartAt_symm (n := ∞) x₀).mono (inter_subset_left.trans interior_subset))
     fun ζ hζ ↦ ⟨hζ.2, by simpa [eT] using (extChartAt I x₀).map_target (interior_subset hζ.1)⟩
 
-/-- Chain rule for `bundleChristoffelMap` composed with `(extChartAt I x₀).symm` at an interior
-target point `z`. -/
+/-- Chain rule for {name}`bundleChristoffelMap` composed with {lean}`(extChartAt I x₀).symm` at an
+interior target point {lean}`z`. -/
 private theorem fderiv_bundleChristoffelMap_comp_extChartAt_symm (x₀ : M) {z : E}
     (hz : z ∈ interior (extChartAt I x₀).target)
     (hzV : (extChartAt I x₀).symm z ∈ (trivializationAt F V x₀).baseSet) (a : E) :
@@ -230,9 +234,10 @@ private theorem fderiv_bundleChristoffelMap_comp_extChartAt_symm (x₀ : M) {z :
   rw [Function.comp_def, mvfderiv_eq_fderiv, ContinuousLinearMap.comp_apply, ← hsymmL] at hcomp
   simpa only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply] using hcomp
 
-/-- Vanishing of `cov.curvatureTensor` at `(extChartAt I x₀).symm z` implies Frobenius
-integrability of the total differential equation `D u z = -Γ((extChartAt I x₀).symm z)(u z)` at
-every fibre point `(z, w)`. -/
+/-- Vanishing of {lean}`cov.curvatureTensor` at {lean}`(extChartAt I x₀).symm z` implies Frobenius
+integrability of the total differential equation
+$`D u(z) = -\Gamma((\operatorname{extChartAt}(I, x_0))^{-1}(z))(u(z))` at every fibre point
+$`(z, w)`. -/
 private theorem isFrobeniusIntegrableAt_neg_bundleChristoffelMap (x₀ : M) {z : E}
     (hz : z ∈ interior (extChartAt I x₀).target)
     (hzV : (extChartAt I x₀).symm z ∈ (trivializationAt F V x₀).baseSet)
@@ -266,9 +271,10 @@ private theorem isFrobeniusIntegrableAt_neg_bundleChristoffelMap (x₀ : M) {z :
     eV.apply_mk_symm hzV] at h0
 
 omit [FiniteDimensional ℝ E] [T2Space M] [cov.ContMDiffCovariantDerivative ∞] in
-/-- Pull back a local coordinate solution `u₀` of `D u₀ z = -Γ((extChartAt I x₀).symm z)(u₀ z)`
-around an interior point `x₀` to a local smooth section of `V` parallel on an open neighbourhood of
-`x₀`. -/
+/-- Pull back a local coordinate solution {lean}`u₀` of
+$`D u_0(z) = -\Gamma((\operatorname{extChartAt}(I, x_0))^{-1}(z))(u_0(z))` around an interior point
+{lean}`x₀` to a local smooth section of {lean}`V` parallel on an open neighbourhood of {lean}`x₀`.
+-/
 private theorem exists_contMDiffOn_parallel_of_fderiv_solution {x₀ : M}
     (hx₀ : I.IsInteriorPoint x₀) {WE : Set E} (hWE : IsOpen WE) (hz₀WE : extChartAt I x₀ x₀ ∈ WE)
     {u₀ : E → F} (hu₀_smooth : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ u₀ WE) (w₀ : V x₀)
@@ -333,10 +339,10 @@ private theorem exists_contMDiffOn_parallel_of_fderiv_solution {x₀ : M}
     rwa [(extChartAt I x₀).left_inv hysrc, neg_apply] at hchain
   rw [hmv, neg_add_cancel, ← eV.symmL_apply (R := ℝ) hy.1, map_zero, zero_apply]
 
-/-- **Existence of local smooth parallel sections at an interior point.** If the curvature tensor
-of `cov` vanishes on a neighbourhood of an interior point `x₀`, then every fibre vector `w₀ : V x₀`
-extends to a globally smooth section of `V` that agrees with `w₀` at `x₀` and is parallel near
-`x₀`. -/
+/-- *Existence of local smooth parallel sections at an interior point.* If the curvature tensor of
+{lean}`cov` vanishes on a neighbourhood of an interior point {lean}`x₀`, then every fibre vector
+{lean}`w₀ : V x₀` extends to a globally smooth section of {lean}`V` that agrees with {lean}`w₀` at
+{lean}`x₀` and is parallel near {lean}`x₀`. -/
 theorem exists_contMDiff_apply_eq_and_eventually_cov_eq_zero_of_isInteriorPoint
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) (hflat : ∀ᶠ y in 𝓝 x₀, cov.curvatureTensor y = 0)
     (w₀ : V x₀) :
@@ -395,18 +401,19 @@ theorem exists_contMDiff_apply_eq_and_eventually_cov_eq_zero_of_isInteriorPoint
   rw [cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hd₁ hd₂ univ_mem hy_eq]
   exact hσloc_par y hyWM
 
-/-- **Existence of local smooth parallel sections.** On a boundaryless manifold, if the curvature
-tensor of `cov` vanishes near `x₀`, every fibre vector `w₀ : V x₀` extends to a smooth section
-agreeing with `w₀` at `x₀` and parallel near `x₀`. -/
+/-- *Existence of local smooth parallel sections.* On a boundaryless manifold, if the curvature
+tensor of {lean}`cov` vanishes near {lean}`x₀`, every fibre vector {lean}`w₀ : V x₀` extends to a
+smooth section agreeing with {lean}`w₀` at {lean}`x₀` and parallel near {lean}`x₀`. -/
 theorem exists_contMDiff_apply_eq_and_eventually_cov_eq_zero [BoundarylessManifold I M]
     {x₀ : M} (hflat : ∀ᶠ y in 𝓝 x₀, cov.curvatureTensor y = 0) (w₀ : V x₀) :
     ∃ σ : Π y : M, V y, CMDiff ∞ (T% σ) ∧ σ x₀ = w₀ ∧ ∀ᶠ y in 𝓝 x₀, cov σ y = 0 :=
   cov.exists_contMDiff_apply_eq_and_eventually_cov_eq_zero_of_isInteriorPoint
     BoundarylessManifold.isInteriorPoint hflat w₀
 
-/-- **Existence of a smooth local parallel frame at an interior point.** If `cov.curvatureTensor`
-vanishes near an interior point `x₀`, any basis `b₀` of `V x₀` extends to a smooth local parallel
-frame on an open neighbourhood `W ⊆ U` of `x₀`. -/
+/-- *Existence of a smooth local parallel frame at an interior point.* If
+{lean}`cov.curvatureTensor` vanishes near an interior point {lean}`x₀`, any basis {lean}`b₀` of
+{lean}`V x₀` extends to a smooth local parallel frame on an open neighbourhood $`W \subseteq U` of
+{lean}`x₀`. -/
 theorem exists_isLocalFrameOn_parallel_of_isInteriorPoint {ι : Type*}
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) (hflat : ∀ᶠ y in 𝓝 x₀, cov.curvatureTensor y = 0)
     {U : Set M} (hU : U ∈ 𝓝 x₀) (b₀ : Basis ι ℝ (V x₀)) :
@@ -416,9 +423,9 @@ theorem exists_isLocalFrameOn_parallel_of_isInteriorPoint {ι : Type*}
   cov.exists_isLocalFrameOn_parallel_of_forall_exists hU b₀ fun i ↦
     cov.exists_contMDiff_apply_eq_and_eventually_cov_eq_zero_of_isInteriorPoint hx₀ hflat (b₀ i)
 
-/-- **Existence of a smooth local parallel frame.** On a boundaryless manifold, if
-`cov.curvatureTensor` vanishes near `x₀`, any basis `b₀` of `V x₀` extends to a smooth local
-parallel frame on an open neighbourhood `W ⊆ U` of `x₀`. -/
+/-- *Existence of a smooth local parallel frame.* On a boundaryless manifold, if
+{lean}`cov.curvatureTensor` vanishes near {lean}`x₀`, any basis {lean}`b₀` of {lean}`V x₀` extends
+to a smooth local parallel frame on an open neighbourhood $`W \subseteq U` of {lean}`x₀`. -/
 theorem exists_isLocalFrameOn_parallel [BoundarylessManifold I M] {ι : Type*}
     {x₀ : M} (hflat : ∀ᶠ y in 𝓝 x₀, cov.curvatureTensor y = 0)
     {U : Set M} (hU : U ∈ 𝓝 x₀) (b₀ : Basis ι ℝ (V x₀)) :
@@ -428,9 +435,9 @@ theorem exists_isLocalFrameOn_parallel [BoundarylessManifold I M] {ι : Type*}
   cov.exists_isLocalFrameOn_parallel_of_isInteriorPoint
     BoundarylessManifold.isInteriorPoint hflat hU b₀
 
-/-- **Pointwise germ characterization of flat connections at an interior point.** The curvature
-tensor of `cov` vanishes near an interior point `x₀` if and only if every vector in `V x₀`
-extends to a smooth section parallel near `x₀`. -/
+/-- *Pointwise germ characterization of flat connections at an interior point.* The curvature tensor
+of {lean}`cov` vanishes near an interior point {lean}`x₀` if and only if every vector in
+{lean}`V x₀` extends to a smooth section parallel near {lean}`x₀`. -/
 theorem eventually_curvatureTensor_eq_zero_iff_forall_exists_parallel_of_isInteriorPoint
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) :
     (∀ᶠ y in 𝓝 x₀, cov.curvatureTensor y = 0) ↔
@@ -447,9 +454,9 @@ theorem eventually_curvatureTensor_eq_zero_iff_forall_exists_parallel_of_isInter
   exact eventually_of_mem (hWopen.mem_nhds hx₀W) fun y hy ↦
     cov.curvatureTensor_eq_zero_of_isLocalFrameOn hWopen hframe hpar hy
 
-/-- **Pointwise germ characterization of flat connections.** On a boundaryless manifold, the
-curvature tensor of `cov` vanishes near `x₀` if and only if every vector in `V x₀` extends to a
-smooth section parallel near `x₀`. -/
+/-- *Pointwise germ characterization of flat connections.* On a boundaryless manifold, the curvature
+tensor of {lean}`cov` vanishes near {lean}`x₀` if and only if every vector in {lean}`V x₀` extends
+to a smooth section parallel near {lean}`x₀`. -/
 theorem eventually_curvatureTensor_eq_zero_iff_forall_exists_parallel [BoundarylessManifold I M]
     (x₀ : M) :
     (∀ᶠ y in 𝓝 x₀, cov.curvatureTensor y = 0) ↔
@@ -458,10 +465,10 @@ theorem eventually_curvatureTensor_eq_zero_iff_forall_exists_parallel [Boundaryl
   cov.eventually_curvatureTensor_eq_zero_iff_forall_exists_parallel_of_isInteriorPoint
     BoundarylessManifold.isInteriorPoint
 
-/-- **Open-set characterization of flat connections by local parallel frames.** On an open set `U`
-consisting of interior points (in particular, any open set on a boundaryless manifold), the
-curvature tensor of `cov` vanishes on `U` if and only if every point of `U` admits a smooth local
-parallel frame on an open neighbourhood inside `U`. -/
+/-- *Open-set characterization of flat connections by local parallel frames.* On an open set
+{lean}`U` consisting of interior points (in particular, any open set on a boundaryless manifold),
+the curvature tensor of {lean}`cov` vanishes on {lean}`U` if and only if every point of {lean}`U`
+admits a smooth local parallel frame on an open neighbourhood inside {lean}`U`. -/
 theorem forall_curvatureTensor_eq_zero_iff_exists_isLocalFrameOn_parallel_of_isInteriorPoint
     {U : Set M} (hU : IsOpen U) (hUint : ∀ x ∈ U, I.IsInteriorPoint x) :
     (∀ x ∈ U, cov.curvatureTensor x = 0) ↔
@@ -478,9 +485,10 @@ theorem forall_curvatureTensor_eq_zero_iff_exists_isLocalFrameOn_parallel_of_isI
   · obtain ⟨W, s, hWopen, hxW, -, hsW, hpar⟩ := hframe x hx
     exact cov.curvatureTensor_eq_zero_of_isLocalFrameOn hWopen hsW hpar hxW
 
-/-- **Open-set characterization of flat connections by local parallel frames.** On a boundaryless
-manifold, the curvature tensor of `cov` vanishes on an open set `U` if and only if every point of
-`U` admits a smooth local parallel frame on an open neighbourhood inside `U`. -/
+/-- *Open-set characterization of flat connections by local parallel frames.* On a boundaryless
+manifold, the curvature tensor of {lean}`cov` vanishes on an open set {lean}`U` if and only if every
+point of {lean}`U` admits a smooth local parallel frame on an open neighbourhood inside {lean}`U`.
+-/
 theorem forall_curvatureTensor_eq_zero_iff_exists_isLocalFrameOn_parallel
     [BoundarylessManifold I M] {U : Set M} (hU : IsOpen U) :
     (∀ x ∈ U, cov.curvatureTensor x = 0) ↔
@@ -510,10 +518,11 @@ section OrthonormalFrame
 variable [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M]
   [ContMDiffVectorBundle ∞ F V I] [ContMDiffCovariantDerivative cov ∞]
 
-/-- **Existence of a smooth orthonormal local parallel frame at an interior point.** For a smooth
-metric-compatible connection whose curvature tensor vanishes near an interior point `x₀`, any
-orthonormal basis `b₀` of `V x₀` extends to a smooth local parallel frame on an open
-neighbourhood `W ⊆ U` of `x₀` whose vectors are orthonormal at every point of `W`. -/
+/-- *Existence of a smooth orthonormal local parallel frame at an interior point.* For a smooth
+metric-compatible connection whose curvature tensor vanishes near an interior point {lean}`x₀`, any
+orthonormal basis {lean}`b₀` of {lean}`V x₀` extends to a smooth local parallel frame on an open
+neighbourhood $`W \subseteq U` of {lean}`x₀` whose vectors are orthonormal at every point of $`W`.
+-/
 theorem IsMetricCompatible.exists_orthonormal_isLocalFrameOn_parallel_of_isInteriorPoint
     (hcov : cov.IsMetricCompatible) {ι : Type*} [Fintype ι]
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀)
@@ -547,10 +556,10 @@ theorem IsMetricCompatible.exists_orthonormal_isLocalFrameOn_parallel_of_isInter
   rw [hW₂sub hy.2 i j]
   exact orthonormal_iff_ite.1 b₀.orthonormal i j
 
-/-- **Existence of a smooth orthonormal local parallel frame.** On a boundaryless manifold, for a
-smooth metric-compatible connection whose curvature tensor vanishes near `x₀`, any orthonormal
-basis `b₀` of `V x₀` extends to a smooth orthonormal local parallel frame on an open
-neighbourhood `W ⊆ U` of `x₀`. -/
+/-- *Existence of a smooth orthonormal local parallel frame.* On a boundaryless manifold, for a
+smooth metric-compatible connection whose curvature tensor vanishes near {lean}`x₀`, any orthonormal
+basis {lean}`b₀` of {lean}`V x₀` extends to a smooth orthonormal local parallel frame on an open
+neighbourhood $`W \subseteq U` of {lean}`x₀`. -/
 theorem IsMetricCompatible.exists_orthonormal_isLocalFrameOn_parallel
     [BoundarylessManifold I M] (hcov : cov.IsMetricCompatible) {ι : Type*} [Fintype ι]
     {x₀ : M} (hflat : ∀ᶠ y in 𝓝 x₀, cov.curvatureTensor y = 0)

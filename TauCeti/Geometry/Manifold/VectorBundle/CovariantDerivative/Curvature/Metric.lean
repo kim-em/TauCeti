@@ -12,16 +12,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of a metric-compatible connection
 
 The curvature endomorphisms of a metric-compatible connection are skew-adjoint:
-`⟪R(X,Y)σ, τ⟫ = -⟪σ, R(X,Y)τ⟫`. The first theorem applies to `C^n` fields and
-`C^(n + 1)` sections for `1 ≤ n`, under the corresponding finite regularity hypotheses;
-the second specializes it to the smooth pointwise curvature tensor on arbitrary fibre vectors.
-Consequently `⟪R(u, v) w, w⟫ = 0`, and on the tangent bundle the pairing `⟪R(w, v) v, w⟫` does
-not change when a multiple of `v` is subtracted from `w`.
+$`\langle R(X,Y)\sigma, \tau\rangle = -\langle \sigma, R(X,Y)\tau\rangle`. The first theorem applies
+to $`C^n` fields and $`C^{n + 1}` sections for $`1 \le n`, under the corresponding finite regularity
+hypotheses; the second specializes it to the smooth pointwise curvature tensor on arbitrary fibre
+vectors. Consequently $`\langle R(u, v) w, w\rangle = 0`, and on the tangent bundle the pairing
+$`\langle R(w, v) v, w\rangle` does not change when a multiple of $`v` is subtracted from $`w`.
 
 Under these hypotheses this is antisymmetry in the last two arguments of the
 metric-lowered Riemann tensor. Together with antisymmetry in the first two arguments,
@@ -35,11 +38,11 @@ orthonormal basis using this skew-adjointness.
 
 The metric and curvature conventions are those of J. M. Lee, *Introduction to Riemannian
 Manifolds*, 2nd ed., Springer GTM 176 (2018), equation (5.1) and Chapter 7, pp. 196–198:
-`R(X,Y)σ = ∇_X ∇_Y σ - ∇_Y ∇_X σ - ∇_[X,Y] σ`.
+$`R(X,Y)\sigma = \nabla_X \nabla_Y \sigma - \nabla_Y \nabla_X \sigma - \nabla_{[X,Y]} \sigma`.
 
-The predicate `Bundle.RiemannianMetric.IsConstantCurvatureTensor` records the pointwise
+The predicate {forward}`Bundle.RiemannianMetric.IsConstantCurvatureTensor` records the pointwise
 constant-curvature equation for an arbitrary smooth covariant derivative and a Riemannian
-metric. Its specialization `Bundle.ContMDiffRiemannianMetric.IsConstantCurvatureTensor`
+metric. Its specialization {forward}`Bundle.ContMDiffRiemannianMetric.IsConstantCurvatureTensor`
 uses the Levi-Civita connection of a smooth metric, providing the curvature condition used by
 the hyperbolic-geometry layer.
 -/
@@ -60,8 +63,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V]
   {cov : CovariantDerivative I F V}
 
-/-- A `C^n` metric-compatible connection has skew-adjoint curvature on `C^n` fields and
-`C^(n + 1)` sections, for `1 ≤ n`. The base model may be infinite-dimensional, provided it is
+/-- A $`C^n` metric-compatible connection has skew-adjoint curvature on $`C^n` fields and
+$`C^{n + 1}` sections, for $`1 \le n`. The base model may be infinite-dimensional, provided it is
 complete. -/
 theorem IsMetricCompatible.inner_curvatureOperator_eq_neg [CompleteSpace E]
     {n : ℕ∞ω} [IsManifold I (n + 1) M]
@@ -134,8 +137,9 @@ theorem IsMetricCompatible.inner_curvatureTensor_eq_neg
     simpa using (inferInstance : ContMDiffVectorBundle ∞ F V I)
   exact hcov.inner_curvatureOperator_eq_neg (n := ∞) (by simp) hX hY hσ hτ x
 
-/-- For a smooth metric-compatible connection, the curvature pairing `⟪R(u, v) w, w⟫` vanishes,
-by the skew-adjointness `CovariantDerivative.IsMetricCompatible.inner_curvatureTensor_eq_neg`. -/
+/-- For a smooth metric-compatible connection, the curvature pairing $`\langle R(u, v) w, w\rangle`
+vanishes, by the skew-adjointness
+{name}`CovariantDerivative.IsMetricCompatible.inner_curvatureTensor_eq_neg`. -/
 theorem IsMetricCompatible.inner_curvatureTensor_self_eq_zero
     [IsManifold I ∞ M] [ContMDiffVectorBundle ∞ F V I]
     [ContMDiffCovariantDerivative cov ∞]
@@ -160,9 +164,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ContMDiffCovariantDerivative cov ∞]
 
 /-- For a smooth metric-compatible connection on the tangent bundle, the curvature pairing
-`⟪R(w, v) v, w⟫` does not change when a multiple of `v` is subtracted from `w`: `R` is
-antisymmetric in its first two arguments, and `⟪R(w, v) v, v⟫ = 0`
-(`CovariantDerivative.IsMetricCompatible.inner_curvatureTensor_self_eq_zero`). -/
+$`\langle R(w, v) v, w\rangle` does not change when a multiple of {lean}`v` is subtracted from
+{lean}`w`: $`R` is antisymmetric in its first two arguments, and $`\langle R(w, v) v, v\rangle = 0`
+({name}`CovariantDerivative.IsMetricCompatible.inner_curvatureTensor_self_eq_zero`). -/
 theorem IsMetricCompatible.inner_curvatureTensor_sub_smul
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {x : M} (w v : TangentSpace I x) (c : ℝ) :
@@ -194,8 +198,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-/-- A connection has constant-curvature tensor `κ` when
-`R(w,u)v = κ (⟪u,v⟫ w - ⟪w,v⟫ u)` at every point. -/
+/-- A connection has constant-curvature tensor {lean}`κ` when
+$`R(w,u)v = \kappa (\langle u,v\rangle w - \langle w,v\rangle u)` at every point. -/
 def IsConstantCurvatureTensor
     (g : RiemannianMetric (fun x : M ↦ TangentSpace I x))
     (cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
@@ -205,7 +209,7 @@ def IsConstantCurvatureTensor
     ∀ (x : M) (w u v : TangentSpace I x),
     cov.curvatureTensor x w u v = κ • (Inner.inner ℝ u v • w - Inner.inner ℝ w v • u)
 
-/-- A connection has constant-curvature tensor `κ` precisely when it satisfies the
+/-- A connection has constant-curvature tensor {lean}`κ` precisely when it satisfies the
 constant-curvature equation on every tangent triple. -/
 theorem isConstantCurvatureTensor_iff
     (g : RiemannianMetric (fun x : M ↦ TangentSpace I x))
@@ -218,7 +222,7 @@ theorem isConstantCurvatureTensor_iff
         cov.curvatureTensor x w u v = κ • (Inner.inner ℝ u v • w - Inner.inner ℝ w v • u) :=
   (Iff.rfl)
 
-/-- The pointwise curvature equation carried by `h`. -/
+/-- The pointwise curvature equation carried by {lean}`h`. -/
 theorem IsConstantCurvatureTensor.curvatureTensor_eq
     (g : RiemannianMetric (fun x : M ↦ TangentSpace I x))
     (cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
@@ -239,7 +243,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-/-- The Levi-Civita connection of `g` has constant curvature `κ`. -/
+/-- The Levi-Civita connection of {lean}`g` has constant curvature {lean}`κ`. -/
 def IsConstantCurvatureTensor
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (κ : ℝ) : Prop :=
   letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩
@@ -258,7 +262,7 @@ theorem isConstantCurvatureTensor_iff
           κ • (Inner.inner ℝ u v • w - Inner.inner ℝ w v • u) :=
   (Iff.rfl)
 
-/-- The pointwise curvature equation carried by the smooth metric predicate `h`. -/
+/-- The pointwise curvature equation carried by the smooth metric predicate {lean}`h`. -/
 theorem IsConstantCurvatureTensor.curvatureTensor_eq
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (κ : ℝ)
     (h : g.IsConstantCurvatureTensor κ) (x : M) (w u v : TangentSpace I x) :
@@ -270,10 +274,11 @@ theorem IsConstantCurvatureTensor.curvatureTensor_eq
     g.toRiemannianMetric (CovariantDerivative.leviCivitaConnection I M) inferInstance κ
     (by simpa only [IsConstantCurvatureTensor] using h) x w u v
 
-/-- If the installed fibre metric is `g`, the curvature tensor of the Levi-Civita connection is
-that of `g` installed explicitly. This transports curvature along an equality of fibre metrics,
-such as `Bundle.ContMDiffRiemannianMetric.rescale_one`, which cannot be rewritten inside the
-instance-dependent arguments. -/
+/-- If the installed fibre metric is {lean}`g`, the curvature tensor of the Levi-Civita connection
+is that of {lean}`g` installed explicitly. This transports curvature along an equality of fibre
+metrics, such as
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal")}`Bundle.ContMDiffRiemannianMetric.rescale_one`,
+which cannot be rewritten inside the instance-dependent arguments. -/
 theorem curvatureTensor_leviCivitaConnection_eq_of_riemannianBundle_eq
     [inst : RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
@@ -286,10 +291,11 @@ theorem curvatureTensor_leviCivitaConnection_eq_of_riemannianBundle_eq
   subst hg
   rfl
 
-/-- If the installed fibre metric is `g`, then `g` has constant-curvature tensor `κ` exactly when
-the Levi-Civita connection satisfies the constant-curvature equation for the installed inner
-product. This transports the predicate along an equality of fibre metrics, such as
-`Bundle.ContMDiffRiemannianMetric.toRiemannianMetric_ofLE`. -/
+/-- If the installed fibre metric is {lean}`g`, then {lean}`g` has constant-curvature tensor
+{lean}`κ` exactly when the Levi-Civita connection satisfies the constant-curvature equation for the
+installed inner product. This transports the predicate along an equality of fibre metrics, such as
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic")}`Bundle.ContMDiffRiemannianMetric.toRiemannianMetric_ofLE`.
+-/
 theorem isConstantCurvatureTensor_iff_of_riemannianBundle_eq
     [inst : RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]

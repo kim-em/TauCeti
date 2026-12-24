@@ -12,64 +12,69 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Fiber
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions with a prescribed Hessian along an embedded submanifold
 
-Let `i : Q → M` be a smooth embedding with closed image into a Hausdorff, second countable,
-finite-dimensional manifold without boundary. Along the image, a smooth function `G` which
-vanishes together with its differential has a critical Hessian `Hess G (i q)` at every `i q`
-(`TauCeti.criticalHessian`), and these forms are symmetric
-(`TauCeti.criticalHessian_apply_swap`) and vanish on the tangent space of the submanifold
-(`TauCeti.criticalHessian_mfderiv_apply_eq_zero`). This file proves the converse: every family
-`S q` of symmetric bilinear forms on the tangent spaces `T_{i q} M`, vanishing on the tangent
+Let $`i : Q \to M` be a smooth embedding with closed image into a Hausdorff, second countable,
+finite-dimensional manifold without boundary. Along the image, a smooth function $`G` which vanishes
+together with its differential has a critical Hessian $`\operatorname{Hess} G(i(q))` at every
+$`i(q)` ({name}`TauCeti.criticalHessian`), and these forms are symmetric
+({name}`TauCeti.criticalHessian_apply_swap`) and vanish on the tangent space of the submanifold
+({name}`TauCeti.criticalHessian_mfderiv_apply_eq_zero`). This file proves the converse: every family
+$`S(q)` of symmetric bilinear forms on the tangent spaces $`T_{i q} M`, vanishing on the tangent
 spaces of the submanifold and smooth in tangent coordinates, is the critical Hessian of a smooth
 function vanishing to first order along the submanifold
-(`TauCeti.SmoothEmbedding.exists_contMDiff_criticalHessian_eq`). The construction is smooth in
-parameters: a family `S t q`, jointly smooth in `(t, q)` for `t` in a manifold, is realized by a
-jointly smooth family `G t`
-(`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`).
+({forward}`TauCeti.SmoothEmbedding.exists_contMDiff_criticalHessian_eq`). The construction is smooth
+in parameters: a family $`S(t, q)`, jointly smooth in $`(t, q)` for $`t` in a manifold, is realized
+by a jointly smooth family $`G(t)`
+({forward}`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`).
 
 This is the step of the isotropic neighbourhood theorem of contact geometry which extends a
-quadratic Hamiltonian `H_t(s) = -½ L_ξ(K_t s, s)`, prescribed in the normal directions of an
-isotropic submanifold, to a time-dependent function on the ambient manifold with value and first
-derivative zero along the submanifold (Geiges, Section 2.5). The linearization of its contact
+quadratic Hamiltonian $`H_t(s) = -\tfrac{1}{2} L_\xi(K_t s, s)`, prescribed in the normal directions
+of an isotropic submanifold, to a time-dependent function on the ambient manifold with value and
+first derivative zero along the submanifold (Geiges, Section 2.5). The linearization of its contact
 Hamiltonian vector field along the submanifold is then computed from this Hessian, by
-`fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff` in the namespace
-`TauCeti.SmoothForm.IsContactForm`.
+{name (scope := "TauCeti.Geometry.Contact.Hamiltonian.Linearization")}`TauCeti.SmoothForm.IsContactForm.fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff`
+in the namespace
+{name (scope := "TauCeti.Geometry.Contact.Basic")}`TauCeti.SmoothForm.IsContactForm`.
 
 ## Construction
 
-Choose an auxiliary smooth Riemannian metric on `M`. The normal exponential is a partial
-diffeomorphism `Φ` from a neighbourhood of the zero section of the normal bundle of `i` onto a
-neighbourhood of the image of `i`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset`).
-On the normal bundle, the function `(t, v) ↦ ½ S t q (v, v)`, with a normal vector `v` over `q`
-read through its orthogonal representative, is smooth: in normal-bundle coordinates it is the
-quadratic form of the coordinate expression of `S`. With a smooth bump function `χ` equal to `1`
-near the image of `i` and to `0` near the complement of the target of `Φ`, which exists because
-the image is closed, set
+Choose an auxiliary smooth Riemannian metric on $`M`. The normal exponential is a partial
+diffeomorphism $`\Phi` from a neighbourhood of the zero section of the normal bundle of $`i` onto a
+neighbourhood of the image of $`i`
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset`). On the normal bundle,
+the function $`(t, v) \mapsto \tfrac{1}{2} S(t, q)(v, v)`, with a normal vector $`v` over $`q` read
+through its orthogonal representative, is smooth: in normal-bundle coordinates it is the quadratic
+form of the coordinate expression of $`S`. With a smooth bump function $`\chi` equal to $`1` near
+the image of $`i` and to $`0` near the complement of the target of $`\Phi`, which exists because the
+image is closed, set
 
-`G t x = χ x · ½ S t q (v, v)`, where `Φ (q, v) = x`.
+$`G(t, x) = \chi(x) \cdot \tfrac{1}{2} S(t, q)(v, v)`, where $`\Phi (q, v) = x`.
 
-Along the normal fibre over `q`, `v ↦ G t (exp_{i q} v)` is the quadratic form `v ↦ ½ S t q (v, v)`
-near `0`. Its derivative at `0` vanishes, and so does the derivative of `G t` along the
-submanifold, where `G t` vanishes; so every `i q` is a critical point of `G t`. The second-order
-chain rule at a critical point (`TauCeti.criticalHessian_comp_apply`) then identifies the Hessian
-of `G t` on normal vectors with `S t q`, and both forms vanish on tangent vectors.
+Along the normal fibre over $`q`, $`v \mapsto G(t, \exp_{i(q)}(v))` is the quadratic form
+$`v \mapsto \tfrac{1}{2} S(t, q)(v, v)` near $`0`. Its derivative at $`0` vanishes, and so does the
+derivative of $`G(t)` along the submanifold, where $`G(t)` vanishes; so every $`i(q)` is a critical
+point of $`G(t)`. The second-order chain rule at a critical point
+({name}`TauCeti.criticalHessian_comp_apply`) then identifies the Hessian of $`G(t)` on normal
+vectors with $`S(t, q)`, and both forms vanish on tangent vectors.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_contMDiff_criticalHessian_eq`: a smooth function vanishing to
-  first order along a closed embedded submanifold with prescribed critical Hessian.
-* `TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`: the same for smooth
-  families of Hessians, with a jointly smooth family of functions.
+* {forward}`TauCeti.SmoothEmbedding.exists_contMDiff_criticalHessian_eq`: a smooth function
+  vanishing to first order along a closed embedded submanifold with prescribed critical Hessian.
+* {forward}`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`: the same for
+  smooth families of Hessians, with a jointly smooth family of functions.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the isotropic neighbourhood theorem).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24 (tubular
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24 (tubular
   neighbourhoods).
 -/
 
@@ -105,8 +110,8 @@ omit [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ E'] [J.Boundar
   [IsContMDiffRiemannianBundle I ∞ E (fun y : M ↦ TangentSpace I y)] in
 /-- A symmetric bilinear form which vanishes on the tangent range takes the same values on a
 vector and on its orthogonal projection to the normal directions: the case of
-`Submodule.apply_starProjection_orthogonal_apply_starProjection_orthogonal` with the
-vanishing hypothesis stated on the image of the differential of `i`. -/
+{name}`Submodule.apply_starProjection_orthogonal_apply_starProjection_orthogonal` with the
+vanishing hypothesis stated on the image of the differential of {lean}`i`. -/
 private theorem apply_starProjection_orthogonal {q : Q}
     {B : TangentSpace I (i q) →L[ℝ] TangentSpace I (i q) →L[ℝ] ℝ}
     (hsymm : ∀ v w, B v w = B w v) (hker : ∀ u w, B (mfderiv J I i q u) w = 0)
@@ -117,20 +122,21 @@ private theorem apply_starProjection_orthogonal {q : Q}
     (by rintro _ ⟨u, rfl⟩ y; exact hker u y)
     (by rintro _ ⟨u, rfl⟩ x; rw [hsymm]; exact hker u x) v w
 
-/-- `v ↦ B v v / 2` is the quadratic map of the bilinear map `2⁻¹ • B`, the form in which its
-derivatives are computed by `ContinuousLinearMap.fderiv_apply_self` and
-`ContinuousLinearMap.fderiv_fderiv_apply_self`. -/
+/-- $`v \mapsto B v v / 2` is the quadratic map of the bilinear map $`2^{-1} \cdot B`, the form in
+which its derivatives are computed by {name}`ContinuousLinearMap.fderiv_apply_self` and
+{name}`ContinuousLinearMap.fderiv_fderiv_apply_self`. -/
 private theorem fun_apply_self_div_two {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) : (fun v ↦ B v v / 2) = fun v ↦ ((2 : ℝ)⁻¹ • B) v v := by
   ext v
   simp [div_eq_inv_mul]
 
-/-- `∞ ≠ 0` in `ℕ∞ω`, the regularity of the embeddings considered here. -/
+/-- $`\infty \ne 0` in {lean}`ℕ∞ω`, the regularity of the embeddings considered here. -/
 private theorem infty_ne_zero : (∞ : ℕ∞ω) ≠ 0 := by simp
 
 variable (P) in
-/-- The fibrewise quadratic function `(t, v) ↦ ½ S t q (v, v)` on the normal bundle of `i`, a
-normal vector `v` over `q` being read through its orthogonal representative. -/
+/-- The fibrewise quadratic function $`(t, v) \mapsto \tfrac{1}{2} S(t, q)(v, v)` on the normal
+bundle of {lean}`i`, a normal vector $`v` over $`q` being read through its orthogonal
+representative. -/
 private def normalQuadratic
     (p : T × TotalSpace P (fun q ↦ i.isImmersion.NormalSpace q infty_ne_zero)) : ℝ :=
   S p.1 p.2.proj (i.normalRepresentative p.2.proj infty_ne_zero p.2.snd)
@@ -139,8 +145,8 @@ private def normalQuadratic
 omit [TopologicalSpace T] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J ∞ Q]
   [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun y : M ↦ TangentSpace I y)] in
-/-- On the normal class of a tangent vector `v`, the fibrewise quadratic function is
-`S t q v v / 2`. -/
+/-- On the normal class of a tangent vector {lean}`v`, the fibrewise quadratic function is
+{lean}`S t q v v / 2`. -/
 private theorem normalQuadratic_normalClass (hsymm : ∀ t q v w, S t q v w = S t q w v)
     (hker : ∀ t q u w, S t q (mfderiv J I i q u) w = 0) (t : T) (q : Q)
     (v : TangentSpace I (i q)) :
@@ -209,8 +215,9 @@ private theorem contMDiff_normalQuadratic
   exact congrArg (· / 2) (hpR (B u) (B u))
 
 omit [TopologicalSpace T] [J.Boundaryless] in
-/-- Near the zero normal vector over `q`, the function `χ x · normalQuadratic (t, Φ⁻¹ x)` read
-along the normal exponential of the orthogonal normal space is `v ↦ S t q v v / 2`. -/
+/-- Near the zero normal vector over {lean}`q`, the function
+$`\chi(x) \cdot \operatorname{normalQuadratic}(t, \Phi^{-1}(x))` read along the normal exponential
+of the orthogonal normal space is $`v \mapsto S t q v v / 2`. -/
 private theorem eventually_comp_normalExp_eq
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
     (hsymm : ∀ t q v w, S t q v w = S t q w v)
@@ -263,8 +270,9 @@ private theorem eventually_comp_normalExp_eq
 
 omit [I.Boundaryless] [J.Boundaryless] [T2Space M]
   [IsContMDiffRiemannianBundle I ∞ E (fun y : M ↦ TangentSpace I y)] in
-/-- The function `(t, x) ↦ χ x · normalQuadratic (t, Φ⁻¹ x)` is smooth when `χ` is smooth and
-vanishes near the complement of the target of the tubular neighbourhood `Φ`. -/
+/-- The function $`(t, x) \mapsto \chi(x) \cdot \operatorname{normalQuadratic}(t, \Phi^{-1}(x))` is
+smooth when {lean}`χ` is smooth and vanishes near the complement of the target of the tubular
+neighbourhood {lean}`Φ`. -/
 private theorem contMDiff_bumpQuadratic
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
     (hQ : letI := i.normalSpaceFiberBundle infty_ne_zero hdim
@@ -296,8 +304,9 @@ private theorem contMDiff_bumpQuadratic
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J ∞ Q] [NormedAddCommGroup P]
   [NormedSpace ℝ P] [FiniteDimensional ℝ P] in
 variable (P) in
-/-- The tangent vector `w` projected to the orthogonal normal space at `q` is the derivative of the
-normal exponential along the orthogonal normal space, applied to that projection. -/
+/-- The tangent vector {lean}`w` projected to the orthogonal normal space at {lean}`q` is the
+derivative of the normal exponential along the orthogonal normal space, applied to that projection.
+-/
 private theorem starProjection_eq_mfderiv_normalExp (q : Q) (w : TangentSpace I (i q)) :
     (i.isImmersion.tangentRange q infty_ne_zero)ᗮ.starProjection w =
       mfderiv 𝓘(ℝ, (i.isImmersion.tangentRange q infty_ne_zero)ᗮ) I
@@ -314,8 +323,9 @@ private theorem starProjection_eq_mfderiv_normalExp (q : Q) (w : TangentSpace I 
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J ∞ Q] [NormedAddCommGroup P]
   [NormedSpace ℝ P] [FiniteDimensional ℝ P] in
 variable (P) in
-/-- **Criticality from the normal slice.** A smooth function vanishing along `i`, whose normal
-slice `v ↦ G (exp_{i q} v)` at `q` agrees near `0` with a quadratic form, is critical at `i q`. -/
+/-- *Criticality from the normal slice.* A smooth function vanishing along {lean}`i`, whose normal
+slice $`v \mapsto G(\exp_{i(q)}(v))` at {lean}`q` agrees near $`0` with a quadratic form, is
+critical at {lean}`i q`. -/
 private theorem mvfderiv_eq_zero_of_comp_normalExp_eventuallyEq {G : M → ℝ}
     (hG : ContMDiff I 𝓘(ℝ) ∞ G) (hval : ∀ q, G (i q) = 0) {q : Q}
     {B : (i.isImmersion.tangentRange q infty_ne_zero)ᗮ →L[ℝ]
@@ -365,10 +375,10 @@ private theorem mvfderiv_eq_zero_of_comp_normalExp_eventuallyEq {G : M → ℝ}
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J ∞ Q] [NormedAddCommGroup P]
   [NormedSpace ℝ P] [FiniteDimensional ℝ P] in
 variable (P) in
-/-- **The Hessian from the normal slices.** Let `G` be a smooth function vanishing along `i` whose
-normal slice `v ↦ G (exp_{i q} v)` at every `q` agrees near `0` with `v ↦ S q v v / 2`, for
-symmetric forms `S q` vanishing on the tangent range. Then the critical Hessian of `G` at `i q` is
-`S q`. -/
+/-- *The Hessian from the normal slices.* Let {lean}`G` be a smooth function vanishing along
+{lean}`i` whose normal slice $`v \mapsto G(\exp_{i(q)}(v))` at every {lean}`q` agrees near $`0` with
+$`v \mapsto S q v v / 2`, for symmetric forms {lean}`S q` vanishing on the tangent range. Then the
+critical Hessian of {lean}`G` at {lean}`i q` is {lean}`S q`. -/
 private theorem criticalHessian_eq_of_comp_normalExp_eventuallyEq {G : M → ℝ}
     (hG : ContMDiff I 𝓘(ℝ) ∞ G) (hval : ∀ q, G (i q) = 0)
     {S : (q : Q) → TangentSpace I (i q) →L[ℝ] TangentSpace I (i q) →L[ℝ] ℝ}
@@ -410,7 +420,7 @@ private theorem criticalHessian_eq_of_comp_normalExp_eventuallyEq {G : M → ℝ
   rw [ContinuousLinearMap.bilinearComp_apply, Kᗮ.starProjection_apply, Kᗮ.starProjection_apply,
     Submodule.subtypeL_apply, Submodule.subtypeL_apply]
 
-/-- The construction with an auxiliary Riemannian metric on `M` and a nonempty source. -/
+/-- The construction with an auxiliary Riemannian metric on {lean}`M` and a nonempty source. -/
 private theorem exists_contMDiff_uncurry_criticalHessian_eq_of_riemannian
     [SecondCountableTopology M] [Nonempty Q] (hi : IsClosed (range i))
     (hS : ∀ t₀ q₀, ∃ R : T × Q → E →L[ℝ] E →L[ℝ] ℝ,
@@ -468,22 +478,24 @@ private theorem exists_contMDiff_uncurry_criticalHessian_eq_of_riemannian
 
 end Riemannian
 
-/-- **Functions with a prescribed Hessian along a closed embedded submanifold, for families.**
-Let `i : Q → M` be a smooth embedding with closed image into a Hausdorff, second countable,
-finite-dimensional manifold without boundary, and let `S t q` be bilinear forms on the tangent
-spaces `T_{i q} M`, depending on a parameter `t` in a manifold `T`. Assume that each `S t q` is
-symmetric and vanishes on the tangent space of the submanifold, `S t q (d i_q u) w = 0`, and that
-the forms are jointly smooth in `(t, q)` in the tangent coordinates of `M`: near each `(t₀, q₀)`,
-their values on the tangent vectors with coordinates `a` and `b` in the tangent chart at `i q₀`
-are given by a family of bilinear forms on the model space, smooth at `(t₀, q₀)`. Then there is a
-jointly smooth `G : T → M → ℝ` such that every `G t` vanishes along `i` together with its
-differential, and has critical Hessian `S t q` at `i q`.
+/-- *Functions with a prescribed Hessian along a closed embedded submanifold, for families.* Let
+$`i : Q \to M` be a smooth embedding with closed image into a Hausdorff, second countable,
+finite-dimensional manifold without boundary, and let $`S(t, q)` be bilinear forms on the tangent
+spaces $`T_{i q} M`, depending on a parameter $`t` in a manifold {lean}`T`. Assume that each
+$`S(t, q)` is symmetric and vanishes on the tangent space of the submanifold,
+$`S(t, q)(d i_q(u), w) = 0`, and that the forms are jointly smooth in $`(t, q)` in the tangent
+coordinates of {lean}`M`: near each $`(t_0, q_0)`, their values on the tangent vectors with
+coordinates $`a` and $`b` in the tangent chart at $`i q_0` are given by a family of bilinear forms
+on the model space, smooth at $`(t_0, q_0)`. Then there is a jointly smooth
+$`G : T \to M \to \mathbb{R}` such that every $`G(t)` vanishes along {lean}`i` together with its
+differential, and has critical Hessian $`S(t, q)` at $`i(q)`.
 
-The function is `χ x · ½ S t q (v, v)` on a tubular neighbourhood, where `x` is the normal
-exponential of the normal vector `v` over `q`, and `χ` is a bump function equal to `1` near the
-image of `i`. Closedness of the image is used for the bump function; it cannot simply be dropped,
-since along a non-closed image the forms may be unbounded near a limit point of the image, and the
-critical Hessians of a `C²` function are bounded near every point in chart coordinates. -/
+The function is $`\chi(x) \cdot \tfrac{1}{2} S(t, q)(v, v)` on a tubular neighbourhood, where $`x`
+is the normal exponential of the normal vector $`v` over $`q`, and $`\chi` is a bump function equal
+to $`1` near the image of {lean}`i`. Closedness of the image is used for the bump function; it
+cannot simply be dropped, since along a non-closed image the forms may be unbounded near a limit
+point of the image, and the critical Hessians of a $`C^2` function are bounded near every point in
+chart coordinates. -/
 theorem exists_contMDiff_uncurry_criticalHessian_eq [T2Space M] [SecondCountableTopology M]
     (i : SmoothEmbedding J I ∞ Q M) (hi : IsClosed (range i))
     (S : T → (q : Q) → TangentSpace I (i q) →L[ℝ] TangentSpace I (i q) →L[ℝ] ℝ)
@@ -509,13 +521,14 @@ theorem exists_contMDiff_uncurry_criticalHessian_eq [T2Space M] [SecondCountable
     Bundle.instIsContMDiffRiemannianBundle g
   exact exists_contMDiff_uncurry_criticalHessian_eq_of_riemannian i S hi hS hsymm hker
 
-/-- **Functions with a prescribed Hessian along a closed embedded submanifold.** Let `i : Q → M`
-be a smooth embedding with closed image into a Hausdorff, second countable, finite-dimensional
-manifold without boundary, and let `S q` be symmetric bilinear forms on the tangent spaces
-`T_{i q} M` which vanish on the tangent space of the submanifold and depend smoothly on `q` in the
-tangent coordinates of `M`. Then there is a smooth function `G` on `M` which vanishes along `i`
-together with its differential and has critical Hessian `S q` at every `i q`. This is the case of
-a constant family in `TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`. -/
+/-- *Functions with a prescribed Hessian along a closed embedded submanifold.* Let $`i : Q \to M` be
+a smooth embedding with closed image into a Hausdorff, second countable, finite-dimensional manifold
+without boundary, and let $`S(q)` be symmetric bilinear forms on the tangent spaces $`T_{i q} M`
+which vanish on the tangent space of the submanifold and depend smoothly on $`q` in the tangent
+coordinates of {lean}`M`. Then there is a smooth function $`G` on {lean}`M` which vanishes along
+{lean}`i` together with its differential and has critical Hessian $`S(q)` at every $`i(q)`. This is
+the case of a constant family in
+{name}`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`. -/
 theorem exists_contMDiff_criticalHessian_eq [T2Space M] [SecondCountableTopology M]
     (i : SmoothEmbedding J I ∞ Q M) (hi : IsClosed (range i))
     (S : (q : Q) → TangentSpace I (i q) →L[ℝ] TangentSpace I (i q) →L[ℝ] ℝ)

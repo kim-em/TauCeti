@@ -8,54 +8,59 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ComplexStructure.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ContinuousAlternatingMap
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex-linear part of a connection preserves complex-multilinear forms
 
-Let `V` be a real vector bundle over a manifold `M` with a complex structure `J`, a section of
-`End(V)` with `J² = -1`, and let `∇` be a connection on `V`. A `ℂ`-valued real alternating form
-`A` on a fibre of `V` is *complex multilinear* on `(V, J)` when
+Let $`V` be a real vector bundle over a manifold $`M` with a complex structure $`J`, a section of
+$`\operatorname{End}(V)` with $`J^2 = -1`, and let $`\nabla` be a connection on $`V`. A
+$`\mathbb{C}`-valued real alternating form $`A` on a fibre of $`V` is _complex multilinear_ on
+$`(V, J)` when
 
-`A(u₁, …, J uᵢ, …, uₖ) = i A(u₁, …, uₖ)` for every slot `i`.
+$`A(u_1, \ldots, J u_i, \ldots, u_k) = i A(u_1, \ldots, u_k)` for every slot $`i`.
 
-These are the forms of type `(k, 0)` on `(V, J)`, and in the top complex degree `k = n`, for `V`
-of real rank `2 n`, they form the canonical line `K = Λ^{n,0}` of `(V, J)`.
+These are the forms of type $`(k, 0)` on $`(V, J)`, and in the top complex degree $`k = n`, for $`V`
+of real rank $`2 n`, they form the canonical line $`K = \Lambda^{n,0}` of $`(V, J)`.
 
-Together with the flat connection `d` on the trivial bundle `M × ℂ`
-(`CovariantDerivative.trivial`), a connection on `V` induces a connection on the bundle of
-`ℂ`-valued alternating forms on `V` (`CovariantDerivative.continuousAlternatingMap`). This file
-shows that for the complex-linear part `∇ᶜ = ∇ - (1 / 2) J (∇J)` of `∇`
-(`CovariantDerivative.complexLinearPart`), the induced connection preserves the
-complex-multilinear forms: if a differentiable form `A` is complex multilinear near `x`, then so
-is its covariant derivative `∇ᶜ_v A` at `x`
-(`CovariantDerivative.complexLinearPart_continuousAlternatingMap_apply_update_apply`). So `∇ᶜ`
-induces a connection on the bundle of `(k, 0)`-forms, in particular on `K`. This is the case
-`J_V = J`, `J_W = i` of the general statement that the induced connection preserves sections
-intertwining parallel endomorphisms
-(`CovariantDerivative.continuousAlternatingMap_apply_update_apply`): `J` is parallel for `∇ᶜ`
-(`CovariantDerivative.complexLinearPart_apply_comm`), and multiplication by `i` is parallel for
-`d` (`CovariantDerivative.trivial_comp_apply`). No integrability of `J`, no metric and no torsion
-condition on `∇` are needed.
+Together with the flat connection $`d` on the trivial bundle $`M \times \mathbb{C}`
+({name}`CovariantDerivative.trivial`), a connection on $`V` induces a connection on the bundle of
+$`\mathbb{C}`-valued alternating forms on $`V`
+({name}`CovariantDerivative.continuousAlternatingMap`). This file shows that for the complex-linear
+part $`\nabla^c = \nabla - \frac{1}{2} J (\nabla J)` of $`\nabla`
+({name}`CovariantDerivative.complexLinearPart`), the induced connection preserves the
+complex-multilinear forms: if a differentiable form $`A` is complex multilinear near $`x`, then so
+is its covariant derivative $`\nabla^c_v A` at $`x`
+({forward}`CovariantDerivative.complexLinearPart_continuousAlternatingMap_apply_update_apply`). So
+$`\nabla^c` induces a connection on the bundle of $`(k, 0)`-forms, in particular on $`K`. This is
+the case $`J_V = J`, $`J_W = i` of the general statement that the induced connection preserves
+sections intertwining parallel endomorphisms
+({name}`CovariantDerivative.continuousAlternatingMap_apply_update_apply`): $`J` is parallel for
+$`\nabla^c` ({name}`CovariantDerivative.complexLinearPart_apply_comm`), and multiplication by $`i`
+is parallel for $`d` ({name}`CovariantDerivative.trivial_comp_apply`). No integrability of $`J`, no
+metric and no torsion condition on $`\nabla` are needed.
 
-For the tangent bundle of an almost Hermitian manifold, with `∇` the Levi-Civita connection, `∇ᶜ`
-is the first canonical Hermitian connection, which also induces Taubes's canonical connection
-`A₀` on the anticanonical line `K⁻¹` of a symplectic four-manifold. Its identification with the
-determinant connection of the canonical `Spinᶜ` structure, for which `D_(A₀) u₀ = 0`, is not made
-here.
+For the tangent bundle of an almost Hermitian manifold, with $`\nabla` the Levi-Civita connection,
+$`\nabla^c` is the first canonical Hermitian connection, which also induces Taubes's canonical
+connection $`A_0` on the anticanonical line $`K^{-1}` of a symplectic four-manifold. Its
+identification with the determinant connection of the canonical $`\operatorname{Spin}^c` structure,
+for which $`D_{A_0} u_0 = 0`, is not made here.
 
 ## Main results
 
-* `CovariantDerivative.complexLinearPart_continuousAlternatingMap_apply_update_apply`: the
-  connection induced by `∇ᶜ` on `ℂ`-valued alternating forms preserves the forms that are
-  complex multilinear on `(V, J)`.
+* {forward}`CovariantDerivative.complexLinearPart_continuousAlternatingMap_apply_update_apply`: the
+  connection induced by $`\nabla^c` on $`\mathbb{C}`-valued alternating forms preserves the forms
+  that are complex multilinear on $`(V, J)`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Chapter IX,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Chapter IX,
   Section 3 (almost complex connections).
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1
   (1994), 809–822.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(c).
 -/
 
@@ -82,13 +87,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {ι : Type*} [Fintype ι]
   (cov : CovariantDerivative I F V) {J : Π x : M, V x →L[ℝ] V x}
 
-/-- **The complex-linear part of a connection preserves complex-multilinear forms.** Let `J` be a
-complex structure on `V`, differentiable at `x`, and `∇ᶜ` the complex-linear part of a connection
-`∇` on `V`. If a `ℂ`-valued alternating form `A` on `V`, differentiable at `x`, is complex
-multilinear on `(V, J)` near `x`, that is `A(u₁, …, J uᵢ, …, uₖ) = i A(u₁, …, uₖ)` in every slot,
-then so is its covariant derivative at `x` for the connection induced by `∇ᶜ` and the flat
-connection on `M × ℂ`. In the top complex degree these forms are the canonical line `Λ^{n,0}` of
-`(V, J)`, so `∇ᶜ` induces a connection on it. -/
+/-- *The complex-linear part of a connection preserves complex-multilinear forms.* Let {lean}`J` be
+a complex structure on {lean}`V`, differentiable at {lean}`x`, and $`\nabla^c` the complex-linear
+part of a connection $`\nabla` on {lean}`V`. If a $`\mathbb{C}`-valued alternating form {lean}`A` on
+{lean}`V`, differentiable at {lean}`x`, is complex multilinear on $`(V, J)` near {lean}`x`, that is
+$`A(u_1, \ldots, J u_i, \ldots, u_k) = i A(u_1, \ldots, u_k)` in every slot, then so is its
+covariant derivative at {lean}`x` for the connection induced by $`\nabla^c` and the flat connection
+on $`M \times \mathbb{C}`. In the top complex degree these forms are the canonical line
+$`\Lambda^{n,0}` of $`(V, J)`, so $`\nabla^c` induces a connection on it. -/
 theorem complexLinearPart_continuousAlternatingMap_apply_update_apply [DecidableEq ι]
     {A : Π x : M, V x [⋀^ι]→L[ℝ] Bundle.Trivial M ℂ x} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^ι]→L[ℝ] ℂ))

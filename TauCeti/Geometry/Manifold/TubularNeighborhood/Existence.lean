@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.DeformationRetract
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Coordinates
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Euclidean
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tubular neighbourhoods without a prescribed metric
@@ -20,29 +23,30 @@ the original embedding. The ambient manifold is Hausdorff and second countable; 
 compactness nor closedness of the image is required.
 
 An auxiliary smooth Riemannian metric is chosen on the ambient tangent bundle using
-`TauCeti.nonempty_contMDiffRiemannianMetric`. The Riemannian tubular theorem
-`SmoothEmbedding.exists_diffeomorph_normalBundle_riemannian_subset` then supplies the
-coordinates. The conclusion uses the intrinsic quotient normal bundle and its existing
-complementary-coordinate atlas, both independent of that metric.
+{name}`TauCeti.nonempty_contMDiffRiemannianMetric`. The Riemannian tubular theorem
+{name (full := TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_riemannian_subset)}`SmoothEmbedding.exists_diffeomorph_normalBundle_riemannian_subset`
+then supplies the coordinates. The conclusion uses the intrinsic quotient normal bundle and its
+existing complementary-coordinate atlas, both independent of that metric.
 
-Projecting the tubular neighbourhood to the base gives a smooth retraction of an open
-neighbourhood of the image onto the embedded manifold
-(`TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction`). Applied to a Euclidean embedding of a
-neighbourhood of a nonempty compact set, this gives a smooth map `Φ` of the manifold into a
+Projecting the tubular neighbourhood to the base gives a smooth retraction of an open neighbourhood
+of the image onto the embedded manifold
+({forward}`TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction`). Applied to a Euclidean embedding
+of a neighbourhood of a nonempty compact set, this gives a smooth map $`\Phi` of the manifold into a
 Euclidean space and a smooth retraction back near the compact set
-(`IsCompact.exists_euclidean_retraction`).
+({forward}`IsCompact.exists_euclidean_retraction`).
 
-The tubular neighbourhood also supplies `TauCeti.IsTubularNeighborhood` data on the whole normal
-bundle (`TauCeti.SmoothEmbedding.exists_isTubularNeighborhood_subset`). Its straight-line
-contraction in the fibres shows that the image of `f` is a strong deformation retract of an open
-neighbourhood inside any prescribed one
-(`TauCeti.SmoothEmbedding.exists_deformation_subset`), and that `f` is a homotopy equivalence
-onto such a neighbourhood (`TauCeti.SmoothEmbedding.exists_homotopyEquiv_subset`).
+The tubular neighbourhood also supplies {name}`TauCeti.IsTubularNeighborhood` data on the whole
+normal bundle ({forward}`TauCeti.SmoothEmbedding.exists_isTubularNeighborhood_subset`). Its
+straight-line contraction in the fibres shows that the image of $`f` is a strong deformation retract
+of an open neighbourhood inside any prescribed one
+({forward}`TauCeti.SmoothEmbedding.exists_deformation_subset`), and that $`f` is a homotopy
+equivalence onto such a neighbourhood
+({forward}`TauCeti.SmoothEmbedding.exists_homotopyEquiv_subset`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
-* M. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
+* M. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public noncomputable section
@@ -63,12 +67,12 @@ variable {E V P H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N] [SecondCountableTopology N]
 
-/-- **Smooth tubular neighbourhood theorem.** The entire intrinsic normal bundle of a
-smooth embedding is diffeomorphic to an arbitrarily small open neighbourhood of its image,
-with the zero section sent to the embedding. Along the zero section the differential of the
-diffeomorphism sends a vertical vector `v` over `x` to a tangent vector of normal class `c x • v`,
-for a positive function `c`, so it preserves every orientation of the normal bundle. No Riemannian
-metric is part of the input or output, and the image need not be closed or compact. -/
+/-- *Smooth tubular neighbourhood theorem.* The entire intrinsic normal bundle of a smooth embedding
+is diffeomorphic to an arbitrarily small open neighbourhood of its image, with the zero section sent
+to the embedding. Along the zero section the differential of the diffeomorphism sends a vertical
+vector $`v` over $`x` to a tangent vector of normal class $`c x \cdot v`, for a positive function
+$`c`, so it preserves every orientation of the normal bundle. No Riemannian metric is part of the
+input or output, and the image need not be closed or compact. -/
 theorem exists_diffeomorph_normalBundle_subset
     (f : SmoothEmbedding I J ∞ M N)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
@@ -93,11 +97,11 @@ theorem exists_diffeomorph_normalBundle_subset
     Bundle.instIsContMDiffRiemannianBundle g
   exact f.exists_diffeomorph_normalBundle_riemannian_subset hdim hO hfO
 
-/-- **Smooth retractions onto embedded submanifolds.** A smooth embedding `f : M → N` of a
-nonempty boundaryless manifold into a second countable Hausdorff boundaryless manifold has a
-smooth retraction `r : N → M` on an open neighbourhood `W` of its image, inside any prescribed
-open neighbourhood `O` of the image: `r` is smooth on `W` and `r ∘ f = id`. Outside `W` the
-values of `r` are arbitrary. -/
+/-- *Smooth retractions onto embedded submanifolds.* A smooth embedding $`f : M \to N` of a nonempty
+boundaryless manifold into a second countable Hausdorff boundaryless manifold has a smooth
+retraction $`r : N \to M` on an open neighbourhood $`W` of its image, inside any prescribed open
+neighbourhood {lean}`O` of the image: $`r` is smooth on $`W` and $`r \circ f = id`. Outside $`W` the
+values of $`r` are arbitrary. -/
 theorem exists_contMDiffOn_retraction [Nonempty M] (f : SmoothEmbedding I J ∞ M N) {O : Set N}
     (hO : IsOpen O) (hfO : range f ⊆ O) :
     ∃ W : Set N, IsOpen W ∧ range f ⊆ W ∧ W ⊆ O ∧
@@ -124,8 +128,8 @@ theorem exists_contMDiffOn_retraction [Nonempty M] (f : SmoothEmbedding I J ∞ 
       Φ.symm_apply_eq.2 (Subtype.ext (hΦ x).symm)
     rw [hrW ⟨f x, hfW x⟩, h, zeroSection_proj]
 
-/-- **Smooth tubular neighbourhoods as tubular-neighbourhood data.** The entire intrinsic normal
-bundle of a smooth embedding parametrizes, as `TauCeti.IsTubularNeighborhood` data, an open
+/-- *Smooth tubular neighbourhoods as tubular-neighbourhood data.* The entire intrinsic normal
+bundle of a smooth embedding parametrizes, as {name}`TauCeti.IsTubularNeighborhood` data, an open
 neighbourhood of its image inside any prescribed open neighbourhood. -/
 theorem exists_isTubularNeighborhood_subset
     (f : SmoothEmbedding I J ∞ M N)
@@ -148,9 +152,9 @@ theorem exists_isTubularNeighborhood_subset
   · rintro _ ⟨v, rfl⟩
     exact hWO (Φ v).property
 
-/-- **The image of a smooth embedding is a strong deformation retract of a tubular
-neighbourhood.** Every open neighbourhood `O` of the image of a smooth embedding `f : M → N`
-contains an open neighbourhood `W` of that image which deformation retracts onto it, fixing the
+/-- *The image of a smooth embedding is a strong deformation retract of a tubular
+neighbourhood.* Every open neighbourhood {lean}`O` of the image of a smooth embedding $`f : M \to N`
+contains an open neighbourhood $`W` of that image which deformation retracts onto it, fixing the
 image throughout; the deformation is the straight-line contraction of the normal fibres. -/
 theorem exists_deformation_subset (f : SmoothEmbedding I J ∞ M N) {O : Set N} (hO : IsOpen O)
     (hfO : range f ⊆ O) :
@@ -165,9 +169,10 @@ theorem exists_deformation_subset (f : SmoothEmbedding I J ∞ M N) {O : Set N} 
   rintro _ ⟨v, rfl⟩
   exact hΦO (mem_range_self _)
 
-/-- **A smooth embedding is a homotopy equivalence onto a tubular neighbourhood.** Every open
-neighbourhood `O` of the image of a smooth embedding `f : M → N` contains an open neighbourhood
-`W` of that image such that `f`, corestricted to `W`, is a homotopy equivalence. -/
+/-- *A smooth embedding is a homotopy equivalence onto a tubular neighbourhood.* Every open
+neighbourhood {lean}`O` of the image of a smooth embedding $`f : M \to N` contains an open
+neighbourhood $`W` of that image such that {lean}`f`, corestricted to $`W`, is a homotopy
+equivalence. -/
 theorem exists_homotopyEquiv_subset (f : SmoothEmbedding I J ∞ M N) {O : Set N} (hO : IsOpen O)
     (hfO : range f ⊆ O) :
     ∃ W : Set N, IsOpen W ∧ W ⊆ O ∧ ∃ e : M ≃ₕ W, ∀ x, (e x : N) = f x := by
@@ -186,10 +191,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **A Euclidean retraction near a compact set.** A nonempty compact subset `K` of a Hausdorff
-boundaryless manifold modelled on a finite-dimensional space has an open neighbourhood `W` and a
-smooth map `Φ` into some Euclidean space, with a map `R` back into `W`, smooth on an open
-neighbourhood `V` of `Φ(W)`, such that `R ∘ Φ` is the identity on `W`. -/
+/-- *A Euclidean retraction near a compact set.* A nonempty compact subset {lean}`K` of a Hausdorff
+boundaryless manifold modelled on a finite-dimensional space has an open neighbourhood $`W` and a
+smooth map $`\Phi` into some Euclidean space, with a map $`R` back into $`W`, smooth on an open
+neighbourhood $`V` of $`\Phi(W)`, such that $`R \circ \Phi` is the identity on $`W`. -/
 theorem IsCompact.exists_euclidean_retraction {K : Set M} (hK : IsCompact K) (hKne : K.Nonempty) :
     ∃ W : Set M, IsOpen W ∧ K ⊆ W ∧ ∃ (n : ℕ) (Φ : M → EuclideanSpace ℝ (Fin n)),
       ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ Φ ∧ ∃ V : Set (EuclideanSpace ℝ (Fin n)),

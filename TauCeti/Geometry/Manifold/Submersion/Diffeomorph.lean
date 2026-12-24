@@ -8,24 +8,28 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.Submersion
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing diffeomorphisms through surjective submersions
 
-A bijection commuting with two `C^n` submersions out of a common boundaryless manifold, the first
-of which is surjective, is a `C^n` diffeomorphism (`Equiv.diffeomorphOfSubmersions`). Unlike the
-immersion counterpart `Homeomorph.diffeomorphOfImmersions`, no continuity hypothesis on the
-bijection is required: local `C^n` sections of each submersion descend smoothness of both
-directions directly (`Manifold.IsSubmersion.contMDiff_comp_iff`). Hence two surjective submersions
-out of a common boundaryless manifold with the same fibres have diffeomorphic bases
-(`Manifold.IsSubmersion.exists_diffeomorph_comp_eq`). In particular, two atlases on the
-same space making a common surjective map out of a boundaryless manifold a `C^n` submersion are
-`C^n`-diffeomorphic by the identity
-(`ChartedSpace.exists_diffeomorph_apply_eq_self_of_isSubmersion`).
+A bijection commuting with two $`C^n` submersions out of a common boundaryless manifold, the first
+of which is surjective, is a $`C^n` diffeomorphism ({forward}`Equiv.diffeomorphOfSubmersions`).
+Unlike the immersion counterpart
+{name (scope := "TauCeti.Geometry.Manifold.Immersion.Diffeomorph")}`Homeomorph.diffeomorphOfImmersions`,
+no continuity hypothesis on the bijection is required: local $`C^n` sections of each submersion
+descend smoothness of both directions directly ({name}`Manifold.IsSubmersion.contMDiff_comp_iff`).
+Hence two surjective submersions out of a common boundaryless manifold with the same fibres have
+diffeomorphic bases ({forward}`Manifold.IsSubmersion.exists_diffeomorph_comp_eq`). In particular,
+two atlases on the same space making a common surjective map out of a boundaryless manifold a $`C^n`
+submersion are $`C^n`-diffeomorphic by the identity
+({forward}`ChartedSpace.exists_diffeomorph_apply_eq_self_of_isSubmersion`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 4.31
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 4.31
   (uniqueness of quotient manifold structures).
 -/
 
@@ -47,10 +51,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace Equiv
 
-/-- **Recognizing diffeomorphisms through surjective submersions.** A bijection commuting with two
-`C^n` submersions out of a common boundaryless manifold, the first of which is surjective, is a
-`C^n` diffeomorphism. No continuity assumption on `e` and no finite-dimensionality or separation
-hypotheses are required. -/
+/-- *Recognizing diffeomorphisms through surjective submersions.* A bijection commuting with two
+$`C^n` submersions out of a common boundaryless manifold, the first of which is surjective, is a
+$`C^n` diffeomorphism. No continuity assumption on {lean}`e` and no finite-dimensionality or
+separation hypotheses are required. -/
 def diffeomorphOfSubmersions (e : M ≃ N)
     (hp : IsSubmersion K I n p) (hp_surj : Surjective p)
     (hq : IsSubmersion K J n q)
@@ -73,7 +77,7 @@ theorem diffeomorphOfSubmersions_toEquiv (e : M ≃ N)
     (h : e ∘ p = q) : (e.diffeomorphOfSubmersions hp hp_surj hq h).toEquiv = e :=
   (rfl)
 
-/-- `diffeomorphOfSubmersions` acts by the original bijection. -/
+/-- {name}`diffeomorphOfSubmersions` acts by the original bijection. -/
 @[simp]
 theorem diffeomorphOfSubmersions_apply (e : M ≃ N)
     (hp : IsSubmersion K I n p) (hp_surj : Surjective p)
@@ -81,7 +85,7 @@ theorem diffeomorphOfSubmersions_apply (e : M ≃ N)
     (h : e ∘ p = q) (x : M) : e.diffeomorphOfSubmersions hp hp_surj hq h x = e x :=
   (rfl)
 
-/-- The inverse of `diffeomorphOfSubmersions` acts by the inverse bijection. -/
+/-- The inverse of {name}`diffeomorphOfSubmersions` acts by the inverse bijection. -/
 @[simp]
 theorem diffeomorphOfSubmersions_symm_apply (e : M ≃ N)
     (hp : IsSubmersion K I n p) (hp_surj : Surjective p)
@@ -94,10 +98,11 @@ end Equiv
 
 namespace Manifold.IsSubmersion
 
-/-- **Surjective submersions with the same fibres.** Two surjective `C^n` submersions `p : P → M`
-and `q : P → N` out of a common boundaryless manifold whose fibres agree, `q x = q y ↔ p x = p y`,
-induce a `C^n` diffeomorphism `e : M → N` with `e ∘ p = q`. So the base of a surjective submersion
-is determined up to diffeomorphism by its fibres. -/
+/-- *Surjective submersions with the same fibres.* Two surjective $`C^n` submersions $`p : P \to M`
+and $`q : P \to N` out of a common boundaryless manifold whose fibres agree,
+$`q x = q y \leftrightarrow p x = p y`, induce a $`C^n` diffeomorphism $`e : M \to N` with
+$`e \circ p = q`. So the base of a surjective submersion is determined up to diffeomorphism by its
+fibres. -/
 theorem exists_diffeomorph_comp_eq (hp : IsSubmersion K I n p) (hp_surj : Surjective p)
     (hq : IsSubmersion K J n q) (hq_surj : Surjective q) (hfib : ∀ x y, q x = q y ↔ p x = p y) :
     ∃ e : M ≃ₘ^n⟮I, J⟯ N, ⇑e ∘ p = q := by
@@ -116,9 +121,9 @@ end Manifold.IsSubmersion
 namespace ChartedSpace
 
 omit tM cM in
-/-- **Uniqueness of quotient smooth structures.** Two topologies and atlases on the same type `M`
-are `C^n`-diffeomorphic via the identity whenever the same surjective map out of a boundaryless
-manifold is a `C^n` submersion for both structures. -/
+/-- *Uniqueness of quotient smooth structures.* Two topologies and atlases on the same type
+{lean}`M` are $`C^n`-diffeomorphic via the identity whenever the same surjective map out of a
+boundaryless manifold is a $`C^n` submersion for both structures. -/
 theorem exists_diffeomorph_apply_eq_self_of_isSubmersion {t₁ t₂ : TopologicalSpace M}
     (a : @ChartedSpace H _ M t₁) (b : @ChartedSpace G _ M t₂) (hp_surj : Surjective p)
     (ha : letI := t₁; letI := a; IsSubmersion K I n p)

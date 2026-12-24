@@ -8,52 +8,60 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Connector
 public import TauCeti.Geometry.Manifold.VectorBundle.LinearAction
 import TauCeti.Geometry.Manifold.VectorBundle.TotalSpace.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connector of an invariant connection is equivariant
 
-Let a group `G` act on a manifold `B`, and on a vector bundle `E → B` by fibrewise linear
-isomorphisms `Φ g y : E (g⁻¹ • y) ≃L E y` covering this action (`TauCeti.LinearBundleAction`), so
-that `g` moves a section `σ` to `y ↦ Φ g y (σ (g⁻¹ • y))`, and `g⁻¹` acts on the total space by
+Let a group $`G` act on a manifold $`B`, and on a vector bundle $`E \to B` by fibrewise linear
+isomorphisms $`\Phi g y : E (g^{-1} \cdot y) \simeq L E y` covering this action
+({name}`TauCeti.LinearBundleAction`), so that $`g` moves a section $`\sigma` to
+$`y \mapsto \Phi g y (\sigma (g^{-1} \cdot y))`, and $`g^{-1}` acts on the total space by
 
-`a_g : v ↦ (Φ g (π v))⁻¹ v`, a vector over `y` going to a vector over `g⁻¹ • y`.
+`a_g : v ↦ (Φ g (π v))⁻¹ v`, a vector over $`y` going to a vector over $`g^{-1} \cdot y`.
 
-Let `∇` be a covariant derivative on `E` invariant under `g`:
-`∇ (g • σ) y = Φ g y ∘ ∇ σ (g⁻¹ • y) ∘ d(g⁻¹ •)_y` for sections `σ` differentiable at `g⁻¹ • y`.
-This is the invariance of the Haar averages of connections over a compact group
+Let `∇` be a covariant derivative on $`E` invariant under $`g`:
+$`\nabla (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`
+for sections $`\sigma` differentiable at $`g^{-1} \cdot y`. This is the invariance of the Haar
+averages of connections over a compact group
 (`TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`).
 
-The connector `K` of `∇` (`IsCovariantDerivativeOn.connector`) is then equivariant
-(`TauCeti.LinearBundleAction.connector_mfderiv_inv_smul`): for a tangent vector `ξ` of the total
-space at `w`,
+The connector $`K` of `∇` ({name}`IsCovariantDerivativeOn.connector`) is then equivariant
+({forward}`TauCeti.LinearBundleAction.connector_mfderiv_inv_smul`): for a tangent vector $`\xi` of
+the total space at $`w`,
 
 `K_(a_g w) (d(a_g)_w ξ) = (Φ g (π w))⁻¹ (K_w ξ)`.
 
-Both sides are continuous linear maps of `ξ`, and the connector is characterized by its values on
-derivatives of sections and on vertical vectors (`IsCovariantDerivativeOn.eq_connector_iff`). On
-the derivative `dσ u` of a section through `w`, the map `a_g` carries `σ` to the section `g⁻¹ • σ`
-read at `g⁻¹ • y`, so by the chain rule the left side is the covariant derivative of `g⁻¹ • σ`,
-which invariance identifies with `(Φ g y)⁻¹ (∇_u σ)`. On a vertical line `r ↦ w + r • b`, the map
-`a_g` is linear on fibres, so it carries the line to the vertical line
-`r ↦ a_g w + r • (Φ g y)⁻¹ b`, on which the connector is `(Φ g y)⁻¹ b`.
+Both sides are continuous linear maps of $`\xi`, and the connector is characterized by its values on
+derivatives of sections and on vertical vectors ({name}`IsCovariantDerivativeOn.eq_connector_iff`).
+On the derivative `dσ u` of a section through $`w`, the map $`a_g` carries $`\sigma` to the section
+$`g^{-1} \cdot \sigma` read at $`g^{-1} \cdot y`, so by the chain rule the left side is the
+covariant derivative of $`g^{-1} \cdot \sigma`, which invariance identifies with
+`(Φ g y)⁻¹ (∇_u σ)`. On a vertical line $`r \mapsto w + r \cdot b`, the map $`a_g` is linear on
+fibres, so it carries the line to the vertical line $`r \mapsto a_g w + r \cdot (\Phi g y)^{-1} b`,
+on which the connector is $`(\Phi g y)^{-1} b`.
 
-Thus the horizontal spaces of an invariant connection, the kernels of its connector, are carried
-to each other by the action, and every construction from the connector alone, such as the minimal
+Thus the horizontal spaces of an invariant connection, the kernels of its connector, are carried to
+each other by the action, and every construction from the connector alone, such as the minimal
 coupling form of a symplectic vector bundle
-(`TauCeti.Geometry.Symplectic.MinimalCoupling.Bundle.Invariant`), inherits the invariance.
+({module -checked}`TauCeti.Geometry.Symplectic.MinimalCoupling.Bundle.Invariant`), inherits the
+invariance.
 
 ## Main results
 
-* `TauCeti.LinearBundleAction.mfderiv_inv_smul_mfderiv_totalSpaceMk_add_smul`: the action carries
-  the velocity of a vertical line to the velocity of the image line.
-* `TauCeti.LinearBundleAction.connector_mfderiv_inv_smul`: the connector of a connection invariant
-  under `g` intertwines the action of `g⁻¹` on the total space with the fibre maps `(Φ g y)⁻¹`.
+* {forward}`TauCeti.LinearBundleAction.mfderiv_inv_smul_mfderiv_totalSpaceMk_add_smul`: the action
+  carries the velocity of a vertical line to the velocity of the image line.
+* {forward}`TauCeti.LinearBundleAction.connector_mfderiv_inv_smul`: the connector of a connection
+  invariant under $`g` intertwines the action of $`g^{-1}` on the total space with the fibre maps
+  $`(\Phi g y)^{-1}`.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §11.11 (the connector of a linear connection) and §17 (naturality of connections).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §6 (mappings of connections).
 -/
 
@@ -81,10 +89,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
 omit [CompleteSpace 𝕜] [IsManifold IB 1 B] [∀ x, IsTopologicalAddGroup (E x)]
   [∀ x, ContinuousSMul 𝕜 (E x)] [FiniteDimensional 𝕜 F] [ContMDiffVectorBundle 1 F E IB] in
-/-- **The action maps vertical vectors to vertical vectors.** If `g⁻¹` acts on the total space by
-`a_g : v ↦ (Φ g (π v))⁻¹ v`, differentiably at a vector `b` over `x`, then `a_g` carries the
-velocity of the vertical line `r ↦ b + r • c` at `r = 0` to the velocity of the vertical line
-`r ↦ (Φ g x)⁻¹ b + r • (Φ g x)⁻¹ c`, since `a_g` is linear on the fibres. -/
+/-- *The action maps vertical vectors to vertical vectors.* If $`g^{-1}` acts on the total space by
+`a_g : v ↦ (Φ g (π v))⁻¹ v`, differentiably at a vector {lean}`b` over {lean}`x`, then $`a_g`
+carries the velocity of the vertical line $`r \mapsto b + r \cdot c` at $`r = 0` to the velocity of
+the vertical line $`r \mapsto (\Phi g x)^{-1} b + r \cdot (\Phi g x)^{-1} c`, since $`a_g` is linear
+on the fibres. -/
 theorem mfderiv_inv_smul_mfderiv_totalSpaceMk_add_smul {g : G} {x : B} {b : E x}
     (hΦ : MDifferentiableAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F))
       (fun v : TotalSpace F E ↦ TotalSpace.mk' F (g⁻¹ • v.proj) ((Φ g v.proj).symm v.snd))
@@ -109,8 +118,8 @@ theorem mfderiv_inv_smul_mfderiv_totalSpaceMk_add_smul {g : G} {x : B} {b : E x}
     (Manifold.hasMFDerivAt_totalSpaceMk_add_smul x b c).mdifferentiableAt h0 (1 : 𝕜)).symm.trans
     (congrArg (fun f ↦ mfderiv 𝓘(𝕜) (IB.prod 𝓘(𝕜, F)) f 0 (1 : 𝕜)) hline)
 
-/-- The connector of a connection invariant under `g`, on the image under `a_g` of the derivative of
-a section `σ` at `x`: it is `(Φ g x)⁻¹ (∇_u σ)`. -/
+/-- The connector of a connection invariant under {lean}`g`, on the image under $`a_g` of the
+derivative of a section {lean}`σ` at {lean}`x`: it is `(Φ g x)⁻¹ (∇_u σ)`. -/
 private theorem connector_mfderiv_inv_smul_mfderiv_section
     (hΦ : ∀ g : G, MDifferentiable (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F))
       fun v : TotalSpace F E ↦ TotalSpace.mk' F (g⁻¹ • v.proj) ((Φ g v.proj).symm v.snd))
@@ -149,13 +158,13 @@ private theorem connector_mfderiv_inv_smul_mfderiv_section
   conv_rhs => rw [← hστ, hinv hτ]
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
 
-/-- **The connector of an invariant connection is equivariant.** Let every element `g` of `G` act
-differentiably on the total space, through `a_g : v ↦ (Φ g (π v))⁻¹ v`, and let `∇` be invariant
-under one such `g`:
-`∇ (g • σ) y = Φ g y ∘ ∇ σ (g⁻¹ • y) ∘ d(g⁻¹ •)_y` for every section `σ` differentiable at
-`g⁻¹ • y`. Then at a point `w` of the total space over `y`, with `y` and `g⁻¹ • y` in the set
-where `∇` is a covariant derivative, the connector `K` of `∇` satisfies
-`K_(a_g w) (d(a_g)_w ξ) = (Φ g y)⁻¹ (K_w ξ)`. -/
+/-- *The connector of an invariant connection is equivariant.* Let every element {lean}`g` of
+{lean}`G` act differentiably on the total space, through `a_g : v ↦ (Φ g (π v))⁻¹ v`, and let `∇` be
+invariant under one such {lean}`g`:
+$`\nabla (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`
+for every section $`\sigma` differentiable at $`g^{-1} \cdot y`. Then at a point {lean}`w` of the
+total space over $`y`, with $`y` and $`g^{-1} \cdot y` in the set where `∇` is a covariant
+derivative, the connector $`K` of `∇` satisfies `K_(a_g w) (d(a_g)_w ξ) = (Φ g y)⁻¹ (K_w ξ)`. -/
 theorem connector_mfderiv_inv_smul
     (hΦ : ∀ g : G, MDifferentiable (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F))
       fun v : TotalSpace F E ↦ TotalSpace.mk' F (g⁻¹ • v.proj) ((Φ g v.proj).symm v.snd))

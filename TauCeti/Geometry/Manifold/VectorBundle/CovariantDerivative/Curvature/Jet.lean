@@ -26,94 +26,102 @@ import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram.Nondegenerate
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature as a function of the second-order jet of a metric
 
-In coordinates, the curvature of a metric at a point is a universal expression in the value and
-the first and second derivatives of its coefficients there: polynomial in the derivatives and in
-the entries of the inverse Gram matrix. This file writes that expression down and identifies it
-with the curvature of the Levi-Civita connection. For a basis `b` of the model space, the
-*coordinate jet* of a metric at a point consists of its Gram matrix `g_ij = g(b i, b j)`, the first
-derivatives `∂ₖ g_ij` and the second derivatives `∂ₘ ∂ₖ g_ij` of these coefficients in the
-directions of `b`. From such a jet we define
+In coordinates, the curvature of a metric at a point is a universal expression in the value and the
+first and second derivatives of its coefficients there: polynomial in the derivatives and in the
+entries of the inverse Gram matrix. This file writes that expression down and identifies it with the
+curvature of the Levi-Civita connection. For a basis $`b` of the model space, the _coordinate jet_
+of a metric at a point consists of its Gram matrix $`g_{ij} = g(b i, b j)`, the first derivatives
+$`\partial_k g_{ij}` and the second derivatives $`\partial_m \partial_k g_{ij}` of these
+coefficients in the directions of $`b`. From such a jet we define
 
-* the Christoffel symbols `christoffelOfJet`,
-  `Γᵏᵢⱼ = (1/2) Σ_l g^(kl) (∂ᵢ g_jl + ∂ⱼ g_il - ∂_l g_ij)`;
-* their derivatives `christoffelDerivOfJet`, obtained by differentiating
-  `g(Γ(∂ᵢ, ∂ⱼ), ∂_l) = (∂ᵢ g_jl + ∂ⱼ g_il - ∂_l g_ij) / 2`;
-* the curvature coefficients `riemannOfJet`, the `l`-th coordinate of `R(∂ᵢ, ∂ⱼ)∂ₖ`;
-* the scalar curvature `scalarCurvatureOfJet`, the contraction `Σⱼₖ g^(jk) Σᵢ Rⁱᵢⱼₖ`.
+* the Christoffel symbols {forward}`TauCeti.Manifold.christoffelOfJet`,
+  $`\Gamma^k_{ij} = \frac{1}{2} \sum_l g^{kl} (\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij})`;
+* their derivatives {forward}`TauCeti.Manifold.christoffelDerivOfJet`, obtained by differentiating
+  $`g(\Gamma(\partial_i, \partial_j), \partial_l) = (\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij}) / 2`;
+* the curvature coefficients {forward}`TauCeti.Manifold.riemannOfJet`, the $`l`-th coordinate of
+  $`R(\partial_i, \partial_j)\partial_k`;
+* the scalar curvature {forward}`TauCeti.Manifold.scalarCurvatureOfJet`, the contraction
+  $`\Sigma_{jk} g^{jk} \Sigma_i R^i_{ijk}`.
 
 The trace and the lower-index forms of the Christoffel symbols are given by
-`Matrix.sum_christoffelOfJet`, `Matrix.sum_mul_christoffelOfJet` and
-`Matrix.sum_mul_sum_inv_mul_christoffelOfJet`.
+{forward}`Matrix.sum_christoffelOfJet`, {forward}`Matrix.sum_mul_christoffelOfJet` and
+{forward}`Matrix.sum_mul_sum_inv_mul_christoffelOfJet`.
 
 These functions, and in particular the scalar curvature of a jet, depend continuously on the jet
-wherever its Gram matrix is invertible (`ContinuousAt.scalarCurvatureOfJet`). For the Levi-Civita
-connection of a `C¹` metric of any signature read in a chart, the Christoffel symbols are those of
-the coordinate jet of the chart metric. The derivative comparison holds for `C²` metrics, as does
-the curvature comparison when the connection is `C¹` on the chart. For a smooth Riemannian
-metric the scalar curvature also agrees with the coordinate expression
-(`Bundle.ContMDiffRiemannianMetric.scalarCurvature_eq_scalarCurvatureOfJet`). Thus scalar
-curvature is a continuous second-order differential expression in the metric. In particular, for
-a family of metrics whose chart coefficients and their first and second derivatives depend jointly
+wherever its Gram matrix is invertible ({forward}`ContinuousAt.scalarCurvatureOfJet`). For the
+Levi-Civita connection of a $`C^1` metric of any signature read in a chart, the Christoffel symbols
+are those of the coordinate jet of the chart metric. The derivative comparison holds for $`C^2`
+metrics, as does the curvature comparison when the connection is $`C^1` on the chart. For a smooth
+Riemannian metric the scalar curvature also agrees with the coordinate expression
+({forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_eq_scalarCurvatureOfJet`). Thus scalar
+curvature is a continuous second-order differential expression in the metric. In particular, for a
+family of metrics whose chart coefficients and their first and second derivatives depend jointly
 continuously on a parameter, the scalar curvature is jointly continuous in the parameter and the
-point (`TauCeti.Manifold.continuousAt_scalarCurvature_of_continuousAt_chartMetric`).
-This is the input for the openness of positive scalar curvature under `C²` perturbations and for
+point ({forward}`TauCeti.Manifold.continuousAt_scalarCurvature_of_continuousAt_chartMetric`). This
+is the input for the openness of positive scalar curvature under $`C^2` perturbations and for
 uniform scalar-curvature bounds over compact families of metrics.
 
-Near the Euclidean jet `(1, 0, 0)` the scalar curvature is linear up to quadratic terms: along any
-filter on which `g - 1 = O(a)`, `∂g = O(b)` and `∂²g = O(c)` with `g → 1` and the second
-derivatives symmetric in the two differentiation indices, the scalar curvature differs from its
-linearization `Σ_j Σ_i (∂_j ∂_i g_ij - ∂_j ∂_j g_ii)` by `O(|a| |c| + |b|²)`
-(`TauCeti.Manifold.isBigO_scalarCurvatureOfJet_sub`). For asymptotically Euclidean metrics this
-is the estimate by which integrability of the scalar curvature controls the ADM flux.
+Near the Euclidean jet $`(1, 0, 0)` the scalar curvature is linear up to quadratic terms: along any
+filter on which $`g - 1 = O(a)`, $`\partial g = O(b)` and $`\partial^2 g = O(c)` with $`g \to 1` and
+the second derivatives symmetric in the two differentiation indices, the scalar curvature differs
+from its linearization
+$`\sum_j \sum_i (\partial_j \partial_i g_{ij} - \partial_j \partial_j g_{ii})` by
+$`O(|a| |c| + |b|^2)` ({forward}`TauCeti.Manifold.isBigO_scalarCurvatureOfJet_sub`). For
+asymptotically Euclidean metrics this is the estimate by which integrability of the scalar curvature
+controls the ADM flux.
 
 The coordinate identifications hold at points of a chart domain whose chart image is an interior
 point of the model, hence everywhere on a manifold without boundary. Jets of fields of bilinear
-forms are taken through their scalar coefficients `z ↦ G z (b i) (b j)`, so that no iterated
+forms are taken through their scalar coefficients $`z \mapsto G(z)(b(i), b(j))`, so that no iterated
 derivative valued in spaces of multilinear maps is needed.
 
 The index and sign conventions are those of
-`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Coordinates`, following
-J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 7:
-`R(X,Y)Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X,Y] Z`.
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Coordinates`,
+following J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
+Chapter 7: $`R(X,Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X,Y]} Z`.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.christoffelOfJet`, `TauCeti.Manifold.christoffelDerivOfJet`,
-  `TauCeti.Manifold.riemannOfJet` and `TauCeti.Manifold.scalarCurvatureOfJet`: the Christoffel
-  symbols, their derivatives, the curvature coefficients and the scalar curvature of a coordinate
-  jet.
-* `ContinuousAt.christoffelOfJet`, `ContinuousAt.christoffelDerivOfJet`,
-  `ContinuousAt.riemannOfJet` and `ContinuousAt.scalarCurvatureOfJet`: the Christoffel symbols,
-  their derivatives, the curvature coefficients and the scalar curvature of a jet are continuous
-  at jets with invertible Gram matrix.
-* `TauCeti.Manifold.repr_fderiv_christoffelSecondKind_eq_christoffelDerivOfJet` and
-  `TauCeti.Manifold.fderiv_repr_christoffelSecondKind_eq_christoffelDerivOfJet`: the derivatives
-  of the Christoffel symbols of a field of symmetric nondegenerate bilinear forms on a vector space,
-  and of their coordinates.
-* `IsLeviCivitaConnection.christoffelSymbol_eq_christoffelOfJet`,
-  `IsLeviCivitaConnection.mvfderiv_christoffelSymbol_eq_christoffelDerivOfJet` and
-  `IsLeviCivitaConnection.localFrameCoeff_curvatureOperator_eq_riemannOfJet`, in the namespace
-  `TauCeti.Manifold.ContMDiffNondegenerateMetric`: the Christoffel symbols, their derivatives and
-  the curvature coefficients of a Levi-Civita connection in a chart.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_eq_scalarCurvatureOfJet`: the scalar curvature
-  of a smooth Riemannian metric in a chart.
-* `Module.Basis.tendsto_scalarCurvature_of_tendsto_chartMetric`: scalar curvature
+* {forward}`TauCeti.Manifold.christoffelOfJet`, {forward}`TauCeti.Manifold.christoffelDerivOfJet`,
+  {forward}`TauCeti.Manifold.riemannOfJet` and {forward}`TauCeti.Manifold.scalarCurvatureOfJet`: the
+  Christoffel symbols, their derivatives, the curvature coefficients and the scalar curvature of a
+  coordinate jet.
+* {forward}`ContinuousAt.christoffelOfJet`, {forward}`ContinuousAt.christoffelDerivOfJet`,
+  {forward}`ContinuousAt.riemannOfJet` and {forward}`ContinuousAt.scalarCurvatureOfJet`: the
+  Christoffel symbols, their derivatives, the curvature coefficients and the scalar curvature of a
+  jet are continuous at jets with invertible Gram matrix.
+* {forward}`TauCeti.Manifold.repr_fderiv_christoffelSecondKind_eq_christoffelDerivOfJet` and
+  {forward}`TauCeti.Manifold.fderiv_repr_christoffelSecondKind_eq_christoffelDerivOfJet`: the
+  derivatives of the Christoffel symbols of a field of symmetric nondegenerate bilinear forms on a
+  vector space, and of their coordinates.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.christoffelSymbol_eq_christoffelOfJet)}`IsLeviCivitaConnection.christoffelSymbol_eq_christoffelOfJet`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.mvfderiv_christoffelSymbol_eq_christoffelDerivOfJet)}`IsLeviCivitaConnection.mvfderiv_christoffelSymbol_eq_christoffelDerivOfJet`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.localFrameCoeff_curvatureOperator_eq_riemannOfJet)}`IsLeviCivitaConnection.localFrameCoeff_curvatureOperator_eq_riemannOfJet`,
+  in the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric`: the Christoffel symbols,
+  their derivatives and the curvature coefficients of a Levi-Civita connection in a chart.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_eq_scalarCurvatureOfJet`: the scalar
+  curvature of a smooth Riemannian metric in a chart.
+* {forward}`Module.Basis.tendsto_scalarCurvature_of_tendsto_chartMetric`: scalar curvature
   convergence from jet convergence at moving interior chart points.
-* `TauCeti.Manifold.continuousAt_scalarCurvature_of_continuousAt_chartMetric`: joint continuity
-  of scalar curvature along a `C²`-continuous family of metrics.
-* `TauCeti.Manifold.isBigO_scalarCurvatureOfJet_sub`: the scalar curvature of a jet near the
-  Euclidean jet is its linearization up to quadratic terms.
+* {forward}`TauCeti.Manifold.continuousAt_scalarCurvature_of_continuousAt_chartMetric`: joint
+  continuity of scalar curvature along a $`C^2`-continuous family of metrics.
+* {forward}`TauCeti.Manifold.isBigO_scalarCurvatureOfJet_sub`: the scalar curvature of a jet near
+  the Euclidean jet is its linearization up to quadratic terms.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 5 and 7: the Christoffel symbols and the curvature of a metric in coordinates.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser (1992), Chapter 4.
-* J. M. Lee, T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §9 (the
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser (1992), Chapter 4.
+* J. M. Lee, T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §9 (the
   scalar curvature of an asymptotically flat metric as its linearization plus quadratic terms).
 -/
 
@@ -132,9 +140,12 @@ section Jet
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The **Christoffel symbols of a coordinate jet**. For a metric whose Gram matrix in a basis is
-`g` and whose coefficients have first derivatives `dg k i j = ∂ₖ g_ij`, these are
-`Γᵏᵢⱼ = (1/2) Σ_l g^(kl) (∂ᵢ g_jl + ∂ⱼ g_il - ∂_l g_ij)`, with `g^(kl)` the inverse of `g`. -/
+/-- The *Christoffel symbols of a coordinate jet*. For a metric whose Gram matrix in a basis is
+{lean}`g` and whose coefficients have first derivatives $`dg(k, i, j) = \partial_k g_{ij}`, these
+are
+$`\Gamma^k_{ij} = \frac{1}{2} \sum_l g^{kl} (\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij})`,
+with $`g^{kl}` the inverse of {lean}`g`.
+-/
 def christoffelOfJet (g : Matrix ι ι ℝ) (dg : ι → ι → ι → ℝ) (i j k : ι) : ℝ :=
   2⁻¹ * ∑ l, g⁻¹ k l * (dg i j l + dg j i l - dg l i j)
 
@@ -219,11 +230,13 @@ theorem _root_.Matrix.sum_mul_sum_inv_mul_christoffelOfJet (g : Matrix ι ι ℝ
       rw [hfactor]
       ring
 
-/-- The **derivatives of the Christoffel symbols of a coordinate jet**. For a metric whose Gram
-matrix is `g`, with first derivatives `dg k i j = ∂ₖ g_ij` and second derivatives
-`ddg m k i j = ∂ₘ ∂ₖ g_ij`, this is
-`∂ₘ Γᵏᵢⱼ = Σ_l g^(kl) ((∂ₘ∂ᵢ g_jl + ∂ₘ∂ⱼ g_il - ∂ₘ∂_l g_ij) / 2 - Σ_q ∂ₘ g_ql Γ^qᵢⱼ)`,
-obtained by differentiating `g(Γ(∂ᵢ, ∂ⱼ), ∂_l) = (∂ᵢ g_jl + ∂ⱼ g_il - ∂_l g_ij) / 2`. -/
+/-- The *derivatives of the Christoffel symbols of a coordinate jet*. For a metric whose Gram matrix
+is {lean}`g`, with first derivatives $`dg(k, i, j) = \partial_k g_{ij}` and second derivatives
+$`ddg(m, k, i, j) = \partial_m \partial_k g_{ij}`, this is
+$`\partial_m \Gamma^k_{ij} = \sum_l g^{kl} ((\partial_m \partial_i g_{jl} + \partial_m \partial_j g_{il} - \partial_m \partial_l g_{ij}) / 2 - \sum_q \partial_m g_{ql} \Gamma^q_{ij})`,
+obtained by differentiating
+$`g(\Gamma(\partial_i, \partial_j), \partial_l) = (\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij}) / 2`.
+-/
 def christoffelDerivOfJet (g : Matrix ι ι ℝ) (dg : ι → ι → ι → ℝ) (ddg : ι → ι → ι → ι → ℝ)
     (m i j k : ι) : ℝ :=
   ∑ l, g⁻¹ k l * (2⁻¹ * (ddg m i j l + ddg m j i l - ddg m l i j) -
@@ -237,9 +250,11 @@ theorem christoffelDerivOfJet_def (g : Matrix ι ι ℝ) (dg : ι → ι → ι 
         ∑ q, dg m q l * christoffelOfJet g dg i j q) :=
   (rfl)
 
-/-- The **curvature coefficients of a coordinate jet**: the `l`-th coordinate of `R(∂ᵢ, ∂ⱼ)∂ₖ`,
-`∂ᵢ Γˡⱼₖ - ∂ⱼ Γˡᵢₖ + Σₘ (Γᵐⱼₖ Γˡᵢₘ - Γᵐᵢₖ Γˡⱼₘ)`, for the Christoffel symbols
-`christoffelOfJet` and their derivatives `christoffelDerivOfJet`. -/
+/-- The *curvature coefficients of a coordinate jet*: the {lean}`l`-th coordinate of
+$`R(\partial_i, \partial_j)\partial_k`,
+$`\partial_i \Gamma^l_{jk} - \partial_j \Gamma^l_{ik} + \sum_m (\Gamma^m_{jk} \Gamma^l_{im} - \Gamma^m_{ik} \Gamma^l_{jm})`,
+for the Christoffel symbols {name}`christoffelOfJet` and their derivatives
+{name}`christoffelDerivOfJet`. -/
 def riemannOfJet (g : Matrix ι ι ℝ) (dg : ι → ι → ι → ℝ) (ddg : ι → ι → ι → ι → ℝ)
     (i j k l : ι) : ℝ :=
   christoffelDerivOfJet g dg ddg i j k l - christoffelDerivOfJet g dg ddg j i k l +
@@ -262,9 +277,9 @@ theorem riemannOfJet_self (g : Matrix ι ι ℝ) (dg : ι → ι → ι → ℝ)
     (i k l : ι) : riemannOfJet g dg ddg i i k l = 0 := by
   simp [riemannOfJet_def]
 
-/-- The **scalar curvature of a coordinate jet** `(g, ∂g, ∂²g)`: the contraction
-`Σⱼₖ g^(jk) Σᵢ Rⁱᵢⱼₖ` of the curvature coefficients `riemannOfJet` against the inverse of the
-Gram matrix `g`. -/
+/-- The *scalar curvature of a coordinate jet* $`(g, \partial g, \partial^2 g)`: the contraction
+$`\Sigma_{jk} g^{jk} \Sigma_i R^i_{ijk}` of the curvature coefficients {name}`riemannOfJet` against
+the inverse of the Gram matrix {lean}`g`. -/
 def scalarCurvatureOfJet (g : Matrix ι ι ℝ) (dg : ι → ι → ι → ℝ) (ddg : ι → ι → ι → ι → ℝ) :
     ℝ :=
   ∑ j, ∑ k, g⁻¹ j k * ∑ i, riemannOfJet g dg ddg i j k i
@@ -321,7 +336,7 @@ theorem ContinuousAt.riemannOfJet (hg : ContinuousAt g x) (hdet : (g x).det ≠ 
   exact ((hDΓ i j k l).sub (hDΓ j i k l)).add (tendsto_finsetSum _ fun m _ ↦
     ((hΓ j k m).mul (hΓ i m l)).sub ((hΓ i k m).mul (hΓ j m l)))
 
-/-- **Scalar curvature is continuous in the second-order jet of the metric.** The scalar curvature
+/-- *Scalar curvature is continuous in the second-order jet of the metric.* The scalar curvature
 of a coordinate jet depends continuously on the jet at every jet whose Gram matrix is invertible. -/
 theorem ContinuousAt.scalarCurvatureOfJet (hg : ContinuousAt g x) (hdet : (g x).det ≠ 0)
     (hdg : ContinuousAt dg x) (hddg : ContinuousAt ddg x) :
@@ -344,31 +359,32 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : Type*} {L : Filter α}
   {g : α → Matrix ι ι ℝ} {dg : α → ι → ι → ι → ℝ} {ddg : α → ι → ι → ι → ι → ℝ} {a b c : α → ℝ}
   {f h : α → ℝ}
 
-/-- The linear part `(∂ₘ∂ᵢ g_jk + ∂ₘ∂ⱼ g_ik - ∂ₘ∂ₖ g_ij) / 2` of `christoffelDerivOfJet` at the
-Euclidean jet. -/
+/-- The linear part
+$`(\partial_m \partial_i g_{jk} + \partial_m \partial_j g_{ik} - \partial_m \partial_k g_{ij}) / 2`
+of {name}`christoffelDerivOfJet` at the Euclidean jet. -/
 private def christoffelDerivLin (ddg : ι → ι → ι → ι → ℝ) (m i j k : ι) : ℝ :=
   2⁻¹ * (ddg m i j k + ddg m j i k - ddg m k i j)
 
-/-- A product of a bounded function with a `O(φ)` function is `O(φ)`. -/
+/-- A product of a bounded function with a $`O(\varphi)` function is $`O(\varphi)`. -/
 private lemma isBigO_one_mul {φ : α → ℝ} (hf : f =O[L] fun _ ↦ (1 : ℝ)) (hh : h =O[L] φ) :
     (fun x ↦ f x * h x) =O[L] φ := by
   simpa using hf.mul hh
 
-/-- A product of `O(a)` and `O(c)` terms is `O(|a| |c| + |b|²)`. -/
+/-- A product of $`O(a)` and $`O(c)` terms is $`O(|a| |c| + |b|^2)`. -/
 private lemma isBigO_mul_of_left (hf : f =O[L] a) (hh : h =O[L] c) :
     (fun x ↦ f x * h x) =O[L] fun x ↦ ‖a x‖ * ‖c x‖ + ‖b x‖ ^ 2 :=
   (hf.mul hh).trans <| isBigO_of_le L fun x ↦ by
     rw [norm_mul]
     exact (le_add_of_nonneg_right (by positivity)).trans (Real.le_norm_self _)
 
-/-- A product of two `O(b)` terms is `O(|a| |c| + |b|²)`. -/
+/-- A product of two $`O(b)` terms is $`O(|a| |c| + |b|^2)`. -/
 private lemma isBigO_mul_of_right (hf : f =O[L] b) (hh : h =O[L] b) :
     (fun x ↦ f x * h x) =O[L] fun x ↦ ‖a x‖ * ‖c x‖ + ‖b x‖ ^ 2 :=
   (hf.mul hh).trans <| isBigO_of_le L fun x ↦ by
     rw [norm_mul, ← sq]
     exact (le_add_of_nonneg_left (by positivity)).trans (Real.le_norm_self _)
 
-/-- The Christoffel symbols of jets with `g → 1` and `dg = O(b)` are `O(b)`. -/
+/-- The Christoffel symbols of jets with $`g \to 1` and {lean}`dg` $`= O(b)` are $`O(b)`. -/
 private lemma isBigO_christoffelOfJet (hg : Tendsto g L (𝓝 1))
     (hdg : ∀ k i j, (fun x ↦ dg x k i j) =O[L] b) (i j k : ι) :
     (fun x ↦ christoffelOfJet (g x) (dg x) i j k) =O[L] b := by
@@ -383,7 +399,7 @@ private lemma isBigO_christoffelDerivLin (hddg : ∀ m k i j, (fun x ↦ ddg x m
   (((hddg m i j k).add (hddg m j i k)).sub (hddg m k i j)).const_mul_left _
 
 /-- The derivatives of the Christoffel symbols differ from their linear part by
-`O(|a| |c| + |b|²)`. -/
+$`O(|a| |c| + |b|^2)`. -/
 private lemma isBigO_christoffelDerivOfJet_sub (hg : Tendsto g L (𝓝 1))
     (hga : ∀ i j, (fun x ↦ (g x - 1) i j) =O[L] a) (hdg : ∀ k i j, (fun x ↦ dg x k i j) =O[L] b)
     (hddg : ∀ m k i j, (fun x ↦ ddg x m k i j) =O[L] c) (m i j k : ι) :
@@ -402,8 +418,8 @@ private lemma isBigO_christoffelDerivOfJet_sub (hg : Tendsto g L (𝓝 1))
     Finset.mem_univ, ite_true]
   ring
 
-/-- The contracted curvature coefficients `Σᵢ Rⁱᵢⱼₖ` differ from their linear part by
-`O(|a| |c| + |b|²)`. -/
+/-- The contracted curvature coefficients $`\Sigma_i R^i_{ijk}` differ from their linear part by
+$`O(|a| |c| + |b|^2)`. -/
 private lemma isBigO_sum_riemannOfJet_sub (hg : Tendsto g L (𝓝 1))
     (hga : ∀ i j, (fun x ↦ (g x - 1) i j) =O[L] a) (hdg : ∀ k i j, (fun x ↦ dg x k i j) =O[L] b)
     (hddg : ∀ m k i j, (fun x ↦ ddg x m k i j) =O[L] c) (j k : ι) :
@@ -420,7 +436,7 @@ private lemma isBigO_sum_riemannOfJet_sub (hg : Tendsto g L (𝓝 1))
 omit [DecidableEq ι] in
 /-- When the second derivatives are symmetric in the two differentiation indices, the trace of
 the linear part of the contracted curvature coefficients is the linearized scalar curvature
-`Σ_j Σ_i (∂_j ∂_i g_ij - ∂_j ∂_j g_ii)`. -/
+$`\sum_j \sum_i (\partial_j \partial_i g_{ij} - \partial_j \partial_j g_{ii})`. -/
 private lemma sum_sum_christoffelDerivLin_sub (ddg : ι → ι → ι → ι → ℝ)
     (hsymm : ∀ m k i j, ddg m k i j = ddg k m i j) :
     ∑ j, ∑ i, (christoffelDerivLin ddg i j j i - christoffelDerivLin ddg j i j i) =
@@ -433,12 +449,13 @@ private lemma sum_sum_christoffelDerivLin_sub (ddg : ι → ι → ι → ι →
     Finset.sum_add_distrib] at h₁ h₂ h₃ ⊢
   linarith
 
-/-- **The scalar curvature of a jet near the Euclidean jet is linear up to quadratic terms.**
-Along a filter, let `g` be Gram matrices tending to the identity, with `g - 1 = O(a)`, and let the
-first and second derivatives `dg` and `ddg` be `O(b)` and `O(c)`, the second derivatives symmetric
-in the two differentiation indices. Then the scalar curvature of the jet differs from its
-linearization `Σ_j Σ_i (∂_j ∂_i g_ij - ∂_j ∂_j g_ii)` at the Euclidean jet by
-`O(|a| |c| + |b|²)`. -/
+/-- *The scalar curvature of a jet near the Euclidean jet is linear up to quadratic terms.* Along a
+filter, let {lean}`g` be Gram matrices tending to the identity, with $`g - 1 = O(a)`, and let the
+first and second derivatives {lean}`dg` and {lean}`ddg` be $`O(b)` and $`O(c)`, the second
+derivatives symmetric in the two differentiation indices. Then the scalar curvature of the jet
+differs from its linearization
+$`\sum_j \sum_i (\partial_j \partial_i g_{ij} - \partial_j \partial_j g_{ii})` at the Euclidean jet
+by $`O(|a| |c| + |b|^2)`. -/
 theorem isBigO_scalarCurvatureOfJet_sub (hg : Tendsto g L (𝓝 1))
     (hga : ∀ i j, (fun x ↦ (g x - 1) i j) =O[L] a) (hdg : ∀ k i j, (fun x ↦ dg x k i j) =O[L] b)
     (hddg : ∀ m k i j, (fun x ↦ ddg x m k i j) =O[L] c)
@@ -474,8 +491,8 @@ section VectorSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {G : E → E →L[ℝ] E →L[ℝ] ℝ} {z : E}
 
-/-- In a basis, the Christoffel symbols of the second kind of a field `G` of symmetric
-bilinear forms are the Christoffel symbols of its coordinate jet. If `G z` is degenerate, both
+/-- In a basis, the Christoffel symbols of the second kind of a field {lean}`G` of symmetric
+bilinear forms are the Christoffel symbols of its coordinate jet. If {lean}`G z` is degenerate, both
 sides vanish. -/
 theorem repr_christoffelSecondKind_eq_christoffelOfJet (b : Basis ι ℝ E)
     (hG : DifferentiableAt ℝ G z) (hsymm : LinearMap.IsSymm (G z).toBilinForm)
@@ -497,10 +514,11 @@ theorem repr_christoffelSecondKind_eq_christoffelOfJet (b : Basis ι ℝ E)
       Matrix.nonsing_inv_apply_not_isUnit _ hdet,
       ContinuousLinearMap.inverse_of_not_isInvertible hinv]
 
-/-- **The derivatives of the Christoffel symbols in a basis.** For a field `G` of bilinear forms
-that is `C²` at `z`, nondegenerate and symmetric at `z`, the `k`-th coordinate of
-`∂ₘ Γ(b i, b j)` is the derivative `christoffelDerivOfJet` of the Christoffel symbols of the
-coordinate jet `(g, ∂g, ∂²g)` of `G` at `z`. -/
+/-- *The derivatives of the Christoffel symbols in a basis.* For a field {lean}`G` of bilinear forms
+that is $`C^2` at {lean}`z`, nondegenerate and symmetric at {lean}`z`, the {lean}`k`-th coordinate
+of $`\partial_m \Gamma(b(i), b(j))` is the derivative {name}`christoffelDerivOfJet` of the
+Christoffel symbols of the coordinate jet $`(g, \partial g, \partial^2 g)` of {lean}`G` at
+{lean}`z`. -/
 theorem repr_fderiv_christoffelSecondKind_eq_christoffelDerivOfJet (b : Basis ι ℝ E)
     (hG : ContDiffAt ℝ 2 G z) (hsymm : LinearMap.IsSymm (G z).toBilinForm)
     (hnd : (G z).toBilinForm.Nondegenerate) (m i j k : ι) :
@@ -553,10 +571,11 @@ theorem repr_fderiv_christoffelSecondKind_eq_christoffelDerivOfJet (b : Basis ι
     ← fderiv_clm_apply_const_apply₂ hGd]
   exact Finset.sum_congr rfl fun q _ ↦ mul_comm _ _
 
-/-- **The derivatives of the coordinates of the Christoffel symbols.** For a field `G` of
-bilinear forms that is `C²` at `z`, nondegenerate and symmetric at `z`, the derivative
-along `b m` of the `k`-th coordinate of `Γ(b i, b j)` is `christoffelDerivOfJet` of the coordinate
-jet `(g, ∂g, ∂²g)` of `G` at `z`. -/
+/-- *The derivatives of the coordinates of the Christoffel symbols.* For a field {lean}`G` of
+bilinear forms that is $`C^2` at {lean}`z`, nondegenerate and symmetric at {lean}`z`, the derivative
+along {lean}`b m` of the {lean}`k`-th coordinate of $`\Gamma(b i, b j)` is
+{name}`christoffelDerivOfJet` of the coordinate jet $`(g, \partial g, \partial^2 g)` of {lean}`G` at
+{lean}`z`. -/
 theorem fderiv_repr_christoffelSecondKind_eq_christoffelDerivOfJet (b : Basis ι ℝ E)
     (hG : ContDiffAt ℝ 2 G z) (hsymm : LinearMap.IsSymm (G z).toBilinForm)
     (hnd : (G z).toBilinForm.Nondegenerate) (m i j k : ι) :
@@ -586,9 +605,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
   {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℝ E) {x₀ y : M}
 
-/-- At a point `y` of the chart domain at `x₀` whose chart image `z` is interior, the Christoffel
-symbol `Γᵏᵢⱼ` of a Levi-Civita connection of `g`, in the frame of `b`, is `christoffelOfJet` of the
-coordinate jet `(g, ∂g)` of the chart metric at `z`. -/
+/-- At a point {lean}`y` of the chart domain at {lean}`x₀` whose chart image $`z` is interior, the
+Christoffel symbol $`\Gamma^k_{ij}` of a Levi-Civita connection of {lean}`g`, in the frame of
+{lean}`b`, is {name}`christoffelOfJet` of the coordinate jet $`(g, \partial g)` of the chart metric
+at $`z`. -/
 theorem IsLeviCivitaConnection.christoffelSymbol_eq_christoffelOfJet
     (h : g.IsLeviCivitaConnection cov) (hn : 1 ≤ n) (hy : y ∈ (extChartAt I x₀).source)
     (hint : extChartAt I x₀ y ∈ interior (range I)) (i j k : ι) :
@@ -602,10 +622,11 @@ theorem IsLeviCivitaConnection.christoffelSymbol_eq_christoffelOfJet
     ((g.contDiffAt_chartMetric_of_le hn hy hint).differentiableAt (by simp))
     (g.isSymm_chartMetric ((extChartAt I x₀).map_source hy)) i j k
 
-/-- **The derivatives of the Christoffel symbols of a Levi-Civita connection in a chart.** At a
-point `y` of the chart domain at `x₀` whose chart image `z` is interior, the derivative of the
-Christoffel symbol `Γᵏᵢⱼ` of a Levi-Civita connection of `g` along the `m`-th frame vector is
-`christoffelDerivOfJet` of the coordinate jet `(g, ∂g, ∂²g)` of the chart metric at `z`. -/
+/-- *The derivatives of the Christoffel symbols of a Levi-Civita connection in a chart.* At a point
+{lean}`y` of the chart domain at {lean}`x₀` whose chart image $`z` is interior, the derivative of
+the Christoffel symbol $`\Gamma^k_{ij}` of a Levi-Civita connection of {lean}`g` along the
+{lean}`m`-th frame vector is {name}`christoffelDerivOfJet` of the coordinate jet
+$`(g, \partial g, \partial^2 g)` of the chart metric at $`z`. -/
 theorem IsLeviCivitaConnection.mvfderiv_christoffelSymbol_eq_christoffelDerivOfJet
     (h : g.IsLeviCivitaConnection cov) (hn : 2 ≤ n) (hy : y ∈ (extChartAt I x₀).source)
     (hint : extChartAt I x₀ y ∈ interior (range I)) (m i j k : ι) :
@@ -643,10 +664,11 @@ theorem IsLeviCivitaConnection.mvfderiv_christoffelSymbol_eq_christoffelDerivOfJ
   exact fderiv_repr_christoffelSecondKind_eq_christoffelDerivOfJet b hG
     (g.isSymm_chartMetric ((extChartAt I x₀).map_source hy)) hnd m i j k
 
-/-- **The curvature of a Levi-Civita connection in a chart.** At a point `y` of the chart domain
-at `x₀` whose chart image `z` is interior, the `l`-th coefficient of `R(∂ᵢ, ∂ⱼ)∂ₖ` in the frame of
-`b`, for a Levi-Civita connection of `g`, is `riemannOfJet` of the coordinate jet `(g, ∂g, ∂²g)` of
-the chart metric at `z`. -/
+/-- *The curvature of a Levi-Civita connection in a chart.* At a point {lean}`y` of the chart domain
+at {lean}`x₀` whose chart image $`z` is interior, the {lean}`l`-th coefficient of
+$`R(\partial_i, \partial_j)\partial_k` in the frame of {lean}`b`, for a Levi-Civita connection of
+{lean}`g`, is {name}`riemannOfJet` of the coordinate jet $`(g, \partial g, \partial^2 g)` of the
+chart metric at $`z`. -/
 theorem IsLeviCivitaConnection.localFrameCoeff_curvatureOperator_eq_riemannOfJet
     (h : g.IsLeviCivitaConnection cov) (hn : 2 ≤ n)
     [ContMDiffCovariantDerivativeOn E 1 cov.toFun
@@ -726,11 +748,12 @@ theorem curvatureTensor_basisAt_repr_eq_riemannOfJet (hy : y ∈ (extChartAt I x
     ← e.localFrameCoeff_apply_of_mem_baseSet (I := I) b hbase]
   exact hlc.localFrameCoeff_curvatureOperator_eq_riemannOfJet b (by simp) hy hint i j k l
 
-/-- **Scalar curvature as a second-order expression in the metric.** At a point `y` of the chart
-domain at `x₀` whose chart image `z` is interior, the scalar curvature of a smooth Riemannian
-metric `g` is `scalarCurvatureOfJet` of the coordinate jet of the chart metric `G` of `g` at `z`,
-in any basis `b` of the model: the Gram matrix `G_ij(z)`, the first derivatives `∂ₖ G_ij(z)` and
-the second derivatives `∂ₘ ∂ₖ G_ij(z)`. -/
+/-- *Scalar curvature as a second-order expression in the metric.* At a point {lean}`y` of the chart
+domain at {lean}`x₀` whose chart image $`z` is interior, the scalar curvature of a smooth Riemannian
+metric {lean}`g` is {name}`scalarCurvatureOfJet` of the coordinate jet of the chart metric $`G` of
+{lean}`g` at $`z`, in any basis {lean}`b` of the model: the Gram matrix $`G_{ij}(z)`, the first
+derivatives $`\partial_k G_{ij}(z)` and the second derivatives $`\partial_m \partial_k G_{ij}(z)`.
+-/
 theorem scalarCurvature_eq_scalarCurvatureOfJet (hy : y ∈ (extChartAt I x₀).source)
     (hint : extChartAt I x₀ y ∈ interior (range I)) :
     g.scalarCurvature y = scalarCurvatureOfJet
@@ -805,11 +828,12 @@ theorem _root_.Module.Basis.tendsto_scalarCurvature_of_tendsto_chartMetric
   filter_upwards [hx, hxi] with t ht hti
   exact ((g t).scalarCurvature_eq_scalarCurvatureOfJet b ht hti).symm
 
-/-- **Scalar curvature is continuous along `C²`-continuous families of metrics.** Let `g p` be a
-family of smooth Riemannian metrics indexed by a topological space `P`, and `y₀` a point whose
-image in its own chart is interior. If the Gram matrix, first and second derivatives of the chart
-metrics of `g p` at `y₀`, in a basis `b`, depend continuously on `(p, z)` at `(p₀, z₀)`, where `z₀`
-is the chart image of `y₀`, then `(p, y) ↦ Scal(g p)(y)` is continuous at `(p₀, y₀)`. -/
+/-- *Scalar curvature is continuous along $`C^2`-continuous families of metrics.* Let $`g(p)` be a
+family of smooth Riemannian metrics indexed by a topological space {lean}`P`, and {lean}`y₀` a point
+whose image in its own chart is interior. If the Gram matrix, first and second derivatives of the
+chart metrics of $`g(p)` at {lean}`y₀`, in a basis {lean}`b`, depend continuously on $`(p, z)` at
+$`(p_0, z_0)`, where $`z_0` is the chart image of {lean}`y₀`, then
+$`(p, y) \mapsto \operatorname{Scal}(g(p))(y)` is continuous at $`(p_0, y_0)`. -/
 theorem continuousAt_scalarCurvature_of_continuousAt_chartMetric {P : Type*} [TopologicalSpace P]
     (g : P → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {p₀ : P} {y₀ : M}
     (hint : extChartAt I y₀ y₀ ∈ interior (range I))

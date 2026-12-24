@@ -10,38 +10,43 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second Bianchi identity
 
-Let `∇` be a smooth connection on a vector bundle `V`, with curvature
-`R(X, Y) = [∇_X, ∇_Y] - ∇_[X, Y]`, and let `∇ᵀ` be a smooth torsion-free connection on the
-tangent bundle. The covariant derivative of the curvature along a vector field `X` is
+Let $`\nabla` be a smooth connection on a vector bundle $`V`, with curvature
+$`R(X, Y) = [\nabla_X, \nabla_Y] - \nabla_{[X, Y]}`, and let $`\nabla^{T}` be a smooth torsion-free
+connection on the tangent bundle. The covariant derivative of the curvature along a vector field
+$`X` is
 
-`(∇_X R)(Y, Z) σ = ∇_X (R(Y, Z) σ) - R(∇ᵀ_X Y, Z) σ - R(Y, ∇ᵀ_X Z) σ - R(Y, Z) (∇_X σ)`,
+$`(\nabla_X R)(Y, Z) \sigma = \nabla_X (R(Y, Z) \sigma) - R(\nabla^{T}_X Y, Z) \sigma - R(Y, \nabla^{T}_X Z) \sigma - R(Y, Z) (\nabla_X \sigma)`,
 
-and the second (differential) Bianchi identity states that its cyclic sum over `X, Y, Z`
-vanishes. For `V` the tangent bundle and `∇ = ∇ᵀ` this is the classical identity
-`(∇_X R)(Y, Z) + (∇_Y R)(Z, X) + (∇_Z R)(X, Y) = 0`; for a general bundle it is the operator form
-of `d_∇ R = 0`.
+and the second (differential) Bianchi identity states that its cyclic sum over $`X, Y, Z` vanishes.
+For $`V` the tangent bundle and $`\nabla = \nabla^{T}` this is the classical identity
+$`(\nabla_X R)(Y, Z) + (\nabla_Y R)(Z, X) + (\nabla_Z R)(X, Y) = 0`; for a general bundle it is the
+operator form of $`d_\nabla R = 0`.
 
 The proof first establishes the identity
-`[∇_X, R(Y, Z)] + R(X, [Y, Z]) + (cyclic) = 0`, which holds for every smooth connection: the
-third-order terms cancel by the Jacobi identity for commutators of operators, and the
-remaining first-order terms by the Jacobi identity for the Lie bracket of vector fields.
-Torsion-freeness of `∇ᵀ` then converts the bracket terms into the derivative terms of `∇R`.
+$`[\nabla_X, R(Y, Z)] + R(X, [Y, Z]) + \text{(cyclic)} = 0`, which holds for every smooth
+connection: the third-order terms cancel by the Jacobi identity for commutators of operators, and
+the remaining first-order terms by the Jacobi identity for the Lie bracket of vector fields.
+Torsion-freeness of $`\nabla^{T}` then converts the bracket terms into the derivative terms of
+$`\nabla R`.
 
 ## Main results
 
-* `CovariantDerivative.curvatureOperator_commutator_cyclic_eq_zero`: the cyclic sum of
-  `[∇_X, R(Y, Z)] σ + R(X, [Y, Z]) σ` vanishes, for any smooth connection.
-* `CovariantDerivative.covariantDerivative_curvatureOperator_cyclic_eq_zero`: the second
+* {forward}`CovariantDerivative.curvatureOperator_commutator_cyclic_eq_zero`: the cyclic sum of
+  $`[\nabla_X, R(Y, Z)] \sigma + R(X, [Y, Z]) \sigma` vanishes, for any smooth connection.
+* {forward}`CovariantDerivative.covariantDerivative_curvatureOperator_cyclic_eq_zero`: the second
   Bianchi identity, for a smooth connection on any vector bundle and a smooth torsion-free
   connection on the tangent bundle.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, 2018,
   Chapter 7, Proposition 7.5 (the differential Bianchi identity).
 -/
 
@@ -65,9 +70,9 @@ variable
   (cov : _root_.CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
   {X Y Z : Π x : M, TangentSpace I x} {σ : Π x : M, V x}
 
-/-- The cyclic sum of `[∇_X, R(Y, Z)] σ + R(X, [Y, Z]) σ` vanishes for every smooth connection.
-This is the torsion-independent core of the second Bianchi identity
-`covariantDerivative_curvatureOperator_cyclic_eq_zero`. -/
+/-- The cyclic sum of $`[\nabla_X, R(Y, Z)] \sigma + R(X, [Y, Z]) \sigma` vanishes for every smooth
+connection. This is the torsion-independent core of the second Bianchi identity
+{forward}`covariantDerivative_curvatureOperator_cyclic_eq_zero`. -/
 theorem curvatureOperator_commutator_cyclic_eq_zero
     (hX : CMDiff ∞ (T% X)) (hY : CMDiff ∞ (T% Y)) (hZ : CMDiff ∞ (T% Z))
     (hσ : CMDiff ∞ (T% σ)) (x : M) :
@@ -97,10 +102,11 @@ theorem curvatureOperator_commutator_cyclic_eq_zero
   convert hjac using 1
   abel
 
-/-- **The second Bianchi identity.** Let `∇` be a smooth connection on a vector bundle and
-`∇ᵀ` a smooth torsion-free connection on the tangent bundle. Writing
-`(∇_X R)(Y, Z) σ = ∇_X (R(Y, Z) σ) - R(∇ᵀ_X Y, Z) σ - R(Y, ∇ᵀ_X Z) σ - R(Y, Z) (∇_X σ)`, the
-cyclic sum `(∇_X R)(Y, Z) σ + (∇_Y R)(Z, X) σ + (∇_Z R)(X, Y) σ` vanishes. -/
+/-- *The second Bianchi identity.* Let $`\nabla` be a smooth connection on a vector bundle and
+$`\nabla^{T}` a smooth torsion-free connection on the tangent bundle. Writing
+$`(\nabla_X R)(Y, Z) \sigma = \nabla_X (R(Y, Z) \sigma) - R(\nabla^{T}_X Y, Z) \sigma - R(Y, \nabla^{T}_X Z) \sigma - R(Y, Z) (\nabla_X \sigma)`,
+the cyclic sum $`(\nabla_X R)(Y, Z) \sigma + (\nabla_Y R)(Z, X) \sigma + (\nabla_Z R)(X, Y) \sigma`
+vanishes. -/
 theorem covariantDerivative_curvatureOperator_cyclic_eq_zero
     (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative covT ∞] (ht : covT.IsTorsionFree)

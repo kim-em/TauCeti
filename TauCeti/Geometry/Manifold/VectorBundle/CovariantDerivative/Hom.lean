@@ -10,27 +10,30 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced connection on a Hom bundle
 
-Connections on `V` and `W` induce a connection on the native bundle `Hom(V, W)`.
-Its evaluation rule is `((∇ A)(X)) s = ∇_X (A s) - A (∇_X s)`.
-This rule uniquely determines the induced connection on differentiable sections,
-and makes the identity endomorphism parallel. On normed bundles it gives the Leibniz
-bound `‖∇_v (A s)‖ ≤ ‖∇_v A‖ ‖s‖ + ‖A‖ ‖∇_v s‖`
-(`CovariantDerivative.norm_covariantDerivative_clm_apply_le`).
-Changing the connections on `V` and `W` changes
-it by their difference tensors (`CovariantDerivative.hom_apply_sub_hom_apply`). Iterating this
-construction supplies the connections on covariant tensors needed to differentiate curvature,
-with bilinear evaluation rule `CovariantDerivative.hom_hom_apply`.
+Connections on $`V` and $`W` induce a connection on the native bundle $`\operatorname{Hom}(V, W)`.
+Its evaluation rule is $`((\nabla A)(X))(s) = \nabla_X (A(s)) - A(\nabla_X s)`. This rule uniquely
+determines the induced connection on differentiable sections, and makes the identity endomorphism
+parallel. On normed bundles it gives the Leibniz bound
+$`\|\nabla_v (A(s))\| \le \|\nabla_v A\| \, \|s\| + \|A\| \, \|\nabla_v s\|`
+({forward}`CovariantDerivative.norm_covariantDerivative_clm_apply_le`). Changing the connections on
+$`V` and $`W` changes it by their difference tensors
+({forward}`CovariantDerivative.hom_apply_sub_hom_apply`). Iterating this construction supplies the
+connections on covariant tensors needed to differentiate curvature, with bilinear evaluation rule
+{forward}`CovariantDerivative.hom_hom_apply`.
 
 The source bundle has finite rank; the target bundle need not. The construction
 uses Mathlib's tensoriality criterion, rather than a choice of bundle frame.
-At a point where `A` is not differentiable the operator is defined to be zero,
+At a point where $`A` is not differentiable the operator is defined to be zero,
 since the axioms of a native covariant derivative concern differentiable inputs.
 
-The convention follows J. M. Lee, *Introduction to Riemannian Manifolds*,
+The convention follows J. M. Lee, _Introduction to Riemannian Manifolds_,
 second edition, Chapter 4 (induced connections on tensor bundles).
 -/
 
@@ -113,7 +116,7 @@ private theorem homValue_apply {A : Π x : M, V x →L[𝕜] W x} {s : Π x : M,
     ContinuousLinearMap.comp_apply]
 
 /-- The connection on the native Hom bundle induced by connections on its source and target.
-It is characterized on differentiable inputs by `CovariantDerivative.hom_apply`. -/
+It is characterized on differentiable inputs by {forward}`CovariantDerivative.hom_apply`. -/
 def hom : CovariantDerivative I (F →L[𝕜] G) (fun x ↦ V x →L[𝕜] W x) where
   toFun := homValue covV covW
   isCovariantDerivativeOnUniv := {
@@ -156,8 +159,9 @@ theorem hom_apply {A : Π x : M, V x →L[𝕜] W x} {s : Π x : M, V x} {x : M}
       covW (fun y ↦ A y (s y)) x v - A x (covV s x v) :=
   homValue_apply covV covW hA hs v
 
-/-- **Leibniz rule for a homomorphism applied to a section.** For a differentiable homomorphism
-`A` and a differentiable section `s`, `∇_v (A s) = (∇_v A) s + A (∇_v s)`. -/
+/-- *Leibniz rule for a homomorphism applied to a section.* For a differentiable homomorphism
+{lean}`A` and a differentiable section {lean}`s`,
+$`\nabla_v (A(s)) = (\nabla_v A)(s) + A(\nabla_v s)`. -/
 theorem covariantDerivative_clm_apply {A : Π x : M, V x →L[𝕜] W x} {s : Π x : M, V x} {x : M}
     (hA : MDiffAt
       (fun y ↦ TotalSpace.mk' (F →L[𝕜] G) (E := fun z ↦ V z →L[𝕜] W z) y (A y)) x)
@@ -165,8 +169,9 @@ theorem covariantDerivative_clm_apply {A : Π x : M, V x →L[𝕜] W x} {s : Π
     covW (fun y ↦ A y (s y)) x v = covV.hom covW A x v (s x) + A x (covV s x v) := by
   rw [hom_apply covV covW hA hs v, sub_add_cancel]
 
-/-- **A parallel homomorphism commutes with covariant differentiation.** If the homomorphism `A`
-is parallel at `x`, then `∇_v (A s) = A (∇_v s)` for every section `s` differentiable at `x`. -/
+/-- *A parallel homomorphism commutes with covariant differentiation.* If the homomorphism {lean}`A`
+is parallel at {lean}`x`, then $`\nabla_v (A(s)) = A(\nabla_v s)` for every section {lean}`s`
+differentiable at {lean}`x`. -/
 theorem covariantDerivative_clm_apply_of_hom_eq_zero {A : Π x : M, V x →L[𝕜] W x}
     {s : Π x : M, V x} {x : M}
     (hA : MDiffAt
@@ -205,7 +210,7 @@ theorem hom_eq_of_apply {A : Π x : M, V x →L[𝕜] W x} {x : M}
   simpa using (hD (extend F u) (mdifferentiableAt_extend ..) v).trans
     (hom_apply covV covW hA (mdifferentiableAt_extend I F u) v).symm
 
-/-- The induced Hom connection commutes with negation: `∇(-A) = -∇A`. -/
+/-- The induced Hom connection commutes with negation: $`\nabla(-A) = -\nabla A`. -/
 @[simp] theorem hom_neg (A : Π x : M, V x →L[𝕜] W x) (x : M) :
     covV.hom covW (-A) x = -covV.hom covW A x := by
   by_cases hA : MDiffAt
@@ -226,7 +231,7 @@ theorem hom_eq_of_apply {A : Π x : M, V x →L[𝕜] W x} {x : M}
   · simpa using hom_apply covV covV hA (mdifferentiableAt_extend I F u) v
   · simp [hom_eq_zero_of_not_mdifferentiableAt covV covV hA]
 
-/-- The covariant derivative of the complementary endomorphism field `1 - P` is `-∇P`. -/
+/-- The covariant derivative of the complementary endomorphism field $`1 - P` is $`-\nabla P`. -/
 @[simp] theorem hom_one_sub (P : Π x : M, V x →L[𝕜] V x) (x : M) :
     covV.hom covV (1 - P) x = -covV.hom covV P x := by
   have h1 : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[𝕜] F) (E := fun z ↦ V z →L[𝕜] V z) y
@@ -241,8 +246,8 @@ theorem hom_eq_of_apply {A : Π x : M, V x →L[𝕜] W x} {x : M}
     simp [hom_eq_zero_of_not_mdifferentiableAt covV covV hP,
       hom_eq_zero_of_not_mdifferentiableAt covV covV hQ]
 
-/-- The second covariant derivative of the complementary endomorphism field `1 - P` is
-`-∇∇P`, for any connection `covT` on the tangent bundle. -/
+/-- The second covariant derivative of the complementary endomorphism field $`1 - P` is
+$`-\nabla\nabla P`, for any connection {lean}`covT` on the tangent bundle. -/
 @[simp] theorem hom_hom_one_sub [FiniteDimensional 𝕜 E]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
     (covT : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -255,10 +260,11 @@ section Difference
 
 variable [FiniteDimensional 𝕜 G] [ContMDiffVectorBundle 1 G W I]
 
-/-- **Changing the connections changes the induced Hom connection by the difference tensors.**
-For a differentiable Hom section `A`, replacing `covV` and `covW` by `covV'` and `covW'` changes
-`(∇_v A) u` by `Δ_W(A u, v) - A Δ_V(u, v)`, where `Δ_V` and `Δ_W` are the difference tensors
-`CovariantDerivative.difference` of the two pairs of connections. -/
+/-- *Changing the connections changes the induced Hom connection by the difference tensors.* For a
+differentiable Hom section {lean}`A`, replacing {lean}`covV` and {lean}`covW` by {lean}`covV'` and
+{lean}`covW'` changes $`(\nabla_v A)(u)` by $`\Delta_W(A u, v) - A \Delta_V(u, v)`, where
+$`\Delta_V` and $`\Delta_W` are the difference tensors {name}`CovariantDerivative.difference` of the
+two pairs of connections. -/
 theorem hom_apply_sub_hom_apply (covV' : CovariantDerivative I F V)
     (covW' : CovariantDerivative I G W) {A : Π x : M, V x →L[𝕜] W x} {x : M}
     (hA : MDiffAt
@@ -286,9 +292,10 @@ variable [FiniteDimensional 𝕜 G] [ContMDiffVectorBundle 1 G W I]
   [∀ x, ContinuousSMul 𝕜 (U x)] [FiberBundle G' U] [VectorBundle 𝕜 G' U]
   (covU : CovariantDerivative I G' U)
 
-/-- Evaluation of the connection induced on the iterated Hom bundle `Hom(V, Hom(W, U))`, the
-bundle of bilinear maps `V × W → U`, on a differentiable section and two differentiable inputs:
-`(∇_v A)(s, r) = ∇_v (A(s, r)) - A(∇_v s, r) - A(s, ∇_v r)`. -/
+/-- Evaluation of the connection induced on the iterated Hom bundle
+$`\operatorname{Hom}(V, \operatorname{Hom}(W, U))`, the bundle of bilinear maps $`V \times W \to U`,
+on a differentiable section and two differentiable inputs:
+$`(\nabla_v A)(s, r) = \nabla_v (A(s, r)) - A(\nabla_v s, r) - A(s, \nabla_v r)`. -/
 theorem hom_hom_apply {A : Π x : M, V x →L[𝕜] W x →L[𝕜] U x} {s : Π x : M, V x}
     {r : Π x : M, W x} {x : M}
     (hA : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[𝕜] G →L[𝕜] G')
@@ -324,7 +331,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ContMDiffCovariantDerivative covV ∞] [ContMDiffCovariantDerivative covW ∞]
 
 /-- The covariant derivative of a smooth homomorphism is a smooth section of
-`Hom(TM, Hom(V, W))`. Smoothness of the original connections suffices. -/
+$`\operatorname{Hom}(TM, \operatorname{Hom}(V, W))`. Smoothness of the original connections
+suffices. -/
 theorem contMDiff_hom {A : Π x : M, V x →L[ℝ] W x}
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] G)) ∞
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] G) (E := fun y ↦ V y →L[ℝ] W y) x (A x))) :
@@ -369,9 +377,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [VectorBundle 𝕜 G W]
   (covV : CovariantDerivative I F V) (covW : CovariantDerivative I G W)
 
-/-- **Leibniz bound for a homomorphism applied to a section.** For a differentiable homomorphism
-`A` and a differentiable section `s` of normed bundles,
-`‖∇_v (A s)‖ ≤ ‖∇_v A‖ ‖s‖ + ‖A‖ ‖∇_v s‖`. -/
+/-- *Leibniz bound for a homomorphism applied to a section.* For a differentiable homomorphism
+{lean}`A` and a differentiable section {lean}`s` of normed bundles,
+$`\|\nabla_v (A(s))\| \le \|\nabla_v A\| \, \|s\| + \|A\| \, \|\nabla_v s\|`. -/
 theorem norm_covariantDerivative_clm_apply_le {A : Π x : M, V x →L[𝕜] W x}
     {s : Π x : M, V x} {x : M}
     (hA : MDiffAt

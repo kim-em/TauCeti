@@ -13,22 +13,24 @@ import TauCeti.LinearAlgebra.ExteriorPower.Bilinear
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 import TauCeti.Analysis.RCLike.SesquilinearForm
 
+set_option doc.verso true
+
 /-!
 # Curvature as an endomorphism of the exterior square
 
-The metric-lowered curvature tensor determines an endomorphism of Mathlib's second exterior
-power of each tangent space, with its Gram inner product. Its convention is
-`⟪Rop(u ∧ v), w ∧ z⟫ = ⟪R(u,v)z,w⟫`, so constant sectional curvature `κ` gives `κ Id`.
-For a metric-compatible torsion-free connection this endomorphism is symmetric. Sectional
-curvature is its Rayleigh quotient on decomposable bivectors, not on arbitrary bivectors.
-Its operator norm controls every curvature pairing and the vector `R(u,v)w`, without a
-curvature-sign hypothesis.
-Positivity gives nonnegative sectional numerators and bounds each squared tensor coefficient by
-the product of its two sectional numerators.
+The metric-lowered curvature tensor determines an endomorphism of Mathlib's second exterior power of
+each tangent space, with its Gram inner product. Its convention is
+$`\langle \operatorname{Rop}(u \wedge v), w \wedge z \rangle = \langle R(u,v)z, w \rangle`, so
+constant sectional curvature $`\kappa` gives $`\kappa \operatorname{Id}`. For a metric-compatible
+torsion-free connection this endomorphism is symmetric. Sectional curvature is its Rayleigh quotient
+on decomposable bivectors, not on arbitrary bivectors. Its operator norm controls every curvature
+pairing and the vector $`R(u,v)w`, without a curvature-sign hypothesis. Positivity gives nonnegative
+sectional numerators and bounds each squared tensor coefficient by the product of its two sectional
+numerators.
 
 The construction is pointwise; it does not install a new exterior bundle or metric.
-The sign convention follows J. M. Lee, *Introduction to Riemannian Manifolds*, second edition,
-Chapter 8. The inner product is Mathlib's `exteriorPower.inner_ιMulti_ιMulti`.
+The sign convention follows J. M. Lee, _Introduction to Riemannian Manifolds_, second edition,
+Chapter 8. The inner product is Mathlib's {name}`exteriorPower.inner_ιMulti_ιMulti`.
 -/
 
 public section
@@ -61,7 +63,7 @@ private def exteriorCurvatureForm (x : M) :
         (IsMetricCompatible.riemannCurvatureTensor_antisymm_last cov hcov x u v w w))
 
 /-- The curvature endomorphism on the second exterior power, with
-`⟪Rop(u ∧ v), w ∧ z⟫ = ⟪R(u,v)z,w⟫`. -/
+$`\langle \operatorname{Rop}(u \wedge v), w \wedge z \rangle = \langle R(u,v)z, w \rangle`. -/
 def curvatureEndomorphism (x : M) :
     Module.End ℝ (⋀[ℝ]^2 (TangentSpace I x)) :=
   (InnerProductSpace.toDual ℝ (⋀[ℝ]^2 (TangentSpace I x))).symm.toLinearEquiv.toLinearMap ∘ₗ
@@ -146,8 +148,8 @@ theorem abs_inner_curvatureTensor_le_norm_curvatureEndomorphism_mul
       · exact exteriorPower.norm_ιMulti_two_le z w
     _ = _ := by ring
 
-/-- The vector `R(u,v)w` is bounded by the curvature operator norm times `‖u ∧ v‖ * ‖w‖`,
-without a curvature-sign hypothesis. -/
+/-- The vector $`R(u,v)w` is bounded by the curvature operator norm times
+$`\|u \land v\| \cdot \|w\|`, without a curvature-sign hypothesis. -/
 theorem norm_curvatureTensor_le_norm_curvatureEndomorphism_mul_norm_ιMulti
     (x : M) (u v w : TangentSpace I x) :
     ‖cov.curvatureTensor x u v w‖ ≤
@@ -171,7 +173,7 @@ theorem norm_curvatureTensor_le_norm_curvatureEndomorphism_mul_norm_ιMulti
           exact exteriorPower.norm_ιMulti_two_le z w
         _ = _ := by ring
 
-/-- The actual vector `R(u,v)w` is bounded by the operator norm of the curvature endomorphism
+/-- The actual vector $`R(u,v)w` is bounded by the operator norm of the curvature endomorphism
 multiplied by the three input norms, without a curvature-sign hypothesis. -/
 theorem norm_curvatureTensor_le_norm_curvatureEndomorphism_mul
     (x : M) (u v w : TangentSpace I x) :
@@ -226,8 +228,8 @@ theorem isSymmetric_curvatureEndomorphism (ht : cov.torsion = 0) (x : M) :
     inner_curvatureEndomorphism, inner_curvatureEndomorphism]
   exact (LinearMap.congr_fun₂ hflip a b).symm
 
-/-- Sectional curvature is the Rayleigh quotient of the curvature endomorphism on a pure
-bivector. This equality also holds on dependent pairs, with both quotients interpreted in `ℝ`. -/
+/-- Sectional curvature is the Rayleigh quotient of the curvature endomorphism on a pure bivector.
+This equality also holds on dependent pairs, with both quotients interpreted in $`\mathbb{R}`. -/
 theorem sectionalCurvature_eq_curvatureEndomorphism (x : M) (u v : TangentSpace I x) :
     cov.sectionalCurvature hcov x u v =
       ⟪cov.curvatureEndomorphism hcov x (exteriorPower.ιMulti ℝ 2 ![u, v]),

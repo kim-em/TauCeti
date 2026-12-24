@@ -9,35 +9,40 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Einstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's theorem
 
-Let `∇` be a smooth metric-compatible torsion-free connection on the tangent bundle of a
-Riemannian manifold `M` of dimension `n ≥ 3`, such as its Levi-Civita connection. Suppose that
-at every point `x` all tangent two-planes have the same sectional curvature `κ x`, so that the
-curvature tensor is `R(w, u)v = κ(x) (⟨u, v⟩ w - ⟨w, v⟩ u)`. Schur's theorem states that the
-function `κ` is then locally constant, hence constant when `M` is connected.
+Let $`\nabla` be a smooth metric-compatible torsion-free connection on the tangent bundle of a
+Riemannian manifold $`M` of dimension $`n \ge 3`, such as its Levi-Civita connection. Suppose that
+at every point $`x` all tangent two-planes have the same sectional curvature $`\kappa x`, so that
+the curvature tensor is $`R(w, u)v = \kappa(x) (\langle u, v\rangle w - \langle w, v\rangle u)`.
+Schur's theorem states that the function $`\kappa` is then locally constant, hence constant when
+$`M` is connected.
 
-Schur's theorem is derived from the Ricci tensor. Under the constant-curvature form the Ricci
-tensor is `(n - 1) κ g`, and Einstein's constancy theorem
-(`CovariantDerivative.hasMFDerivAt_zero_of_ricciTensor_eq_smul_inner`) makes `(n - 1) κ` locally
-constant when `n ≠ 2`; since `n - 1 ≠ 0` for `n ≥ 3`, `κ` is locally constant. In dimension two
-every tangent space has a single two-plane, so the curvature is pointwise isotropic for every
-metric, and the conclusion fails for any surface whose Gaussian curvature is not constant.
+Schur's theorem is derived from the Ricci tensor. Under the constant-curvature form the Ricci tensor
+is $`(n - 1) \kappa g`, and Einstein's constancy theorem
+({name}`CovariantDerivative.hasMFDerivAt_zero_of_ricciTensor_eq_smul_inner`) makes $`(n - 1) \kappa`
+locally constant when $`n \ne 2`; since $`n - 1 \ne 0` for $`n \ge 3`, $`\kappa` is locally
+constant. In dimension two every tangent space has a single two-plane, so the curvature is pointwise
+isotropic for every metric, and the conclusion fails for any surface whose Gaussian curvature is not
+constant.
 
 ## Main results
 
-* `CovariantDerivative.mfderiv_eq_zero_of_curvatureTensor_eq_smul_inner_sub`: the local form of
-  Schur's theorem, `dκ(x) = 0` in dimension at least three when the curvature has
-  constant-curvature form near `x`.
-* `CovariantDerivative.eq_of_forall_hasSectionalCurvatureAt` and
-  `CovariantDerivative.hasConstantSectionalCurvature_of_forall_hasSectionalCurvatureAt`:
-  **Schur's theorem** on a preconnected manifold.
+* {forward}`CovariantDerivative.mfderiv_eq_zero_of_curvatureTensor_eq_smul_inner_sub`: the local
+  form of Schur's theorem, $`d\kappa(x) = 0` in dimension at least three when the curvature has
+  constant-curvature form near $`x`.
+* {forward}`CovariantDerivative.eq_of_forall_hasSectionalCurvatureAt` and
+  {forward}`CovariantDerivative.hasConstantSectionalCurvature_of_forall_hasSectionalCurvatureAt`:
+  *Schur's theorem* on a preconnected manifold.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience
   (1963), Chapter V, Section 2 (Schur's theorem).
 -/
 
@@ -62,11 +67,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
-/-- **Schur's theorem**, local form. Let a metric-compatible torsion-free connection have
-curvature tensor of the pointwise constant-curvature form `R(w, u)v = κ(y) (⟨u, v⟩ w - ⟨w, v⟩ u)`
-at every point `y` near `x`, in dimension at least three. Then `dκ` vanishes at `x`. No
-differentiability of `κ` is assumed: near `x`, `κ` is the smooth scalar curvature divided by
-`n (n - 1)`. -/
+/-- *Schur's theorem*, local form. Let a metric-compatible torsion-free connection have curvature
+tensor of the pointwise constant-curvature form
+$`R(w, u)v = \kappa(y) (\langle u, v\rangle w - \langle w, v\rangle u)` at every point $`y` near
+{lean}`x`, in dimension at least three. Then $`d\kappa` vanishes at {lean}`x`. No differentiability
+of {lean}`κ` is assumed: near {lean}`x`, {lean}`κ` is the smooth scalar curvature divided by
+$`n(n - 1)`. -/
 theorem mfderiv_eq_zero_of_curvatureTensor_eq_smul_inner_sub
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (ht : cov.torsion = 0) (hdim : 3 ≤ Module.finrank ℝ E) {κ : M → ℝ} {x : M}
@@ -86,9 +92,9 @@ theorem mfderiv_eq_zero_of_curvatureTensor_eq_smul_inner_sub
   rw [(hκx.hasMFDerivAt.const_smul _).mfderiv] at h
   exact (smul_eq_zero.1 h).resolve_left hn
 
-/-- **Schur's theorem.** Let a metric-compatible torsion-free connection on a preconnected
-manifold of dimension at least three have, at every point `x`, the same sectional curvature `κ x`
-on all tangent two-planes at `x`. Then `κ` is constant. -/
+/-- *Schur's theorem.* Let a metric-compatible torsion-free connection on a preconnected manifold of
+dimension at least three have, at every point {lean}`x`, the same sectional curvature {lean}`κ x` on
+all tangent two-planes at {lean}`x`. Then {lean}`κ` is constant. -/
 theorem eq_of_forall_hasSectionalCurvatureAt [PreconnectedSpace M]
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (ht : cov.torsion = 0) (hdim : 3 ≤ Module.finrank ℝ E) {κ : M → ℝ}
@@ -101,10 +107,10 @@ theorem eq_of_forall_hasSectionalCurvatureAt [PreconnectedSpace M]
       (hform z))
     (fun z ↦ mfderiv_eq_zero_of_curvatureTensor_eq_smul_inner_sub hcov ht hdim (hform z)) x y
 
-/-- **Schur's theorem**, global form. If a metric-compatible torsion-free connection on a
-preconnected manifold of dimension at least three has, at every point `x`, the same sectional
-curvature `κ x` on all tangent two-planes at `x`, then it has constant sectional curvature
-`κ x₀` for any point `x₀`. -/
+/-- *Schur's theorem*, global form. If a metric-compatible torsion-free connection on a preconnected
+manifold of dimension at least three has, at every point {lean}`x`, the same sectional curvature
+{lean}`κ x` on all tangent two-planes at {lean}`x`, then it has constant sectional curvature
+{lean}`κ x₀` for any point {lean}`x₀`. -/
 theorem hasConstantSectionalCurvature_of_forall_hasSectionalCurvatureAt [PreconnectedSpace M]
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (ht : cov.torsion = 0) (hdim : 3 ≤ Module.finrank ℝ E) {κ : M → ℝ}

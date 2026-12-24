@@ -9,53 +9,60 @@ public import TauCeti.Geometry.Manifold.Submersion.EhresmannConnection.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.ContMDiff.ContinuousLinearEquiv
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal lifts of vector fields along an Ehresmann connection
 
-Let `D` be an Ehresmann connection on a map `f : P → B` (`TauCeti.IsEhresmannConnection`), so
-that at every point `x` of `P` the derivative `df_x` restricts to an isomorphism from the
-horizontal space `D x` onto `T_(f x) B`, with inverse the horizontal lift
-`TauCeti.IsEhresmannConnection.horizontalLift`. A vector field `X` on `B` then lifts to the vector
-field
+Let $`D` be an Ehresmann connection on a map $`f : P \to B` ({name}`TauCeti.IsEhresmannConnection`),
+so that at every point $`x` of $`P` the derivative $`df_x` restricts to an isomorphism from the
+horizontal space $`D(x)` onto $`T_{f x} B`, with inverse the horizontal lift
+{name}`TauCeti.IsEhresmannConnection.horizontalLift`. A vector field $`X` on $`B` then lifts to the
+vector field
 
-`X^h (x) = horizontalLift x (X (f x))`
+$`X^h(x) = \operatorname{horizontalLift}(x, X(f(x)))`
 
-on `P` (`TauCeti.IsEhresmannConnection.horizontalLiftField`). It is the unique vector field on `P`
-which is horizontal and `f`-related to `X`
-(`TauCeti.IsEhresmannConnection.eq_horizontalLiftField_iff`), and the lift is linear over the
-functions on `B`.
+on $`P` ({forward}`TauCeti.IsEhresmannConnection.horizontalLiftField`). It is the unique vector
+field on $`P` which is horizontal and $`f`-related to $`X`
+({forward}`TauCeti.IsEhresmannConnection.eq_horizontalLiftField_iff`), and the lift is linear over
+the functions on $`B`.
 
-The lift is as regular as the data: if the connection is `C^n`, the map `f` is `C^(n+1)` and `X`
-is `C^n`, then `X^h` is `C^n` (`TauCeti.IsEhresmannConnection.contMDiffAt_horizontalLiftField`).
-Near a point `x₀`, take a `C^n` frame `Y₁, …, Y_k` of `D` and read the tangent bundle of `B` in
-the trivialization at `f x₀`. The vectors `df_y (Y_i y)` then have `C^n` coordinates `u_i y`, and
-`c ↦ ∑ i, c i • u_i y` is a `C^n` family of linear isomorphisms `𝕜^k ≃ F`, because the frame is a
-basis of `D y` and `df_y` maps `D y` isomorphically onto `T_(f y) B`. Solving
-`∑ i, c i • u_i y = X (f y)` by the inverse of this family, which is `C^n` as inversion of linear
-isomorphisms is smooth, gives `C^n` coefficients with `X^h y = ∑ i, c_i y • Y_i y`.
+The lift is as regular as the data: if the connection is $`C^n`, the map $`f` is $`C^{n+1}` and $`X`
+is $`C^n`, then $`X^h` is $`C^n`
+({forward}`TauCeti.IsEhresmannConnection.contMDiffAt_horizontalLiftField`). Near a point $`x_0`,
+take a $`C^n` frame $`Y_1, \ldots, Y_k` of $`D` and read the tangent bundle of $`B` in the
+trivialization at $`f x_0`. The vectors $`df_y(Y_i(y))` then have $`C^n` coordinates $`u_i y`, and
+$`c \mapsto \sum_i c(i) \cdot u_i(y)` is a $`C^n` family of linear isomorphisms
+$`\mathbb{k}^k \simeq F`, because the frame is a basis of $`D(y)` and $`df_y` maps $`D(y)`
+isomorphically onto $`T_{f y} B`. Solving $`\sum_i c(i) \cdot u_i(y) = X(f(y))` by the inverse of
+this family, which is $`C^n` as inversion of linear isomorphisms is smooth, gives $`C^n`
+coefficients with $`X^h(y) = \sum_i c_i(y) \cdot Y_i(y)`.
 
 Horizontal lifts of vector fields are the infinitesimal form of the transport of the fibres of
-`f` by a connection: over a proper submersion, the flows of the lifts move fibres onto fibres
-(`TauCeti.Geometry.Manifold.Submersion.EhresmannConnection.Flow`).
+$`f` by a connection: over a proper submersion, the flows of the lifts move fibres onto fibres
+({module -checked}`TauCeti.Geometry.Manifold.Submersion.EhresmannConnection.Flow`).
 
 ## Main definitions
 
-* `TauCeti.IsEhresmannConnection.horizontalLiftField`: the horizontal lift of a vector field.
+* {forward}`TauCeti.IsEhresmannConnection.horizontalLiftField`: the horizontal lift of a vector
+  field.
 
 ## Main results
 
-* `TauCeti.IsEhresmannConnection.mfderiv_horizontalLiftField`: the lift is `f`-related to `X`.
-* `TauCeti.IsEhresmannConnection.horizontalLiftField_mem`: the lift is horizontal.
-* `TauCeti.IsEhresmannConnection.eq_horizontalLiftField_iff`: these two properties characterize
-  the lift.
-* `TauCeti.IsEhresmannConnection.contMDiffAt_horizontalLiftField`,
-  `TauCeti.IsEhresmannConnection.contMDiff_horizontalLiftField`: the lift of a `C^n` field
-  along a `C^n` connection on a `C^(n+1)` map is `C^n`.
+* {forward}`TauCeti.IsEhresmannConnection.mfderiv_horizontalLiftField`: the lift is $`f`-related to
+  $`X`.
+* {forward}`TauCeti.IsEhresmannConnection.horizontalLiftField_mem`: the lift is horizontal.
+* {forward}`TauCeti.IsEhresmannConnection.eq_horizontalLiftField_iff`: these two properties
+  characterize the lift.
+* {forward}`TauCeti.IsEhresmannConnection.contMDiffAt_horizontalLiftField`,
+  {forward}`TauCeti.IsEhresmannConnection.contMDiff_horizontalLiftField`: the lift of a $`C^n` field
+  along a $`C^n` connection on a $`C^{n+1}` map is $`C^n`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §9.3 and §9.6 (horizontal lifts of vector fields along a connection on a fibred
   manifold).
 -/
@@ -81,8 +88,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 section Lift
 
-/-- The **horizontal lift** `X^h` of a vector field `X` on the base: at `x`, the horizontal
-vector projecting to `X (f x)`. -/
+/-- The *horizontal lift* $`X^h` of a vector field {lean}`X` on the base: at {lean}`x`, the
+horizontal vector projecting to {lean}`X (f x)`. -/
 def horizontalLiftField (X : Π b : B, TangentSpace J b) (x : P) : TangentSpace I x :=
   hD.horizontalLift x (X (f x))
 
@@ -90,7 +97,7 @@ theorem horizontalLiftField_apply (X : Π b : B, TangentSpace J b) (x : P) :
     hD.horizontalLiftField X x = hD.horizontalLift x (X (f x)) :=
   (rfl)
 
-/-- The horizontal lift of `X` is `f`-related to `X`. -/
+/-- The horizontal lift of {lean}`X` is {lean}`f`-related to {lean}`X`. -/
 @[simp]
 theorem mfderiv_horizontalLiftField (X : Π b : B, TangentSpace J b) (x : P) :
     mfderiv I J f x (hD.horizontalLiftField X x) = X (f x) :=
@@ -101,8 +108,8 @@ theorem horizontalLiftField_mem (X : Π b : B, TangentSpace J b) (x : P) :
     hD.horizontalLiftField X x ∈ D x :=
   (hD.horizontalLift x (X (f x))).property
 
-/-- The horizontal lift of `X` is the unique vector field on `P` which is horizontal and
-`f`-related to `X`. -/
+/-- The horizontal lift of {lean}`X` is the unique vector field on {lean}`P` which is horizontal and
+{lean}`f`-related to {lean}`X`. -/
 theorem eq_horizontalLiftField_iff {X : Π b : B, TangentSpace J b} {Y : Π x : P, TangentSpace I x} :
     Y = hD.horizontalLiftField X ↔ ∀ x, Y x ∈ D x ∧ mfderiv I J f x (Y x) = X (f x) := by
   refine ⟨?_, fun h ↦ funext fun x ↦ ?_⟩
@@ -139,8 +146,8 @@ theorem horizontalLiftField_const_smul (c : 𝕜) (X : Π b : B, TangentSpace J 
   funext x
   simp [horizontalLiftField]
 
-/-- The horizontal lift is linear over the functions on the base: the lift of `g • X` is the lift
-of `X` multiplied by the pullback `g ∘ f`. -/
+/-- The horizontal lift is linear over the functions on the base: the lift of $`g \cdot X` is the
+lift of {lean}`X` multiplied by the pullback $`g \circ f`. -/
 @[simp]
 theorem horizontalLiftField_smul (g : B → 𝕜) (X : Π b : B, TangentSpace J b) :
     hD.horizontalLiftField (g • X) = (g ∘ f) • hD.horizontalLiftField X := by
@@ -156,9 +163,10 @@ variable [CompleteSpace 𝕜] [IsManifold J 1 B] {k : ℕ} {U : Set P}
 
 include hD
 
-/-- At a point `y` where the frame `Y` of the horizontal distribution is defined and `f y` lies in
-the base set of a trivialization `e` of the tangent bundle of `B`, the coordinates in `e` of the
-vectors `df_y (Y i y)` are the columns of a linear isomorphism `𝕜^k ≃ F`. -/
+/-- At a point {lean}`y` where the frame {lean}`Y` of the horizontal distribution is defined and
+{lean}`f y` lies in the base set of a trivialization $`e` of the tangent bundle of {lean}`B`, the
+coordinates in $`e` of the vectors $`df_y(Y(i, y))` are the columns of a linear isomorphism
+$`\mathbb{k}^k \simeq F`. -/
 private theorem exists_continuousLinearEquiv_eq_sum (hY : IsDistributionFrameOn I n D Y U)
     {y : P} (hy : y ∈ U) {b₀ : B}
     (hb : f y ∈ (trivializationAt F (TangentSpace J) b₀).baseSet) :
@@ -176,9 +184,10 @@ private theorem exists_continuousLinearEquiv_eq_sum (hY : IsDistributionFrameOn 
     map_sum, map_smul]
   simp only [Trivialization.linearEquivAt_apply]
 
-/-- Near a point where the frame `Y` of the horizontal distribution is defined, the horizontal
-lift of `X` is the combination of the frame whose coefficients solve the linear system given by
-the coordinates of `df (Y i)` and of `X ∘ f` in a trivialization of the tangent bundle of `B`. -/
+/-- Near a point where the frame {lean}`Y` of the horizontal distribution is defined, the horizontal
+lift of {lean}`X` is the combination of the frame whose coefficients solve the linear system given
+by the coordinates of $`\operatorname{df}(Y(i))` and of $`X \circ f` in a trivialization of the
+tangent bundle of {lean}`B`. -/
 private theorem horizontalLiftField_eq_sum (hY : IsDistributionFrameOn I n D Y U)
     (X : Π b : B, TangentSpace J b) {y : P} (hy : y ∈ U) {b₀ : B}
     (hb : f y ∈ (trivializationAt F (TangentSpace J) b₀).baseSet) :
@@ -205,8 +214,9 @@ private theorem horizontalLiftField_eq_sum (hY : IsDistributionFrameOn I n D Y U
     ((e.linearEquivAt 𝕜 (f y) hb).injective hLc)
   exact (congrArg Subtype.val hX).symm
 
-/-- **Regularity of horizontal lifts.** The horizontal lift of a vector field `C^n` at `f x`, along
-a `C^n` Ehresmann connection on a map `C^m` at `x` with `n + 1 ≤ m`, is `C^n` at `x`. -/
+/-- *Regularity of horizontal lifts.* The horizontal lift of a vector field $`C^n` at {lean}`f x`,
+along a $`C^n` Ehresmann connection on a map $`C^m` at {lean}`x` with $`n + 1 \le m`, is $`C^n` at
+{lean}`x`. -/
 theorem contMDiffAt_horizontalLiftField {m : ℕ∞ω} {X : Π b : B, TangentSpace J b} {x : P}
     (hf : ContMDiffAt I J m f x) (hnm : n + 1 ≤ m) (hX : CMDiffAt n (T% X) (f x)) :
     CMDiffAt n (T% (hD.horizontalLiftField X)) x := by
@@ -242,8 +252,8 @@ theorem contMDiffAt_horizontalLiftField {m : ℕ∞ω} {X : Π b : B, TangentSpa
     (e.open_baseSet.mem_nhds hbx)] with y hy hby
   rw [hD.horizontalLiftField_eq_sum hY X hy hby]
 
-/-- **Regularity of horizontal lifts.** The horizontal lift of a `C^n` vector field along a `C^n`
-Ehresmann connection on a `C^m` map, with `n + 1 ≤ m`, is `C^n`. -/
+/-- *Regularity of horizontal lifts.* The horizontal lift of a $`C^n` vector field along a $`C^n`
+Ehresmann connection on a $`C^m` map, with $`n + 1 \le m`, is $`C^n`. -/
 theorem contMDiff_horizontalLiftField {m : ℕ∞ω} {X : Π b : B, TangentSpace J b}
     (hf : ContMDiff I J m f) (hnm : n + 1 ≤ m) (hX : CMDiff n (T% X)) :
     CMDiff n (T% (hD.horizontalLiftField X)) := fun x ↦

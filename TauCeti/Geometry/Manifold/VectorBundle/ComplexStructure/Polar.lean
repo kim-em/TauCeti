@@ -11,47 +11,50 @@ public import TauCeti.Topology.VectorBundle.Complex.Structure
 import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Smooth
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible complex structures on symplectic vector bundles
 
-Let `V → M` be a real vector bundle of finite rank over a manifold, carrying a smooth field `σ` of
-symplectic forms on its fibres: a symplectic vector bundle, such as the tangent bundle of a
-symplectic manifold or the normal bundle of a symplectic submanifold. Give `V` a smooth bundle
-metric `g`. At each point `x`, the polar normalization
-`TauCeti.SymplecticForm.polarComplexStructure` of `σ_x` on the inner product space `(V_x, g_x)`
-is a complex structure on `V_x` compatible with `σ_x` and orthogonal for `g_x`: if `A` is the
-operator with `g(A u, v) = σ(u, v)`, it is the polar factor `J = A (-A²)^(-1/2)`. This file
-shows that these complex structures depend smoothly on `x`
-(`TauCeti.Bundle.contMDiff_polarComplexStructure`): they form a smooth section of the
-endomorphism bundle of `V`.
+Let $`V \to M` be a real vector bundle of finite rank over a manifold, carrying a smooth field
+$`\sigma` of symplectic forms on its fibres: a symplectic vector bundle, such as the tangent bundle
+of a symplectic manifold or the normal bundle of a symplectic submanifold. Give $`V` a smooth bundle
+metric $`g`. At each point $`x`, the polar normalization
+{name}`TauCeti.SymplecticForm.polarComplexStructure` of $`\sigma_x` on the inner product space
+$`(V_x, g_x)` is a complex structure on $`V_x` compatible with $`\sigma_x` and orthogonal for
+$`g_x`: if $`A` is the operator with $`g(A u, v) = \sigma(u, v)`, it is the polar factor
+$`J = A (-A^2)^{-1/2}`. This file shows that these complex structures depend smoothly on $`x`
+({forward}`TauCeti.Bundle.contMDiff_polarComplexStructure`): they form a smooth section of the
+endomorphism bundle of $`V`.
 
 Since every smooth vector bundle of finite rank over a σ-compact Hausdorff manifold carries a smooth
 bundle metric, every smooth symplectic vector bundle over such a base carries a smooth complex
 structure compatible with its symplectic form
-(`TauCeti.Bundle.exists_compatible_contMDiff`). For the tangent bundle this gives the compatible
-almost complex structures of a symplectic manifold
-(`TauCeti.SmoothTwoForm.IsNondegenerate.polarComplexStructure`); for the normal bundle of a
-symplectic submanifold it gives the complex structure entering the local model of a neighbourhood
-of the submanifold.
+({forward}`TauCeti.Bundle.exists_compatible_contMDiff`). For the tangent bundle this gives the
+compatible almost complex structures of a symplectic manifold
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Polar")}`TauCeti.SmoothTwoForm.IsNondegenerate.polarComplexStructure`);
+for the normal bundle of a symplectic submanifold it gives the complex structure entering the local
+model of a neighbourhood of the submanifold.
 
-Smoothness is checked in a trivialization of `V`. There `g` and `σ` become smooth families of
-bilinear forms on a model fibre, and the polar normalization becomes the expression of
-`TauCeti.SymplecticForm.conjContinuousAlgEquiv_toContinuousLinearMap_polarComplexStructure`,
+Smoothness is checked in a trivialization of $`V`. There $`g` and $`\sigma` become smooth families
+of bilinear forms on a model fibre, and the polar normalization becomes the expression of
+{name}`TauCeti.SymplecticForm.conjContinuousAlgEquiv_toContinuousLinearMap_polarComplexStructure`,
 built from the metric change transport, the square root of the continuous functional calculus and
 inversion, each of which depends smoothly on its argument.
 
 ## Main results
 
-* `TauCeti.Bundle.contMDiff_polarComplexStructure`: for a smooth bundle metric, the polar
+* {forward}`TauCeti.Bundle.contMDiff_polarComplexStructure`: for a smooth bundle metric, the polar
   normalizations of a smooth field of symplectic forms form a smooth section of the endomorphism
   bundle.
-* `TauCeti.Bundle.exists_compatible_contMDiff`: a smooth symplectic vector bundle of finite rank
-  over a σ-compact Hausdorff manifold carries a smooth compatible complex structure.
+* {forward}`TauCeti.Bundle.exists_compatible_contMDiff`: a smooth symplectic vector bundle of finite
+  rank over a σ-compact Hausdorff manifold carries a smooth compatible complex structure.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.5 (polar normalization of a symplectic form against an inner
   product) and Section 2.6 (compatible complex structures on symplectic vector bundles).
 -/
@@ -71,10 +74,10 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 local postfix:1024 "♯" => continuousLinearMapOfBilin (𝕜 := ℝ)
 
-/-- Smooth dependence of polar normalization in coordinates: if `g` and `s` are families of
-bilinear forms on `F` which are smooth at `x₀`, with `g♯` and `-A²` strictly positive near `x₀`,
-where `R = (g♯)^(-1/2)` is the metric change transport and `A = R s♯ R`, then
-`R A (√(-A²))⁻¹ √(g♯)` is smooth at `x₀`. -/
+/-- Smooth dependence of polar normalization in coordinates: if {lean}`g` and {lean}`s` are families
+of bilinear forms on {lean}`F` which are smooth at {lean}`x₀`, with $`g^\sharp` and $`-A^2` strictly
+positive near {lean}`x₀`, where $`R = (g^\sharp)^{-1/2}` is the metric change transport and
+$`A = R s^\sharp R`, then $`R A (\sqrt{-A^2})^{-1} \sqrt{g^\sharp}` is smooth at {lean}`x₀`. -/
 private theorem contMDiffAt_metricChangeTransport_mul_mul_sqrt {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {g s : M → F →L[ℝ] F →L[ℝ] ℝ} {x₀ : M} {U : Set M} (hU : U ∈ 𝓝 x₀)
@@ -121,11 +124,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [∀ x, FiniteDimensional ℝ (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- **The polar normalizations of a smooth symplectic vector bundle are smooth.** Let `V` carry a
-smooth bundle metric and a field `σ` of symplectic forms on its fibres, smooth in the sense that
-the continuous bilinear forms `Ω` with `Ω x u v = σ x u v` form a smooth section of the bundle of
-bilinear forms. Then the polar normalizations of the `σ x` for the metric form a smooth section of
-the endomorphism bundle of `V`. -/
+/-- *The polar normalizations of a smooth symplectic vector bundle are smooth.* Let {lean}`V` carry
+a smooth bundle metric and a field {lean}`σ` of symplectic forms on its fibres, smooth in the sense
+that the continuous bilinear forms {lean}`Ω` with $`\Omega x u v = \sigma x u v` form a smooth
+section of the bundle of bilinear forms. Then the polar normalizations of the {lean}`σ x` for the
+metric form a smooth section of the endomorphism bundle of {lean}`V`. -/
 theorem contMDiff_polarComplexStructure [RiemannianBundle V]
     [IsContMDiffRiemannianBundle IB ∞ F V] {Ω : Π x, V x →L[ℝ] V x →L[ℝ] ℝ}
     (hΩ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) ∞
@@ -185,11 +188,12 @@ theorem contMDiff_polarComplexStructure [RiemannianBundle V]
     ContinuousLinearEquiv.symm_trans_apply, ContinuousLinearEquiv.symm_apply_apply,
     ContinuousLinearEquiv.trans_apply, Ts, K, e]
 
-/-- **Existence of compatible complex structures on symplectic vector bundles.** A smooth vector
-bundle of finite rank over a σ-compact Hausdorff manifold, with a smooth field `σ` of symplectic
-forms on its fibres, carries a smooth complex structure compatible with `σ`: a continuous complex
-structure `J`, smooth as a section of the endomorphism bundle, with `σ x` compatible with `J x` at
-every point. It is the polar normalization of `σ` for any smooth bundle metric. -/
+/-- *Existence of compatible complex structures on symplectic vector bundles.* A smooth vector
+bundle of finite rank over a σ-compact Hausdorff manifold, with a smooth field {lean}`σ` of
+symplectic forms on its fibres, carries a smooth complex structure compatible with {lean}`σ`: a
+continuous complex structure $`J`, smooth as a section of the endomorphism bundle, with $`\sigma x`
+compatible with $`J x` at every point. It is the polar normalization of {lean}`σ` for any smooth
+bundle metric. -/
 theorem exists_compatible_contMDiff [FiniteDimensional ℝ EB] [T2Space M] [SigmaCompactSpace M]
     [IsManifold IB ∞ M] [ContMDiffVectorBundle ∞ F V IB]
     {Ω : Π x, V x →L[ℝ] V x →L[ℝ] ℝ}

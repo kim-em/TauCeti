@@ -13,6 +13,8 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 -- Read the normalization formula, which has no exposed evaluation lemma in Mathlib.
 import all Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 
+set_option doc.verso true
+
 /-!
 # Orthonormalization of frames parallel at a point
 
@@ -44,9 +46,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] IsWellOrder.toHasWellFounded
 
 /-- Gram–Schmidt preserves a family's being parallel at a point for a metric connection. The
-Gram–Schmidt vector at an index is parallel at `x` when the input sections up to and including the
-index are differentiable and parallel at `x` and the input vectors strictly before the index are
-linearly independent there. -/
+Gram–Schmidt vector at an index is parallel at {lean}`x` when the input sections up to and including
+the index are differentiable and parallel at {lean}`x` and the input vectors strictly before the
+index are linearly independent there. -/
 theorem apply_gramSchmidt_eq_zero (hcov : cov.IsMetricCompatible) (j : ι)
     (hv : ∀ i ≤ j, MDiffAt (T% (v i)) x)
     (hli : LinearIndepOn ℝ (fun i ↦ v i x) (Set.Iio j)) (hzero : ∀ i ≤ j, cov (v i) x = 0) :
@@ -96,8 +98,8 @@ theorem apply_gramSchmidt_eq_zero (hcov : cov.IsMetricCompatible) (j : ι)
     rw [Finset.sum_eq_zero (fun i hi ↦ hz i (Finset.mem_Iio.mp hi)), sub_zero]
 
 /-- Normalized Gram–Schmidt preserves a family's being parallel at a point for a metric
-connection. The normalized Gram–Schmidt vector at an index is parallel at `x` when the input
-sections up to and including the index are differentiable and parallel at `x` and the input
+connection. The normalized Gram–Schmidt vector at an index is parallel at {lean}`x` when the input
+sections up to and including the index are differentiable and parallel at {lean}`x` and the input
 vectors up to and including the index are linearly independent there. -/
 theorem apply_gramSchmidtNormed_eq_zero (hcov : cov.IsMetricCompatible) (j : ι)
     (hv : ∀ i ≤ j, MDiffAt (T% (v i)) x)

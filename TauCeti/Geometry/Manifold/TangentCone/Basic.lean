@@ -13,119 +13,127 @@ public import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import Mathlib.Analysis.Calculus.TangentCone.ProperSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent cones of subsets of a manifold, and transverse intersections
 
-The tangent cone `TauCeti.mtangentConeAt I s y` of a subset `s` of a manifold `M` at a point `y` is
-Mathlib's `tangentConeAt` of the image of `s` in the preferred extended chart at `y`, taken at the
-image of `y`. It lives in the model vector space, which is `TangentSpace I y`. The image of `s` is
-intersected with the range of the model, as in `UniqueMDiffWithinAt`. For a normed space modelled
-on itself it is the tangent cone of `s` (`TauCeti.mtangentConeAt_eq_tangentConeAt`); for a manifold
-with charts in its model space it is read in the preferred chart itself
-(`TauCeti.mtangentConeAt_eq_tangentConeAt_chartAt`); read in any other chart around `y`, it is
-carried onto the tangent cone in that chart by the derivative of the transition map
-(`TauCeti.image_mtangentConeAt_eq_tangentConeAt`). It only depends on `s` near `y`
-(`TauCeti.mtangentConeAt_inter_nhds`). The velocity of an integral curve that stays
-in `s` lies in it (`IsMIntegralCurveAt.mem_mtangentConeAt`). At an accumulation point of `s` it
+The tangent cone {forward_lean}`TauCeti.mtangentConeAt I s y` of a subset $`s` of a manifold $`M`
+at a point $`y` is Mathlib's {name}`tangentConeAt` of the image of $`s` in the preferred extended
+chart at $`y`, taken at the image of $`y`. It lives in the model vector space, which is
+{name}`TangentSpace` of $`I` at $`y`. The image of $`s` is intersected with the range of the
+model, as in {name}`UniqueMDiffWithinAt`. For a normed space modelled on itself it is the tangent
+cone of $`s` ({forward}`TauCeti.mtangentConeAt_eq_tangentConeAt`); for a manifold with charts in
+its model space it is read in the preferred chart itself
+({forward}`TauCeti.mtangentConeAt_eq_tangentConeAt_chartAt`); read in any other chart around $`y`,
+it is carried onto the tangent cone in that chart by the derivative of the transition map
+({forward}`TauCeti.image_mtangentConeAt_eq_tangentConeAt`). It only depends on $`s` near $`y`
+({forward}`TauCeti.mtangentConeAt_inter_nhds`). The velocity of an integral curve that stays in $`s`
+lies in it ({forward}`IsMIntegralCurveAt.mem_mtangentConeAt`). At an accumulation point of $`s` it
 contains a nonzero vector when the model space is proper
-(`TauCeti.mtangentConeAt_nonempty_of_properSpace`), and at a point that is not an accumulation
-point of `s` it is contained in `{0}` (`TauCeti.mtangentConeAt_subset_zero`). On a manifold
-without boundary, the tangent cone of a neighbourhood of `y` is the whole model space
-(`TauCeti.mtangentConeAt_eq_univ_of_mem_nhds`). The derivative of a map within `s` carries it
-into the tangent cone of the image of `s` (`HasMFDerivWithinAt.mapsTo_mtangentConeAt`), so a map
-with surjective derivative carries transverse sets to transverse sets
-(`HasMFDerivAt.span_mtangentConeAt_image_sup_eq_top`), and when the dimensions agree the tangent
-space of the preimage of a set is the preimage of its tangent space
-(`HasMFDerivAt.span_mtangentConeAt_preimage_eq_comap`).
+({forward}`TauCeti.mtangentConeAt_nonempty_of_properSpace`), and at a point that is not an
+accumulation point of $`s` it is contained in $`\{0\}`
+({forward}`TauCeti.mtangentConeAt_subset_zero`). On a manifold without boundary, the tangent cone of
+a neighbourhood of $`y` is the whole model space
+({forward}`TauCeti.mtangentConeAt_eq_univ_of_mem_nhds`). The derivative of a map within $`s` carries
+it into the tangent cone of the image of $`s` ({forward}`HasMFDerivWithinAt.mapsTo_mtangentConeAt`),
+so a map with surjective derivative carries transverse sets to transverse sets
+({forward}`HasMFDerivAt.span_mtangentConeAt_image_sup_eq_top`), and when the dimensions agree the
+tangent space of the preimage of a set is the preimage of its tangent space
+({forward}`HasMFDerivAt.span_mtangentConeAt_preimage_eq_comap`).
 
-For a manifold modelled on a vector space `E` with charts in `E`, a chart of the maximal atlas that
-flattens `s` onto a closed linear subspace `L` near `y` makes the span of the tangent cone the
-tangent space of `s` at `y`: it has the dimension of `L`
-(`TauCeti.IsSliceChart.finrank_span_mtangentConeAt`). Two such sets `s₁` and `s₂` meet
-**transversally** at a common point `y` when their tangent spaces at `y` span `E`. If `E` is a real
-or complex Banach space, the model subspaces are complemented, and the intersection of the tangent
-spaces is complemented, then near `y` a chart of the maximal atlas flattens `s₁ ∩ s₂` onto that
-intersection. The tangent cone of `s₁ ∩ s₂` itself equals that linear subspace. The same holds for
-the cut of a flattened set `s` by a level `g⁻¹ {c}` of a `C^n` map `g` whose differential at `y` is
-surjective, when the tangent space of `s` and the kernel of that differential span `E`: the cut is
-flattened onto the intersection of the tangent space of `s` with the kernel. All complement
-hypotheses are automatic in finite dimensions.
+For a manifold modelled on a vector space $`E` with charts in $`E`, a chart of the maximal atlas
+that flattens $`s` onto a closed linear subspace $`L` near $`y` makes the span of the tangent cone
+the tangent space of $`s` at $`y`: it has the dimension of $`L`
+({forward}`TauCeti.IsSliceChart.finrank_span_mtangentConeAt`). Two such sets $`s_1` and $`s_2` meet
+*transversally* at a common point $`y` when their tangent spaces at $`y` span $`E`. If $`E` is a
+real or complex Banach space, the model subspaces are complemented, and the intersection of the
+tangent spaces is complemented, then near $`y` a chart of the maximal atlas flattens $`s_1 \cap s_2`
+onto that intersection. The tangent cone of $`s_1 \cap s_2` itself equals that linear subspace. The
+same holds for the cut of a flattened set $`s` by a level $`g^{-1}(\{c\})` of a $`C^n` map $`g`
+whose differential at $`y` is surjective, when the tangent space of $`s` and the kernel of that
+differential span $`E`: the cut is flattened onto the intersection of the tangent space of $`s` with
+the kernel. All complement hypotheses are automatic in finite dimensions.
 
 Transversality can be read in any chart of the maximal atlas
-(`TauCeti.span_tangentConeAt_sup_eq_top_of_span_mtangentConeAt_sup_eq_top`); when `s₂` is, near
-`y`, the kernel of `π ∘ p` for a chart `p` and a continuous linear map `π`, this says that the
-tangent space of the image of `s₁` and the kernel of `π` span the model space
-(`TauCeti.span_tangentConeAt_sup_ker_eq_top_of_span_mtangentConeAt_sup_eq_top`). When moreover
-`π` is a surjection onto a finite-dimensional space, a flattened set `s₁`
-transverse to `s₂` contains a disc through `y` on which `π ∘ p` restricts to a chart: its
-derivative at the centre is a section of `π`. When the dimensions are complementary, `s₁` is near
-`y` a Lipschitz graph over the target of `π`: its points are determined by their images under
-`π ∘ p`.
+({forward}`TauCeti.span_tangentConeAt_sup_eq_top_of_span_mtangentConeAt_sup_eq_top`); when $`s_2`
+is, near $`y`, the kernel of $`\pi \circ p` for a chart $`p` and a continuous linear map $`\pi`,
+this says that the tangent space of the image of $`s_1` and the kernel of $`\pi` span the model
+space ({forward}`TauCeti.span_tangentConeAt_sup_ker_eq_top_of_span_mtangentConeAt_sup_eq_top`). When
+moreover $`\pi` is a surjection onto a finite-dimensional space, a flattened set $`s_1` transverse
+to $`s_2` contains a disc through $`y` on which $`\pi \circ p` restricts to a chart: its derivative
+at the centre is a section of $`\pi`. When the dimensions are complementary, $`s_1` is near $`y` a
+Lipschitz graph over the target of $`\pi`: its points are determined by their images under
+$`\pi \circ p`.
 
 These are the manifold forms of the transverse-intersection results in
-`TauCeti.Analysis.Calculus.TransverseIntersection` and
-`TauCeti.Analysis.Calculus.TangentCone.TransverseDisc`, obtained by reading everything in a chart
-at `y`.
+{module}`TauCeti.Analysis.Calculus.TransverseIntersection` and
+{module}`TauCeti.Analysis.Calculus.TangentCone.TransverseDisc`, obtained by reading everything in a
+chart at $`y`.
 
 ## Main declarations
 
-* `TauCeti.mtangentConeAt`: the tangent cone of a subset of a manifold, read in the preferred
-  chart.
-* `TauCeti.mtangentConeAt_inter_nhds`: the tangent cone only depends on the set near the point.
-* `TauCeti.mtangentConeAt_nonempty_of_properSpace`: at an accumulation point of the set, the
-  tangent cone contains a nonzero vector.
-* `TauCeti.mtangentConeAt_subset_zero`: at a point that is not an accumulation point of the set,
-  the tangent cone is contained in `{0}`.
-* `TauCeti.mtangentConeAt_eq_univ_of_mem_nhds`, `TauCeti.span_mtangentConeAt_eq_top_of_mem_nhds`:
-  the tangent cone of a neighbourhood is the whole model space.
-* `IsMIntegralCurveAt.mem_mtangentConeAt`: the velocity of an integral curve lies in the tangent
-  cone of every set the curve stays in.
-* `HasMFDerivWithinAt.mapsTo_mtangentConeAt`: the derivative of a map within a set maps the
+* {forward}`TauCeti.mtangentConeAt`: the tangent cone of a subset of a manifold, read in the
+  preferred chart.
+* {forward}`TauCeti.mtangentConeAt_inter_nhds`: the tangent cone only depends on the set near the
+  point.
+* {forward}`TauCeti.mtangentConeAt_nonempty_of_properSpace`: at an accumulation point of the set,
+  the tangent cone contains a nonzero vector.
+* {forward}`TauCeti.mtangentConeAt_subset_zero`: at a point that is not an accumulation point of the
+  set, the tangent cone is contained in $`\{0\}`.
+* {forward}`TauCeti.mtangentConeAt_eq_univ_of_mem_nhds`,
+  {forward}`TauCeti.span_mtangentConeAt_eq_top_of_mem_nhds`: the tangent cone of a neighbourhood is
+  the whole model space.
+* {forward}`IsMIntegralCurveAt.mem_mtangentConeAt`: the velocity of an integral curve lies in the
+  tangent cone of every set the curve stays in.
+* {forward}`HasMFDerivWithinAt.mapsTo_mtangentConeAt`: the derivative of a map within a set maps the
   tangent cone of the set into the tangent cone of its image, and so its span into the span
-  (`HasMFDerivWithinAt.map_span_mtangentConeAt_le`).
-* `HasMFDerivAt.range_le_span_mtangentConeAt_range`: on a manifold without boundary, the range of
-  the derivative of a map lies in the tangent space of its range.
-* `HasMFDerivAt.span_mtangentConeAt_image_sup_eq_top`: a map with surjective derivative carries
-  transverse sets to transverse sets.
-* `HasMFDerivAt.span_mtangentConeAt_preimage_eq_comap`: for a map with surjective derivative, the
-  tangent space of a preimage is the preimage of the tangent space when the dimensions agree.
-* `TauCeti.image_mtangentConeAt_eq_tangentConeAt`: read in another chart, the tangent cone is
-  carried onto the tangent cone in that chart by the derivative of the transition map.
-* `TauCeti.tangentConeAt_preimage_symm_eq`: read in a chart that flattens a set onto a closed
-  subspace `L`, the tangent cone of the set is `L`.
-* `TauCeti.map_mtangentConeAt_eq_zero`: a linear map that vanishes on a set read in a chart kills
-  its tangent cone carried into that chart.
-* `TauCeti.IsSliceChart.span_mtangentConeAt_eq_comap`: the tangent space of a flattened set is the
-  preimage of the model subspace under the differential of the slice chart, which therefore carries
-  it into the model subspace (`TauCeti.IsSliceChart.mfderiv_mem_of_mem_span`).
-* `TauCeti.IsSliceChart.finrank_span_mtangentConeAt`: the tangent space of a flattened set has the
-  dimension of the model subspace.
-* `TauCeti.exists_isSliceChart_inter_of_span_mtangentConeAt_sup_eq_top`: a transverse intersection
-  of flattened sets is flattened onto the intersection of their tangent spaces.
-* `TauCeti.mtangentConeAt_inter_of_span_mtangentConeAt_sup_eq_top` and its span form
-  `TauCeti.span_mtangentConeAt_inter_of_span_mtangentConeAt_sup_eq_top`: the tangent cone of a
-  transverse intersection is the intersection of the tangent spaces.
-* `TauCeti.exists_isSliceChart_inter_and_span_mtangentConeAt_inter_eq`: both, in a
+  ({forward}`HasMFDerivWithinAt.map_span_mtangentConeAt_le`).
+* {forward}`HasMFDerivAt.range_le_span_mtangentConeAt_range`: on a manifold without boundary, the
+  range of the derivative of a map lies in the tangent space of its range.
+* {forward}`HasMFDerivAt.span_mtangentConeAt_image_sup_eq_top`: a map with surjective derivative
+  carries transverse sets to transverse sets.
+* {forward}`HasMFDerivAt.span_mtangentConeAt_preimage_eq_comap`: for a map with surjective
+  derivative, the tangent space of a preimage is the preimage of the tangent space when the
+  dimensions agree.
+* {forward}`TauCeti.image_mtangentConeAt_eq_tangentConeAt`: read in another chart, the tangent cone
+  is carried onto the tangent cone in that chart by the derivative of the transition map.
+* {forward}`TauCeti.tangentConeAt_preimage_symm_eq`: read in a chart that flattens a set onto a
+  closed subspace $`L`, the tangent cone of the set is $`L`.
+* {forward}`TauCeti.map_mtangentConeAt_eq_zero`: a linear map that vanishes on a set read in a chart
+  kills its tangent cone carried into that chart.
+* {forward}`TauCeti.IsSliceChart.span_mtangentConeAt_eq_comap`: the tangent space of a flattened set
+  is the preimage of the model subspace under the differential of the slice chart, which therefore
+  carries it into the model subspace ({forward}`TauCeti.IsSliceChart.mfderiv_mem_of_mem_span`).
+* {forward}`TauCeti.IsSliceChart.finrank_span_mtangentConeAt`: the tangent space of a flattened set
+  has the dimension of the model subspace.
+* {forward}`TauCeti.exists_isSliceChart_inter_of_span_mtangentConeAt_sup_eq_top`: a transverse
+  intersection of flattened sets is flattened onto the intersection of their tangent spaces.
+* {forward}`TauCeti.mtangentConeAt_inter_of_span_mtangentConeAt_sup_eq_top` and its span form
+  {forward}`TauCeti.span_mtangentConeAt_inter_of_span_mtangentConeAt_sup_eq_top`: the tangent cone
+  of a transverse intersection is the intersection of the tangent spaces.
+* {forward}`TauCeti.exists_isSliceChart_inter_and_span_mtangentConeAt_inter_eq`: both, in a
   finite-dimensional model, where no complement needs to be supplied.
-* `TauCeti.span_tangentConeAt_sup_eq_top_of_span_mtangentConeAt_sup_eq_top`: transversality read
-  in a chart of the maximal atlas.
-* `TauCeti.exists_hasStrictFDerivAt_comp_eq_id_of_span_mtangentConeAt_sup_eq_top`: a flattened set
-  transverse to the kernel of a linear surjection read in a chart contains a disc whose derivative
-  is a section of the surjection.
-* `TauCeti.exists_forall_norm_sub_le_mul_norm_sub_of_span_mtangentConeAt_sup_eq_top`: in
+* {forward}`TauCeti.span_tangentConeAt_sup_eq_top_of_span_mtangentConeAt_sup_eq_top`: transversality
+  read in a chart of the maximal atlas.
+* {forward}`TauCeti.exists_hasStrictFDerivAt_comp_eq_id_of_span_mtangentConeAt_sup_eq_top`: a
+  flattened set transverse to the kernel of a linear surjection read in a chart contains a disc
+  whose derivative is a section of the surjection.
+* {forward}`TauCeti.exists_forall_norm_sub_le_mul_norm_sub_of_span_mtangentConeAt_sup_eq_top`: in
   complementary dimensions, such a flattened set is near the point a Lipschitz graph over the
   target of the surjection.
-* `TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`,
-  `TauCeti.mtangentConeAt_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top` and
-  `TauCeti.span_mtangentConeAt_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`: the same
-  statements for the cut of a flattened set by a transverse regular level set.
-* `TauCeti.exists_isSliceChart_chart_inter_preimage_zero`: the regular zero set of a map read in
-  the extended chart at a point is flattened onto the kernel of its derivative.
+* {forward}`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`,
+  {forward}`TauCeti.mtangentConeAt_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top` and
+  {forward}`TauCeti.span_mtangentConeAt_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`: the
+  same statements for the cut of a flattened set by a transverse regular level set.
+* {forward}`TauCeti.exists_isSliceChart_chart_inter_preimage_zero`: the regular zero set of a map
+  read in the extended chart at a point is flattened onto the kernel of its derivative.
 
 ## References
 
-* V. Guillemin and A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 1, §5.
+* V. Guillemin and A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 1, §5.
 -/
 
 public section
@@ -140,14 +148,14 @@ section Defs
 variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] (I : ModelWithCorners 𝕜 E H)
 
-/-- The **tangent cone** of a subset `s` of a manifold at a point `y`, read in the preferred
-extended chart at `y`: the tangent cone, at the image of `y`, of the image of `s` in that chart,
-intersected with the range of the model. It is a subset of the model space `E`, which is the
-tangent space `TangentSpace I y`. -/
+/-- The *tangent cone* of a subset {lean}`s` of a manifold at a point {lean}`y`, read in the
+preferred extended chart at {lean}`y`: the tangent cone, at the image of {lean}`y`, of the image of
+{lean}`s` in that chart, intersected with the range of the model. It is a subset of the model space
+{lean}`E`, which is the tangent space {lean}`TangentSpace I y`. -/
 def mtangentConeAt (s : Set M) (y : M) : Set E :=
   tangentConeAt 𝕜 ((extChartAt I y).symm ⁻¹' s ∩ range I) (extChartAt I y y)
 
-/-- The defining formula of `TauCeti.mtangentConeAt`. -/
+/-- The defining formula of {name}`TauCeti.mtangentConeAt`. -/
 theorem mtangentConeAt_def (s : Set M) (y : M) :
     mtangentConeAt I s y =
       tangentConeAt 𝕜 ((extChartAt I y).symm ⁻¹' s ∩ range I) (extChartAt I y y) :=
@@ -160,9 +168,9 @@ theorem mtangentConeAt_mono {s t : Set M} (hst : s ⊆ t) (y : M) :
     mtangentConeAt I s y ⊆ mtangentConeAt I t y :=
   tangentConeAt_mono (inter_subset_inter_left _ (preimage_mono hst))
 
-/-- The tangent cone of a set at `y` only depends on the set near `y`: intersecting it with a
-neighbourhood of `y` does not change it. This is the manifold form of
-`tangentConeAt_inter_nhds`. -/
+/-- The tangent cone of a set at {lean}`y` only depends on the set near {lean}`y`: intersecting it
+with a neighbourhood of {lean}`y` does not change it. This is the manifold form of
+{name}`tangentConeAt_inter_nhds`. -/
 theorem mtangentConeAt_inter_nhds {s t : Set M} {y : M} (ht : t ∈ 𝓝 y) :
     mtangentConeAt I (s ∩ t) y = mtangentConeAt I s y := by
   have h := nhdsWithin_inter_of_mem'
@@ -177,9 +185,10 @@ theorem mtangentConeAt_eq_tangentConeAt (s : Set E) (y : E) :
     mtangentConeAt 𝓘(𝕜, E) s y = tangentConeAt 𝕜 s y := by
   simp [mtangentConeAt_def]
 
-/-- **At a non-isolated point the tangent cone is nontrivial.** If the model space is proper and
-`y` is an accumulation point of `s`, then the tangent cone of `s` at `y` contains a nonzero vector.
-This is the manifold form of `tangentConeAt_nonempty_of_properSpace`. -/
+/-- *At a non-isolated point the tangent cone is nontrivial.* If the model space is proper and
+{lean}`y` is an accumulation point of {lean}`s`, then the tangent cone of {lean}`s` at {lean}`y`
+contains a nonzero vector. This is the manifold form of
+{name}`tangentConeAt_nonempty_of_properSpace`. -/
 theorem mtangentConeAt_nonempty_of_properSpace [ProperSpace E] {s : Set M} {y : M}
     (hy : AccPt y (𝓟 s)) : (mtangentConeAt I s y ∩ {0}ᶜ).Nonempty := by
   rw [mtangentConeAt_def]
@@ -192,11 +201,12 @@ theorem mtangentConeAt_nonempty_of_properSpace [ProperSpace E] {s : Set M} {y : 
     by rw [mem_preimage, (extChartAt I y).left_inv hwsrc]; exact hws,
     extChartAt_target_subset_range y ((extChartAt I y).map_source hwsrc)⟩
 
-/-- **At an isolated point the tangent cone contains no nonzero vector.** If `y` is not an
-accumulation point of `s`, then the tangent cone of `s` at `y` is contained in `{0}`, and it may
-be empty. This is the manifold form of `tangentConeAt_subset_zero`. For `s = {y}` the cone is
-exactly `{0}`: see `TauCeti.mtangentConeAt_singleton` in
-`TauCeti.Geometry.Manifold.TangentCone.Singleton`. -/
+/-- *At an isolated point the tangent cone contains no nonzero vector.* If {lean}`y` is not an
+accumulation point of {lean}`s`, then the tangent cone of {lean}`s` at {lean}`y` is contained in
+$`\{0\}`, and it may be empty. This is the manifold form of {name}`tangentConeAt_subset_zero`. For
+{lean}`s = {y}` the cone is exactly $`\{0\}`: see
+{name (scope := "TauCeti.Geometry.Manifold.TangentCone.Singleton")}`TauCeti.mtangentConeAt_singleton`
+in {module -checked}`TauCeti.Geometry.Manifold.TangentCone.Singleton`. -/
 theorem mtangentConeAt_subset_zero {s : Set M} {y : M} (hy : ¬AccPt y (𝓟 s)) :
     mtangentConeAt I s y ⊆ {0} := by
   rw [mtangentConeAt_def]
@@ -220,14 +230,14 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners 𝕜 E H}
   [I.Boundaryless] {s : Set M} {y : M}
 
-/-- **The tangent cone of a neighbourhood is everything.** On a manifold without boundary, the
-tangent cone of a neighbourhood of `y` at `y` is the whole model space. -/
+/-- *The tangent cone of a neighbourhood is everything.* On a manifold without boundary, the
+tangent cone of a neighbourhood of {lean}`y` at {lean}`y` is the whole model space. -/
 theorem mtangentConeAt_eq_univ_of_mem_nhds (hs : s ∈ 𝓝 y) :
     mtangentConeAt I s y = univ := by
   rw [mtangentConeAt_def, I.range_eq_univ, inter_univ]
   exact tangentConeAt_of_mem_nhds (extChartAt_preimage_mem_nhds hs)
 
-/-- The tangent cone of a neighbourhood of `y` spans the whole tangent space at `y`. -/
+/-- The tangent cone of a neighbourhood of {lean}`y` spans the whole tangent space at {lean}`y`. -/
 theorem span_mtangentConeAt_eq_top_of_mem_nhds (hs : s ∈ 𝓝 y) :
     Submodule.span 𝕜 (mtangentConeAt I s y) = ⊤ := by
   rw [mtangentConeAt_eq_univ_of_mem_nhds hs, Submodule.span_univ]
@@ -236,9 +246,9 @@ end Nhds
 
 end TauCeti
 
-/-- **The velocity of an integral curve is tangent to the sets it stays in.** If `γ` is an integral
-curve of `v` near `t₀` and `γ t ∈ s` for all `t` near `t₀`, then `v (γ t₀)` lies in the tangent cone
-of `s` at `γ t₀`. -/
+/-- *The velocity of an integral curve is tangent to the sets it stays in.* If {lean}`γ` is an
+integral curve of {lean}`v` near {lean}`t₀` and $`\gamma t \in s` for all $`t` near {lean}`t₀`, then
+{lean}`v (γ t₀)` lies in the tangent cone of {lean}`s` at {lean}`γ t₀`. -/
 theorem IsMIntegralCurveAt.mem_mtangentConeAt {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I 1 M] {γ : ℝ → M} {v : (x : M) → TangentSpace I x} {t₀ : ℝ}
@@ -256,9 +266,10 @@ theorem IsMIntegralCurveAt.mem_mtangentConeAt {E H M : Type*} [NormedAddCommGrou
   rw [TauCeti.mtangentConeAt_def]
   exact this
 
-/-- **The differential maps tangent cones into tangent cones.** If `f` has derivative `f'` at `x`
-within `s`, then `f'` maps the tangent cone of `s` at `x` into the tangent cone of `f '' s` at
-`f x`. This is the manifold form of `HasFDerivWithinAt.mapsTo_tangent_cone`. -/
+/-- *The differential maps tangent cones into tangent cones.* If {lean}`f` has derivative {lean}`f'`
+at {lean}`x` within {lean}`s`, then {lean}`f'` maps the tangent cone of {lean}`s` at {lean}`x` into
+the tangent cone of $`f '' s` at $`f(x)`. This is the manifold form of
+{name}`HasFDerivWithinAt.mapsTo_tangent_cone`. -/
 theorem HasMFDerivWithinAt.mapsTo_mtangentConeAt {𝕜 E H M E' H' M' : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H]
     {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup E']
@@ -292,9 +303,9 @@ theorem HasMFDerivWithinAt.mapsTo_mtangentConeAt {𝕜 E H M E' H' M' : Type*}
   rw [hcast] at hmaps
   exact tangentConeAt_mono himage hmaps
 
-/-- **The differential maps tangent spaces into tangent spaces.** If `f` has derivative `f'` at `x`
-within `s`, then `f'` maps the span of the tangent cone of `s` at `x` into the span of the tangent
-cone of `f '' s` at `f x`. -/
+/-- *The differential maps tangent spaces into tangent spaces.* If {lean}`f` has derivative
+{lean}`f'` at {lean}`x` within {lean}`s`, then {lean}`f'` maps the span of the tangent cone of
+{lean}`s` at {lean}`x` into the span of the tangent cone of $`f '' s` at $`f(x)`. -/
 theorem HasMFDerivWithinAt.map_span_mtangentConeAt_le {𝕜 E H M E' H' M' : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H]
     {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup E']
@@ -306,9 +317,9 @@ theorem HasMFDerivWithinAt.map_span_mtangentConeAt_le {𝕜 E H M E' H' M' : Typ
   refine Submodule.map_le_iff_le_comap.2 (Submodule.span_le.2 fun v hv ↦ ?_)
   exact Submodule.subset_span (R := 𝕜) (M := E') (h.mapsTo_mtangentConeAt hv)
 
-/-- **The differential is tangent to the range.** If `f` has derivative `f'` at a point `x` of a
-manifold without boundary, then the range of `f'` lies in the span of the tangent cone of the
-range of `f` at `f x`. -/
+/-- *The differential is tangent to the range.* If {lean}`f` has derivative {lean}`f'` at a point
+{lean}`x` of a manifold without boundary, then the range of {lean}`f'` lies in the span of the
+tangent cone of the range of {lean}`f` at $`f(x)`. -/
 theorem HasMFDerivAt.range_le_span_mtangentConeAt_range {𝕜 E H M E' H' M' : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H]
     {I : ModelWithCorners 𝕜 E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
@@ -326,10 +337,11 @@ theorem HasMFDerivAt.range_le_span_mtangentConeAt_range {𝕜 E H M E' H' M' : T
   exact Submodule.subset_span (R := 𝕜) (M := E')
     ((h.hasMFDerivWithinAt (s := univ)).mapsTo_mtangentConeAt hv)
 
-/-- **Surjective differentials carry transverse sets to transverse sets.** If `f` has a surjective
-derivative `f'` at `x`, and the tangent cones of `s` and `t` at `x` span the tangent space, then
-the tangent cones of `f '' s` and `f '' t` at `f x` span the tangent space. For instance, a
-diffeomorphism carries a transverse intersection to a transverse intersection. -/
+/-- *Surjective differentials carry transverse sets to transverse sets.* If {lean}`f` has a
+surjective derivative {lean}`f'` at {lean}`x`, and the tangent cones of {lean}`s` and {lean}`t` at
+{lean}`x` span the tangent space, then the tangent cones of $`f '' s` and $`f '' t` at {lean}`f x`
+span the tangent space. For instance, a diffeomorphism carries a transverse intersection to a
+transverse intersection. -/
 theorem HasMFDerivAt.span_mtangentConeAt_image_sup_eq_top {𝕜 E H M E' H' M' : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H]
     {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup E']
@@ -351,10 +363,11 @@ theorem HasMFDerivAt.span_mtangentConeAt_image_sup_eq_top {𝕜 E H M E' H' M' :
   exact sup_le_sup (hf.hasMFDerivWithinAt.map_span_mtangentConeAt_le (s := s))
     (hf.hasMFDerivWithinAt.map_span_mtangentConeAt_le (s := t))
 
-/-- **The tangent space of a preimage under a submersion.** If `f` has a surjective derivative `f'`
-at `x`, then `f'` maps the tangent space of `f ⁻¹' s` at `x` into the tangent space of `s` at
-`f x`. When the dimensions are right, so that the codimensions of the two tangent spaces agree, the
-first is the preimage of the second under `f'`. -/
+/-- *The tangent space of a preimage under a submersion.* If {lean}`f` has a surjective derivative
+{lean}`f'` at {lean}`x`, then {lean}`f'` maps the tangent space of {lean}`f ⁻¹' s` at {lean}`x` into
+the tangent space of {lean}`s` at {lean}`f x`. When the dimensions are right, so that the
+codimensions of the two tangent spaces agree, the first is the preimage of the second under
+{lean}`f'`. -/
 theorem HasMFDerivAt.span_mtangentConeAt_preimage_eq_comap {𝕜 E H M E' H' M' : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
     [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -389,8 +402,9 @@ section ModelSpace
 variable {𝕜 E M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [TopologicalSpace M] [ChartedSpace E M] {s : Set M} {y : M}
 
-/-- For a manifold modelled on a vector space `E` with charts in `E`, the tangent cone of `s` at `y`
-is the tangent cone of the image of `s` under the preferred chart at `y`. -/
+/-- For a manifold modelled on a vector space {lean}`E` with charts in {lean}`E`, the tangent cone
+of {lean}`s` at {lean}`y` is the tangent cone of the image of {lean}`s` under the preferred chart at
+{lean}`y`. -/
 theorem mtangentConeAt_eq_tangentConeAt_chartAt (s : Set M) (y : M) :
     mtangentConeAt 𝓘(𝕜, E) s y = tangentConeAt 𝕜 ((chartAt E y).symm ⁻¹' s) (chartAt E y y) := by
   have hs : (extChartAt 𝓘(𝕜, E) y).symm ⁻¹' s ∩ range 𝓘(𝕜, E) = (chartAt E y).symm ⁻¹' s := by
@@ -399,7 +413,8 @@ theorem mtangentConeAt_eq_tangentConeAt_chartAt (s : Set M) (y : M) :
   rw [mtangentConeAt_def, hs]
   simp
 
-/-- The preferred chart at `y` sends a point `y` of `s` into the chart image of `s`. -/
+/-- The preferred chart at {lean}`y` sends a point {lean}`y` of {lean}`s` into the chart image of
+{lean}`s`. -/
 private theorem chartAt_self_mem_preimage (hys : y ∈ s) :
     chartAt E y y ∈ (chartAt E y).symm ⁻¹' s := by
   rwa [mem_preimage, (chartAt E y).left_inv (mem_chart_source E y)]
@@ -412,11 +427,12 @@ variable {𝕜 E M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [TopologicalSpace M] [ChartedSpace E M] {n : ℕ∞ω} [IsManifold 𝓘(𝕜, E) n M]
   {q : OpenPartialHomeomorph M E} {L : Submodule 𝕜 E} {s : Set M} {y : M}
 
-/-- **Chart invariance of the tangent cone.** Let `q` be a chart around `y` and `A` the derivative
-at the image of `y` of the transition map from the preferred chart at `y` to `q`. Then `A` maps the
-tangent cone of `s` at `y` onto the tangent cone of `s` read in `q`. When `q` is in the maximal
-atlas, such an `A` exists by `TauCeti.contDiffAt_symm_trans_of_mem_maximalAtlas` and
-`OpenPartialHomeomorph.exists_hasFDerivAt_of_chart`. -/
+/-- *Chart invariance of the tangent cone.* Let {lean}`q` be a chart around {lean}`y` and {lean}`A`
+the derivative at the image of {lean}`y` of the transition map from the preferred chart at {lean}`y`
+to {lean}`q`. Then {lean}`A` maps the tangent cone of {lean}`s` at {lean}`y` onto the tangent cone
+of {lean}`s` read in {lean}`q`. When {lean}`q` is in the maximal atlas, such an {lean}`A` exists by
+{name}`TauCeti.contDiffAt_symm_trans_of_mem_maximalAtlas` and
+{name}`OpenPartialHomeomorph.exists_hasFDerivAt_of_chart`. -/
 theorem image_mtangentConeAt_eq_tangentConeAt (hy : y ∈ q.source) {A : E ≃L[𝕜] E}
     (hA : HasFDerivAt ((chartAt E y).symm.trans q) (A : E →L[𝕜] E) (chartAt E y y)) :
     A '' mtangentConeAt 𝓘(𝕜, E) s y = tangentConeAt 𝕜 (q.symm ⁻¹' s) (q y) := by
@@ -439,8 +455,8 @@ theorem image_mtangentConeAt_eq_tangentConeAt (hy : y ∈ q.source) {A : E ≃L[
     hs, tangentConeAt_inter_nhds ht]
 
 omit [ChartedSpace E M] [IsManifold 𝓘(𝕜, E) n M] in
-/-- If a chart `q` flattens `s` onto a closed subspace `L`, the tangent cone of `s` read in `q` at
-a point `y` of `s` is `L`. -/
+/-- If a chart {lean}`q` flattens {lean}`s` onto a closed subspace {lean}`L`, the tangent cone of
+{lean}`s` read in {lean}`q` at a point {lean}`y` of {lean}`s` is {lean}`L`. -/
 theorem tangentConeAt_preimage_symm_eq (hs : IsSliceChart q (L : Set E) s)
     (hL : IsClosed (L : Set E)) (hy : y ∈ q.source) (hys : y ∈ s) :
     tangentConeAt 𝕜 (q.symm ⁻¹' s) (q y) = L := by
@@ -453,8 +469,9 @@ theorem tangentConeAt_preimage_symm_eq (hs : IsSliceChart q (L : Set E) s)
     L.tangentConeAt_eq hL ((isSliceChart_iff.1 hs y hy).1 hys)]
 
 omit [IsManifold 𝓘(𝕜, E) n M] in
-/-- If `P ∘ q` vanishes on `s` near a point `y` of `s`, then `P` kills the tangent cone of `s`
-at `y`, carried into the chart `q` by the derivative `A` of the transition map. -/
+/-- If $`P \circ q` vanishes on {lean}`s` near a point {lean}`y` of {lean}`s`, then {lean}`P` kills
+the tangent cone of {lean}`s` at {lean}`y`, carried into the chart {lean}`q` by the derivative
+{lean}`A` of the transition map. -/
 theorem map_mtangentConeAt_eq_zero {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {P : E →L[𝕜] G} {A : E ≃L[𝕜] E}
     (hA : HasFDerivAt ((chartAt E y).symm.trans q) (A : E →L[𝕜] E) (chartAt E y y))
@@ -479,10 +496,10 @@ theorem map_mtangentConeAt_eq_zero {G : Type*} [NormedAddCommGroup G] [NormedSpa
   rwa [Submodule.tangentConeAt_eq _ P.isClosed_ker hqy] at h
 
 omit [IsManifold 𝓘(𝕜, E) n M] in
-/-- A chart `q` of the maximal atlas that flattens `s` onto `L`, read in another chart `p` of the
-maximal atlas around a point `y` of its source: the transition map from `p` to `q` is a `C^n` chart
-of the model space, with `C^n` inverse, that flattens the image of `s` onto `L` near the image of
-`y`. -/
+/-- A chart {lean}`q` of the maximal atlas that flattens {lean}`s` onto {lean}`L`, read in another
+chart {lean}`p` of the maximal atlas around a point {lean}`y` of its source: the transition map from
+{lean}`p` to {lean}`q` is a $`C^n` chart of the model space, with $`C^n` inverse, that flattens the
+image of {lean}`s` onto {lean}`L` near the image of {lean}`y`. -/
 private theorem isSliceChart_symm_trans {p : OpenPartialHomeomorph M E}
     (hp : p ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (hs : IsSliceChart q (L : Set E) s) (hyp : y ∈ p.source) (hy : y ∈ q.source) :
@@ -498,7 +515,8 @@ private theorem isSliceChart_symm_trans {p : OpenPartialHomeomorph M E}
     rw [mem_preimage, OpenPartialHomeomorph.coe_trans, Function.comp_apply]
     exact isSliceChart_iff.1 hs _ hz.2
 
-/-- The case of `isSliceChart_symm_trans` in which the first chart is the preferred chart at `y`. -/
+/-- The case of {name}`isSliceChart_symm_trans` in which the first chart is the preferred chart at
+{lean}`y`. -/
 private theorem isSliceChart_chartAt_symm_trans (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (hs : IsSliceChart q (L : Set E) s) (hy : y ∈ q.source) :
     chartAt E y y ∈ ((chartAt E y).symm.trans q).source ∧
@@ -509,9 +527,9 @@ private theorem isSliceChart_chartAt_symm_trans (hq : q ∈ IsManifold.maximalAt
       IsSliceChart ((chartAt E y).symm.trans q) (L : Set E) ((chartAt E y).symm ⁻¹' s) :=
   isSliceChart_symm_trans (IsManifold.chart_mem_maximalAtlas y) hq hs (mem_chart_source E y) hy
 
-/-- **The tangent space of a flattened set.** If a chart `q` of the maximal atlas flattens `s`
-onto a closed subspace `L` near a point `y` of `s`, then the span of the tangent cone of `s` at `y`
-has the dimension of `L`. -/
+/-- *The tangent space of a flattened set.* If a chart {lean}`q` of the maximal atlas flattens
+{lean}`s` onto a closed subspace {lean}`L` near a point {lean}`y` of {lean}`s`, then the span of the
+tangent cone of {lean}`s` at {lean}`y` has the dimension of {lean}`L`. -/
 theorem IsSliceChart.finrank_span_mtangentConeAt (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
     (hL : IsClosed (L : Set E)) (hy : y ∈ q.source) (hys : y ∈ s) :
@@ -521,10 +539,10 @@ theorem IsSliceChart.finrank_span_mtangentConeAt (hn : n ≠ 0)
   rw [mtangentConeAt_eq_tangentConeAt_chartAt]
   exact he.finrank_span_tangentConeAt hL hy' (chartAt_self_mem_preimage hys) hA
 
-/-- **The tangent space of a flattened set, read in the slice chart.** If a chart `q` of the
-maximal atlas flattens `s` onto a closed subspace `L` near a point `y` of `s`, then the span of the
-tangent cone of `s` at `y` is the preimage of `L` under the differential of `q` at `y`; the tangent
-cone is already this subspace. -/
+/-- *The tangent space of a flattened set, read in the slice chart.* If a chart {lean}`q` of the
+maximal atlas flattens {lean}`s` onto a closed subspace {lean}`L` near a point {lean}`y` of
+{lean}`s`, then the span of the tangent cone of {lean}`s` at {lean}`y` is the preimage of {lean}`L`
+under the differential of {lean}`q` at {lean}`y`; the tangent cone is already this subspace. -/
 theorem IsSliceChart.span_mtangentConeAt_eq_comap (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
     (hL : IsClosed (L : Set E)) (hy : y ∈ q.source) (hys : y ∈ s) :
@@ -539,8 +557,9 @@ theorem IsSliceChart.span_mtangentConeAt_eq_comap (hn : n ≠ 0)
     ← A.injective.preimage_image (mtangentConeAt 𝓘(𝕜, E) s y), himg]
   exact Submodule.span_eq (L.comap ((A : E →L[𝕜] E) : E →ₗ[𝕜] E))
 
-/-- If a chart `q` of the maximal atlas flattens `s` onto a closed subspace `L` near a point `y` of
-`s`, then the differential of `q` at `y` carries the tangent space of `s` at `y` into `L`. -/
+/-- If a chart {lean}`q` of the maximal atlas flattens {lean}`s` onto a closed subspace {lean}`L`
+near a point {lean}`y` of {lean}`s`, then the differential of {lean}`q` at {lean}`y` carries the
+tangent space of {lean}`s` at {lean}`y` into {lean}`L`. -/
 theorem IsSliceChart.mfderiv_mem_of_mem_span (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
     (hL : IsClosed (L : Set E)) (hy : y ∈ q.source) (hys : y ∈ s) {τ : TangentSpace 𝓘(𝕜, E) y}
@@ -549,10 +568,11 @@ theorem IsSliceChart.mfderiv_mem_of_mem_span (hn : n ≠ 0)
   rw [hs.span_mtangentConeAt_eq_comap hn hq hL hy hys] at hτ
   exact (Submodule.mem_comap (p := L) (f := (mfderiv 𝓘(𝕜, E) 𝓘(𝕜, E) q y).toLinearMap)).1 hτ
 
-/-- **Sets flattened by one chart onto spanning subspaces are transverse.** If a single chart `q`
-of the maximal atlas flattens `s₁` onto a closed subspace `L₁` and `s₂` onto a closed subspace
-`L₂` near a common point `y`, and `L₁` and `L₂` span the model space, then the tangent spaces of
-`s₁` and `s₂` at `y` span the model space. -/
+/-- *Sets flattened by one chart onto spanning subspaces are transverse.* If a single chart
+{lean}`q` of the maximal atlas flattens {lean}`s₁` onto a closed subspace {lean}`L₁` and {lean}`s₂`
+onto a closed subspace {lean}`L₂` near a common point {lean}`y`, and {lean}`L₁` and {lean}`L₂` span
+the model space, then the tangent spaces of {lean}`s₁` and {lean}`s₂` at {lean}`y` span the model
+space. -/
 theorem IsSliceChart.span_mtangentConeAt_sup_eq_top (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) {L₁ L₂ : Submodule 𝕜 E} {s₁ s₂ : Set M}
     (h₁ : IsSliceChart q (L₁ : Set E) s₁) (h₂ : IsSliceChart q (L₂ : Set E) s₂)
@@ -588,11 +608,12 @@ variable {𝕜 E M : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace �
   [IsManifold 𝓘(𝕜, E) n M] {q₁ q₂ : OpenPartialHomeomorph M E} {L₁ L₂ : Submodule 𝕜 E}
   {s₁ s₂ : Set M} {y : M}
 
-/-- **A transverse intersection of embedded submanifolds is an embedded submanifold.** Let charts
-`q₁` and `q₂` of the maximal atlas flatten `s₁` and `s₂` onto linear subspaces near a common point
-`y`. If the tangent spaces of `s₁` and `s₂` at `y` span the model space, then a chart of the maximal
-atlas flattens `s₁ ∩ s₂` near `y` onto the intersection of those tangent spaces. The model
-subspaces and the intersection of the tangent spaces must be complemented. -/
+/-- *A transverse intersection of embedded submanifolds is an embedded submanifold.* Let charts
+{lean}`q₁` and {lean}`q₂` of the maximal atlas flatten {lean}`s₁` and {lean}`s₂` onto linear
+subspaces near a common point {lean}`y`. If the tangent spaces of {lean}`s₁` and {lean}`s₂` at
+{lean}`y` span the model space, then a chart of the maximal atlas flattens $`s_1 \cap s_2` near
+{lean}`y` onto the intersection of those tangent spaces. The model subspaces and the intersection of
+the tangent spaces must be complemented. -/
 theorem exists_isSliceChart_inter_of_span_mtangentConeAt_sup_eq_top (hn : n ≠ 0)
     (hq₁ : q₁ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (hq₂ : q₂ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
@@ -648,8 +669,8 @@ theorem mtangentConeAt_inter_of_span_mtangentConeAt_sup_eq_top (hn : n ≠ 0)
     hL₁ hL₂ hI
 
 /-- Under the hypotheses of
-`TauCeti.exists_isSliceChart_inter_of_span_mtangentConeAt_sup_eq_top`, the tangent space of
-`s₁ ∩ s₂`, expressed as the span of its tangent cone, is the intersection of their tangent
+{name}`TauCeti.exists_isSliceChart_inter_of_span_mtangentConeAt_sup_eq_top`, the tangent space of
+$`s_1 \cap s_2`, expressed as the span of its tangent cone, is the intersection of their tangent
 spaces. -/
 theorem span_mtangentConeAt_inter_of_span_mtangentConeAt_sup_eq_top (hn : n ≠ 0)
     (hq₁ : q₁ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
@@ -672,10 +693,10 @@ theorem span_mtangentConeAt_inter_of_span_mtangentConeAt_sup_eq_top (hn : n ≠ 
     ((hcs₂ _ (OpenPartialHomeomorph.map_source _ hy₂')).differentiableAt hn) htr
     hL₁ hL₂ hI
 
-/-- **A transverse intersection in finite dimension.** In a finite-dimensional model, where every
-subspace is complemented, two sets flattened near `y` by charts of the maximal atlas, with tangent
-spaces spanning the model space, meet in a set flattened near `y` by a chart of the maximal atlas
-onto the intersection of their tangent spaces, which is its tangent space. -/
+/-- *A transverse intersection in finite dimension.* In a finite-dimensional model, where every
+subspace is complemented, two sets flattened near {lean}`y` by charts of the maximal atlas, with
+tangent spaces spanning the model space, meet in a set flattened near {lean}`y` by a chart of the
+maximal atlas onto the intersection of their tangent spaces, which is its tangent space. -/
 theorem exists_isSliceChart_inter_and_span_mtangentConeAt_inter_eq [FiniteDimensional 𝕜 E]
     (hn : n ≠ 0) (hq₁ : q₁ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (hq₂ : q₂ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
@@ -706,10 +727,10 @@ variable {𝕜 E F M : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 
   [ChartedSpace E M] {n : ℕ∞ω} [IsManifold 𝓘(𝕜, E) n M] {q : OpenPartialHomeomorph M E}
   {L : Submodule 𝕜 E} {s : Set M} {y : M} {g : M → F} {c : F} {U : Set M}
 
-/-- A `C^n` map `g` with `g y = c`, read in the preferred chart at `y`: the coordinate expression
-of `g - c` is `C^n` on an open neighbourhood of the image of `y`, vanishes there, has strict
-derivative the differential of `g` at `y`, and its zero set is the chart image of the level
-`g⁻¹ {c}`. -/
+/-- A $`C^n` map {lean}`g` with {lean}`g y = c`, read in the preferred chart at {lean}`y`: the
+coordinate expression of $`g - c` is $`C^n` on an open neighbourhood of the image of {lean}`y`,
+vanishes there, has strict derivative the differential of {lean}`g` at {lean}`y`, and its zero set
+is the chart image of the level $`g^{-1}(\{c\})`. -/
 private theorem level_chartAt_symm (hn : n ≠ 0) (hU : IsOpen U) (hyU : y ∈ U)
     (hg : ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, F) n g U) (hgy : g y = c) :
     HasStrictFDerivAt (fun z ↦ g ((chartAt E y).symm z) - c) (mvfderiv 𝓘(𝕜, E) g y)
@@ -739,12 +760,13 @@ private theorem level_chartAt_symm (hn : n ≠ 0) (hU : IsOpen U) (hyU : y ∈ U
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- **Cutting by a transverse regular level set.** Let a chart `q` of the maximal atlas flatten
-`s` onto a linear subspace near a point `y`, and let `g : M → F` be `C^n` (`n ≠ 0`) near
-`y`, with `g y = c` and surjective differential at `y`. If the tangent space of `s` at `y` and the
-kernel of the differential of `g` at `y` span the model space, then a chart of the maximal atlas
-flattens `s ∩ g⁻¹ {c}` near `y` onto the intersection of the tangent space of `s` with that
-kernel. The model subspace, the kernel and that intersection must be complemented. -/
+/-- *Cutting by a transverse regular level set.* Let a chart {lean}`q` of the maximal atlas flatten
+{lean}`s` onto a linear subspace near a point {lean}`y`, and let $`g : M \to F` be $`C^n`
+($`n \ne 0`) near {lean}`y`, with {lean}`g y = c` and surjective differential at {lean}`y`. If the
+tangent space of {lean}`s` at {lean}`y` and the kernel of the differential of {lean}`g` at {lean}`y`
+span the model space, then a chart of the maximal atlas flattens $`s \cap g^{-1}(\{c\})` near
+{lean}`y` onto the intersection of the tangent space of {lean}`s` with that kernel. The model
+subspace, the kernel and that intersection must be complemented. -/
 theorem exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
     (hy : y ∈ q.source) (hU : IsOpen U) (hyU : y ∈ U)
@@ -774,10 +796,10 @@ theorem exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top
   rw [hpre] at hz'
   exact hz'.trans (isSliceChart_iff.1 he _ hz.2)
 
-/-- **The tangent cone of a cut by a transverse regular level set.** Under the hypotheses of
-`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`, the tangent
-cone of `s ∩ g⁻¹ {c}` at `y` is the intersection of the tangent space of `s` at `y` with the
-kernel of the differential of `g` at `y`. -/
+/-- *The tangent cone of a cut by a transverse regular level set.* Under the hypotheses of
+{name}`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`, the
+tangent cone of $`s \cap g^{-1}(\{c\})` at {lean}`y` is the intersection of the tangent space of
+{lean}`s` at {lean}`y` with the kernel of the differential of {lean}`g` at {lean}`y`. -/
 theorem mtangentConeAt_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
     (hy : y ∈ q.source) (hys : y ∈ s) (hU : IsOpen U) (hyU : y ∈ U)
@@ -798,10 +820,11 @@ theorem mtangentConeAt_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top (hn 
     ((hcs _ (OpenPartialHomeomorph.map_source _ hy')).differentiableAt hn) hG hg' hGy hU' hyU' hC
     htr hL hker hI
 
-/-- **The tangent space of a cut by a transverse regular level set.** Under the hypotheses of
-`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`, the tangent
-space of `s ∩ g⁻¹ {c}` at `y`, expressed as the span of its tangent cone, is the intersection of
-the tangent space of `s` at `y` with the kernel of the differential of `g` at `y`. -/
+/-- *The tangent space of a cut by a transverse regular level set.* Under the hypotheses of
+{name}`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`, the
+tangent space of $`s \cap g^{-1}(\{c\})` at {lean}`y`, expressed as the span of its tangent cone, is
+the intersection of the tangent space of {lean}`s` at {lean}`y` with the kernel of the differential
+of {lean}`g` at {lean}`y`. -/
 theorem span_mtangentConeAt_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
     (hy : y ∈ q.source) (hU : IsOpen U) (hyU : y ∈ U)
@@ -821,12 +844,13 @@ theorem span_mtangentConeAt_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top
     ((hcs _ (OpenPartialHomeomorph.map_source _ hy')).differentiableAt hn) hG hg' hGy hU' hyU' hC
     htr hL hker hI
 
-/-- **A regular zero set read in a chart.** Let `χ` be the extended chart at `y`, and `G` a `C^n`
-map (`n ≠ 0`) on an open set `V ∋ χ y` with `G (χ y) = 0` and surjective derivative `T` at `χ y`,
-whose kernel is complemented. Then the points `y'` of `U = χ.source ∩ χ⁻¹ V` with `G (χ y') = 0`
-are flattened near `y` by a chart of the maximal atlas onto `ker T`, which is the span of their
-tangent cone at `y`. This is the case of an open set of
-`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`. -/
+/-- *A regular zero set read in a chart.* Let $`\chi` be the extended chart at {lean}`y`, and
+{lean}`G` a $`C^n` map ($`n \ne 0`) on an open set $`V \ni \chi y` with $`G(\chi(y)) = 0` and
+surjective derivative {lean}`T` at $`\chi y`, whose kernel is complemented. Then the points $`y'` of
+$`U = \operatorname{source}(\chi) \cap \chi^{-1}(V)` with $`G(\chi(y')) = 0` are flattened near
+{lean}`y` by a chart of the maximal atlas onto $`\ker T`, which is the span of their tangent cone at
+{lean}`y`. This is the case of an open set of
+{name}`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`. -/
 theorem exists_isSliceChart_chart_inter_preimage_zero (hn : n ≠ 0) {V : Set E} (hV : IsOpen V)
     (hyV : extChartAt 𝓘(𝕜, E) y y ∈ V) {G : E → F} (hG : ContDiffOn 𝕜 n G V) {T : E →L[𝕜] F}
     (hT : HasFDerivAt G T (extChartAt 𝓘(𝕜, E) y y)) (hG0 : G (extChartAt 𝓘(𝕜, E) y y) = 0)
@@ -886,9 +910,9 @@ variable {𝕜 E M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [TopologicalSpace M] [ChartedSpace E M] {n : ℕ∞ω}
   {p : OpenPartialHomeomorph M E} {s₁ s₂ : Set M} {y : M}
 
-/-- **Transversality read in a chart.** If the tangent spaces of `s₁` and `s₂` at `y` span the
-model space, then so do the tangent spaces, at the image of `y`, of their images in any chart `p`
-of the maximal atlas around `y`. -/
+/-- *Transversality read in a chart.* If the tangent spaces of {lean}`s₁` and {lean}`s₂` at
+{lean}`y` span the model space, then so do the tangent spaces, at the image of {lean}`y`, of their
+images in any chart {lean}`p` of the maximal atlas around {lean}`y`. -/
 theorem span_tangentConeAt_sup_eq_top_of_span_mtangentConeAt_sup_eq_top (hn : n ≠ 0)
     (hp : p ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hy : y ∈ p.source)
     (htr : Submodule.span 𝕜 (mtangentConeAt 𝓘(𝕜, E) s₁ y) ⊔
@@ -915,9 +939,9 @@ variable {𝕜 E G M : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 
   {L : Submodule 𝕜 E} {s₁ s₂ : Set M} {y : M}
 
 omit [FiniteDimensional 𝕜 G] in
-/-- Transversality of `s₁` to a set `s₂` which is, near `y`, the kernel of `π ∘ p` for a chart `p`
-of the maximal atlas, read in `p`: the tangent space of the image of `s₁` and the kernel of `π`
-span the model space. -/
+/-- Transversality of {lean}`s₁` to a set {lean}`s₂` which is, near {lean}`y`, the kernel of
+$`\pi \circ p` for a chart {lean}`p` of the maximal atlas, read in {lean}`p`: the tangent space of
+the image of {lean}`s₁` and the kernel of {lean}`π` span the model space. -/
 theorem span_tangentConeAt_sup_ker_eq_top_of_span_mtangentConeAt_sup_eq_top (hn : n ≠ 0)
     (hp : p ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hyp : y ∈ p.source) {π : E →L[𝕜] G}
     (hs₂ : ∀ᶠ z in 𝓝 y, z ∈ s₂ ↔ π (p z) = 0) (hys₂ : y ∈ s₂)
@@ -938,13 +962,14 @@ theorem span_tangentConeAt_sup_ker_eq_top_of_span_mtangentConeAt_sup_eq_top (hn 
   have htr' := span_tangentConeAt_sup_eq_top_of_span_mtangentConeAt_sup_eq_top hn hp hyp htr
   rwa [hker, Submodule.span_eq] at htr'
 
-/-- **A transverse disc in a flattened set.** Let a chart `q` of the maximal atlas flatten `s₁` onto
-a closed subspace near a point `y` of `s₁`, and let `s₂` be, near `y`, the set where `π ∘ p`
-vanishes, for a chart `p` of the maximal atlas around `y` and a continuous linear surjection `π`
-onto a finite-dimensional space. If `s₁` and `s₂` meet transversally at `y`, then `s₁` contains a
-disc through `y` that `π ∘ p` sees as a chart: a map `ψ` into the model with `ψ 0 = p y`, strictly
-differentiable at `0` with derivative `ψ'` such that `π ∘ ψ' = id`, whose values near `0` lie in
-the target of `p` and are sent by `p⁻¹` into `s₁`. -/
+/-- *A transverse disc in a flattened set.* Let a chart {lean}`q` of the maximal atlas flatten
+{lean}`s₁` onto a closed subspace near a point {lean}`y` of {lean}`s₁`, and let {lean}`s₂` be, near
+{lean}`y`, the set where $`\pi \circ p` vanishes, for a chart {lean}`p` of the maximal atlas around
+{lean}`y` and a continuous linear surjection {lean}`π` onto a finite-dimensional space. If
+{lean}`s₁` and {lean}`s₂` meet transversally at {lean}`y`, then {lean}`s₁` contains a disc through
+{lean}`y` that $`\pi \circ p` sees as a chart: a map $`\psi` into the model with $`\psi 0 = p y`,
+strictly differentiable at $`0` with derivative $`\psi'` such that $`\pi \circ \psi' = id`, whose
+values near $`0` lie in the target of {lean}`p` and are sent by $`p^{-1}` into {lean}`s₁`. -/
 theorem exists_hasStrictFDerivAt_comp_eq_id_of_span_mtangentConeAt_sup_eq_top (hn : n ≠ 0)
     (hp : p ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (hs₁ : IsSliceChart q (L : Set E) s₁) (hL : IsClosed (L : Set E)) (hyp : y ∈ p.source)
@@ -967,13 +992,14 @@ theorem exists_hasStrictFDerivAt_comp_eq_id_of_span_mtangentConeAt_sup_eq_top (h
     hψ.continuousAt.preimage_mem_nhds (hψ0 ▸ p.open_target.mem_nhds hyt)
   exact ⟨ψ, ψ', hψ, hπψ, hψ0, ht.and hψs⟩
 
-/-- **A flattened set of complementary dimension is locally a Lipschitz graph.** Let a chart `q`
-of the maximal atlas flatten `s₁` onto a closed finite-dimensional subspace `L` near a point `y`
-of `s₁`, and let `s₂` be, near `y`, the set where `π ∘ p` vanishes, for a chart `p` of the maximal
-atlas around `y` and a continuous linear surjection `π` onto a finite-dimensional space `G`. If
-`s₁` and `s₂` meet transversally at `y` and `dim L ≤ dim G`, so that their dimensions are
-complementary, then near `y` the points of `s₁` are determined by their images under `π ∘ p`, in a
-Lipschitz way: `‖p w - p w'‖ ≤ K ‖π (p w) - π (p w')‖`. -/
+/-- *A flattened set of complementary dimension is locally a Lipschitz graph.* Let a chart {lean}`q`
+of the maximal atlas flatten {lean}`s₁` onto a closed finite-dimensional subspace {lean}`L` near a
+point {lean}`y` of {lean}`s₁`, and let {lean}`s₂` be, near {lean}`y`, the set where $`\pi \circ p`
+vanishes, for a chart {lean}`p` of the maximal atlas around {lean}`y` and a continuous linear
+surjection {lean}`π` onto a finite-dimensional space {lean}`G`. If {lean}`s₁` and {lean}`s₂` meet
+transversally at {lean}`y` and $`\dim L \le \dim G`, so that their dimensions are complementary,
+then near {lean}`y` the points of {lean}`s₁` are determined by their images under $`\pi \circ p`, in
+a Lipschitz way: $`\|p w - p w'\| \le K \|\pi (p w) - \pi (p w')\|`. -/
 theorem exists_forall_norm_sub_le_mul_norm_sub_of_span_mtangentConeAt_sup_eq_top
     [FiniteDimensional 𝕜 L] (hn : n ≠ 0) (hp : p ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs₁ : IsSliceChart q (L : Set E) s₁)

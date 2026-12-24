@@ -12,45 +12,51 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence of the Weyl tensor
 
 For a metric-compatible torsion-free connection on the tangent bundle of a Riemannian manifold of
-dimension `n ≠ 2`, the divergence of the Weyl tensor is a multiple of the Cotton tensor:
+dimension $`n \ne 2`, the divergence of the Weyl tensor is a multiple of the Cotton tensor:
 
-`∑ᵢ (∇_{eᵢ} W)(eᵢ, u, v, w) = (n - 3) C(u, v, w)`
+$`\sum_i (\nabla_{e_i} W)(e_i, u, v, w) = (n - 3) C(u, v, w)`
 
-in any orthonormal basis `eᵢ`, where `C(u, v, w) = (∇_w P)(u, v) - (∇_v P)(u, w)` and `P` is the
-Schouten tensor. In dimension `3` the left side vanishes because `W` does, while `C` is the
-obstruction to local conformal flatness; in dimension at least `4` a metric with vanishing Weyl
-tensor therefore has vanishing Cotton tensor, which is the integrability condition behind the
+in any orthonormal basis $`e_i`, where $`C(u, v, w) = (\nabla_w P)(u, v) - (\nabla_v P)(u, w)` and
+$`P` is the Schouten tensor. In dimension $`3` the left side vanishes because $`W` does, while $`C`
+is the obstruction to local conformal flatness; in dimension at least $`4` a metric with vanishing
+Weyl tensor therefore has vanishing Cotton tensor, which is the integrability condition behind the
 Weyl–Schouten theorem.
 
-The covariant derivative of `W = Rm - P ⊙ g` is `∇_d W = ∇_d Rm - (∇_d P) ⊙ g`, because the metric
-is parallel. We define it by this formula (`CovariantDerivative.derivWeylTensor`) and show that it
+The covariant derivative of $`W = \operatorname{Rm} - P \odot g` is
+$`\nabla_d W = \nabla_d \operatorname{Rm} - (\nabla_d P) \odot g`, because the metric is parallel.
+We define it by this formula ({forward}`CovariantDerivative.derivWeylTensor`) and show that it
 satisfies the Leibniz rule characterizing the covariant derivative of a tensor
-(`CovariantDerivative.IsMetricCompatible.derivWeylTensor_eq_mvfderiv_sub`). The divergence of `Rm`
-is the antisymmetrized derivative of Ricci curvature by the contracted second Bianchi identity, and
-the divergence of `(∇P) ⊙ g` involves the divergence of `P`, which the twice contracted Bianchi
-identity `2 div Ric = d Scal` identifies with `d (tr_g P)`. The difference is `(n - 3) C`.
+({forward}`CovariantDerivative.IsMetricCompatible.derivWeylTensor_eq_mvfderiv_sub`). The divergence
+of $`\operatorname{Rm}` is the antisymmetrized derivative of Ricci curvature by the contracted
+second Bianchi identity, and the divergence of $`(\nabla P) \odot g` involves the divergence of
+$`P`, which the twice contracted Bianchi identity
+$`2 \operatorname{div} \operatorname{Ric} = d \operatorname{Scal}` identifies with $`d(tr_g P)`. The
+difference is $`(n - 3) C`.
 
 ## Main declarations
 
-* `CovariantDerivative.derivWeylTensor`: the covariant derivative of the Weyl tensor, with
-  `CovariantDerivative.IsMetricCompatible.derivWeylTensor_eq_mvfderiv_sub` its Leibniz rule on
-  smooth vector fields.
-* `CovariantDerivative.IsMetricCompatible.sum_derivWeylTensor_self_eq_mul_cottonTensor`:
-  `div W = (n - 3) C`.
-* `CovariantDerivative.IsMetricCompatible.cottonTensor_eq_zero_of_eventually_weylTensor_eq_zero`:
-  away from dimensions `2` and `3`, vanishing Weyl tensor near a point forces vanishing Cotton
+* {forward}`CovariantDerivative.derivWeylTensor`: the covariant derivative of the Weyl tensor, with
+  {forward}`CovariantDerivative.IsMetricCompatible.derivWeylTensor_eq_mvfderiv_sub` its Leibniz rule
+  on smooth vector fields.
+* {forward}`CovariantDerivative.IsMetricCompatible.sum_derivWeylTensor_self_eq_mul_cottonTensor`:
+  $`\operatorname{div}(W) = (n - 3)(C)`.
+* {forward}`CovariantDerivative.IsMetricCompatible.cottonTensor_eq_zero_of_eventually_weylTensor_eq_zero`:
+  away from dimensions $`2` and $`3`, vanishing Weyl tensor near a point forces vanishing Cotton
   tensor at that point.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G (the Cotton tensor and the
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G (the Cotton tensor and the
   divergence of the Weyl tensor).
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Section 2.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Section 2.
 -/
 
 public section
@@ -73,12 +79,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
-/-- The covariant derivative of the Weyl tensor along `d`,
-`cov.derivWeylTensor x d u v w z = (∇_d W)(u, v, w, z)`, defined as
-`⟨(∇_d R)(u, v)w, z⟩ - ((∇_d P) ⊙ g)(u, v, w, z)` with `P` the Schouten tensor. For a
-metric-compatible connection the metric is parallel, so this is the covariant derivative of
-`W = Rm - P ⊙ g`; on smooth vector fields it is given by the Leibniz rule
-`CovariantDerivative.IsMetricCompatible.derivWeylTensor_eq_mvfderiv_sub`. -/
+/-- The covariant derivative of the Weyl tensor along {lean}`d`,
+$`\operatorname{derivWeylTensor}(x, d, u, v, w, z) = (\nabla_d W)(u, v, w, z)`, defined as
+$`\langle (\nabla_d R)(u, v)w, z \rangle - ((\nabla_d P) \odot g)(u, v, w, z)` with $`P` the
+Schouten tensor. For a metric-compatible connection the metric is parallel, so this is the covariant
+derivative of $`W = \operatorname{Rm} - P \odot g`; on smooth vector fields it is given by the
+Leibniz rule {forward}`CovariantDerivative.IsMetricCompatible.derivWeylTensor_eq_mvfderiv_sub`. -/
 def derivWeylTensor (x : M) (d : TangentSpace I x) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ]
       TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
@@ -94,7 +100,8 @@ def derivWeylTensor (x : M) (d : TangentSpace I x) :
     (fun c u v ↦ by ext w z; simp; ring)
 
 /-- Evaluation of the covariant derivative of the Weyl tensor:
-`(∇_d W)(u, v, w, z) = ⟨(∇_d R)(u, v)w, z⟩ - ((∇_d P) ⊙ g)(u, v, w, z)`. -/
+$`(\nabla_d W)(u, v, w, z) = \langle (\nabla_d R)(u, v)w, z \rangle - ((\nabla_d P) \odot g)(u, v, w, z)`.
+-/
 @[simp]
 theorem derivWeylTensor_apply (x : M) (d u v w z : TangentSpace I x) :
     cov.derivWeylTensor x d u v w z =
@@ -107,7 +114,7 @@ theorem derivWeylTensor_apply (x : M) (d u v w z : TangentSpace I x) :
 
 variable [IsContMDiffRiemannianBundle I ∞ E (TangentSpace I : M → Type _)] {cov}
 
-/-- The product rule for `P(A, B) ⟨C, D⟩` with a metric-compatible connection. -/
+/-- The product rule for $`P(A, B) \langle C, D\rangle` with a metric-compatible connection. -/
 private theorem IsMetricCompatible.mvfderiv_schoutenTensor_mul_inner
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov)
@@ -127,10 +134,9 @@ private theorem IsMetricCompatible.mvfderiv_schoutenTensor_mul_inner
     cov.derivSchoutenTensor_apply hA hB]
   ring
 
-/-- **The Leibniz rule for `∇W`.** For a metric-compatible connection and smooth vector fields,
-`(∇_d W)(U, V, W, Z) = d (W(U, V, W, Z)) - W(∇_d U, V, W, Z) - W(U, ∇_d V, W, Z) -
-W(U, V, ∇_d W, Z) - W(U, V, W, ∇_d Z)`. This characterizes `derivWeylTensor` as the covariant
-derivative of the Weyl tensor. -/
+/-- *The Leibniz rule for $`\nabla W`.* For a metric-compatible connection and smooth vector fields,
+$`(\nabla_d W)(U, V, W, Z) = d(W(U, V, W, Z)) - W(\nabla_d U, V, W, Z) - W(U, \nabla_d V, W, Z) - W(U, V, \nabla_d W, Z) - W(U, V, W, \nabla_d Z)`.
+This characterizes {name}`derivWeylTensor` as the covariant derivative of the Weyl tensor. -/
 theorem IsMetricCompatible.derivWeylTensor_eq_mvfderiv_sub
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov)
@@ -179,9 +185,9 @@ theorem IsMetricCompatible.derivWeylTensor_eq_mvfderiv_sub
     innerₗ_apply_apply, hR]
   ring
 
-/-- **The divergence of the Weyl tensor.** For a metric-compatible torsion-free connection in
-dimension `n ≠ 2`, `∑ᵢ (∇_{eᵢ} W)(eᵢ, u, v, w) = (n - 3) C(u, v, w)` in any orthonormal basis,
-where `C` is the Cotton tensor. -/
+/-- *The divergence of the Weyl tensor.* For a metric-compatible torsion-free connection in
+dimension $`n \ne 2`, $`\sum_i (\nabla_{e_i} W)(e_i, u, v, w) = (n - 3) C(u, v, w)` in any
+orthonormal basis, where $`C` is the Cotton tensor. -/
 theorem IsMetricCompatible.sum_derivWeylTensor_self_eq_mul_cottonTensor {ι : Type*} [Fintype ι]
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov) (ht : cov.torsion = 0)
@@ -233,8 +239,8 @@ theorem IsMetricCompatible.derivWeylTensor_eq_zero_of_eventually_weylTensor_eq_z
   rw [hcov.derivWeylTensor_eq_mvfderiv_sub hU hV hW hZ, hz.mvfderiv_eq, h.self_of_nhds]
   simp
 
-/-- In dimensions other than `2` and `3`, vanishing Weyl tensor near a point forces vanishing
-Cotton tensor at the point, by `div W = (dim M - 3) C`. -/
+/-- In dimensions other than $`2` and $`3`, vanishing Weyl tensor near a point forces vanishing
+Cotton tensor at the point, by $`\operatorname{div}(W) = (\dim M - 3)(C)`. -/
 theorem IsMetricCompatible.cottonTensor_eq_zero_of_eventually_weylTensor_eq_zero
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov) (ht : cov.torsion = 0)

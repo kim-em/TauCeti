@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Gram.Pair
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sectional curvature
 
 For a metric-compatible connection, the sectional curvature of the tangent plane spanned by
-linearly independent vectors `u, v` is
+linearly independent vectors $`u, v` is
 
-`<R(u, v)v, u> / det(Gram(u, v))`.
+$`\frac{\langle R(u, v)v, u\rangle}{\det(\operatorname{Gram}(u, v))}`.
 
 This file defines that quotient for a smooth metric-compatible connection on a Riemannian tangent
 bundle and packages the pointwise and global constant-sectional-curvature predicates.  The
@@ -23,31 +26,32 @@ predicates quantify only over linearly independent pairs, where the Gram determi
 positive.  Metric compatibility supplies the curvature symmetries that make the quotient
 independent of the chosen basis of the tangent plane; no torsion-free hypothesis is needed.
 
-The constant-curvature tensor `R(w, u)v = κ * (<u, v> * w - <w, v> * u)` has sectional
-curvature `κ`, fixing the sign convention and providing the form used to state constant negative
-curvature.
+The constant-curvature tensor $`R(w, u)v = \kappa (\langle u, v\rangle w - \langle w, v\rangle u)`
+has sectional curvature $`\kappa`, fixing the sign convention and providing the form used to state
+constant negative curvature.
 
-The definition and convention follow J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed.,
+The definition and convention follow J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed.,
 Springer GTM 176 (2018), Chapter 8, pp. 250–254 (Proposition 8.36).  The curvature convention is
-`R(X,Y)Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X,Y] Z`.
+$`R(X,Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X,Y]} Z`.
 
 ## Main definitions
 
-* `CovariantDerivative.sectionalCurvature`: sectional curvature evaluated on two spanning vectors.
-* `CovariantDerivative.HasSectionalCurvatureAt`: every tangent two-plane at a point has a given
-  sectional curvature.
-* `CovariantDerivative.HasConstantSectionalCurvature`: every tangent two-plane at every point has
-  the same sectional curvature.
+* {forward}`CovariantDerivative.sectionalCurvature`: sectional curvature evaluated on two spanning
+  vectors.
+* {forward}`CovariantDerivative.HasSectionalCurvatureAt`: every tangent two-plane at a point has a
+  given sectional curvature.
+* {forward}`CovariantDerivative.HasConstantSectionalCurvature`: every tangent two-plane at every
+  point has the same sectional curvature.
 
 ## Main results
 
-* `CovariantDerivative.hasSectionalCurvatureAt_of_finrank_le_one` and
-  `CovariantDerivative.HasSectionalCurvatureAt.eq_of_one_lt_finrank`: in dimension at most one
-  every `k` is a sectional curvature, since there are no tangent two-planes; from dimension two on
-  the sectional curvature at a point is unique.
-* `CovariantDerivative.forall_sectionalCurvature_le_fixed_iff` and
-  `CovariantDerivative.forall_le_sectionalCurvature_fixed_iff`: an upper or lower sectional bound
-  on the two-planes containing a fixed vector is equivalent to the corresponding bound on all
+* {forward}`CovariantDerivative.hasSectionalCurvatureAt_of_finrank_le_one` and
+  {forward}`CovariantDerivative.HasSectionalCurvatureAt.eq_of_one_lt_finrank`: in dimension at most
+  one every $`k` is a sectional curvature, since there are no tangent two-planes; from dimension two
+  on the sectional curvature at a point is unique.
+* {forward}`CovariantDerivative.forall_sectionalCurvature_le_fixed_iff` and
+  {forward}`CovariantDerivative.forall_le_sectionalCurvature_fixed_iff`: an upper or lower sectional
+  bound on the two-planes containing a fixed vector is equivalent to the corresponding bound on all
   curvature numerators with that vector in the second slot, the interface for radial curvature
   bounds.
 -/
@@ -73,8 +77,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
-/-- The sectional curvature evaluated on the tangent vectors `u` and `v`:
-`<R(u,v)v,u> / det(Gram(u,v))`.
+/-- The sectional curvature evaluated on the tangent vectors {lean}`u` and {lean}`v`:
+$`\frac{\langle R(u,v)v,u\rangle}{\det(\operatorname{Gram}(u,v))}`.
 
 Its geometric use is on linearly independent vectors.  Defining the quotient on all pairs makes
 it an ordinary real-valued function; the constant-curvature predicates below impose linear
@@ -93,7 +97,7 @@ theorem sectionalCurvature_apply (hcov : CovariantDerivative.IsMetricCompatible
       inner ℝ (curvature x u v v) u / (Matrix.gram ℝ ![u, v]).det :=
   (rfl)
 
-/-- On an orthonormal pair, sectional curvature is just `<R(u,v)v,u>`. -/
+/-- On an orthonormal pair, sectional curvature is just $`\langle R(u,v)v,u\rangle`. -/
 theorem sectionalCurvature_eq_of_orthonormal (hcov : CovariantDerivative.IsMetricCompatible
     (V := fun x : M ↦ TangentSpace I x) cov)
     (x : M) (u v : TangentSpace I x)
@@ -211,8 +215,8 @@ theorem forall_le_sectionalCurvature_fixed_iff (hcov : CovariantDerivative.IsMet
   · rw [sectionalCurvature_apply]
     exact (le_div_iff₀ (Matrix.posDef_gram_of_linearIndependent huv).det_pos).2 (h u)
 
-/-- A connection has sectional curvature `k` at `x` when every tangent two-plane at `x` has
-sectional curvature `k`. -/
+/-- A connection has sectional curvature {lean}`k` at {lean}`x` when every tangent two-plane at
+{lean}`x` has sectional curvature {lean}`k`. -/
 def HasSectionalCurvatureAt (hcov : CovariantDerivative.IsMetricCompatible
     (V := fun x : M ↦ TangentSpace I x) cov) (x : M) (k : ℝ) : Prop :=
   ∀ (u v : TangentSpace I x), LinearIndependent ℝ ![u, v] →
@@ -235,7 +239,7 @@ theorem HasSectionalCurvatureAt.sectionalCurvature_eq
     (huv : LinearIndependent ℝ ![u, v]) : cov.sectionalCurvature hcov x u v = k :=
   h u v huv
 
-/-- In dimension at most one there are no tangent two-planes, so every `k` is the sectional
+/-- In dimension at most one there are no tangent two-planes, so every {lean}`k` is the sectional
 curvature at every point. -/
 theorem hasSectionalCurvatureAt_of_finrank_le_one (hcov : CovariantDerivative.IsMetricCompatible
     (V := fun x : M ↦ TangentSpace I x) cov) (x : M) (k : ℝ)
@@ -258,8 +262,8 @@ theorem HasSectionalCurvatureAt.eq_of_one_lt_finrank
   obtain ⟨v, huv⟩ := exists_linearIndependent_pair_of_one_lt_finrank hn hu
   rw [← h.sectionalCurvature_eq u v huv, h'.sectionalCurvature_eq u v huv]
 
-/-- A connection has constant sectional curvature `k` when it has sectional curvature `k` at
-every point. -/
+/-- A connection has constant sectional curvature {lean}`k` when it has sectional curvature
+{lean}`k` at every point. -/
 def HasConstantSectionalCurvature (hcov : CovariantDerivative.IsMetricCompatible
     (V := fun x : M ↦ TangentSpace I x) cov) (k : ℝ) : Prop :=
   ∀ x : M, cov.HasSectionalCurvatureAt hcov x k
@@ -280,8 +284,8 @@ theorem HasConstantSectionalCurvature.hasSectionalCurvatureAt
     cov.HasSectionalCurvatureAt hcov x k :=
   h x
 
-/-- The algebraic constant-curvature tensor with parameter `k` has sectional curvature `k` on
-every tangent two-plane at the point. -/
+/-- The algebraic constant-curvature tensor with parameter {lean}`k` has sectional curvature
+{lean}`k` on every tangent two-plane at the point. -/
 theorem hasSectionalCurvatureAt_of_curvatureTensor_eq_smul_inner_sub
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun x : M ↦ TangentSpace I x) cov) (x : M) (k : ℝ)

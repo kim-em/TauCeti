@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Geodesic
 import TauCeti.Analysis.ODE.SecondOrder.Reparametrization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pregeodesics of a connection
 
-A *pregeodesic* of a connection `∇` on the tangent bundle is a `C²` curve with nowhere-vanishing
-velocity whose covariant acceleration is a multiple of its velocity, `D_t γ' = f γ'`, with `f`
-continuous.  On an open parameter interval its image is that of a geodesic: a change of parameter
-`φ` turns it into one.  By the chain rule for the covariant acceleration,
+A _pregeodesic_ of a connection $`\nabla` on the tangent bundle is a $`C^2` curve with
+nowhere-vanishing velocity whose covariant acceleration is a multiple of its velocity,
+$`D_t \gamma' = f \gamma'`, with $`f` continuous. On an open parameter interval its image is that of
+a geodesic: a change of parameter $`\varphi` turns it into one. By the chain rule for the covariant
+acceleration,
 
-`D_t (γ ∘ φ)' = (φ'' + f(φ) φ'²) γ'(φ)`,
+$`D_t (\gamma \circ \varphi)' = (\varphi'' + f(\varphi) \varphi'^2) \gamma'(\varphi)`,
 
-so `γ ∘ φ` is a geodesic as soon as `φ'' + f(φ) φ'² = 0`, and on an open interval this equation
-has an increasing solution mapping an open interval onto the parameter interval of `γ`
-(`TauCeti.exists_strictMonoOn_deriv_deriv_add_mul_deriv_sq_eq_zero`).
+so $`\gamma \circ \varphi` is a geodesic as soon as $`\varphi'' + f(\varphi) \varphi'^2 = 0`, and on
+an open interval this equation has an increasing solution mapping an open interval onto the
+parameter interval of $`\gamma`
+({name}`TauCeti.exists_strictMonoOn_deriv_deriv_add_mul_deriv_sq_eq_zero`).
 
 Null geodesics of a Lorentzian metric are preserved, as pregeodesics, by conformal changes of the
 metric, and the curves of a projective class of connections are pregeodesics of each of them; for
@@ -29,20 +34,22 @@ into geodesics.
 
 ## Main definitions and results
 
-* `CovariantDerivative.IsPregeodesicOn`: `γ` is a pregeodesic of `cov` on the parameter set `s`.
-* `CovariantDerivative.IsGeodesicOn.isPregeodesicOn`: a geodesic with nowhere-vanishing velocity
-  is a pregeodesic.
-* `CovariantDerivative.IsGeodesicOn.isPregeodesicOn_comp`: conversely, a geodesic with
-  nowhere-vanishing velocity composed with a `C²` change of parameter with nowhere-vanishing
+* {forward}`CovariantDerivative.IsPregeodesicOn`: $`\gamma` is a pregeodesic of
+  $`\operatorname{cov}` on the parameter set $`s`.
+* {forward}`CovariantDerivative.IsGeodesicOn.isPregeodesicOn`: a geodesic with nowhere-vanishing
+  velocity is a pregeodesic.
+* {forward}`CovariantDerivative.IsGeodesicOn.isPregeodesicOn_comp`: conversely, a geodesic with
+  nowhere-vanishing velocity composed with a $`C^2` change of parameter with nowhere-vanishing
   derivative is a pregeodesic.
-* `CovariantDerivative.isGeodesicOn_comp_of_accelerationWithin_eq_smul`: if `D_t γ' = f γ'` and
-  `φ'' + f(φ) φ'² = 0`, then `γ ∘ φ` is a geodesic.
-* `CovariantDerivative.IsPregeodesicOn.exists_isGeodesicOn_comp`: **a pregeodesic on an open
-  interval has an increasing reparametrization that is a geodesic.**
+* {forward}`CovariantDerivative.isGeodesicOn_comp_of_accelerationWithin_eq_smul`: if
+  $`D_t \gamma' = f \gamma'` and $`\varphi'' + f(\varphi) \varphi'^2 = 0`, then
+  $`\gamma \circ \varphi` is a geodesic.
+* {forward}`CovariantDerivative.IsPregeodesicOn.exists_isGeodesicOn_comp`: *a pregeodesic on an open
+  interval has an increasing reparametrization that is a geodesic.*
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press, 1983,
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press, 1983,
   Ch. 3: geodesics, pregeodesics and their reparametrizations.
 -/
 
@@ -65,13 +72,13 @@ variable
   {γ : ℝ → M} {s u : Set ℝ}
 
 variable (cov γ s) in
-/-- **A pregeodesic of a connection on a parameter set**: a `C²` curve whose velocity within `s`
-vanishes nowhere on `s` and whose covariant acceleration within `s` is `f` times its velocity, for
-some function `f` continuous on `s`. -/
+/-- *A pregeodesic of a connection on a parameter set*: a $`C^2` curve whose velocity within
+{lean}`s` vanishes nowhere on {lean}`s` and whose covariant acceleration within {lean}`s` is $`f`
+times its velocity, for some function $`f` continuous on {lean}`s`. -/
 structure IsPregeodesicOn : Prop where
   /-- The parameter set has unique derivatives. -/
   uniqueDiffOn : UniqueDiffOn ℝ s
-  /-- A pregeodesic is `C²` on its parameter set. -/
+  /-- A pregeodesic is $`C^2` on its parameter set. -/
   contMDiffOn : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s
   /-- A pregeodesic is regular: its velocity vanishes nowhere on the parameter set. -/
   curveVelocityWithin_ne_zero : ∀ t ∈ s, curveVelocityWithin I γ s t ≠ 0
@@ -79,7 +86,7 @@ structure IsPregeodesicOn : Prop where
   exists_accelerationWithin_eq_smul : ∃ f : ℝ → ℝ, ContinuousOn f s ∧
     ∀ t ∈ s, accelerationWithin cov γ s t = f t • curveVelocityWithin I γ s t
 
-/-- A geodesic whose velocity vanishes nowhere is a pregeodesic, with `f = 0`. -/
+/-- A geodesic whose velocity vanishes nowhere is a pregeodesic, with $`f = 0`. -/
 theorem IsGeodesicOn.isPregeodesicOn (h : cov.IsGeodesicOn γ s)
     (hv : ∀ t ∈ s, curveVelocityWithin I γ s t ≠ 0) : cov.IsPregeodesicOn γ s where
   uniqueDiffOn := h.uniqueDiffOn
@@ -88,9 +95,10 @@ theorem IsGeodesicOn.isPregeodesicOn (h : cov.IsGeodesicOn γ s)
   exists_accelerationWithin_eq_smul :=
     ⟨0, continuousOn_const, fun t ht ↦ by simp [h.accelerationWithin_eq_zero t ht]⟩
 
-/-- **Reparametrizing to a geodesic.**  Let `γ` be a `C²` curve whose covariant acceleration within
-`s` is `f` times its velocity.  If a `C²` change of parameter `φ` from `u` into `s` solves
-`φ'' + f(φ) φ'² = 0` on `u`, then `γ ∘ φ` is a geodesic on `u`.  No regularity of `f` is needed. -/
+/-- *Reparametrizing to a geodesic.* Let {lean}`γ` be a $`C^2` curve whose covariant acceleration
+within {lean}`s` is {lean}`f` times its velocity. If a $`C^2` change of parameter {lean}`φ` from
+{lean}`u` into {lean}`s` solves $`\varphi'' + f(\varphi) \varphi'^2 = 0` on {lean}`u`, then
+$`\gamma \circ \varphi` is a geodesic on {lean}`u`. No regularity of {lean}`f` is needed. -/
 theorem isGeodesicOn_comp_of_accelerationWithin_eq_smul {f φ : ℝ → ℝ} (hs : UniqueDiffOn ℝ s)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s)
     (hacc : ∀ t ∈ s, accelerationWithin cov γ s t = f t • curveVelocityWithin I γ s t)
@@ -103,10 +111,10 @@ theorem isGeodesicOn_comp_of_accelerationWithin_eq_smul {f φ : ℝ → ℝ} (hs
     rw [accelerationWithin_comp_of_contDiffOn cov γ hs hγ hu hφ hmaps ht, hacc (φ t) (hmaps ht)]
     linear_combination (norm := module) hode t ht • curveVelocityWithin I γ s (φ t)
 
-/-- **A reparametrized geodesic is a pregeodesic.**  If `γ` is a geodesic on `s` with
-nowhere-vanishing velocity and `φ` is a `C²` change of parameter from `u` into `s` with
-nowhere-vanishing derivative, then `γ ∘ φ` is a pregeodesic on `u`: its covariant acceleration is
-`(φ'' / φ') (γ ∘ φ)'`. -/
+/-- *A reparametrized geodesic is a pregeodesic.* If {lean}`γ` is a geodesic on {lean}`s` with
+nowhere-vanishing velocity and {lean}`φ` is a $`C^2` change of parameter from {lean}`u` into
+{lean}`s` with nowhere-vanishing derivative, then $`\gamma \circ \varphi` is a pregeodesic on
+{lean}`u`: its covariant acceleration is $`(\varphi'' / \varphi') (\gamma \circ \varphi)'`. -/
 theorem IsGeodesicOn.isPregeodesicOn_comp {φ : ℝ → ℝ} (h : cov.IsGeodesicOn γ s)
     (hv : ∀ t ∈ s, curveVelocityWithin I γ s t ≠ 0) (hu : UniqueDiffOn ℝ u)
     (hφ : ContDiffOn ℝ 2 φ u) (hmaps : MapsTo φ u s) (hφ' : ∀ t ∈ u, derivWithin φ u t ≠ 0) :
@@ -126,11 +134,13 @@ theorem IsGeodesicOn.isPregeodesicOn_comp {φ : ℝ → ℝ} (h : cov.IsGeodesic
     match_scalars
     field_simp [hφ' t ht]
 
-/-- **A pregeodesic is a reparametrized geodesic.**  A pregeodesic of `cov` on an open interval
-`s` has a reparametrization `γ ∘ φ` which is a geodesic of `cov` on an open interval `u`, where
-`φ` maps `u` onto `s`, is strictly increasing and `C²` on `u`, and has positive derivative there.
+/-- *A pregeodesic is a reparametrized geodesic.* A pregeodesic of {lean}`cov` on an open interval
+{lean}`s` has a reparametrization $`\gamma \circ \varphi` which is a geodesic of {lean}`cov` on an
+open interval $`u`, where $`\varphi` maps $`u` onto {lean}`s`, is strictly increasing and $`C^2` on
+$`u`, and has positive derivative there.
 
-The change of parameter solves `φ'' + f(φ) φ'² = 0`, where `D_t γ' = f γ'`. -/
+The change of parameter solves $`\varphi'' + f(\varphi) \varphi'^2 = 0`, where
+$`D_t \gamma' = f \gamma'`. -/
 theorem IsPregeodesicOn.exists_isGeodesicOn_comp (h : cov.IsPregeodesicOn γ s) (hs : IsOpen s)
     (hs' : s.OrdConnected) :
     ∃ φ : ℝ → ℝ, ∃ u : Set ℝ, IsOpen u ∧ u.OrdConnected ∧ StrictMonoOn φ u ∧ φ '' u = s ∧

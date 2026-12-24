@@ -8,49 +8,61 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.NondegenerateMetric
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.LocalIsometry
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongCurve.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant differentiation along curves under local isometries of nondegenerate metrics
 
-Let `g` and `g'` be smooth symmetric nondegenerate metrics on `M` and `N`, of any signature, with
-Levi-Civita connections `∇` and `∇'`, and let `f : M → N` be a local isometry from `g` to `g'`.
-For a curve `γ` in `M` and a tangent field `V` along `γ`, this file proves that covariant
-differentiation along curves commutes with the differential of `f`:
+Let $`g` and $`g'` be smooth symmetric nondegenerate metrics on $`M` and $`N`, of any signature,
+with Levi-Civita connections $`\nabla` and $`\nabla'`, and let $`f : M \to N` be a local isometry
+from $`g` to $`g'`. For a curve $`\gamma` in $`M` and a tangent field $`V` along $`\gamma`, this
+file proves that covariant differentiation along curves commutes with the differential of $`f`:
 
-`df (D V / dt) = D' (df V) / dt` along `f ∘ γ`.
+$`\operatorname{df}(D V / dt) = D'(\operatorname{df}(V)) / dt` along $`f \circ \gamma`.
 
-This holds for arbitrary differentiable tangent fields along `γ`, not only those pulled back from
-an ambient vector field, and on any parameter set with unique derivatives, including closed
-intervals. Applied to the velocity field, it says that `f` carries the covariant acceleration of
-`γ` to that of `f ∘ γ`. Since the differential of a local isometry is invertible, a curve has
-vanishing covariant acceleration exactly when its image does: local isometries carry geodesics of
-`∇` to geodesics of `∇'`, and every curve whose image is a geodesic is itself one.
+This holds for arbitrary differentiable tangent fields along $`\gamma`, not only those pulled back
+from an ambient vector field, and on any parameter set with unique derivatives, including closed
+intervals. Applied to the velocity field, it says that $`f` carries the covariant acceleration of
+$`\gamma` to that of $`f \circ \gamma`. Since the differential of a local isometry is invertible, a
+curve has vanishing covariant acceleration exactly when its image does: local isometries carry
+geodesics of $`\nabla` to geodesics of $`\nabla'`, and every curve whose image is a geodesic is
+itself one.
 
-The proof tests both sides against pullbacks of differentiable vector fields on `N`: the product
-rules for the metric-compatible connections `∇` and `∇'` differentiate the same pairing, and the
-pulled-back fields are handled by the naturality of Levi-Civita connections
-`IsLocalIsometry.mfderiv_apply_mpullback_of_isLeviCivitaConnection`.
+The proof tests both sides against pullbacks of differentiable vector fields on $`N`: the product
+rules for the metric-compatible connections $`\nabla` and $`\nabla'` differentiate the same pairing,
+and the pulled-back fields are handled by the naturality of Levi-Civita connections
+{name (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry.mfderiv_apply_mpullback_of_isLeviCivitaConnection)}`IsLocalIsometry.mfderiv_apply_mpullback_of_isLeviCivitaConnection`.
 
 ## Main results
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry`:
 
-* `mfderiv_alongCurveWithin_mpullback` and `mfderiv_alongCurve_mpullback`: naturality for a field
-  pulled back from the target.
-* `mfderiv_alongCurveWithin` and `mfderiv_alongCurve`: naturality for an arbitrary differentiable
-  tangent field along the curve.
-* `mfderiv_accelerationWithin` and `mfderiv_acceleration`: local isometries carry covariant
-  acceleration to covariant acceleration.
-* `accelerationWithin_comp_eq_zero_iff` and `acceleration_comp_eq_zero_iff`: a curve has vanishing
-  covariant acceleration exactly when its image under a local isometry does.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry.mfderiv_alongCurveWithin_mpullback)}`mfderiv_alongCurveWithin_mpullback`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry.mfderiv_alongCurve_mpullback)}`mfderiv_alongCurve_mpullback`:
+  naturality for a field pulled back from the target.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry.mfderiv_alongCurveWithin)}`mfderiv_alongCurveWithin`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry.mfderiv_alongCurve)}`mfderiv_alongCurve`:
+  naturality for an arbitrary differentiable tangent field along the curve.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry.mfderiv_accelerationWithin)}`mfderiv_accelerationWithin`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry.mfderiv_acceleration)}`mfderiv_acceleration`:
+  local isometries carry covariant acceleration to covariant acceleration.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry.accelerationWithin_comp_eq_zero_iff)}`accelerationWithin_comp_eq_zero_iff`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLocalIsometry.acceleration_comp_eq_zero_iff)}`acceleration_comp_eq_zero_iff`:
+  a curve has vanishing covariant acceleration exactly when its image under a local isometry does.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press, 1983,
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press, 1983,
   Ch. 3: isometries preserve covariant derivatives along curves and geodesics.
-* `TauCeti.Geometry.Manifold.Riemannian.Isometry.AlongCurve` and
-  `TauCeti.Geometry.Manifold.Riemannian.Isometry.Geodesic`: the argument for smooth Riemannian
-  isometries, followed here with the inner product replaced by `g` and positivity by
+* {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Isometry.AlongCurve` and
+  {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Isometry.Geodesic`: the argument for smooth
+  Riemannian isometries, followed here with the inner product replaced by $`g` and positivity by
   nondegeneracy.
 -/
 
@@ -78,8 +90,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-! ### Fields pulled back from the target -/
 
 /-- Covariant differentiation along a curve of an ambient vector field commutes with a local
-isometry of nondegenerate metrics: the field on the source is the pullback of a vector field `Y`
-on the target, differentiable at `f (γ t)`. -/
+isometry of nondegenerate metrics: the field on the source is the pullback of a vector field
+{lean}`Y` on the target, differentiable at {lean}`f (γ t)`. -/
 theorem mfderiv_alongCurveWithin_mpullback (hf : g.IsLocalIsometry g' f)
     (h : g.IsLeviCivitaConnection cov) (h' : g'.IsLeviCivitaConnection cov')
     {Y : Π y : N, TangentSpace J y} (hs : UniqueDiffWithinAt ℝ s t)
@@ -94,7 +106,7 @@ theorem mfderiv_alongCurveWithin_mpullback (hf : g.IsLocalIsometry g' f)
     curveVelocityWithin_map hfγ hs hγ]
   exact hf.mfderiv_apply_mpullback_of_isLeviCivitaConnection h h' hY _
 
-/-- The unrestricted form of `IsLocalIsometry.mfderiv_alongCurveWithin_mpullback`. -/
+/-- The unrestricted form of {name}`IsLocalIsometry.mfderiv_alongCurveWithin_mpullback`. -/
 theorem mfderiv_alongCurve_mpullback (hf : g.IsLocalIsometry g' f)
     (h : g.IsLeviCivitaConnection cov) (h' : g'.IsLeviCivitaConnection cov')
     {Y : Π y : N, TangentSpace J y} (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
@@ -107,11 +119,12 @@ theorem mfderiv_alongCurve_mpullback (hf : g.IsLocalIsometry g' f)
 
 /-! ### Arbitrary tangent fields along a curve -/
 
-/-- **Naturality of covariant differentiation along a curve under a local isometry.** Let `f` be a
-local isometry from the nondegenerate metric `g` to `g'`, with Levi-Civita connections `∇` and
-`∇'`. For a tangent field `V` along a differentiable curve `γ` whose coordinate reading is
-differentiable within `s` at `t`, the differential of `f` carries `D V / dt` to the derivative
-along `f ∘ γ` of the transported field `df V`. -/
+/-- *Naturality of covariant differentiation along a curve under a local isometry.* Let {lean}`f` be
+a local isometry from the nondegenerate metric {lean}`g` to {lean}`g'`, with Levi-Civita connections
+$`\nabla` and $`\nabla'`. For a tangent field {lean}`V` along a differentiable curve {lean}`γ` whose
+coordinate reading is differentiable within {lean}`s` at {lean}`t`, the differential of {lean}`f`
+carries $`D V / dt` to the derivative along $`f \circ \gamma` of the transported field
+$`\operatorname{df}(V)`. -/
 theorem mfderiv_alongCurveWithin (hf : g.IsLocalIsometry g' f)
     (h : g.IsLeviCivitaConnection cov) (h' : g'.IsLeviCivitaConnection cov')
     {V : ∀ r, TangentSpace I (γ r)} (hs : UniqueDiffWithinAt ℝ s t)
@@ -170,9 +183,10 @@ theorem mfderiv_alongCurve (hf : g.IsLocalIsometry g' f)
 
 /-! ### Covariant acceleration and geodesics -/
 
-/-- **Local isometries preserve covariant acceleration.** For a `C²` curve `γ` on a parameter set
-with unique derivatives, the differential of a local isometry `f` of nondegenerate metrics carries
-the covariant acceleration of `γ` for `∇` to the covariant acceleration of `f ∘ γ` for `∇'`. -/
+/-- *Local isometries preserve covariant acceleration.* For a $`C^2` curve {lean}`γ` on a parameter
+set with unique derivatives, the differential of a local isometry {lean}`f` of nondegenerate metrics
+carries the covariant acceleration of {lean}`γ` for $`\nabla` to the covariant acceleration of
+$`f \circ \gamma` for $`\nabla'`. -/
 theorem mfderiv_accelerationWithin (hf : g.IsLocalIsometry g' f)
     (h : g.IsLeviCivitaConnection cov) (h' : g'.IsLeviCivitaConnection cov')
     (hs : UniqueDiffOn ℝ s) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s) (ht : t ∈ s) :
@@ -190,7 +204,8 @@ theorem mfderiv_accelerationWithin (hf : g.IsLocalIsometry g' f)
     alongCurveWithin_congr cov' (f ∘ γ) (curveVelocityWithin J (f ∘ γ) s)
       (eventually_mem_nhdsWithin.mono hvelocity) (hvelocity t ht)]
 
-/-- The unrestricted form of `IsLocalIsometry.mfderiv_accelerationWithin`, for a `C²` curve. -/
+/-- The unrestricted form of {name}`IsLocalIsometry.mfderiv_accelerationWithin`, for a $`C^2` curve.
+-/
 theorem mfderiv_acceleration (hf : g.IsLocalIsometry g' f)
     (h : g.IsLeviCivitaConnection cov) (h' : g'.IsLeviCivitaConnection cov')
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 2 γ) (t : ℝ) :
@@ -198,10 +213,10 @@ theorem mfderiv_acceleration (hf : g.IsLocalIsometry g' f)
   rw [← accelerationWithin_univ, ← accelerationWithin_univ]
   exact hf.mfderiv_accelerationWithin h h' uniqueDiffOn_univ hγ.contMDiffOn (mem_univ t)
 
-/-- **Local isometries carry geodesics to geodesics.** A `C²` curve `γ` on a parameter set with
-unique derivatives has vanishing covariant acceleration at `t ∈ s` for `∇` exactly when its image
-under a local isometry `f` of nondegenerate metrics has vanishing covariant acceleration at `t`
-for `∇'`. -/
+/-- *Local isometries carry geodesics to geodesics.* A $`C^2` curve {lean}`γ` on a parameter set
+with unique derivatives has vanishing covariant acceleration at $`t \in s` for $`\nabla` exactly
+when its image under a local isometry {lean}`f` of nondegenerate metrics has vanishing covariant
+acceleration at {lean}`t` for $`\nabla'`. -/
 theorem accelerationWithin_comp_eq_zero_iff (hf : g.IsLocalIsometry g' f)
     (h : g.IsLeviCivitaConnection cov) (h' : g'.IsLeviCivitaConnection cov')
     (hs : UniqueDiffOn ℝ s) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s) (ht : t ∈ s) :
@@ -209,8 +224,8 @@ theorem accelerationWithin_comp_eq_zero_iff (hf : g.IsLocalIsometry g' f)
   rw [← hf.mfderiv_accelerationWithin h h' hs hγ ht]
   exact map_eq_zero_iff _ (hf.isInvertible_mfderiv (γ t)).injective
 
-/-- The unrestricted form of `IsLocalIsometry.accelerationWithin_comp_eq_zero_iff`, for a `C²`
-curve. -/
+/-- The unrestricted form of {name}`IsLocalIsometry.accelerationWithin_comp_eq_zero_iff`, for a
+$`C^2` curve. -/
 theorem acceleration_comp_eq_zero_iff (hf : g.IsLocalIsometry g' f)
     (h : g.IsLeviCivitaConnection cov) (h' : g'.IsLeviCivitaConnection cov')
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 2 γ) (t : ℝ) :

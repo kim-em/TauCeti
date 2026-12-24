@@ -14,6 +14,9 @@ public import TauCeti.Topology.FiberBundle.Separation
 public import Mathlib.Geometry.Manifold.Metrizable
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Neighborhood
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth normal-exponential coordinates
@@ -24,21 +27,21 @@ open neighbourhood of the entire zero section. The ambient neighbourhood can be 
 any prescribed open neighbourhood of the embedded image. Neither compactness nor closedness
 of the image nor a global normal framing is required.
 
-Smooth radial compression also identifies the whole intrinsic normal bundle with an open
-ambient neighbourhood, fixing its zero section. An auxiliary smooth fibre metric is chosen only
-for compression; the normal exponential uses the given ambient Riemannian metric. Since the
-compression is `v ↦ r(x) (1 + ‖v‖²)^(-1/2) v` and the differential of the normal exponential at
-a zero vector is the identity on normal classes, the differential of the resulting diffeomorphism
-at the zero vector over `x` sends a vertical vector `v` to a vector of normal class `r(x) v`, with
-`r(x) > 0` (`TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_riemannian_subset`).
+Smooth radial compression also identifies the whole intrinsic normal bundle with an open ambient
+neighbourhood, fixing its zero section. An auxiliary smooth fibre metric is chosen only for
+compression; the normal exponential uses the given ambient Riemannian metric. Since the compression
+is $`v \mapsto r(x) (1 + \|v\|^2)^{-1/2} v` and the differential of the normal exponential at a zero
+vector is the identity on normal classes, the differential of the resulting diffeomorphism at the
+zero vector over $`x` sends a vertical vector $`v` to a vector of normal class $`r(x) v`, with
+$`r(x) > 0` ({forward}`TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_riemannian_subset`).
 
 The construction uses the previously computed invertible differential of the normal exponential,
-and `IsLocalDiffeomorphOn.exists_partialDiffeomorph_near_section` for global injectivity and
+and {name}`IsLocalDiffeomorphOn.exists_partialDiffeomorph_near_section` for global injectivity and
 smoothness of the inverse.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public noncomputable section
@@ -61,8 +64,8 @@ variable {E V P H G M N : Type*}
   [IsContMDiffRiemannianBundle J ∞ V (fun y : N ↦ TangentSpace J y)]
   {n m : ℕ∞ω} [ENat.LEInfty m] [IsManifold I (m + 1) M]
 
-/-- The normal exponential is a `C^m` local diffeomorphism at every zero normal vector,
-for a `C^n` embedding with `1 ≤ m` and `m + 1 ≤ n`. -/
+/-- The normal exponential is a $`C^m` local diffeomorphism at every zero normal vector,
+for a $`C^n` embedding with $`1 \le m` and $`m + 1 \le n`. -/
 theorem isLocalDiffeomorphAt_normalExp_zeroSection
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm1 : 1 ≤ m)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E) (x : M) :
@@ -87,7 +90,7 @@ theorem isLocalDiffeomorphAt_normalExp_zeroSection
     (f.isOpen_normalExpDomain hn hdim) (f.zeroSection_mem_normalExpDomain hn x)
     BoundarylessManifold.isInteriorPoint hm1 he
 
-/-- Normal exponential coordinates around an entire embedded submanifold have a single `C^m`
+/-- Normal exponential coordinates around an entire embedded submanifold have a single $`C^m`
 inverse. Their source lies in the natural exponential domain, contains the whole zero section,
 and their target lies inside the prescribed open neighbourhood of the image.
 Nonemptiness is used only for values of the partial inverse outside its target. -/
@@ -116,9 +119,9 @@ theorem exists_partialDiffeomorph_normalExp_subset [SecondCountableTopology N] [
 
 omit [ENat.LEInfty m] [IsManifold I (m + 1) M] [I.Boundaryless] in
 /-- The radial compression step of the Riemannian tubular neighbourhood theorem: a partial
-diffeomorphism extending the normal exponential on a neighbourhood of the zero section, with
-target in `O`, is precomposed with a fibrewise radial compression to give a diffeomorphism
-of the whole normal bundle onto an open subset of `O`, whose differential along the zero section
+diffeomorphism extending the normal exponential on a neighbourhood of the zero section, with target
+in {lean}`O`, is precomposed with a fibrewise radial compression to give a diffeomorphism of the
+whole normal bundle onto an open subset of {lean}`O`, whose differential along the zero section
 multiplies normal classes of vertical vectors by a positive function. -/
 private theorem exists_diffeomorph_normalBundle_of_partialDiffeomorph
     [IsManifold I ∞ M] [T2Space M]
@@ -205,11 +208,11 @@ private theorem exists_diffeomorph_normalBundle_of_partialDiffeomorph
   rw [hΦ, hΦ₀, congrFun hΨ, smul_smul, smul_smul]
 
 omit [ENat.LEInfty m] [IsManifold I (m + 1) M] in
-/-- **Smooth Riemannian tubular neighbourhood theorem.** The entire intrinsic normal bundle
+/-- *Smooth Riemannian tubular neighbourhood theorem.* The entire intrinsic normal bundle
 of a smooth embedding is diffeomorphic to an open neighbourhood inside any prescribed open
 neighbourhood of its image. The zero section is sent to the original embedding, and along the
-zero section the differential of the diffeomorphism sends a vertical vector `v` over `x` to a
-tangent vector of normal class `c x • v`, for a positive function `c`: the diffeomorphism
+zero section the differential of the diffeomorphism sends a vertical vector $`v` over $`x` to a
+tangent vector of normal class $`c x \cdot v`, for a positive function $`c`: the diffeomorphism
 preserves every orientation of the normal bundle. Neither compactness nor closedness of the
 embedded image nor completeness of the ambient metric is required. -/
 theorem exists_diffeomorph_normalBundle_riemannian_subset

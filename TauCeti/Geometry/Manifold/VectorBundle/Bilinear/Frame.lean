@@ -8,54 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Analysis.Calculus.Morse.NormalForm
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local frames in which a field of bilinear forms has constant coefficients
 
-Let `V → B` be a `C^n` real vector bundle with finite-dimensional model fibre `F`, and let `Ω` be
-a `C^n` field of bilinear forms on its fibres, all with the same symmetry
-`Ω x u v = ε * Ω x v u`, and nondegenerate at a point `x₀`. The two cases of interest are
-`ε = -1`, a symplectic vector bundle near `x₀` such as the symplectic normal bundle of a symplectic
-submanifold (`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat`), and `ε = 1`, a nondegenerate
-fibre metric of any signature. This file shows that `V` has a `C^n` local frame near `x₀` in
-which `Ω` has constant coefficients.
+Let $`V \to B` be a $`C^n` real vector bundle with finite-dimensional model fibre $`F`, and let
+$`\Omega` be a $`C^n` field of bilinear forms on its fibres, all with the same symmetry
+$`\Omega(x, u, v) = \varepsilon \cdot \Omega(x, v, u)`, and nondegenerate at a point $`x_0`. The two
+cases of interest are $`\varepsilon = -1`, a symplectic vector bundle near $`x_0` such as the
+symplectic normal bundle of a symplectic submanifold
+({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.Normal.Subbundle")}`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat`),
+and $`\varepsilon = 1`, a nondegenerate fibre metric of any signature. This file shows that $`V` has
+a $`C^n` local frame near $`x_0` in which $`\Omega` has constant coefficients.
 
-Read in a trivialization `e` of the atlas of `V` whose base set contains `x₀`, the fibre forms
-become the `C^n` family `β y = Ω y (e.symm y ·) (e.symm y ·)` of bilinear forms on `F`
-(`Bundle.Trivialization.contMDiffOn_compl₁₂_symmₗ`). The theorem
-`Bundle.Trivialization.exists_contMDiffOn_bilinear_symm_apply_eq` produces a `C^n` family `P y` of
-invertible operators on `F`, equal to the identity at `x₀` and with `C^n` inverses, such that
+Read in a trivialization $`e` of the atlas of $`V` whose base set contains $`x_0`, the fibre forms
+become the $`C^n` family $`\beta(y) = \Omega(y, e_y^{-1}(\cdot), e_y^{-1}(\cdot))` of bilinear forms
+on $`F` ({name}`Bundle.Trivialization.contMDiffOn_compl₁₂_symmₗ`). The theorem
+{forward}`Bundle.Trivialization.exists_contMDiffOn_bilinear_symm_apply_eq` produces a $`C^n` family
+$`P(y)` of invertible operators on $`F`, equal to the identity at $`x_0` and with $`C^n` inverses,
+such that
 
-`Ω y (e.symm y (P y u)) (e.symm y (P y v)) = Ω x₀ (e.symm x₀ u) (e.symm x₀ v)`
+$`\Omega(y, e_y^{-1}(P(y, u)), e_y^{-1}(P(y, v))) = \Omega(x_0, e_{x_0}^{-1}(u), e_{x_0}^{-1}(v))`
 
-for every `y` near `x₀`. So in the local frame `u ↦ e.symm y (P y u)` the fibre form is the
-constant form `β x₀` of the model fibre. For `ε = -1`, composing with a symplectic basis of
-`(F, β x₀)` turns the frame into a Darboux frame of `V`: symplectic vector bundles are locally
-trivial as symplectic vector bundles.
+for every $`y` near $`x_0`. So in the local frame $`u \mapsto e_y^{-1}(P(y, u))` the fibre form is
+the constant form $`\beta x_0` of the model fibre. For $`\varepsilon = -1`, composing with a
+symplectic basis of $`(F, \beta x_0)` turns the frame into a Darboux frame of $`V`: symplectic
+vector bundles are locally trivial as symplectic vector bundles.
 
-The operator `P y` is the canonical congruence `TauCeti.morseCongruence (β y) (β x₀)`, the square
-root near the identity of `(β y)⁻¹ ∘ β x₀`, which is a congruence for any two nearby forms with a
-common symmetry (`TauCeti.eventually_morseCongruence_apply_of_eq_mul`). It depends smoothly on the
-pair of forms, so `P` is as regular as `Ω`.
+The operator $`P(y)` is the canonical congruence
+$`\operatorname{morseCongruence}(\beta(y), \beta(x_0))`, the square root near the identity of
+$`(\beta y)^{-1} \circ \beta x_0`, which is a congruence for any two nearby forms with a common
+symmetry ({name}`TauCeti.eventually_morseCongruence_apply_of_eq_mul`). It depends smoothly on the
+pair of forms, so $`P` is as regular as $`\Omega`.
 
-In such a frame of a symplectic vector bundle, the product rule for a connection preserving `Ω`
-makes its connection one-forms take values in the symplectic Lie algebra of the constant form,
-which is the hypothesis under which the minimal coupling form `TauCeti.minimalCouplingForm` of a
+In such a frame of a symplectic vector bundle, the product rule for a connection preserving
+$`\Omega` makes its connection one-forms take values in the symplectic Lie algebra of the constant
+form, which is the hypothesis under which the minimal coupling form
+{name (scope := "TauCeti.Geometry.Symplectic.MinimalCoupling")}`TauCeti.minimalCouplingForm` of a
 single trivialization is computed.
 
 ## Main results
 
-* `Bundle.Trivialization.exists_contMDiffOn_bilinear_symm_apply_eq`: a `C^n` field of bilinear forms
-  with a common symmetry on a `C^n` vector bundle with finite-dimensional fibres, nondegenerate at
-  `x₀`, has constant coefficients near `x₀` in a `C^n` local frame obtained from any
-  trivialization at `x₀` by a `C^n` family of invertible operators equal to the identity at `x₀`.
+* {forward}`Bundle.Trivialization.exists_contMDiffOn_bilinear_symm_apply_eq`: a $`C^n` field of
+  bilinear forms with a common symmetry on a $`C^n` vector bundle with finite-dimensional fibres,
+  nondegenerate at $`x_0`, has constant coefficients near $`x_0` in a $`C^n` local frame obtained
+  from any trivialization at $`x_0` by a $`C^n` family of invertible operators equal to the identity
+  at $`x_0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.6 (symplectic vector bundles are locally trivial as
   symplectic bundles).
-* R. S. Palais, *Morse theory on Hilbert manifolds*, Topology **2** (1963), 299--340, Section 2
+* R. S. Palais, _Morse theory on Hilbert manifolds_, Topology *2* (1963), 299--340, Section 2
   (the operator square root).
 -/
 
@@ -77,14 +85,16 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V]
   {n : WithTop ℕ∞} [ContMDiffVectorBundle n F V IB]
 
-/-- **Local frames with constant coefficients.** Let `Ω` be a `C^n` field of bilinear forms on the
-fibres of a `C^n` vector bundle `V` with finite-dimensional model fibre `F`, over the base set of
-a trivialization `e` of its atlas, all with the same symmetry `Ω x u v = ε * Ω x v u` (symmetric
-for `ε = 1`, skew-symmetric for `ε = -1`), and let `Ω` be nondegenerate at a point `x₀` of that
-base set. Then there are an open neighbourhood `U` of `x₀` in the base set and a family `P` of
-operators on `F`, equal to the identity at `x₀`, `C^n` on `U` together with its inverses,
-invertible on `U`, in which `Ω` has constant coefficients:
-`Ω y (e.symm y (P y u)) (e.symm y (P y v)) = Ω x₀ (e.symm x₀ u) (e.symm x₀ v)` for `y ∈ U`. -/
+/-- *Local frames with constant coefficients.* Let {lean}`Ω` be a $`C^n` field of bilinear forms on
+the fibres of a $`C^n` vector bundle {lean}`V` with finite-dimensional model fibre {lean}`F`, over
+the base set of a trivialization {lean}`e` of its atlas, all with the same symmetry
+$`\Omega(x, u, v) = \varepsilon \cdot \Omega(x, v, u)` (symmetric for $`\varepsilon = 1`,
+skew-symmetric for $`\varepsilon = -1`), and let {lean}`Ω` be nondegenerate at a point {lean}`x₀` of
+that base set. Then there are an open neighbourhood $`U` of {lean}`x₀` in the base set and a family
+$`P` of operators on {lean}`F`, equal to the identity at {lean}`x₀`, $`C^n` on $`U` together with
+its inverses, invertible on $`U`, in which {lean}`Ω` has constant coefficients:
+$`\Omega(y, e_y^{-1}(P(y, u)), e_y^{-1}(P(y, v))) = \Omega(x_0, e_{x_0}^{-1}(u), e_{x_0}^{-1}(v))`
+for $`y \in U`. -/
 theorem exists_contMDiffOn_bilinear_symm_apply_eq {Ω : ∀ x, V x →L[ℝ] V x →L[ℝ] ℝ}
     (e : Trivialization F (π F V)) [MemTrivializationAtlas e]
     (hΩ : ContMDiffOn IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n (fun x ↦

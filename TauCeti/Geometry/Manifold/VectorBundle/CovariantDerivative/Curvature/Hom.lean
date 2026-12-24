@@ -11,26 +11,30 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Flat
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of the induced Hom connection
 
-The curvature of the connection on `Hom(V, W)` induced by connections on `V` and `W` is
-`Rᴴ(X,Y) A = Rᵂ(X,Y) ∘ A - A ∘ Rⱽ(X,Y)`. In particular, the induced endomorphism
-connection acts by the commutator with curvature. This is the curvature action used in
+The curvature of the connection on $`\operatorname{Hom}(V, W)` induced by connections on $`V` and
+$`W` is $`R^H(X,Y)\,A = R^W(X,Y) \circ A - A \circ R^V(X,Y)`. In particular, the induced
+endomorphism connection acts by the commutator with curvature. This is the curvature action used in
 exterior covariant differentiation of endomorphism-valued forms.
 
 We prove the identity both on smooth sections and on arbitrary fibre vectors, using the
-evaluation rule `CovariantDerivative.hom_apply` and the existing pointwise curvature tensor.
+evaluation rule {name}`CovariantDerivative.hom_apply` and the existing pointwise curvature tensor.
 No metric or torsion assumption is needed.
 
 A parallel homomorphism field has vanishing curvature term, so it intertwines the curvatures,
-`Rᵂ(u, v) (A w) = A (Rⱽ(u, v) w)` (`CovariantDerivative.curvatureTensor_clm_apply_of_hom_eq_zero`).
-For instance a parallel complex structure `J` on `V` commutes with the curvature of `V`.
+$`R^W(u, v)(A(w)) = A(R^V(u, v)(w))`
+({forward}`CovariantDerivative.curvatureTensor_clm_apply_of_hom_eq_zero`). For instance a parallel
+complex structure $`J` on $`V` commutes with the curvature of $`V`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 4 and 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 4 and 7
   (induced connections and their curvature).
 -/
 
@@ -94,7 +98,7 @@ private theorem hom_covariantDerivative_apply
 
 omit [FiniteDimensional ℝ G] in
 /-- Curvature of the induced Hom connection, evaluated on smooth sections:
-`(Rᴴ(X,Y) A) σ = Rᵂ(X,Y)(A σ) - A(Rⱽ(X,Y) σ)`.
+$`(R^H(X,Y)\,A)(\sigma) = R^W(X,Y)(A(\sigma)) - A(R^V(X,Y)(\sigma))`.
 For the endomorphism connection this is the commutator with curvature. -/
 theorem curvatureOperator_hom_apply
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] G)) ∞
@@ -130,8 +134,9 @@ theorem curvatureTensor_hom_apply (x : M) (u v : TangentSpace I x)
     curvatureTensor_apply _ x hX hY hσ]
   exact curvatureOperator_hom_apply covV covW hA hσ hX hY x
 
-/-- **A parallel homomorphism intertwines the curvatures.** If the homomorphism field `A` is smooth
-and parallel on an open neighbourhood `U` of `x`, then `Rᵂ(u, v) (A w) = A (Rⱽ(u, v) w)` at `x`. -/
+/-- *A parallel homomorphism intertwines the curvatures.* If the homomorphism field {lean}`A` is
+smooth and parallel on an open neighbourhood {lean}`U` of {lean}`x`, then
+$`R^W(u, v)(A(w)) = A(R^V(u, v)(w))` at {lean}`x`. -/
 theorem curvatureTensor_clm_apply_of_hom_eq_zero {U : Set M} (hU : IsOpen U) {x : M} (hx : x ∈ U)
     (hA : CMDiff[U] ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] G) (E := fun z ↦ V z →L[ℝ] W z) y (A y)))

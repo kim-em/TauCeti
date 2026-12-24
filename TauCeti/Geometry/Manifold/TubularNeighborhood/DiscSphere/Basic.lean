@@ -7,22 +7,23 @@ module
 
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Euclidean
 
+set_option doc.verso true
+
 /-!
 # Closed normal discs and their boundary spheres
 
-The variable-radius closed normal disc and sphere bundles are closed subsets of `M × V`
-for a `C¹` map and a continuous radius. A positive radius gives the closed disc bundle as
+The variable-radius closed normal disc and sphere bundles are closed subsets of $`M \times V`
+for a $`C^1` map and a continuous radius. A positive radius gives the closed disc bundle as
 the closure of the open normal tube.
 
 These bundles describe the closed neighbourhoods and boundary spheres removed in surgery.
 Their closed-image and embedding results, including the compact-core specialization, are
-in `DiscSphere.Noncompact`.
+in the module DiscSphere.Noncompact.
 
-The disc and sphere bundles here are subsets of `M × V`, with the subspace topology, using
-`normalSubspace`. No trivialization or choice of a normal frame is required. The tubular
-neighbourhood construction follows J. M. Lee, *Introduction to Smooth
-Manifolds*, 2nd ed., Theorem 6.24, and M. W. Hirsch, *Differential Topology*, Chapter 4,
-Theorem 6.3.
+The disc and sphere bundles here are subsets of $`M \times V`, with the subspace topology, using
+{name}`TauCeti.normalSubspace`. No trivialization or choice of a normal frame is required. The
+tubular neighbourhood construction follows J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed.,
+Theorem 6.24, and M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public section
@@ -95,8 +96,8 @@ normal spheres. -/
   grind
 
 /-- The difference between constant-radius closed normal discs and their open tube
-consists of the normal spheres. This simplifies differences written with `normalTube`,
-the constant-radius simp normal form of `normalTubeOfRadius`. -/
+consists of the normal spheres. This simplifies differences written with {name}`normalTube`,
+the constant-radius simp normal form of {name}`normalTubeOfRadius`. -/
 @[simp] theorem normalDiscBundleOfRadius_sdiff_normalTube (f : M → V) (ε : ℝ) :
     normalDiscBundleOfRadius I f (fun _ => ε) \ normalTube I f ε =
       normalSphereBundleOfRadius I f (fun _ => ε) := by
@@ -107,7 +108,7 @@ section Regularity
 
 variable [I.Boundaryless] [IsManifold I 1 M] {f : M → V} {r : M → ℝ}
 
-/-- The normal vectors of a `C¹` map form a closed subset of `M × V`. No immersion
+/-- The normal vectors of a $`C^1` map form a closed subset of $`M \times V`. No immersion
 hypothesis is needed. -/
 theorem isClosed_setOf_mem_normalSubspace (hf : ContMDiff I 𝓘(ℝ, V) 1 f) :
     IsClosed {p : M × V | p.2 ∈ normalSubspace I f p.1} := by

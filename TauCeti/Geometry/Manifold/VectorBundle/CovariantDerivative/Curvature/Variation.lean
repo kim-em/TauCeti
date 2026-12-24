@@ -14,63 +14,73 @@ import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Parametric
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of the curvature of a family of connections
 
-Let `∇ˢ` be a one-parameter family of covariant derivatives on the tangent bundle of `M`. The
-difference `∇ˢ - ∇ᵗ` is a tensor, Mathlib's `CovariantDerivative.difference`, vanishing at
-`s = t`; write `Γ'` for its derivative at `s = t`, so that `Γ'(Z, Y) = ∂ₛ ∇ˢ_Y Z` at `s = t`. With
-the convention of `CovariantDerivative.addOneForm`, `Γ'(Z, Y)` is the one-form `Γ'` evaluated on the
-direction `Y` and applied to `Z`. This file proves that if `∇ᵗ` is torsion free at `x`, then the
-curvature `R^s(X, Y) Z` varies by
+Let $`\nabla^s` be a one-parameter family of covariant derivatives on the tangent bundle of $`M`.
+The difference $`\nabla^s - \nabla^t` is a tensor, Mathlib's {name}`CovariantDerivative.difference`,
+vanishing at $`s = t`; write $`\Gamma'` for its derivative at $`s = t`, so that
+$`\Gamma'(Z, Y) = \partial_s \nabla^s_Y Z` at $`s = t`. With the convention of
+{name}`CovariantDerivative.addOneForm`, $`\Gamma'(Z, Y)` is the one-form $`\Gamma'` evaluated on the
+direction $`Y` and applied to $`Z`. This file proves that if $`\nabla^t` is torsion free at $`x`,
+then the curvature $`R^s(X, Y) Z` varies by
 
-`∂ₛ R^s(X, Y) Z = (∇ᵗ_X Γ')(Z, Y) - (∇ᵗ_Y Γ')(Z, X)` at `s = t`,
+$`\partial_s R^s(X, Y) Z = (\nabla^t_X \Gamma')(Z, Y) - (\nabla^t_Y \Gamma')(Z, X)` at $`s = t`,
 
-where `(∇_X Γ')(Z, Y) = ∇_X (Γ'(Z, Y)) - Γ'(∇_X Z, Y) - Γ'(Z, ∇_X Y)` is the covariant derivative of
-`Γ'` as a tensor. This is the linearization at `A = 0` of the curvature of `∇ + A`
-(`CovariantDerivative.curvatureOperator_addOneForm_of_torsion_eq_zero`).
+where
+$`(\nabla_X \Gamma')(Z, Y) = \nabla_X (\Gamma'(Z, Y)) - \Gamma'(\nabla_X Z, Y) - \Gamma'(Z, \nabla_X Y)`
+is the covariant derivative of $`\Gamma'` as a tensor. This is the linearization at $`A = 0` of the
+curvature of $`\nabla + A`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.AddOneForm")}`CovariantDerivative.curvatureOperator_addOneForm_of_torsion_eq_zero`).
 
-The family is only required to be differentiable in `s` through its difference tensor, and the
-vector fields `∇ˢ_X Z` and `∇ˢ_Y Z` to be jointly `C²` in `(s, y)`; the step which commutes the
-parameter derivative with the outer covariant derivative `∇ᵗ_X` is
-`CovariantDerivative.hasDerivAt_apply_of_contMDiffAt`, and the parameter derivatives of
-`∇ˢ_v σ` and `∇ˢ_v (∇ˢ_Y Z)` are
-`TauCeti.Manifold.hasDerivAt_covariantDerivative_apply_of_hasDerivAt_difference` and
-`TauCeti.Manifold.hasDerivAt_covariantDerivative_covariantDerivative_of_hasDerivAt_difference`.
+The family is only required to be differentiable in $`s` through its difference tensor, and the
+vector fields $`\nabla^s_X Z` and $`\nabla^s_Y Z` to be jointly $`C^2` in $`(s, y)`; the step which
+commutes the parameter derivative with the outer covariant derivative $`\nabla^t_X` is
+{name}`CovariantDerivative.hasDerivAt_apply_of_contMDiffAt`, and the parameter derivatives of
+$`\nabla^s_v \sigma` and $`\nabla^s_v (\nabla^s_Y Z)` are
+{name}`TauCeti.Manifold.hasDerivAt_covariantDerivative_apply_of_hasDerivAt_difference` and
+{name}`TauCeti.Manifold.hasDerivAt_covariantDerivative_covariantDerivative_of_hasDerivAt_difference`.
 No metric is involved.
 
-When the vector fields `∇ˢ_X Z` are jointly `C²` for all smooth `X` and `Z`, `Γ'` is a
-differentiable section of `Hom(TM, Hom(TM, TM))`, since on a local frame it is the parameter
-derivative of `∇ˢ_X Z`
-(`TauCeti.Manifold.mdifferentiableAt_deriv_difference_of_hasDerivAt_difference`). Then `∇ᵗΓ'`
-is the covariant derivative of `Γ'` for the connection induced by `∇ᵗ` on this iterated Hom
-bundle (`CovariantDerivative.hom`), and the formula becomes the pointwise identity
+When the vector fields $`\nabla^s_X Z` are jointly $`C^2` for all smooth $`X` and $`Z`, $`\Gamma'`
+is a differentiable section of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, TM))`, since on a
+local frame it is the parameter derivative of $`\nabla^s_X Z`
+({name}`TauCeti.Manifold.mdifferentiableAt_deriv_difference_of_hasDerivAt_difference`). Then
+$`\nabla^t\Gamma'` is the covariant derivative of $`\Gamma'` for the connection induced by
+$`\nabla^t` on this iterated Hom bundle ({name}`CovariantDerivative.hom`), and the formula becomes
+the pointwise identity
 
-`∂ₛ R^s(u, v) w = (∇ᵗ_u Γ')(w, v) - (∇ᵗ_v Γ')(w, u)`
+$`\partial_s R^s(u, v) w = (\nabla^t_u \Gamma')(w, v) - (\nabla^t_v \Gamma')(w, u)`
 
-for the curvature tensors `R^s` at a point. Since `Ric(u, v) = tr (w ↦ R(w, u) v)`, the parameter
-derivative of the Ricci tensor is the trace of that of the curvature tensor; this needs neither a
-metric nor vanishing torsion. Contracting the curvature formula gives the Palatini identity
+for the curvature tensors $`R^s` at a point. Since
+$`\operatorname{Ric}(u, v) = \operatorname{tr}(w \mapsto R(w, u) v)`, the parameter derivative of
+the Ricci tensor is the trace of that of the curvature tensor; this needs neither a metric nor
+vanishing torsion. Contracting the curvature formula gives the Palatini identity
 
-`∂ₛ Ric^s(u, v) = tr (w ↦ (∇ᵗ_w Γ')(v, u)) - tr (w ↦ (∇ᵗ_u Γ')(v, w))` at `s = t`.
+$`\partial_s \operatorname{Ric}^s(u, v) = \operatorname{tr}(w \mapsto (\nabla^t_w \Gamma')(v, u)) - \operatorname{tr}(w \mapsto (\nabla^t_u \Gamma')(v, w))`
+at $`s = t`.
 
 ## Main results
 
-* `TauCeti.Manifold.hasDerivAt_curvatureOperator_of_hasDerivAt_difference`: the first variation
-  of the curvature of a family of connections.
-* `TauCeti.Manifold.hasDerivAt_curvatureTensor_of_hasDerivAt_difference`: the first variation of
-  the curvature tensor at a point, in terms of the covariant derivative of `Γ'`.
-* `TauCeti.Manifold.hasDerivAt_ricciTensor_of_hasDerivAt_curvatureTensor`: the first variation of
-  the Ricci tensor is the trace of that of the curvature tensor.
-* `TauCeti.Manifold.hasDerivAt_ricciTensor_of_hasDerivAt_difference`: the Palatini identity for
-  the first variation of the Ricci tensor of a family of connections, and
-  `TauCeti.Manifold.hasDerivAt_ricciTensor_sum_of_hasDerivAt_difference` its form in a basis.
+* {forward}`TauCeti.Manifold.hasDerivAt_curvatureOperator_of_hasDerivAt_difference`: the first
+  variation of the curvature of a family of connections.
+* {forward}`TauCeti.Manifold.hasDerivAt_curvatureTensor_of_hasDerivAt_difference`: the first
+  variation of the curvature tensor at a point, in terms of the covariant derivative of $`\Gamma'`.
+* {forward}`TauCeti.Manifold.hasDerivAt_ricciTensor_of_hasDerivAt_curvatureTensor`: the first
+  variation of the Ricci tensor is the trace of that of the curvature tensor.
+* {forward}`TauCeti.Manifold.hasDerivAt_ricciTensor_of_hasDerivAt_difference`: the Palatini identity
+  for the first variation of the Ricci tensor of a family of connections, and
+  {forward}`TauCeti.Manifold.hasDerivAt_ricciTensor_sum_of_hasDerivAt_difference` its form in a
+  basis.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.K, Theorem 1.174(b).
-* B. Chow and D. Knopf, *The Ricci Flow: An Introduction*, AMS (2004), Chapter 3, Lemma 3.2.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.K, Theorem 1.174(b).
+* B. Chow and D. Knopf, _The Ricci Flow: An Introduction_, AMS (2004), Chapter 3, Lemma 3.2.
 -/
 
 public section
@@ -88,16 +98,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {C : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x}
   {t : ℝ} {x : M}
 
-/-- **The first variation of the curvature of a family of connections.** Let `∇ˢ` be a family of
-covariant derivatives on `TM` whose difference tensors `∇ˢ - ∇ᵗ` have derivative `Γ'` at `s = t`
-near `x`, with `∇ᵗ` torsion free at `x`. Let `X`, `Y` be differentiable at `x`, let `Z` be
-differentiable near `x`, and let `∇ˢ_X Z` and `∇ˢ_Y Z` be jointly `C²` in `(s, y)` at `(t, x)`.
-Then the curvature `R^s(X, Y) Z` at `x` has parameter derivative
+/-- *The first variation of the curvature of a family of connections.* Let $`\nabla^s` be a family
+of covariant derivatives on $`TM` whose difference tensors $`\nabla^s - \nabla^t` have derivative
+$`\Gamma'` at $`s = t` near {lean}`x`, with $`\nabla^t` torsion free at {lean}`x`. Let {lean}`X`,
+{lean}`Y` be differentiable at {lean}`x`, let {lean}`Z` be differentiable near {lean}`x`, and let
+$`\nabla^s_X Z` and $`\nabla^s_Y Z` be jointly $`C^2` in $`(s, y)` at $`(t, x)`. Then the curvature
+$`R^s(X, Y) Z` at {lean}`x` has parameter derivative
 
-`(∇ᵗ_X Γ')(Z, Y) - (∇ᵗ_Y Γ')(Z, X)`
+$`(\nabla^t_X \Gamma')(Z, Y) - (\nabla^t_Y \Gamma')(Z, X)`
 
-at `t`, where `(∇_X Γ')(Z, Y) = ∇_X (Γ'(Z, Y)) - Γ'(∇_X Z, Y) - Γ'(Z, ∇_X Y)` and `Γ'(Z, Y)` is the
-one-form `Γ'` evaluated on `Y` and applied to `Z`, so that `Γ'(Z, Y) = ∂ₛ ∇ˢ_Y Z`. -/
+at {lean}`t`, where
+$`(\nabla_X \Gamma')(Z, Y) = \nabla_X (\Gamma'(Z, Y)) - \Gamma'(\nabla_X Z, Y) - \Gamma'(Z, \nabla_X Y)`
+and $`\Gamma'(Z, Y)` is the one-form $`\Gamma'` evaluated on {lean}`Y` and applied to {lean}`Z`, so
+that $`\Gamma'(Z, Y) = \partial_s \nabla^s_Y Z`. -/
 theorem hasDerivAt_curvatureOperator_of_hasDerivAt_difference [IsManifold I 2 M]
     {cov : ℝ → CovariantDerivative I E (TangentSpace I : M → Type _)}
     (hC : ∀ᶠ y in 𝓝 x, HasDerivAt (fun s ↦ (cov s).difference (cov t) y) (C y) t)
@@ -136,15 +149,18 @@ variable [T2Space M] [IsManifold I ∞ M]
   {cov : ℝ → CovariantDerivative I E (TangentSpace I : M → Type _)}
   [∀ s, CovariantDerivative.ContMDiffCovariantDerivative (cov s) ∞]
 
-/-- **The first variation of the curvature tensor of a family of connections.** Let `∇ˢ` be a
-family of smooth covariant derivatives on `TM` whose difference tensors `∇ˢ - ∇ᵗ` have derivative
-`Γ'` at `s = t` near `x`, with `∇ᵗ` torsion free at `x`. Suppose that for smooth vector fields `X`
-and `Z` the vector fields `∇ˢ_X Z` are jointly `C²` in `(s, y)` at `(t, x)`; then `Γ'` is a section
-of `Hom(TM, Hom(TM, TM))` differentiable at `x`. Write `∇ᵗΓ'` for the covariant derivative of
-`Γ'` along the connection induced by `∇ᵗ` on `Hom(TM, Hom(TM, TM))`, so that `∇ᵗΓ' x u w v` is
-`(∇ᵗ_u Γ')(w, v)`. Then for `u, v, w ∈ T_x M` the curvature tensors satisfy
+/-- *The first variation of the curvature tensor of a family of connections.* Let $`\nabla^s` be a
+family of smooth covariant derivatives on $`TM` whose difference tensors $`\nabla^s - \nabla^t` have
+derivative $`\Gamma'` at $`s = t` near {lean}`x`, with $`\nabla^t` torsion free at {lean}`x`.
+Suppose that for smooth vector fields $`X` and $`Z` the vector fields $`\nabla^s_X Z` are jointly
+$`C^2` in $`(s, y)` at $`(t, x)`; then $`\Gamma'` is a section of
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, TM))` differentiable at {lean}`x`. Write
+$`\nabla^t\Gamma'` for the covariant derivative of $`\Gamma'` along the connection induced by
+$`\nabla^t` on $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, TM))`, so that
+$`(\nabla^t\Gamma')(x)(u)(w)(v)` is $`(\nabla^t_u \Gamma')(w, v)`. Then for $`u, v, w \in T_x M` the
+curvature tensors satisfy
 
-`∂ₛ R^s(u, v) w = (∇ᵗ_u Γ')(w, v) - (∇ᵗ_v Γ')(w, u)` at `s = t`. -/
+$`\partial_s R^s(u, v) w = (\nabla^t_u \Gamma')(w, v) - (\nabla^t_v \Gamma')(w, u)` at $`s = t`. -/
 theorem hasDerivAt_curvatureTensor_of_hasDerivAt_difference
     (hC : ∀ᶠ y in 𝓝 x, HasDerivAt (fun s ↦ (cov s).difference (cov t) y) (C y) t)
     (htors : (cov t).torsion x = 0)
@@ -169,11 +185,11 @@ theorem hasDerivAt_curvatureTensor_of_hasDerivAt_difference
     (Eventually.of_forall fun y ↦ (hZ y).mdifferentiableAt (by simp)) (hreg X Z hX hZ)
     (hreg Y Z hY hZ)
 
-/-- **The first variation of the Ricci tensor is the trace of that of the curvature tensor.** Let
-`∇ˢ` be a family of smooth covariant derivatives on `TM`, and let `u, v ∈ T_x M`. If for every
-`w ∈ T_x M` the curve `s ↦ R^s(w, u) v` has derivative `D w` at `t`, for a linear map `D` of
-`T_x M`, then `s ↦ Ric^s(u, v)` has derivative `tr D` at `t`. Neither a metric nor vanishing
-torsion is needed. -/
+/-- *The first variation of the Ricci tensor is the trace of that of the curvature tensor.* Let
+$`\nabla^s` be a family of smooth covariant derivatives on $`TM`, and let $`u, v \in T_x M`. If for
+every $`w \in T_x M` the curve $`s \mapsto R^s(w, u) v` has derivative $`D(w)` at {lean}`t`, for a
+linear map {lean}`D` of $`T_x M`, then $`s \mapsto \operatorname{Ric}^s(u, v)` has derivative
+$`\operatorname{tr} D` at {lean}`t`. Neither a metric nor vanishing torsion is needed. -/
 theorem hasDerivAt_ricciTensor_of_hasDerivAt_curvatureTensor {u v : TangentSpace I x}
     {D : TangentSpace I x →ₗ[ℝ] TangentSpace I x}
     (hD : ∀ w, HasDerivAt (fun s ↦ (cov s).curvatureTensor x w u v) (D w) t) :
@@ -189,15 +205,18 @@ theorem hasDerivAt_ricciTensor_of_hasDerivAt_curvatureTensor {u v : TangentSpace
   simp only [CovariantDerivative.ricciTensor_apply]
   exact h
 
-/-- **The Palatini identity for a family of connections.** In the setting of
-`hasDerivAt_curvatureTensor_of_hasDerivAt_difference`, write `∇ᵗΓ'` for the covariant derivative
-of `Γ'` along the connection induced by `∇ᵗ` on `Hom(TM, Hom(TM, TM))`, so that `∇ᵗΓ' x u w v` is
-`(∇ᵗ_u Γ')(w, v)`. Then for `u, v ∈ T_x M`,
+/-- *The Palatini identity for a family of connections.* In the setting of
+{name}`hasDerivAt_curvatureTensor_of_hasDerivAt_difference`, write $`\nabla^t\Gamma'` for the
+covariant derivative of $`\Gamma'` along the connection induced by $`\nabla^t` on
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, TM))`, so that $`(\nabla^t\Gamma')(x)(u)(w)(v)` is
+$`(\nabla^t_u \Gamma')(w, v)`. Then for $`u, v \in T_x M`,
 
-`∂ₛ Ric^s(u, v) = tr (w ↦ (∇ᵗ_w Γ')(v, u)) - tr (w ↦ (∇ᵗ_u Γ')(v, w))` at `s = t`.
+$`\partial_s \operatorname{Ric}^s(u, v) = \operatorname{tr}(w \mapsto (\nabla^t_w \Gamma')(v, u)) - \operatorname{tr}(w \mapsto (\nabla^t_u \Gamma')(v, w))`
+at $`s = t`.
 
-The first trace is that of the endomorphism `w ↦ ∇ᵗΓ' x w v u`, obtained from `∇ᵗΓ' x` by
-flipping its arguments, and the second that of `∇ᵗΓ' x u v`. No metric is involved. -/
+The first trace is that of the endomorphism $`w \mapsto (\nabla^t\Gamma')(x)(w)(v)(u)`, obtained
+from $`(\nabla^t\Gamma')(x)` by flipping its arguments, and the second that of
+$`(\nabla^t\Gamma')(x)(u)(v)`. No metric is involved. -/
 theorem hasDerivAt_ricciTensor_of_hasDerivAt_difference
     (hC : ∀ᶠ y in 𝓝 x, HasDerivAt (fun s ↦ (cov s).difference (cov t) y) (C y) t)
     (htors : (cov t).torsion x = 0)
@@ -214,12 +233,13 @@ theorem hasDerivAt_ricciTensor_of_hasDerivAt_difference
   refine hasDerivAt_ricciTensor_of_hasDerivAt_curvatureTensor fun w ↦ ?_
   simpa using hasDerivAt_curvatureTensor_of_hasDerivAt_difference hC htors hreg w u v
 
-/-- **The Palatini identity for a family of connections, in a basis.** In the setting of
-`hasDerivAt_ricciTensor_of_hasDerivAt_difference`, for every basis `b` of `T_x M`,
+/-- *The Palatini identity for a family of connections, in a basis.* In the setting of
+{name}`hasDerivAt_ricciTensor_of_hasDerivAt_difference`, for every basis {lean}`b` of $`T_x M`,
 
-`∂ₛ Ric^s(u, v) = ∑ᵢ bᵢ* ((∇ᵗ_{bᵢ} Γ')(v, u) - (∇ᵗ_u Γ')(v, bᵢ))` at `s = t`,
+$`\partial_s \operatorname{Ric}^s(u, v) = \sum_i b_i^* ((\nabla^t_{b_i} \Gamma')(v, u) - (\nabla^t_u \Gamma')(v, b_i))`
+at $`s = t`,
 
-where `bᵢ*` is the `i`-th coordinate in `b`. -/
+where $`b_i^*` is the $`i`-th coordinate in {lean}`b`. -/
 theorem hasDerivAt_ricciTensor_sum_of_hasDerivAt_difference
     (hC : ∀ᶠ y in 𝓝 x, HasDerivAt (fun s ↦ (cov s).difference (cov t) y) (C y) t)
     (htors : (cov t).torsion x = 0)

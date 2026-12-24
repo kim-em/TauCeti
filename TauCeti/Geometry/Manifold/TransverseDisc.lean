@@ -11,56 +11,62 @@ import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discs transverse to a projection
 
-Let `s` and `s'` be subsets of a finite-dimensional manifold `M` meeting transversally at a point
-`y`, with `s` flattened onto a linear subspace by a chart of the maximal atlas. Let `e` be a chart
-around `y` and `P : E →L[𝕜] G` a surjective linear map such that `P ∘ e` vanishes on `s'` near `y`,
-so that, read in `e`, the set `s'` lies in the kernel of `P`. Let `g : M → 𝕜` be a `C^n` function
-whose differential is nonzero on a tangent vector `v` of both `s` and `s'`.
+Let $`s` and $`s'` be subsets of a finite-dimensional manifold $`M` meeting transversally at a point
+$`y`, with $`s` flattened onto a linear subspace by a chart of the maximal atlas. Let $`e` be a
+chart around $`y` and $`P : E \to G` (a continuous $`\mathbb{k}`-linear map) a surjective linear map
+such that $`P \circ e` vanishes on $`s'` near $`y`, so that, read in $`e`, the set $`s'` lies in the
+kernel of $`P`. Let $`g : M \to \mathbb{k}` be a $`C^n` function whose differential is nonzero on a
+tangent vector $`v` of both $`s` and $`s'`.
 
-Near `y` the level cut `s ∩ g⁻¹ {g y}` is a disc, of one dimension less than `s`, on which `P ∘ e`
-has surjective derivative. This file constructs an explicit parametrization `ι` of the cut by a
-linear subspace `F` of the model space: `ι 0 = y`, `ι` is injective near `0` and takes values in
-the cut there, every point of the cut near `y` is `ι z` for some small `z`, and `e ∘ ι` is strictly
-differentiable at `0` with a derivative `ι'` such that `P ∘ ι'` is surjective. If moreover the
-tangent space of `s` at `y` has one dimension more than `G`, then `P ∘ ι'` is invertible: the cut
-is a disc transverse to the kernel of `P ∘ e`.
+Near $`y` the level cut $`s \cap g^{-1}(\{g(y)\})` is a disc, of one dimension less than $`s`, on
+which $`P \circ e` has surjective derivative. This file constructs an explicit parametrization
+$`\iota` of the cut by a linear subspace $`F` of the model space: $`\iota 0 = y`, $`\iota` is
+injective near $`0` and takes values in the cut there, every point of the cut near $`y` is
+$`\iota z` for some small $`z`, and $`e \circ \iota` is strictly differentiable at $`0` with a
+derivative $`\iota'` such that $`P \circ \iota'` is surjective. If moreover the tangent space of
+$`s` at $`y` has one dimension more than $`G`, then $`P \circ \iota'` is invertible: the cut is a
+disc transverse to the kernel of $`P \circ e`.
 
-The linear algebra is as follows. Transversality makes `P` (read through the derivative of the
-transition to `e`) onto from the tangent space `T` of `s`. Its kernel contains `v`, and since
-`dg v ≠ 0`, subtracting a multiple of `v` from a preimage in `T` gives one in `T ∩ ker dg`, the
-tangent space of the cut, so `P` maps `T ∩ ker dg` onto `G`. When `T` has dimension `dim G + 1`, so
-does `T ∩ ker dg` have the dimension of `G`. The cut itself is flattened onto `T ∩ ker dg` by
-`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`.
+The linear algebra is as follows. Transversality makes $`P` (read through the derivative of the
+transition to $`e`) onto from the tangent space $`T` of $`s`. Its kernel contains $`v`, and since
+$`dg v \ne 0`, subtracting a multiple of $`v` from a preimage in $`T` gives one in
+$`T \cap \ker dg`, the tangent space of the cut, so $`P` maps $`T \cap \ker dg` onto $`G`. When $`T`
+has dimension $`\dim G + 1`, so does $`T \cap \ker dg` have the dimension of $`G`. The cut itself is
+flattened onto $`T \cap \ker dg` by
+{name}`TauCeti.exists_isSliceChart_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top`.
 
 In Morse homology this produces the discs that enter the gluing of broken trajectories: for an
-adapted pseudo-gradient near a critical point, `s` is the unstable manifold of a critical point of
-higher index, `s'` is the stable manifold, `P` is the projection onto the expanding coordinates of a
-Morse chart, `g` is the Morse function and `v` is the pseudo-gradient. By rank–nullity the kernel
-of `P ∘ ι'` then has dimension `dim s - 1 - dim G`, the difference of the two indices minus one, so
-it is zero when the indices differ by one.
+adapted pseudo-gradient near a critical point, $`s` is the unstable manifold of a critical point of
+higher index, $`s'` is the stable manifold, $`P` is the projection onto the expanding coordinates of
+a Morse chart, $`g` is the Morse function and $`v` is the pseudo-gradient. By rank–nullity the
+kernel of $`P \circ \iota'` then has dimension $`\dim s - 1 - \dim G`, the difference of the two
+indices minus one, so it is zero when the indices differ by one.
 
-Without the level, when the tangent space of `s` at `y` has the dimension of `G`, the same
-construction parametrizes `s` itself near `y` by the subspace onto which a chart flattens it. In
+Without the level, when the tangent space of $`s` at $`y` has the dimension of $`G`, the same
+construction parametrizes $`s` itself near $`y` by the subspace onto which a chart flattens it. In
 Morse homology this is a disc of a set transverse to an unstable manifold, through a point of
 that manifold, as in the gluing of broken configurations of a Morse–Smale pair.
 
 ## Main results
 
-* `TauCeti.exists_param_inter_preimage_surjective_of_span_mtangentConeAt_sup_eq_top`: an injective
-  parametrization of the level cut of `s` near `y` whose derivative, read in `e` and followed by
-  `P`, is surjective, and which reaches every point of the cut near `y`.
-* `TauCeti.exists_param_inter_preimage_of_span_mtangentConeAt_sup_eq_top`: the same derivative is
-  invertible when the tangent space of `s` has dimension `dim G + 1`.
-* `TauCeti.exists_param_of_span_mtangentConeAt_sup_eq_top`: the same for `s` itself, when its
-  tangent space has the dimension of `G`.
+* {forward}`TauCeti.exists_param_inter_preimage_surjective_of_span_mtangentConeAt_sup_eq_top`: an
+  injective parametrization of the level cut of $`s` near $`y` whose derivative, read in $`e` and
+  followed by $`P`, is surjective, and which reaches every point of the cut near $`y`.
+* {forward}`TauCeti.exists_param_inter_preimage_of_span_mtangentConeAt_sup_eq_top`: the same
+  derivative is invertible when the tangent space of $`s` has dimension $`\dim G + 1`.
+* {forward}`TauCeti.exists_param_of_span_mtangentConeAt_sup_eq_top`: the same for $`s` itself, when
+  its tangent space has the dimension of $`G`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (the transverse discs used to glue broken trajectories).
 -/
 
@@ -77,11 +83,12 @@ variable {𝕜 E G M : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 
   {s s' U : Set M} {y : M} {g : M → 𝕜} {P : E →L[𝕜] G} {v : E}
 
 omit [IsManifold 𝓘(𝕜, E) n M] in
-/-- The parametrization `z ↦ q⁻¹ (q y + z)` of a set `S` flattened by a chart `q` of the maximal
-atlas onto a subspace `F`, read in a chart `e` around `y`: it is continuous at `0` with value `y`,
-takes values in `S` near `0` and reaches every point of `S` near `y` from small parameters, is
-injective near `0`, and is strictly differentiable at `0` with derivative the derivative at `q y`
-of the transition `e ∘ q⁻¹`, restricted to `F`. -/
+/-- The parametrization $`z \mapsto q^{-1}(q(y) + z)` of a set {lean}`S` flattened by a chart
+{lean}`q` of the maximal atlas onto a subspace {lean}`F`, read in a chart {lean}`e` around
+{lean}`y`: it is continuous at $`0` with value {lean}`y`, takes values in {lean}`S` near $`0` and
+reaches every point of {lean}`S` near {lean}`y` from small parameters, is injective near $`0`, and
+is strictly differentiable at $`0` with derivative the derivative at {lean}`q y` of the transition
+$`e \circ q^{-1}`, restricted to {lean}`F`. -/
 private theorem exists_param_of_isSliceChart (hn : n ≠ 0) {F : Submodule 𝕜 E} {S : Set M}
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hS : IsSliceChart q (F : Set E) S)
     (hy : y ∈ q.source) (hyS : y ∈ S)
@@ -102,16 +109,17 @@ private theorem exists_param_of_isSliceChart (hn : n ≠ 0) {F : Submodule 𝕜 
       Subtype.ext (add_left_cancel (q.symm.injOn hz hz' h))⟩,
     hS.eventually_exists_symm_add_eq hy hyS⟩
 
-/-- **A disc transverse to a projection.** Let a chart `q` of the maximal atlas flatten `s` onto a
-subspace `L` near a point `y` of `s ∩ s'`, where the tangent spaces of `s` and `s'` span the model
-space, and let `e` be a chart around `y` and `P : E →L[𝕜] G` a surjective linear map with
-`P ∘ e = 0` on `s'` near `y`. Suppose that the tangent space of `s` at `y` has the dimension of
-`G`.
+/-- *A disc transverse to a projection.* Let a chart {lean}`q` of the maximal atlas flatten
+{lean}`s` onto a subspace {lean}`L` near a point {lean}`y` of $`s \cap s'`, where the tangent spaces
+of {lean}`s` and {lean}`s'` span the model space, and let {lean}`e` be a chart around {lean}`y` and
+{lean}`P : E →L[𝕜] G` a surjective linear map with $`P \circ e = 0` on {lean}`s'` near {lean}`y`.
+Suppose that the tangent space of {lean}`s` at {lean}`y` has the dimension of {lean}`G`.
 
-Then the map `ι : L → M`, `ι z = q⁻¹ (q y + z)`, is continuous at `0` with `ι 0 = y`, takes values
-in `s` near `0` and reaches every point of `s` near `y` from arbitrarily small parameters, and
-`e ∘ ι` is strictly differentiable at `0` with derivative `ι'` such that `P ∘ ι'` is invertible.
-So near `y`, read in `e`, the set `s` is a graph over `G`. -/
+Then the map $`\iota : L \to M`, $`\iota(z) = q^{-1}(q(y) + z)`, is continuous at $`0` with
+$`\iota 0 = y`, takes values in {lean}`s` near $`0` and reaches every point of {lean}`s` near
+{lean}`y` from arbitrarily small parameters, and $`e \circ \iota` is strictly differentiable at $`0`
+with derivative $`\iota'` such that $`P \circ \iota'` is invertible. So near {lean}`y`, read in
+{lean}`e`, the set {lean}`s` is a graph over {lean}`G`. -/
 theorem exists_param_of_span_mtangentConeAt_sup_eq_top [FiniteDimensional 𝕜 E]
     [FiniteDimensional 𝕜 G] (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
@@ -170,11 +178,12 @@ theorem exists_param_of_span_mtangentConeAt_sup_eq_top [FiniteDimensional 𝕜 E
     exact hzz')
   exact Subtype.ext (A'.symm.injective (congrArg Subtype.val h))
 
-/-- The level cut `s ∩ g⁻¹ {g y}` of a set `s` flattened by a chart of the maximal atlas, when the
-differential `dg` of `g` at `y` is nonzero on a tangent vector of `s`, is flattened near `y` by a
-chart `q'` of the maximal atlas onto `T ⊓ ker dg`, where `T` is the tangent space of `s` at `y`, and
-the inverse of the derivative at `y` of the transition from the preferred chart to `q'` maps
-`T ⊓ ker dg` into itself. -/
+/-- The level cut $`s \cap g^{-1}(\{g(y)\})` of a set {lean}`s` flattened by a chart of the maximal
+atlas, when the differential $`dg` of {lean}`g` at {lean}`y` is nonzero on a tangent vector of
+{lean}`s`, is flattened near {lean}`y` by a chart $`q'` of the maximal atlas onto
+$`T \sqcap \ker dg`, where $`T` is the tangent space of {lean}`s` at {lean}`y`, and the inverse of
+the derivative at {lean}`y` of the transition from the preferred chart to $`q'` maps
+$`T \sqcap \ker dg` into itself. -/
 private theorem exists_isSliceChart_inter_preimage_of_mvfderiv_ne_zero [FiniteDimensional 𝕜 E]
     (hn : n ≠ 0) (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
     (hy : y ∈ q.source) (hys : y ∈ s) (hU : IsOpen U) (hyU : y ∈ U)
@@ -229,17 +238,19 @@ private theorem exists_isSliceChart_inter_preimage_of_mvfderiv_ne_zero [FiniteDi
     rwa [ContinuousLinearEquiv.symm_apply_apply]
   exact ⟨q', A', hq', hyq', hs₀, hA', hA'F⟩
 
-/-- **A level disc transverse to a projection, in any dimension.** Let a chart of the maximal atlas
-flatten `s` near a point `y` of `s ∩ s'`, where the tangent spaces of `s` and `s'` span the model
-space, and let `e` be a chart around `y` and `P : E →L[𝕜] G` a surjective linear map with
-`P ∘ e = 0` on `s'` near `y`. Suppose that the differential of a `C^n` function `g` is nonzero on a
-vector `v` tangent to both `s` and `s'`.
+/-- *A level disc transverse to a projection, in any dimension.* Let a chart of the maximal atlas
+flatten {lean}`s` near a point {lean}`y` of $`s \cap s'`, where the tangent spaces of {lean}`s` and
+{lean}`s'` span the model space, and let {lean}`e` be a chart around {lean}`y` and
+{lean}`P : E →L[𝕜] G` a surjective linear map with $`P \circ e = 0` on {lean}`s'` near {lean}`y`.
+Suppose that the differential of a $`C^n` function {lean}`g` is nonzero on a vector {lean}`v`
+tangent to both {lean}`s` and {lean}`s'`.
 
-Then there are a linear subspace `F` of the model space, of one dimension less than the tangent
-space of `s` at `y`, and a map `ι : F → M`, continuous at `0` with `ι 0 = y` and injective near
-`0`, which near `0` takes values in the level cut `s ∩ g⁻¹ {g y}` and near `y` reaches every point
-of it from arbitrarily small parameters, such that `e ∘ ι` is strictly differentiable at `0` with
-derivative `ι'` and `P ∘ ι'` is surjective. -/
+Then there are a linear subspace $`F` of the model space, of one dimension less than the tangent
+space of {lean}`s` at {lean}`y`, and a map $`\iota : F \to M`, continuous at $`0` with
+$`\iota 0 = y` and injective near $`0`, which near $`0` takes values in the level cut
+$`s \cap g^{-1}(\{g(y)\})` and near {lean}`y` reaches every point of it from arbitrarily small
+parameters, such that $`e \circ \iota` is strictly differentiable at $`0` with derivative $`\iota'`
+and $`P \circ \iota'` is surjective. -/
 theorem exists_param_inter_preimage_surjective_of_span_mtangentConeAt_sup_eq_top
     [FiniteDimensional 𝕜 E] (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)
@@ -312,16 +323,18 @@ theorem exists_param_inter_preimage_surjective_of_span_mtangentConeAt_sup_eq_top
   rw [← htw, ← hzt]
   exact congrArg P (hDF z)
 
-/-- **A level disc transverse to a projection.** Let a chart of the maximal atlas flatten `s` near a
-point `y` of `s ∩ s'`, where the tangent spaces of `s` and `s'` span the model space, and let `e`
-be a chart around `y` and `P : E →L[𝕜] G` a surjective linear map with `P ∘ e = 0` on `s'` near
-`y`. Suppose that the tangent space of `s` at `y` has dimension `dim G + 1`, and that the
-differential of a `C^n` function `g` is nonzero on a vector `v` tangent to both `s` and `s'`.
+/-- *A level disc transverse to a projection.* Let a chart of the maximal atlas flatten {lean}`s`
+near a point {lean}`y` of $`s \cap s'`, where the tangent spaces of {lean}`s` and {lean}`s'` span
+the model space, and let {lean}`e` be a chart around {lean}`y` and {lean}`P : E →L[𝕜] G` a
+surjective linear map with $`P \circ e = 0` on {lean}`s'` near {lean}`y`. Suppose that the tangent
+space of {lean}`s` at {lean}`y` has dimension $`\dim G + 1`, and that the differential of a $`C^n`
+function {lean}`g` is nonzero on a vector {lean}`v` tangent to both {lean}`s` and {lean}`s'`.
 
-Then there are a linear subspace `F` of the model space and a map `ι : F → M`, continuous at `0`
-with `ι 0 = y`, which near `0` takes values in the level cut `s ∩ g⁻¹ {g y}` and near `y` reaches
-every point of it from arbitrarily small parameters, such that `e ∘ ι` is strictly differentiable
-at `0` with derivative `ι'` and `P ∘ ι'` is invertible. -/
+Then there are a linear subspace $`F` of the model space and a map $`\iota : F \to M`, continuous at
+$`0` with $`\iota 0 = y`, which near $`0` takes values in the level cut $`s \cap g^{-1}(\{g(y)\})`
+and near {lean}`y` reaches every point of it from arbitrarily small parameters, such that
+$`e \circ \iota` is strictly differentiable at $`0` with derivative $`\iota'` and $`P \circ \iota'`
+is invertible. -/
 theorem exists_param_inter_preimage_of_span_mtangentConeAt_sup_eq_top [FiniteDimensional 𝕜 E]
     [FiniteDimensional 𝕜 G] (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : IsSliceChart q (L : Set E) s)

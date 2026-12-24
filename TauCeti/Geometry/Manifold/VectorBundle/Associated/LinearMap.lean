@@ -8,23 +8,26 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Associated.Map
 public import TauCeti.Topology.VectorBundle.Associated.LinearMap
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth linear maps of associated bundles
 
 The continuous linear map of associated fibres descended from an equivariant continuous linear map
-of the models (`TauCeti.AssociatedBundle.continuousLinearMap`) preserves `C^n` families in the
-associated total spaces (`ContMDiff.associatedBundleContinuousLinearMap`), so it acts on smooth
-sections. For associated vector bundles it is a `C^n` section of the Hom bundle
-(`TauCeti.AssociatedBundle.contMDiff_continuousLinearMap`), for every `n`: in the preferred charts
-it is the constant model map.
+of the models ({name}`TauCeti.AssociatedBundle.continuousLinearMap`) preserves $`C^n` families in
+the associated total spaces ({forward}`ContMDiff.associatedBundleContinuousLinearMap`), so it acts
+on smooth sections. For associated vector bundles it is a $`C^n` section of the Hom bundle
+({forward}`TauCeti.AssociatedBundle.contMDiff_continuousLinearMap`), for every $`n`: in the
+preferred charts it is the constant model map.
 
 These statements compare the existing bundle charts; smoothness of the associated bundles
 themselves is supplied separately by smooth principal transitions and smooth actions.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, §10.7.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, §10.7.
 -/
 
 public section
@@ -53,7 +56,7 @@ namespace TauCeti.AssociatedBundle
 variable [VectorBundle 𝕜 F₁ (AssociatedBundle G P F₁)]
   [VectorBundle 𝕜 F₂ (AssociatedBundle G P F₂)]
 
-/-- The descended linear maps form a `C^n` section of the Hom bundle. -/
+/-- The descended linear maps form a $`C^n` section of the Hom bundle. -/
 theorem contMDiff_continuousLinearMap :
     ContMDiff IB (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun b ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) b (continuousLinearMap (P := P) L hL b)) :=
@@ -63,7 +66,7 @@ theorem contMDiff_continuousLinearMap :
 
 end TauCeti.AssociatedBundle
 
-/-- A descended linear map preserves families `C^n` within a set at a point. -/
+/-- A descended linear map preserves families $`C^n` within a set at a point. -/
 theorem ContMDiffWithinAt.associatedBundleContinuousLinearMap
     (hv : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁))) s x₀) :
@@ -73,7 +76,7 @@ theorem ContMDiffWithinAt.associatedBundleContinuousLinearMap
   simpa only [coe_continuousLinearMap] using
     (hv.associatedBundleMap ⟨L, hL⟩ L.contDiff.contMDiff.contMDiffAt)
 
-/-- A descended linear map preserves families `C^n` at a point. -/
+/-- A descended linear map preserves families $`C^n` at a point. -/
 theorem ContMDiffAt.associatedBundleContinuousLinearMap
     (hv : ContMDiffAt IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁))) x₀) :
@@ -83,7 +86,7 @@ theorem ContMDiffAt.associatedBundleContinuousLinearMap
   simpa only [coe_continuousLinearMap] using
     (ContMDiffAt.associatedBundleMap ⟨L, hL⟩ L.contDiff.contMDiff.contMDiffAt hv)
 
-/-- A descended linear map preserves families `C^n` on a set. -/
+/-- A descended linear map preserves families $`C^n` on a set. -/
 theorem ContMDiffOn.associatedBundleContinuousLinearMap
     (hv : ContMDiffOn IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁))) s) :
@@ -93,7 +96,7 @@ theorem ContMDiffOn.associatedBundleContinuousLinearMap
   simpa only [coe_continuousLinearMap] using
     (hv.associatedBundleMap ⟨L, hL⟩ L.contDiff.contMDiff)
 
-/-- A descended linear map preserves `C^n` families, including smooth sections. -/
+/-- A descended linear map preserves $`C^n` families, including smooth sections. -/
 theorem ContMDiff.associatedBundleContinuousLinearMap
     (hv : ContMDiff IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁)))) :

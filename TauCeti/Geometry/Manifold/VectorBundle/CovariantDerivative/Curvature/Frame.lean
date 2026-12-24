@@ -9,32 +9,35 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame
 public import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 
+set_option doc.verso true
+
 /-!
 # Curvature in a moving frame
 
-For a local frame `s` write `Aˡⱼ(X)` for the coefficient of `∇_X sⱼ` along `sₗ`.
+For a local frame $`s` write $`A^l_j(X)` for the coefficient of $`\nabla_X s_j` along $`s_l`.
 The coefficients of curvature in this frame are
 
-`Rˡⱼ(X,Y) = X(Aˡⱼ(Y)) - Y(Aˡⱼ(X)) - Aˡⱼ([X,Y])`
-`  + Σₘ (Aˡₘ(X) Aᵐⱼ(Y) - Aˡₘ(Y) Aᵐⱼ(X))`.
+$`R^l_j(X,Y) = X(A^l_j(Y)) - Y(A^l_j(X)) - A^l_j([X,Y])`
+$`+ \Sigma_m (A^l_m(X) A^m_j(Y) - A^l_m(Y) A^m_j(X))`.
 
-Thus, with section coefficients read as columns, the matrix convention is `F = dA + A∧A`.
+Thus, with section coefficients read as columns, the matrix convention is $`F = dA + A \wedge A`.
 The Lie bracket term is retained: neither the frame nor the direction fields need be coordinate
 fields. On the tangent bundle, expanding that bracket gives the usual structure-coefficient
 correction to the coordinate curvature formula. These formulas allow curvature computations in
-orthonormal and other noncoordinate frames using the native `IsLocalFrameOn` and its coefficients.
+orthonormal and other noncoordinate frames using the native {name}`IsLocalFrameOn` and its
+coefficients.
 
 Only a C² frame, a C¹ connection on its open domain and C¹ direction fields are required.
 No metric or torsion condition is imposed, and the bundle need not be the tangent bundle.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7
   (curvature in local frames).
 * The local differentiation formula extends
-  `TauCeti.Manifold.covariantDerivative_eq_frameCovariantDerivative_add_sum` from
+  {name}`TauCeti.Manifold.covariantDerivative_eq_frameCovariantDerivative_add_sum` from
   trivialization frames to arbitrary local frames; coefficient regularity uses
-  `IsLocalFrameOn.trivialization_mem_maximalAtlas`.
+  {name}`IsLocalFrameOn.trivialization_mem_maximalAtlas`.
 -/
 
 public section
@@ -68,8 +71,8 @@ local notation "A" => fun j l Z y ↦
   hs.coeff l y (cov (s j) y (Z y))
 
 include hn hu in
-/-- The curvature matrix in a C² moving frame is `dA + A∧A`, evaluated on arbitrary C¹
-vector fields. The exterior derivative includes the noncoordinate term `-A([X,Y])`. -/
+/-- The curvature matrix in a C² moving frame is $`dA + A \wedge A`, evaluated on arbitrary C¹
+vector fields. The exterior derivative includes the noncoordinate term $`-A([X,Y])`. -/
 theorem coeff_curvatureOperator (hx : x ∈ u)
     (hX : CMDiff[u] 1 (T% X)) (hY : CMDiff[u] 1 (T% Y)) (j l : ι) :
     hs.coeff l x (cov.curvatureOperator X Y (s j) x) =

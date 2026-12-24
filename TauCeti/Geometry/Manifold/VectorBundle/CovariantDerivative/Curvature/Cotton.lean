@@ -11,63 +11,66 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cotton tensor of a smooth connection
 
 On a Riemannian manifold, the Cotton tensor is the antisymmetrized covariant derivative of the
-Schouten tensor `P`:
+Schouten tensor $`P`:
 
-`C(X, Y, Z) = (∇_Z P)(X, Y) - (∇_Y P)(X, Z)`.
+$`C(X, Y, Z) = (\nabla_Z P)(X, Y) - (\nabla_Y P)(X, Z)`.
 
-It measures the failure of `P` to satisfy the Codazzi equation. Classically, in dimension `3`,
+It measures the failure of $`P` to satisfy the Codazzi equation. Classically, in dimension $`3`,
 where the Weyl tensor vanishes identically, the Cotton tensor is the obstruction to local conformal
 flatness, and in higher dimensions it is a multiple of the divergence of the Weyl tensor; this file
 develops the definition and its first properties, not these characterizations.
 
-The covariant derivative `∇P` is the covariant derivative of a field of bilinear forms,
-`CovariantDerivative.derivBilinearTensor`, applied to the Schouten tensor. As for
-`CovariantDerivative.schoutenTensor`, the definitions are made for any smooth connection on a
-Riemannian tangent bundle, and the same connection differentiates `P`. For a smooth metric, `P`
-pairs differentiable vector fields to differentiable functions, so `∇P` and `C` are given on
-vector fields by the usual formulas (`CovariantDerivative.derivSchoutenTensor_apply` and
-`CovariantDerivative.cottonTensor_apply_of_mdifferentiableAt`).
+The covariant derivative $`\nabla P` is the covariant derivative of a field of bilinear forms,
+{name}`CovariantDerivative.derivBilinearTensor`, applied to the Schouten tensor. As for
+{name}`CovariantDerivative.schoutenTensor`, the definitions are made for any smooth connection on a
+Riemannian tangent bundle, and the same connection differentiates $`P`. For a smooth metric, $`P`
+pairs differentiable vector fields to differentiable functions, so $`\nabla P` and $`C` are given on
+vector fields by the usual formulas ({forward}`CovariantDerivative.derivSchoutenTensor_apply` and
+{forward}`CovariantDerivative.cottonTensor_apply_of_mdifferentiableAt`).
 
-The Cotton tensor is antisymmetric in its last two arguments by definition. For a
-metric-compatible torsion-free connection, `P` is symmetric, hence so is `∇P` in its first two
-arguments, and the cyclic sum of the Cotton tensor vanishes. If `P` is a constant multiple of the
-metric, metric compatibility gives `∇P = 0`, so the Cotton tensor vanishes; in particular it
-vanishes on every space of constant sectional curvature of dimension at least `3`. The Cotton
-tensor at a point also vanishes when the curvature vanishes near that point, since then `P`
-vanishes near it.
+The Cotton tensor is antisymmetric in its last two arguments by definition. For a metric-compatible
+torsion-free connection, $`P` is symmetric, hence so is $`\nabla P` in its first two arguments, and
+the cyclic sum of the Cotton tensor vanishes. If $`P` is a constant multiple of the metric, metric
+compatibility gives $`\nabla P = 0`, so the Cotton tensor vanishes; in particular it vanishes on
+every space of constant sectional curvature of dimension at least $`3`. The Cotton tensor at a point
+also vanishes when the curvature vanishes near that point, since then $`P` vanishes near it.
 
 ## Main declarations
 
-* `CovariantDerivative.derivSchoutenTensor`: the covariant derivative `∇P` of the Schouten tensor,
-  with `CovariantDerivative.derivSchoutenTensor_apply` its value on differentiable vector fields.
-* `CovariantDerivative.IsMetricCompatible.derivSchoutenTensor_eq`:
-  `∇P = (∇Ric - d Scal ⊗ g / (2 (n - 1))) / (n - 2)`.
-* `CovariantDerivative.cottonTensor`: the Cotton tensor, with
-  `CovariantDerivative.cottonTensor_apply_of_mdifferentiableAt` its value on differentiable
+* {forward}`CovariantDerivative.derivSchoutenTensor`: the covariant derivative $`\nabla P` of the
+  Schouten tensor, with {forward}`CovariantDerivative.derivSchoutenTensor_apply` its value on
+  differentiable vector fields.
+* {forward}`CovariantDerivative.IsMetricCompatible.derivSchoutenTensor_eq`:
+  $`\nabla P = (\nabla \operatorname{Ric} - d \operatorname{Scal} \otimes g / (2 (n - 1))) / (n - 2)`.
+* {forward}`CovariantDerivative.cottonTensor`: the Cotton tensor, with
+  {forward}`CovariantDerivative.cottonTensor_apply_of_mdifferentiableAt` its value on differentiable
   vector fields.
-* `CovariantDerivative.cottonTensor_antisymm_last`: `C(X, Y, Z) = -C(X, Z, Y)`.
-* `CovariantDerivative.IsMetricCompatible.cottonTensor_cyclic_eq_zero`: the cyclic sum
-  `C(X, Y, Z) + C(Y, Z, X) + C(Z, X, Y)` vanishes for a metric-compatible torsion-free
+* {forward}`CovariantDerivative.cottonTensor_antisymm_last`: $`C(X, Y, Z) = -C(X, Z, Y)`.
+* {forward}`CovariantDerivative.IsMetricCompatible.cottonTensor_cyclic_eq_zero`: the cyclic sum
+  $`C(X, Y, Z) + C(Y, Z, X) + C(Z, X, Y)` vanishes for a metric-compatible torsion-free
   connection.
-* `CovariantDerivative.cottonTensor_eq_zero_of_eventually_curvatureTensor_eq_zero`: the Cotton
-  tensor vanishes at a point near which the curvature vanishes.
-* `CovariantDerivative.cottonTensor_eq_zero_of_finrank_eq_two`: the Cotton tensor vanishes
-  identically in dimension `2` by the `(2 - 2)⁻¹ = 0` convention for `P`.
-* `CovariantDerivative.IsMetricCompatible.cottonTensor_eq_zero_of_schoutenTensor_eq_smul_inner`:
-  the Cotton tensor vanishes when `P` is a constant multiple of the metric.
-* `IsMetricCompatible.cottonTensor_eq_zero_of_curvatureTensor_eq_smul_inner_sub`, in the
-  `CovariantDerivative` namespace: the Cotton tensor vanishes in constant curvature.
+* {forward}`CovariantDerivative.cottonTensor_eq_zero_of_eventually_curvatureTensor_eq_zero`: the
+  Cotton tensor vanishes at a point near which the curvature vanishes.
+* {forward}`CovariantDerivative.cottonTensor_eq_zero_of_finrank_eq_two`: the Cotton tensor vanishes
+  identically in dimension $`2` by the $`(2 - 2)^{-1} = 0` convention for $`P`.
+* {forward}`CovariantDerivative.IsMetricCompatible.cottonTensor_eq_zero_of_schoutenTensor_eq_smul_inner`:
+  the Cotton tensor vanishes when $`P` is a constant multiple of the metric.
+* {forward (full := CovariantDerivative.IsMetricCompatible.cottonTensor_eq_zero_of_curvatureTensor_eq_smul_inner_sub)}`IsMetricCompatible.cottonTensor_eq_zero_of_curvatureTensor_eq_smul_inner_sub`,
+  in the {name}`CovariantDerivative` namespace: the Cotton tensor vanishes in constant curvature.
 
 ## References
 
-* É. Cotton, *Sur les variétés à trois dimensions*, Ann. Fac. Sci. Toulouse (2) 1 (1899),
+* É. Cotton, _Sur les variétés à trois dimensions_, Ann. Fac. Sci. Toulouse (2) 1 (1899),
   385–438.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 7
   (the Schouten, Weyl and Cotton tensors).
 -/
 
@@ -91,27 +94,28 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
-/-- The covariant derivative `∇P` of the Schouten tensor `P` of a smooth connection, evaluated as
-`cov.derivSchoutenTensor x u v w = (∇_w P)(u, v)`. This formula holds for a smooth metric
-(`IsContMDiffRiemannianBundle I ∞`, see `CovariantDerivative.derivSchoutenTensor_apply`); as for
-`CovariantDerivative.derivBilinearTensor`, the value is `0` when `P` does not pair differentiable
-vector fields to differentiable functions. -/
+/-- The covariant derivative $`\nabla P` of the Schouten tensor $`P` of a smooth connection,
+evaluated as $`\operatorname{derivSchoutenTensor}(x, u, v, w) = (\nabla_w P)(u, v)`. This formula
+holds for a smooth metric ({lean}`IsContMDiffRiemannianBundle I ∞ E (TangentSpace I : M → Type _)`,
+see {forward}`CovariantDerivative.derivSchoutenTensor_apply`); as for
+{name}`CovariantDerivative.derivBilinearTensor`, the value is $`0` when $`P` does not pair
+differentiable vector fields to differentiable functions. -/
 def derivSchoutenTensor (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   cov.derivBilinearTensor (fun y ↦ (cov.schoutenTensor y).toContinuousBilinearMap) x
 
-/-- `∇P` is the covariant derivative of the Schouten tensor as a field of bilinear forms, so the
-`CovariantDerivative.derivBilinearTensor` API applies to it. -/
+/-- $`\nabla P` is the covariant derivative of the Schouten tensor as a field of bilinear forms, so
+the {name}`CovariantDerivative.derivBilinearTensor` API applies to it. -/
 theorem derivSchoutenTensor_def (x : M) :
     cov.derivSchoutenTensor x =
       cov.derivBilinearTensor (fun y ↦ (cov.schoutenTensor y).toContinuousBilinearMap) x :=
   (rfl)
 
-/-- The Cotton tensor `C(u, v, w) = (∇_w P)(u, v) - (∇_v P)(u, w)` of a smooth connection, where
-`P` is the Schouten tensor and `∇P` is `CovariantDerivative.derivSchoutenTensor`. The usual
-formula on vector fields holds for a smooth metric (see
-`CovariantDerivative.cottonTensor_apply_of_mdifferentiableAt`); otherwise `∇P`, and hence the
-Cotton tensor, may be `0`. -/
+/-- The Cotton tensor $`C(u, v, w) = (\nabla_w P)(u, v) - (\nabla_v P)(u, w)` of a smooth
+connection, where $`P` is the Schouten tensor and $`\nabla P` is
+{name}`CovariantDerivative.derivSchoutenTensor`. The usual formula on vector fields holds for a
+smooth metric (see {forward}`CovariantDerivative.cottonTensor_apply_of_mdifferentiableAt`);
+otherwise $`\nabla P`, and hence the Cotton tensor, may be $`0`. -/
 def cottonTensor (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ
@@ -122,7 +126,7 @@ def cottonTensor (x : M) :
     (fun u v v' ↦ by ext w; simp; ring)
     (fun c u v ↦ by ext w; simp; ring)
 
-/-- Evaluation of the Cotton tensor: `C(u, v, w) = (∇_w P)(u, v) - (∇_v P)(u, w)`. -/
+/-- Evaluation of the Cotton tensor: $`C(u, v, w) = (\nabla_w P)(u, v) - (\nabla_v P)(u, w)`. -/
 @[simp]
 theorem cottonTensor_apply (x : M) (u v w : TangentSpace I x) :
     cov.cottonTensor x u v w =
@@ -138,8 +142,9 @@ section Smooth
 
 variable [IsContMDiffRiemannianBundle I ∞ E (TangentSpace I : M → Type _)]
 
-/-- The covariant derivative of the Schouten tensor on vector fields differentiable at `x`:
-`(∇_v P)(σ, τ) = v (P(σ, τ)) - P(∇_v σ, τ) - P(σ, ∇_v τ)`. -/
+/-- The covariant derivative of the Schouten tensor on vector fields differentiable at {lean}`x`:
+$`(\nabla_v P)(\sigma, \tau) = v(P(\sigma, \tau)) - P(\nabla_v \sigma, \tau) - P(\sigma, \nabla_v \tau)`.
+-/
 theorem derivSchoutenTensor_apply {σ τ : Π x : M, TangentSpace I x} {x : M}
     (hσ : MDiffAt (T% σ) x) (hτ : MDiffAt (T% τ) x) (v : TangentSpace I x) :
     cov.derivSchoutenTensor x (σ x) (τ x) v =
@@ -153,8 +158,8 @@ theorem derivSchoutenTensor_apply {σ τ : Π x : M, TangentSpace I x} {x : M}
   rw [derivSchoutenTensor, cov.derivBilinearTensor_apply hb hσ hτ]
   simp only [LinearMap.toContinuousBilinearMap_apply]
 
-/-- The Cotton tensor on vector fields differentiable at `x`:
-`C(σ, τ, ρ) = ρ (P(σ, τ)) - τ (P(σ, ρ)) - P(∇_ρ σ, τ) - P(σ, ∇_ρ τ) + P(∇_τ σ, ρ) + P(σ, ∇_τ ρ)`.
+/-- The Cotton tensor on vector fields differentiable at {lean}`x`:
+$`C(\sigma, \tau, \rho) = \rho(P(\sigma, \tau)) - \tau(P(\sigma, \rho)) - P(\nabla_\rho \sigma, \tau) - P(\sigma, \nabla_\rho \tau) + P(\nabla_\tau \sigma, \rho) + P(\sigma, \nabla_\tau \rho)`.
 -/
 theorem cottonTensor_apply_of_mdifferentiableAt {σ τ ρ : Π x : M, TangentSpace I x} {x : M}
     (hσ : MDiffAt (T% σ) x) (hτ : MDiffAt (T% τ) x) (hρ : MDiffAt (T% ρ) x) :
@@ -169,8 +174,10 @@ theorem cottonTensor_apply_of_mdifferentiableAt {σ τ ρ : Π x : M, TangentSpa
   ring
 
 variable {cov} in
-/-- For a metric-compatible connection in dimension `n`, the covariant derivative of the Schouten
-tensor is `(∇_w P)(u, v) = ((∇_w Ric)(u, v) - d Scal(w) ⟨u, v⟩ / (2 (n - 1))) / (n - 2)`. -/
+/-- For a metric-compatible connection in dimension $`n`, the covariant derivative of the Schouten
+tensor is
+$`(\nabla_w P)(u, v) = ((\nabla_w \operatorname{Ric})(u, v) - d \operatorname{Scal}(w) \langle u, v \rangle / (2 (n - 1))) / (n - 2)`.
+-/
 theorem IsMetricCompatible.derivSchoutenTensor_eq
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov)
@@ -237,8 +244,8 @@ theorem cottonTensor_eq_zero_of_eventually_curvatureTensor_eq_zero {x : M}
   simp [cov.derivSchoutenTensor_eq_zero_of_eventually_curvatureTensor_eq_zero h]
 
 omit [IsContMDiffRiemannianBundle I ∞ E (TangentSpace I : M → Type _)] in
-/-- In dimension `2`, the Cotton tensor vanishes identically, since the Schouten tensor vanishes
-by the `(2 - 2)⁻¹ = 0` convention. -/
+/-- In dimension $`2`, the Cotton tensor vanishes identically, since the Schouten tensor vanishes
+by the $`(2 - 2)^{-1} = 0` convention. -/
 theorem cottonTensor_eq_zero_of_finrank_eq_two (hn : Module.finrank ℝ E = 2) (x : M) :
     cov.cottonTensor x = 0 := by
   have hP : ∀ᶠ y in 𝓝 x, cov.schoutenTensor y = 0 := Eventually.of_forall fun y ↦ by
@@ -253,8 +260,8 @@ section MetricCompatible
 
 variable [IsContMDiffRiemannianBundle I 2 E (TangentSpace I : M → Type _)]
 
-/-- For a metric-compatible torsion-free connection, `∇P` is symmetric in its first two
-arguments: `(∇_w P)(u, v) = (∇_w P)(v, u)`. -/
+/-- For a metric-compatible torsion-free connection, $`\nabla P` is symmetric in its first two
+arguments: $`(\nabla_w P)(u, v) = (\nabla_w P)(v, u)`. -/
 theorem IsMetricCompatible.derivSchoutenTensor_comm
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov) (ht : cov.torsion = 0)
@@ -265,7 +272,7 @@ theorem IsMetricCompatible.derivSchoutenTensor_comm
       (IsMetricCompatible.schoutenTensor_isSymm (cov := cov) hcov ht y).eq a b) u v
 
 /-- For a metric-compatible torsion-free connection, the cyclic sum of the Cotton tensor
-vanishes: `C(u, v, w) + C(v, w, u) + C(w, u, v) = 0`. -/
+vanishes: $`C(u, v, w) + C(v, w, u) + C(w, u, v) = 0`. -/
 theorem IsMetricCompatible.cottonTensor_cyclic_eq_zero
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov) (ht : cov.torsion = 0)
@@ -277,7 +284,7 @@ theorem IsMetricCompatible.cottonTensor_cyclic_eq_zero
   simp only [cottonTensor_apply, h v u, h w v, h u w]
   ring
 
-/-- For a metric-compatible connection whose Schouten tensor is a constant multiple `c g` of the
+/-- For a metric-compatible connection whose Schouten tensor is a constant multiple $`c\,g` of the
 metric, the covariant derivative of the Schouten tensor vanishes. -/
 theorem IsMetricCompatible.derivSchoutenTensor_eq_zero_of_schoutenTensor_eq_smul_inner
     (hcov : CovariantDerivative.IsMetricCompatible
@@ -286,7 +293,7 @@ theorem IsMetricCompatible.derivSchoutenTensor_eq_zero_of_schoutenTensor_eq_smul
     cov.derivSchoutenTensor x = 0 :=
   hcov.derivBilinearTensor_eq_zero_of_eq_mul_inner c (fun y v w ↦ by simp [h y]) x
 
-/-- For a metric-compatible connection whose Schouten tensor is a constant multiple `c g` of the
+/-- For a metric-compatible connection whose Schouten tensor is a constant multiple $`c\,g` of the
 metric, the Cotton tensor vanishes. -/
 theorem IsMetricCompatible.cottonTensor_eq_zero_of_schoutenTensor_eq_smul_inner
     (hcov : CovariantDerivative.IsMetricCompatible
@@ -297,10 +304,11 @@ theorem IsMetricCompatible.cottonTensor_eq_zero_of_schoutenTensor_eq_smul_inner
   simp [IsMetricCompatible.derivSchoutenTensor_eq_zero_of_schoutenTensor_eq_smul_inner
     (cov := cov) hcov c h x]
 
-/-- A metric-compatible connection of constant curvature `R(w,u)v = κ (⟨u,v⟩ w - ⟨w,v⟩ u)`, with
-`κ` the same at every point, has vanishing Cotton tensor. In dimension `2` the Schouten tensor is
-`0` by the convention `0⁻¹ = 0`, and in dimension at most `1` the curvature vanishes, so only
-dimension at least `3` has content. -/
+/-- A metric-compatible connection of constant curvature
+$`R(w,u)v = \kappa (\langle u,v\rangle w - \langle w,v\rangle u)`, with $`\kappa` the same at every
+point, has vanishing Cotton tensor. In dimension $`2` the Schouten tensor is $`0` by the convention
+$`0^{-1} = 0`, and in dimension at most $`1` the curvature vanishes, so only dimension at least $`3`
+has content. -/
 theorem IsMetricCompatible.cottonTensor_eq_zero_of_curvatureTensor_eq_smul_inner_sub
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov) (k : ℝ)

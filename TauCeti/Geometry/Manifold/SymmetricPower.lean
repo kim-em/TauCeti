@@ -10,58 +10,66 @@ public import TauCeti.Analysis.Polynomial.SymmetricPower
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 public import TauCeti.Topology.Sym.Family
 import TauCeti.Data.Fin.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A charted-space structure on a symmetric power
 
-If a Hausdorff space `α` is charted by a proper algebraically closed normed field `K` — the case of
-interest being a Riemann surface, charted by `ℂ` — then its `n`-th symmetric power `Sym α n` is
-charted by `Fin n → K`. This is the local-coordinate part of the manifold structure on the
-symmetric power of a Riemann surface used by Ozsváth--Szabó
-([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1).
+If a Hausdorff space $`\alpha` is charted by a proper algebraically closed normed field $`K` — the
+case of interest being a Riemann surface, charted by $`\mathbb{C}` — then its $`n`-th symmetric
+power $`\operatorname{Sym} \alpha n` is charted by {forward_lean}`Fin n → K`. This is the
+local-coordinate part of the manifold structure on the symmetric power of a Riemann surface used by
+Ozsváth--Szabó ([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1).
 
-The chart at an unordered tuple `s` is assembled from three inputs, each already available:
+The chart at an unordered tuple $`s` is assembled from three inputs, each already available:
 
-* in a Hausdorff space the distinct points `z₁, …, z_k` of `s` have pairwise disjoint open
-  neighbourhoods `V₁, …, V_k` inside prescribed ones — here, inside the coordinate patches
-  `(chartAt K z_j).source` — and `s` is the concatenation of unordered tuples of points of the
-  `V_j`, with multiplicities `n₁, …, n_k` as the degrees
-  (`Finset.exists_mem_range_sumSubtype_of_t2`);
+* in a Hausdorff space the distinct points $`z_1, \ldots, z_k` of $`s` have pairwise disjoint open
+  neighbourhoods $`V_1, \ldots, V_k` inside prescribed ones — here, inside the coordinate patches
+  $`\operatorname{source}(\operatorname{chartAt}(K, z_j))` — and $`s` is the concatenation of
+  unordered tuples of points of the $`V_j`, with multiplicities $`n_1, \ldots, n_k` as the degrees
+  ({name}`Finset.exists_mem_range_sumSubtype_of_t2`);
 * that concatenation is an open embedding
-  `Sym^{n₁}(V₁) × ⋯ × Sym^{n_k}(V_k) ↪ Sym α n` (`Sym.isOpenEmbedding_sumSubtype`);
-* each factor is an open subspace of affine space, charted by the elementary symmetric functions
-  of its points read in the ambient coordinate
-  (`Sym.isOpenEmbedding_coeffEquiv_comp_map`), and the factors regroup into `Fin n → K`
-  because the multiplicities add up to `n` (`TauCeti.piSigmaConstHomeomorph`).
+  $`\operatorname{Sym}^{n_1}(V_1) \times \cdots \times \operatorname{Sym}^{n_k}(V_k) \hookrightarrow \operatorname{Sym} \alpha n`
+  ({name}`Sym.isOpenEmbedding_sumSubtype`);
+* each factor is an open subspace of affine space, charted by the elementary symmetric functions of
+  its points read in the ambient coordinate ({name}`Sym.isOpenEmbedding_coeffEquiv_comp_map`), and
+  the factors regroup into {forward_lean}`Fin n → K` because the multiplicities add up to $`n`
+  ({name}`TauCeti.piSigmaConstHomeomorph`).
 
 The charts so obtained depend on choices — of the separating neighbourhoods, and of the regrouping
 bijection — so the atlas below is a choice of one chart per point, exactly as much as a charted
-structure asks for. Over `ℂ`, the transition between any two of the explicit charts is analytic
-(`TauCeti.contDiffOn_symOpenPartialHomeomorph_trans` in
-`TauCeti/Geometry/Manifold/SymmetricPower/Transition.lean`), so that the symmetric power of a
-complex curve is a complex analytic manifold for this charted structure
-(`TauCeti.isManifold_symChartedSpace` in `TauCeti/Geometry/Manifold/SymmetricPower/Manifold.lean`).
-`TauCeti/Geometry/Manifold/SymmetricPower/TotallyReal.lean` proves the tangent-space criterion
-for products of locally parametrized immersed curves, which applies to these tori once their
-attaching curves are locally parametrized.
+structure asks for. Over $`\mathbb{C}`, the transition between any two of the explicit charts is
+analytic
+({name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.Transition")}`TauCeti.contDiffOn_symOpenPartialHomeomorph_trans`
+in {module -checked}`TauCeti.Geometry.Manifold.SymmetricPower.Transition`), so that the symmetric
+power of a complex curve is a complex analytic manifold for this charted structure
+({name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.Manifold")}`TauCeti.isManifold_symChartedSpace`
+in {module -checked}`TauCeti.Geometry.Manifold.SymmetricPower.Manifold`).
+{module -checked}`TauCeti.Geometry.Manifold.SymmetricPower.TotallyReal` proves the tangent-space
+criterion for products of locally parametrized immersed curves, which applies to these tori once
+their attaching curves are locally parametrized.
 
 ## Main declarations
 
-* `TauCeti.symOpenPartialHomeomorph`: an explicit elementary-symmetric chart built from a disjoint
-  family of coordinate patches.
-* `TauCeti.exists_symOpenPartialHomeomorph`: every unordered tuple lies in the source of a partial
-  homeomorphism from `Sym α n` to `Fin n → K`.
-* `TauCeti.symChartAt`: a chosen elementary-symmetric chart around each unordered tuple.
-* `TauCeti.symChartedSpace`: a charted-space structure on `Sym α n` over `Fin n → K`.
-* `TauCeti.symChartedSpace_chartAt` and `TauCeti.symChartedSpace_atlas`: its preferred charts and
-  atlas.
-* `TauCeti.mem_iff_pow_add_sum_symOpenPartialHomeomorph_mul_pow_eq_zero`,
-  `TauCeti.mem_iff_sum_smul_proj_symOpenPartialHomeomorph_eq_neg_pow` and
-  `TauCeti.exists_continuousLinearMap_ne_zero_mem_iff_symChartAt`: the unordered tuples
-  through a fixed point `z` are cut out by one affine equation, with nonzero linear part, in every
-  chart that they meet. For a basepoint `z` of a Heegaard surface this is the divisor
-  `V_z = {z} × Sym^{g-1}(Σ)` of Ozsváth--Szabó, which is therefore an affine hyperplane in
-  elementary symmetric coordinates; its topology is in `TauCeti/Topology/Sym/Cons.lean`.
+* {forward}`TauCeti.symOpenPartialHomeomorph`: an explicit elementary-symmetric chart built from a
+  disjoint family of coordinate patches.
+* {forward}`TauCeti.exists_symOpenPartialHomeomorph`: every unordered tuple lies in the source of a
+  partial homeomorphism from $`\operatorname{Sym} \alpha n` to {forward_lean}`Fin n → K`.
+* {forward}`TauCeti.symChartAt`: a chosen elementary-symmetric chart around each unordered tuple.
+* {forward}`TauCeti.symChartedSpace`: a charted-space structure on $`\operatorname{Sym} \alpha n`
+  over {forward_lean}`Fin n → K`.
+* {forward}`TauCeti.symChartedSpace_chartAt` and {forward}`TauCeti.symChartedSpace_atlas`: its
+  preferred charts and atlas.
+* {forward}`TauCeti.mem_iff_pow_add_sum_symOpenPartialHomeomorph_mul_pow_eq_zero`,
+  {forward}`TauCeti.mem_iff_sum_smul_proj_symOpenPartialHomeomorph_eq_neg_pow` and
+  {forward}`TauCeti.exists_continuousLinearMap_ne_zero_mem_iff_symChartAt`: the unordered tuples
+  through a fixed point $`z` are cut out by one affine equation, with nonzero linear part, in every
+  chart that they meet. For a basepoint $`z` of a Heegaard surface this is the divisor
+  $`V_z = \{z\} \times \operatorname{Sym}^{g-1}(\Sigma)` of Ozsváth--Szabó, which is therefore an
+  affine hyperplane in elementary symmetric coordinates; its topology is in
+  {module -checked}`TauCeti.Topology.Sym.Cons`.
 -/
 
 public section
@@ -77,12 +85,13 @@ section SymOpenPartialHomeomorph
 
 variable [TopologicalSpace α] {n : ℕ}
 
-/-- The elementary-symmetric partial homeomorphism obtained from a disjoint family `V` of
-coordinate patches `φ` and an explicit regrouping `e` of their degrees. Its source is
-`Set.range (Sym.sumSubtype V m hm)`, and on a concatenated tuple it applies `φ i` to the points in
-the `i`-th patch, takes their elementary-symmetric coefficients, and regroups those coefficient
-vectors along `e`. The argument `hp` only supplies the nonempty domain needed for the junk value
-of the inverse constructed by `IsOpenEmbedding.toOpenPartialHomeomorph`. -/
+/-- The elementary-symmetric partial homeomorphism obtained from a disjoint family {lean}`V` of
+coordinate patches {lean}`φ` and an explicit regrouping {lean}`e` of their degrees. Its source is
+{lean}`Set.range (Sym.sumSubtype V m hm)`, and on a concatenated tuple it applies $`\varphi i` to
+the points in the $`i`-th patch, takes their elementary-symmetric coefficients, and regroups those
+coefficient vectors along {lean}`e`. The argument {lean}`hp` only supplies the nonempty domain
+needed for the junk value of the inverse constructed by
+{name}`IsOpenEmbedding.toOpenPartialHomeomorph`. -/
 noncomputable def symOpenPartialHomeomorph {ι : Type*} [Fintype ι]
     (φ : ι → OpenPartialHomeomorph α K) (V : ι → Set α)
     (m : ι → ℕ) (hm : ∑ i, m i = n) (hVo : ∀ i, IsOpen (V i))
@@ -119,7 +128,7 @@ theorem symOpenPartialHomeomorph_source {ι : Type*} [Fintype ι]
     IsOpenEmbedding.toOpenPartialHomeomorph_source, Set.preimage_univ, Set.inter_univ]
 
 /-- An elementary-symmetric chart evaluates a concatenated tuple by taking the coefficient vector
-in each coordinate patch and regrouping those vectors along `e`. -/
+in each coordinate patch and regrouping those vectors along {lean}`e`. -/
 @[simp]
 theorem symOpenPartialHomeomorph_apply {ι : Type*} [Fintype ι]
     (φ : ι → OpenPartialHomeomorph α K) (V : ι → Set α)
@@ -134,8 +143,9 @@ theorem symOpenPartialHomeomorph_apply {ι : Type*} [Fintype ι]
     IsOpenEmbedding.toOpenPartialHomeomorph_left_inv]
   rfl
 
-/-- The coordinate of an elementary-symmetric chart at the position `e ⟨i, k⟩` of a concatenated
-tuple is the `k`-th elementary-symmetric coefficient of its `i`-th part, read in `φ i`. -/
+/-- The coordinate of an elementary-symmetric chart at the position $`e \langle i, k\rangle` of a
+concatenated tuple is the {lean}`k`-th elementary-symmetric coefficient of its {lean}`i`-th part,
+read in {lean}`φ i`. -/
 theorem symOpenPartialHomeomorph_sumSubtype_apply_sigma {ι : Type*} [Fintype ι]
     (φ : ι → OpenPartialHomeomorph α K) (V : ι → Set α)
     (m : ι → ℕ) (hm : ∑ i, m i = n) (hVo : ∀ i, IsOpen (V i))
@@ -168,9 +178,10 @@ theorem symOpenPartialHomeomorph_symm_apply {ι : Type*} [Fintype ι]
 end SymOpenPartialHomeomorph
 
 variable [TopologicalSpace α] [ChartedSpace K α] {n : ℕ} in
-/-- In the elementary-symmetric chart with one block per point of a tuple `p`, built from disjoint
-coordinate patches `V i` of the charts `φᵢ` of `α` at the points `p i`, a tuple `w` with `w i ∈ V i`
-lies in the source and is read as its negated coordinates `(φᵢ(wᵢ))ᵢ`. -/
+/-- In the elementary-symmetric chart with one block per point of a tuple {lean}`p`, built from
+disjoint coordinate patches $`V_i` of the charts $`\varphi_i` of {lean}`α` at the points $`p_i`, a
+tuple {lean}`w` with $`w i \in V i` lies in the source and is read as its negated coordinates
+$`(\varphi_i(w_i))_i`. -/
 theorem ofFn_mem_source_and_symOpenPartialHomeomorph_ofFn_eq {p : Fin n → α}
     {V : Fin n → Set α} (hVo : ∀ i, IsOpen (V i))
     (hVsub : ∀ i, V i ⊆ (chartAt K (p i)).source) (hVdisj : Pairwise (Function.onFun Disjoint V))
@@ -191,9 +202,9 @@ theorem ofFn_mem_source_and_symOpenPartialHomeomorph_ofFn_eq {p : Fin n → α}
   exact Sym.coeffEquiv_one_apply (by simp [Sym.map_ofFn])
 
 variable [TopologicalSpace α] [ChartedSpace K α] {n : ℕ} in
-/-- Near a tuple `p` of points in disjoint coordinate patches `V i`, the elementary-symmetric chart
-with one block per point reads the tuple `w` as its negated coordinates `(φᵢ(wᵢ))ᵢ`, where `φᵢ` is
-the chart of `α` at `p i`. -/
+/-- Near a tuple {lean}`p` of points in disjoint coordinate patches $`V_i`, the elementary-symmetric
+chart with one block per point reads the tuple $`w` as its negated coordinates
+$`(\varphi_i(w_i))_i`, where $`\varphi_i` is the chart of {lean}`α` at $`p_i`. -/
 theorem eventually_mem_source_symOpenPartialHomeomorph_ofFn {p : Fin n → α}
     {V : Fin n → Set α} (hVo : ∀ i, IsOpen (V i)) (hpV : ∀ i, p i ∈ V i)
     (hVsub : ∀ i, V i ⊆ (chartAt K (p i)).source) (hVdisj : Pairwise (Function.onFun Disjoint V))
@@ -230,10 +241,10 @@ theorem symOpenPartialHomeomorph_target {ι : Type*} [Fintype ι]
     IsOpenEmbedding.toOpenPartialHomeomorph_source, Set.preimage_univ, Set.inter_univ]
   rfl
 
-/-- **The unordered tuples through a point satisfy one affine equation in an elementary-symmetric
-chart.** If `z` lies in the `j`-th coordinate patch `V j`, a tuple `s` of the source of the chart
-contains `z` exactly when the monic polynomial whose lower coefficients are the `j`-th block of
-coordinates of `s` vanishes at `φ j z`. -/
+/-- *The unordered tuples through a point satisfy one affine equation in an elementary-symmetric
+chart.* If {lean}`z` lies in the {lean}`j`-th coordinate patch {lean}`V j`, a tuple {lean}`s` of the
+source of the chart contains {lean}`z` exactly when the monic polynomial whose lower coefficients
+are the {lean}`j`-th block of coordinates of {lean}`s` vanishes at {lean}`φ j z`. -/
 theorem mem_iff_pow_add_sum_symOpenPartialHomeomorph_mul_pow_eq_zero {ι : Type*} [Fintype ι]
     (φ : ι → OpenPartialHomeomorph α K) (V : ι → Set α)
     (m : ι → ℕ) (hm : ∑ i, m i = n) (hVo : ∀ i, IsOpen (V i))
@@ -256,10 +267,11 @@ theorem mem_iff_pow_add_sum_symOpenPartialHomeomorph_mul_pow_eq_zero {ι : Type*
   obtain rfl : x = ⟨z, hz⟩ := Subtype.ext ((φ j).injOn (hVsub j x.property) (hVsub j hz) hxz)
   exact hx
 
-/-- **The affine equation of the unordered tuples through a point, with its linear part.** If `z`
-lies in the `j`-th coordinate patch `V j`, a tuple `s` of the source of the chart contains `z`
-exactly when the continuous linear functional weighting the `j`-th block of coordinates by the
-powers of `φ j z` takes the value `-φ j z ^ m j` at `s`. -/
+/-- *The affine equation of the unordered tuples through a point, with its linear part.* If
+{lean}`z` lies in the {lean}`j`-th coordinate patch {lean}`V j`, a tuple {lean}`s` of the source of
+the chart contains {lean}`z` exactly when the continuous linear functional weighting the
+{lean}`j`-th block of coordinates by the powers of {lean}`φ j z` takes the value
+{lean}`-φ j z ^ m j` at {lean}`s`. -/
 theorem mem_iff_sum_smul_proj_symOpenPartialHomeomorph_eq_neg_pow {ι : Type*} [Fintype ι]
     (φ : ι → OpenPartialHomeomorph α K) (V : ι → Set α)
     (m : ι → ℕ) (hm : ∑ i, m i = n) (hVo : ∀ i, IsOpen (V i))
@@ -275,10 +287,10 @@ theorem mem_iff_sum_smul_proj_symOpenPartialHomeomorph_eq_neg_pow {ι : Type*} [
     hz hs, add_comm, add_eq_zero_iff_eq_neg]
   simp [mul_comm]
 
-/-- **The unordered tuples through a point form an affine hyperplane in every elementary-symmetric
-chart that they meet.** If some tuple of the source of the chart contains `z`, then there are a
-nonzero continuous linear functional `ℓ` and a scalar `b` such that a tuple of the source contains
-`z` exactly when its coordinates satisfy `ℓ = b`. -/
+/-- *The unordered tuples through a point form an affine hyperplane in every elementary-symmetric
+chart that they meet.* If some tuple of the source of the chart contains {lean}`z`, then there are a
+nonzero continuous linear functional $`\mathcal{l}` and a scalar $`b` such that a tuple of the
+source contains {lean}`z` exactly when its coordinates satisfy $`\mathcal{l} = b`. -/
 theorem exists_continuousLinearMap_ne_zero_mem_iff_symOpenPartialHomeomorph {ι : Type*}
     [Fintype ι] (φ : ι → OpenPartialHomeomorph α K) (V : ι → Set α)
     (m : ι → ℕ) (hm : ∑ i, m i = n) (hVo : ∀ i, IsOpen (V i))
@@ -347,9 +359,9 @@ section SymChartedSpace
 variable [TopologicalSpace α] [T2Space α] [ChartedSpace K α] {n : ℕ}
 
 open scoped Classical in
-/-- **Every unordered tuple of points of a Hausdorff charted space has a chart around it.** The
-chart is the elementary symmetric coordinates of the points of the tuple, taken in disjoint
-coordinate patches of `α` around its distinct points and regrouped into a single `n`-tuple of
+/-- *Every unordered tuple of points of a Hausdorff charted space has a chart around it.* The chart
+is the elementary symmetric coordinates of the points of the tuple, taken in disjoint coordinate
+patches of {lean}`α` around its distinct points and regrouped into a single {lean}`n`-tuple of
 scalars. -/
 theorem exists_symOpenPartialHomeomorph (s : Sym α n) :
     ∃ chart : OpenPartialHomeomorph (Sym α n) (Fin n → K), s ∈ chart.source ∧
@@ -405,13 +417,13 @@ theorem symChartAt_spec (s : Sym α n) :
           V m hm hVo hVsub hVdisj e hp :=
   (exists_symOpenPartialHomeomorph (K := K) s).choose_spec.2
 
-/-- **The symmetric power of a Hausdorff space charted by `K` is charted by `Fin n → K`.** This
-constructs only the `ChartedSpace` structure. Reading it as a topological-manifold result also
-requires suitable countability hypotheses, which are not assumed here; the Hausdorff instance is
-already supplied by `Sym.instT2Space`.
+/-- *The symmetric power of a Hausdorff space charted by {lean}`K` is charted by {lean}`Fin n → K`.*
+This constructs only the {name}`ChartedSpace` structure. Reading it as a topological-manifold result
+also requires suitable countability hypotheses, which are not assumed here; the Hausdorff instance
+is already supplied by {name}`Sym.instT2Space`.
 
-Deliberately not an instance: when `α := K`, a later canonical single-chart structure built from
-`Sym.coeffHomeomorph` would have the same instance key. -/
+Deliberately not an instance: when $`\alpha = K`, a later canonical single-chart structure built
+from {name}`Sym.coeffHomeomorph` would have the same instance key. -/
 @[instance_reducible]
 noncomputable def symChartedSpace : ChartedSpace (Fin n → K) (Sym α n) where
   atlas := Set.range (symChartAt (K := K))
@@ -419,13 +431,13 @@ noncomputable def symChartedSpace : ChartedSpace (Fin n → K) (Sym α n) where
   mem_chart_source := mem_symChartAt_source
   chart_mem_atlas s := ⟨s, rfl⟩
 
-/-- The preferred chart of `symChartedSpace` is the chosen elementary-symmetric chart. -/
+/-- The preferred chart of {name}`symChartedSpace` is the chosen elementary-symmetric chart. -/
 @[simp]
 theorem symChartedSpace_chartAt (s : Sym α n) :
     @chartAt (Fin n → K) _ (Sym α n) _ (symChartedSpace (K := K)) s = symChartAt (K := K) s :=
   (rfl)
 
-/-- The atlas of `symChartedSpace` consists of the chosen elementary-symmetric chart at every
+/-- The atlas of {name}`symChartedSpace` consists of the chosen elementary-symmetric chart at every
 unordered tuple. -/
 @[simp]
 theorem symChartedSpace_atlas :
@@ -433,10 +445,11 @@ theorem symChartedSpace_atlas :
       Set.range (symChartAt (K := K)) :=
   (rfl)
 
-/-- **The unordered tuples through a point form an affine hyperplane in every chart of
-`TauCeti.symChartedSpace` that they meet.** If some tuple of the source of the chosen chart at `t`
-contains `z`, then there are a nonzero continuous linear functional `ℓ` and a scalar `b` such that
-a tuple of that source contains `z` exactly when its coordinates satisfy `ℓ = b`. -/
+/-- *The unordered tuples through a point form an affine hyperplane in every chart of
+{name}`TauCeti.symChartedSpace` that they meet.* If some tuple of the source of the chosen chart at
+{lean}`t` contains {lean}`z`, then there are a nonzero continuous linear functional $`\mathcal{l}`
+and a scalar $`b` such that a tuple of that source contains {lean}`z` exactly when its coordinates
+satisfy $`\mathcal{l} = b`. -/
 theorem exists_continuousLinearMap_ne_zero_mem_iff_symChartAt (z : α) (t : Sym α n)
     (hz : ∃ s ∈ (symChartAt (K := K) t).source, s ∈ Sym.basepointDivisor z) :
     ∃ (ℓ : (Fin n → K) →L[K] K) (b : K), ℓ ≠ 0 ∧

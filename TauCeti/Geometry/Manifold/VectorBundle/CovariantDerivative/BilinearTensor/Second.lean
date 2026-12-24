@@ -10,24 +10,26 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondC
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative.Hom
 
+set_option doc.verso true
+
 /-!
 # Second covariant derivatives of bilinear forms
 
-The second covariant derivative formed with `cov.bilinear` preserves symmetry in the two
-tensor slots with the derivative directions fixed. Its evaluation formula subtracts three
-connection corrections, one for the inner derivative direction and one for each tensor slot.
-Differentiating a right contraction gives a second derivative term and a term from
-differentiating the contracted vector field.
+The second covariant derivative formed with {name}`CovariantDerivative.bilinear` of a connection
+$`cov` preserves symmetry in the two tensor slots with the derivative directions fixed. Its
+evaluation formula subtracts three connection corrections, one for the inner derivative direction
+and one for each tensor slot. Differentiating a right contraction gives a second derivative term and
+a term from differentiating the contracted vector field.
 
 For a metric-compatible connection, the differentiated Koszul identity expresses the
 metric-dual of the covariant derivative of the connection velocity as a signed sum of
 second derivatives of the bilinear form. The first-derivative comparison with
-`CovariantDerivative.derivBilinearTensor` is `CovariantDerivative.bilinear_apply` in
-`BilinearTensor/Connection.lean`.
+{name}`CovariantDerivative.derivBilinearTensor` is {name}`CovariantDerivative.bilinear_apply` in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor.Connection`.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, CUP (2006), §§2.3–2.5.
+* P. Topping, _Lectures on the Ricci Flow_, CUP (2006), §§2.3–2.5.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/
@@ -86,7 +88,7 @@ theorem secondCovariantDerivative_bilinear_apply_tensor_slots_comm
     rfl
 
 /-- The second derivative of a bilinear form with its inner derivative direction and both input
-sections differentiable at `x` is the derivative of its first evaluation minus the three
+sections differentiable at {lean}`x` is the derivative of its first evaluation minus the three
 input corrections. -/
 theorem secondCovariantDerivative_bilinear_apply
     {b : Π x : M, V x →L[ℝ] V x →L[ℝ] ℝ}
@@ -123,8 +125,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- Differentiating the contraction of the first derivative of a bilinear form with a
-vector field differentiable at `x` gives its second derivative and the derivative of that field. -/
+/-- Differentiating the contraction of the first derivative of a bilinear form with a vector field
+differentiable at {lean}`x` gives its second derivative and the derivative of that field. -/
 theorem derivBilinearTensor_bilinearDerivativeApplyRight_apply
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞]

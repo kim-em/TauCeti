@@ -13,76 +13,84 @@ import TauCeti.Analysis.Polynomial.Puiseux.Monic
 import TauCeti.Geometry.Manifold.SymmetricPower.Diagonal
 import TauCeti.Geometry.Manifold.SymmetricPower.Incidence
 import TauCeti.Topology.Covering.PowerSubstitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Puiseux parametrization and normalization of holomorphic curves in a symmetric power
 
-Let `α` be a Hausdorff complex curve and `f : ℂ → Sym α n` a holomorphic curve in its symmetric
-power. The *incidence correspondence* `{(t, z) | z ∈ f t}` of `f` is the pullback of the universal
-divisor of `Sym α n × α`. Near a parameter `t₀` at which `f t₀` has no repeated point it is the
-disjoint union of `n` holomorphic graphs (`TauCeti.exists_isOpen_mdifferentiableOn_ofFn_eq`). At a
-parameter `w` where `f` meets the diagonal this description fails: points of `f t` collide at
-`t = w`, and continuing them around `w` can permute them.
+Let $`\alpha` be a Hausdorff complex curve and $`f : \mathbb{C} \to \operatorname{Sym} \alpha n` a
+holomorphic curve in its symmetric power. The _incidence correspondence_
+$`\{(t, z) \mid z \in f(t)\}` of $`f` is the pullback of the universal divisor of
+$`\operatorname{Sym} \alpha n \times \alpha`. Near a parameter $`t_0` at which $`f t_0` has no
+repeated point it is the disjoint union of $`n` holomorphic graphs
+({name}`TauCeti.exists_isOpen_mdifferentiableOn_ofFn_eq`). At a parameter $`w` where $`f` meets the
+diagonal this description fails: points of $`f(t)` collide at $`t = w`, and continuing them around
+$`w` can permute them.
 
-A cyclic substitution `t = w + τ ^ N` resolves this. Suppose that `f` meets the diagonal at no
-parameter `t ≠ w` near `w`. This holds at every parameter for a curve on a preconnected set that
-leaves the diagonal somewhere (`TauCeti.eventually_nodup_of_isPreconnected`). Then for `N = n!`
-there are holomorphic maps `σ₀, …, σₙ₋₁` from a disc around `0` to `α` with
+A cyclic substitution $`t = w + \tau^N` resolves this. Suppose that $`f` meets the diagonal at no
+parameter $`t \ne w` near $`w`. This holds at every parameter for a curve on a preconnected set that
+leaves the diagonal somewhere ({name}`TauCeti.eventually_nodup_of_isPreconnected`). Then for
+$`N = n!` there are holomorphic maps $`\sigma_0, \ldots, \sigma_{n-1}` from a disc around $`0` to
+$`\alpha` with
 
-`f (w + τ ^ N) = {σ₀ τ, …, σₙ₋₁ τ}`,
+$`f(w + \tau^N) = \{\sigma_0(\tau), \ldots, \sigma_{n-1}(\tau)\}`,
 
-counted with multiplicity, and pairwise distinct for `τ ≠ 0`
-(`TauCeti.exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial`). Thus the maps
-`τ ↦ (w + τ ^ N, σₖ τ)` cover the incidence correspondence over a neighbourhood of `w` by
-holomorphic discs, including its fibre over `w` itself. For a holomorphic curve on an open
-preconnected set that leaves the diagonal somewhere, the discs exist at every parameter
-(`TauCeti.exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial_of_isPreconnected`); its chart
-coordinates are analytic there (`TauCeti.analyticAt_symChartAt_of_mdifferentiableOn`).
+counted with multiplicity, and pairwise distinct for $`\tau \ne 0`
+({forward}`TauCeti.exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial`). Thus the maps
+$`\tau \mapsto (w + \tau^N, \sigma_k \tau)` cover the incidence correspondence over a neighbourhood
+of $`w` by holomorphic discs, including its fibre over $`w` itself. For a holomorphic curve on an
+open preconnected set that leaves the diagonal somewhere, the discs exist at every parameter
+({forward}`TauCeti.exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial_of_isPreconnected`); its
+chart coordinates are analytic there ({name}`TauCeti.analyticAt_symChartAt_of_mdifferentiableOn`).
 
-**Normalization.** These discs overlap: the rotation `τ ↦ c τ` by `c = e^(2πi/N)` fixes
-`w + τ ^ N`, so it permutes the maps, `σ_(π k) τ = σ_k (c τ)` for a permutation `π` of the labels
-(`TauCeti.exists_perm_pow_apply_eq_of_map_eq_pow`). A cycle of `π` of length `k` gives one
-branch of the normalization of the pulled-back universal divisor at `w`: its maps are invariant
-under the `(N / k)`-th roots of unity, so they descend through `τ ↦ τ ^ (N / k)` to one
-holomorphic map `v` on a disc (`TauCeti.mdifferentiableOn_descendPow`), and
-`τ ↦ (w + τ ^ k, v τ)` is injective. The branches of distinct cycles meet only over `w`, and the
-ramification orders `k` sum to `n`
-(`TauCeti.exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots`). So near `w` the normalization
-of the incidence correspondence is a disjoint union of discs, mapped to it by these branches.
-This normalization is the inverse construction in Lipshitz's identification of holomorphic disks
-in `Sym^g(Σ)` with branched holomorphic curves in `Σ × [0, 1] × ℝ`.
+*Normalization.* These discs overlap: the rotation $`\tau \mapsto c \tau` by $`c = e^{2\pi i/N}`
+fixes $`w + \tau^N`, so it permutes the maps, $`\sigma_{\pi(k)}(\tau) = \sigma_k(c \tau)` for a
+permutation $`\pi` of the labels ({name}`TauCeti.exists_perm_pow_apply_eq_of_map_eq_pow`). A cycle
+of $`\pi` of length $`k` gives one branch of the normalization of the pulled-back universal divisor
+at $`w`: its maps are invariant under the $`(N / k)`-th roots of unity, so they descend through
+$`\tau \mapsto \tau^{N / k}` to one holomorphic map $`v` on a disc
+({name}`TauCeti.mdifferentiableOn_descendPow`), and $`\tau \mapsto (w + \tau^k, v \tau)` is
+injective. The branches of distinct cycles meet only over $`w`, and the ramification orders $`k` sum
+to $`n` ({forward}`TauCeti.exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots`). So near $`w` the
+normalization of the incidence correspondence is a disjoint union of discs, mapped to it by these
+branches. This normalization is the inverse construction in Lipshitz's identification of holomorphic
+disks in $`\operatorname{Sym}^g(\Sigma)` with branched holomorphic curves in
+$`\Sigma \times [0, 1] \times \mathbb{R}`.
 
-The proof reads `f` in the elementary-symmetric chart at `f w`. Each block of its coordinates is
+The proof reads $`f` in the elementary-symmetric chart at $`f(w)`. Each block of its coordinates is
 the vector of lower coefficients of a monic polynomial, whose roots are the coordinates of the
-points of `f t` in one of the disjoint patches around the distinct points of `f w`. Conversely, a
-factorization of these block polynomials into linear factors recovers the tuple
-(`TauCeti.eq_ofFn_of_monicOfCoeff_symOpenPartialHomeomorph_eq_prod`). The block polynomials have
-analytic coefficients and, for `t ≠ w`, simple roots, so the Puiseux factorization after a power
-substitution (`TauCeti.Polynomial.exists_analyticOnNhd_prod_X_sub_C_add_pow`) splits
-each of them into analytic linear factors on a full disc. A block has degree at most `n`, so the
-single exponent `n!` serves all blocks.
+points of $`f(t)` in one of the disjoint patches around the distinct points of $`f(w)`. Conversely,
+a factorization of these block polynomials into linear factors recovers the tuple
+({name}`TauCeti.eq_ofFn_of_monicOfCoeff_symOpenPartialHomeomorph_eq_prod`). The block polynomials
+have analytic coefficients and, for $`t \ne w`, simple roots, so the Puiseux factorization after a
+power substitution ({name}`TauCeti.Polynomial.exists_analyticOnNhd_prod_X_sub_C_add_pow`) splits
+each of them into analytic linear factors on a full disc. A block has degree at most $`n`, so the
+single exponent $`n!` serves all blocks.
 
 ## Main results
 
-* `TauCeti.exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial`: the Puiseux parametrization at
-  a parameter where the curve meets the diagonal only there.
-* `TauCeti.exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial_of_isPreconnected`: the Puiseux
-  parametrization at every parameter of a holomorphic curve on an open preconnected set that leaves
-  the diagonal somewhere.
-* `TauCeti.exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots`: the local normalization of the
-  incidence correspondence at a parameter where the curve meets the diagonal only there, by
-  injective holomorphic branches with ramification orders summing to `n`.
-* `TauCeti.exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots_of_isPreconnected`: the same at
-  every parameter of a holomorphic curve on an open preconnected set that leaves the diagonal
-  somewhere.
+* {forward}`TauCeti.exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial`: the Puiseux
+  parametrization at a parameter where the curve meets the diagonal only there.
+* {forward}`TauCeti.exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial_of_isPreconnected`: the
+  Puiseux parametrization at every parameter of a holomorphic curve on an open preconnected set that
+  leaves the diagonal somewhere.
+* {forward}`TauCeti.exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots`: the local normalization
+  of the incidence correspondence at a parameter where the curve meets the diagonal only there, by
+  injective holomorphic branches with ramification orders summing to $`n`.
+* {forward}`TauCeti.exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots_of_isPreconnected`: the
+  same at every parameter of a holomorphic curve on an open preconnected set that leaves the
+  diagonal somewhere.
 
 ## References
 
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. **10**
-  (2006), 955–1097, §13 (the tautological correspondence between holomorphic disks in `Sym^g(Σ)`
-  and holomorphic curves in `Σ × [0, 1] × ℝ`).
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. *10* (2006),
+  955–1097, §13 (the tautological correspondence between holomorphic disks in
+  $`\operatorname{Sym}^g(\Sigma)` and holomorphic curves in
+  $`\Sigma \times [0, 1] \times \mathbb{R}`).
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
-  construction*, J. Symbolic Comput. **92** (2019), 52–69, §4 (Puiseux factorization with
+  construction*, J. Symbolic Comput. *92* (2019), 52–69, §4 (Puiseux factorization with
   parameters).
 -/
 
@@ -100,12 +108,13 @@ section Curve
 variable {α : Type*} [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] [IsManifold 𝓘(ℂ) 1 α]
   {n : ℕ} {f : ℂ → Sym α n}
 
-/-- **Puiseux parametrization across the diagonal.** Let `f` be a curve in the symmetric power of a
-Hausdorff complex curve `α`, continuous at `w` and with analytic coordinates at `w` in the chart
-at `f w`. Suppose that `f t` has no repeated point for `t ≠ w` near `w`. Then there are `r > 0`
-and holomorphic maps `σ k` from the disc of radius `r` around `0` to `α` such that, for every `τ`
-in the disc, `f (w + τ ^ n!)` consists of the points `σ k τ`, counted with multiplicity, and these
-points are pairwise distinct when `τ ≠ 0`. -/
+/-- *Puiseux parametrization across the diagonal.* Let {lean}`f` be a curve in the symmetric power
+of a Hausdorff complex curve {lean}`α`, continuous at {lean}`w` and with analytic coordinates at
+{lean}`w` in the chart at {lean}`f w`. Suppose that $`f(t)` has no repeated point for $`t \ne w`
+near {lean}`w`. Then there are $`r > 0` and holomorphic maps $`\sigma k` from the disc of radius
+$`r` around $`0` to {lean}`α` such that, for every $`\tau` in the disc, $`f (w + \tau^n!)` consists
+of the points $`\sigma k \tau`, counted with multiplicity, and these points are pairwise distinct
+when $`\tau \ne 0`. -/
 theorem exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial {w : ℂ} (hf : ContinuousAt f w)
     (ha : AnalyticAt ℂ (fun t => symChartAt (K := ℂ) (f w) (f t)) w)
     (hnd : ∀ᶠ t in 𝓝[≠] w, (f t : Multiset α).Nodup) :
@@ -169,12 +178,12 @@ theorem exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial {w : ℂ} (hf : C
     rw [(hread τ hτ).2] at hnodup
     exact Sym.nodup_coe_ofFn_iff.1 hnodup
 
-/-- **Puiseux parametrization of a holomorphic curve leaving the diagonal.** Let `f` be
-holomorphic on an open preconnected set `U` for the elementary-symmetric charts of `Sym α n`, with
-`f t` free of repeated points for some `t ∈ U`. Then at every `w ∈ U` there are `r > 0` and
-holomorphic maps `σ k` from the disc of radius `r` around `0` to `α` such that, for every `τ` in
-the disc, `f (w + τ ^ n!)` consists of the points `σ k τ`, counted with multiplicity, pairwise
-distinct when `τ ≠ 0`. -/
+/-- *Puiseux parametrization of a holomorphic curve leaving the diagonal.* Let {lean}`f` be
+holomorphic on an open preconnected set {lean}`U` for the elementary-symmetric charts of
+{lean}`Sym α n`, with $`f(t)` free of repeated points for some $`t \in U`. Then at every $`w \in U`
+there are $`r > 0` and holomorphic maps $`\sigma k` from the disc of radius $`r` around $`0` to
+{lean}`α` such that, for every $`\tau` in the disc, $`f (w + \tau^n!)` consists of the points
+$`\sigma k \tau`, counted with multiplicity, pairwise distinct when $`\tau \ne 0`. -/
 theorem exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial_of_isPreconnected {U : Set ℂ}
     (hUo : IsOpen U) (hU : IsPreconnected U)
     (hf : letI := symChartedSpace (K := ℂ) (α := α) (n := n)
@@ -190,10 +199,11 @@ theorem exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial_of_isPreconnected
   exact exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial (hcont w hw) (han w hw)
     (eventually_nodup_of_isPreconnected hU hcont (fun t ht _ => han t ht) hnodup hw)
 
-/-- The setting of the normalization branches: for `N = n!` there are holomorphic maps `u i` on a
-disc `ball 0 ρ`, `0 < ρ ≤ 1`, listing the points of `f (w + ζ ^ N)`, distinct off the centre, and a
-permutation `σ` of their labels through which the rotation `ζ ↦ c ζ` by a primitive `N`-th root of
-unity `c` acts: `u_(σʲ i)(ζ) = u_i(cʲ ζ)`. -/
+/-- The setting of the normalization branches: for $`N = n!` there are holomorphic maps $`u_i` on a
+disc {forward_lean}`ball 0 ρ`, $`0 < \rho \le 1`, listing the points of $`f (w + \zeta^N)`, distinct
+off the centre, and a permutation $`\sigma` of their labels through which the rotation
+$`\zeta \mapsto c \zeta` by a primitive $`N`-th root of unity $`c` acts:
+$`u_{\sigma^j i}(\zeta) = u_i(c^j \zeta)`. -/
 private theorem exists_perm_mdifferentiableOn_branches {w : ℂ} (hf : ContinuousAt f w)
     (ha : AnalyticAt ℂ (fun t => symChartAt (K := ℂ) (f w) (f t)) w)
     (hnd : ∀ᶠ t in 𝓝[≠] w, (f t : Multiset α).Nodup) :
@@ -220,24 +230,27 @@ private theorem exists_perm_mdifferentiableOn_branches {w : ℂ} (hf : Continuou
     hρ hc.pow_eq_one hN (fun i => (hud i).continuousOn.mono hρr) hinj hroots
   exact ⟨ρ, hρ, min_le_right _ _, _, hc, u, σ, fun i => (hud i).mono hρr, hroots, hinj, hσ⟩
 
-/-- **Local normalization of the incidence correspondence across the diagonal.** Let `f` be a
-curve in the symmetric power of a Hausdorff complex curve `α`, continuous at `w` and with analytic
-coordinates at `w` in the chart at `f w`, such that `f t` has no repeated point for `t ≠ w` near
-`w`. Then near `w` the incidence correspondence `{(t, z) | z ∈ f t}` is parametrized by finitely
-many holomorphic branches `τ ↦ (w + τ ^ kₐ, vₐ τ)` on a disc `ball 0 δ`, with ramification orders
-`kₐ ≥ 1` summing to `n`:
+/-- *Local normalization of the incidence correspondence across the diagonal.* Let {lean}`f` be a
+curve in the symmetric power of a Hausdorff complex curve {lean}`α`, continuous at {lean}`w` and
+with analytic coordinates at {lean}`w` in the chart at {lean}`f w`, such that $`f(t)` has no
+repeated point for $`t \ne w` near {lean}`w`. Then near {lean}`w` the incidence correspondence
+$`\{(t, z) \mid z \in f(t)\}` is parametrized by finitely many holomorphic branches
+$`\tau \mapsto (w + \tau^k_a, v_a \tau)` on a disc {forward_lean}`ball 0 δ`, with ramification
+orders $`k_a \ge 1` summing to {lean}`n`:
 
-* for `s` in a disc `ball 0 ε`, `f (w + s)` consists, with multiplicity, of the values `vₐ τ` at
-  the `kₐ`-th roots `τ` of `s`, over all branches `a`, and these roots lie in `ball 0 δ`;
-* each `vₐ` is holomorphic on `ball 0 δ`, and `vₐ τ` is a point of `f (w + τ ^ kₐ)`;
-* each branch `τ ↦ (τ ^ kₐ, vₐ τ)` is injective on `ball 0 δ`, and the branches of distinct `a`
-  meet only over `s = 0`.
+* for $`s` in a disc {forward_lean}`ball 0 ε`, $`f(w + s)` consists, with multiplicity, of the
+  values $`v_a \tau` at the $`k_a`-th roots $`\tau` of $`s`, over all branches $`a`, and these roots
+  lie in {forward_lean}`ball 0 δ`;
+* each $`v_a` is holomorphic on {forward_lean}`ball 0 δ`, and $`v_a \tau` is a point of
+  $`f (w + \tau^k_a)`;
+* each branch $`\tau \mapsto (\tau^k_a, v_a \tau)` is injective on {forward_lean}`ball 0 δ`, and the
+  branches of distinct $`a` meet only over $`s = 0`.
 
-So the disjoint union of the discs, mapped by `τ ↦ (w + τ ^ kₐ, vₐ τ)`, is the normalization of
-the incidence correspondence over a neighbourhood of `w`, and `kₐ` is the number of points of
-`f t` that come together at `t = w` along the branch `a`. The branches are the cycles of the
-rotation `τ ↦ e^(2πi/n!) τ` on the `n` maps of
-`TauCeti.exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial`. -/
+So the disjoint union of the discs, mapped by $`\tau \mapsto (w + \tau^k_a, v_a \tau)`, is the
+normalization of the incidence correspondence over a neighbourhood of {lean}`w`, and $`k_a` is the
+number of points of $`f(t)` that come together at $`t = w` along the branch $`a`. The branches are
+the cycles of the rotation $`\tau \mapsto e^{2\pi i/n!} \tau` on the {lean}`n` maps of
+{name}`TauCeti.exists_pos_mdifferentiableOn_ofFn_eq_add_pow_factorial`. -/
 theorem exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots {w : ℂ} (hf : ContinuousAt f w)
     (ha : AnalyticAt ℂ (fun t => symChartAt (K := ℂ) (f w) (f t)) w)
     (hnd : ∀ᶠ t in 𝓝[≠] w, (f t : Multiset α).Nodup) :
@@ -271,11 +284,11 @@ theorem exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots {w : ℂ} (hf : Con
     fun ζ hζ ξ => apply_rootsOfUnity_smul_eq_of_apply_pow_eq hρ hc hN hσ hinj q.out hζ ξ).mono
     (ball_subset_image_pow_ball hρ.le hρ1 (Nat.div_le_self N (minimalPeriod σ q.out)))
 
-/-- **Local normalization of a holomorphic curve leaving the diagonal.** Let `f` be holomorphic on
-an open preconnected set `U` for the elementary-symmetric charts of `Sym α n`, with `f t` free of
-repeated points for some `t ∈ U`. Then at every `w ∈ U` the incidence correspondence of `f` is
-parametrized near `w` by the normalization branches of
-`TauCeti.exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots`. -/
+/-- *Local normalization of a holomorphic curve leaving the diagonal.* Let {lean}`f` be holomorphic
+on an open preconnected set {lean}`U` for the elementary-symmetric charts of {lean}`Sym α n`, with
+$`f(t)` free of repeated points for some $`t \in U`. Then at every $`w \in U` the incidence
+correspondence of {lean}`f` is parametrized near {lean}`w` by the normalization branches of
+{name}`TauCeti.exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots`. -/
 theorem exists_mdifferentiableOn_coe_add_eq_sum_map_nthRoots_of_isPreconnected {U : Set ℂ}
     (hUo : IsOpen U) (hU : IsPreconnected U)
     (hf : letI := symChartedSpace (K := ℂ) (α := α) (n := n)

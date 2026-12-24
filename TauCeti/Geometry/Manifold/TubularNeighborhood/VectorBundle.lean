@@ -8,30 +8,34 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Trivialization
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
+set_option doc.verso true
+
 /-!
 # The smooth Euclidean normal bundle
 
-The normal spaces of a `C^(n+1)` immersion into a finite-dimensional real inner product space
-form a `C^n` vector bundle. Its total space keeps the subspace topology inherited from `M × V`.
-A `C¹` immersion already gives a continuous vector bundle.
-In particular, bundle constructions and the Euclidean tubular map use the same topology.
+The normal spaces of a $`C^{n+1}` immersion into a finite-dimensional real inner product space form
+a $`C^n` vector bundle. Its total space keeps the subspace topology inherited from $`M \times V`. A
+$`C^1` immersion already gives a continuous vector bundle. In particular, bundle constructions and
+the Euclidean tubular map use the same topology.
 
 The local normal trivializations use different reference fibres. Here each reference fibre is
-identified with one fixed normed space `F` of the codimension. These identifications are constant
+identified with one fixed normed space $`F` of the codimension. These identifications are constant
 within each trivialization; no regularity of their dependence on the reference point is needed.
 The resulting transition operators are the already established normal-coordinate changes,
 conjugated by those fixed identifications.
 
-For a `C¹` immersion, install `normalFiberBundle hf himm hdim` and
-`normalVectorBundle hf himm hdim` with `letI`. A `C^(n+1)` immersion supplies the `C¹`
-hypotheses via `IsManifold.of_le` and `hf.of_le le_add_self`; its smooth structure is
-`normalContMDiffVectorBundle hf himm hdim`. The model fibre can, for example, be
-`EuclideanSpace ℝ (Fin (Module.finrank ℝ V - Module.finrank ℝ E))`.
+For a $`C^1` immersion, install {forward}`TauCeti.normalFiberBundle` and
+{forward}`TauCeti.normalVectorBundle`, each applied to $`hf`, $`himm` and $`hdim`, with
+{tactic}`letI`. A $`C^{n+1}` immersion supplies the $`C^1` hypotheses via
+{name}`IsManifold.of_le` and {name}`ContMDiff.of_le` of $`hf` applied to {name}`le_add_self`;
+its smooth structure is {forward}`normalContMDiffVectorBundle` applied to $`hf`, $`himm` and
+$`hdim`. The model fibre can, for example, be
+$`\operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(\operatorname{finrank}_{\mathbb{R}}(V) - \operatorname{finrank}_{\mathbb{R}}(E)))`.
 Neither compactness nor injectivity of the immersion is required.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer (2013), the normal-bundle construction preceding Theorem 6.24.
 -/
 
@@ -153,7 +157,7 @@ theorem normalBundleTrivialization_coordChangeL
   simp [normalCoordinateChange_apply]
 
 omit [IsManifold I 1 M] in
-/-- The fixed-model normal transition operators vary `C^n` on overlaps. -/
+/-- The fixed-model normal transition operators vary $`C^n` on overlaps. -/
 theorem contMDiffOn_normalBundleTrivialization_coordChangeL [IsManifold I (n + 1) M]
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))
@@ -177,7 +181,7 @@ theorem contMDiffOn_normalBundleTrivialization_coordChangeL [IsManifold I (n + 1
   intro x hx
   exact normalBundleTrivialization_coordChangeL (hf.of_le le_add_self) himm hdim x₀ x₁ hx
 
-/-- The normal fibres form a fibre bundle with the topology inherited from `M × V`.
+/-- The normal fibres form a fibre bundle with the topology inherited from $`M \times V`.
 Use this definition as a local instance to choose its projected normal-coordinate atlas. -/
 @[instance_reducible]
 def normalFiberBundle (hf : ContMDiff I 𝓘(ℝ, V) 1 f)
@@ -235,7 +239,7 @@ theorem normalVectorBundle (hf : ContMDiff I 𝓘(ℝ, V) 1 f)
       (n := 0) hf himm hdim x x').continuousOn
 
 omit [IsManifold I 1 M] in
-/-- The normal bundle of a `C^(n+1)` immersion is a `C^n` vector bundle, with the existing
+/-- The normal bundle of a $`C^{n+1}` immersion is a $`C^n` vector bundle, with the existing
 subspace topology on its total space. -/
 theorem normalContMDiffVectorBundle [IsManifold I (n + 1) M] (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))

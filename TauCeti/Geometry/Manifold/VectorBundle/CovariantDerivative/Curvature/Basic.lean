@@ -14,47 +14,51 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovarian
 import TauCeti.Geometry.Manifold.VectorBundle.Tensoriality
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of a covariant derivative
 
-For a covariant derivative `∇` on a vector bundle, this file defines its curvature operator
+For a covariant derivative $`\nabla` on a vector bundle, this file defines its curvature operator
 
-`R(X, Y) σ = ∇ X (∇ Y σ) - ∇ Y (∇ X σ) - ∇ [X, Y] σ`.
+$`R(X, Y) \sigma = \nabla_X (\nabla_Y \sigma) - \nabla_Y (\nabla_X \sigma) - \nabla_{[X, Y]} \sigma`.
 
-We use the sign convention of Lee.  The arguments to Mathlib's `CovariantDerivative` are ordered
-as `cov σ x (X x) = ∇ X σ`, so the order in the defining formula is worth making explicit.
-The operator is alternating in its vector-field arguments.  For a smooth connection it takes
-smooth fields and sections to a smooth section and is linear over smooth scalar functions in all
-three arguments; this is the tensoriality statement behind the pointwise `(1,3)`-curvature tensor
-of a connection on the tangent bundle.
+We use the sign convention of Lee. The arguments to Mathlib's {name}`CovariantDerivative` are
+ordered as $`\operatorname{cov}(\sigma, x, X(x)) = \nabla X(\sigma)`, so the order in the defining
+formula is worth making explicit. The operator is alternating in its vector-field arguments. For a
+smooth connection it takes smooth fields and sections to a smooth section and is linear over smooth
+scalar functions in all three arguments; this is the tensoriality statement behind the pointwise
+$`(1,3)`-curvature tensor of a connection on the tangent bundle.
 
 ## Main definitions and results
 
-* `CovariantDerivative.curvatureOperator`: the curvature operator of a connection.
-* `CovariantDerivative.curvatureOperator_antisymm`: curvature is antisymmetric in its two
+* {forward}`CovariantDerivative.curvatureOperator`: the curvature operator of a connection.
+* {forward}`CovariantDerivative.curvatureOperator_antisymm`: curvature is antisymmetric in its two
   vector-field arguments.
-* `CovariantDerivative.contMDiff_curvatureOperator`: a smooth connection has smooth
+* {forward}`CovariantDerivative.contMDiff_curvatureOperator`: a smooth connection has smooth
   curvature on smooth fields and sections.
-* `CovariantDerivative.covariantDerivative_curvatureOperator`: for a smooth connection, the
-  covariant derivative of `R(X, Y) σ` is `∇ (∇_X (∇_Y σ)) - ∇ (∇_Y (∇_X σ)) - ∇ (∇_[X, Y] σ)`.
-* `CovariantDerivative.curvatureOperator_smul_first`,
-  `CovariantDerivative.curvatureOperator_smul_second`, and
-  `CovariantDerivative.curvatureOperator_smul_section`: curvature is linear over smooth
+* {forward}`CovariantDerivative.covariantDerivative_curvatureOperator`: for a smooth connection, the
+  covariant derivative of $`R(X, Y) \sigma` is
+  $`\nabla (\nabla_X (\nabla_Y \sigma)) - \nabla (\nabla_Y (\nabla_X \sigma)) - \nabla (\nabla_{[X, Y]} \sigma)`.
+* {forward}`CovariantDerivative.curvatureOperator_smul_first`,
+  {forward}`CovariantDerivative.curvatureOperator_smul_second`, and
+  {forward}`CovariantDerivative.curvatureOperator_smul_section`: curvature is linear over smooth
   functions in each argument.
-* `CovariantDerivative.curvatureOperator_congr`: on finite-rank smooth bundles over
+* {forward}`CovariantDerivative.curvatureOperator_congr`: on finite-rank smooth bundles over
   finite-dimensional Hausdorff manifolds, curvature at a point depends only on the values of
   its three inputs there.
-* `CovariantDerivative.curvatureOperator_congr_of_eventuallyEq`: curvature agrees at a point
-  when its smooth inputs agree in a neighborhood of that point;
-  `CovariantDerivative.curvatureOperator_congr_of_eventuallyEq_of_mdifferentiableAt` only asks
-  for differentiability near the point.
-* `CovariantDerivative.curvatureOperator_congr_covariantDerivative`: two connections which agree
-  on differentiable sections have the same curvature on differentiable inputs.
+* {forward}`CovariantDerivative.curvatureOperator_congr_of_eventuallyEq`: curvature agrees at a
+  point when its smooth inputs agree in a neighborhood of that point;
+  {forward}`CovariantDerivative.curvatureOperator_congr_of_eventuallyEq_of_mdifferentiableAt` only
+  asks for differentiability near the point.
+* {forward}`CovariantDerivative.curvatureOperator_congr_covariantDerivative`: two connections which
+  agree on differentiable sections have the same curvature on differentiable inputs.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, 2018,
   Chapter 7, pp. 196--198.
 -/
 
@@ -85,11 +89,11 @@ variable (cov : _root_.CovariantDerivative I F V)
 
 /-- The curvature operator of a covariant derivative, with Lee's sign convention:
 
-`R(X, Y) σ = ∇ X (∇ Y σ) - ∇ Y (∇ X σ) - ∇ [X, Y] σ`.
+$`R(X, Y) \sigma = \nabla_X (\nabla_Y \sigma) - \nabla_Y (\nabla_X \sigma) - \nabla_{[X, Y]} \sigma`.
 
 The output is left as an unbundled section so that the definition is available without any
 regularity assumption on the connection.  Smoothness is supplied by
-`contMDiff_curvatureOperator` when the connection and input sections are smooth. -/
+{forward}`contMDiff_curvatureOperator` when the connection and input sections are smooth. -/
 def curvatureOperator
     (X Y : Π x : M, TangentSpace I x) (σ : Π x : M, V x) (x : M) : V x :=
   cov (fun y ↦ cov σ y (Y y)) x (X x) -
@@ -212,9 +216,11 @@ theorem contMDiff_curvatureOperator
     (cov.contMDiff_apply hY hXσ)).sub_section
       (cov.contMDiff_apply (contMDiff_mlieBracket hX hY) hσ)
 
-/-- For smooth vector fields `B`, `C` and a smooth section `σ`, the covariant derivative of the
-curvature section `R(B, C) σ` at `x` expands, as a continuous linear map on the tangent space, into
-`∇ (∇_B (∇_C σ)) - ∇ (∇_C (∇_B σ)) - ∇ (∇_[B, C] σ)`. -/
+/-- For smooth vector fields {lean}`B`, {lean}`C` and a smooth section {lean}`σ`, the covariant
+derivative of the curvature section $`R(B, C) \sigma` at {lean}`x` expands, as a continuous linear
+map on the tangent space, into
+$`\nabla (\nabla_B (\nabla_C \sigma)) - \nabla (\nabla_C (\nabla_B \sigma)) - \nabla (\nabla_{[B, C]} \sigma)`.
+-/
 theorem covariantDerivative_curvatureOperator
     {B C : Π y : M, TangentSpace I y} {σ : Π y : M, V y}
     (hB : CMDiff ∞ (T% B)) (hC : CMDiff ∞ (T% C)) (hσ : CMDiff ∞ (T% σ)) (x : M) :
@@ -234,9 +240,11 @@ theorem covariantDerivative_curvatureOperator
   -- `R(B, C) σ` is by definition the difference of the three sections.
   rfl
 
-/-- For smooth vector fields `B`, `C` and a smooth section `σ`, the covariant derivative of the
-curvature section `R(B, C) σ` along a tangent vector `v` at `x` expands as
-`∇_v (R(B, C) σ) = ∇_v (∇_B (∇_C σ)) - ∇_v (∇_C (∇_B σ)) - ∇_v (∇_[B, C] σ)`. -/
+/-- For smooth vector fields {lean}`B`, {lean}`C` and a smooth section {lean}`σ`, the covariant
+derivative of the curvature section $`R(B, C) \sigma` along a tangent vector {lean}`v` at {lean}`x`
+expands as
+$`\nabla_v (R(B, C) \sigma) = \nabla_v (\nabla_B (\nabla_C \sigma)) - \nabla_v (\nabla_C (\nabla_B \sigma)) - \nabla_v (\nabla_{[B, C]} \sigma)`.
+-/
 theorem covariantDerivative_curvatureOperator_apply
     {B C : Π y : M, TangentSpace I y} {σ : Π y : M, V y}
     (hB : CMDiff ∞ (T% B)) (hC : CMDiff ∞ (T% C)) (hσ : CMDiff ∞ (T% σ)) (x : M)

@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.NormalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local trivializations of the Euclidean normal bundle
 
-The normal fibres of a `C^(n+1)` immersion into a finite-dimensional real inner product
-space admit local linear trivializations whose coordinate maps are `C^n`. The model fibre at a
-chosen point `x₀` is its normal space.
+The normal fibres of a $`C^{n+1}` immersion into a finite-dimensional real inner product
+space admit local linear trivializations whose coordinate maps are $`C^n`. The model fibre at a
+chosen point $`x_0` is its normal space.
 Orthogonal projection transports that space to nearby normal spaces; the inverse is
 obtained by inverting the compression of this projection to the original normal space.
 
-`normalTrivialization` uses the existing subspace topology on the total normal space.
-The forward fibre coordinates extend smoothly to all ambient vectors, and the inverse
-fibre coordinates are smooth as ambient-vector-valued maps. These formulas also give
-smooth changes of normal coordinates without assuming a smooth bundle structure in
+{forward (full := TauCeti.normalTrivialization)}`normalTrivialization` uses the existing subspace
+topology on the total normal space. The forward fibre coordinates extend smoothly to all ambient
+vectors, and the inverse fibre coordinates are smooth as ambient-vector-valued maps. These formulas
+also give smooth changes of normal coordinates without assuming a smooth bundle structure in
 advance. No compactness, injectivity of the core map, or choice of basis is needed.
 
-The projection and its regularity are supplied by `normalSubspace` and
-`contMDiff_normalSubspace_starProjection`; the fibrewise inverse identity uses
-`Submodule.starProjection_inverse_apply`. The algebraic coordinate operators only require
-orthogonal projections onto the relevant fibres; their recovery identity only requires the
-moving normal fibre to be finite-dimensional. Regularity holds in a complete ambient space.
+The projection and its regularity are supplied by
+{name (full := TauCeti.normalSubspace)}`normalSubspace` and
+{name (full := TauCeti.contMDiff_normalSubspace_starProjection)}`contMDiff_normalSubspace_starProjection`;
+the fibrewise inverse identity uses {name}`Submodule.starProjection_inverse_apply`. The algebraic
+coordinate operators only require orthogonal projections onto the relevant fibres; their recovery
+identity only requires the moving normal fibre to be finite-dimensional. Regularity holds in a
+complete ambient space.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer (2013), the normal-bundle construction preceding Theorem 6.24.
 -/
 
@@ -51,8 +56,8 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Projection
 
-/-- The normal projection at `x`, compressed to the normal space at `x₀`. Its
-invertibility specifies the domain of the local normal trivialization at `x₀`. -/
+/-- The normal projection at {lean}`x`, compressed to the normal space at {lean}`x₀`. Its
+invertibility specifies the domain of the local normal trivialization at {lean}`x₀`. -/
 def normalCompression (I : ModelWithCorners ℝ E H) (f : M → V) (x₀ x : M)
     [(normalSubspace I f x₀).HasOrthogonalProjection]
     [(normalSubspace I f x).HasOrthogonalProjection] :
@@ -103,8 +108,9 @@ theorem normalCoordinateMap_def (x₀ x : M)
     (Ring.inverse_mul_cancel _ hx)
   simpa [normalCoordinateMap, normalCompression, mul_apply_eq_comp] using h
 
-/-- The continuous-linear change from the reference normal fibre at `x₀` to that at `x₁`.
-On overlaps it transports coordinates between the corresponding normal trivializations. -/
+/-- The continuous-linear change from the reference normal fibre at {lean}`x₀` to that at
+{lean}`x₁`. On overlaps it transports coordinates between the corresponding normal trivializations.
+-/
 def normalCoordinateChange (I : ModelWithCorners ℝ E H) (f : M → V) (x₀ x₁ x : M)
     [(normalSubspace I f x₁).HasOrthogonalProjection]
     [(normalSubspace I f x).HasOrthogonalProjection] :
@@ -139,7 +145,7 @@ section Regularity
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] {n : WithTop ℕ∞} [IsManifold I (n + 1) M]
 
-/-- The compression of the normal projection varies `C^n` along a `C^(n+1)` immersion. -/
+/-- The compression of the normal projection varies $`C^n` along a $`C^{n+1}` immersion. -/
 theorem contMDiff_normalCompression
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x)) (x₀ : M) :
@@ -150,7 +156,7 @@ theorem contMDiff_normalCompression
 
 variable [CompleteSpace V]
 
-/-- The ambient coordinate operator of a `C^(n+1)` map is `C^n` at an immersion point
+/-- The ambient coordinate operator of a $`C^{n+1}` map is $`C^n` at an immersion point
 where the compression is invertible. -/
 theorem contMDiffAt_normalCoordinateMap {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f x)
@@ -169,7 +175,7 @@ theorem contMDiffAt_normalCoordinateMap {x : M}
   exact (hinv.comp x hcompression).clm_comp
     (contMDiffAt_const (c := (normalSubspace I f x₀).orthogonalProjectionOnto))
 
-/-- Changes between projected normal-fibre coordinates are `C^n` wherever the target
+/-- Changes between projected normal-fibre coordinates are $`C^n` wherever the target
 compression is invertible. On the overlap of two trivializations these are their fibrewise
 transition operators. -/
 theorem contMDiffOn_normalCoordinateChange
@@ -188,9 +194,9 @@ end Regularity
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [I.Boundaryless]
   {n : WithTop ℕ∞} [IsManifold I (n + 1) M]
 
-/-- Local linear trivialization of the normal bundle of a `C^(n+1)` immersion, with
-model fibre the normal space at `x₀`. Its base set is the open neighbourhood on which
-`normalCompression I f x₀` is invertible. -/
+/-- Local linear trivialization of the normal bundle of a $`C^{n+1}` immersion, with
+model fibre the normal space at {lean}`x₀`. Its base set is the open neighbourhood on which
+{lean}`normalCompression I f x₀` is invertible. -/
 def normalTrivialization
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x)) (x₀ : M) :
@@ -287,7 +293,7 @@ instance instIsLinearNormalTrivialization
   linear x _ := by
     constructor <;> intros <;> simp
 
-/-- The forward normal coordinates extend to a `C^n` map on the ambient product,
+/-- The forward normal coordinates extend to a $`C^n` map on the ambient product,
 above the base set of the trivialization. -/
 theorem contMDiffOn_normalCoordinates
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
@@ -299,7 +305,7 @@ theorem contMDiffOn_normalCoordinates
   exact (((contMDiffAt_normalCoordinateMap (hf p.1) (himm p.1) x₀ hp.1).comp p
     contMDiffAt_fst).clm_apply contMDiffAt_snd).contMDiffWithinAt
 
-/-- The inverse normal coordinates, viewed in the ambient vector space, are `C^n`. -/
+/-- The inverse normal coordinates, viewed in the ambient vector space, are $`C^n`. -/
 theorem contMDiff_normalTrivialization_symm_snd
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x)) (x₀ : M) :

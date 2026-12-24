@@ -10,52 +10,56 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Coordinate.Frame
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Basic
 import TauCeti.Geometry.Manifold.VectorField.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi-Civita connection of a product metric
 
-Give `M × N` the product of Riemannian metrics on `M` and `N`. Its Levi-Civita connection
-differentiates a product vector field `(Y₁, Y₂)` factor by factor:
+Give $`M \times N` the product of Riemannian metrics on $`M` and $`N`. Its Levi-Civita connection
+differentiates a product vector field $`(Y_1, Y_2)` factor by factor:
 
-`∇_(u, v) (Y₁, Y₂) = (∇_u Y₁, ∇_v Y₂)`.
+$`\nabla_{(u, v)} (Y_1, Y_2) = (\nabla_u Y_1, \nabla_v Y_2)`.
 
 This is the input for the curvature of a product, which is the product of the curvatures of the
-factors (`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Prod`).
+factors
+({module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Prod`).
 
 On product fields the Koszul expression of the product metric splits as a sum over the factors,
 
-`K((X₁, X₂), (Y₁, Y₂), (Z₁, Z₂))(x, y) = K(X₁, Y₁, Z₁)(x) + K(X₂, Y₂, Z₂)(y)`.
+$`K((X_1, X_2), (Y_1, Y_2), (Z_1, Z_2))(x, y) = K(X_1, Y_1, Z_1)(x) + K(X_2, Y_2, Z_2)(y)`.
 
-The product metric is the warped product with constant warping function `1`
-(`TauCeti.Manifold.isWarpedProduct_one`), so these formulas are the case `f = 1` of the Koszul
-expression and the Levi-Civita connection of a warped product, in which every term involving the
-derivative of `f` vanishes.
+The product metric is the warped product with constant warping function $`1`
+({name}`TauCeti.Manifold.isWarpedProduct_one`), so these formulas are the case $`f = 1` of the
+Koszul expression and the Levi-Civita connection of a warped product, in which every term involving
+the derivative of $`f` vanishes.
 
 ## Main results
 
-* `TauCeti.Manifold.koszul_prodVectorField`: the Koszul expression of the product metric on product
-  fields.
-* `TauCeti.Manifold.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField`: the Levi-Civita
-  connection of the product metric on product fields, in any direction.
-* `TauCeti.Manifold.leviCivitaConnection_prodVectorField`: the same along a product field, as an
-  identity of product fields.
-* `TauCeti.Manifold.leviCivitaConnection_prodVectorField_mk_zero`,
-  `TauCeti.Manifold.leviCivitaConnection_prodVectorField_zero_mk`: the same along a tangent vector
-  of one factor.
-* `TauCeti.Manifold.alongMap_leviCivitaConnection_prodMk_const`: a slice preserves the
+* {forward}`TauCeti.Manifold.koszul_prodVectorField`: the Koszul expression of the product metric on
+  product fields.
+* {forward}`TauCeti.Manifold.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField`: the
+  Levi-Civita connection of the product metric on product fields, in any direction.
+* {forward}`TauCeti.Manifold.leviCivitaConnection_prodVectorField`: the same along a product field,
+  as an identity of product fields.
+* {forward}`TauCeti.Manifold.leviCivitaConnection_prodVectorField_mk_zero`,
+  {forward}`TauCeti.Manifold.leviCivitaConnection_prodVectorField_zero_mk`: the same along a tangent
+  vector of one factor.
+* {forward}`TauCeti.Manifold.alongMap_leviCivitaConnection_prodMk_const`: a slice preserves the
   covariant derivative of fields on the first factor.
-* `TauCeti.Manifold.christoffelMap_leviCivitaConnection_prod`: the componentwise Christoffel map
-  in the canonical tangent trivialization.
+* {forward}`TauCeti.Manifold.christoffelMap_leviCivitaConnection_prod`: the componentwise
+  Christoffel map in the canonical tangent trivialization.
 
 ## References
 
 The slice pullback formula is adapted from Giada Franz's formalization in
-ColdingMinicozziTheory at commit `06591152bd92`.
+ColdingMinicozziTheory at commit 06591152bd92.
 https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/06591152bd92
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 5
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 5
   (the Koszul formula, Theorem 5.10).
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7 (the connection of a
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7 (the connection of a
   warped product, of which a product metric is the case of a constant warping function).
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -93,8 +97,8 @@ theorem koszul_prodVectorField (hX₁ : MDiffAt (T% X₁) p.1) (hY₁ : MDiffAt 
   simpa [mvfderiv_const] using
     isWarpedProduct_one.koszul_prodVectorField mdifferentiableAt_const hX₁ hY₁ hZ₁ hX₂ hY₂ hZ₂
 
-/-- **The Levi-Civita connection of a product metric** differentiates a product field factor by
-factor: `∇_(u, v) (Y₁, Y₂) = (∇_u Y₁, ∇_v Y₂)`. -/
+/-- *The Levi-Civita connection of a product metric* differentiates a product field factor by
+factor: $`\nabla_{(u, v)} (Y_1, Y_2) = (\nabla_u Y_1, \nabla_v Y_2)`. -/
 theorem tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField (hY₁ : MDiffAt (T% Y₁) p.1)
     (hY₂ : MDiffAt (T% Y₂) p.2) (v : TangentSpace (I.prod J) p) :
     tangentSpaceProdEquiv p (leviCivitaConnection (I.prod J) (M × N) (prodVectorField Y₁ Y₂) p v) =
@@ -105,7 +109,7 @@ theorem tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField (hY₁ : MDif
       mdifferentiableAt_const hY₁ hY₂ v
 
 /-- The Levi-Civita connection of a product metric, differentiating a product field along another:
-`∇_(X₁, X₂) (Y₁, Y₂) = (∇_X₁ Y₁, ∇_X₂ Y₂)`. -/
+$`\nabla_{(X_1, X_2)} (Y_1, Y_2) = (\nabla_{X_1} Y_1, \nabla_{X_2} Y_2)`. -/
 theorem leviCivitaConnection_prodVectorField (hY₁ : MDiffAt (T% Y₁) p.1)
     (hY₂ : MDiffAt (T% Y₂) p.2) :
     leviCivitaConnection (I.prod J) (M × N) (prodVectorField Y₁ Y₂) p (prodVectorField X₁ X₂ p) =
@@ -116,7 +120,7 @@ theorem leviCivitaConnection_prodVectorField (hY₁ : MDiffAt (T% Y₁) p.1)
     tangentSpaceProdEquiv_prodVectorField, tangentSpaceProdEquiv_prodVectorField]
 
 /-- The Levi-Civita connection of a product metric, differentiating a product field along a
-tangent vector `(v, 0)` of the first factor: `∇_(v, 0) (Y₁, Y₂) = (∇_v Y₁, 0)`. -/
+tangent vector $`(v, 0)` of the first factor: $`\nabla_{(v, 0)} (Y_1, Y_2) = (\nabla_v Y_1, 0)`. -/
 theorem leviCivitaConnection_prodVectorField_mk_zero (hY₁ : MDiffAt (T% Y₁) p.1)
     (hY₂ : MDiffAt (T% Y₂) p.2) (v : TangentSpace I p.1) :
     leviCivitaConnection (I.prod J) (M × N) (prodVectorField Y₁ Y₂) p
@@ -133,7 +137,7 @@ theorem leviCivitaConnection_prodVectorField_mk_zero (hY₁ : MDiffAt (T% Y₁) 
         (map_zero (leviCivitaConnection J N Y₂ p.2))
 
 /-- The Levi-Civita connection of a product metric, differentiating a product field along a
-tangent vector `(0, v)` of the second factor: `∇_(0, v) (Y₁, Y₂) = (0, ∇_v Y₂)`. -/
+tangent vector $`(0, v)` of the second factor: $`\nabla_{(0, v)} (Y_1, Y_2) = (0, \nabla_v Y_2)`. -/
 theorem leviCivitaConnection_prodVectorField_zero_mk (hY₁ : MDiffAt (T% Y₁) p.1)
     (hY₂ : MDiffAt (T% Y₂) p.2) (v : TangentSpace J p.2) :
     leviCivitaConnection (I.prod J) (M × N) (prodVectorField Y₁ Y₂) p
@@ -171,7 +175,7 @@ theorem alongMap_leviCivitaConnection_prodMk_const (q : N) {x : M}
     ContinuousLinearMap.comp_apply, mfderiv_prod_left]
   exact leviCivitaConnection_prodVectorField_mk_zero hY h0 v
 
-/-- In the canonical tangent trivialization at `p`, the Christoffel map of the product
+/-- In the canonical tangent trivialization at {lean}`p`, the Christoffel map of the product
 Levi-Civita connection acts componentwise. -/
 theorem christoffelMap_leviCivitaConnection_prod (p : M × N) (v w : E × F) :
     christoffelMap (finBasis ℝ (E × F))

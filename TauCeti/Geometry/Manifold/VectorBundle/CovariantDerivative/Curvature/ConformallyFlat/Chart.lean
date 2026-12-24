@@ -13,75 +13,89 @@ import TauCeti.Geometry.Manifold.ContMDiff.Log
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local conformal factors and conformal Euclidean coordinate charts
 
-`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat` (and its pointwise counterpart
-`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt`) requires around each point `x` a
-globally smooth positive conformal factor `f : M → ℝ` making `f g` flat near `x`. Classically,
-local conformal flatness is phrased either using a positive factor defined only on an open
-neighbourhood of `x`, or using a smooth coordinate chart onto an open Euclidean ball in which `g`
-is a positive smooth multiple of the Euclidean metric. This file proves that the first two
-descriptions agree on any smooth manifold with corners, while all three agree at interior points
-and on boundaryless manifolds, with no dimension bound.
+{name}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat` (and its pointwise counterpart
+{name}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt`) requires around each point $`x`
+a globally smooth positive conformal factor $`f : M \to \mathbb{R}` making $`f g` flat near $`x`.
+Classically, local conformal flatness is phrased either using a positive factor defined only on an
+open neighbourhood of $`x`, or using a smooth coordinate chart onto an open Euclidean ball in which
+$`g` is a positive smooth multiple of the Euclidean metric. This file proves that the first two
+descriptions agree on any smooth manifold with corners, while all three agree at interior points and
+on boundaryless manifolds, with no dimension bound.
 
-First, for an arbitrary smooth manifold with corners `M`:
-* a locally defined smooth positive factor `φ : W → ℝ` on an open neighbourhood `W` of `x` extends
-  via `ContMDiff.exists_contMDiffMap_pos_eventuallyEq_comp_subtype_val` to a globally smooth
-  positive `f : M → ℝ` agreeing with `φ` near `x`, so flatness of `f g` near `x` is equivalent to
-  existence of an open neighbourhood `W` of `x` and a local positive factor making `φ (g|_W)` flat
-  on `W` (`eventually_curvatureTensor_rescale_eq_zero_iff_of_eventuallyEq_opens`,
-  `isLocallyConformallyFlatAt_iff_exists_opens_curvatureTensor_rescale_eq_zero`,
-  `isLocallyConformallyFlat_iff_forall_exists_opens_curvatureTensor_rescale_eq_zero`);
+First, for an arbitrary smooth manifold with corners $`M`:
+* a locally defined smooth positive factor $`\varphi : W \to \mathbb{R}` on an open neighbourhood
+  $`W` of $`x` extends via {name}`ContMDiff.exists_contMDiffMap_pos_eventuallyEq_comp_subtype_val`
+  to a globally smooth positive $`f : M \to \mathbb{R}` agreeing with $`\varphi` near $`x`, so
+  flatness of $`f g` near $`x` is equivalent to existence of an open neighbourhood $`W` of $`x` and
+  a local positive factor making $`\varphi (g|_W)` flat on $`W`
+  ({forward (full := Bundle.ContMDiffRiemannianMetric.eventually_curvatureTensor_rescale_eq_zero_iff_of_eventuallyEq_opens)}`eventually_curvatureTensor_rescale_eq_zero_iff_of_eventuallyEq_opens`,
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_iff_exists_opens_curvatureTensor_rescale_eq_zero)}`isLocallyConformallyFlatAt_iff_exists_opens_curvatureTensor_rescale_eq_zero`,
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_forall_exists_opens_curvatureTensor_rescale_eq_zero)}`isLocallyConformallyFlat_iff_forall_exists_opens_curvatureTensor_rescale_eq_zero`);
 * restricting a locally conformally flat metric to an open submanifold preserves local conformal
   flatness, and local conformal flatness can be tested on any open cover
-  (`IsLocallyConformallyFlatAt.restrictOpenTangentSpace`,
-  `IsLocallyConformallyFlat.restrictOpenTangentSpace`,
-  `isLocallyConformallyFlat_iff_forall_exists_opens_isLocallyConformallyFlat`).
+  ({forward (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt.restrictOpenTangentSpace)}`IsLocallyConformallyFlatAt.restrictOpenTangentSpace`,
+  {forward (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat.restrictOpenTangentSpace)}`IsLocallyConformallyFlat.restrictOpenTangentSpace`,
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_forall_exists_opens_isLocallyConformallyFlat)}`isLocallyConformallyFlat_iff_forall_exists_opens_isLocallyConformallyFlat`).
 
 Second, combining the local-factor characterization with the local Euclidean-isometry
-characterization of flat metrics (`TauCeti.Geometry.Manifold.Riemannian.Isometry.Flat`), local
-conformal flatness at an interior point `x₀` is equivalent both to a `RiemannianIsometry` from
-`(W, φ (g|_W))` onto an open Euclidean ball centred at the origin and to a smooth diffeomorphism
-`Ψ : W ≃ₘ^∞ Metric.ball 0 r` sending `x₀` to `0` under which `g|_W` is `ψ` times the pullback of
-the Euclidean inner product
-(`isLocallyConformallyFlatAt_iff_exists_riemannianIsometry_ball_of_isInteriorPoint`,
-`isLocallyConformallyFlatAt_iff_exists_diffeomorph_ball_inner_eq_of_isInteriorPoint`). On a
-boundaryless manifold this characterizes `g.IsLocallyConformallyFlat` by conformal Euclidean
-coordinate charts (`isLocallyConformallyFlat_iff_forall_exists_riemannianIsometry_ball`,
-`isLocallyConformallyFlat_iff_forall_exists_diffeomorph_ball_inner_eq`). Conversely, a conformal
-local Riemannian isometry from an open neighbourhood of `x₀` into any real inner-product space `F`
-gives local conformal flatness at `x₀` without any boundaryless or finite-dimensionality assumption
-on `F` (`isLocallyConformallyFlatAt_of_isLocalRiemannianIsometry`,
-`isLocallyConformallyFlat_of_forall_exists_isLocalRiemannianIsometry`).
+characterization of flat metrics ({module}`TauCeti.Geometry.Manifold.Riemannian.Isometry.Flat`),
+local conformal flatness at an interior point $`x_0` is equivalent both to a
+{name}`TauCeti.RiemannianIsometry` from $`(W, \varphi (g|_W))` onto an open Euclidean ball centred
+at the origin and to a smooth diffeomorphism $`\Psi` from $`W` onto such a ball (of some radius
+$`r`) sending $`x_0` to $`0`
+under which $`g|_W` is $`\psi` times the pullback of the Euclidean inner product
+({forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_iff_exists_riemannianIsometry_ball_of_isInteriorPoint)}`isLocallyConformallyFlatAt_iff_exists_riemannianIsometry_ball_of_isInteriorPoint`,
+{forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_iff_exists_diffeomorph_ball_inner_eq_of_isInteriorPoint)}`isLocallyConformallyFlatAt_iff_exists_diffeomorph_ball_inner_eq_of_isInteriorPoint`).
+On a boundaryless manifold this characterizes
+{name}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat` of $`g` by conformal Euclidean
+coordinate charts
+({forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_forall_exists_riemannianIsometry_ball)}`isLocallyConformallyFlat_iff_forall_exists_riemannianIsometry_ball`,
+{forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_forall_exists_diffeomorph_ball_inner_eq)}`isLocallyConformallyFlat_iff_forall_exists_diffeomorph_ball_inner_eq`).
+Conversely, a conformal local Riemannian isometry from an open neighbourhood of $`x_0` into any real
+inner-product space $`F` gives local conformal flatness at $`x_0` without any boundaryless or
+finite-dimensionality assumption on $`F`
+({forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_of_isLocalRiemannianIsometry)}`isLocallyConformallyFlatAt_of_isLocalRiemannianIsometry`,
+{forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_of_forall_exists_isLocalRiemannianIsometry)}`isLocallyConformallyFlat_of_forall_exists_isLocalRiemannianIsometry`).
 
 ## Main results
 
-In `Bundle.ContMDiffRiemannianMetric`:
+In {name}`Bundle.ContMDiffRiemannianMetric`:
 
-* `eventually_curvatureTensor_rescale_eq_zero_iff_of_eventuallyEq_opens`,
-  `isLocallyConformallyFlatAt_iff_exists_opens_curvatureTensor_rescale_eq_zero`, and
-  `isLocallyConformallyFlat_iff_forall_exists_opens_curvatureTensor_rescale_eq_zero`: equivalence
-  between global and open-neighbourhood conformal factors.
-* `IsLocallyConformallyFlatAt.restrictOpenTangentSpace`,
-  `IsLocallyConformallyFlat.restrictOpenTangentSpace`, and
-  `isLocallyConformallyFlat_iff_forall_exists_opens_isLocallyConformallyFlat`: open-submanifold
-  locality of local conformal flatness.
-* `isLocallyConformallyFlatAt_of_isLocalRiemannianIsometry` and
-  `isLocallyConformallyFlat_of_forall_exists_isLocalRiemannianIsometry`: pointwise and global
-  sufficient conditions from conformal local Riemannian isometries into a real inner-product space.
-* `isLocallyConformallyFlatAt_iff_exists_riemannianIsometry_ball_of_isInteriorPoint` and
-  `isLocallyConformallyFlatAt_iff_exists_diffeomorph_ball_inner_eq_of_isInteriorPoint`:
+* {forward (full := Bundle.ContMDiffRiemannianMetric.eventually_curvatureTensor_rescale_eq_zero_iff_of_eventuallyEq_opens)}`eventually_curvatureTensor_rescale_eq_zero_iff_of_eventuallyEq_opens`,
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_iff_exists_opens_curvatureTensor_rescale_eq_zero)}`isLocallyConformallyFlatAt_iff_exists_opens_curvatureTensor_rescale_eq_zero`,
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_forall_exists_opens_curvatureTensor_rescale_eq_zero)}`isLocallyConformallyFlat_iff_forall_exists_opens_curvatureTensor_rescale_eq_zero`:
+  equivalence between global and open-neighbourhood conformal factors.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt.restrictOpenTangentSpace)}`IsLocallyConformallyFlatAt.restrictOpenTangentSpace`,
+  {forward (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat.restrictOpenTangentSpace)}`IsLocallyConformallyFlat.restrictOpenTangentSpace`,
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_forall_exists_opens_isLocallyConformallyFlat)}`isLocallyConformallyFlat_iff_forall_exists_opens_isLocallyConformallyFlat`:
+  open-submanifold locality of local conformal flatness.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_of_isLocalRiemannianIsometry)}`isLocallyConformallyFlatAt_of_isLocalRiemannianIsometry`
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_of_forall_exists_isLocalRiemannianIsometry)}`isLocallyConformallyFlat_of_forall_exists_isLocalRiemannianIsometry`:
+  pointwise and global sufficient conditions from conformal local Riemannian isometries into a real
+  inner-product space.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_iff_exists_riemannianIsometry_ball_of_isInteriorPoint)}`isLocallyConformallyFlatAt_iff_exists_riemannianIsometry_ball_of_isInteriorPoint`
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_iff_exists_diffeomorph_ball_inner_eq_of_isInteriorPoint)}`isLocallyConformallyFlatAt_iff_exists_diffeomorph_ball_inner_eq_of_isInteriorPoint`:
   interior-point characterizations by conformal Euclidean ball charts.
-* `isLocallyConformallyFlat_iff_forall_exists_riemannianIsometry_ball` and
-  `isLocallyConformallyFlat_iff_forall_exists_diffeomorph_ball_inner_eq`: global characterizations
-  on boundaryless manifolds.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_forall_exists_riemannianIsometry_ball)}`isLocallyConformallyFlat_iff_forall_exists_riemannianIsometry_ball`
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_forall_exists_diffeomorph_ball_inner_eq)}`isLocallyConformallyFlat_iff_forall_exists_diffeomorph_ball_inner_eq`:
+  global characterizations on boundaryless manifolds.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Section 2.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Section 2.
 -/
 
 public section
@@ -99,11 +113,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- On an open submanifold `W`, existence of a smooth positive conformal factor `φ` and a
-`RiemannianIsometry` from `(W, φ (g|_W))` onto an open subset `V` of a real inner-product space `F`
-sending `x₀W` to `v₀` is equivalent to existence of a smooth diffeomorphism `Ψ : W ≃ₘ^∞ V` sending
-`x₀W` to `v₀` and a smooth positive `ψ : W → ℝ` expressing `g|_W` as `ψ` times the pullback of the
-inner product of `F` along `(↑) ∘ Ψ`. -/
+/-- On an open submanifold {lean}`W`, existence of a smooth positive conformal factor $`\varphi` and
+a {name}`TauCeti.RiemannianIsometry` from $`(W, \varphi (g|_W))` onto an open subset {lean}`V` of a
+real inner-product space {lean}`F` sending {lean}`x₀W` to {lean}`v₀` is equivalent to existence of a
+smooth diffeomorphism $`\Psi : W \simeq_{m}^{\infty} V` sending {lean}`x₀W` to {lean}`v₀` and a
+smooth positive $`\psi : W \to \mathbb{R}` expressing $`g|_W` as $`\psi` times the pullback of the
+inner product of {lean}`F` along $`\Psi` composed with the inclusion $`V \hookrightarrow F`. -/
 private theorem exists_riemannianIsometry_opens_iff_exists_diffeomorph_inner_eq [IsManifold I ∞ M]
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -161,9 +176,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### Local conformal factors and open submanifolds -/
 
-/-- If a globally smooth positive factor `f : M → ℝ` agrees near `xW : W` on an open submanifold `W`
-with a smooth positive factor `φ : W → ℝ`, then `f g` is flat near `(xW : M)` if and only if
-`φ (g|_W)` is flat near `xW`. -/
+/-- If a globally smooth positive factor $`f : M \to \mathbb{R}` agrees near {lean}`xW : W` on an
+open submanifold {lean}`W` with a smooth positive factor $`\varphi : W \to \mathbb{R}`, then $`f g`
+is flat near {lean}`(xW : M)` if and only if $`\varphi (g|_W)` is flat near {lean}`xW`. -/
 theorem eventually_curvatureTensor_rescale_eq_zero_iff_of_eventuallyEq_opens
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {W : Opens M} (xW : W) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ z, 0 < f z)
@@ -208,8 +223,9 @@ theorem eventually_curvatureTensor_rescale_eq_zero_iff_of_eventuallyEq_opens
     rintro _ ⟨y, hy, rfl⟩
     exact hy
 
-/-- If an open neighbourhood `W` of `x` carries a smooth positive factor `φ : W → ℝ` making
-`φ (g|_W)` flat near `⟨x, hxW⟩`, then `g` is locally conformally flat at `x`. -/
+/-- If an open neighbourhood {lean}`W` of {lean}`x` carries a smooth positive factor
+$`\varphi : W \to \mathbb{R}` making $`\varphi (g|_W)` flat near {lean}`(⟨x, hxW⟩ : W)`, then
+{lean}`g` is locally conformally flat at {lean}`x`. -/
 private theorem isLocallyConformallyFlatAt_of_opens
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {W : Opens M} {x : M} (hxW : x ∈ W) {φ : W → ℝ} (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
@@ -226,9 +242,9 @@ private theorem isLocallyConformallyFlatAt_of_opens
     (g.eventually_curvatureTensor_rescale_eq_zero_iff_of_eventuallyEq_opens ⟨x, hxW⟩
       G.contMDiff hG_pos hφ hφ_pos hG_eq).2 hflat⟩
 
-/-- **Global versus open-neighbourhood conformal factors at a point.** A smooth metric `g` is
-locally conformally flat at `x` if and only if `x` has an open neighbourhood `W` with a smooth
-positive factor `φ : W → ℝ` making `φ (g|_W)` flat on `W`. -/
+/-- *Global versus open-neighbourhood conformal factors at a point.* A smooth metric {lean}`g` is
+locally conformally flat at {lean}`x` if and only if {lean}`x` has an open neighbourhood $`W` with a
+smooth positive factor $`\varphi : W \to \mathbb{R}` making $`\varphi (g|_W)` flat on $`W`. -/
 theorem isLocallyConformallyFlatAt_iff_exists_opens_curvatureTensor_rescale_eq_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {x : M} :
     g.IsLocallyConformallyFlatAt x ↔
@@ -253,9 +269,10 @@ theorem isLocallyConformallyFlatAt_iff_exists_opens_curvatureTensor_rescale_eq_z
   · rintro ⟨W, hxW, φ, hφ, hφ_pos, hflat⟩
     exact g.isLocallyConformallyFlatAt_of_opens hxW hφ hφ_pos (Eventually.of_forall hflat)
 
-/-- **Local conformal flatness via local conformal factors.** A smooth metric `g` is locally
-conformally flat if and only if every point `x` has an open neighbourhood `W` and a smooth positive
-function `φ : W → ℝ` such that `φ (g|_W)` has vanishing curvature tensor on `W`. -/
+/-- *Local conformal flatness via local conformal factors.* A smooth metric {lean}`g` is locally
+conformally flat if and only if every point $`x` has an open neighbourhood $`W` and a smooth
+positive function $`\varphi : W \to \mathbb{R}` such that $`\varphi (g|_W)` has vanishing curvature
+tensor on $`W`. -/
 theorem isLocallyConformallyFlat_iff_forall_exists_opens_curvatureTensor_rescale_eq_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) :
     g.IsLocallyConformallyFlat ↔
@@ -268,8 +285,8 @@ theorem isLocallyConformallyFlat_iff_forall_exists_opens_curvatureTensor_rescale
     (forall_congr' fun _ ↦
       g.isLocallyConformallyFlatAt_iff_exists_opens_curvatureTensor_rescale_eq_zero)
 
-/-- Restricting a metric that is locally conformally flat at `(x : M)` to an open submanifold `U`
-containing `x` preserves local conformal flatness at `x`. -/
+/-- Restricting a metric that is locally conformally flat at $`(x : M)` to an open submanifold
+{lean}`U` containing {lean}`x` preserves local conformal flatness at {lean}`x`. -/
 theorem IsLocallyConformallyFlatAt.restrictOpenTangentSpace
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {U : Opens M} {x : U}
     (hg : g.IsLocallyConformallyFlatAt (x : M)) :
@@ -289,8 +306,8 @@ theorem IsLocallyConformallyFlat.restrictOpenTangentSpace
   (g.restrictOpenTangentSpace U).isLocallyConformallyFlat_iff_forall_isLocallyConformallyFlatAt.2
     fun x ↦ (hg.isLocallyConformallyFlatAt x.val).restrictOpenTangentSpace
 
-/-- **Locality of `IsLocallyConformallyFlat`.** A smooth metric `g` is locally conformally flat if
-and only if every point has an open neighbourhood on which the restricted metric is locally
+/-- *Locality of {name}`IsLocallyConformallyFlat`.* A smooth metric {lean}`g` is locally conformally
+flat if and only if every point has an open neighbourhood on which the restricted metric is locally
 conformally flat. -/
 theorem isLocallyConformallyFlat_iff_forall_exists_opens_isLocallyConformallyFlat
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) :
@@ -306,11 +323,12 @@ theorem isLocallyConformallyFlat_iff_forall_exists_opens_isLocallyConformallyFla
 
 /-! ### Comparison with conformal Euclidean coordinate charts -/
 
-/-- **Pointwise sufficient condition from a conformal local Riemannian isometry.** If `x₀` lies in
-an open neighbourhood `W` carrying a smooth positive factor `φ : W → ℝ` and a
-`TauCeti.IsLocalRiemannianIsometry` from `(W, φ (g|_W))` into a real inner-product space `F`, then
-`g` is locally conformally flat at `x₀`. Finite-dimensionality of `F` is derived automatically from
-invertibility of the differential, and no boundaryless assumption is needed. -/
+/-- *Pointwise sufficient condition from a conformal local Riemannian isometry.* If {lean}`x₀` lies
+in an open neighbourhood {lean}`W` carrying a smooth positive factor $`\varphi : W \to \mathbb{R}`
+and a {name}`TauCeti.IsLocalRiemannianIsometry` from $`(W, \varphi (g|_W))` into a real
+inner-product space {lean}`F`, then {lean}`g` is locally conformally flat at {lean}`x₀`.
+Finite-dimensionality of {lean}`F` is derived automatically from invertibility of the differential,
+and no boundaryless assumption is needed. -/
 theorem isLocallyConformallyFlatAt_of_isLocalRiemannianIsometry
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -331,11 +349,12 @@ theorem isLocallyConformallyFlatAt_of_isLocalRiemannianIsometry
   refine g.isLocallyConformallyFlatAt_of_opens hx₀W hφ hφ_pos (Eventually.of_forall fun y ↦ ?_)
   exact (hΦ.curvatureTensor_eq_zero_iff y).1 (curvatureTensor_leviCivitaConnection_model_space _)
 
-/-- **Sufficient criterion for local conformal flatness from conformal local Riemannian
-isometries.** If every point `x` has an open neighbourhood `W` carrying a smooth positive factor
-`φ : W → ℝ` and a `TauCeti.IsLocalRiemannianIsometry` from `(W, φ (g|_W))` into a real inner-product
-space `F`, then `g` is locally conformally flat. Finite-dimensionality of `F` is derived
-automatically from invertibility of the differential, and no boundaryless assumption is needed. -/
+/-- *Sufficient criterion for local conformal flatness from conformal local Riemannian isometries.*
+If every point {lean}`x` has an open neighbourhood $`W` carrying a smooth positive factor
+$`\varphi : W \to \mathbb{R}` and a {name}`TauCeti.IsLocalRiemannianIsometry` from
+$`(W, \varphi (g|_W))` into a real inner-product space {lean}`F`, then {lean}`g` is locally
+conformally flat. Finite-dimensionality of {lean}`F` is derived automatically from invertibility of
+the differential, and no boundaryless assumption is needed. -/
 theorem isLocallyConformallyFlat_of_forall_exists_isLocalRiemannianIsometry
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -349,10 +368,11 @@ theorem isLocallyConformallyFlat_of_forall_exists_isLocalRiemannianIsometry
     obtain ⟨W, hxW, φ, hφ, hφ_pos, Φ, hΦ⟩ := h x
     exact g.isLocallyConformallyFlatAt_of_isLocalRiemannianIsometry hxW hφ hφ_pos hΦ
 
-/-- **Interior-point characterization by a conformal Riemannian isometry onto a Euclidean ball.**
-At an interior point `x₀`, `g` is locally conformally flat at `x₀` if and only if there exist an
-open neighbourhood `W` of `x₀`, a smooth positive `φ : W → ℝ`, and a `RiemannianIsometry` from
-`(W, φ (g|_W))` onto `Metric.ball 0 r` sending `x₀` to `0`. -/
+/-- *Interior-point characterization by a conformal Riemannian isometry onto a Euclidean ball.* At
+an interior point {lean}`x₀`, {lean}`g` is locally conformally flat at {lean}`x₀` if and only if
+there exist an open neighbourhood $`W` of {lean}`x₀`, a smooth positive
+$`\varphi : W \to \mathbb{R}`, and a {name}`TauCeti.RiemannianIsometry` from $`(W, \varphi (g|_W))`
+onto {forward_lean}`Metric.ball 0 r` sending {lean}`x₀` to $`0`. -/
 theorem isLocallyConformallyFlatAt_iff_exists_riemannianIsometry_ball_of_isInteriorPoint
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {x₀ : M}
     (hx₀ : I.IsInteriorPoint x₀) :
@@ -383,11 +403,12 @@ theorem isLocallyConformallyFlatAt_iff_exists_riemannianIsometry_ball_of_isInter
         (⟨Metric.ball 0 r, Metric.isOpen_ball⟩ :
           Opens (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))).comp Ψ.isLocalRiemannianIsometry)
 
-/-- **Interior-point characterization by a conformal Euclidean coordinate chart.** At an interior
-point `x₀`, `g` is locally conformally flat at `x₀` if and only if there exist an open
-neighbourhood `W` of `x₀`, a smooth diffeomorphism `Ψ` of `W` onto an open Euclidean ball centred
-at `0` sending `x₀` to `0`, and a smooth positive function `ψ : W → ℝ` such that `g|_W` is `ψ`
-times the pullback of the Euclidean inner product along `Ψ`. -/
+/-- *Interior-point characterization by a conformal Euclidean coordinate chart.* At an interior
+point {lean}`x₀`, {lean}`g` is locally conformally flat at {lean}`x₀` if and only if there exist an
+open neighbourhood $`W` of {lean}`x₀`, a smooth diffeomorphism $`\Psi` of $`W` onto an open
+Euclidean ball centred at $`0` sending {lean}`x₀` to $`0`, and a smooth positive function
+$`\psi : W \to \mathbb{R}` such that $`g|_W` is $`\psi` times the pullback of the Euclidean inner
+product along $`\Psi`. -/
 theorem isLocallyConformallyFlatAt_iff_exists_diffeomorph_ball_inner_eq_of_isInteriorPoint
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {x₀ : M}
     (hx₀ : I.IsInteriorPoint x₀) :
@@ -415,10 +436,12 @@ section Boundaryless
 
 variable [BoundarylessManifold I M]
 
-/-- **Conformal Euclidean ball-isometry characterization of local conformal flatness.** On a
-boundaryless manifold, `g` is locally conformally flat if and only if every point `x` admits an open
-neighbourhood `W`, a smooth positive `φ : W → ℝ`, and a `RiemannianIsometry` from `(W, φ (g|_W))`
-onto an open Euclidean ball sending `x` to `0`. -/
+/-- *Conformal Euclidean ball-isometry characterization of local conformal flatness.* On a
+boundaryless manifold, {lean}`g` is locally conformally flat if and only if every point $`x` admits
+an open neighbourhood $`W`, a smooth positive $`\varphi : W \to \mathbb{R}`, and a
+{name}`TauCeti.RiemannianIsometry` from $`(W, \varphi (g|_W))` onto an open Euclidean ball sending
+$`x` to $`0`.
+-/
 theorem isLocallyConformallyFlat_iff_forall_exists_riemannianIsometry_ball
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) :
     g.IsLocallyConformallyFlat ↔
@@ -434,11 +457,11 @@ theorem isLocallyConformallyFlat_iff_forall_exists_riemannianIsometry_ball
     g.isLocallyConformallyFlatAt_iff_exists_riemannianIsometry_ball_of_isInteriorPoint
       BoundarylessManifold.isInteriorPoint
 
-/-- **Conformal Euclidean coordinate-chart characterization of local conformal flatness.** On a
-boundaryless manifold, `g` is locally conformally flat if and only if every point `x` admits an open
-neighbourhood `W`, a smooth diffeomorphism `Ψ` of `W` onto an open Euclidean ball sending `x` to
-`0`, and a smooth positive function `ψ : W → ℝ` such that `g|_W` is `ψ` times the pullback of the
-Euclidean inner product along `Ψ`. -/
+/-- *Conformal Euclidean coordinate-chart characterization of local conformal flatness.* On a
+boundaryless manifold, {lean}`g` is locally conformally flat if and only if every point $`x` admits
+an open neighbourhood $`W`, a smooth diffeomorphism $`\Psi` of $`W` onto an open Euclidean ball
+sending $`x` to $`0`, and a smooth positive function $`\psi : W \to \mathbb{R}` such that $`g|_W` is
+$`\psi` times the pullback of the Euclidean inner product along $`\Psi`. -/
 theorem isLocallyConformallyFlat_iff_forall_exists_diffeomorph_ball_inner_eq
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) :
     g.IsLocallyConformallyFlat ↔
@@ -479,13 +502,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-! ### Transport along local isometries and pullback invariance of `IsLocallyConformallyFlat` -/
+/-! ### Transport along local isometries and pullback invariance of {name}`IsLocallyConformallyFlat`
+-/
 
 open scoped TauCeti in
-/-- **Transporting conformal flatness along a local Riemannian isometry.** If an open neighbourhood
-`(W, g|_W)` of `x` admits a local Riemannian isometry `f : W → N` into `(N, g_N)` and `g_N` is
-locally conformally flat, then `g` admits a globally smooth positive factor `c : M → ℝ` whose
-rescaling `c g` is flat near `x`. -/
+/-- *Transporting conformal flatness along a local Riemannian isometry.* If an open neighbourhood
+$`(W, g|_W)` of {lean}`x` admits a local Riemannian isometry $`f : W \to N` into $`(N, g_N)` and
+$`g_N` is locally conformally flat, then {lean}`g` admits a globally smooth positive factor
+$`c : M \to \mathbb{R}` whose rescaling $`c g` is flat near {lean}`x`. -/
 theorem exists_eventually_curvatureTensor_rescale_eq_zero_of_isLocalRiemannianIsometry
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
@@ -630,13 +654,16 @@ theorem IsLocallyConformallyFlat.pullback
 /-! ### Conformal Euclidean coordinate charts -/
 
 open scoped TauCeti in
-/-- **Conformal Euclidean-ball charts around an interior point.** Let `g` be a locally conformally
-flat metric on `M` and `F` a finite-dimensional real inner-product space of the same dimension as
-`E`. Then inside any neighbourhood `U ∈ 𝓝 x₀` of an interior point `x₀`, there exist a radius
-`r > 0`, a globally smooth positive function `c : M → ℝ`, and a smooth partial diffeomorphism
-`e : PartialDiffeomorph I 𝓘(ℝ, F) M F ∞` with `x₀ ∈ e.source`, `e.source ⊆ U`,
-`e.target = Metric.ball 0 r`, `e x₀ = 0`, and
-`g.inner y u v = c y * ⟪mfderiv I 𝓘(ℝ, F) e y u, mfderiv I 𝓘(ℝ, F) e y v⟫_ℝ` on `e.source`. -/
+/-- *Conformal Euclidean-ball charts around an interior point.* Let {lean}`g` be a locally
+conformally flat metric on {lean}`M` and {lean}`F` a finite-dimensional real inner-product space of
+the same dimension as {lean}`E`. Then inside any neighbourhood {lean}`U ∈ 𝓝 x₀` of an interior point
+{lean}`x₀`, there exist a radius $`r > 0`, a globally smooth positive function
+$`c : M \to \mathbb{R}`, and a smooth partial diffeomorphism $`e` in
+{lean}`PartialDiffeomorph I 𝓘(ℝ, F) M F ∞` with $`x_0` in the source of $`e`, the source of $`e`
+contained in {lean}`U`, the target of $`e` equal to the open ball of radius $`r` centred at $`0`,
+$`e x_0 = 0`, and
+$`\operatorname{inner}_g(y, u, v) = c(y) \cdot \langle \operatorname{mfderiv}(I, \mathcal{I}(\mathbb{R}, F), e, y)(u), \operatorname{mfderiv}(I, \mathcal{I}(\mathbb{R}, F), e, y)(v) \rangle_{\mathbb{R}}`
+on the source of $`e`. -/
 theorem IsLocallyConformallyFlat.exists_partialDiffeomorph_ball_of_isInteriorPoint
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
@@ -682,8 +709,8 @@ theorem IsLocallyConformallyFlat.exists_partialDiffeomorph_ball_of_isInteriorPoi
   rw [hinner_eq, inv_mul_cancel_left₀ (hf_pos y).ne']
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- A conformal partial diffeomorphism `e` into `F` induces a local Riemannian isometry on any open
-subset `W ⊆ e.source` where `hF ∘ e = c`. -/
+/-- A conformal partial diffeomorphism {lean}`e` into {lean}`F` induces a local Riemannian isometry
+on any open subset {lean}`(W : Set M) ⊆ e.source` where {lean}`hF ∘ e = c`. -/
 private theorem isLocalRiemannianIsometry_partialDiffeomorph_rescale
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -724,10 +751,10 @@ private theorem isLocalRiemannianIsometry_partialDiffeomorph_rescale
     restrictOpenTangentSpace_inner, hinner y.val (hWe y.property),
     ← inner_riemannianBundle (riemannianMetricVectorSpace F)]
 
-/-- **Conformal charts into a real inner-product space imply local conformal flatness.** Suppose
-every point `x : M` lies in the source of a smooth partial diffeomorphism `e` into `F` on which `g`
-is a smooth positive multiple `c` of the pulled-back Euclidean metric. Then `g` is locally
-conformally flat. No boundaryless assumption on `M` is needed. -/
+/-- *Conformal charts into a real inner-product space imply local conformal flatness.* Suppose every
+point $`x : M` lies in the source of a smooth partial diffeomorphism $`e` into {lean}`F` on which
+{lean}`g` is a smooth positive multiple $`c` of the pulled-back Euclidean metric. Then {lean}`g` is
+locally conformally flat. No boundaryless assumption on {lean}`M` is needed. -/
 theorem isLocallyConformallyFlat_of_forall_exists_partialDiffeomorph
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -764,7 +791,7 @@ section Boundaryless
 
 variable [BoundarylessManifold I M]
 
-/-- **Conformal Euclidean-ball charts on a boundaryless manifold.** -/
+/-- *Conformal Euclidean-ball charts on a boundaryless manifold.* -/
 theorem IsLocallyConformallyFlat.exists_partialDiffeomorph_ball
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
@@ -777,10 +804,10 @@ theorem IsLocallyConformallyFlat.exists_partialDiffeomorph_ball
           g.inner y u v = c y * ⟪mfderiv I 𝓘(ℝ, F) e y u, mfderiv I 𝓘(ℝ, F) e y v⟫_ℝ :=
   hg.exists_partialDiffeomorph_ball_of_isInteriorPoint hdim BoundarylessManifold.isInteriorPoint hU
 
-/-- **Conformal-chart characterization of local conformal flatness.** On a boundaryless smooth
-manifold `M`, a metric `g` is locally conformally flat if and only if every point lies in the source
-of a smooth partial diffeomorphism into a real inner-product space `F` of the same dimension on
-which `g` is a smooth positive multiple of the pulled-back inner product. -/
+/-- *Conformal-chart characterization of local conformal flatness.* On a boundaryless smooth
+manifold {lean}`M`, a metric {lean}`g` is locally conformally flat if and only if every point lies
+in the source of a smooth partial diffeomorphism into a real inner-product space {lean}`F` of the
+same dimension on which {lean}`g` is a smooth positive multiple of the pulled-back inner product. -/
 theorem isLocallyConformallyFlat_iff_forall_exists_partialDiffeomorph
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -795,11 +822,12 @@ theorem isLocallyConformallyFlat_iff_forall_exists_partialDiffeomorph
     hg.exists_partialDiffeomorph_ball hdim univ_mem
   exact ⟨e, c, hx, hc.contMDiffOn, fun y _ ↦ hc_pos y, hinner⟩
 
-/-- **Centred Euclidean-ball chart characterization of local conformal flatness.** On a boundaryless
-smooth manifold `M`, a metric `g` is locally conformally flat if and only if around every point
-`x : M` there exist `r > 0`, a globally smooth positive function `c : M → ℝ`, and a smooth partial
-diffeomorphism `e` onto the open ball `B(0, r)` in `EuclideanSpace ℝ (Fin (Module.finrank ℝ E))`
-sending `x` to `0` on which `g` is `c` times the pulled-back Euclidean inner product. -/
+/-- *Centred Euclidean-ball chart characterization of local conformal flatness.* On a boundaryless
+smooth manifold {lean}`M`, a metric {lean}`g` is locally conformally flat if and only if around
+every point $`x : M` there exist $`r > 0`, a globally smooth positive function
+$`c : M \to \mathbb{R}`, and a smooth partial diffeomorphism $`e` onto the open ball $`B(0, r)` in
+{lean}`EuclideanSpace ℝ (Fin (Module.finrank ℝ E))` sending $`x` to $`0` on which {lean}`g` is $`c`
+times the pulled-back Euclidean inner product. -/
 theorem isLocallyConformallyFlat_iff_forall_exists_partialDiffeomorph_ball
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) :
     g.IsLocallyConformallyFlat ↔

@@ -12,68 +12,79 @@ public import TauCeti.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Matrix.Permanent
 import TauCeti.Geometry.Manifold.VectorBundle.ContinuousMultilinearMap.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated covariant derivatives
 
-Let `V` be a smooth real vector bundle over a manifold `M`, with a connection `∇` on `V` and a
-connection `∇ᵀ` on the tangent bundle. The **`j`-th covariant derivative** `∇ʲσ` of a section
-`σ` of `V` is the section of the bundle `Mult^j(TM, V)` of `V`-valued covariant tensors of rank
-`j`, with fibres the continuous multilinear maps `(T_xM)^j → V_x`, defined by
+Let $`V` be a smooth real vector bundle over a manifold $`M`, with a connection $`\nabla` on $`V`
+and a connection $`\nabla^T` on the tangent bundle. The *$`j`-th covariant derivative*
+$`\nabla^j\sigma` of a section $`\sigma` of $`V` is the section of the bundle
+$`\operatorname{Mult}^j(TM, V)` of $`V`-valued covariant tensors of rank $`j`, with fibres the
+continuous multilinear maps $`(T_xM)^j \to V_x`, defined by
 
-`∇⁰σ = σ`, `(∇ʲ⁺¹σ)(u₀, u₁, …, u_j) = (∇_{u₀} ∇ʲσ)(u₁, …, u_j)`,
+$`\nabla^0\sigma = \sigma`,
+$`(\nabla^{j+1}\sigma)(u_0, u_1, \ldots, u_j) = (\nabla_{u_0} \nabla^j\sigma)(u_1, \ldots, u_j)`,
 
-where `∇ʲσ` is differentiated with the connection induced on `Mult^j(TM, V)` by `∇ᵀ` and `∇`
-(`CovariantDerivative.continuousMultilinearMap`). So `∇¹σ` is the covariant derivative `∇σ`
-(`CovariantDerivative.iteratedCovariantDerivative_one_apply`; on smooth sections, with
-`CovariantDerivative.smoothCovariantDerivative`,
-`CovariantDerivative.iteratedCovariantDerivativeLinearMap_one_apply`), and in general the first
-slot of `∇ʲσ` carries the outermost derivative.
+where $`\nabla^j\sigma` is differentiated with the connection induced on
+$`\operatorname{Mult}^j(TM, V)` by $`\nabla^T` and $`\nabla`
+({name}`CovariantDerivative.continuousMultilinearMap`). So $`\nabla^1\sigma` is the covariant
+derivative $`\nabla\sigma` ({forward}`CovariantDerivative.iteratedCovariantDerivative_one_apply`; on
+smooth sections, with {name}`CovariantDerivative.smoothCovariantDerivative`,
+{forward}`CovariantDerivative.iteratedCovariantDerivativeLinearMap_one_apply`), and in general the
+first slot of $`\nabla^j\sigma` carries the outermost derivative.
 
 The iterated covariant derivatives are the building blocks of the expansion of a differential
-operator `P : Γ(V) → Γ(W)` of order `m` through connections, `P σ = ∑_{j ≤ m} A_j(∇ʲσ)` with
-bundle maps `A_j`. This file proves the facts about `∇ʲ` that such an expansion rests on:
+operator $`P : \Gamma(V) \to \Gamma(W)` of order $`m` through connections,
+$`P \sigma = \sum_{j \le m} A_j(\nabla^j\sigma)` with bundle maps $`A_j`. This file proves the facts
+about $`\nabla^j` that such an expansion rests on:
 
-* `∇ʲ` sends smooth sections to smooth sections
-  (`CovariantDerivative.contMDiff_iteratedCovariantDerivative`), and is linear on them
-  (`CovariantDerivative.iteratedCovariantDerivativeLinearMap`);
-* it is a differential operator of order at most `j` in Grothendieck's sense
-  (`CovariantDerivative.iteratedCovariantDerivativeLinearMap_mem_differentialOperators`): by the
-  Leibniz rule, the commutator of one step `A ↦ ∇A` with multiplication by a function `f` is
-  `A ↦ df ⊗ A`, which is linear over the smooth functions;
-* its principal symbol is the `j`-th tensor power of the covector,
-  `σ(∇ʲ)(ξ) v = ξ ⊗ ⋯ ⊗ ξ ⊗ v`, the multilinear map `(u₁, …, u_j) ↦ ξ(u₁) ⋯ ξ(u_j) v`
-  (`CovariantDerivative.sectionPrincipalSymbol_iteratedCovariantDerivativeLinearMap`). In
+* $`\nabla^j` sends smooth sections to smooth sections
+  ({forward}`CovariantDerivative.contMDiff_iteratedCovariantDerivative`), and is linear on them
+  ({forward}`CovariantDerivative.iteratedCovariantDerivativeLinearMap`);
+* it is a differential operator of order at most $`j` in Grothendieck's sense
+  ({forward}`CovariantDerivative.iteratedCovariantDerivativeLinearMap_mem_differentialOperators`):
+  by the Leibniz rule, the commutator of one step $`A \mapsto \nabla A` with multiplication by a
+  function $`f` is $`A \mapsto df \otimes A`, which is linear over the smooth functions;
+* its principal symbol is the $`j`-th tensor power of the covector,
+  $`\sigma(\nabla^j)(\xi) v = \xi \otimes \cdots \otimes \xi \otimes v`, the multilinear map
+  $`(u_1, \ldots, u_j) \mapsto \xi(u_1) \cdots \xi(u_j) v`
+  ({forward}`CovariantDerivative.sectionPrincipalSymbol_iteratedCovariantDerivativeLinearMap`). In
   particular it does not depend on the connections;
 * its commutator symbol is the symmetric product of the covectors,
-  `[⋯[∇ʲ, ξ₁], …, ξ_j] v = ∑_τ ξ_{τ 1} ⊗ ⋯ ⊗ ξ_{τ j} ⊗ v`, whose value at `(u₁, …, u_j)` is the
-  permanent of the matrix `(ξᵢ(u_k))` times `v`
-  (`CovariantDerivative.sectionCommutatorSymbol_iteratedCovariantDerivativeLinearMap`). On the
-  diagonal `ξ₁ = ⋯ = ξ_j` it is `j!` times the principal symbol, and by polarization this
-  determines it.
+  $`[\cdots[\nabla^j, \xi_1], \ldots, \xi_j] v = \sum_\tau \xi_{\tau 1} \otimes \cdots \otimes \xi_{\tau j} \otimes v`,
+  whose value at $`(u_1, \ldots, u_j)` is the permanent of the matrix $`(\xi_i(u_k))` times $`v`
+  ({forward}`CovariantDerivative.sectionCommutatorSymbol_iteratedCovariantDerivativeLinearMap`). On
+  the diagonal $`\xi_1 = \cdots = \xi_j` it is $`j!` times the principal symbol, and by polarization
+  this determines it.
 
 ## Main definitions
 
-* `CovariantDerivative.totalCovariantDerivative covT cov j A`: the total covariant derivative of
-  a section `A` of `Mult^j(TM, V)`, the section `(u₀, …, u_j) ↦ (∇_{u₀} A)(u₁, …, u_j)` of
-  `Mult^(j+1)(TM, V)`; `CovariantDerivative.totalCovariantDerivativeLinearMap` is the same on smooth
-  sections, a first-order operator with principal symbol `A ↦ ξ ⊗ A`.
-* `CovariantDerivative.iteratedCovariantDerivative covT cov j σ`: the section `∇ʲσ` of
-  `Mult^j(TM, V)`.
-* `CovariantDerivative.iteratedCovariantDerivativeLinearMap covT cov j`: `∇ʲ` as a linear map
-  between the spaces of smooth sections.
+* {forward}`CovariantDerivative.totalCovariantDerivative` applied to covT, cov, $`j` and $`A`: the
+  total covariant derivative of a section $`A` of $`\operatorname{Mult}^j(TM, V)`, the section
+  $`(u_0, \ldots, u_j) \mapsto (\nabla_{u_0} A)(u_1, \ldots, u_j)` of
+  $`\operatorname{Mult}^{j+1}(TM, V)`;
+  {forward}`CovariantDerivative.totalCovariantDerivativeLinearMap` is the same on smooth sections, a
+  first-order operator with principal symbol $`A \mapsto \xi \otimes A`.
+* {forward}`CovariantDerivative.iteratedCovariantDerivative` applied to covT, cov, $`j` and
+  $`\sigma`: the section $`\nabla^j\sigma` of $`\operatorname{Mult}^j(TM, V)`.
+* {forward}`CovariantDerivative.iteratedCovariantDerivativeLinearMap` applied to covT, cov and $`j`:
+  $`\nabla^j` as a linear map between the spaces of smooth sections.
 
 ## Implementation notes
 
-The fibres `V x` carry no norm, so Mathlib's `ContinuousLinearMap.uncurryLeft` does not apply to
-`∇A : T_xM →L Mult^j(T_xM, V_x)`. Since `T_xM` is finite-dimensional, the uncurried multilinear
-map is continuous anyway (`MultilinearMap.continuous_of_finiteDimensional`).
+The fibres $`V(x)` carry no norm, so Mathlib's {name}`ContinuousLinearMap.uncurryLeft` does not
+apply to $`\nabla A : T_xM \to_L \operatorname{Mult}^j(T_xM, V_x)`. Since $`T_xM` is
+finite-dimensional, the uncurried multilinear map is continuous anyway
+({name}`MultilinearMap.continuous_of_finiteDimensional`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer GTM 176 (2018),
   Chapter 4 (total covariant derivatives).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§12, 19 (jets and linear differential operators between vector bundles).
 -/
 
@@ -97,10 +108,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (covT : CovariantDerivative I E (TangentSpace I : M → Type _))
   (cov : CovariantDerivative I F V)
 
-/-- **The total covariant derivative** of a section `A` of the bundle `Mult^j(TM, V)` of
-`V`-valued covariant tensors of rank `j`: the section `∇A` of `Mult^(j+1)(TM, V)` given by
-`(∇A)(u₀, u₁, …, u_j) = (∇_{u₀} A)(u₁, …, u_j)`, where `A` is differentiated with the connection
-induced on `Mult^j(TM, V)` by `covT` on `TM` and `cov` on `V`. -/
+/-- *The total covariant derivative* of a section {lean}`A` of the bundle
+$`\operatorname{Mult}^j(TM, V)` of {lean}`V`-valued covariant tensors of rank {lean}`j`: the section
+$`\nabla A` of $`\operatorname{Mult}^{j+1}(TM, V)` given by
+$`(\nabla A)(u_0, u_1, \ldots, u_j) = (\nabla_{u_0} A)(u_1, \ldots, u_j)`, where {lean}`A` is
+differentiated with the connection induced on $`\operatorname{Mult}^j(TM, V)` by {lean}`covT` on
+$`TM` and {lean}`cov` on {lean}`V`. -/
 def totalCovariantDerivative (j : ℕ)
     (A : Π x : M, ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x)) (x : M) :
     ContinuousMultilinearMap ℝ (fun _ : Fin (j + 1) ↦ TangentSpace I x) (V x) :=
@@ -118,10 +131,11 @@ theorem totalCovariantDerivative_apply (j : ℕ)
   -- A continuous multilinear map built from a multilinear map `f` evaluates as `f`.
   exact LinearMap.uncurryLeft_apply _ u
 
-/-- **The `j`-th covariant derivative** `∇ʲσ` of a section `σ` of `V`, a section of the bundle of
-continuous multilinear maps `(T_xM)^j → V_x`: `∇⁰σ = σ` and `∇ʲ⁺¹σ` is the total covariant
-derivative of `∇ʲσ` (`CovariantDerivative.totalCovariantDerivative`), so that
-`(∇ʲ⁺¹σ)(u₀, u₁, …, u_j) = (∇_{u₀} ∇ʲσ)(u₁, …, u_j)`. -/
+/-- *The {lean}`j`-th covariant derivative* $`\nabla^j\sigma` of a section $`\sigma` of {lean}`V`, a
+section of the bundle of continuous multilinear maps $`(T_xM)^j \to V_x`: $`\nabla^0\sigma = \sigma`
+and $`\nabla^{j+1}\sigma` is the total covariant derivative of $`\nabla^j\sigma`
+({name}`CovariantDerivative.totalCovariantDerivative`), so that
+$`(\nabla^{j+1}\sigma)(u_0, u_1, \ldots, u_j) = (\nabla_{u_0} \nabla^j\sigma)(u_1, \ldots, u_j)`. -/
 def iteratedCovariantDerivative : (j : ℕ) → (Π x : M, V x) →
     Π x : M, ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x)
   | 0, σ, x => ContinuousMultilinearMap.constOfIsEmpty ℝ _ (σ x)
@@ -140,7 +154,7 @@ theorem iteratedCovariantDerivative_succ (j : ℕ) (σ : Π x : M, V x) :
   simp [iteratedCovariantDerivative]
 
 /-- The defining recursion of the iterated covariant derivatives, evaluated:
-`(∇ʲ⁺¹σ)(u₀, u₁, …, u_j) = (∇_{u₀} ∇ʲσ)(u₁, …, u_j)`. -/
+$`(\nabla^{j+1}\sigma)(u_0, u_1, \ldots, u_j) = (\nabla_{u_0} \nabla^j\sigma)(u_1, \ldots, u_j)`. -/
 theorem iteratedCovariantDerivative_succ_apply (j : ℕ) (σ : Π x : M, V x) (x : M)
     (u : Fin (j + 1) → TangentSpace I x) :
     iteratedCovariantDerivative covT cov (j + 1) σ x u =
@@ -153,7 +167,7 @@ section Smooth
 variable [T2Space M] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffCovariantDerivative covT ∞] [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The total covariant derivative of a smooth tensor field is smooth.** -/
+/-- *The total covariant derivative of a smooth tensor field is smooth.* -/
 theorem contMDiff_totalCovariantDerivative {j : ℕ}
     {A : Π x : M, ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x)}
     (hA : ContMDiff I (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ E) F)) ∞
@@ -169,8 +183,8 @@ theorem contMDiff_totalCovariantDerivative {j : ℕ}
     (hs 0)).continuousMultilinearMap_bundle_apply fun i ↦ hs i.succ
   simpa [Fin.tail_def] using h
 
-/-- **The iterated covariant derivatives of a smooth section are smooth**, as sections of the
-bundle `Mult^j(TM, V)`. -/
+/-- *The iterated covariant derivatives of a smooth section are smooth*, as sections of the
+bundle $`\operatorname{Mult}^j(TM, V)`. -/
 theorem contMDiff_iteratedCovariantDerivative {σ : Π x : M, V x} (hσ : CMDiff ∞ (T% σ))
     (j : ℕ) :
     ContMDiff I (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ E) F)) ∞
@@ -184,7 +198,8 @@ theorem contMDiff_iteratedCovariantDerivative {σ : Π x : M, V x} (hσ : CMDiff
     rw [iteratedCovariantDerivative_succ]
     exact contMDiff_totalCovariantDerivative covT cov ih
 
-/-- **The first covariant derivative is the covariant derivative**: `(∇¹σ)(u) = ∇_u σ`. -/
+/-- *The first covariant derivative is the covariant derivative*:
+$`(\nabla^1\sigma)(u) = \nabla_u \sigma`. -/
 theorem iteratedCovariantDerivative_one_apply {σ : Π x : M, V x} (hσ : CMDiff ∞ (T% σ)) (x : M)
     (u : Fin 1 → TangentSpace I x) :
     iteratedCovariantDerivative covT cov 1 σ x u = cov σ x (u 0) := by
@@ -196,8 +211,8 @@ theorem iteratedCovariantDerivative_one_apply {σ : Π x : M, V x} (hσ : CMDiff
 
 /-! ### The iterated covariant derivatives as operators on smooth sections -/
 
-/-- The total covariant derivative `A ↦ ∇A`, as a linear map from the smooth sections of
-`Mult^j(TM, V)` to those of `Mult^(j+1)(TM, V)`. -/
+/-- The total covariant derivative $`A \mapsto \nabla A`, as a linear map from the smooth sections
+of $`\operatorname{Mult}^j(TM, V)` to those of $`\operatorname{Mult}^{j+1}(TM, V)`. -/
 def totalCovariantDerivativeLinearMap (j : ℕ) :
     Cₛ^∞⟮I; ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ E) F,
         fun x ↦ ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x)⟯ →ₗ[ℝ]
@@ -223,8 +238,9 @@ theorem totalCovariantDerivativeLinearMap_apply (j : ℕ)
 
 omit [T2Space M] [ContMDiffVectorBundle ∞ F V I] [ContMDiffCovariantDerivative covT ∞]
   [ContMDiffCovariantDerivative cov ∞] in
-/-- **The Leibniz rule for the total covariant derivative**:
-`∇(f A)(u₀, u₁, …, u_j) = f ∇A(u₀, u₁, …, u_j) + df(u₀) A(u₁, …, u_j)`. -/
+/-- *The Leibniz rule for the total covariant derivative*:
+$`\nabla(f A)(u_0, u_1, \ldots, u_j) = f \nabla A(u_0, u_1, \ldots, u_j) + df(u_0) A(u_1, \ldots, u_j)`.
+-/
 theorem totalCovariantDerivative_smul_apply {j : ℕ} (f : C^∞⟮I, M; ℝ⟯)
     (A : Cₛ^∞⟮I; ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ E) F,
       fun x ↦ ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x)⟯) (x : M)
@@ -236,8 +252,8 @@ theorem totalCovariantDerivative_smul_apply {j : ℕ} (f : C^∞⟮I, M; ℝ⟯)
     (covT.continuousMultilinearMap (Fin j) cov).apply_smul f A x, add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply]
 
-/-- **The total covariant derivative is a first-order operator**: its commutator with
-multiplication by `f` is `A ↦ df ⊗ A`, which is linear over the smooth functions. -/
+/-- *The total covariant derivative is a first-order operator*: its commutator with
+multiplication by $`f` is $`A \mapsto df \otimes A`, which is linear over the smooth functions. -/
 theorem totalCovariantDerivativeLinearMap_mem_differentialOperators_one (j : ℕ) :
     totalCovariantDerivativeLinearMap covT cov j ∈
       differentialOperators ℝ C^∞⟮I, M; ℝ⟯
@@ -253,9 +269,10 @@ theorem totalCovariantDerivativeLinearMap_mem_differentialOperators_one (j : ℕ
     totalCovariantDerivative_smul_apply, sub_apply, smul_apply, smul_comm f g A]
   module
 
-/-- The iterated covariant derivative `σ ↦ ∇ʲσ`, as a linear map from the smooth sections of `V`
-to those of `Mult^j(TM, V)`: `∇⁰σ = σ` and `∇ʲ⁺¹ = ∇ ∘ ∇ʲ` with the total covariant derivative
-`CovariantDerivative.totalCovariantDerivativeLinearMap`. -/
+/-- The iterated covariant derivative $`\sigma \mapsto \nabla^j\sigma`, as a linear map from the
+smooth sections of {lean}`V` to those of $`\operatorname{Mult}^j(TM, V)`: $`\nabla^0\sigma = \sigma`
+and $`\nabla^{j+1} = \nabla \circ \nabla^j` with the total covariant derivative
+{name}`CovariantDerivative.totalCovariantDerivativeLinearMap`. -/
 def iteratedCovariantDerivativeLinearMap : (j : ℕ) →
     Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ E) F,
       fun x ↦ ContinuousMultilinearMap ℝ (fun _ : Fin j ↦ TangentSpace I x) (V x)⟯
@@ -283,10 +300,11 @@ theorem iteratedCovariantDerivativeLinearMap_apply (j : ℕ) (σ : Cₛ^∞⟮I;
       totalCovariantDerivativeLinearMap_apply, iteratedCovariantDerivative_succ]
     exact congrArg (totalCovariantDerivative covT cov j · x) (funext ih)
 
-/-- **The first iterated covariant derivative is the covariant derivative** on smooth sections:
-`(∇¹σ)(u) = (∇σ)(u₀)`, so `CovariantDerivative.iteratedCovariantDerivativeLinearMap` with `j = 1`
-is the `Hom(TM, V)`-valued `CovariantDerivative.smoothCovariantDerivative` read through
-`Hom(TM, V) ≅ Mult^1(TM, V)`. -/
+/-- *The first iterated covariant derivative is the covariant derivative* on smooth sections:
+$`(\nabla^1\sigma)(u) = (\nabla\sigma)(u_0)`, so
+{name}`CovariantDerivative.iteratedCovariantDerivativeLinearMap` with $`j = 1` is the
+$`\operatorname{Hom}(TM, V)`-valued {name}`CovariantDerivative.smoothCovariantDerivative` read
+through $`\operatorname{Hom}(TM, V) \cong \operatorname{Mult}^1(TM, V)`. -/
 theorem iteratedCovariantDerivativeLinearMap_one_apply (σ : Cₛ^∞⟮I; F, V⟯) (x : M)
     (u : Fin 1 → TangentSpace I x) :
     iteratedCovariantDerivativeLinearMap covT cov 1 σ x u =
@@ -295,7 +313,8 @@ theorem iteratedCovariantDerivativeLinearMap_one_apply (σ : Cₛ^∞⟮I; F, V�
     iteratedCovariantDerivative_one_apply covT cov (by simpa using σ.contMDiff),
     smoothCovariantDerivative_apply]
 
-/-- **The `j`-th covariant derivative is a differential operator of order at most `j`.** -/
+/-- *The {lean}`j`-th covariant derivative is a differential operator of order at most {lean}`j`.*
+-/
 theorem iteratedCovariantDerivativeLinearMap_mem_differentialOperators (j : ℕ) :
     iteratedCovariantDerivativeLinearMap covT cov j ∈
       differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯
@@ -311,7 +330,8 @@ theorem iteratedCovariantDerivativeLinearMap_mem_differentialOperators (j : ℕ)
     exact differentialOperators_mono (add_comm 1 j).le (comp_mem_differentialOperators
       (totalCovariantDerivativeLinearMap_mem_differentialOperators_one covT cov j) ih)
 
-/-- The `n`-fold commutators of `∇ʲ` with multiplication by functions vanish for `n > j`. -/
+/-- The {lean}`n`-fold commutators of $`\nabla^j` with multiplication by functions vanish for
+$`n > j`. -/
 theorem list_prod_smulCommutator_iteratedCovariantDerivativeLinearMap_eq_zero {j n : ℕ}
     (hjn : j < n) (f : Fin n → C^∞⟮I, M; ℝ⟯) :
     (List.ofFn fun i ↦ smulCommutator ℝ (f i)).prod
@@ -325,8 +345,9 @@ theorem list_prod_smulCommutator_iteratedCovariantDerivativeLinearMap_eq_zero {j
 
 variable [FiniteDimensional ℝ F] {x : M}
 
-/-- **The principal symbol of the total covariant derivative** is `σ(∇)(ξ) A = ξ ⊗ A`, the tensor
-`(u₀, u₁, …, u_j) ↦ ξ(u₀) A(u₁, …, u_j)`. -/
+/-- *The principal symbol of the total covariant derivative* is
+$`\sigma(\nabla)(\xi) A = \xi \otimes A`, the tensor
+$`(u_0, u_1, \ldots, u_j) \mapsto \xi(u_0) A(u_1, \ldots, u_j)`. -/
 @[simp]
 theorem sectionPrincipalSymbol_totalCovariantDerivativeLinearMap (hx : I.IsInteriorPoint x)
     (j : ℕ) (ξ : TangentSpace I x →L[ℝ] ℝ)
@@ -342,9 +363,10 @@ theorem sectionPrincipalSymbol_totalCovariantDerivativeLinearMap (hx : I.IsInter
   rw [ContMDiffSection.evalLinearMap_apply, sectionPrincipalSymbol_mvfderiv_of_order_one]
   simp [totalCovariantDerivative_smul_apply, -totalCovariantDerivative_apply]
 
-/-- **The principal symbol of the `j`-th covariant derivative** is the `j`-th tensor power of the
-covector: `σ(∇ʲ)(ξ) v = ξ ⊗ ⋯ ⊗ ξ ⊗ v`, the multilinear map `(u₁, …, u_j) ↦ ξ(u₁) ⋯ ξ(u_j) v`. In
-particular it does not depend on the connections. -/
+/-- *The principal symbol of the {lean}`j`-th covariant derivative* is the {lean}`j`-th tensor power
+of the covector: $`\sigma(\nabla^j)(\xi) v = \xi \otimes \cdots \otimes \xi \otimes v`, the
+multilinear map $`(u_1, \ldots, u_j) \mapsto \xi(u_1) \cdots \xi(u_j) v`. In particular it does not
+depend on the connections. -/
 theorem sectionPrincipalSymbol_iteratedCovariantDerivativeLinearMap (hx : I.IsInteriorPoint x)
     (j : ℕ) (ξ : TangentSpace I x →L[ℝ] ℝ) (v : V x) :
     sectionPrincipalSymbol I hx ⟨iteratedCovariantDerivativeLinearMap covT cov j,
@@ -369,8 +391,8 @@ theorem sectionPrincipalSymbol_iteratedCovariantDerivativeLinearMap (hx : I.IsIn
     ext u
     simp [Fin.prod_univ_succ, mul_smul, Fin.tail_def]
 
-/-- The principal symbol of the `j`-th covariant derivative, evaluated:
-`σ(∇ʲ)(ξ) v (u₁, …, u_j) = ξ(u₁) ⋯ ξ(u_j) v`. -/
+/-- The principal symbol of the {lean}`j`-th covariant derivative, evaluated:
+$`\sigma(\nabla^j)(\xi) v (u_1, \ldots, u_j) = \xi(u_1) \cdots \xi(u_j) v`. -/
 @[simp]
 theorem sectionPrincipalSymbol_iteratedCovariantDerivativeLinearMap_apply
     (hx : I.IsInteriorPoint x) (j : ℕ) (ξ : TangentSpace I x →L[ℝ] ℝ) (v : V x)
@@ -380,9 +402,11 @@ theorem sectionPrincipalSymbol_iteratedCovariantDerivativeLinearMap_apply
       (∏ i, ξ (u i)) • v := by
   simp [sectionPrincipalSymbol_iteratedCovariantDerivativeLinearMap]
 
-/-- **The commutator symbol of the `j`-th covariant derivative** is the symmetric product of the
-covectors: `[⋯[∇ʲ, ξ₁], …, ξ_j] v = ∑_τ ξ_{τ 1} ⊗ ⋯ ⊗ ξ_{τ j} ⊗ v`, evaluated as the permanent of
-the matrix `(ξᵢ(u_k))` times `v`. Like the principal symbol, it does not depend on the connections.
+/-- *The commutator symbol of the {lean}`j`-th covariant derivative* is the symmetric product of the
+covectors:
+$`[\cdots[\nabla^j, \xi_1], \ldots, \xi_j] v = \sum_\tau \xi_{\tau 1} \otimes \cdots \otimes \xi_{\tau j} \otimes v`,
+evaluated as the permanent of the matrix $`(\xi_i(u_k))` times {lean}`v`. Like the principal symbol,
+it does not depend on the connections.
 -/
 @[simp]
 theorem sectionCommutatorSymbol_iteratedCovariantDerivativeLinearMap_apply
@@ -421,9 +445,11 @@ theorem sectionCommutatorSymbol_iteratedCovariantDerivativeLinearMap_apply
       simp [Matrix.permanent, Fintype.card_perm]
     simp [ev, hR, hperm, mul_smul]
 
-/-- **The commutator symbol of the `j`-th covariant derivative** is the symmetric product of the
-covectors: `[⋯[∇ʲ, ξ₁], …, ξ_j] v = ∑_τ ξ_{τ 1} ⊗ ⋯ ⊗ ξ_{τ j} ⊗ v`, the sum over the permutations
-`τ` of the multilinear maps `(u₁, …, u_j) ↦ ξ_{τ 1}(u₁) ⋯ ξ_{τ j}(u_j) v`. -/
+/-- *The commutator symbol of the {lean}`j`-th covariant derivative* is the symmetric product of the
+covectors:
+$`[\cdots[\nabla^j, \xi_1], \ldots, \xi_j] v = \sum_\tau \xi_{\tau 1} \otimes \cdots \otimes \xi_{\tau j} \otimes v`,
+the sum over the permutations $`\tau` of the multilinear maps
+$`(u_1, \ldots, u_j) \mapsto \xi_{\tau 1}(u_1) \cdots \xi_{\tau j}(u_j) v`. -/
 theorem sectionCommutatorSymbol_iteratedCovariantDerivativeLinearMap (hx : I.IsInteriorPoint x)
     (j : ℕ) (ξ : Fin j → TangentSpace I x →L[ℝ] ℝ) (v : V x) :
     sectionCommutatorSymbol I hx ⟨iteratedCovariantDerivativeLinearMap covT cov j,

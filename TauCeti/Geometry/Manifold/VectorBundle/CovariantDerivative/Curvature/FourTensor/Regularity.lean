@@ -15,45 +15,64 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Smoothness
 import TauCeti.Geometry.Manifold.VectorBundle.GramSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity and sectional-curvature bridges for `curvatureFourTensor`
+# Continuity and sectional-curvature bridges for
+{name (full := CovariantDerivative.curvatureFourTensor)}`curvatureFourTensor`
 
-Evaluated on four `C^n` vector fields, `CovariantDerivative.curvatureFourTensor cov x` (defined in
-`FourTensor.Basic`) is a `C^n` function, and local `C^0` Gram–Schmidt frames give continuity of
-`‖curvatureFourTensor ·‖`, `sectionalMin`, `sectionalMax`, and `pic2Min`. Diagonal pairings recover
-`sectionalCurvature`, and its values on pure bivectors are those of `curvatureEndomorphism` on the
-exterior square.
+Evaluated on four $`C^n` vector fields, {name}`CovariantDerivative.curvatureFourTensor` of a
+connection cov at a point $`x` (defined in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.Basic`) is
+a $`C^n` function, and local $`C^0` Gram–Schmidt frames give continuity of
+$`\|\operatorname{curvatureFourTensor}(\cdot)\|`,
+{name (full := TauCeti.FourTensor.sectionalMin)}`sectionalMin`,
+{name (full := TauCeti.FourTensor.sectionalMax)}`sectionalMax`, and
+{name (full := TauCeti.FourTensor.pic2Min)}`pic2Min`. Diagonal pairings recover
+{name (full := CovariantDerivative.sectionalCurvature)}`sectionalCurvature`, and its values on pure
+bivectors are those of
+{name (full := CovariantDerivative.curvatureEndomorphism)}`curvatureEndomorphism` on the exterior
+square.
 
-For a metric-compatible torsion-free connection, `sectionalMin` and `sectionalMax` of the curvature
-four-tensor at `x` bound the sectional curvatures of the tangent two-planes at `x`, and in dimension
-at least two they are the sharp bounds. Their continuity therefore passes sectional curvature bounds
-to limits: a bound on a dense set of points holds everywhere, and a sectional curvature taken at
-every point near `x` other than `x` is also taken at `x`. This carries curvature computed away
-from a point across that point, such as the tip of a rotationally symmetric metric, where polar
-coordinates degenerate.
+For a metric-compatible torsion-free connection,
+{name (full := TauCeti.FourTensor.sectionalMin)}`sectionalMin` and
+{name (full := TauCeti.FourTensor.sectionalMax)}`sectionalMax` of the curvature four-tensor at $`x`
+bound the sectional curvatures of the tangent two-planes at $`x`, and in dimension at least two they
+are the sharp bounds. Their continuity therefore passes sectional curvature bounds to limits: a
+bound on a dense set of points holds everywhere, and a sectional curvature taken at every point near
+$`x` other than $`x` is also taken at $`x`. This carries curvature computed away from a point across
+that point, such as the tip of a rotationally symmetric metric, where polar coordinates degenerate.
 
 ## Main definitions & statements
 
-* `contMDiff_curvatureFourTensor_apply`, `continuous_norm_curvatureFourTensor`,
-  `continuous_sectionalMin_curvatureFourTensor`, `continuous_sectionalMax_curvatureFourTensor`,
-  `continuous_pic2Min_curvatureFourTensor`, `sectionalCurvature_eq_curvatureFourTensor_div`,
-  `sectionalCurvature_eq_curvatureFourTensor_of_orthonormal`,
-  `curvatureFourTensor_apply_eq_sectionalCurvature_mul`,
-  `inner_curvatureEndomorphism_ιMulti_eq_curvatureFourTensor`.
-* `sectionalMin_curvatureFourTensor_le_sectionalCurvature`,
-  `sectionalCurvature_le_sectionalMax_curvatureFourTensor`,
-  `le_sectionalMin_curvatureFourTensor_iff`, `sectionalMax_curvatureFourTensor_le_iff`: the
-  pointwise bounds of sectional curvature by `sectionalMin` and `sectionalMax`.
-* `le_sectionalCurvature_of_dense`, `sectionalCurvature_le_of_dense`,
-  `hasSectionalCurvatureAt_of_eventually_nhdsNE`: sectional curvature bounds and values pass to
-  limits.
+* {forward (full := CovariantDerivative.contMDiff_curvatureFourTensor_apply)}`contMDiff_curvatureFourTensor_apply`,
+  {forward (full := CovariantDerivative.continuous_norm_curvatureFourTensor)}`continuous_norm_curvatureFourTensor`,
+  {forward (full := CovariantDerivative.continuous_sectionalMin_curvatureFourTensor)}`continuous_sectionalMin_curvatureFourTensor`,
+  {forward (full := CovariantDerivative.continuous_sectionalMax_curvatureFourTensor)}`continuous_sectionalMax_curvatureFourTensor`,
+  {forward (full := CovariantDerivative.continuous_pic2Min_curvatureFourTensor)}`continuous_pic2Min_curvatureFourTensor`,
+  {forward (full := CovariantDerivative.sectionalCurvature_eq_curvatureFourTensor_div)}`sectionalCurvature_eq_curvatureFourTensor_div`,
+  {forward (full := CovariantDerivative.sectionalCurvature_eq_curvatureFourTensor_of_orthonormal)}`sectionalCurvature_eq_curvatureFourTensor_of_orthonormal`,
+  {forward (full := CovariantDerivative.curvatureFourTensor_apply_eq_sectionalCurvature_mul)}`curvatureFourTensor_apply_eq_sectionalCurvature_mul`,
+  {forward (full := CovariantDerivative.inner_curvatureEndomorphism_ιMulti_eq_curvatureFourTensor)}`inner_curvatureEndomorphism_ιMulti_eq_curvatureFourTensor`.
+* {forward (full := CovariantDerivative.sectionalMin_curvatureFourTensor_le_sectionalCurvature)}`sectionalMin_curvatureFourTensor_le_sectionalCurvature`,
+  {forward (full := CovariantDerivative.sectionalCurvature_le_sectionalMax_curvatureFourTensor)}`sectionalCurvature_le_sectionalMax_curvatureFourTensor`,
+  {forward (full := CovariantDerivative.le_sectionalMin_curvatureFourTensor_iff)}`le_sectionalMin_curvatureFourTensor_iff`,
+  {forward (full := CovariantDerivative.sectionalMax_curvatureFourTensor_le_iff)}`sectionalMax_curvatureFourTensor_le_iff`:
+  the pointwise bounds of sectional curvature by
+  {name (full := TauCeti.FourTensor.sectionalMin)}`sectionalMin` and
+  {name (full := TauCeti.FourTensor.sectionalMax)}`sectionalMax`.
+* {forward (full := CovariantDerivative.le_sectionalCurvature_of_dense)}`le_sectionalCurvature_of_dense`,
+  {forward (full := CovariantDerivative.sectionalCurvature_le_of_dense)}`sectionalCurvature_le_of_dense`,
+  {forward (full := CovariantDerivative.hasSectionalCurvatureAt_of_eventually_nhdsNE)}`hasSectionalCurvatureAt_of_eventually_nhdsNE`:
+  sectional curvature bounds and values pass to limits.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer (2018), Chapters 7–8.
-* S. Brendle and R. Schoen, *Manifolds with 1/4-pinched curvature are space forms*, J. Amer.
-  Math. Soc. 22 (2009), §2, for the convention `r(u, v, z, w) = ⟪R(u, v)w, z⟫`.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer (2018), Chapters 7–8.
+* S. Brendle and R. Schoen, _Manifolds with 1/4-pinched curvature are space forms_, J. Amer.
+  Math. Soc. 22 (2009), §2, for the convention $`r(u, v, z, w) = \langle R(u, v)w, z\rangle`.
 -/
 
 public section
@@ -74,8 +93,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- Evaluated on four `C^n` vector fields, `n ≤ ∞`, the curvature four-tensor is a `C^n` function
-on the manifold. -/
+/-- Evaluated on four $`C^n` vector fields, $`n \le \infty`, the curvature four-tensor is a $`C^n`
+function on the manifold. -/
 theorem contMDiff_curvatureFourTensor_apply {n : ℕ∞ω} (hn : n ≤ ∞)
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     {X Y Z W : Π x : M, TangentSpace I x} (hX : CMDiff n (T% X)) (hY : CMDiff n (T% Y))
@@ -152,25 +171,25 @@ private theorem continuous_of_pullback_invariant
     exact (hcont.continuousAt.comp hΦ).congr_of_eventuallyEq
       (heq.mono fun y ⟨L, hL⟩ ↦ ((congrArg F₀ hL).trans (hinv y L)).symm)
 
-/-- The operator norm of `curvatureFourTensor` is continuous across `M`. -/
+/-- The operator norm of {name}`curvatureFourTensor` is continuous across {lean}`M`. -/
 theorem continuous_norm_curvatureFourTensor :
     Continuous fun x : M ↦ ‖cov.curvatureFourTensor x‖ :=
   cov.continuous_of_pullback_invariant (fun r ↦ ‖r‖) (fun _ r ↦ ‖r‖) continuous_norm fun _ _ ↦
     ContinuousMultilinearMap.norm_compContinuous_linearIsometryEquiv _ _
 
-/-- `sectionalMin ∘ curvatureFourTensor` is continuous on `M`. -/
+/-- {name}`sectionalMin` composed with {name}`curvatureFourTensor` is continuous on {lean}`M`. -/
 theorem continuous_sectionalMin_curvatureFourTensor :
     Continuous fun x : M ↦ sectionalMin (cov.curvatureFourTensor x) :=
   cov.continuous_of_pullback_invariant sectionalMin (fun _ ↦ sectionalMin) continuous_sectionalMin
     fun _ L ↦ sectionalMin_compContinuousLinearMap_linearIsometryEquiv L _
 
-/-- `sectionalMax ∘ curvatureFourTensor` is continuous on `M`. -/
+/-- {name}`sectionalMax` composed with {name}`curvatureFourTensor` is continuous on {lean}`M`. -/
 theorem continuous_sectionalMax_curvatureFourTensor :
     Continuous fun x : M ↦ sectionalMax (cov.curvatureFourTensor x) :=
   cov.continuous_of_pullback_invariant sectionalMax (fun _ ↦ sectionalMax) continuous_sectionalMax
     fun _ L ↦ sectionalMax_compContinuousLinearMap_linearIsometryEquiv L _
 
-/-- `pic2Min ∘ curvatureFourTensor` is continuous on `M`. -/
+/-- {name}`pic2Min` composed with {name}`curvatureFourTensor` is continuous on {lean}`M`. -/
 theorem continuous_pic2Min_curvatureFourTensor :
     Continuous fun x : M ↦ pic2Min (cov.curvatureFourTensor x) :=
   cov.continuous_of_pullback_invariant pic2Min (fun _ ↦ pic2Min) continuous_pic2Min
@@ -182,7 +201,7 @@ section MetricCompatible
 
 variable [IsContMDiffRiemannianBundle I 2 E (fun x : M ↦ TangentSpace I x)]
 
-/-- Sectional curvature expressed through `curvatureFourTensor`. -/
+/-- Sectional curvature expressed through {name}`curvatureFourTensor`. -/
 theorem sectionalCurvature_eq_curvatureFourTensor_div
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (x : M) (u v : TangentSpace I x) :
@@ -190,15 +209,16 @@ theorem sectionalCurvature_eq_curvatureFourTensor_div
       cov.curvatureFourTensor x ![u, v, u, v] / (Matrix.gram ℝ ![u, v]).det := by
   rw [cov.sectionalCurvature_apply, cov.curvatureFourTensor_apply]
 
-/-- On an orthonormal pair, sectional curvature equals `curvatureFourTensor x ![u, v, u, v]`. -/
+/-- On an orthonormal pair, sectional curvature equals
+{lean}`cov.curvatureFourTensor x ![u, v, u, v]`. -/
 theorem sectionalCurvature_eq_curvatureFourTensor_of_orthonormal
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (x : M) {u v : TangentSpace I x} (huv : Orthonormal ℝ ![u, v]) :
     cov.sectionalCurvature hcov x u v = cov.curvatureFourTensor x ![u, v, u, v] := by
   rw [cov.sectionalCurvature_eq_of_orthonormal hcov x u v huv, cov.curvatureFourTensor_apply]
 
-/-- On a linearly independent pair `u, v`, `r(u, v, u, v)` is the sectional curvature of the
-plane they span times the Gram determinant of `u, v`. -/
+/-- On a linearly independent pair $`u, v`, $`r(u, v, u, v)` is the sectional curvature of the
+plane they span times the Gram determinant of $`u, v`. -/
 theorem curvatureFourTensor_apply_eq_sectionalCurvature_mul
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (x : M) {u v : TangentSpace I x} (huv : LinearIndependent ℝ ![u, v]) :
@@ -208,7 +228,8 @@ theorem curvatureFourTensor_apply_eq_sectionalCurvature_mul
     div_mul_cancel₀ _ (Matrix.det_gram_ne_zero_iff_linearIndependent.mpr huv)]
 
 /-- The curvature operator on the exterior square pairs pure bivectors through the curvature
-four-tensor: `⟪Rop(u₀ ∧ u₁), v₀ ∧ v₁⟫ = r(u₀, u₁, v₀, v₁)`. -/
+four-tensor:
+$`\langle \operatorname{Rop}(u_0 \wedge u_1), v_0 \wedge v_1\rangle = r(u_0, u_1, v_0, v_1)`. -/
 theorem inner_curvatureEndomorphism_ιMulti_eq_curvatureFourTensor
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (x : M) (u v : Fin 2 → TangentSpace I x) :
@@ -222,8 +243,9 @@ variable (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ Tang
   (ht : cov.torsion = 0)
 
 include ht in
-/-- For a metric-compatible torsion-free connection, `sectionalMin` of the curvature four-tensor
-at `x` bounds below the sectional curvature of every tangent two-plane at `x`. -/
+/-- For a metric-compatible torsion-free connection, {name}`sectionalMin` of the curvature
+four-tensor at {lean}`x` bounds below the sectional curvature of every tangent two-plane at
+{lean}`x`. -/
 theorem sectionalMin_curvatureFourTensor_le_sectionalCurvature (x : M) {u v : TangentSpace I x}
     (huv : LinearIndependent ℝ ![u, v]) :
     sectionalMin (cov.curvatureFourTensor x) ≤ cov.sectionalCurvature hcov x u v := by
@@ -233,8 +255,9 @@ theorem sectionalMin_curvatureFourTensor_le_sectionalCurvature (x : M) {u v : Ta
     (hr.sectionalMin_mul_det_gram_le_and_le_sectionalMax u v).1
 
 include ht in
-/-- For a metric-compatible torsion-free connection, `sectionalMax` of the curvature four-tensor
-at `x` bounds above the sectional curvature of every tangent two-plane at `x`. -/
+/-- For a metric-compatible torsion-free connection, {name}`sectionalMax` of the curvature
+four-tensor at {lean}`x` bounds above the sectional curvature of every tangent two-plane at
+{lean}`x`. -/
 theorem sectionalCurvature_le_sectionalMax_curvatureFourTensor (x : M) {u v : TangentSpace I x}
     (huv : LinearIndependent ℝ ![u, v]) :
     cov.sectionalCurvature hcov x u v ≤ sectionalMax (cov.curvatureFourTensor x) := by
@@ -244,8 +267,9 @@ theorem sectionalCurvature_le_sectionalMax_curvatureFourTensor (x : M) {u v : Ta
     (hr.sectionalMin_mul_det_gram_le_and_le_sectionalMax u v).2
 
 include ht in
-/-- In dimension at least two, `c ≤ sectionalMin` of the curvature four-tensor at `x` exactly when
-every tangent two-plane at `x` has sectional curvature at least `c`. -/
+/-- In dimension at least two, {lean}`c` is at most {name}`sectionalMin` of the curvature
+four-tensor at {lean}`x` exactly when every tangent two-plane at {lean}`x` has sectional curvature
+at least {lean}`c`. -/
 theorem le_sectionalMin_curvatureFourTensor_iff (hn : 2 ≤ Module.finrank ℝ E) (x : M) (c : ℝ) :
     c ≤ sectionalMin (cov.curvatureFourTensor x) ↔
       ∀ u v : TangentSpace I x, LinearIndependent ℝ ![u, v] →
@@ -258,8 +282,9 @@ theorem le_sectionalMin_curvatureFourTensor_iff (hn : 2 ≤ Module.finrank ℝ E
   exact h u v huv.linearIndependent
 
 include ht in
-/-- In dimension at least two, `sectionalMax` of the curvature four-tensor at `x` is at most `c`
-exactly when every tangent two-plane at `x` has sectional curvature at most `c`. -/
+/-- In dimension at least two, {name}`sectionalMax` of the curvature four-tensor at {lean}`x` is at
+most {lean}`c` exactly when every tangent two-plane at {lean}`x` has sectional curvature at most
+{lean}`c`. -/
 theorem sectionalMax_curvatureFourTensor_le_iff (hn : 2 ≤ Module.finrank ℝ E) (x : M) (c : ℝ) :
     sectionalMax (cov.curvatureFourTensor x) ≤ c ↔
       ∀ u v : TangentSpace I x, LinearIndependent ℝ ![u, v] →
@@ -280,7 +305,7 @@ private theorem two_le_finrank_of_linearIndependent {x : M} {u v : TangentSpace 
 
 include ht in
 /-- A lower bound for the sectional curvature on a dense set of points holds at every point, by
-continuity of `sectionalMin` of the curvature four-tensor. -/
+continuity of {name}`sectionalMin` of the curvature four-tensor. -/
 theorem le_sectionalCurvature_of_dense {s : Set M} (hs : Dense s) {c : ℝ}
     (h : ∀ y ∈ s, ∀ u v : TangentSpace I y, LinearIndependent ℝ ![u, v] →
       c ≤ cov.sectionalCurvature hcov y u v)
@@ -293,7 +318,7 @@ theorem le_sectionalCurvature_of_dense {s : Set M} (hs : Dense s) {c : ℝ}
 
 include ht in
 /-- An upper bound for the sectional curvature on a dense set of points holds at every point, by
-continuity of `sectionalMax` of the curvature four-tensor. -/
+continuity of {name}`sectionalMax` of the curvature four-tensor. -/
 theorem sectionalCurvature_le_of_dense {s : Set M} (hs : Dense s) {c : ℝ}
     (h : ∀ y ∈ s, ∀ u v : TangentSpace I y, LinearIndependent ℝ ![u, v] →
       cov.sectionalCurvature hcov y u v ≤ c)
@@ -305,8 +330,9 @@ theorem sectionalCurvature_le_of_dense {s : Set M} (hs : Dense s) {c : ℝ}
     (h y hy)) cov.continuous_sectionalMax_curvatureFourTensor.continuousOn continuousOn_const (hs x)
 
 include ht in
-/-- A sectional curvature taken at every point near `x`, except possibly `x` itself, is also
-taken at `x`, by continuity of `sectionalMin` and `sectionalMax` of the curvature four-tensor. -/
+/-- A sectional curvature taken at every point near {lean}`x`, except possibly {lean}`x` itself, is
+also taken at {lean}`x`, by continuity of {name}`sectionalMin` and {name}`sectionalMax` of the
+curvature four-tensor. -/
 theorem hasSectionalCurvatureAt_of_eventually_nhdsNE {x : M} [(𝓝[≠] x).NeBot] {k : ℝ}
     (h : ∀ᶠ y in 𝓝[≠] x, cov.HasSectionalCurvatureAt hcov y k) :
     cov.HasSectionalCurvatureAt hcov x k := by

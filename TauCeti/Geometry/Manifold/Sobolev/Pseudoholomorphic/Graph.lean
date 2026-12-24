@@ -12,37 +12,42 @@ import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs of weak pseudoholomorphic maps
 
-Let `X` be a Riemann surface with its structure `j`, `M` a manifold modelled on a boundaryless
-model, `J` a domain-dependent almost complex structure on `M` and `ν` an inhomogeneous term for
-`(j, J)`. Gromov's graph structure `ν.graphStructure` on `X × M` sends `(ζ, v)` at `(x, y)` to
-`(j ζ, J v - 2 J ν ζ)` (`TauCeti.InhomogeneousTerm.graphStructure`); regard it as a structure on
-`X × M` that does not depend on the domain point. This file proves Gromov's graph construction for
-weak solutions on a Riemann surface: a map `u : X → M` is weakly pseudoholomorphic for `(J, ν)` on
-`s` exactly when its graph `x ↦ (x, u x)` is weakly pseudoholomorphic on `s` for Gromov's
-structure, with no inhomogeneous term. The exponent is arbitrary.
+Let $`X` be a Riemann surface with its structure $`j`, $`M` a manifold modelled on a boundaryless
+model, $`J` a domain-dependent almost complex structure on $`M` and $`\nu` an inhomogeneous term for
+$`(j, J)`. Gromov's graph structure of $`\nu` on $`X \times M` sends $`(\zeta, v)` at
+$`(x, y)` to $`(j \zeta, J v - 2 J \nu \zeta)` ({name}`TauCeti.InhomogeneousTerm.graphStructure`);
+regard it as a structure on $`X \times M` that does not depend on the domain point. This file proves
+Gromov's graph construction for weak solutions on a Riemann surface: a map $`u : X \to M` is weakly
+pseudoholomorphic for $`(J, \nu)` on $`s` exactly when its graph $`x \mapsto (x, u x)` is weakly
+pseudoholomorphic on $`s` for Gromov's structure, with no inhomogeneous term. The exponent is
+arbitrary.
 
-In a holomorphic chart `φ` of `X` and a chart `ψ` of `M`, the graph read in the product chart
-`φ × ψ` is the planar graph `z ↦ (z, w z)` of the coordinate expression `w` of `u`, and Gromov's
-structure read in that chart turns the homogeneous equation for the graph derivative `(id, D)`
-into the coordinate equation `D 1 + J_φψ (D i) = η_φψ` for `D`. The planar graph equivalence
-`TauCeti.isWeakCauchyRiemannOn_graph_iff` then compares the two coordinate equations. The product
-charts are tested against their own first factor, which
-`TauCeti.isWeakPseudoholomorphicOn_of_forall_exists_chart` allows.
+In a holomorphic chart $`\varphi` of $`X` and a chart $`\psi` of $`M`, the graph read in the product
+chart $`\varphi \times \psi` is the planar graph $`z \mapsto (z, w z)` of the coordinate expression
+$`w` of $`u`, and Gromov's structure read in that chart turns the homogeneous equation for the graph
+derivative $`(\operatorname{id}, D)` into the coordinate equation
+$`D(1) + J_{\varphi\psi}(D(i)) = \eta_{\varphi\psi}` for $`D`. The planar graph equivalence
+{name}`TauCeti.isWeakCauchyRiemannOn_graph_iff` then compares the two coordinate equations. The
+product charts are tested against their own first factor, which
+{name}`TauCeti.isWeakPseudoholomorphicOn_of_forall_exists_chart` allows.
 
 ## Main results
 
-* `TauCeti.isWeakPseudoholomorphicOn_graph_iff`: the graph equivalence on a set.
-* `TauCeti.isWeakPseudoholomorphic_graph_iff`: the graph equivalence on the whole surface.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_graph_iff`: the graph equivalence on a set.
+* {forward}`TauCeti.isWeakPseudoholomorphic_graph_iff`: the graph equivalence on the whole surface.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 8.1 and Appendix B.4.
 -/
 
@@ -61,9 +66,10 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolog
   {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless] [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I' ∞ N]
 
-/-- The preferred chart at `y`, read in `E'`, is differentiable at each point `p` of its source,
-its inverse is differentiable at the image of `p`, and the derivative of the inverse undoes the
-derivative of the chart there. This is the extended chart `extChartAt I' y`, without boundary. -/
+/-- The preferred chart at {lean}`y`, read in {lean}`E'`, is differentiable at each point {lean}`p`
+of its source, its inverse is differentiable at the image of {lean}`p`, and the derivative of the
+inverse undoes the derivative of the chart there. This is the extended chart
+{lean}`extChartAt I' y`, without boundary. -/
 private theorem mfderiv_chartAt_extendTrans (y : N) {p : N} (hp : p ∈ (chartAt H' y).source) :
     MDifferentiableAt I' 𝓘(ℝ, E') ((chartAt H' y).extendTrans I' (Homeomorph.refl E')) p ∧
       MDifferentiableAt 𝓘(ℝ, E') I' ((chartAt H' y).extendTrans I' (Homeomorph.refl E')).symm
@@ -81,8 +87,8 @@ private theorem mfderiv_chartAt_extendTrans (y : N) {p : N} (hp : p ∈ (chartAt
       (by simp [I'.range_eq_univ]),
     fun v ↦ DFunLike.congr_fun h v⟩
 
-/-- On the target of the preferred chart at `y`, read in `E'`, the derivative of the chart undoes
-the derivative of its inverse. -/
+/-- On the target of the preferred chart at {lean}`y`, read in {lean}`E'`, the derivative of the
+chart undoes the derivative of its inverse. -/
 private theorem mfderiv_chartAt_extendTrans_symm (y : N) {w : E'}
     (hw : w ∈ ((chartAt H' y).extendTrans I' (Homeomorph.refl E')).target) (v : E') :
     mfderiv I' 𝓘(ℝ, E') ((chartAt H' y).extendTrans I' (Homeomorph.refl E'))
@@ -109,15 +115,16 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
 /-! ### The graph equation in product charts -/
 
 omit [IsManifold 𝓘(ℂ) ∞ X] [IsManifold I ∞ M] in
-/-- The preferred chart of `X × M` at `(x₀, y₀)`, read in `ℂ × E`, acts componentwise. -/
+/-- The preferred chart of $`X \times M` at $`(x_0, y_0)`, read in $`\mathbb{C} \times E`, acts
+componentwise. -/
 private theorem extendTrans_prod_apply (x₀ : X) (y₀ : M) (q : X × M) :
     (chartAt (ModelProd ℂ H) (x₀, y₀)).extendTrans (𝓘(ℝ, ℂ).prod I) (Homeomorph.refl (ℂ × E)) q =
       (chartAt ℂ x₀ q.1, (chartAt H y₀).extendTrans I (Homeomorph.refl E) q.2) := by
   rw [OpenPartialHomeomorph.coe_extendTrans_refl, OpenPartialHomeomorph.coe_extendTrans_refl]
   exact (extChartAt_prod_apply (x₀, y₀) q).trans (Prod.ext (by simp) rfl)
 
-/-- The preferred chart of `X × M` at `(x₀, y₀)`, read in `ℂ × E`, differentiates componentwise
-on its source. -/
+/-- The preferred chart of $`X \times M` at $`(x_0, y_0)`, read in $`\mathbb{C} \times E`,
+differentiates componentwise on its source. -/
 private theorem mfderiv_extendTrans_prod_apply (x₀ : X) (y₀ : M) {q : X × M}
     (hq : q ∈ (chartAt (ModelProd ℂ H) (x₀, y₀)).source) (v : TangentSpace (𝓘(ℝ, ℂ).prod I) q) :
     mfderiv (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ × E) ((chartAt (ModelProd ℂ H) (x₀, y₀)).extendTrans
@@ -130,9 +137,10 @@ private theorem mfderiv_extendTrans_prod_apply (x₀ : X) (y₀ : M) {q : X × M
   rw [OpenPartialHomeomorph.coe_extendTrans_refl, OpenPartialHomeomorph.coe_extendTrans_refl, hφ]
   exact mfderiv_extChartAt_prod_apply (by rwa [extChartAt_source]) v
 
-/-- The coordinate equation read in a chart `ψ` of `M`: at `(z, w)`, for the vectors
-`c = dψ⁻¹ (D 1)`, `d = dψ⁻¹ (D i)` and `a = dφ⁻¹ 1`, the equation `c + J d = 2 ν a` at
-`(φ⁻¹ z, ψ⁻¹ w)` is the coordinate equation `D 1 + J_φψ (D i) = η_φψ`. -/
+/-- The coordinate equation read in a chart $`\psi` of {lean}`M`: at $`(z, w)`, for the vectors
+$`c = d\psi^{-1}(D(1))`, $`d = d\psi^{-1}(D(i))` and $`a = d\varphi^{-1}(1)`, the equation
+$`c + J d = 2 \nu a` at $`(\varphi^{-1} z, \psi^{-1} w)` is the coordinate equation
+$`D(1) + J_{\varphi\psi}(D(i)) = \eta_{\varphi\psi}`. -/
 private theorem add_tangentEndomorphism_eq_iff (φ : OpenPartialHomeomorph X ℂ) {y₀ : M} {z : ℂ}
     {w : E} (hw : w ∈ ((chartAt H y₀).extendTrans I (Homeomorph.refl E)).target)
     (D : ℂ →L[ℝ] E) :
@@ -166,13 +174,14 @@ private theorem add_tangentEndomorphism_eq_iff (φ : OpenPartialHomeomorph X ℂ
   -- by the definition of `TangentSpace`.
   exact Iff.rfl
 
-/-- **Pulling the graph equation back through a product chart.** In the preferred chart `φ` of `X`
-at `x₀` and the product chart `Ψ = φ × ψ` of `X × M` at `(x₀, y₀)`, the vectors `(1, D 1)` and
-`(i, D i)` at `(z, w)` are the images under `dΨ` of the vectors `(a, dψ⁻¹ (D 1))` and
-`(j a, dψ⁻¹ (D i))` at `q₀ = (φ⁻¹ z, ψ⁻¹ w)`, where `a = dφ⁻¹ 1`, since the coordinate vector
-`∂ₜ = dφ⁻¹ i` of the holomorphic chart `φ` is `j ∂ₛ`. As `dΨ` is injective and intertwines the
-graph structure with its pushforward, the homogeneous equation in the chart is the homogeneous
-equation at `q₀`. -/
+/-- *Pulling the graph equation back through a product chart.* In the preferred chart $`\varphi` of
+{lean}`X` at {lean}`x₀` and the product chart $`\Psi = \varphi \times \psi` of $`X \times M` at
+$`(x_0, y_0)`, the vectors {lean}`(1, D 1)` and $`(i, D(i))` at $`(z, w)` are the images under
+$`d\Psi` of the vectors $`(a, d\psi^{-1}(D(1)))` and $`(j a, d\psi^{-1}(D(i)))` at
+$`q_0 = (\varphi^{-1} z, \psi^{-1} w)`, where $`a = d\varphi^{-1}(1)`, since the coordinate vector
+$`\partial_t = d\varphi^{-1}(i)` of the holomorphic chart $`\varphi` is $`j \partial_s`. As $`d\Psi`
+is injective and intertwines the graph structure with its pushforward, the homogeneous equation in
+the chart is the homogeneous equation at $`q_0`. -/
 private theorem add_chartPushforward_graphStructure_eq_zero_iff_add (x₀ : X) (y₀ : M) {z : ℂ}
     {w : E} (hz : z ∈ (chartAt ℂ x₀).target)
     (hw : w ∈ ((chartAt H y₀).extendTrans I (Homeomorph.refl E)).target) (D : ℂ →L[ℝ] E) :
@@ -232,10 +241,11 @@ private theorem add_chartPushforward_graphStructure_eq_zero_iff_add (x₀ : X) (
   · exact (hφr _).symm.trans (congrArg _ ((mfderiv_symm_apply_I_of_mem_maximalAtlas hφm hz).trans
       (SmoothAlmostComplexStructure.toContMDiff_apply _ ℓ _ _).symm))
 
-/-- **The graph equation in product charts.** In the preferred chart `φ` of `X` at `x₀` and the
-product chart `φ × ψ` of `X × M` at `(x₀, y₀)`, Gromov's structure turns the homogeneous equation
-for the graph derivative `(id, D)` at `(z, w)` into the coordinate equation
-`D 1 + J_φψ (D i) = η_φψ` for `D`. -/
+/-- *The graph equation in product charts.* In the preferred chart $`\varphi` of {lean}`X` at
+{lean}`x₀` and the product chart $`\varphi \times \psi` of $`X \times M` at $`(x_0, y_0)`, Gromov's
+structure turns the homogeneous equation for the graph derivative $`(\operatorname{id}, D)` at
+$`(z, w)` into the coordinate equation $`D(1) + J_{\varphi\psi}(D(i)) = \eta_{\varphi\psi}` for
+{lean}`D`. -/
 private theorem add_chartPushforward_graphStructure_eq_zero_iff (x₀ : X) (y₀ : M) {z : ℂ}
     {w : E} (hz : z ∈ (chartAt ℂ x₀).target)
     (hw : w ∈ ((chartAt H y₀).extendTrans I (Homeomorph.refl E)).target) (D : ℂ →L[ℝ] E) :
@@ -250,7 +260,7 @@ private theorem add_chartPushforward_graphStructure_eq_zero_iff (x₀ : X) (y₀
       (add_tangentEndomorphism_eq_iff (chartAt ℂ x₀) hw D))
 
 /-- In the preferred charts, the coordinate equation of the graph in the product chart at
-`(x₀, y₀)` is the coordinate equation of `u` in the chart at `y₀`. -/
+$`(x_0, y_0)` is the coordinate equation of {lean}`u` in the chart at {lean}`y₀`. -/
 private theorem isWeakCauchyRiemannOn_chartAt_graph_iff [CompleteSpace E] (x₀ : X) (y₀ : M) :
     IsWeakCauchyRiemannOn p ((chartAt ℂ x₀).target ∩ (chartAt ℂ x₀).symm ⁻¹'
         (s ∩ (fun x ↦ (x, u x)) ⁻¹' (chartAt (ModelProd ℂ H) (x₀, y₀)).source))
@@ -297,11 +307,11 @@ private theorem isWeakCauchyRiemannOn_chartAt_graph_iff [CompleteSpace E] (x₀ 
 
 variable [CompleteSpace E]
 
-/-- **Gromov's graph construction for weak pseudoholomorphic maps.** For any exponent, a map
-`u : X → M` is weakly pseudoholomorphic on `s` for `(J, ν)` exactly when its graph
-`x ↦ (x, u x)` is weakly pseudoholomorphic on `s` for Gromov's graph structure
-`TauCeti.InhomogeneousTerm.graphStructure` of `ν` on `X × M`, regarded as independent of the
-domain point, with no inhomogeneous term. -/
+/-- *Gromov's graph construction for weak pseudoholomorphic maps.* For any exponent, a map
+$`u : X \to M` is weakly pseudoholomorphic on {lean}`s` for $`(J, \nu)` exactly when its graph
+$`x \mapsto (x, u x)` is weakly pseudoholomorphic on {lean}`s` for Gromov's graph structure
+{name}`TauCeti.InhomogeneousTerm.graphStructure` of {lean}`ν` on $`X \times M`, regarded as
+independent of the domain point, with no inhomogeneous term. -/
 theorem isWeakPseudoholomorphicOn_graph_iff :
     IsWeakPseudoholomorphicOn (ContMDiffAlmostComplexStructureFamily.const ν.graphStructure) 0 p
         (fun x ↦ (x, u x)) s ↔
@@ -326,10 +336,10 @@ theorem isWeakPseudoholomorphicOn_graph_iff :
       (h.isWeakCauchyRiemannOn_chart (IsManifold.chart_mem_maximalAtlas x₀)
         (IsManifold.chart_mem_maximalAtlas y₀))
 
-/-- **Gromov's graph construction for weak pseudoholomorphic maps on the whole surface.** For any
-exponent, a map `u : X → M` is weakly pseudoholomorphic for `(J, ν)` exactly when its graph is
-weakly pseudoholomorphic for Gromov's graph structure of `ν` on `X × M`, with no inhomogeneous
-term. -/
+/-- *Gromov's graph construction for weak pseudoholomorphic maps on the whole surface.* For any
+exponent, a map $`u : X \to M` is weakly pseudoholomorphic for $`(J, \nu)` exactly when its graph is
+weakly pseudoholomorphic for Gromov's graph structure of {lean}`ν` on $`X \times M`, with no
+inhomogeneous term. -/
 theorem isWeakPseudoholomorphic_graph_iff :
     IsWeakPseudoholomorphic (ContMDiffAlmostComplexStructureFamily.const ν.graphStructure) 0 p
         (fun x ↦ (x, u x)) ↔

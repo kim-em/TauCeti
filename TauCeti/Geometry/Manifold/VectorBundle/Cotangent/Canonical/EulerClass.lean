@@ -12,13 +12,15 @@ import TauCeti.Geometry.Manifold.VectorBundle.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Hermitian
 import TauCeti.Topology.VectorBundle.Orientation.Complex.Dual
 
+set_option doc.verso true
+
 /-!
 # The degree of the canonical line on a Riemann surface
 
 The canonical line is the strong dual of the complex tangent line. The dual Euler
 formula therefore identifies its first Chern class with the negative of the tangent
 class. On a compact Riemann surface the tangent class evaluates to the Euler
-characteristic, so the canonical line has degree `-χ`.
+characteristic, so the canonical line has degree $`-\chi`.
 -/
 
 public noncomputable section

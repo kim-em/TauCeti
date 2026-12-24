@@ -20,57 +20,75 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trace
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of the scalar curvature of a family of metrics
 
-Let `g` be a smooth family of metrics on `M` parametrized by a manifold `P`, let `c` be a parameter
-curve which is `C²` at `t`, and write `g = g_{c t}`, `Ric` for its Ricci tensor, and
-`h = δ_{c'(t)} g` for the first variation of the family in the direction of the velocity of `c`.
-This file proves
+Let $`g` be a smooth family of metrics on $`M` parametrized by a manifold $`P`, let $`c` be a
+parameter curve which is $`C^2` at $`t`, and write $`g = g_{c t}`, $`\operatorname{Ric}` for its
+Ricci tensor, and $`h = \delta_{c'(t)} g` for the first variation of the family in the direction of
+the velocity of $`c`. This file proves
 
-`∂ₛ Scal(g_{c s}) = div (div h) - Δ (tr_g h) - ⟨h, Ric⟩` at `s = t`,
+$`\partial_s \operatorname{Scal}(g_{c s}) = \operatorname{div}(\operatorname{div}(h)) - \Delta(\operatorname{tr}_g h) - \langle h, \operatorname{Ric} \rangle`
+at $`s = t`,
 
-with `Δ = div ∘ grad`, for metrics which are positive near `t`. The divergence
-`(div h)_j = ∇^i h_ij` is `CovariantDerivative.divergenceBilinearTensor`, and `div (div h)` is the
-Riemannian divergence of the vector field dual to it. The pairing is
-`⟨h, Ric⟩ = ∑ᵢⱼ h(eᵢ, eⱼ) Ric(eᵢ, eⱼ)` in any orthonormal basis, or `tr (g⁻¹ h g⁻¹ Ric)` with
-indices raised by the metric.
+with $`\Delta = \operatorname{div} \circ \operatorname{grad}`, for metrics which are positive near
+$`t`. The divergence $`(\operatorname{div} h)_j = \nabla^i h_{ij}` is
+{name}`CovariantDerivative.divergenceBilinearTensor`, and
+$`\operatorname{div}(\operatorname{div}(h))` is the Riemannian divergence of the vector field dual
+to it. The pairing is
+$`\langle h, \operatorname{Ric} \rangle = \sum_{i j} h(e_i, e_j) \operatorname{Ric}(e_i, e_j)` in
+any orthonormal basis, or $`\operatorname{tr}(g^{-1} h g^{-1} \operatorname{Ric})` with indices
+raised by the metric.
 
-Scalar curvature is the trace `tr (g⁻¹ Ric)`. Differentiating the inverse metric produces
-`-⟨h, Ric⟩`. Differentiating the Ricci tensor produces, by the Palatini identity, the double
-contraction of `∇Γ'`, where `Γ'` is the variation of the Levi-Civita connection. By the first
-variation formula of the connection, the metric trace of `Γ'` is dual to `div h - ½ d (tr_g h)` and
-its endomorphism trace is `½ d (tr_g h)`, so this contraction is `div (div h) - Δ (tr_g h)`.
+Scalar curvature is the trace $`\operatorname{tr}(g^{-1} \operatorname{Ric})`. Differentiating the
+inverse metric produces $`-\langle h, \operatorname{Ric} \rangle`. Differentiating the Ricci tensor
+produces, by the Palatini identity, the double contraction of $`\nabla\Gamma'`, where $`\Gamma'` is
+the variation of the Levi-Civita connection. By the first variation formula of the connection, the
+metric trace of $`\Gamma'` is dual to
+$`\operatorname{div}(h) - \frac{1}{2} d(\operatorname{tr}_g h)` and its endomorphism trace is
+$`\frac{1}{2} d(\operatorname{tr}_g h)`, so this contraction is
+$`\operatorname{div}(\operatorname{div}(h)) - \Delta(tr_g h)`.
 
-Along the variation `h = a g` by a constant `a`, as for a spatially constant rescaling
-`g_{c s} = φ(s) g₀`, the first two terms vanish and the derivative is `-a Scal`.
+Along the variation $`h = a g` by a constant $`a`, as for a spatially constant rescaling
+$`g_{c s} = \varphi(s) g_0`, the first two terms vanish and the derivative is
+$`-a \operatorname{Scal}`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.hasDerivAt_scalarCurvature_of_hasDerivAt_ricciTensor`: the
-  derivative of scalar curvature in terms of the derivatives of the metric and of the Ricci tensor
-  at the point.
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_scalarCurvature_of_hasDerivAt_ricciTensor`:
+  the derivative of scalar curvature in terms of the derivatives of the metric and of the Ricci
+  tensor at the point.
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`:
 
-* `contMDiff_metricTrace_variation` and `mvfderiv_metricTrace_variation`: the trace of the first
-  variation against the installed metric is smooth, with derivative the trace of `∇h`.
-* `metricTrace_deriv_difference_eq_rieszDual_divergenceBilinearTensor_sub_mgradient` and
-  `trace_deriv_difference_eq_mvfderiv`: the metric trace and the endomorphism trace of the variation
-  of the Levi-Civita connection.
-* `hasDerivAt_scalarCurvature`: the first variation of scalar curvature.
-* `hasDerivAt_scalarCurvature_sum`: the same formula with `⟨h, Ric⟩` in an orthonormal basis.
-* `hasDerivAt_scalarCurvature_of_derivBilinearTensor_eq_zero`: the first variation is `-⟨h, Ric⟩`
-  where `h` is parallel.
-* `hasDerivAt_scalarCurvature_of_variation_eq_mul_inner`: the first variation is `-a Scal` where
-  `h` is parallel and equal to `a g` at the point.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiff_metricTrace_variation)}`contMDiff_metricTrace_variation`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.mvfderiv_metricTrace_variation)}`mvfderiv_metricTrace_variation`:
+  the trace of the first variation against the installed metric is smooth, with derivative the trace
+  of $`\nabla h`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.metricTrace_deriv_difference_eq_rieszDual_divergenceBilinearTensor_sub_mgradient)}`metricTrace_deriv_difference_eq_rieszDual_divergenceBilinearTensor_sub_mgradient`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.trace_deriv_difference_eq_mvfderiv)}`trace_deriv_difference_eq_mvfderiv`:
+  the metric trace and the endomorphism trace of the variation of the Levi-Civita connection.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.hasDerivAt_scalarCurvature)}`hasDerivAt_scalarCurvature`:
+  the first variation of scalar curvature.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.hasDerivAt_scalarCurvature_sum)}`hasDerivAt_scalarCurvature_sum`:
+  the same formula with $`\langle h, \operatorname{Ric} \rangle` in an orthonormal basis.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.hasDerivAt_scalarCurvature_of_derivBilinearTensor_eq_zero)}`hasDerivAt_scalarCurvature_of_derivBilinearTensor_eq_zero`:
+  the first variation is $`-\langle h, \operatorname{Ric} \rangle` where $`h` is parallel.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.hasDerivAt_scalarCurvature_of_variation_eq_mul_inner)}`hasDerivAt_scalarCurvature_of_variation_eq_mul_inner`:
+  the first variation is $`-a \operatorname{Scal}` where $`h` is parallel and equal to $`a g` at the
+  point.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.K, Theorem 1.174.
-* B. Chow and D. Knopf, *The Ricci Flow: An Introduction*, AMS (2004), Chapter 3, Lemma 3.9.
-* P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325, CUP (2006),
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.K, Theorem 1.174.
+* B. Chow and D. Knopf, _The Ricci Flow: An Introduction_, AMS (2004), Chapter 3, Lemma 3.9.
+* P. Topping, _Lectures on the Ricci Flow_, LMS Lecture Note Series 325, CUP (2006),
   Proposition 2.3.9.
 -/
 
@@ -89,10 +107,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : ℝ → CovariantDerivative I E (fun x : M ↦ TangentSpace I x)} {t : ℝ}
   [∀ s, CovariantDerivative.ContMDiffCovariantDerivative (cov s) ∞]
 
-/-- **Differentiating scalar curvature.** Let `r s` be Riemannian metrics with smooth Levi-Civita
-connections `∇ˢ` for `s` near `t`. If at the point `x` the metrics have derivative `h` at `t` and
-their Ricci tensors have derivative `K`, then the scalar curvatures at `x` have derivative
-`tr (g⁻¹ K) - tr (g⁻¹ h g⁻¹ Ric)` at `t`, with `g = r t`. -/
+/-- *Differentiating scalar curvature.* Let $`r(s)` be Riemannian metrics with smooth Levi-Civita
+connections $`\nabla^s` for $`s` near {lean}`t`. If at the point {lean}`x` the metrics have
+derivative {lean}`h` at {lean}`t` and their Ricci tensors have derivative {lean}`K`, then the scalar
+curvatures at {lean}`x` have derivative
+$`\operatorname{tr}(g^{-1} K) - \operatorname{tr}(g^{-1} h g^{-1} \operatorname{Ric})` at {lean}`t`,
+with $`g = r(t)`. -/
 theorem hasDerivAt_scalarCurvature_of_hasDerivAt_ricciTensor
     {r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)} {x : M}
     {h K : E →L[ℝ] E →L[ℝ] ℝ}
@@ -140,9 +160,9 @@ private theorem exists_isLeviCivitaConnection_comp (c : ℝ → P) :
         le_rfl⟩
 
 omit [T2Space M] in
-/-- The trace of the first variation `h = δ_u g` against the installed metric is a smooth
-function. This is the trace `tr_g h` against the family member `g.metric p` when that member is the
-installed metric. -/
+/-- The trace of the first variation $`h = \delta_u g` against the installed metric is a smooth
+function. This is the trace $`tr_g h` against the family member {lean}`g.metric p` when that member
+is the installed metric. -/
 theorem contMDiff_metricTrace_variation (p : P) (u : TangentSpace IP p) :
     ContMDiff I 𝓘(ℝ) ∞ fun y : M ↦
       LinearMap.BilinMap.metricTrace (ContinuousLinearMap.toLinearMap₁₂ (g.variation p u y)) := by
@@ -151,9 +171,10 @@ theorem contMDiff_metricTrace_variation (p : P) (u : TangentSpace IP p) :
     ContMDiffAt.metricTrace (V := Bundle.Trivial M ℝ) (g.contMDiff_variation p u x)).2
 
 omit [T2Space M] in
-/-- The derivative along `w` of the trace of the first variation `h = δ_u g` against the installed
-metric, for a connection compatible with the installed metric, is `∑ᵢ (∇_w h)(eᵢ, eᵢ)`. The trace
-is `tr_g h` against the family member `g.metric p` when that member is the installed metric. -/
+/-- The derivative along {lean}`w` of the trace of the first variation $`h = \delta_u g` against the
+installed metric, for a connection compatible with the installed metric, is
+$`\sum_i (\nabla_w h)(e_i, e_i)`. The trace is $`tr_g h` against the family member
+{lean}`g.metric p` when that member is the installed metric. -/
 theorem mvfderiv_metricTrace_variation {cov : CovariantDerivative I E (TangentSpace I)}
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (p : P) (u : TangentSpace IP p) (y : M) {ι : Type*} [Fintype ι]
@@ -174,8 +195,8 @@ variable (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
 include hc hcov hg
 
 omit [T2Space M] in
-/-- The metric trace of the variation `Γ'` of the Levi-Civita connection is dual to
-`div h - ½ d (tr_g h)`. -/
+/-- The metric trace of the variation $`\Gamma'` of the Levi-Civita connection is dual to
+$`\operatorname{div}(h) - \frac{1}{2} d(\operatorname{tr}_g h)`. -/
 theorem metricTrace_deriv_difference_eq_rieszDual_divergenceBilinearTensor_sub_mgradient (y : M) :
     LinearMap.BilinMap.metricTrace (ContinuousLinearMap.toLinearMap₁₂
       (deriv (fun s ↦ (cov s).difference (cov t) y) t :
@@ -200,8 +221,8 @@ theorem metricTrace_deriv_difference_eq_rieszDual_divergenceBilinearTensor_sub_m
   linarith
 
 omit [T2Space M] in
-/-- The endomorphism trace of the variation `Γ'` of the Levi-Civita connection is
-`½ d (tr_g h)`. -/
+/-- The endomorphism trace of the variation $`\Gamma'` of the Levi-Civita connection is
+$`\frac{1}{2} d(\operatorname{tr}_g h)`. -/
 theorem trace_deriv_difference_eq_mvfderiv (y : M) (u : TangentSpace I y) :
     LinearMap.trace ℝ (TangentSpace I y)
       (deriv (fun s ↦ (cov s).difference (cov t) y) t u :
@@ -226,8 +247,8 @@ theorem trace_deriv_difference_eq_mvfderiv (y : M) (u : TangentSpace I y) :
   linarith
 
 omit [T2Space M] in
-/-- The Palatini double contraction of the variation `Γ'` of the Levi-Civita connection is
-`div (div h) - Δ (tr_g h)`. -/
+/-- The Palatini double contraction of the variation $`\Gamma'` of the Levi-Civita connection is
+$`\operatorname{div}(\operatorname{div}(h)) - \Delta(tr_g h)`. -/
 private theorem sum_palatini_deriv_difference (x : M) {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     let C := fun y ↦ deriv (fun s ↦ (cov s).difference (cov t) y) t
@@ -276,7 +297,7 @@ include hc hcov hg
 variable [∀ s, CovariantDerivative.ContMDiffCovariantDerivative (cov s) ∞]
 
 /-- The contraction of the first variation of the Ricci tensor with the inverse metric is
-`div (div h) - Δ (tr_g h)`. -/
+$`\operatorname{div}(\operatorname{div}(h)) - \Delta(tr_g h)`. -/
 private theorem traceCLM_inverse_comp_eq (x : M) {K : E →L[ℝ] E →L[ℝ] ℝ}
     (hK : ∀ u v : TangentSpace I x, HasDerivAt (fun s ↦ (cov s).ricciTensor x u v) (K u v) t) :
     traceCLM ℝ E ((g.metric (c t) x).inverse ∘L K) =
@@ -311,8 +332,8 @@ private theorem traceCLM_inverse_comp_eq (x : M) {K : E →L[ℝ] E →L[ℝ] �
       simp only [e.coe_toBasis, e.coe_toBasis_repr_apply, e.repr_apply_apply]
 
 omit [IsManifold IP 1 P] in
-/-- The derivative of scalar curvature along a parameter curve in terms of a derivative `K` of the
-Ricci tensors at the point. -/
+/-- The derivative of scalar curvature along a parameter curve in terms of a derivative {lean}`K` of
+the Ricci tensors at the point. -/
 private theorem hasDerivAt_scalarCurvature_of_hasDerivAt_ricciTensor
     {r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)}
     (hr : ∀ᶠ s in 𝓝 t, g.metric (c s) = (r s).toNondegenerateMetric) (x : M)
@@ -337,15 +358,18 @@ private theorem hasDerivAt_scalarCurvature_of_hasDerivAt_ricciTensor
 
 end LeviCivita
 
-/-- **The first variation of scalar curvature.** Let `g` be a smooth family of metrics parametrized
-by `P`, let `c` be a parameter curve which is `C²` at `t`, and suppose that `g_{c s}` is the
-Riemannian metric `r s` for `s` near `t`. Write `h = δ_{c'(t)} g` for the first variation of `g` in
-the direction of the velocity of `c`. If the installed fibre inner product is `g_{c t}`, then
+/-- *The first variation of scalar curvature.* Let {lean}`g` be a smooth family of metrics
+parametrized by {lean}`P`, let {lean}`c` be a parameter curve which is $`C^2` at {lean}`t`, and
+suppose that $`g_{c s}` is the Riemannian metric $`r(s)` for $`s` near {lean}`t`. Write
+$`h = \delta_{c'(t)} g` for the first variation of {lean}`g` in the direction of the velocity of
+{lean}`c`. If the installed fibre inner product is $`g_{c t}`, then
 
-`∂ₛ Scal(g_{c s}) = div (div h) - Δ (tr_g h) - tr (g⁻¹ h g⁻¹ Ric)` at `s = t`,
+$`\partial_s \operatorname{Scal}(g_{c s}) = \operatorname{div}(\operatorname{div}(h)) - \Delta(\operatorname{tr}_g h) - \operatorname{tr}(g^{-1} h g^{-1} \operatorname{Ric})`
+at $`s = t`,
 
-where `div (div h)` is the divergence of the vector field dual to `div h`. The last term is the
-pairing `⟨h, Ric⟩`, expanded in an orthonormal basis in `hasDerivAt_scalarCurvature_sum`. -/
+where $`\operatorname{div}(\operatorname{div}(h))` is the divergence of the vector field dual to
+$`\operatorname{div}(h)`. The last term is the pairing $`\langle h, \operatorname{Ric} \rangle`,
+expanded in an orthonormal basis in {forward}`hasDerivAt_scalarCurvature_sum`. -/
 theorem hasDerivAt_scalarCurvature (hc : ContMDiffAt 𝓘(ℝ) IP 2 c t)
     {r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)}
     (hr : ∀ᶠ s in 𝓝 t, g.metric (c s) = (r s).toNondegenerateMetric)
@@ -373,10 +397,11 @@ theorem hasDerivAt_scalarCurvature (hc : ContMDiffAt 𝓘(ℝ) IP 2 c t)
   rw [← g.traceCLM_inverse_comp_eq hc hcov hg x hK]
   exact g.hasDerivAt_scalarCurvature_of_hasDerivAt_ricciTensor hc hcov hg hr x hK
 
-/-- **The first variation of scalar curvature, in an orthonormal basis.** In the setting of
-`hasDerivAt_scalarCurvature`, for every orthonormal basis `bᵢ` of `T_x M`,
+/-- *The first variation of scalar curvature, in an orthonormal basis.* In the setting of
+{name}`hasDerivAt_scalarCurvature`, for every orthonormal basis $`b_i` of $`T_x M`,
 
-`∂ₛ Scal(g_{c s}) = div (div h) - Δ (tr_g h) - ∑ᵢⱼ h(bᵢ, bⱼ) Ric(bᵢ, bⱼ)` at `s = t`. -/
+$`\partial_s \operatorname{Scal}(g_{c s}) = \operatorname{div}(\operatorname{div}(h)) - \Delta(\operatorname{tr}_g h) - \sum_{i j} h(b_i, b_j) \operatorname{Ric}(b_i, b_j)`
+at $`s = t`. -/
 theorem hasDerivAt_scalarCurvature_sum (hc : ContMDiffAt 𝓘(ℝ) IP 2 c t)
     {r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)}
     (hr : ∀ᶠ s in 𝓝 t, g.metric (c s) = (r s).toNondegenerateMetric)
@@ -404,9 +429,11 @@ theorem hasDerivAt_scalarCurvature_sum (hc : ContMDiffAt 𝓘(ℝ) IP 2 c t)
   exact G.traceCLM_inverse_comp_comp_inverse_comp_eq_sum_mul hG h
     (g.variation_apply_comm _ _ x) Ric b
 
-/-- **The first variation of scalar curvature along a parallel variation.** In the setting of
-`hasDerivAt_scalarCurvature`, if the first variation `h` is parallel near `x`, then the derivative
-at `t` of the scalar curvature at `x` is `-⟨h, Ric⟩ = -tr (g⁻¹ h g⁻¹ Ric)`. -/
+/-- *The first variation of scalar curvature along a parallel variation.* In the setting of
+{name}`hasDerivAt_scalarCurvature`, if the first variation $`h` is parallel near {lean}`x`, then the
+derivative at {lean}`t` of the scalar curvature at {lean}`x` is
+$`-\langle h, \operatorname{Ric} \rangle = -\operatorname{tr}(g^{-1} h g^{-1} \operatorname{Ric})`.
+-/
 theorem hasDerivAt_scalarCurvature_of_derivBilinearTensor_eq_zero
     (hc : ContMDiffAt 𝓘(ℝ) IP 2 c t)
     {r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)}
@@ -430,10 +457,11 @@ theorem hasDerivAt_scalarCurvature_of_derivBilinearTensor_eq_zero
   exact (g.hasDerivAt_scalarCurvature_of_hasDerivAt_ricciTensor hc hcov hg hr x (K := 0)
     hK).congr_deriv ((congrArg (· - _) hA).trans (zero_sub _))
 
-/-- **The first variation of scalar curvature along a constant rescaling.** In the setting of
-`hasDerivAt_scalarCurvature`, if the first variation `h` is parallel near `x` and `h = a g` at `x`,
-as for `g_{c s} = φ(s) g₀` with `a = φ'(t) / φ(t)`, then the derivative at `t` of the scalar
-curvature at `x` is `-a Scal`. -/
+/-- *The first variation of scalar curvature along a constant rescaling.* In the setting of
+{name}`hasDerivAt_scalarCurvature`, if the first variation $`h` is parallel near {lean}`x` and
+$`h = a g` at {lean}`x`, as for $`g_{c s} = \varphi(s) g_0` with $`a = \varphi'(t) / \varphi(t)`,
+then the derivative at {lean}`t` of the scalar curvature at {lean}`x` is $`-a \operatorname{Scal}`.
+-/
 theorem hasDerivAt_scalarCurvature_of_variation_eq_mul_inner
     (hc : ContMDiffAt 𝓘(ℝ) IP 2 c t)
     {r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)}

@@ -11,42 +11,50 @@ import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.ContractedBianchi
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Einstein's constancy theorem
 
-Let `∇` be a smooth metric-compatible torsion-free connection on the tangent bundle of a
-Riemannian manifold `M` of dimension `n`, such as its Levi-Civita connection, and suppose that its
-Ricci tensor is pointwise proportional to the metric, `Ric = a g` for a function `a : M → ℝ`.
-If `n ≠ 2`, then `da = 0`; hence `a` is constant when `M` is connected, and an Einstein metric in
-dimension at least three has constant Einstein factor.
+Let $`\nabla` be a smooth metric-compatible torsion-free connection on the tangent bundle of a
+Riemannian manifold $`M` of dimension $`n`, such as its Levi-Civita connection, and suppose that its
+Ricci tensor is pointwise proportional to the metric, $`\operatorname{Ric} = a g` for a function
+$`a : M \to \mathbb{R}`. If $`n \ne 2`, then $`da = 0`; hence $`a` is constant when $`M` is
+connected, and an Einstein metric in dimension at least three has constant Einstein factor.
 
 The proof contracts the second Bianchi identity twice. With
-`(∇_X R)(Y, Z) σ = ∇_X (R(Y, Z) σ) - R(∇_X Y, Z) σ - R(Y, ∇_X Z) σ - R(Y, Z) (∇_X σ)`, contracting
-the direction `X` against the output turns the identity into
-`(div R)(Y, Z) W = (∇_Y Ric)(Z, W) - (∇_Z Ric)(Y, W)`, and contracting `Z` with `W` through the
-metric, using pair symmetry, turns the left side into `(div Ric)(Y)`: this is the contracted
-Bianchi identity `2 div Ric = d Scal`. For `Ric = a g`, metric compatibility gives
-`(∇_X Ric)(Y, Z) = da(X) ⟪Y, Z⟫`, and the twice contracted identity reads `da = n da - da`, that
-is `(n - 2) da = 0`. In dimension two every metric has `Ric = K g` for its Gaussian curvature `K`,
-which need not be constant.
+$`(\nabla_X R)(Y, Z) \sigma = \nabla_X (R(Y, Z) \sigma) - R(\nabla_X Y, Z) \sigma - R(Y, \nabla_X Z) \sigma - R(Y, Z) (\nabla_X \sigma)`,
+contracting the direction $`X` against the output turns the identity into
+$`(\operatorname{div} R)(Y, Z) W = (\nabla_Y \operatorname{Ric})(Z, W) - (\nabla_Z \operatorname{Ric})(Y, W)`,
+and contracting $`Z` with $`W` through the metric, using pair symmetry, turns the left side into
+$`(\operatorname{div} \operatorname{Ric})(Y)`: this is the contracted Bianchi identity
+$`2 \operatorname{div} \operatorname{Ric} = d \operatorname{Scal}`. For $`\operatorname{Ric} = a g`,
+metric compatibility gives $`(\nabla_X \operatorname{Ric})(Y, Z) = da(X) \langle Y, Z \rangle`, and
+the twice contracted identity reads $`da = n\, da - da`, that is $`(n - 2)\, da = 0`. In dimension
+two every metric has $`\operatorname{Ric} = K g` for its Gaussian curvature $`K`, which need not be
+constant.
 
 The contractions are taken in an orthonormal basis of the tangent space at the point, using the
 covariant derivative of the curvature tensor: the Riemannian divergence formula
-`CovariantDerivative.IsMetricCompatible.sum_inner_derivCurvatureTensor_self_eq_sub`, pair
-interchange `CovariantDerivative.IsMetricCompatible.inner_derivCurvatureTensor_swap_pairs`, and the
-trace identity `CovariantDerivative.sum_inner_derivCurvatureTensor_eq_derivRicciTensor`.
+{name}`CovariantDerivative.IsMetricCompatible.sum_inner_derivCurvatureTensor_self_eq_sub`, pair
+interchange {name}`CovariantDerivative.IsMetricCompatible.inner_derivCurvatureTensor_swap_pairs`,
+and the trace identity
+{name}`CovariantDerivative.sum_inner_derivCurvatureTensor_eq_derivRicciTensor`.
 
 ## Main results
 
-* `CovariantDerivative.hasMFDerivAt_zero_of_ricciTensor_eq_smul_inner`: if `Ric = a g` near a
-  point `x` and `n ≠ 2`, then `a` is differentiable at `x` with `da = 0`.
-* `CovariantDerivative.eq_of_ricciTensor_eq_smul_inner`: **Einstein's constancy theorem**; on a
-  preconnected manifold of dimension other than two, `Ric = a g` forces `a` to be constant.
+* {forward}`CovariantDerivative.hasMFDerivAt_zero_of_ricciTensor_eq_smul_inner`: if
+  $`\operatorname{Ric} = a g` near a point $`x` and $`n \ne 2`, then $`a` is differentiable at $`x`
+  with $`da = 0`.
+* {forward}`CovariantDerivative.eq_of_ricciTensor_eq_smul_inner`: *Einstein's constancy theorem*; on
+  a preconnected manifold of dimension other than two, $`\operatorname{Ric} = a g` forces $`a` to be
+  constant.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7 (the contracted Bianchi identity and Einstein metrics).
 -/
 
@@ -68,8 +76,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- For a metric-compatible connection whose Ricci tensor is `a g` near `x`, the covariant
-derivative of the Ricci tensor at `x` is `(∇_X Ric)(B, C) = da(X) ⟪B, C⟫`. -/
+/-- For a metric-compatible connection whose Ricci tensor is $`a g` near {lean}`x`, the covariant
+derivative of the Ricci tensor at {lean}`x` is
+$`(\nabla_X \operatorname{Ric})(B, C) = da(X) \langle B, C \rangle`. -/
 private theorem IsMetricCompatible.covariantDerivative_ricciTensor_eq
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {a : M → ℝ} {x : M} (ha : ∀ᶠ y in 𝓝 x, cov.ricciTensor y = a y • innerₗ (TangentSpace I y))
@@ -95,8 +104,9 @@ private theorem IsMetricCompatible.covariantDerivative_ricciTensor_eq
     innerₗ_apply_apply]
   ring
 
-/-- For a metric-compatible connection whose Ricci tensor is `a g` near `x`, the covariant
-derivative of the Ricci tensor at `x` is `(∇_v Ric)(u, w) = da(v) ⟪u, w⟫`. -/
+/-- For a metric-compatible connection whose Ricci tensor is $`a g` near {lean}`x`, the covariant
+derivative of the Ricci tensor at {lean}`x` is
+$`(\nabla_v \operatorname{Ric})(u, w) = da(v) \langle u, w \rangle`. -/
 private theorem IsMetricCompatible.derivRicciTensor_eq_mvfderiv_mul_inner
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {a : M → ℝ} {x : M} (ha : ∀ᶠ y in 𝓝 x, cov.ricciTensor y = a y • innerₗ (TangentSpace I y))
@@ -110,7 +120,8 @@ private theorem IsMetricCompatible.derivRicciTensor_eq_mvfderiv_mul_inner
     (hC.mdifferentiableAt (by simp)), h]
 
 /-- The twice contracted second Bianchi identity for a metric-compatible torsion-free connection
-with Ricci tensor `Ric = a g` near `x`: in dimension `n`, `(n - 2) da = 0` at `x`. -/
+with Ricci tensor $`\operatorname{Ric} = a g` near {lean}`x`: in dimension $`n`, $`(n - 2)\, da = 0`
+at {lean}`x`. -/
 private theorem IsMetricCompatible.finrank_sub_two_mul_mvfderiv_eq_zero
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (ht : cov.torsion = 0) {a : M → ℝ} {x : M}
@@ -139,9 +150,9 @@ private theorem IsMetricCompatible.finrank_sub_two_mul_mvfderiv_eq_zero
       using hv
   linarith
 
-/-- **Einstein's constancy theorem**, local form. Let a metric-compatible torsion-free connection
-have Ricci tensor `Ric = a g` near a point `x`, for a function `a`, in dimension other than two.
-Then `a` is differentiable at `x` with derivative `0`. -/
+/-- *Einstein's constancy theorem*, local form. Let a metric-compatible torsion-free connection have
+Ricci tensor $`\operatorname{Ric} = a g` near a point {lean}`x`, for a function {lean}`a`, in
+dimension other than two. Then {lean}`a` is differentiable at {lean}`x` with derivative $`0`. -/
 theorem hasMFDerivAt_zero_of_ricciTensor_eq_smul_inner
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (ht : cov.torsion = 0) (hdim : Module.finrank ℝ E ≠ 2) {a : M → ℝ} {x : M}
@@ -159,9 +170,9 @@ theorem hasMFDerivAt_zero_of_ricciTensor_eq_smul_inner
     simpa [mvfderiv] using hzero v
   simpa [hd] using hax.hasMFDerivAt
 
-/-- **Einstein's constancy theorem.** Let a metric-compatible torsion-free connection on a
-preconnected manifold, of dimension other than two, have Ricci tensor `Ric = a g` for a function
-`a`. Then `a` is constant. -/
+/-- *Einstein's constancy theorem.* Let a metric-compatible torsion-free connection on a
+preconnected manifold, of dimension other than two, have Ricci tensor $`\operatorname{Ric} = a g`
+for a function {lean}`a`. Then {lean}`a` is constant. -/
 theorem eq_of_ricciTensor_eq_smul_inner [PreconnectedSpace M]
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (ht : cov.torsion = 0) (hdim : Module.finrank ℝ E ≠ 2)

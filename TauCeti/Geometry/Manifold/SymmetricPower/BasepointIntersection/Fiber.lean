@@ -8,61 +8,65 @@ module
 public import TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Number
 public import TauCeti.Geometry.Manifold.SymmetricPower.Fiber
 import TauCeti.Geometry.Manifold.SymmetricPower.Incidence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The basepoint multiplicity of the unordered fibres of a branched cover
 
-Let `f : X → Y` be a proper finite holomorphic map of degree `d` to a connected Riemann surface,
-such as a branched cover of the strip, and `u : X → Z` a holomorphic map to a Riemann surface. The
-unordered fibres `y ↦ u_* (f^* y)` form a holomorphic map to `Sym Z d`
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym`); read in a chart `e'` of `Y`, it is the
-curve `t ↦ u_* (f^* (e'.symm t))`. This file computes the intersections of this curve with the
-basepoint divisor `V_z` of tuples containing a point `z` of `Z`: they are the intersections of `u`
-with `z`, read through `f`.
+Let $`f : X \to Y` be a proper finite holomorphic map of degree $`d` to a connected Riemann surface,
+such as a branched cover of the strip, and $`u : X \to Z` a holomorphic map to a Riemann surface.
+The unordered fibres $`y \mapsto u_*(f^*(y))` form a holomorphic map to {forward_lean}`Sym Z d`
+({name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym`); read in a chart $`e'` of $`Y`, it is
+the curve $`t \mapsto u_*(f^*(e'^{-1}(t)))`. This file computes the intersections of this curve with
+the basepoint divisor $`V_z` of tuples containing a point $`z` of $`Z`: they are the intersections
+of $`u` with $`z`, read through $`f`.
 
-* **The intersection order.** At the coordinate of a point `y`, the curve meets `V_z` to the order
-  `∑ ord_x u`, the sum running over the points `x` of the fibre of `f` over `y` with `u x = z`,
-  and `ord_x u` the local multiplicity of `u` at `x`
-  (`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionOrder_fiberSym_comp_symm`).
-  The local multiplicity of `f` at `x` does not enter, although `x` occurs that many times in the
-  tuple over `y`.
-* **The intersection number.** On a set `U` of coordinates, the intersection number of the curve
-  with `V_z`, the multiplicity `n_z` of Ozsváth--Szabó, is the number of points of `u⁻¹(z)` over
-  `U`, each counted with the local multiplicity of `u`
-  (`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionNumber_fiberSym_comp_symm`).
-  This is the multiplicity at `z` of the domain covered by `u` over `U`.
-* **The fibre curve.** For `u` the identity, the curve `t ↦ f^* (e'.symm t)` meets `V_z` exactly
-  once, transversally, at the coordinate of `f z`
-  (`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionNumber_fiberSym_id_comp_symm`).
+* *The intersection order.* At the coordinate of a point $`y`, the curve meets $`V_z` to the order
+  $`\sum \operatorname{ord}_x u`, the sum running over the points $`x` of the fibre of $`f` over
+  $`y` with $`u(x) = z`, and $`\operatorname{ord}_x u` the local multiplicity of $`u` at $`x`
+  ({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionOrder_fiberSym_comp_symm`).
+  The local multiplicity of $`f` at $`x` does not enter, although $`x` occurs that many times in the
+  tuple over $`y`.
+* *The intersection number.* On a set $`U` of coordinates, the intersection number of the curve with
+  $`V_z`, the multiplicity $`n_z` of Ozsváth--Szabó, is the number of points of $`u^{-1}(z)` over
+  $`U`, each counted with the local multiplicity of $`u`
+  ({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionNumber_fiberSym_comp_symm`).
+  This is the multiplicity at $`z` of the domain covered by $`u` over $`U`.
+* *The fibre curve.* For $`u` the identity, the curve $`t \mapsto f^*(e'^{-1}(t))` meets $`V_z`
+  exactly once, transversally, at the coordinate of $`f(z)`
+  ({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionNumber_fiberSym_id_comp_symm`).
 
-In an elementary-symmetric chart at the tuple over `y`, the divisor `V_z` is the vanishing of the
-monic polynomial of the points in the coordinate patch `V` of `z`, evaluated at the coordinate
-`φ z` (`TauCeti.exists_basepointIntersectionOrder_eq_analyticOrderAt_prod`). Along the curve
-this equation is the product over the fibre of `f` of the function equal to
-`φ z - φ (u x)` when `u x ∈ V` and to `1` otherwise, and the order of a product along the fibres
-of `f` is the sum of the orders of its factor over the fibre
-(`TauCeti.RiemannSurface.analyticOrderAt_prod_map_fiberMultiset_of_isProperMap`).
+In an elementary-symmetric chart at the tuple over $`y`, the divisor $`V_z` is the vanishing of the
+monic polynomial of the points in the coordinate patch $`V` of $`z`, evaluated at the coordinate
+$`\varphi z` ({name}`TauCeti.exists_basepointIntersectionOrder_eq_analyticOrderAt_prod`). Along the
+curve this equation is the product over the fibre of $`f` of the function equal to
+$`\varphi(z) - \varphi(u(x))` when $`u x \in V` and to $`1` otherwise, and the order of a product
+along the fibres of $`f` is the sum of the orders of its factor over the fibre
+({name}`TauCeti.RiemannSurface.analyticOrderAt_prod_map_fiberMultiset_of_isProperMap`).
 
-Lipshitz identifies holomorphic curves in `Σ × [0,1] × ℝ` with holomorphic disks in `Sym^g(Σ)` by
-this construction, with `f` the projection of the curve to the strip and `u` its projection to
-`Σ`; the results here identify the basepoint multiplicities on the two sides.
+Lipshitz identifies holomorphic curves in $`\Sigma \times [0,1] \times \mathbb{R}` with holomorphic
+disks in $`\operatorname{Sym}^g(\Sigma)` by this construction, with $`f` the projection of the curve
+to the strip and $`u` its projection to $`\Sigma`; the results here identify the basepoint
+multiplicities on the two sides.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionOrder_fiberSym_comp_symm`:
-  the local intersection order with `V_z`.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionNumber_fiberSym_comp_symm`:
-  the intersection number with `V_z`.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionNumber_fiberSym_id_comp_symm`:
-  the case of the curve `t ↦ f^* (e'.symm t)`.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionOrder_fiberSym_comp_symm`:
+  the local intersection order with $`V_z`.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionNumber_fiberSym_comp_symm`:
+  the intersection number with $`V_z`.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionNumber_fiberSym_id_comp_symm`:
+  the case of the curve $`t \mapsto f^*(e'^{-1}(t))`.
 
 ## References
 
-* Robert Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geometry & Topology
+* Robert Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geometry & Topology
   10 (2006), §13 (the correspondence of Proposition 13.2 and its basepoint multiplicities).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2 (the multiplicity `n_z`).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2 (the multiplicity $`n_z`).
 -/
 
 public noncomputable section
@@ -75,16 +79,16 @@ namespace TauCeti.RiemannSurface.FiniteHolomorphicMap
 
 /-! ### The equation of the divisor along the fibres
 
-Along the curve `y ↦ u_* (f^* y)`, the equation of `V_z` in the patch `V` of `z`, with chart `φ`, is
-the product over the fibre of `f` of the patch function `x ↦ φ z - φ (u x)` for `u x ∈ V`, and `1`
-otherwise. -/
+Along the curve $`y \mapsto u_*(f^*(y))`, the equation of $`V_z` in the patch $`V` of $`z`, with
+chart $`\varphi`, is the product over the fibre of $`f` of the patch function
+$`x \mapsto \varphi(z) - \varphi(u(x))` for $`u x \in V`, and $`1` otherwise. -/
 
 section Patch
 
 variable {X Z : Type*} [TopologicalSpace Z] {V : Set Z} {φ : OpenPartialHomeomorph Z ℂ} {z : Z}
 
 open Classical in
-/-- The zeros of the patch function are the points sent to `z`. -/
+/-- The zeros of the patch function are the points sent to {lean}`z`. -/
 private theorem patch_eq_zero_iff (hzV : z ∈ V) (hVφ : V ⊆ φ.source) (a : Z) :
     (if a ∈ V then φ z - φ a else 1) = 0 ↔ a = z := by
   by_cases hV : a ∈ V
@@ -94,7 +98,7 @@ private theorem patch_eq_zero_iff (hzV : z ∈ V) (hVφ : V ⊆ φ.source) (a : 
     exact fun h ↦ hV (h ▸ hzV)
 
 open Classical in
-/-- Near a point sent into `V`, the patch function is `φ z - φ ∘ u`. -/
+/-- Near a point sent into {lean}`V`, the patch function is $`\varphi z - \varphi \circ u`. -/
 private theorem patch_eventuallyEq [TopologicalSpace X] {u : X → Z} (hVo : IsOpen V)
     (hu : Continuous u) {x : X} (hx : u x ∈ V) :
     (fun x ↦ if u x ∈ V then φ z - φ (u x) else 1) =ᶠ[𝓝 x] fun x' ↦ φ z - φ (u x') := by
@@ -104,7 +108,7 @@ private theorem patch_eventuallyEq [TopologicalSpace X] {u : X → Z} (hVo : IsO
 variable [ChartedSpace ℂ Z] [IsManifold 𝓘(ℂ) 1 Z] [TopologicalSpace X] [ChartedSpace ℂ X]
   {u : X → Z}
 
-/-- Near a point sent into `V`, `φ ∘ u` is holomorphic. -/
+/-- Near a point sent into {lean}`V`, $`\varphi \circ u` is holomorphic. -/
 private theorem eventually_mdifferentiableAt_chart_comp (hVo : IsOpen V) (hVφ : V ⊆ φ.source)
     (hφ : φ ∈ atlas ℂ Z) (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u) {x : X} (hx : u x ∈ V) :
     ∀ᶠ x' in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (fun x' ↦ φ (u x')) x' := by
@@ -112,8 +116,8 @@ private theorem eventually_mdifferentiableAt_chart_comp (hVo : IsOpen V) (hVφ :
   exact (mdifferentiableAt_atlas hφ (hVφ hx')).comp x' (hu x')
 
 open Classical in
-/-- The patch function is holomorphic near a point sent into an open set `W` that is `V` or
-disjoint from `V`. -/
+/-- The patch function is holomorphic near a point sent into an open set {lean}`W` that is {lean}`V`
+or disjoint from {lean}`V`. -/
 private theorem eventually_mdifferentiableAt_patch (hVo : IsOpen V) (hVφ : V ⊆ φ.source)
     (hφ : φ ∈ atlas ℂ Z) (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u) {x : X} {W : Set Z} (hWo : IsOpen W)
     (hxW : u x ∈ W) (hW : W = V ∨ Disjoint W V) : ∀ᶠ x' in 𝓝 x,
@@ -128,7 +132,8 @@ private theorem eventually_mdifferentiableAt_patch (hVo : IsOpen V) (hVφ : V �
     simp only [Set.disjoint_left.1 hWV (mem_preimage.1 hx''), ↓reduceIte]
 
 open Classical in
-/-- At a point sent to `z`, the patch function `φ z - φ ∘ u` has the local multiplicity of `u`. -/
+/-- At a point sent to {lean}`z`, the patch function $`\varphi z - \varphi \circ u` has the local
+multiplicity of {lean}`u`. -/
 private theorem localMultiplicity_patch [IsManifold 𝓘(ℂ) 1 X] (hVo : IsOpen V) (hzV : z ∈ V)
     (hVφ : V ⊆ φ.source) (hφ : φ ∈ atlas ℂ Z) (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u) {x : X}
     (hux : u x = z) :
@@ -150,13 +155,13 @@ variable {X Y Z : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold �
   {e' : OpenPartialHomeomorph Y ℂ} (he' : e' ∈ maximalAtlas 𝓘(ℂ) 1 Y)
 
 include he' in
-/-- **The intersection order of the unordered fibres with the basepoint divisor.** Let
-`f : X → Y` be a proper finite holomorphic map to a connected Riemann surface, `e'` a chart of
-`Y`, and `u : X → Z` a holomorphic map to a Hausdorff Riemann surface, constant near none of the
-points over `y` that it sends to `z`. The curve `t ↦ u_* (f^* (e'.symm t))` in `Sym Z (degree f)`
-meets the basepoint divisor `V_z` at the coordinate `e' y` to the order `∑ ord_x u`, the sum
-running over the points `x` over `y` with `u x = z`, and `ord_x u` the local multiplicity of `u`
-at `x`. -/
+/-- *The intersection order of the unordered fibres with the basepoint divisor.* Let $`f : X \to Y`
+be a proper finite holomorphic map to a connected Riemann surface, {lean}`e'` a chart of {lean}`Y`,
+and $`u : X \to Z` a holomorphic map to a Hausdorff Riemann surface, constant near none of the
+points over {lean}`y` that it sends to {lean}`z`. The curve $`t \mapsto u_*(f^*(e'^{-1}(t)))` in
+{lean}`Sym Z (degree f)` meets the basepoint divisor $`V_z` at the coordinate {lean}`e' y` to the
+order $`\sum \operatorname{ord}_x u`, the sum running over the points $`x` over {lean}`y` with
+$`u(x) = z`, and $`\operatorname{ord}_x u` the local multiplicity of {lean}`u` at $`x`. -/
 theorem basepointIntersectionOrder_fiberSym_comp_symm (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u)
     {z : Z} {y : Y} (hy : y ∈ e'.source)
     (hu₀ : ∀ x, f x = y → u x = z → ¬ EventuallyConst u (𝓝 x)) :
@@ -208,13 +213,13 @@ theorem basepointIntersectionOrder_fiberSym_comp_symm (hu : MDifferentiable 𝓘
   exact and_congr_right fun _ ↦ patch_eq_zero_iff hzV hVφ (u x)
 
 include he' in
-/-- **The intersection number of the unordered fibres with the basepoint divisor.** Under the
+/-- *The intersection number of the unordered fibres with the basepoint divisor.* Under the
 hypotheses of
-`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionOrder_fiberSym_comp_symm`, let
-`U` be a set of coordinates in the target of `e'`, over which only finitely many points are sent to
-`z`. Then the curve `t ↦ u_* (f^* (e'.symm t))` meets the basepoint divisor `V_z` on `U` with
-intersection number `∑ ord_x u`, the sum running over the points `x` over `e'.symm '' U` with
-`u x = z`. -/
+{name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.basepointIntersectionOrder_fiberSym_comp_symm`,
+let {lean}`U` be a set of coordinates in the target of {lean}`e'`, over which only finitely many
+points are sent to {lean}`z`. Then the curve $`t \mapsto u_*(f^*(e'^{-1}(t)))` meets the basepoint
+divisor $`V_z` on {lean}`U` with intersection number $`\sum \operatorname{ord}_x u`, the sum running
+over the points $`x` over {lean}`e'.symm '' U` with $`u(x) = z`. -/
 theorem basepointIntersectionNumber_fiberSym_comp_symm (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u)
     {z : Z} {U : Set ℂ} (hU : U ⊆ e'.target) (hfin : (f ⁻¹' (e'.symm '' U) ∩ u ⁻¹' {z}).Finite)
     (hu₀ : ∀ x, f x ∈ e'.symm '' U → u x = z → ¬ EventuallyConst u (𝓝 x)) :
@@ -262,10 +267,10 @@ theorem basepointIntersectionNumber_fiberSym_comp_symm (hu : MDifferentiable �
 
 include he' in
 open scoped Classical in
-/-- **The fibre curve meets the basepoint divisor once, transversally.** The curve
-`t ↦ f^* (e'.symm t)` in `Sym X (degree f)` meets the basepoint divisor `V_z` on a set `U` of
-coordinates in the target of `e'` with intersection number `1` if `f z ∈ e'.symm '' U`, and does not
-meet it otherwise. -/
+/-- *The fibre curve meets the basepoint divisor once, transversally.* The curve
+$`t \mapsto f^*(e'^{-1}(t))` in {lean}`Sym X (degree f)` meets the basepoint divisor $`V_z` on a set
+{lean}`U` of coordinates in the target of {lean}`e'` with intersection number $`1` if
+{lean}`f z ∈ e'.symm '' U`, and does not meet it otherwise. -/
 theorem basepointIntersectionNumber_fiberSym_id_comp_symm (z : X) {U : Set ℂ} (hU : U ⊆ e'.target) :
     basepointIntersectionNumber z (f.fiberSym hp id ∘ e'.symm) U =
       if f z ∈ e'.symm '' U then 1 else 0 := by

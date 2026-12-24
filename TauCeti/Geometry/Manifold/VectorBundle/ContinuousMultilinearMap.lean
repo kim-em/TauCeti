@@ -10,39 +10,43 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import TauCeti.Topology.VectorBundle.ContinuousMultilinearMap
 public import TauCeti.Geometry.Manifold.ContMDiff.ContinuousMultilinearMap
 public import TauCeti.Geometry.Manifold.MFDeriv.ContinuousMultilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth vector bundle of continuous multilinear maps
 
-Let `E₁` and `E₂` be `C^n` vector bundles over a manifold `B`, and `ι` a finite index type. The
-topological vector bundle with fibres `ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E₁ x) (E₂ x)`
-(`TauCeti.Topology.VectorBundle.ContinuousMultilinearMap`) is a `C^n` vector bundle
-(`ContMDiffVectorBundle.continuousMultilinearMap`): its coordinate changes precompose each
-variable with a coordinate change of `E₁` and postcompose with one of `E₂`, and precomposition
+Let $`E_1` and $`E_2` be $`C^n` vector bundles over a manifold $`B`, and $`\iota` a finite index
+type. The topological vector bundle with fibres
+$`\operatorname{ContinuousMultilinearMap}(\Bbbk, (\_ : \iota) \mapsto E_1(x), E_2(x))`
+({module}`TauCeti.Topology.VectorBundle.ContinuousMultilinearMap`) is a $`C^n` vector bundle
+({forward}`ContMDiffVectorBundle.continuousMultilinearMap`): its coordinate changes precompose each
+variable with a coordinate change of $`E_1` and postcompose with one of $`E_2`, and precomposition
 depends multilinearly, hence smoothly, on the maps it precomposes with. This holds over every
-nontrivially normed field and at every order `n`, including the analytic order `ω`, with no
+nontrivially normed field and at every order $`n`, including the analytic order $`\omega`, with no
 assumption on the dimension.
 
-For the tangent bundle `E₁ = TM` the sections of this bundle are the `E₂`-valued covariant
-tensor fields of rank `card ι`, such as the iterated covariant derivatives `∇ʲσ` of a section `σ`
-of `E₂`, with `ι = Fin j`.
+For the tangent bundle $`E_1 = TM` the sections of this bundle are the $`E_2`-valued covariant
+tensor fields of rank $`\operatorname{card} \iota`, such as the iterated covariant derivatives
+$`\nabla^j \sigma` of a section $`\sigma` of $`E_2`, with {forward_lean}`ι = Fin j`.
 
-Applying a `C^n` section of this bundle to `C^n` sections of `E₁` gives a `C^n` section of `E₂`
-(`ContMDiffAt.continuousMultilinearMap_bundle_apply`), and similarly for differentiability
-(`MDifferentiableAt.continuousMultilinearMap_bundle_apply`). Versions over two different base
-maps, with the regularity of the family of multilinear maps read in coordinates, are
-`ContMDiffAt.continuousMultilinearMap_apply_of_inCoordinates` and
-`MDifferentiableAt.continuousMultilinearMap_apply_of_inCoordinates`.
+Applying a $`C^n` section of this bundle to $`C^n` sections of $`E_1` gives a $`C^n` section of
+$`E_2` ({forward}`ContMDiffAt.continuousMultilinearMap_bundle_apply`), and similarly for
+differentiability ({forward}`MDifferentiableAt.continuousMultilinearMap_bundle_apply`). Versions
+over two different base maps, with the regularity of the family of multilinear maps read in
+coordinates, are {forward}`ContMDiffAt.continuousMultilinearMap_apply_of_inCoordinates` and
+{forward}`MDifferentiableAt.continuousMultilinearMap_apply_of_inCoordinates`.
 
 ## Implementation notes
 
-The statements and proofs follow Sébastien Gouëzel's smooth bundle of continuous alternating
-maps in Mathlib (`Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap`). For
-alternating maps Mathlib only implements the characteristic zero case: in positive
-characteristic the result still holds in finite dimension, but can fail for `n = ω` in general.
+The statements and proofs follow Sébastien Gouëzel's smooth bundle of continuous alternating maps in
+Mathlib ({module -checked}`Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap`). For
+alternating maps Mathlib only implements the characteristic zero case: in positive characteristic
+the result still holds in finite dimension, but can fail for $`n = \omega` in general.
 Precomposition of multilinear maps needs no such assumption, since it is a continuous multilinear
-map (`ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear`) composed with the
-diagonal, hence smooth at every order (`ContMDiffWithinAt.compContinuousLinearMapL`).
+map ({name}`ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear`) composed with
+the diagonal, hence smooth at every order ({name}`ContMDiffWithinAt.compContinuousLinearMapL`).
 -/
 
 public section
@@ -71,8 +75,8 @@ variable {𝕜 B F₁ F₂ M ι : Type*} {n : WithTop ℕ∞} [Fintype ι]
 
 namespace TauCeti
 
-/-- The coordinate changes of the bundle of continuous multilinear maps are `C^n` on the
-intersection of the base sets when those of `E₁` and `E₂` are. -/
+/-- The coordinate changes of the bundle of continuous multilinear maps are $`C^n` on the
+intersection of the base sets when those of {lean}`E₁` and {lean}`E₂` are. -/
 theorem contMDiffOn_continuousMultilinearMapCoordChange
     [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
     [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁']
@@ -89,9 +93,9 @@ theorem contMDiffOn_continuousMultilinearMapCoordChange
 
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
-/-- The chart of the total space of the bundle of continuous multilinear maps at `y₀` sends `y`
-to the chart of the base at `y₀.proj` applied to `y.proj`, paired with the fibre component of
-`y` read in the trivializations at `y₀.proj`. -/
+/-- The chart of the total space of the bundle of continuous multilinear maps at {lean}`y₀` sends
+{lean}`y` to the chart of the base at {lean}`y₀.proj` applied to {lean}`y.proj`, paired with the
+fibre component of {lean}`y` read in the trivializations at {lean}`y₀.proj`. -/
 @[simp]
 theorem chartAt_continuousMultilinearMap
     (y₀ y : TotalSpace (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -102,7 +106,7 @@ theorem chartAt_continuousMultilinearMap
     OpenPartialHomeomorph.prod_apply, Trivialization.coe_coe, OpenPartialHomeomorph.refl_apply,
     Function.id_def, trivializationAt_continuousMultilinearMap_apply]
 
-/-- A map into the bundle of continuous multilinear maps is `C^n` within a set at a point
+/-- A map into the bundle of continuous multilinear maps is $`C^n` within a set at a point
 exactly when its projection is and its fibre component, read in the trivializations at the
 image of the point, is. -/
 theorem contMDiffWithinAt_continuousMultilinearMap_bundle
@@ -116,7 +120,7 @@ theorem contMDiffWithinAt_continuousMultilinearMap_bundle
           s x₀ :=
   contMDiffWithinAt_totalSpace_iff
 
-/-- A map into the bundle of continuous multilinear maps is `C^n` at a point exactly when its
+/-- A map into the bundle of continuous multilinear maps is $`C^n` at a point exactly when its
 projection is and its fibre component, read in the trivializations at the image of the point,
 is. -/
 theorem contMDiffAt_continuousMultilinearMap_bundle
@@ -162,8 +166,8 @@ end TauCeti
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
   [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
 
-/-- The vector prebundle of continuous multilinear maps between two `C^n` vector bundles has
-`C^n` coordinate changes. -/
+/-- The vector prebundle of continuous multilinear maps between two $`C^n` vector bundles has
+$`C^n` coordinate changes. -/
 instance Bundle.ContinuousMultilinearMap.vectorPrebundle.isContMDiff :
     (Bundle.ContinuousMultilinearMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).IsContMDiff IB n where
   exists_contMDiffCoordChange := by
@@ -172,7 +176,7 @@ instance Bundle.ContinuousMultilinearMap.vectorPrebundle.isContMDiff :
       TauCeti.contMDiffOn_continuousMultilinearMapCoordChange,
       continuousMultilinearMapCoordChange_apply⟩
 
-/-- The continuous multilinear maps between two `C^n` vector bundles form a `C^n` vector
+/-- The continuous multilinear maps between two $`C^n` vector bundles form a $`C^n` vector
 bundle. -/
 instance ContMDiffVectorBundle.continuousMultilinearMap :
     ContMDiffVectorBundle n (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -204,10 +208,11 @@ variable {𝕜 F₁ F₂ B₁ B₂ M ι : Type*} [Fintype ι]
   {v : ι → Π m : M, E₁ (b₁ m)} {s : Set M}
 
 omit [Fintype ι] [TopologicalSpace M] in
-/-- Near `m₀`, applying `ϕ m` to `(v i m)ᵢ` and reading the result in the trivialization of `E₂`
-at `b₂ m₀` is the same as applying `ϕ m` read in coordinates to the `v i m` read in the
-trivialization of `E₁` at `b₁ m₀`, as long as `b₁ m` and `b₂ m` stay in the base sets of those
-trivializations (when `ι` is empty only the second condition is needed). -/
+/-- Near {lean}`m₀`, applying $`\phi m` to $`(v i m)_i` and reading the result in the trivialization
+of {lean}`E₂` at {lean}`b₂ m₀` is the same as applying $`\phi m` read in coordinates to the
+$`v(i, m)` read in the trivialization of {lean}`E₁` at {lean}`b₁ m₀`, as long as $`b_1 m` and
+$`b_2 m` stay in the base sets of those trivializations (when {lean}`ι` is empty only the second
+condition is needed). -/
 private theorem eventuallyEq_continuousMultilinearMap_apply_inCoordinates {l : Filter M}
     (hb₁ : Nonempty ι → ∀ᶠ m in l, b₁ m ∈ (trivializationAt F₁ E₁ (b₁ m₀)).baseSet)
     (hb₂ : ∀ᶠ m in l, b₂ m ∈ (trivializationAt F₂ E₂ (b₂ m₀)).baseSet) :
@@ -233,14 +238,15 @@ private theorem eventuallyEq_continuousMultilinearMap_apply_inCoordinates {l : F
     ext i
     simp [*]
 
-/-- Consider `C^n` maps `vᵢ : M → E₁` to a vector bundle, over a base map `b₁ : M → B₁`, and
-another base map `b₂ : M → B₂`. Given continuous multilinear maps
-`ϕ m : E₁ (b₁ m) × ⋯ × E₁ (b₁ m) → E₂ (b₂ m)` depending smoothly on `m` when read in coordinates,
-the map `m ↦ ϕ m (v₁ m, …)` is `C^n` within a set at a point.
+/-- Consider $`C^n` maps $`v_i : M \to E_1` to a vector bundle, over a base map $`b_1 : M \to B_1`,
+and another base map $`b_2 : M \to B_2`. Given continuous multilinear maps
+$`\phi(m) : E_1(b_1(m)) \times \cdots \times E_1(b_1(m)) \to E_2(b_2(m))` depending smoothly on $`m`
+when read in coordinates, the map $`m \mapsto \phi(m)(v_1(m), \ldots)` is $`C^n` within a set at a
+point.
 
-The regularity of `ϕ` is stated in coordinates, since it is only local information and the
-pullback bundles along `b₁` and `b₂` need not be manifolds. For a version with a single base
-map, see `ContMDiffWithinAt.continuousMultilinearMap_bundle_apply`. -/
+The regularity of {lean}`ϕ` is stated in coordinates, since it is only local information and the
+pullback bundles along {lean}`b₁` and {lean}`b₂` need not be manifolds. For a version with a single
+base map, see {forward}`ContMDiffWithinAt.continuousMultilinearMap_bundle_apply`. -/
 theorem ContMDiffWithinAt.continuousMultilinearMap_apply_of_inCoordinates
     (hϕ : ContMDiffWithinAt IM 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂) n
       (fun m ↦ inCoordinates F₁ F₂ (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) s m₀)
@@ -262,11 +268,11 @@ theorem ContMDiffWithinAt.continuousMultilinearMap_apply_of_inCoordinates
   · exact hb₂.continuousWithinAt <| (trivializationAt F₂ E₂ (b₂ m₀)).open_baseSet.mem_nhds
       (FiberBundle.mem_baseSet_trivializationAt' (b₂ m₀))
 
-/-- Consider `C^n` maps `vᵢ : M → E₁` to a vector bundle, over a base map `b₁ : M → B₁`, and
-another base map `b₂ : M → B₂`. Given continuous multilinear maps
-`ϕ m : E₁ (b₁ m) × ⋯ × E₁ (b₁ m) → E₂ (b₂ m)` depending smoothly on `m` when read in coordinates,
-the map `m ↦ ϕ m (v₁ m, …)` is `C^n` at a point. For a version with a single base map, see
-`ContMDiffAt.continuousMultilinearMap_bundle_apply`. -/
+/-- Consider $`C^n` maps $`v_i : M \to E_1` to a vector bundle, over a base map $`b_1 : M \to B_1`,
+and another base map $`b_2 : M \to B_2`. Given continuous multilinear maps
+$`\phi(m) : E_1(b_1(m)) \times \cdots \times E_1(b_1(m)) \to E_2(b_2(m))` depending smoothly on $`m`
+when read in coordinates, the map $`m \mapsto \phi(m)(v_1(m), \ldots)` is $`C^n` at a point. For a
+version with a single base map, see {forward}`ContMDiffAt.continuousMultilinearMap_bundle_apply`. -/
 theorem ContMDiffAt.continuousMultilinearMap_apply_of_inCoordinates
     (hϕ : ContMDiffAt IM 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂) n
       (fun m ↦ inCoordinates F₁ F₂ (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) m₀)
@@ -276,11 +282,12 @@ theorem ContMDiffAt.continuousMultilinearMap_apply_of_inCoordinates
       (fun m ↦ (ϕ m (fun i ↦ v i m) : TotalSpace F₂ E₂)) m₀ :=
   ContMDiffWithinAt.continuousMultilinearMap_apply_of_inCoordinates hϕ hv hb₂
 
-/-- Consider differentiable maps `vᵢ : M → E₁` to a vector bundle, over a base map
-`b₁ : M → B₁`, and another base map `b₂ : M → B₂`. Given continuous multilinear maps
-`ϕ m : E₁ (b₁ m) × ⋯ × E₁ (b₁ m) → E₂ (b₂ m)` depending differentiably on `m` when read in
-coordinates, the map `m ↦ ϕ m (v₁ m, …)` is differentiable within a set at a point. For a
-version with a single base map, see `MDifferentiableWithinAt.continuousMultilinearMap_bundle_apply`.
+/-- Consider differentiable maps $`v_i : M \to E_1` to a vector bundle, over a base map
+$`b_1 : M \to B_1`, and another base map $`b_2 : M \to B_2`. Given continuous multilinear maps
+$`\phi(m) : E_1(b_1(m)) \times \cdots \times E_1(b_1(m)) \to E_2(b_2(m))` depending differentiably
+on $`m` when read in coordinates, the map $`m \mapsto \phi(m)(v_1(m), \ldots)` is differentiable
+within a set at a point. For a version with a single base map, see
+{forward}`MDifferentiableWithinAt.continuousMultilinearMap_bundle_apply`.
 -/
 theorem MDifferentiableWithinAt.continuousMultilinearMap_apply_of_inCoordinates
     (hϕ : MDifferentiableWithinAt IM 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -300,11 +307,12 @@ theorem MDifferentiableWithinAt.continuousMultilinearMap_apply_of_inCoordinates
   · exact hb₂.insert.continuousWithinAt <| (trivializationAt F₂ E₂ (b₂ m₀)).open_baseSet.mem_nhds
       (FiberBundle.mem_baseSet_trivializationAt' (b₂ m₀))
 
-/-- Consider differentiable maps `vᵢ : M → E₁` to a vector bundle, over a base map
-`b₁ : M → B₁`, and another base map `b₂ : M → B₂`. Given continuous multilinear maps
-`ϕ m : E₁ (b₁ m) × ⋯ × E₁ (b₁ m) → E₂ (b₂ m)` depending differentiably on `m` when read in
-coordinates, the map `m ↦ ϕ m (v₁ m, …)` is differentiable at a point. For a version with a
-single base map, see `MDifferentiableAt.continuousMultilinearMap_bundle_apply`. -/
+/-- Consider differentiable maps $`v_i : M \to E_1` to a vector bundle, over a base map
+$`b_1 : M \to B_1`, and another base map $`b_2 : M \to B_2`. Given continuous multilinear maps
+$`\phi(m) : E_1(b_1(m)) \times \cdots \times E_1(b_1(m)) \to E_2(b_2(m))` depending differentiably
+on $`m` when read in coordinates, the map $`m \mapsto \phi(m)(v_1(m), \ldots)` is differentiable at
+a point. For a version with a single base map, see
+{forward}`MDifferentiableAt.continuousMultilinearMap_bundle_apply`. -/
 theorem MDifferentiableAt.continuousMultilinearMap_apply_of_inCoordinates
     (hϕ : MDifferentiableAt IM 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
       (fun m ↦ inCoordinates F₁ F₂ (b₁ m₀) (b₁ m) (b₂ m₀) (b₂ m) (ϕ m)) m₀)
@@ -337,9 +345,9 @@ variable {𝕜 B F₁ F₂ M ι : Type*} [Fintype ι] [NontriviallyNormedField �
   {b : M → B} {v : ι → Π x, E₁ (b x)} {s : Set M} {x : M}
   {ϕ : Π x, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ E₁ (b x)) (E₂ (b x))}
 
-/-- Applying a `C^n` family of continuous multilinear maps `ϕ m` on the fibres of `E₁` over
-`b m` with values in the fibres of `E₂`, to `C^n` families `vᵢ` of vectors of `E₁`, gives a
-`C^n` family of vectors of `E₂`, within a set at a point. -/
+/-- Applying a $`C^n` family of continuous multilinear maps $`\phi m` on the fibres of {lean}`E₁`
+over $`b(m)` with values in the fibres of {lean}`E₂`, to $`C^n` families $`v_i` of vectors of
+{lean}`E₁`, gives a $`C^n` family of vectors of {lean}`E₂`, within a set at a point. -/
 theorem ContMDiffWithinAt.continuousMultilinearMap_bundle_apply
     (hϕ : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)) n
       (fun m ↦ TotalSpace.mk' (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -352,9 +360,9 @@ theorem ContMDiffWithinAt.continuousMultilinearMap_bundle_apply
   rw [TauCeti.contMDiffWithinAt_continuousMultilinearMap_bundle] at hϕ
   exact hϕ.2.continuousMultilinearMap_apply_of_inCoordinates hv hϕ.1
 
-/-- Applying a `C^n` family of continuous multilinear maps `ϕ m` on the fibres of `E₁` over
-`b m` with values in the fibres of `E₂`, to `C^n` families `vᵢ` of vectors of `E₁`, gives a
-`C^n` family of vectors of `E₂`, at a point. -/
+/-- Applying a $`C^n` family of continuous multilinear maps $`\phi m` on the fibres of {lean}`E₁`
+over $`b(m)` with values in the fibres of {lean}`E₂`, to $`C^n` families $`v_i` of vectors of
+{lean}`E₁`, gives a $`C^n` family of vectors of {lean}`E₂`, at a point. -/
 theorem ContMDiffAt.continuousMultilinearMap_bundle_apply
     (hϕ : ContMDiffAt IM (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)) n
       (fun m ↦ TotalSpace.mk' (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -364,9 +372,9 @@ theorem ContMDiffAt.continuousMultilinearMap_bundle_apply
       (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (fun i ↦ v i m))) x :=
   ContMDiffWithinAt.continuousMultilinearMap_bundle_apply hϕ hv
 
-/-- Applying a `C^n` family of continuous multilinear maps `ϕ m` on the fibres of `E₁` over
-`b m` with values in the fibres of `E₂`, to `C^n` families `vᵢ` of vectors of `E₁`, gives a
-`C^n` family of vectors of `E₂`, on a set. -/
+/-- Applying a $`C^n` family of continuous multilinear maps $`\phi m` on the fibres of {lean}`E₁`
+over $`b(m)` with values in the fibres of {lean}`E₂`, to $`C^n` families $`v_i` of vectors of
+{lean}`E₁`, gives a $`C^n` family of vectors of {lean}`E₂`, on a set. -/
 theorem ContMDiffOn.continuousMultilinearMap_bundle_apply
     (hϕ : ContMDiffOn IM (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)) n
       (fun m ↦ TotalSpace.mk' (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -376,9 +384,9 @@ theorem ContMDiffOn.continuousMultilinearMap_bundle_apply
       (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (fun i ↦ v i m))) s :=
   fun x hx ↦ (hϕ x hx).continuousMultilinearMap_bundle_apply fun i ↦ hv i x hx
 
-/-- Applying a `C^n` family of continuous multilinear maps `ϕ m` on the fibres of `E₁` over
-`b m` with values in the fibres of `E₂`, to `C^n` families `vᵢ` of vectors of `E₁`, gives a
-`C^n` family of vectors of `E₂`. -/
+/-- Applying a $`C^n` family of continuous multilinear maps $`\phi m` on the fibres of {lean}`E₁`
+over $`b(m)` with values in the fibres of {lean}`E₂`, to $`C^n` families $`v_i` of vectors of
+{lean}`E₁`, gives a $`C^n` family of vectors of {lean}`E₂`. -/
 theorem ContMDiff.continuousMultilinearMap_bundle_apply
     (hϕ : ContMDiff IM (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)) n
       (fun m ↦ TotalSpace.mk' (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -388,9 +396,10 @@ theorem ContMDiff.continuousMultilinearMap_bundle_apply
       (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (fun i ↦ v i m))) :=
   fun x ↦ (hϕ x).continuousMultilinearMap_bundle_apply fun i ↦ hv i x
 
-/-- Applying a differentiable family of continuous multilinear maps `ϕ m` on the fibres of `E₁`
-over `b m` with values in the fibres of `E₂`, to differentiable families `vᵢ` of vectors of `E₁`,
-gives a differentiable family of vectors of `E₂`, within a set at a point. -/
+/-- Applying a differentiable family of continuous multilinear maps $`\phi m` on the fibres of
+{lean}`E₁` over $`b(m)` with values in the fibres of {lean}`E₂`, to differentiable families $`v_i`
+of vectors of {lean}`E₁`, gives a differentiable family of vectors of {lean}`E₂`, within a set at a
+point. -/
 theorem MDifferentiableWithinAt.continuousMultilinearMap_bundle_apply
     (hϕ : MDifferentiableWithinAt IM
       (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂))
@@ -404,9 +413,9 @@ theorem MDifferentiableWithinAt.continuousMultilinearMap_bundle_apply
   rw [TauCeti.mdifferentiableWithinAt_continuousMultilinearMap_bundle] at hϕ
   exact hϕ.2.continuousMultilinearMap_apply_of_inCoordinates hv hϕ.1
 
-/-- Applying a differentiable family of continuous multilinear maps `ϕ m` on the fibres of `E₁`
-over `b m` with values in the fibres of `E₂`, to differentiable families `vᵢ` of vectors of `E₁`,
-gives a differentiable family of vectors of `E₂`, at a point. -/
+/-- Applying a differentiable family of continuous multilinear maps $`\phi m` on the fibres of
+{lean}`E₁` over $`b(m)` with values in the fibres of {lean}`E₂`, to differentiable families $`v_i`
+of vectors of {lean}`E₁`, gives a differentiable family of vectors of {lean}`E₂`, at a point. -/
 theorem MDifferentiableAt.continuousMultilinearMap_bundle_apply
     (hϕ : MDifferentiableAt IM (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂))
       (fun m ↦ TotalSpace.mk' (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -417,9 +426,9 @@ theorem MDifferentiableAt.continuousMultilinearMap_bundle_apply
       (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (fun i ↦ v i m))) x :=
   MDifferentiableWithinAt.continuousMultilinearMap_bundle_apply hϕ hv
 
-/-- Applying a differentiable family of continuous multilinear maps `ϕ m` on the fibres of `E₁`
-over `b m` with values in the fibres of `E₂`, to differentiable families `vᵢ` of vectors of `E₁`,
-gives a differentiable family of vectors of `E₂`, on a set. -/
+/-- Applying a differentiable family of continuous multilinear maps $`\phi m` on the fibres of
+{lean}`E₁` over $`b(m)` with values in the fibres of {lean}`E₂`, to differentiable families $`v_i`
+of vectors of {lean}`E₁`, gives a differentiable family of vectors of {lean}`E₂`, on a set. -/
 theorem MDifferentiableOn.continuousMultilinearMap_bundle_apply
     (hϕ : MDifferentiableOn IM (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂))
       (fun m ↦ TotalSpace.mk' (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)
@@ -430,9 +439,9 @@ theorem MDifferentiableOn.continuousMultilinearMap_bundle_apply
       (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (fun i ↦ v i m))) s :=
   fun x hx ↦ (hϕ x hx).continuousMultilinearMap_bundle_apply fun i ↦ hv i x hx
 
-/-- Applying a differentiable family of continuous multilinear maps `ϕ m` on the fibres of `E₁`
-over `b m` with values in the fibres of `E₂`, to differentiable families `vᵢ` of vectors of `E₁`,
-gives a differentiable family of vectors of `E₂`. -/
+/-- Applying a differentiable family of continuous multilinear maps $`\phi m` on the fibres of
+{lean}`E₁` over $`b(m)` with values in the fibres of {lean}`E₂`, to differentiable families $`v_i`
+of vectors of {lean}`E₁`, gives a differentiable family of vectors of {lean}`E₂`. -/
 theorem MDifferentiable.continuousMultilinearMap_bundle_apply
     (hϕ : MDifferentiable IM (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂))
       (fun m ↦ TotalSpace.mk' (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F₁) F₂)

@@ -8,18 +8,22 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Topology.VectorBundle.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugate of a smooth complex vector bundle
 
-Over a real charted space, the conjugate `TauCeti.ConjugateBundle E` of a `C^n` vector bundle `E`
-is again a `C^n` vector bundle (`TauCeti.ConjugateBundle.instContMDiffVectorBundle`): its real
-vector bundle structure and its trivializations are those of `E`. The identity of total spaces is
-then a `C^n` diffeomorphism covering the identity of the base and conjugate-linear on each fibre
-(`TauCeti.ConjugateBundle.toConjDiffeomorph`).
+Over a real charted space, the conjugate {forward_lean}`TauCeti.ConjugateBundle E` of a $`C^n`
+vector bundle $`E` is again a $`C^n` vector bundle
+({forward}`TauCeti.ConjugateBundle.instContMDiffVectorBundle`): its real vector bundle structure and
+its trivializations are those of $`E`. The identity of total spaces is then a $`C^n` diffeomorphism
+covering the identity of the base and conjugate-linear on each fibre
+({forward}`TauCeti.ConjugateBundle.toConjDiffeomorph`).
 
 Over a complex base, the coordinate changes of the conjugate are the complex conjugates of those
-of `E`, so conjugation does not in general preserve holomorphicity over the same complex base.
+of $`E`, so conjugation does not in general preserve holomorphicity over the same complex base.
 Smoothness is therefore only asserted over a real base, which is the setting of the doubled bundle
 of a bundle pair over a bordered Riemann surface.
 -/
@@ -39,15 +43,16 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*} 
   {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)]
   [FiberBundle F E]
 
-/-- The conjugate of a `C^n` vector bundle over a real charted space is a `C^n` vector bundle. -/
+/-- The conjugate of a $`C^n` vector bundle over a real charted space is a $`C^n` vector bundle. -/
 instance instContMDiffVectorBundle [∀ x, AddCommGroup (E x)] [∀ x, Module ℝ (E x)]
     [VectorBundle ℝ F E] [ContMDiffVectorBundle n F E IB] :
     ContMDiffVectorBundle n (Conjugate F) (ConjugateBundle E) IB :=
   inferInstanceAs (ContMDiffVectorBundle n F E IB)
 
 variable (IB n F E) in
-/-- The identity of total spaces `E → ConjugateBundle E` as a `C^n` diffeomorphism. On each fibre
-it is the conjugate-linear equivalence `TauCeti.Conjugate.toConjL`. -/
+/-- The identity of total spaces
+{lean}`TotalSpace F E → TotalSpace (Conjugate F) (ConjugateBundle E)` as a $`C^n` diffeomorphism. On
+each fibre it is the conjugate-linear equivalence {name}`TauCeti.Conjugate.toConjL`. -/
 def toConjDiffeomorph :
     TotalSpace F E ≃ₘ^n⟮IB.prod 𝓘(ℝ, F), IB.prod 𝓘(ℝ, Conjugate F)⟯
       TotalSpace (Conjugate F) (ConjugateBundle E) where

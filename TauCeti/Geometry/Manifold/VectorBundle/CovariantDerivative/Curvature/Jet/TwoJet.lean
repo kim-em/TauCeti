@@ -10,14 +10,18 @@ import TauCeti.Analysis.Calculus.FDeriv.Inv
 import TauCeti.Analysis.Calculus.SecondDerivative
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bundled coordinate metric jets
 
-The bundled two-jet stores the metric matrix and its first and second derivatives.
-The second slot inherits symmetry in the matrix indices from a locally symmetric field
-and symmetry in the derivative directions from `C²` regularity of the entries.
-For an invertible metric matrix, `invDerivOfJet` computes the first derivative of the inverse.
+The bundled two-jet stores the metric matrix and its first and second derivatives. The second slot
+inherits symmetry in the matrix indices from a locally symmetric field and symmetry in the
+derivative directions from $`C^2` regularity of the entries. For an invertible metric matrix,
+{forward (full := TauCeti.Manifold.invDerivOfJet)}`invDerivOfJet` computes the first derivative of
+the inverse.
 
 Erasing the second slot splits the Christoffel derivative and the Ricci trace into parts
 linear in the second jet and remainders depending only on the value and first jet. The Ricci
@@ -25,7 +29,7 @@ trace of a chart metric jet agrees with the native Ricci tensor in the chart fra
 
 ## References
 
-* Peter Topping, *Lectures on the Ricci Flow*, §5.2.
+* Peter Topping, _Lectures on the Ricci Flow_, §5.2.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -80,7 +84,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 end Projections
 
-/-- For a matrix field symmetric near `y`, the second jet is symmetric in the matrix indices. -/
+/-- For a matrix field symmetric near {lean}`y`, the second jet is symmetric in the matrix indices.
+-/
 theorem coordinateMetricJet_second_eq_swap_entries
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (e : ι → V) {G : V → Matrix (ι) (ι) ℝ} {y : V}
@@ -93,7 +98,7 @@ theorem coordinateMetricJet_second_eq_swap_entries
     heq.fderiv.mono fun _ h ↦ congrArg (fun D : V →L[ℝ] ℝ ↦ D (e b)) h
   exact congrArg (fun D : V →L[ℝ] ℝ ↦ D (e a)) hfirst.fderiv_eq
 
-/-- The second coordinate derivatives of a `C²` metric entry commute. -/
+/-- The second coordinate derivatives of a $`C^2` metric entry commute. -/
 theorem coordinateMetricJet_second_eq_swap_directions
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (e : ι → V) {G : V → Matrix (ι) (ι) ℝ} {y : V} {i j : ι}
@@ -127,7 +132,7 @@ theorem eraseSecondJet_eq_of_value_eq_of_first_eq {q r : MetricTwoJet ι}
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- First spatial derivative of the inverse metric, from `g * g⁻¹ = 1`. -/
+/-- First spatial derivative of the inverse metric, from $`g \cdot g^{-1} = 1`. -/
 def invDerivOfJet (q : MetricTwoJet ι) (a k l : ι) : ℝ :=
   -∑ u, ∑ v, q.value⁻¹ k u * q.first a u v * q.value⁻¹ v l
 

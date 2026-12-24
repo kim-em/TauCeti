@@ -10,60 +10,72 @@ public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Conform
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Exp
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi-Civita connection of a strong metric under conformal change
 
-Let `g` be a strong symmetric nondegenerate metric of class `C^k`, `k ≥ 1`, of any signature, on a
-manifold modelled on a real normed space, possibly with boundary or corners, and let `u` be a
-function of class `C^k`. The Levi-Civita connections of `g` and of its conformal change
-`ĝ = e^{2u} g` differ by the tensor
+Let $`g` be a strong symmetric nondegenerate metric of class $`C^k`, $`k \ge 1`, of any signature,
+on a manifold modelled on a real normed space, possibly with boundary or corners, and let $`u` be a
+function of class $`C^k`. The Levi-Civita connections of $`g` and of its conformal change
+$`\hat{g} = e^{2u} g` differ by the tensor
 
-`A(Y, X) = du(X) Y + du(Y) X - g(X, Y) g^♯(du)`,
+$`A(Y, X) = du(X) Y + du(Y) X - g(X, Y) g^\sharp(du)`,
 
-where `g^♯(du)` is the sharp of the covector `du` for `g`, its image under the continuous inverse
-of the flat map of `g`: `∇^ĝ_X Y = ∇^g_X Y + A(Y, X)` for every vector field `Y` differentiable at
-the base point. The sign of the last term is fixed by `g(A(Y, X), Z) + g(Y, A(Z, X)) =
-2 du(X) g(Y, Z)`, which is the derivative of the factor `e^{2u}`.
+where $`g^\sharp(du)` is the sharp of the covector $`du` for $`g`, its image under the continuous
+inverse of the flat map of $`g`: $`\nabla^{\hat{g}}_X Y = \nabla^g_X Y + A(Y, X)` for every vector
+field $`Y` differentiable at the base point. The sign of the last term is fixed by
+$`g(A(Y, X), Z) + g(Y, A(Z, X)) = 2 du(X) g(Y, Z)`, which is the derivative of the factor $`e^{2u}`.
 
-The tensor is built from `g` and `u` alone and is added to a connection with Mathlib's
-`CovariantDerivative.addOneForm`. Adding it to a torsion-free connection compatible with `g` gives
-a torsion-free connection compatible with `ĝ`: torsion-freeness since `A` is symmetric, and
-compatibility by the product rule for `e^{2u} g(Y, Z)`. The uniqueness theorem
-`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_unique`, which holds at every
-regularity on every normed model, then identifies the result with every torsion-free connection
-compatible with `ĝ`, in particular with the connection
-`TauCeti.Manifold.ContMDiffNondegenerateMetric.chartLeviCivitaConnection` of `ĝ`. The only use of
-strongness is the sharp `g^♯(du)`; no finite dimensionality or completeness is needed. For
-Riemannian metrics on finite-dimensional manifolds, given by a `RiemannianBundle` instance, the
-same formula is `Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_apply` together with
-`TauCeti.Manifold.conformalConnectionTensor_exp_two_mul_apply`.
+The tensor is built from $`g` and $`u` alone and is added to a connection with Mathlib's
+{name}`CovariantDerivative.addOneForm`. Adding it to a torsion-free connection compatible with $`g`
+gives a torsion-free connection compatible with {forward_lean}`ĝ`: torsion-freeness since $`A` is
+symmetric, and compatibility by the product rule for $`e^{2u} g(Y, Z)`. The uniqueness theorem
+{name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_unique`, which holds at
+every regularity on every normed model, then identifies the result with every torsion-free
+connection compatible with {forward_lean}`ĝ`, in particular with the connection
+{name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.chartLeviCivitaConnection` of
+{forward_lean}`ĝ`. The only use of strongness is the sharp $`g^\sharp(du)`; no finite dimensionality
+or completeness is needed. For Riemannian metrics on finite-dimensional manifolds, given by a
+{name}`Bundle.RiemannianBundle` instance, the same formula is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Conformal")}`Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_apply`
+together with
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Conformal")}`TauCeti.Manifold.conformalConnectionTensor_exp_two_mul_apply`.
 
 ## Main definitions and results
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetric`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric`:
 
-* `conformalConnectionTensor`: the tensor `A` above.
-* `conformalConnectionTensor_apply`, `conformalConnectionTensor_comm` and
-  `apply_conformalConnectionTensor`: its value, its symmetry, and its pairing with a third vector
-  where `g` is invertible.
-* `contMDiff_conformalConnectionTensor_apply`: on a Banach model space, for a strong metric of
-  class `C^k` and `u` of class `C^(n + 1)`, `n ≤ k`, the tensor evaluated on two `C^n` vector
-  fields is a `C^n` vector field.
-* `isMetricCompatible_conformal_addOneForm`: adding `A` to a connection compatible with a strong
-  metric `g` gives a connection compatible with `e^{2u} g`.
-* `IsMetricCompatible.apply_eq_add_conformalConnectionTensor`: the conformal connection formula
-  `∇^ĝ_X Y = ∇^g_X Y + A(Y, X)` for any torsion-free connections compatible with `g` and `ĝ`.
-* `chartLeviCivitaConnection_conformal_apply`: the conformal connection formula for the
-  Levi-Civita connections of a strong metric of class `C^k`, `k ≥ 1`.
-* `leviCivitaConnection_conformal_apply`: the conformal connection formula for the Levi-Civita
-  connection of a smooth metric on a finite-dimensional manifold.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.conformalConnectionTensor)}`conformalConnectionTensor`:
+  the tensor $`A` above.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.conformalConnectionTensor_apply)}`conformalConnectionTensor_apply`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.conformalConnectionTensor_comm)}`conformalConnectionTensor_comm`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.apply_conformalConnectionTensor)}`apply_conformalConnectionTensor`:
+  its value, its symmetry, and its pairing with a third vector where $`g` is invertible.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.contMDiff_conformalConnectionTensor_apply)}`contMDiff_conformalConnectionTensor_apply`:
+  on a Banach model space, for a strong metric of class $`C^k` and $`u` of class $`C^{n + 1}`,
+  $`n \le k`, the tensor evaluated on two $`C^n` vector fields is a $`C^n` vector field.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isMetricCompatible_conformal_addOneForm)}`isMetricCompatible_conformal_addOneForm`:
+  adding $`A` to a connection compatible with a strong metric $`g` gives a connection compatible
+  with $`e^{2u} g`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsMetricCompatible.apply_eq_add_conformalConnectionTensor)}`IsMetricCompatible.apply_eq_add_conformalConnectionTensor`:
+  the conformal connection formula $`\nabla^{\hat{g}}_X Y = \nabla^g_X Y + A(Y, X)` for any
+  torsion-free connections compatible with $`g` and {forward_lean}`ĝ`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.chartLeviCivitaConnection_conformal_apply)}`chartLeviCivitaConnection_conformal_apply`:
+  the conformal connection formula for the Levi-Civita connections of a strong metric of class
+  $`C^k`, $`k \ge 1`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_conformal_apply)}`leviCivitaConnection_conformal_apply`:
+  the conformal connection formula for the Levi-Civita connection of a smooth metric on a
+  finite-dimensional manifold.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press (1983),
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press (1983),
   Ch. 3: the Koszul formula and the Levi-Civita connection in every signature.
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.J: the conformal change of the
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.J: the conformal change of the
   Levi-Civita connection.
 -/
 
@@ -85,12 +97,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The conformal connection tensor -/
 
-/-- The difference between the Levi-Civita connections of `g` and of its conformal change
-`e^{2u} g`: `A(v, w) = du(w) v + du(v) w - g(v, w) g^♯(du)`, where `g^♯(du)` is the image of `du`
-under the inverse `(g x).inverse` of the flat map of `g`. As for
-`CovariantDerivative.addOneForm`, the first argument `v` is the value of the vector field being
-differentiated and the second argument `w` is the direction of differentiation. The term
-`g^♯(du)` is the sharp of `du` where `g` is invertible, and zero elsewhere. -/
+/-- The difference between the Levi-Civita connections of {lean}`g` and of its conformal change
+$`e^{2u} g`: $`A(v, w) = du(w) v + du(v) w - g(v, w) g^\sharp(du)`, where $`g^\sharp(du)` is the
+image of $`du` under the inverse {lean}`(g x).inverse` of the flat map of {lean}`g`. As for
+{name}`CovariantDerivative.addOneForm`, the first argument $`v` is the value of the vector field
+being differentiated and the second argument $`w` is the direction of differentiation. The term
+$`g^\sharp(du)` is the sharp of $`du` where {lean}`g` is invertible, and zero elsewhere. -/
 def conformalConnectionTensor (u : M → ℝ) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
   -- The tangent space carries no norm, so the operator-valued maps are formed on the model space.
@@ -99,7 +111,7 @@ def conformalConnectionTensor (u : M → ℝ) (x : M) :
   StrongDual.smulRightL ℝ E E du + du.smulRight (.id ℝ E) -
     (compL ℝ E ℝ E (toSpanSingleton ℝ (b.inverse du))).comp b
 
-/-- The conformal connection tensor is `A(v, w) = du(w) v + du(v) w - g(v, w) g^♯(du)`. -/
+/-- The conformal connection tensor is $`A(v, w) = du(w) v + du(v) w - g(v, w) g^\sharp(du)`. -/
 @[simp]
 theorem conformalConnectionTensor_apply (u : M → ℝ) (x : M) (v w : TangentSpace I x) :
     g.conformalConnectionTensor u x v w =
@@ -114,8 +126,8 @@ theorem conformalConnectionTensor_comm (u : M → ℝ) (x : M) (v w : TangentSpa
   rw [conformalConnectionTensor_apply, conformalConnectionTensor_apply, g.apply_comm x v w,
     add_comm (mvfderiv I u x w • v)]
 
-/-- The pairing of the conformal connection tensor with a third vector at a point where `g` is
-invertible: `g(A(v, w), z) = du(w) g(v, z) + du(v) g(w, z) - du(z) g(v, w)`. -/
+/-- The pairing of the conformal connection tensor with a third vector at a point where {lean}`g` is
+invertible: $`g(A(v, w), z) = du(w) g(v, z) + du(v) g(w, z) - du(z) g(v, w)`. -/
 theorem apply_conformalConnectionTensor (u : M → ℝ) (hx : (g x).IsInvertible)
     (v w z : TangentSpace I x) :
     g x (g.conformalConnectionTensor u x v w) z =
@@ -125,9 +137,9 @@ theorem apply_conformalConnectionTensor (u : M → ℝ) (hx : (g x).IsInvertible
     smul_apply, hx.self_apply_inverse, smul_eq_mul]
   ring
 
-/-- On a Banach model space, the conformal connection tensor of a strong metric `g` of class
-`C^k` and a `C^(n + 1)` function `u`, evaluated on two `C^n` vector fields, is a `C^n` vector
-field, for `n ≤ k`. -/
+/-- On a Banach model space, the conformal connection tensor of a strong metric {lean}`g` of class
+$`C^k` and a $`C^{n + 1}` function {lean}`u`, evaluated on two $`C^n` vector fields, is a $`C^n`
+vector field, for $`n \le k`. -/
 theorem contMDiff_conformalConnectionTensor_apply [CompleteSpace E] (hg : g.IsStrong) {n : ℕ∞ω}
     (hn : n ≤ k) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) (n + 1) u)
     {Y Z : Π x : M, TangentSpace I x} (hY : CMDiff n (T% Y)) (hZ : CMDiff n (T% Z)) :
@@ -147,9 +159,9 @@ theorem contMDiff_conformalConnectionTensor_apply [CompleteSpace E] (hg : g.IsSt
 
 variable {g}
 
-/-- **Conformal change of a compatible connection.** If `∇` is compatible with a strong metric `g`
-of class `C^k`, `k ≥ 1`, then `∇ + A` is compatible with the conformal change `e^{2u} g`, for `u`
-of class `C^k` and its conformal connection tensor `A`. -/
+/-- *Conformal change of a compatible connection.* If $`\nabla` is compatible with a strong metric
+{lean}`g` of class $`C^k`, $`k \ge 1`, then $`\nabla + A` is compatible with the conformal change
+$`e^{2u} g`, for {lean}`u` of class $`C^k` and its conformal connection tensor $`A`. -/
 theorem isMetricCompatible_conformal_addOneForm (hk : 1 ≤ k) (hg : g.IsStrong) {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) k u) (h : g.IsMetricCompatible cov) :
     (g.conformal u hu).IsMetricCompatible (cov.addOneForm (g.conformalConnectionTensor u)) := by
@@ -174,10 +186,11 @@ theorem isMetricCompatible_conformal_addOneForm (hk : 1 ≤ k) (hg : g.IsStrong)
     g.apply_comm x (τ x) (σ x), g.apply_comm x (X x) (σ x)]
   ring
 
-/-- **The conformal connection formula** for torsion-free connections compatible with a strong
-metric `g` of class `C^k`, `k ≥ 1`, and with its conformal change `ĝ = e^{2u} g`, for `u` of class
-`C^k`: `∇^ĝ_v Y = ∇^g_v Y + du(v) Y + du(Y) v - g(Y, v) g^♯(du)` for every vector field `Y`
-differentiable at the base point. -/
+/-- *The conformal connection formula* for torsion-free connections compatible with a strong metric
+{lean}`g` of class $`C^k`, $`k \ge 1`, and with its conformal change $`\hat{g} = e^{2u} g`, for
+{lean}`u` of class $`C^k`:
+$`\nabla^{\hat{g}}_v Y = \nabla^g_v Y + du(v) Y + du(Y) v - g(Y, v) g^\sharp(du)` for every vector
+field {lean}`Y` differentiable at the base point. -/
 theorem IsMetricCompatible.apply_eq_add_conformalConnectionTensor (hk : 1 ≤ k) (hg : g.IsStrong)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) k u) (h : g.IsMetricCompatible cov)
     (ht : cov.IsTorsionFree) (h' : (g.conformal u hu).IsMetricCompatible cov')
@@ -188,11 +201,11 @@ theorem IsMetricCompatible.apply_eq_add_conformalConnectionTensor (hk : 1 ≤ k)
     (CovariantDerivative.isTorsionFree_addOneForm ht (g.conformalConnectionTensor_comm u)) hY v]
   simp only [CovariantDerivative.addOneForm, add_apply]
 
-/-- **The Levi-Civita connection of a strong metric under conformal change.** For a strong metric
-`g` of class `C^k`, `k ≥ 1`, of any signature, on a manifold modelled on a normed space, and `u`
-of class `C^k`, the Levi-Civita connection of `ĝ = e^{2u} g` is
-`∇^ĝ_v Y = ∇^g_v Y + du(v) Y + du(Y) v - g(Y, v) g^♯(du)` on every vector field `Y`
-differentiable at the base point. -/
+/-- *The Levi-Civita connection of a strong metric under conformal change.* For a strong metric
+{lean}`g` of class $`C^k`, $`k \ge 1`, of any signature, on a manifold modelled on a normed space,
+and {lean}`u` of class $`C^k`, the Levi-Civita connection of $`\hat{g} = e^{2u} g` is
+$`\nabla^{\hat{g}}_v Y = \nabla^g_v Y + du(v) Y + du(Y) v - g(Y, v) g^\sharp(du)` on every vector
+field {lean}`Y` differentiable at the base point. -/
 theorem chartLeviCivitaConnection_conformal_apply (hk : 1 ≤ k) (hg : g.IsStrong) {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) k u) (hY : MDiffAt (T% Y) x) (v : TangentSpace I x) :
     (g.conformal u hu).chartLeviCivitaConnection Y x v =
@@ -202,10 +215,11 @@ theorem chartLeviCivitaConnection_conformal_apply (hk : 1 ≤ k) (hg : g.IsStron
     (isMetricCompatible_chartLeviCivitaConnection hk ((g.isStrong_conformal_iff hu).2 hg))
     (g.conformal u hu).isTorsionFree_chartLeviCivitaConnection hY v
 
-/-- **The Levi-Civita connection of a smooth metric under conformal change**, on a
-finite-dimensional manifold, where every nondegenerate metric is strong: for a smooth function
-`u`, `∇^ĝ_v Y = ∇^g_v Y + du(v) Y + du(Y) v - g(Y, v) g^♯(du)` for the Levi-Civita connection of
-`ĝ = e^{2u} g` and every vector field `Y` differentiable at the base point. -/
+/-- *The Levi-Civita connection of a smooth metric under conformal change*, on a finite-dimensional
+manifold, where every nondegenerate metric is strong: for a smooth function {lean}`u`,
+$`\nabla^{\hat{g}}_v Y = \nabla^g_v Y + du(v) Y + du(Y) v - g(Y, v) g^\sharp(du)` for the
+Levi-Civita connection of $`\hat{g} = e^{2u} g` and every vector field {lean}`Y` differentiable at
+the base point. -/
 theorem leviCivitaConnection_conformal_apply [FiniteDimensional ℝ E]
     {g : ContMDiffNondegenerateMetric (I := I) (M := M)} {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u)
     (hY : MDiffAt (T% Y) x) (v : TangentSpace I x) :

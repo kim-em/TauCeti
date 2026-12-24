@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Basic
 
+set_option doc.verso true
+
 /-!
 # Covariant derivatives of affine fields along constant curves
 
-For any connection, the affine field `t ↦ u + (t - a) • v` along a constant curve
-has covariant derivative `v`. This gives explicit initial data for Jacobi fields
+For any connection, the affine field $`t \mapsto u + (t - a) \cdot v` along a constant curve
+has covariant derivative $`v`. This gives explicit initial data for Jacobi fields
 along constant geodesics, including derivatives within closed parameter intervals.
 The computation takes place in a fixed bundle chart and requires no metric.
 -/

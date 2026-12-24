@@ -9,35 +9,44 @@ public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant derivative read in the chart at the base point
 
-On a manifold modelled on a normed space, a vector field `Y` has a coordinate
-representative `Yₓ = mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm Y (range I)` in the extended
-chart at any point `x`, and this is the representative with which Mathlib defines the Lie bracket
-`mlieBracket I X Y x`. Differentiating `Yₓ` within `range I` at the chart image of `x`, separately
-at each base point `x`, defines a covariant derivative `chartCovariantDerivative` on the tangent
-bundle: additivity and the Leibniz rule only involve the base point, and there the representative
-of `f • Y` is `(f ∘ (extChartAt I x).symm) • Yₓ`.
+On a manifold modelled on a normed space, a vector field $`Y` has a coordinate representative
+$`Y_x = \operatorname{mpullbackWithin}(\mathcal{I}(\mathbb{k}, E), I, (\operatorname{extChartAt}(I, x))^{-1}, Y, \operatorname{range}(I))`
+in the extended chart at any point $`x`, and this is the representative with which Mathlib defines
+the Lie bracket $`\operatorname{mlieBracket}(I, X, Y, x)`. Differentiating $`Y_x` within
+$`\operatorname{range}(I)` at the chart image of $`x`, separately at each base point $`x`, defines a
+covariant derivative
+{forward (full := TauCeti.Manifold.chartCovariantDerivative)}`chartCovariantDerivative` on the
+tangent bundle: additivity and the Leibniz rule only involve the base point, and there the
+representative of $`f \cdot Y` is $`(f \circ (\operatorname{extChartAt}(I, x))^{-1}) \cdot Y_x`.
 
-This derivative is in general not continuous in the base point, since the chart changes with it,
-but it is torsion free, `∇_X Y - ∇_Y X = [X, Y]`, because both sides are computed from the same
-chart representatives (`isTorsionFree_chartCovariantDerivative`). Adding a symmetric
-endomorphism-valued one-form keeps it torsion free (`CovariantDerivative.isTorsionFree_addOneForm`),
-so on a Banach manifold, where the finite-dimensional tensoriality criterion is not available, it
-is the reference connection from which connections with prescribed Christoffel maps in the chart at
-each point are built, such as the Levi-Civita connection of a strong nondegenerate metric.
+This derivative is in general not continuous in the base point, since the chart changes with it, but
+it is torsion free, $`\nabla_X Y - \nabla_Y X = [X, Y]`, because both sides are computed from the
+same chart representatives
+({forward (full := TauCeti.Manifold.isTorsionFree_chartCovariantDerivative)}`isTorsionFree_chartCovariantDerivative`).
+Adding a symmetric endomorphism-valued one-form keeps it torsion free
+({name}`CovariantDerivative.isTorsionFree_addOneForm`), so on a Banach manifold, where the
+finite-dimensional tensoriality criterion is not available, it is the reference connection from
+which connections with prescribed Christoffel maps in the chart at each point are built, such as the
+Levi-Civita connection of a strong nondegenerate metric.
 
 Neither completeness nor finite dimensionality is assumed, and the model may have boundary or
-corners: all derivatives are taken within `range I`, as in `mlieBracketWithin`.
+corners: all derivatives are taken within $`\operatorname{range}(I)`, as in
+{name}`VectorField.mlieBracketWithin`.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.chartCovariantDerivative`: the derivative of the chart representative of a
-  vector field in the chart at the base point.
-* `TauCeti.Manifold.chartCovariantDerivative_apply`: its defining formula.
-* `TauCeti.Manifold.isTorsionFree_chartCovariantDerivative`: the derivative is torsion free.
+* {forward}`TauCeti.Manifold.chartCovariantDerivative`: the derivative of the chart representative
+  of a vector field in the chart at the base point.
+* {forward}`TauCeti.Manifold.chartCovariantDerivative_apply`: its defining formula.
+* {forward}`TauCeti.Manifold.isTorsionFree_chartCovariantDerivative`: the derivative is torsion
+  free.
 -/
 
 public section
@@ -57,10 +66,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable [IsManifold I 1 M]
 
 variable (I M) in
-/-- **The covariant derivative in the chart at the base point.** At each point `x`, `∇Y x` is the
-derivative within `range I`, at the chart image of `x`, of the representative of `Y` in the
-extended chart at `x`. It is a covariant derivative on the tangent bundle of any manifold modelled
-on a normed space, and it is torsion free; it need not depend continuously on the base point. -/
+/-- *The covariant derivative in the chart at the base point.* At each point $`x`, $`\nabla Y x` is
+the derivative within {lean}`range I`, at the chart image of $`x`, of the representative of $`Y` in
+the extended chart at $`x`. It is a covariant derivative on the tangent bundle of any manifold
+modelled on a normed space, and it is torsion free; it need not depend continuously on the base
+point. -/
 def chartCovariantDerivative : CovariantDerivative I E (fun x : M ↦ TangentSpace I x) where
   toFun Y x := (fderivWithin 𝕜
     (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm Y (range I) : E → E)
@@ -107,9 +117,9 @@ theorem chartCovariantDerivative_apply (Y : Π x : M, TangentSpace I x) (x : M) 
         (range I) (extChartAt I x x) : E →L[𝕜] E) :=
   (rfl)
 
-/-- **The covariant derivative in the chart at the base point is torsion free**: both
-`∇_X Y - ∇_Y X` and the Lie bracket `[X, Y]` at `x` are computed from the representatives of `X`
-and `Y` in the chart at `x`. -/
+/-- *The covariant derivative in the chart at the base point is torsion free*: both
+$`\nabla_X Y - \nabla_Y X` and the Lie bracket $`[X, Y]` at {lean}`x` are computed from the
+representatives of {lean}`X` and {lean}`Y` in the chart at {lean}`x`. -/
 theorem isTorsionFree_chartCovariantDerivative :
     (chartCovariantDerivative I M).IsTorsionFree := by
   refine (CovariantDerivative.isTorsionFree_iff _).2 fun {X Y x} _ _ ↦ ?_

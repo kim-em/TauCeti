@@ -7,32 +7,36 @@ module
 
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of covariant derivatives
 
-Every `C^(n+1)` real vector bundle of finite rank over a σ-compact Hausdorff smooth manifold
-modelled on a finite-dimensional space carries a `C^n` covariant derivative
-(`CovariantDerivative.exists_contMDiffCovariantDerivative`). Here `n` ranges over `ℕ∞`: the
-derivative is built with smooth partitions of unity, so the analytic case is not covered.
-Separately, using topological partitions of unity, the type `CovariantDerivative I F V` of
-covariant derivatives on a `C^1` finite-rank bundle over any paracompact Hausdorff manifold is
-nonempty (`CovariantDerivative.instNonempty`).
+Every $`C^{n+1}` real vector bundle of finite rank over a σ-compact Hausdorff smooth manifold
+modelled on a finite-dimensional space carries a $`C^n` covariant derivative
+({forward}`CovariantDerivative.exists_contMDiffCovariantDerivative`). Here $`n` ranges over
+{lean}`ℕ∞`: the derivative is built with smooth partitions of unity, so the analytic case is not
+covered. Separately, using topological partitions of unity, the type {name}`CovariantDerivative`
+applied to $`I`, $`F` and $`V` of covariant derivatives on a $`C^1` finite-rank bundle over any
+paracompact Hausdorff manifold is nonempty ({forward}`CovariantDerivative.instNonempty`).
 
 The proof is the classical one. Covariant derivatives on a vector bundle form an affine space, and
 the defining conditions (additivity and the Leibniz rule at a point) are pointwise and affine in the
-derivative. Hence if `∇ⁱ` is a covariant derivative over an open set `Uᵢ` and `ρ` is a partition of
-unity with `tsupport ρᵢ ⊆ Uᵢ`, the locally finite sum `∑ᶠ i, ρᵢ • ∇ⁱ` is a covariant derivative on
-the whole manifold (`CovariantDerivative.ofPartitionOfUnity`): at each point only the `∇ⁱ` defined
-there contribute, and the coefficients sum to one, so the derivative of `ρᵢ` never enters. When
-`ρ` is smooth and each `∇ⁱ` is `C^n` on `Uᵢ`, the glued derivative is `C^n`. Applying this to the
-flat derivatives `TauCeti.Manifold.frameCovariantDerivative` of the local frames of the bundle
-trivializations gives existence.
+derivative. Hence if $`\nabla^i` is a covariant derivative over an open set $`U_i` and $`\rho` is a
+partition of unity with $`\operatorname{tsupport}(\rho_i) \subseteq U_i`, the locally finite sum
+$`\sum_i \rho_i \cdot \nabla^i` is a covariant derivative on the whole manifold
+({forward}`CovariantDerivative.ofPartitionOfUnity`): at each point only the $`\nabla^i` defined
+there contribute, and the coefficients sum to one, so the derivative of $`\rho_i` never enters. When
+$`\rho` is smooth and each $`\nabla^i` is $`C^n` on $`U_i`, the glued derivative is $`C^n`. Applying
+this to the flat derivatives {name}`TauCeti.Manifold.frameCovariantDerivative` of the local frames
+of the bundle trivializations gives existence.
 
 The gluing lemma is the locally finite version of Mathlib's
-`IsCovariantDerivativeOn.finite_affine_combination`, from which it is derived pointwise, and its
-regularity statement is the locally finite version of
-`ContMDiffCovariantDerivativeOn.finite_affine_combination`.
+{name}`IsCovariantDerivativeOn.finite_affine_combination`, from which it is derived pointwise, and
+its regularity statement is the locally finite version of
+{name}`ContMDiffCovariantDerivativeOn.finite_affine_combination`.
 
 A covariant derivative is the basic input of the analysis of sections of a vector bundle: it
 splits the first-jet sequence of the bundle, defines curvature, and gives the connection
@@ -41,25 +45,27 @@ carried out on every bundle without first exhibiting a connection.
 
 ## Main definitions and results
 
-* `PartitionOfUnity.IsSubordinate.isCovariantDerivativeOn_finsum_smul`: a sum of local covariant
-  derivatives weighted by a subordinate partition of unity on `s` is a covariant derivative on
-  `s`.
-* `SmoothPartitionOfUnity.IsSubordinate.contMDiffCovariantDerivativeOn_finsum_smul`: such a sum
-  weighted by a smooth partition of unity is `C^n` when each local derivative is.
-* `CovariantDerivative.ofPartitionOfUnity`: the global covariant derivative glued from local ones
-  along a partition of unity, with `CovariantDerivative.ofPartitionOfUnity_apply` computing it
-  and `CovariantDerivative.contMDiffCovariantDerivative_ofPartitionOfUnity` its regularity.
-* `CovariantDerivative.exists_contMDiffCovariantDerivative`: existence of a `C^n` covariant
-  derivative on a `C^(n+1)` finite-rank vector bundle.
-* `CovariantDerivative.instNonempty`: a `C^1` finite-rank vector bundle over a paracompact
-  Hausdorff manifold carries a covariant derivative, with `instNonemptyOfSigmaCompact` covering
-  σ-compact Hausdorff manifolds modelled on finite-dimensional spaces.
+* {forward}`PartitionOfUnity.IsSubordinate.isCovariantDerivativeOn_finsum_smul`: a sum of local
+  covariant derivatives weighted by a subordinate partition of unity on $`s` is a covariant
+  derivative on $`s`.
+* {forward}`SmoothPartitionOfUnity.IsSubordinate.contMDiffCovariantDerivativeOn_finsum_smul`: such a
+  sum weighted by a smooth partition of unity is $`C^n` when each local derivative is.
+* {forward}`CovariantDerivative.ofPartitionOfUnity`: the global covariant derivative glued from
+  local ones along a partition of unity, with
+  {forward}`CovariantDerivative.ofPartitionOfUnity_apply` computing it and
+  {forward}`CovariantDerivative.contMDiffCovariantDerivative_ofPartitionOfUnity` its regularity.
+* {forward}`CovariantDerivative.exists_contMDiffCovariantDerivative`: existence of a $`C^n`
+  covariant derivative on a $`C^{n+1}` finite-rank vector bundle.
+* {forward}`CovariantDerivative.instNonempty`: a $`C^1` finite-rank vector bundle over a paracompact
+  Hausdorff manifold carries a covariant derivative, with
+  {forward (full := CovariantDerivative.instNonemptyOfSigmaCompact)}`instNonemptyOfSigmaCompact`
+  covering σ-compact Hausdorff manifolds modelled on finite-dimensional spaces.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., GTM 176, Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., GTM 176, Springer, 2018,
   Proposition 4.5 (existence of connections in vector bundles).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience,
   1963, Ch. II, Theorem 2.1 (the same partition-of-unity argument for principal connections).
 -/
 
@@ -86,9 +92,10 @@ namespace PartitionOfUnity
 
 variable {s : Set M} {ρ : PartitionOfUnity ι M s}
 
-/-- **Gluing covariant derivatives along a partition of unity.** If `cov i` is a covariant
-derivative over `U i` and `ρ` is a partition of unity on `s` subordinate to `U`, then
-`∑ᶠ i, ρ i • cov i` is a covariant derivative over `s`. -/
+/-- *Gluing covariant derivatives along a partition of unity.* If $`\operatorname{cov}(i)` is a
+covariant derivative over $`U(i)` and {lean}`ρ` is a partition of unity on {lean}`s` subordinate to
+{lean}`U`, then $`\sum_i \rho(i) \cdot \operatorname{cov}(i)` is a covariant derivative over
+{lean}`s`. -/
 theorem IsSubordinate.isCovariantDerivativeOn_finsum_smul (hρ : ρ.IsSubordinate U)
     (hcov : ∀ i, IsCovariantDerivativeOn F (cov i) (U i)) :
     IsCovariantDerivativeOn F (fun σ x ↦ ∑ᶠ i, ρ i x • cov i σ x) s := by
@@ -116,8 +123,8 @@ namespace SmoothPartitionOfUnity
 
 variable [IsManifold I 1 M] [VectorBundle ℝ F V]
 
-/-- A sum of `C^n` local covariant derivatives weighted by a subordinate smooth partition of unity
-is `C^n`: it sends `C^(n+1)` sections to `C^n` sections of `Hom(TM, V)`. -/
+/-- A sum of $`C^n` local covariant derivatives weighted by a subordinate smooth partition of unity
+is $`C^n`: it sends $`C^{n+1}` sections to $`C^n` sections of $`\operatorname{Hom}(TM, V)`. -/
 theorem IsSubordinate.contMDiffCovariantDerivativeOn_finsum_smul
     {s : Set M} {ρ : SmoothPartitionOfUnity ι I M s} (hρ : ρ.IsSubordinate U)
     (hU : ∀ i, IsOpen (U i)) {n : ℕ∞}
@@ -137,8 +144,9 @@ end SmoothPartitionOfUnity
 
 namespace CovariantDerivative
 
-/-- The covariant derivative glued from covariant derivatives `cov i` over the sets `U i` along a
-partition of unity `ρ` subordinate to `U`: it is `∑ᶠ i, ρ i • cov i`. -/
+/-- The covariant derivative glued from covariant derivatives $`\operatorname{cov}(i)` over the sets
+$`U(i)` along a partition of unity {lean}`ρ` subordinate to {lean}`U`: it is
+$`\sum_i \rho(i) \cdot \operatorname{cov}(i)`. -/
 def ofPartitionOfUnity (ρ : PartitionOfUnity ι M) (hρ : ρ.IsSubordinate U)
     (hcov : ∀ i, IsCovariantDerivativeOn F (cov i) (U i)) : CovariantDerivative I F V where
   toFun σ x := ∑ᶠ i, ρ i x • cov i σ x
@@ -150,7 +158,7 @@ theorem ofPartitionOfUnity_apply (ρ : PartitionOfUnity ι M) (hρ : ρ.IsSubord
     ofPartitionOfUnity ρ hρ hcov σ x = ∑ᶠ i, ρ i x • cov i σ x :=
   (rfl)
 
-/-- A `C^1` real vector bundle of finite rank over a paracompact Hausdorff manifold carries a
+/-- A $`C^1` real vector bundle of finite rank over a paracompact Hausdorff manifold carries a
 covariant derivative: the flat derivatives of the local frames of its trivializations glue along a
 partition of unity. -/
 instance instNonempty [T2Space M] [ParacompactSpace M] [FiniteDimensional ℝ F]
@@ -163,10 +171,10 @@ instance instNonempty [T2Space M] [ParacompactSpace M] [FiniteDimensional ℝ F]
   ⟨ofPartitionOfUnity ρ hρ
     fun _ ↦ TauCeti.Manifold.isCovariantDerivativeOn_frameCovariantDerivative b⟩
 
-/-- A `C^1` real vector bundle of finite rank over a σ-compact Hausdorff manifold modelled on a
+/-- A $`C^1` real vector bundle of finite rank over a σ-compact Hausdorff manifold modelled on a
 finite-dimensional space carries a covariant derivative. Such a manifold is locally compact, hence
-paracompact, so this is `instNonempty`; it is stated separately because instance search does not
-derive paracompactness of a manifold from σ-compactness. -/
+paracompact, so this is {name}`instNonempty`; it is stated separately because instance search does
+not derive paracompactness of a manifold from σ-compactness. -/
 instance instNonemptyOfSigmaCompact [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M]
     [FiniteDimensional ℝ F] [VectorBundle ℝ F V] [ContMDiffVectorBundle 1 F V I] :
     Nonempty (CovariantDerivative I F V) :=
@@ -177,8 +185,8 @@ instance instNonemptyOfSigmaCompact [FiniteDimensional ℝ E] [T2Space M] [Sigma
 
 variable [VectorBundle ℝ F V]
 
-/-- The covariant derivative glued along a smooth partition of unity from `C^n` local covariant
-derivatives over open sets is `C^n`. -/
+/-- The covariant derivative glued along a smooth partition of unity from $`C^n` local covariant
+derivatives over open sets is $`C^n`. -/
 theorem contMDiffCovariantDerivative_ofPartitionOfUnity [IsManifold I 1 M]
     {ρ : SmoothPartitionOfUnity ι I M}
     (hρ : ρ.IsSubordinate U) (hU : ∀ i, IsOpen (U i))
@@ -190,9 +198,9 @@ theorem contMDiffCovariantDerivative_ofPartitionOfUnity [IsManifold I 1 M]
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [FiniteDimensional ℝ F]
 
-/-- **Existence of covariant derivatives.** A `C^k` real vector bundle of finite rank over a
-σ-compact Hausdorff smooth manifold modelled on a finite-dimensional space carries a `C^n`
-covariant derivative whenever `n + 1 ≤ k`. -/
+/-- *Existence of covariant derivatives.* A $`C^k` real vector bundle of finite rank over a
+σ-compact Hausdorff smooth manifold modelled on a finite-dimensional space carries a $`C^n`
+covariant derivative whenever $`n + 1 \le k`. -/
 theorem exists_contMDiffCovariantDerivative {n : ℕ∞} {k : ℕ∞ω} [ContMDiffVectorBundle k F V I]
     (hk : n + 1 ≤ k) : ∃ cov : CovariantDerivative I F V, ContMDiffCovariantDerivative cov n := by
   have : ContMDiffVectorBundle 1 F V I := .of_le (le_add_self.trans hk)

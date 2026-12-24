@@ -10,76 +10,85 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.LocalAddition
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Euclidean
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Geometry.Manifold.TubularNeighborhood.NormalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local addition adapted to a submanifold of a Euclidean space
 
-Let `f : M → V` be an immersion of a boundaryless manifold into a finite-dimensional real inner
-product space, and let `r : V → M` be a retraction onto it with normal displacement near a point
-of its image: `r (f y) = y`, and `q - f (r q)` is normal to `f` at `r q`. Write `P_N(y)` and
-`P_T(y) = 1 - P_N(y)` for the orthogonal projections of `V` onto the normal space
-`TauCeti.normalSubspace I f y` and onto its orthogonal complement, the tangent space of the
-immersed manifold at `f y`. For a point `q` near the image, with base point `y = r q` and normal
-displacement `ν = q - f y`, and a vector `v : V`, the **adapted local addition** is
+Let $`f : M \to V` be an immersion of a boundaryless manifold into a finite-dimensional real inner
+product space, and let $`r : V \to M` be a retraction onto it with normal displacement near a point
+of its image: $`r(f(y)) = y`, and $`q - f(r(q))` is normal to $`f` at $`r(q)`. Write $`P_N(y)` and
+$`P_T(y) = 1 - P_N(y)` for the orthogonal projections of $`V` onto the normal space of $`f` at
+$`y` ({name}`TauCeti.normalSubspace`) and onto its orthogonal complement, the tangent space of
+the immersed manifold at $`f(y)`. For a point $`q` near the image, with base point $`y = r(q)`
+and normal displacement $`\nu = q - f y`, and a vector $`v : V`, the *adapted local addition* is
 
-`B(q, v) = f y' + P_N(y') (ν + P_N(y) v)`, where `y' = r (f y + P_T(y) v)`
+$`B(q, v) = f y' + P_N(y') (\nu + P_N(y) v)`, where $`y' = r (f y + P_T(y) v)`
 
-(`TauCeti.adaptedLocalAddition`). The tangential part of `v` moves the base point along the
-submanifold, through the retraction, and the normal part of `v` is added to the normal
+({forward}`TauCeti.adaptedLocalAddition`). The tangential part of $`v` moves the base point along
+the submanifold, through the retraction, and the normal part of $`v` is added to the normal
 displacement and transported to the new base point by its normal projection. Unlike the straight
-addition `q + v`, it is adapted to the submanifold: starting at a point `f x` of the submanifold,
-for small `v` it stays in the image of a neighbourhood of `x` exactly along tangent vectors.
+addition $`q + v`, it is adapted to the submanifold: starting at a point $`f(x)` of the submanifold,
+for small $`v` it stays in the image of a neighbourhood of $`x` exactly along tangent vectors.
 
-`B` is not yet a local addition in the sense of Kriegl and Michor, since away from the
-submanifold the derivative `J_q = D_v B(q, 0)` need not be the identity. The **normalized adapted
-local addition** `A(q, v) = B(q, J_q⁻¹ v)` (`TauCeti.normalizedAdaptedLocalAddition`) corrects
-this. A local addition gives charts on spaces of maps, and an adapted one gives charts on maps
-whose boundary values lie on the submanifold, the boundary condition being linear in the chart, as
-for discs with boundary on a Lagrangian or totally real submanifold. This file proves the basic
-properties of `B` and that, for a compact submanifold, `A` is a local addition near the
-submanifold which extends to a local addition on all of `V`; it does not construct the charts on
+$`B` is not yet a local addition in the sense of Kriegl and Michor, since away from the submanifold
+the derivative $`J_q = D_v B(q, 0)` need not be the identity. The *normalized adapted local
+addition* $`A(q, v) = B(q, J_q^{-1} v)` ({forward}`TauCeti.normalizedAdaptedLocalAddition`) corrects
+this. A local addition gives charts on spaces of maps, and an adapted one gives charts on maps whose
+boundary values lie on the submanifold, the boundary condition being linear in the chart, as for
+discs with boundary on a Lagrangian or totally real submanifold. This file proves the basic
+properties of $`B` and that, for a compact submanifold, $`A` is a local addition near the
+submanifold which extends to a local addition on all of $`V`; it does not construct the charts on
 spaces of maps.
 
-* `TauCeti.adaptedLocalAddition_zero`: `B(q, 0) = q`.
-* `TauCeti.adaptedLocalAddition_apply_of_retract`: at a point `f x` fixed by the retraction,
-  `B(f x, v) = f y' + P_N(y') (P_N(x) v)`, where `y' = r (f x + P_T(x) v)`.
-* `TauCeti.adaptedLocalAddition_of_mem_orthogonal`: along a tangent vector `v` at `f x`,
-  `B(f x, v) = f (r (f x + v))` lies on the submanifold.
-* `TauCeti.contDiffAt_adaptedLocalAddition`: `B` is jointly `C^n` when `f` is `C^(n + 1)` and `r`
-  is `C^n`, by the smoothness of the normal projections along the retraction,
-  `TauCeti.contDiffAt_normalSubspace_starProjection_comp`.
-* `TauCeti.hasFDerivAt_adaptedLocalAddition`: at a point `f x` of the submanifold, the derivative
-  of `v ↦ B(f x, v)` at `0` is the identity, since the differential of `f ∘ r` there is the
-  tangential projection `P_T(x)` (`TauCeti.hasFDerivAt_comp_of_eventually_sub_mem_normalSubspace`).
-* `TauCeti.eventually_adaptedLocalAddition_mem_image_iff`: on a tubular neighbourhood on which
-  normal addition `(y, ν) ↦ f y + ν` is injective at the points of a neighbourhood `W` of `x`,
-  `B(f x, v)` lies in `f '' W`, for small `v`, exactly when `v` is tangent at `f x`.
-* `TauCeti.hasFDerivAt_normalizedAdaptedLocalAddition_zero`: where `J_q` is invertible,
-  `v ↦ A(q, v)` has derivative the identity at `0`.
-* `TauCeti.normalizedAdaptedLocalAddition_of_retract`: at a point `f x` of the submanifold,
-  `J_{f x}` is the identity and `A(f x, ·) = B(f x, ·)`, so `A` is adapted to the submanifold in
-  the same sense (`TauCeti.eventually_normalizedAdaptedLocalAddition_mem_image_iff`).
-* `TauCeti.exists_isOpen_contDiffOn_adaptedLocalAddition`: when `f` is a `C^(n + 1)` immersion and
-  `r` is `C^n` on an open set `T` containing its image, `B` is jointly `C^n` on an open set
-  containing `T ×ˢ {0}`.
-* `TauCeti.exists_localAddition_eventuallyEq_normalizedAdaptedLocalAddition`: for a compact
-  submanifold, there is a local addition `A'` on `V`, equal to `A` near the submanifold and to
-  `q + v` outside a compact set, for which `(q, v) ↦ (q, A'(q, v))` is a diffeomorphism from
-  `univ ×ˢ ball 0 ε` onto an open neighbourhood of the diagonal. This combines the normalization
-  of `TauCeti.Analysis.Calculus.FDeriv.NormalizeAtZero`, `J_q` being invertible near the
+* {forward}`TauCeti.adaptedLocalAddition_zero`: $`B(q, 0) = q`.
+* {forward}`TauCeti.adaptedLocalAddition_apply_of_retract`: at a point $`f(x)` fixed by the
+  retraction, $`B(f x, v) = f y' + P_N(y') (P_N(x) v)`, where $`y' = r (f x + P_T(x) v)`.
+* {forward}`TauCeti.adaptedLocalAddition_of_mem_orthogonal`: along a tangent vector $`v` at $`f(x)`,
+  $`B(f(x), v) = f(r(f(x) + v))` lies on the submanifold.
+* {forward}`TauCeti.contDiffAt_adaptedLocalAddition`: $`B` is jointly $`C^n` when $`f` is
+  $`C^{n + 1}` and $`r` is $`C^n`, by the smoothness of the normal projections along the retraction,
+  {name}`TauCeti.contDiffAt_normalSubspace_starProjection_comp`.
+* {forward}`TauCeti.hasFDerivAt_adaptedLocalAddition`: at a point $`f(x)` of the submanifold, the
+  derivative of $`v \mapsto B(f x, v)` at $`0` is the identity, since the differential of
+  $`f \circ r` there is the tangential projection $`P_T(x)`
+  ({name}`TauCeti.hasFDerivAt_comp_of_eventually_sub_mem_normalSubspace`).
+* {forward}`TauCeti.eventually_adaptedLocalAddition_mem_image_iff`: on a tubular neighbourhood on
+  which normal addition $`(y, \nu) \mapsto f y + \nu` is injective at the points of a neighbourhood
+  $`W` of $`x`, $`B(f(x), v)` lies in $`f '' W`, for small $`v`, exactly when $`v` is tangent at
+  $`f(x)`.
+* {forward}`TauCeti.hasFDerivAt_normalizedAdaptedLocalAddition_zero`: where $`J_q` is invertible,
+  $`v \mapsto A(q, v)` has derivative the identity at $`0`.
+* {forward}`TauCeti.normalizedAdaptedLocalAddition_of_retract`: at a point $`f(x)` of the
+  submanifold, $`J_{f x}` is the identity and $`A(f x, \cdot) = B(f x, \cdot)`, so $`A` is adapted
+  to the submanifold in the same sense
+  ({forward}`TauCeti.eventually_normalizedAdaptedLocalAddition_mem_image_iff`).
+* {forward}`TauCeti.exists_isOpen_contDiffOn_adaptedLocalAddition`: when $`f` is a $`C^{n + 1}`
+  immersion and $`r` is $`C^n` on an open set $`T` containing its image, $`B` is jointly $`C^n` on
+  an open set containing {forward_lean}`T ×ˢ {0}`.
+* {forward}`TauCeti.exists_localAddition_eventuallyEq_normalizedAdaptedLocalAddition`: for a compact
+  submanifold, there is a local addition $`A'` on $`V`, equal to $`A` near the submanifold and to
+  $`q + v` outside a compact set, for which $`(q, v) \mapsto (q, A'(q, v))` is a diffeomorphism from
+  $`\operatorname{univ} \times \operatorname{ball}(0, \varepsilon)` onto an open neighbourhood of
+  the diagonal. This combines the normalization of
+  {module}`TauCeti.Analysis.Calculus.FDeriv.NormalizeAtZero`, $`J_q` being invertible near the
   submanifold, with the local-addition theorems of
-  `TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.LocalAddition`.
+  {module}`TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.LocalAddition`.
 
 Here the retraction is only required near the points considered: a smooth local retraction with
 normal displacement exists near every point of an immersion
-(`TauCeti.exists_contMDiffOn_normalRetraction`), and normal addition is injective on a tube near
-every point (`TauCeti.exists_injOn_isOpen_image_normalTube`). For a compact embedded submanifold,
-the nearest-point retraction `TauCeti.exists_contMDiffOn_nearestPoint_retraction_of_injective` is
-smooth with normal displacement on a whole tube.
+({name (scope := "TauCeti.Geometry.Manifold.TubularNeighborhood.LocalInverse")}`TauCeti.exists_contMDiffOn_normalRetraction`),
+and normal addition is injective on a tube near every point
+({name}`TauCeti.exists_injOn_isOpen_image_normalTube`). For a compact embedded submanifold, the
+nearest-point retraction
+{name (scope := "TauCeti.Geometry.Manifold.TubularNeighborhood.NearestPoint")}`TauCeti.exists_contMDiffOn_nearestPoint_retraction_of_injective`
+is smooth with normal displacement on a whole tube.
 
 ## References
 
-* A. Kriegl and P. W. Michor, *The Convenient Setting of Global Analysis*, Mathematical Surveys
+* A. Kriegl and P. W. Michor, _The Convenient Setting of Global Analysis_, Mathematical Surveys
   and Monographs 53, American Mathematical Society, 1997, Section 42.4 (local additions and the
   charts they give on spaces of maps).
 -/
@@ -100,10 +109,10 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {n : WithTop ℕ∞} {f : M → V} {r : V → M}
 
 variable (I) in
-/-- The **adapted local addition** for the submanifold `f` and a retraction `r` onto it:
-`B(q, v) = f y' + P_N(y') (q - f y + P_N(y) v)`, where `y = r q`, `y' = r (f y + P_T(y) v)`, and
-`P_N`, `P_T` are the orthogonal projections onto the normal space of `f` and onto its orthogonal
-complement, the tangent space. It is the candidate for a local addition adapted to the
+/-- The *adapted local addition* for the submanifold {lean}`f` and a retraction {lean}`r` onto it:
+$`B(q, v) = f y' + P_N(y') (q - f y + P_N(y) v)`, where $`y = r(q)`, $`y' = r (f y + P_T(y) v)`, and
+$`P_N`, $`P_T` are the orthogonal projections onto the normal space of {lean}`f` and onto its
+orthogonal complement, the tangent space. It is the candidate for a local addition adapted to the
 submanifold; the local-addition property itself (a diffeomorphism onto a neighbourhood of the
 diagonal after normalization) is not established here. -/
 def adaptedLocalAddition (f : M → V) (r : V → M) (q v : V) : V :=
@@ -120,15 +129,15 @@ theorem adaptedLocalAddition_apply (q v : V) :
           (q - f (r q) + (normalSubspace I f (r q)).starProjection v) :=
   (rfl)
 
-/-- The adapted local addition of the zero vector is the identity, at every point `q` such that `r`
-fixes the base point `r q` (`r (f (r q)) = r q`) and whose normal displacement from the
-submanifold is normal there. -/
+/-- The adapted local addition of the zero vector is the identity, at every point {lean}`q` such
+that {lean}`r` fixes the base point {lean}`r q` ({lean}`r (f (r q)) = r q`) and whose normal
+displacement from the submanifold is normal there. -/
 theorem adaptedLocalAddition_zero {q : V} (hrq : r (f (r q)) = r q)
     (hq : q - f (r q) ∈ normalSubspace I f (r q)) : adaptedLocalAddition I f r q 0 = q := by
   simp [adaptedLocalAddition, hrq, Submodule.starProjection_eq_self_iff.mpr hq]
 
-/-- At a point `f x` of the submanifold fixed by the retraction, the adapted local addition is
-`B(f x, v) = f y' + P_N(y') (P_N(x) v)`, where `y' = r (f x + P_T(x) v)`. -/
+/-- At a point {lean}`f x` of the submanifold fixed by the retraction, the adapted local addition is
+$`B(f x, v) = f y' + P_N(y') (P_N(x) v)`, where $`y' = r (f x + P_T(x) v)`. -/
 theorem adaptedLocalAddition_apply_of_retract {x : M} (hrx : r (f x) = x) (v : V) :
     adaptedLocalAddition I f r (f x) v =
       f (r (f x + (normalSubspace I f x)ᗮ.starProjection v)) +
@@ -136,9 +145,9 @@ theorem adaptedLocalAddition_apply_of_retract {x : M} (hrx : r (f x) = x) (v : V
           ((normalSubspace I f x).starProjection v) := by
   rw [adaptedLocalAddition_apply, hrx, sub_self, zero_add]
 
-/-- Along a tangent vector `v` at a point `f x` of the submanifold, the adapted local addition is
-the retraction of the straight addition: `B(f x, v) = f (r (f x + v))`. In particular it lies on
-the submanifold. -/
+/-- Along a tangent vector {lean}`v` at a point {lean}`f x` of the submanifold, the adapted local
+addition is the retraction of the straight addition: $`B(f(x), v) = f(r(f(x) + v))`. In particular
+it lies on the submanifold. -/
 theorem adaptedLocalAddition_of_mem_orthogonal {x : M} (hrx : r (f x) = x) {v : V}
     (hv : v ∈ (normalSubspace I f x)ᗮ) :
     adaptedLocalAddition I f r (f x) v = f (r (f x + v)) := by
@@ -148,10 +157,11 @@ theorem adaptedLocalAddition_of_mem_orthogonal {x : M} (hrx : r (f x) = x) {v : 
     Submodule.starProjection_eq_self_iff.mpr hv]
 
 variable (I) in
-/-- The **normalized adapted local addition** `A(q, v) = B(q, J_q⁻¹ v)`, where `B` is the adapted
-local addition `TauCeti.adaptedLocalAddition` and `J_q` is the derivative of `v ↦ B(q, v)` at `0`.
-Where `J_q` is invertible, `v ↦ A(q, v)` has derivative the identity at `0`; at the points of the
-submanifold `J_q` is already the identity, and `A` agrees with `B` there. -/
+/-- The *normalized adapted local addition* $`A(q, v) = B(q, J_q^{-1} v)`, where $`B` is the adapted
+local addition {name}`TauCeti.adaptedLocalAddition` and $`J_q` is the derivative of
+$`v \mapsto B(q, v)` at $`0`. Where $`J_q` is invertible, $`v \mapsto A(q, v)` has derivative the
+identity at $`0`; at the points of the submanifold $`J_q` is already the identity, and $`A` agrees
+with $`B` there. -/
 def normalizedAdaptedLocalAddition (f : M → V) (r : V → M) (q v : V) : V :=
   adaptedLocalAddition I f r q ((fderiv ℝ (adaptedLocalAddition I f r q) 0).inverse v)
 
@@ -161,16 +171,16 @@ theorem normalizedAdaptedLocalAddition_apply (q v : V) :
       adaptedLocalAddition I f r q ((fderiv ℝ (adaptedLocalAddition I f r q) 0).inverse v) :=
   (rfl)
 
-/-- The normalized adapted local addition of the zero vector is the identity, at every point `q`
-such that `r` fixes the base point `r q` and whose normal displacement from the submanifold is
-normal there. -/
+/-- The normalized adapted local addition of the zero vector is the identity, at every point
+{lean}`q` such that {lean}`r` fixes the base point {lean}`r q` and whose normal displacement from
+the submanifold is normal there. -/
 theorem normalizedAdaptedLocalAddition_zero {q : V} (hrq : r (f (r q)) = r q)
     (hq : q - f (r q) ∈ normalSubspace I f (r q)) :
     normalizedAdaptedLocalAddition I f r q 0 = q := by
   rw [normalizedAdaptedLocalAddition_apply, map_zero, adaptedLocalAddition_zero hrq hq]
 
-/-- Where the derivative `J_q` of `v ↦ B(q, v)` at `0` is invertible, the normalized adapted local
-addition `v ↦ A(q, v)` has derivative the identity at `0`. -/
+/-- Where the derivative $`J_q` of $`v \mapsto B(q, v)` at $`0` is invertible, the normalized
+adapted local addition $`v \mapsto A(q, v)` has derivative the identity at $`0`. -/
 theorem hasFDerivAt_normalizedAdaptedLocalAddition_zero {q : V}
     (h : (fderiv ℝ (adaptedLocalAddition I f r q) 0).IsInvertible) :
     HasFDerivAt (normalizedAdaptedLocalAddition I f r q) (ContinuousLinearMap.id ℝ V) 0 :=
@@ -180,9 +190,10 @@ section Smooth
 
 variable [I.Boundaryless]
 
-/-- The adapted local addition is jointly `C^n` at `(q, v)` when `f` is a `C^(n + 1)` immersion
-and `r` is `C^n` at `q` and at the moved base point `f (r q) + P_T(r q) v`, the smoothness and
-immersion conditions on `f` being needed only at the images of these two points under `r`. -/
+/-- The adapted local addition is jointly $`C^n` at $`(q, v)` when {lean}`f` is a $`C^{n + 1}`
+immersion and {lean}`r` is $`C^n` at {lean}`q` and at the moved base point $`f(r(q)) + P_T(r(q)) v`,
+the smoothness and immersion conditions on {lean}`f` being needed only at the images of these two
+points under {lean}`r`. -/
 theorem contDiffAt_adaptedLocalAddition [IsManifold I (n + 1) M] {q v : V}
     (hfq : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f (r q))
     (hfw : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f
@@ -208,7 +219,7 @@ theorem contDiffAt_adaptedLocalAddition [IsManifold I (n + 1) M] {q v : V}
       ((contDiffAt_fst.sub ((hg hfq hrq).comp (q, v) contDiffAt_fst)).add
         ((hNq.comp (q, v) contDiffAt_fst).clm_apply contDiffAt_snd)))
 
-/-- At a point `f x` of the submanifold, the derivative in the vector variable of the adapted
+/-- At a point {lean}`f x` of the submanifold, the derivative in the vector variable of the adapted
 local addition at the zero vector is the identity. -/
 theorem hasFDerivAt_adaptedLocalAddition [IsManifold I (n + 1) M]
     {x : M} (hf : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f x) (hn : 1 ≤ n)
@@ -241,10 +252,10 @@ theorem hasFDerivAt_adaptedLocalAddition [IsManifold I (n + 1) M]
     add_comm]
   exact Submodule.starProjection_add_starProjection_orthogonal h
 
-/-- Let normal addition `(y, ν) ↦ f y + ν` be injective on the normal vectors of length less than
-`δ` at the points of a neighbourhood `W` of `x`. Then, for every small enough vector `v`, the
-adapted local addition `B(f x, v)` lies in `f '' W` exactly when `v` is tangent to the submanifold
-at `f x`, that is, orthogonal to its normal space. -/
+/-- Let normal addition $`(y, \nu) \mapsto f y + \nu` be injective on the normal vectors of length
+less than {lean}`δ` at the points of a neighbourhood {lean}`W` of {lean}`x`. Then, for every small
+enough vector $`v`, the adapted local addition $`B(f(x), v)` lies in $`f '' W` exactly when $`v` is
+tangent to the submanifold at {lean}`f x`, that is, orthogonal to its normal space. -/
 theorem eventually_adaptedLocalAddition_mem_image_iff [IsManifold I (n + 1) M]
     {x : M} (hf : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f x)
     (himm : Injective (mfderiv I 𝓘(ℝ, V) f x)) (hr : ContMDiffAt 𝓘(ℝ, V) I n r (f x))
@@ -295,8 +306,8 @@ theorem eventually_adaptedLocalAddition_mem_image_iff [IsManifold I (n + 1) M]
   · intro hPv
     exact ⟨r (f x + T v), hvW, by rw [hPv, map_zero, add_zero]⟩
 
-/-- At a point `f x` of the submanifold, the normalized adapted local addition is the adapted
-local addition, since there the derivative of `v ↦ B(f x, v)` at `0` is the identity. -/
+/-- At a point {lean}`f x` of the submanifold, the normalized adapted local addition is the adapted
+local addition, since there the derivative of $`v \mapsto B(f x, v)` at $`0` is the identity. -/
 theorem normalizedAdaptedLocalAddition_of_retract [IsManifold I (n + 1) M]
     {x : M} (hf : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f x) (hn : 1 ≤ n)
     (himm : Injective (mfderiv I 𝓘(ℝ, V) f x)) (hr : ContMDiffAt 𝓘(ℝ, V) I n r (f x))
@@ -308,9 +319,10 @@ theorem normalizedAdaptedLocalAddition_of_retract [IsManifold I (n + 1) M]
     (hasFDerivAt_adaptedLocalAddition hf hn himm hr hrx hnormal).fderiv,
     ContinuousLinearMap.inverse_id, ContinuousLinearMap.id_apply]
 
-/-- **The normalized adapted local addition is adapted to the submanifold.** In the setting of
-`TauCeti.eventually_adaptedLocalAddition_mem_image_iff`, for every small enough vector `v`, the
-point `A(f x, v)` lies in `f '' W` exactly when `v` is tangent to the submanifold at `f x`. -/
+/-- *The normalized adapted local addition is adapted to the submanifold.* In the setting of
+{name}`TauCeti.eventually_adaptedLocalAddition_mem_image_iff`, for every small enough vector $`v`,
+the point $`A(f(x), v)` lies in $`f '' W` exactly when $`v` is tangent to the submanifold at
+{lean}`f x`. -/
 theorem eventually_normalizedAdaptedLocalAddition_mem_image_iff [IsManifold I (n + 1) M]
     {x : M} (hf : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f x) (hn : 1 ≤ n)
     (himm : Injective (mfderiv I 𝓘(ℝ, V) f x)) (hr : ContMDiffAt 𝓘(ℝ, V) I n r (f x))
@@ -323,9 +335,9 @@ theorem eventually_normalizedAdaptedLocalAddition_mem_image_iff [IsManifold I (n
   rw [normalizedAdaptedLocalAddition_of_retract hf hn himm hr hrx hnormal]
   exact eventually_adaptedLocalAddition_mem_image_iff hf himm hr hrx hW hδ hinj
 
-/-- If `f` is a `C^(n + 1)` immersion and the retraction `r` is `C^n` on an open set `T`
-containing the image of `f`, then the adapted local addition is jointly `C^n` on an open set
-containing every `(q, 0)` with `q ∈ T`. -/
+/-- If {lean}`f` is a $`C^{n + 1}` immersion and the retraction {lean}`r` is $`C^n` on an open set
+{lean}`T` containing the image of {lean}`f`, then the adapted local addition is jointly $`C^n` on an
+open set containing every $`(q, 0)` with $`q \in T`. -/
 theorem exists_isOpen_contDiffOn_adaptedLocalAddition [IsManifold I (n + 1) M]
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f) (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))
     {T : Set V} (hT : IsOpen T) (hfT : range f ⊆ T) (hr : ContMDiffOn 𝓘(ℝ, V) I n r T) :
@@ -345,17 +357,20 @@ theorem exists_isOpen_contDiffOn_adaptedLocalAddition [IsManifold I (n + 1) M]
   exact (contDiffAt_adaptedLocalAddition (hf _) (hf _) (himm _) (himm _) (hrT _ hp.1.1)
     (hrT _ hp.2)).contDiffWithinAt
 
-/-- **The normalized adapted local addition of a compact submanifold is a local addition.** Let
-`f` be a `C^(n + 2)` immersion of a compact boundaryless manifold, `1 ≤ n ≤ ∞`, and let `r` be a
-`C^(n + 1)` retraction onto it with normal displacement on an open set `T` containing its image.
-Then there are `A` and `ε > 0` such that `A` is a local addition on all of `V`: it is jointly `C^n`
-on `univ ×ˢ ball 0 ε`, `A q 0 = q` and `v ↦ A q v` has derivative the identity at `0` for every
-`q`, and `(q, v) ↦ (q, A q v)` is injective and a `C^n` local diffeomorphism on `univ ×ˢ ball 0 ε`,
-hence a diffeomorphism onto an open neighbourhood of the diagonal. Near the image of `f` it is the
-normalized adapted local addition, and outside a compact set it is `(q, v) ↦ q + v`.
+/-- *The normalized adapted local addition of a compact submanifold is a local addition.* Let
+{lean}`f` be a $`C^{n + 2}` immersion of a compact boundaryless manifold, $`1 \le n \le \infty`, and
+let {lean}`r` be a $`C^{n + 1}` retraction onto it with normal displacement on an open set {lean}`T`
+containing its image. Then there are $`A` and $`\varepsilon > 0` such that $`A` is a local addition
+on all of {lean}`V`: it is jointly $`C^n` on
+$`\operatorname{univ} \times \operatorname{ball}(0, \varepsilon)`, $`A(q, 0) = q` and
+$`v \mapsto A q v` has derivative the identity at $`0` for every $`q`, and
+$`(q, v) \mapsto (q, A q v)` is injective and a $`C^n` local diffeomorphism on
+$`\operatorname{univ} \times \operatorname{ball}(0, \varepsilon)`, hence a diffeomorphism onto an
+open neighbourhood of the diagonal. Near the image of {lean}`f` it is the normalized adapted local
+addition, and outside a compact set it is $`(q, v) \mapsto q + v`.
 
-So, by `TauCeti.eventually_normalizedAdaptedLocalAddition_mem_image_iff`, at the points of the
-submanifold `A` stays on the submanifold exactly along tangent vectors. -/
+So, by {name}`TauCeti.eventually_normalizedAdaptedLocalAddition_mem_image_iff`, at the points of the
+submanifold $`A` stays on the submanifold exactly along tangent vectors. -/
 theorem exists_localAddition_eventuallyEq_normalizedAdaptedLocalAddition [CompactSpace M]
     [FiniteDimensional ℝ V] [IsManifold I (n + 1 + 1) M]
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1 + 1) f) (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))

@@ -10,52 +10,61 @@ import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant derivative of a field of bilinear forms
 
-Let `∇` be a covariant derivative on a vector bundle `V` and let `b` be a field of continuous
-bilinear forms on the fibres of `V`. The covariant derivative of `b` is the tensor
+Let $`\nabla` be a covariant derivative on a vector bundle $`V` and let $`b` be a field of
+continuous bilinear forms on the fibres of $`V`. The covariant derivative of $`b` is the tensor
 
-`(∇_X b)(σ, τ) = X (b(σ, τ)) - b(∇_X σ, τ) - b(σ, ∇_X τ)`.
+$`(\nabla_X b)(\sigma, \tau) = X(b(\sigma, \tau)) - b(\nabla_X \sigma, \tau) - b(\sigma, \nabla_X \tau)`.
 
 This file constructs it as a continuous trilinear map on each fibre, by the tensoriality criterion
-`TensorialAt.mkHom₂`, whenever `b` pairs sections differentiable at the base point to a function
-differentiable there. No symmetry, nondegeneracy or positivity of `b` is assumed: besides metrics
-of any signature, this applies to the parameter derivative `h = ∂ₜ gₜ` of a family of metrics,
-whose covariant derivative appears in the first variation of the Levi-Civita connection.
+{name}`TensorialAt.mkHom₂`, whenever $`b` pairs sections differentiable at the base point to a
+function differentiable there. No symmetry, nondegeneracy or positivity of $`b` is assumed: besides
+metrics of any signature, this applies to the parameter derivative $`h = \partial_t g_t` of a family
+of metrics, whose covariant derivative appears in the first variation of the Levi-Civita connection.
 
 For the inner product of a Riemannian bundle the tensor is Mathlib's
-`CovariantDerivative.derivMetricTensor`, whose vanishing defines metric compatibility.
+{name}`CovariantDerivative.derivMetricTensor`, whose vanishing defines metric compatibility.
 
 ## Main definitions and results
 
-* `CovariantDerivative.derivBilinearTensor`: the covariant derivative `∇b` of a field of
-  bilinear forms `b`, as a map `V x →L[ℝ] V x →L[ℝ] (T_x M →L[ℝ] ℝ)`.
-* `CovariantDerivative.derivBilinearTensor_apply`: its value on differentiable sections.
-* `CovariantDerivative.derivBilinearTensor_congr`: `∇b` at a point depends only on the connection on
-  sections differentiable there.
-* `CovariantDerivative.derivBilinearTensor_eq_zero_iff`: `∇b` vanishes exactly when `∇` satisfies
-  the product rule `v (b(σ, τ)) = b(∇_v σ, τ) + b(σ, ∇_v τ)`.
-* `CovariantDerivative.derivBilinearTensor_apply_eq_smul_swap`: if `b(v, w) = c b(w, v)` for a
-  constant `c`, then `∇b` has the same property. In particular `∇b` is symmetric, respectively
-  skew-symmetric, when `b` is (`CovariantDerivative.derivBilinearTensor_apply_comm`,
-  `CovariantDerivative.derivBilinearTensor_apply_anticomm`).
-* `CovariantDerivative.derivBilinearTensor_apply_sub_derivBilinearTensor_apply`: changing the
-  connection changes `∇b` by `-b(Δ ·, ·) - b(·, Δ ·)`, for the difference tensor `Δ`.
-* `CovariantDerivative.contMDiff_derivBilinearTensor_apply`: for a `C^n` connection, a `C^(n + 1)`
-  field `b`, `C^(n + 1)` sections and a `C^n` vector field, `(∇_X b)(σ, τ)` is a `C^n` function.
-* `CovariantDerivative.derivBilinearTensor_eq_derivMetricTensor`: for the inner product of a
-  Riemannian bundle, `∇b` is `CovariantDerivative.derivMetricTensor`.
-* `CovariantDerivative.IsMetricCompatible.derivBilinearTensor_eq_zero_of_eq_mul_inner`: for a
-  metric-compatible connection, `∇b = 0` when `b` is a constant multiple of the inner product.
+* {forward}`CovariantDerivative.derivBilinearTensor`: the covariant derivative $`\nabla b` of a
+  field of bilinear forms $`b`, as a continuous linear map
+  $`V_x \to_{L[\mathbb{R}]} V_x \to_{L[\mathbb{R}]} (T_x M \to_{L[\mathbb{R}]} \mathbb{R})`.
+* {forward}`CovariantDerivative.derivBilinearTensor_apply`: its value on differentiable sections.
+* {forward}`CovariantDerivative.derivBilinearTensor_congr`: $`\nabla b` at a point depends only on
+  the connection on sections differentiable there.
+* {forward}`CovariantDerivative.derivBilinearTensor_eq_zero_iff`: $`\nabla b` vanishes exactly when
+  $`\nabla` satisfies the product rule
+  $`v(b(\sigma, \tau)) = b(\nabla_v \sigma, \tau) + b(\sigma, \nabla_v \tau)`.
+* {forward}`CovariantDerivative.derivBilinearTensor_apply_eq_smul_swap`: if $`b(v, w) = c\, b(w, v)`
+  for a constant $`c`, then $`\nabla b` has the same property. In particular $`\nabla b` is
+  symmetric, respectively skew-symmetric, when $`b` is
+  ({forward}`CovariantDerivative.derivBilinearTensor_apply_comm`,
+  {forward}`CovariantDerivative.derivBilinearTensor_apply_anticomm`).
+* {forward}`CovariantDerivative.derivBilinearTensor_apply_sub_derivBilinearTensor_apply`: changing
+  the connection changes $`\nabla b` by $`-b(\Delta \cdot, \cdot) - b(\cdot, \Delta \cdot)`, for the
+  difference tensor $`\Delta`.
+* {forward}`CovariantDerivative.contMDiff_derivBilinearTensor_apply`: for a $`C^n` connection, a
+  $`C^{n + 1}` field $`b`, $`C^{n + 1}` sections and a $`C^n` vector field,
+  $`(\nabla_X b)(\sigma, \tau)` is a $`C^n` function.
+* {forward}`CovariantDerivative.derivBilinearTensor_eq_derivMetricTensor`: for the inner product of
+  a Riemannian bundle, $`\nabla b` is {name}`CovariantDerivative.derivMetricTensor`.
+* {forward}`CovariantDerivative.IsMetricCompatible.derivBilinearTensor_eq_zero_of_eq_mul_inner`: for
+  a metric-compatible connection, $`\nabla b = 0` when $`b` is a constant multiple of the inner
+  product.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Ch. 4:
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Ch. 4:
   covariant derivatives of tensor fields.
-* `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric`: the construction of
-  `CovariantDerivative.derivMetricTensor`, generalized here from the inner product to an
+* {module}`Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric`: the construction of
+  {name}`CovariantDerivative.derivMetricTensor`, generalized here from the inner product to an
   arbitrary differentiable field of bilinear forms.
 -/
 
@@ -82,8 +91,10 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   (cov : CovariantDerivative I F V)
   {b : (x : M) → V x →L[ℝ] V x →L[ℝ] ℝ} {σ τ : Π x : M, V x} {x : M}
 
-/-- The function `(σ, τ) ↦ X (b(σ, τ)) - b(∇_X σ, τ) - b(σ, ∇_X τ)` on sections, with values in
-the cotangent space at `x`; `CovariantDerivative.derivBilinearTensor` is the tensor it induces. -/
+/-- The function
+$`(\sigma, \tau) \mapsto X(b(\sigma, \tau)) - b(\nabla_X \sigma, \tau) - b(\sigma, \nabla_X \tau)`
+on sections, with values in the cotangent space at {lean}`x`;
+{forward}`CovariantDerivative.derivBilinearTensor` is the tensor it induces. -/
 private def derivBilinearTensorAux (b : (x : M) → V x →L[ℝ] V x →L[ℝ] ℝ)
     (σ τ : Π x : M, V x) (x : M) : TangentSpace I x →L[ℝ] ℝ :=
   -- Transfer normability from the model fibre, so that `ContinuousLinearMap.flip` applies.
@@ -144,14 +155,15 @@ private theorem tensorialAt_derivBilinearTensorAux_right
 variable [ContMDiffVectorBundle 1 F V I] [FiniteDimensional ℝ F]
 
 open scoped Classical in
-/-- The **covariant derivative of a field of bilinear forms** `b` at `x`: the tensor
-`(σ₀, τ₀, v) ↦ (∇_v b)(σ₀, τ₀)` determined by
+/-- The *covariant derivative of a field of bilinear forms* {lean}`b` at {lean}`x`: the tensor
+$`(\sigma_0, \tau_0, v) \mapsto (\nabla_v b)(\sigma_0, \tau_0)` determined by
 
-`(∇_X b)(σ, τ) = X (b(σ, τ)) - b(∇_X σ, τ) - b(σ, ∇_X τ)`
+$`(\nabla_X b)(\sigma, \tau) = X(b(\sigma, \tau)) - b(\nabla_X \sigma, \tau) - b(\sigma, \nabla_X \tau)`
 
-on sections `σ`, `τ` differentiable at `x`, by `CovariantDerivative.derivBilinearTensor_apply`.
-It is defined when `b` pairs sections differentiable at `x` to a function differentiable at `x`,
-and is zero otherwise. -/
+on sections $`\sigma`, $`\tau` differentiable at {lean}`x`, by
+{forward}`CovariantDerivative.derivBilinearTensor_apply`. It is defined when {lean}`b` pairs
+sections differentiable at {lean}`x` to a function differentiable at {lean}`x`, and is zero
+otherwise. -/
 def derivBilinearTensor (b : (x : M) → V x →L[ℝ] V x →L[ℝ] ℝ) (x : M) :
     V x →L[ℝ] V x →L[ℝ] (TangentSpace I x →L[ℝ] ℝ) :=
   if hb : ∀ ⦃σ τ : Π x : M, V x⦄, MDiffAt (T% σ) x → MDiffAt (T% τ) x →
@@ -161,8 +173,10 @@ def derivBilinearTensor (b : (x : M) → V x →L[ℝ] V x →L[ℝ] ℝ) (x : M
       (fun _ ↦ cov.tensorialAt_derivBilinearTensorAux_right hb)
   else 0
 
-/-- The covariant derivative of a field of bilinear forms `b`, evaluated on sections
-differentiable at `x`, is `(∇_v b)(σ, τ) = v (b(σ, τ)) - b(∇_v σ, τ) - b(σ, ∇_v τ)`. -/
+/-- The covariant derivative of a field of bilinear forms {lean}`b`, evaluated on sections
+differentiable at {lean}`x`, is
+$`(\nabla_v b)(\sigma, \tau) = v(b(\sigma, \tau)) - b(\nabla_v \sigma, \tau) - b(\sigma, \nabla_v \tau)`.
+-/
 theorem derivBilinearTensor_apply
     (hb : ∀ ⦃σ τ : Π x : M, V x⦄, MDiffAt (T% σ) x → MDiffAt (T% τ) x →
       MDiffAt (fun y ↦ b y (σ y) (τ y)) x)
@@ -173,16 +187,17 @@ theorem derivBilinearTensor_apply
   rw [derivBilinearTensor, dite_eq_left hb, TensorialAt.mkHom₂_apply _ _ hσ hτ,
     derivBilinearTensorAux_apply]
 
-/-- The covariant derivative of a field of bilinear forms `b` is zero at `x` when `b` does not pair
-sections differentiable at `x` to a function differentiable at `x`. -/
+/-- The covariant derivative of a field of bilinear forms {lean}`b` is zero at {lean}`x` when
+{lean}`b` does not pair sections differentiable at {lean}`x` to a function differentiable at
+{lean}`x`. -/
 theorem derivBilinearTensor_eq_zero_of_not
     (hb : ¬ ∀ ⦃σ τ : Π x : M, V x⦄, MDiffAt (T% σ) x → MDiffAt (T% τ) x →
       MDiffAt (fun y ↦ b y (σ y) (τ y)) x) :
     cov.derivBilinearTensor b x = 0 := by
   simp [derivBilinearTensor, hb]
 
-/-- The covariant derivative of a field of bilinear forms `b`, evaluated on arbitrary vectors in
-the fibre, through their extensions to sections by `FiberBundle.extend`. -/
+/-- The covariant derivative of a field of bilinear forms {lean}`b`, evaluated on arbitrary vectors
+in the fibre, through their extensions to sections by {name}`FiberBundle.extend`. -/
 theorem derivBilinearTensor_apply_eq_extend
     (hb : ∀ ⦃σ τ : Π x : M, V x⦄, MDiffAt (T% σ) x → MDiffAt (T% τ) x →
       MDiffAt (fun y ↦ b y (σ y) (τ y)) x)
@@ -193,8 +208,8 @@ theorem derivBilinearTensor_apply_eq_extend
   simpa using cov.derivBilinearTensor_apply hb (mdifferentiableAt_extend I F σ₀)
     (mdifferentiableAt_extend I F τ₀) v
 
-/-- The covariant derivative of a field of bilinear forms at `x` depends only on the values at `x`
-of the connection on sections differentiable there. -/
+/-- The covariant derivative of a field of bilinear forms at {lean}`x` depends only on the values at
+{lean}`x` of the connection on sections differentiable there. -/
 theorem derivBilinearTensor_congr {cov' : CovariantDerivative I F V}
     (h : ∀ ⦃σ : Π x : M, V x⦄, MDiffAt (T% σ) x → cov σ x = cov' σ x) :
     cov.derivBilinearTensor b x = cov'.derivBilinearTensor b x := by
@@ -205,8 +220,8 @@ theorem derivBilinearTensor_congr {cov' : CovariantDerivative I F V}
       h (mdifferentiableAt_extend I F σ₀), h (mdifferentiableAt_extend I F τ₀)]
   · rw [cov.derivBilinearTensor_eq_zero_of_not hb, cov'.derivBilinearTensor_eq_zero_of_not hb]
 
-/-- If a field of bilinear forms satisfies `b(v, w) = c b(w, v)` for a constant `c`, so does its
-covariant derivative in its two fibre arguments. -/
+/-- If a field of bilinear forms satisfies $`b(v, w) = c\, b(w, v)` for a constant {lean}`c`, so
+does its covariant derivative in its two fibre arguments. -/
 theorem derivBilinearTensor_apply_eq_smul_swap (c : ℝ) (h : ∀ y (v w : V y), b y v w = c * b y w v)
     (σ₀ τ₀ : V x) :
     cov.derivBilinearTensor b x σ₀ τ₀ = c • cov.derivBilinearTensor b x τ₀ σ₀ := by
@@ -240,10 +255,11 @@ theorem derivBilinearTensor_apply_anticomm (hskew : ∀ y (v w : V y), b y v w =
   ext v
   simp [cov.derivBilinearTensor_apply_eq_smul_swap (-1) (by simpa using hskew) σ₀ τ₀]
 
-/-- **Changing the connection changes `∇b` by the difference tensor.** For a field of bilinear
-forms `b` differentiable at `x`, replacing `∇'` by `∇` changes `(∇_v b)(σ₀, τ₀)` by
-`-b(Δ(σ₀, v), τ₀) - b(σ₀, Δ(τ₀, v))`, where `Δ` is the difference tensor
-`CovariantDerivative.difference` of the two connections. -/
+/-- *Changing the connection changes $`\nabla b` by the difference tensor.* For a field of bilinear
+forms {lean}`b` differentiable at {lean}`x`, replacing $`\nabla'` by $`\nabla` changes
+$`(\nabla_v b)(\sigma_0, \tau_0)` by
+$`-b(\Delta(\sigma_0, v), \tau_0) - b(\sigma_0, \Delta(\tau_0, v))`, where $`\Delta` is the
+difference tensor {name}`CovariantDerivative.difference` of the two connections. -/
 theorem derivBilinearTensor_apply_sub_derivBilinearTensor_apply
     (cov' : CovariantDerivative I F V)
     (hb : ∀ ⦃σ τ : Π x : M, V x⦄, MDiffAt (T% σ) x → MDiffAt (T% τ) x →
@@ -256,9 +272,10 @@ theorem derivBilinearTensor_apply_sub_derivBilinearTensor_apply
   simp only [sub_apply, map_sub]
   ring
 
-/-- The covariant derivative of a field of bilinear forms `b` vanishes everywhere exactly when `∇`
-satisfies the product rule `v (b(σ, τ)) = b(∇_v σ, τ) + b(σ, ∇_v τ)` for all sections `σ`, `τ`
-differentiable at the base point. -/
+/-- The covariant derivative of a field of bilinear forms {lean}`b` vanishes everywhere exactly when
+$`\nabla` satisfies the product rule
+$`v(b(\sigma, \tau)) = b(\nabla_v \sigma, \tau) + b(\sigma, \nabla_v \tau)` for all sections
+$`\sigma`, $`\tau` differentiable at the base point. -/
 theorem derivBilinearTensor_eq_zero_iff
     (hb : ∀ x ⦃σ τ : Π x : M, V x⦄, MDiffAt (T% σ) x → MDiffAt (T% τ) x →
       MDiffAt (fun y ↦ b y (σ y) (τ y)) x) :
@@ -277,8 +294,9 @@ theorem derivBilinearTensor_eq_zero_iff
       h (mdifferentiableAt_extend I F σ₀) (mdifferentiableAt_extend I F τ₀) v]
     simp
 
-/-- The pairing `y ↦ (∇_{X y} b)(σ y, τ y)` of the covariant derivative of a `C^(n + 1)` field of
-bilinear forms with `C^(n + 1)` sections and a `C^n` vector field, for a `C^n` connection, is `C^n`.
+/-- The pairing $`y \mapsto (\nabla_{X(y)} b)(\sigma(y), \tau(y))` of the covariant derivative of a
+$`C^{n + 1}` field of bilinear forms with $`C^{n + 1}` sections and a $`C^n` vector field, for a
+$`C^n` connection, is $`C^n`.
 -/
 theorem contMDiff_derivBilinearTensor_apply [IsManifold I 1 M] {n : ℕ∞ω}
     [ContMDiffCovariantDerivative cov n]
@@ -312,8 +330,8 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [IsContMDiffRiemannianBundle I 1 F V] [FiniteDimensional ℝ F]
   (cov : CovariantDerivative I F V) {b : (x : M) → V x →L[ℝ] V x →L[ℝ] ℝ}
 
-/-- For a field of bilinear forms given by the inner product of a `C¹` Riemannian bundle, the
-covariant derivative is Mathlib's `CovariantDerivative.derivMetricTensor`. -/
+/-- For a field of bilinear forms given by the inner product of a $`C^1` Riemannian bundle, the
+covariant derivative is Mathlib's {name}`CovariantDerivative.derivMetricTensor`. -/
 theorem derivBilinearTensor_eq_derivMetricTensor (hb : ∀ x (v w : V x), b x v w = inner ℝ v w) :
     cov.derivBilinearTensor b = cov.derivMetricTensor := by
   have hpair (σ τ : Π x : M, V x) :
@@ -324,7 +342,7 @@ theorem derivBilinearTensor_eq_derivMetricTensor (hb : ∀ x (v w : V x), b x v 
   rw [cov.derivBilinearTensor_apply_eq_extend (fun σ τ hσ hτ ↦ hpair σ τ ▸ hσ.inner_bundle hτ),
     derivMetricTensor_apply_eq_extend, hpair, hb, hb]
 
-/-- A covariant derivative on a `C¹` Riemannian bundle is compatible with the metric exactly when
+/-- A covariant derivative on a $`C^1` Riemannian bundle is compatible with the metric exactly when
 the covariant derivative of the inner product, viewed as a field of bilinear forms, vanishes. -/
 theorem isMetricCompatible_iff_derivBilinearTensor_eq_zero
     (hb : ∀ x (v w : V x), b x v w = inner ℝ v w) :
@@ -335,7 +353,7 @@ theorem isMetricCompatible_iff_derivBilinearTensor_eq_zero
 
 variable {cov} in
 /-- For a metric-compatible connection, the covariant derivative of a constant multiple
-`c ⟪·, ·⟫` of the inner product vanishes. -/
+$`c \langle \cdot, \cdot \rangle` of the inner product vanishes. -/
 theorem IsMetricCompatible.derivBilinearTensor_eq_zero_of_eq_mul_inner
     (hcov : cov.IsMetricCompatible) (c : ℝ) (hb : ∀ x (v w : V x), b x v w = c * inner ℝ v w)
     (x : M) : cov.derivBilinearTensor b x = 0 := by

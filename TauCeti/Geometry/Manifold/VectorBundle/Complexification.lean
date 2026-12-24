@@ -11,35 +11,41 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 public import TauCeti.Topology.VectorBundle.Complexification
 import TauCeti.Topology.VectorBundle.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C^n` complex vector bundles over real manifolds and complexification of `C^n` sections
+# $`C^n` complex vector bundles over real manifolds and complexification of $`C^n` sections
 
-Over a real charted space `(B, IB)`, fibrewise multiplication by `Complex.I` on a complex vector
-bundle `W : B → Type*` defines `TauCeti.smulIDiffeomorph` (specializing
-`TauCeti.vectorBundleScalarDiffeomorph`) and `TauCeti.contMDiff_smulIEquiv_bundle`.
+Over a real charted space $`(B, IB)`, fibrewise multiplication by {name}`Complex.I` on a complex
+vector bundle $`W : B \to \operatorname{Type}^*` defines {forward}`TauCeti.smulIDiffeomorph`
+(specializing {name}`TauCeti.vectorBundleScalarDiffeomorph`) and
+{forward}`TauCeti.contMDiff_smulIEquiv_bundle`.
 
-For any real `C^n` vector bundle `E : B → Type*` with model fibre `F` whose complexified fibres
-`ℂ ⊗[ℝ] E x` carry `TauCeti.IsComplexificationTopology (E x)`, we establish
-`TauCeti.instContMDiffVectorBundleComplexification` (without finite rank or `[IsManifold IB n B]`),
-`TauCeti.contMDiffWithinAt_complexification_totalSpace_iff`,
-`TauCeti.contMDiff_complexification_section_iff`, `TauCeti.tmulConjDiffeomorph`,
-`TauCeti.complexificationTotalSpaceDiffeomorphProd`, `ContMDiffSection.complexificationEquiv`,
-`ContMDiffSection.complexificationEquivProd`, and `ContMDiffSection.conjEquiv`.
+For any real $`C^n` vector bundle $`E : B \to \operatorname{Type}^*` with model fibre $`F` whose
+complexified fibres $`\mathbb{C} \otimes_{\mathbb{R}} E x` carry
+{name}`TauCeti.IsComplexificationTopology` for $`E x`, we establish
+{forward}`TauCeti.instContMDiffVectorBundleComplexification` (without finite rank or an
+{name}`IsManifold` instance for $`IB`, $`n` and $`B`),
+{forward}`TauCeti.contMDiffWithinAt_complexification_totalSpace_iff`,
+{forward}`TauCeti.contMDiff_complexification_section_iff`, {forward}`TauCeti.tmulConjDiffeomorph`,
+{forward}`TauCeti.complexificationTotalSpaceDiffeomorphProd`,
+{forward}`ContMDiffSection.complexificationEquiv`,
+{forward}`ContMDiffSection.complexificationEquivProd`, and {forward}`ContMDiffSection.conjEquiv`.
 The real sections identify with the existing native fixed-point submodule through
-`ContMDiffSection.realPointsConjEquiv`; real/imaginary pairs compute multiplication by `I` and
-conjugation without any extra smooth-bundle assumptions.
-A complex space of sections cut out by a condition on real and imaginary parts, `K = ℂ ⊗ S`, has
-complex dimension the real dimension of `S`
-(`ContMDiffSection.finrank_eq_finrank_of_forall_mem_iff`).
-The canonical complex-linear extension of any smooth real bundle map is smooth on the actual
-complexification total space (`TauCeti.contMDiff_liftBaseChangeComplex_totalSpace`), with no
-injectivity, maximality or finite-rank assumption.
+{forward}`ContMDiffSection.realPointsConjEquiv`; real/imaginary pairs compute multiplication by $`I`
+and conjugation without any extra smooth-bundle assumptions. A complex space of sections cut out by
+a condition on real and imaginary parts, $`K = \mathbb{C} \otimes S`, has complex dimension the real
+dimension of $`S` ({forward}`ContMDiffSection.finrank_eq_finrank_of_forall_mem_iff`). The canonical
+complex-linear extension of any smooth real bundle map is smooth on the actual complexification
+total space ({forward}`TauCeti.contMDiff_liftBaseChangeComplex_totalSpace`), with no injectivity,
+maximality or finite-rank assumption.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer (2005), §1.2 and §2.6.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer (2005), §1.2 and §2.6.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §10.
 -/
 
@@ -50,7 +56,7 @@ noncomputable section
 open Bundle FiberBundle Filter Function Set Topology
 open scoped Bundle ContDiff Manifold TensorProduct
 
-/-! ### Multiplication by `i` on complex vector bundles over real manifolds -/
+/-! ### Multiplication by $`i` on complex vector bundles over real manifolds -/
 
 namespace TauCeti
 
@@ -64,9 +70,9 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*} 
   [FiberBundle G W] [VectorBundle ℂ G W]
 
 variable (IB G n W) in
-/-- Fibrewise multiplication by `Complex.I` on a complex vector bundle over a real charted space as
-a `C^n` diffeomorphism of its total space, requiring neither finite rank nor `ContMDiffVectorBundle`
-nor fibrewise topological-group hypotheses. -/
+/-- Fibrewise multiplication by {name}`Complex.I` on a complex vector bundle over a real charted
+space as a $`C^n` diffeomorphism of its total space, requiring neither finite rank nor
+{name}`ContMDiffVectorBundle` nor fibrewise topological-group hypotheses. -/
 def smulIDiffeomorph : TotalSpace G W ≃ₘ^n⟮IB.prod 𝓘(ℝ, G), IB.prod 𝓘(ℝ, G)⟯ TotalSpace G W :=
   vectorBundleScalarDiffeomorph (fun _ ↦ Complex.I) contMDiff_const (fun _ ↦ Complex.I_ne_zero)
 
@@ -75,7 +81,7 @@ def smulIDiffeomorph : TotalSpace G W ≃ₘ^n⟮IB.prod 𝓘(ℝ, G), IB.prod �
   vectorBundleScalarDiffeomorph_apply _ _ _ p
 @[simp] theorem smulIDiffeomorph_symm_apply (p : TotalSpace G W) :
     (smulIDiffeomorph IB G n W).symm p = ⟨p.proj, -Complex.I • p.snd⟩ := by simp [smulIDiffeomorph]
-/-- Applying `smulIDiffeomorph` twice negates each fibre vector. -/
+/-- Applying {name}`smulIDiffeomorph` twice negates each fibre vector. -/
 theorem smulIDiffeomorph_smulIDiffeomorph_apply (p : TotalSpace G W) :
     smulIDiffeomorph IB G n W (smulIDiffeomorph IB G n W p) = ⟨p.proj, -p.snd⟩ := by
   rcases p with ⟨x, v⟩; simp [smul_smul]
@@ -87,14 +93,16 @@ variable [∀ x, Module ℝ (W x)] [∀ x, IsScalarTower ℝ ℂ (W x)] [∀ x, 
   [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul ℝ (W x)] [VectorBundle ℝ G W]
 
 omit [IsScalarTower ℝ ℂ G] in
-/-- Fibrewise multiplication by `Complex.I` is a `C^n` section of `fun x ↦ W x →L[ℝ] W x`. -/
+/-- Fibrewise multiplication by {name}`Complex.I` is a $`C^n` section of
+{lean}`fun x ↦ W x →L[ℝ] W x`. -/
 theorem contMDiff_smulIEquiv_bundle :
     ContMDiff IB (IB.prod 𝓘(ℝ, G →L[ℝ] G)) n (fun x ↦ TotalSpace.mk' (G →L[ℝ] G)
       (E := fun y ↦ W y →L[ℝ] W y) x (Complex.smulIEquiv (W x) : W x →L[ℝ] W x)) :=
   contMDiff_hom_bundle_of_inCoordinates_eq_const fun a _ hx _ ↦ inCoordinates_smulIEquiv a hx
 
 omit [IsScalarTower ℝ ℂ G] in
-/-- Fibrewise multiplication by `-Complex.I` is a `C^n` section of `fun x ↦ W x →L[ℝ] W x`. -/
+/-- Fibrewise multiplication by {lean}`-Complex.I` is a $`C^n` section of
+{lean}`fun x ↦ W x →L[ℝ] W x`. -/
 theorem contMDiff_smulIEquiv_symm_bundle :
     ContMDiff IB (IB.prod 𝓘(ℝ, G →L[ℝ] G)) n (fun x ↦ TotalSpace.mk' (G →L[ℝ] G)
       (E := fun y ↦ W y →L[ℝ] W y) x ((Complex.smulIEquiv (W x)).symm : W x →L[ℝ] W x)) :=
@@ -102,7 +110,7 @@ theorem contMDiff_smulIEquiv_symm_bundle :
 
 end SmulIBundle
 
-/-! ### Complexification of real `C^n` vector bundles -/
+/-! ### Complexification of real $`C^n` vector bundles -/
 
 section ComplexificationBundle
 
@@ -113,9 +121,9 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*} 
   [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
   [VectorBundle ℝ F E] [∀ x, TopologicalSpace (ℂ ⊗[ℝ] E x)] [∀ x, IsComplexificationTopology (E x)]
 
-/-- If `E` is a real `C^n` vector bundle over `(B, IB)`, then its complexification
-`fun x ↦ ℂ ⊗[ℝ] E x` is a `C^n` vector bundle with model fibre `Complexification F`. Neither
-`[IsManifold IB n B]` nor finite rank is needed. -/
+/-- If {lean}`E` is a real $`C^n` vector bundle over {lean}`(B, IB)`, then its complexification
+{lean}`fun x ↦ ℂ ⊗[ℝ] E x` is a $`C^n` vector bundle with model fibre {lean}`Complexification F`.
+Neither {lean}`[IsManifold IB n B]` nor finite rank is needed. -/
 instance instContMDiffVectorBundleComplexification [ContMDiffVectorBundle n F E IB] :
     ContMDiffVectorBundle n (Complexification F) (fun x ↦ ℂ ⊗[ℝ] E x) IB where
   contMDiffOn_coordChangeL := by
@@ -137,8 +145,9 @@ section RegularityCharacterization
 variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} [TopologicalSpace HM]
   {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- A map into the total space of `fun x ↦ ℂ ⊗[ℝ] E x` is `C^n` within `s` at `x₀` if and only if
-its fibrewise real and imaginary parts into `TotalSpace F E` are `C^n` within `s` at `x₀`. -/
+/-- A map into the total space of {lean}`fun x ↦ ℂ ⊗[ℝ] E x` is $`C^n` within {lean}`s` at
+{lean}`x₀` if and only if its fibrewise real and imaginary parts into {lean}`TotalSpace F E` are
+$`C^n` within {lean}`s` at {lean}`x₀`. -/
 theorem contMDiffWithinAt_complexification_totalSpace_iff
     {f : M → TotalSpace (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x} {s : Set M} {x₀ : M} :
     ContMDiffWithinAt IM (IB.prod 𝓘(ℝ, Complexification F)) n f s x₀ ↔
@@ -171,7 +180,7 @@ theorem contMDiffWithinAt_complexification_totalSpace_iff
         ext <;> simp [trivializationAt_complexification, Trivialization.linearMapAt_apply, hy])
       (by ext <;> simp [trivializationAt_complexification, Trivialization.linearMapAt_apply, hx₀])
 
-/-- Pointwise version of `contMDiffWithinAt_complexification_totalSpace_iff`. -/
+/-- Pointwise version of {name}`contMDiffWithinAt_complexification_totalSpace_iff`. -/
 theorem contMDiffAt_complexification_totalSpace_iff
     {f : M → TotalSpace (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x} {x₀ : M} :
     ContMDiffAt IM (IB.prod 𝓘(ℝ, Complexification F)) n f x₀ ↔
@@ -181,7 +190,7 @@ theorem contMDiffAt_complexification_totalSpace_iff
         (fun y ↦ (⟨(f y).proj, imaginaryPart (E (f y).proj) (f y).snd⟩ : TotalSpace F E)) x₀ := by
   simp_rw [← contMDiffWithinAt_univ, contMDiffWithinAt_complexification_totalSpace_iff]
 
-/-- Domain version of `contMDiffWithinAt_complexification_totalSpace_iff`. -/
+/-- Domain version of {name}`contMDiffWithinAt_complexification_totalSpace_iff`. -/
 theorem contMDiffOn_complexification_totalSpace_iff
     {f : M → TotalSpace (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x} {s : Set M} :
     ContMDiffOn IM (IB.prod 𝓘(ℝ, Complexification F)) n f s ↔
@@ -191,7 +200,7 @@ theorem contMDiffOn_complexification_totalSpace_iff
         (fun y ↦ (⟨(f y).proj, imaginaryPart (E (f y).proj) (f y).snd⟩ : TotalSpace F E)) s := by
   simp only [ContMDiffOn, contMDiffWithinAt_complexification_totalSpace_iff, forall_and]
 
-/-- Global version of `contMDiffWithinAt_complexification_totalSpace_iff`. -/
+/-- Global version of {name}`contMDiffWithinAt_complexification_totalSpace_iff`. -/
 theorem contMDiff_complexification_totalSpace_iff
     {f : M → TotalSpace (Complexification F) fun x ↦ ℂ ⊗[ℝ] E x} :
     ContMDiff IM (IB.prod 𝓘(ℝ, Complexification F)) n f ↔
@@ -201,8 +210,8 @@ theorem contMDiff_complexification_totalSpace_iff
         (fun y ↦ (⟨(f y).proj, imaginaryPart (E (f y).proj) (f y).snd⟩ : TotalSpace F E)) := by
   simp only [ContMDiff, contMDiffAt_complexification_totalSpace_iff, forall_and]
 
-/-- A section `s : ∀ x, ℂ ⊗[ℝ] E x` is `C^n` if and only if its real and imaginary parts are `C^n`
-sections of `E`. -/
+/-- A section {lean}`s : ∀ x, ℂ ⊗[ℝ] E x` is $`C^n` if and only if its real and imaginary parts are
+$`C^n` sections of {lean}`E`. -/
 theorem contMDiff_complexification_section_iff {s : ∀ x, ℂ ⊗[ℝ] E x} :
     ContMDiff IB (IB.prod 𝓘(ℝ, Complexification F)) n
         (fun x ↦ TotalSpace.mk' (Complexification F) x (s x)) ↔
@@ -213,9 +222,9 @@ theorem contMDiff_complexification_section_iff {s : ∀ x, ℂ ⊗[ℝ] E x} :
 end RegularityCharacterization
 
 variable (IB F n E) in
-/-- Fibrewise complex conjugation `z ⊗ₜ v ↦ conj z ⊗ₜ v` as an involutive `C^n` diffeomorphism of
-the total space of `fun x ↦ ℂ ⊗[ℝ] E x`, requiring neither `ContMDiffVectorBundle` nor finite rank
-nor fibrewise topological-group hypotheses. -/
+/-- Fibrewise complex conjugation $`z \otimes v \mapsto \operatorname{conj}(z) \otimes v` as an
+involutive $`C^n` diffeomorphism of the total space of {lean}`fun x ↦ ℂ ⊗[ℝ] E x`, requiring neither
+{name}`ContMDiffVectorBundle` nor finite rank nor fibrewise topological-group hypotheses. -/
 def tmulConjDiffeomorph :
     TotalSpace (Complexification F) (fun x ↦ ℂ ⊗[ℝ] E x) ≃ₘ^n⟮
       IB.prod 𝓘(ℝ, Complexification F), IB.prod 𝓘(ℝ, Complexification F)⟯
@@ -236,8 +245,8 @@ def tmulConjDiffeomorph :
     contMDiff_toFun := hcont, contMDiff_invFun := hcont }
 
 variable (IB F n E) in
-/-- The real/imaginary-part `C^n` diffeomorphism between the total space of `fun x ↦ ℂ ⊗[ℝ] E x`
-and the total space of `E ×ᵇ E`. -/
+/-- The real/imaginary-part $`C^n` diffeomorphism between the total space of
+{lean}`fun x ↦ ℂ ⊗[ℝ] E x` and the total space of {lean}`E ×ᵇ E`. -/
 def complexificationTotalSpaceDiffeomorphProd :
     TotalSpace (Complexification F) (fun x ↦ ℂ ⊗[ℝ] E x) ≃ₘ^n⟮
       IB.prod 𝓘(ℝ, Complexification F), IB.prod 𝓘(ℝ, F × F)⟯
@@ -308,35 +317,37 @@ theorem proj_complexificationTotalSpaceDiffeomorphProd
 
 variable [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℝ (E x)]
 
-/-- Fibrewise real part is a `C^n` section of `fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y`. -/
+/-- Fibrewise real part is a $`C^n` section of {lean}`fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y`. -/
 theorem contMDiff_realPartCLM_bundle :
     ContMDiff IB (IB.prod 𝓘(ℝ, Complexification F →L[ℝ] F)) n
       (fun x ↦ TotalSpace.mk' (Complexification F →L[ℝ] F)
         (E := fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y) x (realPartCLM (E x))) :=
   contMDiff_hom_bundle_of_inCoordinates_eq_const fun a _ _ hx ↦ inCoordinates_realPartCLM a hx
 
-/-- Fibrewise imaginary part is a `C^n` section of `fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y`. -/
+/-- Fibrewise imaginary part is a $`C^n` section of {lean}`fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y`. -/
 theorem contMDiff_imaginaryPartCLM_bundle :
     ContMDiff IB (IB.prod 𝓘(ℝ, Complexification F →L[ℝ] F)) n
       (fun x ↦ TotalSpace.mk' (Complexification F →L[ℝ] F)
         (E := fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] E y) x (imaginaryPartCLM (E x))) :=
   contMDiff_hom_bundle_of_inCoordinates_eq_const fun a _ _ hx ↦ inCoordinates_imaginaryPartCLM a hx
 
-/-- Real inclusion `v ↦ 1 ⊗ₜ v` is a `C^n` section of `fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
+/-- Real inclusion $`v \mapsto 1 \otimes v` is a $`C^n` section of
+{lean}`fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
 theorem contMDiff_oneTmulCLM_bundle :
     ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] Complexification F)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] Complexification F)
         (E := fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y) x (oneTmulCLM (E x))) :=
   contMDiff_hom_bundle_of_inCoordinates_eq_const fun a _ hx _ ↦ inCoordinates_oneTmulCLM a hx
 
-/-- Imaginary inclusion `v ↦ I ⊗ₜ v` is a `C^n` section of `fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
+/-- Imaginary inclusion $`v \mapsto I \otimes v` is a $`C^n` section of
+{lean}`fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
 theorem contMDiff_ITmulCLM_bundle :
     ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] Complexification F)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] Complexification F)
         (E := fun y ↦ E y →L[ℝ] ℂ ⊗[ℝ] E y) x (ITmulCLM (E x))) :=
   contMDiff_hom_bundle_of_inCoordinates_eq_const fun a _ hx _ ↦ inCoordinates_ITmulCLM a hx
 
-/-- Fibrewise conjugation is a `C^n` section of the real endomorphism bundle. -/
+/-- Fibrewise conjugation is a $`C^n` section of the real endomorphism bundle. -/
 theorem contMDiff_tmulConjCLM_bundle :
     ContMDiff IB (IB.prod 𝓘(ℝ, Complexification F →L[ℝ] Complexification F)) n
       (fun x ↦ TotalSpace.mk' (Complexification F →L[ℝ] Complexification F)
@@ -344,7 +355,8 @@ theorem contMDiff_tmulConjCLM_bundle :
   contMDiff_hom_bundle_of_inCoordinates_eq_const fun a _ hx _ ↦
     inCoordinates_tmulConjCLM a (by rwa [baseSet_trivializationAt_complexification] at hx)
 
-/-- `(realPart, imaginaryPart)` is a `C^n` section of `fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] (E ×ᵇ E) y`. -/
+/-- {lean}`(realPart, imaginaryPart)` is a $`C^n` section of
+{lean}`fun y ↦ ℂ ⊗[ℝ] E y →L[ℝ] (E ×ᵇ E) y`. -/
 theorem contMDiff_complexificationEquivProd_bundle :
     ContMDiff IB (IB.prod 𝓘(ℝ, Complexification F →L[ℝ] F × F)) n
       (fun x ↦ TotalSpace.mk' (Complexification F →L[ℝ] F × F)
@@ -354,7 +366,9 @@ theorem contMDiff_complexificationEquivProd_bundle :
     inCoordinates_complexificationEquivProd a
       (by rwa [baseSet_trivializationAt_complexification] at hx)
 
-/-- `(v, w) ↦ 1 ⊗ₜ v + I ⊗ₜ w` is a `C^n` section of `fun y ↦ (E ×ᵇ E) y →L[ℝ] ℂ ⊗[ℝ] E y`. -/
+/-- $`(v, w) \mapsto 1 \otimes v + I \otimes w` is a $`C^n` section of
+{lean}`fun y ↦ (E ×ᵇ E) y →L[ℝ] ℂ ⊗[ℝ] E y`.
+-/
 theorem contMDiff_complexificationEquivProd_symm_bundle :
     ContMDiff IB (IB.prod 𝓘(ℝ, (F × F) →L[ℝ] Complexification F)) n
       (fun x ↦ TotalSpace.mk' ((F × F) →L[ℝ] Complexification F)
@@ -368,7 +382,7 @@ end ComplexificationBundle
 
 end TauCeti
 
-/-! ### Global `C^n` sections of the complexified bundle -/
+/-! ### Global $`C^n` sections of the complexified bundle -/
 
 namespace ContMDiffSection
 
@@ -383,8 +397,8 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*} 
   [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
   [VectorBundle ℝ F E] [∀ x, TopologicalSpace (ℂ ⊗[ℝ] E x)] [∀ x, IsComplexificationTopology (E x)]
 
-/-- Fibrewise real part as an `ℝ`-linear map from `C^n` sections of `fun x ↦ ℂ ⊗[ℝ] E x` to `C^n`
-sections of `E`. -/
+/-- Fibrewise real part as an $`\mathbb{R}`-linear map from $`C^n` sections of
+{lean}`fun x ↦ ℂ ⊗[ℝ] E x` to $`C^n` sections of {lean}`E`. -/
 def realPartLinearMap :
     Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯ →ₗ[ℝ] Cₛ^n⟮IB; F, E⟯ where
   toFun σ := ⟨fun x ↦ realPart (E x) (σ x),
@@ -392,8 +406,8 @@ def realPartLinearMap :
   map_add' σ τ := ext fun x ↦ map_add (realPart (E x)) (σ x) (τ x)
   map_smul' r σ := ext fun x ↦ map_smul (realPart (E x)) r (σ x)
 
-/-- Fibrewise imaginary part as an `ℝ`-linear map from `C^n` sections of `fun x ↦ ℂ ⊗[ℝ] E x` to
-`C^n` sections of `E`. -/
+/-- Fibrewise imaginary part as an $`\mathbb{R}`-linear map from $`C^n` sections of
+{lean}`fun x ↦ ℂ ⊗[ℝ] E x` to $`C^n` sections of {lean}`E`. -/
 def imaginaryPartLinearMap :
     Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯ →ₗ[ℝ] Cₛ^n⟮IB; F, E⟯ where
   toFun σ := ⟨fun x ↦ imaginaryPart (E x) (σ x),
@@ -401,7 +415,8 @@ def imaginaryPartLinearMap :
   map_add' σ τ := ext fun x ↦ map_add (imaginaryPart (E x)) (σ x) (τ x)
   map_smul' r σ := ext fun x ↦ map_smul (imaginaryPart (E x)) r (σ x)
 
-/-- Real inclusion `s ↦ (x ↦ 1 ⊗ₜ s x)` as an `ℝ`-linear map on `C^n` sections. -/
+/-- Real inclusion $`s \mapsto (x \mapsto 1 \otimes s(x))` as an $`\mathbb{R}`-linear map on $`C^n`
+sections. -/
 def oneTmulLinearMap :
     Cₛ^n⟮IB; F, E⟯ →ₗ[ℝ] Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯ where
   toFun s := ⟨fun x ↦ 1 ⊗ₜ[ℝ] s x, (contMDiff_complexification_section_iff (F := F)).mpr
@@ -409,7 +424,8 @@ def oneTmulLinearMap :
   map_add' s t := ext fun x ↦ TensorProduct.tmul_add 1 (s x) (t x)
   map_smul' r s := ext fun x ↦ TensorProduct.tmul_smul r (1 : ℂ) (s x)
 
-/-- Imaginary inclusion `s ↦ (x ↦ I ⊗ₜ s x)` as an `ℝ`-linear map on `C^n` sections. -/
+/-- Imaginary inclusion $`s \mapsto (x \mapsto I \otimes s(x))` as an $`\mathbb{R}`-linear map on
+$`C^n` sections. -/
 def ITmulLinearMap :
     Cₛ^n⟮IB; F, E⟯ →ₗ[ℝ] Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯ where
   toFun s := ⟨fun x ↦ Complex.I ⊗ₜ[ℝ] s x, (contMDiff_complexification_section_iff (F := F)).mpr
@@ -450,8 +466,8 @@ theorem I_smul_oneTmulLinearMap (s : Cₛ^n⟮IB; F, E⟯) :
 
 end BasicSimp
 
-/-- Fibrewise complex conjugation `z ⊗ₜ v ↦ conj z ⊗ₜ v` as a conjugate-linear equivalence on
-`C^n` sections of `fun x ↦ ℂ ⊗[ℝ] E x`. -/
+/-- Fibrewise complex conjugation $`z \otimes v \mapsto \operatorname{conj}(z) \otimes v` as a
+conjugate-linear equivalence on $`C^n` sections of {lean}`fun x ↦ ℂ ⊗[ℝ] E x`. -/
 def conjEquiv :
     Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯ ≃ₗ⋆[ℂ]
       Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯ :=
@@ -468,8 +484,9 @@ def conjEquiv :
     left_inv σ := ext fun x ↦ tmulConj_tmulConj (E x) (σ x)
     right_inv σ := ext fun x ↦ tmulConj_tmulConj (E x) (σ x) }
 
-/-- Real-linear isomorphism between `C^n` sections of `fun x ↦ ℂ ⊗[ℝ] E x` and pairs of `C^n`
-sections of `E`, given by `(realPartLinearMap, imaginaryPartLinearMap)`. -/
+/-- Real-linear isomorphism between $`C^n` sections of {lean}`fun x ↦ ℂ ⊗[ℝ] E x` and pairs of
+$`C^n` sections of {lean}`E`, given by ({name}`realPartLinearMap`, {name}`imaginaryPartLinearMap`).
+-/
 def complexificationEquivProd :
     Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯ ≃ₗ[ℝ]
       Cₛ^n⟮IB; F, E⟯ × Cₛ^n⟮IB; F, E⟯ where
@@ -480,9 +497,10 @@ def complexificationEquivProd :
   left_inv σ := by simp
   right_inv := fun ⟨_, _⟩ ↦ Prod.ext (by simp) (by simp)
 
-/-- The canonical `ℂ`-linear isomorphism
-`ℂ ⊗[ℝ] Cₛ^n⟮IB; F, E⟯ ≃ₗ[ℂ] Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯` sending `z ⊗ₜ s`
-to `x ↦ z ⊗ₜ s x` and decomposing `σ` as `1 ⊗ₜ Re σ + I ⊗ₜ Im σ`. -/
+/-- The canonical $`\mathbb{C}`-linear isomorphism
+{lean}`ℂ ⊗[ℝ] Cₛ^n⟮IB; F, E⟯ ≃ₗ[ℂ] Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯` sending
+$`z \otimes s` to $`x \mapsto z \otimes s(x)` and decomposing $`\sigma` as
+$`1 \otimes \operatorname{Re}(\sigma) + I \otimes \operatorname{Im}(\sigma)`. -/
 def complexificationEquiv :
     ℂ ⊗[ℝ] Cₛ^n⟮IB; F, E⟯ ≃ₗ[ℂ] Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯ :=
   { (oneTmulLinearMap IB F n E).liftBaseChange ℂ with
@@ -550,7 +568,8 @@ theorem complexificationEquiv_tmul_eq_smul (z : ℂ) (s : Cₛ^n⟮IB; F, E⟯) 
       complexificationEquiv IB F n E (tmulConj Cₛ^n⟮IB; F, E⟯ u) := by
   obtain ⟨s, t, rfl⟩ := exists_one_tmul_add_I_tmul u; ext x; simp [TensorProduct.neg_tmul]
 
-/-- In real/imaginary coordinates, multiplication by `I` is the quarter-turn `(s, t) ↦ (-t, s)`. -/
+/-- In real/imaginary coordinates, multiplication by $`I` is the quarter-turn
+$`(s, t) \mapsto (-t, s)`. -/
 theorem complexificationEquivProd_I_smul
     (σ : Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯) :
     complexificationEquivProd IB F n E (Complex.I • σ) =
@@ -574,7 +593,7 @@ theorem imaginaryPartLinearMap_conjEquiv
       -imaginaryPartLinearMap IB F n E σ :=
   ext fun x ↦ by simp
 
-/-- The native conjugation acts on the real/imaginary pair by `(s, t) ↦ (s, -t)`. -/
+/-- The native conjugation acts on the real/imaginary pair by $`(s, t) \mapsto (s, -t)`. -/
 theorem complexificationEquivProd_conjEquiv
     (σ : Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯) :
     complexificationEquivProd IB F n E (conjEquiv IB F n E σ) =
@@ -599,7 +618,7 @@ theorem conjEquiv_eq_self_iff
     tmulConj_eq_self_iff_imaginaryPart_eq_zero, coe_zero, Pi.zero_apply]
 
 variable (IB F n E) in
-/-- Real sections are exactly the existing `realPoints` submodule of native conjugation on
+/-- Real sections are exactly the existing {name}`realPoints` submodule of native conjugation on
 complexified sections. Its inverse is the already defined real-part map. -/
 def realPointsConjEquiv : Cₛ^n⟮IB; F, E⟯ ≃ₗ[ℝ]
     realPoints (conjEquiv IB F n E).toLinearMap where
@@ -621,7 +640,7 @@ def realPointsConjEquiv : Cₛ^n⟮IB; F, E⟯ ≃ₗ[ℝ]
     simpa only [him, map_zero, add_zero] using
       oneTmulLinearMap_realPartLinearMap_add_ITmulLinearMap_imaginaryPartLinearMap σ.val
 
-/-- The fixed-point comparison includes a real section by `1 ⊗ₜ s`. -/
+/-- The fixed-point comparison includes a real section by {lean}`(1 : ℂ) ⊗ₜ[ℝ] s`. -/
 @[simp]
 theorem coe_realPointsConjEquiv_apply (s : Cₛ^n⟮IB; F, E⟯) :
     (realPointsConjEquiv IB F n E s : Cₛ^n⟮IB; Complexification F,
@@ -635,10 +654,10 @@ theorem realPointsConjEquiv_symm_apply
     (realPointsConjEquiv IB F n E).symm σ = realPartLinearMap IB F n E σ := by
   rfl
 
-/-- **The dimension of a complexified space of sections.** If a complex subspace `K` of the
-sections of `ℂ ⊗ E` consists exactly of the sections whose real and imaginary parts lie in a real
-subspace `S` of the sections of `E`, that is, `K = ℂ ⊗ S`, then the complex dimension of `K` is
-the real dimension of `S`. -/
+/-- *The dimension of a complexified space of sections.* If a complex subspace {lean}`K` of the
+sections of $`\mathbb{C} \otimes E` consists exactly of the sections whose real and imaginary parts
+lie in a real subspace {lean}`S` of the sections of {lean}`E`, that is, $`K = \mathbb{C} \otimes S`,
+then the complex dimension of {lean}`K` is the real dimension of {lean}`S`. -/
 theorem finrank_eq_finrank_of_forall_mem_iff
     {K : Submodule ℂ Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯}
     {S : Submodule ℝ Cₛ^n⟮IB; F, E⟯}

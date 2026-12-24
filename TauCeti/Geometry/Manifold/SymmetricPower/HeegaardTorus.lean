@@ -15,61 +15,73 @@ public import TauCeti.Topology.Sym.Pi
 import TauCeti.Data.Set.Pairwise
 import TauCeti.Geometry.Manifold.Complex.Orientation
 import TauCeti.Geometry.Manifold.SymmetricPower.TotallyReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heegaard tori are totally real embedded tori in the symmetric power, meeting transversally
 
-Let `α` be a Hausdorff complex curve, and let `γ₁, …, γₙ : S¹ → α` be embeddings of the circle
-`S¹ = AddCircle p` with pairwise disjoint images, such as the attaching circles `α₁, …, α_g` of a
-Heegaard diagram on a Riemann surface `Σ`. The product of the circles
+Let $`\alpha` be a Hausdorff complex curve, and let $`\gamma_1, \ldots, \gamma_n : S^1 \to \alpha`
+be embeddings of the circle $`S^1`, that is {name}`AddCircle` $`p` with pairwise disjoint images,
+such as the attaching circles $`\alpha_1, \ldots, \alpha_g` of a Heegaard diagram on a Riemann
+surface $`\Sigma`. The product of the circles
 
-`Γ : (S¹)ⁿ → Sym α n`, `(θ₁, …, θₙ) ↦ {γ₁(θ₁), …, γₙ(θₙ)}`
+$`\Gamma : (S^1)^n \to \operatorname{Sym} \alpha n`,
+$`(\theta_1, \ldots, \theta_n) \mapsto \{\gamma_1(\theta_1), \ldots, \gamma_n(\theta_n)\}`
 
-parametrizes the torus `T_α = α₁ × ⋯ × αₙ` in the symmetric power, the boundary condition of the
-holomorphic disks counted by Heegaard Floer homology; its image is
-`Sym.pi fun i => Set.range (γ i)` (`Sym.range_ofFn_map`). This file shows that `Γ` is a totally
-real embedding (`Sym.isTotallyRealEmbedding_ofFn_map`), of the same regularity `C^k`, `k ≥ 1`, as
-the circles, for the elementary-symmetric charts of `Sym α n` (`TauCeti.symChartedSpace`) and the
-almost complex structure of this complex manifold
-(`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold`). This is the form of a Lagrangian or
-totally real boundary condition used by the compactness and Fredholm theory of holomorphic curves.
+parametrizes the torus $`T_{\alpha} = \alpha_1 \times \cdots \times \alpha_n` in the symmetric
+power, the boundary condition of the holomorphic disks counted by Heegaard Floer homology; its image
+is {forward_lean}`Sym.pi fun i => Set.range ((γ : Fin n → AddCircle (p : ℝ) → α) i)`
+({name}`Sym.range_ofFn_map`). This file shows that $`\Gamma` is a totally real
+embedding ({forward}`Sym.isTotallyRealEmbedding_ofFn_map`), of the same regularity
+$`C^k`, $`k \ge 1`, as the circles, for the elementary-symmetric charts of
+$`\operatorname{Sym} \alpha n` ({name}`TauCeti.symChartedSpace`) and the almost complex structure of
+this complex manifold ({name}`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold`). This is the
+form of a Lagrangian or totally real boundary condition used by the compactness and Fredholm theory
+of holomorphic curves.
 
 The three ingredients are the following.
 
-* `Γ` is a closed embedding: the circles are compact, and since they are pairwise disjoint the
-  unordered tuple `{γ₁(θ₁), …, γₙ(θₙ)}` determines the angles (`Sym.isClosedEmbedding_ofFn_map`).
-* Read in a chart of `(S¹)ⁿ`, which lifts each angle to `ℝ`, and in an elementary-symmetric chart of
-  `Sym α n`, `Γ` is the product of the lifted curves `t ↦ γᵢ([t])`. Near a tuple of distinct points
-  the chart is an analytic function of the points, so `Γ` is as smooth as the curves
-  (`Sym.contMDiff_ofFn_map`, from `TauCeti.contDiffAt_symChartAt_ofFn`).
-* The derivative of `Γ` in these charts is a complex-linear injection applied to the diagonal map of
-  the nonzero velocities of the curves, so its range is maximal totally real
-  (`Sym.isMaximalTotallyRealMap_ofFn_map`, from
-  `TauCeti.isMaximalTotallyReal_range_fderiv_symChartAt_ofFn`).
+* $`\Gamma` is a closed embedding: the circles are compact, and since they are pairwise disjoint the
+  unordered tuple $`\{\gamma_1(\theta_1), \ldots, \gamma_n(\theta_n)\}` determines the angles
+  ({name}`Sym.isClosedEmbedding_ofFn_map`).
+* Read in a chart of $`(S^1)^n`, which lifts each angle to $`\mathbb{R}`, and in an
+  elementary-symmetric chart of $`\operatorname{Sym} \alpha n`, $`\Gamma` is the product of the
+  lifted curves $`t \mapsto \gamma_i([t])`. Near a tuple of distinct points the chart is an analytic
+  function of the points, so $`\Gamma` is as smooth as the curves
+  ({forward}`Sym.contMDiff_ofFn_map`, from {name}`TauCeti.contDiffAt_symChartAt_ofFn`).
+* The derivative of $`\Gamma` in these charts is a complex-linear injection applied to the diagonal
+  map of the nonzero velocities of the curves, so its range is maximal totally real
+  ({forward}`Sym.isMaximalTotallyRealMap_ofFn_map`, from
+  {name}`TauCeti.isMaximalTotallyReal_range_fderiv_symChartAt_ofFn`).
 
-A second family of circles `δ₁, …, δₙ`, such as the `β`-curves, gives a second torus `T_β`. Its
-points shared with `T_α` are the unordered tuples `{γ₁(x₁), …, γₙ(xₙ)} = {δ₁(y₁), …, δₙ(yₙ)}`, the
-generators of the Heegaard Floer complex. At such a point the tangent spaces of `T_α` and `T_β` are
-complementary, so that the two half-dimensional tori meet transversally, exactly when every point
-`γᵢ(xᵢ) = δⱼ(yⱼ)` of the tuple is a transverse intersection of `γᵢ` and `δⱼ`
-(`Sym.isCompl_range_mfderiv_ofFn_map_iff`, from
-`TauCeti.isCompl_range_fderiv_symChartAt_ofFn_iff`). The intersections of the tori used as the
+A second family of circles $`\delta_1, \ldots, \delta_n`, such as the $`\beta`-curves, gives a
+second torus $`T_{\beta}`. Its points shared with $`T_{\alpha}` are the unordered tuples
+$`\{\gamma_1(x_1), \ldots, \gamma_n(x_n)\} = \{\delta_1(y_1), \ldots, \delta_n(y_n)\}`, the
+generators of the Heegaard Floer complex. At such a point the tangent spaces of $`T_{\alpha}` and
+$`T_{\beta}` are complementary, so that the two half-dimensional tori meet transversally, exactly
+when every point $`\gamma_i(x_i) = \delta_j(y_j)` of the tuple is a transverse intersection of
+$`\gamma_i` and $`\delta_j` ({forward}`Sym.isCompl_range_mfderiv_ofFn_map_iff`, from
+{name}`TauCeti.isCompl_range_fderiv_symChartAt_ofFn_iff`). The intersections of the tori used as the
 ends of holomorphic strips are thus transverse as soon as the attaching curves are.
 
 ## Main results
 
-* `Sym.contMDiff_ofFn_map`: `Γ` is as smooth as the circles.
-* `Sym.isMaximalTotallyRealMap_ofFn_map`: the tangent spaces of `T_α` are maximal totally real.
-* `Sym.isTotallyRealEmbedding_ofFn_map`: `Γ` is a totally real embedding.
-* `Sym.isCompl_range_mfderiv_ofFn_map_iff`: two such tori meet transversally at a common point
-  exactly when the curves meet transversally at each point of the tuple.
+* {forward}`Sym.contMDiff_ofFn_map`: $`\Gamma` is as smooth as the circles.
+* {forward}`Sym.isMaximalTotallyRealMap_ofFn_map`: the tangent spaces of $`T_{\alpha}` are maximal
+  totally real.
+* {forward}`Sym.isTotallyRealEmbedding_ofFn_map`: $`\Gamma` is a totally real embedding.
+* {forward}`Sym.isCompl_range_mfderiv_ofFn_map_iff`: two such tori meet transversally at a common
+  point exactly when the curves meet transversally at each point of the tuple.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.2 (the tori `T_α` and `T_β` in
-  `Sym^g(Σ)` are totally real, and meet transversally when the attaching curves do).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.2 (the tori $`T_{\alpha}` and
+  $`T_{\beta}` in $`\operatorname{Sym}^g(\Sigma)` are totally real, and meet transversally when the
+  attaching curves do).
 -/
 
 public section
@@ -84,9 +96,9 @@ variable {α : Type*} [TopologicalSpace α] [ChartedSpace ℂ α]
 
 /-! ### Reading the torus and the curves in charts -/
 
-/-- In the chart of the torus `(S¹)ⁿ` at `x`, which lifts the angles to `ℝ`, and the
-elementary-symmetric chart at the image, a map `f` into the symmetric power reads as
-`u ↦ f ([u₁], …, [uₙ])`. -/
+/-- In the chart of the torus $`(S^1)^n` at {lean}`x`, which lifts the angles to $`\mathbb{R}`, and
+the elementary-symmetric chart at the image, a map {lean}`f` into the symmetric power reads as
+$`u \mapsto f ([u_1], \ldots, [u_n])`. -/
 private theorem writtenInExtChartAt_eventuallyEq [T2Space α] (x : Fin n → AddCircle p)
     (f : (Fin n → AddCircle p) → Sym α n) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
@@ -100,13 +112,14 @@ private theorem writtenInExtChartAt_eventuallyEq [T2Space α] (x : Fin n → Add
   simp
 
 omit [TopologicalSpace α] [ChartedSpace ℂ α] in
-/-- The lift of the angles of `x` by the chart of the torus at `x` returns the angles of `x`. -/
+/-- The lift of the angles of {lean}`x` by the chart of the torus at {lean}`x` returns the angles of
+{lean}`x`. -/
 private theorem coe_extChartAt_pi_self_apply (x : Fin n → AddCircle p) (i : Fin n) :
     ((extChartAt (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℝ)) x x i : ℝ) : AddCircle p) = x i := by
   simp only [extChartAt_pi_apply, AddCircle.coe_extChartAt_self]
 
-/-- At the lifts of the angles of `x`, the curves give the tuple at `x`, which lies in the source of
-its chart. -/
+/-- At the lifts of the angles of {lean}`x`, the curves give the tuple at {lean}`x`, which lies in
+the source of its chart. -/
 private theorem ofFn_apply_coe_extChartAt_pi_self_mem_source [T2Space α] (x : Fin n → AddCircle p) :
     (Sym.ofFn fun i =>
       γ i ((extChartAt (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℝ)) x x i : ℝ) : AddCircle p)) ∈
@@ -114,9 +127,9 @@ private theorem ofFn_apply_coe_extChartAt_pi_self_mem_source [T2Space α] (x : F
   simpa only [coe_extChartAt_pi_self_apply] using
     mem_symChartAt_source (K := ℂ) (Sym.ofFn fun i => γ i (x i))
 
-/-- At the lift of the angle of `x i`, the `i`-th curve composed with the quotient map `ℝ → S¹` is
-continuous, and read in the chart at its point, it has velocity the derivative of the curve at
-`x i` on the unit vector. -/
+/-- At the lift of the angle of {lean}`x i`, the {lean}`i`-th curve composed with the quotient map
+$`\mathbb{R} \to S^1` is continuous, and read in the chart at its point, it has velocity the
+derivative of the curve at {lean}`x i` on the unit vector. -/
 private theorem continuousAt_and_hasDerivAt_apply_coe_extChartAt_pi_self
     {x : Fin n → AddCircle p} (hγ : ∀ i, MDifferentiableAt 𝓘(ℝ) 𝓘(ℝ, ℂ) (γ i) (x i))
     (i : Fin n) :
@@ -138,9 +151,10 @@ private theorem continuousAt_and_hasDerivAt_apply_coe_extChartAt_pi_self
 
 variable [T2Space α] [IsManifold 𝓘(ℂ) 1 α]
 
-/-- The derivative of `(θᵢ)ᵢ ↦ {γ₁(θ₁), …, γₙ(θₙ)}` at `x` is the derivative, at the lifts of the
-angles of `x`, of its expression in the chart of the torus and the elementary-symmetric chart at
-its image, when the curves are differentiable and pass through pairwise distinct points. -/
+/-- The derivative of $`(\theta_i)_i \mapsto \{\gamma_1(\theta_1), \ldots, \gamma_n(\theta_n)\}` at
+{lean}`x` is the derivative, at the lifts of the angles of {lean}`x`, of its expression in the chart
+of the torus and the elementary-symmetric chart at its image, when the curves are differentiable and
+pass through pairwise distinct points. -/
 private theorem hasMFDerivAt_ofFn_map {x : Fin n → AddCircle p}
     (hγ : ∀ i, MDifferentiableAt 𝓘(ℝ) 𝓘(ℝ, ℂ) (γ i) (x i))
     (hinj : Function.Injective fun i => γ i (x i)) :
@@ -165,9 +179,10 @@ private theorem hasMFDerivAt_ofFn_map {x : Fin n → AddCircle p}
   exact ⟨hcontx,
     (hD.congr_of_eventuallyEq (writtenInExtChartAt_eventuallyEq x _)).hasFDerivWithinAt⟩
 
-/-- **The product of smooth circles is smooth in the symmetric power.** If the curves
-`γᵢ : S¹ → α` are `C^k`, with pairwise disjoint ranges, then `(θᵢ)ᵢ ↦ {γ₁(θ₁), …, γₙ(θₙ)}` is a
-`C^k` map from the torus `(S¹)ⁿ` to the symmetric power, for its elementary-symmetric charts. -/
+/-- *The product of smooth circles is smooth in the symmetric power.* If the curves
+$`\gamma_i : S^1 \to \alpha` are $`C^k`, with pairwise disjoint ranges, then
+$`(\theta_i)_i \mapsto \{\gamma_1(\theta_1), \ldots, \gamma_n(\theta_n)\}` is a $`C^k` map from the
+torus $`(S^1)^n` to the symmetric power, for its elementary-symmetric charts. -/
 theorem _root_.Sym.contMDiff_ofFn_map {k : ℕ∞ω} (hγ : ∀ i, ContMDiff 𝓘(ℝ) 𝓘(ℝ, ℂ) k (γ i))
     (hdisj : Pairwise (Function.onFun Disjoint fun i => range (γ i))) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
@@ -195,9 +210,10 @@ theorem _root_.Sym.contMDiff_ofFn_map {k : ℕ∞ω} (hγ : ∀ i, ContMDiff �
   exact hd.congr_of_eventuallyEq (writtenInExtChartAt_eventuallyEq x
     fun x : Fin n → AddCircle p => Sym.ofFn fun i => γ i (x i))
 
-/-- **The torus `T_α` is totally real.** If the curves `γᵢ : S¹ → α` have injective derivatives and
-pairwise disjoint ranges, then the tangent spaces of `(θᵢ)ᵢ ↦ {γ₁(θ₁), …, γₙ(θₙ)}` are maximal
-totally real for the almost complex structure of the complex manifold `Sym α n`. -/
+/-- *The torus $`T_{\alpha}` is totally real.* If the curves $`\gamma_i : S^1 \to \alpha` have
+injective derivatives and pairwise disjoint ranges, then the tangent spaces of
+$`(\theta_i)_i \mapsto \{\gamma_1(\theta_1), \ldots, \gamma_n(\theta_n)\}` are maximal totally real
+for the almost complex structure of the complex manifold {lean}`Sym α n`. -/
 theorem _root_.Sym.isMaximalTotallyRealMap_ofFn_map
     (hγ : ∀ i y, Function.Injective (mfderiv 𝓘(ℝ) 𝓘(ℝ, ℂ) (γ i) y))
     (hdisj : Pairwise (Function.onFun Disjoint fun i => range (γ i))) :
@@ -229,11 +245,12 @@ theorem _root_.Sym.isMaximalTotallyRealMap_ofFn_map
     (hdisj.injective_apply_of_disjoint_range _) (fun i => (hc i).1)
     (fun i => (hc i).2) hv0 _ (ofFn_apply_coe_extChartAt_pi_self_mem_source (γ := γ) x)
 
-/-- **The Heegaard torus is a totally real embedding.** If `γᵢ : S¹ → α` are `C^k` embeddings of a
-circle, `k ≥ 1`, with pairwise disjoint images, such as the attaching circles of a Heegaard
-diagram on a Riemann surface, then `(θᵢ)ᵢ ↦ {γ₁(θ₁), …, γₙ(θₙ)}` is a `C^k` totally real embedding
-of the torus `(S¹)ⁿ` into the complex manifold `Sym α n`. Its image is the torus
-`Sym.pi fun i => Set.range (γ i)` (`Sym.range_ofFn_map`). -/
+/-- *The Heegaard torus is a totally real embedding.* If $`\gamma_i : S^1 \to \alpha` are $`C^k`
+embeddings of a circle, $`k \ge 1`, with pairwise disjoint images, such as the attaching circles of
+a Heegaard diagram on a Riemann surface, then
+$`(\theta_i)_i \mapsto \{\gamma_1(\theta_1), \ldots, \gamma_n(\theta_n)\}` is a $`C^k` totally real
+embedding of the torus $`(S^1)^n` into the complex manifold {lean}`Sym α n`. Its image is the torus
+{lean}`Sym.pi fun i => Set.range (γ i)` ({name}`Sym.range_ofFn_map`). -/
 theorem _root_.Sym.isTotallyRealEmbedding_ofFn_map {k : ℕ∞ω} (hk : 1 ≤ k)
     (hγ : ∀ i, Manifold.IsSmoothEmbedding 𝓘(ℝ) 𝓘(ℝ, ℂ) k (γ i))
     (hdisj : Pairwise (Function.onFun Disjoint fun i => range (γ i))) :
@@ -258,15 +275,18 @@ theorem _root_.Sym.isTotallyRealEmbedding_ofFn_map {k : ℕ∞ω} (hk : 1 ≤ k)
 
 /-! ### Transversality of two tori -/
 
-/-- **The tori `T_α` and `T_β` meet transversally exactly where the curves do.** Let
-`γᵢ, δⱼ : S¹ → α` be curves in a complex curve, differentiable at the angles `x i` and `y j`,
-such that the points `γᵢ(xᵢ)` are pairwise distinct and form the same unordered tuple as the
-points `δⱼ(yⱼ)`. Then the tangent spaces at this common point of `Sym α n` of the two tori
-`(θᵢ)ᵢ ↦ {γ₁(θ₁), …, γₙ(θₙ)}` and `(θⱼ)ⱼ ↦ {δ₁(θ₁), …, δₙ(θₙ)}` are complementary exactly when,
-whenever `γᵢ(xᵢ) = δⱼ(yⱼ)`, the velocities of `γᵢ` and `δⱼ` there are linearly independent over
-`ℝ`. For the attaching circles of a Heegaard diagram, whose `α`-curves are pairwise disjoint, a
-generator is a transverse intersection point of `T_α` and `T_β` exactly when each of its points is
-a transverse intersection of an `α`-curve and a `β`-curve. -/
+/-- *The tori $`T_{\alpha}` and $`T_{\beta}` meet transversally exactly where the curves do.* Let
+$`\gamma_i, \delta_j : S^1 \to \alpha` be curves in a complex curve, differentiable at the angles
+$`x_i` and $`y_j`, such that the points $`\gamma_i(x_i)` are pairwise distinct and form the same
+unordered tuple as the points $`\delta_j(y_j)`. Then the tangent spaces at this common point of
+{lean}`Sym α n` of the two tori
+$`(\theta_i)_i \mapsto \{\gamma_1(\theta_1), \ldots, \gamma_n(\theta_n)\}` and
+$`(\theta_j)_j \mapsto \{\delta_1(\theta_1), \ldots, \delta_n(\theta_n)\}` are complementary exactly
+when, whenever $`\gamma_i(x_i) = \delta_j(y_j)`, the velocities of $`\gamma_i` and $`\delta_j` there
+are linearly independent over $`\mathbb{R}`. For the attaching circles of a Heegaard diagram, whose
+{lean}`α`-curves are pairwise disjoint, a generator is a transverse intersection point of
+$`T_{\alpha}` and $`T_{\beta}` exactly when each of its points is a transverse intersection of an
+{lean}`α`-curve and a $`\beta`-curve. -/
 theorem _root_.Sym.isCompl_range_mfderiv_ofFn_map_iff {δ : Fin n → AddCircle p → α}
     {x y : Fin n → AddCircle p} (hγ : ∀ i, MDifferentiableAt 𝓘(ℝ) 𝓘(ℝ, ℂ) (γ i) (x i))
     (hδ : ∀ j, MDifferentiableAt 𝓘(ℝ) 𝓘(ℝ, ℂ) (δ j) (y j))

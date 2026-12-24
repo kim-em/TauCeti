@@ -9,13 +9,16 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the covariant derivative of curvature
 
 For smooth connections on a finite-rank bundle and on the tangent bundle, the covariant
 derivative of curvature is a smooth tensor field. We equip the existing algebraic tensor
-`CovariantDerivative.derivCurvatureTensor` with its iterated continuous-linear-map structure,
+{name}`CovariantDerivative.derivCurvatureTensor` with its iterated continuous-linear-map structure,
 using Mathlib's hom bundles. Its evaluation is unchanged.
 
 This supplies the regularity of the tensor appearing in cubic normal-coordinate expansions
@@ -24,19 +27,20 @@ nor vanishing torsion is required; the two connections may be different.
 
 ## Main results
 
-* `CovariantDerivative.derivCurvatureTensorCLM`: the continuous-linear form of `∇R`.
-* `CovariantDerivative.derivCurvatureTensorCLM_apply`: its evaluation on fibre vectors.
-* `CovariantDerivative.contMDiff_derivCurvatureTensorCLM`: smoothness as a hom-bundle section.
-* `CovariantDerivative.mdifferentiableAt_derivCurvatureTensorCLM`: pointwise differentiability as
-  a hom-bundle section.
-* `CovariantDerivative.mdifferentiableAt_derivCurvatureTensorCLM_apply`: differentiability on
-  differentiable input sections.
-* `CovariantDerivative.mdifferentiableAt_derivCurvatureTensorCLM_apply₂`: differentiability after
-  evaluating the first two arguments on differentiable sections.
+* {forward}`CovariantDerivative.derivCurvatureTensorCLM`: the continuous-linear form of $`\nabla R`.
+* {forward}`CovariantDerivative.derivCurvatureTensorCLM_apply`: its evaluation on fibre vectors.
+* {forward}`CovariantDerivative.contMDiff_derivCurvatureTensorCLM`: smoothness as a hom-bundle
+  section.
+* {forward}`CovariantDerivative.mdifferentiableAt_derivCurvatureTensorCLM`: pointwise
+  differentiability as a hom-bundle section.
+* {forward}`CovariantDerivative.mdifferentiableAt_derivCurvatureTensorCLM_apply`: differentiability
+  on differentiable input sections.
+* {forward}`CovariantDerivative.mdifferentiableAt_derivCurvatureTensorCLM_apply₂`: differentiability
+  after evaluating the first two arguments on differentiable sections.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7 (covariant derivatives of curvature).
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
@@ -67,7 +71,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The covariant derivative of curvature as an iterated continuous linear map. The first
 argument is the differentiation direction, followed by the two curvature directions and
-the bundle vector, as for `derivCurvatureTensor`. -/
+the bundle vector, as for {name}`derivCurvatureTensor`. -/
 def derivCurvatureTensorCLM (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x →L[ℝ] V x :=
   haveI := VectorBundle.finiteDimensional ℝ F V x

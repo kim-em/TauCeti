@@ -8,28 +8,31 @@ module
 public import TauCeti.Topology.VectorBundle.Associated.BilinMap
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of invariant bilinear maps on associated vector bundles
 
-A `G`-invariant continuous bilinear map `β : F × F → W` induces a bilinear map on every fibre of
-the associated vector bundle `P ×_G F` (`TauCeti.AssociatedBundle.bilinMap`). In every
-associated chart this fibre map is `β` applied to the chart coordinates, with no dependence on the
-base point. So the pairing of two smooth maps into the associated bundle, over a common base map,
-is smooth (`ContMDiff.bilinMap_associatedBundle`). In particular an invariant bilinear form on
-the model fibre induces a smooth fibre pairing on the associated vector bundle. Smoothness is
-measured in the charts of the associated fibre bundle; no smoothness of the principal bundle or of
-the action is needed.
+A $`G`-invariant continuous bilinear map $`\beta : F \times F \to W` induces a bilinear map on every
+fibre of the associated vector bundle $`P \times_G F` ({name}`TauCeti.AssociatedBundle.bilinMap`).
+In every associated chart this fibre map is $`\beta` applied to the chart coordinates, with no
+dependence on the base point. So the pairing of two smooth maps into the associated bundle, over a
+common base map, is smooth ({forward}`ContMDiff.bilinMap_associatedBundle`). In particular an
+invariant bilinear form on the model fibre induces a smooth fibre pairing on the associated vector
+bundle. Smoothness is measured in the charts of the associated fibre bundle; no smoothness of the
+principal bundle or of the action is needed.
 
-The underlying step is stated once in general: a function which near `x` is a fixed smooth map
+The underlying step is stated once in general: a function which near $`x` is a fixed smooth map
 applied to the chart coordinates of two smooth maps into the associated bundle is smooth
-(`TauCeti.AssociatedBundle.contMDiffWithinAt_of_trivializationAt`). The smoothness of the bracket
-of the adjoint bundle uses it as well.
+({forward}`TauCeti.AssociatedBundle.contMDiffWithinAt_of_trivializationAt`). The smoothness of the
+bracket of the adjoint bundle uses it as well.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, volume I, Chapter I, §5.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, §10.7.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, volume I, Chapter I, §5.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, §10.7.
 -/
 
 public section
@@ -54,10 +57,10 @@ variable {n : ℕ∞ω} {𝕜 B G F W EB HB : Type*} [NontriviallyNormedField �
   [TopologicalSpace M] [ChartedSpace HM M]
   {b : M → B} {v w : ∀ m, AssociatedBundle G P F (b m)} {s : Set M} {x : M}
 
-/-- **Fibrewise operations read in charts by a fixed smooth map are smooth.** Let `f` be a function
-on `M` which, wherever the base map `b` lies in the chart at `b x`, is a fixed smooth map `φ`
-applied to the chart coordinates of two maps into the associated bundle. If these maps are smooth
-within `s` at `x`, then so is `f`. -/
+/-- *Fibrewise operations read in charts by a fixed smooth map are smooth.* Let {lean}`f` be a
+function on {lean}`M` which, wherever the base map {lean}`b` lies in the chart at {lean}`b x`, is a
+fixed smooth map {lean}`φ` applied to the chart coordinates of two maps into the associated bundle.
+If these maps are smooth within {lean}`s` at {lean}`x`, then so is {lean}`f`. -/
 theorem contMDiffWithinAt_of_trivializationAt {Z : Type*} [NormedAddCommGroup Z]
     [NormedSpace 𝕜 Z] {f : M → Z} {φ : F × F → Z} (hφ : ContDiff 𝕜 n φ)
     (hv : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F)) n
@@ -77,9 +80,10 @@ theorem contMDiffWithinAt_of_trivializationAt {Z : Type*} [NormedAddCommGroup Z]
   exact (hφ.contMDiff.contMDiffAt.comp_contMDiffWithinAt x
     (hv'.prodMk_space hw')).congr_of_eventuallyEq (Filter.mem_of_superset hmem hf) (hf x hx)
 
-/-- **Invariant pairings of smooth maps into an associated bundle are smooth**, within a set:
-the fibre map of a `G`-invariant bilinear map `β`, applied to two maps into the associated bundle
-over a common base map, smooth within `s` at `x`, is smooth within `s` at `x`. -/
+/-- *Invariant pairings of smooth maps into an associated bundle are smooth*, within a set: the
+fibre map of a {lean}`G`-invariant bilinear map {lean}`β`, applied to two maps into the associated
+bundle over a common base map, smooth within {lean}`s` at {lean}`x`, is smooth within {lean}`s` at
+{lean}`x`. -/
 theorem _root_.ContMDiffWithinAt.bilinMap_associatedBundle
     (hβ : ∀ (g : G) (u v : F), β (g • u) (g • v) = β u v)
     (hv : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F)) n
@@ -111,7 +115,7 @@ theorem _root_.ContMDiffOn.bilinMap_associatedBundle
     ContMDiffOn IM 𝓘(𝕜, W) n (fun m ↦ bilinMap G P β (b m) (v m) (w m)) s :=
   fun x hx ↦ (hv x hx).bilinMap_associatedBundle hβ (hw x hx)
 
-/-- **The invariant pairing of two smooth maps into an associated bundle is smooth.** -/
+/-- *The invariant pairing of two smooth maps into an associated bundle is smooth.* -/
 theorem _root_.ContMDiff.bilinMap_associatedBundle
     (hβ : ∀ (g : G) (u v : F), β (g • u) (g • v) = β u v)
     (hv : ContMDiff IM (IB.prod 𝓘(𝕜, F)) n

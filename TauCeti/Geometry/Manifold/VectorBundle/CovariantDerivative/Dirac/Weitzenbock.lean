@@ -17,104 +17,117 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.LocalFr
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.GramSchmidt
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weitzenböck formula for the square of a Dirac operator
 
-Let `V` be a vector bundle over a Riemannian manifold `M`, with a smooth connection `∇` and a
-Clifford multiplication `c x : T_x M → End (V x)`, and let `∇ᵀ` be a connection on the tangent
-bundle. The Dirac operator `D σ = ∑ᵢ c(eᵢ) ∇_{eᵢ} σ` is `CovariantDerivative.diracOperator`.
-Assume that `∇ᵀ` is compatible with the metric on all of `M`, and, at a point `x`, that `c` is
-differentiable and compatible with the two connections: for smooth vector fields `v` and smooth
-sections `s`, the section `c(v) s` is differentiable at `x` and
-`∇_w (c(v) s) = c(∇ᵀ_w v) s + c(v) ∇_w s`.
+Let $`V` be a vector bundle over a Riemannian manifold $`M`, with a smooth connection $`\nabla` and
+a Clifford multiplication $`c(x) : T_x M \to \operatorname{End}(V(x))`, and let $`\nabla^{T}` be a
+connection on the tangent bundle. The Dirac operator $`D \sigma = \sum_i c(e_i) \nabla_{e_i} \sigma`
+is {name}`CovariantDerivative.diracOperator`. Assume that $`\nabla^{T}` is compatible with the
+metric on all of $`M`, and, at a point $`x`, that $`c` is differentiable and compatible with the two
+connections: for smooth vector fields $`v` and smooth sections $`s`, the section $`c(v) s` is
+differentiable at $`x` and $`\nabla_w (c(v) s) = c(\nabla^{T}_w v) s + c(v) \nabla_w s`.
 
-Then the covariant derivative of `D σ` at `x` is the Clifford contraction of the second
-covariant derivative `∇²σ(u, v) = ∇_u ∇_v σ - ∇_{∇ᵀ_u v} σ`
-(`CovariantDerivative.secondCovariantDerivative`) in its second slot:
+Then the covariant derivative of $`D \sigma` at $`x` is the Clifford contraction of the second
+covariant derivative
+$`\nabla^2\sigma(u, v) = \nabla_u \nabla_v \sigma - \nabla_{\nabla^{T}_u v} \sigma`
+({name}`CovariantDerivative.secondCovariantDerivative`) in its second slot:
 
-`∇_w (D σ) = ∑ᵢ c(eᵢ) ∇²σ(w, eᵢ)`
+$`\nabla_w (D \sigma) = \sum_i c(e_i) \nabla^2\sigma(w, e_i)`
 
-(`CovariantDerivative.covariantDerivative_diracOperator_apply`), for every orthonormal basis
-`eᵢ` of `T_x M`. If moreover the torsion of `∇ᵀ` vanishes at `x` (for instance, `∇ᵀ` is the
-Levi-Civita connection) and `c` satisfies the Clifford relation `c(v)² = -⟪v, v⟫` at `x`, then
-splitting `∑ₖ ∑ᵢ c(eₖ) c(eᵢ) ∇²σ(eₖ, eᵢ)` into its symmetric and antisymmetric parts gives the
-**Weitzenböck formula** (the general Bochner–Lichnerowicz–Weitzenböck square formula)
+({forward}`CovariantDerivative.covariantDerivative_diracOperator_apply`), for every orthonormal
+basis $`e_i` of $`T_x M`. If moreover the torsion of $`\nabla^{T}` vanishes at $`x` (for instance,
+$`\nabla^{T}` is the Levi-Civita connection) and $`c` satisfies the Clifford relation
+$`c(v)^2 = -\langle v, v \rangle` at $`x`, then splitting
+$`\sum_k \sum_i c(e_k) c(e_i) \nabla^2\sigma(e_k, e_i)` into its symmetric and antisymmetric parts
+gives the *Weitzenböck formula* (the general Bochner–Lichnerowicz–Weitzenböck square formula)
 
-`D (D σ) = ∇*∇ σ + (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ`
+$`D (D \sigma) = \nabla^*\nabla \sigma + (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R(e_i, e_j) \sigma`
 
-(`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add`), where `∇*∇` is the
-rough Laplacian `CovariantDerivative.roughLaplacian` and `R` is the curvature of `∇`. The
-symmetric part is the negative trace of `∇²σ` because `c(eₖ) c(eᵢ) + c(eᵢ) c(eₖ) = -2 δₖᵢ`, and
-the antisymmetric part is the curvature by the Ricci identity
-(`CovariantDerivative.secondCovariantDerivative_sub_swap`). Since
-`c(eⱼ) c(eᵢ) R(eⱼ, eᵢ) = c(eᵢ) c(eⱼ) R(eᵢ, eⱼ)` for `i ≠ j` and the diagonal terms vanish, the
-curvature term is the sum `∑_{i < j} c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ` over unordered pairs
-(`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add_sum_lt`).
+({forward}`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add`), where
+$`\nabla^*\nabla` is the rough Laplacian {name}`CovariantDerivative.roughLaplacian` and $`R` is the
+curvature of $`\nabla`. The symmetric part is the negative trace of $`\nabla^2\sigma` because
+$`c(e_k) c(e_i) + c(e_i) c(e_k) = -2 \delta_{ki}`, and the antisymmetric part is the curvature by
+the Ricci identity ({name}`CovariantDerivative.secondCovariantDerivative_sub_swap`). Since
+$`c(e_j) c(e_i) R(e_j, e_i) = c(e_i) c(e_j) R(e_i, e_j)` for $`i \ne j` and the diagonal terms
+vanish, the curvature term is the sum $`\sum_{i < j} c(e_i) c(e_j) R(e_i, e_j) \sigma` over
+unordered pairs
+({forward}`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add_sum_lt`).
 
-A section with `D σ = 0` near `x` therefore satisfies
-`∇*∇ σ + (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ = 0` at `x`
-(`CovariantDerivative.roughLaplacian_add_eq_zero_of_diracOperator_eq_zero`). For a metric
-connection `∇` and the Levi-Civita connection `∇ᵀ`, pairing with `σ` and using
-`Δ |σ|² = 2 ∑ᵢ |∇_{eᵢ} σ|² - 2 ⟪∇*∇ σ, σ⟫`
-(`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_norm_sq`) gives the Bochner identity
+A section with $`D \sigma = 0` near $`x` therefore satisfies
+$`\nabla^*\nabla \sigma + (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R(e_i, e_j) \sigma = 0` at $`x`
+({forward}`CovariantDerivative.roughLaplacian_add_eq_zero_of_diracOperator_eq_zero`). For a metric
+connection $`\nabla` and the Levi-Civita connection $`\nabla^{T}`, pairing with $`\sigma` and using
+$`\Delta |\sigma|^2 = 2 \sum_i |\nabla_{e_i} \sigma|^2 - 2 \langle \nabla^*\nabla \sigma, \sigma \rangle`
+({name}`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_norm_sq`) gives the Bochner identity
 
-`Δ |σ|² / 2 = ∑ᵢ |∇_{eᵢ} σ|² + ⟪(1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ, σ⟫`
+$`\Delta |\sigma|^2 / 2 = \sum_i |\nabla_{e_i} \sigma|^2 + \langle (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R(e_i, e_j) \sigma, \sigma \rangle`
 
-(`CovariantDerivative.IsMetricCompatible.`
-`laplaceBeltrami_norm_sq_div_two_eq_of_diracOperator_eq_zero`), the pointwise identity to which
-the maximum principle is applied to bound `|σ|`.
+(in the namespace {name}`CovariantDerivative.IsMetricCompatible`,
+{forward (full := CovariantDerivative.IsMetricCompatible.laplaceBeltrami_norm_sq_div_two_eq_of_diracOperator_eq_zero)}`laplaceBeltrami_norm_sq_div_two_eq_of_diracOperator_eq_zero`),
+the pointwise identity to which the maximum principle is applied to bound $`|\sigma|`.
 
-This is the formula for the Dirac operator induced by the connection: adding a term of order
-zero to `D` changes its square by terms of order one and zero which do not have this form. Its
-curvature term is the one computed by the Lichnerowicz formula `D² = ∇*∇ + Scal / 4` of a spin
-manifold, where the curvature of the spin connection contracts to `Scal / 4`
-(`TauCeti.FourTensor.sum_sum_inv_two_smul_ι_mul_ι_mul_inv_four_smul_sum_sum_smul_ι_mul_ι`), and by
-the Weitzenböck formula `D_A² = ∇_A*∇_A + Scal / 4 + c(F_A⁺) / 2` of Seiberg–Witten theory, where
-the curvature of the twisting line contributes the last term. Those computations of the curvature
-of an actual spinor bundle are not made here.
+This is the formula for the Dirac operator induced by the connection: adding a term of order zero to
+$`D` changes its square by terms of order one and zero which do not have this form. Its curvature
+term is the one computed by the Lichnerowicz formula
+$`D^2 = \nabla^*\nabla + \operatorname{Scal} / 4` of a spin manifold, where the curvature of the
+spin connection contracts to $`\operatorname{Scal} / 4`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Clifford")}`TauCeti.FourTensor.sum_sum_inv_two_smul_ι_mul_ι_mul_inv_four_smul_sum_sum_smul_ι_mul_ι`),
+and by the Weitzenböck formula
+$`D_A^2 = \nabla_A^*\nabla_A + \operatorname{Scal} / 4 + c(F_A^+) / 2` of Seiberg–Witten theory,
+where the curvature of the twisting line contributes the last term. Those computations of the
+curvature of an actual spinor bundle are not made here.
 
-The same formula holds in an orthonormal frame `eᵢ` near `x` whose covariant derivatives vanish
-at `x`, such as a geodesic frame: there the Clifford multiplications `c(eᵢ)` pass through `∇` at
-`x`, and `D² σ = ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) ∇²σ(eᵢ, eⱼ)` at `x`
-(`CovariantDerivative.diracOperator_diracOperator_eq_sum_sum_secondCovariantDerivative`,
-`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add_of_frame`).
+The same formula holds in an orthonormal frame $`e_i` near $`x` whose covariant derivatives vanish
+at $`x`, such as a geodesic frame: there the Clifford multiplications $`c(e_i)` pass through
+$`\nabla` at $`x`, and $`D^2 \sigma = \sum_i \sum_j c(e_i) c(e_j) \nabla^2\sigma(e_i, e_j)` at $`x`
+({forward}`CovariantDerivative.diracOperator_diracOperator_eq_sum_sum_secondCovariantDerivative`,
+{forward}`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add_of_frame`).
 
 ## Main results
 
-* `CovariantDerivative.mdifferentiableAt_diracOperator`: `D σ` is differentiable where `c` is.
-* `CovariantDerivative.covariantDerivative_diracOperator_apply`:
-  `∇_w (D σ) = ∑ᵢ c(eᵢ) ∇²σ(w, eᵢ)`.
-* `CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add`: the Weitzenböck
+* {forward}`CovariantDerivative.mdifferentiableAt_diracOperator`: $`D \sigma` is differentiable
+  where $`c` is.
+* {forward}`CovariantDerivative.covariantDerivative_diracOperator_apply`:
+  $`\nabla_w (D \sigma) = \sum_i c(e_i) \nabla^2\sigma(w, e_i)`.
+* {forward}`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add`: the Weitzenböck
   formula, in every orthonormal basis.
-* `CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add_sum_lt`: the same, with
-  the curvature term summed over pairs `i < j`.
-* `CovariantDerivative.roughLaplacian_add_eq_zero_of_diracOperator_eq_zero`: a section with
-  `D σ = 0` near `x` satisfies `∇*∇ σ + (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ = 0` at `x`.
-* `IsMetricCompatible.laplaceBeltrami_norm_sq_div_two_eq_of_diracOperator_eq_zero`, in the
-  namespace `CovariantDerivative`: for such a section and a metric connection, the Bochner identity
-  `Δ |σ|² / 2 = ∑ᵢ |∇_{eᵢ} σ|² + ⟪(1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ, σ⟫`.
-* `CovariantDerivative.diracOperator_diracOperator_eq_sum_sum_secondCovariantDerivative`:
-  `D² σ = ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) ∇²σ(eᵢ, eⱼ)` in an orthonormal frame parallel at the point.
-* `CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add_of_frame`: the
+* {forward}`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add_sum_lt`: the same,
+  with the curvature term summed over pairs $`i < j`.
+* {forward}`CovariantDerivative.roughLaplacian_add_eq_zero_of_diracOperator_eq_zero`: a section with
+  $`D \sigma = 0` near $`x` satisfies
+  $`\nabla^*\nabla \sigma + (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R(e_i, e_j) \sigma = 0` at $`x`.
+* {forward (full := CovariantDerivative.IsMetricCompatible.laplaceBeltrami_norm_sq_div_two_eq_of_diracOperator_eq_zero)}`IsMetricCompatible.laplaceBeltrami_norm_sq_div_two_eq_of_diracOperator_eq_zero`,
+  in the namespace {name}`CovariantDerivative`: for such a section and a metric connection, the
+  Bochner identity
+  $`\Delta |\sigma|^2 / 2 = \sum_i |\nabla_{e_i} \sigma|^2 + \langle (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R(e_i, e_j) \sigma, \sigma \rangle`.
+* {forward}`CovariantDerivative.diracOperator_diracOperator_eq_sum_sum_secondCovariantDerivative`:
+  $`D^2 \sigma = \sum_i \sum_j c(e_i) c(e_j) \nabla^2\sigma(e_i, e_j)` in an orthonormal frame
+  parallel at the point.
+* {forward}`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add_of_frame`: the
   Weitzenböck formula in such a frame, for any connection on the tangent bundle whose torsion
   vanishes at the point.
 
 ## Proof
 
-Choose smooth vector fields `Yᵢ` that form an orthonormal basis of each tangent space near `x`
-(`TauCeti.exists_nhds_orthonormal_sections`). Near `x`,
-`D σ = ∑ᵢ c(Yᵢ) ∇_{Yᵢ} σ`, so the compatibility of `c` gives
-`∇_w (D σ) = ∑ᵢ c(Yᵢ) ∇²σ(w, Yᵢ) + ∑ᵢ (c(∇ᵀ_w Yᵢ) ∇_{Yᵢ} σ + c(Yᵢ) ∇_{∇ᵀ_w Yᵢ} σ)`. Writing
-`∇ᵀ_w Yᵢ = ∑ⱼ aᵢⱼ Yⱼ`, the last sum is `∑ᵢⱼ aᵢⱼ (c(Yⱼ) ∇_{Yᵢ} σ + c(Yᵢ) ∇_{Yⱼ} σ)`: the
-coefficients are skew-symmetric because `∇ᵀ` is metric and the frame is orthonormal, while the
-bracket is symmetric, so the sum vanishes.
+Choose smooth vector fields $`Y_i` that form an orthonormal basis of each tangent space near $`x`
+({name}`TauCeti.exists_nhds_orthonormal_sections`). Near $`x`,
+$`D \sigma = \sum_i c(Y_i) \nabla_{Y_i} \sigma`, so the compatibility of $`c` gives
+$`\nabla_w (D \sigma) = \sum_i c(Y_i) \nabla^2\sigma(w, Y_i) + \sum_i (c(\nabla^{T}_w Y_i) \nabla_{Y_i} \sigma + c(Y_i) \nabla_{\nabla^{T}_w Y_i} \sigma)`.
+Writing $`\nabla^{T}_w Y_i = \sum_j a_{ij} Y_j`, the last sum is
+$`\sum_{ij} a_{ij} (c(Y_j) \nabla_{Y_i} \sigma + c(Y_i) \nabla_{Y_j} \sigma)`: the coefficients are
+skew-symmetric because $`\nabla^{T}` is metric and the frame is orthonormal, while the bracket is
+symmetric, so the sum vanishes.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, Theorem 8.2.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 2nd ed., World Scientific, 2007,
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 2nd ed., World Scientific, 2007,
   Theorem 12.1.67.
 -/
 
@@ -145,14 +158,16 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [FiniteDimen
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] in
-/-- **The square of the Dirac operator in a frame parallel at a point.** Let `e₁, …, eₖ` be
-smooth vector fields forming an orthonormal frame near `x`, with vanishing covariant derivatives
-`∇ᵀ eᵢ = 0` at `x`. Suppose that each `c(eᵢ)` is parallel at `x` on the section `∇_{eᵢ} σ`,
-and that the sections `c(eᵢ) ∇_{eᵢ} σ` are differentiable at `x`. Then for a smooth section `σ`,
+/-- *The square of the Dirac operator in a frame parallel at a point.* Let $`e_1, \ldots, e_k` be
+smooth vector fields forming an orthonormal frame near {lean}`x`, with vanishing covariant
+derivatives $`\nabla^{T} e_i = 0` at {lean}`x`. Suppose that each $`c(e_i)` is parallel at {lean}`x`
+on the section $`\nabla_{e_i} \sigma`, and that the sections $`c(e_i) \nabla_{e_i} \sigma` are
+differentiable at {lean}`x`. Then for a smooth section {lean}`σ`,
 
-`D (D σ) = ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) ∇²σ(eᵢ, eⱼ)`
+$`D (D \sigma) = \sum_i \sum_j c(e_i) c(e_j) \nabla^2\sigma(e_i, e_j)`
 
-at `x`, where `∇²σ` is the second covariant derivative for `∇` and `∇ᵀ`. -/
+at {lean}`x`, where $`\nabla^2\sigma` is the second covariant derivative for $`\nabla` and
+$`\nabla^{T}`. -/
 theorem diracOperator_diracOperator_eq_sum_sum_secondCovariantDerivative
     (hσ : CMDiff ∞ (T% σ)) {ι : Type*} [Fintype ι] (e : ι → Π y : M, TangentSpace I y)
     (he : ∀ i, CMDiff ∞ (T% (e i))) {x : M}
@@ -186,11 +201,12 @@ theorem diracOperator_diracOperator_eq_sum_sum_secondCovariantDerivative
     cov.isCovariantDerivativeOnUniv.sum fun j _ ↦ hdiff j]
   simp only [hb, FunLike.coe_sum, Finset.sum_apply, map_sum, hc, hsecond]
 
-/-- The Clifford contraction of the second covariant derivative in an orthonormal basis `eᵢ` of
-`T_x M`: if the torsion of `∇ᵀ` vanishes at `x` and `c(v)² = -⟪v, v⟫` at `x`, then
-`∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) ∇²σ(eᵢ, eⱼ) = ∇*∇ σ + (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ`. The symmetric
-part is the negative trace by the Clifford relation, the antisymmetric part the curvature by the
-Ricci identity. -/
+/-- The Clifford contraction of the second covariant derivative in an orthonormal basis $`e_i` of
+$`T_x M`: if the torsion of $`\nabla^{T}` vanishes at {lean}`x` and
+$`c(v)^2 = -\langle v, v \rangle` at {lean}`x`, then
+$`\sum_i \sum_j c(e_i) c(e_j) \nabla^2\sigma(e_i, e_j) = \nabla^*\nabla \sigma + (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R(e_i, e_j) \sigma`.
+The symmetric part is the negative trace by the Clifford relation, the antisymmetric part the
+curvature by the Ricci identity. -/
 private theorem sum_sum_secondCovariantDerivative_eq (hσ : CMDiff ∞ (T% σ)) {x : M}
     (htor : covT.torsion x = 0)
     (hcl : ∀ (v : TangentSpace I x) (s : V x), c x v (c x v s) = -⟪v, v⟫ • s)
@@ -216,16 +232,17 @@ private theorem sum_sum_secondCovariantDerivative_eq (hσ : CMDiff ∞ (T% σ)) 
   have h2 : (2 : ℝ) ≠ 0 := two_ne_zero
   rw [← inv_smul_smul₀ h2 (∑ i, ∑ j, _), h, smul_add, smul_neg, inv_smul_smul₀ h2]
 
-/-- **The Weitzenböck formula in a frame parallel at a point.** Let `∇ᵀ` be a connection on the
-tangent bundle whose torsion vanishes at `x`, and `e₁, …, eₖ` smooth vector fields forming an
-orthonormal frame near `x`, with `∇ᵀ eᵢ = 0` at `x`. Suppose that Clifford multiplication
-satisfies the Clifford relation `c(v)² = -⟪v, v⟫` at `x`, that each `c(eᵢ)` is parallel at `x` on
-the section `∇_{eᵢ} σ`, and that the sections `c(eᵢ) ∇_{eᵢ} σ` are differentiable at `x`. Then for
-a smooth section `σ`,
+/-- *The Weitzenböck formula in a frame parallel at a point.* Let $`\nabla^{T}` be a connection on
+the tangent bundle whose torsion vanishes at {lean}`x`, and $`e_1, \ldots, e_k` smooth vector fields
+forming an orthonormal frame near {lean}`x`, with $`\nabla^{T} e_i = 0` at {lean}`x`. Suppose that
+Clifford multiplication satisfies the Clifford relation $`c(v)^2 = -\langle v, v \rangle` at
+{lean}`x`, that each $`c(e_i)` is parallel at {lean}`x` on the section $`\nabla_{e_i} \sigma`, and
+that the sections $`c(e_i) \nabla_{e_i} \sigma` are differentiable at {lean}`x`. Then for a smooth
+section {lean}`σ`,
 
-`D (D σ) = ∇*∇ σ + (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ`
+$`D (D \sigma) = \nabla^*\nabla \sigma + (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R(e_i, e_j) \sigma`
 
-at `x`, where `∇*∇` is the rough Laplacian and `R` the curvature of `∇`. -/
+at {lean}`x`, where $`\nabla^*\nabla` is the rough Laplacian and $`R` the curvature of $`\nabla`. -/
 theorem diracOperator_diracOperator_eq_roughLaplacian_add_of_frame
     (hσ : CMDiff ∞ (T% σ)) {ι : Type*} [Fintype ι] (e : ι → Π y : M, TangentSpace I y)
     (he : ∀ i, CMDiff ∞ (T% (e i))) {x : M} (htor : covT.torsion x = 0)
@@ -257,7 +274,8 @@ variable [VectorBundle ℝ F V] [IsManifold I ∞ M] [ContMDiffCovariantDerivati
     CMDiff ∞ (T% s) → MDiffAt (T% (fun y ↦ c y (v y) (s y))) x)
 include hσ hcd
 
-/-- The terms `c(Yᵢ) ∇_{Yᵢ} σ` of the Dirac operator in a smooth frame are differentiable. -/
+/-- The terms $`c(Y_i) \nabla_{Y_i} \sigma` of the Dirac operator in a smooth frame are
+differentiable. -/
 private theorem mdifferentiableAt_sum_frame {ι : Type*} [Fintype ι]
     {Y : ι → Π y : M, TangentSpace I y} (hYs : ∀ i, CMDiff ∞ (T% (Y i))) :
     MDiffAt (T% (∑ i, fun y : M ↦ c y (Y i y) (cov σ y (Y i y)))) x := by
@@ -272,8 +290,8 @@ end Frame
 
 variable [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- In vector fields `Yᵢ` forming an orthonormal basis near `x`, the Dirac operator is
-`∑ᵢ c(Yᵢ) ∇_{Yᵢ} σ` near `x`. -/
+/-- In vector fields $`Y_i` forming an orthonormal basis near {lean}`x`, the Dirac operator is
+$`\sum_i c(Y_i) \nabla_{Y_i} \sigma` near {lean}`x`. -/
 private theorem eventually_diracOperator_eq {ι : Type*} [Fintype ι]
     {Y : ι → Π y : M, TangentSpace I y}
     (hY : ∀ᶠ y in 𝓝 x, Orthonormal ℝ (Y · y) ∧ ⊤ ≤ Submodule.span ℝ (Set.range (Y · y))) :
@@ -288,8 +306,9 @@ variable [IsManifold I ∞ M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M �
   (hcovT : IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) covT)
 
 include hcovT in
-/-- The terms of `∇_w (∑ᵢ c(Yᵢ) ∇_{Yᵢ} σ)` which differentiate the frame cancel: writing
-`∇ᵀ_w Yᵢ = ∑ⱼ aᵢⱼ Yⱼ`, they are `∑ᵢⱼ aᵢⱼ (c(Yⱼ) ∇_{Yᵢ} σ + c(Yᵢ) ∇_{Yⱼ} σ)`, with `aᵢⱼ`
+/-- The terms of $`\nabla_w (\sum_i c(Y_i) \nabla_{Y_i} \sigma)` which differentiate the frame
+cancel: writing $`\nabla^{T}_w Y_i = \sum_j a_{ij} Y_j`, they are
+$`\sum_{ij} a_{ij} (c(Y_j) \nabla_{Y_i} \sigma + c(Y_i) \nabla_{Y_j} \sigma)`, with $`a_{ij}`
 skew-symmetric and the bracket symmetric. -/
 private theorem sum_frame_eq_zero {ι : Type*} [Fintype ι] {Y : ι → Π y : M, TangentSpace I y}
     (hYs : ∀ i, CMDiff ∞ (T% (Y i)))
@@ -335,9 +354,9 @@ variable [VectorBundle ℝ F V] [ContMDiffCovariantDerivative cov ∞]
     CMDiff ∞ (T% s) → MDiffAt (T% (fun y ↦ c y (v y) (s y))) x)
 include hσ hcd
 
-/-- **The Dirac operator of a smooth section is differentiable** wherever the Clifford
-multiplication is: if `c(v) s` is differentiable at `x` for all smooth vector fields `v` and
-smooth sections `s`, then so is `D σ` for every smooth section `σ`. -/
+/-- *The Dirac operator of a smooth section is differentiable* wherever the Clifford
+multiplication is: if $`c(v) s` is differentiable at {lean}`x` for all smooth vector fields $`v` and
+smooth sections $`s`, then so is $`D \sigma` for every smooth section {lean}`σ`. -/
 theorem mdifferentiableAt_diracOperator : MDiffAt (T% (cov.diracOperator c σ)) x := by
   obtain ⟨N, hN, -, Y, hY⟩ := TauCeti.exists_nhds_orthonormal_sections (I := I) (F := E)
     (V := fun y : M ↦ TangentSpace I y) (n := ∞) x
@@ -350,8 +369,9 @@ variable (hcomp : ∀ {v : Π y : M, TangentSpace I y} {s : Π y : M, V y}, CMDi
       c x (covT v x w) (s x) + c x (v x) (cov s x w))
 include hcovT hcomp
 
-/-- In vector fields `Yᵢ` forming an orthonormal basis near `x`,
-`∇_w (∑ᵢ c(Yᵢ) ∇_{Yᵢ} σ) = ∑ᵢ c(Yᵢ) ∇²σ(w, Yᵢ)` at `x`. -/
+/-- In vector fields $`Y_i` forming an orthonormal basis near {lean}`x`,
+$`\nabla_w (\sum_i c(Y_i) \nabla_{Y_i} \sigma) = \sum_i c(Y_i) \nabla^2\sigma(w, Y_i)` at {lean}`x`.
+-/
 private theorem covariantDerivative_sum_frame {ι : Type*} [Fintype ι]
     {Y : ι → Π y : M, TangentSpace I y} (hYs : ∀ i, CMDiff ∞ (T% (Y i)))
     (hY : ∀ᶠ y in 𝓝 x, Orthonormal ℝ (Y · y) ∧ ⊤ ≤ Submodule.span ℝ (Set.range (Y · y)))
@@ -370,11 +390,12 @@ private theorem covariantDerivative_sum_frame {ι : Type*} [Fintype ι]
   convert sum_frame_eq_zero cov c covT hcovT hYs hY w using 2 with i
   abel
 
-/-- **The covariant derivative of the Dirac operator** is the Clifford contraction of the second
-covariant derivative in its second slot: for every smooth section `σ` and every orthonormal basis
-`eᵢ` of `T_x M`, `∇_w (D σ) = ∑ᵢ c(eᵢ) ∇²σ(w, eᵢ)`. This holds when `∇ᵀ` is metric on all of `M`
-and `c` is differentiable and compatible with `∇` and `∇ᵀ`,
-`∇_w (c(v) s) = c(∇ᵀ_w v) s + c(v) ∇_w s`, at `x`. -/
+/-- *The covariant derivative of the Dirac operator* is the Clifford contraction of the second
+covariant derivative in its second slot: for every smooth section {lean}`σ` and every orthonormal
+basis $`e_i` of $`T_x M`, $`\nabla_w (D \sigma) = \sum_i c(e_i) \nabla^2\sigma(w, e_i)`. This holds
+when $`\nabla^{T}` is metric on all of {lean}`M` and {lean}`c` is differentiable and compatible with
+$`\nabla` and $`\nabla^{T}`, $`\nabla_w (c(v) s) = c(\nabla^{T}_w v) s + c(v) \nabla_w s`, at
+{lean}`x`. -/
 theorem covariantDerivative_diracOperator_apply {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) (w : TangentSpace I x) :
     cov (cov.diracOperator c σ) x w =
@@ -410,12 +431,14 @@ variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] (htor : cov
   (hcl : ∀ (v : TangentSpace I x) (s : V x), c x v (c x v s) = -⟪v, v⟫ • s)
 include htor hcl
 
-/-- **The Weitzenböck formula for the Dirac operator**, summed over all ordered pairs. Let `∇ᵀ` be
-metric on all of `M` with torsion vanishing at `x` (for instance, the Levi-Civita connection), and
-let the Clifford multiplication `c` satisfy `c(v)² = -⟪v, v⟫` at `x` and be differentiable and
-compatible with `∇` and `∇ᵀ` there. Then for every smooth section `σ` and every orthonormal basis
-`eᵢ` of `T_x M`, `D (D σ) = ∇*∇ σ + (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ` at `x`, where `R` is
-the curvature of `∇`. -/
+/-- *The Weitzenböck formula for the Dirac operator*, summed over all ordered pairs. Let
+$`\nabla^{T}` be metric on all of {lean}`M` with torsion vanishing at {lean}`x` (for instance, the
+Levi-Civita connection), and let the Clifford multiplication {lean}`c` satisfy
+$`c(v)^2 = -\langle v, v \rangle` at {lean}`x` and be differentiable and compatible with $`\nabla`
+and $`\nabla^{T}` there. Then for every smooth section {lean}`σ` and every orthonormal basis $`e_i`
+of $`T_x M`,
+$`D (D \sigma) = \nabla^*\nabla \sigma + (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R(e_i, e_j) \sigma` at
+{lean}`x`, where $`R` is the curvature of $`\nabla`. -/
 theorem diracOperator_diracOperator_eq_roughLaplacian_add {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     cov.diracOperator c (cov.diracOperator c σ) x =
@@ -425,10 +448,11 @@ theorem diracOperator_diracOperator_eq_roughLaplacian_add {ι : Type*} [Fintype 
   simp only [covariantDerivative_diracOperator_apply cov c covT hcovT hσ hcd hcomp b, map_sum]
   exact sum_sum_secondCovariantDerivative_eq cov c covT hσ htor hcl b
 
-/-- **The Weitzenböck equation of a solution of the Dirac equation.** Under the hypotheses of
-`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add`, if the Dirac operator
-`D σ` vanishes near `x`, then `∇*∇ σ + (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ = 0` at `x` for every
-orthonormal basis `eᵢ` of `T_x M`. -/
+/-- *The Weitzenböck equation of a solution of the Dirac equation.* Under the hypotheses of
+{name}`CovariantDerivative.diracOperator_diracOperator_eq_roughLaplacian_add`, if the Dirac operator
+$`D \sigma` vanishes near {lean}`x`, then
+$`\nabla^*\nabla \sigma + (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R(e_i, e_j) \sigma = 0` at {lean}`x`
+for every orthonormal basis $`e_i` of $`T_x M`. -/
 theorem roughLaplacian_add_eq_zero_of_diracOperator_eq_zero {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x))
     (hD : ∀ᶠ y in 𝓝 x, cov.diracOperator c σ y = 0) :
@@ -440,12 +464,13 @@ theorem roughLaplacian_add_eq_zero_of_diracOperator_eq_zero {ι : Type*} [Fintyp
       (mdifferentiableAt_zeroSection ..) hD]
   exact diracOperator_zero cov c x
 
-/-- **The Weitzenböck formula for the Dirac operator.** Let `∇ᵀ` be metric on all of `M` with
-torsion vanishing at `x` (for instance, the Levi-Civita connection), and let the Clifford
-multiplication `c` satisfy `c(v)² = -⟪v, v⟫` at `x` and be differentiable and compatible with `∇`
-and `∇ᵀ` there. Then for every smooth section `σ` and every orthonormal basis `eᵢ` of `T_x M`,
-indexed by a linear order, `D (D σ) = ∇*∇ σ + ∑_{i < j} c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ` at `x`, where
-`R` is the curvature of `∇`. -/
+/-- *The Weitzenböck formula for the Dirac operator.* Let $`\nabla^{T}` be metric on all of
+{lean}`M` with torsion vanishing at {lean}`x` (for instance, the Levi-Civita connection), and let
+the Clifford multiplication {lean}`c` satisfy $`c(v)^2 = -\langle v, v \rangle` at {lean}`x` and be
+differentiable and compatible with $`\nabla` and $`\nabla^{T}` there. Then for every smooth section
+{lean}`σ` and every orthonormal basis $`e_i` of $`T_x M`, indexed by a linear order,
+$`D (D \sigma) = \nabla^*\nabla \sigma + \sum_{i < j} c(e_i) c(e_j) R(e_i, e_j) \sigma` at
+{lean}`x`, where $`R` is the curvature of $`\nabla`. -/
 theorem diracOperator_diracOperator_eq_roughLaplacian_add_sum_lt {ι : Type*} [Fintype ι]
     [LinearOrder ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     cov.diracOperator c (cov.diracOperator c σ) x =
@@ -491,15 +516,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
   {cov : _root_.CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The Bochner identity for a solution of the Dirac equation.** Let `∇` be a smooth metric
-connection and `c` a Clifford multiplication satisfying `c(v)² = -⟪v, v⟫` at `x`, differentiable
-there and compatible with `∇` and the Levi-Civita connection. If the Dirac operator `D` of `∇`
-annihilates the smooth section `σ` near `x`, then for every orthonormal basis `eᵢ` of `T_x M`
+/-- *The Bochner identity for a solution of the Dirac equation.* Let $`\nabla` be a smooth metric
+connection and {lean}`c` a Clifford multiplication satisfying $`c(v)^2 = -\langle v, v \rangle` at
+{lean}`x`, differentiable there and compatible with $`\nabla` and the Levi-Civita connection. If the
+Dirac operator $`D` of $`\nabla` annihilates the smooth section {lean}`σ` near {lean}`x`, then for
+every orthonormal basis $`e_i` of $`T_x M`
 
-`Δ |σ|² / 2 = ∑ᵢ |∇_{eᵢ} σ|² + ⟪(1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R(eᵢ, eⱼ) σ, σ⟫`
+$`\Delta |\sigma|^2 / 2 = \sum_i |\nabla_{e_i} \sigma|^2 + \langle (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R(e_i, e_j) \sigma, \sigma \rangle`
 
-at `x`, where `Δ = div ∘ grad` is the Laplace–Beltrami operator and `R` the curvature of `∇`. This
-is the pointwise identity to which the maximum principle is applied to bound `|σ|`. -/
+at {lean}`x`, where $`\Delta = \operatorname{div} \circ \operatorname{grad}` is the Laplace–Beltrami
+operator and $`R` the curvature of $`\nabla`. This is the pointwise identity to which the maximum
+principle is applied to bound $`|\sigma|`. -/
 theorem laplaceBeltrami_norm_sq_div_two_eq_of_diracOperator_eq_zero
     (hcov : cov.IsMetricCompatible) (c : Π x : M, TangentSpace I x →L[ℝ] V x →L[ℝ] V x)
     {σ : Π y : M, V y} (hσ : CMDiff ∞ (T% σ)) {x : M}

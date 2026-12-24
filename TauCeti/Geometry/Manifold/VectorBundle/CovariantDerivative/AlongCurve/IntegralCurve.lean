@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Surface
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variational equation for integral curves
 
-For a family `F(q,t)` of integral curves of a vector field `X`, its transverse velocity
-`V(t) = ∂q F(0,t)` satisfies `D_t V = ∇_V X` for every torsion-free connection.
-This equation controls the differential of a flow without choosing coordinates. For a metric
-connection, `IsMetricCompatible.hasDerivAt_inner_curveVelocity_self_of_integralCurve` gives
-the resulting squared-length derivative `2⟨∇_V X,V⟩`. The Killing equation therefore implies
-conservation of the length of `V`.
+For a family $`F(q,t)` of integral curves of a vector field $`X`, its transverse velocity
+$`V(t) = \partial q F(0,t)` satisfies $`D_t V = \nabla_V X` for every torsion-free connection. This
+equation controls the differential of a flow without choosing coordinates. For a metric connection,
+{forward (full := CovariantDerivative.IsMetricCompatible.hasDerivAt_inner_curveVelocity_self_of_integralCurve)}`IsMetricCompatible.hasDerivAt_inner_curveVelocity_self_of_integralCurve`
+gives the resulting squared-length derivative $`2\langle \nabla_V X, V\rangle`. The Killing equation
+therefore implies conservation of the length of $`V`.
 
-The proof uses `CovariantDerivative.alongCurve_curveVelocity_comm` and
-`CovariantDerivative.alongCurve_pullback`. Only the integral-curve equation near the tested
+The proof uses {name}`CovariantDerivative.alongCurve_curveVelocity_comm` and
+{name}`CovariantDerivative.alongCurve_pullback`. Only the integral-curve equation near the tested
 transverse parameter is needed.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 6
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 6
   (variations and the symmetry lemma).
 -/
 
@@ -43,8 +46,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open TauCeti.Manifold
 
-/-- The transverse velocity of a `C²` family of integral curves satisfies the variational
-equation `D_t V = ∇_V X`. The integral-curve equation is needed only near `q`, at time `t`.
+/-- The transverse velocity of a $`C^2` family of integral curves satisfies the variational equation
+$`D_t V = \nabla_V X`. The integral-curve equation is needed only near {lean}`q`, at time {lean}`t`.
 No regularity of the torsion-free connection itself is required. -/
 theorem alongCurve_curveVelocity_eq_covariantDerivative
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -69,9 +72,9 @@ variable [RiemannianBundle (TangentSpace I : M → Type _)]
   [IsContMDiffRiemannianBundle I 1 E (TangentSpace I : M → Type _)]
   {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
 
-/-- For a metric-compatible torsion-free connection, the squared transverse speed of a `C²`
-family of integral curves has derivative `2⟨∇_V X,V⟩`. The field equation is needed only near
-the transverse parameter at the tested time. -/
+/-- For a metric-compatible torsion-free connection, the squared transverse speed of a $`C^2` family
+of integral curves has derivative $`2\langle \nabla_V X, V\rangle`. The field equation is needed
+only near the transverse parameter at the tested time. -/
 theorem IsMetricCompatible.hasDerivAt_inner_curveVelocity_self_of_integralCurve
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (htor : cov.IsTorsionFree)

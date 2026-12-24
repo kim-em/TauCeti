@@ -14,117 +14,127 @@ public import TauCeti.Topology.FiberBundle.Trivialization
 public import TauCeti.Topology.VectorBundle.Associated.Bilinear
 public import TauCeti.Topology.VectorBundle.Associated.LinearMap
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant derivative induced on an associated vector bundle
 
-Let `P → B` be a smooth principal `G`-bundle with a connection form `A`
-(`TauCeti.PrincipalBundle.IsConnectionForm`), and let `G` act smoothly and linearly on a
-finite-dimensional real normed space `F`. The connection induces a covariant derivative on the
-associated vector bundle `V = P ×_G F` (`TauCeti.AssociatedBundle`): a section of `V` that reads
-`σ = [s, u]` in a local section `s` of `P`, with `u : B → F`, both differentiable, has covariant
-derivative
+Let $`P \to B` be a smooth principal $`G`-bundle with a connection form $`A`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm`), and let $`G` act smoothly and linearly on a
+finite-dimensional real normed space $`F`. The connection induces a covariant derivative on the
+associated vector bundle $`V = P \times_G F` ({name}`TauCeti.AssociatedBundle`): a section of $`V`
+that reads $`\sigma = [s, u]` in a local section $`s` of $`P`, with $`u : B \to F`, both
+differentiable, has covariant derivative
 
-`∇σ = [s, du + (s^* A)_F u]`,
+$`\nabla\sigma = [s, du + (s^* A)_F u]`,
 
-where `s^* A` is the local potential of `A` along `s`, a one-form on `B` with values in the Lie
-algebra `𝔤`, and `ξ ↦ ξ_F` is the infinitesimal action of `𝔤` on `F`
-(`TauCeti.fundamentalLinearMap`). This is the local expression `∇ = d + ρ_*(A)` of the induced
-connection.
+where $`s^* A` is the local potential of $`A` along $`s`, a one-form on $`B` with values in the Lie
+algebra $`\mathfrak{g}`, and $`\xi \mapsto \xi_F` is the infinitesimal action of $`\mathfrak{g}` on
+$`F` ({name}`TauCeti.fundamentalLinearMap`). This is the local expression $`\nabla = d + \rho_*(A)`
+of the induced connection.
 
-The covariant derivative `TauCeti.AssociatedBundle.covariantDerivative A` is built point by point
-from the preferred charts: at `x` it differentiates the coordinates of a section in the preferred
-trivialization of `V` at `x` and adds the infinitesimal action of the local potential of `A` along
-the preferred section of `P` at `x` (`TauCeti.PrincipalBundle.preferredSection`), the point with
-coordinate `1` in the preferred trivialization of `P`. Since adding a one-form with values in the
-endomorphisms of `V` to a covariant derivative gives a covariant derivative, this is a covariant
-derivative in the sense of Mathlib's `CovariantDerivative`.
+The covariant derivative {forward}`TauCeti.AssociatedBundle.covariantDerivative` of $`A` is built
+point by point from the preferred charts: at $`x` it differentiates the coordinates of a section in
+the preferred trivialization of $`V` at $`x` and adds the infinitesimal action of the local
+potential of $`A` along the preferred section of $`P` at $`x`
+({name}`TauCeti.PrincipalBundle.preferredSection`), the point with coordinate $`1` in the preferred
+trivialization of $`P`. Since adding a one-form with values in the endomorphisms of $`V` to a
+covariant derivative gives a covariant derivative, this is a covariant derivative in the sense of
+Mathlib's {name}`CovariantDerivative`.
 
-The main theorem, `TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`, is that
-the local expression holds along every local section `s` of `P` differentiable at `x`, not only
-along the preferred ones. Writing `s = s₀ g` with `s₀` the preferred section and `g` a map into
-`G`, the coordinate of `σ` in the preferred chart is `g u`; the Leibniz rule for the action
-(`TauCeti.mvfderiv_smul_apply_eq_smul_add_fundamentalLinearMap`) and the transformation law
-`s^* A = Ad(g⁻¹) (s₀^* A) + g^* θ` of the local potentials
-(`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_apply_sub_mpullback_apply`) turn the
-expression in the preferred chart into the one along `s`, the two terms `g^* θ` cancelling and the
-adjoint action being absorbed by the equivariance `g ξ_F = (Ad_g ξ)_F g` of the infinitesimal
-action (`TauCeti.smul_fundamentalLinearMap`). In particular, on sections that are locally `[s, u]`
-with `s` and `u` differentiable at `x`, the value at `x` of the covariant derivative does not depend
-on the preferred charts, only on the connection form `A`.
+The main theorem, {forward}`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`,
+is that the local expression holds along every local section $`s` of $`P` differentiable at $`x`,
+not only along the preferred ones. Writing $`s = s_0 g` with $`s_0` the preferred section and $`g` a
+map into $`G`, the coordinate of $`\sigma` in the preferred chart is $`g u`; the Leibniz rule for
+the action ({name}`TauCeti.mvfderiv_smul_apply_eq_smul_add_fundamentalLinearMap`) and the
+transformation law $`s^* A = \operatorname{Ad}(g^{-1}) (s_0^* A) + g^* \theta` of the local
+potentials ({name}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_apply_sub_mpullback_apply`)
+turn the expression in the preferred chart into the one along $`s`, the two terms $`g^* \theta`
+cancelling and the adjoint action being absorbed by the equivariance
+$`g \xi_F = (\operatorname{Ad}_g \xi)_F g` of the infinitesimal action
+({name}`TauCeti.smul_fundamentalLinearMap`). In particular, on sections that are locally $`[s, u]`
+with $`s` and $`u` differentiable at $`x`, the value at $`x` of the covariant derivative does not
+depend on the preferred charts, only on the connection form $`A`.
 
-**Compatibility with the structure of the representation.** In the preferred chart at `x` the
-induced covariant derivative of a section with coordinate `u` is `du + ξ_F u`, with `ξ` the local
-potential at `x`. Equivariant operations on the model therefore pass to the induced connections.
+*Compatibility with the structure of the representation.* In the preferred chart at $`x` the induced
+covariant derivative of a section with coordinate $`u` is $`du + \xi_F u`, with $`\xi` the local
+potential at $`x`. Equivariant operations on the model therefore pass to the induced connections.
 
-* For a continuous real-linear map `L : F₁ → F₂` between representations that is equivariant, and
-  the induced map `L_x` on the associated fibres (`TauCeti.AssociatedBundle.continuousLinearMap`),
-  the connections induced by the same `A` satisfy `∇(L σ) = L_x (∇σ)`
-  (`TauCeti.AssociatedBundle.covariantDerivative_continuousLinearMap`): in the chart, `L` commutes
-  with the derivative of the coordinate and, by equivariance, with the infinitesimal action
-  (`ContinuousLinearMap.map_fundamentalLinearMap`). Only real linearity is used, so `L` may be
-  conjugate-linear between complex representations.
-* For a continuous bilinear map `β : F₁ × F₂ → F₃` between representations that is equivariant,
-  `β (g • v) (g • w) = g • β v w`, and the induced operation `β_x` on the associated fibres
-  (`TauCeti.AssociatedBundle.bilinearMap`), the connections induced by the same `A` satisfy the
-  Leibniz rule `∇(β(σ, τ)) = β_x(∇σ, τ) + β_x(σ, ∇τ)`
-  (`TauCeti.AssociatedBundle.covariantDerivative_bilinearMap`). In the chart this is the product
-  rule for `β(u₁, u₂)` and the Leibniz rule of the infinitesimal action on the values of `β`
-  (`ContinuousLinearMap.fundamentalLinearMap_apply_apply_eq_add`). For `F₃ = F₂` it says that the
-  connection induced on `P ×_G F₂` is Clifford compatible with the multiplication induced by `β`
-  and the connection induced on `P ×_G F₁`
-  (`TauCeti.AssociatedBundle.isCliffordCompatible_covariantDerivative`), as the spin connection
-  of a `Spinᶜ` structure is with the Clifford multiplication of vectors on spinors.
-* If `G` acts linearly for a field of scalars `𝕜` over `ℝ`, as for a complex representation, then
-  the induced covariant derivative is `𝕜`-linear, `∇(c • σ) = c • ∇σ`
-  (`TauCeti.AssociatedBundle.covariantDerivative_const_smul`), because so are the charts and the
-  infinitesimal action (`TauCeti.fundamentalLinearMap_apply_smul`).
-* For a vector `v` of `F` fixed by `G`, the section `b ↦ [p, v]` of `P ×_G F`
-  (`TauCeti.AssociatedBundle.fixedPointSection`) is parallel,
-  `∇[p, v] = 0` (`TauCeti.AssociatedBundle.covariantDerivative_fixedPointSection`): in the chart its
-  coordinate is constant, and the Lie algebra acts trivially on `v`
-  (`TauCeti.fundamentalVectorField_eq_zero_of_forall_smul_eq`). Through the
-  Leibniz rule above, multiplication by such a section commutes with the induced connection
-  (`TauCeti.AssociatedBundle.covariantDerivative_bilinearMap_fixedPointSection`).
-* Translating `A` by the pullback `π^* a` of a `𝔤`-valued one-form on the base whose values act on
-  `F` by scalars, as central elements do, translates the induced connection by those scalars:
-  `∇^(A + π^* a)_v σ = ∇^A_v σ + c σ` when `(a v)_F = c`
-  (`TauCeti.AssociatedBundle.covariantDerivative_add_mpullback_proj_apply`). The local potential of
-  `π^* a` along the preferred section is `a`, since that section is a section of the projection.
+* For a continuous real-linear map $`L : F_1 \to F_2` between representations that is equivariant,
+  and the induced map $`L_x` on the associated fibres
+  ({name}`TauCeti.AssociatedBundle.continuousLinearMap`), the connections induced by the same $`A`
+  satisfy $`\nabla(L \sigma) = L_x (\nabla\sigma)`
+  ({forward}`TauCeti.AssociatedBundle.covariantDerivative_continuousLinearMap`): in the chart, $`L`
+  commutes with the derivative of the coordinate and, by equivariance, with the infinitesimal action
+  ({name}`ContinuousLinearMap.map_fundamentalLinearMap`). Only real linearity is used, so $`L` may
+  be conjugate-linear between complex representations.
+* For a continuous bilinear map $`\beta : F_1 \times F_2 \to F_3` between representations that is
+  equivariant, $`\beta (g \cdot v) (g \cdot w) = g \cdot \beta v w`, and the induced operation
+  $`\beta_x` on the associated fibres ({name}`TauCeti.AssociatedBundle.bilinearMap`), the
+  connections induced by the same $`A` satisfy the Leibniz rule
+  $`\nabla(\beta(\sigma, \tau)) = \beta_x(\nabla\sigma, \tau) + \beta_x(\sigma, \nabla\tau)`
+  ({forward}`TauCeti.AssociatedBundle.covariantDerivative_bilinearMap`). In the chart this is the
+  product rule for $`\beta(u_1, u_2)` and the Leibniz rule of the infinitesimal action on the values
+  of $`\beta` ({name}`ContinuousLinearMap.fundamentalLinearMap_apply_apply_eq_add`). For
+  $`F_3 = F_2` it says that the connection induced on $`P \times_G F_2` is Clifford compatible with
+  the multiplication induced by $`\beta` and the connection induced on $`P \times_G F_1`
+  ({forward}`TauCeti.AssociatedBundle.isCliffordCompatible_covariantDerivative`), as the spin
+  connection of a $`\operatorname{Spin}^c` structure is with the Clifford multiplication of vectors
+  on spinors.
+* If $`G` acts linearly for a field of scalars $`\mathbb{k}` over $`\mathbb{R}`, as for a complex
+  representation, then the induced covariant derivative is $`\mathbb{k}`-linear,
+  $`\nabla(c \cdot \sigma) = c \cdot \nabla\sigma`
+  ({forward}`TauCeti.AssociatedBundle.covariantDerivative_const_smul`), because so are the charts
+  and the infinitesimal action ({name}`TauCeti.fundamentalLinearMap_apply_smul`).
+* For a vector $`v` of $`F` fixed by $`G`, the section $`b \mapsto [p, v]` of $`P \times_G F`
+  ({name}`TauCeti.AssociatedBundle.fixedPointSection`) is parallel, $`\nabla[p, v] = 0`
+  ({forward}`TauCeti.AssociatedBundle.covariantDerivative_fixedPointSection`): in the chart its
+  coordinate is constant, and the Lie algebra acts trivially on $`v`
+  ({name}`TauCeti.fundamentalVectorField_eq_zero_of_forall_smul_eq`). Through the Leibniz rule
+  above, multiplication by such a section commutes with the induced connection
+  ({forward}`TauCeti.AssociatedBundle.covariantDerivative_bilinearMap_fixedPointSection`).
+* Translating $`A` by the pullback $`\pi^* a` of a $`\mathfrak{g}`-valued one-form on the base whose
+  values act on $`F` by scalars, as central elements do, translates the induced connection by those
+  scalars: $`\nabla^{A + \pi^* a}_v \sigma = \nabla^A_v \sigma + c \sigma` when $`(a v)_F = c`
+  ({forward}`TauCeti.AssociatedBundle.covariantDerivative_add_mpullback_proj_apply`). The local
+  potential of $`\pi^* a` along the preferred section is $`a`, since that section is a section of
+  the projection.
 
-None of these uses that `A` is a connection form: they hold for the covariant derivative induced
+None of these uses that $`A` is a connection form: they hold for the covariant derivative induced
 by any one-form with values in the Lie algebra.
 
 ## Main definitions
 
-* `TauCeti.AssociatedBundle.covariantDerivative A`: the covariant derivative on `P ×_G F` induced
-  by the connection form `A`.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative` of $`A`: the covariant derivative on
+  $`P \times_G F` induced by the connection form $`A`.
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`: the local expression
-  `∇[s, u] = [s, du + (s^* A)_F u]` at `x`, for every local section `s` of `P` and `u : B → F`
-  differentiable at `x`.
-* `TauCeti.AssociatedBundle.covariantDerivative_bilinearMap`: the Leibniz rule for an equivariant
-  bilinear map.
-* `TauCeti.AssociatedBundle.covariantDerivative_continuousLinearMap`: the induced connections
-  commute with an equivariant real-linear map.
-* `TauCeti.AssociatedBundle.isCliffordCompatible_covariantDerivative`: the induced connections are
-  Clifford compatible with an equivariant multiplication.
-* `TauCeti.AssociatedBundle.covariantDerivative_const_smul`: the induced connection is linear over
-  the scalars of the representation.
-* `TauCeti.AssociatedBundle.covariantDerivative_add_mpullback_proj_apply`: translating `A` by the
-  pullback of a form on the base acting by scalars translates the induced connection.
-* `TauCeti.AssociatedBundle.covariantDerivative_fixedPointSection`: the sections of fixed vectors
-  are parallel.
-* `TauCeti.AssociatedBundle.covariantDerivative_bilinearMap_fixedPointSection`: multiplication by
-  the section of a fixed vector commutes with the induced connection.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`: the local
+  expression $`\nabla[s, u] = [s, du + (s^* A)_F u]` at $`x`, for every local section $`s` of $`P`
+  and $`u : B \to F` differentiable at $`x`.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_bilinearMap`: the Leibniz rule for an
+  equivariant bilinear map.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_continuousLinearMap`: the induced
+  connections commute with an equivariant real-linear map.
+* {forward}`TauCeti.AssociatedBundle.isCliffordCompatible_covariantDerivative`: the induced
+  connections are Clifford compatible with an equivariant multiplication.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_const_smul`: the induced connection is
+  linear over the scalars of the representation.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_add_mpullback_proj_apply`: translating $`A`
+  by the pullback of a form on the base acting by scalars translates the induced connection.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_fixedPointSection`: the sections of fixed
+  vectors are parallel.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_bilinearMap_fixedPointSection`:
+  multiplication by the section of a fixed vector commutes with the induced connection.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §11.8 and §11.10 (connections induced on associated bundles, and their covariant derivatives).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §5 (covariant differentiation on associated vector bundles).
 -/
 
@@ -150,8 +160,8 @@ variable {B G F : Type*}
 
 /-! ### The local data in the preferred charts -/
 
-/-- The local potential of a `𝔤`-valued one-form `A` along the preferred section of `P` at `x`,
-at the point `x`, as a linear map on the tangent space. -/
+/-- The local potential of a $`\mathfrak{g}`-valued one-form {lean}`A` along the preferred section
+of {lean}`P` at {lean}`x`, at the point {lean}`x`, as a linear map on the tangent space. -/
 private def localPotential (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1) (x : B) :
     EB →L[ℝ] EG :=
   (SmoothForm.degreeOneEquiv A (PrincipalBundle.preferredSection G P x x)).comp
@@ -172,8 +182,8 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 omit [IsManifold IB ∞ B] [LieGroup IG ∞ G] [ContMDiffFiberBundle ∞ G P IB IG] in
 variable (G IG) in
-/-- The derivative at the identity of the orbit map `g ↦ g • f` of `f : F`, the linear map
-`ξ ↦ ξ_F f` on the Lie algebra. -/
+/-- The derivative at the identity of the orbit map $`g \mapsto g \cdot f` of $`f : F`, the linear
+map $`\xi \mapsto \xi_F f` on the Lie algebra. -/
 private def orbitDeriv (f : F) : EG →L[ℝ] F :=
   mvfderiv IG (fun g : G ↦ g • f) 1
 
@@ -184,8 +194,9 @@ private theorem orbitDeriv_apply (f : F) (ξ : EG) :
   (fundamentalLinearMap_apply ξ f).symm
 
 omit [IsManifold IB ∞ B] [LieGroup IG ∞ G] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- For a linear map `a : EB → 𝔤`, the map `f ↦ (v ↦ (a v)_F f)` sending a vector of `F` to the
-infinitesimal action on it of the Lie algebra elements `a v`. -/
+/-- For a linear map $`a : \mathit{EB} \to \mathfrak{g}`, the map $`f \mapsto (v \mapsto (a v)_F f)`
+sending a vector of {lean}`F` to the infinitesimal action on it of the Lie algebra elements $`a(v)`.
+-/
 private def potentialAction (a : EB →L[ℝ] EG) : F →L[ℝ] EB →L[ℝ] F :=
   LinearMap.toContinuousLinearMap
     { toFun f := (orbitDeriv G IG f).comp a
@@ -203,8 +214,9 @@ private theorem potentialAction_apply_apply (a : EB →L[ℝ] EG) (f : F) (v : E
     potentialAction (G := G) (IG := IG) a f v = fundamentalLinearMap IG G F (a v) f :=
   orbitDeriv_apply f (a v)
 
-/-- The zeroth-order term of the induced covariant derivative at `x`: the infinitesimal action of
-the local potential along the preferred section, read in the preferred chart of `V` at `x`. -/
+/-- The zeroth-order term of the induced covariant derivative at {lean}`x`: the infinitesimal action
+of the local potential along the preferred section, read in the preferred chart of $`V` at
+{lean}`x`. -/
 private def connectionTerm (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1) (x : B) :
     AssociatedBundle G P F x →L[ℝ] TangentSpace IB x →L[ℝ] AssociatedBundle G P F x :=
   ((ContinuousLinearMap.postcomp (E := EB)
@@ -222,13 +234,14 @@ private theorem connectionTerm_apply_apply
 
 /-! ### The induced covariant derivative -/
 
-/-- The **covariant derivative induced by a connection form** `A` on the associated vector bundle
-`P ×_G F`. At `x` it differentiates the coordinates of a section in the preferred trivialization
-at `x` and adds the infinitesimal action of the local potential of `A` along the preferred section
-of `P` at `x`. When `A` is a connection form, it is `∇[s, u] = [s, du + (s^* A)_F u]` at `x` for
-every local section `s` of `P` and `u : B → F` differentiable at `x`
-(`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`), so on such sections its
-value at `x` does not depend on the preferred charts. -/
+/-- The *covariant derivative induced by a connection form* {lean}`A` on the associated vector
+bundle $`P \times_G F`. At $`x` it differentiates the coordinates of a section in the preferred
+trivialization at $`x` and adds the infinitesimal action of the local potential of {lean}`A` along
+the preferred section of {lean}`P` at $`x`. When {lean}`A` is a connection form, it is
+$`\nabla[s, u] = [s, du + (s^* A)_F u]` at $`x` for every local section $`s` of {lean}`P` and
+$`u : B \to F` differentiable at $`x`
+({forward}`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`), so on such
+sections its value at $`x` does not depend on the preferred charts. -/
 def covariantDerivative (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1) :
     CovariantDerivative IB F (AssociatedBundle G P F) where
   toFun σ x :=
@@ -258,8 +271,9 @@ private theorem covariantDerivative_apply
 /-! ### The local expression along a local section -/
 
 omit [IsManifold IB ∞ B] [LieGroup IG ∞ G] in
-/-- The flat derivative of a section `σ = [s, u]` in the preferred frame at `x` is the derivative of
-its coordinate `g u`, where `g` is the coordinate of `s` in the preferred trivialization of `P`. -/
+/-- The flat derivative of a section $`\sigma = [s, u]` in the preferred frame at {lean}`x` is the
+derivative of its coordinate $`g u`, where $`g` is the coordinate of {lean}`s` in the preferred
+trivialization of {lean}`P`. -/
 private theorem frameCovariantDerivative_apply_eq {s : ∀ y, P y} {u : B → F}
     {σ : ∀ y, AssociatedBundle G P F y} {x : B}
     (hs : MDifferentiableAt IB (IB.prod IG)
@@ -296,14 +310,15 @@ private theorem frameCovariantDerivative_apply_eq {s : ∀ y, P y} {u : B → F}
     NormedSpace.fromTangentSpace_apply]
   exact ContinuousLinearMap.comp_apply _ _ v
 
-/-- **The local expression of the induced covariant derivative.** Let `A` be a connection form,
-`s` a local section of `P` and `u : B → F` a function, both differentiable at `x`, and let the
-section `σ` of the associated bundle be `[s, u]` near `x`. Then
+/-- *The local expression of the induced covariant derivative.* Let {lean}`A` be a connection form,
+{lean}`s` a local section of {lean}`P` and $`u : B \to F` a function, both differentiable at
+{lean}`x`, and let the section {lean}`σ` of the associated bundle be $`[s, u]` near {lean}`x`. Then
 
-`∇σ x v = [s x, du v + (s^* A v)_F (u x)]`,
+$`\nabla\sigma(x, v) = [s(x), du(v) + (s^* A(v))_F (u(x))]`,
 
-where `s^* A` is the local potential of `A` along `s` and `ξ_F` the infinitesimal action of the Lie
-algebra on `F`: along every local section of `P`, the induced connection is `d + ρ_*(A)`. -/
+where $`s^* A` is the local potential of {lean}`A` along {lean}`s` and $`\xi_F` the infinitesimal
+action of the Lie algebra on {lean}`F`: along every local section of {lean}`P`, the induced
+connection is $`d + \rho_*(A)`. -/
 theorem covariantDerivative_apply_of_eventuallyEq_mk
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
     (hA : PrincipalBundle.IsConnectionForm A) {s : ∀ y, P y} {u : B → F}
@@ -349,9 +364,9 @@ theorem covariantDerivative_apply_of_eventuallyEq_mk
 /-! ### The covariant derivative in the preferred chart -/
 
 /-- The induced covariant derivative of a section whose coordinate in the preferred chart of the
-associated bundle at `x` agrees near `x` with a map `u : B → F` differentiable at `x`: it is the
-derivative of `u` plus the infinitesimal action of the local potential on `u x`, read back through
-that chart. -/
+associated bundle at {lean}`x` agrees near {lean}`x` with a map $`u : B \to F` differentiable at
+{lean}`x`: it is the derivative of {lean}`u` plus the infinitesimal action of the local potential on
+{lean}`u x`, read back through that chart. -/
 private theorem covariantDerivative_apply_eq_symmL
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
     {σ : ∀ y, AssociatedBundle G P F y} {u : B → F} {x : B}
@@ -383,8 +398,9 @@ private theorem covariantDerivative_apply_eq_symmL
 
 omit [IsManifold IB ∞ B] [LieGroup IG ∞ G] [ContMDiffFiberBundle ∞ G P IB IG]
   [ContMDiffSMul IG 𝓘(ℝ, F) 1 G F] in
-/-- The inverse at `x` of the chart of the associated bundle at `x` commutes with the scalars `𝕜`
-of the representation when `G` acts `𝕜`-linearly, since the charts are then `𝕜`-linear. -/
+/-- The inverse at {lean}`x` of the chart of the associated bundle at {lean}`x` commutes with the
+scalars {lean}`𝕜` of the representation when {lean}`G` acts {lean}`𝕜`-linearly, since the charts are
+then {lean}`𝕜`-linear. -/
 theorem trivializationAt_symmL_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F]
     [SMulCommClass G 𝕜 F] (x : B) (c : 𝕜) (f : F) :
     (trivializationAt F (AssociatedBundle G P F) x).symmL ℝ x (c • f) =
@@ -397,10 +413,11 @@ theorem trivializationAt_symmL_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜
   rw [e.symmL_apply hxV, e.symmL_apply hxV, ← e.symmₗ_apply (R := 𝕜) hxV,
     ← e.symmₗ_apply (R := 𝕜) hxV, map_smul]
 
-/-- **The induced covariant derivative is linear over the scalars of the representation.** If `G`
-acts linearly on `F` for a field of scalars `𝕜` over `ℝ`, then `∇(c • σ) = c • ∇σ` at every point
-where `σ` is differentiable. For a complex representation, such as the spinor representation of
-`Spinᶜ`, the induced connection is complex linear. -/
+/-- *The induced covariant derivative is linear over the scalars of the representation.* If
+{lean}`G` acts linearly on {lean}`F` for a field of scalars {lean}`𝕜` over $`\mathbb{R}`, then
+$`\nabla(c \cdot \sigma) = c \cdot \nabla\sigma` at every point where {lean}`σ` is differentiable.
+For a complex representation, such as the spinor representation of $`\operatorname{Spin}^c`, the
+induced connection is complex linear. -/
 theorem covariantDerivative_const_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F] [SMulCommClass G 𝕜 F]
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
@@ -439,8 +456,8 @@ private theorem localPotential_add
     map_add, Pi.add_apply, add_apply]
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] in
-/-- The local potential of the pullback `π^* a` of a form on the base is `a` itself, since the
-preferred section is a section of the projection. -/
+/-- The local potential of the pullback $`\pi^* a` of a form on the base is {lean}`a` itself, since
+the preferred section is a section of the projection. -/
 private theorem localPotential_mpullback_proj (a : SmoothForm IB B EG 1) (x : B)
     (v : TangentSpace IB x) :
     localPotential (SmoothForm.mpullback (ManifoldTotalSpace.proj G P)
@@ -455,14 +472,15 @@ private theorem localPotential_mpullback_proj (a : SmoothForm IB B EG 1) (x : B)
       ((ManifoldTotalSpace.contMDiff_proj ∞ G P IB IG).mdifferentiableAt (by simp)),
     hsec, mpullback_id]
 
-/-- **Translating a connection by a scalar form.** Let `a` be a `𝔤`-valued one-form on the base
-whose value on `v ∈ T_x B` acts on `F` as multiplication by a scalar `c`, as a central element of
-`𝔤` does on an irreducible representation, and let `G` act `𝕜`-linearly on `F`. Then translating
-the form `A` on `P` by the pullback `π^* a` translates the induced covariant derivative by `c`:
+/-- *Translating a connection by a scalar form.* Let {lean}`a` be a $`\mathfrak{g}`-valued one-form
+on the base whose value on $`v \in T_x B` acts on {lean}`F` as multiplication by a scalar {lean}`c`,
+as a central element of $`\mathfrak{g}` does on an irreducible representation, and let {lean}`G` act
+{lean}`𝕜`-linearly on {lean}`F`. Then translating the form {lean}`A` on {lean}`P` by the pullback
+$`\pi^* a` translates the induced covariant derivative by {lean}`c`:
 
-`∇^(A + π^* a)_v σ = ∇^A_v σ + c σ(x)`.
+$`\nabla^{A + \pi^* a}_v \sigma = \nabla^A_v \sigma + c \sigma(x)`.
 
-For a Hermitian line bundle this is the familiar `∇^(A + a) = ∇^A + a`. -/
+For a Hermitian line bundle this is the familiar $`\nabla^{A + a} = \nabla^A + a`. -/
 theorem covariantDerivative_add_mpullback_proj_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 F] [SMulCommClass G 𝕜 F]
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1) (a : SmoothForm IB B EG 1)
@@ -487,10 +505,11 @@ theorem covariantDerivative_add_mpullback_proj_apply {𝕜 : Type*} [Nontriviall
 
 /-! ### Parallel sections of fixed vectors -/
 
-/-- **Fixed vectors give parallel sections.** For a vector `v` of `F` fixed by `G`, the section
-`b ↦ [p, v]` of `P ×_G F` (`TauCeti.AssociatedBundle.fixedPointSection`) is parallel for the
-covariant derivative induced by `A`: in the preferred chart at `x` its coordinate is the constant
-`v`, and the Lie algebra acts trivially on `v`. -/
+/-- *Fixed vectors give parallel sections.* For a vector {lean}`v` of {lean}`F` fixed by {lean}`G`,
+the section $`b \mapsto [p, v]` of $`P \times_G F`
+({name}`TauCeti.AssociatedBundle.fixedPointSection`) is parallel for the covariant derivative
+induced by {lean}`A`: in the preferred chart at {lean}`x` its coordinate is the constant {lean}`v`,
+and the Lie algebra acts trivially on {lean}`v`. -/
 @[simp]
 theorem covariantDerivative_fixedPointSection
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1) (v : MulAction.fixedPoints G F)
@@ -520,16 +539,17 @@ variable {F₁ F₂ F₃ : Type*}
   [DistribMulAction G F₃] [SMulCommClass G ℝ F₃] [ContinuousSMul G F₃]
   [ContMDiffSMul IG 𝓘(ℝ, F₃) 1 G F₃]
 
-/-- **The Leibniz rule for an equivariant bilinear map.** Let `β : F₁ × F₂ → F₃` be a continuous
-bilinear map between linear representations of `G` that is equivariant,
-`β (g • v) (g • w) = g • β v w`, and let `β_x` be the induced bilinear map of the associated fibres
-(`TauCeti.AssociatedBundle.bilinearMap`). For the covariant derivatives induced on the three
-associated bundles by the same one-form `A`, and sections `σ`, `τ` differentiable at `x`,
+/-- *The Leibniz rule for an equivariant bilinear map.* Let $`\beta : F_1 \times F_2 \to F_3` be a
+continuous bilinear map between linear representations of {lean}`G` that is equivariant,
+$`\beta (g \cdot v) (g \cdot w) = g \cdot \beta v w`, and let $`\beta_x` be the induced bilinear map
+of the associated fibres ({name}`TauCeti.AssociatedBundle.bilinearMap`). For the covariant
+derivatives induced on the three associated bundles by the same one-form {lean}`A`, and sections
+{lean}`σ`, {lean}`τ` differentiable at {lean}`x`,
 
-`∇_v (β(σ, τ)) = β_x(∇_v σ, τ x) + β_x(σ x, ∇_v τ)`.
+$`\nabla_v (\beta(\sigma, \tau)) = \beta_x(\nabla_v \sigma, \tau(x)) + \beta_x(\sigma(x), \nabla_v \tau)`.
 
-Taking for `β` a Clifford multiplication gives the Clifford compatibility of the induced
-connections (`TauCeti.AssociatedBundle.isCliffordCompatible_covariantDerivative`). -/
+Taking for {lean}`β` a Clifford multiplication gives the Clifford compatibility of the induced
+connections ({forward}`TauCeti.AssociatedBundle.isCliffordCompatible_covariantDerivative`). -/
 theorem covariantDerivative_bilinearMap
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
     (β : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (hβ : ∀ (g : G) v w, β (g • v) (g • w) = g • β v w)
@@ -573,16 +593,16 @@ theorem covariantDerivative_bilinearMap
   simp only [map_add, add_apply]
   abel
 
-/-- **Multiplication by a parallel section commutes with the induced connection.** For an
-equivariant continuous bilinear map `β : F₁ × F₂ → F₃` and a vector `u` of `F₁` fixed by `G`, the
-section `[p, u]` (`TauCeti.AssociatedBundle.fixedPointSection`) is parallel, so for every section
-`τ` differentiable at `x`,
+/-- *Multiplication by a parallel section commutes with the induced connection.* For an equivariant
+continuous bilinear map $`\beta : F_1 \times F_2 \to F_3` and a vector {lean}`u` of {lean}`F₁` fixed
+by {lean}`G`, the section $`[p, u]` ({name}`TauCeti.AssociatedBundle.fixedPointSection`) is
+parallel, so for every section {lean}`τ` differentiable at {lean}`x`,
 
-`∇_v (β([p, u], τ)) = β_x([p, u], ∇_v τ)`.
+$`\nabla_v (\beta([p, u], \tau)) = \beta_x([p, u], \nabla_v \tau)`.
 
-For a Clifford multiplication `β` and the Kähler form `u` of a Hermitian vector space, fixed by the
-unitary group, this says that Clifford multiplication by the Kähler form commutes with every
-connection induced from the unitary frames. -/
+For a Clifford multiplication {lean}`β` and the Kähler form {lean}`u` of a Hermitian vector space,
+fixed by the unitary group, this says that Clifford multiplication by the Kähler form commutes with
+every connection induced from the unitary frames. -/
 theorem covariantDerivative_bilinearMap_fixedPointSection
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
     (β : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (hβ : ∀ (g : G) v w, β (g • v) (g • w) = g • β v w)
@@ -595,10 +615,12 @@ theorem covariantDerivative_bilinearMap_fixedPointSection
     ((contMDiff_fixedPointSection (n := 1) u x).mdifferentiableAt one_ne_zero) hτ v,
     covariantDerivative_fixedPointSection, zero_apply, map_zero, zero_apply, zero_add]
 
-/-- **Induced connections are Clifford compatible.** For an equivariant continuous bilinear map
-`β : F₁ × F₂ → F₂`, such as the Clifford multiplication of vectors on spinors, the covariant
-derivative induced by `A` on `P ×_G F₂` is Clifford compatible with the multiplication induced by
-`β` and the covariant derivative induced by `A` on `P ×_G F₁`. -/
+/-- *Induced connections are Clifford compatible.* For an equivariant continuous bilinear map
+$`\beta : F_1 \times F_2 \to F_2`, such as the Clifford multiplication of vectors on spinors, the
+covariant derivative induced by {lean}`A` on $`P \times_G F_2` is Clifford compatible with the
+multiplication induced by {lean}`β` and the covariant derivative induced by {lean}`A` on
+$`P \times_G F_1`.
+-/
 theorem isCliffordCompatible_covariantDerivative
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
     (β : F₁ →L[ℝ] F₂ →L[ℝ] F₂) (hβ : ∀ (g : G) v w, β (g • v) (g • w) = g • β v w) :
@@ -620,15 +642,16 @@ variable {F₁ F₂ : Type*}
   [DistribMulAction G F₂] [SMulCommClass G ℝ F₂] [ContinuousSMul G F₂]
   [ContMDiffSMul IG 𝓘(ℝ, F₂) 1 G F₂]
 
-/-- **Induced connections commute with equivariant linear maps.** Let `L : F₁ → F₂` be a continuous
-real-linear map between linear representations of `G` that is equivariant, `L (g • v) = g • L v`,
-and let `L_x` be the induced linear map of the associated fibres
-(`TauCeti.AssociatedBundle.continuousLinearMap`). For the covariant derivatives induced on the two
-associated bundles by the same one-form `A`, and a section `σ` differentiable at `x`,
+/-- *Induced connections commute with equivariant linear maps.* Let $`L : F_1 \to F_2` be a
+continuous real-linear map between linear representations of {lean}`G` that is equivariant,
+$`L (g \cdot v) = g \cdot L v`, and let $`L_x` be the induced linear map of the associated fibres
+({name}`TauCeti.AssociatedBundle.continuousLinearMap`). For the covariant derivatives induced on the
+two associated bundles by the same one-form {lean}`A`, and a section {lean}`σ` differentiable at
+{lean}`x`,
 
-`∇_v (L σ) = L_x (∇_v σ)`.
+$`\nabla_v (L \sigma) = L_x (\nabla_v \sigma)`.
 
-The map `L` need only be real-linear, so this applies to conjugate-linear maps of complex
+The map {lean}`L` need only be real-linear, so this applies to conjugate-linear maps of complex
 representations, such as charge conjugation of spinors. -/
 theorem covariantDerivative_continuousLinearMap
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)

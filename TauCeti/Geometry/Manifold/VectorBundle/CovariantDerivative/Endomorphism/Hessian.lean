@@ -13,12 +13,14 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondC
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 
+set_option doc.verso true
+
 /-!
 # Hessians of traces of endomorphisms
 
 Covariant differentiation of a smooth endomorphism section commutes with its ordinary trace.
 Combining this contraction rule with the second covariant product rule gives a pointwise
-formula for the Hessian of `tr(A²)`. These identities require no metric on the vector bundle
+formula for the Hessian of $`tr(A^2)`. These identities require no metric on the vector bundle
 and no metric compatibility of its connection. Trace commutes with the second covariant
 derivative for any tangent connection. The scalar Hessian identities specialize this to the
 Levi-Civita connection of the base metric.
@@ -94,7 +96,7 @@ theorem hessian_trace_endomorphism
   simpa only [FiberBundle.extend_apply_self, trivial_apply] using hh
 
 /-- The Hessian of a trace square is twice the derivative pairing plus twice the pairing of
-`A` with its second covariant derivative. This is an ordinary trace identity, with no inner
+{lean}`A` with its second covariant derivative. This is an ordinary trace identity, with no inner
 product on endomorphisms. -/
 theorem hessian_trace_comp_self
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞

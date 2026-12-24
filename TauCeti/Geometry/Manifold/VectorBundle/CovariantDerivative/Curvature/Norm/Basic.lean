@@ -13,6 +13,8 @@ import TauCeti.Analysis.InnerProductSpace.TensorProduct
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Bound
 
+set_option doc.verso true
+
 /-!
 # The full norm of the Riemann curvature tensor
 
@@ -21,9 +23,9 @@ norm of the metric-lowered Riemann curvature tensor. Its square is the sum of al
 coefficients in any orthonormal basis. The norm controls every four-vector evaluation and is
 uniformly bounded on compact sets when the fibre metric is continuous.
 
-The inner-product convention is `Rm(u, v, w, z) = ⟨R(u, v)w, z⟩`.
-At a point with the space-form curvature identity of curvature `κ`, the squared norm
-is `2 d (d - 1) κ²` in dimension `d`.
+The inner-product convention is $`\operatorname{Rm}(u, v, w, z) = \langle R(u, v)w, z \rangle`.
+At a point with the space-form curvature identity of curvature $`\kappa`, the squared norm
+is $`2 d (d - 1) \kappa^2` in dimension $`d`.
 
 The normalization results are adapted from the formalizations in
 [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
@@ -87,7 +89,7 @@ theorem riemannCurvatureNorm_sq_eq_sum {ι : Type*} [Fintype ι] (x : M)
 
 open Module in
 /-- The squared full curvature norm at a point where the curvature tensor has the space-form
-identity of curvature `κ` is `2 d (d - 1) κ²` in dimension `d`. -/
+identity of curvature {lean}`κ` is $`2 d (d - 1) \kappa^2` in dimension $`d`. -/
 theorem riemannCurvatureNorm_sq_of_curvatureTensor_eq {κ : ℝ} (x : M)
     (h : ∀ u v w : TangentSpace I x, cov.curvatureTensor x u v w =
       κ • (Inner.inner ℝ v w • u - Inner.inner ℝ u w • v)) :
@@ -148,8 +150,8 @@ theorem abs_riemannCurvatureTensor_le (x : M) (u v w z : TangentSpace I x) :
   simpa only [LinearMap.coe_toContinuousLinearMap', riemannTensorLinear_tmul,
     Real.norm_eq_abs, TensorProduct.norm_tmul, riemannCurvatureNorm, mul_assoc] using h
 
-/-- A uniform bound `C` on orthonormal coefficients bounds the full norm by `n² C`, where
-`n` is the dimension of the tangent space. -/
+/-- A uniform bound {lean}`C` on orthonormal coefficients bounds the full norm by $`n^2 C`, where
+$`n` is the dimension of the tangent space. -/
 theorem riemannCurvatureNorm_le_of_bound {ι : Type*} [Fintype ι] (x : M)
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) {C : ℝ}
     (hR : ∀ i j k l,
@@ -174,8 +176,9 @@ theorem riemannCurvatureNorm_le_of_bound {ι : Type*} [Fintype ι] (x : M)
         exact sq_le_sq.mpr ((hR i j k l).trans_eq (abs_of_nonneg hC).symm)
       _ = _ := by simp; ring
 
-/-- A pointwise bound on `R(u,v)w` by `C` times the three input norms bounds the full curvature
-norm by `n² C`, where `n` is the model dimension. No sign assumption on `C` is required. -/
+/-- A pointwise bound on $`R(u,v)w` by {lean}`C` times the three input norms bounds the full
+curvature norm by $`n^2 C`, where $`n` is the model dimension. No sign assumption on {lean}`C` is
+required. -/
 theorem riemannCurvatureNorm_le_finrank_sq_mul_of_norm_curvatureTensor_le
     (x : M) {C : ℝ}
     (hR : ∀ u v w : TangentSpace I x,

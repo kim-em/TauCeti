@@ -8,18 +8,20 @@ module
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 public import TauCeti.Geometry.Manifold.Immersion.Differential
 
+set_option doc.verso true
+
 /-!
 # Immersions descended through a surjective submersion
 
-A map out of the target of a surjective submersion is smooth exactly when its composite with
-the submersion is smooth (`Manifold.IsSubmersion.contMDiff_comp_iff`). If moreover the composite
-kills precisely the vertical tangent vectors of the submersion, the descended map is an
-immersion. This criterion applies to smooth quotients with positive dimensional fibres,
-including quotients removing the excess in composition of correspondences.
+A map out of the target of a surjective submersion is smooth exactly when its composite with the
+submersion is smooth ({name}`Manifold.IsSubmersion.contMDiff_comp_iff`). If moreover the composite
+kills precisely the vertical tangent vectors of the submersion, the descended map is an immersion.
+This criterion applies to smooth quotients with positive dimensional fibres, including quotients
+removing the excess in composition of correspondences.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorems 4.26 and 4.29
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorems 4.26 and 4.29
   (local sections and passing smoothly to a quotient).
 -/
 

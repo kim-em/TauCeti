@@ -8,36 +8,42 @@ module
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Derivative.Basic
 public import TauCeti.LinearAlgebra.BilinearMap.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant derivative of the curvature as a two-form
 
-Let `∇` be a smooth connection on a vector bundle `V` with curvature `R`, and let `∇ᵀ` be a
-connection on the tangent bundle. At a point `x`, the covariant derivative `∇_v R` of the curvature
-(`CovariantDerivative.derivCurvatureTensor`) is antisymmetric in its two curvature arguments, so it
-is a two-form on `T_x M` with values in the endomorphisms of `V x`,
-`CovariantDerivative.derivCurvatureForm`, with `u ∧ w ↦ (∇_v R)(u, w)`, depending linearly on `v`.
-This is the same packaging that `CovariantDerivative.curvatureForm` gives the curvature itself.
+Let $`\nabla` be a smooth connection on a vector bundle $`V` with curvature $`R`, and let
+$`\nabla^T` be a connection on the tangent bundle. At a point $`x`, the covariant derivative
+$`\nabla_v R` of the curvature ({name}`CovariantDerivative.derivCurvatureTensor`) is antisymmetric
+in its two curvature arguments, so it is a two-form on $`T_x M` with values in the endomorphisms of
+$`V_x`, {forward}`CovariantDerivative.derivCurvatureForm`, with
+$`u \land w \mapsto (\nabla_v R)(u, w)`, depending linearly on $`v`. This is the same packaging that
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Form")}`CovariantDerivative.curvatureForm`
+gives the curvature itself.
 
-For a smooth torsion-free `∇ᵀ`, the second Bianchi identity
-`(∇_u R)(v, w) + (∇_v R)(w, u) + (∇_w R)(u, v) = 0`
-(`CovariantDerivative.derivCurvatureTensor_cyclic_eq_zero`) becomes a cyclic identity for these
-two-forms. No metric, orientation or dimension assumption is needed here.
+For a smooth torsion-free $`\nabla^T`, the second Bianchi identity
+$`(\nabla_u R)(v, w) + (\nabla_v R)(w, u) + (\nabla_w R)(u, v) = 0`
+({name}`CovariantDerivative.derivCurvatureTensor_cyclic_eq_zero`) becomes a cyclic identity for
+these two-forms. No metric, orientation or dimension assumption is needed here.
 
 ## Main definitions
 
-* `CovariantDerivative.derivCurvatureForm`: the covariant derivative `∇_v R` of the curvature at a
-  point, as an endomorphism-valued two-form.
+* {forward}`CovariantDerivative.derivCurvatureForm`: the covariant derivative $`\nabla_v R` of the
+  curvature at a point, as an endomorphism-valued two-form.
 
 ## Main results
 
-* `CovariantDerivative.derivCurvatureForm_apply_ιMulti`: `(∇_v R)(u ∧ w) = (∇_v R)(u, w)`.
-* `CovariantDerivative.derivCurvatureForm_cyclic_eq_zero`: the second Bianchi identity for these
-  forms.
+* {forward}`CovariantDerivative.derivCurvatureForm_apply_ιMulti`:
+  $`(\nabla_v R)(u \land w) = (\nabla_v R)(u, w)`.
+* {forward}`CovariantDerivative.derivCurvatureForm_cyclic_eq_zero`: the second Bianchi identity for
+  these forms.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 7.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 7.
 -/
 
 public section
@@ -62,8 +68,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (cov : CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
   (covT : CovariantDerivative I E (TangentSpace I : M → Type _))
 
-/-- The covariant derivative `∇_v R` of the curvature of `∇` at `x`, as a two-form on `T_x M`
-with values in the endomorphisms of `V x`: `u ∧ w ↦ (∇_v R)(u, w)`, depending linearly on `v`. -/
+/-- The covariant derivative $`\nabla_v R` of the curvature of $`\nabla` at {lean}`x`, as a two-form
+on $`T_x M` with values in the endomorphisms of {lean}`V x`:
+$`u \land w \mapsto (\nabla_v R)(u, w)`, depending linearly on $`v`. -/
 def derivCurvatureForm (x : M) :
     TangentSpace I x →ₗ[ℝ] ⋀[ℝ]^2 (TangentSpace I x) →ₗ[ℝ] (V x →ₗ[ℝ] V x) where
   toFun v := alternatingMapLinearEquiv
@@ -81,15 +88,16 @@ def derivCurvatureForm (x : M) :
     ext w
     simp
 
-/-- The two-form `∇_v R` evaluates on `u ∧ w` to `(∇_v R)(u, w)`. -/
+/-- The two-form $`\nabla_v R` evaluates on $`u \land w` to $`(\nabla_v R)(u, w)`. -/
 @[simp]
 theorem derivCurvatureForm_apply_ιMulti (x : M) (v u w : TangentSpace I x) :
     cov.derivCurvatureForm covT x v (ιMulti ℝ 2 ![u, w]) =
       cov.derivCurvatureTensor covT x v u w := by
   simp [derivCurvatureForm, alternatingMapLinearEquiv_apply_ιMulti]
 
-/-- **The second Bianchi identity** for the two-forms `∇_v R`:
-`(∇_u R)(v ∧ w) + (∇_v R)(w ∧ u) + (∇_w R)(u ∧ v) = 0`, for a smooth torsion-free `∇ᵀ`. -/
+/-- *The second Bianchi identity* for the two-forms $`\nabla_v R`:
+$`(\nabla_u R)(v \land w) + (\nabla_v R)(w \land u) + (\nabla_w R)(u \land v) = 0`, for a smooth
+torsion-free $`\nabla^T`. -/
 theorem derivCurvatureForm_cyclic_eq_zero [ContMDiffCovariantDerivative covT ∞]
     (ht : covT.torsion = 0) (x : M) (u v w : TangentSpace I x) :
     cov.derivCurvatureForm covT x u (ιMulti ℝ 2 ![v, w]) +

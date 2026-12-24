@@ -9,22 +9,25 @@ public import Mathlib.Basic.Rel
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Relation
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back sets of covectors
 
-For a `C^n` map `f : X → Y`, the pullback of a subset of `T*Y` consists of all covectors
-`(x, η ∘ D f(x))` with `(f x, η)` in the subset. This is the inverse image under the
-cotangent relation `TauCeti.CotangentBundle.cotangentRel` of `f`. In particular, a nonzero
+For a $`C^n` map $`f : X \to Y`, the pullback of a subset of $`T\cdot Y` consists of all covectors
+$`(x, \eta \circ D f(x))` with $`(f x, \eta)` in the subset. This is the inverse image under the
+cotangent relation {name}`TauCeti.CotangentBundle.cotangentRel` of $`f`. In particular, a nonzero
 covector can pull back to zero.
 
-At points where `f` is not differentiable, `mfderiv` is zero. For `n ≠ 0`, the chain rule
-gives `ContMDiffMap.covectorPullback_comp`. If every covector of a set `Γ`
-over the image of `g ∘ f` pulls back nontrivially, then every covector of `g.covectorPullback Γ`
-over the image of `f` pulls back nontrivially along `f`
-(`ContMDiffMap.comp_mfderiv_ne_zero_of_comp`). Precomposing with a map whose differential is
-surjective preserves nonvanishing of pullbacks
-(`ContMDiffMap.comp_mfderiv_comp_ne_zero_of_surjective`).
+At points where $`f` is not differentiable, {name}`mfderiv` is zero. For $`n \ne 0`, the chain rule
+gives {forward}`ContMDiffMap.covectorPullback_comp`. If every covector of a set $`\Gamma` over the
+image of $`g \circ f` pulls back nontrivially, then every covector of
+$`\operatorname{covectorPullback}(g, \Gamma)` over the image of $`f` pulls back nontrivially along
+$`f` ({forward}`ContMDiffMap.comp_mfderiv_ne_zero_of_comp`). Precomposing with a map whose
+differential is surjective preserves nonvanishing of pullbacks
+({forward}`ContMDiffMap.comp_mfderiv_comp_ne_zero_of_surjective`).
 -/
 
 public section
@@ -51,8 +54,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 variable {n : ℕ∞ω} (f : C^n⟮I, X; J, Y⟯)
 
-/-- The **pullback of a set `Γ` of covectors** along `f`: the covectors `η ∘ D f(x)` at the points
-`x` of `X`, for the covectors `η ∈ Γ` at `f x`. This set may contain zero covectors. -/
+/-- The *pullback of a set {lean}`Γ` of covectors* along {lean}`f`: the covectors
+$`\eta \circ D f(x)` at the points $`x` of {lean}`X`, for the covectors $`\eta \in \Gamma` at
+$`f(x)`. This set may contain zero covectors. -/
 def covectorPullback (Γ : Set (CotangentBundle J Y)) : Set (CotangentBundle I X) :=
   SetRel.preimage (Set.ofPred (uncurry (cotangentRel I J f))) Γ
 
@@ -91,8 +95,9 @@ theorem covectorPullback_id (Γ : Set (CotangentBundle J Y)) :
   ext ⟨p, q⟩
   rw [SetRel.mem_id, Set.mem_ofPred_eq, uncurry_apply_pair, cotangentRel_id_iff]
 
-/-- **Pulling covectors back is functorial**: pulling back along `g ∘ f` is pulling back along `g`
-and then along `f`, since `η ∘ D (g ∘ f)(x) = (η ∘ D g(f x)) ∘ D f(x)`. -/
+/-- *Pulling covectors back is functorial*: pulling back along $`g \circ f` is pulling back along
+{lean}`g` and then along {lean}`f`, since
+$`\eta \circ D (g \circ f)(x) = (\eta \circ D g(f x)) \circ D f(x)`. -/
 theorem covectorPullback_comp (hn : n ≠ 0) (g : C^n⟮J, Y; K, Z⟯) (f : C^n⟮I, X; J, Y⟯)
     (Γ : Set (CotangentBundle K Z)) :
     (g.comp f).covectorPullback Γ = f.covectorPullback (g.covectorPullback Γ) := by
@@ -104,9 +109,9 @@ theorem covectorPullback_comp (hn : n ≠ 0) (g : C^n⟮J, Y; K, Z⟯) (f : C^n�
     cotangentRel_comp_iff I J K p q (f.contMDiff.mdifferentiableAt hn)
       (g.contMDiff.mdifferentiableAt hn)]
 
-/-- If every covector in `Γ` over `g (f x)` pulls back nontrivially along `g ∘ f` at `x`,
-then every covector in `g.covectorPullback Γ` over `f x` pulls back nontrivially along `f`
-at `x`. -/
+/-- If every covector in {lean}`Γ` over {lean}`g (f x)` pulls back nontrivially along $`g \circ f`
+at {lean}`x`, then every covector in {lean}`g.covectorPullback Γ` over {lean}`f x` pulls back
+nontrivially along {lean}`f` at {lean}`x`. -/
 theorem comp_mfderiv_ne_zero_of_comp (hn : n ≠ 0) (g : C^n⟮J, Y; K, Z⟯) (f : C^n⟮I, X; J, Y⟯)
     {Γ : Set (CotangentBundle K Z)}
     (hgf : ∀ p ∈ Γ, ∀ x, g.comp f x = p.proj → p.snd ∘L mfderiv I K (g.comp f) x ≠ 0) :
@@ -121,10 +126,10 @@ theorem comp_mfderiv_ne_zero_of_comp (hn : n ≠ 0) (g : C^n⟮J, Y; K, Z⟯) (f
   obtain ⟨η, hη, hηp⟩ := mem_covectorPullback.mp hmem
   exact hgf _ hη x rfl (hηp.trans h0)
 
-/-- If every covector in `Γ` over `g y` pulls back nontrivially along `g` at `y` and `f` has
-surjective differential everywhere, then every covector in `Γ` over `g (f x)` pulls back
-nontrivially along `g ∘ f` at `x`. This holds even for `n = 0` because the nonzero pullbacks
-force differentiability at the points in question. -/
+/-- If every covector in {lean}`Γ` over $`g(y)` pulls back nontrivially along {lean}`g` at $`y` and
+{lean}`f` has surjective differential everywhere, then every covector in {lean}`Γ` over
+{lean}`g (f x)` pulls back nontrivially along $`g \circ f` at {lean}`x`. This holds even for
+$`n = 0` because the nonzero pullbacks force differentiability at the points in question. -/
 theorem comp_mfderiv_comp_ne_zero_of_surjective (g : C^n⟮J, Y; K, Z⟯) (f : C^n⟮I, X; J, Y⟯)
     (hfsurj : ∀ x, Surjective (mfderiv I J f x)) {Γ : Set (CotangentBundle K Z)}
     (hg : ∀ p ∈ Γ, ∀ y, g y = p.proj → p.snd ∘L mfderiv J K g y ≠ 0) :

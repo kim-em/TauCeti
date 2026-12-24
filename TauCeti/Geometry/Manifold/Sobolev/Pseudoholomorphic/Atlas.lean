@@ -21,9 +21,9 @@ set_option doc.verso true
 Let $`X` be a Riemann surface and $`M` a manifold modelled on a boundaryless model $`I` with model
 vector space $`E`. A map $`u : X \to M` is weakly pseudoholomorphic on $`s` for a domain-dependent
 almost complex structure $`J` and an inhomogeneous term $`\nu`
-(`TauCeti.IsWeakPseudoholomorphicOn J ν p u s`) when it is continuous and, for every holomorphic
-chart $`\varphi` of $`X` and every chart $`\psi` of the maximal atlas of $`M`, its coordinate
-expression solves the planar weak equation
+({name}`TauCeti.IsWeakPseudoholomorphicOn`, applied to $`J`, $`\nu`, an exponent $`p`, $`u` and
+$`s`) when it is continuous and, for every holomorphic chart $`\varphi` of $`X` and every chart
+$`\psi` of the maximal atlas of $`M`, its coordinate expression solves the planar weak equation
 $`\partial_s w + J_{\varphi\psi}(z, w) \partial_t w = \eta_{\varphi\psi}(z, w)`. This file shows
 that it suffices to test the charts of one family of holomorphic charts covering $`s` and one family
 of charts of $`M` covering $`u '' s`, for instance the atlases or the preferred charts. No openness

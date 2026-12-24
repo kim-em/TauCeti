@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Intrinsic.Char
 public import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic
 public import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Bordered
 import TauCeti.Geometry.Manifold.Complex.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic realizations of the intrinsic weak equation
@@ -18,13 +21,14 @@ intrinsic weak pseudoholomorphic equation is exactly the existing analytic-chart
 
 ## Main results
 
-* `TauCeti.isWeakPseudoholomorphicOnGroupoid_iff_isWeakPseudoholomorphicOn`: the interior case.
-* `TauCeti.isWeakPseudoholomorphicOnGroupoid_iff_isWeakPseudoholomorphicOnBordered`: the
+* {forward}`TauCeti.isWeakPseudoholomorphicOnGroupoid_iff_isWeakPseudoholomorphicOn`: the interior
+  case.
+* {forward}`TauCeti.isWeakPseudoholomorphicOnGroupoid_iff_isWeakPseudoholomorphicOnBordered`: the
   bordered case.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 and Appendix B.
 -/
 

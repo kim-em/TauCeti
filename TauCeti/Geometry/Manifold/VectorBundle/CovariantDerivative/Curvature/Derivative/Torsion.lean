@@ -11,28 +11,29 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 
+set_option doc.verso true
+
 /-!
 # The second Bianchi identity with torsion
 
 For a smooth connection on a vector bundle, differentiating its curvature with an arbitrary
 connection on the tangent bundle gives
 
-`(∇_u R)(v,w) + (∇_v R)(w,u) + (∇_w R)(u,v)
-  = -R(T(u,v),w) - R(T(v,w),u) - R(T(w,u),v)`.
+$`(\nabla_u R)(v,w) + (\nabla_v R)(w,u) + (\nabla_w R)(u,v) = -R(T(u,v),w) - R(T(v,w),u) - R(T(w,u),v)`.
 
-Here `T(u,v) = ∇ᵀ_u v - ∇ᵀ_v u - [u,v]` is the native torsion tensor. The sign uses
-`R(u,v) = [∇_u,∇_v] - ∇_[u,v]`. This is the tensor formula for the covariant exterior
-closedness of curvature when the auxiliary tangent connection has torsion. It includes the
+Here $`T(u,v) = \nabla^{T}_u v - \nabla^{T}_v u - [u,v]` is the native torsion tensor. The sign uses
+$`R(u,v) = [\nabla_u,\nabla_v] - \nabla_{[u,v]}`. This is the tensor formula for the covariant
+exterior closedness of curvature when the auxiliary tangent connection has torsion. It includes the
 usual differential Bianchi identity when torsion vanishes at the point in question.
 
 The auxiliary tangent connection need not be smooth: only its values at the point enter the
 formula. No metric is needed. The proof uses the torsion-independent identity
-`CovariantDerivative.curvatureOperator_commutator_cyclic_eq_zero` and the characteristic
-evaluation formula for `CovariantDerivative.derivCurvatureTensor`.
+{name}`CovariantDerivative.curvatureOperator_commutator_cyclic_eq_zero` and the characteristic
+evaluation formula for {name}`CovariantDerivative.derivCurvatureTensor`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter III
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Chapter III
   (the Bianchi identities for connections with torsion).
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
@@ -60,7 +61,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (cov : CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
   (covT : CovariantDerivative I E (TangentSpace I : M → Type _))
 
-/-- **The second Bianchi identity with torsion.** The cyclic covariant derivative of curvature
+/-- *The second Bianchi identity with torsion.* The cyclic covariant derivative of curvature
 is minus the cyclic curvature contraction with the torsion of the tangent connection. The
 identity is an equality of endomorphisms of the bundle fibre. -/
 theorem derivCurvatureTensor_cyclic_eq_neg_torsion (x : M) (u v w : TangentSpace I x) :

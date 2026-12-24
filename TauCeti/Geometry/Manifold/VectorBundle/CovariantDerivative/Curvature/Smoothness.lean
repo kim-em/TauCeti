@@ -8,24 +8,27 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Tensor
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Smoothness of the curvature tensor
 
-The pointwise curvature tensor of a smooth connection is a smooth section of the
-iterated hom bundle. We express the existing algebraic `curvatureTensor` using
-continuous linear maps, so Mathlib's hom-bundle topology and smooth structure apply.
-The application equation identifies the two tensors, without any new choice of extensions.
+The pointwise curvature tensor of a smooth connection is a smooth section of the iterated hom
+bundle. We express the existing algebraic
+{name (full := CovariantDerivative.curvatureTensor)}`curvatureTensor` using continuous linear maps,
+so Mathlib's hom-bundle topology and smooth structure apply. The application equation identifies the
+two tensors, without any new choice of extensions.
 
-This smooth tensor-field packaging makes curvature available for subsequent geometric
-constructions, including Ricci and sectional curvature, while retaining the original
-pointwise tensor as its evaluation. It requires neither metric compatibility nor
-vanishing torsion. The bundle is any smooth finite-rank real vector bundle, with no
-fibre norms required. Evaluating the tensor on three `C^n` section lifts preserves their
-regularity for `n ≤ ∞`, over an arbitrary parameter manifold; pointwise, within-set and global
-forms are provided.
+This smooth tensor-field packaging makes curvature available for subsequent geometric constructions,
+including Ricci and sectional curvature, while retaining the original pointwise tensor as its
+evaluation. It requires neither metric compatibility nor vanishing torsion. The bundle is any smooth
+finite-rank real vector bundle, with no fibre norms required. Evaluating the tensor on three $`C^n`
+section lifts preserves their regularity for $`n \le \infty`, over an arbitrary parameter manifold;
+pointwise, within-set and global forms are provided.
 
-The curvature convention follows J. M. Lee, *Introduction to Riemannian Manifolds*,
-2nd ed., Springer GTM 176 (2018), Chapter 7, pp. 196–198, as in `curvatureTensor`.
+The curvature convention follows J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed.,
+Springer GTM 176 (2018), Chapter 7, pp. 196–198, as in
+{name (full := CovariantDerivative.curvatureTensor)}`curvatureTensor`.
 -/
 
 public section
@@ -50,7 +53,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (cov : CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
 
 /-- The curvature tensor as an iterated continuous linear map, in the fibre of the
-iterated hom bundle. Its underlying trilinear map is `curvatureTensor`. -/
+iterated hom bundle. Its underlying trilinear map is {name}`curvatureTensor`. -/
 def curvatureTensorCLM (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x →L[ℝ] V x :=
   haveI := FiberBundle.t2Space F V x
@@ -91,8 +94,8 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {f : P → M} {U W : ∀ p, TangentSpace I (f p)} {σ : ∀ p, V (f p)}
   {n : ℕ∞ω}
 
-/-- Curvature evaluated on three section lifts of class `C^n` is `C^n` within a set at a
-parameter, for `n ≤ ∞`. The parameter manifold is arbitrary and the bundle is any smooth
+/-- Curvature evaluated on three section lifts of class $`C^n` is $`C^n` within a set at a
+parameter, for $`n \le \infty`. The parameter manifold is arbitrary and the bundle is any smooth
 finite-rank real vector bundle, without a metric or fibre norms. -/
 theorem contMDiffWithinAt_curvatureTensor {s : Set P} {p : P} (hn : n ≤ ∞)
     (hU : ContMDiffWithinAt J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (U q)) s p)
@@ -114,7 +117,7 @@ theorem contMDiffWithinAt_curvatureTensor {s : Set P} {p : P} (hn : n ≤ ∞)
   simpa only [curvatureTensorCLM_apply] using
     ((hR.clm_bundle_apply hU).clm_bundle_apply hW).clm_bundle_apply hσ
 
-/-- Curvature evaluated on `C^n` section lifts is `C^n` at a parameter, for `n ≤ ∞`. -/
+/-- Curvature evaluated on $`C^n` section lifts is $`C^n` at a parameter, for $`n \le \infty`. -/
 theorem contMDiffAt_curvatureTensor {p : P} (hn : n ≤ ∞)
     (hU : ContMDiffAt J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (U q)) p)
     (hW : ContMDiffAt J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (W q)) p)
@@ -124,7 +127,8 @@ theorem contMDiffAt_curvatureTensor {p : P} (hn : n ≤ ∞)
   rw [← contMDiffWithinAt_univ] at *
   exact cov.contMDiffWithinAt_curvatureTensor hn hU hW hσ
 
-/-- Curvature evaluated on `C^n` section lifts is `C^n` on a parameter set, for `n ≤ ∞`. -/
+/-- Curvature evaluated on $`C^n` section lifts is $`C^n` on a parameter set, for $`n \le \infty`.
+-/
 theorem contMDiffOn_curvatureTensor {s : Set P} (hn : n ≤ ∞)
     (hU : ContMDiffOn J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (U q)) s)
     (hW : ContMDiffOn J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (W q)) s)
@@ -133,7 +137,7 @@ theorem contMDiffOn_curvatureTensor {s : Set P} (hn : n ≤ ∞)
       (fun q ↦ TotalSpace.mk' F (f q) (cov.curvatureTensor (f q) (U q) (W q) (σ q))) s :=
   fun p hp ↦ cov.contMDiffWithinAt_curvatureTensor hn (hU p hp) (hW p hp) (hσ p hp)
 
-/-- Curvature evaluated on `C^n` section lifts is `C^n` globally, for `n ≤ ∞`. -/
+/-- Curvature evaluated on $`C^n` section lifts is $`C^n` globally, for $`n \le \infty`. -/
 theorem contMDiff_curvatureTensor (hn : n ≤ ∞)
     (hU : ContMDiff J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (U q)))
     (hW : ContMDiff J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (W q)))

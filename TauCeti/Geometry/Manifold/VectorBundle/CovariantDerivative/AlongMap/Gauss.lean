@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 
+set_option doc.verso true
+
 /-!
 # The Gauss formula along a map
 

@@ -9,26 +9,32 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Coordinate.Frame
 public import TauCeti.Geometry.Manifold.VectorField.LieBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion identity along a map
 
-Let `f : M → N` be a map and `∇` a covariant derivative on the tangent bundle of `N`. For vector
-fields `X` and `Y` on `M`, `df Y : x ↦ df_x (Y x)` is a tangent field along `f`, and
-`∇_X (df Y)` denotes its covariant derivative along `f` (`CovariantDerivative.alongMap`).
+Let $`f : M \to N` be a map and $`\nabla` a covariant derivative on the tangent bundle of $`N`. For
+vector fields $`X` and $`Y` on $`M`, $`\operatorname{df}(Y) : x \mapsto \operatorname{df}_x(Y(x))`
+is a tangent field along $`f`, and $`\nabla_X(\operatorname{df}(Y))` denotes its covariant
+derivative along $`f` ({name}`CovariantDerivative.alongMap`).
 
-For a torsion-free `∇` and a map `f` which is `C²` at `x`, the pulled-back torsion identity
-`∇_X (df Y) - ∇_Y (df X) = df [X, Y]` holds at `x`
-(`CovariantDerivative.alongMap_mfderiv_sub_alongMap_mfderiv`). Read in the chart of `N` at `f x`,
-`df Y` is the derivative of the coordinate expression `φ ∘ f` of `f` along `Y`
-(`TauCeti.Manifold.sectionCoord_mfderiv_eventuallyEq`). The derivative terms then give
-`d(φ ∘ f) [X, Y]` by the symmetry of second derivatives (`mvfderiv_mlieBracket`), and the
-Christoffel terms cancel because the Christoffel form of a torsion-free connection is symmetric
-(`TauCeti.Manifold.christoffelForm_comm`).
+For a torsion-free $`\nabla` and a map $`f` which is $`C^2` at $`x`, the pulled-back torsion
+identity
+$`\nabla_X(\operatorname{df}(Y)) - \nabla_Y(\operatorname{df}(X)) = \operatorname{df}[X, Y]` holds
+at $`x` ({forward}`CovariantDerivative.alongMap_mfderiv_sub_alongMap_mfderiv`). Read in the chart of
+$`N` at $`f(x)`, $`\operatorname{df}(Y)` is the derivative of the coordinate expression
+$`\varphi \circ f` of $`f` along $`Y`
+({forward}`TauCeti.Manifold.sectionCoord_mfderiv_eventuallyEq`). The derivative terms then give
+$`d(\varphi \circ f) [X, Y]` by the symmetry of second derivatives ({name}`mvfderiv_mlieBracket`),
+and the Christoffel terms cancel because the Christoffel form of a torsion-free connection is
+symmetric ({name}`TauCeti.Manifold.christoffelForm_comm`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 8: the symmetry of
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 8: the symmetry of
   the second fundamental form rests on this identity.
 -/
 
@@ -47,8 +53,8 @@ variable
 
 namespace TauCeti.Manifold
 
-/-- Near `x`, the reading of `df Y` in the chart of `N` at `f x` is the derivative of the
-coordinate expression `φ ∘ f` of `f` along `Y`. -/
+/-- Near {lean}`x`, the reading of $`\operatorname{df}(Y)` in the chart of {lean}`N` at {lean}`f x`
+is the derivative of the coordinate expression $`\varphi \circ f` of {lean}`f` along {lean}`Y`. -/
 theorem sectionCoord_mfderiv_eventuallyEq [IsManifold I 1 M] [IsManifold J 1 N] {f : M → N}
     {x : M} (hf : ContMDiffAt I J 1 f x) (Y : Π x : M, TangentSpace I x) :
     sectionCoord ℝ (F := F) f (fun y ↦ mfderiv I J f y (Y y)) (f x) =ᶠ[𝓝 x]
@@ -77,9 +83,11 @@ open TauCeti TauCeti.Manifold
 variable [FiniteDimensional ℝ F] [IsManifold J 2 N]
   (cov : CovariantDerivative J F (fun y : N ↦ TangentSpace J y)) {f : M → N}
 
-/-- **The pulled-back torsion identity.** For a torsion-free connection on `N`, a map `f` which is
-`C²` at `x` and vector fields `X`, `Y` on `M` differentiable at `x`,
-`∇_X (df Y) - ∇_Y (df X) = df [X, Y]` at `x`. -/
+/-- *The pulled-back torsion identity.* For a torsion-free connection on {lean}`N`, a map {lean}`f`
+which is $`C^2` at {lean}`x` and vector fields {lean}`X`, {lean}`Y` on {lean}`M` differentiable at
+{lean}`x`,
+$`\nabla_X(\operatorname{df}(Y)) - \nabla_Y(\operatorname{df}(X)) = \operatorname{df}[X, Y]` at
+{lean}`x`. -/
 theorem alongMap_mfderiv_sub_alongMap_mfderiv [CompleteSpace E] [IsManifold I 2 M]
     (ht : cov.IsTorsionFree) {x : M} (hf : ContMDiffAt I J 2 f x) {X Y : Π x : M, TangentSpace I x}
     (hX : MDifferentiableAt I I.tangent (fun y ↦ (X y : TangentBundle I M)) x)

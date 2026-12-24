@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of covector fields with sections
 
-For a field of covectors `α` on a vector bundle `V` and a section `β` of a vector bundle `W`, the
-product `(α.smulRight β) v = α v • β` is a field of linear maps from `V` to `W`. It is as regular
-as `α` and `β` (`ContMDiffWithinAt.clm_bundle_smulRight`), along any base map: in bundle
-coordinates it is the image of the pair of coordinates under the fixed continuous bilinear map
-`StrongDual.smulRightL`.
+For a field of covectors $`\alpha` on a vector bundle $`V` and a section $`\beta` of a vector bundle
+$`W`, the product $`(\operatorname{smulRight}(\alpha, \beta))(v) = \alpha(v) \cdot \beta` is a field
+of linear maps from $`V` to $`W`. It is as regular as $`\alpha` and $`\beta`
+({forward}`ContMDiffWithinAt.clm_bundle_smulRight`), along any base map: in bundle coordinates it is
+the image of the pair of coordinates under the fixed continuous bilinear map
+{name}`StrongDual.smulRightL`.
 
-When `β` is a second covector field on `V`, this is the bilinear form `(v, w) ↦ α v * β w`. Such
-products, together with sums and multiples by functions, build fields of bilinear forms, for
-instance metrics, out of covector fields such as differentials of functions. The coefficients of
-such combinations are often values `α v` of a covector field on a section, which are as regular
-as `α` and `v` (`ContMDiffWithinAt.clm_bundle_apply_scalar`).
+When $`\beta` is a second covector field on $`V`, this is the bilinear form
+$`(v, w) \mapsto \alpha(v) \cdot \beta(w)`. Such products, together with sums and multiples by
+functions, build fields of bilinear forms, for instance metrics, out of covector fields such as
+differentials of functions. The coefficients of such combinations are often values $`\alpha v` of a
+covector field on a section, which are as regular as $`\alpha` and $`v`
+({forward}`ContMDiffWithinAt.clm_bundle_apply_scalar`).
 -/
 
 public section
@@ -43,9 +48,10 @@ variable {𝕜 B : Type*} [NontriviallyNormedField 𝕜]
   {n : WithTop ℕ∞} {b : M → B} {α : ∀ m, V (b m) →L[𝕜] 𝕜} {β : ∀ m, W (b m)}
   {v : ∀ m, V (b m)} {s : Set M} {x : M}
 
-/-- **The value of a covector field on a section is as regular as its factors**: if `α` is
-`C^n` within `s` at `x` as a field in the dual bundle of `V` and `v` is a `C^n` field in `V`, both
-along a base map `b`, then the function `m ↦ α m (v m)` is `C^n` within `s` at `x`. -/
+/-- *The value of a covector field on a section is as regular as its factors*: if {lean}`α` is
+$`C^n` within {lean}`s` at {lean}`x` as a field in the dual bundle of {lean}`V` and {lean}`v` is a
+$`C^n` field in {lean}`V`, both along a base map {lean}`b`, then the function
+{lean}`fun m ↦ α m (v m)` is $`C^n` within {lean}`s` at {lean}`x`. -/
 theorem ContMDiffWithinAt.clm_bundle_apply_scalar
     (hα : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F →L[𝕜] 𝕜)) n
       (fun m ↦ TotalSpace.mk' (F →L[𝕜] 𝕜) (E := fun z ↦ V z →L[𝕜] 𝕜) (b m) (α m)) s x)
@@ -54,9 +60,10 @@ theorem ContMDiffWithinAt.clm_bundle_apply_scalar
   (contMDiffWithinAt_totalSpace_iff.mp
     (hα.clm_bundle_apply (F₂ := 𝕜) (E₂ := Bundle.Trivial B 𝕜) hv)).2
 
-/-- **The value of a covector field on a section is as regular as its factors**: if `α` is
-`C^n` at `x` as a field in the dual bundle of `V` and `v` is a `C^n` field in `V`, both along a
-base map `b`, then the function `m ↦ α m (v m)` is `C^n` at `x`. -/
+/-- *The value of a covector field on a section is as regular as its factors*: if {lean}`α` is
+$`C^n` at {lean}`x` as a field in the dual bundle of {lean}`V` and {lean}`v` is a $`C^n` field in
+{lean}`V`, both along a base map {lean}`b`, then the function {lean}`fun m ↦ α m (v m)` is $`C^n` at
+{lean}`x`. -/
 theorem ContMDiffAt.clm_bundle_apply_scalar
     (hα : ContMDiffAt IM (IB.prod 𝓘(𝕜, F →L[𝕜] 𝕜)) n
       (fun m ↦ TotalSpace.mk' (F →L[𝕜] 𝕜) (E := fun z ↦ V z →L[𝕜] 𝕜) (b m) (α m)) x)
@@ -64,10 +71,12 @@ theorem ContMDiffAt.clm_bundle_apply_scalar
     ContMDiffAt IM 𝓘(𝕜) n (fun m ↦ α m (v m)) x :=
   ContMDiffWithinAt.clm_bundle_apply_scalar hα hv
 
-/-- **The product of a covector field and a section is as regular as its factors**: if `α` is
-`C^n` within `s` at `x` as a field in the dual bundle of `V` and `β` is a `C^n` field in `W`, both
-along a base map `b`, then `m ↦ (α m).smulRight (β m)`, the linear map `v ↦ α m v • β m`, is `C^n`
-within `s` at `x` as a field in the bundle of linear maps from `V` to `W`. -/
+/-- *The product of a covector field and a section is as regular as its factors*: if {lean}`α` is
+$`C^n` within {lean}`s` at {lean}`x` as a field in the dual bundle of {lean}`V` and {lean}`β` is a
+$`C^n` field in {lean}`W`, both along a base map {lean}`b`, then
+{lean}`fun m ↦ (α m).smulRight (β m)`, the linear map $`v \mapsto \alpha m v \cdot \beta m`, is
+$`C^n` within {lean}`s` at {lean}`x` as a field in the bundle of linear maps from {lean}`V` to
+{lean}`W`. -/
 theorem ContMDiffWithinAt.clm_bundle_smulRight
     (hα : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F →L[𝕜] 𝕜)) n
       (fun m ↦ TotalSpace.mk' (F →L[𝕜] 𝕜) (E := fun z ↦ V z →L[𝕜] 𝕜) (b m) (α m)) s x)
@@ -98,10 +107,11 @@ theorem ContMDiffWithinAt.clm_bundle_smulRight
     simp [ContinuousLinearMap.inCoordinates, Trivialization.coe_linearMapAt_of_mem _
       (FiberBundle.mem_baseSet_trivializationAt F' W (b x))]
 
-/-- **The product of a covector field and a section is as regular as its factors**: if `α` is
-`C^n` at `x` as a field in the dual bundle of `V` and `β` is a `C^n` field in `W`, both along a
-base map `b`, then `m ↦ (α m).smulRight (β m)`, the linear map `v ↦ α m v • β m`, is `C^n` at `x`
-as a field in the bundle of linear maps from `V` to `W`. -/
+/-- *The product of a covector field and a section is as regular as its factors*: if {lean}`α` is
+$`C^n` at {lean}`x` as a field in the dual bundle of {lean}`V` and {lean}`β` is a $`C^n` field in
+{lean}`W`, both along a base map {lean}`b`, then {lean}`fun m ↦ (α m).smulRight (β m)`, the linear
+map $`v \mapsto \alpha m v \cdot \beta m`, is $`C^n` at {lean}`x` as a field in the bundle of linear
+maps from {lean}`V` to {lean}`W`. -/
 theorem ContMDiffAt.clm_bundle_smulRight
     (hα : ContMDiffAt IM (IB.prod 𝓘(𝕜, F →L[𝕜] 𝕜)) n
       (fun m ↦ TotalSpace.mk' (F →L[𝕜] 𝕜) (E := fun z ↦ V z →L[𝕜] 𝕜) (b m) (α m)) x)

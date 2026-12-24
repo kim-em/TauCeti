@@ -10,31 +10,35 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
 public import TauCeti.Analysis.Normed.Operator.ComplexLinearPart
 import TauCeti.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The scalar commutator of the adjoint in dual-line coordinates
 
-Let `D*` be the formal adjoint of a real Cauchy–Riemann operator `D` on a complex bundle `V`
-over a Riemann surface, `η` a complex-antilinear `V`-valued tangent form and `f` a real
-function. On a compatible Hermitian tangent line, for tangent vectors `w` and `v`,
-`(-½ ⟪w,v⟫) • innerSL ℂ (D*(f • η) - f • D*η) = (∂bar f)(w) • innerSL ℂ (η(v))`
+Let $`D^*` be the formal adjoint of a real Cauchy–Riemann operator $`D` on a complex bundle $`V`
+over a Riemann surface, $`\eta` a complex-antilinear $`V`-valued tangent form and $`f` a real
+function. On a compatible Hermitian tangent line, for tangent vectors $`w` and $`v`,
+$`(-\tfrac{1}{2} \langle w, v\rangle) \bullet \operatorname{innerSL}_{\mathbb{C}}(D^*(f \bullet \eta) - f \bullet D^*\eta) = (\partial\operatorname{bar} f)(w) \bullet \operatorname{innerSL}_{\mathbb{C}}(\eta(v))`
 holds in the continuous complex dual of the coefficient fibre.
 
 ## Purpose
 
 The surjectivity half of the line-bundle vanishing theorem (McDuff–Salamon, Theorem C.1.10 (iii))
-applies the injectivity half to the formal adjoint. For that, `D*` has to be read as an operator
-on sections of the dual-valued canonical line `T^{1,0}Σ ⊗ V*`, sending the antilinear form `η`
-to a section of that line through the Hermitian identification `η(v) ↦ innerSL ℂ (η(v))`, and
-this transported operator has to be a real Cauchy–Riemann operator: its commutator with a real
-function `f` must be multiplication by `∂bar f`. The theorem below is exactly that Leibniz law,
-evaluated at a pair of tangent vectors and written in the continuous complex dual of the fibre.
-The proof combines the native formal-adjoint Leibniz identity `formalAdjoint_smul` with the
-`(0,1)` part of the real gradient covector; the rank-one hypothesis on the tangent space moves
-the remaining tangent argument from the gradient of `f` to `v`.
+applies the injectivity half to the formal adjoint. For that, $`D^*` has to be read as an operator
+on sections of the dual-valued canonical line $`T^{1,0}\Sigma \otimes V^*`, sending the antilinear
+form $`\eta` to a section of that line through the Hermitian identification
+$`\eta(v) \mapsto \operatorname{innerSL}_{\mathbb{C}}(\eta(v))`, and this transported operator has
+to be a real Cauchy–Riemann operator: its commutator with a real function $`f` must be
+multiplication by $`\partial\operatorname{bar}(f)`. The theorem below is exactly that Leibniz law,
+evaluated at a pair of tangent vectors and written in the continuous complex dual of the fibre. The
+proof combines the native formal-adjoint Leibniz identity
+{name}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_smul` with the $`(0,1)` part of the real
+gradient covector; the rank-one hypothesis on the tangent space moves the remaining tangent argument
+from the gradient of $`f` to $`v`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Theorem C.1.10 and
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Theorem C.1.10 and
   its proof, Appendix C.
 -/
 public noncomputable section
@@ -60,11 +64,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
 
 /-- The formal-adjoint Leibniz term for a real function, written in continuous Hermitian dual
-covectors. The tangent space at `x` is a complex line whose complex scalar action by `i` is
-`j x` and whose Hermitian metric has the given real tangent metric as its real part. The
-Hermitian metric on the fibre `V x` has the bundle's own complex scalar action (`hVsmul`), and
-the form at `x` is complex-antilinear for the complex scalar actions of the tangent space and of
-the bundle. -/
+covectors. The tangent space at {lean}`x` is a complex line whose complex scalar action by $`i` is
+{lean}`j x` and whose Hermitian metric has the given real tangent metric as its real part. The
+Hermitian metric on the fibre {lean}`V x` has the bundle's own complex scalar action
+({lean}`hVsmul`), and the form at {lean}`x` is complex-antilinear for the complex scalar actions of
+the tangent space and of the bundle. -/
 theorem smul_innerSL_formalAdjoint_smul_sub_eq_dbarFunction_smul_innerSL
     (hD : IsRealCauchyRiemannOperator F j D) (cov : _root_.CovariantDerivative I F V)
     {f : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ) f x)

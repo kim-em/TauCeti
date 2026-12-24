@@ -13,58 +13,65 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order along a curve flattened by a slice chart
 
-Let `s` be a subset of a manifold `M` modelled on a real normed space `E`, flattened near a point
-`z` of `s` by a chart `q` of the maximal atlas onto a line `L` of `E`
-(`TauCeti.IsSliceChart`): near `z`, `s` is a curve, and its tangent space at `z`, the span of the
-tangent cone `TauCeti.mtangentConeAt`, is a line. This file shows that functions with positive
-derivative along the same tangent vector of `s` at `z` order the points of `s` near `z` alike
-(`TauCeti.IsSliceChart.eventually_lt_iff_lt_of_mvfderiv_pos`): a point `w` of `s` close to `z`
-lies above `z` for one of them exactly when it lies above `z` for the other. With signs, `ε κ`
-orders the curve as `g'` does whenever `κ` orders it as a function `G` with `ε G` increasing along
-the same tangent vector (`TauCeti.IsSliceChart.eventually_mul_lt_iff_and_of_mvfderiv_pos`).
+Let $`s` be a subset of a manifold $`M` modelled on a real normed space $`E`, flattened near a point
+$`z` of $`s` by a chart $`q` of the maximal atlas onto a line $`L` of $`E`
+({name}`TauCeti.IsSliceChart`): near $`z`, $`s` is a curve, and its tangent space at $`z`, the span
+of the tangent cone {name}`TauCeti.mtangentConeAt`, is a line. This file shows that functions with
+positive derivative along the same tangent vector of $`s` at $`z` order the points of $`s` near $`z`
+alike ({forward}`TauCeti.IsSliceChart.eventually_lt_iff_lt_of_mvfderiv_pos`): a point $`w` of $`s`
+close to $`z` lies above $`z` for one of them exactly when it lies above $`z` for the other. With
+signs, $`\varepsilon \kappa` orders the curve as $`g'` does whenever $`\kappa` orders it as a
+function $`G` with $`\varepsilon G` increasing along the same tangent vector
+({forward}`TauCeti.IsSliceChart.eventually_mul_lt_iff_and_of_mvfderiv_pos`).
 
-The points of `s` near `z` are read in the chart as `q z + t • u`, where `u` is the image of the
-tangent vector under the derivative of `q`, which spans `L`. Along this line each function has
-derivative its derivative along the tangent vector at `t = 0`, so it lies above its value at `z`
-exactly for `t > 0`.
+The points of $`s` near $`z` are read in the chart as $`q z + t \cdot u`, where $`u` is the image of
+the tangent vector under the derivative of $`q`, which spans $`L`. Along this line each function has
+derivative its derivative along the tangent vector at $`t = 0`, so it lies above its value at $`z`
+exactly for $`t > 0`.
 
 This is the coherence condition of orientations of one-dimensional spaces by local coordinates
-(`TauCeti.IsOrientingCoordinates`): coordinates whose derivatives are positive along the
+({name}`TauCeti.IsOrientingCoordinates`): coordinates whose derivatives are positive along the
 positive tangent vectors of an oriented curve orient it
-(`TauCeti.isOrientingCoordinates_of_mvfderiv_pos`), and so do they orient a part `s` of a curve `t`,
-such as the part `0 ≤ λ ≤ 1` of a curve transverse to the levels of `λ`, when the charts flatten `t`
-(`TauCeti.isOrientingCoordinates_of_mvfderiv_pos_of_subset`). Such coordinates exist at each point:
-a linear form taking the value `1` on the image `u` of a nonzero tangent vector, read in the slice
-chart, is injective along the curve and increases along the tangent vector
-(`TauCeti.IsSliceChart.exists_injOn_comp_mvfderiv_pos`). This applies to the one-dimensional
-intersections of stable and unstable manifolds in Morse theory, whose tangent lines are oriented
-pointwise.
+({forward}`TauCeti.isOrientingCoordinates_of_mvfderiv_pos`), and so do they orient a part $`s` of a
+curve $`t`, such as the part $`0 \le \lambda \le 1` of a curve transverse to the levels of
+$`\lambda`, when the charts flatten $`t`
+({forward}`TauCeti.isOrientingCoordinates_of_mvfderiv_pos_of_subset`). Such coordinates exist at
+each point: a linear form taking the value $`1` on the image $`u` of a nonzero tangent vector, read
+in the slice chart, is injective along the curve and increases along the tangent vector
+({forward}`TauCeti.IsSliceChart.exists_injOn_comp_mvfderiv_pos`). This applies to the
+one-dimensional intersections of stable and unstable manifolds in Morse theory, whose tangent lines
+are oriented pointwise.
 
-A real function `g`, `C¹` at `z`, whose derivative along a tangent vector of `s` at `z` is nonzero,
-parametrizes `s` near `z` by its values: near `z`, the points of `s` are the images of an open set
-`T` of values containing `g z` under a continuous map `c` with `g ∘ c = id` on `T`
-(`TauCeti.IsSliceChart.exists_inter_eq_image_of_mvfderiv_ne_zero`). Along the line
-`t ↦ q z + t • u` the function has nonzero strict derivative at `t = 0`, so the inverse function
-theorem in dimension one inverts it near `0`.
+A real function $`g`, $`C^1` at $`z`, whose derivative along a tangent vector of $`s` at $`z` is
+nonzero, parametrizes $`s` near $`z` by its values: near $`z`, the points of $`s` are the images of
+an open set $`T` of values containing $`g(z)` under a continuous map $`c` with $`g \circ c = id` on
+$`T` ({forward}`TauCeti.IsSliceChart.exists_inter_eq_image_of_mvfderiv_ne_zero`). Along the line
+$`t \mapsto q z + t \cdot u` the function has nonzero strict derivative at $`t = 0`, so the inverse
+function theorem in dimension one inverts it near $`0`.
 
 ## Main results
 
-* `TauCeti.IsSliceChart.eventually_lt_iff_lt_of_mvfderiv_pos`: two functions with positive
+* {forward}`TauCeti.IsSliceChart.eventually_lt_iff_lt_of_mvfderiv_pos`: two functions with positive
   derivative along a tangent vector of a curve flattened by a slice chart induce the same order
   near the point.
-* `TauCeti.IsSliceChart.eventually_mul_lt_iff_and_of_mvfderiv_pos`: the signed version, for a
-  function `κ` ordering the curve as `G` does, with `ε G` increasing along the tangent vector.
-* `TauCeti.IsSliceChart.exists_injOn_comp_mvfderiv_pos`: a linear form read in a slice chart is a
-  coordinate of the curve with positive derivative along a given nonzero tangent vector.
-* `TauCeti.IsSliceChart.exists_inter_eq_image_of_mvfderiv_ne_zero`: a function with nonzero
+* {forward}`TauCeti.IsSliceChart.eventually_mul_lt_iff_and_of_mvfderiv_pos`: the signed version, for
+  a function $`\kappa` ordering the curve as $`G` does, with $`\varepsilon G` increasing along the
+  tangent vector.
+* {forward}`TauCeti.IsSliceChart.exists_injOn_comp_mvfderiv_pos`: a linear form read in a slice
+  chart is a coordinate of the curve with positive derivative along a given nonzero tangent vector.
+* {forward}`TauCeti.IsSliceChart.exists_inter_eq_image_of_mvfderiv_ne_zero`: a function with nonzero
   derivative along the curve parametrizes it near the point by its values.
-* `TauCeti.isOrientingCoordinates_of_mvfderiv_pos`: functions with positive derivatives along a
-  common tangent vector at each point of a curve orient it.
-* `TauCeti.isOrientingCoordinates_of_mvfderiv_pos_of_subset`: the same for a part of a curve.
+* {forward}`TauCeti.isOrientingCoordinates_of_mvfderiv_pos`: functions with positive derivatives
+  along a common tangent vector at each point of a curve orient it.
+* {forward}`TauCeti.isOrientingCoordinates_of_mvfderiv_pos_of_subset`: the same for a part of a
+  curve.
 -/
 
 public section
@@ -77,9 +84,9 @@ namespace TauCeti
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M]
   [ChartedSpace E M] {n : ℕ∞ω} {q : OpenPartialHomeomorph M E} {z : M}
 
-/-- Along the line `t ↦ q z + t • u` of the chart `q`, with `u` the image of a tangent vector `τ`
-under the derivative of `q`, a function with positive derivative along `τ` lies above its value at
-`z` exactly for `t > 0`, near `t = 0`. -/
+/-- Along the line $`t \mapsto q z + t \cdot u` of the chart {lean}`q`, with {lean}`u` the image of
+a tangent vector {lean}`τ` under the derivative of {lean}`q`, a function with positive derivative
+along {lean}`τ` lies above its value at {lean}`z` exactly for $`t > 0`, near $`t = 0`. -/
 private theorem eventually_lt_comp_symm_iff (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M) (hz : z ∈ q.source) {g : M → ℝ}
     (hg : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ) g z) {τ : TangentSpace 𝓘(ℝ, E) z} {u : E}
@@ -104,11 +111,12 @@ private theorem eventually_lt_comp_symm_iff (hn : n ≠ 0)
   rw [sub_zero] at ht
   rw [← hh0, ← sub_pos, ← sign_eq_one_iff, ← sign_eq_one_iff (a := t), ht]
 
-/-- **Functions with positive derivative along a tangent vector order a curve alike.** Let a chart
-`q` of the maximal atlas flatten `s` onto a line `L` near a point `z` of `s`, and let `g` and `g'`
-be real functions differentiable at `z` whose derivatives are positive on a tangent vector `τ` of
-`s` at `z`. Then, near `z`, a point `w` of `s` lies above `z` for `g` exactly when it lies above `z`
-for `g'`. -/
+/-- *Functions with positive derivative along a tangent vector order a curve alike.* Let a chart
+{lean}`q` of the maximal atlas flatten {lean}`s` onto a line {lean}`L` near a point {lean}`z` of
+{lean}`s`, and let {lean}`g` and {lean}`g'` be real functions differentiable at {lean}`z` whose
+derivatives are positive on a tangent vector {lean}`τ` of {lean}`s` at {lean}`z`. Then, near
+{lean}`z`, a point $`w` of {lean}`s` lies above {lean}`z` for {lean}`g` exactly when it lies above
+{lean}`z` for {lean}`g'`. -/
 theorem IsSliceChart.eventually_lt_iff_lt_of_mvfderiv_pos [IsManifold 𝓘(ℝ, E) n M] (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M) {L : Submodule ℝ E} {s : Set M}
     (hs : IsSliceChart q (L : Set E) s) (hL : Module.finrank ℝ L = 1) (hz : z ∈ q.source)
@@ -144,10 +152,12 @@ theorem IsSliceChart.eventually_lt_iff_lt_of_mvfderiv_pos [IsManifold 𝓘(ℝ, 
   rw [hpar w hw hws] at h₁ h₂
   rw [h₁, h₂]
 
-/-- **Signed orders along a curve.** Let a chart `q` of the maximal atlas flatten `s` onto a line
-`L` near a point `z` of `s`, and `τ` a tangent vector of `s` at `z` along which a function `g'`
-increases and `ε G` increases, `ε = ± 1`. If near `z` the function `κ` orders `s` as `G` does, then
-near `z`, `ε κ` orders `s` as `g'` does, on both sides of `z`. -/
+/-- *Signed orders along a curve.* Let a chart {lean}`q` of the maximal atlas flatten {lean}`s` onto
+a line {lean}`L` near a point {lean}`z` of {lean}`s`, and {lean}`τ` a tangent vector of {lean}`s` at
+{lean}`z` along which a function {lean}`g'` increases and $`\varepsilon G` increases,
+$`\varepsilon = \pm 1`. If near {lean}`z` the function {lean}`κ` orders {lean}`s` as {lean}`G` does,
+then near {lean}`z`, $`\varepsilon \kappa` orders {lean}`s` as {lean}`g'` does, on both sides of
+{lean}`z`. -/
 theorem IsSliceChart.eventually_mul_lt_iff_and_of_mvfderiv_pos [IsManifold 𝓘(ℝ, E) n M]
     (hn : n ≠ 0) (hq : q ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M) {L : Submodule ℝ E} {s : Set M}
     (hs : IsSliceChart q (L : Set E) s) (hL : Module.finrank ℝ L = 1) (hz : z ∈ q.source)
@@ -186,10 +196,11 @@ theorem IsSliceChart.eventually_mul_lt_iff_and_of_mvfderiv_pos [IsManifold 𝓘(
     · simpa only [Pi.neg_apply, neg_lt_neg_iff] using h₁
     · simpa only [Pi.neg_apply, neg_lt_neg_iff] using h₂
 
-/-- **A linear form read in a slice chart is a coordinate of the curve.** Let a chart `q` of the
-maximal atlas flatten `s` onto a line `L` near a point `z` of `s`, and let `τ` be a nonzero tangent
-vector of `s` at `z`. Then some continuous linear form `ℓ` makes `ℓ ∘ q` injective along `s` on the
-source of `q`, with positive derivative along `τ`. -/
+/-- *A linear form read in a slice chart is a coordinate of the curve.* Let a chart {lean}`q` of the
+maximal atlas flatten {lean}`s` onto a line {lean}`L` near a point {lean}`z` of {lean}`s`, and let
+{lean}`τ` be a nonzero tangent vector of {lean}`s` at {lean}`z`. Then some continuous linear form
+$`\mathcal{l}` makes $`\mathcal{l} \circ q` injective along {lean}`s` on the source of {lean}`q`,
+with positive derivative along {lean}`τ`. -/
 theorem IsSliceChart.exists_injOn_comp_mvfderiv_pos [IsManifold 𝓘(ℝ, E) n M] (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M) {L : Submodule ℝ E} {s : Set M}
     (hs : IsSliceChart q (L : Set E) s) (hL : Module.finrank ℝ L = 1) (hz : z ∈ q.source)
@@ -211,9 +222,9 @@ theorem IsSliceChart.exists_injOn_comp_mvfderiv_pos [IsManifold 𝓘(ℝ, E) n M
     NormedSpace.fromTangentSpace_apply, hu, hℓ]
   exact one_pos
 
-/-- Along the line `t ↦ q z + t • u` of the chart `q`, with `u` the image of a tangent vector `τ`
-under the derivative of `q`, a function `C¹` at `z` has strict derivative at `t = 0` its derivative
-along `τ`. -/
+/-- Along the line $`t \mapsto q z + t \cdot u` of the chart {lean}`q`, with {lean}`u` the image of
+a tangent vector {lean}`τ` under the derivative of {lean}`q`, a function $`C^1` at {lean}`z` has
+strict derivative at $`t = 0` its derivative along {lean}`τ`. -/
 private theorem hasStrictDerivAt_comp_symm (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M) (hz : z ∈ q.source) {g : M → ℝ}
     (hg : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 1 g z) {τ : TangentSpace 𝓘(ℝ, E) z} {u : E}
@@ -231,12 +242,13 @@ private theorem hasStrictDerivAt_comp_symm (hn : n ≠ 0)
   rw [mvfderiv_apply_eq_fderiv_comp_symm hq₁ hz g τ, hu]
   exact hG'.comp_hasStrictDerivAt (0 : ℝ) hline
 
-/-- **A function with nonzero derivative along a curve parametrizes it.** Let a chart `q` of the
-maximal atlas flatten `s` onto a line `L` near a point `z` of `s`, and let `g` be a real function,
-`C¹` at `z`, whose derivative along a tangent vector `τ` of `s` at `z` is nonzero. Then near `z` the
-points of `s` are parametrized by their values under `g`: there are an open neighbourhood `U` of
-`z`, an open set `T` of reals containing `g z` and a map `c`, continuous on `T` with `g (c t) = t`
-for `t ∈ T`, such that `s ∩ U` is the image of `T` under `c`. -/
+/-- *A function with nonzero derivative along a curve parametrizes it.* Let a chart {lean}`q` of the
+maximal atlas flatten {lean}`s` onto a line {lean}`L` near a point {lean}`z` of {lean}`s`, and let
+{lean}`g` be a real function, $`C^1` at {lean}`z`, whose derivative along a tangent vector {lean}`τ`
+of {lean}`s` at {lean}`z` is nonzero. Then near {lean}`z` the points of {lean}`s` are parametrized
+by their values under {lean}`g`: there are an open neighbourhood $`U` of {lean}`z`, an open set $`T`
+of reals containing {lean}`g z` and a map $`c`, continuous on $`T` with $`g(c(t)) = t` for
+$`t \in T`, such that $`s \cap U` is the image of $`T` under $`c`. -/
 theorem IsSliceChart.exists_inter_eq_image_of_mvfderiv_ne_zero [IsManifold 𝓘(ℝ, E) n M]
     (hn : n ≠ 0) (hq : q ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M) {L : Submodule ℝ E} {s : Set M}
     (hs : IsSliceChart q (L : Set E) s) (hL : Module.finrank ℝ L = 1) (hz : z ∈ q.source)
@@ -285,13 +297,14 @@ theorem IsSliceChart.exists_inter_eq_image_of_mvfderiv_ne_zero [IsManifold 𝓘(
       exact L.add_mem ((isSliceChart_iff.1 hs z hz).1 hzs) (L.smul_mem _ huL)
     · simpa [hqc, hℓ] using φ.map_target ht
 
-/-- **Functions increasing along a common tangent vector orient a part of a curve.** Let `s` be a
-subset of a set `t` which is flattened onto a line near each point of `s` by a chart of the maximal
-atlas, as the part `0 ≤ λ ≤ 1` of a curve transverse to the levels of `λ`. For each `x ∈ s` let
-`g x` be a function differentiable on an open neighbourhood `V x` of `x` and injective along `s`
-there. If at each point `z` of `s` some tangent vector `τ` of `t` at `z` has positive derivative
-under every `g x` defined at `z`, then the functions `g x` orient `s` by local coordinates
-(`TauCeti.IsOrientingCoordinates`). -/
+/-- *Functions increasing along a common tangent vector orient a part of a curve.* Let {lean}`s` be
+a subset of a set {lean}`t` which is flattened onto a line near each point of {lean}`s` by a chart
+of the maximal atlas, as the part $`0 \le \lambda \le 1` of a curve transverse to the levels of
+$`\lambda`. For each $`x \in s` let $`g(x)` be a function differentiable on an open neighbourhood
+$`V(x)` of $`x` and injective along {lean}`s` there. If at each point $`z` of {lean}`s` some tangent
+vector $`\tau` of {lean}`t` at $`z` has positive derivative under every $`g(x)` defined at $`z`,
+then the functions $`g(x)` orient {lean}`s` by local coordinates
+({name}`TauCeti.IsOrientingCoordinates`). -/
 theorem isOrientingCoordinates_of_mvfderiv_pos_of_subset [IsManifold 𝓘(ℝ, E) n M] (hn : n ≠ 0)
     {s t : Set M} (hst : s ⊆ t)
     (ht : ∀ z ∈ s, ∃ q ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M, z ∈ q.source ∧
@@ -314,12 +327,12 @@ theorem isOrientingCoordinates_of_mvfderiv_pos_of_subset [IsManifold 𝓘(ℝ, E
       (nhdsWithin_mono _ hst (htL.eventually_lt_iff_lt_of_mvfderiv_pos hn hq hL hzq
         (hst z.property) (hg x z hz.1) (hg y z hz.2) hτt (hpos x hz.1) (hpos y hz.2)))
 
-/-- **Functions increasing along a common tangent vector orient a curve.** Let `s` be flattened
-onto a line near each of its points by a chart of the maximal atlas, and for each `x ∈ s` let
-`g x` be a function differentiable on an open neighbourhood `V x` of `x` and injective along `s`
-there. If at each point `z` of `s` some tangent vector `τ` of `s` at `z` has positive derivative
-under every `g x` defined at `z`, then the functions `g x` orient `s` by local coordinates
-(`TauCeti.IsOrientingCoordinates`). -/
+/-- *Functions increasing along a common tangent vector orient a curve.* Let {lean}`s` be flattened
+onto a line near each of its points by a chart of the maximal atlas, and for each $`x \in s` let
+$`g(x)` be a function differentiable on an open neighbourhood $`V(x)` of $`x` and injective along
+{lean}`s` there. If at each point $`z` of {lean}`s` some tangent vector $`\tau` of {lean}`s` at $`z`
+has positive derivative under every $`g(x)` defined at $`z`, then the functions $`g(x)` orient
+{lean}`s` by local coordinates ({name}`TauCeti.IsOrientingCoordinates`). -/
 theorem isOrientingCoordinates_of_mvfderiv_pos [IsManifold 𝓘(ℝ, E) n M] (hn : n ≠ 0)
     {s : Set M} (hs : ∀ z ∈ s, ∃ q ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M, z ∈ q.source ∧
       ∃ L : Submodule ℝ E, IsSliceChart q (L : Set E) s ∧ Module.finrank ℝ L = 1)

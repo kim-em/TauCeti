@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.DefiningFunction
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Noncompact
 
+set_option doc.verso true
+
 /-!
 # Global defining functions for tubular neighbourhoods
 
@@ -25,13 +27,14 @@ with the germ of the sphere equation in normal-exponential coordinates near the 
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Proposition 5.47
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Proposition 5.47
   (regular domains) and Theorem 6.24 (tubular neighbourhoods).
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 
-The construction uses `sphereBundleEquation`,
-`PartialDiffeomorph.exists_contMDiffMap_regular_definingFunction_norm_le`, and the disc selection
-in `SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset`.
+The construction uses {name (full := TauCeti.sphereBundleEquation)}`sphereBundleEquation`,
+{name}`PartialDiffeomorph.exists_contMDiffMap_regular_definingFunction_norm_le`, and the disc
+selection in
+{name (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset)}`SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset`.
 -/
 
 public noncomputable section

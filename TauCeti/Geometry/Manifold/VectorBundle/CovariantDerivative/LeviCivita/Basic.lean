@@ -10,74 +10,84 @@ public import TauCeti.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import TauCeti.Geometry.Manifold.VectorField.CoordinateFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul formula for Levi-Civita connections
 
-A covariant derivative `∇` on the tangent bundle of a Riemannian manifold is a *Levi-Civita
-connection*, or *Riemannian connection*, if it is torsion free and compatible with the metric.
-Mathlib states this as `CovariantDerivative.IsLeviCivitaConnection`, constructs such a connection,
-`CovariantDerivative.leviCivitaConnection`, and proves that it is unique on differentiable sections,
-`CovariantDerivative.IsLeviCivitaConnection.uniqueness`. This file develops the right-hand side of
-the Koszul formula
+A covariant derivative $`\nabla` on the tangent bundle of a Riemannian manifold is a *Levi-Civita
+connection*, or _Riemannian connection_, if it is torsion free and compatible with the metric.
+Mathlib states this as {name}`CovariantDerivative.IsLeviCivitaConnection`, constructs such a
+connection, {name}`CovariantDerivative.leviCivitaConnection`, and proves that it is unique on
+differentiable sections, {name}`CovariantDerivative.IsLeviCivitaConnection.uniqueness`. This file
+develops the right-hand side of the Koszul formula
 
-`2 ⟪∇_X Y, Z⟫ = X ⟪Y, Z⟫ + Y ⟪Z, X⟫ - Z ⟪X, Y⟫ + ⟪[X, Y], Z⟫ - ⟪[X, Z], Y⟫ - ⟪[Y, Z], X⟫`
+$`2 \langle \nabla_X Y, Z \rangle = X \langle Y, Z \rangle + Y \langle Z, X \rangle - Z \langle X, Y \rangle + \langle [X, Y], Z \rangle - \langle [X, Z], Y \rangle - \langle [Y, Z], X \rangle`
 
 as an object in its own right. It involves the metric only, so it is packaged as a standalone
-function `TauCeti.Manifold.koszul`. The Koszul formula in that form is
-`IsLeviCivitaConnection.two_inner_eq_koszul`, and for Mathlib's connection
-`two_inner_leviCivitaConnection_eq_koszul`; this is the shape in which
-`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity` reads the
-connection in a local frame. The converse direction `isLeviCivitaConnection_iff` shows nothing is
-lost in the passage to `koszul`: a connection satisfying the Koszul formula is automatically torsion
-free and metric.
+function {forward}`TauCeti.Manifold.koszul`. The Koszul formula in that form is
+{forward (full := CovariantDerivative.IsLeviCivitaConnection.two_inner_eq_koszul)}`IsLeviCivitaConnection.two_inner_eq_koszul`,
+and for Mathlib's connection
+{forward (full := CovariantDerivative.two_inner_leviCivitaConnection_eq_koszul)}`two_inner_leviCivitaConnection_eq_koszul`;
+this is the shape in which
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity`
+reads the connection in a local frame. The converse direction
+{forward (full := CovariantDerivative.isLeviCivitaConnection_iff)}`isLeviCivitaConnection_iff` shows
+nothing is lost in the passage to {forward (full := TauCeti.Manifold.koszul)}`koszul`: a connection
+satisfying the Koszul formula is automatically torsion free and metric.
 
-Two covariant derivatives can only be compared through sections that are differentiable at the
-point under consideration, because `CovariantDerivative` puts no constraint whatsoever on the
-value of `∇ σ` for a nowhere differentiable section `σ`. Mathlib's uniqueness is accordingly
-stated for `Y` differentiable at `x`; `IsLeviCivitaConnection.difference_eq_zero` repackages it as
-the vanishing of the endomorphism-valued one-form `CovariantDerivative.difference ∇ ∇'`.
+Two covariant derivatives can only be compared through sections that are differentiable at the point
+under consideration, because {name}`CovariantDerivative` puts no constraint whatsoever on the value
+of $`\nabla \sigma` for a nowhere differentiable section $`\sigma`. Mathlib's uniqueness is
+accordingly stated for $`Y` differentiable at $`x`;
+{forward (full := CovariantDerivative.IsLeviCivitaConnection.difference_eq_zero)}`IsLeviCivitaConnection.difference_eq_zero`
+repackages it as the vanishing of the endomorphism-valued one-form
+{name}`CovariantDerivative.difference` of $`\nabla` and $`\nabla'`.
 
 ## Main definitions and results
 
-* `Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_ofIsContMDiffRiemannianBundle`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_ofIsContMDiffRiemannianBundle`:
   reinstalling the packaged tangent-bundle metric preserves its Levi-Civita connection.
-* `TauCeti.Manifold.koszul` and `TauCeti.Manifold.koszul_apply`: the right-hand side of the Koszul
-  formula, a function of the Riemannian metric alone, and its defining formula.
-* `CovariantDerivative.IsLeviCivitaConnection.two_inner_eq_koszul`: the Koszul formula, and
-  `CovariantDerivative.two_inner_leviCivitaConnection_eq_koszul` for Mathlib's connection.
-* `CovariantDerivative.isLeviCivitaConnection_iff`: the Koszul formula characterises the
+* {forward}`TauCeti.Manifold.koszul` and {forward}`TauCeti.Manifold.koszul_apply`: the right-hand
+  side of the Koszul formula, a function of the Riemannian metric alone, and its defining formula.
+* {forward}`CovariantDerivative.IsLeviCivitaConnection.two_inner_eq_koszul`: the Koszul formula, and
+  {forward}`CovariantDerivative.two_inner_leviCivitaConnection_eq_koszul` for Mathlib's connection.
+* {forward}`CovariantDerivative.isLeviCivitaConnection_iff`: the Koszul formula characterises the
   Levi-Civita connections.
-* `CovariantDerivative.IsLeviCivitaConnection.difference_eq_zero`: uniqueness of the Levi-Civita
-  connection, as the vanishing of the difference of two of them.
-* `TauCeti.Manifold.koszul_sub_koszul_swap_first_two` and
-  `TauCeti.Manifold.koszul_add_koszul_swap_last_two`: the two symmetries of the Koszul expression
-  from which the converse direction is read off.
-* `TauCeti.Manifold.tensorialAt_koszul_third` and `TauCeti.Manifold.tensorialAt_koszul_first`: the
-  Koszul expression is tensorial in its last argument and in its first.
-* `TauCeti.Manifold.koszul_add_second` and `TauCeti.Manifold.koszul_smul_second`: additivity and
-  the Leibniz rule in the middle argument, the slot which the connection differentiates.
-* `TauCeti.Manifold.two_apply_eq_koszulBilinear_of_apply_sub_apply_eq_mlieBracket`: the Koszul
-  formula at a single point, for an operator that is torsion free and obeys the product rule of `b`
-  there.
-* `TauCeti.Manifold.two_apply_eq_koszulBilinear_of_isTorsionFree` and
-  `TauCeti.Manifold.isTorsionFree_of_two_apply_eq_koszulBilinear`: the Koszul formula for a
-  symmetric pairing `b` and a torsion-free connection obeying the product rule of `b`, and the
-  torsion-freeness of a connection satisfying it when `b` is nondegenerate along differentiable
+* {forward}`CovariantDerivative.IsLeviCivitaConnection.difference_eq_zero`: uniqueness of the
+  Levi-Civita connection, as the vanishing of the difference of two of them.
+* {forward}`TauCeti.Manifold.koszul_sub_koszul_swap_first_two` and
+  {forward}`TauCeti.Manifold.koszul_add_koszul_swap_last_two`: the two symmetries of the Koszul
+  expression from which the converse direction is read off.
+* {forward}`TauCeti.Manifold.tensorialAt_koszul_third` and
+  {forward}`TauCeti.Manifold.tensorialAt_koszul_first`: the Koszul expression is tensorial in its
+  last argument and in its first.
+* {forward}`TauCeti.Manifold.koszul_add_second` and {forward}`TauCeti.Manifold.koszul_smul_second`:
+  additivity and the Leibniz rule in the middle argument, the slot which the connection
+  differentiates.
+* {forward}`TauCeti.Manifold.two_apply_eq_koszulBilinear_of_apply_sub_apply_eq_mlieBracket`: the
+  Koszul formula at a single point, for an operator that is torsion free and obeys the product rule
+  of $`b` there.
+* {forward}`TauCeti.Manifold.two_apply_eq_koszulBilinear_of_isTorsionFree` and
+  {forward}`TauCeti.Manifold.isTorsionFree_of_two_apply_eq_koszulBilinear`: the Koszul formula for a
+  symmetric pairing $`b` and a torsion-free connection obeying the product rule of $`b`, and the
+  torsion-freeness of a connection satisfying it when $`b` is nondegenerate along differentiable
   vector fields. Neither needs a finite-dimensional model, completeness, or positivity.
-* `TauCeti.Manifold.koszulBilinear_mpullback`: the Koszul expression of a pairing is natural under
-  maps with invertible differentials pulling one pairing back to the other.
-* `TauCeti.Manifold.koszulBilinear_sub_two_mul_apply_eq_derivBilinearTensor`: along a torsion-free
-  connection, the Koszul expression of a symmetric pairing `b` differs from `2 b(∇_X Y, Z)` by
-  `(∇_X b)(Y, Z) + (∇_Y b)(X, Z) - (∇_Z b)(X, Y)`.
+* {forward}`TauCeti.Manifold.koszulBilinear_mpullback`: the Koszul expression of a pairing is
+  natural under maps with invertible differentials pulling one pairing back to the other.
+* {forward}`TauCeti.Manifold.koszulBilinear_sub_two_mul_apply_eq_derivBilinearTensor`: along a
+  torsion-free connection, the Koszul expression of a symmetric pairing $`b` differs from
+  $`2 b(\nabla_X Y, Z)` by $`(\nabla_X b)(Y, Z) + (\nabla_Y b)(X, Z) - (\nabla_Z b)(X, Y)`.
 
 ## References
 
 * [mathlib4#36845](https://github.com/leanprover-community/mathlib4/pull/36845): the first-slot
   tensoriality and second-slot Leibniz identities follow its design.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 2, Thm. 3.6.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2018, Thm. 5.10.
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.K, Theorem 1.174: the first
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 2, Thm. 3.6.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2018, Thm. 5.10.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.K, Theorem 1.174: the first
   variation of the Levi-Civita connection, obtained by differentiating the Koszul formula.
 -/
 
@@ -163,7 +173,7 @@ end Nondegenerate
 namespace Manifold
 
 variable (I) in
-/-- The right-hand side of the Koszul formula for a pointwise bilinear pairing `b`. -/
+/-- The right-hand side of the Koszul formula for a pointwise bilinear pairing {lean}`b`. -/
 def koszulBilinear
     (b : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
     (X Y Z : Π x : M, TangentSpace I x) (x : M) : ℝ :=
@@ -239,12 +249,13 @@ theorem metricProductRule_of_two_apply_eq_koszulBilinear
   rw [hb x (Y x) (cov Z x (X x))]
   linarith
 
-/-- **The Koszul formula at a point** for a symmetric pointwise bilinear pairing `b` and an
-operator `D` sending vector fields to endomorphisms of `T_x M`: if `D` is torsion free at `x`,
-`D_U V - D_V U = [U, V]`, and obeys the product rule `U b(V, W) = b(D_U V, W) + b(V, D_U W)` at
-`x`, for vector fields differentiable at `x`, then `2 b(D_X Y, Z)` is the Koszul expression of `b`
-at `x`. Nothing is asked of `D` away from `x`, so `D` may be a formula for a covariant derivative
-valid near `x` only, such as one read in a fixed chart. -/
+/-- *The Koszul formula at a point* for a symmetric pointwise bilinear pairing {lean}`b` and an
+operator {lean}`D` sending vector fields to endomorphisms of $`T_x M`: if {lean}`D` is torsion free
+at {lean}`x`, $`D_U V - D_V U = [U, V]`, and obeys the product rule
+$`U b(V, W) = b(D_U V, W) + b(V, D_U W)` at {lean}`x`, for vector fields differentiable at
+{lean}`x`, then $`2 b(D_X Y, Z)` is the Koszul expression of {lean}`b` at {lean}`x`. Nothing is
+asked of {lean}`D` away from {lean}`x`, so {lean}`D` may be a formula for a covariant derivative
+valid near {lean}`x` only, such as one read in a fixed chart. -/
 theorem two_apply_eq_koszulBilinear_of_apply_sub_apply_eq_mlieBracket [IsManifold I 1 M]
     {D : (Π y : M, TangentSpace I y) → TangentSpace I x →L[ℝ] TangentSpace I x}
     (ht : ∀ ⦃U V : Π y : M, TangentSpace I y⦄, MDiffAt (T% U) x → MDiffAt (T% V) x →
@@ -261,10 +272,11 @@ theorem two_apply_eq_koszulBilinear_of_apply_sub_apply_eq_mlieBracket [IsManifol
   simp only [map_sub, sub_apply]
   ring
 
-/-- **The Koszul formula** for a symmetric pointwise bilinear pairing `b`: if a torsion-free
-covariant derivative `∇` obeys the product rule `X b(Y, Z) = b(∇_X Y, Z) + b(Y, ∇_X Z)` at `x`,
-then `2 b(∇_X Y, Z)` is the Koszul expression of `b` at `x`. Torsion-freeness is the Lie-bracket
-condition `CovariantDerivative.IsTorsionFree`, so the model space may be any normed space. -/
+/-- *The Koszul formula* for a symmetric pointwise bilinear pairing {lean}`b`: if a torsion-free
+covariant derivative $`\nabla` obeys the product rule
+$`X b(Y, Z) = b(\nabla_X Y, Z) + b(Y, \nabla_X Z)` at {lean}`x`, then $`2 b(\nabla_X Y, Z)` is the
+Koszul expression of {lean}`b` at {lean}`x`. Torsion-freeness is the Lie-bracket condition
+{name}`CovariantDerivative.IsTorsionFree`, so the model space may be any normed space. -/
 theorem two_apply_eq_koszulBilinear_of_isTorsionFree [IsManifold I 1 M]
     {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)} (ht : cov.IsTorsionFree)
     (hb : ∀ x v w, b x v w = b x w v)
@@ -279,7 +291,7 @@ theorem two_apply_eq_koszulBilinear_of_isTorsionFree [IsManifold I 1 M]
 
 /-- The Koszul identity for a symmetric pointwise bilinear pairing that is nondegenerate along
 differentiable vector fields implies that the connection is torsion free, in the Lie-bracket sense
-of `CovariantDerivative.IsTorsionFree`. -/
+of {name}`CovariantDerivative.IsTorsionFree`. -/
 theorem isTorsionFree_of_two_apply_eq_koszulBilinear [IsManifold I 1 M]
     {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
     (hb : ∀ x v w, b x v w = b x w v)
@@ -345,8 +357,8 @@ theorem koszulBilinear_add_first
     mlieBracket_add_left hX hX']
   ring
 
-/-- The Koszul expression is tensorial in its first argument: replacing `X` by `f • X` multiplies
-it by `f x`. -/
+/-- The Koszul expression is tensorial in its first argument: replacing {lean}`X` by $`f \cdot X`
+multiplies it by {lean}`f x`. -/
 theorem koszulBilinear_smul_first
     (hb : ∀ x v w, b x v w = b x w v) (hf : MDiffAt f x) (hX : MDiffAt (T% X) x)
     (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
@@ -362,9 +374,9 @@ theorem koszulBilinear_smul_first
   linear_combination hswap + hsmul - f x * hswapX
 
 /-- The Koszul expression is tensorial in its first argument. Together with
-`TauCeti.Manifold.tensorialAt_koszulBilinear_third`, in finite dimension this yields a continuous
-bilinear form on the tangent fibre via `TensorialAt.mkHom₂`, as used to build the Levi-Civita
-connection. -/
+{forward}`TauCeti.Manifold.tensorialAt_koszulBilinear_third`, in finite dimension this yields a
+continuous bilinear form on the tangent fibre via {name}`TensorialAt.mkHom₂`, as used to build the
+Levi-Civita connection. -/
 theorem tensorialAt_koszulBilinear_first
     (hb : ∀ x v w, b x v w = b x w v) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     TensorialAt I E (fun X : Π y : M, TangentSpace I y ↦ koszulBilinear I b X Y Z x) x where
@@ -397,18 +409,19 @@ section DerivBilinearTensor
 
 variable [FiniteDimensional ℝ E] [IsManifold I 2 M]
 
-/-- **The Koszul expression of a symmetric field of bilinear forms along a torsion-free
-connection.** For a torsion-free covariant derivative `∇` on the tangent bundle and a symmetric
-field of bilinear forms `b` which pairs differentiable vector fields to differentiable functions,
+/-- *The Koszul expression of a symmetric field of bilinear forms along a torsion-free connection.*
+For a torsion-free covariant derivative $`\nabla` on the tangent bundle and a symmetric field of
+bilinear forms {lean}`b` which pairs differentiable vector fields to differentiable functions,
 
-`K_b(X, Y, Z) - 2 b(∇_X Y, Z) = (∇_X b)(Y, Z) + (∇_Y b)(X, Z) - (∇_Z b)(X, Y)`,
+$`K_b(X, Y, Z) - 2 b(\nabla_X Y, Z) = (\nabla_X b)(Y, Z) + (\nabla_Y b)(X, Z) - (\nabla_Z b)(X, Y)`,
 
-where `K_b` is the Koszul expression of `b` and `∇b` is
-`CovariantDerivative.derivBilinearTensor`. When `∇` is compatible with `b`, the right-hand side
-vanishes and this is the Koszul formula. For a family of metrics `gₜ` with Levi-Civita connections
-`∇ᵗ` and `h = ∂ₜ gₜ`, differentiating the Koszul formula `2 gₜ(∇ᵗ_X Y, Z) = K_{gₜ}(X, Y, Z)` in
-`t` gives `2 g((∂ₜ∇)_X Y, Z) = K_h(X, Y, Z) - 2 h(∇_X Y, Z)`; this identity, applied to `b = h`,
-rewrites the right-hand side as the covariant derivative of `h`. -/
+where $`K_b` is the Koszul expression of {lean}`b` and $`\nabla b` is
+{name}`CovariantDerivative.derivBilinearTensor`. When $`\nabla` is compatible with {lean}`b`, the
+right-hand side vanishes and this is the Koszul formula. For a family of metrics $`g_t` with
+Levi-Civita connections $`\nabla^t` and $`h = \partial_t g_t`, differentiating the Koszul formula
+$`2 g_t(\nabla^t_X Y, Z) = K_{g_t}(X, Y, Z)` in $`t` gives
+$`2 g((\partial_t \nabla)_X Y, Z) = K_h(X, Y, Z) - 2 h(\nabla_X Y, Z)`; this identity, applied to
+$`b = h`, rewrites the right-hand side as the covariant derivative of $`h`. -/
 theorem koszulBilinear_sub_two_mul_apply_eq_derivBilinearTensor
     {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)} (htorsion : cov.torsion = 0)
     (hsymm : ∀ x v w, b x v w = b x w v)
@@ -442,12 +455,13 @@ variable [CompleteSpace E] [IsManifold I 2 M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 2 N]
   {b' : (y : N) → TangentSpace J y →L[ℝ] TangentSpace J y →L[ℝ] ℝ} {f : M → N}
 
-/-- **Naturality of the bilinear Koszul expression.** Let `f : M → N` be a map with invertible
-differentials, `C²` at `x`, which pulls the pairing `b'` on `N` back to the pairing `b` on `M`,
-`b_y(v, w) = b'_{f y}(df_y v, df_y w)`. Suppose that `b'` pairs vector fields differentiable at
-`f x` to a function differentiable at `f x`. Then the Koszul expression of `b` on the pullbacks of
-three vector fields differentiable at `f x` is the Koszul expression of `b'` on the fields
-themselves, evaluated at `f x`. -/
+/-- *Naturality of the bilinear Koszul expression.* Let $`f : M \to N` be a map with invertible
+differentials, $`C^2` at {lean}`x`, which pulls the pairing {lean}`b'` on {lean}`N` back to the
+pairing {lean}`b` on {lean}`M`, $`b_y(v, w) = b'_{f y}(df_y v, df_y w)`. Suppose that {lean}`b'`
+pairs vector fields differentiable at {lean}`f x` to a function differentiable at {lean}`f x`. Then
+the Koszul expression of {lean}`b` on the pullbacks of three vector fields differentiable at
+{lean}`f x` is the Koszul expression of {lean}`b'` on the fields themselves, evaluated at
+{lean}`f x`. -/
 theorem koszulBilinear_mpullback (hf : ContMDiffAt I J 2 f x)
     (hinv : ∀ y, (mfderiv I J f y).IsInvertible)
     (hb : ∀ y (v w : TangentSpace I y),
@@ -495,16 +509,16 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable (I) in
 /-- The right-hand side of the Koszul formula,
 
-`X ⟪Y, Z⟫ + Y ⟪Z, X⟫ - Z ⟪X, Y⟫ + ⟪[X, Y], Z⟫ - ⟪[X, Z], Y⟫ - ⟪[Y, Z], X⟫`,
+$`X \langle Y, Z \rangle + Y \langle Z, X \rangle - Z \langle X, Y \rangle + \langle [X, Y], Z \rangle - \langle [X, Z], Y \rangle - \langle [Y, Z], X \rangle`,
 
-evaluated at `x`. It depends on the Riemannian metric alone; for the Levi-Civita connection `∇` of
-that metric it computes `2 ⟪∇_X Y, Z⟫`, by
-`CovariantDerivative.IsLeviCivitaConnection.two_inner_eq_koszul`. -/
+evaluated at {lean}`x`. It depends on the Riemannian metric alone; for the Levi-Civita connection
+$`\nabla` of that metric it computes $`2 \langle \nabla_X Y, Z \rangle`, by
+{forward}`CovariantDerivative.IsLeviCivitaConnection.two_inner_eq_koszul`. -/
 def koszul (X Y Z : Π x : M, TangentSpace I x) (x : M) : ℝ :=
   koszulBilinear I (fun _ ↦ innerSL ℝ) X Y Z x
 
 /-- The defining formula for the Koszul expression, available outside the module where
-`TauCeti.Manifold.koszul` is defined. -/
+{name}`TauCeti.Manifold.koszul` is defined. -/
 theorem koszul_apply (X Y Z : Π x : M, TangentSpace I x) (x : M) :
     koszul I X Y Z x =
       mvfderiv I (fun y ↦ inner ℝ (Y y) (Z y)) x (X x)
@@ -516,7 +530,7 @@ theorem koszul_apply (X Y Z : Π x : M, TangentSpace I x) (x : M) :
 
 /-- Antisymmetrising the Koszul expression in its first two arguments returns twice the inner
 product of the Lie bracket with the third argument. This is the identity behind the torsion-free
-half of `CovariantDerivative.isLeviCivitaConnection_iff`. -/
+half of {forward}`CovariantDerivative.isLeviCivitaConnection_iff`. -/
 theorem koszul_sub_koszul_swap_first_two :
     koszul I X Y Z x - koszul I Y X Z x = 2 * inner ℝ (mlieBracket I X Y x) (Z x) := by
   simpa only [koszul, innerSL_apply_apply ℝ] using
@@ -526,7 +540,7 @@ theorem koszul_sub_koszul_swap_first_two :
 
 /-- Symmetrising the Koszul expression in its last two arguments returns twice the derivative of
 their inner product along the first argument. This is the identity behind the metric half of
-`CovariantDerivative.isLeviCivitaConnection_iff`. -/
+{forward}`CovariantDerivative.isLeviCivitaConnection_iff`. -/
 theorem koszul_add_koszul_swap_last_two :
     koszul I Z X Y x + koszul I Z Y X x =
       2 * mvfderiv I (fun y ↦ inner ℝ (X y) (Y y)) x (Z x) := by
@@ -541,9 +555,10 @@ variable [IsManifold I 1 M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
 /-- The pointwise inner product of two sections of the tangent bundle that are differentiable at
-`x` is differentiable at `x`. This is the tangent-bundle specialisation of
-`MDifferentiableAt.inner_bundle`. Unlike Mathlib's `MDifferentiableAt.inner_bundle'`, it needs
-only `IsManifold I 1 M`. -/
+{lean}`x` is differentiable at {lean}`x`. This is the tangent-bundle specialisation of
+{name}`MDifferentiableAt.inner_bundle`. Unlike Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita")}`MDifferentiableAt.inner_bundle'`,
+it needs only {lean}`IsManifold I 1 M`. -/
 theorem mdifferentiableAt_inner (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     MDiffAt (fun y ↦ inner ℝ (Y y) (Z y)) x :=
   MDifferentiableAt.inner_bundle (IB := I) (F := E) (E := fun x : M ↦ TangentSpace I x)
@@ -560,7 +575,7 @@ variable [IsManifold I 2 M] [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ Ta
 
 The Koszul expression is tensorial in its first argument, just as it is in its third, and obeys a
 Leibniz rule in its second. These are the identities from which a connection is built out of the
-Koszul formula, as Mathlib builds `CovariantDerivative.leviCivitaConnection`.
+Koszul formula, as Mathlib builds {name}`CovariantDerivative.leviCivitaConnection`.
 -/
 
 variable {X' Y' : Π x : M, TangentSpace I x} {f : M → ℝ}
@@ -573,9 +588,9 @@ theorem koszul_add_second (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x)
     (koszulBilinear_add_second (b := fun _ ↦ innerSL ℝ)
       (fun hU hV ↦ mdifferentiableAt_inner hU hV) hX hY hY' hZ)
 
-/-- The Leibniz rule for the Koszul expression in its second argument: replacing `Y` by `f • Y`
-multiplies the expression by `f x` and adds `2 (df X) ⟪Y, Z⟫`. This is the identity behind the
-Leibniz axiom of the connection built from the Koszul formula. -/
+/-- The Leibniz rule for the Koszul expression in its second argument: replacing {lean}`Y` by
+$`f \cdot Y` multiplies the expression by {lean}`f x` and adds $`2 \, (df(X)) \langle Y, Z \rangle`.
+This is the identity behind the Leibniz axiom of the connection built from the Koszul formula. -/
 theorem koszul_smul_second (hf : MDiffAt f x) (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x)
     (hZ : MDiffAt (T% Z) x) :
     koszul I X (f • Y) Z x =
@@ -593,8 +608,8 @@ theorem koszul_add_first (hX : MDiffAt (T% X) x) (hX' : MDiffAt (T% X') x)
     (koszulBilinear_add_first (b := fun _ ↦ innerSL ℝ)
       (fun hU hV ↦ mdifferentiableAt_inner hU hV) hX hX' hY hZ)
 
-/-- The Koszul expression is tensorial in its first argument: replacing `X` by `f • X` multiplies
-it by `f x`. -/
+/-- The Koszul expression is tensorial in its first argument: replacing {lean}`X` by $`f \cdot X`
+multiplies it by {lean}`f x`. -/
 theorem koszul_smul_first (hf : MDiffAt f x) (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x)
     (hZ : MDiffAt (T% Z) x) : koszul I (f • X) Y Z x = f x * koszul I X Y Z x := by
   simpa only [koszul, innerSL_apply_apply ℝ] using
@@ -603,8 +618,9 @@ theorem koszul_smul_first (hf : MDiffAt f x) (hX : MDiffAt (T% X) x) (hY : MDiff
       (fun _ v w ↦ real_inner_comm w v) hf hX hY hZ)
 
 /-- The Koszul expression is tensorial in its first argument. Together with
-`TauCeti.Manifold.tensorialAt_koszul_third`, in finite dimension this yields a continuous bilinear
-form on the tangent fibre via `TensorialAt.mkHom₂`, as used to build the Levi-Civita connection. -/
+{forward}`TauCeti.Manifold.tensorialAt_koszul_third`, in finite dimension this yields a continuous
+bilinear form on the tangent fibre via {name}`TensorialAt.mkHom₂`, as used to build the Levi-Civita
+connection. -/
 theorem tensorialAt_koszul_first (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     TensorialAt I E (fun X : Π y : M, TangentSpace I y ↦ koszul I X Y Z x) x := by
   simpa only [koszul, innerSL_apply_apply ℝ] using
@@ -612,10 +628,10 @@ theorem tensorialAt_koszul_first (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x)
       (fun hU hV ↦ mdifferentiableAt_inner hU hV)
       (fun _ v w ↦ real_inner_comm w v) hY hZ)
 
-/-- The Koszul expression is tensorial in its third argument: replacing `Z` by `f • Z` multiplies
-it by `f x`, and it is additive in `Z`. Together with
-`CovariantDerivative.isLeviCivitaConnection_iff` this is what turns the Koszul formula from a
-characterisation of the Levi-Civita connection into a construction of it. -/
+/-- The Koszul expression is tensorial in its third argument: replacing $`Z` by $`f \cdot Z`
+multiplies it by $`f(x)`, and it is additive in $`Z`. Together with
+{forward}`CovariantDerivative.isLeviCivitaConnection_iff` this is what turns the Koszul formula from
+a characterisation of the Levi-Civita connection into a construction of it. -/
 theorem tensorialAt_koszul_third (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
     TensorialAt I E (fun Z : Π y : M, TangentSpace I y ↦ koszul I X Y Z x) x := by
   simpa only [koszul, innerSL_apply_apply ℝ] using
@@ -690,9 +706,10 @@ variable
   {cov cov' : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
   {X Y Z : Π x : M, TangentSpace I x} {x : M}
 
-/-- **The Koszul formula**: for a Levi-Civita connection, `2 ⟪∇_X Y, Z⟫` is the Koszul expression
-of the metric. Mathlib's `CovariantDerivative.IsLeviCivitaConnection.apply_eq` is the same identity
-with the expression written out; this form is the one `TauCeti.Manifold.koszul` controls. -/
+/-- *The Koszul formula*: for a Levi-Civita connection, $`2 \langle \nabla_X Y, Z \rangle` is the
+Koszul expression of the metric. Mathlib's
+{name}`CovariantDerivative.IsLeviCivitaConnection.apply_eq` is the same identity with the expression
+written out; this form is the one {name}`TauCeti.Manifold.koszul` controls. -/
 theorem IsLeviCivitaConnection.two_inner_eq_koszul (h : cov.IsLeviCivitaConnection)
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     2 * inner ℝ (cov Y x (X x)) (Z x) = TauCeti.Manifold.koszul I X Y Z x := by
@@ -733,16 +750,16 @@ theorem isLeviCivitaConnection_iff :
           intro x X Y Z hX hY hZ
           simpa only [TauCeti.Manifold.koszul, innerSL_apply_apply ℝ] using h hX hY hZ))
 
-/-- **Uniqueness of the Levi-Civita connection**, as the vanishing of the endomorphism-valued
+/-- *Uniqueness of the Levi-Civita connection*, as the vanishing of the endomorphism-valued
 one-form measuring the difference of two connections. On a single differentiable section this is
-Mathlib's `CovariantDerivative.IsLeviCivitaConnection.uniqueness`. -/
+Mathlib's {name}`CovariantDerivative.IsLeviCivitaConnection.uniqueness`. -/
 theorem IsLeviCivitaConnection.difference_eq_zero (h : cov.IsLeviCivitaConnection)
     (h' : cov'.IsLeviCivitaConnection) : cov.difference cov' = 0 :=
   difference_eq_zero_of_forall fun _ _ hY ↦
     ContinuousLinearMap.ext (h.uniqueness (hcov' := h') (hY := hY))
 
-/-- **The Koszul formula** for Mathlib's Levi-Civita connection
-`CovariantDerivative.leviCivitaConnection`, in terms of `TauCeti.Manifold.koszul`. -/
+/-- *The Koszul formula* for Mathlib's Levi-Civita connection
+{name}`CovariantDerivative.leviCivitaConnection`, in terms of {name}`TauCeti.Manifold.koszul`. -/
 theorem two_inner_leviCivitaConnection_eq_koszul (hX : MDiffAt (T% X) x)
     (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     2 * inner ℝ (leviCivitaConnection I M Y x (X x)) (Z x) =

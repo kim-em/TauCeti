@@ -10,34 +10,41 @@ public import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import Mathlib.Geometry.Manifold.Algebra.Monoid
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing sections of the bundle of continuous multilinear maps on sections
 
-Let `V` and `W` be vector bundles over a manifold `M`, with `V` of finite rank, and `ι` a finite
-index type. A section `A` of the bundle with fibres
-`ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)` is `C^n` on a subset of the base sets of
-trivializations `e` of `V` and `e'` of `W` as soon as its evaluations `A(s_{k(1)}, …, s_{k(m)})`
-on all tuples of local-frame sections of `e` are
-(`TauCeti.Manifold.contMDiffOn_continuousMultilinearMap_of_localFrame`). Read through the
-trivializations, a continuous multilinear map `T` on a finite-dimensional space with basis `b` is
+Let $`V` and $`W` be vector bundles over a manifold $`M`, with $`V` of finite rank, and $`\iota` a
+finite index type. A section $`A` of the bundle with fibres
+$`\operatorname{ContinuousMultilinearMap}(\mathbb{k}, (\lambda \_ : \iota \mapsto V(x)), W(x))` is
+$`C^n` on a subset of the base sets of trivializations $`e` of $`V` and $`e'` of $`W` as soon as its
+evaluations $`A(s_{k(1)}, \ldots, s_{k(m)})` on all tuples of local-frame sections of $`e` are
+({forward}`TauCeti.Manifold.contMDiffOn_continuousMultilinearMap_of_localFrame`). Read through the
+trivializations, a continuous multilinear map $`T` on a finite-dimensional space with basis $`b` is
 recovered from its values on tuples of basis vectors by
-`T = ∑ₖ (∏ᵢ b.coord (k i)) • T(b ∘ k)`, and each summand depends continuously linearly on
-`T(b ∘ k)`. The proof follows `TauCeti.Manifold.contMDiffOn_hom_of_localFrame` step for step,
-with single frame vectors replaced by tuples of them.
+$`T = \sum_k \left(\prod_i \operatorname{coord}_b(k(i))\right) \cdot T(b \circ k)`, and each summand
+depends continuously linearly on $`T(b \circ k)`. The proof follows
+{name}`TauCeti.Manifold.contMDiffOn_hom_of_localFrame` step for step, with single frame vectors
+replaced by tuples of them.
 
 Over the reals, using global smooth sections that agree with a local frame near each point, a
-section of this bundle is smooth exactly when it sends every family of smooth sections of `V` to a
-smooth section of `W` (`TauCeti.Manifold.contMDiff_continuousMultilinearMap_iff`). This is the
-multilinear form of `TauCeti.Manifold.contMDiff_hom_iff`, and the criterion through which a
-tensorial operation on several sections is shown to be a smooth tensor field.
+section of this bundle is smooth exactly when it sends every family of smooth sections of $`V` to a
+smooth section of $`W` ({forward}`TauCeti.Manifold.contMDiff_continuousMultilinearMap_iff`). This is
+the multilinear form of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic")}`TauCeti.Manifold.contMDiff_hom_iff`,
+and the criterion through which a tensorial operation on several sections is shown to be a smooth
+tensor field.
 
 ## Main results
 
-* `TauCeti.Manifold.contMDiffOn_continuousMultilinearMap_of_localFrame`: a section of the bundle of
-  continuous multilinear maps is `C^n` once its evaluations on tuples of local-frame vectors are.
-* `TauCeti.Manifold.contMDiff_continuousMultilinearMap_iff`: a section of the bundle of continuous
-  multilinear maps is smooth exactly when its evaluations on smooth sections are.
+* {forward}`TauCeti.Manifold.contMDiffOn_continuousMultilinearMap_of_localFrame`: a section of the
+  bundle of continuous multilinear maps is $`C^n` once its evaluations on tuples of local-frame
+  vectors are.
+* {forward}`TauCeti.Manifold.contMDiff_continuousMultilinearMap_iff`: a section of the bundle of
+  continuous multilinear maps is smooth exactly when its evaluations on smooth sections are.
 -/
 
 public section
@@ -67,11 +74,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {e' : Trivialization G (TotalSpace.proj : TotalSpace G W → M)} [MemTrivializationAtlas e']
   {n : WithTop ℕ∞} [ContMDiffVectorBundle n F V I] [ContMDiffVectorBundle n G W I]
 
-/-- **A section of the bundle of continuous multilinear maps is tested on tuples of local-frame
-vectors.** A family of continuous multilinear maps `A y : (V y)^ι → W y` is a `C^n` section of the
-bundle of continuous multilinear maps on a subset `u` of `e.baseSet ∩ e'.baseSet` as soon as each
-evaluation `A y (e.localFrame b (k i) y)ᵢ` on a tuple of local-frame vectors of `e` is a `C^n`
-section of `W` on `u`. -/
+/-- *A section of the bundle of continuous multilinear maps is tested on tuples of local-frame
+vectors.* A family of continuous multilinear maps $`A y : (V y)^{\iota} \to W y` is a $`C^n` section
+of the bundle of continuous multilinear maps on a subset {lean}`u` of {lean}`e.baseSet ∩ e'.baseSet`
+as soon as each evaluation $`A(y)\left((\operatorname{localFrame}_e(b, k(i), y))_i\right)` on a
+tuple of local-frame vectors of {lean}`e` is a $`C^n` section of {lean}`W` on {lean}`u`. -/
 theorem contMDiffOn_continuousMultilinearMap_of_localFrame {u : Set M}
     (hu : u ⊆ e.baseSet ∩ e'.baseSet)
     {A : Π y : M, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V y) (W y)}
@@ -133,11 +140,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle G W] [VectorBundle ℝ G W]
   {ι : Type*} [Fintype ι]
 
-/-- **A section of the bundle of continuous multilinear maps is smooth exactly when it sends
-smooth sections to smooth sections.** For finite-rank `V`, a family of continuous multilinear maps
-`A x : (V x)^ι → W x` is a smooth section of the bundle of continuous multilinear maps exactly when
-`x ↦ A x (s₁ x, …, sₖ x)` is a smooth section of `W` for all smooth sections `sᵢ` of `V`. The
-target bundle `W` need not be smooth, and its fibres need not be finite-dimensional. -/
+/-- *A section of the bundle of continuous multilinear maps is smooth exactly when it sends smooth
+sections to smooth sections.* For finite-rank {lean}`V`, a family of continuous multilinear maps
+$`A x : (V x)^{\iota} \to W x` is a smooth section of the bundle of continuous multilinear maps
+exactly when $`x \mapsto A(x)(s_1(x), \ldots, s_k(x))` is a smooth section of {lean}`W` for all
+smooth sections $`s_i` of {lean}`V`. The target bundle {lean}`W` need not be smooth, and its fibres
+need not be finite-dimensional. -/
 theorem contMDiff_continuousMultilinearMap_iff
     (A : Π x : M, ContinuousMultilinearMap ℝ (fun _ : ι ↦ V x) (W x)) :
     ContMDiff I (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : ι ↦ F) G)) ∞

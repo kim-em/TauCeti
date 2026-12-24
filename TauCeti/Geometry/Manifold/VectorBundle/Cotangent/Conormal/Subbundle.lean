@@ -16,68 +16,95 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Topology.FiberBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conormal vector subbundle of a map
 
-For a map `i : Q → M` between manifolds, the conormal fibres
-`TauCeti.CotangentBundle.conormalSpace J I i q ⊆ T*_{i q} M` form a family of subspaces of the
-pulled-back cotangent bundle `i *ᵖ T*M`. Their total space carries the subspace topology
-`TauCeti.CotangentBundle.instTopologicalSpaceTotalSpaceConormalSpace` from `i *ᵖ T*M`, and
-`TauCeti.CotangentBundle.conormalInclusion` sends `(q, p)` to `(i q, p) ∈ T*M`, with image
-`TauCeti.CotangentBundle.conormal J I i`; it is a topological embedding whenever `i` is
-(`TauCeti.CotangentBundle.isEmbedding_conormalInclusion`).
+For a map $`i : Q \to M` between manifolds, the conormal fibres
+{name}`TauCeti.CotangentBundle.conormalSpace` $`(J, I, i, q) \subseteq T^*_{i(q)} M` form a family
+of subspaces of the pulled-back cotangent bundle $`i^{*} T^*M`. Their total space carries the
+subspace topology {forward}`TauCeti.CotangentBundle.instTopologicalSpaceTotalSpaceConormalSpace`
+from $`i^{*} T^*M`, and {forward}`TauCeti.CotangentBundle.conormalInclusion` sends $`(q, p)` to
+$`(i(q), p) \in T\cdot M`, with image {name}`TauCeti.CotangentBundle.conormal` $`(J, I, i)`; it is a
+topological embedding whenever $`i` is
+({forward}`TauCeti.CotangentBundle.isEmbedding_conormalInclusion`).
 
-For a `C¹` closed embedding `i`, the conormal set `N*Q` is closed in `T*M`
-(`TauCeti.CotangentBundle.isClosed_conormal`), so `conormalInclusion` is a closed embedding
-(`TauCeti.CotangentBundle.isClosedEmbedding_conormalInclusion`). A covector `p` over a limit point
-`i q₀` of conormal covectors annihilates `di_(q₀) v` for each `v`: extending `v` to a continuous
-local vector field `V` near `q₀`, the pairing of a covector over `i q` with `di_q (V q)` depends
-continuously on both (`TauCeti.CotangentBundle.continuousAt_snd_apply_mfderiv`) and vanishes on
-`N*Q`. Conversely, the zero covectors of `N*Q` lie exactly over the image of `i`, so the image of
-any map with closed conormal set is closed; for a `C¹` embedding, `N*Q` is closed exactly when its
-image is (`TauCeti.CotangentBundle.isClosed_conormal_iff`).
+For a $`C^1` closed embedding $`i`, the conormal set $`N\cdot Q` is closed in $`T\cdot M`
+({forward}`TauCeti.CotangentBundle.isClosed_conormal`), so
+{forward (full := TauCeti.CotangentBundle.conormalInclusion)}`conormalInclusion` is a closed
+embedding ({forward}`TauCeti.CotangentBundle.isClosedEmbedding_conormalInclusion`). A covector $`p`
+over a limit point $`i q_0` of conormal covectors annihilates $`di_{q_0} v` for each $`v`: extending
+$`v` to a continuous local vector field $`V` near $`q_0`, the pairing of a covector over $`i(q)`
+with $`di_q(V(q))` depends continuously on both
+({name}`TauCeti.CotangentBundle.continuousAt_snd_apply_mfderiv`) and vanishes on $`N\cdot Q`.
+Conversely, the zero covectors of $`N\cdot Q` lie exactly over the image of $`i`, so the image of
+any map with closed conormal set is closed; for a $`C^1` embedding, $`N\cdot Q` is closed exactly
+when its image is ({forward}`TauCeti.CotangentBundle.isClosed_conormal_iff`).
 
-Over `ℝ` or `ℂ`, when `M` has dimension `finrank 𝕜 F + k`, `i` is `C^m` (`n + 1 ≤ m`), and `di_q` is
-injective at every `q : Q`, the conormal spaces admit `C^n` local frames
-(`TauCeti.CotangentBundle.exists_isConormalFrameOn`): near `q₀ : Q`, for a fixed complement
-`B : (Fin k → 𝕜) →L[𝕜] E` to the coordinate differential `A q₀`, the projections
-`(A q).quotientRangeCoordinate B` vanish on `range (A q)` and pull back through the tangent chart at
-`i q₀` to a `C^n` local basis of `conormalSpace J I i`. By the smooth local frame criterion
-`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`
-(`hasLocalContMDiffSubbundleFrames_conormalSpace`), this makes `conormalSpace J I i` a `C^n` vector
-bundle of rank `k` over `Q` (`conormalFiberBundle`, `conormalVectorBundle`,
-`conormalContMDiffVectorBundle`) with `C^n` canonical inclusion into `T*M`
-(`contMDiff_conormalInclusion`) and model dimension `dim M` (`finrank_conormalBundleModel`), without
-assuming `Q` or `M` boundaryless. When `Q` is boundaryless and `i` is a `C^m` smooth embedding
-(`n + 1 ≤ m`), `TauCeti.isSmoothEmbedding_lift_totalSpace_subbundle` shows `conormalInclusion` is a
-`C^n` smooth embedding (`isSmoothEmbedding_conormalInclusion`). Point, full-manifold, product, and
-slice examples are in `Conormal.Basic` and `Conormal.Prod`.
+Over $`\mathbb{R}` or $`\mathbb{C}`, when $`M` has dimension
+$`\operatorname{finrank}(\mathbb{k}, F) + k`, $`i` is $`C^m` ($`n + 1 \le m`), and $`di_q` is
+injective at every $`q : Q`, the conormal spaces admit $`C^n` local frames
+({forward}`TauCeti.CotangentBundle.exists_isConormalFrameOn`): near $`q_0 : Q`, for a fixed
+complement, a continuous linear map $`B : \mathbb{k}^k \to E`, to the coordinate differential
+$`A q_0`, the projections {name}`ContinuousLinearMap.quotientRangeCoordinate` of $`A(q)`
+and $`B` vanish on
+$`\operatorname{range}(A(q))` and pull back through the tangent chart at $`i q_0` to a $`C^n` local
+basis of $`\operatorname{conormalSpace}(J, I, i)`. By the smooth local frame criterion
+{name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`
+({forward (full := TauCeti.CotangentBundle.hasLocalContMDiffSubbundleFrames_conormalSpace)}`hasLocalContMDiffSubbundleFrames_conormalSpace`),
+this makes $`\operatorname{conormalSpace}(J, I, i)` a $`C^n` vector bundle of rank $`k` over $`Q`
+({forward (full := TauCeti.CotangentBundle.conormalFiberBundle)}`conormalFiberBundle`,
+{forward (full := TauCeti.CotangentBundle.conormalVectorBundle)}`conormalVectorBundle`,
+{forward (full := TauCeti.CotangentBundle.conormalContMDiffVectorBundle)}`conormalContMDiffVectorBundle`)
+with $`C^n` canonical inclusion into $`T\cdot M`
+({forward (full := TauCeti.CotangentBundle.contMDiff_conormalInclusion)}`contMDiff_conormalInclusion`)
+and model dimension $`\dim M`
+({forward (full := TauCeti.CotangentBundle.finrank_conormalBundleModel)}`finrank_conormalBundleModel`),
+without assuming $`Q` or $`M` boundaryless. When $`Q` is boundaryless and $`i` is a $`C^m` smooth
+embedding ($`n + 1 \le m`), {name}`TauCeti.isSmoothEmbedding_lift_totalSpace_subbundle` shows
+{forward (full := TauCeti.CotangentBundle.conormalInclusion)}`conormalInclusion` is a $`C^n` smooth
+embedding
+({forward (full := TauCeti.CotangentBundle.isSmoothEmbedding_conormalInclusion)}`isSmoothEmbedding_conormalInclusion`).
+Point, full-manifold, product, and slice examples are in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Conormal.Basic` and the module
+Conormal.Prod.
 
 ## Main definitions and results
 
-* `TauCeti.CotangentBundle.conormalInclusion`, `range_conormalInclusion`,
-  `isEmbedding_conormalInclusion`: canonical map `(q, p) ↦ (i q, p)` into `T*M`, with range
-  `conormal J I i`, topological embedding when `i` is.
-* `TauCeti.CotangentBundle.instTopologicalSpaceTotalSpaceConormalSpace`: subspace topology from
-  `i *ᵖ T*M` on the total space of `conormalSpace J I i`.
-* `TauCeti.CotangentBundle.isClosed_conormal`, `isClosed_conormal_iff`,
-  `isClosedEmbedding_conormalInclusion`: the conormal set of a `C¹` closed embedding is closed, and
-  for a `C¹` embedding it is closed exactly when the image is.
-* `TauCeti.CotangentBundle.IsConormalFrameOn`, `exists_isConormalFrameOn`: `C^n` local frames of
-  `conormalSpace J I i`, their pointwise `basis` and `trivialization`, and local existence without
-  shrinking across finite orders.
-* `TauCeti.CotangentBundle.hasLocalContMDiffSubbundleFrames_conormalSpace`: the conormal spaces
-  have `C^n` local frames of size `k` near every point.
-* `TauCeti.CotangentBundle.conormalFiberBundle`, `conormalVectorBundle`,
-  `conormalContMDiffVectorBundle`, `contMDiff_conormalInclusion`,
-  `isSmoothEmbedding_conormalInclusion`: `C^n` vector subbundle structure and `C^n` smooth embedding
-  into `T*M`.
+* {forward}`TauCeti.CotangentBundle.conormalInclusion`,
+  {forward (full := TauCeti.CotangentBundle.range_conormalInclusion)}`range_conormalInclusion`,
+  {forward (full := TauCeti.CotangentBundle.isEmbedding_conormalInclusion)}`isEmbedding_conormalInclusion`:
+  canonical map $`(q, p) \mapsto (i q, p)` into $`T\cdot M`, with range
+  $`\operatorname{conormal}(J, I, i)`, topological embedding when $`i` is.
+* {forward}`TauCeti.CotangentBundle.instTopologicalSpaceTotalSpaceConormalSpace`: subspace topology
+  from $`i^{*} T^*M` on the total space of $`\operatorname{conormalSpace}(J, I, i)`.
+* {forward}`TauCeti.CotangentBundle.isClosed_conormal`,
+  {forward (full := TauCeti.CotangentBundle.isClosed_conormal_iff)}`isClosed_conormal_iff`,
+  {forward (full := TauCeti.CotangentBundle.isClosedEmbedding_conormalInclusion)}`isClosedEmbedding_conormalInclusion`:
+  the conormal set of a $`C^1` closed embedding is closed, and for a $`C^1` embedding it is closed
+  exactly when the image is.
+* {forward}`TauCeti.CotangentBundle.IsConormalFrameOn`,
+  {forward (full := TauCeti.CotangentBundle.exists_isConormalFrameOn)}`exists_isConormalFrameOn`:
+  $`C^n` local frames of $`\operatorname{conormalSpace}(J, I, i)`, their pointwise
+  {forward (full := TauCeti.CotangentBundle.IsConormalFrameOn.basis)}`basis` and
+  {forward (full := TauCeti.CotangentBundle.IsConormalFrameOn.trivialization)}`trivialization`, and
+  local existence without shrinking across finite orders.
+* {forward}`TauCeti.CotangentBundle.hasLocalContMDiffSubbundleFrames_conormalSpace`: the conormal
+  spaces have $`C^n` local frames of size $`k` near every point.
+* {forward}`TauCeti.CotangentBundle.conormalFiberBundle`,
+  {forward (full := TauCeti.CotangentBundle.conormalVectorBundle)}`conormalVectorBundle`,
+  {forward (full := TauCeti.CotangentBundle.conormalContMDiffVectorBundle)}`conormalContMDiffVectorBundle`,
+  {forward (full := TauCeti.CotangentBundle.contMDiff_conormalInclusion)}`contMDiff_conormalInclusion`,
+  {forward (full := TauCeti.CotangentBundle.isSmoothEmbedding_conormalInclusion)}`isSmoothEmbedding_conormalInclusion`:
+  $`C^n` vector subbundle structure and $`C^n` smooth embedding into $`T\cdot M`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, LNM 1764, Springer, 2001, Section 3.3.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013, Lemma 10.32 and
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, LNM 1764, Springer, 2001, Section 3.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013, Lemma 10.32 and
   Proposition 11.27.
 -/
 
@@ -104,9 +131,9 @@ section Inclusion
 
 variable (P J I)
 
-/-- The canonical map from the total space of the conormal spaces of `i : Q → M` into `T*M`,
-sending `(q, p)` with `p ∈ conormalSpace J I i q` to `(i q, p)`. The model-fibre parameter `P` of
-`Bundle.TotalSpace` plays no role. -/
+/-- The canonical map from the total space of the conormal spaces of $`i : Q \to M` into
+$`T\cdot M`, sending $`(q, p)` with $`p \in \operatorname{conormalSpace}(J, I, i, q)` to
+$`(i(q), p)`. The model-fibre parameter {lean}`P` of {name}`Bundle.TotalSpace` plays no role. -/
 def conormalInclusion (i : Q → M) (z : TotalSpace P fun q ↦ conormalSpace J I i q) :
     CotangentBundle I M :=
   ⟨i z.proj, z.snd⟩
@@ -127,21 +154,22 @@ theorem conormalInclusion_mk' (i : Q → M) (q : Q) (p : conormalSpace J I i q) 
     conormalInclusion P J I i (TotalSpace.mk' P q p) =
       TotalSpace.mk' (E →L[𝕜] 𝕜) (i q) (p : TangentSpace I (i q) →L[𝕜] 𝕜) := (rfl)
 
-/-- `conormalInclusion` sends the zero covector in the conormal space over `q` to the zero covector
-in `T*M` over `i q`. -/
+/-- {name}`conormalInclusion` sends the zero covector in the conormal space over {lean}`q` to the
+zero covector in $`T\cdot M` over {lean}`i q`. -/
 @[simp]
 theorem conormalInclusion_zeroSection (i : Q → M) (q : Q) :
     conormalInclusion P J I i (zeroSection P (fun q ↦ conormalSpace J I i q) q) =
       zeroSection (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) (i q) := (rfl)
 
-/-- Every covector in the image of `conormalInclusion` annihilates the differential of `i` at its
-base point in `Q`. -/
+/-- Every covector in the image of {name}`conormalInclusion` annihilates the differential of
+{lean}`i` at its base point in {lean}`Q`. -/
 theorem conormalInclusion_snd_comp_mfderiv (i : Q → M)
     (z : TotalSpace P fun q ↦ conormalSpace J I i q) :
     (conormalInclusion P J I i z).snd ∘L mfderiv J I i z.proj = 0 :=
   mem_conormalSpace_iff.mp z.snd.property
 
-/-- The image of `conormalInclusion` in `T*M` is the conormal set `conormal J I i`. -/
+/-- The image of {name}`conormalInclusion` in $`T\cdot M` is the conormal set
+{lean}`conormal J I i`. -/
 @[simp]
 theorem range_conormalInclusion (i : Q → M) :
     range (conormalInclusion P J I i) = conormal J I i := by
@@ -153,7 +181,7 @@ theorem range_conormalInclusion (i : Q → M) :
 end Inclusion
 
 variable (P) in
-/-- When `i : Q → M` is injective, `conormalInclusion` is injective. -/
+/-- When $`i : Q \to M` is injective, {name}`conormalInclusion` is injective. -/
 theorem conormalInclusion_injective {i : Q → M} (hi : Injective i) :
     Injective (conormalInclusion P J I i) := by
   rintro ⟨q₁, p₁⟩ ⟨q₂, p₂⟩ h
@@ -168,9 +196,9 @@ section Topology
 variable [IsManifold I 1 M]
 
 variable (J I) in
-/-- The total space of the conormal spaces of `i : Q → M` carries the subspace topology
-(`TauCeti.subbundleTopology`) of the pulled-back cotangent bundle `i *ᵖ T*M`. The model-fibre
-parameter `P` of `Bundle.TotalSpace` plays no role. -/
+/-- The total space of the conormal spaces of $`i : Q \to M` carries the subspace topology
+({name}`TauCeti.subbundleTopology`) of the pulled-back cotangent bundle $`i^{*} T^*M`. The
+model-fibre parameter {lean}`P` of {name}`Bundle.TotalSpace` plays no role. -/
 instance instTopologicalSpaceTotalSpaceConormalSpace (i : Q → M) :
     TopologicalSpace (TotalSpace P fun q ↦ conormalSpace J I i q) :=
   subbundleTopology (E →L[𝕜] 𝕜) (E := i *ᵖ fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜)
@@ -191,22 +219,23 @@ theorem continuous_proj_conormalSpace (i : Q → M) :
     (isEmbedding_toPullback P i).continuous
 
 variable (P J I) in
-/-- The canonical map `conormalInclusion` into `T*M` is continuous. -/
+/-- The canonical map {name}`conormalInclusion` into $`T\cdot M` is continuous. -/
 theorem continuous_conormalInclusion (i : Q → M) :
     Continuous (conormalInclusion P J I i) :=
   (Pullback.continuous_lift (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) i).comp
     (isEmbedding_toPullback P i).continuous
 
 variable (P) in
-/-- Along a topological embedding `i : Q → M`, `conormalInclusion` is a topological embedding of the
-total space of `conormalSpace J I i` into `T*M`. -/
+/-- Along a topological embedding $`i : Q \to M`, {name}`conormalInclusion` is a topological
+embedding of the total space of {lean}`conormalSpace J I i` into $`T\cdot M`. -/
 theorem isEmbedding_conormalInclusion {i : Q → M} (hi : IsEmbedding i) :
     IsEmbedding (conormalInclusion P J I i) :=
   (Bundle.Pullback.isEmbedding_lift (F := E →L[𝕜] 𝕜)
     (E := fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) hi).comp (isEmbedding_toPullback P i)
 
-/-- If the conormal set of `i` is closed in `T*M`, then so is the image of `i`: a point of `M`
-lies in the image of `i` exactly when its zero covector is conormal to `i`. -/
+/-- If the conormal set of {lean}`i` is closed in $`T\cdot M`, then so is the image of {lean}`i`: a
+point of {lean}`M` lies in the image of {lean}`i` exactly when its zero covector is conormal to
+{lean}`i`. -/
 theorem isClosed_range_of_isClosed_conormal {i : Q → M} (h : IsClosed (conormal J I i)) :
     IsClosed (range i) := by
   have : range i =
@@ -217,8 +246,8 @@ theorem isClosed_range_of_isClosed_conormal {i : Q → M} (h : IsClosed (conorma
   rw [this]
   exact h.preimage (Trivialization.continuous_zeroSection 𝕜)
 
-/-- **The conormal bundle of a closed submanifold is closed.** For a `C¹` closed embedding
-`i : Q → M`, the conormal set `N*Q` of `i` is closed in `T*M`. -/
+/-- *The conormal bundle of a closed submanifold is closed.* For a $`C^1` closed embedding
+$`i : Q \to M`, the conormal set $`N\cdot Q` of {lean}`i` is closed in $`T\cdot M`. -/
 theorem isClosed_conormal [IsManifold J 1 Q] {i : Q → M} (hi : IsClosedEmbedding i)
     (hic : ContMDiff J I 1 i) : IsClosed (conormal J I i) := by
   -- Work in the closed set `T` of covectors over the image of `i`, where `i` has the continuous
@@ -259,15 +288,15 @@ theorem isClosed_conormal [IsManifold J 1 Q] {i : Q → M} (hi : IsClosedEmbeddi
   obtain rfl : q = g w := hi.injective (hq.trans (hig w).symm)
   exact hw0 (DFunLike.congr_fun hwq _)
 
-/-- For a `C¹` embedding `i : Q → M`, the conormal set of `i` is closed in `T*M` exactly when the
-image of `i` is closed in `M`. -/
+/-- For a $`C^1` embedding $`i : Q \to M`, the conormal set of {lean}`i` is closed in $`T\cdot M`
+exactly when the image of {lean}`i` is closed in {lean}`M`. -/
 theorem isClosed_conormal_iff [IsManifold J 1 Q] {i : Q → M} (hi : IsEmbedding i)
     (hic : ContMDiff J I 1 i) : IsClosed (conormal J I i) ↔ IsClosed (range i) :=
   ⟨isClosed_range_of_isClosed_conormal, fun h ↦ isClosed_conormal ⟨hi, h⟩ hic⟩
 
 variable (P) in
-/-- Along a `C¹` closed embedding `i : Q → M`, `conormalInclusion` is a closed embedding of the
-total space of `conormalSpace J I i` into `T*M`. -/
+/-- Along a $`C^1` closed embedding $`i : Q \to M`, {name}`conormalInclusion` is a closed embedding
+of the total space of {lean}`conormalSpace J I i` into $`T\cdot M`. -/
 theorem isClosedEmbedding_conormalInclusion [IsManifold J 1 Q] {i : Q → M}
     (hi : IsClosedEmbedding i) (hic : ContMDiff J I 1 i) :
     IsClosedEmbedding (conormalInclusion P J I i) :=
@@ -276,25 +305,26 @@ theorem isClosedEmbedding_conormalInclusion [IsManifold J 1 Q] {i : Q → M}
 
 end Topology
 
-/-! ### Local frames and `C^n` vector subbundle structure -/
+/-! ### Local frames and $`C^n` vector subbundle structure -/
 
 section Frame
 
 variable [IsManifold I 1 M] {ι : Type*} {n m : ℕ∞ω}
 
 variable (J I) in
-/-- A family of covectors `X j q ∈ T*_{i q} M` over `q : Q` is a `C^n` local frame of
-`conormalSpace J I i` on `U ⊆ Q` when each lift `q ↦ (i q, X j q)` into `T*M` is `C^n` on `U` and,
-at every `q ∈ U`, the covectors `X j q` form a basis of `conormalSpace J I i q`. -/
+/-- A family of covectors $`X(j, q) \in T^*_{i(q)} M` over $`q : Q` is a $`C^n` local frame of
+{lean}`conormalSpace J I i` on $`U \subseteq Q` when each lift $`q \mapsto (i q, X j q)` into
+$`T\cdot M` is $`C^n` on {lean}`U` and, at every $`q \in U`, the covectors $`X(j, q)` form a basis
+of $`\operatorname{conormalSpace}(J, I, i, q)`. -/
 structure IsConormalFrameOn (n : ℕ∞ω) (i : Q → M)
     (X : ι → Π q : Q, TangentSpace I (i q) →L[𝕜] 𝕜) (U : Set Q) : Prop where
-  /-- Each lifted covector section `q ↦ (i q, X j q)` is `C^n` on `U`. -/
+  /-- Each lifted covector section $`q \mapsto (i q, X j q)` is $`C^n` on {lean}`U`. -/
   contMDiffOn_lift (j : ι) :
     ContMDiffOn J (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) n
       (fun q ↦ (TotalSpace.mk' (E →L[𝕜] 𝕜) (i q) (X j q) : CotangentBundle I M)) U
-  /-- At every point of `U`, the frame covectors are linearly independent. -/
+  /-- At every point of {lean}`U`, the frame covectors are linearly independent. -/
   linearIndependent {q : Q} (hq : q ∈ U) : LinearIndependent 𝕜 (X · q)
-  /-- At every point of `U`, the frame covectors span `conormalSpace J I i q`. -/
+  /-- At every point of {lean}`U`, the frame covectors span {lean}`conormalSpace J I i q`. -/
   span_eq {q : Q} (hq : q ∈ U) : Submodule.span 𝕜 (range (X · q)) = conormalSpace J I i q
 
 namespace IsConormalFrameOn
@@ -303,7 +333,7 @@ section Basic
 
 variable {i : Q → M} {X : ι → Π q : Q, TangentSpace I (i q) →L[𝕜] 𝕜} {U U' : Set Q}
 
-/-- Restricting a `C^n` local conormal frame to a subset preserves the frame property. -/
+/-- Restricting a $`C^n` local conormal frame to a subset preserves the frame property. -/
 theorem mono (hX : IsConormalFrameOn J I n i X U) (hU : U' ⊆ U) :
     IsConormalFrameOn J I n i X U' :=
   ⟨fun j ↦ (hX.contMDiffOn_lift j).mono hU, fun hq ↦ hX.linearIndependent (hU hq),
@@ -314,8 +344,8 @@ theorem of_le (hX : IsConormalFrameOn J I m i X U) (hnm : n ≤ m) :
     IsConormalFrameOn J I n i X U :=
   ⟨fun j ↦ (hX.contMDiffOn_lift j).of_le hnm, hX.linearIndependent, hX.span_eq⟩
 
-/-- Every `C^n` local conormal frame is a continuous local subbundle frame of
-`conormalSpace J I i` inside the pulled-back cotangent bundle `i *ᵖ T*M`. -/
+/-- Every $`C^n` local conormal frame is a continuous local subbundle frame of
+{lean}`conormalSpace J I i` inside the pulled-back cotangent bundle $`i^{*} T^*M`. -/
 theorem isSubbundleFrameOn (hX : IsConormalFrameOn J I n i X U) :
     IsSubbundleFrameOn (E →L[𝕜] 𝕜) (E := i *ᵖ fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜)
       (conormalSpace J I i) X U :=
@@ -324,20 +354,21 @@ theorem isSubbundleFrameOn (hX : IsConormalFrameOn J I n i X U) :
       (continuousOn_id.prodMk (hX.contMDiffOn_lift j).continuousOn),
     hX.linearIndependent, hX.span_eq⟩
 
-/-- At a point `q ∈ U`, a local conormal frame `X` on `U` forms a basis of
-`conormalSpace J I i q`. -/
+/-- At a point $`q \in U`, a local conormal frame {lean}`X` on {lean}`U` forms a basis of
+{lean}`conormalSpace J I i q`. -/
 def basis (hX : IsConormalFrameOn J I n i X U) {q : Q} (hq : q ∈ U) :
     Basis ι 𝕜 (conormalSpace J I i q) :=
   hX.isSubbundleFrameOn.basis hq
 
-/-- Coercing the `j`-th element of `hX.basis hq` into `T*_{i q} M` recovers `X j q`. -/
+/-- Coercing the {lean}`j`-th element of {lean}`hX.basis hq` into $`T^*_{i(q)} M` recovers
+{lean}`X j q`. -/
 @[simp]
 theorem coe_basis (hX : IsConormalFrameOn J I n i X U) {q : Q} (hq : q ∈ U) (j : ι) :
     (hX.basis hq j : TangentSpace I (i q) →L[𝕜] 𝕜) = X j q :=
   hX.isSubbundleFrameOn.coe_basis hq j
 
-/-- At `q ∈ U`, the conormal covector with coordinates `c` in `hX.basis hq` is the linear
-combination `∑ j, c j • X j q`. -/
+/-- At $`q \in U`, the conormal covector with coordinates {lean}`c` in {lean}`hX.basis hq` is the
+linear combination {lean}`∑ j, c j • X j q`. -/
 theorem coe_basis_equivFun_symm [Fintype ι] (hX : IsConormalFrameOn J I n i X U) {q : Q}
     (hq : q ∈ U) (c : ι → 𝕜) :
     ((hX.basis hq).equivFun.symm c : TangentSpace I (i q) →L[𝕜] 𝕜) = ∑ j, c j • X j q := by simp
@@ -348,8 +379,9 @@ section Pullback
 
 variable (ic : C^n⟮J, Q; I, M⟯) {X : ι → Π q : Q, TangentSpace I (ic q) →L[𝕜] 𝕜} {U : Set Q}
 
-/-- On an open set `U`, each member of a `C^n` local conormal frame along `ic : C^n⟮J, Q; I, M⟯` is
-a `C^n` section of the pulled-back cotangent bundle `ic *ᵖ T*M`. -/
+/-- On an open set {lean}`U`, each member of a $`C^n` local conormal frame along
+{lean}`ic : C^n⟮J, Q; I, M⟯` is a $`C^n` section of the pulled-back cotangent bundle
+$`\mathit{ic}^{*} T^*M`. -/
 theorem contMDiffOn_pullback
     (hX : IsConormalFrameOn J I n (ic : Q → M) X U) (hU : IsOpen U) (j : ι) :
     ContMDiffOn J (J.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) n
@@ -360,8 +392,8 @@ theorem contMDiffOn_pullback
 
 variable [Finite ι] [IsRCLikeNormedField 𝕜]
 
-/-- The local trivialization of `conormalSpace J I ic` over `U` determined by a local conormal
-frame `X` along `ic : C^n⟮J, Q; I, M⟯`. -/
+/-- The local trivialization of {lean}`conormalSpace J I ic` over {lean}`U` determined by a local
+conormal frame {lean}`X` along {lean}`ic : C^n⟮J, Q; I, M⟯`. -/
 def trivialization (hX : IsConormalFrameOn J I n (ic : Q → M) X U) (hU : IsOpen U) :
     Trivialization (ι → 𝕜) (π (ι → 𝕜) fun q ↦ conormalSpace J I (ic : Q → M) q) :=
   letI := FiberBundle.pullback (F := E →L[𝕜] 𝕜) (E := fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) ic
@@ -369,8 +401,10 @@ def trivialization (hX : IsConormalFrameOn J I n (ic : Q → M) X U) (hU : IsOpe
     (E := fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) ic
   hX.isSubbundleFrameOn.trivialization hU
 
-/-- `hX.trivialization ic hU` is the subbundle frame trivialization
-`hX.isSubbundleFrameOn.trivialization hU` inside the pulled-back cotangent bundle `ic *ᵖ T*M`. -/
+/-- {lean}`hX.trivialization ic hU` is the subbundle frame trivialization
+{lean}`hX.isSubbundleFrameOn.trivialization hU` inside the pulled-back cotangent bundle
+$`\mathit{ic}^{*} T^*M`.
+-/
 theorem trivialization_def (hX : IsConormalFrameOn J I n (ic : Q → M) X U) (hU : IsOpen U) :
     letI : FiberBundle (E →L[𝕜] 𝕜) ((ic : Q → M) *ᵖ fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) :=
       FiberBundle.pullback (E := fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) ic
@@ -386,22 +420,22 @@ private local instance :
     VectorBundle 𝕜 (E →L[𝕜] 𝕜) ((ic : Q → M) *ᵖ fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) :=
   VectorBundle.pullback (𝕜 := 𝕜) (E := fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) ic
 
-/-- The base set of `hX.trivialization ic hU` is `U`. -/
+/-- The base set of {lean}`hX.trivialization ic hU` is {lean}`U`. -/
 @[simp]
 theorem trivialization_baseSet (hX : IsConormalFrameOn J I n (ic : Q → M) X U) (hU : IsOpen U) :
     (hX.trivialization ic hU).baseSet = U :=
   hX.isSubbundleFrameOn.trivialization_baseSet hU
 
-/-- Over `U`, the conormal frame trivialization sends a covector to its coordinates in the basis
-`hX.basis hp`. -/
+/-- Over {lean}`U`, the conormal frame trivialization sends a covector to its coordinates in the
+basis {lean}`hX.basis hp`. -/
 @[simp]
 theorem trivialization_apply (hX : IsConormalFrameOn J I n (ic : Q → M) X U) (hU : IsOpen U)
     {p : TotalSpace (ι → 𝕜) fun q ↦ conormalSpace J I (ic : Q → M) q} (hp : p.proj ∈ U) :
     hX.trivialization ic hU p = (p.proj, (hX.basis hp).equivFun p.snd) :=
   hX.isSubbundleFrameOn.trivialization_apply hU hp
 
-/-- Over `U`, the partial-homeomorphism inverse of the conormal frame trivialization sends
-`(q, c)` to `(q, (hX.basis hz).equivFun.symm c)`. -/
+/-- Over {lean}`U`, the partial-homeomorphism inverse of the conormal frame trivialization sends
+$`(q, c)`, a point {lean}`z`, to {lean}`(z.1, (hX.basis hz).equivFun.symm z.2)`. -/
 @[simp]
 theorem trivialization_toOpenPartialHomeomorph_symm_apply
     (hX : IsConormalFrameOn J I n (ic : Q → M) X U) (hU : IsOpen U)
@@ -411,8 +445,8 @@ theorem trivialization_toOpenPartialHomeomorph_symm_apply
         z.1 ((hX.basis hz).equivFun.symm z.2) :=
   hX.isSubbundleFrameOn.trivialization_symm_apply hU hz
 
-/-- Over `U`, the fibrewise inverse of the conormal frame trivialization sends coordinates `c` to
-`(hX.basis hq).equivFun.symm c`. -/
+/-- Over {lean}`U`, the fibrewise inverse of the conormal frame trivialization sends coordinates
+{lean}`c` to {lean}`(hX.basis hq).equivFun.symm c`. -/
 @[simp]
 theorem trivialization_symm_apply (hX : IsConormalFrameOn J I n (ic : Q → M) X U) (hU : IsOpen U)
     {q : Q} (hq : q ∈ U) (c : ι → 𝕜) :
@@ -438,8 +472,8 @@ variable [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E]
   {m n : ℕ∞ω} [IsManifold I m M] [IsManifold J m Q] {k : ℕ}
 
 omit [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I m M] [IsManifold J m Q] in
-/-- Candidate local conormal frame near `q₀` associated with a continuous linear map
-`B : (Fin k → 𝕜) →L[𝕜] E` complementary to the coordinate differential of `i`. -/
+/-- Candidate local conormal frame near {lean}`q₀` associated with a continuous linear map
+{lean}`B : (Fin k → 𝕜) →L[𝕜] E` complementary to the coordinate differential of {lean}`i`. -/
 private def chartConormalFrame [IsManifold I 1 M] [IsManifold J 1 Q]
     (i : Q → M) (q₀ : Q) (B : (Fin k → 𝕜) →L[𝕜] E)
     (j : Fin k) (q : Q) : TangentSpace I (i q) →L[𝕜] 𝕜 :=
@@ -447,9 +481,9 @@ private def chartConormalFrame [IsManifold I 1 M] [IsManifold J 1 Q]
     (inTangentCoordinates J I id i (mfderiv J I i) q₀ q).quotientRangeCoordinate B) ∘L
     (trivializationAt E (TangentSpace I) (i q₀)).continuousLinearMapAt 𝕜 (i q)
 
-/-- When `U` lies in the overlap of the preferred charts at `q₀` and `i q₀` and `B` remains
-complementary to the coordinate differential of `i` on `U`, each lifted covector section of
-`chartConormalFrame` is `C^n` on `U`. -/
+/-- When {lean}`U` lies in the overlap of the preferred charts at {lean}`q₀` and {lean}`i q₀` and
+{lean}`B` remains complementary to the coordinate differential of {lean}`i` on {lean}`U`, each
+lifted covector section of {name}`chartConormalFrame` is $`C^n` on {lean}`U`. -/
 private theorem contMDiffOn_lift_chartConormalFrame [IsManifold I 1 M] [IsManifold J 1 Q]
     {i : Q → M} (hi : ContMDiff J I m i) (hmn : n + 1 ≤ m)
     (hinj : Injective (mfderiv J I i q₀)) {U : Set Q}
@@ -485,9 +519,10 @@ private theorem contMDiffOn_lift_chartConormalFrame [IsManifold I 1 M] [IsManifo
     Trivial.eq_trivialization M 𝕜,
     (trivializationAt E (TangentSpace I) (i q₀)).continuousLinearMapAt_symmL hqM]
 
-/-- Whenever `U` lies inside the overlap of the preferred charts at `q₀` and `i q₀` and `B`
-remains complementary to the coordinate differential of `i` on `U`, `chartConormalFrame` is a
-`C^n` local frame of `conormalSpace J I i` on `U`. -/
+/-- Whenever {lean}`U` lies inside the overlap of the preferred charts at {lean}`q₀` and
+{lean}`i q₀` and {lean}`B` remains complementary to the coordinate differential of {lean}`i` on
+{lean}`U`, {name}`chartConormalFrame` is a $`C^n` local frame of {lean}`conormalSpace J I i` on
+{lean}`U`. -/
 private theorem isConormalFrameOn_chartConormalFrame [IsManifold I 1 M] [IsManifold J 1 Q]
     {i : Q → M} (hi : ContMDiff J I m i) (hmn : n + 1 ≤ m)
     (hinj : ∀ q, Injective (mfderiv J I i q)) (hk : finrank 𝕜 F + k = finrank 𝕜 E) {q₀ : Q}
@@ -530,10 +565,12 @@ private theorem isConormalFrameOn_chartConormalFrame [IsManifold I 1 M] [IsManif
       (by have := finrank_add_finrank_conormalSpace (hinj q)
           rw [finrank_span_eq_card (hX_lin hq), Fintype.card_fin]; omega)⟩
 
-/-- **Existence of `C^n` local conormal frames.** When `M` has dimension `finrank 𝕜 F + k`, `i` is
-`C^m` with `n + 1 ≤ m`, and `mfderiv J I i q` is injective at every `q : Q`, every point `q₀ : Q`
-has an open neighbourhood `U` carrying a `C^n` local frame of `conormalSpace J I i` indexed by
-`Fin k`. Smooth and analytic orders (`∞`, `ω`) are included without shrinking per finite order. -/
+/-- *Existence of $`C^n` local conormal frames.* When {lean}`M` has dimension
+{lean}`finrank 𝕜 F + k`, {lean}`i` is $`C^m` with $`n + 1 \le m`, and
+$`\operatorname{mfderiv}(J, I, i, q)` is injective at every $`q : Q`, every point $`q_0 : Q` has an
+open neighbourhood $`U` carrying a $`C^n` local frame of {lean}`conormalSpace J I i` indexed by
+{lean}`Fin k`. Smooth and analytic orders ($`\infty`, $`\omega`) are included without shrinking per
+finite order. -/
 theorem exists_isConormalFrameOn {i : Q → M} (hi : ContMDiff J I m i) (hmn : n + 1 ≤ m)
     (hinj : ∀ q, Injective (mfderiv J I i q)) (hk : finrank 𝕜 F + k = finrank 𝕜 E) (q₀ : Q) :
     haveI : IsManifold I 1 M := .of_le ((le_add_left le_rfl).trans hmn)
@@ -580,10 +617,10 @@ theorem exists_isConormalFrameOn {i : Q → M} (hi : ContMDiff J I m i) (hmn : n
     ContinuousLinearMap.ext fun ⟨u, w⟩ ↦ by
       simpa [ContinuousLinearEquiv.trans_apply, B] using DFunLike.congr_fun heq (u, cEquiv w)⟩
 
-/-- For a `C^m` map `i : Q → M` with `n + 1 ≤ m`, injective differentials, and ambient dimension
-`finrank 𝕜 F + k = finrank 𝕜 E`, the conormal spaces `conormalSpace J I i` have `C^n` local frames
-of size `k` near every point, as a family of subspaces of the pulled-back cotangent bundle
-`i *ᵖ T*M`. -/
+/-- For a $`C^m` map $`i : Q \to M` with $`n + 1 \le m`, injective differentials, and ambient
+dimension {lean}`finrank 𝕜 F + k = finrank 𝕜 E`, the conormal spaces {lean}`conormalSpace J I i`
+have $`C^n` local frames of size {lean}`k` near every point, as a family of subspaces of the
+pulled-back cotangent bundle $`i^{*} T^*M`. -/
 theorem hasLocalContMDiffSubbundleFrames_conormalSpace {i : Q → M} (hi : ContMDiff J I m i)
     (hmn : n + 1 ≤ m) (hinj : ∀ q, Injective (mfderiv J I i q))
     (hk : finrank 𝕜 F + k = finrank 𝕜 E) :
@@ -600,11 +637,11 @@ theorem hasLocalContMDiffSubbundleFrames_conormalSpace {i : Q → M} (hi : ContM
     obtain ⟨U, hU, hq, X, hX⟩ := exists_isConormalFrameOn hi hmn hinj hk q
     exact ⟨U, hU, hq, X, hX.isSubbundleFrameOn, hX.contMDiffOn_pullback ic hU⟩
 
-/-- For a `C^m` map `i : Q → M` with `n + 1 ≤ m`, injective differentials, and ambient dimension
-`finrank 𝕜 F + k = finrank 𝕜 E`, the conormal spaces `conormalSpace J I i` form a fibre bundle over
-`Q` with model fibre `Fin k → 𝕜`, carrying the subspace topology from `i *ᵖ T*M`
-(`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`). Install this definition locally with
-`letI`. -/
+/-- For a $`C^m` map $`i : Q \to M` with $`n + 1 \le m`, injective differentials, and ambient
+dimension {lean}`finrank 𝕜 F + k = finrank 𝕜 E`, the conormal spaces {lean}`conormalSpace J I i`
+form a fibre bundle over {lean}`Q` with model fibre {lean}`Fin k → 𝕜`, carrying the subspace
+topology from $`i^{*} T^*M` ({name}`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`). Install
+this definition locally with {tactic}`letI`. -/
 @[instance_reducible]
 def conormalFiberBundle {i : Q → M} (hi : ContMDiff J I m i) (hmn : n + 1 ≤ m)
     (hinj : ∀ q, Injective (mfderiv J I i q)) (hk : finrank 𝕜 F + k = finrank 𝕜 E) :
@@ -617,8 +654,8 @@ def conormalFiberBundle {i : Q → M} (hi : ContMDiff J I m i) (hmn : n + 1 ≤ 
     (E := fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) ic
   (hasLocalContMDiffSubbundleFrames_conormalSpace hi hmn hinj hk).fiberBundle
 
-/-- The trivializations of `conormalFiberBundle` are the trivializations associated with `C^n` local
-conormal frames on open subsets of `Q`. -/
+/-- The trivializations of {name}`conormalFiberBundle` are the trivializations associated with
+$`C^n` local conormal frames on open subsets of {lean}`Q`. -/
 theorem mem_trivializationAtlas_conormalFiberBundle_iff {i : Q → M} (hi : ContMDiff J I m i)
     (hmn : n + 1 ≤ m) (hinj : ∀ q, Injective (mfderiv J I i q))
     (hk : finrank 𝕜 F + k = finrank 𝕜 E) :
@@ -643,7 +680,7 @@ theorem mem_trivializationAtlas_conormalFiberBundle_iff {i : Q → M} (hi : Cont
   exact fun q hq ↦ (((Bundle.Pullback.contMDiffAt_iff ic ic.contMDiff.contMDiffAt).mp
     ((hYn j).contMDiffAt (hV.mem_nhds hq))).2).contMDiffWithinAt
 
-/-- **The conormal bundle is a topological vector bundle.** Its local frame trivializations are
+/-- *The conormal bundle is a topological vector bundle.* Its local frame trivializations are
 linear with continuous coordinate changes. -/
 theorem conormalVectorBundle {i : Q → M} (hi : ContMDiff J I m i) (hmn : n + 1 ≤ m)
     (hinj : ∀ q, Injective (mfderiv J I i q)) (hk : finrank 𝕜 F + k = finrank 𝕜 E) :
@@ -657,9 +694,9 @@ theorem conormalVectorBundle {i : Q → M} (hi : ContMDiff J I m i) (hmn : n + 1
   let := VectorBundle.pullback (𝕜 := 𝕜) (F := E →L[𝕜] 𝕜) (E := T') ic
   exact (hasLocalContMDiffSubbundleFrames_conormalSpace hi hmn hinj hk).vectorBundle
 
-/-- **The conormal bundle is a `C^n` vector bundle.** On `C^m` manifolds with `n + 1 ≤ m`, the
-conormal spaces have `C^n` local frames, so the smooth local frame criterion
-`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle` applies. -/
+/-- *The conormal bundle is a $`C^n` vector bundle.* On $`C^m` manifolds with $`n + 1 \le m`, the
+conormal spaces have $`C^n` local frames, so the smooth local frame criterion
+{name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle` applies. -/
 theorem conormalContMDiffVectorBundle {i : Q → M} (hi : ContMDiff J I m i) (hmn : n + 1 ≤ m)
     (hinj : ∀ q, Injective (mfderiv J I i q)) (hk : finrank 𝕜 F + k = finrank 𝕜 E) :
     haveI : IsManifold I 1 M := .of_le ((le_add_left le_rfl).trans hmn)
@@ -679,7 +716,8 @@ theorem conormalContMDiffVectorBundle {i : Q → M} (hi : ContMDiff J I m i) (hm
   have : ∀ q, IsScalarTower 𝕜 𝕜 ((ic *ᵖ T') q) := fun _ ↦ IsScalarTower.left 𝕜
   exact (hasLocalContMDiffSubbundleFrames_conormalSpace hi hmn hinj hk).contMDiffVectorBundle
 
-/-- **The canonical inclusion `conormalInclusion` of the conormal bundle into `T*M` is `C^n`.** -/
+/-- *The canonical inclusion {name}`conormalInclusion` of the conormal bundle into $`T\cdot M` is
+$`C^n`.* -/
 theorem contMDiff_conormalInclusion {i : Q → M} (hi : ContMDiff J I m i) (hmn : n + 1 ≤ m)
     (hinj : ∀ q, Injective (mfderiv J I i q)) (hk : finrank 𝕜 F + k = finrank 𝕜 E) :
     haveI : IsManifold I 1 M := .of_le ((le_add_left le_rfl).trans hmn)
@@ -724,18 +762,19 @@ theorem contMDiff_conormalInclusion {i : Q → M} (hi : ContMDiff J I m i) (hmn 
     (p := ⟨z.proj, z.snd⟩) hzU
 
 omit [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E] in
-/-- **Dimension of the conormal bundle model.** When `finrank 𝕜 F + k = finrank 𝕜 E`, the model
-space `F × (Fin k → 𝕜)` of the conormal bundle has the same dimension as `M`. -/
+/-- *Dimension of the conormal bundle model.* When {lean}`finrank 𝕜 F + k = finrank 𝕜 E`, the model
+space {lean}`F × (Fin k → 𝕜)` of the conormal bundle has the same dimension as $`M`. -/
 theorem finrank_conormalBundleModel [FiniteDimensional 𝕜 F]
     (hk : finrank 𝕜 F + k = finrank 𝕜 E) :
     finrank 𝕜 (F × (Fin k → 𝕜)) = finrank 𝕜 E := by
   rw [Module.finrank_prod, Module.finrank_pi, Fintype.card_fin, hk]
 
-/-- **The conormal bundle of an embedded submanifold is smoothly embedded in `T*M`.** For a `C^m`
-smooth embedding `i : Q → M` (`n + 1 ≤ m`) of a boundaryless manifold `Q` into a finite-dimensional
-manifold `M` with `finrank 𝕜 F + k = finrank 𝕜 E`, the canonical inclusion `conormalInclusion` is a
-`C^n` smooth embedding of `TotalSpace (Fin k → 𝕜) (fun q ↦ conormalSpace J I i q)` into
-`CotangentBundle I M`. The ambient manifold `M` need not be boundaryless. -/
+/-- *The conormal bundle of an embedded submanifold is smoothly embedded in $`T\cdot M`.* For a
+$`C^m` smooth embedding $`i : Q \to M` ($`n + 1 \le m`) of a boundaryless manifold {lean}`Q` into a
+finite-dimensional manifold {lean}`M` with {lean}`finrank 𝕜 F + k = finrank 𝕜 E`, the canonical
+inclusion {name}`conormalInclusion` is a $`C^n` smooth embedding of
+{lean}`TotalSpace (Fin k → 𝕜) (fun q ↦ conormalSpace J I i q)` into {lean}`CotangentBundle I M`. The
+ambient manifold {lean}`M` need not be boundaryless. -/
 theorem isSmoothEmbedding_conormalInclusion [J.Boundaryless] {i : Q → M}
     (hi : IsSmoothEmbedding J I m i) (hmn : n + 1 ≤ m) (hk : finrank 𝕜 F + k = finrank 𝕜 E) :
     haveI : IsManifold I 1 M := .of_le ((le_add_left le_rfl).trans hmn)

@@ -11,86 +11,107 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi-Civita connection of a strong metric on a Banach manifold
 
-Let `g` be a symmetric nondegenerate metric of class `C^k`, `k ≥ 1`, of any signature, on a
-manifold modelled on a real Banach space, possibly with boundary or corners, and suppose that `g`
-is strong: each flat map `g x : T_x M →L[ℝ] (T_x M →L[ℝ] ℝ)` is a continuous linear isomorphism.
-This file constructs a torsion-free covariant derivative on `TM` compatible with `g`, and shows
-that on a Banach model it is of class `C^l` when `g` is of class `C^(l+1)`, `l ≤ ∞`. Together with
-`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_unique` this is the
+Let $`g` be a symmetric nondegenerate metric of class $`C^k`, $`k \ge 1`, of any signature, on a
+manifold modelled on a real Banach space, possibly with boundary or corners, and suppose that $`g`
+is strong: each flat map $`g(x)` from $`T_x M` to the space of continuous $`\mathbb{R}`-linear forms
+on $`T_x M` is a continuous linear isomorphism. This file constructs a torsion-free covariant
+derivative on $`TM` compatible with $`g`, and shows that on a Banach model it is of class $`C^l`
+when $`g` is of class $`C^{l+1}`, $`l \le \infty`. Together with
+{name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_unique` this is the
 fundamental theorem of semi-Riemannian geometry on Banach manifolds. The construction itself never
 uses completeness of the model, so torsion-freeness and compatibility hold on any real normed model
 space; the regularity uses it, through the smoothness of operator inversion.
 
 The finite-dimensional construction of
-`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection` raises an index of the Koszul
-expression through Mathlib's tensoriality criterion, which needs local frames. Here the connection
-is instead written down in coordinates. At each point `x`, read `g` in the chart at `x` as the
-chart metric `G = g.chartMetric x`, and let `D` be its derivative within `range I` at the chart
-image of `x`. The Christoffel formula `g.chartChristoffel x` raises the index of
-`(D(u)(v, ·) + D(v)(u, ·) - D(·)(u, v)) / 2` with the continuous inverse of `g x`, and the
-connection is
+{name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection` raises an index of the
+Koszul expression through Mathlib's tensoriality criterion, which needs local frames. Here the
+connection is instead written down in coordinates. At each point $`x`, read $`g` in the chart at
+$`x` as the chart metric $`G`, that is
+{name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.chartMetric` of $`g` at $`x`, and let $`D` be
+its derivative within {name}`Set.range` of $`I` at the chart image of $`x`. The Christoffel formula
+{forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.chartChristoffel` of $`g` at $`x` raises the
+index of $`(D(u)(v, \cdot) + D(v)(u, \cdot) - D(\cdot)(u, v)) / 2` with the continuous inverse of
+$`g(x)`, and the connection is
 
-`∇_v Y = D Yₓ(v) + Γ(v, Y x)`,
+$`\nabla_v Y = D Y_x(v) + \Gamma(v, Y(x))`,
 
-the derivative of the chart representative `Yₓ` of `Y` in the chart at `x` corrected by the
-Christoffel map: `TauCeti.Manifold.chartCovariantDerivative` plus a one-form. Every condition on a
-covariant derivative only concerns the base point, so no change of chart and no extension of
-local data is needed. Torsion-freeness reduces to the symmetry of `Γ`, and metric compatibility to
-the identity `D(u)(v, w) = g(Γ(u, v), w) + g(v, Γ(u, w))` at an invertible metric value
-(`TauCeti.Manifold.snd_apply_eq_apply_christoffelSecondKindOfJet_add`), via the product rule for
-`G(Yₓ, Zₓ)` in the chart.
+the derivative of the chart representative $`Y_x` of $`Y` in the chart at $`x` corrected by the
+Christoffel map: {name}`TauCeti.Manifold.chartCovariantDerivative` plus a one-form. Every condition
+on a covariant derivative only concerns the base point, so no change of chart and no extension of
+local data is needed. Torsion-freeness reduces to the symmetry of $`\Gamma`, and metric
+compatibility to the identity $`D(u)(v, w) = g(\Gamma(u, v), w) + g(v, \Gamma(u, w))` at an
+invertible metric value
+({name}`TauCeti.Manifold.snd_apply_eq_apply_christoffelSecondKindOfJet_add`), via the product rule
+for $`G(Y_x, Z_x)` in the chart.
 
-Since the connection is built in a different chart at each point, its regularity is not visible
-from its definition. Near a point `a` it is identified with the same formula read in the single
-chart at `a` (`continuousLinearMapAt_chartLeviCivitaConnection`): at each `x` near `a`, the formula
-in the chart at `a` is torsion free, because the Lie bracket may be computed in any chart, and
-compatible with `g`, by the product rule in that chart, so the Koszul formula identifies it with
-the connection. In the chart at `a` the connection is the derivative of the representative of the
-field plus the Christoffel symbols of the chart metric, which depend smoothly on the first jet of
-the metric where its value is invertible; this gives the regularity.
+Since the connection is built in a different chart at each point, its regularity is not visible from
+its definition. Near a point $`a` it is identified with the same formula read in the single chart at
+$`a`
+({forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.continuousLinearMapAt_chartLeviCivitaConnection)}`continuousLinearMapAt_chartLeviCivitaConnection`):
+at each $`x` near $`a`, the formula in the chart at $`a` is torsion free, because the Lie bracket
+may be computed in any chart, and compatible with $`g`, by the product rule in that chart, so the
+Koszul formula identifies it with the connection. In the chart at $`a` the connection is the
+derivative of the representative of the field plus the Christoffel symbols of the chart metric,
+which depend smoothly on the first jet of the metric where its value is invertible; this gives the
+regularity.
 
-On a finite-dimensional model, where every nondegenerate metric is strong, the construction
-agrees with `TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection` on vector fields
+On a finite-dimensional model, where every nondegenerate metric is strong, the construction agrees
+with {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection` on vector fields
 differentiable at the base point.
 
 ## Main definitions and results
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetric`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric`:
 
-* `chartChristoffel`: the Christoffel map of `g` in the chart at a point, at that point.
-* `apply_chartChristoffel`: lowering its index where `g` is strong.
-* `chartChristoffel_comm`: it is symmetric.
-* `fderivWithin_chartMetric_apply_eq_chartChristoffel_add`: at a point where `g` is strong, the
-  derivative of the chart metric is `D(u)(v, w) = g(Γ(u, v), w) + g(v, Γ(u, w))`.
-* `chartLeviCivitaConnection`: the connection `∇_v Y = D Yₓ(v) + Γ(v, Y x)`.
-* `isTorsionFree_chartLeviCivitaConnection`: it is torsion free.
-* `isMetricCompatible_chartLeviCivitaConnection`: it is compatible with a strong metric of class
-  `C^k`, `k ≥ 1`.
-* `exists_isMetricCompatible_and_isTorsionFree`: a strong metric of class `C^k`, `k ≥ 1`, on a
-  manifold modelled on a normed space has a torsion-free compatible connection.
-* `continuousLinearMapAt_chartLeviCivitaConnection`: on a Banach model, the connection of a strong
-  metric read in the chart at any point `a`, near `a`.
-* `contMDiffCovariantDerivative_chartLeviCivitaConnection`: on a Banach model, the connection of a
-  strong metric of class `C^(l+1)` is of class `C^l`, for `l ≤ ∞`.
-* `exists_leviCivitaConnection`: a strong metric of class `C^(l+1)` on a manifold modelled on a
-  Banach space has a torsion-free compatible connection of class `C^l`.
-* `exists_holderOnWith_christoffelSecondKindWithin_chartMetric` and
-  `locallyLipschitzOn_christoffelSecondKindWithin_chartMetric`: in a chart, the Christoffel symbols
-  of a strong metric of class `C^{1,α}` are `α`-Hölder, and those of a strong metric of class
-  `C^{1,1}` are locally Lipschitz.
-* `chartLeviCivitaConnection_apply_eq_leviCivitaConnection`: on a finite-dimensional model it
-  agrees with the Levi-Civita connection constructed from the Koszul formula.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.chartChristoffel)}`chartChristoffel`:
+  the Christoffel map of $`g` in the chart at a point, at that point.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.apply_chartChristoffel)}`apply_chartChristoffel`:
+  lowering its index where $`g` is strong.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.chartChristoffel_comm)}`chartChristoffel_comm`:
+  it is symmetric.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.fderivWithin_chartMetric_apply_eq_chartChristoffel_add)}`fderivWithin_chartMetric_apply_eq_chartChristoffel_add`:
+  at a point where $`g` is strong, the derivative of the chart metric is
+  $`D(u)(v, w) = g(\Gamma(u, v), w) + g(v, \Gamma(u, w))`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.chartLeviCivitaConnection)}`chartLeviCivitaConnection`:
+  the connection $`\nabla_v Y = D Y_x(v) + \Gamma(v, Y(x))`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isTorsionFree_chartLeviCivitaConnection)}`isTorsionFree_chartLeviCivitaConnection`:
+  it is torsion free.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isMetricCompatible_chartLeviCivitaConnection)}`isMetricCompatible_chartLeviCivitaConnection`:
+  it is compatible with a strong metric of class $`C^k`, $`k \ge 1`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.exists_isMetricCompatible_and_isTorsionFree)}`exists_isMetricCompatible_and_isTorsionFree`:
+  a strong metric of class $`C^k`, $`k \ge 1`, on a manifold modelled on a normed space has a
+  torsion-free compatible connection.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.continuousLinearMapAt_chartLeviCivitaConnection)}`continuousLinearMapAt_chartLeviCivitaConnection`:
+  on a Banach model, the connection of a strong metric read in the chart at any point $`a`, near
+  $`a`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.contMDiffCovariantDerivative_chartLeviCivitaConnection)}`contMDiffCovariantDerivative_chartLeviCivitaConnection`:
+  on a Banach model, the connection of a strong metric of class $`C^{l+1}` is of class $`C^l`, for
+  $`l \le \infty`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.exists_leviCivitaConnection)}`exists_leviCivitaConnection`:
+  a strong metric of class $`C^{l+1}` on a manifold modelled on a Banach space has a torsion-free
+  compatible connection of class $`C^l`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.exists_holderOnWith_christoffelSecondKindWithin_chartMetric)}`exists_holderOnWith_christoffelSecondKindWithin_chartMetric`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.locallyLipschitzOn_christoffelSecondKindWithin_chartMetric)}`locallyLipschitzOn_christoffelSecondKindWithin_chartMetric`:
+  in a chart, the Christoffel symbols of a strong metric of class $`C^{1,\alpha}` are
+  $`\alpha`-Hölder, and those of a strong metric of class $`C^{1,1}` are locally Lipschitz.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.chartLeviCivitaConnection_apply_eq_leviCivitaConnection)}`chartLeviCivitaConnection_apply_eq_leviCivitaConnection`:
+  on a finite-dimensional model it agrees with the Levi-Civita connection constructed from the
+  Koszul formula.
 
 ## References
 
-* M. Bruveris, *Riemannian geometry for shape analysis and computational anatomy*,
+* M. Bruveris, _Riemannian geometry for shape analysis and computational anatomy_,
   arXiv:1807.11290, §2.3, formula (1): the Levi-Civita connection of a strong metric on a Banach
   manifold, written in a chart with the inverse of the flat map.
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press (1983),
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press (1983),
   Ch. 3: the Levi-Civita connection and its Christoffel symbols for metrics of any signature.
 -/
 
@@ -111,24 +132,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The Christoffel map in the chart at a point -/
 
-/-- The Christoffel map of `g` in the chart at `x`, at `x`: the Christoffel symbols
-`christoffelSecondKindWithin` of the chart metric `g.chartMetric x`, with its derivative taken
-within `range I`, at the chart image of `x`, where the chart metric is `g x`. Its value
-`Γ(u, v)` satisfies `g(Γ(u, v), w) = (D(u)(v, w) + D(v)(u, w) - D(w)(u, v)) / 2` when `g x` is
-invertible, and it is zero otherwise. -/
+/-- The Christoffel map of {lean}`g` in the chart at {lean}`x`, at {lean}`x`: the Christoffel
+symbols {name}`christoffelSecondKindWithin` of the chart metric {lean}`g.chartMetric x`, with its
+derivative taken within {lean}`range I`, at the chart image of {lean}`x`, where the chart metric is
+{lean}`g x`. Its value $`\Gamma(u, v)` satisfies
+$`g(\Gamma(u, v), w) = (D(u)(v, w) + D(v)(u, w) - D(w)(u, v)) / 2` when {lean}`g x` is invertible,
+and it is zero otherwise. -/
 def chartChristoffel (x : M) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
   christoffelSecondKindWithin (E := E) (g.chartMetric x) (range I) (extChartAt I x x)
 
-/-- The Christoffel map in the chart at `x` is given by the Christoffel symbols within `range I`
-of the chart metric at the chart image of `x`. -/
+/-- The Christoffel map in the chart at {lean}`x` is given by the Christoffel symbols within
+{lean}`range I` of the chart metric at the chart image of {lean}`x`. -/
 theorem chartChristoffel_def (x : M) :
     g.chartChristoffel x = christoffelSecondKindWithin (E := E) (g.chartMetric x) (range I)
       (extChartAt I x x) :=
   (rfl)
 
-/-- Lowering the index of the Christoffel map in the chart at `x`, where `g x` is invertible:
-`g(Γ(u, v), w) = (D(u)(v, w) + D(v)(u, w) - D(w)(u, v)) / 2`, for the derivative `D` within
-`range I` of the chart metric at the chart image of `x`. -/
+/-- Lowering the index of the Christoffel map in the chart at {lean}`x`, where {lean}`g x` is
+invertible: $`g(\Gamma(u, v), w) = (D(u)(v, w) + D(v)(u, w) - D(w)(u, v)) / 2`, for the derivative
+$`D` within {lean}`range I` of the chart metric at the chart image of {lean}`x`. -/
 theorem apply_chartChristoffel (hx : (g x).IsInvertible) (u v w : E) :
     g x (g.chartChristoffel x u v) w =
       (fderivWithin ℝ (g.chartMetric x) (range I) (extChartAt I x x) u v w +
@@ -144,10 +166,10 @@ theorem chartChristoffel_comm (x : M) (u v : E) :
   christoffelSecondKindWithin_comm I.uniqueDiffWithinAt_image
     (g.eventually_isSymm_chartMetric (mem_extChartAt_source x)) u v
 
-/-- **Metric compatibility of the Christoffel map in the chart at a point.** Where `g x` is
-invertible, the derivative `D` within `range I` of the chart metric at the chart image of `x`
-satisfies `D(u)(v, w) = g(Γ(u, v), w) + g(v, Γ(u, w))` for the Christoffel map `Γ` in the chart at
-`x`. -/
+/-- *Metric compatibility of the Christoffel map in the chart at a point.* Where {lean}`g x` is
+invertible, the derivative $`D` within {lean}`range I` of the chart metric at the chart image of
+{lean}`x` satisfies $`D(u)(v, w) = g(\Gamma(u, v), w) + g(v, \Gamma(u, w))` for the Christoffel map
+$`\Gamma` in the chart at {lean}`x`. -/
 theorem fderivWithin_chartMetric_apply_eq_chartChristoffel_add (hx : (g x).IsInvertible)
     (u v w : E) :
     fderivWithin ℝ (g.chartMetric x) (range I) (extChartAt I x x) u v w =
@@ -158,9 +180,9 @@ theorem fderivWithin_chartMetric_apply_eq_chartChristoffel_add (hx : (g x).IsInv
     (g.chartMetric_extChartAt_self x ▸ hx) u v w
   rwa [g.chartMetric_extChartAt_self x] at h
 
-/-- Near a point `x` of the domain of the extended chart at `a`, the pairing of two vector fields
-with `g` is the chart metric at `a` evaluated on their representatives in that chart, composed with
-the chart. -/
+/-- Near a point {lean}`x` of the domain of the extended chart at {lean}`a`, the pairing of two
+vector fields with {lean}`g` is the chart metric at {lean}`a` evaluated on their representatives in
+that chart, composed with the chart. -/
 theorem apply_eventuallyEq_chartMetric (Y Z : Π x : M, TangentSpace I x) {a : M}
     (hx : x ∈ (extChartAt I a).source) :
     (fun y ↦ g y (Y y) (Z y)) =ᶠ[𝓝 x] (fun z ↦ g.chartMetric a z
@@ -178,11 +200,13 @@ theorem apply_eventuallyEq_chartMetric (Y Z : Π x : M, TangentSpace I x) {a : M
   exact ((g.chartMetric_extChartAt_apply hy _ _).trans
     (congrArg₂ (fun a b ↦ g y a b) (hrep Y) (hrep Z))).symm
 
-/-- **The product rule in the chart at `a`.** At a point `x` of the domain of the extended chart
-at `a`, let `T` be the trivialization of the tangent bundle at `a` over `x`, `G` the chart metric
-at `a`, and `Vₐ`, `Wₐ` the representatives of `V`, `W` in the chart, differentiable within
-`range I` at the chart image of `x`. Then the derivative of `g(V, W)` along `v` is
-`G(Vₐ, D Wₐ(T v)) + G(D Vₐ(T v), Wₐ) + D G(T v)(Vₐ, Wₐ)`, for `g` of class `C^k`, `k ≥ 1`. -/
+/-- *The product rule in the chart at {lean}`a`.* At a point {lean}`x` of the domain of the extended
+chart at {lean}`a`, let $`T` be the trivialization of the tangent bundle at {lean}`a` over
+{lean}`x`, $`G` the chart metric at {lean}`a`, and $`V_a`, $`W_a` the representatives of {lean}`V`,
+{lean}`W` in the chart, differentiable within {lean}`range I` at the chart image of {lean}`x`. Then
+the derivative of $`g(V, W)` along {lean}`v` is
+$`G(V_a, D W_a(T v)) + G(D V_a(T v), W_a) + D G(T v)(V_a, W_a)`, for {lean}`g` of class $`C^k`,
+$`k \ge 1`. -/
 private theorem mvfderiv_apply_eq_chartMetric (hk : 1 ≤ k) {a : M}
     (hx : x ∈ (extChartAt I a).source) {V W : Π y : M, TangentSpace I y}
     (hV : DifferentiableWithinAt ℝ (mpullbackWithin 𝓘(ℝ, E) I (extChartAt I a).symm V (range I))
@@ -221,15 +245,16 @@ private theorem mvfderiv_apply_eq_chartMetric (hk : 1 ≤ k) {a : M}
 
 /-! ### The connection -/
 
-/-- The covariant derivative `∇_v Y = D Yₓ(v) + Γ(v, Y x)` of the metric `g`: the derivative of
-the representative `Yₓ` of `Y` in the chart at `x` (`TauCeti.Manifold.chartCovariantDerivative`),
-corrected by the Christoffel map `Γ = g.chartChristoffel x`, which is symmetric. When `g` is strong
-and of class `C^k`, `k ≥ 1`, it is a Levi-Civita connection of `g`. -/
+/-- The covariant derivative $`\nabla_v Y = D Y_x(v) + \Gamma(v, Y(x))` of the metric {lean}`g`: the
+derivative of the representative $`Y_x` of $`Y` in the chart at $`x`
+({name}`TauCeti.Manifold.chartCovariantDerivative`), corrected by the Christoffel map $`\Gamma`,
+given by {name}`chartChristoffel` of {lean}`g` at $`x`, which is symmetric. When {lean}`g` is strong
+and of class $`C^k`, $`k \ge 1`, it is a Levi-Civita connection of {lean}`g`. -/
 def chartLeviCivitaConnection : CovariantDerivative I E (fun x : M ↦ TangentSpace I x) :=
   (chartCovariantDerivative I M).addOneForm g.chartChristoffel
 
-/-- The connection `chartLeviCivitaConnection` is the derivative of the chart representative of
-the field plus the Christoffel map applied to the direction and the value of the field. -/
+/-- The connection {name}`chartLeviCivitaConnection` is the derivative of the chart representative
+of the field plus the Christoffel map applied to the direction and the value of the field. -/
 theorem chartLeviCivitaConnection_apply (Y : Π x : M, TangentSpace I x) (x : M)
     (v : TangentSpace I x) :
     g.chartLeviCivitaConnection Y x v =
@@ -237,7 +262,7 @@ theorem chartLeviCivitaConnection_apply (Y : Π x : M, TangentSpace I x) (x : M)
   rw [chartLeviCivitaConnection, CovariantDerivative.addOneForm_apply, add_apply,
     g.chartChristoffel_comm x (Y x) v]
 
-/-- The connection `chartLeviCivitaConnection` is torsion free, since the Christoffel map is
+/-- The connection {name}`chartLeviCivitaConnection` is torsion free, since the Christoffel map is
 symmetric. -/
 theorem isTorsionFree_chartLeviCivitaConnection : g.chartLeviCivitaConnection.IsTorsionFree :=
   CovariantDerivative.isTorsionFree_addOneForm isTorsionFree_chartCovariantDerivative
@@ -245,10 +270,11 @@ theorem isTorsionFree_chartLeviCivitaConnection : g.chartLeviCivitaConnection.Is
 
 variable {g}
 
-/-- **The connection `chartLeviCivitaConnection` is compatible with a strong metric** of class
-`C^k`, `k ≥ 1`, on a manifold modelled on a normed space: in the chart at `x`, the derivative of
-`g(Y, Z)` is `D(Yₓ, Zₓ) + G(D Yₓ, Zₓ) + G(Yₓ, D Zₓ)` for the chart representatives `Yₓ` and
-`Zₓ`, and the derivative `D` of the chart metric `G` is absorbed by the Christoffel map. -/
+/-- *The connection {name}`chartLeviCivitaConnection` is compatible with a strong metric* of class
+$`C^k`, $`k \ge 1`, on a manifold modelled on a normed space: in the chart at {lean}`x`, the
+derivative of $`g(Y, Z)` is $`D(Y_x, Z_x) + G(D Y_x, Z_x) + G(Y_x, D Z_x)` for the chart
+representatives $`Y_x` and $`Z_x`, and the derivative $`D` of the chart metric $`G` is absorbed by
+the Christoffel map. -/
 theorem isMetricCompatible_chartLeviCivitaConnection (hk : 1 ≤ k) (hg : g.IsStrong) :
     g.IsMetricCompatible g.chartLeviCivitaConnection := by
   refine (isMetricCompatible_def g).2 fun x Y Z hY hZ v ↦ ?_
@@ -276,11 +302,11 @@ theorem isMetricCompatible_chartLeviCivitaConnection (hk : 1 ≤ k) (hg : g.IsSt
   rw [hcomp, map_add, map_add, add_apply]
   ac_rfl
 
-/-- **Existence of the Levi-Civita connection** of a strong symmetric nondegenerate metric of
-class `C^k`, `k ≥ 1`, of any signature, on a manifold modelled on a real normed space, such as a
-Banach space, possibly with boundary or corners: there is a covariant derivative on `TM` which is
-compatible with `g` and torsion free, `∇_X Y - ∇_Y X = [X, Y]`. By
-`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_unique` it is unique on
+/-- *Existence of the Levi-Civita connection* of a strong symmetric nondegenerate metric of
+class $`C^k`, $`k \ge 1`, of any signature, on a manifold modelled on a real normed space, such as a
+Banach space, possibly with boundary or corners: there is a covariant derivative on $`TM` which is
+compatible with {lean}`g` and torsion free, $`\nabla_X Y - \nabla_Y X = [X, Y]`. By
+{name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_unique` it is unique on
 vector fields differentiable at the base point. -/
 theorem exists_isMetricCompatible_and_isTorsionFree (hk : 1 ≤ k) (hg : g.IsStrong) :
     ∃ cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x),
@@ -294,10 +320,11 @@ section Regularity
 
 variable {a : M}
 
-/-- The Christoffel formula of `g` in the chart at `a`, at a point `x` of its domain, carried to
-`T_x M` by the trivialization of the tangent bundle at `a`: `∇_v V = D Vₐ(v) + Γₐ(Vₐ, v)` read in
-the chart at `a`, for the representative `Vₐ` of `V` and the Christoffel symbols `Γₐ` within
-`range I` of the chart metric at `a`. -/
+/-- The Christoffel formula of {lean}`g` in the chart at {lean}`a`, at a point {lean}`x` of its
+domain, carried to $`T_x M` by the trivialization of the tangent bundle at {lean}`a`:
+$`\nabla_v V = D V_a(v) + \Gamma_a(V_a, v)` read in the chart at {lean}`a`, for the representative
+$`V_a` of {lean}`V` and the Christoffel symbols $`\Gamma_a` within {lean}`range I` of the chart
+metric at {lean}`a`. -/
 private def chartFormula (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) (a x : M)
     (V : Π y : M, TangentSpace I y) : TangentSpace I x →L[ℝ] TangentSpace I x :=
   (trivializationAt E (TangentSpace I) a).symmL ℝ x ∘L
@@ -326,8 +353,8 @@ private theorem christoffelSecondKindWithin_chartMetric_comm (hx : x ∈ (extCha
   christoffelSecondKindWithin_comm (I.uniqueDiffOn _ (extChartAt_target_subset_range a
     ((extChartAt I a).map_source hx))) (g.eventually_isSymm_chartMetric hx) u w
 
-/-- The chart formula is torsion free at `x`: its antisymmetrization is the Lie bracket of the
-representatives in the chart at `a`. -/
+/-- The chart formula is torsion free at {lean}`x`: its antisymmetrization is the Lie bracket of the
+representatives in the chart at {lean}`a`. -/
 private theorem chartFormula_sub [CompleteSpace E] (hx : x ∈ (extChartAt I a).source)
     {U V : Π y : M, TangentSpace I y} (hU : MDiffAt (T% U) x) (hV : MDiffAt (T% V) x) :
     chartFormula g a x V (U x) - chartFormula g a x U (V x) = mlieBracket I U V x := by
@@ -350,9 +377,9 @@ private theorem chartFormula_sub [CompleteSpace E] (hx : x ∈ (extChartAt I a).
     continuousLinearMapAt_trivializationAt_eq_mpullbackWithin_extChartAt_symm _ hx]
   exact key _ _ _ _
 
-/-- The chart formula is compatible with a strong metric of class `C^k`, `k ≥ 1`, at `x`: the
-product rule for `g(V, W)` in the chart at `a`, with the derivative of the chart metric absorbed by
-the Christoffel symbols. -/
+/-- The chart formula is compatible with a strong metric of class $`C^k`, $`k \ge 1`, at {lean}`x`:
+the product rule for $`g(V, W)` in the chart at {lean}`a`, with the derivative of the chart metric
+absorbed by the Christoffel symbols. -/
 private theorem mvfderiv_apply_eq_chartFormula (hk : 1 ≤ k) (hg : g.IsStrong)
     (hx : x ∈ (extChartAt I a).source) {V W : Π y : M, TangentSpace I y} (hV : MDiffAt (T% V) x)
     (hW : MDiffAt (T% W) x) (v : TangentSpace I x) :
@@ -383,11 +410,12 @@ private theorem mvfderiv_apply_eq_chartFormula (hk : 1 ≤ k) (hg : g.IsStrong)
     continuousLinearMapAt_trivializationAt_eq_mpullbackWithin_extChartAt_symm _ hx]
   exact key _ _ _ _ _
 
-/-- **The Levi-Civita connection of a strong metric in a fixed chart.** Let `x` lie in the domain
-of the extended chart `φ` at `a`, and let `T` be the trivialization of the tangent bundle at `a`
-over `x`. For `Y` differentiable at `x`, the connection reads in this chart as
-`T (∇_v Y) = D Yₐ(T v) + Γₐ(Yₐ, T v)` at `φ x`, where `Yₐ` is the representative of `Y` in the
-chart and `Γₐ` the Christoffel symbols within `range I` of the chart metric at `a`. -/
+/-- *The Levi-Civita connection of a strong metric in a fixed chart.* Let {lean}`x` lie in the
+domain of the extended chart $`\varphi` at {lean}`a`, and let $`T` be the trivialization of the
+tangent bundle at {lean}`a` over {lean}`x`. For {lean}`Y` differentiable at {lean}`x`, the
+connection reads in this chart as $`T(\nabla_v Y) = D Y_a(T(v)) + \Gamma_a(Y_a, T(v))` at
+$`\varphi x`, where $`Y_a` is the representative of {lean}`Y` in the chart and $`\Gamma_a` the
+Christoffel symbols within {lean}`range I` of the chart metric at {lean}`a`. -/
 theorem continuousLinearMapAt_chartLeviCivitaConnection [CompleteSpace E] (hk : 1 ≤ k)
     (hg : g.IsStrong) (hx : x ∈ (extChartAt I a).source) (hY : MDiffAt (T% Y) x)
     (v : TangentSpace I x) :
@@ -416,10 +444,10 @@ theorem continuousLinearMapAt_chartLeviCivitaConnection [CompleteSpace E] (hk : 
   rw [koszulBilinear_apply] at h₂
   linarith
 
-/-- **Regularity of the Levi-Civita connection of a strong metric.** On a manifold modelled on a
-Banach space, possibly with boundary or corners, the connection `chartLeviCivitaConnection` of a
-strong metric of class `C^k` is of class `C^l` whenever `l + 1 ≤ k` and `l ≤ ∞`: it sends a
-`C^(l+1)` vector field to a `C^l` section of `Hom(TM, TM)`. -/
+/-- *Regularity of the Levi-Civita connection of a strong metric.* On a manifold modelled on a
+Banach space, possibly with boundary or corners, the connection {name}`chartLeviCivitaConnection` of
+a strong metric of class $`C^k` is of class $`C^l` whenever $`l + 1 \le k` and $`l \le \infty`: it
+sends a $`C^{l+1}` vector field to a $`C^l` section of $`\operatorname{Hom}(TM, TM)`. -/
 theorem contMDiffCovariantDerivative_chartLeviCivitaConnection [CompleteSpace E] {l : ℕ∞ω}
     (hl : l ≤ ∞)
     (hlk : l + 1 ≤ k) (hg : g.IsStrong) :
@@ -466,12 +494,12 @@ theorem contMDiffCovariantDerivative_chartLeviCivitaConnection [CompleteSpace E]
   simp only [Function.comp_apply, add_apply]
 
 variable (g) in
-/-- **The Levi-Civita theorem with regularity on a Banach manifold.** A strong symmetric
-nondegenerate metric of class `C^(l+1)`, `l ≤ ∞`, of any signature, on a manifold modelled on a
-Banach space, possibly with boundary or corners, has a covariant derivative on `TM` of class `C^l`
-which is torsion free, `∇_X Y - ∇_Y X = [X, Y]`, and compatible with `g`. By
-`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_unique` it is unique on vector
-fields differentiable at the base point. -/
+/-- *The Levi-Civita theorem with regularity on a Banach manifold.* A strong symmetric nondegenerate
+metric of class $`C^{l+1}`, $`l \le \infty`, of any signature, on a manifold modelled on a Banach
+space, possibly with boundary or corners, has a covariant derivative on $`TM` of class $`C^l` which
+is torsion free, $`\nabla_X Y - \nabla_Y X = [X, Y]`, and compatible with {lean}`g`. By
+{name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_unique` it is unique on
+vector fields differentiable at the base point. -/
 theorem exists_leviCivitaConnection [CompleteSpace E] {l : ℕ∞ω} (hl : l ≤ ∞) (hlk : l + 1 ≤ k)
     (hg : g.IsStrong) :
     ∃ cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x),
@@ -489,13 +517,13 @@ section Holder
 -- the operator space where the derivative of the chart metric lives fails otherwise.
 attribute [local instance] christoffelBilinearNormedAddCommGroup christoffelBilinearNormedSpace
 
-/-- **The Christoffel symbols of a strong `C^{1,α}` metric in a chart are `α`-Hölder.** Let `g` be
-a strong metric of class `C^k`, `k ≥ 1`, on a manifold modelled on a Banach space, and let `z` lie
-in the target of the extended chart at `a`. If the derivative within `range I` of the chart metric
-at `a` is `α`-Hölder on a neighbourhood of `z` within `range I`, for `0 < α ≤ 1`, then so are the
-Christoffel symbols within `range I` of the chart metric. These are the coefficients of the
-Levi-Civita connection of `g` in the chart at `a`
-(`continuousLinearMapAt_chartLeviCivitaConnection`). -/
+/-- *The Christoffel symbols of a strong $`C^{1,\alpha}` metric in a chart are {lean}`α`-Hölder.*
+Let {lean}`g` be a strong metric of class $`C^k`, $`k \ge 1`, on a manifold modelled on a Banach
+space, and let {lean}`z` lie in the target of the extended chart at {lean}`a`. If the derivative
+within {lean}`range I` of the chart metric at {lean}`a` is {lean}`α`-Hölder on a neighbourhood of
+{lean}`z` within {lean}`range I`, for $`0 < \alpha \le 1`, then so are the Christoffel symbols
+within {lean}`range I` of the chart metric. These are the coefficients of the Levi-Civita connection
+of {lean}`g` in the chart at {lean}`a` ({name}`continuousLinearMapAt_chartLeviCivitaConnection`). -/
 theorem exists_holderOnWith_christoffelSecondKindWithin_chartMetric [CompleteSpace E]
     (hk : 1 ≤ k) (hg : g.IsStrong) {z : E} (hz : z ∈ (extChartAt I a).target) {t : Set E}
     {C α : ℝ≥0} (hα₀ : 0 < α) (hα₁ : α ≤ 1) (ht : t ∈ 𝓝[range I] z)
@@ -509,12 +537,12 @@ theorem exists_holderOnWith_christoffelSecondKindWithin_chartMetric [CompleteSpa
     (extChartAt_target_subset_range a hz) hG (g.isInvertible_chartMetric hz (hg.isInvertible _))
     hα₀ hα₁ ht hDg
 
-/-- **The Christoffel symbols of a strong `C^{1,1}` metric in a chart are locally Lipschitz.** Let
-`g` be a strong metric of class `C^k`, `k ≥ 1`, on a manifold modelled on a Banach space. If the
-derivative within `range I` of the chart metric at `a` is locally Lipschitz on the target of the
-extended chart at `a`, then so are the Christoffel symbols within `range I` of the chart metric,
-the coefficients of the Levi-Civita connection of `g` in the chart at `a`
-(`continuousLinearMapAt_chartLeviCivitaConnection`). -/
+/-- *The Christoffel symbols of a strong $`C^{1,1}` metric in a chart are locally Lipschitz.* Let
+{lean}`g` be a strong metric of class $`C^k`, $`k \ge 1`, on a manifold modelled on a Banach space.
+If the derivative within {lean}`range I` of the chart metric at {lean}`a` is locally Lipschitz on
+the target of the extended chart at {lean}`a`, then so are the Christoffel symbols within
+{lean}`range I` of the chart metric, the coefficients of the Levi-Civita connection of {lean}`g` in
+the chart at {lean}`a` ({name}`continuousLinearMapAt_chartLeviCivitaConnection`). -/
 theorem locallyLipschitzOn_christoffelSecondKindWithin_chartMetric [CompleteSpace E]
     (hk : 1 ≤ k) (hg : g.IsStrong)
     (hDg : LocallyLipschitzOn (extChartAt I a).target
@@ -534,9 +562,9 @@ end Holder
 
 end Regularity
 
-/-- On a finite-dimensional model, the connection `chartLeviCivitaConnection` of a smooth metric
-agrees with the Levi-Civita connection `leviCivitaConnection` constructed from the Koszul formula,
-on vector fields differentiable at the base point. -/
+/-- On a finite-dimensional model, the connection {name}`chartLeviCivitaConnection` of a smooth
+metric agrees with the Levi-Civita connection {name}`leviCivitaConnection` constructed from the
+Koszul formula, on vector fields differentiable at the base point. -/
 theorem chartLeviCivitaConnection_apply_eq_leviCivitaConnection [FiniteDimensional ℝ E]
     {g : ContMDiffNondegenerateMetric (I := I) (M := M)} (hY : MDiffAt (T% Y) x)
     (v : TangentSpace I x) :

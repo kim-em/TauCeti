@@ -7,33 +7,40 @@ module
 
 public import TauCeti.Geometry.Manifold.IsManifold.Prod
 public import TauCeti.Geometry.Manifold.TangentCone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slice charts at the points of the graph of a smooth map
 
-Let `φ : M → M'` be a `C^n` map, `n ≠ 0`, between boundaryless manifolds modelled on complete
-spaces `E` and `E'` over `ℝ` or `ℂ`. At each point `(x, φ x)` of its graph, a chart of the maximal
-atlas of `M × M'`, for the product charts with values in `E × E'` (`TauCeti.chartedSpaceProd`, a
-local instance), flattens a set of points of the graph containing `(x, φ x)` onto a linear
-subspace, and the tangent space of that set at `(x, φ x)` is the graph of the differential of `φ`
-at `x` (`ContMDiff.exists_isSliceChart_graph`). That set contains all the points of the graph near
-`(x, φ x)`.
+Let $`\varphi : M \to M'` be a $`C^n` map, $`n \ne 0`, between boundaryless manifolds modelled on
+complete spaces $`E` and $`E'` over $`\mathbb{R}` or $`\mathbb{C}`. At each point $`(x, \varphi x)`
+of its graph, a chart of the maximal atlas of $`M \times M'`, for the product charts with values in
+$`E \times E'` ({name}`TauCeti.chartedSpaceProd`, a local instance), flattens a set of points of the
+graph containing $`(x, \varphi x)` onto a linear subspace, and the tangent space of that set at
+$`(x, \varphi x)` is the graph of the differential of $`\varphi` at $`x`
+({forward}`ContMDiff.exists_isSliceChart_graph`). That set contains all the points of the graph near
+$`(x, \varphi x)`.
 
-In the preferred charts at `x` and at `φ x`, the graph is the zero set of `(u, u') ↦ u' - g u`,
-where `g` is the coordinate expression of `φ`. The differential `(v, v') ↦ v' - dφ v` of this map is
-onto, and its kernel is the graph of `dφ`, complemented by the second axis, so the regular level set
-theorem in a chart (`TauCeti.exists_isSliceChart_chart_inter_preimage_zero`) applies.
+In the preferred charts at $`x` and at $`\varphi x`, the graph is the zero set of
+$`(u, u') \mapsto u' - g u`, where $`g` is the coordinate expression of $`\varphi`. The differential
+$`(v, v') \mapsto v' - d\varphi(v)` of this map is onto, and its kernel is the graph of $`d\varphi`,
+complemented by the second axis, so the regular level set theorem in a chart
+({name}`TauCeti.exists_isSliceChart_chart_inter_preimage_zero`) applies.
 
-A submanifold `S × S'` of `M × M'` is transverse to the graph at `(x, φ x)` exactly when `dφ`
-carries the tangent space of `S` at `x` onto a subspace which together with that of `S'` spans the
-tangent space of `M'` (`LinearMap.codisjoint_graph_prod_iff`): transversality of the restriction of
-`φ` to `S` to the submanifold `S'` is transversality of the graph of `φ` to `S × S'`.
+A submanifold $`S \times S'` of $`M \times M'` is transverse to the graph at $`(x, \varphi x)`
+exactly when $`d\varphi` carries the tangent space of $`S` at $`x` onto a subspace which together
+with that of $`S'` spans the tangent space of $`M'`
+({name (scope := "TauCeti.LinearAlgebra.Prod.Graph")}`LinearMap.codisjoint_graph_prod_iff`):
+transversality of the restriction of $`\varphi` to $`S` to the submanifold $`S'` is transversality
+of the graph of $`\varphi` to $`S \times S'`.
 
 ## Main results
 
-* `ContMDiff.exists_isSliceChart_graph`: at each point of the graph of a `C^n` map, a chart of the
-  maximal atlas flattens a set of points of the graph containing it, whose tangent space there is
-  the graph of the differential.
+* {forward}`ContMDiff.exists_isSliceChart_graph`: at each point of the graph of a $`C^n` map, a
+  chart of the maximal atlas flattens a set of points of the graph containing it, whose tangent
+  space there is the graph of the differential.
 -/
 
 public section
@@ -51,11 +58,12 @@ attribute [local instance low] TauCeti.chartedSpaceProd
 attribute [local instance] TauCeti.isManifold_chartedSpaceProd
 
 omit [CompleteSpace E] [CompleteSpace E'] in
-/-- **The graph is a regular zero set in the product chart.** For a `C^n` map `φ`, `n ≠ 0`, read in
-the preferred chart `χ₀` of `M × M'` at `(x, φ x)`: on an open set `V` of coordinates, a `C^n` map
-`G` vanishes at the image of `(x, φ x)`, its derivative `T` there is onto with complemented kernel
-the graph of the differential of `φ` at `x`, and the points of the chart domain where `G ∘ χ₀`
-vanishes are exactly the points of the graph of `φ` there. -/
+/-- *The graph is a regular zero set in the product chart.* For a $`C^n` map {lean}`φ`, $`n \ne 0`,
+read in the preferred chart $`\chi_0` of $`M \times M'` at {lean}`(x, φ x)`: on an open set $`V` of
+coordinates, a $`C^n` map $`G` vanishes at the image of {lean}`(x, φ x)`, its derivative $`T` there
+is onto with complemented kernel the graph of the differential of {lean}`φ` at {lean}`x`, and the
+points of the chart domain where $`G \circ \chi_0` vanishes are exactly the points of the graph of
+{lean}`φ` there. -/
 private theorem exists_contDiffOn_hasFDerivAt_graph (hφ : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n φ)
     (hn : n ≠ 0) (x : M) :
     ∃ (V : Set (E × E')) (G : E × E' → E') (T : E × E' →L[𝕜] E'), IsOpen V ∧
@@ -124,11 +132,12 @@ private theorem exists_contDiffOn_hasFDerivAt_graph (hφ : ContMDiff 𝓘(𝕜, 
     rw [hχ₀, PartialEquiv.prod_source] at hws
     simp only [hχ₀, PartialEquiv.prod_coe, g, Function.comp_apply, e.left_inv hws.1, sub_self]
 
-/-- **The graph of a `C^n` map is flattened near each of its points.** For a `C^n` map
-`φ : M → M'`, `n ≠ 0`, and a point `x` of `M`, a chart of the maximal atlas of `M × M'` flattens a
-set `Z` of points of the graph of `φ` containing `(x, φ x)` onto a subspace `L`, and the tangent
-space of `Z` at `(x, φ x)` is the graph of the differential of `φ` at `x`. The set `Z` contains
-every point of the graph near `(x, φ x)`. -/
+/-- *The graph of a $`C^n` map is flattened near each of its points.* For a $`C^n` map
+$`\varphi : M \to M'`, $`n \ne 0`, and a point {lean}`x` of {lean}`M`, a chart of the maximal atlas
+of $`M \times M'` flattens a set $`Z` of points of the graph of {lean}`φ` containing
+{lean}`(x, φ x)` onto a subspace $`L`, and the tangent space of $`Z` at {lean}`(x, φ x)` is the
+graph of the differential of {lean}`φ` at {lean}`x`. The set $`Z` contains every point of the graph
+near {lean}`(x, φ x)`. -/
 theorem ContMDiff.exists_isSliceChart_graph (hφ : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n φ) (hn : n ≠ 0)
     (x : M) :
     ∃ (Z : Set (M × M')) (L : Submodule 𝕜 (E × E'))

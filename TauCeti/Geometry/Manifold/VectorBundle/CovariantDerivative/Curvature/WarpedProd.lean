@@ -14,16 +14,18 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.War
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
+set_option doc.verso true
+
 /-!
 # Mixed curvature of warped products
 
-For the warped metric `g_M + f² g_N`, horizontal vectors `X, Y` and a vertical vector `V`
-satisfy `R(X,V)Y = (Hess f(X,Y) / f) V`. Consequently a mixed tangent plane has sectional
-curvature `-Hess f(X,X) / (f |X|²)`, independently of its nonzero vertical spanning vector.
-The Hessian and the horizontal norm are those of the base metric.
+For the warped metric $`g_M + f^2 g_N`, horizontal vectors $`X, Y` and a vertical vector $`V`
+satisfy $`R(X,V)Y = \frac{\operatorname{Hess} f(X,Y)}{f} V`. Consequently a mixed tangent plane has
+sectional curvature $`-\frac{\operatorname{Hess} f(X,X)}{f |X|^2}`, independently of its nonzero
+vertical spanning vector. The Hessian and the horizontal norm are those of the base metric.
 
 These identities use the installed warped metric, characterized by
-`TauCeti.Manifold.IsWarpedProduct`, and the existing Levi-Civita connection formula.
+{name}`TauCeti.Manifold.IsWarpedProduct`, and the existing Levi-Civita connection formula.
 They hold at every point, without a sign or nonvanishing assumption on the warping function:
 where it vanishes the positive definite metric leaves no vertical vectors, so the divisions by it
 only multiply zero.
@@ -34,7 +36,7 @@ convention for division by zero.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7, Proposition 42.
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7, Proposition 42.
 -/
 
 public section
@@ -131,8 +133,8 @@ private theorem IsWarpedProduct.curvatureOperator_horizontal_vertical_horizontal
 
 variable [T2Space M] [T2Space N]
 
-/-- In a warped product, `R(X,V)Y = (Hess f(X,Y) / f) V` for horizontal vectors `X, Y`
-and a vertical vector `V`. The Hessian is computed on the base. -/
+/-- In a warped product, $`R(X,V)Y = \frac{\operatorname{Hess} f(X,Y)}{f} V` for horizontal vectors
+$`X, Y` and a vertical vector $`V`. The Hessian is computed on the base. -/
 theorem IsWarpedProduct.tangentSpaceProdEquiv_curvatureTensor_horizontal_vertical_horizontal
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (p : M × N) (u w : TangentSpace I p.1) (v : TangentSpace J p.2) :
@@ -165,8 +167,9 @@ theorem IsWarpedProduct.tangentSpaceProdEquiv_curvatureTensor_horizontal_vertica
   simpa only [map_smul, tangentSpaceProdEquiv_prodVectorField, hvalue, hXp, hYp, hVp,
     Pi.zero_apply, ContinuousLinearEquiv.apply_symm_apply, Prod.smul_mk, smul_zero] using this
 
-/-- The mixed metric curvature component of a warped product is minus the base Hessian
-paired with the vertical metric: `⟨R(X,V)W,Y⟩ = -f Hess f(X,Y) ⟨V,W⟩_N`. -/
+/-- The mixed metric curvature component of a warped product is minus the base Hessian paired with
+the vertical metric:
+$`\langle R(X,V)W,Y\rangle = -f \operatorname{Hess} f(X,Y) \langle V,W\rangle_N`. -/
 theorem IsWarpedProduct.inner_curvatureTensor_horizontal_vertical_vertical_horizontal
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (p : M × N) (u w : TangentSpace I p.1) (v z : TangentSpace J p.2) :
@@ -188,8 +191,8 @@ theorem IsWarpedProduct.inner_curvatureTensor_horizontal_vertical_vertical_horiz
   field_simp [hf₀]
 
 /-- A mixed plane in a warped product has sectional curvature
-`-Hess f(X,X) / (f |X|²)`. The vertical vector is nonzero; no normalization is required,
-and both sides vanish for a zero horizontal vector. -/
+$`-\frac{\operatorname{Hess} f(X,X)}{f |X|^2}`. The vertical vector is nonzero; no normalization is
+required, and both sides vanish for a zero horizontal vector. -/
 theorem IsWarpedProduct.sectionalCurvature_horizontal_vertical
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (p : M × N) (u : TangentSpace I p.1) (v : TangentSpace J p.2) (hv : v ≠ 0) :

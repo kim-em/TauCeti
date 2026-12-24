@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 import TauCeti.Topology.VectorBundle.RestrictScalars
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic bundle of a complex-linear Cauchy–Riemann line operator
@@ -21,19 +24,21 @@ coexist, while retaining the original fibres and total-space topology.
 
 ## Main definitions and results
 
-* `IsComplexCauchyRiemannLineOperator` packages the original operator and its covariant smoothness.
-* `IsComplexCauchyRiemannLineOperator.Fiber` carries the native holomorphic bundle constructed
-  from its local kernel frames, with no additional atlas input.
-* `IsComplexCauchyRiemannLineOperator.toOriginalDiffeomorph` is the smooth fibrewise
-  complex-linear identity with the original bundle.
-* `IsComplexCauchyRiemannLineOperator.contMDiffOn_toBundleSection_iff` identifies its
-  holomorphic sections with the original smooth kernel on every open set.
+* {forward (full := TauCeti.IsComplexCauchyRiemannLineOperator)}`IsComplexCauchyRiemannLineOperator`
+  packages the original operator and its covariant smoothness.
+* {forward (full := TauCeti.IsComplexCauchyRiemannLineOperator.Fiber)}`IsComplexCauchyRiemannLineOperator.Fiber`
+  carries the native holomorphic bundle constructed from its local kernel frames, with no additional
+  atlas input.
+* {forward (full := TauCeti.IsComplexCauchyRiemannLineOperator.toOriginalDiffeomorph)}`IsComplexCauchyRiemannLineOperator.toOriginalDiffeomorph`
+  is the smooth fibrewise complex-linear identity with the original bundle.
+* {forward (full := TauCeti.IsComplexCauchyRiemannLineOperator.contMDiffOn_toBundleSection_iff)}`IsComplexCauchyRiemannLineOperator.contMDiffOn_toBundleSection_iff`
+  identifies its holomorphic sections with the original smooth kernel on every open set.
 * All operator data are propositions and the atlas contains all kernel frames and all model
   bases. Thus the native bundle is canonical, with no stored coordinate choice to compare.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix C.1.
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix C.1.
 -/
 
 public section
@@ -390,7 +395,7 @@ private theorem contMDiff_toOriginalHomeomorph_symm :
       (𝓘(ℝ, ℂ).prod 𝓘(ℝ, F)) ∞ id p)
 
 /-- The identity comparison with the original bundle is a real smooth diffeomorphism and is
-complex linear on every fibre, as expressed by `toOriginalHomeomorph_mk`. -/
+complex linear on every fibre, as expressed by {name}`toOriginalHomeomorph_mk`. -/
 def toOriginalDiffeomorph :
     TotalSpace F A.Fiber ≃ₘ^∞⟮𝓘(ℝ, ℂ).prod 𝓘(ℝ, F), 𝓘(ℝ, ℂ).prod 𝓘(ℝ, F)⟯
       TotalSpace F V where

@@ -8,31 +8,35 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Regularity
 public import TauCeti.Geometry.Manifold.VectorBundle.ZeroSection
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of the normal exponential at zero
 
-Under the canonical splitting of the tangent space along the zero section of the intrinsic
-normal bundle, the differential of the normal exponential sends `(u, v)` to `df u + v`, where
-the normal class `v` is read as its orthogonal representative. The total differential is
-therefore invertible at every zero normal vector. These statements supply the linear input
-to the inverse function theorem, without asserting injectivity away from the zero section.
+Under the canonical splitting of the tangent space along the zero section of the intrinsic normal
+bundle, the differential of the normal exponential sends $`(u, v)` to $`\operatorname{df}(u) + v`,
+where the normal class $`v` is read as its orthogonal representative. The total differential is
+therefore invertible at every zero normal vector. These statements supply the linear input to the
+inverse function theorem, without asserting injectivity away from the zero section.
 
-The differential formula is an instance of a general computation for a vector bundle `V → B`:
-along the zero section, the differential of `p ↦ exp_{b p.proj} (L p.proj p.2)`, for a map
-`b : B → N` and fibrewise linear maps `L x : V x → T_{b x} N`, sends `(u, v)` to `db u + L v`
-(`TauCeti.Bundle.mfderiv_riemannianExp_fiberwise_zeroSection_apply`). Invertibility also uses
-that the normal representatives complement the image of `df`.
+The differential formula is an instance of a general computation for a vector bundle $`V \to B`:
+along the zero section, the differential of $`p \mapsto \exp_{b(\pi(p))}(L(\pi(p), p_2))`, for a map
+$`b : B \to N` and fibrewise linear maps $`L x : V x \to T_{b x} N`, sends $`(u, v)` to
+$`\operatorname{db}(u) + L(v)`
+({forward}`TauCeti.Bundle.mfderiv_riemannianExp_fiberwise_zeroSection_apply`). Invertibility also
+uses that the normal representatives complement the image of $`df`.
 
 A map of the normal bundle that agrees with the normal exponential of a reparametrized normal line
-`t ↦ s(t) v` has differential at the zero vector sending the vertical vector `v` to a vector of
-normal class `s'(0) v`
-(`TauCeti.SmoothEmbedding.normalClass_mfderiv_zeroSection_of_apply_smul_eq`).
+$`t \mapsto s(t) v` has differential at the zero vector sending the vertical vector $`v` to a vector
+of normal class $`s'(0) v`
+({forward}`TauCeti.SmoothEmbedding.normalClass_mfderiv_zeroSection_of_apply_smul_eq`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public noncomputable section
@@ -72,7 +76,7 @@ theorem riemannianExp_fiberwise_zeroSection {b : B → N}
   rw [map_zero, Manifold.riemannianExp_zero]
 
 /-- Under the splitting of the tangent space along the zero section, the differential of
-`p ↦ exp_{b p.proj} (L p.proj p.2)` sends `(u, v)` to `db u + L v`. -/
+$`p \mapsto \exp_{b(\pi(p))}(L(\pi(p), p_2))` sends $`(u, v)` to $`\operatorname{db}(u) + L(v)`. -/
 theorem mfderiv_riemannianExp_fiberwise_zeroSection_apply {b : B → N}
     (L : ∀ x, V x →L[ℝ] TangentSpace K (b x)) (x : B)
     (hd : MDifferentiableAt (I.prod 𝓘(ℝ, F)) K
@@ -158,11 +162,12 @@ theorem mfderiv_normalExp_zeroSection_apply
   exact Bundle.mfderiv_riemannianExp_fiberwise_zeroSection_apply
     (fun x ↦ f.normalRepresentative x hn) x he u v
 
-/-- **The normal class of a differential along a reparametrized normal line.** Let `T` be a map of
-the normal bundle, differentiable at the zero vector over `x`, which along the line through a
-normal vector `v` is the normal exponential of the reparametrized line, `T (t v) = exp (s(t) v)`,
-with `s 0 = 0` and `s' 0 = c`. Then the differential of `T` at the zero vector sends the vertical
-vector `v` to a vector with normal class `c • v`. -/
+/-- *The normal class of a differential along a reparametrized normal line.* Let {lean}`T` be a map
+of the normal bundle, differentiable at the zero vector over {lean}`x`, which along the line through
+a normal vector {lean}`v` is the normal exponential of the reparametrized line,
+$`T(t v) = \exp(s(t) v)`, with {lean}`s 0 = 0` and $`s'(0) = c`. Then the differential of {lean}`T`
+at the zero vector sends the vertical vector {lean}`v` to a vector with normal class $`c \cdot v`.
+-/
 theorem normalClass_mfderiv_zeroSection_of_apply_smul_eq
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (h2 : 1 + 1 ≤ n)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)

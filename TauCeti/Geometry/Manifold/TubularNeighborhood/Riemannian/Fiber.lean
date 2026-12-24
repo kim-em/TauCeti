@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # The normal exponential on a fixed fibre
 
@@ -22,11 +24,13 @@ The local embedding is obtained by restricting the ambient exponential's local i
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 
-The construction uses `Manifold.isLocalDiffeomorphAt_riemannianExp_zero` and
-`SmoothEmbedding.normalExp_normalClass`.
+The construction uses
+{name (full := TauCeti.Manifold.isLocalDiffeomorphAt_riemannianExp_zero)}`Manifold.isLocalDiffeomorphAt_riemannianExp_zero`
+and
+{name (full := TauCeti.SmoothEmbedding.normalExp_normalClass)}`SmoothEmbedding.normalExp_normalClass`.
 -/
 
 public noncomputable section
@@ -75,7 +79,7 @@ theorem contMDiffOn_normalExp_fiber
     ((f.isImmersion.tangentRange x hn)ᗮ.subtypeL.contDiff.contMDiff.contMDiffOn)
     (fun _ hv ↦ hv)
 
-/-- The normal exponential sends the zero orthogonal normal vector at `x` to `f x`. -/
+/-- The normal exponential sends the zero orthogonal normal vector at {lean}`x` to {lean}`f x`. -/
 theorem normalExp_fiber_zero (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (x : M) :
     f.normalExp (P := P) hn
         ⟨x, f.isImmersion.normalClass x hn ((0 : (f.isImmersion.tangentRange x hn)ᗮ) :
@@ -126,7 +130,7 @@ theorem mfderiv_normalExp_fiber_zero_apply
 
 /-- Each fixed normal fibre has an open neighbourhood of zero on which the normal exponential
 is an embedding. The neighbourhood lies in the natural normal-exponential domain. Together
-with `contMDiffOn_normalExp_fiber`, this supplies a smooth map that is a topological embedding
+with {name}`contMDiffOn_normalExp_fiber`, this supplies a smooth map that is a topological embedding
 of an open neighbourhood of zero. -/
 theorem exists_isEmbedding_normalExp_fiber
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (x : M) :

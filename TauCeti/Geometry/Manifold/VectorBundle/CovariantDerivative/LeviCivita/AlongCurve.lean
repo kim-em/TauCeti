@@ -7,17 +7,22 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel fields and metric compatibility along a curve
 
 This file places the general inner-product invariance of parallel fields next to the covariant
 derivative API, independent of geodesic frame construction. The basic lemma
-`inner_eq_of_parallel_of_isPreconnected` works for fields whose lifts are differentiable on a
-preconnected parameter set and whose within-set covariant derivative vanishes there; it is the
-generic tool behind the geodesic parallel-frame and holonomy arguments. The helper
-`alongCurveWithin_eq_zero_of_alongCurve_eq_zero` converts global parallelism to parallelism on a
-set with a unique derivative, so callers do not repeat the coordinate-level conversion.
+{forward (full := TauCeti.Manifold.inner_eq_of_parallel_of_isPreconnected)}`inner_eq_of_parallel_of_isPreconnected`
+works for fields whose lifts are differentiable on a preconnected parameter set and whose within-set
+covariant derivative vanishes there; it is the generic tool behind the geodesic parallel-frame and
+holonomy arguments. The helper
+{forward (full := TauCeti.Manifold.alongCurveWithin_eq_zero_of_alongCurve_eq_zero)}`alongCurveWithin_eq_zero_of_alongCurve_eq_zero`
+converts global parallelism to parallelism on a set with a unique derivative, so callers do not
+repeat the coordinate-level conversion.
 -/
 
 public section
@@ -95,7 +100,8 @@ theorem inner_eq_of_parallel_of_isPreconnected {s : Set ℝ} (hs : IsPreconnecte
     hs hγd hPcoord hQcoord hPpar hQpar ha hb
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The inner product of two parallel fields with differentiable lifts along `γ` is constant. -/
+/-- The inner product of two parallel fields with differentiable lifts along {lean}`γ` is constant.
+-/
 theorem inner_eq_of_parallel {γ : ℝ → M} {P Q : ∀ t, TangentSpace I (γ t)}
     (hPsmooth : ∀ t, MDifferentiableAt 𝓘(ℝ) I.tangent
       (fun t ↦ TotalSpace.mk' E (γ t) (P t)) t)
@@ -113,8 +119,12 @@ theorem inner_eq_of_parallel {γ : ℝ → M} {P Q : ∀ t, TangentSpace I (γ t
     (mem_univ s) (mem_univ t)
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The inner product of two smooth parallel fields along `γ` is constant, taking the conjunction
-hypotheses produced by `exists_parallel` and `contMDiffAt_curveVelocity_and_alongCurve_eq_zero`. -/
+/-- The inner product of two smooth parallel fields along {lean}`γ` is constant, taking the
+conjunction hypotheses produced by
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Geodesic.ParallelFrame")}`TauCeti.Manifold.IsGeodesicCurve.exists_parallel`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Geodesic.Smoothness")}`TauCeti.Manifold.IsGeodesicCurve.contMDiffAt_curveVelocity_and_alongCurve_eq_zero`.
+-/
 theorem inner_eq_of_parallel_of_contMDiffAt {γ : ℝ → M} {P Q : ∀ t, TangentSpace I (γ t)}
     (hP : ∀ t, ContMDiffAt 𝓘(ℝ) I.tangent ∞
         (fun t ↦ TotalSpace.mk' E (γ t) (P t)) t ∧

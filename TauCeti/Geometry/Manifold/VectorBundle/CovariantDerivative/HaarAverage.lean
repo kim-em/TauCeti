@@ -17,81 +17,92 @@ import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.RepresentationTheory.Compact.Haar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant connections by Haar averaging
 
-Let a group `G`, which is a manifold, act on a manifold `B` and on a smooth real vector bundle
-`E → B` of finite rank by fibrewise linear isomorphisms `Φ g y : E (g⁻¹ • y) ≃L E y` covering the
-action on `B` (`TauCeti.LinearBundleAction`), smoothly in the sense that `(g, v) ↦ g⁻¹ • v` is
-smooth on `G × E`. Each `g` moves a connection `∇` on `E` to the connection `g • ∇`
-(`TauCeti.LinearBundleAction.mapCovariantDerivative`). For a probability measure `μ` on `G`, the
-**Haar average** of `∇` is the connection
+Let a group $`G`, which is a manifold, act on a manifold $`B` and on a smooth real vector bundle
+$`E \to B` of finite rank by fibrewise linear isomorphisms
+$`\Phi g y : E (g^{-1} \cdot y) \simeq L E y` covering the action on $`B`
+({name}`TauCeti.LinearBundleAction`), smoothly in the sense that $`(g, v) \mapsto g^{-1} \cdot v` is
+smooth on $`G \times E`. Each $`g` moves a connection $`\nabla` on $`E` to the connection
+$`g \cdot \nabla` ({name}`TauCeti.LinearBundleAction.mapCovariantDerivative`). For a probability
+measure $`\mu` on $`G`, the *Haar average* of $`\nabla` is the connection
 
-`∇^G = ∇ + ∫ (g • ∇ - ∇) dμ(g)`
+$`\nabla^G = \nabla + \int (g \cdot \nabla - \nabla) \, d\mu(g)`
 
-(`TauCeti.LinearBundleAction.averageCovariantDerivative`), where `g • ∇ - ∇` is the
-`Hom(E, E)`-valued one-form `CovariantDerivative.difference`. When `G` is a compact Lie group, `∇`
-is smooth and `μ` is a probability measure, on sections differentiable at `y` it is the average of
-the moved connections, `∇^G σ y = ∫ (g • ∇) σ y dμ(g)`
-(`TauCeti.LinearBundleAction.averageCovariantDerivative_apply`).
+({forward}`TauCeti.LinearBundleAction.averageCovariantDerivative`), where $`g \cdot \nabla - \nabla`
+is the $`\operatorname{Hom}(E, E)`-valued one-form {name}`CovariantDerivative.difference`. When $`G`
+is a compact Lie group, $`\nabla` is smooth and $`\mu` is a probability measure, on sections
+differentiable at $`y` it is the average of the moved connections,
+$`\nabla^G \sigma y = \int (g \cdot \nabla) \sigma y \, d\mu(g)`
+({forward}`TauCeti.LinearBundleAction.averageCovariantDerivative_apply`).
 
-* **Invariance.** When `G` is a compact Lie group, `∇` is smooth and `μ` is a left-invariant
-  probability measure, `∇^G` commutes with the action:
-  `∇^G (g • σ) y = Φ g y ∘ ∇^G σ (g⁻¹ • y) ∘ d(g⁻¹ •)_y`
-  (`TauCeti.LinearBundleAction.averageCovariantDerivative_smul_section`), since
-  `g • (h • ∇) = (g * h) • ∇` and the measure is invariant under `h ↦ g * h`.
-* **Smoothness.** When `G` is a compact Hausdorff Lie group, `∇` is smooth and `μ` is finite,
-  `∇^G` is smooth
-  (`TauCeti.LinearBundleAction.contMDiffCovariantDerivative_averageCovariantDerivative`).
-* **Existence.** Hence a smooth action of a compact Lie group on a smooth vector bundle of finite
+* *Invariance.* When $`G` is a compact Lie group, $`\nabla` is smooth and $`\mu` is a left-invariant
+  probability measure, $`\nabla^G` commutes with the action:
+  $`\nabla^G (g \cdot \sigma) y = \Phi g y \circ \nabla^G \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`
+  ({forward}`TauCeti.LinearBundleAction.averageCovariantDerivative_smul_section`), since
+  $`g \cdot (h \cdot \nabla) = (g \cdot h) \cdot \nabla` and the measure is invariant under
+  $`h \mapsto g \cdot h`.
+* *Smoothness.* When $`G` is a compact Hausdorff Lie group, $`\nabla` is smooth and $`\mu` is
+  finite, $`\nabla^G` is smooth
+  ({forward}`TauCeti.LinearBundleAction.contMDiffCovariantDerivative_averageCovariantDerivative`).
+* *Existence.* Hence a smooth action of a compact Lie group on a smooth vector bundle of finite
   rank, over a σ-compact Hausdorff base, preserves some smooth connection
-  (`TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`): the Haar average
-  of any smooth connection, which exists by a partition of unity
-  (`CovariantDerivative.exists_contMDiffCovariantDerivative`). The fibres need not be normed, as
-  for subbundles of a tangent bundle: a trivialization identifies each fibre linearly and
+  ({forward}`TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`): the Haar
+  average of any smooth connection, which exists by a partition of unity
+  ({name}`CovariantDerivative.exists_contMDiffCovariantDerivative`). The fibres need not be normed,
+  as for subbundles of a tangent bundle: a trivialization identifies each fibre linearly and
   homeomorphically with the model fibre, so it carries a norm inducing its topology
-  (`IsNormableSpace`), with which the average is formed.
+  ({name}`IsNormableSpace`), with which the average is formed.
 
-The difference `g • ∇ - ∇` is a tensor, so the average is a connection with no integrability
-condition on sections. Its smoothness is the main point. In the trivializations of `E` and `TB` at
-`x₀`, the averaged one-form evaluated on the sections `σ` and `X` with constant coordinates is the
-integral over `G` of the coordinates of `(g • ∇) σ y (X y) - ∇ σ y (X y)`. The first term is
-`Φ g y` applied to the covariant derivative, along the smooth map `(y, g) ↦ g⁻¹ • y`, of the
-section `(y, g) ↦ (Φ g y)⁻¹ (σ y)` in the direction `(X y, 0)`, which is jointly smooth in `(y, g)`
-(`CovariantDerivative.contMDiffAt_alongMap_apply_of_contMDiffAt`). Smoothness of integrals over a
-compact manifold of parameters (`TauCeti.contMDiffAt_parametric_integral`) concludes. This is the
-argument of `TauCeti.LinearBundleAction.contMDiffAverageMetric` for fibre metrics, with the
-connection moved by the action in place of the metric.
+The difference $`g \cdot \nabla - \nabla` is a tensor, so the average is a connection with no
+integrability condition on sections. Its smoothness is the main point. In the trivializations of
+$`E` and $`TB` at $`x_0`, the averaged one-form evaluated on the sections $`\sigma` and $`X` with
+constant coordinates is the integral over $`G` of the coordinates of
+$`(g \cdot \nabla) \sigma y (X y) - \nabla \sigma y (X y)`. The first term is $`\Phi g y` applied to
+the covariant derivative, along the smooth map $`(y, g) \mapsto g^{-1} \cdot y`, of the section
+$`(y, g) \mapsto (\Phi g y)^{-1} (\sigma y)` in the direction $`(X y, 0)`, which is jointly smooth
+in $`(y, g)` ({name}`CovariantDerivative.contMDiffAt_alongMap_apply_of_contMDiffAt`). Smoothness of
+integrals over a compact manifold of parameters ({name}`TauCeti.contMDiffAt_parametric_integral`)
+concludes. This is the argument of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.HaarAverage")}`TauCeti.LinearBundleAction.contMDiffAverageMetric`
+for fibre metrics, with the connection moved by the action in place of the metric.
 
 ## Main definitions
 
-* `TauCeti.LinearBundleAction.averageCovariantDerivative`: the Haar average `∇^G` of a connection.
+* {forward}`TauCeti.LinearBundleAction.averageCovariantDerivative`: the Haar average $`\nabla^G` of
+  a connection.
 
 ## Main results
 
-* `TauCeti.LinearBundleAction.continuous_mapCovariantDerivative_difference_apply`: the differences
-  `g • ∇ - ∇` depend continuously on `g`, so they can be integrated over a compact group.
-* `TauCeti.LinearBundleAction.integrable_mapCovariantDerivative_difference_apply`: hence they are
-  integrable for a finite measure.
-* `TauCeti.LinearBundleAction.averageCovariantDerivative_difference_apply`: `∇^G - ∇` is the
-  average of the differences `g • ∇ - ∇`.
-* `TauCeti.LinearBundleAction.averageCovariantDerivative_apply_eq_add`: `∇^G` is `∇` plus the
-  averaged differences, on every section.
-* `TauCeti.LinearBundleAction.averageCovariantDerivative_apply`: `∇^G` is the average of the moved
-  connections on differentiable sections.
-* `TauCeti.LinearBundleAction.averageCovariantDerivative_smul_section`: `∇^G` is invariant.
-* `TauCeti.LinearBundleAction.contMDiffCovariantDerivative_averageCovariantDerivative`: `∇^G` is
-  smooth.
-* `TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`: smooth invariant
-  connections exist.
+* {forward}`TauCeti.LinearBundleAction.continuous_mapCovariantDerivative_difference_apply`: the
+  differences $`g \cdot \nabla - \nabla` depend continuously on $`g`, so they can be integrated over
+  a compact group.
+* {forward}`TauCeti.LinearBundleAction.integrable_mapCovariantDerivative_difference_apply`: hence
+  they are integrable for a finite measure.
+* {forward}`TauCeti.LinearBundleAction.averageCovariantDerivative_difference_apply`:
+  $`\nabla^G - \nabla` is the average of the differences $`g \cdot \nabla - \nabla`.
+* {forward}`TauCeti.LinearBundleAction.averageCovariantDerivative_apply_eq_add`: $`\nabla^G` is
+  $`\nabla` plus the averaged differences, on every section.
+* {forward}`TauCeti.LinearBundleAction.averageCovariantDerivative_apply`: $`\nabla^G` is the average
+  of the moved connections on differentiable sections.
+* {forward}`TauCeti.LinearBundleAction.averageCovariantDerivative_smul_section`: $`\nabla^G` is
+  invariant.
+* {forward}`TauCeti.LinearBundleAction.contMDiffCovariantDerivative_averageCovariantDerivative`:
+  $`\nabla^G` is smooth.
+* {forward}`TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`: smooth
+  invariant connections exist.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §11 (invariant connections).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  §6 (`G`-invariant metrics and operators, obtained by averaging over a compact group).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  §6 ($`G`-invariant metrics and operators, obtained by averaging over a compact group).
 -/
 
 public section
@@ -123,9 +134,10 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimens
 include hΦ
 
 omit [FiniteDimensional ℝ EB] [IsManifold IB ∞ B] [T2Space B] in
-/-- **The moved connection as a covariant derivative along the action.** For a section `σ`
-differentiable at `y`, `(g • ∇) σ y v` is `Φ g y` applied to the covariant derivative, along the
-map `(y, g) ↦ g⁻¹ • y`, of the section `(y, g) ↦ (Φ g y)⁻¹ (σ y)` in the direction `(v, 0)`. -/
+/-- *The moved connection as a covariant derivative along the action.* For a section {lean}`σ`
+differentiable at {lean}`y`, $`(g \cdot \nabla) \sigma y v` is {lean}`Φ g y` applied to the
+covariant derivative, along the map $`(y, g) \mapsto g^{-1} \cdot y`, of the section
+$`(y, g) \mapsto (\Phi g y)^{-1} (\sigma y)` in the direction $`(v, 0)`. -/
 private theorem mapCovariantDerivative_apply_eq_alongMap (cov : CovariantDerivative IB F E) (g : G)
     {σ : ∀ x, E x} {y : B} (hσ : MDiffAt (T% σ) y) (v : TangentSpace IB y) :
     Φ.mapCovariantDerivative (Φ.mdifferentiable_symm_of_contMDiff hΦ (by simp)) g cov σ y v =
@@ -154,8 +166,9 @@ private theorem mapCovariantDerivative_apply_eq_alongMap (cov : CovariantDerivat
   exact congrArg (fun W ↦ cov.alongMap IB (fun z : B ↦ g⁻¹ • z) W y v) hfun.symm
 
 omit [FiniteDimensional ℝ EB] [IsManifold IB ∞ B] [T2Space B] in
-/-- The difference `g • ∇ - ∇` on a section differentiable at `y`, with the moved connection
-written as a covariant derivative along the action (`mapCovariantDerivative_apply_eq_alongMap`). -/
+/-- The difference $`g \cdot \nabla - \nabla` on a section differentiable at {lean}`y`, with the
+moved connection written as a covariant derivative along the action
+({name}`mapCovariantDerivative_apply_eq_alongMap`). -/
 private theorem difference_apply_eq_alongMap (cov : CovariantDerivative IB F E) (g : G)
     {σ : ∀ x, E x} {y : B} (hσ : MDiffAt (T% σ) y) (v : TangentSpace IB y) :
     (Φ.mapCovariantDerivative (Φ.mdifferentiable_symm_of_contMDiff hΦ (by simp)) g cov).difference
@@ -167,9 +180,9 @@ private theorem difference_apply_eq_alongMap (cov : CovariantDerivative IB F E) 
 
 omit [FiniteDimensional ℝ EB] [IsManifold IB ∞ B] [T2Space B]
   [ContMDiffVectorBundle ∞ F E IB] in
-/-- The difference `g • ∇ - ∇` at `y`, with the tangent space read as its model space `EB`. The
-tangent space has no norm of its own, so this is the form in which the differences are integrated
-over `G`. -/
+/-- The difference $`g \cdot \nabla - \nabla` at {lean}`y`, with the tangent space read as its model
+space {lean}`EB`. The tangent space has no norm of its own, so this is the form in which the
+differences are integrated over {lean}`G`. -/
 private def differenceEB [ContMDiffVectorBundle 1 F E IB] (cov : CovariantDerivative IB F E)
     (g : G) (y : B) : E y →L[ℝ] EB →L[ℝ] E y :=
   (Φ.mapCovariantDerivative (Φ.mdifferentiable_symm_of_contMDiff hΦ (by simp)) g cov).difference
@@ -177,7 +190,8 @@ private def differenceEB [ContMDiffVectorBundle 1 F E IB] (cov : CovariantDeriva
 
 omit [FiniteDimensional ℝ EB] [IsManifold IB ∞ B] [T2Space B]
   [ContMDiffVectorBundle ∞ F E IB] in
-/-- `differenceEB` evaluated on vectors is the difference `g • ∇ - ∇` evaluated on them. -/
+/-- {name}`differenceEB` evaluated on vectors is the difference $`g \cdot \nabla - \nabla` evaluated
+on them. -/
 private theorem differenceEB_apply [ContMDiffVectorBundle 1 F E IB]
     (cov : CovariantDerivative IB F E) (g : G) (y : B) (u : E y) (v : TangentSpace IB y) :
     Φ.differenceEB hΦ cov g y u v =
@@ -187,8 +201,8 @@ private theorem differenceEB_apply [ContMDiffVectorBundle 1 F E IB]
 
 omit [FiniteDimensional ℝ EB] [IsManifold IB ∞ B] [T2Space B]
   [ContMDiffVectorBundle ∞ F E IB] in
-/-- The averaged one-form `∫ (g • ∇ - ∇) dμ(g)` at `y`, the integral of `differenceEB` read back
-on the tangent space. -/
+/-- The averaged one-form $`\int (g \cdot \nabla - \nabla) \, d\mu(g)` at {lean}`y`, the integral of
+{name}`differenceEB` read back on the tangent space. -/
 private def averageOneForm [ContMDiffVectorBundle 1 F E IB]
     (cov : CovariantDerivative IB F E) [MeasurableSpace G] (μ : Measure G) (y : B) :
     E y →L[ℝ] TangentSpace IB y →L[ℝ] E y :=
@@ -197,11 +211,12 @@ private def averageOneForm [ContMDiffVectorBundle 1 F E IB]
 
 omit [FiniteDimensional ℝ EB] [IsManifold IB ∞ B] [T2Space B]
   [ContMDiffVectorBundle ∞ F E IB] in
-/-- **The Haar average of a connection.** For a smooth action `Φ` of a group `G`, a measure `μ` on
-`G` and a connection `∇` on `E`, the connection `∇ + ∫ (g • ∇ - ∇) dμ(g)`. When `G` is a compact
-Lie group, `∇` is smooth and `μ` is a probability measure, on sections differentiable at `y` it is
-the average `∫ (g • ∇) dμ(g)` of the moved connections
-(`TauCeti.LinearBundleAction.averageCovariantDerivative_apply`). -/
+/-- *The Haar average of a connection.* For a smooth action {lean}`Φ` of a group {lean}`G`, a
+measure {lean}`μ` on {lean}`G` and a connection $`\nabla` on {lean}`E`, the connection
+$`\nabla + \int (g \cdot \nabla - \nabla) \, d\mu(g)`. When {lean}`G` is a compact Lie group,
+$`\nabla` is smooth and {lean}`μ` is a probability measure, on sections differentiable at $`y` it is
+the average $`\int (g \cdot \nabla) \, d\mu(g)` of the moved connections
+({forward}`TauCeti.LinearBundleAction.averageCovariantDerivative_apply`). -/
 def averageCovariantDerivative [ContMDiffVectorBundle 1 F E IB]
     (cov : CovariantDerivative IB F E) [MeasurableSpace G] (μ : Measure G) :
     CovariantDerivative IB F E :=
@@ -209,10 +224,10 @@ def averageCovariantDerivative [ContMDiffVectorBundle 1 F E IB]
 
 variable [LieGroup IG ∞ G]
 
-/-- **Joint smoothness of the moved connections.** For a smooth connection, a section `σ` and a
-vector field `X` smooth at `x₀`, the vectors `(g • ∇) σ y (X y)`, written as the covariant
-derivatives along the action of `mapCovariantDerivative_apply_eq_alongMap`, depend smoothly on
-`(y, g)` near `(x₀, g₀)`. -/
+/-- *Joint smoothness of the moved connections.* For a smooth connection, a section {lean}`σ` and a
+vector field {lean}`X` smooth at {lean}`x₀`, the vectors $`(g \cdot \nabla) \sigma y (X y)`, written
+as the covariant derivatives along the action of {name}`mapCovariantDerivative_apply_eq_alongMap`,
+depend smoothly on $`(y, g)` near $`(x_0, g_0)`. -/
 private theorem contMDiffAt_apply_alongMap
     (cov : CovariantDerivative IB F E) [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     {σ : ∀ x, E x} {X : Π x : B, TangentSpace IB x} {x₀ : B} (g₀ : G)
@@ -247,9 +262,9 @@ private theorem contMDiffAt_apply_alongMap
 
 variable (cov : CovariantDerivative IB F E) [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
 
-/-- **The moved connections depend continuously on the group element.** For a smooth connection
-`∇`, the difference `g • ∇ - ∇`, evaluated at `y` on a vector `u` and a tangent vector `v`, depends
-continuously on `g`. -/
+/-- *The moved connections depend continuously on the group element.* For a smooth connection
+$`\nabla`, the difference $`g \cdot \nabla - \nabla`, evaluated at {lean}`y` on a vector {lean}`u`
+and a tangent vector {lean}`v`, depends continuously on $`g`. -/
 theorem continuous_mapCovariantDerivative_difference_apply (y : B) (u : E y)
     (v : TangentSpace IB y) :
     Continuous fun g : G ↦
@@ -271,9 +286,10 @@ theorem continuous_mapCovariantDerivative_difference_apply (y : B) (u : E y)
 
 variable [CompactSpace G] [MeasurableSpace G] [OpensMeasurableSpace G] (μ : Measure G)
 
-/-- **The moved connections are integrable in the group element.** For a smooth connection `∇` and
-a finite measure `μ` on a compact Lie group, the difference `g • ∇ - ∇`, evaluated at `y` on a
-vector `u` and a tangent vector `v`, is integrable in `g`. -/
+/-- *The moved connections are integrable in the group element.* For a smooth connection $`\nabla`
+and a finite measure {lean}`μ` on a compact Lie group, the difference $`g \cdot \nabla - \nabla`,
+evaluated at {lean}`y` on a vector {lean}`u` and a tangent vector {lean}`v`, is integrable in $`g`.
+-/
 theorem integrable_mapCovariantDerivative_difference_apply [IsFiniteMeasure μ] (y : B) (u : E y)
     (v : TangentSpace IB y) :
     Integrable (fun g : G ↦
@@ -282,8 +298,8 @@ theorem integrable_mapCovariantDerivative_difference_apply [IsFiniteMeasure μ] 
   (Φ.continuous_mapCovariantDerivative_difference_apply hΦ cov y u
     v).integrable_of_hasCompactSupport (.of_compactSpace _)
 
-/-- The averaged one-form `∫ (g • ∇ - ∇) dμ(g)` at `y`, evaluated on vectors, is the integral of
-the differences evaluated on them. -/
+/-- The averaged one-form $`\int (g \cdot \nabla - \nabla) \, d\mu(g)` at {lean}`y`, evaluated on
+vectors, is the integral of the differences evaluated on them. -/
 private theorem averageOneForm_apply [IsFiniteMeasure μ] (y : B) (u : E y)
     (v : TangentSpace IB y) :
     Φ.averageOneForm hΦ cov μ y u v =
@@ -306,9 +322,10 @@ private theorem averageOneForm_apply [IsFiniteMeasure μ] (y : B) (u : E y)
     ((hc.clm_apply continuous_const).integrable_of_hasCompactSupport (.of_compactSpace _)) v]
   simp only [differenceEB_apply]
 
-/-- **The Haar average is `∇` plus the averaged differences.** For a compact Lie group `G`, a
-smooth connection `∇` and a finite measure `μ`, on every section `σ`,
-`∇^G σ y v = ∇ σ y v + ∫ (g • ∇ - ∇) (σ y) v dμ(g)`. -/
+/-- *The Haar average is $`\nabla` plus the averaged differences.* For a compact Lie group
+{lean}`G`, a smooth connection $`\nabla` and a finite measure {lean}`μ`, on every section {lean}`σ`,
+$`\nabla^G \sigma y v = \nabla \sigma y v + \int (g \cdot \nabla - \nabla) (\sigma y) v \, d\mu(g)`.
+-/
 theorem averageCovariantDerivative_apply_eq_add [IsFiniteMeasure μ] (σ : ∀ x, E x) (y : B)
     (v : TangentSpace IB y) :
     Φ.averageCovariantDerivative hΦ cov μ σ y v = cov σ y v +
@@ -317,9 +334,9 @@ theorem averageCovariantDerivative_apply_eq_add [IsFiniteMeasure μ] (σ : ∀ x
   rw [averageCovariantDerivative, CovariantDerivative.addOneForm_apply,
     add_apply, averageOneForm_apply]
 
-/-- **The difference of the Haar average from `∇` is the average of the differences.** For a
-compact Lie group `G`, a smooth connection `∇` and a finite measure `μ`,
-`(∇^G - ∇) u v = ∫ (g • ∇ - ∇) u v dμ(g)`. -/
+/-- *The difference of the Haar average from $`\nabla` is the average of the differences.* For a
+compact Lie group {lean}`G`, a smooth connection $`\nabla` and a finite measure {lean}`μ`,
+$`(\nabla^G - \nabla) u v = \int (g \cdot \nabla - \nabla) u v \, d\mu(g)`. -/
 theorem averageCovariantDerivative_difference_apply [IsFiniteMeasure μ] (y : B) (u : E y)
     (v : TangentSpace IB y) :
     (Φ.averageCovariantDerivative hΦ cov μ).difference cov y u v =
@@ -332,7 +349,9 @@ theorem averageCovariantDerivative_difference_apply [IsFiniteMeasure μ] (y : B)
 omit [FiniteDimensional ℝ EB] [IsManifold IB ∞ B] [T2Space B] [LieGroup IG ∞ G]
   [CovariantDerivative.ContMDiffCovariantDerivative cov ∞] [CompactSpace G] [MeasurableSpace G]
   [OpensMeasurableSpace G] in
-/-- The moved connections, on a section differentiable at `y`, are `∇` plus the differences. -/
+/-- The moved connections, on a section differentiable at {lean}`y`, are $`\nabla` plus the
+differences.
+-/
 private theorem mapCovariantDerivative_apply_eq_add (g : G) {σ : ∀ x, E x} {y : B}
     (hσ : MDiffAt (T% σ) y) (v : TangentSpace IB y) :
     Φ.mapCovariantDerivative (Φ.mdifferentiable_symm_of_contMDiff hΦ (by simp)) g cov σ y v =
@@ -342,9 +361,9 @@ private theorem mapCovariantDerivative_apply_eq_add (g : G) {σ : ∀ x, E x} {y
   rw [CovariantDerivative.difference_apply _ _ hσ]
   simp
 
-/-- **The Haar average is the average of the moved connections.** For a compact Lie group `G`, a
-smooth connection `∇` and a probability measure `μ`, on a section `σ` differentiable at `y`,
-`∇^G σ y = ∫ (g • ∇) σ y dμ(g)`. -/
+/-- *The Haar average is the average of the moved connections.* For a compact Lie group {lean}`G`, a
+smooth connection $`\nabla` and a probability measure {lean}`μ`, on a section {lean}`σ`
+differentiable at {lean}`y`, $`\nabla^G \sigma y = \int (g \cdot \nabla) \sigma y \, d\mu(g)`. -/
 theorem averageCovariantDerivative_apply [IsProbabilityMeasure μ] {σ : ∀ x, E x} {y : B}
     (hσ : MDiffAt (T% σ) y) (v : TangentSpace IB y) :
     Φ.averageCovariantDerivative hΦ cov μ σ y v =
@@ -357,9 +376,11 @@ theorem averageCovariantDerivative_apply [IsProbabilityMeasure μ] {σ : ∀ x, 
     (Φ.integrable_mapCovariantDerivative_difference_apply hΦ cov μ y (σ y) v), integral_const,
     probReal_univ, one_smul]
 
-/-- **The Haar average is invariant.** For a compact Lie group `G`, a smooth connection `∇` and a
-left-invariant probability measure `μ`, the Haar average `∇^G` commutes with the action: on a
-section `σ` differentiable at `g⁻¹ • y`, `∇^G (g • σ) y = Φ g y ∘ ∇^G σ (g⁻¹ • y) ∘ d(g⁻¹ •)_y`. -/
+/-- *The Haar average is invariant.* For a compact Lie group {lean}`G`, a smooth connection
+$`\nabla` and a left-invariant probability measure {lean}`μ`, the Haar average $`\nabla^G` commutes
+with the action: on a section {lean}`σ` differentiable at $`g^{-1} \cdot y`,
+$`\nabla^G (g \cdot \sigma) y = \Phi g y \circ \nabla^G \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`.
+-/
 theorem averageCovariantDerivative_smul_section [IsProbabilityMeasure μ] [MeasurableMul G]
     [μ.IsMulLeftInvariant] (g : G)
     {σ : ∀ x, E x} {y : B} (hσ : MDiffAt (T% σ) (g⁻¹ • y)) :
@@ -384,9 +405,10 @@ theorem averageCovariantDerivative_smul_section [IsProbabilityMeasure μ] [Measu
     (fun k ↦ Φ.mapCovariantDerivative hΦ' k cov (fun z ↦ Φ g z (σ (g⁻¹ • z))) y v) g).symm
 
 omit [CompactSpace G] [MeasurableSpace G] [OpensMeasurableSpace G] in
-/-- **Joint smoothness of the differences.** Let `σ` and `X` be the sections with constant
-coordinates `w` and `v` in the trivializations of `E` and `TB` at `x₀`. The coordinates of
-`(g • ∇ - ∇) (σ y) (X y)` in the trivialization at `x₀` are smooth in `(y, g)` near `(x₀, g₀)`. -/
+/-- *Joint smoothness of the differences.* Let $`\sigma` and $`X` be the sections with constant
+coordinates {lean}`w` and {lean}`v` in the trivializations of {lean}`E` and $`TB` at {lean}`x₀`. The
+coordinates of $`(g \cdot \nabla - \nabla) (\sigma y) (X y)` in the trivialization at {lean}`x₀` are
+smooth in $`(y, g)` near $`(x_0, g_0)`. -/
 private theorem contMDiffAt_trivializationAt_difference (x₀ : B) (g₀ : G) (w : F) (v : EB) :
     ContMDiffAt (IB.prod IG) 𝓘(ℝ, F) ∞ (Function.uncurry fun (y : B) (g : G) ↦
       (trivializationAt F E x₀ ⟨y,
@@ -425,8 +447,9 @@ private theorem contMDiffAt_trivializationAt_difference (x₀ : B) (g₀ : G) (w
   rw [Φ.difference_apply_eq_alongMap hΦ cov g hσy (X y)]
   simp only [← e.continuousLinearMapAt_apply_of_mem (R := ℝ) hy, map_sub]
 
-/-- In the trivializations at `x₀`, the averaged one-form evaluated on the sections with constant
-coordinates `w` and `v` is the integral of the coordinates of the differences. -/
+/-- In the trivializations at {lean}`x₀`, the averaged one-form evaluated on the sections with
+constant coordinates {lean}`w` and {lean}`v` is the integral of the coordinates of the differences.
+-/
 private theorem trivializationAt_averageOneForm_apply [IsFiniteMeasure μ] (x₀ : B) {y : B}
     (hy : y ∈ (trivializationAt F E x₀).baseSet)
     (hyT : y ∈ (trivializationAt EB (TangentSpace IB) x₀).baseSet) (w : F) (v : EB) :
@@ -444,8 +467,10 @@ private theorem trivializationAt_averageOneForm_apply [IsFiniteMeasure μ] (x₀
   simp only [e.coe_continuousLinearEquivAt_eq (R := ℝ) hy,
     e.continuousLinearMapAt_apply_of_mem (R := ℝ) hy]
 
-/-- **The Haar average of a smooth connection is smooth.** For a compact Hausdorff Lie group `G`,
-a smooth connection `∇` and a finite measure `μ`, the Haar average `∇^G` is smooth. -/
+/-- *The Haar average of a smooth connection is smooth.* For a compact Hausdorff Lie group
+{lean}`G`, a smooth connection $`\nabla` and a finite measure {lean}`μ`, the Haar average
+$`\nabla^G` is smooth.
+-/
 theorem contMDiffCovariantDerivative_averageCovariantDerivative [T2Space G] [IsFiniteMeasure μ] :
     CovariantDerivative.ContMDiffCovariantDerivative
       (Φ.averageCovariantDerivative hΦ cov μ) ∞ := by
@@ -465,12 +490,13 @@ theorem contMDiffCovariantDerivative_averageCovariantDerivative [T2Space G] [IsF
 
 end LinearBundleAction
 
-/-- **Smooth invariant connections exist.** A smooth linear action of a compact Lie group `G` on a
-smooth real vector bundle of finite rank, over a σ-compact Hausdorff manifold modelled on a
-finite-dimensional space, preserves some smooth connection `∇`: for every `g` and every section `σ`
-differentiable at `g⁻¹ • y`, `∇ (g • σ) y = Φ g y ∘ ∇ σ (g⁻¹ • y) ∘ d(g⁻¹ •)_y`. It is the Haar
-average of any smooth connection. The fibres need not carry norms: they may be any topological
-vector spaces making `E` a vector bundle, such as subspaces of tangent spaces. -/
+/-- *Smooth invariant connections exist.* A smooth linear action of a compact Lie group {lean}`G` on
+a smooth real vector bundle of finite rank, over a σ-compact Hausdorff manifold modelled on a
+finite-dimensional space, preserves some smooth connection $`\nabla`: for every $`g` and every
+section $`\sigma` differentiable at $`g^{-1} \cdot y`,
+$`\nabla (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`.
+It is the Haar average of any smooth connection. The fibres need not carry norms: they may be any
+topological vector spaces making {lean}`E` a vector bundle, such as subspaces of tangent spaces. -/
 theorem LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section
     {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
     {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB}

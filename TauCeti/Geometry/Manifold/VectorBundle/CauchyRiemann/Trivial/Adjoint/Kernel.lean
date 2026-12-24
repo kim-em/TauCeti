@@ -15,14 +15,16 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ExteriorDeriva
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis
 
+set_option doc.verso true
+
 /-!
 # The adjoint kernel of the Cauchy–Riemann operator on a trivial line
 
 The Levi-Civita connection on a Hermitian surface preserves its almost complex structure.
-Consequently the covariant derivative of a `(0,1)`-form is still complex antilinear in its
-form slot. In a basis `(u, iu)` its metric trace is zero exactly when it is symmetric,
+Consequently the covariant derivative of a $`(0,1)`-form is still complex antilinear in its
+form slot. In a basis $`(u, iu)` its metric trace is zero exactly when it is symmetric,
 which is equivalent to closedness. Thus the adjoint kernel on the trivial complex line
-consists of the antiholomorphic `(0,1)`-forms.
+consists of the antiholomorphic $`(0,1)`-forms.
 -/
 
 public noncomputable section
@@ -46,7 +48,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (hη01 : ∀ x, j.IsZeroOneForm (V := Trivial M ℂ) (η x))
 
 include hdim hJ hη01 in
-/-- For a flat fibre connection, the covariant derivative of a `(0,1)`-form remains
+/-- For a flat fibre connection, the covariant derivative of a $`(0,1)`-form remains
 complex antilinear in the form slot on a Hermitian surface. -/
 private theorem hom_trivial_apply_almostComplex {x : M}
     (hη : MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℂ))
@@ -82,8 +84,8 @@ private theorem hom_trivial_apply_almostComplex {x : M}
     smul_apply, smul_sub]
 
 include hdim hJ hη01 in
-/-- A complex-valued `(0,1)`-form on a Hermitian surface, differentiable at `x`, lies in the
-kernel of the adjoint of `∂bar` at `x` exactly when it is closed at `x`. -/
+/-- A complex-valued $`(0,1)`-form on a Hermitian surface, differentiable at {lean}`x`, lies in the
+kernel of the adjoint of $`\bar\partial` at {lean}`x` exactly when it is closed at {lean}`x`. -/
 theorem formalAdjoint_dbarFunction_eq_zero_iff_mextDeriv_eq_zero {x : M}
     (hη : MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℂ))
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] ℂ) (E := fun z ↦ TangentSpace I z →L[ℝ] ℂ)
@@ -149,7 +151,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ) ∞ ℂ (fun x : X ↦ TangentSpace 𝓘(ℝ, ℂ) x)]
 
 /-- For a Hermitian metric on a Riemann surface, the smooth kernel of the formal adjoint of the
-Cauchy–Riemann operator on complex functions consists of the antiholomorphic `(0,1)`-forms. -/
+Cauchy–Riemann operator on complex functions consists of the antiholomorphic $`(0,1)`-forms. -/
 theorem kerFormalAdjoint_dbarFunction_eq_antiholomorphicZeroOneForms
     (hJ : ∀ x (u v : TangentSpace 𝓘(ℝ, ℂ) x),
       ⟪ofComplexManifold ℂ X x u, ofComplexManifold ℂ X x v⟫ = ⟪u, v⟫) :

@@ -12,71 +12,80 @@ import TauCeti.Analysis.Complex.StripEnd
 import TauCeti.Data.Sym.Pair
 import TauCeti.Topology.JordanCurve.Separation
 import TauCeti.Topology.Maps.Proper.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The holomorphic disc in the symmetric square of `ℂ` with a Jordan rectangle as domain
+# The holomorphic disc in the symmetric square of $`\mathbb{C}` with a Jordan rectangle as domain
 
-Let `Ω` be a bounded domain of `ℂ` whose frontier is a Jordan curve, with four distinct frontier
-points `x₁`, `y₁`, `x₂`, `y₂` in cyclic order, so that `Ω` is a *rectangle* with these corners. In
-Heegaard Floer homology such a rectangle, with two sides on `α`-curves and two on `β`-curves, is
-the domain of a holomorphic disc in the symmetric square `Sym²(Σ)` from the generator
-`{x₁, x₂}` to the generator `{y₁, y₂}`, counted by the differential of the hat complex of a nice
-diagram. In the local model `Σ = ℂ`, this file constructs that disc: a map from the closed strip
-`0 ≤ Im z ≤ 1` to `Sym² ℂ`, holomorphic inside, with its asymptotics at the ends of the strip and
-its boundary on the tori of the curves.
+Let $`\Omega` be a bounded domain of $`\mathbb{C}` whose frontier is a Jordan curve, with four
+distinct frontier points $`x_1`, $`y_1`, $`x_2`, $`y_2` in cyclic order, so that $`\Omega` is a
+_rectangle_ with these corners. In Heegaard Floer homology such a rectangle, with two sides on
+$`\alpha`-curves and two on $`\beta`-curves, is the domain of a holomorphic disc in the symmetric
+square $`\operatorname{Sym}^2(\Sigma)` from the generator $`\{x_1, x_2\}` to the generator
+$`\{y_1, y_2\}`, counted by the differential of the hat complex of a nice diagram. In the local
+model $`\Sigma = \mathbb{C}`, this file constructs that disc: a map from the closed strip
+$`0 \le \operatorname{Im} z \le 1` to $`\operatorname{Sym}^2 \mathbb{C}`, holomorphic inside, with
+its asymptotics at the ends of the strip and its boundary on the tori of the curves.
 
 The construction is Lipshitz's passage from the cylindrical to the symmetric-product formulation.
-The conformal double cover `u : Ω → {0 < Im z < 1}` of the strip by the rectangle
-(`TauCeti.exists_mapsTo_strip_ncard_inter_preimage_of_isJordanCurve_frontier`), branched at one
-point `b`, is a proper map of the open sets, because it sends the frontier of `Ω` to the boundary
-lines of the strip and the corners to its ends
-(`TauCeti.isProperMap_restrict_of_mapsTo_frontier`). Its degree is two
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_eq_of_preimage_eq_singleton_of_isProperMap`):
-the fibre over `u b` is `{b}`, and near `b` the nearby fibres consist of two unramified points. The
-unordered fibre `z ↦ u⁻¹(z)` is then a holomorphic map from the strip to `Sym² ℂ`
-(`TauCeti.exists_contMDiffOn_sym_mem_iff`, built on
-`TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym`). Over each point of a boundary line the
-closure of `Ω` away from the corners has exactly two points, one on a side ending at `x₁` and one
-on a side ending at `x₂`, so the unordered fibres extend to the closed strip, continuously
-(`TauCeti.continuousOn_of_mem_iff_of_nodup`), and converge at the ends of the closed strip to the
-pairs of corners (`TauCeti.tendsto_comap_re_atBot_of_mem_iff` and
-`TauCeti.tendsto_comap_re_atTop_of_mem_iff`). When the sides of the rectangle lie on two pairs of
-disjoint closed sets `Tα` and `Tβ`, such as two `α`-curves and two `β`-curves, the two points over
-a boundary line lie one on each member of the pair carrying the sides sent to that line, so the
-boundary lines are mapped to the tori `Sym.pi Tα` and `Sym.pi Tβ`.
+The conformal double cover $`u : \Omega \to \{0 < \operatorname{Im} z < 1\}` of the strip by the
+rectangle ({name}`TauCeti.exists_mapsTo_strip_ncard_inter_preimage_of_isJordanCurve_frontier`),
+branched at one point $`b`, is a proper map of the open sets, because it sends the frontier of
+$`\Omega` to the boundary lines of the strip and the corners to its ends
+({name}`TauCeti.isProperMap_restrict_of_mapsTo_frontier`). Its degree is two
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Branch.TotallyRamified")}`TauCeti.RiemannSurface.FiniteHolomorphicMap.degree_eq_of_preimage_eq_singleton_of_isProperMap`):
+the fibre over $`u(b)` is $`\{b\}`, and near $`b` the nearby fibres consist of two unramified
+points. The unordered fibre $`z \mapsto u^{-1}(z)` is then a holomorphic map from the strip to
+$`\operatorname{Sym}^2 \mathbb{C}` ({name}`TauCeti.exists_contMDiffOn_sym_mem_iff`, built on
+{name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym`). Over each point of a boundary line
+the closure of $`\Omega` away from the corners has exactly two points, one on a side ending at
+$`x_1` and one on a side ending at $`x_2`, so the unordered fibres extend to the closed strip,
+continuously ({name}`TauCeti.continuousOn_of_mem_iff_of_nodup`), and converge at the ends of the
+closed strip to the pairs of corners ({name}`TauCeti.tendsto_comap_re_atBot_of_mem_iff` and
+{name}`TauCeti.tendsto_comap_re_atTop_of_mem_iff`). When the sides of the rectangle lie on two pairs
+of disjoint closed sets $`T_{\alpha}` and $`T_{\beta}`, such as two $`\alpha`-curves and two
+$`\beta`-curves, the two points over a boundary line lie one on each member of the pair carrying the
+sides sent to that line, so the boundary lines are mapped to the tori {name}`Sym.pi` $`T_{\alpha}`
+and {name}`Sym.pi` $`T_{\beta}`.
 
 ## Main results
 
-* `TauCeti.exists_contMDiffOn_sym_two_of_mapsTo_strip`: for a holomorphic double cover `u` of the
-  strip `0 < Im z < 1` by a bounded open set `Ω`, branched at one point `b`, sending the frontier
-  away from four corners to the boundary lines of the strip, with two points of the closure of `Ω`
-  away from the corners over each point of these lines, and the corners `x₁`, `x₂` and `y₁`, `y₂`
-  to its two ends, there is a map `v` from the closed strip to `Sym² ℂ`, holomorphic on the open
-  strip for its elementary-symmetric complex structure and continuous on the closed strip, with
-  `v z` the fibre of `u` over `z` in the closure of `Ω` away from the corners, such that these
-  points over a compact set form a compact set, `v z` tends to `{x₁, x₂}` as `Re z → -∞` and to
-  `{y₁, y₂}` as `Re z → ∞`, and `v` meets the diagonal of `Sym² ℂ` only at `u b`, where it is the
-  double point `{b, b}`.
-* `TauCeti.exists_contMDiffOn_sym_two_of_isJordanCurve_frontier`: for a Jordan rectangle `Ω`, the
-  conformal double cover `u` of the strip by `Ω` and such a map `v`.
-* `TauCeti.exists_contMDiffOn_sym_two_mapsTo_symPi_of_isJordanCurve_frontier`: when the sides of
-  the rectangle lie alternately on closed sets `A` and `B`, those on `A` covered by disjoint closed
-  sets `Tα 0 ∋ x₁` and `Tα 1 ∋ x₂` and those on `B` by `Tβ 0 ∋ x₁` and `Tβ 1 ∋ x₂`, such a map `v`
-  sending one boundary line of the strip into `Sym.pi Tα` and the other into `Sym.pi Tβ`.
+* {forward}`TauCeti.exists_contMDiffOn_sym_two_of_mapsTo_strip`: for a holomorphic double cover $`u`
+  of the strip $`0 < \operatorname{Im} z < 1` by a bounded open set $`\Omega`, branched at one point
+  $`b`, sending the frontier away from four corners to the boundary lines of the strip, with two
+  points of the closure of $`\Omega` away from the corners over each point of these lines, and the
+  corners $`x_1`, $`x_2` and $`y_1`, $`y_2` to its two ends, there is a map $`v` from the closed
+  strip to $`\operatorname{Sym}^2 \mathbb{C}`, holomorphic on the open strip for its
+  elementary-symmetric complex structure and continuous on the closed strip, with $`v(z)` the fibre
+  of $`u` over $`z` in the closure of $`\Omega` away from the corners, such that these points over a
+  compact set form a compact set, $`v(z)` tends to $`\{x_1, x_2\}` as
+  $`\operatorname{Re} z \to -\infty` and to $`\{y_1, y_2\}` as $`\operatorname{Re} z \to \infty`,
+  and $`v` meets the diagonal of $`\operatorname{Sym}^2 \mathbb{C}` only at $`u(b)`, where it is the
+  double point $`\{b, b\}`.
+* {forward}`TauCeti.exists_contMDiffOn_sym_two_of_isJordanCurve_frontier`: for a Jordan rectangle
+  $`\Omega`, the conformal double cover $`u` of the strip by $`\Omega` and such a map $`v`.
+* {forward}`TauCeti.exists_contMDiffOn_sym_two_mapsTo_symPi_of_isJordanCurve_frontier`: when the
+  sides of the rectangle lie alternately on closed sets $`A` and $`B`, those on $`A` covered by
+  disjoint closed sets $`T_{\alpha}(0) \ni x_1` and $`T_{\alpha}(1) \ni x_2` and those on $`B` by
+  $`T_{\beta}(0) \ni x_1` and $`T_{\beta}(1) \ni x_2`, such a map $`v` sending one boundary line of
+  the strip into {name}`Sym.pi` $`T_{\alpha}` and the other into {name}`Sym.pi` $`T_{\beta}`.
 
-Which two sides of the rectangle carry the two boundary lines of the strip is settled for the
-double cover `u` in `TauCeti.exists_mapsTo_frontier_diff_setOf_im_eq_of_isJordanCurve_frontier`.
-The double cover `u` is unique up to translation among strip maps of `Ω` with the same side
-labelling and the same negative corner (`TauCeti.exists_eqOn_add_of_mapsTo_frontier_diff`). The
-uniqueness of `v` up to translation among all holomorphic discs of its class is not addressed here.
+Which two sides of the rectangle carry the two boundary lines of the strip is settled for the double
+cover $`u` in {name}`TauCeti.exists_mapsTo_frontier_diff_setOf_im_eq_of_isJordanCurve_frontier`. The
+double cover $`u` is unique up to translation among strip maps of $`\Omega` with the same side
+labelling and the same negative corner ({name}`TauCeti.exists_eqOn_add_of_mapsTo_frontier_diff`).
+The uniqueness of $`v` up to translation among all holomorphic discs of its class is not addressed
+here.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
   three-manifolds*, Ann. of Math. 159 (2004), 1027--1158.
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. 10 (2006),
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. 10 (2006),
   955--1097, §13.
-* S. Sarkar and J. Wang, *An algorithmic way to compute Heegaard Floer homologies*, Ann. of Math.
+* S. Sarkar and J. Wang, _An algorithmic way to compute Heegaard Floer homologies_, Ann. of Math.
   171 (2010), 1213--1236.
 -/
 
@@ -88,9 +97,9 @@ open scoped Manifold ContDiff ComplexConjugate
 
 namespace TauCeti
 
-/-- The corners of `Ω` are frontier points, so they avoid the open set `Ω`. A map sending the rest
-of the frontier to the boundary lines of the strip sends it outside the open strip, and a map whose
-real part tends to `±∞` at the corners tends to infinity there. -/
+/-- The corners of {lean}`Ω` are frontier points, so they avoid the open set {lean}`Ω`. A map
+sending the rest of the frontier to the boundary lines of the strip sends it outside the open strip,
+and a map whose real part tends to $`\pm\infty` at the corners tends to infinity there. -/
 private theorem disjoint_and_mapsTo_compl_and_tendsto_cocompact {Ω : Set ℂ} (hΩo : IsOpen Ω)
     {x₁ y₁ x₂ y₂ : ℂ} (hx₁ : x₁ ∈ frontier Ω) (hx₂ : x₂ ∈ frontier Ω) (hy₁ : y₁ ∈ frontier Ω)
     (hy₂ : y₂ ∈ frontier Ω) {u : ℂ → ℂ}
@@ -117,8 +126,9 @@ private theorem disjoint_and_mapsTo_compl_and_tendsto_cocompact {Ω : Set ℂ} (
       hy₁u.mono_right (hcoc _ atTop_le_cocompact), hx₂u.mono_right (hcoc _ atBot_le_cocompact),
       hy₂u.mono_right (hcoc _ atTop_le_cocompact)]
 
-/-- The holomorphic map to `Sym² ℂ` on the open strip given by the unordered fibres of the double
-cover `u`, with its double point at `u b` and distinct points elsewhere. -/
+/-- The holomorphic map to $`\operatorname{Sym}^2 \mathbb{C}` on the open strip given by the
+unordered fibres of the double cover {lean}`u`, with its double point at {lean}`u b` and distinct
+points elsewhere. -/
 private theorem exists_contMDiffOn_sym_two_mem_iff {Ω : Set ℂ} (hΩo : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) {x₁ y₁ x₂ y₂ : ℂ} (hx₁ : x₁ ∈ frontier Ω)
     (hx₂ : x₂ ∈ frontier Ω) (hy₁ : y₁ ∈ frontier Ω) (hy₂ : y₂ ∈ frontier Ω) {u : ℂ → ℂ}
@@ -164,10 +174,11 @@ private theorem exists_contMDiffOn_sym_two_mem_iff {Ω : Set ℂ} (hΩo : IsOpen
     ext w
     simp [hvu z hz]
 
-/-- Over the boundary lines of the strip, where the points of `closure Ω \ C` over each point form
-a pair, the unordered fibres of `u` extend a map `v` given on the open strip by the fibres of `u` on
-`Ω`: the extension takes as values the fibres of `u` on `closure Ω \ C` over the whole closed strip,
-and these are pairs of distinct points over the boundary lines. -/
+/-- Over the boundary lines of the strip, where the points of {lean}`closure Ω \ C` over each point
+form a pair, the unordered fibres of {lean}`u` extend a map {lean}`v` given on the open strip by the
+fibres of {lean}`u` on {lean}`Ω`: the extension takes as values the fibres of {lean}`u` on
+{lean}`closure Ω \ C` over the whole closed strip, and these are pairs of distinct points over the
+boundary lines. -/
 private theorem exists_eqOn_mem_iff_of_eq_pair {Ω C : Set ℂ} (hΩo : IsOpen Ω)
     (hΩC : Disjoint Ω C) {u : ℂ → ℂ} (hfrS : MapsTo u (frontier Ω \ C) {z | z.im ∈ Ioo 0 1}ᶜ)
     (hbd : ∀ ζ : ℂ, ζ.im = 0 ∨ ζ.im = 1 → ∃ w₁ w₂ : ℂ, w₁ ≠ w₂ ∧
@@ -204,23 +215,28 @@ private theorem exists_eqOn_mem_iff_of_eq_pair {Ω C : Set ℂ} (hΩo : IsOpen �
   · simp only [ite_eq_right (im_mem_Icc_sdiff_Ioo_iff.2 hz).2]
     exact (hP z hz).1
 
-/-- **The holomorphic map to `Sym² ℂ` given by a double cover of the strip.** Let `Ω` be a bounded
-open set with frontier points `x₁ ≠ x₂` and `y₁ ≠ y₂`, and let `u` be a holomorphic map from `Ω` to
-the strip `0 < Im z < 1`, continuous on the closure of `Ω` away from these four points, sending the
-rest of the frontier to the boundary lines of the strip, with `Re u → -∞` at `x₁` and `x₂` and
-`Re u → ∞` at `y₁` and `y₂`, whose fibres in `Ω` are pairs except for the single point `b`, and
-whose fibres over the boundary lines in the closure of `Ω` away from the four points are pairs.
-There is a map `v` from the closed strip `0 ≤ Im z ≤ 1` to the symmetric square `Sym² ℂ`,
+/-- *The holomorphic map to $`\operatorname{Sym}^2 \mathbb{C}` given by a double cover of the
+strip.* Let {lean}`Ω` be a bounded open set with frontier points $`x_1 \ne x_2` and $`y_1 \ne y_2`,
+and let {lean}`u` be a holomorphic map from {lean}`Ω` to the strip $`0 < \operatorname{Im} z < 1`,
+continuous on the closure of {lean}`Ω` away from these four points, sending the rest of the frontier
+to the boundary lines of the strip, with $`\operatorname{Re} u \to -\infty` at {lean}`x₁` and
+{lean}`x₂` and $`\operatorname{Re} u \to \infty` at {lean}`y₁` and {lean}`y₂`, whose fibres in
+{lean}`Ω` are pairs except for the single point {lean}`b`, and whose fibres over the boundary lines
+in the closure of {lean}`Ω` away from the four points are pairs. There is a map $`v` from the closed
+strip $`0 \le \operatorname{Im} z \le 1` to the symmetric square $`\operatorname{Sym}^2 \mathbb{C}`,
 holomorphic on the open strip for its elementary-symmetric complex structure and continuous on the
 closed strip, such that
 
-* `v z` is the fibre of `u` over `z` in the closure of `Ω` away from the four points;
-* the points of the closure of `Ω` away from the four points over a compact set form a compact set;
-* `v z` tends to `{x₁, x₂}` as `Re z → -∞` and to `{y₁, y₂}` as `Re z → ∞`;
-* `v` meets the diagonal of `Sym² ℂ` only at `u b`, where its value is the double point `{b, b}`.
+* $`v(z)` is the fibre of {lean}`u` over $`z` in the closure of {lean}`Ω` away from the four points;
+* the points of the closure of {lean}`Ω` away from the four points over a compact set form a compact
+  set;
+* $`v(z)` tends to $`\{x_1, x_2\}` as $`\operatorname{Re} z \to -\infty` and to $`\{y_1, y_2\}` as
+  $`\operatorname{Re} z \to \infty`;
+* $`v` meets the diagonal of $`\operatorname{Sym}^2 \mathbb{C}` only at {lean}`u b`, where its value
+  is the double point $`\{b, b\}`.
 
 The conformal double cover of the strip by a Jordan rectangle has these properties
-(`TauCeti.exists_mapsTo_strip_ncard_inter_preimage_of_isJordanCurve_frontier`). -/
+({name}`TauCeti.exists_mapsTo_strip_ncard_inter_preimage_of_isJordanCurve_frontier`). -/
 theorem exists_contMDiffOn_sym_two_of_mapsTo_strip {Ω : Set ℂ} (hΩo : IsOpen Ω)
     (hΩb : Bornology.IsBounded Ω) {x₁ y₁ x₂ y₂ : ℂ} (hx₁ : x₁ ∈ frontier Ω)
     (hx₂ : x₂ ∈ frontier Ω) (hy₁ : y₁ ∈ frontier Ω) (hy₂ : y₂ ∈ frontier Ω) (hx : x₁ ≠ x₂)
@@ -286,24 +302,29 @@ theorem exists_contMDiffOn_sym_two_of_mapsTo_strip {Ω : Set ℂ} (hΩo : IsOpen
     exact hv₀nd z hzS hzb
   · exact hvnd z (im_mem_Icc_sdiff_Ioo_iff.1 ⟨hz, hzS⟩)
 
-/-- **The holomorphic map to `Sym² ℂ` with a Jordan rectangle as domain.** Let `Ω` be a bounded
-domain whose frontier is a Jordan curve, with frontier points `x₁`, `y₁`, `x₂`, `y₂` in cyclic
-order: `x₁` and `x₂` separate `y₁` from `y₂` on the frontier. The conformal double cover `u` of the
-strip `0 < Im z < 1` by `Ω`, with the properties of
-`TauCeti.exists_mapsTo_strip_ncard_inter_preimage_of_isJordanCurve_frontier`, has a branch point
-`b`, and its unordered fibres form a map `v` from the closed strip `0 ≤ Im z ≤ 1` to the symmetric
-square `Sym² ℂ`, holomorphic on the open strip for its elementary-symmetric complex structure and
-continuous on the closed strip, such that
+/-- *The holomorphic map to $`\operatorname{Sym}^2 \mathbb{C}` with a Jordan rectangle as domain.*
+Let {lean}`Ω` be a bounded domain whose frontier is a Jordan curve, with frontier points {lean}`x₁`,
+{lean}`y₁`, {lean}`x₂`, {lean}`y₂` in cyclic order: {lean}`x₁` and {lean}`x₂` separate {lean}`y₁`
+from {lean}`y₂` on the frontier. The conformal double cover $`u` of the strip
+$`0 < \operatorname{Im} z < 1` by {lean}`Ω`, with the properties of
+{name}`TauCeti.exists_mapsTo_strip_ncard_inter_preimage_of_isJordanCurve_frontier`, has a branch
+point $`b`, and its unordered fibres form a map $`v` from the closed strip
+$`0 \le \operatorname{Im} z \le 1` to the symmetric square $`\operatorname{Sym}^2 \mathbb{C}`,
+holomorphic on the open strip for its elementary-symmetric complex structure and continuous on the
+closed strip, such that
 
-* `v z` is the fibre of `u` over `z` in the closure of `Ω` away from the corners, so every such
-  point lies in `v z` for exactly one `z`;
-* the points of the closure of `Ω` away from the corners over a compact set form a compact set;
-* `v z` tends to `{x₁, x₂}` as `Re z → -∞` and to `{y₁, y₂}` as `Re z → ∞`;
-* `v` meets the diagonal of `Sym² ℂ` only at `u b`, where it is the double point `{b, b}`.
+* $`v(z)` is the fibre of $`u` over $`z` in the closure of {lean}`Ω` away from the corners, so every
+  such point lies in $`v(z)` for exactly one $`z`;
+* the points of the closure of {lean}`Ω` away from the corners over a compact set form a compact
+  set;
+* $`v(z)` tends to $`\{x_1, x_2\}` as $`\operatorname{Re} z \to -\infty` and to $`\{y_1, y_2\}` as
+  $`\operatorname{Re} z \to \infty`;
+* $`v` meets the diagonal of $`\operatorname{Sym}^2 \mathbb{C}` only at $`u(b)`, where it is the
+  double point $`\{b, b\}`.
 
-This is the holomorphic disc in `Sym² ℂ` with the rectangle `Ω` as domain. Its boundary lies on the
-products of the curves through the sides of the rectangle
-(`TauCeti.exists_contMDiffOn_sym_two_mapsTo_symPi_of_isJordanCurve_frontier`). -/
+This is the holomorphic disc in $`\operatorname{Sym}^2 \mathbb{C}` with the rectangle {lean}`Ω` as
+domain. Its boundary lies on the products of the curves through the sides of the rectangle
+({forward}`TauCeti.exists_contMDiffOn_sym_two_mapsTo_symPi_of_isJordanCurve_frontier`). -/
 theorem exists_contMDiffOn_sym_two_of_isJordanCurve_frontier {Ω : Set ℂ} (hΩo : IsOpen Ω)
     (hΩc : IsConnected Ω) (hΩb : Bornology.IsBounded Ω) (hΩJ : IsJordanCurve (frontier Ω))
     {x₁ y₁ x₂ y₂ : ℂ} (hx₁ : x₁ ∈ frontier Ω) (hx₂ : x₂ ∈ frontier Ω)
@@ -341,12 +362,12 @@ theorem exists_contMDiffOn_sym_two_of_isJordanCurve_frontier {Ω : Set ℂ} (hΩ
         obtain ⟨w₁, w₂, hne, h, -⟩ := hbd ζ hζ
         exact ⟨w₁, w₂, hne, h⟩⟩
 
-/-- Over a boundary line `Im z = c` of the strip, the fibre `v ζ` of the disc of a rectangle
-consists of a point on a side ending at `x₁` and a point on a side ending at `x₂`. If the sides
-mapped to that line lie on the closed set `S`, the frontier being covered by `S` and `S'` which meet
-on it only at the corners, and those sides are covered by disjoint closed sets `T 0 ∋ x₁` and
-`T 1 ∋ x₂`, then the first point lies on `T 0` and the second on `T 1`: the line is mapped into
-`Sym.pi T`. -/
+/-- Over a boundary line $`\operatorname{Im} z = c` of the strip, the fibre $`v \zeta` of the disc
+of a rectangle consists of a point on a side ending at {lean}`x₁` and a point on a side ending at
+{lean}`x₂`. If the sides mapped to that line lie on the closed set {lean}`S`, the frontier being
+covered by {lean}`S` and {lean}`S'` which meet on it only at the corners, and those sides are
+covered by disjoint closed sets $`T 0 \ni x_1` and $`T 1 \ni x_2`, then the first point lies on
+{lean}`T 0` and the second on {lean}`T 1`: the line is mapped into {lean}`Sym.pi T`. -/
 private theorem mapsTo_symPi {Ω S S' : Set ℂ} (hΩo : IsOpen Ω) (hS : IsClosed S)
     (hS' : IsClosed S') (hSS' : frontier Ω ⊆ S ∪ S') {x₁ y₁ x₂ y₂ : ℂ}
     (hcorners : frontier Ω ∩ (S ∩ S') = {x₁, y₁, x₂, y₂}) {u : ℂ → ℂ}
@@ -398,19 +419,21 @@ private theorem mapsTo_symPi {Ω S S' : Set ℂ} (hΩo : IsOpen Ω) (hS : IsClos
     (Sym.cons_mem_pi (hside hT₀₁.symm (union_comm _ _).subset hw₂ hx₂ h₂)
       (Sym.mem_pi_iff.2 ⟨![], finZeroElim, Subsingleton.elim _ _⟩))
 
-/-- **The holomorphic disc of a rectangle, with boundary on the tori.** Let `Ω` be a bounded domain
-whose frontier is a Jordan curve, with corners `x₁`, `y₁`, `x₂`, `y₂` in cyclic order, its frontier
-covered by closed sets `A` and `B` meeting on it exactly at the corners, with a side on `A` and a
-side on `B` at each of `x₁`, `y₁`, `x₂`: a rectangle of a Heegaard diagram with two sides on
-`α`-curves and two on `β`-curves. Let `Tα` and `Tβ` be pairs of disjoint closed sets, such as the
-two `α`-curves and the two `β`-curves through the corners, with the sides on `A` covered by
-`Tα 0 ∪ Tα 1`, the sides on `B` covered by `Tβ 0 ∪ Tβ 1`, `x₁ ∈ Tα 0 ∩ Tβ 0` and
-`x₂ ∈ Tα 1 ∩ Tβ 1`. Then the unordered fibres of a conformal double cover `u` of the strip by `Ω`
-form a map `v` from the closed strip `0 ≤ Im z ≤ 1` to `Sym² ℂ`, as in
-`TauCeti.exists_contMDiffOn_sym_two_of_isJordanCurve_frontier`, which maps one boundary line of
-the strip into `Sym.pi Tα` and the other into `Sym.pi Tβ`. This is the holomorphic disc in `Sym² ℂ`
-from the generator `{x₁, x₂}` to the generator `{y₁, y₂}` with boundary on the tori `T_α` and
-`T_β`. -/
+/-- *The holomorphic disc of a rectangle, with boundary on the tori.* Let {lean}`Ω` be a bounded
+domain whose frontier is a Jordan curve, with corners {lean}`x₁`, {lean}`y₁`, {lean}`x₂`, {lean}`y₂`
+in cyclic order, its frontier covered by closed sets {lean}`A` and {lean}`B` meeting on it exactly
+at the corners, with a side on {lean}`A` and a side on {lean}`B` at each of {lean}`x₁`, {lean}`y₁`,
+{lean}`x₂`: a rectangle of a Heegaard diagram with two sides on $`\alpha`-curves and two on
+$`\beta`-curves. Let {lean}`Tα` and {lean}`Tβ` be pairs of disjoint closed sets, such as the two
+$`\alpha`-curves and the two $`\beta`-curves through the corners, with the sides on {lean}`A`
+covered by {lean}`Tα 0 ∪ Tα 1`, the sides on {lean}`B` covered by {lean}`Tβ 0 ∪ Tβ 1`,
+{lean}`x₁ ∈ Tα 0 ∩ Tβ 0` and {lean}`x₂ ∈ Tα 1 ∩ Tβ 1`. Then the unordered fibres of a conformal
+double cover $`u` of the strip by {lean}`Ω` form a map $`v` from the closed strip
+$`0 \le \operatorname{Im} z \le 1` to $`\operatorname{Sym}^2 \mathbb{C}`, as in
+{name}`TauCeti.exists_contMDiffOn_sym_two_of_isJordanCurve_frontier`, which maps one boundary line
+of the strip into {lean}`Sym.pi Tα` and the other into {lean}`Sym.pi Tβ`. This is the holomorphic
+disc in $`\operatorname{Sym}^2 \mathbb{C}` from the generator $`\{x_1, x_2\}` to the generator
+$`\{y_1, y_2\}` with boundary on the tori $`T_{\alpha}` and $`T_{\beta}`. -/
 theorem exists_contMDiffOn_sym_two_mapsTo_symPi_of_isJordanCurve_frontier {Ω A B : Set ℂ}
     (hΩo : IsOpen Ω) (hΩc : IsConnected Ω) (hΩb : Bornology.IsBounded Ω)
     (hΩJ : IsJordanCurve (frontier Ω)) {x₁ y₁ x₂ y₂ : ℂ} (hy₁ : y₁ ∉ ({x₁, x₂} : Set ℂ))

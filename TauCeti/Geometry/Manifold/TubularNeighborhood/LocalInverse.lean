@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Euclidean
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.SmoothMap
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # Local inverses to normal addition
 
@@ -18,11 +20,12 @@ the projected normal-bundle atlas, the retraction and displacement together give
 local right inverse to normal addition, recovering the zero section on the immersed patch.
 Normal addition is consequently a local diffeomorphism at every zero-section point.
 
-These results transport `exists_contDiffOn_normalRetraction` through a manifold chart.
-They apply to individual immersed patches, including self-intersecting immersions; they
-do not assert a globally defined retraction or nearest-point uniqueness.
+These results transport
+{name (full := TauCeti.exists_contDiffOn_normalRetraction)}`exists_contDiffOn_normalRetraction`
+through a manifold chart. They apply to individual immersed patches, including self-intersecting
+immersions; they do not assert a globally defined retraction or nearest-point uniqueness.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public section
@@ -40,7 +43,7 @@ variable {E V H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   {n : WithTop ℕ∞} [IsManifold I (n + 1) M] {f : M → V}
 
-/-- Near any point of a `C^(n+1)` Euclidean immersion there is a `C^n` local retraction
+/-- Near any point of a $`C^{n+1}` Euclidean immersion there is a $`C^n` local retraction
 to its source, with normal displacement. Its domain contains the image of an open source
 patch, and the retraction recovers every point of that patch. -/
 theorem exists_contMDiffOn_normalRetraction
@@ -92,9 +95,9 @@ theorem exists_contMDiffOn_normalRetraction
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- Normal addition has a `C^n` local right inverse near every image point of a
-`C^(n+1)` immersion. On a source patch this inverse recovers the zero section. The
-normal bundle carries its projected atlas, with model fibre `F` of the codimension. -/
+/-- Normal addition has a $`C^n` local right inverse near every image point of a
+$`C^{n+1}` immersion. On a source patch this inverse recovers the zero section. The
+normal bundle carries its projected atlas, with model fibre {lean}`F` of the codimension. -/
 theorem exists_contMDiff_normalBundle_add_rightInverse
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))
@@ -133,8 +136,8 @@ theorem exists_contMDiff_normalBundle_add_rightInverse
     exact Prod.ext (by simpa only [R, zeroSection, hy] using hleft x hx)
       (by simp [R, hy, hleft x hx, zeroSection])
 
-/-- Normal addition is a `C^n` local diffeomorphism at every zero-section point of the
-normal bundle of a `C^(n+1)` Euclidean immersion. No global embedding or compactness
+/-- Normal addition is a $`C^n` local diffeomorphism at every zero-section point of the
+normal bundle of a $`C^{n+1}` Euclidean immersion. No global embedding or compactness
 assumption is needed. -/
 theorem isLocalDiffeomorphAt_normalBundle_add_zeroSection
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)

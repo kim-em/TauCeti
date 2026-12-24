@@ -11,22 +11,24 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Ricci curvature of warped products
 
-For the metric `g_M + f² g_N`, the Ricci tensor has horizontal block
-`Ric_M - (dim N / f) Hess f`, zero mixed block, and vertical block
-`Ric_N - (f Δf + (dim N - 1) |grad f|²) g_N`.
-Here `Δ = div grad`, and all quantities on the right use the original factor metrics.
-These contractions turn the horizontal, mixed and vertical curvature formulas into
-criteria for Ricci curvature of warped metrics. The formulas allow zero-dimensional
-factors. All block formulas and the full formula hold without a nonvanishing hypothesis on the
-warping function: at a point where it vanishes, the warped inner product is degenerate on the
-vertical vectors, so a vertical tangent vector of the (positive definite) product metric is zero.
+For the metric $`g_M + f^2 g_N`, the Ricci tensor has horizontal block
+$`\operatorname{Ric}_M - (\dim N / f) \operatorname{Hess} f`, zero mixed block, and vertical block
+$`\operatorname{Ric}_N - (f \Delta f + (\dim N - 1) |\operatorname{grad} f|^2) g_N`. Here
+$`\Delta = \operatorname{div} \operatorname{grad}`, and all quantities on the right use the original
+factor metrics. These contractions turn the horizontal, mixed and vertical curvature formulas into
+criteria for Ricci curvature of warped metrics. The formulas allow zero-dimensional factors. All
+block formulas and the full formula hold without a nonvanishing hypothesis on the warping function:
+at a point where it vanishes, the warped inner product is degenerate on the vertical vectors, so a
+vertical tangent vector of the (positive definite) product metric is zero.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7, Corollary 43.
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7, Corollary 43.
 -/
 
 public section
@@ -54,8 +56,8 @@ variable
     (fun p : M × N ↦ TangentSpace (I.prod J) p)]
   {f : M → ℝ}
 
-/-- The horizontal Ricci tensor of `g_M + f² g_N` is
-`Ric_M - (dim N / f) Hess f`, evaluated on unscaled base vectors. -/
+/-- The horizontal Ricci tensor of $`g_M + f^2 g_N` is
+$`\operatorname{Ric}_M - (\dim N / f) \operatorname{Hess} f`, evaluated on unscaled base vectors. -/
 theorem IsWarpedProduct.ricciTensor_horizontal
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (p : M × N) (u v : TangentSpace I p.1) :
@@ -121,8 +123,9 @@ theorem IsWarpedProduct.ricciTensor_horizontal_vertical
   rw [ricciTensor_eq_sum_factor_basis]
   simp only [← he, ← hcov, hh, hv, Finset.sum_const_zero, add_zero]
 
-/-- The vertical Ricci tensor of `g_M + f² g_N`, expressed in the original fibre metric.
-The Laplace–Beltrami operator on the right has sign `Δ = div grad`. -/
+/-- The vertical Ricci tensor of $`g_M + f^2 g_N`, expressed in the original fibre metric. The
+Laplace–Beltrami operator on the right has sign $`\Delta = \operatorname{div} \operatorname{grad}`.
+-/
 theorem IsWarpedProduct.ricciTensor_vertical
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (p : M × N) (u v : TangentSpace J p.2) :

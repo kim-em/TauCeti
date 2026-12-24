@@ -9,70 +9,81 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The along-curve derivative of a pulled-back vector field
 
-`CovariantDerivative.alongCurveWithin` differentiates a tangent field along a curve by the
-moving-chart formula `v' + Γ(v, u')` of
-`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/AlongCurve/Basic.lean`, which reads
-the curve and the field in the chart centred at the current point.  This file identifies that
-formula for a field which is *pulled back* from an ambient vector field, `V t = X (γ t)`: there
-the formula returns `∇_{γ'(t)} X`, the ambient covariant derivative of `X` in the direction of the
-velocity of `γ`.  This is do Carmo 2.2(c), one of the properties characterising `D/dt` together
-with the linearity and Leibniz laws of `AlongCurve/Basic.lean`; it also makes the formula chart
-independent on pulled-back fields.
+{name}`CovariantDerivative.alongCurveWithin` differentiates a tangent field along a curve by the
+moving-chart formula $`v' + \Gamma(v, u')` of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Basic`, which reads
+the curve and the field in the chart centred at the current point. This file identifies that formula
+for a field which is _pulled back_ from an ambient vector field, $`V(t) = X(\gamma(t))`: there the
+formula returns $`\nabla_{\gamma'(t)} X`, the ambient covariant derivative of $`X` in the direction
+of the velocity of $`\gamma`. This is do Carmo 2.2(c), one of the properties characterising $`D/dt`
+together with the linearity and Leibniz laws of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Basic`; it also makes
+the formula chart independent on pulled-back fields.
 
-The identification is proved in an arbitrary chart, not only in the moving one: for any `x` whose
-chart contains `γ t`, the coordinate formula computed in the chart at `x` is the reading of
-`∇_{γ'(t)} X` in the tangent-bundle trivialization at `x`.  Transporting back therefore gives the
-same tangent vector for every such `x`.
+The identification is proved in an arbitrary chart, not only in the moving one: for any $`x` whose
+chart contains $`\gamma t`, the coordinate formula computed in the chart at $`x` is the reading of
+$`\nabla_{\gamma'(t)} X` in the tangent-bundle trivialization at $`x`. Transporting back therefore
+gives the same tangent vector for every such $`x`.
 
-The velocity of the curve is carried by a `HasMFDerivWithinAt` hypothesis, in the
-`ContinuousLinearMap.smulRight 1 w` form used by Mathlib's integral-curve API, so that no junk
-value can leak in; `CovariantDerivative.alongCurveWithin_pullback_curveVelocityWithin` restates the
-result for the canonical velocity `TauCeti.Manifold.curveVelocityWithin`.
+The velocity of the curve is carried by a {name}`HasMFDerivWithinAt` hypothesis, in the
+{name}`ContinuousLinearMap.smulRight` (applied to $`1` and $`w`) form used by Mathlib's
+integral-curve API, so that no junk value can leak in;
+{forward}`CovariantDerivative.alongCurveWithin_pullback_curveVelocityWithin` restates the result for
+the canonical velocity {name}`TauCeti.Manifold.curveVelocityWithin`.
 
-The chart computation of this file also specializes to the *velocity field* `t ↦ γ' t` of the
-curve, which is not pulled back from an ambient vector field: reading it in a chart returns the
-derivative of the chart reading of the curve, so the moving-chart formula becomes the classical
-second-order expression `u'' + Γ (u', u')`.  `AlongCurve/Acceleration.lean` builds the covariant
-acceleration of the curve on this computation.
+The chart computation of this file also specializes to the _velocity field_ $`t \mapsto \gamma' t`
+of the curve, which is not pulled back from an ambient vector field: reading it in a chart returns
+the derivative of the chart reading of the curve, so the moving-chart formula becomes the classical
+second-order expression $`u'' + \Gamma (u', u')`.
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Acceleration`
+builds the covariant acceleration of the curve on this computation.
 
 ## Main results
 
-* `TauCeti.Manifold.derivWithin_extChartAt_comp`: the derivative of a curve read in the chart at
-  `x` is the reading of its velocity in the tangent-bundle trivialization at `x`, with
-  `TauCeti.Manifold.sectionCoord_curveVelocityWithin_eventuallyEq` its eventual-equality form for
-  the velocity field.
-* `TauCeti.Manifold.contDiffWithinAt_sectionCoord_curveVelocityWithin`: a `C^(n + 1)` curve has a
-  `C^n` coordinate velocity field; its `C²` differentiability specializations are
-  `TauCeti.Manifold.differentiableWithinAt_sectionCoord_curveVelocityWithin` and
-  `TauCeti.Manifold.differentiableAt_sectionCoord_curveVelocity`, with
-  `ContMDiffAt.differentiableAt_sectionCoord_curveVelocity` for regularity at a single parameter.
-* `TauCeti.Manifold.derivWithin_sectionCoord_pullback`: the derivative of the coordinate reading
-  of a pulled-back field is the reading of the flat frame derivative in the direction of the
+* {forward}`TauCeti.Manifold.derivWithin_extChartAt_comp`: the derivative of a curve read in the
+  chart at $`x` is the reading of its velocity in the tangent-bundle trivialization at $`x`, with
+  {forward}`TauCeti.Manifold.sectionCoord_curveVelocityWithin_eventuallyEq` its eventual-equality
+  form for the velocity field.
+* {forward}`TauCeti.Manifold.contDiffWithinAt_sectionCoord_curveVelocityWithin`: a $`C^{n + 1}`
+  curve has a $`C^n` coordinate velocity field; its $`C^2` differentiability specializations are
+  {forward}`TauCeti.Manifold.differentiableWithinAt_sectionCoord_curveVelocityWithin` and
+  {forward}`TauCeti.Manifold.differentiableAt_sectionCoord_curveVelocity`, with
+  {forward}`ContMDiffAt.differentiableAt_sectionCoord_curveVelocity` for regularity at a single
+  parameter.
+* {forward}`TauCeti.Manifold.derivWithin_sectionCoord_pullback`: the derivative of the coordinate
+  reading of a pulled-back field is the reading of the flat frame derivative in the direction of the
   velocity.
-* `CovariantDerivative.alongCurveInChartWithin_pullback`: the coordinate formula in the chart at
-  `x`, for a pulled-back field, is the reading of `∇_{γ'(t)} X`.
-* `CovariantDerivative.alongCurveWithin_pullback` and
-  `CovariantDerivative.alongCurve_pullback`: the along-curve derivative of a pulled-back field is
-  `∇_{γ'(t)} X`, within a parameter set and unrestricted.
-* `CovariantDerivative.symmL_alongCurveInChartWithin_pullback`: on pulled-back fields the
-  coordinate formula is chart independent -- reading it in any chart around `γ t` and transporting
-  back gives the moving-chart value.
-* `CovariantDerivative.alongCurveWithin_pullback_curveVelocityWithin`: the same identification with
-  the velocity written as `TauCeti.Manifold.curveVelocityWithin`.
-* `CovariantDerivative.alongCurveInChartWithin_curveVelocityWithin`: the coordinate formula for the
-  velocity field of the curve is `u'' + Γ (u', u')`.
+* {forward}`CovariantDerivative.alongCurveInChartWithin_pullback`: the coordinate formula in the
+  chart at $`x`, for a pulled-back field, is the reading of $`\nabla_{\gamma'(t)} X`.
+* {forward}`CovariantDerivative.alongCurveWithin_pullback` and
+  {forward}`CovariantDerivative.alongCurve_pullback`: the along-curve derivative of a pulled-back
+  field is $`\nabla_{\gamma'(t)} X`, within a parameter set and unrestricted.
+* {forward}`CovariantDerivative.symmL_alongCurveInChartWithin_pullback`: on pulled-back fields the
+  coordinate formula is chart independent -- reading it in any chart around $`\gamma t` and
+  transporting back gives the moving-chart value.
+* {forward}`CovariantDerivative.alongCurveWithin_pullback_curveVelocityWithin`: the same
+  identification with the velocity written as {name}`TauCeti.Manifold.curveVelocityWithin`.
+* {forward}`CovariantDerivative.alongCurveInChartWithin_curveVelocityWithin`: the coordinate formula
+  for the velocity field of the curve is $`u'' + \Gamma (u', u')`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhauser, 1992, Ch. 2, Proposition 2.2(c).
-* The moving-chart operator characterized here was informed by
-  `formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Connection/CovariantDerivativeAlong.lean` in
-  the Apache-2.0 [`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture)
-  repository at revision `24f32e4d600878bfaac6bc2f2f9324175571c321`.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhauser, 1992, Ch. 2, Proposition 2.2(c).
+* The moving-chart operator characterized here was informed by the file
+  [CovariantDerivativeAlong.lean][CovariantDerivativeAlong] of its DoCarmo library
+  in the Apache-2.0
+  [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture) repository
+  at revision [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4].
+
+[CovariantDerivativeAlong]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Connection/CovariantDerivativeAlong.lean
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -95,9 +106,9 @@ variable (γ : 𝕜 → M) (X : Π y : M, TangentSpace I y)
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-/-- The derivative of a curve read in the chart centred at `x`, taken within a parameter set with
-a unique derivative there, is the reading of the velocity of the curve in the tangent-bundle
-trivialization at `x`.  The chart need not be the one centred at the current point of the
+/-- The derivative of a curve read in the chart centred at {lean}`x`, taken within a parameter set
+with a unique derivative there, is the reading of the velocity of the curve in the tangent-bundle
+trivialization at {lean}`x`. The chart need not be the one centred at the current point of the
 curve. -/
 theorem derivWithin_extChartAt_comp {x : M} {s : Set 𝕜} {t : 𝕜} {w : TangentSpace I (γ t)}
     (hx : γ t ∈ (trivializationAt E (TangentSpace I) x).baseSet)
@@ -111,10 +122,10 @@ theorem derivWithin_extChartAt_comp {x : M} {s : Set 𝕜} {t : 𝕜} {w : Tange
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-/-- Along a curve differentiable within `s`, the coordinate reading of the velocity field in the
-tangent-bundle trivialization centred at `x` is the derivative within `s` of the curve read in the
-extended chart at `x`, at every nearby parameter of `s` at which the curve is still in that
-chart. -/
+/-- Along a curve differentiable within {lean}`s`, the coordinate reading of the velocity field in
+the tangent-bundle trivialization centred at {lean}`x` is the derivative within {lean}`s` of the
+curve read in the extended chart at {lean}`x`, at every nearby parameter of {lean}`s` at which the
+curve is still in that chart. -/
 theorem sectionCoord_curveVelocityWithin_eventuallyEq {x : M} {s : Set 𝕜} {t : 𝕜}
     (hγ : MDifferentiableOn 𝓘(𝕜, 𝕜) I γ s) (ht : t ∈ s)
     (hx : γ t ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
@@ -133,10 +144,10 @@ theorem sectionCoord_curveVelocityWithin_eventuallyEq {x : M} {s : Set 𝕜} {t 
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-/-- If a curve is `C^(n + 1)` on a parameter set with unique derivatives, then the coordinate
-reading of its velocity in any tangent-bundle chart containing the current point is `C^n` there.
+/-- If a curve is $`C^{n + 1}` on a parameter set with unique derivatives, then the coordinate
+reading of its velocity in any tangent-bundle chart containing the current point is $`C^n` there.
 This is the regularity step which makes the derivative in the along-curve formula an honest
-second derivative when the curve is `C²`. -/
+second derivative when the curve is $`C^2`. -/
 theorem contDiffWithinAt_sectionCoord_curveVelocityWithin {n : ℕ∞ω} [IsManifold I (n + 1) M]
     {x : M} {s : Set 𝕜}
     {t : 𝕜} (hs : UniqueDiffOn 𝕜 s) (hγ : ContMDiffOn 𝓘(𝕜, 𝕜) I (n + 1) γ s)
@@ -154,7 +165,7 @@ theorem contDiffWithinAt_sectionCoord_curveVelocityWithin {n : ℕ∞ω} [IsMani
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-/-- The coordinate reading of the within-set velocity of a `C²` curve is differentiable within
+/-- The coordinate reading of the within-set velocity of a $`C^2` curve is differentiable within
 the parameter set. -/
 theorem differentiableWithinAt_sectionCoord_curveVelocityWithin [IsManifold I 2 M]
     {x : M} {s : Set 𝕜} {t : 𝕜} (hs : UniqueDiffOn 𝕜 s)
@@ -170,7 +181,7 @@ theorem differentiableWithinAt_sectionCoord_curveVelocityWithin [IsManifold I 2 
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-/-- On an open parameter set, the coordinate reading of the unrestricted velocity of a `C²`
+/-- On an open parameter set, the coordinate reading of the unrestricted velocity of a $`C^2`
 curve is differentiable at every parameter in the set. -/
 theorem differentiableAt_sectionCoord_curveVelocity [IsManifold I 2 M]
     {s : Set 𝕜} {t : 𝕜} (hγ : ContMDiffOn 𝓘(𝕜, 𝕜) I 2 γ s)
@@ -190,7 +201,7 @@ theorem differentiableAt_sectionCoord_curveVelocity [IsManifold I 2 M]
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-/-- The coordinate velocity of a curve that is `C²` at a parameter is differentiable there. -/
+/-- The coordinate velocity of a curve that is $`C^2` at a parameter is differentiable there. -/
 theorem _root_.ContMDiffAt.differentiableAt_sectionCoord_curveVelocity [IsManifold I 2 M]
     {γ : 𝕜 → M} {t : 𝕜} (hγ : ContMDiffAt 𝓘(𝕜, 𝕜) I 2 γ t) :
     DifferentiableAt 𝕜 (sectionCoord 𝕜 (F := E) γ (curveVelocity I γ) (γ t)) t := by
@@ -267,10 +278,10 @@ variable
 variable (cov : _root_.CovariantDerivative I E (fun y : M ↦ TangentSpace I y))
   (γ : 𝕜 → M) (X : Π y : M, TangentSpace I y)
 
-/-- The moving-chart coordinate formula, evaluated in the chart at an arbitrary point `x` whose
-base set contains `γ t`, computes the reading of the ambient covariant derivative `∇_{γ'(t)} X`
-in the tangent-bundle trivialization at `x`, whenever the differentiated field is pulled back
-from the vector field `X`. -/
+/-- The moving-chart coordinate formula, evaluated in the chart at an arbitrary point {lean}`x`
+whose base set contains {lean}`γ t`, computes the reading of the ambient covariant derivative
+$`\nabla_{\gamma'(t)} X` in the tangent-bundle trivialization at {lean}`x`, whenever the
+differentiated field is pulled back from the vector field {lean}`X`. -/
 theorem alongCurveInChartWithin_pullback {x : M} {s : Set 𝕜} {t : 𝕜} {w : TangentSpace I (γ t)}
     (hy : γ t ∈ (trivializationAt E (TangentSpace I) x).baseSet) (hu : UniqueDiffWithinAt 𝕜 s t)
     (hγ : HasMFDerivAt[s] γ t (ContinuousLinearMap.smulRight (1 : 𝕜 →L[𝕜] 𝕜) w))
@@ -288,9 +299,9 @@ theorem alongCurveInChartWithin_pullback {x : M} {s : Set 𝕜} {t : 𝕜} {w : 
     ← map_add, covariantDerivative_eq_add_christoffelForm b hcov hy hX,
     add_apply]
 
-/-- **Agreement with the ambient covariant derivative.** The derivative along `γ` of the field
-pulled back from a vector field `X` is `∇_{γ'(t)} X`, the ambient covariant derivative of `X` in
-the direction of the velocity of `γ`. -/
+/-- *Agreement with the ambient covariant derivative.* The derivative along {lean}`γ` of the field
+pulled back from a vector field {lean}`X` is $`\nabla_{\gamma'(t)} X`, the ambient covariant
+derivative of {lean}`X` in the direction of the velocity of {lean}`γ`. -/
 theorem alongCurveWithin_pullback {s : Set 𝕜} {t : 𝕜} {w : TangentSpace I (γ t)}
     (hu : UniqueDiffWithinAt 𝕜 s t)
     (hγ : HasMFDerivAt[s] γ t (ContinuousLinearMap.smulRight (1 : 𝕜 →L[𝕜] 𝕜) w))
@@ -300,9 +311,9 @@ theorem alongCurveWithin_pullback {s : Set 𝕜} {t : 𝕜} {w : TangentSpace I 
   rw [alongCurveWithin_apply, alongCurveInChartWithin_pullback cov γ X hmem hu hγ hX,
     (trivializationAt E (TangentSpace I) (γ t)).symmL_continuousLinearMapAt (R := 𝕜) hmem]
 
-/-- **Chart independence on pulled-back fields.** Reading the coordinate formula in the chart at
-any point `x` whose base set contains `γ t`, and transporting the result back to
-`TangentSpace I (γ t)`, gives the moving-chart value. -/
+/-- *Chart independence on pulled-back fields.* Reading the coordinate formula in the chart at
+any point {lean}`x` whose base set contains {lean}`γ t`, and transporting the result back to
+{lean}`TangentSpace I (γ t)`, gives the moving-chart value. -/
 theorem symmL_alongCurveInChartWithin_pullback {x : M} {s : Set 𝕜} {t : 𝕜}
     {w : TangentSpace I (γ t)}
     (hy : γ t ∈ (trivializationAt E (TangentSpace I) x).baseSet) (hu : UniqueDiffWithinAt 𝕜 s t)
@@ -325,7 +336,7 @@ theorem alongCurve_pullback {t : 𝕜} {w : TangentSpace I (γ t)}
   exact alongCurveWithin_pullback cov γ X uniqueDiffWithinAt_univ hγ.hasMFDerivWithinAt hX
 
 /-- Agreement with the ambient covariant derivative, with the velocity of the curve written as the
-canonical `TauCeti.Manifold.curveVelocityWithin`. -/
+canonical {name}`TauCeti.Manifold.curveVelocityWithin`. -/
 theorem alongCurveWithin_pullback_curveVelocityWithin {s : Set 𝕜} {t : 𝕜}
     (hu : UniqueDiffWithinAt 𝕜 s t) (hγ : MDifferentiableWithinAt 𝓘(𝕜, 𝕜) I γ s t)
     (hX : MDiffAt (T% X) (γ t)) :
@@ -335,8 +346,8 @@ theorem alongCurveWithin_pullback_curveVelocityWithin {s : Set 𝕜} {t : 𝕜}
 /-! ### The velocity field of the curve -/
 
 /-- The moving-chart coordinate formula applied to the velocity field of the curve is the classical
-second-order expression `u'' + Γ (u', u')`, for `u` the curve read in the extended chart at `x`.
-The chart need not be the one centred at the current point of the curve. -/
+second-order expression $`u'' + \Gamma (u', u')`, for $`u` the curve read in the extended chart at
+{lean}`x`. The chart need not be the one centred at the current point of the curve. -/
 theorem alongCurveInChartWithin_curveVelocityWithin {x : M} {s : Set 𝕜} {t : 𝕜}
     (hγ : MDifferentiableOn 𝓘(𝕜, 𝕜) I γ s) (ht : t ∈ s)
     (hx : γ t ∈ (trivializationAt E (TangentSpace I) x).baseSet) :

@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 
+set_option doc.verso true
+
 /-!
 # Joint smoothness of the Levi-Civita connections of a metric family
 
@@ -24,7 +26,7 @@ beyond the model range.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Chapter 3, the coordinate Levi-Civita formula.
+* B. O'Neill, _Semi-Riemannian Geometry_, Chapter 3, the coordinate Levi-Civita formula.
 -/
 
 public section
@@ -113,7 +115,7 @@ theorem contMDiffAt_leviCivitaConnection_apply_inCoordinates (a : M)
   exact e.continuousLinearMapAt_apply_of_mem ℝ hr _
 
 /-- The Christoffel map of each frozen metric's Levi-Civita connection is jointly smooth in the
-parameter and base point throughout the canonical tangent trivialization at `a`, including
+parameter and base point throughout the canonical tangent trivialization at {lean}`a`, including
 boundary and corner points. -/
 theorem contMDiffAt_christoffelMap {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ E)
     (a : M) {q : P × M} (hq : q.2 ∈ (extChartAt I a).source) :

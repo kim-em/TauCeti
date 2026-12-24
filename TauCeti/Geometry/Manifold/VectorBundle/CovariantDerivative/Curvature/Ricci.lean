@@ -17,42 +17,45 @@ import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Curve.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ricci curvature of a smooth connection
 
 The Ricci tensor of a connection on the tangent bundle is the bilinear form
-`Ric(u,v) = trace (w ↦ R(w,u)v)`. The trace makes this definition independent of a choice
-of basis. Applying it to the Levi-Civita connection gives Riemannian Ricci curvature.
-A general connection need not have symmetric Ricci curvature.
+$`\operatorname{Ric}(u,v) = \operatorname{trace}(w \mapsto R(w,u)v)`. The trace makes this
+definition independent of a choice of basis. Applying it to the Levi-Civita connection gives
+Riemannian Ricci curvature. A general connection need not have symmetric Ricci curvature.
 
-We work with a `RiemannianBundle` on the tangent bundle for the orthonormal-basis formulas.
-The connection need not preserve this metric or be torsion free,
-and the metric need not vary smoothly. Compactness and absence of boundary are not required.
+We work with a {forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` on the
+tangent bundle for the orthonormal-basis formulas. The connection need not preserve this metric or
+be torsion free, and the metric need not vary smoothly. Compactness and absence of boundary are not
+required.
 
-We give the coordinate formula in any basis and the inner-product formula in an
-orthonormal basis, including contraction in factor bases on a product manifold.
-The constant-curvature calculation fixes the sign convention:
-`R(w,u)v = κ (⟪u,v⟫ w - ⟪w,v⟫ u)` gives `Ric = (dim - 1) κ g`.
-The calculation is stated for any bilinear form in place of `κ g`, and then specialised
-to `κ g`.
+We give the coordinate formula in any basis and the inner-product formula in an orthonormal basis,
+including contraction in factor bases on a product manifold. The constant-curvature calculation
+fixes the sign convention: $`R(w,u)v = \kappa (\langle u,v\rangle w - \langle w,v\rangle u)` gives
+$`\operatorname{Ric} = (\dim - 1) \kappa g`. The calculation is stated for any bilinear form in
+place of $`\kappa g`, and then specialised to $`\kappa g`.
 
 The Ricci coefficients of a smooth connection in a chart-local frame are smooth on the chart, so
 the Ricci tensor pairs vector fields differentiable (respectively smooth) at a point to a function
 differentiable (respectively smooth) there.
 The tensor is itself a smooth bilinear-form bundle section; evaluating it twice on the
 tautological tangent vector is continuous
-(`CovariantDerivative.continuous_ricciTensor_apply_self_tangentBundle`).
+({forward}`CovariantDerivative.continuous_ricciTensor_apply_self_tangentBundle`).
 This supplies the continuity hypothesis for compact-bundle coercivity, which turns pointwise
 positive Ricci curvature into a uniform lower bound.
 
 The bundle-smoothness proof originated in
-[`ColdingMinicozziTheory`](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/dc053c9/ForTauCeti/Geometry/Manifold/Riemannian/Curvature/Ricci/Continuity.lean).
+[ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/dc053c9/ForTauCeti/Geometry/Manifold/Riemannian/Curvature/Ricci/Continuity.lean).
 
-The convention follows J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed.,
+The convention follows J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed.,
 Springer GTM 176 (2018), Chapter 7. The curvature tensor being contracted is
-`CovariantDerivative.curvatureTensor`, with convention
-`R(X,Y)Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X,Y] Z`.
+{name}`CovariantDerivative.curvatureTensor`, with convention
+$`R(X,Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X,Y]} Z`.
 -/
 
 public section
@@ -75,8 +78,8 @@ local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
 /-- The Ricci tensor of a smooth connection on the tangent bundle, defined by
-`Ric(u,v) = trace (w ↦ R(w,u)v)`. Metric compatibility and vanishing torsion are not
-assumed; symmetry is not asserted for an arbitrary connection. -/
+$`\operatorname{Ric}(u,v) = \operatorname{trace}(w \mapsto R(w,u)v)`. Metric compatibility and
+vanishing torsion are not assumed; symmetry is not asserted for an arbitrary connection. -/
 def ricciTensor (x : M) : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
   (LinearMap.lflip.toLinearMap.comp (curvature x).flip).compr₂
     (LinearMap.trace ℝ (TangentSpace I x))
@@ -90,7 +93,7 @@ theorem ricciTensor_apply (x : M) (u v : TangentSpace I x) :
   (rfl)
 
 /-- Ricci curvature in an arbitrary basis: sum the diagonal coefficients of
-`w ↦ R(w,u)v`. The basis need not be orthogonal. -/
+$`w \mapsto R(w,u)v`. The basis need not be orthogonal. -/
 theorem ricciTensor_eq_sum {ι : Type*} [Fintype ι] (x : M)
     (b : Module.Basis ι ℝ (TangentSpace I x)) (u v : TangentSpace I x) :
     cov.ricciTensor x u v = ∑ i, b.repr (curvature x (b i) u v) i := by
@@ -158,9 +161,10 @@ theorem ricciTensor_eq_zero_of_finrank_le_one (x : M)
     (cov.curvatureTensor_eq_zero_of_finrank_le_one x
       (by simpa only [TauCeti.finrank_tangentSpace] using h))
 
-/-- Contracting curvature of the form `R(w,u)v = B(u,v)w - B(w,v)u` gives
-`Ric = (dim - 1) B`. In particular, the constant-curvature model with `B = κ g`
-has Ricci tensor `(dim - 1) κ g`, with the sign fixed by the curvature convention. -/
+/-- Contracting curvature of the form $`R(w,u)v = B(u,v)w - B(w,v)u` gives
+$`\operatorname{Ric} = (\dim - 1) B`. In particular, the constant-curvature model with
+$`B = \kappa g` has Ricci tensor $`(\dim - 1) \kappa g`, with the sign fixed by the curvature
+convention. -/
 theorem ricciTensor_eq_of_curvatureTensor_eq_smul_sub (x : M)
     (B : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (h : ∀ w u v, curvature x w u v = B u v • w - B w v • u) :
@@ -175,8 +179,8 @@ theorem ricciTensor_eq_of_curvatureTensor_eq_smul_sub (x : M)
   simp only [LinearMap.smul_apply, LinearMap.flip_apply, smul_eq_mul]
   ring
 
-/-- The Ricci tensor of the constant-curvature model `R(w,u)v = κ (⟪u,v⟫ w - ⟪w,v⟫ u)` is
-`(dim - 1) κ g`. -/
+/-- The Ricci tensor of the constant-curvature model
+$`R(w,u)v = \kappa (\langle u,v\rangle w - \langle w,v\rangle u)` is $`(\dim - 1) \kappa g`. -/
 theorem ricciTensor_eq_of_curvatureTensor_eq_smul_inner_sub
     [RiemannianBundle (TangentSpace I : M → Type _)] (x : M) (k : ℝ)
     (h : ∀ w u v, curvature x w u v =
@@ -190,8 +194,9 @@ theorem ricciTensor_eq_of_curvatureTensor_eq_smul_inner_sub
   simp only [LinearMap.smul_apply, innerₗ_apply_apply, smul_sub, smul_smul, smul_eq_mul]
 
 open Riemannian.Tensor in
-/-- The Ricci coefficients `Ric(eᵢ, eⱼ)` of a smooth connection on the tangent bundle in the
-chart-local frame at `a` are smooth on the chart source. No metric is involved. -/
+/-- The Ricci coefficients $`\operatorname{Ric}(e_i, e_j)` of a smooth connection on the tangent
+bundle in the chart-local frame at {lean}`a` are smooth on the chart source. No metric is involved.
+-/
 theorem contMDiffOn_ricciTensor_chartLocalFrame (a : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun x ↦ cov.ricciTensor x (chartLocalFrame (I := I) a i x)
@@ -231,8 +236,8 @@ theorem contMDiffOn_ricciTensor_chartLocalFrame (a : M) (i j : Fin (Module.finra
     ← curvatureTensor_apply cov y (hX k) (hX i) (hX j), hXy, hXy, hXy, hb]
 
 open Riemannian.Tensor in
-/-- The Ricci tensor of a smooth connection pairs two vector fields differentiable at `x` to a
-function differentiable at `x`. No metric is involved. -/
+/-- The Ricci tensor of a smooth connection pairs two vector fields differentiable at {lean}`x` to a
+function differentiable at {lean}`x`. No metric is involved. -/
 theorem mdifferentiableAt_ricciTensor_apply {σ τ : Π x : M, TangentSpace I x} {x : M}
     (hσ : MDiffAt (T% σ) x) (hτ : MDiffAt (T% τ) x) :
     MDiffAt (fun y ↦ cov.ricciTensor y (σ y) (τ y)) x := by
@@ -263,8 +268,8 @@ theorem mdifferentiableAt_ricciTensor_apply {σ τ : Π x : M, TangentSpace I x}
   ring
 
 open Riemannian.Tensor in
-/-- The Ricci tensor of a smooth connection pairs two vector fields that are `C^∞` at `x` to a
-function that is `C^∞` at `x`. No metric is involved. -/
+/-- The Ricci tensor of a smooth connection pairs two vector fields that are $`C^{\infty}` at
+{lean}`x` to a function that is $`C^{\infty}` at {lean}`x`. No metric is involved. -/
 theorem contMDiffAt_ricciTensor_apply {σ τ : Π x : M, TangentSpace I x} {x : M}
     (hσ : CMDiffAt ∞ (T% σ) x) (hτ : CMDiffAt ∞ (T% τ) x) :
     ContMDiffAt I 𝓘(ℝ) ∞ (fun y ↦ cov.ricciTensor y (σ y) (τ y)) x := by
@@ -399,8 +404,8 @@ def ricciTensor (x : M) : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[�
   letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   (CovariantDerivative.leviCivitaConnection I M).ricciTensor x
 
-/-- The Ricci tensor of `g` is that of its Levi-Civita connection with `g` installed on the
-tangent fibres. -/
+/-- The Ricci tensor of {lean}`g` is that of its Levi-Civita connection with {lean}`g` installed on
+the tangent fibres. -/
 theorem ricciTensor_def (x : M) :
     g.ricciTensor x =
       letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩

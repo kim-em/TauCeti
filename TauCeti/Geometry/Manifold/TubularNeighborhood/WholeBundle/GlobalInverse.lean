@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Radial.Variable
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 
+set_option doc.verso true
+
 /-!
 # Assembling smooth tubular inverses
 
@@ -23,10 +25,10 @@ These are global assembly theorems: local invertibility of normal addition at ze
 is an explicit input, not a conclusion. They provide smooth normal coordinates on arbitrarily
 small ambient neighbourhoods, either from a variable-radius tube or from the whole normal bundle.
 
-The source must be nonempty because a `PartialDiffeomorph` has an inverse defined everywhere,
+The source must be nonempty because a {name}`PartialDiffeomorph` has an inverse defined everywhere,
 including outside its target. No compactness or properness of the embedding is needed.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public section

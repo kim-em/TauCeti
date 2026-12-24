@@ -15,66 +15,73 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Associated.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine.SurfaceIntegral
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Analysis.Complex.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one Chern–Weil for principal bundles through a complex plane representation
 
-Let `P → B` be a smooth principal `G`-bundle with a connection form `A`, and let `G` act smoothly,
-linearly and isometrically on a real inner product plane `F` (`finrank ℝ F = 2`), commuting with a
-skew-adjoint complex structure `J₀` on `F`. The basic example is a principal circle bundle and the
-circle acting on `ℂ` by multiplication, with `J₀` multiplication by `i`; more generally `G` may act
-on `ℂ` through a character `G → U(1)`. Suppose that the infinitesimal action of the Lie algebra has
-the form
+Let $`P \to B` be a smooth principal $`G`-bundle with a connection form $`A`, and let $`G` act
+smoothly, linearly and isometrically on a real inner product plane $`F`
+($`\operatorname{finrank}(\mathbb{R}, F) = 2`), commuting with a skew-adjoint complex structure
+$`J_0` on $`F`. The basic example is a principal circle bundle and the circle acting on
+$`\mathbb{C}` by multiplication, with $`J_0` multiplication by $`i`; more generally $`G` may act on
+$`\mathbb{C}` through a character $`G \to U(1)`. Suppose that the infinitesimal action of the Lie
+algebra has the form
 
-`ξ_F = L(ξ) J₀`
+$`\xi_F = L(\xi) J_0`
 
-for a linear form `L` on the Lie algebra (for the circle acting on `ℂ` by multiplication, `L` reads
-its Lie algebra `iℝ` as `ℝ`). Such an `L` is invariant under the adjoint
-action (`TauCeti.apply_adjointContinuousLinearMap_eq_of_fundamentalLinearMap_eq_smul`), since
-`(Ad_g ξ)_F = g ξ_F g⁻¹` and `J₀` commutes with `g`. So the image `c_L(A) = ⟨L, F_A⟩_B` of the
-curvature of `A` descends to a closed real two-form on the base
-(`TauCeti.PrincipalBundle.IsConnectionForm.curvaturePairing`).
+for a linear form $`L` on the Lie algebra (for the circle acting on $`\mathbb{C}` by multiplication,
+$`L` reads its Lie algebra $`i\mathbb{R}` as $`\mathbb{R}`). Such an $`L` is invariant under the
+adjoint action
+({name}`TauCeti.apply_adjointContinuousLinearMap_eq_of_fundamentalLinearMap_eq_smul`), since
+$`(\operatorname{Ad}_g \xi)_F = g \xi_F g^{-1}` and $`J_0` commutes with $`g`. So the image
+$`c_L(A) = \langle L, F_A\rangle_B` of the curvature of $`A` descends to a closed real two-form on
+the base ({name}`TauCeti.PrincipalBundle.IsConnectionForm.curvaturePairing`).
 
-This file identifies `c_L(A)` with the curvature form of the plane bundle `V = P ×_G F`, and
-evaluates its integrals over closed surfaces by the Euler class of `V`:
+This file identifies $`c_L(A)` with the curvature form of the plane bundle $`V = P \times_G F`, and
+evaluates its integrals over closed surfaces by the Euler class of $`V`:
 
-* **A Hermitian line.** `J₀` descends to a smooth field `J` of skew-adjoint complex structures on
-  `V`, and the covariant derivative `∇` induced by `A`
-  (`TauCeti.AssociatedBundle.covariantDerivative`) is metric, so `(V, J, ∇)` is a Hermitian line
-  (`TauCeti.AssociatedBundle.isHermitianLine_covariantDerivative`).
-* **Its curvature.** The curvature of `∇` is `ρ_*(F_A)`
-  (`TauCeti.AssociatedBundle.curvatureOperator_covariantDerivative_of_eventuallyEq_mk`), which here
-  is `R(a, b) = c_L(A)(a, b) J`
-  (`TauCeti.AssociatedBundle.curvatureTensor_covariantDerivative_eq_smul`). So the real curvature
-  form `f` of the Hermitian line, with `R = f J`, is `c_L(A)`
-  (`TauCeti.AssociatedBundle.lineCurvatureForm_covariantDerivative`).
-* **Chern–Weil.** For a smooth map `g : N → B` from a closed oriented surface, and `V` oriented
-  as a complex line by the frames `(v, J v)`,
+* *A Hermitian line.* $`J_0` descends to a smooth field $`J` of skew-adjoint complex structures on
+  $`V`, and the covariant derivative $`\nabla` induced by $`A`
+  ({name}`TauCeti.AssociatedBundle.covariantDerivative`) is metric, so $`(V, J, \nabla)` is a
+  Hermitian line ({forward}`TauCeti.AssociatedBundle.isHermitianLine_covariantDerivative`).
+* *Its curvature.* The curvature of $`\nabla` is $`\rho_*(F_A)`
+  ({name}`TauCeti.AssociatedBundle.curvatureOperator_covariantDerivative_of_eventuallyEq_mk`), which
+  here is $`R(a, b) = c_L(A)(a, b) J`
+  ({forward}`TauCeti.AssociatedBundle.curvatureTensor_covariantDerivative_eq_smul`). So the real
+  curvature form $`f` of the Hermitian line, with $`R = f J`, is $`c_L(A)`
+  ({forward}`TauCeti.AssociatedBundle.lineCurvatureForm_covariantDerivative`).
+* *Chern–Weil.* For a smooth map $`g : N \to B` from a closed oriented surface, and $`V` oriented
+  as a complex line by the frames $`(v, J v)`,
 
-  `∫_N g^* c_L(A) = -2π ⟨e(V), g_*[N]⟩`
+  $`\int_N g^* c_L(A) = -2\pi \langle e(V), g_*[N]\rangle`
 
-  (`TauCeti.AssociatedBundle.`
-  `integralTopForm_mpullback_curvaturePairing_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`),
+  ({name}`TauCeti.AssociatedBundle`.
+  {forward (full := TauCeti.AssociatedBundle.integralTopForm_mpullback_curvaturePairing_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_mpullback_curvaturePairing_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`),
   by the rank-one Chern–Weil formula for Hermitian lines
-  (`CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`).
-  So the periods of `c_L(A) / 2π` on closed surfaces mapped into `B` are integers, and do not
+  ({name}`CovariantDerivative.IsHermitianLine`.
+  {name (full := CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`).
+  So the periods of $`c_L(A) / 2\pi` on closed surfaces mapped into $`B` are integers, and do not
   depend on the connection.
-* **Flat connections.** If `A` is flat, `F_A = 0`, then `⟨e(V), g_*[N]⟩ = 0` for every such `g`
-  (`TauCeti.AssociatedBundle.evalFundamentalClass_eulerClass_eq_zero_of_gaugeCurvature_eq_zero`).
-  Over a closed oriented surface `B` itself, with `g` the identity, this says that if `P` admits a
-  flat connection then `⟨e(V), [B]⟩ = 0`: when `V` has nonzero degree, `P` carries no flat
-  connection. For a principal `U(1)`-bundle and its line `P ×_{U(1)} ℂ` this is
-  `evalFundamentalClass_eulerClass_eq_zero_of_gaugeCurvature_eq_zero_circle`, in the namespace
-  `TauCeti.AssociatedBundle`, where the hypotheses on the representation are checked for the circle
-  acting on `ℂ` by multiplication.
+* *Flat connections.* If $`A` is flat, $`F_A = 0`, then $`\langle e(V), g_*[N]\rangle = 0` for every
+  such $`g`
+  ({forward}`TauCeti.AssociatedBundle.evalFundamentalClass_eulerClass_eq_zero_of_gaugeCurvature_eq_zero`).
+  Over a closed oriented surface $`B` itself, with $`g` the identity, this says that if $`P` admits
+  a flat connection then $`\langle e(V), [B]\rangle = 0`: when $`V` has nonzero degree, $`P` carries
+  no flat connection. For a principal $`U(1)`-bundle and its line $`P \times_{U(1)} \mathbb{C}` this
+  is
+  {forward (full := TauCeti.AssociatedBundle.evalFundamentalClass_eulerClass_eq_zero_of_gaugeCurvature_eq_zero_circle)}`evalFundamentalClass_eulerClass_eq_zero_of_gaugeCurvature_eq_zero_circle`,
+  in the namespace {name}`TauCeti.AssociatedBundle`, where the hypotheses on the representation are
+  checked for the circle acting on $`\mathbb{C}` by multiplication.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §5 (the curvature of induced connections), and Vol. II, Chapter XII (Chern–Weil
   theory).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans. Roy.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans. Roy.
   Soc. London Ser. A 308 (1983), 523–615 (flat connections and the degree of a bundle over a
   surface).
 -/
@@ -115,11 +122,11 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [ContMDiffVectorBundle ∞ F (AssociatedBundle G P F) IB]
   {J₀ : F →L[ℝ] F} (hJ₀ : ∀ (g : G) v, J₀ (g • v) = g • J₀ v)
 
-/-- **The curvature of the induced connection is the central curvature times `J`.** If the
-infinitesimal action of `G` on `F` is `ξ_F = L(ξ) J₀`, then the curvature of the covariant
-derivative induced by `A` on `P ×_G F` is `R(a, b) w = c_L(A)(a, b) J w`, where `J` is `J₀` read
-on the associated fibres and `c_L(A)` is the image of the curvature of `A` under `L`, descended to
-the base. -/
+/-- *The curvature of the induced connection is the central curvature times $`J`.* If the
+infinitesimal action of {lean}`G` on {lean}`F` is $`\xi_F = L(\xi) J_0`, then the curvature of the
+covariant derivative induced by {lean}`A` on $`P \times_G F` is $`R(a, b) w = c_L(A)(a, b) J w`,
+where $`J` is {lean}`J₀` read on the associated fibres and $`c_L(A)` is the image of the curvature
+of {lean}`A` under {lean}`L`, descended to the base. -/
 theorem curvatureTensor_covariantDerivative_eq_smul
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : PrincipalBundle.IsConnectionForm A)
     (hL : ∀ (g : G) (X : EG), L (Lie.adjointContinuousLinearMap (I := IG) g X) = L X)
@@ -178,10 +185,11 @@ variable [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ
 
 omit [IB.Boundaryless] [FiniteDimensional ℝ EG] [IG.Boundaryless]
   [ContMDiffSMul IG 𝓘(ℝ, F) ∞ G F] in
-/-- **The induced connection on an associated Hermitian plane bundle is unitary.** If `G` acts
-isometrically on a real inner product plane `F`, commuting with a skew-adjoint complex structure
-`J₀`, then the covariant derivative induced by a connection form `A` on `P ×_G F`, with the complex
-structure `J` read from `J₀` on the associated fibres, is a Hermitian line. -/
+/-- *The induced connection on an associated Hermitian plane bundle is unitary.* If {lean}`G` acts
+isometrically on a real inner product plane {lean}`F`, commuting with a skew-adjoint complex
+structure {lean}`J₀`, then the covariant derivative induced by a connection form {lean}`A` on
+$`P \times_G F`, with the complex structure $`J` read from {lean}`J₀` on the associated fibres, is a
+Hermitian line. -/
 theorem isHermitianLine_covariantDerivative (hF : finrank ℝ F = 2)
     (hskew : ∀ a b : F, ⟪J₀ a, b⟫_ℝ = -⟪a, J₀ b⟫_ℝ) (hsq : ∀ a : F, J₀ (J₀ a) = -a)
     (hA : PrincipalBundle.IsConnectionForm A) :
@@ -197,10 +205,10 @@ theorem isHermitianLine_covariantDerivative (hF : finrank ℝ F = 2)
   · obtain ⟨p, a, rfl⟩ := exists_mk a
     rw [continuousLinearMap_mk, continuousLinearMap_mk, hsq, mk_neg]
 
-/-- **The curvature form of the associated Hermitian line is the central curvature form.** If the
-infinitesimal action of `G` on the plane `F` is `ξ_F = L(ξ) J₀`, then the real curvature form `f`
-of the Hermitian line `(P ×_G F, J, ∇)`, defined by `R = f J`, is the image `c_L(A)` of the
-curvature of `A` under `L`, descended to the base. -/
+/-- *The curvature form of the associated Hermitian line is the central curvature form.* If the
+infinitesimal action of {lean}`G` on the plane {lean}`F` is $`\xi_F = L(\xi) J_0`, then the real
+curvature form $`f` of the Hermitian line $`(P \times_G F, J, \nabla)`, defined by $`R = f J`, is
+the image $`c_L(A)` of the curvature of {lean}`A` under {lean}`L`, descended to the base. -/
 theorem lineCurvatureForm_covariantDerivative (hF : finrank ℝ F = 2)
     (hskew : ∀ a b : F, ⟪J₀ a, b⟫_ℝ = -⟪a, J₀ b⟫_ℝ) (hsq : ∀ a : F, J₀ (J₀ a) = -a)
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : PrincipalBundle.IsConnectionForm A)
@@ -248,15 +256,16 @@ variable {B G F : Type} {P : B → Type}
   [TopologicalSpace N] [ChartedSpace X N] [IsManifold 𝓘(ℝ, X) ∞ N] [T2Space N] [CompactSpace N]
 
 open CovariantDerivative.IsHermitianLine in
-/-- **Rank-one Chern–Weil for a principal bundle, on closed surfaces.** Let `G` act isometrically
-on a real inner product plane `F`, commuting with a skew-adjoint complex structure `J₀`, with
-infinitesimal action `ξ_F = L(ξ) J₀`, and orient `V = P ×_G F` as a complex line by the frames
-`(v, J v)`. For a connection form `A` on `P` and a smooth map `g : N → B` from a closed surface
-oriented by `oN`, the central curvature form `c_L(A)` satisfies
+/-- *Rank-one Chern–Weil for a principal bundle, on closed surfaces.* Let {lean}`G` act
+isometrically on a real inner product plane {lean}`F`, commuting with a skew-adjoint complex
+structure {lean}`J₀`, with infinitesimal action $`\xi_F = L(\xi) J_0`, and orient
+$`V = P \times_G F` as a complex line by the frames $`(v, J v)`. For a connection form {lean}`A` on
+{lean}`P` and a smooth map $`g : N \to B` from a closed surface oriented by {lean}`oN`, the central
+curvature form $`c_L(A)` satisfies
 
-`∫_N g^* c_L(A) = -2π ⟨e(V), g_*[N]⟩`,
+$`\int_N g^* c_L(A) = -2\pi \langle e(V), g_*[N]\rangle`,
 
-where `e(V)` is the Euler class of `V`, the first Chern class of the complex line `(V, J)`. -/
+where $`e(V)` is the Euler class of $`V`, the first Chern class of the complex line $`(V, J)`. -/
 theorem integralTopForm_mpullback_curvaturePairing_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass
     (hF : finrank ℝ F = 2)
     (hskew : ∀ a b : F, ⟪J₀ a, b⟫_ℝ = -⟪a, J₀ b⟫_ℝ) (hsq : ∀ a : F, J₀ (J₀ a) = -a)
@@ -278,13 +287,13 @@ theorem integralTopForm_mpullback_curvaturePairing_eq_neg_two_pi_mul_evalFundame
     integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass
       hX oN (isHermitianLine_covariantDerivative hJ₀ hF hskew hsq hA) o hJo g
 
-/-- **A plane bundle associated to a flat bundle has Euler number zero on every closed surface.**
-Under the hypotheses of
-`TauCeti.AssociatedBundle.`
-`integralTopForm_mpullback_curvaturePairing_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`,
-if the connection form `A` is flat, `F_A = 0`, then `⟨e(V), g_*[N]⟩ = 0` for every smooth map `g`
-from a closed oriented surface. In particular, over a closed oriented surface `B`, with `g` the
-identity: if `V` has nonzero degree `⟨e(V), [B]⟩`, then `P` admits no flat connection. -/
+/-- *A plane bundle associated to a flat bundle has Euler number zero on every closed surface.*
+Under the hypotheses of {name}`TauCeti.AssociatedBundle`.
+{name}`integralTopForm_mpullback_curvaturePairing_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`,
+if the connection form {lean}`A` is flat, $`F_A = 0`, then $`\langle e(V), g_*[N]\rangle = 0` for
+every smooth map {lean}`g` from a closed oriented surface. In particular, over a closed oriented
+surface {lean}`B`, with {lean}`g` the identity: if $`V` has nonzero degree
+$`\langle e(V), [B]\rangle`, then {lean}`P` admits no flat connection. -/
 theorem evalFundamentalClass_eulerClass_eq_zero_of_gaugeCurvature_eq_zero (hF : finrank ℝ F = 2)
     (hskew : ∀ a b : F, ⟪J₀ a, b⟫_ℝ = -⟪a, J₀ b⟫_ℝ) (hsq : ∀ a : F, J₀ (J₀ a) = -a)
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : PrincipalBundle.IsConnectionForm A)
@@ -322,11 +331,12 @@ variable {B : Type} {P : B → Type}
   {X N : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
   [TopologicalSpace N] [ChartedSpace X N] [IsManifold 𝓘(ℝ, X) ∞ N] [T2Space N] [CompactSpace N]
 
-/-- **A circle bundle with a flat connection has a line of degree zero on every closed surface.**
-Let `P → B` be a smooth principal `U(1)`-bundle and `V = P ×_{U(1)} ℂ` its line, oriented as a
-complex line by `o`: each fibre has an orthonormal basis `(e, i e)` positive for `o`. If `P` carries
-a flat connection form `A`, then `⟨e(V), g_*[N]⟩ = 0` for every smooth map `g` from a closed
-oriented surface `N`. In particular, over a closed oriented surface `B`, with `g` the identity, a
+/-- *A circle bundle with a flat connection has a line of degree zero on every closed surface.* Let
+$`P \to B` be a smooth principal $`U(1)`-bundle and $`V = P \times_{U(1)} \mathbb{C}` its line,
+oriented as a complex line by {lean}`o`: each fibre has an orthonormal basis $`(e, i e)` positive
+for {lean}`o`. If {lean}`P` carries a flat connection form {lean}`A`, then
+$`\langle e(V), g_*[N]\rangle = 0` for every smooth map {lean}`g` from a closed oriented surface
+{lean}`N`. In particular, over a closed oriented surface {lean}`B`, with {lean}`g` the identity, a
 principal circle bundle whose line has nonzero degree carries no flat connection. -/
 theorem evalFundamentalClass_eulerClass_eq_zero_of_gaugeCurvature_eq_zero_circle
     (hβ : ∀ a b : GroupLieAlgebra (𝓡 1) Circle, β a b = ⁅a, b⁆)

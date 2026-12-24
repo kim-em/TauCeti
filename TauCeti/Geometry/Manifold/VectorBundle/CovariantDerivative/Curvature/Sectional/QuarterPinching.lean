@@ -8,25 +8,35 @@ module
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.QuarterPinching
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.Regularity
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise quarter-pinched sectional curvature and the PIC2 cone on Riemannian manifolds
 
-`IsQuarterPinchedAt` and `IsPointwiseQuarterPinched` express pointwise strict quarter pinching of
-sectional curvature. For a metric-compatible torsion-free connection, strict quarter pinching places
-`hcov.algebraicCurvature cov ht x` in `interior {q | IsPIC2FourFrame q.1}` (geometric
-`interior PIC2` when `4 ≤ finrank ℝ E`, vacuous otherwise); on compact `M`, this upgrades to
-uniform pinching, a uniform `pic2Expression` margin, and a compact convex `O(n)`-invariant subset
-of `interior PIC2`.
+{forward (full := CovariantDerivative.IsQuarterPinchedAt)}`IsQuarterPinchedAt` and
+{forward (full := CovariantDerivative.IsPointwiseQuarterPinched)}`IsPointwiseQuarterPinched` express
+pointwise strict quarter pinching of sectional curvature. For a metric-compatible torsion-free
+connection, strict quarter pinching places the algebraic curvature tensor
+{name}`CovariantDerivative.IsMetricCompatible.algebraicCurvature` of $`hcov`, $`cov`, $`ht` at $`x`
+in the interior of the set of $`q` whose underlying tensor satisfies
+{name (full := TauCeti.FourTensor.IsPIC2FourFrame)}`IsPIC2FourFrame` (geometric
+$`\operatorname{interior}(\mathrm{PIC2})` when $`4 \le \operatorname{finrank}(\mathbb{R}, E)`,
+vacuous otherwise); on compact $`M`, this upgrades to uniform pinching, a uniform
+{name (full := TauCeti.FourTensor.pic2Expression)}`pic2Expression` margin, and a compact convex
+$`O(n)`-invariant subset of $`\operatorname{interior}(\mathrm{PIC2})`.
 
 ## Main definitions & statements
 
-* `IsQuarterPinchedAt`, `IsPointwiseQuarterPinched`, `IsQuarterPinchedAt.sectionalMin_pos`,
-  `IsQuarterPinchedAt.sectionalMax_lt_four_mul_sectionalMin`,
-  `IsQuarterPinchedAt.mem_interior_isPIC2FourFrame`,
-  `IsPointwiseQuarterPinched.exists_pos_and_lt_four_sectionalCurvature`,
-  `IsPointwiseQuarterPinched.exists_pos_le_pic2Expression`,
-  `IsPointwiseQuarterPinched.exists_isCompact_convex_subset_interior`.
+* {forward (full := CovariantDerivative.IsQuarterPinchedAt)}`IsQuarterPinchedAt`,
+  {forward (full := CovariantDerivative.IsPointwiseQuarterPinched)}`IsPointwiseQuarterPinched`,
+  {forward (full := CovariantDerivative.IsQuarterPinchedAt.sectionalMin_pos)}`IsQuarterPinchedAt.sectionalMin_pos`,
+  {forward (full := CovariantDerivative.IsQuarterPinchedAt.sectionalMax_lt_four_mul_sectionalMin)}`IsQuarterPinchedAt.sectionalMax_lt_four_mul_sectionalMin`,
+  {forward (full := CovariantDerivative.IsQuarterPinchedAt.mem_interior_isPIC2FourFrame)}`IsQuarterPinchedAt.mem_interior_isPIC2FourFrame`,
+  {forward (full := CovariantDerivative.IsPointwiseQuarterPinched.exists_pos_and_lt_four_sectionalCurvature)}`IsPointwiseQuarterPinched.exists_pos_and_lt_four_sectionalCurvature`,
+  {forward (full := CovariantDerivative.IsPointwiseQuarterPinched.exists_pos_le_pic2Expression)}`IsPointwiseQuarterPinched.exists_pos_le_pic2Expression`,
+  {forward (full := CovariantDerivative.IsPointwiseQuarterPinched.exists_isCompact_convex_subset_interior)}`IsPointwiseQuarterPinched.exists_isCompact_convex_subset_interior`.
 
 ## References
 
@@ -56,21 +66,22 @@ section Pointwise
 
 variable (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
 
-/-- Strict quarter pinching at `x`: every tangent two-plane has positive sectional curvature
-strictly less than four times every other tangent two-plane at `x`. -/
+/-- Strict quarter pinching at {lean}`x`: every tangent two-plane has positive sectional curvature
+strictly less than four times every other tangent two-plane at {lean}`x`. -/
 def IsQuarterPinchedAt (x : M) : Prop :=
   ∀ u v u' v' : TangentSpace I x, LinearIndependent ℝ ![u, v] →
     LinearIndependent ℝ ![u', v'] → 0 < cov.sectionalCurvature hcov x u v ∧
       cov.sectionalCurvature hcov x u v < 4 * cov.sectionalCurvature hcov x u' v'
 
-/-- Pointwise unfolding of `IsQuarterPinchedAt`. -/
+/-- Pointwise unfolding of {name}`IsQuarterPinchedAt`. -/
 theorem isQuarterPinchedAt_iff (x : M) :
     cov.IsQuarterPinchedAt hcov x ↔
       ∀ u v u' v' : TangentSpace I x, LinearIndependent ℝ ![u, v] →
         LinearIndependent ℝ ![u', v'] → 0 < cov.sectionalCurvature hcov x u v ∧
           cov.sectionalCurvature hcov x u v < 4 * cov.sectionalCurvature hcov x u' v' := Iff.rfl
 
-/-- Strict sectional curvature bounds `0 < a`, `b < 4 * a` at `x` imply `IsQuarterPinchedAt`. -/
+/-- Strict sectional curvature bounds $`0 < a`, $`b < 4 \cdot a` at {lean}`x` imply
+{name}`IsQuarterPinchedAt`. -/
 theorem isQuarterPinchedAt_of_sectionalCurvature_mem_Icc (x : M) {a b : ℝ} (ha : 0 < a)
     (hab : b < 4 * a)
     (hsec : ∀ u v : TangentSpace I x, LinearIndependent ℝ ![u, v] →
@@ -78,10 +89,10 @@ theorem isQuarterPinchedAt_of_sectionalCurvature_mem_Icc (x : M) {a b : ℝ} (ha
   fun u v u' v' huv huv' ↦ ⟨ha.trans_le (hsec u v huv).1,
     (hsec u v huv).2.trans_lt (hab.trans_le (by linarith [(hsec u' v' huv').1]))⟩
 
-/-- Pointwise strict quarter pinching on `M`. -/
+/-- Pointwise strict quarter pinching on {lean}`M`. -/
 def IsPointwiseQuarterPinched : Prop := ∀ x : M, cov.IsQuarterPinchedAt hcov x
 
-/-- Pointwise characterization of `IsPointwiseQuarterPinched`. -/
+/-- Pointwise characterization of {name}`IsPointwiseQuarterPinched`. -/
 theorem isPointwiseQuarterPinched_iff :
     cov.IsPointwiseQuarterPinched hcov ↔ ∀ x : M, cov.IsQuarterPinchedAt hcov x := Iff.rfl
 
@@ -89,7 +100,8 @@ end Pointwise
 
 variable {cov}
 
-/-- Weak quarter pinching at `x` implies `IsPIC2FourFrame (cov.curvatureFourTensor x)`. -/
+/-- Weak quarter pinching at {lean}`x` implies {lean}`IsPIC2FourFrame (cov.curvatureFourTensor x)`.
+-/
 theorem IsMetricCompatible.isPIC2FourFrame_curvatureFourTensor_of_sectionalCurvature_mem_Icc
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (ht : cov.torsion = 0) (x : M) {a b : ℝ} (ha : 0 ≤ a) (hab : b ≤ 4 * a)
@@ -102,18 +114,20 @@ theorem IsMetricCompatible.isPIC2FourFrame_curvatureFourTensor_of_sectionalCurva
 
 variable {hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov}
 
-/-- Specialize `IsPointwiseQuarterPinched` to a point `x : M`. -/
+/-- Specialize {name}`IsPointwiseQuarterPinched` to a point $`x : M`. -/
 theorem IsPointwiseQuarterPinched.isQuarterPinchedAt (h : cov.IsPointwiseQuarterPinched hcov)
     (x : M) : cov.IsQuarterPinchedAt hcov x := h x
 
-/-- In dimension `≥ 2`, `IsQuarterPinchedAt` implies `0 < sectionalMin`. -/
+/-- In dimension $`\ge 2`, {name}`IsQuarterPinchedAt` implies
+{lean}`0 < sectionalMin (cov.curvatureFourTensor x)`. -/
 theorem IsQuarterPinchedAt.sectionalMin_pos {x : M} (hp : cov.IsQuarterPinchedAt hcov x)
     (hn : 2 ≤ Module.finrank ℝ E) : 0 < sectionalMin (cov.curvatureFourTensor x) :=
   sectionalMin_pos_of_quarterPinched (by simpa using hn) (cov.curvatureFourTensor x) fun u v huv ↦
     by simpa only [← cov.sectionalCurvature_eq_curvatureFourTensor_div hcov x] using
       (hp u v u v huv huv).1
 
-/-- In dimension `≥ 2`, `IsQuarterPinchedAt` implies `sectionalMax < 4 * sectionalMin`. -/
+/-- In dimension $`\ge 2`, {name}`IsQuarterPinchedAt` implies
+{lean}`sectionalMax (cov.curvatureFourTensor x) < 4 * sectionalMin (cov.curvatureFourTensor x)`. -/
 theorem IsQuarterPinchedAt.sectionalMax_lt_four_mul_sectionalMin {x : M}
     (hp : cov.IsQuarterPinchedAt hcov x) (hn : 2 ≤ Module.finrank ℝ E) :
     sectionalMax (cov.curvatureFourTensor x) < 4 * sectionalMin (cov.curvatureFourTensor x) :=
@@ -122,7 +136,8 @@ theorem IsQuarterPinchedAt.sectionalMax_lt_four_mul_sectionalMin {x : M}
       simpa only [← cov.sectionalCurvature_eq_curvatureFourTensor_div hcov x] using
         (hp u v u' v' huv huv').2
 
-/-- Strict quarter pinching at `x` places `hcov.algebraicCurvature cov ht x` in `interior PIC2`. -/
+/-- Strict quarter pinching at {lean}`x` places {lean}`hcov.algebraicCurvature cov ht x` in
+$`\operatorname{interior}(\mathrm{PIC2})`. -/
 theorem IsQuarterPinchedAt.mem_interior_isPIC2FourFrame {x : M}
     (hp : cov.IsQuarterPinchedAt hcov x) (ht : cov.torsion = 0) :
     hcov.algebraicCurvature cov ht x ∈ interior {q | IsPIC2FourFrame q.val} :=
@@ -135,8 +150,8 @@ section Compact
 
 variable [CompactSpace M]
 
-/-- On a compact manifold of dimension `≥ 2`, pointwise strict quarter pinching yields a uniform
-lower bound `a > 0` and uniform pinching factor `θ < 4`. -/
+/-- On a compact manifold of dimension $`\ge 2`, pointwise strict quarter pinching yields a uniform
+lower bound $`a > 0` and uniform pinching factor $`\theta < 4`. -/
 theorem IsPointwiseQuarterPinched.exists_pos_and_lt_four_sectionalCurvature
     (hp : cov.IsPointwiseQuarterPinched hcov) (ht : cov.torsion = 0)
     (hn : 2 ≤ Module.finrank ℝ E) :
@@ -171,7 +186,7 @@ theorem IsPointwiseQuarterPinched.exists_pos_and_lt_four_sectionalCurvature
       _ ≤ _ := mul_le_mul_of_nonneg_left (hmin_le huv') hθ
 
 /-- On a compact manifold, pointwise strict quarter pinching yields a uniform positive margin
-`ε > 0` below `pic2Expression`. -/
+$`\varepsilon > 0` below {name}`pic2Expression`. -/
 theorem IsPointwiseQuarterPinched.exists_pos_le_pic2Expression
     (hp : cov.IsPointwiseQuarterPinched hcov) (ht : cov.torsion = 0) :
     ∃ ε > 0, ∀ (x : M) (f : Fin 4 → TangentSpace I x), Orthonormal ℝ f →
@@ -193,8 +208,8 @@ theorem IsPointwiseQuarterPinched.exists_pos_le_pic2Expression
       rw [Fintype.card_fin, TauCeti.finrank_tangentSpace] at this; omega
 
 /-- On a compact pointwise strictly quarter-pinched manifold, all isometric pullbacks of curvature
-tensors to `EuclideanSpace ℝ (Fin n)` lie in a compact convex `O(n)`-invariant subset of
-`interior {q | IsPIC2FourFrame q.1}`. -/
+tensors to {forward_lean}`EuclideanSpace ℝ (Fin n)` lie in a compact convex $`O(n)`-invariant subset
+of $`\operatorname{interior}\{q \mid \operatorname{IsPIC2FourFrame}(q_1)\}`. -/
 theorem IsPointwiseQuarterPinched.exists_isCompact_convex_subset_interior
     (hp : cov.IsPointwiseQuarterPinched hcov) (ht : cov.torsion = 0) :
     let V₀ := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))

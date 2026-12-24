@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.SmoothMap
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth radial coordinates on the normal bundle
@@ -18,18 +21,19 @@ partial diffeomorphism on the total space, with source the whole bundle. It fixe
 zero section and preserves base points. Composing it with smooth tubular coordinates
 therefore gives tubular coordinates parametrized by the whole normal bundle.
 
-Install `normalFiberBundle` locally as in `SmoothMap.lean`; its projected normal-coordinate
-atlas is used in both directions. No compactness,
-injectivity of the core map, or normal framing is required. A `C^(n+1)` immersion gives
-`C^n` radial coordinates, including `n = ∞`.
+Install {name (full := TauCeti.normalFiberBundle)}`normalFiberBundle` locally as in
+{module}`TauCeti.Geometry.Manifold.TubularNeighborhood.SmoothMap`; its projected normal-coordinate
+atlas is used in both directions. No compactness, injectivity of the core map, or normal framing is
+required. A $`C^{n+1}` immersion gives $`C^n` radial coordinates, including $`n = \infty`.
 
-The fibre maps reuse Mathlib's `OpenPartialHomeomorph.univUnitBall` and its smoothness
-theorems, by Yury Kudryashov and Oliver Nash.
-This construction adapts the radial fibre formula of Tau Ceti's prior topological
-formalization `TauCeti.normalBundleHomeomorphTube` in
-`TauCeti/Geometry/Manifold/TubularNeighborhood/WholeBundle.lean` to the smooth normal bundle.
+The fibre maps reuse Mathlib's {name}`OpenPartialHomeomorph.univUnitBall` and its smoothness
+theorems, by Yury Kudryashov and Oliver Nash. This construction adapts the radial fibre formula of
+Tau Ceti's prior topological formalization
+{name (scope := "TauCeti.Geometry.Manifold.TubularNeighborhood.WholeBundle.Basic")}`TauCeti.normalBundleHomeomorphTube`
+in {module -checked}`TauCeti.Geometry.Manifold.TubularNeighborhood.WholeBundle.Basic`
+to the smooth normal bundle.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 6.24
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 6.24
 (tubular neighbourhoods).
 -/
 
@@ -46,16 +50,16 @@ variable {V E H M F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- Scale the unit-ball radial compression in each normal fibre by `ε`, keeping its base point.
-When `0 < ε`, its image in each fibre is the open ball of radius `ε`, and the inverse on
-that ball is `normalBundleRadialInverse`. -/
+/-- Scale the unit-ball radial compression in each normal fibre by {lean}`ε`, keeping its base
+point. When $`0 < \varepsilon`, its image in each fibre is the open ball of radius {lean}`ε`, and
+the inverse on that ball is {forward}`normalBundleRadialInverse`. -/
 def normalBundleRadialMap (f : M → V) (ε : ℝ)
     (p : TotalSpace F (fun x => normalSubspace I f x)) :
     TotalSpace F (fun x => normalSubspace I f x) :=
   ⟨p.proj, ε • OpenPartialHomeomorph.univUnitBall p.snd⟩
 
 /-- Radial expansion in each normal fibre. Compression undoes this expansion on the
-open normal ball of positive radius `ε`. -/
+open normal ball of positive radius {lean}`ε`. -/
 def normalBundleRadialInverse (f : M → V) (ε : ℝ)
     (p : TotalSpace F (fun x => normalSubspace I f x)) :
     TotalSpace F (fun x => normalSubspace I f x) :=
@@ -111,7 +115,7 @@ def normalBundleRadialInverse (f : M → V) (ε : ℝ)
   simp only [smul_smul, inv_mul_cancel₀ hε, one_smul]
   exact OpenPartialHomeomorph.univUnitBall.left_inv (mem_univ v)
 
-/-- Compression undoes expansion on the open normal ball of radius `ε`. -/
+/-- Compression undoes expansion on the open normal ball of radius {lean}`ε`. -/
 @[simp] theorem normalBundleRadialMap_inverse (f : M → V) {ε : ℝ}
     (p : TotalSpace F (fun x => normalSubspace I f x)) (hp : ‖(p.snd : V)‖ < ε) :
     normalBundleRadialMap f ε (normalBundleRadialInverse f ε p) = p := by
@@ -131,7 +135,7 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [I.Boundaryless] {n : ℕ∞} [IsManifold I (n + 1) M] {f : M → V}
 
-/-- Radial compression is `C^n` on the entire smooth normal bundle. -/
+/-- Radial compression is $`C^n` on the entire smooth normal bundle. -/
 theorem contMDiff_normalBundleRadialMap
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))
@@ -150,7 +154,8 @@ theorem contMDiff_normalBundleRadialMap
       ((OpenPartialHomeomorph.contDiff_univUnitBall.const_smul ε).contMDiff.comp
         (contMDiff_normalBundle_snd hf himm hdim))
 
-/-- Radial expansion is `C^n` on the open normal ball bundle of radius `ε` (empty when `ε ≤ 0`). -/
+/-- Radial expansion is $`C^n` on the open normal ball bundle of radius {lean}`ε` (empty when
+$`\varepsilon \le 0`). -/
 theorem contMDiffOn_normalBundleRadialInverse
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))

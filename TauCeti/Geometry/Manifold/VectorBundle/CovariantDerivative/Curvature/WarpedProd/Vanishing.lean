@@ -12,17 +12,19 @@ import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 
+set_option doc.verso true
+
 /-!
 # Vanishing mixed curvature components of a warped product
 
-For the metric `g_M + f² g_N`, curvature with two horizontal inputs annihilates vertical
+For the metric $`g_M + f^2 g_N`, curvature with two horizontal inputs annihilates vertical
 vectors, and curvature with two vertical inputs annihilates horizontal vectors. These
 identities remove the off-diagonal components when taking the Ricci contraction of the
 warped-product curvature tensor. They do not assert that mixed sectional curvature vanishes.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7, Proposition 42.
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7, Proposition 42.
 -/
 
 public section

@@ -9,39 +9,44 @@ public import TauCeti.Geometry.Manifold.Riemannian.Hessian.OneDimensional
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.WarpedProd
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.WarpedProd.Vertical
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Bianchi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sectional curvature bounds for warped products over a curve
 
-For a base of dimension at most one, every tangent plane of the warped metric `g_M + f² g_N`
+For a base of dimension at most one, every tangent plane of the warped metric $`g_M + f^2 g_N`
 contains a vertical vector. Its curvature numerator then splits into a radial term
-`-f Δf |u|² |w|²` and a vertical term `f² (⟪R_N(v, w) w, v⟫ - |grad f|² det Gram(v, w))`, while its
-Gram determinant splits as `f² |u|² |w|² + f⁴ det Gram(v, w)`. Hence a common bound `k` for
-`-Δf / f` and for the vertical correction `(K_N - |grad f|²) / f²` bounds the sectional curvature
-of every plane by `k`, from either side. When both equal `k` the warped product has sectional
-curvature `k` at the point; for the round fibre this covers the profiles `sin (√k r) / √k` of
-round spheres. With `k = 0`, the lower bound gives nonnegative sectional curvature.
+$`-f \Delta f |u|^2 |w|^2` and a vertical term
+$`f^2 (\langle R_N(v, w) w, v\rangle - |\operatorname{grad} f|^2 \det \operatorname{Gram}(v, w))`,
+while its Gram determinant splits as $`f^2 |u|^2 |w|^2 + f^4 \det \operatorname{Gram}(v, w)`. Hence
+a common bound $`k` for $`-\Delta f / f` and for the vertical correction
+$`(K_N - |\operatorname{grad} f|^2) / f^2` bounds the sectional curvature of every plane by $`k`,
+from either side. When both equal $`k` the warped product has sectional curvature $`k` at the point;
+for the round fibre this covers the profiles $`\sin(\sqrt{k}(r)) / \sqrt{k}` of round spheres. With
+$`k = 0`, the lower bound gives nonnegative sectional curvature.
 
 All statements use the native Levi-Civita connection. The nonnegativity criterion includes
 dependent pairs, whose totalized sectional curvature is zero.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_sectionalCurvature_eq_vertical_right_of_finrank_le_one`: over a base
-  of dimension at most one, every plane is spanned by a pair whose second vector is vertical.
-* `TauCeti.Manifold.IsWarpedProduct.sectionalCurvature_vertical_right_of_finrank_le_one`: the
-  sectional curvature of such a pair, in terms of the warping function and the fibre.
-* `TauCeti.Manifold.IsWarpedProduct.le_sectionalCurvature_of_finrank_le_one` and
-  `TauCeti.Manifold.IsWarpedProduct.sectionalCurvature_le_of_finrank_le_one`: lower and upper
-  sectional curvature bounds.
-* `TauCeti.Manifold.IsWarpedProduct.hasSectionalCurvatureAt_of_finrank_le_one`: prescribed
+* {forward}`TauCeti.Manifold.exists_sectionalCurvature_eq_vertical_right_of_finrank_le_one`: over a
+  base of dimension at most one, every plane is spanned by a pair whose second vector is vertical.
+* {forward}`TauCeti.Manifold.IsWarpedProduct.sectionalCurvature_vertical_right_of_finrank_le_one`:
+  the sectional curvature of such a pair, in terms of the warping function and the fibre.
+* {forward}`TauCeti.Manifold.IsWarpedProduct.le_sectionalCurvature_of_finrank_le_one` and
+  {forward}`TauCeti.Manifold.IsWarpedProduct.sectionalCurvature_le_of_finrank_le_one`: lower and
+  upper sectional curvature bounds.
+* {forward}`TauCeti.Manifold.IsWarpedProduct.hasSectionalCurvatureAt_of_finrank_le_one`: prescribed
   sectional curvature at a point.
-* `TauCeti.Manifold.IsWarpedProduct.sectionalCurvature_nonneg_of_finrank_le_one`: nonnegative
-  sectional curvature.
+* {forward}`TauCeti.Manifold.IsWarpedProduct.sectionalCurvature_nonneg_of_finrank_le_one`:
+  nonnegative sectional curvature.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry* (1983), Chapter 7, Proposition 42.
+* B. O'Neill, _Semi-Riemannian Geometry_ (1983), Chapter 7, Proposition 42.
 -/
 
 public noncomputable section
@@ -133,9 +138,9 @@ omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)] in
-/-- Over a base of dimension at most one, every pair of tangent vectors of `M × N` can be
+/-- Over a base of dimension at most one, every pair of tangent vectors of $`M \times N` can be
 replaced by a pair whose second vector is vertical, without changing the sectional curvature or
-the Gram determinant. This holds for every metric on `M × N`. -/
+the Gram determinant. This holds for every metric on $`M \times N`. -/
 theorem exists_sectionalCurvature_eq_vertical_right_of_finrank_le_one
     (hn : Module.finrank ℝ E ≤ 1) (p : M × N) (u v : TangentSpace (I.prod J) p) :
     ∃ (a : TangentSpace (I.prod J) p) (w : TangentSpace J p.2),
@@ -189,10 +194,10 @@ theorem IsWarpedProduct.sectionalCurvature_vertical_right_of_finrank_le_one
     hessian_eq_laplaceBeltrami_mul_inner_of_finrank_le_one hn, real_inner_self_eq_norm_sq]
   ring
 
-/-- Over a base of dimension at most one, sectional curvature is at least `k` on every plane
-when `-f Δf ≥ k f²` and the fibre curvature numerator is at least
-`(|grad f|² + k f²) det Gram` at the point. The fibre condition is stated in the unscaled fibre
-metric and includes dependent pairs. -/
+/-- Over a base of dimension at most one, sectional curvature is at least {lean}`k` on every plane
+when $`-f \Delta f \ge k f^2` and the fibre curvature numerator is at least
+$`(|\operatorname{grad} f|^2 + k f^2) \det \operatorname{Gram}` at the point. The fibre condition is
+stated in the unscaled fibre metric and includes dependent pairs. -/
 theorem IsWarpedProduct.le_sectionalCurvature_of_finrank_le_one
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hn : Module.finrank ℝ E ≤ 1) (p : M × N) {k : ℝ}
@@ -212,10 +217,10 @@ theorem IsWarpedProduct.le_sectionalCurvature_of_finrank_le_one
   have h₂ := mul_le_mul_of_nonneg_left (hfibre y w) (sq_nonneg (f p.1))
   linear_combination h₁ + h₂
 
-/-- Over a base of dimension at most one, sectional curvature is at most `k` on every plane
-when `-f Δf ≤ k f²` and the fibre curvature numerator is at most
-`(|grad f|² + k f²) det Gram` at the point. The fibre condition is stated in the unscaled fibre
-metric and includes dependent pairs. -/
+/-- Over a base of dimension at most one, sectional curvature is at most {lean}`k` on every plane
+when $`-f \Delta f \le k f^2` and the fibre curvature numerator is at most
+$`(|\operatorname{grad} f|^2 + k f^2) \det \operatorname{Gram}` at the point. The fibre condition is
+stated in the unscaled fibre metric and includes dependent pairs. -/
 theorem IsWarpedProduct.sectionalCurvature_le_of_finrank_le_one
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hn : Module.finrank ℝ E ≤ 1) (p : M × N) {k : ℝ}
@@ -235,10 +240,11 @@ theorem IsWarpedProduct.sectionalCurvature_le_of_finrank_le_one
   have h₂ := mul_le_mul_of_nonneg_left (hfibre y w) (sq_nonneg (f p.1))
   linear_combination h₁ + h₂
 
-/-- Over a base of dimension at most one, the warped product has sectional curvature `k` at `p`
-when `-f Δf = k f²` and the fibre curvature numerator is `(|grad f|² + k f²) det Gram` at the
-point. For a fibre of constant curvature `κ`, the second condition says
-`κ - |grad f|² = k f²`. -/
+/-- Over a base of dimension at most one, the warped product has sectional curvature {lean}`k` at
+{lean}`p` when $`-f \Delta f = k f^2` and the fibre curvature numerator is
+$`(|\operatorname{grad} f|^2 + k f^2) \det \operatorname{Gram}` at the point. For a fibre of
+constant curvature $`\kappa`, the second condition says
+$`\kappa - |\operatorname{grad} f|^2 = k f^2`. -/
 theorem IsWarpedProduct.hasSectionalCurvatureAt_of_finrank_le_one
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hn : Module.finrank ℝ E ≤ 1) (p : M × N) {k : ℝ}
@@ -252,10 +258,11 @@ theorem IsWarpedProduct.hasSectionalCurvatureAt_of_finrank_le_one
     (h.sectionalCurvature_le_of_finrank_le_one hf hn p hlap.ge (fun v w ↦ (hfibre v w).le) huv)
     (h.le_sectionalCurvature_of_finrank_le_one hf hn p hlap.le (fun v w ↦ (hfibre v w).ge) huv)
 
-/-- Over a base of dimension at most one, a warping function whose product with its
-Laplacian is nonpositive and fibre curvature numerator at least `|grad f|² det Gram` gives
-nonnegative sectional curvature on every plane of the warped product. The bound
-on the fibre includes dependent pairs and requires no choice of orthonormal basis. -/
+/-- Over a base of dimension at most one, a warping function whose product with its Laplacian is
+nonpositive and fibre curvature numerator at least
+$`|\operatorname{grad} f|^2 \det \operatorname{Gram}` gives nonnegative sectional curvature on every
+plane of the warped product. The bound on the fibre includes dependent pairs and requires no choice
+of orthonormal basis. -/
 theorem IsWarpedProduct.sectionalCurvature_nonneg_of_finrank_le_one
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hn : Module.finrank ℝ E ≤ 1) (p : M × N)

@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
+set_option doc.verso true
+
 /-!
 # The Gauss formula along a curve
 
@@ -21,7 +23,7 @@ It allows geodesic equations on submanifolds to be checked in ambient coordinate
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 8,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 8,
   the Gauss formula and induced covariant differentiation along curves.
 -/
 
@@ -46,7 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- The Gauss formula for a tangent field along a curve: the covariant derivative pairs
 with each tangent vector as does the ordinary derivative of the field's ambient image.
-The ambient derivative is supplied as a `HasDerivAt` statement. -/
+The ambient derivative is supplied as a {name}`HasDerivAt` statement. -/
 theorem inner_alongCurve_eq_inner (hcov : cov.IsLeviCivitaConnection)
     {f : M → F} {γ : ℝ → M} {V : ∀ r, TangentSpace I (γ r)} {t : ℝ} {a : F}
     (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f (γ t))

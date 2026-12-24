@@ -18,8 +18,8 @@ set_option doc.verso true
 /-!
 # Weak pseudoholomorphic maps up to the boundary of class $`C^1` are pseudoholomorphic
 
-Let $`X` be a Riemann surface with boundary, with its almost complex structure
-$`j` = {name}`TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic` $`X`, and $`J_0` a smooth almost
+Let $`X` be a Riemann surface with boundary, with its almost complex structure $`j` =
+{name}`TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic` $`X`, and $`J_0` a smooth almost
 complex structure on a manifold $`M` modelled on a boundaryless model. For the zero inhomogeneous
 term and a map $`u` of class $`C^1` on an open set $`s \subseteq X`, the weak pseudoholomorphic
 equation up to the boundary ({name}`TauCeti.IsWeakPseudoholomorphicOnBordered`) for $`J_0`, regarded
@@ -92,9 +92,9 @@ private theorem contDiffOn_chart (hu : ContMDiffOn closedUpperHalfPlaneModel I 1
 
 /-- *The equation reaches the real axis.* Let {lean}`f` be of class $`C^1` and {lean}`A` continuous
 on the part of an open set $`O \subseteq \mathbb{C}` in the closed upper half-plane. If
-$`\partial_s f + A\,\partial_t f = 0` at the points of {lean}`O` of positive imaginary part, then it holds at every
-point of {lean}`O` in the closed upper half-plane for the derivatives within the closed upper
-half-plane, which are continuous there. -/
+$`\partial_s f + A\,\partial_t f = 0` at the points of {lean}`O` of positive imaginary part, then it
+holds at every point of {lean}`O` in the closed upper half-plane for the derivatives within the
+closed upper half-plane, which are continuous there. -/
 private theorem fderivWithin_add_eq_zero_of_im_pos {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : ℂ → F} {A : ℂ → F →L[ℝ] F} {O : Set ℂ} (hO : IsOpen O)
     (hf : ContDiffOn ℝ 1 f (O ∩ range closedUpperHalfPlaneModel))
@@ -157,9 +157,9 @@ private theorem continuousOn_chartPushforward_chart (J₀ : SmoothAlmostComplexS
 
 omit [CompleteSpace E] in
 /-- *The equation in the charts at a point.* If the coordinate expression of {lean}`u` in the charts
-at {lean}`x` and at {lean}`u x` solves $`\partial_s f + J_0\,\partial_t f = 0` at the chart point, for the derivatives
-within the closed upper half-plane, then {lean}`u` is pseudoholomorphic at {lean}`x`, also at a
-boundary point of {lean}`X`. -/
+at {lean}`x` and at {lean}`u x` solves $`\partial_s f + J_0\,\partial_t f = 0` at the chart point,
+for the derivatives within the closed upper half-plane, then {lean}`u` is pseudoholomorphic at
+{lean}`x`, also at a boundary point of {lean}`X`. -/
 private theorem isPseudoholomorphicAt_of_fderivWithin_chart
     (J₀ : SmoothAlmostComplexStructure I M) {x : X}
     (hud : MDifferentiableAt closedUpperHalfPlaneModel I u x)
@@ -366,7 +366,8 @@ example : IsWeakPseudoholomorphicBordered (ContMDiffAlmostComplexStructureFamily
     ClosedUpperHalfPlane.contMDiff_coe).2
       SmoothAlmostComplexStructure.isPseudoholomorphic_coe_ofBorderedHolomorphic
 
-/-- *Conjugation is not pseudoholomorphic.* The map {lean}`fun z : ClosedUpperHalfPlane ↦ conj (z : ℂ)` from the closed upper half-plane to
+/-- *Conjugation is not pseudoholomorphic.* The map
+{lean}`fun z : ClosedUpperHalfPlane ↦ conj (z : ℂ)` from the closed upper half-plane to
 $`\mathbb{C}` is not pseudoholomorphic, for the structure of the closed upper half-plane and the
 complex structure of $`\mathbb{C}`, on any nonempty open set: by the comparison it would be a weak
 solution, which {name}`TauCeti.not_isWeakPseudoholomorphicOnBordered_conj` excludes. -/

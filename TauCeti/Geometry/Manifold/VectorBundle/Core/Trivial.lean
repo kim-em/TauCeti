@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.MaximalAtlas
 public import TauCeti.Topology.VectorBundle.Core.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth global trivialization of a core with identity transitions
 
-`VectorBundleCore.globalTrivializationOfCoordChangeEqId_mem_maximalAtlas`: the global product
-trivialization of a vector bundle core whose transitions are the identity on chart overlaps
-belongs to the maximal `C^n` atlas for every regularity and every model of the base. This gives
-global `C^n` triviality, including smooth and holomorphic triviality, for such cores, for
-instance for bundles associated with the trivial representation of a deck group, without any
-finite-rank or completeness assumption on the fibre.
+{forward}`VectorBundleCore.globalTrivializationOfCoordChangeEqId_mem_maximalAtlas`: the global
+product trivialization of a vector bundle core whose transitions are the identity on chart overlaps
+belongs to the maximal $`C^n` atlas for every regularity and every model of the base. This gives
+global $`C^n` triviality, including smooth and holomorphic triviality, for such cores, for instance
+for bundles associated with the trivial representation of a deck group, without any finite-rank or
+completeness assumption on the fibre.
 -/
 
 public section
@@ -34,8 +37,8 @@ variable {𝕜 B F ι : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace 
   (hcoord : ∀ i j, ∀ x ∈ Z.baseSet i ∩ Z.baseSet j, ∀ v, Z.coordChange i j x v = v)
 
 /-- The global product trivialization of a core whose transitions are the identity on chart
-overlaps belongs to the maximal `C^n` atlas, for every model of the base and every regularity
-`n`. -/
+overlaps belongs to the maximal $`C^n` atlas, for every model of the base and every regularity
+{lean}`n`. -/
 theorem globalTrivializationOfCoordChangeEqId_mem_maximalAtlas :
     (Z.globalTrivializationOfCoordChangeEqId hcoord).toOpenPartialHomeomorph ∈
       (contMDiffFiberwiseLinear B F IB n).maximalAtlas Z.TotalSpace := by

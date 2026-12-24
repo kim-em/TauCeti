@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Norm.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Curvature norm of a flat model space
 

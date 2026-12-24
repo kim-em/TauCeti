@@ -10,35 +10,39 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.LinearAlgebra.Projection
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C^n` bilinear fields
+# $`C^n` bilinear fields
 
-Pairing two `C^n` sections with a `C^n` bilinear field gives a `C^n` function
-(`ContMDiffWithinAt.clm_bundle_apply₂_trivial` and its variant on a set). Interchanging the two
-inputs of a `C^n` family of bilinear bundle maps, over any base map and within a set, preserves
-its regularity (`ContMDiffWithinAt.clm_bundle_flip`, with the variants `ContMDiffAt.clm_bundle_flip`
-and `ContMDiff.clm_bundle_flip`); this permits contraction of a smooth tensor
-in any input slot. Precomposing both inputs of a `C^n` bilinear field with a `C^n` field of
-continuous linear maps gives a `C^n` bilinear field (`ContMDiff.bilinearComp_bundle`).
+Pairing two $`C^n` sections with a $`C^n` bilinear field gives a $`C^n` function
+({forward}`ContMDiffWithinAt.clm_bundle_apply₂_trivial` and its variant on a set). Interchanging the
+two inputs of a $`C^n` family of bilinear bundle maps, over any base map and within a set, preserves
+its regularity ({forward}`ContMDiffWithinAt.clm_bundle_flip`, with the variants
+{forward}`ContMDiffAt.clm_bundle_flip` and {forward}`ContMDiff.clm_bundle_flip`); this permits
+contraction of a smooth tensor in any input slot. Precomposing both inputs of a $`C^n` bilinear
+field with a $`C^n` field of continuous linear maps gives a $`C^n` bilinear field
+({forward}`ContMDiff.bilinearComp_bundle`).
 
-In particular the transpose of a `C^n` bilinear field is `C^n`. When two is nonzero in the
+In particular the transpose of a $`C^n` bilinear field is $`C^n`. When two is nonzero in the
 scalar field, averaging a field with its transpose defines a linear projection onto the symmetric
-`C^n` sections. Over the reals this provides a linear ambient space for `C^n` Riemannian metrics,
+$`C^n` sections. Over the reals this provides a linear ambient space for $`C^n` Riemannian metrics,
 without choosing an inner product on the original bundle fibres.
 
-The construction uses Mathlib's `ContMDiffSection` of the iterated hom bundle. In bundle
+The construction uses Mathlib's {name}`ContMDiffSection` of the iterated hom bundle. In bundle
 coordinates transposition is the fixed continuous linear isometry
-`ContinuousLinearMap.flipₗᵢ`; in particular preservation of regularity is valid in boundary
+{name}`ContinuousLinearMap.flipₗᵢ`; in particular preservation of regularity is valid in boundary
 charts as well.
 The pairing, flip and composition constructions need no compactness or finite-dimensionality.
 The fibres are topological vector spaces isomorphic to the normed model fibre and need not carry
 chosen norms.
 
-Conversely, when the model fibre is finite-dimensional, a field of bilinear maps is `C^n` as soon
-as it pairs `C^n` sections to `C^n` functions
-(`TauCeti.Manifold.contMDiffAt_bilinearField_of_apply₂`); this builds a `C^n` bilinear section
-from a fibrewise formula.
+Conversely, when the model fibre is finite-dimensional, a field of bilinear maps is $`C^n` as soon
+as it pairs $`C^n` sections to $`C^n` functions
+({forward}`TauCeti.Manifold.contMDiffAt_bilinearField_of_apply₂`); this builds a $`C^n` bilinear
+section from a fibrewise formula.
 -/
 
 public section
@@ -85,8 +89,8 @@ theorem MDifferentiableAt.clm_bundle_apply₂_trivial
   (Bundle.Trivial.mdifferentiableAt_mk_iff.mp
     (hβ.clm_bundle_apply₂ (F₃ := G) (E₃ := Bundle.Trivial B G) hU hW)).2
 
-/-- Pairing two `C^n` sections with a `C^n` bilinear field, over a base map `b`, gives a `C^n`
-function, within a set at a point. -/
+/-- Pairing two $`C^n` sections with a $`C^n` bilinear field, over a base map {lean}`b`, gives a
+$`C^n` function, within a set at a point. -/
 theorem ContMDiffWithinAt.clm_bundle_apply₂_trivial
     {β : ∀ x : M, V₁ (b x) →L[𝕜] V₂ (b x) →L[𝕜] G} {U : ∀ x : M, V₁ (b x)}
     {W : ∀ x : M, V₂ (b x)}
@@ -99,8 +103,8 @@ theorem ContMDiffWithinAt.clm_bundle_apply₂_trivial
   (contMDiffWithinAt_totalSpace_iff.mp (hβ.clm_bundle_apply₂ (F₃ := G)
     (E₃ := Bundle.Trivial B G) hU hW)).2
 
-/-- Pairing two `C^n` sections with a `C^n` bilinear field, over a base map `b`, gives a `C^n`
-function on a set. -/
+/-- Pairing two $`C^n` sections with a $`C^n` bilinear field, over a base map {lean}`b`, gives a
+$`C^n` function on a set. -/
 theorem ContMDiffOn.clm_bundle_apply₂_trivial
     {β : ∀ x : M, V₁ (b x) →L[𝕜] V₂ (b x) →L[𝕜] G} {U : ∀ x : M, V₁ (b x)}
     {W : ∀ x : M, V₂ (b x)}
@@ -123,8 +127,8 @@ variable {F₃ : Type*} [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃]
   [∀ x, IsNormableSpace 𝕜 (V₃ x)]
   {A : ∀ x, V₁ (b x) →L[𝕜] V₂ (b x) →L[𝕜] V₃ (b x)}
 
-/-- Interchanging the two inputs of a family of bilinear bundle maps over a base map `b` preserves
-`C^n` regularity within a set at a point. -/
+/-- Interchanging the two inputs of a family of bilinear bundle maps over a base map {lean}`b`
+preserves $`C^n` regularity within a set at a point. -/
 theorem ContMDiffWithinAt.clm_bundle_flip
     (hA : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂ →L[𝕜] F₃)) n
       (fun y ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂ →L[𝕜] F₃)
@@ -168,8 +172,8 @@ theorem ContMDiffWithinAt.clm_bundle_flip
   exact hflip.congr_of_eventuallyEq (heq.filter_mono (nhdsWithin_mono _ (Set.subset_insert x s)))
     (heq.self_of_nhdsWithin (Set.mem_insert x s))
 
-/-- Interchanging the two inputs of a family of bilinear bundle maps over a base map `b` preserves
-`C^n` regularity at a point. -/
+/-- Interchanging the two inputs of a family of bilinear bundle maps over a base map {lean}`b`
+preserves $`C^n` regularity at a point. -/
 theorem ContMDiffAt.clm_bundle_flip
     (hA : ContMDiffAt IM (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂ →L[𝕜] F₃)) n
       (fun y ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂ →L[𝕜] F₃)
@@ -179,8 +183,8 @@ theorem ContMDiffAt.clm_bundle_flip
         (E := fun z ↦ V₂ z →L[𝕜] V₁ z →L[𝕜] V₃ z) (b y) (A y).flip) x :=
   ContMDiffWithinAt.clm_bundle_flip hA
 
-/-- Interchanging the two inputs of a family of bilinear bundle maps over a base map `b` preserves
-`C^n` regularity. -/
+/-- Interchanging the two inputs of a family of bilinear bundle maps over a base map {lean}`b`
+preserves $`C^n` regularity. -/
 theorem ContMDiff.clm_bundle_flip
     (hA : ContMDiff IM (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂ →L[𝕜] F₃)) n
       (fun y ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂ →L[𝕜] F₃)
@@ -206,11 +210,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 namespace TauCeti.Manifold
 
 variable (IB F V G n) in
-/-- `C^n` bilinear fields with values in a normed space on a vector bundle. -/
+/-- $`C^n` bilinear fields with values in a normed space on a vector bundle. -/
 abbrev BilinearSection :=
   Cₛ^n⟮IB; F →L[𝕜] F →L[𝕜] G, fun x : B ↦ V x →L[𝕜] V x →L[𝕜] G⟯
 
-/-- Transposition as a linear involution on `C^n` bilinear fields. -/
+/-- Transposition as a linear involution on $`C^n` bilinear fields. -/
 def transposeBilinearSection :
     BilinearSection IB F V G n →ₗ[𝕜]
       BilinearSection IB F V G n :=
@@ -229,7 +233,7 @@ theorem transposeBilinearSection_apply
   -- The term-mode definition evaluates to the fibrewise flip.
   rfl
 
-/-- Transposing a `C^n` bilinear field twice recovers the original field. -/
+/-- Transposing a $`C^n` bilinear field twice recovers the original field. -/
 @[simp]
 theorem transposeBilinearSection_transposeBilinearSection
     (b : BilinearSection IB F V G n) :
@@ -237,7 +241,7 @@ theorem transposeBilinearSection_transposeBilinearSection
   ext x v w
   simp
 
-/-- The linear subspace of symmetric `C^n` bilinear fields. -/
+/-- The linear subspace of symmetric $`C^n` bilinear fields. -/
 def symmetricBilinearSections :
     Submodule 𝕜 (BilinearSection IB F V G n) :=
   LinearMap.ker (transposeBilinearSection - LinearMap.id)
@@ -263,7 +267,7 @@ theorem transposeBilinearSection_of_mem
   simpa only [symmetricBilinearSections, LinearMap.mem_ker, LinearMap.sub_apply,
     LinearMap.id_apply, sub_eq_zero] using hb
 
-/-- The symmetrization projection `b ↦ (b + bᵀ) / 2` on `C^n` bilinear fields. -/
+/-- The symmetrization projection $`b \mapsto (b + b^T) / 2` on $`C^n` bilinear fields. -/
 def symmetrizeBilinearSection :
     BilinearSection IB F V G n →ₗ[𝕜]
       BilinearSection IB F V G n :=
@@ -308,7 +312,7 @@ theorem symmetrizeBilinearSection_eq_self_iff
     symmetrizeBilinearSection b = b ↔ b ∈ symmetricBilinearSections :=
   isProj_symmetrizeBilinearSection.mem_iff_map_id.symm
 
-/-- Every symmetric `C^n` field is the symmetrization of a `C^n` bilinear field. -/
+/-- Every symmetric $`C^n` field is the symmetrization of a $`C^n` bilinear field. -/
 theorem range_symmetrizeBilinearSection :
     LinearMap.range (symmetrizeBilinearSection (IB := IB) (F := F) (V := V) (G := G) (n := n)) =
       symmetricBilinearSections :=
@@ -325,9 +329,9 @@ variable [∀ x, IsNormableSpace 𝕜 (V x)]
   [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul 𝕜 (W x)]
   [FiberBundle F' W] [VectorBundle 𝕜 F' W] [∀ x, IsNormableSpace 𝕜 (W x)]
 
-/-- Precomposing both arguments of a bilinear field on `W` that is `C^n` at `x` with a field of
-continuous linear maps `V x → W x` that is `C^n` at `x` gives a bilinear field on `V` that is
-`C^n` at `x`. -/
+/-- Precomposing both arguments of a bilinear field on {lean}`W` that is $`C^n` at {lean}`x` with a
+field of continuous linear maps {lean}`V x → W x` that is $`C^n` at {lean}`x` gives a bilinear field
+on {lean}`V` that is $`C^n` at {lean}`x`. -/
 theorem ContMDiffAt.bilinearComp_bundle {x : B}
     {β : ∀ x, W x →L[𝕜] W x →L[𝕜] G}
     (hβ : ContMDiffAt IB (IB.prod 𝓘(𝕜, F' →L[𝕜] F' →L[𝕜] G)) n (fun x ↦
@@ -359,8 +363,8 @@ theorem ContMDiffAt.bilinearComp_bundle {x : B}
   rw [inCoordinates_apply_eq₂ hyV hyV (by simp), inCoordinates_apply_eq₂ hyW hyW (by simp)]
   simp [ContinuousLinearMap.inCoordinates, hyV, hyW]
 
-/-- Precomposing both arguments of a `C^n` bilinear field on `W` with a `C^n` field of
-continuous linear maps `V x → W x` gives a `C^n` bilinear field on `V`. -/
+/-- Precomposing both arguments of a $`C^n` bilinear field on {lean}`W` with a $`C^n` field of
+continuous linear maps {lean}`V x → W x` gives a $`C^n` bilinear field on {lean}`V`. -/
 theorem ContMDiff.bilinearComp_bundle
     {β : ∀ x, W x →L[𝕜] W x →L[𝕜] G}
     (hβ : ContMDiff IB (IB.prod 𝓘(𝕜, F' →L[𝕜] F' →L[𝕜] G)) n (fun x ↦
@@ -375,7 +379,7 @@ theorem ContMDiff.bilinearComp_bundle
 
 end BilinearComp
 
-/-! ### Regularity of a bilinear field from its pairings -/
+/-! ## Regularity of a bilinear field from its pairings -/
 
 section FiniteDimensional
 
@@ -383,12 +387,12 @@ variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
 
 namespace TauCeti.Manifold
 
-/-- A field `β` of bilinear maps on a bundle with finite-dimensional model fibre is `C^n` at `x`
-when it pairs any two sections that are `C^n` at `x` to a function that is `C^n` at `x`; this is
-a converse of `ContMDiffWithinAt.clm_bundle_apply₂_trivial`. It suffices to pair the sections
-given near `x` by fixed model vectors in the trivialization at `x`, whose pairings are the
-coordinates of `β`. This is how a fibrewise inner product built from the fibre metrics is shown to
-be a `C^n` bilinear section. -/
+/-- A field {lean}`β` of bilinear maps on a bundle with finite-dimensional model fibre is $`C^n` at
+{lean}`x` when it pairs any two sections that are $`C^n` at {lean}`x` to a function that is $`C^n`
+at {lean}`x`; this is a converse of {name}`ContMDiffWithinAt.clm_bundle_apply₂_trivial`. It suffices
+to pair the sections given near {lean}`x` by fixed model vectors in the trivialization at {lean}`x`,
+whose pairings are the coordinates of {lean}`β`. This is how a fibrewise inner product built from
+the fibre metrics is shown to be a $`C^n` bilinear section. -/
 theorem contMDiffAt_bilinearField_of_apply₂
     {β : ∀ x, V x →L[𝕜] V x →L[𝕜] G} {x : B}
     (hβ : ∀ U W : ∀ y, V y,

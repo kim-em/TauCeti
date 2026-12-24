@@ -7,44 +7,50 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of a connection plus a one-form
 
-Every connection on a vector bundle `V` differs from a fixed one `∇` by a one-form `A` with values
-in the endomorphisms of `V`, and `∇ + A` is Mathlib's `CovariantDerivative.addOneForm`. With the
-convention of `addOneForm`, `A(σ, X)` denotes the endomorphism-valued one-form `A` evaluated on the
-direction `X` and applied to `σ`, so that `(∇ + A)_X σ = ∇_X σ + A(σ, X)`. This file computes the
-curvature of `∇ + A`:
+Every connection on a vector bundle $`V` differs from a fixed one $`\nabla` by a one-form $`A` with
+values in the endomorphisms of $`V`, and $`\nabla + A` is Mathlib's
+{name}`CovariantDerivative.addOneForm`. With the convention of
+{name (full := CovariantDerivative.addOneForm)}`addOneForm`, $`A(\sigma, X)` denotes the
+endomorphism-valued one-form $`A` evaluated on the direction $`X` and applied to $`\sigma`, so that
+$`(\nabla + A)_X \sigma = \nabla_X \sigma + A(\sigma, X)`. This file computes the curvature of
+$`\nabla + A`:
 
-`R^(∇ + A)(X, Y) σ = R^∇(X, Y) σ + ∇_X (A(σ, Y)) - ∇_Y (A(σ, X)) - A(σ, [X, Y])`
-`    + A(∇_Y σ, X) - A(∇_X σ, Y) + A(A(σ, Y), X) - A(A(σ, X), Y)`.
+$`R^{\nabla + A}(X, Y) \sigma = R^{\nabla}(X, Y) \sigma + \nabla_X (A(\sigma, Y)) - \nabla_Y (A(\sigma, X)) - A(\sigma, [X, Y])`
+$`+ A(\nabla_Y \sigma, X) - A(\nabla_X \sigma, Y) + A(A(\sigma, Y), X) - A(A(\sigma, X), Y)`.
 
-The middle terms are the covariant exterior derivative of `A`. On the tangent bundle, for a
-torsion-free `∇`, they assemble into the covariant derivative
-`(∇_X A)(Z, Y) = ∇_X (A(Z, Y)) - A(∇_X Z, Y) - A(Z, ∇_X Y)` of `A` as a tensor:
+The middle terms are the covariant exterior derivative of $`A`. On the tangent bundle, for a
+torsion-free $`\nabla`, they assemble into the covariant derivative
+$`(\nabla_X A)(Z, Y) = \nabla_X (A(Z, Y)) - A(\nabla_X Z, Y) - A(Z, \nabla_X Y)` of $`A` as a
+tensor:
 
-`R^(∇ + A)(X, Y) Z = R^∇(X, Y) Z + (∇_X A)(Z, Y) - (∇_Y A)(Z, X)`
-`    + A(A(Z, Y), X) - A(A(Z, X), Y)`.
+$`R^{\nabla + A}(X, Y) Z = R^{\nabla}(X, Y) Z + (\nabla_X A)(Z, Y) - (\nabla_Y A)(Z, X)`
+$`+ A(A(Z, Y), X) - A(A(Z, X), Y)`.
 
 This is the formula through which curvature transforms under a change of connection, for instance
-under a conformal change of a Riemannian metric, where `∇` and `∇ + A` are the two Levi-Civita
-connections. The identities hold at a point under differentiability hypotheses there only. The
-general identity needs no smoothness, metric or finiteness assumption; the tangent-bundle form is
-stated through Mathlib's torsion tensor, which is defined on finite-dimensional manifolds.
+under a conformal change of a Riemannian metric, where $`\nabla` and $`\nabla + A` are the two
+Levi-Civita connections. The identities hold at a point under differentiability hypotheses there
+only. The general identity needs no smoothness, metric or finiteness assumption; the tangent-bundle
+form is stated through Mathlib's torsion tensor, which is defined on finite-dimensional manifolds.
 
 ## Main results
 
-* `CovariantDerivative.curvatureOperator_addOneForm`: the curvature of `∇ + A` on any vector
-  bundle.
-* `CovariantDerivative.curvatureOperator_addOneForm_of_torsion_eq_zero`: the curvature of
-  `∇ + A` on the tangent bundle, for a torsion-free `∇`.
+* {forward}`CovariantDerivative.curvatureOperator_addOneForm`: the curvature of $`\nabla + A` on any
+  vector bundle.
+* {forward}`CovariantDerivative.curvatureOperator_addOneForm_of_torsion_eq_zero`: the curvature of
+  $`\nabla + A` on the tangent bundle, for a torsion-free $`\nabla`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 7
   (curvature and the curvature of conformally related metrics).
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.J.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.J.
 -/
 
 public section
@@ -72,14 +78,14 @@ variable
   [∀ x, ContinuousSMul 𝕜 (V x)]
   [FiberBundle F V]
 
-/-- **Curvature of a connection plus a one-form.** If `A` is a one-form with values in the
-endomorphisms of `V`, then
+/-- *Curvature of a connection plus a one-form.* If {lean}`A` is a one-form with values in the
+endomorphisms of {lean}`V`, then
 
-`R^(∇ + A)(X, Y) σ = R^∇(X, Y) σ + (∇_X (A(σ, Y)) - ∇_Y (A(σ, X)) - A(σ, [X, Y]))`
-`    + (A(∇_Y σ, X) - A(∇_X σ, Y)) + (A(A(σ, Y), X) - A(A(σ, X), Y))`,
+$`R^{\nabla + A}(X, Y) \sigma = R^{\nabla}(X, Y) \sigma + (\nabla_X (A(\sigma, Y)) - \nabla_Y (A(\sigma, X)) - A(\sigma, [X, Y]))`
+$`+ (A(\nabla_Y \sigma, X) - A(\nabla_X \sigma, Y)) + (A(A(\sigma, Y), X) - A(A(\sigma, X), Y))`,
 
-where `A(σ, X) = A x (σ x) (X x)`. The hypotheses are the differentiability at the point of the
-four sections differentiated by the outer covariant derivatives. -/
+where $`A(\sigma, X)` denotes {lean}`A x (σ x) (X x)`. The hypotheses are the differentiability at
+the point of the four sections differentiated by the outer covariant derivatives. -/
 theorem curvatureOperator_addOneForm (cov : _root_.CovariantDerivative I F V)
     (A : Π x : M, V x →L[𝕜] TangentSpace I x →L[𝕜] V x)
     {X Y : Π x : M, TangentSpace I x} {σ : Π x : M, V x} {x : M}
@@ -113,14 +119,15 @@ section Tangent
 
 variable [CompleteSpace 𝕜] [CompleteSpace E] [FiniteDimensional 𝕜 E] [IsManifold I 2 M]
 
-/-- **Curvature of a torsion-free connection plus a one-form.** On the tangent bundle, if `∇` is
-torsion free and `A` is a one-form with values in the endomorphisms of `TM`, then
+/-- *Curvature of a torsion-free connection plus a one-form.* On the tangent bundle, if $`\nabla` is
+torsion free and {lean}`A` is a one-form with values in the endomorphisms of $`TM`, then
 
-`R^(∇ + A)(X, Y) Z = R^∇(X, Y) Z + (∇_X A)(Z, Y) - (∇_Y A)(Z, X)`
-`    + A(A(Z, Y), X) - A(A(Z, X), Y)`,
+$`R^{\nabla + A}(X, Y) Z = R^{\nabla}(X, Y) Z + (\nabla_X A)(Z, Y) - (\nabla_Y A)(Z, X)`
+$`+ A(A(Z, Y), X) - A(A(Z, X), Y)`,
 
-where `A(Z, Y) = A x (Z x) (Y x)` and
-`(∇_X A)(Z, Y) = ∇_X (A(Z, Y)) - A(∇_X Z, Y) - A(Z, ∇_X Y)` is the covariant derivative of `A`. -/
+where $`A(Z, Y)` denotes {lean}`A x (Z x) (Y x)` and
+$`(\nabla_X A)(Z, Y) = \nabla_X (A(Z, Y)) - A(\nabla_X Z, Y) - A(Z, \nabla_X Y)` is the covariant
+derivative of {lean}`A`. -/
 theorem curvatureOperator_addOneForm_of_torsion_eq_zero
     (cov : _root_.CovariantDerivative I E (TangentSpace I : M → Type _)) (hcov : cov.torsion = 0)
     (A : Π x : M, TangentSpace I x →L[𝕜] TangentSpace I x →L[𝕜] TangentSpace I x)

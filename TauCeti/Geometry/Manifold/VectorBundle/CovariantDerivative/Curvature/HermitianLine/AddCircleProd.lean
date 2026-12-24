@@ -14,63 +14,72 @@ public import TauCeti.Geometry.Manifold.Instances.AddCircle.RectangularLattice.F
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine.SurfaceIntegral
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 import TauCeti.Geometry.Manifold.SmoothApprox.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hermitian lines on `(ℝ / pℤ) × Y` whose curvature has no circle component
+# Hermitian lines on $`(\mathbb{R} / p\mathbb{Z}) \times Y` whose curvature has no circle component
 
-Let `Y` be a boundaryless manifold and `X = (ℝ / pℤ) × Y`, with the unit vector field `∂ₛ = (1, 0)`
-of the circle factor. Let `(V, J, ∇)` be a Hermitian line over `X` with real curvature form `f`,
-so that `i F_∇ = -f`, oriented as a complex line. If `ι_{∂ₛ} f = 0` and `Y` is path-connected,
-then the first Chern class of `V`, the Euler class `e(V)` of the oriented plane bundle `V` read in
-`H²(X; ℤ)`, is pulled back from `Y` along the projection `pr₂ : X → Y`, every torsion class
-included
-(`CovariantDerivative.IsHermitianLine.`
-`singularCohomologyValueMap_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`).
+Let $`Y` be a boundaryless manifold and $`X = (\mathbb{R} / p\mathbb{Z}) \times Y`, with the unit
+vector field $`\partial_s = (1, 0)` of the circle factor. Let $`(V, J, \nabla)` be a Hermitian line
+over $`X` with real curvature form $`f`, so that $`i F_\nabla = -f`, oriented as a complex line. If
+$`\iota_{\partial_s} f = 0` and $`Y` is path-connected, then the first Chern class of $`V`, the
+Euler class $`e(V)` of the oriented plane bundle $`V` read in $`H^2(X; \mathbb{Z})`, is pulled back
+from $`Y` along the projection $`pr_2 : X \to Y`, every torsion class included
+({name}`CovariantDerivative.IsHermitianLine`:
+{forward (full := CovariantDerivative.IsHermitianLine.singularCohomologyValueMap_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero)}`singularCohomologyValueMap_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`).
 
 This is rank-one Chern–Weil theory evaluated on tori, with no comparison of de Rham and singular
 cohomology:
 
-* `f` pulls back to zero along the map `(s, t) ↦ (s, γ t)` of a torus, for every differentiable
-  loop `γ` of `Y` (`TauCeti.mpullback_prodMap_id_eq_zero_of_interior_eq_zero`);
-* the curvature integral of a Hermitian line over a closed oriented surface `g : N → X` is
-  `∫_N g^* f = -2π ⟨e(V), g_*[N]⟩`
-  (`CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`).
-  Applied to the Riemann surface `N = ℂ ⧸ (pℤ + iℤ)`, whose fundamental class is carried to
-  `-[ℝ / pℤ] × [ℝ / ℤ]` by `[z] ↦ ([Re z], [Im z])`
-  (`TauCeti.singularHomologyMap_rectangularLatticeQuotientDiffeomorph_intFundamentalClass`), this
-  gives `⟨e(V), [ℝ / pℤ] × γ_*[ℝ / ℤ]⟩ = 0` for every smooth loop `γ`, and by Whitney
-  approximation for every continuous loop
-  (`CovariantDerivative.IsHermitianLine.`
-`singularKronecker_uliftIntegralCohomologyEquiv_eulerClass_singularHomologyCrossBilinear_eq_zero`);
-* a class of `H²((ℝ / pℤ) × Y; ℤ)` vanishing on all these tori is pulled back from `Y`
-  (`TopCat.mem_range_singularCohomologyMap_snd_addCircle_iff_forall_singularKronecker`).
+* $`f` pulls back to zero along the map $`(s, t) \mapsto (s, \gamma t)` of a torus, for every
+  differentiable loop $`\gamma` of $`Y`
+  ({name}`TauCeti.mpullback_prodMap_id_eq_zero_of_interior_eq_zero`);
+* the curvature integral of a Hermitian line over a closed oriented surface $`g : N \to X` is
+  $`\int_N g^* f = -2\pi \langle e(V), g_*[N] \rangle` ({name}`CovariantDerivative.IsHermitianLine`:
+  {name (full := CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`).
+  Applied to the Riemann surface $`N = \mathbb{C} / (p\mathbb{Z} + i\mathbb{Z})`, whose fundamental
+  class is carried to $`-[\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / \mathbb{Z}]` by
+  $`[z] \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])`
+  ({name}`TauCeti.singularHomologyMap_rectangularLatticeQuotientDiffeomorph_intFundamentalClass`),
+  this gives
+  $`\langle e(V), [\mathbb{R} / p\mathbb{Z}] \times \gamma_*[\mathbb{R} / \mathbb{Z}] \rangle = 0`
+  for every smooth loop $`\gamma`, and by Whitney approximation for every continuous loop
+  ({name}`CovariantDerivative.IsHermitianLine`:
+  {forward (full := CovariantDerivative.IsHermitianLine.singularKronecker_uliftIntegralCohomologyEquiv_eulerClass_singularHomologyCrossBilinear_eq_zero)}`singularKronecker_uliftIntegralCohomologyEquiv_eulerClass_singularHomologyCrossBilinear_eq_zero`);
+* a class of $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z})` vanishing on all these tori is
+  pulled back from $`Y`
+  ({name}`TopCat.mem_range_singularCohomologyMap_snd_addCircle_iff_forall_singularKronecker`).
 
-For the unperturbed Seiberg–Witten equations on `S¹ × Y` with the product metric, the energy
-identity gives `ι_{∂ₛ} F_A = 0` for a solution whose curvature has `∫ F_A ∧ F_A ≥ 0`
-(`TauCeti.SeibergWitten.`
-`interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero`).
-Read on the determinant line of the solution, the results here then say that its first Chern
-class `l` is pulled back from `Y` integrally, not only in real cohomology; when the canonical class
-is pulled back from `Y`, so is the label `e` with `l = 2e - κ`
-(`TauCeti.SeibergWitten.two_smul_sub_mem_range_singularCohomologyMap_snd_addCircle_iff`).
+For the unperturbed Seiberg–Witten equations on $`S^1 \times Y` with the product metric, the energy
+identity gives $`\iota_{\partial_s} F_A = 0` for a solution whose curvature has
+$`\int F_A \wedge F_A \ge 0` (see
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Product.DiracEnergy")}`TauCeti.SeibergWitten.interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero`).
+Read on the determinant line of the solution, the results here then say that its first Chern class
+$`l` is pulled back from $`Y` integrally, not only in real cohomology; when the canonical class is
+pulled back from $`Y`, so is the label $`e` with $`l = 2e - \kappa`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Product.Label")}`TauCeti.SeibergWitten.two_smul_sub_mem_range_singularCohomologyMap_snd_addCircle_iff`).
 
 ## Main results
 
-* `CovariantDerivative.IsHermitianLine.`
-`singularKronecker_uliftIntegralCohomologyEquiv_eulerClass_singularHomologyCrossBilinear_eq_zero`:
-  the first Chern class vanishes on `[ℝ / pℤ] × γ_*[ℝ / ℤ]` for every loop `γ` of `Y`.
-* `CovariantDerivative.IsHermitianLine.`
-  `uliftIntegralCohomologyEquiv_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`
-  and `CovariantDerivative.IsHermitianLine.`
-  `singularCohomologyValueMap_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`:
-  the first Chern class is pulled back from `Y`, read with unit coefficients and in `H²(X; ℤ)`.
+* {name}`CovariantDerivative.IsHermitianLine`:
+  {forward (full := CovariantDerivative.IsHermitianLine.singularKronecker_uliftIntegralCohomologyEquiv_eulerClass_singularHomologyCrossBilinear_eq_zero)}`singularKronecker_uliftIntegralCohomologyEquiv_eulerClass_singularHomologyCrossBilinear_eq_zero`:
+  the first Chern class vanishes on
+  $`[\mathbb{R} / p\mathbb{Z}] \times \gamma_*[\mathbb{R} / \mathbb{Z}]` for every loop $`\gamma` of
+  $`Y`.
+* {name}`CovariantDerivative.IsHermitianLine`:
+  {forward (full := CovariantDerivative.IsHermitianLine.uliftIntegralCohomologyEquiv_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero)}`uliftIntegralCohomologyEquiv_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`
+  and {name}`CovariantDerivative.IsHermitianLine`:
+  {forward (full := CovariantDerivative.IsHermitianLine.singularCohomologyValueMap_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero)}`singularCohomologyValueMap_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`:
+  the first Chern class is pulled back from $`Y`, read with unit coefficients and in
+  $`H^2(X; \mathbb{Z})`.
 
 ## References
 
-* S. Baldridge, *Seiberg–Witten invariants, orbifolds, and circle actions*, Trans. Amer. Math.
+* S. Baldridge, _Seiberg–Witten invariants, orbifolds, and circle actions_, Trans. Amer. Math.
   Soc. 355 (2003), 1669–1697, Theorem A.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, §11 (the global angular form and the Euler class).
 -/
 
@@ -99,11 +108,12 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 /- Cohomology with unit coefficients, the target of `TopCat.uliftIntegralCohomologyEquiv`, is taken
 with the `ℤ`-linear structure `ModuleCat.instLinear` of a category of modules. -/
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- **The first Chern class vanishes on the tori over loops.** Let `(V, J, ∇)` be a Hermitian line
-over `(ℝ / pℤ) × Y`, oriented by `o` as a complex line, whose real curvature form `f` has no circle
-component, `ι_{∂ₛ} f = 0`. Then its first Chern class `e(V) ∈ H²((ℝ / pℤ) × Y; ℤ)` vanishes on the
-class `[ℝ / pℤ] × γ_*[S¹]` of the torus `(s, t) ↦ (s, γ t)`, for every continuous loop
-`γ : ℝ / ℤ → Y`. -/
+/-- *The first Chern class vanishes on the tori over loops.* Let $`(V, J, \nabla)` be a Hermitian
+line over $`(\mathbb{R} / p\mathbb{Z}) \times Y`, oriented by {lean}`o` as a complex line, whose
+real curvature form $`f` has no circle component, $`\iota_{\partial_s} f = 0`. Then its first Chern
+class $`e(V) \in H^2((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z})` vanishes on the class
+$`[\mathbb{R} / p\mathbb{Z}] \times \gamma_*[S^1]` of the torus $`(s, t) \mapsto (s, \gamma t)`, for
+every continuous loop $`\gamma : \mathbb{R} / \mathbb{Z} \to Y`. -/
 theorem
     singularKronecker_uliftIntegralCohomologyEquiv_eulerClass_singularHomologyCrossBilinear_eq_zero
     (hL : cov.IsHermitianLine J) (o : VectorBundleOrientation F V (Fin 2))
@@ -168,11 +178,12 @@ theorem
   exact_mod_cast h₀
 
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- **A Hermitian line whose curvature has no circle component has a first Chern class pulled back
-from `Y`, read with unit coefficients.** Let `Y` be path-connected and `(V, J, ∇)` a Hermitian line
-over `(ℝ / pℤ) × Y`, oriented by `o` as a complex line, whose real curvature form `f` satisfies
-`ι_{∂ₛ} f = 0`. Then its first Chern class, read in `H²((ℝ / pℤ) × Y; ℤ)` with unit coefficients,
-is pulled back from `Y` along the projection, two-torsion included. -/
+/-- *A Hermitian line whose curvature has no circle component has a first Chern class pulled back
+from {lean}`Y`, read with unit coefficients.* Let {lean}`Y` be path-connected and $`(V, J, \nabla)`
+a Hermitian line over $`(\mathbb{R} / p\mathbb{Z}) \times Y`, oriented by {lean}`o` as a complex
+line, whose real curvature form $`f` satisfies $`\iota_{\partial_s} f = 0`. Then its first Chern
+class, read in $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z})` with unit coefficients, is
+pulled back from {lean}`Y` along the projection, two-torsion included. -/
 theorem
     uliftIntegralCohomologyEquiv_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero
     [PathConnectedSpace Y] (hL : cov.IsHermitianLine J) (o : VectorBundleOrientation F V (Fin 2))
@@ -188,11 +199,12 @@ theorem
     (singularKronecker_uliftIntegralCohomologyEquiv_eulerClass_singularHomologyCrossBilinear_eq_zero
       hL o hJo hι)
 
-/-- **A Hermitian line whose curvature has no circle component has a first Chern class pulled back
-from `Y`.** Let `Y` be path-connected and `(V, J, ∇)` a Hermitian line over `(ℝ / pℤ) × Y`,
-oriented by `o` as a complex line, whose real curvature form `f` (with `i F_∇ = -f`) satisfies
-`ι_{∂ₛ} f = 0`. Then its first Chern class `e(V) ∈ H²((ℝ / pℤ) × Y; ℤ)` is the pullback along the
-projection `pr₂` of a class of `H²(Y; ℤ)`, two-torsion included. -/
+/-- *A Hermitian line whose curvature has no circle component has a first Chern class pulled back
+from {lean}`Y`.* Let {lean}`Y` be path-connected and $`(V, J, \nabla)` a Hermitian line over
+$`(\mathbb{R} / p\mathbb{Z}) \times Y`, oriented by {lean}`o` as a complex line, whose real
+curvature form $`f` (with $`i F_\nabla = -f`) satisfies $`\iota_{\partial_s} f = 0`. Then its first
+Chern class $`e(V) \in H^2((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z})` is the pullback along
+the projection $`pr_2` of a class of $`H^2(Y; \mathbb{Z})`, two-torsion included. -/
 theorem
     singularCohomologyValueMap_eulerClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero
     [PathConnectedSpace Y]

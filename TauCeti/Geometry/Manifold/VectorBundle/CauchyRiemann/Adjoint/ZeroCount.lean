@@ -10,71 +10,74 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.ZeroOne.Euler
 public import TauCeti.Topology.VectorBundle.ModelFiber
 import TauCeti.Topology.VectorBundle.Orientation.Complex.FiberwiseEquiv
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.AntiCauchyRiemann
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero count for the formal adjoint equation of a real Cauchy–Riemann operator
 
-Let `L` be a smooth complex line bundle over a compact Riemann surface `M`, `D` a `C^n` real
-Cauchy–Riemann operator on `L`, and `D*` the operator given by the formal adjoint formula
-for a smooth conformal metric on `M`, a continuous real metric on `L` and a smooth connection.
-We prove that a `C¹` `(0,1)`-form `η` with `D* η = 0` and finitely many zeros has at most
-`-(c₁(L)[M] + χ(M))` zeros
-(`TauCeti.IsRealCauchyRiemannOperator.`
-`ncard_le_neg_evalFundamentalClass_add_eulerChar_of_formalAdjoint_eq_zero`), and on a connected
-`M` such an `η` vanishing at more than `-(c₁(L)[M] + χ(M))` points is zero
-(`TauCeti.IsRealCauchyRiemannOperator.`
-`eq_zero_of_formalAdjoint_eq_zero_of_neg_evalFundamentalClass_add_eulerChar_lt_ncard`).
-On a connected `M` with `c₁(L)[M] + χ(M) > 0` all such `C¹` solutions vanish
-(`TauCeti.IsRealCauchyRiemannOperator.`
-`eq_zero_of_evalFundamentalClass_add_eulerChar_pos_of_formalAdjoint_eq_zero`).
-The type of `η` uses the complex structure of the atlas, while `D` can use any smooth almost
-complex structure on the base. When `D` uses the structure of the atlas and is smooth, the smooth
-kernel of `D*` for a smooth Hermitian metric and a metric connection represents the cokernel of
-`D`. This gives the surjectivity half of the vanishing theorem
-for line bundles (McDuff–Salamon, Theorem C.1.10 (iii)). The injectivity half is
-`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_neg`.
+Let $`L` be a smooth complex line bundle over a compact Riemann surface $`M`, $`D` a $`C^n` real
+Cauchy–Riemann operator on $`L`, and $`D^*` the operator given by the formal adjoint formula for a
+smooth conformal metric on $`M`, a continuous real metric on $`L` and a smooth connection. We prove
+that a $`C^1` $`(0,1)`-form $`\eta` with $`D^* \eta = 0` and finitely many zeros has at most
+$`-(c_1(L)[M] + \chi(M))` zeros ({name}`TauCeti.IsRealCauchyRiemannOperator`.
+{forward (full := TauCeti.IsRealCauchyRiemannOperator.ncard_le_neg_evalFundamentalClass_add_eulerChar_of_formalAdjoint_eq_zero)}`ncard_le_neg_evalFundamentalClass_add_eulerChar_of_formalAdjoint_eq_zero`),
+and on a connected $`M` such an $`\eta` vanishing at more than $`-(c_1(L)[M] + \chi(M))` points is
+zero ({name}`TauCeti.IsRealCauchyRiemannOperator`.
+{forward (full := TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_formalAdjoint_eq_zero_of_neg_evalFundamentalClass_add_eulerChar_lt_ncard)}`eq_zero_of_formalAdjoint_eq_zero_of_neg_evalFundamentalClass_add_eulerChar_lt_ncard`).
+On a connected $`M` with $`c_1(L)[M] + \chi(M) > 0` all such $`C^1` solutions vanish
+({name}`TauCeti.IsRealCauchyRiemannOperator`.
+{forward (full := TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_add_eulerChar_pos_of_formalAdjoint_eq_zero)}`eq_zero_of_evalFundamentalClass_add_eulerChar_pos_of_formalAdjoint_eq_zero`).
+The type of $`\eta` uses the complex structure of the atlas, while $`D` can use any smooth almost
+complex structure on the base. When $`D` uses the structure of the atlas and is smooth, the smooth
+kernel of $`D^*` for a smooth Hermitian metric and a metric connection represents the cokernel of
+$`D`. This gives the surjectivity half of the vanishing theorem for line bundles (McDuff–Salamon,
+Theorem C.1.10 (iii)). The injectivity half is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.ZeroCount")}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_neg`.
 
-The number `c₁(L)[M] + χ(M)` is the first Chern number of the complex line bundle `Λ^{0,1} ⊗ L` of
-`(0,1)`-forms with values in `L`
-(`TauCeti.evalFundamentalClass_complexEulerClass_zeroOneFormSubmodule`),
-of which `η` is a section. In a chart `i` of a finite bundle atlas, the values `r = ηᵢ(1)` at `1` of
-the readings of `η` solve the Cauchy–Riemann inequality `‖∂r‖ ≤ C ‖r‖` for the complex-linear
-Wirtinger derivative `∂`
-(`TauCeti.FiniteBundleAtlas.`
-`norm_complexLinearPartL_fderiv_coord_apply_one_le_of_formalAdjoint_eq_zero`),
-so the zero count for sections solving such an inequality
-(`TauCeti.VectorBundleOrientation.`
-`ncard_le_neg_evalFundamentalClass_eulerClass_of_norm_wirtingerDeriv_le`)
-applies once `η` is read in trivializations of `Λ^{0,1} ⊗ L` in which its readings are `r`, up to a
-constant factor. That zero count is stated for bundles with model fibre `ℂ`, while the bundle of
-`(0,1)`-forms is built with the model fibre `Fin 1 → ℂ`. So the proof
+The number $`c_1(L)[M] + \chi(M)` is the first Chern number of the complex line bundle
+$`\Lambda^{0,1} \otimes L` of $`(0,1)`-forms with values in $`L`
+({name}`TauCeti.evalFundamentalClass_complexEulerClass_zeroOneFormSubmodule`), of which $`\eta` is a
+section. In a chart $`i` of a finite bundle atlas, the values $`r = \eta_i(1)` at $`1` of the
+readings of $`\eta` solve the Cauchy–Riemann inequality $`\|\partial r\| \le C \|r\|` for the
+complex-linear Wirtinger derivative $`\partial` ({name}`TauCeti.FiniteBundleAtlas`.
+{name (full := TauCeti.FiniteBundleAtlas.norm_complexLinearPartL_fderiv_coord_apply_one_le_of_formalAdjoint_eq_zero)}`norm_complexLinearPartL_fderiv_coord_apply_one_le_of_formalAdjoint_eq_zero`),
+so the zero count for sections solving such an inequality ({name}`TauCeti.VectorBundleOrientation`.
+{name (full := TauCeti.VectorBundleOrientation.ncard_le_neg_evalFundamentalClass_eulerClass_of_norm_wirtingerDeriv_le)}`ncard_le_neg_evalFundamentalClass_eulerClass_of_norm_wirtingerDeriv_le`)
+applies once $`\eta` is read in trivializations of $`\Lambda^{0,1} \otimes L` in which its readings
+are $`r`, up to a constant factor. That zero count is stated for bundles with model fibre
+$`\mathbb{C}`, while the bundle of $`(0,1)`-forms is built with the model fibre {lean}`Fin 1 → ℂ`.
+So the proof
 
-* changes the model fibre of `Λ^{0,1} ⊗ L` to `ℂ` along `Fin 1 → ℂ ≃ ℂ`
-  (`VectorBundle.ofModelFiberContinuousLinearEquiv`), which does not change its fibres, so its
-  Euler class is unchanged (`TauCeti.complexEulerClass_eq_of_fiberwise`);
-* trivializes it over the domain of chart `i` by the coordinate along the chart frame form
-  `TauCeti.FiniteBundleAtlas.zeroOneFrame`, a local frame of `Λ^{0,1} ⊗ L`
-  (`TauCeti.FiniteBundleAtlas.isSubbundleFrameOn_zeroOneFrame`), read through the same change of
-  model fibre (`Bundle.Trivialization.transModelFiber`). The frame form reads as `w ↦ conj w • b`
-  for a fixed `b ≠ 0`, so that a `(0,1)`-form reads as `b⁻¹ r`; these trivializations are complex
-  linear and so carry the complex orientation to the standard orientation of `ℂ`
-  (`TauCeti.VectorBundleOrientation.mapOrientation_reindex_complex_eq_orientation`).
+* changes the model fibre of $`\Lambda^{0,1} \otimes L` to $`\mathbb{C}` along {lean}`Fin 1 → ℂ ≃ ℂ`
+  ({name}`VectorBundle.ofModelFiberContinuousLinearEquiv`), which does not change its fibres, so its
+  Euler class is unchanged ({name}`TauCeti.complexEulerClass_eq_of_fiberwise`);
+* trivializes it over the domain of chart $`i` by the coordinate along the chart frame form
+  {name}`TauCeti.FiniteBundleAtlas.zeroOneFrame`, a local frame of $`\Lambda^{0,1} \otimes L`
+  ({name}`TauCeti.FiniteBundleAtlas.isSubbundleFrameOn_zeroOneFrame`), read through the same change
+  of model fibre ({name}`Bundle.Trivialization.transModelFiber`). The frame form reads as
+  $`w \mapsto \operatorname{conj}(w) \cdot b` for a fixed $`b \ne 0`, so that a $`(0,1)`-form reads
+  as $`b^{-1} r`; these trivializations are complex linear and so carry the complex orientation to
+  the standard orientation of $`\mathbb{C}`
+  ({name}`TauCeti.VectorBundleOrientation.mapOrientation_reindex_complex_eq_orientation`).
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.`
-  `ncard_le_neg_evalFundamentalClass_add_eulerChar_of_formalAdjoint_eq_zero`: the zero count for
-  `C¹` solutions of the formal adjoint equation.
-* `TauCeti.IsRealCauchyRiemannOperator.`
-  `eq_zero_of_formalAdjoint_eq_zero_of_neg_evalFundamentalClass_add_eulerChar_lt_ncard`: a `C¹`
-  solution of `D* η = 0` vanishing at more than `-(c₁(L)[M] + χ(M))` points is zero.
-* `TauCeti.IsRealCauchyRiemannOperator.`
-  `eq_zero_of_evalFundamentalClass_add_eulerChar_pos_of_formalAdjoint_eq_zero`: all solutions
-  vanish when `c₁(L)[M] + χ(M) > 0`.
+* {name}`TauCeti.IsRealCauchyRiemannOperator`.
+  {forward (full := TauCeti.IsRealCauchyRiemannOperator.ncard_le_neg_evalFundamentalClass_add_eulerChar_of_formalAdjoint_eq_zero)}`ncard_le_neg_evalFundamentalClass_add_eulerChar_of_formalAdjoint_eq_zero`:
+  the zero count for $`C^1` solutions of the formal adjoint equation.
+* {name}`TauCeti.IsRealCauchyRiemannOperator`.
+  {forward (full := TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_formalAdjoint_eq_zero_of_neg_evalFundamentalClass_add_eulerChar_lt_ncard)}`eq_zero_of_formalAdjoint_eq_zero_of_neg_evalFundamentalClass_add_eulerChar_lt_ncard`:
+  a $`C^1` solution of $`D^* \eta = 0` vanishing at more than $`-(c_1(L)[M] + \chi(M))` points is
+  zero.
+* {name}`TauCeti.IsRealCauchyRiemannOperator`.
+  {forward (full := TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_add_eulerChar_pos_of_formalAdjoint_eq_zero)}`eq_zero_of_evalFundamentalClass_add_eulerChar_pos_of_formalAdjoint_eq_zero`:
+  all solutions vanish when $`c_1(L)[M] + \chi(M) > 0`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Theorem C.1.10 (iii) and its proof (p. 603).
 -/
 
@@ -100,19 +103,20 @@ local instance instVectorBundleRealAdjointZeroCount : VectorBundle ℝ ℂ L :=
 
 variable [ContMDiffVectorBundle ∞ ℂ L 𝓘(ℝ, ℂ)]
 
-/-! ### The bundle of `(0,1)`-forms with model fibre `ℂ` -/
+/-! ### The bundle of $`(0,1)`-forms with model fibre $`\mathbb{C}` -/
 
-/-- The index type of the model fibre of `Λ^{0,1} ⊗ L`, which has a single element. -/
+/-- The index type of the model fibre of $`\Lambda^{0,1} \otimes L`, which has a single element. -/
 private abbrev Idx : Type := Fin (finrank ℝ ℂ / 2 * finrank ℂ ℂ)
 
 private local instance instUniqueIdx : Unique Idx :=
   (finCongr (by simp [Complex.finrank_real_complex] : finrank ℝ ℂ / 2 * finrank ℂ ℂ = 1)).unique
 
-/-- The model fibre of the bundle of `(0,1)`-forms with values in `L`. -/
+/-- The model fibre of the bundle of $`(0,1)`-forms with values in $`L`. -/
 private abbrev Model : Type := Idx → ℂ
 
 variable (L) in
-/-- The fibres of the bundle `Λ^{0,1} ⊗ L` of `(0,1)`-forms with values in `L`. -/
+/-- The fibres of the bundle $`\Lambda^{0,1} \otimes L` of $`(0,1)`-forms with values in {lean}`L`.
+-/
 private abbrev Fib (x : M) : Type := (ofComplexManifold ℂ M).zeroOneFormSubmodule (V := L) x
 
 private local instance instTopologicalSpaceFib : TopologicalSpace (TotalSpace Model (Fib L)) :=
@@ -125,7 +129,8 @@ private local instance instFiberBundleFib : FiberBundle Model (Fib L) :=
 private local instance instVectorBundleFib : VectorBundle ℂ Model (Fib L) :=
   (ofComplexManifold ℂ M).zeroOneVectorBundle (F := ℂ) (V := L) ∞ le_rfl
 
-/-! The bundle `Λ^{0,1} ⊗ L` with model fibre `ℂ`, through `ℂ ≃ (Idx → ℂ)`. -/
+/-! The bundle $`\Lambda^{0,1} \otimes L` with model fibre $`\mathbb{C}`, through
+{lean}`ℂ ≃ (Idx → ℂ)`. -/
 
 private local instance instTopologicalSpaceFibModelC : TopologicalSpace (TotalSpace ℂ (Fib L)) :=
   totalSpaceModelFiberInduced Model ℂ (Fib L)
@@ -146,7 +151,8 @@ private local instance instVectorBundleFibModelC : VectorBundle ℂ ℂ (Fib L) 
 private local instance instVectorBundleRealFibModelC : VectorBundle ℝ ℂ (Fib L) :=
   VectorBundle.restrictScalars ℝ ℂ ℂ (Fib L)
 
-/-- The first Chern number of `Λ^{0,1} ⊗ L` with model fibre `ℂ` is `c₁(L)[M] + χ(M)`. -/
+/-- The first Chern number of $`\Lambda^{0,1} \otimes L` with model fibre $`\mathbb{C}` is
+$`c_1(L)[M] + \chi(M)`. -/
 private theorem evalFundamentalClass_complexEulerClass_fib [T2Space M] [CompactSpace M] :
     ((complexHomologicalOrientation M).evalFundamentalClass Complex.finrank_real_complex
         (ModuleCat.of ℤ (ULift.{0} ℤ)) (ContinuousMap.id M)
@@ -160,12 +166,13 @@ private theorem evalFundamentalClass_complexEulerClass_fib [T2Space M] [CompactS
       simp)]
   exact evalFundamentalClass_complexEulerClass_zeroOneFormSubmodule
 
-/-! ### Trivializations reading a `(0,1)`-form at `1` -/
+/-! ### Trivializations reading a $`(0,1)`-form at $`1` -/
 
-/-- An index of the real chart frame of `(0,1)`-forms. -/
+/-- An index of the real chart frame of $`(0,1)`-forms. -/
 private def k₀ : Fin (finrank ℝ ℂ) := ⟨0, by simp [Complex.finrank_real_complex]⟩
 
-/-- The value at `1` of the reading of the chart frame form `zeroOneFrame A i k₀`. -/
+/-- The value at $`1` of the reading of the chart frame form
+$`\operatorname{zeroOneFrame}(A, i, k_0)`. -/
 private def b₀ : ℂ := finBasis ℝ ℂ k₀
 
 section Chart
@@ -174,12 +181,14 @@ omit [ContMDiffVectorBundle ∞ ℂ L 𝓘(ℝ, ℂ)]
 
 variable (A : FiniteBundleAtlas ℂ M ℂ L)
 
-/-- The trivialization of `Λ^{0,1} ⊗ L` given by the chart frame form `zeroOneFrame A i k₀`. -/
+/-- The trivialization of $`\Lambda^{0,1} \otimes L` given by the chart frame form
+$`\operatorname{zeroOneFrame}(A, i, k_0)`. -/
 private def frameTriv (i : Fin A.n) : Trivialization Model (π Model (Fib L)) :=
   (A.isSubbundleFrameOn_zeroOneFrame i (finrank_self ℂ) (ι := Idx) k₀).trivialization
     (A.tangentHom.triv i).open_baseSet
 
-/-- A `(0,1)`-form on the base set of chart `i` is its coordinate times the chart frame form. -/
+/-- A $`(0,1)`-form on the base set of chart {lean}`i` is its coordinate times the chart frame form.
+-/
 private theorem coe_eq_frameTriv_smul (i : Fin A.n) {x : M}
     (hx : x ∈ (A.tangentHom.triv i).baseSet) (θ : Fib L x) :
     (θ : TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] L x) =
@@ -195,8 +204,9 @@ private local instance instIsLinearFrameTriv (i : Fin A.n) : (frameTriv A i).IsL
   unfold frameTriv
   infer_instance
 
-/-- The trivialization of `Λ^{0,1} ⊗ L` with model fibre `ℂ` sending a `(0,1)`-form to its
-coordinate in the chart frame form `zeroOneFrame A i k₀`. -/
+/-- The trivialization of $`\Lambda^{0,1} \otimes L` with model fibre $`\mathbb{C}` sending a
+$`(0,1)`-form to its coordinate in the chart frame form $`\operatorname{zeroOneFrame}(A, i, k_0)`.
+-/
 private def chartTriv (i : Fin A.n) : Trivialization ℂ (π ℂ (Fib L)) :=
   (frameTriv A i).transModelFiber (ContinuousLinearEquiv.funUnique Idx ℂ ℂ).toHomeomorph
     isInducing_fib
@@ -213,8 +223,8 @@ private theorem chartTriv_baseSet (i : Fin A.n) :
 private local instance instIsLinearRealChartTriv (i : Fin A.n) : (chartTriv A i).IsLinear ℝ :=
   Trivialization.isLinear_restrictScalars ℝ ℂ (chartTriv A i)
 
-/-- **The reading of a `(0,1)`-form in `chartTriv A i`** at the point read at `y` in chart `i` is
-`b₀⁻¹` times the value at `1` of its reading in chart `i`. -/
+/-- *The reading of a $`(0,1)`-form in {lean}`chartTriv A i`* at the point read at {lean}`y` in
+chart {lean}`i` is $`b_0^{-1}` times the value at $`1` of its reading in chart {lean}`i`. -/
 private theorem chartTriv_apply_snd_eq {η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] L x}
     (hη : ∀ x, η x ∈ (ofComplexManifold ℂ M).zeroOneFormSubmodule (V := L) x) (i : Fin A.n)
     {y : ℂ} (hx : (A.chart i).symm y ∈ (A.tangentHom.triv i).baseSet) :
@@ -248,8 +258,8 @@ variable [RiemannianBundle L] [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘
     ⟪ofComplexManifold ℂ M x u, ofComplexManifold ℂ M x v⟫ = ⟪u, v⟫)
   {η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] L x}
 
-/-- The bound `λᵢ ‖Kᵢ‖ / 2` of the Cauchy–Riemann inequality solved by the readings of the kernel
-of `D*` in chart `i`. -/
+/-- The bound $`\lambda_i \|K_i\| / 2` of the Cauchy–Riemann inequality solved by the readings of
+the kernel of $`D^*` in chart {lean}`i`. -/
 private def chartBound (A : FiniteBundleAtlas ℂ M ℂ L) (i : Fin A.n) (y : ℂ) : ℝ :=
   A.chartConformalFactor i y * ‖A.chartZeroOneZeroOrder i (hD.formalAdjoint cov) y‖ / 2
 
@@ -260,10 +270,11 @@ variable {n : ℕ∞ω} (hDs : ContMDiffCovariantDerivativeOn ℂ n D univ)
   (hη0 : ∀ x, hD.formalAdjoint cov η x = 0)
 
 include hJ hηs hη0 in
-/-- **Readings of solutions of `D* η = 0` in the trivializations `chartTriv A i`.** On the image of
-chart `i`, the reading of a `C¹` `(0,1)`-form `η` with `D* η = 0` in `chartTriv A i` is `C¹` and
-solves the Cauchy–Riemann inequality `‖∂f‖ ≤ (λᵢ ‖Kᵢ‖ / 2) ‖f‖` for the complex-linear
-Wirtinger derivative `∂`. -/
+/-- *Readings of solutions of $`D^* \eta = 0` in the trivializations {lean}`chartTriv A i`.* On the
+image of chart {lean}`i`, the reading of a $`C^1` $`(0,1)`-form {lean}`η` with $`D^* \eta = 0` in
+{lean}`chartTriv A i` is $`C^1` and solves the Cauchy–Riemann inequality
+$`\|\partial f\| \le (\lambda_i \|K_i\| / 2) \|f\|` for the complex-linear Wirtinger derivative
+$`\partial`. -/
 private theorem chartTriv_reading (A : FiniteBundleAtlas ℂ M ℂ L)
     (hmem : ∀ x, η x ∈ (ofComplexManifold ℂ M).zeroOneFormSubmodule (V := L) x) (i : Fin A.n) :
     ContDiffOn ℝ 1 (fun y ↦ (chartTriv A i
@@ -306,7 +317,7 @@ variable [ENat.LEInfty n] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ) 0 ℂ L]
   [_root_.CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
 
 include hDs in
-/-- The bound `λᵢ ‖Kᵢ‖ / 2` is locally bounded on the image of chart `i`. -/
+/-- The bound $`\lambda_i \|K_i\| / 2` is locally bounded on the image of chart {lean}`i`. -/
 private theorem exists_eventually_chartBound_le (A : FiniteBundleAtlas ℂ M ℂ L)
     (i : Fin A.n)
     {y : ℂ} (hy : y ∈ A.image i) : ∃ B, ∀ᶠ w in 𝓝 y, chartBound hD cov A i w ≤ B := by
@@ -322,10 +333,10 @@ variable [T2Space M] [CompactSpace M]
 
 include hJ hDs hηs hη01 hη0
 
-/-- **The zero count for the formal adjoint equation.** On a compact Riemann surface `M`, let
-`D` be a `C^n` real Cauchy–Riemann operator on a smooth complex line bundle `L`, and `D*` the
-operator built from the metric and a smooth connection. A `C¹` `(0,1)`-form `η` with
-`D* η = 0` and finitely many zeros has at most `-(c₁(L)[M] + χ(M))` zeros. -/
+/-- *The zero count for the formal adjoint equation.* On a compact Riemann surface {lean}`M`, let
+{lean}`D` be a $`C^n` real Cauchy–Riemann operator on a smooth complex line bundle {lean}`L`, and
+$`D^*` the operator built from the metric and a smooth connection. A $`C^1` $`(0,1)`-form {lean}`η`
+with $`D^* \eta = 0` and finitely many zeros has at most $`-(c_1(L)[M] + \chi(M))` zeros. -/
 theorem ncard_le_neg_evalFundamentalClass_add_eulerChar_of_formalAdjoint_eq_zero
     (hZ : {x | η x = 0}.Finite) :
     ({x | η x = 0}.ncard : ℤ) ≤
@@ -359,12 +370,13 @@ theorem ncard_le_neg_evalFundamentalClass_add_eulerChar_of_formalAdjoint_eq_zero
     (fun z _ _ hy ↦ exists_eventually_chartBound_le hD cov hDs A _ hy)
     (fun z _ ↦ (chartTriv_reading hD cov hJ hηs hη0 A hmem _).2)
 
-/-- **A solution of the adjoint equation vanishing at more than `-(c₁(L)[M] + χ(M))` points
-vanishes identically.** On a compact connected Riemann surface `M`, let `D` be a `C^n` real
-Cauchy–Riemann operator on a smooth complex line bundle `L`, and `D*` the operator built from the
-metric and a smooth connection. A `C¹` `(0,1)`-form `η` with `D* η = 0` which vanishes on a set
-`S` with `-(c₁(L)[M] + χ(M)) < S.ncard` is zero. Since `Set.ncard` is `0` for an infinite set, an
-infinite `S` satisfies this condition exactly when `c₁(L)[M] + χ(M) > 0`. -/
+/-- *A solution of the adjoint equation vanishing at more than $`-(c_1(L)[M] + \chi(M))` points
+vanishes identically.* On a compact connected Riemann surface {lean}`M`, let {lean}`D` be a $`C^n`
+real Cauchy–Riemann operator on a smooth complex line bundle {lean}`L`, and $`D^*` the operator
+built from the metric and a smooth connection. A $`C^1` $`(0,1)`-form {lean}`η` with $`D^* \eta = 0`
+which vanishes on a set {lean}`S` with $`-(c_1(L)[M] + \chi(M)) <` {lean}`S.ncard` is zero. Since
+{name}`Set.ncard` is $`0` for an infinite set, an infinite {lean}`S` satisfies this condition
+exactly when $`c_1(L)[M] + \chi(M) > 0`. -/
 theorem eq_zero_of_formalAdjoint_eq_zero_of_neg_evalFundamentalClass_add_eulerChar_lt_ncard
     [ConnectedSpace M] {S : Set M} (hS : ∀ x ∈ S, η x = 0)
     (hlt : -(((complexHomologicalOrientation M).evalFundamentalClass Complex.finrank_real_complex
@@ -380,9 +392,9 @@ theorem eq_zero_of_formalAdjoint_eq_zero_of_neg_evalFundamentalClass_add_eulerCh
   have h2 : S.ncard ≤ {x | η x = 0}.ncard := Set.ncard_le_ncard hS hZ
   omega
 
-/-- **Vanishing of adjoint solutions in large degree.** On a compact connected
-Riemann surface `M`, if `c₁(L)[M] + χ(M) > 0`, every `C¹` `(0,1)`-form `η` with `D* η = 0` is
-zero. -/
+/-- *Vanishing of adjoint solutions in large degree.* On a compact connected Riemann surface
+{lean}`M`, if $`c_1(L)[M] + \chi(M) > 0`, every $`C^1` $`(0,1)`-form {lean}`η` with $`D^* \eta = 0`
+is zero. -/
 theorem eq_zero_of_evalFundamentalClass_add_eulerChar_pos_of_formalAdjoint_eq_zero
     [ConnectedSpace M]
     (hpos : 0 < ((complexHomologicalOrientation M).evalFundamentalClass Complex.finrank_real_complex

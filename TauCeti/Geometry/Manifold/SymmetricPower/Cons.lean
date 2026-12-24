@@ -14,6 +14,8 @@ import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Topology.Algebra.Module.Equiv.Pi
 import TauCeti.Topology.Sym.Cons
 
+set_option doc.verso true
+
 /-!
 # Adjoining a point to a symmetric power of a complex curve
 
@@ -22,9 +24,9 @@ only the block containing that point. On that block it is fixed-root insertion i
 coordinates. The source block may have degree zero; repeated points cause no loss of regularity.
 
 The resulting analytic embedding parametrizes the basepoint divisor of the symmetric power,
-as in Ozsváth–Szabó, *Holomorphic disks and topological invariants for closed three-manifolds*
+as in Ozsváth–Szabó, _Holomorphic disks and topological invariants for closed three-manifolds_
 ([arXiv:math/0101206](https://arxiv.org/abs/math/0101206)), §2.2. The local calculation uses
-`Sym.analyticAt_coeffEquiv_cons_coeffEquiv_symm`.
+{name}`Sym.analyticAt_coeffEquiv_cons_coeffEquiv_symm`.
 -/
 
 public section
@@ -237,7 +239,7 @@ private theorem isImmersionAt_cons_of_common_charts [T2Space α] [ChartedSpace �
 
 /-- Adjoining a fixed point to unordered tuples on a Hausdorff complex curve is an analytic
 smooth embedding for the elementary-symmetric charted structures. Its image is the basepoint
-divisor, by `Sym.range_cons`. No distinctness or positive-degree assumption is needed. -/
+divisor, by {name}`Sym.range_cons`. No distinctness or positive-degree assumption is needed. -/
 theorem _root_.Sym.isSmoothEmbedding_cons [T2Space α] [ChartedSpace ℂ α] [IsManifold 𝓘(ℂ) 1 α]
     (z : α) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)

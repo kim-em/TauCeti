@@ -17,71 +17,78 @@ import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.Topology.Codiscrete
 import TauCeti.Topology.Connected.Basic
 import TauCeti.Topology.Sym.Incidence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal of a symmetric power and holomorphic curves
 
-The unordered `n`-tuples of points of a space `α` with a repeated point form the *diagonal* of the
-symmetric power `Sym α n`, the complement of the open set of reduced tuples
-(`Sym.isOpen_setOf_nodup`). When `α` is charted by an algebraically closed field `K`, the diagonal
-is cut out by one polynomial equation in every elementary-symmetric chart. Such a chart reads a
-tuple near `s` as the coefficients of the monic polynomials `∏ (X - φᵢ(z))` of its points in
-disjoint coordinate patches `Vᵢ`, one patch around each distinct point of `s`. Points in different
-patches are distinct, so the tuple has a repeated point exactly when one of these polynomials has a
-repeated root, that is, when the product of their discriminants vanishes
-(`TauCeti.nodup_iff_prod_discr_monicOfCoeff_symOpenPartialHomeomorph_ne_zero`). Each discriminant
-is a polynomial in the coefficients (`TauCeti.Polynomial.eval_discr_freeMonic`), so in every
-chart the diagonal is the zero set of a polynomial in the coordinates
-(`TauCeti.exists_mvPolynomial_nodup_iff_symChartAt`).
+The unordered $`n`-tuples of points of a space $`\alpha` with a repeated point form the _diagonal_
+of the symmetric power $`\operatorname{Sym} \alpha n`, the complement of the open set of reduced
+tuples ({name}`Sym.isOpen_setOf_nodup`). When $`\alpha` is charted by an algebraically closed field
+$`K`, the diagonal is cut out by one polynomial equation in every elementary-symmetric chart. Such a
+chart reads a tuple near $`s` as the coefficients of the monic polynomials
+$`\prod (X - \varphi_i(z))` of its points in disjoint coordinate patches $`V_i`, one patch around
+each distinct point of $`s`. Points in different patches are distinct, so the tuple has a repeated
+point exactly when one of these polynomials has a repeated root, that is, when the product of their
+discriminants vanishes
+({forward}`TauCeti.nodup_iff_prod_discr_monicOfCoeff_symOpenPartialHomeomorph_ne_zero`). Each
+discriminant is a polynomial in the coefficients ({name}`TauCeti.Polynomial.eval_discr_freeMonic`),
+so in every chart the diagonal is the zero set of a polynomial in the coordinates
+({forward}`TauCeti.exists_mvPolynomial_nodup_iff_symChartAt`).
 
-For a complex curve `α`, a holomorphic curve `f` in `Sym α n` therefore meets the diagonal, near
-each parameter, along the zero set of one holomorphic function. This gives the dichotomy of the
-identity theorem: near each parameter, either every tuple `f t` has a repeated point, or the tuples
-`f t` at the other nearby parameters have none
-(`TauCeti.eventually_not_nodup_or_eventually_nodup`). Along a connected parameter set it becomes
-global through the general identity principle for a closed set with this dichotomy
-(`IsPreconnected.mapsTo_of_eventually_mem`): if one tuple of the curve has no repeated point,
+For a complex curve $`\alpha`, a holomorphic curve $`f` in $`\operatorname{Sym} \alpha n` therefore
+meets the diagonal, near each parameter, along the zero set of one holomorphic function. This gives
+the dichotomy of the identity theorem: near each parameter, either every tuple $`f(t)` has a
+repeated point, or the tuples $`f(t)` at the other nearby parameters have none
+({forward}`TauCeti.eventually_not_nodup_or_eventually_nodup`). Along a connected parameter set it
+becomes global through the general identity principle for a closed set with this dichotomy
+({name}`IsPreconnected.mapsTo_of_eventually_mem`): if one tuple of the curve has no repeated point,
 then the parameters at which the curve meets the diagonal are isolated
-(`TauCeti.eventually_nodup_of_isPreconnected`), and a compact parameter set contains only finitely
-many of them
-(`TauCeti.finite_inter_setOf_not_nodup_of_isPreconnected`).
+({forward}`TauCeti.eventually_nodup_of_isPreconnected`), and a compact parameter set contains only
+finitely many of them ({forward}`TauCeti.finite_inter_setOf_not_nodup_of_isPreconnected`).
 
-For a holomorphic disk `v` in the symmetric product `Sym^g(Σ)` of a Heegaard surface, these are the
-parameters over which the projection of its incidence correspondence `{(y, z) | z ∈ v y}` to the
-disk can fail to be a covering, the candidate branch values: away from them the incidence
-correspondence is a `g`-sheeted covering whose sheets are holomorphic
-(`TauCeti.exists_isOpen_mdifferentiableOn_ofFn_eq`). Lipshitz's comparison of holomorphic disks in
-`Sym^g(Σ)` with holomorphic curves in `Σ × [0, 1] × ℝ` normalizes it at the isolated diagonal
+For a holomorphic disk $`v` in the symmetric product $`\operatorname{Sym}^g(\Sigma)` of a Heegaard
+surface, these are the parameters over which the projection of its incidence correspondence
+$`\{(y, z) \mid z \in v(y)\}` to the disk can fail to be a covering, the candidate branch values:
+away from them the incidence correspondence is a $`g`-sheeted covering whose sheets are holomorphic
+({name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.Incidence")}`TauCeti.exists_isOpen_mdifferentiableOn_ofFn_eq`).
+Lipshitz's comparison of holomorphic disks in $`\operatorname{Sym}^g(\Sigma)` with holomorphic
+curves in $`\Sigma \times [0, 1] \times \mathbb{R}` normalizes it at the isolated diagonal
 parameters, and this local normalization decides whether it actually branches there: where two
-holomorphic sheets merely cross, `v` meets the diagonal but the normalized projection is unramified.
+holomorphic sheets merely cross, $`v` meets the diagonal but the normalized projection is
+unramified.
 
 ## Main results
 
-* `TauCeti.nodup_iff_prod_discr_monicOfCoeff_symOpenPartialHomeomorph_ne_zero`: in an explicit
-  elementary-symmetric chart, a tuple has no repeated point exactly when the product over the
-  blocks of the discriminants of the block polynomials is nonzero.
-* `TauCeti.eq_ofFn_of_monicOfCoeff_symOpenPartialHomeomorph_eq_prod`: a tuple in the source of an
-  elementary-symmetric chart is read off from linear factorizations of its block polynomials.
-* `TauCeti.exists_mvPolynomial_nodup_iff_symChartAt`: in every chart of
-  `TauCeti.symChartedSpace`, the tuples with a repeated point are the zero set of a polynomial in
-  the coordinates.
-* `TauCeti.exists_analyticAt_eventually_nodup_iff_ne_zero`: along a curve with analytic chart
-  coordinates, the diagonal has a local holomorphic equation.
-* `TauCeti.eventually_not_nodup_or_eventually_nodup`: such a curve either lies in the diagonal near
-  a parameter or meets it at no other nearby parameter.
-* `TauCeti.not_nodup_of_isPreconnected_of_eventually_not_nodup`,
-  `TauCeti.eventually_nodup_of_isPreconnected`: the identity principle along a preconnected
+* {forward}`TauCeti.nodup_iff_prod_discr_monicOfCoeff_symOpenPartialHomeomorph_ne_zero`: in an
+  explicit elementary-symmetric chart, a tuple has no repeated point exactly when the product over
+  the blocks of the discriminants of the block polynomials is nonzero.
+* {forward}`TauCeti.eq_ofFn_of_monicOfCoeff_symOpenPartialHomeomorph_eq_prod`: a tuple in the source
+  of an elementary-symmetric chart is read off from linear factorizations of its block polynomials.
+* {forward}`TauCeti.exists_mvPolynomial_nodup_iff_symChartAt`: in every chart of
+  {name}`TauCeti.symChartedSpace`, the tuples with a repeated point are the zero set of a polynomial
+  in the coordinates.
+* {forward}`TauCeti.exists_analyticAt_eventually_nodup_iff_ne_zero`: along a curve with analytic
+  chart coordinates, the diagonal has a local holomorphic equation.
+* {forward}`TauCeti.eventually_not_nodup_or_eventually_nodup`: such a curve either lies in the
+  diagonal near a parameter or meets it at no other nearby parameter.
+* {forward}`TauCeti.not_nodup_of_isPreconnected_of_eventually_not_nodup`,
+  {forward}`TauCeti.eventually_nodup_of_isPreconnected`: the identity principle along a preconnected
   parameter set.
-* `TauCeti.finite_inter_setOf_not_nodup_of_isPreconnected`: a curve leaving the diagonal somewhere
-  on a preconnected parameter set meets it at only finitely many parameters of each compact subset.
+* {forward}`TauCeti.finite_inter_setOf_not_nodup_of_isPreconnected`: a curve leaving the diagonal
+  somewhere on a preconnected parameter set meets it at only finitely many parameters of each
+  compact subset.
 
 ## References
 
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. **10**
-  (2006), 955–1097, §13 (the tautological correspondence between holomorphic disks in `Sym^g(Σ)`
-  and holomorphic curves in `Σ × [0, 1] × ℝ`).
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. *10* (2006),
+  955–1097, §13 (the tautological correspondence between holomorphic disks in
+  $`\operatorname{Sym}^g(\Sigma)` and holomorphic curves in
+  $`\Sigma \times [0, 1] \times \mathbb{R}`).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004), 1027–1158, §2 (the symmetric product and its
+  three-manifolds*, Ann. of Math. *159* (2004), 1027–1158, §2 (the symmetric product and its
   diagonal).
 -/
 
@@ -99,11 +106,11 @@ section Chart
 variable {K : Type*} [NormedField K] [IsAlgClosed K] [ProperSpace K]
   {α : Type*} [TopologicalSpace α] {n : ℕ}
 
-/-- **The tuples with a repeated point satisfy one polynomial equation in an elementary-symmetric
-chart.** A tuple `s` of the source of the chart built from the disjoint coordinate patches `V i`
-of the charts `φ i` has no repeated point exactly when the product, over the patches, of the
-discriminants of the monic polynomials whose lower coefficients are the blocks of coordinates of
-`s` is nonzero. -/
+/-- *The tuples with a repeated point satisfy one polynomial equation in an elementary-symmetric
+chart.* A tuple {lean}`s` of the source of the chart built from the disjoint coordinate patches
+$`V(i)` of the charts $`\varphi i` has no repeated point exactly when the product, over the patches,
+of the discriminants of the monic polynomials whose lower coefficients are the blocks of coordinates
+of {lean}`s` is nonzero. -/
 theorem nodup_iff_prod_discr_monicOfCoeff_symOpenPartialHomeomorph_ne_zero {ι : Type*}
     [Fintype ι] (φ : ι → OpenPartialHomeomorph α K) (V : ι → Set α)
     (m : ι → ℕ) (hm : ∑ i, m i = n) (hVo : ∀ i, IsOpen (V i))
@@ -126,11 +133,12 @@ theorem nodup_iff_prod_discr_monicOfCoeff_symOpenPartialHomeomorph_ne_zero {ι :
   refine (Multiset.nodup_map_iff_of_inj_on fun x _ y _ hxy => ?_).symm
   exact Subtype.ext ((φ i).injOn (hVsub i x.property) (hVsub i y.property) hxy)
 
-/-- **A tuple is read off from factorizations of its block polynomials.** Let `s` lie in the
-source of the elementary-symmetric chart built from the disjoint coordinate patches `V i` of the
-charts `φ i`. If, for each `i`, the monic polynomial whose lower coefficients are the `i`-th block
-of coordinates of `s` is `∏ j, (X - g i j)`, then every `g i j` is the coordinate of a point of
-`V i`, and `s` consists of the points `(φ i).symm (g i j)`, listed along `e`. -/
+/-- *A tuple is read off from factorizations of its block polynomials.* Let {lean}`s` lie in the
+source of the elementary-symmetric chart built from the disjoint coordinate patches $`V(i)` of the
+charts $`\varphi i`. If, for each $`i`, the monic polynomial whose lower coefficients are the
+$`i`-th block of coordinates of {lean}`s` is $`\prod_j (X - g(i, j))`, then every $`g(i, j)` is the
+coordinate of a point of $`V(i)`, and {lean}`s` consists of the points
+$`(\varphi(i))^{-1}(g(i, j))`, listed along {lean}`e`. -/
 theorem eq_ofFn_of_monicOfCoeff_symOpenPartialHomeomorph_eq_prod {ι : Type*} [Fintype ι]
     (φ : ι → OpenPartialHomeomorph α K) (V : ι → Set α)
     (m : ι → ℕ) (hm : ∑ i, m i = n) (hVo : ∀ i, IsOpen (V i))
@@ -176,10 +184,10 @@ theorem eq_ofFn_of_monicOfCoeff_symOpenPartialHomeomorph_eq_prod {ι : Type*} [F
           simp [Sym.coe_ofFn, Fin.univ_val_map, List.map_ofFn, Function.comp_def]
   rw [hpart, Sym.sumSubtype_ofFn hm e]
 
-/-- **The tuples with a repeated point form the zero set of a polynomial in every chart of
-`TauCeti.symChartedSpace`.** There is a polynomial `P` in the coordinates of the chosen chart at
-`t` such that a tuple of its source has no repeated point exactly when `P` does not vanish at its
-coordinates. -/
+/-- *The tuples with a repeated point form the zero set of a polynomial in every chart of
+{name}`TauCeti.symChartedSpace`.* There is a polynomial $`P` in the coordinates of the chosen chart
+at {lean}`t` such that a tuple of its source has no repeated point exactly when $`P` does not vanish
+at its coordinates. -/
 theorem exists_mvPolynomial_nodup_iff_symChartAt [T2Space α] [ChartedSpace K α] (t : Sym α n) :
     ∃ P : MvPolynomial (Fin n) K, ∀ s ∈ (symChartAt (K := K) t).source,
       ((s : Multiset α).Nodup ↔ MvPolynomial.eval (symChartAt (K := K) t s) P ≠ 0) := by
@@ -203,10 +211,10 @@ section Curve
 variable {α : Type*} [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] {n : ℕ}
   {f : ℂ → Sym α n} {U K : Set ℂ}
 
-/-- **A local holomorphic equation for the diagonal along a curve.** If a curve `f` in `Sym α n` is
-continuous at `w` and its coordinates in the chart at `f w` are analytic at `w`, there is a function
-`g` analytic at `w` such that near `w` the tuple `f t` has no repeated point exactly when
-`g t ≠ 0`. -/
+/-- *A local holomorphic equation for the diagonal along a curve.* If a curve {lean}`f` in
+{lean}`Sym α n` is continuous at {lean}`w` and its coordinates in the chart at {lean}`f w` are
+analytic at {lean}`w`, there is a function $`g` analytic at {lean}`w` such that near {lean}`w` the
+tuple $`f(t)` has no repeated point exactly when $`g t \ne 0`. -/
 theorem exists_analyticAt_eventually_nodup_iff_ne_zero {w : ℂ} (hf : ContinuousAt f w)
     (ha : AnalyticAt ℂ (fun t => symChartAt (K := ℂ) (f w) (f t)) w) :
     ∃ g : ℂ → ℂ, AnalyticAt ℂ g w ∧ ∀ᶠ t in 𝓝 w, ((f t : Multiset α).Nodup ↔ g t ≠ 0) := by
@@ -217,10 +225,10 @@ theorem exists_analyticAt_eventually_nodup_iff_ne_zero {w : ℂ} (hf : Continuou
     (mem_symChartAt_source (f w)))] with t ht
   exact hP (f t) ht
 
-/-- **A holomorphic curve meets the diagonal at isolated parameters, or lies in it.** If a curve
-`f` in `Sym α n` is continuous at `w` with coordinates in the chart at `f w` analytic at `w`, then
-either every tuple `f t` with `t` near `w` has a repeated point, or no tuple `f t` with `t ≠ w`
-near `w` has one. -/
+/-- *A holomorphic curve meets the diagonal at isolated parameters, or lies in it.* If a curve
+{lean}`f` in {lean}`Sym α n` is continuous at {lean}`w` with coordinates in the chart at {lean}`f w`
+analytic at {lean}`w`, then either every tuple $`f(t)` with $`t` near {lean}`w` has a repeated
+point, or no tuple $`f(t)` with $`t \ne w` near {lean}`w` has one. -/
 theorem eventually_not_nodup_or_eventually_nodup {w : ℂ} (hf : ContinuousAt f w)
     (ha : AnalyticAt ℂ (fun t => symChartAt (K := ℂ) (f w) (f t)) w) :
     (∀ᶠ t in 𝓝 w, ¬ (f t : Multiset α).Nodup) ∨ ∀ᶠ t in 𝓝[≠] w, (f t : Multiset α).Nodup := by
@@ -231,10 +239,10 @@ theorem eventually_not_nodup_or_eventually_nodup {w : ℂ} (hf : ContinuousAt f 
   · filter_upwards [hfg.filter_mono nhdsWithin_le_nhds, h] with t ht hgt
     exact ht.2 hgt
 
-/-- **Identity principle for the diagonal.** Let `f` be continuous on a preconnected parameter set
-`U`, with analytic chart coordinates at each parameter of `U` sent into the diagonal. If every
-tuple `f t` with `t` near one parameter of `U` has a repeated point, then so does every tuple
-`f t` with `t ∈ U`. -/
+/-- *Identity principle for the diagonal.* Let {lean}`f` be continuous on a preconnected parameter
+set {lean}`U`, with analytic chart coordinates at each parameter of {lean}`U` sent into the
+diagonal. If every tuple {lean}`f t` with {lean}`t` near one parameter of {lean}`U` has a repeated
+point, then so does every tuple {lean}`f t` with $`t \in U`. -/
 theorem not_nodup_of_isPreconnected_of_eventually_not_nodup (hU : IsPreconnected U)
     (hf : ∀ w ∈ U, ContinuousAt f w)
     (ha : ∀ w ∈ U, ¬ (f w : Multiset α).Nodup →
@@ -247,8 +255,8 @@ theorem not_nodup_of_isPreconnected_of_eventually_not_nodup (hU : IsPreconnected
       fun h => h.mono fun _ hnd hnd' => hnd' hnd) hw hev ht
 
 /-- If a curve with analytic chart coordinates leaves the diagonal at some parameter of a
-preconnected set `U`, then it meets the diagonal at isolated parameters of `U`: near each parameter
-`w ∈ U`, the tuples `f t` with `t ≠ w` have no repeated point. -/
+preconnected set {lean}`U`, then it meets the diagonal at isolated parameters of {lean}`U`: near
+each parameter $`w \in U`, the tuples $`f(t)` with $`t \ne w` have no repeated point. -/
 theorem eventually_nodup_of_isPreconnected (hU : IsPreconnected U)
     (hf : ∀ w ∈ U, ContinuousAt f w)
     (ha : ∀ w ∈ U, ¬ (f w : Multiset α).Nodup →
@@ -261,9 +269,9 @@ theorem eventually_nodup_of_isPreconnected (hU : IsPreconnected U)
       fun h => h.mono fun _ hnd hnd' => hnd' hnd)
     (hnodup.imp fun _ ht => ⟨ht.1, not_not_intro ht.2⟩) hw).mono fun _ => not_not.mp
 
-/-- **Finitely many diagonal parameters in a compact set.** A curve with analytic chart
-coordinates on a preconnected parameter set `U`, leaving the diagonal at some parameter of `U`,
-meets the diagonal at only finitely many parameters of each compact subset of `U`. No single chart
+/-- *Finitely many diagonal parameters in a compact set.* A curve with analytic chart coordinates on
+a preconnected parameter set {lean}`U`, leaving the diagonal at some parameter of {lean}`U`, meets
+the diagonal at only finitely many parameters of each compact subset of {lean}`U`. No single chart
 is required to contain the image of the compact subset. -/
 theorem finite_inter_setOf_not_nodup_of_isPreconnected (hU : IsPreconnected U) (hK : IsCompact K)
     (hKU : K ⊆ U) (hf : ∀ w ∈ U, ContinuousAt f w)

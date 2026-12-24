@@ -10,18 +10,20 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Trace
 import TauCeti.Analysis.InnerProductSpace.Trace.Free
 
+set_option doc.verso true
+
 /-!
 # The full curvature norm and the curvature operator
 
-The square of the full Riemann curvature norm equals four times the trace of the adjoint
-of the curvature endomorphism composed with the endomorphism. Both ordered pairs of tensor
-indices contribute a factor of two. For a torsion-free metric connection this gives
-`|Rm|² = 4 ∑ᵢ λᵢ²`, where the eigenvalues of the curvature operator are counted with
-multiplicity.
+The square of the full Riemann curvature norm equals four times the trace of the adjoint of the
+curvature endomorphism composed with the endomorphism. Both ordered pairs of tensor indices
+contribute a factor of two. For a torsion-free metric connection this gives
+$`|\mathrm{Rm}|^2 = 4 \sum_i \lambda_i^2`, where the eigenvalues of the curvature operator are
+counted with multiplicity.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 4.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 4.
 * [LeanEval Poincaré formalization](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture in Lean](https://github.com/frenzymath/PoincareConjecture).
 -/

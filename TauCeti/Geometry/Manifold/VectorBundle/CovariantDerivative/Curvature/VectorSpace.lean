@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Euclidean
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean space is flat
 
-A finite-dimensional real inner-product space `F`, with its standard Riemannian metric, has
+A finite-dimensional real inner-product space $`F`, with its standard Riemannian metric, has
 vanishing curvature: its Levi-Civita connection is the ordinary Fréchet derivative, so constant
-vector fields are parallel, and evaluating the curvature operator on constant fields gives `0`.
+vector fields are parallel, and evaluating the curvature operator on constant fields gives $`0`.
 Consequently the Ricci tensor and the scalar curvature of the Euclidean metric vanish too.
 
 This is the flat model of every curvature computation: for instance, on Euclidean space the
-conformal Laplacian `aₙ Δ⁺ + Scal` of the Yamabe problem reduces to `aₙ Δ⁺`.
+conformal Laplacian $`a_n \Delta^+ + \operatorname{Scal}` of the Yamabe problem reduces to
+$`a_n \Delta^+`.
 
 ## Main results
 
-* `TauCeti.Manifold.curvatureTensor_leviCivitaConnection_model_space`: the curvature tensor of
-  the Euclidean metric vanishes.
-* `TauCeti.Manifold.ricciTensor_leviCivitaConnection_model_space` and
-  `TauCeti.Manifold.scalarCurvature_leviCivitaConnection_model_space`: so do its Ricci tensor and
-  scalar curvature.
+* {forward}`TauCeti.Manifold.curvatureTensor_leviCivitaConnection_model_space`: the curvature tensor
+  of the Euclidean metric vanishes.
+* {forward}`TauCeti.Manifold.ricciTensor_leviCivitaConnection_model_space` and
+  {forward}`TauCeti.Manifold.scalarCurvature_leviCivitaConnection_model_space`: so do its Ricci
+  tensor and scalar curvature.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7 (flat metrics and the curvature of Euclidean space).
 -/
 
@@ -44,7 +48,7 @@ namespace TauCeti.Manifold
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **Euclidean space is flat**: the curvature tensor of the standard Riemannian metric on a
+/-- *Euclidean space is flat*: the curvature tensor of the standard Riemannian metric on a
 finite-dimensional real inner-product space vanishes. -/
 @[simp]
 theorem curvatureTensor_leviCivitaConnection_model_space (x : F) :

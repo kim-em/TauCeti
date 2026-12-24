@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Riemannian
 
+set_option doc.verso true
+
 /-!
 # The normal exponential of a smooth embedding
 
 For a smooth embedding into a finite-dimensional Riemannian manifold, every intrinsic normal
 class has a unique representative orthogonal to the tangent space of the embedded submanifold.
-The **normal exponential** sends that representative through the ambient Riemannian exponential.
+The *normal exponential* sends that representative through the ambient Riemannian exponential.
 Its natural domain consists of the classes whose representatives lie in the domain of the
 ambient exponential map. This domain contains the zero section and is star-convex in each fibre.
 
-The definitions use only the individual normal spaces of a `C^n` embedding with `n ≠ 0`.
-The model fibre `P` of the total space is arbitrary. For a boundaryless Hausdorff ambient
+The definitions use only the individual normal spaces of a $`C^n` embedding with $`n \ne 0`.
+The model fibre $`P` of the total space is arbitrary. For a boundaryless Hausdorff ambient
 manifold the normal exponential restricts to the original embedding on the zero section.
 
 The Riemannian tubular neighbourhood theorem uses a restriction of the normal exponential
@@ -27,8 +29,8 @@ the embedded submanifold.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public noncomputable section
@@ -93,8 +95,8 @@ theorem starConvex_normalExpDomain_fiber (x : M) :
 /-! ### The normal exponential -/
 
 /-- The normal exponential sends an intrinsic normal class to the ambient exponential of its
-orthogonal representative. On a boundaryless ambient manifold it takes the value `f x` outside
-its natural domain over `x`. -/
+orthogonal representative. On a boundaryless ambient manifold it takes the value
+{lean}`fun x => f x` outside its natural domain over $`x`. -/
 def normalExp (p : TotalSpace P (fun x ↦ f.isImmersion.NormalSpace x hn)) : N :=
   Manifold.riemannianExp J N (f p.proj) (f.normalRepresentative p.proj hn p.snd)
 

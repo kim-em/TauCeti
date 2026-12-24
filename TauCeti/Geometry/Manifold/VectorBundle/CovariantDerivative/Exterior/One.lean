@@ -15,11 +15,13 @@ import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Exterior covariant differentiation of bundle-valued one-forms
 
 For a connection on a vector bundle, the exterior covariant derivative of a one-form is
-`d∇ α(X,Y) = ∇_X(α(Y)) - ∇_Y(α(X)) - α([X,Y])`.
+$`d^\nabla \alpha(X,Y) = \nabla_X(\alpha(Y)) - \nabla_Y(\alpha(X)) - \alpha([X,Y])`.
 The result is a smooth two-form on the existing alternating-map bundle. No connection on
 the tangent bundle is chosen in this construction. The tensoriality criterion constructs
 the pointwise alternating map from the vector-field formula.
@@ -28,9 +30,10 @@ The tangent-valued identity one-form differentiates to torsion. Applying the ope
 the covariant derivative of a section gives the curvature acting on that section. These
 are the degree-one first structure equation and the degree-zero curvature identity.
 
-The conventions follow Kobayashi–Nomizu, *Foundations of Differential Geometry*,
-Volume I, Chapter III. The formal construction uses Mathlib's `TensorialAt.mkHom₂`
-and the native `SmoothBundleForm.degreeOneEquiv` identification.
+The conventions follow Kobayashi–Nomizu, _Foundations of Differential Geometry_, Volume I, Chapter
+III. The formal construction uses Mathlib's {name}`TensorialAt.mkHom₂` and the native
+{name (full := TauCeti.SmoothBundleForm.degreeOneEquiv)}`SmoothBundleForm.degreeOneEquiv`
+identification.
 -/
 
 public section
@@ -189,9 +192,9 @@ private theorem exteriorOneValue_smul (c : ℝ)
 variable [ContMDiffCovariantDerivative cov ∞]
 
 /-- The covariant derivative of a smooth section, viewed as a smooth bundle-valued one-form.
-This is exterior covariant differentiation in degree zero: the `Hom(TM, V)`-valued
-`CovariantDerivative.smoothCovariantDerivative` transported along
-`SmoothBundleForm.degreeOneEquiv`. -/
+This is exterior covariant differentiation in degree zero: the $`\operatorname{Hom}(TM, V)`-valued
+{name}`CovariantDerivative.smoothCovariantDerivative` transported along
+{name}`SmoothBundleForm.degreeOneEquiv`. -/
 def covariantOneForm : ContMDiffSection I F ∞ V →ₗ[ℝ] SmoothBundleForm I F V 1 :=
   SmoothBundleForm.degreeOneEquiv.symm.toLinearMap ∘ₗ cov.smoothCovariantDerivative
 

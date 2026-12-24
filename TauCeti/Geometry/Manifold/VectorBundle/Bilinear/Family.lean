@@ -10,27 +10,31 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of fields of bilinear forms on the tangent bundle
 
-This file collects regularity results for families of fields of bilinear forms on `TM`, jointly
-`C^n` in the parameter and base point as maps into the bundle of bilinear forms. The pairing theorem
-allows a charted parameter space, and the derivative results use a real parameter. The bilinear
-forms may be arbitrary.
+This file collects regularity results for families of fields of bilinear forms on $`TM`, jointly
+$`C^n` in the parameter and base point as maps into the bundle of bilinear forms. The pairing
+theorem allows a charted parameter space, and the derivative results use a real parameter. The
+bilinear forms may be arbitrary.
 
 ## Main results
 
-* `TauCeti.Manifold.contMDiffAt_uncurry_apply_apply`: pairing two `C^n` vector fields with a jointly
-  `C^n` family of fields of bilinear forms gives a jointly `C^n` family of functions.
-* `TauCeti.Manifold.differentiableAt_apply_apply_of_contMDiffAt`: the parameter curves at `x` of a
-  jointly `C¹` family are differentiable.
-* `TauCeti.Manifold.hasDerivAt_mvfderiv_apply_apply`: for a jointly `C²` family, the parameter
-  derivative commutes with the differential of the pairing with two vector fields.
-* `TauCeti.Manifold.contMDiffAt_of_hasDerivAt_family`: the parameter derivative of a jointly `C^n`
-  family of fields of bilinear forms is a `C^m` field for `m + 1 ≤ n`.
-* `TauCeti.Manifold.mdifferentiableAt_apply_apply_of_hasDerivAt_family`: the parameter derivative
-  of a jointly `C²` family pairs differentiable vector fields to a differentiable function.
+* {forward}`TauCeti.Manifold.contMDiffAt_uncurry_apply_apply`: pairing two $`C^n` vector fields with
+  a jointly $`C^n` family of fields of bilinear forms gives a jointly $`C^n` family of functions.
+* {forward}`TauCeti.Manifold.differentiableAt_apply_apply_of_contMDiffAt`: the parameter curves at
+  $`x` of a jointly $`C^1` family are differentiable.
+* {forward}`TauCeti.Manifold.hasDerivAt_mvfderiv_apply_apply`: for a jointly $`C^2` family, the
+  parameter derivative commutes with the differential of the pairing with two vector fields.
+* {forward}`TauCeti.Manifold.contMDiffAt_of_hasDerivAt_family`: the parameter derivative of a
+  jointly $`C^n` family of fields of bilinear forms is a $`C^m` field for $`m + 1 \le n`.
+* {forward}`TauCeti.Manifold.mdifferentiableAt_apply_apply_of_hasDerivAt_family`: the parameter
+  derivative of a jointly $`C^2` family pairs differentiable vector fields to a differentiable
+  function.
 -/
 
 public section
@@ -50,8 +54,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [IsManifold I ∞ M]
 
-/-- Pairing two `C^n` vector fields with a jointly `C^n` family of fields of bilinear forms gives
-a jointly `C^n` family of functions. -/
+/-- Pairing two $`C^n` vector fields with a jointly $`C^n` family of fields of bilinear forms gives
+a jointly $`C^n` family of functions. -/
 theorem contMDiffAt_uncurry_apply_apply
     {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
     {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
@@ -70,8 +74,8 @@ theorem contMDiffAt_uncurry_apply_apply
   exact contMDiffWithinAt_univ.mp
     (hb.contMDiffWithinAt.clm_bundle_apply₂_trivial hV'.contMDiffWithinAt hW'.contMDiffWithinAt)
 
-/-- The parameter curve `s ↦ b s x u w` of a family of fields of bilinear forms, jointly `C¹` at
-`(t, x)`, is differentiable at `t`. -/
+/-- The parameter curve $`s \mapsto b s x u w` of a family of fields of bilinear forms, jointly
+$`C^1` at $`(t, x)`, is differentiable at {lean}`t`. -/
 theorem differentiableAt_apply_apply_of_contMDiffAt {n : WithTop ℕ∞} (hn : 1 ≤ n)
     (hb : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) n
       (fun q : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -84,9 +88,10 @@ theorem differentiableAt_apply_apply_of_contMDiffAt {n : WithTop ℕ∞} (hn : 1
     |>.mdifferentiableAt one_ne_zero).differentiableAt
   simpa [Function.uncurry_def, Function.comp_def] using hcurve
 
-/-- For a family of fields of bilinear forms, jointly `C²` at `(t, x)`, and vector fields `V`, `W`
-that are `C²` at `x`, the parameter derivative of the differential at `x` of the pairing
-`y ↦ b_s(V, W)` is the differential of the parameter derivative of the pairing. -/
+/-- For a family of fields of bilinear forms, jointly $`C^2` at $`(t, x)`, and vector fields
+{lean}`V`, {lean}`W` that are $`C^2` at {lean}`x`, the parameter derivative of the differential at
+{lean}`x` of the pairing $`y \mapsto b_s(V, W)` is the differential of the parameter derivative of
+the pairing. -/
 theorem hasDerivAt_mvfderiv_apply_apply
     (hb : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 2
       (fun q : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -100,10 +105,10 @@ theorem hasDerivAt_mvfderiv_apply_apply
   rw [minSmoothness_of_isRCLikeNormedField]
   exact contMDiffAt_uncurry_apply_apply hb hV hW
 
-/-- **Regularity of the parameter derivative of a family of bilinear forms.** Let `b_s` be a family
-of fields of bilinear forms on `TM`, jointly `C^n` in `(s, y)` at `(t, x)`, and let `h` be its
-parameter derivative at `s = t` near `x`. Then `h` is a `C^m` field of bilinear forms at `x`
-whenever `m + 1 ≤ n`. -/
+/-- *Regularity of the parameter derivative of a family of bilinear forms.* Let $`b_s` be a family
+of fields of bilinear forms on $`TM`, jointly $`C^n` in $`(s, y)` at $`(t, x)`, and let {lean}`h` be
+its parameter derivative at $`s = t` near {lean}`x`. Then {lean}`h` is a $`C^m` field of bilinear
+forms at {lean}`x` whenever $`m + 1 \le n`. -/
 theorem contMDiffAt_of_hasDerivAt_family {m n : WithTop ℕ∞}
     (hb : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) n
       (fun q : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -149,8 +154,9 @@ theorem contMDiffAt_of_hasDerivAt_family {m n : WithTop ℕ∞}
   exact ((ContinuousLinearMap.apply ℝ ℝ c).comp
     (ContinuousLinearMap.apply ℝ (E →L[ℝ] ℝ) a)).hasFDerivAt.comp_hasDerivAt t hD
 
-/-- The parameter derivative `h` of a family of fields of bilinear forms, jointly `C²` at `(t, x)`,
-pairs vector fields differentiable at `x` to a function differentiable at `x`. -/
+/-- The parameter derivative {lean}`h` of a family of fields of bilinear forms, jointly $`C^2` at
+$`(t, x)`, pairs vector fields differentiable at {lean}`x` to a function differentiable at
+{lean}`x`. -/
 theorem mdifferentiableAt_apply_apply_of_hasDerivAt_family
     (hb : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 2
       (fun q : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)

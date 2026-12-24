@@ -12,37 +12,43 @@ public import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import Mathlib.Geometry.Manifold.Notation
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the zeroth-order terms of real Cauchy–Riemann operators
 
-If two real Cauchy–Riemann operators send smooth sections to smooth `V`-valued one-forms, then
-their difference, the zeroth-order term `IsRealCauchyRiemannOperator.difference`, is a smooth
-section of the bundle `Hom(V, Hom(TM, V))`, and so is the antilinear part
-`IsRealCauchyRiemannOperator.antilinearPart` of such an operator. This is the smoothness of the
-zeroth-order term in McDuff–Salamon's statement that two smooth real Cauchy–Riemann operators differ
-by a smooth section of `Λ^{0,1} ⊗ End_ℝ V`. The smoothness of an operator is phrased with Mathlib's
-`ContMDiffCovariantDerivativeOn`, which only asks that the operator sends `C^(n + 1)` sections over
-a set to `C^n` sections of `Hom(TM, V)` there.
+If two real Cauchy–Riemann operators send smooth sections to smooth $`V`-valued one-forms, then
+their difference, the zeroth-order term
+{name (full := TauCeti.IsRealCauchyRiemannOperator.difference)}`IsRealCauchyRiemannOperator.difference`,
+is a smooth section of the bundle $`\operatorname{Hom}(V, \operatorname{Hom}(TM, V))`, and so is the
+antilinear part
+{name (full := TauCeti.IsRealCauchyRiemannOperator.antilinearPart)}`IsRealCauchyRiemannOperator.antilinearPart`
+of such an operator. This is the smoothness of the zeroth-order term in McDuff–Salamon's statement
+that two smooth real Cauchy–Riemann operators differ by a smooth section of
+$`\Lambda^{0,1} \otimes \operatorname{End}_{\mathbb{R}} V`. The smoothness of an operator is phrased
+with Mathlib's {name}`ContMDiffCovariantDerivativeOn`, which only asks that the operator sends
+$`C^{n + 1}` sections over a set to $`C^n` sections of $`\operatorname{Hom}(TM, V)` there.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.contMDiffCovariantDerivativeOn_mono_of_isOpen`: a real
-  Cauchy–Riemann operator which is `C^n` on a set is `C^n` on each open subset, by locality.
-* `TauCeti.IsRealCauchyRiemannOperator.contMDiffOn_difference` and
-  `TauCeti.IsRealCauchyRiemannOperator.contMDiffOn_antilinearPart`: smoothness of the zeroth-order
-  terms of smooth real Cauchy–Riemann operators.
-* `TauCeti.contMDiffCovariantDerivativeOn_sectionComplexLinearPart`: the complex linear part of a
-  smooth operator is smooth.
-* `TauCeti.contMDiffCovariantDerivativeOn_sectionTransport`: the transport of a smooth operator
-  along a smooth bundle isomorphism (`TauCeti.sectionTransport`) is smooth, and
-  `ContMDiff.mdifferentiableAt_clm_bundle_symm_apply` gives the differentiability hypothesis of
-  `TauCeti.IsRealCauchyRiemannOperator.transport`
-  (`TauCeti.IsRealCauchyRiemannOperator.transport_of_contMDiff`).
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.contMDiffCovariantDerivativeOn_mono_of_isOpen`: a
+  real Cauchy–Riemann operator which is $`C^n` on a set is $`C^n` on each open subset, by locality.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.contMDiffOn_difference` and
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.contMDiffOn_antilinearPart`: smoothness of the
+  zeroth-order terms of smooth real Cauchy–Riemann operators.
+* {forward}`TauCeti.contMDiffCovariantDerivativeOn_sectionComplexLinearPart`: the complex linear
+  part of a smooth operator is smooth.
+* {forward}`TauCeti.contMDiffCovariantDerivativeOn_sectionTransport`: the transport of a smooth
+  operator along a smooth bundle isomorphism ({name}`TauCeti.sectionTransport`) is smooth, and
+  {forward}`ContMDiff.mdifferentiableAt_clm_bundle_symm_apply` gives the differentiability
+  hypothesis of {name}`TauCeti.IsRealCauchyRiemannOperator.transport`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.transport_of_contMDiff`).
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, Definition C.1.5 and Exercise C.1.7.
 -/
 
@@ -66,10 +72,11 @@ open SmoothAlmostComplexStructure
 
 variable [FiniteDimensional ℝ E] [T2Space M] {u : Set M} {n : ℕ∞ω}
 
-/-- **Locality of the regularity of a real Cauchy–Riemann operator.** If a real Cauchy–Riemann
-operator is `C^n` on a set `s`, sending sections which are `C^(n + 1)` on `s` to `C^n` one-forms
-on `s`, then it is `C^n` on every open subset `u ⊆ s`. This is the analogue for real
-Cauchy–Riemann operators of `ContMDiffCovariantDerivativeOn.mono_of_isOpen`. -/
+/-- *Locality of the regularity of a real Cauchy–Riemann operator.* If a real Cauchy–Riemann
+operator is $`C^n` on a set {lean}`s`, sending sections which are $`C^{n + 1}` on {lean}`s` to
+$`C^n` one-forms on {lean}`s`, then it is $`C^n` on every open subset $`u \subseteq s`. This is the
+analogue for real Cauchy–Riemann operators of {name}`ContMDiffCovariantDerivativeOn.mono_of_isOpen`.
+-/
 theorem IsRealCauchyRiemannOperator.contMDiffCovariantDerivativeOn_mono_of_isOpen
     [VectorBundle ℝ F V] [ENat.LEInfty n] {s : Set M} (hD : IsRealCauchyRiemannOperator F j D)
     (h : ContMDiffCovariantDerivativeOn F n D s) (hu : IsOpen u) (hus : u ⊆ s) :
@@ -77,10 +84,10 @@ theorem IsRealCauchyRiemannOperator.contMDiffCovariantDerivativeOn_mono_of_isOpe
   h.mono_of_isOpen_of_eventuallyEq (fun _ _ _ _ _ hσ' hσσ' ↦ hD.apply_eq_of_eventuallyEq hσ' hσσ')
     hu hus
 
-/-- If two real Cauchy–Riemann operators send `C^(n + 1)` sections over `u` to `C^n` sections of
-`Hom(TM, V)` over `u`, then their difference is a `C^n` section over `u` of the bundle
-`Hom(V, Hom(TM, V))`: the zeroth-order term by which two smooth real Cauchy–Riemann operators
-differ is smooth. -/
+/-- If two real Cauchy–Riemann operators send $`C^{n + 1}` sections over {lean}`u` to $`C^n`
+sections of $`\operatorname{Hom}(TM, V)` over {lean}`u`, then their difference is a $`C^n` section
+over {lean}`u` of the bundle $`\operatorname{Hom}(V, \operatorname{Hom}(TM, V))`: the zeroth-order
+term by which two smooth real Cauchy–Riemann operators differ is smooth. -/
 theorem IsRealCauchyRiemannOperator.contMDiffOn_difference [VectorBundle ℝ F V]
     [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] {D' : (Π x : M, V x) → Π x : M,
       TangentSpace I x →L[ℝ] V x}
@@ -101,8 +108,9 @@ theorem IsRealCauchyRiemannOperator.contMDiffOn_difference [VectorBundle ℝ F V
 variable [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The complex linear part `D^ℂ ξ = ½ (D ξ - i • D (i • ξ))` of an operator sending `C^(n + 1)`
-sections over `u` to `C^n` sections of `Hom(TM, V)` over `u` does the same. -/
+/-- The complex linear part $`D^{\mathbb{C}} \xi = \frac{1}{2} (D \xi - i \cdot D (i \cdot \xi))` of
+an operator sending $`C^{n + 1}` sections over {lean}`u` to $`C^n` sections of
+$`\operatorname{Hom}(TM, V)` over {lean}`u` does the same. -/
 theorem contMDiffCovariantDerivativeOn_sectionComplexLinearPart (hn : n + 1 ≤ ∞)
     [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F] [VectorBundle ℝ F V] [VectorBundle ℂ F V]
     [ContMDiffVectorBundle ∞ F V I] (hDs : ContMDiffCovariantDerivativeOn F n D u) :
@@ -116,9 +124,9 @@ theorem contMDiffCovariantDerivativeOn_sectionComplexLinearPart (hn : n + 1 ≤ 
     exact h.congr fun y _ ↦ by
       simp only [sectionComplexLinearPart_apply, Pi.smul_apply, Pi.sub_apply]
 
-/-- The antilinear part of a real Cauchy–Riemann operator sending `C^(n + 1)` sections over `u`
-to `C^n` sections of `Hom(TM, V)` over `u` is a `C^n` section over `u` of the bundle
-`Hom(V, Hom(TM, V))`. -/
+/-- The antilinear part of a real Cauchy–Riemann operator sending $`C^{n + 1}` sections over
+{lean}`u` to $`C^n` sections of $`\operatorname{Hom}(TM, V)` over {lean}`u` is a $`C^n` section over
+{lean}`u` of the bundle $`\operatorname{Hom}(V, \operatorname{Hom}(TM, V))`. -/
 theorem IsRealCauchyRiemannOperator.contMDiffOn_antilinearPart [NormedSpace ℂ F]
     [IsScalarTower ℝ ℂ F] [VectorBundle ℝ F V] [VectorBundle ℂ F V] [FiniteDimensional ℝ F]
     [ContMDiffVectorBundle ∞ F V I] (hD : IsRealCauchyRiemannOperator F j D)
@@ -141,7 +149,7 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   [VectorBundle ℝ F V] [VectorBundle ℝ G W] [CompleteSpace F] {Φ : ∀ x, V x ≃L[ℂ] W x}
 
 omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] [T2Space M] [∀ x, ContinuousSMul ℂ (V x)] in
-/-- The inverse of a `Cⁿ` complex bundle isomorphism, `n ≠ 0`, preserves differentiability of
+/-- The inverse of a $`C^n` complex bundle isomorphism, $`n \ne 0`, preserves differentiability of
 sections. -/
 theorem _root_.ContMDiff.mdifferentiableAt_clm_bundle_symm_apply {n : WithTop ℕ∞}
     (hΦ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] G)) n fun x ↦
@@ -153,9 +161,9 @@ theorem _root_.ContMDiff.mdifferentiableAt_clm_bundle_symm_apply {n : WithTop �
     using ((hΦ.clm_bundle_equiv_symm x).mdifferentiableAt hn).clm_bundle_apply hσ
 
 omit [FiniteDimensional ℝ E] [T2Space M] [∀ x, ContinuousSMul ℂ (V x)] in
-/-- **Transport preserves smoothness.** If an operator `D` sends sections of `V` that are
-`C^(k + 1)` on a set `u` to `V`-valued one-forms that are `Cᵏ` on `u`, then its transport along a
-`C^(k + 1)` bundle isomorphism `Φ` does the same for `W`. -/
+/-- *Transport preserves smoothness.* If an operator {lean}`D` sends sections of {lean}`V` that are
+$`C^{k + 1}` on a set {lean}`u` to {lean}`V`-valued one-forms that are $`C^k` on {lean}`u`, then its
+transport along a $`C^{k + 1}` bundle isomorphism {lean}`Φ` does the same for {lean}`W`. -/
 theorem contMDiffCovariantDerivativeOn_sectionTransport {k : WithTop ℕ∞} {u : Set M}
     (hΦ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] G)) (k + 1) fun x ↦
       TotalSpace.mk' (F →L[ℝ] G) (E := fun x ↦ V x →L[ℝ] W x) x
@@ -172,8 +180,9 @@ theorem contMDiffCovariantDerivativeOn_sectionTransport {k : WithTop ℕ∞} {u 
     exact fun x hx ↦ ((hΦ x).of_le le_self_add).contMDiffWithinAt.clm_bundle_comp (hDτ x hx)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [∀ x, ContinuousSMul ℂ (V x)] in
-/-- The transport of a `Cᵏ` operator along a smooth bundle isomorphism is `Cᵏ`, for every
-`k : ℕ∞`; the case of `contMDiffCovariantDerivativeOn_sectionTransport` for smooth `Φ`. -/
+/-- The transport of a $`C^k` operator along a smooth bundle isomorphism is $`C^k`, for every
+{lean}`k : ℕ∞`; the case of {name}`contMDiffCovariantDerivativeOn_sectionTransport` for smooth
+{lean}`Φ`. -/
 theorem _root_.ContMDiffCovariantDerivativeOn.sectionTransport_of_contMDiff {k : ℕ∞} {u : Set M}
     (hDs : ContMDiffCovariantDerivativeOn F k D u)
     (hΦ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] G)) ∞ fun x ↦
@@ -184,8 +193,9 @@ theorem _root_.ContMDiffCovariantDerivativeOn.sectionTransport_of_contMDiff {k :
 
 omit [FiniteDimensional ℝ E] [T2Space M] [∀ x, ContinuousSMul ℂ (V x)] in
 /-- The transport of a real Cauchy–Riemann operator along a smooth bundle isomorphism is a real
-Cauchy–Riemann operator: `IsRealCauchyRiemannOperator.transport`, with the differentiability of
-`Φ⁻¹` on sections supplied by `ContMDiff.mdifferentiableAt_clm_bundle_symm_apply`. -/
+Cauchy–Riemann operator: {name}`IsRealCauchyRiemannOperator.transport`, with the differentiability
+of $`\Phi^{-1}` on sections supplied by {name}`ContMDiff.mdifferentiableAt_clm_bundle_symm_apply`.
+-/
 theorem IsRealCauchyRiemannOperator.transport_of_contMDiff
     (hD : IsRealCauchyRiemannOperator F j D)
     (hΦ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] G)) ∞ fun x ↦

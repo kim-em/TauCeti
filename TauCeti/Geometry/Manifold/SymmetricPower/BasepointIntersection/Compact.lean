@@ -9,20 +9,22 @@ public import TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Bas
 import TauCeti.Topology.Sym.Cons
 import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso true
+
 /-!
 # Compact sets of basepoint-divisor intersections
 
 A holomorphic curve in a symmetric power need not remain in one elementary-symmetric chart.
-Nevertheless, local analytic equations suffice to show that its intersections with the
-basepoint divisor in a compact parameter set are finite, provided the curve is not locally
-contained in the divisor at any intersection. Each intersection then has a finite positive
-analytic order in a local equation. This is the finiteness and local positivity needed to form
-the basepoint count of a holomorphic disk. The orders agree in overlapping charts, which makes
-them the chart-independent `TauCeti.basepointIntersectionOrder` of
-`TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Order`.
+Nevertheless, local analytic equations suffice to show that its intersections with the basepoint
+divisor in a compact parameter set are finite, provided the curve is not locally contained in the
+divisor at any intersection. Each intersection then has a finite positive analytic order in a local
+equation. This is the finiteness and local positivity needed to form the basepoint count of a
+holomorphic disk. The orders agree in overlapping charts, which makes them the chart-independent
+{name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Order")}`TauCeti.basepointIntersectionOrder`
+of {module -checked}`TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Order`.
 
 The divisor and its local analytic equation are from
-`TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Basic`. The geometric
+{module}`TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Basic`. The geometric
 interpretation follows Ozsváth--Szabó, *Holomorphic disks and topological invariants for closed
 three-manifolds*, Section 2.
 -/
@@ -41,7 +43,7 @@ variable {f : ℂ → Sym α n} {K : Set ℂ}
 with a basepoint divisor in a compact parameter set, if it is continuous at points of that set
 and is not locally contained in the divisor at any intersection.
 
-No single chart is required to contain the image of `K`. The noncontainment condition is local
+No single chart is required to contain the image of {lean}`K`. The noncontainment condition is local
 and must be established separately, for example from boundary conditions on a holomorphic disk.
 -/
 theorem finite_basepointDivisor_intersections_of_not_eventually_mem (z : α)

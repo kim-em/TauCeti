@@ -9,59 +9,63 @@ public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Chart
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.CauchyRiemann
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero count for the kernel of a real Cauchy–Riemann operator on a line bundle
 
-Let `L` be a complex line bundle over a compact connected Riemann surface `X`, smooth as a real
-vector bundle, and let `D` be a real Cauchy–Riemann operator on `L` of class `C^n` for some
-`n`, which may be `0`. A `C¹` section `s` with
-`D s = 0` which is not identically zero has finitely many zeros
-(`TauCeti.IsRealCauchyRiemannOperator.finite_setOf_eq_zero`). For a section in the kernel with
-finitely many zeros, their number is at most the first Chern number `c₁(L)[X]`, the Euler class of
-`L` with its complex orientation (`TauCeti.complexEulerClass`) evaluated on the fundamental class
-of `X` (`TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass`). So a
-section in the kernel vanishing at more than `c₁(L)[X]` points vanishes identically
-(`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard`),
-and if `c₁(L)[X] < 0` the kernel on `C¹` sections is zero
-(`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_neg`).
+Let $`L` be a complex line bundle over a compact connected Riemann surface $`X`, smooth as a real
+vector bundle, and let $`D` be a real Cauchy–Riemann operator on $`L` of class $`C^n` for some $`n`,
+which may be $`0`. A $`C^1` section $`s` with $`D(s) = 0` which is not identically zero has finitely
+many zeros ({forward}`TauCeti.IsRealCauchyRiemannOperator.finite_setOf_eq_zero`). For a section in
+the kernel with finitely many zeros, their number is at most the first Chern number $`c_1(L)[X]`,
+the Euler class of $`L` with its complex orientation ({name}`TauCeti.complexEulerClass`) evaluated
+on the fundamental class of $`X`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass`). So
+a section in the kernel vanishing at more than $`c_1(L)[X]` points vanishes identically
+({forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard`),
+and if $`c_1(L)[X] < 0` the kernel on $`C^1` sections is zero
+({forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_neg`).
 This is the injectivity half of the vanishing theorem of McDuff–Salamon, Theorem C.1.10 (iii), in
 the closed case.
 
-The proof reads `s` in the charts of a finite bundle atlas, which are preferred charts of `X` and
-preferred trivializations of `L`. There `D s = 0` reads `\bar∂ sᵢ = -Zᵢ sᵢ`
-(`TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder`),
-with a bounded zeroth-order term `Zᵢ`
-(`TauCeti.FiniteBundleAtlas.exists_norm_chartZeroOrder_apply_le`), so the reading satisfies the
-Cauchy–Riemann inequality `‖\bar∂ sᵢ‖ ≤ C ‖sᵢ‖`
-(`TauCeti.FiniteBundleAtlas.exists_norm_complexAntilinearPartL_fderiv_coord_le`). The holomorphic
-charts carry the canonical local orientation of `X` to that of `ℂ`
-(`TauCeti.localHomologyMap_complexHomologicalOrientation_of_mem_maximalAtlas`), and the
-complex-linear trivializations read the complex orientation of `L` as that of `ℂ`
-(`TauCeti.VectorBundleOrientation.mapOrientation_reindex_complex_eq_orientation`), so the zero
+The proof reads $`s` in the charts of a finite bundle atlas, which are preferred charts of $`X` and
+preferred trivializations of $`L`. There $`D(s) = 0` reads $`\bar\partial s_i = -Z_i s_i`
+({name}`TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder`),
+with a bounded zeroth-order term $`Z_i`
+({name}`TauCeti.FiniteBundleAtlas.exists_norm_chartZeroOrder_apply_le`), so the reading satisfies
+the Cauchy–Riemann inequality $`\|\bar\partial s_i\| \le C \|s_i\|`
+({name}`TauCeti.FiniteBundleAtlas.exists_norm_complexAntilinearPartL_fderiv_coord_le`). The
+holomorphic charts carry the canonical local orientation of $`X` to that of $`\mathbb{C}`
+({name}`TauCeti.localHomologyMap_complexHomologicalOrientation_of_mem_maximalAtlas`), and the
+complex-linear trivializations read the complex orientation of $`L` as that of $`\mathbb{C}`
+({name}`TauCeti.VectorBundleOrientation.mapOrientation_reindex_complex_eq_orientation`), so the zero
 count for sections solving a Cauchy–Riemann inequality
-(`ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le` in the namespace
-`TauCeti.VectorBundleOrientation`) applies.
+({name (full := TauCeti.VectorBundleOrientation.ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le)}`ncard_le_evalFundamentalClass_eulerClass_of_norm_conjWirtingerDeriv_le`
+in the namespace {name}`TauCeti.VectorBundleOrientation`) applies.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.finite_setOf_eq_zero`: on a connected `X`, a nonzero `C¹`
-  section in the kernel has finitely many zeros.
-* `TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass`: a `C¹`
-  section in the kernel with finitely many zeros has at most `c₁(L)[X]` of them.
-* `TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard`
-  and `TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_neg`:
-  the kernel is detected by values at any `c₁(L)[X] + 1` distinct points, and is zero if
-  `c₁(L)[X] < 0`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.finite_setOf_eq_zero`: on a connected $`X`, a
+  nonzero $`C^1` section in the kernel has finitely many zeros.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass`: a
+  $`C^1` section in the kernel with finitely many zeros has at most $`c_1(L)[X]` of them.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard`
+  and
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_neg`:
+  the kernel is detected by values at any $`c_1(L)[X] + 1` distinct points, and is zero if
+  $`c_1(L)[X] < 0`.
 
 ## Implementation notes
 
-Kernel elements are assumed `C¹`. For the Sobolev realizations of `D` this needs elliptic
+Kernel elements are assumed $`C^1`. For the Sobolev realizations of $`D` this needs elliptic
 regularity of the kernel, which is not used here.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Theorem C.1.10 (iii) and its proof (p. 603).
 -/
 
@@ -93,9 +97,10 @@ variable [ContMDiffVectorBundle ∞ ℂ L 𝓘(ℝ, ℂ)]
   (hD : IsRealCauchyRiemannOperator ℂ (ofComplexManifold ℂ X) D)
   {n : ℕ∞ω} [ENat.LEInfty n] (hDs : ContMDiffCovariantDerivativeOn ℂ n D univ)
 
-/-- Chart data at a point `z` for the zero count: a centre `c` whose preferred chart and
-trivialization contain `z`, and an open set `Ω ∋ φ_c z` on which the reading of `s` is `C¹` and
-satisfies `‖\bar∂ f‖ ≤ C ‖f‖`. -/
+/-- Chart data at a point {lean}`z` for the zero count: a centre
+{forward}`TauCeti.IsRealCauchyRiemannOperator.ChartData.c` whose preferred chart and trivialization
+contain {lean}`z`, and an open set $`\Omega \ni \varphi_c z` on which the reading of {lean}`s` is
+$`C^1` and satisfies $`\|\bar\partial f\| \le C \|f\|`. -/
 private structure ChartData (s : Π x, L x) (z : X) where
   /-- The centre of the preferred chart and trivialization. -/
   c : X
@@ -112,7 +117,7 @@ private structure ChartData (s : Π x, L x) (z : X) where
     C * ‖preferredChartReading ℂ ℂ s c y‖
 
 include hD hDs in
-/-- Around every point, a `C¹` section in the kernel has chart data for the zero count. -/
+/-- Around every point, a $`C^1` section in the kernel has chart data for the zero count. -/
 private theorem nonempty_chartData [CompactSpace X] {s : Π x, L x}
     (hs : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 1 fun x ↦ TotalSpace.mk' ℂ x (s x))
     (hs0 : D s = 0) : Nonempty (∀ z, ChartData s z) := by
@@ -135,8 +140,8 @@ private theorem nonempty_chartData [CompactSpace X] {s : Π x, L x}
 variable [CompactSpace X]
 
 include hD hDs in
-/-- **The zeros of a nonzero section in the kernel are finite in number.** On a compact connected
-Riemann surface, a `C¹` section of a complex line bundle in the kernel of a `C^n` real
+/-- *The zeros of a nonzero section in the kernel are finite in number.* On a compact connected
+Riemann surface, a $`C^1` section of a complex line bundle in the kernel of a $`C^n` real
 Cauchy–Riemann operator, not identically zero, has finitely many zeros. -/
 theorem finite_setOf_eq_zero [ConnectedSpace X] {s : Π x, L x}
     (hs : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 1 fun x ↦ TotalSpace.mk' ℂ x (s x))
@@ -149,10 +154,10 @@ theorem finite_setOf_eq_zero [ConnectedSpace X] {s : Π x, L x}
     (fun z ↦ (d z).norm_le) hne
 
 include hD hDs in
-/-- **The zero count.** On a compact Riemann surface, a `C¹` section of a complex line bundle `L`
-in the kernel of a `C^n` real Cauchy–Riemann operator, with finitely many zeros, has at most
-`c₁(L)[X]` zeros: the Euler class of `L` with its complex orientation, evaluated on the
-fundamental class of `X`. -/
+/-- *The zero count.* On a compact Riemann surface, a $`C^1` section of a complex line bundle
+{lean}`L` in the kernel of a $`C^n` real Cauchy–Riemann operator, with finitely many zeros, has at
+most $`c_1(L)[X]` zeros: the Euler class of {lean}`L` with its complex orientation, evaluated on the
+fundamental class of {lean}`X`. -/
 theorem ncard_le_evalFundamentalClass_complexEulerClass {s : Π x, L x}
     (hs : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 1 fun x ↦ TotalSpace.mk' ℂ x (s x))
     (hs0 : D s = 0) (hZ : {x | s x = 0}.Finite) :
@@ -176,10 +181,11 @@ theorem ncard_le_evalFundamentalClass_complexEulerClass {s : Π x, L x}
     (fun z _ _ _ ↦ ⟨(d z).C, Eventually.of_forall fun _ ↦ le_rfl⟩) (fun z _ ↦ (d z).norm_le)
 
 include hD hDs in
-/-- **A section in the kernel vanishing at more than `c₁(L)[X]` points vanishes identically.** On
-a compact connected Riemann surface, a `C¹` section of a complex line bundle `L` in the kernel of a
-`C^n` real Cauchy–Riemann operator which vanishes on a finite set with more than `c₁(L)[X]` points
-is zero. The condition is `c₁(L)[X] < S.ncard`, and `Set.ncard` is `0` for an infinite set. -/
+/-- *A section in the kernel vanishing at more than $`c_1(L)[X]` points vanishes identically.* On a
+compact connected Riemann surface, a $`C^1` section of a complex line bundle {lean}`L` in the kernel
+of a $`C^n` real Cauchy–Riemann operator which vanishes on a finite set with more than $`c_1(L)[X]`
+points is zero. The condition is $`c_1(L)[X] <` {lean}`S.ncard`, and {name}`Set.ncard` is $`0` for
+an infinite set. -/
 theorem eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard [ConnectedSpace X]
     {s : Π x, L x}
     (hs : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 1 fun x ↦ TotalSpace.mk' ℂ x (s x))
@@ -198,9 +204,9 @@ theorem eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard [ConnectedSpa
   omega
 
 include hD hDs in
-/-- **Vanishing of the kernel in negative degree.** On a compact connected Riemann surface, if the
-first Chern number `c₁(L)[X]` of a complex line bundle `L` is negative, every `C¹` section of `L` in
-the kernel of a `C^n` real Cauchy–Riemann operator is zero. -/
+/-- *Vanishing of the kernel in negative degree.* On a compact connected Riemann surface, if the
+first Chern number $`c_1(L)[X]` of a complex line bundle {lean}`L` is negative, every $`C^1` section
+of {lean}`L` in the kernel of a $`C^n` real Cauchy–Riemann operator is zero. -/
 theorem eq_zero_of_evalFundamentalClass_complexEulerClass_neg [ConnectedSpace X]
     (hneg : ((complexHomologicalOrientation X).evalFundamentalClass Complex.finrank_real_complex
         (ModuleCat.of ℤ (ULift.{0} ℤ)) (ContinuousMap.id X)

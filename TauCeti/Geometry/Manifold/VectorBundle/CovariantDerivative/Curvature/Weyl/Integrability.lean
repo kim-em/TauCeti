@@ -11,71 +11,84 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Hess
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integrability obstruction of the conformal flattening equation
 
-In dimension at least `3`, a metric `e^(2φ) g` has vanishing Schouten tensor exactly when `φ`
-solves the *conformal flattening equation*
+In dimension at least $`3`, a metric $`e^{2\varphi} g` has vanishing Schouten tensor exactly when
+$`\varphi` solves the _conformal flattening equation_
 
-`Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g`,
+$`\operatorname{Hess}(\varphi) = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g`,
 
-where `P` is the Schouten tensor of `g`
-(`Bundle.ContMDiffRiemannianMetric.schoutenTensor_leviCivitaConnection_rescale_eq_zero_iff`).
-This is a first-order system for the gradient `ξ = grad φ`: its right side
-`Φ_ξ(u, v) = P(u, v) + ⟪ξ, u⟫ ⟪ξ, v⟫ - (‖ξ‖² / 2) ⟪u, v⟫` depends only on the point and the value
-of `ξ` there (`CovariantDerivative.conformalFlatteningForm`). Differentiating `Φ_ξ` along a
-solution, and substituting the equation for the derivative of `ξ`, gives the trilinear form
+where $`P` is the Schouten tensor of $`g`
+({forward}`Bundle.ContMDiffRiemannianMetric.schoutenTensor_leviCivitaConnection_rescale_eq_zero_iff`).
+This is a first-order system for the gradient $`\xi = \operatorname{grad}(\varphi)`: its right side
+$`\Phi_{\xi}(u, v) = P(u, v) + \langle \xi, u \rangle \langle \xi, v \rangle - (\|\xi\|^2 / 2) \langle u, v \rangle`
+depends only on the point and the value of $`\xi` there
+({forward}`CovariantDerivative.conformalFlatteningForm`). Differentiating $`\Phi_{\xi}` along a
+solution, and substituting the equation for the derivative of $`\xi`, gives the trilinear form
 
-`D_ξ(u, v, w) = (∇_w P)(u, v) + Φ_ξ(w, u) ⟪ξ, v⟫ + ⟪ξ, u⟫ Φ_ξ(w, v) - Φ_ξ(w, ξ) ⟪u, v⟫`
+$`D_{\xi}(u, v, w) = (\nabla_w P)(u, v) + \Phi_{\xi}(w, u) \langle \xi, v \rangle + \langle \xi, u \rangle \Phi_{\xi}(w, v) - \Phi_{\xi}(w, \xi) \langle u, v \rangle`
 
-(`CovariantDerivative.conformalFlatteningDeriv`), again a function of the point and of `ξ` alone.
-For a solution `φ`, `D_(grad φ)` is the covariant derivative of `Hess φ`
-(`TauCeti.Manifold.mvfderiv_hessian_sub_eq_conformalFlatteningDeriv`).
+({forward}`CovariantDerivative.conformalFlatteningDeriv`), again a function of the point and of
+$`\xi` alone. For a solution $`\varphi`, $`D_{\operatorname{grad}(\varphi)}` is the covariant
+derivative of $`\operatorname{Hess}(\varphi)`
+({forward}`TauCeti.Manifold.mvfderiv_hessian_sub_eq_conformalFlatteningDeriv`).
 
-The Ricci identity says that `(∇_w Hess φ)(u, v) - (∇_v Hess φ)(u, w) = ⟪R(w, v) grad φ, u⟫`, so the
-system can only be solved with prescribed value `ξ` at a point where
-`D_ξ(u, v, w) - D_ξ(u, w, v) = ⟪R(w, v) ξ, u⟫`. The main computation of this file identifies the
-defect in this identity for every vector `ξ`, solution or not:
+The Ricci identity says that
+$`(\nabla_w \operatorname{Hess}(\varphi))(u, v) - (\nabla_v \operatorname{Hess}(\varphi))(u, w) = \langle R(w, v) \operatorname{grad}(\varphi), u \rangle`,
+so the system can only be solved with prescribed value $`\xi` at a point where
+$`D_{\xi}(u, v, w) - D_{\xi}(u, w, v) = \langle R(w, v) \xi, u \rangle`. The main computation of
+this file identifies the defect in this identity for every vector $`\xi`, solution or not:
 
-`D_ξ(u, v, w) - D_ξ(u, w, v) - ⟪R(w, v) ξ, u⟫ = C(u, v, w) + W(w, v, u, ξ)`,
+$`D_{\xi}(u, v, w) - D_{\xi}(u, w, v) - \langle R(w, v) \xi, u \rangle = C(u, v, w) + W(w, v, u, \xi)`,
 
-with `C` the Cotton tensor and `W` the Weyl tensor
-(`CovariantDerivative.IsMetricCompatible.conformalFlatteningDeriv_sub_swap`). All terms quadratic
-and cubic in `ξ` cancel, and the terms linear in `ξ` assemble into `P ⊙ g`, which turns the
-curvature term into the Weyl tensor. Consequently the obstruction vanishes for every `ξ` at a point
-where `W = 0` and `C = 0`; conversely, if the system has a solution through every value `ξ` at `x`,
-then `C = 0` and `W = 0` at `x`. The first statement is the involutivity condition in the proof that
-vanishing Weyl tensor (dimension at least `4`) or vanishing Cotton tensor (dimension `3`) implies
-local conformal flatness.
+with $`C` the Cotton tensor and $`W` the Weyl tensor
+({forward}`CovariantDerivative.IsMetricCompatible.conformalFlatteningDeriv_sub_swap`). All terms
+quadratic and cubic in $`\xi` cancel, and the terms linear in $`\xi` assemble into $`P \odot g`,
+which turns the curvature term into the Weyl tensor. Consequently the obstruction vanishes for every
+$`\xi` at a point where $`W = 0` and $`C = 0`; conversely, if the system has a solution through
+every value $`\xi` at $`x`, then $`C = 0` and $`W = 0` at $`x`. The first statement is the
+involutivity condition in the proof that vanishing Weyl tensor (dimension at least $`4`) or
+vanishing Cotton tensor (dimension $`3`) implies local conformal flatness.
 
-The same computation applies to an arbitrary smooth `φ` that solves the equation only at the single
-point `x`: writing `ψ = Hess φ - Φ_(grad φ)` for the defect of the equation, the derivatives of `ψ`
-at `x` satisfy `Z (ψ(X, Y)) - Y (ψ(X, Z)) = -(C(X, Y, Z) + W(Z, Y, X, grad φ))`
-(`TauCeti.Manifold.mvfderiv_hessian_sub_conformalFlatteningForm_sub_swap`). This is the form in
-which the Frobenius integrability condition of the equation is verified.
+The same computation applies to an arbitrary smooth $`\varphi` that solves the equation only at the
+single point $`x`: writing
+$`\psi = \operatorname{Hess}(\varphi) - \Phi_{\operatorname{grad}(\varphi)}` for the defect of the
+equation, the derivatives of $`\psi` at $`x` satisfy
+$`Z(\psi(X, Y)) - Y(\psi(X, Z)) = -(C(X, Y, Z) + W(Z, Y, X, \operatorname{grad}(\varphi)))`
+({forward}`TauCeti.Manifold.mvfderiv_hessian_sub_conformalFlatteningForm_sub_swap`). This is the
+form in which the Frobenius integrability condition of the equation is verified.
 
 ## Main declarations
 
-* `CovariantDerivative.conformalFlatteningForm`: the right side `Φ_ξ` of the conformal flattening
-  equation.
-* `CovariantDerivative.conformalFlatteningDeriv`: its derivative `D_ξ` along a solution.
-* `CovariantDerivative.IsMetricCompatible.conformalFlatteningDeriv_sub_swap`:
-  `D_ξ(u, v, w) - D_ξ(u, w, v) = ⟪R(w, v) ξ, u⟫ + C(u, v, w) + W(w, v, u, ξ)`.
-* `TauCeti.Manifold.mvfderiv_conformalFlatteningForm_sub_eq_conformalFlatteningDeriv`: where
-  `Hess φ = Φ_(grad φ)` at `x`, the covariant derivative of `Φ_(grad φ)` at `x` is `D_(grad φ x)`.
-* `TauCeti.Manifold.mvfderiv_hessian_sub_conformalFlatteningForm_sub_swap`: the antisymmetrized
-  derivative of the defect `Hess φ - Φ_(grad φ)` at a point where it vanishes is `-(C + W)`.
-* `TauCeti.Manifold.cottonTensor_add_weylTensor_eq_zero_of_eventually_hessian_eq`: along a solution
-  `φ`, `C(u, v, w) + W(w, v, u, grad φ) = 0`.
-* `TauCeti.Manifold.cottonTensor_eq_zero_of_eventually_hessian_eq` and
-  `TauCeti.Manifold.weylTensor_eq_zero_of_forall_exists_eventually_hessian_eq`: solutions through
-  every value of the gradient at a point force `C = 0` and `W = 0` there.
+* {forward}`CovariantDerivative.conformalFlatteningForm`: the right side $`\Phi_{\xi}` of the
+  conformal flattening equation.
+* {forward}`CovariantDerivative.conformalFlatteningDeriv`: its derivative $`D_{\xi}` along a
+  solution.
+* {forward}`CovariantDerivative.IsMetricCompatible.conformalFlatteningDeriv_sub_swap`:
+  $`D_{\xi}(u, v, w) - D_{\xi}(u, w, v) = \langle R(w, v) \xi, u \rangle + C(u, v, w) + W(w, v, u, \xi)`.
+* {forward}`TauCeti.Manifold.mvfderiv_conformalFlatteningForm_sub_eq_conformalFlatteningDeriv`:
+  where $`\operatorname{Hess}(\varphi) = \Phi_{\operatorname{grad}(\varphi)}` at $`x`, the covariant
+  derivative of $`\Phi_{\operatorname{grad}(\varphi)}` at $`x` is
+  $`D_{\operatorname{grad}(\varphi, x)}`.
+* {forward}`TauCeti.Manifold.mvfderiv_hessian_sub_conformalFlatteningForm_sub_swap`: the
+  antisymmetrized derivative of the defect
+  $`\operatorname{Hess}(\varphi) - \Phi_{\operatorname{grad}(\varphi)}` at a point where it vanishes
+  is $`-(C + W)`.
+* {forward}`TauCeti.Manifold.cottonTensor_add_weylTensor_eq_zero_of_eventually_hessian_eq`: along a
+  solution $`\varphi`, $`C(u, v, w) + W(w, v, u, \operatorname{grad}(\varphi)) = 0`.
+* {forward}`TauCeti.Manifold.cottonTensor_eq_zero_of_eventually_hessian_eq` and
+  {forward}`TauCeti.Manifold.weylTensor_eq_zero_of_forall_exists_eventually_hessian_eq`: solutions
+  through every value of the gradient at a point force $`C = 0` and $`W = 0` there.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Section 2.
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G (the Weyl–Schouten theorem).
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Section 2.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G (the Weyl–Schouten theorem).
 -/
 
 public section
@@ -98,8 +111,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
-/-- The right side of the conformal flattening equation `Hess φ = Φ_(grad φ)`,
-`Φ_ξ(u, v) = P(u, v) + ⟪ξ, u⟫ ⟪ξ, v⟫ - (‖ξ‖² / 2) ⟪u, v⟫`, where `P` is the Schouten tensor. -/
+/-- The right side of the conformal flattening equation
+$`\operatorname{Hess}(\varphi) = \Phi_{\operatorname{grad}(\varphi)}`,
+$`\Phi_{\xi}(u, v) = P(u, v) + \langle \xi, u \rangle \langle \xi, v \rangle - (\|\xi\|^2 / 2) \langle u, v \rangle`,
+where $`P` is the Schouten tensor. -/
 def conformalFlatteningForm (x : M) (ξ : TangentSpace I x) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
   cov.schoutenTensor x + (innerₗ _ ξ).smulRight (innerₗ _ ξ) - (‖ξ‖ ^ 2 / 2) • innerₗ _
@@ -111,9 +126,10 @@ theorem conformalFlatteningForm_apply (x : M) (ξ u v : TangentSpace I x) :
       cov.schoutenTensor x u v + ⟪ξ, u⟫_ℝ * ⟪ξ, v⟫_ℝ - ‖ξ‖ ^ 2 / 2 * ⟪u, v⟫_ℝ :=
   (rfl)
 
-/-- The derivative of the right side `Φ_ξ` of the conformal flattening equation along a solution,
-`D_ξ(u, v, w) = (∇_w P)(u, v) + Φ_ξ(w, u) ⟪ξ, v⟫ + ⟪ξ, u⟫ Φ_ξ(w, v) - Φ_ξ(w, ξ) ⟪u, v⟫`, with the
-derivative direction `w` last as in `CovariantDerivative.derivSchoutenTensor`. -/
+/-- The derivative of the right side $`\Phi_{\xi}` of the conformal flattening equation along a
+solution,
+$`D_{\xi}(u, v, w) = (\nabla_w P)(u, v) + \Phi_{\xi}(w, u) \langle \xi, v \rangle + \langle \xi, u \rangle \Phi_{\xi}(w, v) - \Phi_{\xi}(w, \xi) \langle u, v \rangle`,
+with the derivative direction $`w` last as in {name}`CovariantDerivative.derivSchoutenTensor`. -/
 def conformalFlatteningDeriv (x : M) (ξ : TangentSpace I x) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ
@@ -172,14 +188,17 @@ theorem IsMetricCompatible.conformalFlatteningForm_isSymm
   simp only [conformalFlatteningForm_apply, RingHom.id_apply, hP, real_inner_comm u v]
   ring
 
-/-- **The integrability obstruction of the conformal flattening equation.** For a
-metric-compatible torsion-free connection and every tangent vector `ξ`,
-`D_ξ(u, v, w) - D_ξ(u, w, v) = ⟪R(w, v) ξ, u⟫ + (C(u, v, w) + W(w, v, u, ξ))`, where `D_ξ` is
-`CovariantDerivative.conformalFlatteningDeriv`, `C` the Cotton tensor and `W` the Weyl tensor.
+/-- *The integrability obstruction of the conformal flattening equation.* For a metric-compatible
+torsion-free connection and every tangent vector {lean}`ξ`,
+$`D_{\xi}(u, v, w) - D_{\xi}(u, w, v) = \langle R(w, v) \xi, u \rangle + (C(u, v, w) + W(w, v, u, \xi))`,
+where $`D_{\xi}` is {name}`CovariantDerivative.conformalFlatteningDeriv`, $`C` the Cotton tensor and
+$`W` the Weyl tensor.
 
 Along a solution of the equation the Ricci identity gives
-`D_ξ(u, v, w) - D_ξ(u, w, v) = ⟪R(w, v) ξ, u⟫`, so `C(u, v, w) + W(w, v, u, ξ)` must vanish at `x`
-for the equation to have a solution near `x` with gradient `ξ` at `x`. -/
+$`D_{\xi}(u, v, w) - D_{\xi}(u, w, v) = \langle R(w, v) \xi, u \rangle`, so
+$`C(u, v, w) + W(w, v, u, \xi)` must vanish at {lean}`x` for the equation to have a solution near
+{lean}`x` with gradient {lean}`ξ` at {lean}`x`.
+-/
 theorem IsMetricCompatible.conformalFlatteningDeriv_sub_swap
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (ht : cov.torsion = 0) (x : M) (ξ u v w : TangentSpace I x) :
@@ -199,8 +218,8 @@ theorem IsMetricCompatible.conformalFlatteningDeriv_sub_swap
   ring
 
 /-- At a point where the Weyl and Cotton tensors vanish, the integrability obstruction of the
-conformal flattening equation vanishes for every value `ξ`:
-`D_ξ(u, v, w) - D_ξ(u, w, v) = ⟪R(w, v) ξ, u⟫`. -/
+conformal flattening equation vanishes for every value {lean}`ξ`:
+$`D_{\xi}(u, v, w) - D_{\xi}(u, w, v) = \langle R(w, v) \xi, u \rangle`. -/
 theorem IsMetricCompatible.conformalFlatteningDeriv_sub_swap_eq_inner_curvatureTensor
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (ht : cov.torsion = 0) {x : M} (hW : cov.weylTensor x = 0) (hC : cov.cottonTensor x = 0)
@@ -218,10 +237,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- **The conformal flattening equation.** In dimension at least `3`, the metric `f g` with
-`f = e^(2φ)` has vanishing Schouten tensor at `x` exactly when
-`Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g` at `x`, where the Hessian, the gradient and the Schouten
-tensor `P` are those of `g`. -/
+/-- *The conformal flattening equation.* In dimension at least $`3`, the metric $`f g` with
+$`f = e^{2\varphi}` has vanishing Schouten tensor at {lean}`x` exactly when
+$`\operatorname{Hess}(\varphi) = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g` at {lean}`x`,
+where the Hessian, the gradient and the Schouten tensor $`P` are those of {lean}`g`. -/
 theorem schoutenTensor_leviCivitaConnection_rescale_eq_zero_iff
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {φ : M → ℝ}
@@ -250,14 +269,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- If the Hessian of `φ` at `x` is the right side `Φ_(grad φ x)` of the conformal flattening
-equation, then the covariant derivative at `x` of the field of bilinear forms
-`y ↦ Φ_(grad φ y)` is `D_(grad φ x)`:
-`(∇_w Φ_(grad φ))(X, Y) = D_(grad φ x)(X, Y, w)`, where
-`(∇_w Φ_(grad φ))(X, Y) = w (Φ_(grad φ)(X, Y)) - Φ_(grad φ)(∇_w X, Y) - Φ_(grad φ)(X, ∇_w Y)` and
-`D` is `CovariantDerivative.conformalFlatteningDeriv` for the Levi-Civita connection. Only the
-equation at the single point `x` is used: it replaces the Hessian of `φ`, which appears in the
-derivative of `grad φ`, by `Φ_(grad φ x)`. -/
+/-- If the Hessian of {lean}`φ` at {lean}`x` is the right side
+$`\Phi_{\operatorname{grad}(\varphi, x)}` of the conformal flattening equation, then the covariant
+derivative at {lean}`x` of the field of bilinear forms
+$`y \mapsto \Phi_{\operatorname{grad}(\varphi, y)}` is $`D_{\operatorname{grad}(\varphi, x)}`:
+$`(\nabla_w \Phi_{\operatorname{grad}(\varphi)})(X, Y) = D_{\operatorname{grad}(\varphi, x)}(X, Y, w)`,
+where
+$`(\nabla_w \Phi_{\operatorname{grad}(\varphi)})(X, Y) = w(\Phi_{\operatorname{grad}(\varphi)}(X, Y)) - \Phi_{\operatorname{grad}(\varphi)}(\nabla_w X, Y) - \Phi_{\operatorname{grad}(\varphi)}(X, \nabla_w Y)`
+and $`D` is {name}`CovariantDerivative.conformalFlatteningDeriv` for the Levi-Civita connection.
+Only the equation at the single point {lean}`x` is used: it replaces the Hessian of {lean}`φ`, which
+appears in the derivative of $`\operatorname{grad}(\varphi)`, by
+$`\Phi_{\operatorname{grad}(\varphi, x)}`. -/
 theorem mvfderiv_conformalFlatteningForm_sub_eq_conformalFlatteningDeriv {φ : M → ℝ} {x : M}
     (hφ : ContMDiffAt I 𝓘(ℝ) 2 φ x)
     (hHx : ∀ u v : TangentSpace I x, hessian I φ x u v =
@@ -313,11 +335,12 @@ theorem mvfderiv_conformalFlatteningForm_sub_eq_conformalFlatteningDeriv {φ : M
     CovariantDerivative.conformalFlatteningForm_apply, real_inner_self_eq_norm_sq]
   ring
 
-/-- Along a solution `φ` of the conformal flattening equation `Hess φ = Φ_(grad φ)` near `x`, the
-covariant derivative of the Hessian is `D_(grad φ)`:
-`(∇_w Hess φ)(X, Y) = D_(grad φ)(X, Y, w)`, where
-`(∇_w Hess φ)(X, Y) = w (Hess φ(X, Y)) - Hess φ(∇_w X, Y) - Hess φ(X, ∇_w Y)` and `D` is
-`CovariantDerivative.conformalFlatteningDeriv` for the Levi-Civita connection. -/
+/-- Along a solution {lean}`φ` of the conformal flattening equation
+$`\operatorname{Hess}(\varphi) = \Phi_{\operatorname{grad}(\varphi)}` near {lean}`x`, the covariant
+derivative of the Hessian is $`D_{\operatorname{grad}(\varphi)}`:
+$`(\nabla_w \operatorname{Hess}(\varphi))(X, Y) = D_{\operatorname{grad}(\varphi)}(X, Y, w)`, where
+$`(\nabla_w \operatorname{Hess}(\varphi))(X, Y) = w(\operatorname{Hess}(\varphi)(X, Y)) - \operatorname{Hess}(\varphi)(\nabla_w X, Y) - \operatorname{Hess}(\varphi)(X, \nabla_w Y)`
+and $`D` is {name}`CovariantDerivative.conformalFlatteningDeriv` for the Levi-Civita connection. -/
 theorem mvfderiv_hessian_sub_eq_conformalFlatteningDeriv {φ : M → ℝ} {x : M}
     (hφ : ContMDiffAt I 𝓘(ℝ) 2 φ x)
     (hsol : ∀ᶠ y in 𝓝 x, ∀ u v : TangentSpace I y, hessian I φ y u v =
@@ -337,14 +360,16 @@ theorem mvfderiv_hessian_sub_eq_conformalFlatteningDeriv {φ : M → ℝ} {x : M
   exact mvfderiv_conformalFlatteningForm_sub_eq_conformalFlatteningDeriv hφ hsol.self_of_nhds hX
     hY w
 
-/-- **The integrability defect of the conformal flattening equation along a function.** Let `φ` be
-smooth, with `Hess φ = Φ_(grad φ)` at the single point `x`, and write
-`ψ(X, Y) = Hess φ(X, Y) - Φ_(grad φ)(X, Y)` for the defect of the equation. For smooth vector fields
-`X`, `Y`, `Z`, the derivatives of `ψ` at `x` satisfy
-`Z (ψ(X, Y)) - Y (ψ(X, Z)) = -(C(X, Y, Z) + W(Z, Y, X, grad φ))`, with `C` the Cotton tensor and
-`W` the Weyl tensor of the Levi-Civita connection. Thus where `C` and `W` vanish, the first
-derivatives at `x` of the defect are symmetric in this sense: this is the Frobenius integrability
-condition of the equation, written invariantly. -/
+/-- *The integrability defect of the conformal flattening equation along a function.* Let {lean}`φ`
+be smooth, with $`\operatorname{Hess}(\varphi) = \Phi_{\operatorname{grad}(\varphi)}` at the single
+point {lean}`x`, and write
+$`\psi(X, Y) = \operatorname{Hess}(\varphi)(X, Y) - \Phi_{\operatorname{grad}(\varphi)}(X, Y)` for
+the defect of the equation. For smooth vector fields {lean}`X`, {lean}`Y`, {lean}`Z`, the
+derivatives of $`\psi` at {lean}`x` satisfy
+$`Z(\psi(X, Y)) - Y(\psi(X, Z)) = -(C(X, Y, Z) + W(Z, Y, X, \operatorname{grad}(\varphi)))`, with
+$`C` the Cotton tensor and $`W` the Weyl tensor of the Levi-Civita connection. Thus where $`C` and
+$`W` vanish, the first derivatives at {lean}`x` of the defect are symmetric in this sense: this is
+the Frobenius integrability condition of the equation, written invariantly. -/
 theorem mvfderiv_hessian_sub_conformalFlatteningForm_sub_swap {φ : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) {x : M}
     (hHx : ∀ u v : TangentSpace I x, hessian I φ x u v =
@@ -400,9 +425,10 @@ theorem mvfderiv_hessian_sub_conformalFlatteningForm_sub_swap {φ : M → ℝ}
   simp only [hHx] at hRicci
   linarith
 
-/-- **The integrability condition of the conformal flattening equation.** If a smooth `φ` solves
-`Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g` near `x`, then the Cotton and Weyl tensors of the
-Levi-Civita connection satisfy `C(u, v, w) + W(w, v, u, grad φ) = 0` at `x`. -/
+/-- *The integrability condition of the conformal flattening equation.* If a smooth {lean}`φ` solves
+$`\operatorname{Hess}(\varphi) = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g` near
+{lean}`x`, then the Cotton and Weyl tensors of the Levi-Civita connection satisfy
+$`C(u, v, w) + W(w, v, u, \operatorname{grad}(\varphi)) = 0` at {lean}`x`. -/
 theorem cottonTensor_add_weylTensor_eq_zero_of_eventually_hessian_eq {φ : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) {x : M}
     (hsol : ∀ᶠ y in 𝓝 x, ∀ u v : TangentSpace I y, hessian I φ y u v =
@@ -425,8 +451,9 @@ theorem cottonTensor_add_weylTensor_eq_zero_of_eventually_hessian_eq {φ : M →
   simp only [_root_.zero_apply, sub_zero] at h
   linarith
 
-/-- If the conformal flattening equation has a smooth solution near `x` whose gradient vanishes at
-`x`, then the Cotton tensor of the Levi-Civita connection vanishes at `x`. -/
+/-- If the conformal flattening equation has a smooth solution near {lean}`x` whose gradient
+vanishes at {lean}`x`, then the Cotton tensor of the Levi-Civita connection vanishes at {lean}`x`.
+-/
 theorem cottonTensor_eq_zero_of_eventually_hessian_eq {φ : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) {x : M} (hx : mgradient I φ x = 0)
     (hsol : ∀ᶠ y in 𝓝 x, ∀ u v : TangentSpace I y, hessian I φ y u v =
@@ -436,9 +463,9 @@ theorem cottonTensor_eq_zero_of_eventually_hessian_eq {φ : M → ℝ}
   ext u v w
   simpa [hx] using cottonTensor_add_weylTensor_eq_zero_of_eventually_hessian_eq hφ hsol u v w
 
-/-- If the conformal flattening equation has a smooth solution near `x` through every value
-`grad φ x = ξ` of the gradient at `x`, then the Weyl tensor of the Levi-Civita connection vanishes
-at `x`. -/
+/-- If the conformal flattening equation has a smooth solution near {lean}`x` through every value
+$`\operatorname{grad}(\varphi, x) = \xi` of the gradient at {lean}`x`, then the Weyl tensor of the
+Levi-Civita connection vanishes at {lean}`x`. -/
 theorem weylTensor_eq_zero_of_forall_exists_eventually_hessian_eq {x : M}
     (hsol : ∀ ξ : TangentSpace I x, ∃ φ : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ φ ∧ mgradient I φ x = ξ ∧
       ∀ᶠ y in 𝓝 x, ∀ u v : TangentSpace I y, hessian I φ y u v =

@@ -17,63 +17,74 @@ import TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas.Higher
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Morrey
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.Locality
 import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Bordered.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity up to a totally real boundary of weak pseudoholomorphic maps
 
-Let `X` be a Riemann surface with boundary, `M` a manifold modelled on a boundaryless model `I`
-with finite-dimensional model vector space, `J` a domain-dependent almost complex structure on `M`
-and `ν` an inhomogeneous term, both of class `C^ℓ`, and `ι : N → M` a `C^k` map with `ℓ + 1 ≤ k`
-which is a totally real embedding for the structure `J(x, ·)` at every boundary point `x` of `X`
-in an open set `s`. A weak pseudoholomorphic map `u : X → M` up to the boundary on `s`
-(`TauCeti.IsWeakPseudoholomorphicOnBordered J ν p u s`), which maps the boundary points of `s`
-into `ι (N)`, lies in `W^{m,p}_loc` up to the boundary for every `m ≤ ℓ` and finite `p > 2`. For
-`ℓ ≥ 2` this is the conclusion `W^{ℓ,p}` of McDuff–Salamon, Theorem B.4.1, with the
-domain-dependent and inhomogeneous data of their Remark B.4.3. By Morrey's embedding up to the
-boundary (`TauCeti.MemWkpLocMapOnBordered.contMDiffOn`) such a map is of class `C^(ℓ-1)` up to the
-boundary, and smooth up to the boundary when `J`, `ν` and `ι` are smooth; these conclusions hold
-for `p = ∞` as well, since a weak solution for `p` is one for every finite exponent in `(2, p]`.
+Let $`X` be a Riemann surface with boundary, $`M` a manifold modelled on a boundaryless model $`I`
+with finite-dimensional model vector space, $`J` a domain-dependent almost complex structure on $`M`
+and $`\nu` an inhomogeneous term, both of class $`C^{\mathcal{l}}`, and $`\iota : N \to M` a $`C^k`
+map with $`\mathcal{l} + 1 \le k` which is a totally real embedding for the structure $`J(x, \cdot)`
+at every boundary point $`x` of $`X` in an open set $`s`. A weak pseudoholomorphic map
+$`u : X \to M` up to the boundary on $`s` ({name}`TauCeti.IsWeakPseudoholomorphicOnBordered` applied
+to J, ν, p, u and s), which maps the boundary points of $`s` into $`\iota (N)`, lies in
+$`W^{m,p}_{\mathrm{loc}}` up to the boundary for every $`m \le \mathcal{l}` and finite $`p > 2`. For
+$`\mathcal{l} \ge 2` this is the conclusion $`W^{\mathcal{l},p}` of McDuff–Salamon, Theorem B.4.1,
+with the domain-dependent and inhomogeneous data of their Remark B.4.3. By Morrey's embedding up to
+the boundary ({name}`TauCeti.MemWkpLocMapOnBordered.contMDiffOn`) such a map is of class
+$`C^{\mathcal{l}-1}` up to the boundary, and smooth up to the boundary when $`J`, $`\nu` and
+$`\iota` are smooth; these conclusions hold for $`p = \infty` as well, since a weak solution for
+$`p` is one for every finite exponent in $`(2, p]`.
 
-The proof is local. Near an interior point of `X` the coordinate expression of `u` solves the
-planar equation for the structure and the term read in charts, which are `C^ℓ`, and the interior
-bootstrap `TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn` gives `W^{ℓ+1,p}`. Near a boundary point
-`x₀`, write `u x₀ = ι y₀`, and let `φ` be a bordered chart at `x₀` and `χ` a chart of `M` at
-`ι y₀`. For the real points `r` near `φ x₀`, the structures `J(φ⁻¹ r, ·)` have adapted charts
-`ψ r` at `ι y₀` (`TauCeti.IsTotallyRealEmbedding.exists_parametricAdaptedChart`): `C^ℓ` charts
-into `F × F` flattening `ι (N)` onto the zero section, in which `J(φ⁻¹ r, ·)` is the standard
-structure `(v, w) ↦ (-w, v)` along the zero section. Read in `χ`, they are the inverses of the
-slices `e_r` of one `C^ℓ` partial homeomorphism `e` of `ℝ × (F × F)` preserving the parameter. The
-change of coordinates `v ↦ e_{re z}⁻¹ v` depends on the domain point only through `re z`; it moves
-the coordinate expression of `u` onto the zero section along the real axis, where it makes the
-structure standard, and the planar boundary bootstrap in these coordinates
-(`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane_slice`) gives `W^{ℓ,p}` up to the axis. The
-loss of one derivative compared with the interior is the chart: the transported structure and term
-are only `C^(ℓ-1)`.
+The proof is local. Near an interior point of $`X` the coordinate expression of $`u` solves the
+planar equation for the structure and the term read in charts, which are $`C^{\mathcal{l}}`, and the
+interior bootstrap {name}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn` gives $`W^{\mathcal{l}+1,p}`.
+Near a boundary point $`x_0`, write $`u x_0 = \iota y_0`, and let $`\varphi` be a bordered chart at
+$`x_0` and $`\chi` a chart of $`M` at $`\iota y_0`. For the real points $`r` near $`\varphi x_0`,
+the structures $`J(\varphi^{-1} r, \cdot)` have adapted charts $`\psi r` at $`\iota y_0`
+({name}`TauCeti.IsTotallyRealEmbedding.exists_parametricAdaptedChart`): $`C^{\mathcal{l}}` charts
+into $`F \times F` flattening $`\iota (N)` onto the zero section, in which
+$`J(\varphi^{-1} r, \cdot)` is the standard structure $`(v, w) \mapsto (-w, v)` along the zero
+section. Read in $`\chi`, they are the inverses of the slices $`e_r` of one $`C^{\mathcal{l}}`
+partial homeomorphism $`e` of $`\mathbb{R} \times (F \times F)` preserving the parameter. The change
+of coordinates $`v \mapsto e_{re z}^{-1} v` depends on the domain point only through
+$`\operatorname{re} z`; it moves the coordinate expression of $`u` onto the zero section along the
+real axis, where it makes the structure standard, and the planar boundary bootstrap in these
+coordinates ({name}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane_slice`) gives
+$`W^{\mathcal{l},p}` up to the axis. The loss of one derivative compared with the interior is the
+chart: the transported structure and term are only $`C^{\mathcal{l}-1}`.
 
 ## Main results
 
-* `TauCeti.IsWeakPseudoholomorphicOnBordered.memWkpLocMapOnBordered_of_mapsTo`,
-  `TauCeti.IsWeakPseudoholomorphicBordered.memWkpLocMapBordered_of_mapsBoundaryInto`:
-  **regularity up to a totally real boundary**, `W^{m,p}_loc` up to the boundary for `m ≤ ℓ`.
-* `TauCeti.IsWeakPseudoholomorphicOnBordered.contMDiffOn_of_mapsTo`,
-  `TauCeti.IsWeakPseudoholomorphicBordered.contMDiff_of_mapsBoundaryInto`: `C^(ℓ-1)` up to the
-  boundary.
-* `TauCeti.IsWeakPseudoholomorphicOnBordered.contMDiffOn_infty_of_mapsTo`,
-  `TauCeti.IsWeakPseudoholomorphicBordered.contMDiff_infty_of_mapsBoundaryInto`: smoothness up to
-  the boundary for smooth data and a smooth totally real embedding.
-* `TauCeti.IsPseudoholomorphicOn.contMDiffOn_of_mapsTo`,
-  `TauCeti.IsPseudoholomorphic.contMDiff_of_mapsBoundaryInto`: a pseudoholomorphic map of class
-  `C¹` for a smooth structure, sending the boundary into the image of a `C^k` totally real
-  embedding with `ℓ + 1 ≤ k`, is `C^(ℓ-1)` up to the boundary; the `_infty` versions give
-  smoothness up to the boundary for a smooth embedding. These are the weak statements read
-  through the comparison `TauCeti.isWeakPseudoholomorphicOnBordered_iff_isPseudoholomorphicOn`.
-* Check: the inclusion of the closed upper half-plane into `ℂ`, with boundary in the totally real
-  line `ℝ`, satisfies the hypotheses for every `ℓ`, and the smooth case and the `C¹` criterion
-  apply to it.
+* {forward}`TauCeti.IsWeakPseudoholomorphicOnBordered.memWkpLocMapOnBordered_of_mapsTo`,
+  {forward}`TauCeti.IsWeakPseudoholomorphicBordered.memWkpLocMapBordered_of_mapsBoundaryInto`:
+  *regularity up to a totally real boundary*, $`W^{m,p}_{\mathrm{loc}}` up to the boundary for
+  $`m \le \mathcal{l}`.
+* {forward}`TauCeti.IsWeakPseudoholomorphicOnBordered.contMDiffOn_of_mapsTo`,
+  {forward}`TauCeti.IsWeakPseudoholomorphicBordered.contMDiff_of_mapsBoundaryInto`:
+  $`C^{\mathcal{l}-1}` up to the boundary.
+* {forward}`TauCeti.IsWeakPseudoholomorphicOnBordered.contMDiffOn_infty_of_mapsTo`,
+  {forward}`TauCeti.IsWeakPseudoholomorphicBordered.contMDiff_infty_of_mapsBoundaryInto`: smoothness
+  up to the boundary for smooth data and a smooth totally real embedding.
+* {forward}`TauCeti.IsPseudoholomorphicOn.contMDiffOn_of_mapsTo`,
+  {forward}`TauCeti.IsPseudoholomorphic.contMDiff_of_mapsBoundaryInto`: a pseudoholomorphic map of
+  class $`C^1` for a smooth structure, sending the boundary into the image of a $`C^k` totally real
+  embedding with $`\mathcal{l} + 1 \le k`, is $`C^{\mathcal{l}-1}` up to the boundary; the versions
+  {forward}`TauCeti.IsPseudoholomorphicOn.contMDiffOn_infty_of_mapsTo` and
+  {forward}`TauCeti.IsPseudoholomorphic.contMDiff_infty_of_mapsBoundaryInto` give smoothness up to
+  the boundary for a smooth embedding. These are the weak statements
+  read through the comparison
+  {name}`TauCeti.isWeakPseudoholomorphicOnBordered_iff_isPseudoholomorphicOn`.
+* Check: the inclusion of the closed upper half-plane into $`\mathbb{C}`, with boundary in the
+  totally real line $`\mathbb{R}`, satisfies the hypotheses for every $`\mathcal{l}`, and the smooth
+  case and the $`C^1` criterion apply to it.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (Theorem B.4.1, Remark B.4.3 and Exercise B.4.10).
 -/
 
@@ -104,9 +115,9 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ClosedUpperHalfPlane X]
   {ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofBorderedHolomorphic X).toContMDiff ℓ) J}
   {ι : N → M} {p : ENNReal} {u : X → M} {s : Set X}
 
-/-- **Regularity near an interior point.** For `2 < p < ∞` and `m ≤ ℓ`, near a point of `s` that
-is not a boundary point of `X`, a weak pseudoholomorphic map for `C^ℓ` data `J` and `ν` is in
-`W^{m+1,p}_loc`. -/
+/-- *Regularity near an interior point.* For $`2 < p < \infty` and $`m \le \mathcal{l}`, near a
+point of {lean}`s` that is not a boundary point of {lean}`X`, a weak pseudoholomorphic map for
+$`C^{\mathcal{l}}` data {lean}`J` and {lean}`ν` is in $`W^{m+1,p}_{\mathrm{loc}}`. -/
 private theorem IsWeakPseudoholomorphicOnBordered.exists_memWkpLocMapOnBordered_of_not_mem
     (h : IsWeakPseudoholomorphicOnBordered J ν p u s) (hs : IsOpen s) (hp : 2 < p) (hp' : p ≠ ⊤)
     {m : ℕ} (hm : (m : ℕ∞) ≤ ℓ) {x₀ : X} (hx₀ : x₀ ∈ s)
@@ -155,13 +166,15 @@ private theorem IsWeakPseudoholomorphicOnBordered.exists_memWkpLocMapOnBordered_
   exact memWkpLocMapOnBordered_of_memWkpLoc_chart hp hp' ht hφ (fun x hx ↦ hx.1.1.2) hχ htχ
     (h.continuousOn.mono hts) hreg
 
-/-- **Adapted charts along the axis of a bordered chart.** Let `x₀` be a boundary point of `X`,
-with extended chart `φ`, and let `ι` be a `C^k` totally real embedding for `J(x₀, ·)`, with
-`1 ≤ ℓ` and `ℓ + 1 ≤ k`. For the real points `r` of an open set `S'` containing the real part of
-`φ x₀`, the structures `J(φ⁻¹ r, ·)` have adapted charts `ψ r` for `ι (N)`, whose sources contain
-one open neighbourhood `O` of `ι y₀`. Read in the extended chart `χ` at `ι y₀`, their inverses are
-the slices `e_r` of one `C^ℓ` partial homeomorphism `e` of `ℝ × (F × F)` with `C^ℓ` inverse which
-preserves the parameter: `ψ r x = e_r⁻¹ (χ x)` and `(ψ r)⁻¹ p = χ⁻¹ (e_r p)`. -/
+/-- *Adapted charts along the axis of a bordered chart.* Let {lean}`x₀` be a boundary point of
+{lean}`X`, with extended chart $`\varphi`, and let {lean}`ι` be a $`C^k` totally real embedding for
+$`J(x_0, \cdot)`, with $`1 \le \mathcal{l}` and $`\mathcal{l} + 1 \le k`. For the real points $`r`
+of an open set $`S'` containing the real part of $`\varphi x_0`, the structures
+$`J(\varphi^{-1} r, \cdot)` have adapted charts $`\psi r` for $`\iota (N)`, whose sources contain
+one open neighbourhood $`O` of {lean}`ι y₀`. Read in the extended chart $`\chi` at {lean}`ι y₀`,
+their inverses are the slices $`e_r` of one $`C^{\mathcal{l}}` partial homeomorphism $`e` of
+$`\mathbb{R} \times (F \times F)` with $`C^{\mathcal{l}}` inverse which preserves the parameter:
+$`(\psi r)(x) = e_r^{-1}(\chi(x))` and $`(\psi r)^{-1} p = \chi^{-1} (e_r p)`. -/
 private theorem exists_parametricAdaptedChart_extChartAt [IsManifold I' k N] (hℓ : 1 ≤ ℓ)
     (hk : (ℓ : ℕ∞ω) + 1 ≤ k) {x₀ : X} (hx₀ : x₀ ∈ closedUpperHalfPlaneModel.boundary X) (y₀ : N)
     (hι : IsTotallyRealEmbedding I' I k (J.freeze x₀).almostComplexStructureAt ι) :
@@ -227,13 +240,15 @@ private theorem exists_parametricAdaptedChart_extChartAt [IsManifold I' k N] (h�
 
 omit [HasGroupoid X borderedHolomorphicGroupoid] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   [TopologicalSpace N] in
-/-- **The adapted charts straighten the structure read in a bordered chart.** Let `r` be a real
-point of the preferred bordered chart `φ` at `x₀`, `χ` the extended chart at `y`, and `e` a `C¹`
-partial homeomorphism of `ℝ × (F × F)` with `C¹` inverse which preserves the parameter, whose
-slice `e_r` gives an adapted chart `ψ' = e_r⁻¹ ∘ χ`, with inverse `χ⁻¹ ∘ e_r`, for `ι (N)` and the
-structure `J(φ⁻¹ r, ·)`. At a point `x` of `ι (N)` in the sources of `χ` and `ψ'`, the point
-`e_r⁻¹ (χ x)` lies on the zero section, and the structure read in `φ` and `χ`, pulled back by
-`e_r`, is the standard structure `(v, w) ↦ (-w, v)` there. -/
+/-- *The adapted charts straighten the structure read in a bordered chart.* Let {lean}`r` be a real
+point of the preferred bordered chart $`\varphi` at {lean}`x₀`, $`\chi` the extended chart at
+{lean}`y`, and {lean}`e` a $`C^1` partial homeomorphism of $`\mathbb{R} \times (F \times F)` with
+$`C^1` inverse which preserves the parameter, whose slice $`e_r` gives an adapted chart
+$`\psi' = e_r^{-1} \circ \chi`, with inverse $`\chi^{-1} \circ e_r`, for $`\iota (N)` and the
+structure $`J(\varphi^{-1} r, \cdot)`. At a point {lean}`x` of $`\iota (N)` in the sources of
+$`\chi` and {lean}`ψ'`, the point $`e_r^{-1}(\chi(x))` lies on the zero section, and the structure
+read in $`\varphi` and $`\chi`, pulled back by $`e_r`, is the standard structure
+$`(v, w) \mapsto (-w, v)` there. -/
 private theorem snd_eq_zero_and_pullbackEnd_eq_std (hℓ : 1 ≤ ℓ) {x₀ : X} {r : ℝ}
     {ψ' : OpenPartialHomeomorph M (F × F)}
     (hψ' : IsAdaptedChart (J.freeze ((extChartAt closedUpperHalfPlaneModel x₀).symm r))
@@ -275,12 +290,14 @@ private theorem snd_eq_zero_and_pullbackEnd_eq_std (hℓ : 1 ≤ ℓ) {x₀ : X}
     OpenPartialHomeomorph.pullbackEnd_def, OpenPartialHomeomorph.pullbackEnd_def, σ.right_inv hvσ,
     J.chartField_comp_symm_chartAt x₀ y r hv, ContMDiffAlmostComplexStructureFamily.inChart_mk]
 
-/-- **Regularity near a boundary point.** For `2 < p < ∞` and `m + 1 ≤ ℓ`, near a boundary point
-`x₀ ∈ s` of `X` such that `ι` is a `C^k` totally real embedding for the structure `J(x₀, ·)`, a
-weak pseudoholomorphic map for `C^ℓ` data `J` and `ν`, mapping the boundary points of `s` into
-`ι (N)`, is in `W^{m+1,p}_loc` up to the boundary. In a bordered chart at `x₀`, the adapted
-charts `ψ r` for the structures `J(φ⁻¹ r, ·)` at the real points `r` give the change of
-coordinates `(z, v) ↦ ψ (re z) (χ⁻¹ v)` depending on the domain point. -/
+/-- *Regularity near a boundary point.* For $`2 < p < \infty` and $`m + 1 \le \mathcal{l}`, near a
+boundary point $`x_0 \in s` of {lean}`X` such that {lean}`ι` is a $`C^k` totally real embedding for
+the structure $`J(x_0, \cdot)`, a weak pseudoholomorphic map for $`C^{\mathcal{l}}` data {lean}`J`
+and {lean}`ν`, mapping the boundary points of {lean}`s` into $`\iota (N)`, is in
+$`W^{m+1,p}_{\mathrm{loc}}` up to the boundary. In a bordered chart at {lean}`x₀`, the adapted
+charts $`\psi r` for the structures $`J(\varphi^{-1} r, \cdot)` at the real points $`r` give the
+change of coordinates $`(z, v) \mapsto \psi(\operatorname{re} z)(\chi^{-1}(v))` depending on the
+domain point. -/
 private theorem IsWeakPseudoholomorphicOnBordered.exists_memWkpLocMapOnBordered_of_mem_boundary
     [IsManifold I' k N] (h : IsWeakPseudoholomorphicOnBordered J ν p u s) (hs : IsOpen s)
     (hp : 2 < p) (hp' : p ≠ ⊤) (hk : (ℓ : ℕ∞ω) + 1 ≤ k)
@@ -340,13 +357,14 @@ private theorem IsWeakPseudoholomorphicOnBordered.exists_memWkpLocMapOnBordered_
         hφe ▸ (φ.isBoundaryPoint_extend_symm_iff (hφe ▸ (hmem hz).1)).2 (Complex.ofReal_im r)⟩)
   exacts [h'.1, h'.2]
 
-/-- **Regularity up to a totally real boundary** (McDuff–Salamon, Theorem B.4.1 and
-Remark B.4.3). Let `2 < p < ∞`, let `J` be a domain-dependent almost complex structure on `M` and
-`ν` an inhomogeneous term, both of class `C^ℓ`, and let `ι : N → M` be a `C^k` map with
-`ℓ + 1 ≤ k` which is a totally real embedding for `J(x, ·)` at every boundary point `x` of `X` in
-`s`. A weak pseudoholomorphic map up to the boundary on an open set `s`, for `J` and `ν`, which
-maps the boundary points of `X` in `s` into `ι (N)`, lies in `W^{m,p}_loc` up to the boundary on
-`s` for every `m ≤ ℓ`. -/
+/-- *Regularity up to a totally real boundary* (McDuff–Salamon, Theorem B.4.1 and Remark B.4.3). Let
+$`2 < p < \infty`, let {lean}`J` be a domain-dependent almost complex structure on {lean}`M` and
+{lean}`ν` an inhomogeneous term, both of class $`C^{\mathcal{l}}`, and let $`\iota : N \to M` be a
+$`C^k` map with $`\mathcal{l} + 1 \le k` which is a totally real embedding for $`J(x, \cdot)` at
+every boundary point $`x` of {lean}`X` in {lean}`s`. A weak pseudoholomorphic map up to the boundary
+on an open set {lean}`s`, for {lean}`J` and {lean}`ν`, which maps the boundary points of {lean}`X`
+in {lean}`s` into $`\iota (N)`, lies in $`W^{m,p}_{\mathrm{loc}}` up to the boundary on {lean}`s`
+for every $`m \le \mathcal{l}`. -/
 theorem IsWeakPseudoholomorphicOnBordered.memWkpLocMapOnBordered_of_mapsTo [IsManifold I' k N]
     (h : IsWeakPseudoholomorphicOnBordered J ν p u s) (hs : IsOpen s) (hp : 2 < p) (hp' : p ≠ ⊤)
     (hι : ∀ x ∈ s ∩ closedUpperHalfPlaneModel.boundary X,
@@ -363,12 +381,12 @@ theorem IsWeakPseudoholomorphicOnBordered.memWkpLocMapOnBordered_of_mapsTo [IsMa
   · exact h.exists_memWkpLocMapOnBordered_of_not_mem hs hp hp'
       (le_trans (by exact_mod_cast Nat.le_succ m) hm) hx₀ hx₀b
 
-/-- **Regularity up to a totally real boundary on the whole surface** (McDuff–Salamon,
-Theorem B.4.1 and Remark B.4.3). For `2 < p < ∞`, a weak pseudoholomorphic map up to the boundary
-for a `C^ℓ` domain-dependent almost complex structure `J` and a `C^ℓ` inhomogeneous term,
-mapping the boundary of `X` into the image of a `C^k` map `ι` with `ℓ + 1 ≤ k` which is a totally
-real embedding for `J(x, ·)` at every boundary point `x`, lies in `W^{m,p}_loc` up to the
-boundary for every `m ≤ ℓ`. -/
+/-- *Regularity up to a totally real boundary on the whole surface* (McDuff–Salamon, Theorem B.4.1
+and Remark B.4.3). For $`2 < p < \infty`, a weak pseudoholomorphic map up to the boundary for a
+$`C^{\mathcal{l}}` domain-dependent almost complex structure {lean}`J` and a $`C^{\mathcal{l}}`
+inhomogeneous term, mapping the boundary of {lean}`X` into the image of a $`C^k` map {lean}`ι` with
+$`\mathcal{l} + 1 \le k` which is a totally real embedding for $`J(x, \cdot)` at every boundary
+point $`x`, lies in $`W^{m,p}_{\mathrm{loc}}` up to the boundary for every $`m \le \mathcal{l}`. -/
 theorem IsWeakPseudoholomorphicBordered.memWkpLocMapBordered_of_mapsBoundaryInto
     [IsManifold I' k N] (h : IsWeakPseudoholomorphicBordered J ν p u) (hp : 2 < p) (hp' : p ≠ ⊤)
     (hι : ∀ x ∈ closedUpperHalfPlaneModel.boundary X,
@@ -379,15 +397,17 @@ theorem IsWeakPseudoholomorphicBordered.memWkpLocMapBordered_of_mapsBoundaryInto
     ((isWeakPseudoholomorphicOnBordered_univ.2 h).memWkpLocMapOnBordered_of_mapsTo isOpen_univ hp
       hp' (fun x hx ↦ hι x hx.2) hk (hb.mapsTo.mono_left inter_subset_right) hm)
 
-/-- **`C^(ℓ-1)` up to a totally real boundary** (McDuff–Salamon, Theorem B.4.1 and
-Remark B.4.3). Let `2 < p`, possibly `p = ∞`, let `J` be a domain-dependent almost complex
-structure on `M` and `ν` an inhomogeneous term, both of class `C^ℓ`, and let `ι : N → M` be a
-`C^k` map with `ℓ + 1 ≤ k` which is a totally real embedding for `J(x, ·)` at every boundary point
-`x` of `X` in `s`. A weak pseudoholomorphic map up to the boundary on an open set `s`, for `J`
-and `ν`, which maps the boundary points of `X` in `s` into `ι (N)`, is of class `C^(ℓ-1)` on `s`
-up to the boundary; for `ℓ = ∞` it is smooth there. For a finite exponent `q ∈ (2, p]` it is
-`W^{m+1,q}_loc` up to the boundary for `m + 1 ≤ ℓ`, hence `Cᵐ` by Morrey's embedding up to the
-boundary (`TauCeti.MemWkpLocMapOnBordered.contMDiffOn`). -/
+/-- *$`C^{\mathcal{l}-1}` up to a totally real boundary* (McDuff–Salamon, Theorem B.4.1 and Remark
+B.4.3). Let $`2 < p`, possibly $`p = \infty`, let {lean}`J` be a domain-dependent almost complex
+structure on {lean}`M` and {lean}`ν` an inhomogeneous term, both of class $`C^{\mathcal{l}}`, and
+let $`\iota : N \to M` be a $`C^k` map with $`\mathcal{l} + 1 \le k` which is a totally real
+embedding for $`J(x, \cdot)` at every boundary point {lean}`x` of {lean}`X` in {lean}`s`. A weak
+pseudoholomorphic map up to the boundary on an open set {lean}`s`, for {lean}`J` and {lean}`ν`,
+which maps the boundary points of {lean}`X` in {lean}`s` into $`\iota (N)`, is of class
+$`C^{\mathcal{l}-1}` on {lean}`s` up to the boundary; for $`\mathcal{l} = \infty` it is smooth
+there. For a finite exponent $`q \in (2, p]` it is $`W^{m+1,q}_{\mathrm{loc}}` up to the boundary
+for $`m + 1 \le \mathcal{l}`, hence $`C^m` by Morrey's embedding up to the boundary
+({name}`TauCeti.MemWkpLocMapOnBordered.contMDiffOn`). -/
 theorem IsWeakPseudoholomorphicOnBordered.contMDiffOn_of_mapsTo [IsManifold I' k N]
     (h : IsWeakPseudoholomorphicOnBordered J ν p u s) (hs : IsOpen s) (hp : 2 < p)
     (hι : ∀ x ∈ s ∩ closedUpperHalfPlaneModel.boundary X,
@@ -415,12 +435,13 @@ theorem IsWeakPseudoholomorphicOnBordered.contMDiffOn_of_mapsTo [IsManifold I' k
     rw [← hn]
     exact hm n hn.le
 
-/-- **`C^(ℓ-1)` up to a totally real boundary on the whole surface** (McDuff–Salamon,
-Theorem B.4.1 and Remark B.4.3). For `2 < p`, possibly `p = ∞`, a weak pseudoholomorphic map up
-to the boundary for a `C^ℓ` domain-dependent almost complex structure `J` and a `C^ℓ`
-inhomogeneous term, mapping the boundary of `X` into the image of a `C^k` map `ι` with
-`ℓ + 1 ≤ k` which is a totally real embedding for `J(x, ·)` at every boundary point `x`, is of
-class `C^(ℓ-1)` up to the boundary; for `ℓ = ∞` it is smooth. -/
+/-- *$`C^{\mathcal{l}-1}` up to a totally real boundary on the whole surface* (McDuff–Salamon,
+Theorem B.4.1 and Remark B.4.3). For $`2 < p`, possibly $`p = \infty`, a weak pseudoholomorphic map
+up to the boundary for a $`C^{\mathcal{l}}` domain-dependent almost complex structure {lean}`J` and
+a $`C^{\mathcal{l}}` inhomogeneous term, mapping the boundary of {lean}`X` into the image of a
+$`C^k` map {lean}`ι` with $`\mathcal{l} + 1 \le k` which is a totally real embedding for
+$`J(x, \cdot)` at every boundary point {lean}`x`, is of class $`C^{\mathcal{l}-1}` up to the
+boundary; for $`\mathcal{l} = \infty` it is smooth. -/
 theorem IsWeakPseudoholomorphicBordered.contMDiff_of_mapsBoundaryInto [IsManifold I' k N]
     (h : IsWeakPseudoholomorphicBordered J ν p u) (hp : 2 < p)
     (hι : ∀ x ∈ closedUpperHalfPlaneModel.boundary X,
@@ -431,12 +452,13 @@ theorem IsWeakPseudoholomorphicBordered.contMDiff_of_mapsBoundaryInto [IsManifol
     ((isWeakPseudoholomorphicOnBordered_univ.2 h).contMDiffOn_of_mapsTo isOpen_univ hp
       (fun x hx ↦ hι x hx.2) hk (hb.mapsTo.mono_left inter_subset_right))
 
-/-- **Smoothness up to a totally real boundary** (McDuff–Salamon, Theorem B.4.1 and
-Remark B.4.3, smooth case). For `2 < p`, possibly `p = ∞`, a weak pseudoholomorphic map up to the
-boundary on an open set `s`, for a smooth domain-dependent almost complex structure `J` and a
-smooth inhomogeneous term, mapping the boundary points of `X` in `s` into the image of a `C^k`
-map `ι` with `k ≥ ∞` which is a totally real embedding for `J(x, ·)` at every boundary point `x`
-of `X` in `s`, is smooth on `s` up to the boundary. -/
+/-- *Smoothness up to a totally real boundary* (McDuff–Salamon, Theorem B.4.1 and Remark B.4.3,
+smooth case). For $`2 < p`, possibly $`p = \infty`, a weak pseudoholomorphic map up to the boundary
+on an open set {lean}`s`, for a smooth domain-dependent almost complex structure {lean}`J` and a
+smooth inhomogeneous term, mapping the boundary points of {lean}`X` in {lean}`s` into the image of a
+$`C^k` map {lean}`ι` with $`k \ge \infty` which is a totally real embedding for $`J(x, \cdot)` at
+every boundary point {lean}`x` of {lean}`X` in {lean}`s`, is smooth on {lean}`s` up to the boundary.
+-/
 theorem IsWeakPseudoholomorphicOnBordered.contMDiffOn_infty_of_mapsTo [IsManifold I' k N]
     {J : ContMDiffAlmostComplexStructureFamily I M closedUpperHalfPlaneModel X ⊤}
     {ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofBorderedHolomorphic X).toContMDiff ⊤)
@@ -448,12 +470,12 @@ theorem IsWeakPseudoholomorphicOnBordered.contMDiffOn_infty_of_mapsTo [IsManifol
     ContMDiffOn closedUpperHalfPlaneModel I ∞ u s := by
   simpa using h.contMDiffOn_of_mapsTo hs hp hι (by simpa using hk) hb
 
-/-- **Smoothness up to a totally real boundary on the whole surface** (McDuff–Salamon,
-Theorem B.4.1 and Remark B.4.3, smooth case). For `2 < p`, possibly `p = ∞`, a weak
-pseudoholomorphic map up to the boundary for a smooth domain-dependent almost complex structure
-`J` and a smooth inhomogeneous term, mapping the boundary of `X` into the image of a `C^k` map `ι`
-with `k ≥ ∞` which is a totally real embedding for `J(x, ·)` at every boundary point `x`, is
-smooth up to the boundary. -/
+/-- *Smoothness up to a totally real boundary on the whole surface* (McDuff–Salamon, Theorem B.4.1
+and Remark B.4.3, smooth case). For $`2 < p`, possibly $`p = \infty`, a weak pseudoholomorphic map
+up to the boundary for a smooth domain-dependent almost complex structure {lean}`J` and a smooth
+inhomogeneous term, mapping the boundary of {lean}`X` into the image of a $`C^k` map {lean}`ι` with
+$`k \ge \infty` which is a totally real embedding for $`J(x, \cdot)` at every boundary point
+{lean}`x`, is smooth up to the boundary. -/
 theorem IsWeakPseudoholomorphicBordered.contMDiff_infty_of_mapsBoundaryInto [IsManifold I' k N]
     {J : ContMDiffAlmostComplexStructureFamily I M closedUpperHalfPlaneModel X ⊤}
     {ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofBorderedHolomorphic X).toContMDiff ⊤)
@@ -465,12 +487,13 @@ theorem IsWeakPseudoholomorphicBordered.contMDiff_infty_of_mapsBoundaryInto [IsM
     ContMDiff closedUpperHalfPlaneModel I ∞ u := by
   simpa using h.contMDiff_of_mapsBoundaryInto hp hι (by simpa using hk) hb
 
-/-- **`C¹` pseudoholomorphic maps are `C^(ℓ-1)` up to a totally real boundary** (McDuff–Salamon,
-Theorem B.4.1 and Remark B.4.3). Let `J` be a smooth almost complex structure on `M` and
-`ι : N → M` a `C^k` totally real embedding for `J` with `ℓ + 1 ≤ k`. A map `u` of class `C¹` on an
-open set `s` of a Riemann surface with boundary `X`, pseudoholomorphic on `s` for the structure of
-`X` and `J`, which maps the boundary points of `X` in `s` into `ι (N)`, is of class `C^(ℓ-1)` on
-`s` up to the boundary. -/
+/-- *$`C^1` pseudoholomorphic maps are $`C^{\mathcal{l}-1}` up to a totally real boundary*
+(McDuff–Salamon, Theorem B.4.1 and Remark B.4.3). Let {lean}`J` be a smooth almost complex structure
+on {lean}`M` and $`\iota : N \to M` a $`C^k` totally real embedding for {lean}`J` with
+$`\mathcal{l} + 1 \le k`. A map {lean}`u` of class $`C^1` on an open set {lean}`s` of a Riemann
+surface with boundary {lean}`X`, pseudoholomorphic on {lean}`s` for the structure of {lean}`X` and
+{lean}`J`, which maps the boundary points of {lean}`X` in {lean}`s` into $`\iota (N)`, is of class
+$`C^{\mathcal{l}-1}` on {lean}`s` up to the boundary. -/
 theorem IsPseudoholomorphicOn.contMDiffOn_of_mapsTo [IsManifold I' k N]
     {J : SmoothAlmostComplexStructure I M}
     (h : IsPseudoholomorphicOn (SmoothAlmostComplexStructure.ofBorderedHolomorphic X) J u s)
@@ -483,11 +506,12 @@ theorem IsPseudoholomorphicOn.contMDiffOn_of_mapsTo [IsManifold I' k N]
       rwa [ContMDiffAlmostComplexStructureFamily.freeze_const,
         SmoothAlmostComplexStructure.toContMDiff_almostComplexStructureAt]) hk hb
 
-/-- **`C¹` pseudoholomorphic maps are `C^(ℓ-1)` up to a totally real boundary, on the whole
-surface** (McDuff–Salamon, Theorem B.4.1 and Remark B.4.3). A map of class `C¹` from a Riemann
-surface with boundary `X`, pseudoholomorphic for the structure of `X` and a smooth almost complex
-structure `J` on `M`, which maps the boundary of `X` into the image of a `C^k` totally real
-embedding for `J` with `ℓ + 1 ≤ k`, is of class `C^(ℓ-1)` up to the boundary. -/
+/-- *$`C^1` pseudoholomorphic maps are $`C^{\mathcal{l}-1}` up to a totally real boundary, on the
+whole surface* (McDuff–Salamon, Theorem B.4.1 and Remark B.4.3). A map of class $`C^1` from a
+Riemann surface with boundary {lean}`X`, pseudoholomorphic for the structure of {lean}`X` and a
+smooth almost complex structure {lean}`J` on {lean}`M`, which maps the boundary of {lean}`X` into
+the image of a $`C^k` totally real embedding for {lean}`J` with $`\mathcal{l} + 1 \le k`, is of
+class $`C^{\mathcal{l}-1}` up to the boundary. -/
 theorem IsPseudoholomorphic.contMDiff_of_mapsBoundaryInto [IsManifold I' k N]
     {J : SmoothAlmostComplexStructure I M}
     (h : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofBorderedHolomorphic X) J u)
@@ -498,11 +522,12 @@ theorem IsPseudoholomorphic.contMDiff_of_mapsBoundaryInto [IsManifold I' k N]
   contMDiffOn_univ.1 ((isPseudoholomorphicOn_univ.2 h).contMDiffOn_of_mapsTo isOpen_univ
     hu.contMDiffOn hι hk (hb.mapsTo.mono_left inter_subset_right))
 
-/-- **`C¹` pseudoholomorphic maps are smooth up to a totally real boundary** (McDuff–Salamon,
-Theorem B.4.1 and Remark B.4.3, smooth case). A map of class `C¹` on an open set `s` of a Riemann
-surface with boundary `X`, pseudoholomorphic on `s` for the structure of `X` and a smooth almost
-complex structure `J` on `M`, which maps the boundary points of `X` in `s` into the image of a
-`C^k` totally real embedding for `J` with `k ≥ ∞`, is smooth on `s` up to the boundary. -/
+/-- *$`C^1` pseudoholomorphic maps are smooth up to a totally real boundary* (McDuff–Salamon,
+Theorem B.4.1 and Remark B.4.3, smooth case). A map of class $`C^1` on an open set {lean}`s` of a
+Riemann surface with boundary {lean}`X`, pseudoholomorphic on {lean}`s` for the structure of
+{lean}`X` and a smooth almost complex structure {lean}`J` on {lean}`M`, which maps the boundary
+points of {lean}`X` in {lean}`s` into the image of a $`C^k` totally real embedding for {lean}`J`
+with $`k \ge \infty`, is smooth on {lean}`s` up to the boundary. -/
 theorem IsPseudoholomorphicOn.contMDiffOn_infty_of_mapsTo [IsManifold I' k N]
     {J : SmoothAlmostComplexStructure I M}
     (h : IsPseudoholomorphicOn (SmoothAlmostComplexStructure.ofBorderedHolomorphic X) J u s)
@@ -512,11 +537,12 @@ theorem IsPseudoholomorphicOn.contMDiffOn_infty_of_mapsTo [IsManifold I' k N]
     ContMDiffOn closedUpperHalfPlaneModel I ∞ u s := by
   simpa using h.contMDiffOn_of_mapsTo (ℓ := ⊤) hs hu hι (by simpa using hk) hb
 
-/-- **`C¹` pseudoholomorphic maps are smooth up to a totally real boundary, on the whole
-surface** (McDuff–Salamon, Theorem B.4.1 and Remark B.4.3, smooth case). A map of class `C¹` from
-a Riemann surface with boundary `X`, pseudoholomorphic for the structure of `X` and a smooth
-almost complex structure `J` on `M`, which maps the boundary of `X` into the image of a `C^k`
-totally real embedding for `J` with `k ≥ ∞`, is smooth up to the boundary. -/
+/-- *$`C^1` pseudoholomorphic maps are smooth up to a totally real boundary, on the whole surface*
+(McDuff–Salamon, Theorem B.4.1 and Remark B.4.3, smooth case). A map of class $`C^1` from a Riemann
+surface with boundary {lean}`X`, pseudoholomorphic for the structure of {lean}`X` and a smooth
+almost complex structure {lean}`J` on {lean}`M`, which maps the boundary of {lean}`X` into the image
+of a $`C^k` totally real embedding for {lean}`J` with $`k \ge \infty`, is smooth up to the boundary.
+-/
 theorem IsPseudoholomorphic.contMDiff_infty_of_mapsBoundaryInto [IsManifold I' k N]
     {J : SmoothAlmostComplexStructure I M}
     (h : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofBorderedHolomorphic X) J u)

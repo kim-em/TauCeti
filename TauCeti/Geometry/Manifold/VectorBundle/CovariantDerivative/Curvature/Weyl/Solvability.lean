@@ -23,62 +23,73 @@ import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Bilinear
 import TauCeti.Geometry.Manifold.VectorField.Constant
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local solutions of the conformal flattening equation
 
-Let `g` be a smooth Riemannian metric on a manifold `M`. In dimension at least `3`, the metric
-`e^(2φ) g` has vanishing Schouten tensor exactly when `φ` solves the *conformal flattening equation*
+Let $`g` be a smooth Riemannian metric on a manifold $`M`. In dimension at least $`3`, the metric
+$`e^{2\varphi} g` has vanishing Schouten tensor exactly when $`\varphi` solves the _conformal
+flattening equation_
 
-`Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g`,
+$`\operatorname{Hess}(\varphi) = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g`,
 
-with `P` the Schouten tensor of `g`
-(`Bundle.ContMDiffRiemannianMetric.schoutenTensor_leviCivitaConnection_rescale_eq_zero_iff`).
-This file proves that the equation is locally solvable with arbitrary initial data wherever the
-Weyl and Cotton tensors of `g` vanish: near any interior point `x₀` at which `W = 0` and `C = 0`
-in a neighbourhood, for every number `c` and tangent vector `ξ` at `x₀` there is a globally smooth
-`φ : M → ℝ` solving the equation near `x₀` with `φ x₀ = c` and `grad φ x₀ = ξ`. This is a converse
-of `TauCeti.Manifold.weylTensor_eq_zero_of_forall_exists_eventually_hessian_eq` and
-`TauCeti.Manifold.cottonTensor_eq_zero_of_eventually_hessian_eq`, and the analytic step in the
-proof that a metric with vanishing Weyl tensor (dimension at least `4`) or vanishing Cotton tensor
-(dimension `3`) is locally conformally flat.
+with $`P` the Schouten tensor of $`g`
+({name}`Bundle.ContMDiffRiemannianMetric.schoutenTensor_leviCivitaConnection_rescale_eq_zero_iff`).
+This file proves that the equation is locally solvable with arbitrary initial data wherever the Weyl
+and Cotton tensors of $`g` vanish: near any interior point $`x_0` at which $`W = 0` and $`C = 0` in
+a neighbourhood, for every number $`c` and tangent vector $`\xi` at $`x_0` there is a globally
+smooth $`\varphi : M \to \mathbb{R}` solving the equation near $`x_0` with $`\varphi x_0 = c` and
+$`\operatorname{grad}(\varphi, x_0) = \xi`. This is a converse of
+{name}`TauCeti.Manifold.weylTensor_eq_zero_of_forall_exists_eventually_hessian_eq` and
+{name}`TauCeti.Manifold.cottonTensor_eq_zero_of_eventually_hessian_eq`, and the analytic step in the
+proof that a metric with vanishing Weyl tensor (dimension at least $`4`) or vanishing Cotton tensor
+(dimension $`3`) is locally conformally flat.
 
-On a finite-dimensional real normed space `E`, writing `α = dφ`, the equation is the first-order
-total differential equation `D(φ, α)(u) = (α u, v ↦ α(Γ(u, v)) + Φ_α(u, v))` on `E × (ℝ × E*)`,
-where `Γ` are the Christoffel symbols of `g` (`TauCeti.Manifold.christoffelSecondKind`) and `Φ_α`
-is the right side of the equation. Its Frobenius integrability condition is checked without
-computing curvature in coordinates: at a point `(y, c, α)`, a quadratic function with this value,
-differential and prescribed second derivative solves the equation at `y`, and along such a function
-the antisymmetrized derivative of the defect of the equation is
-`-(C(X, Y, Z) + W(Z, Y, X, grad φ))`
-(`TauCeti.Manifold.mvfderiv_hessian_sub_conformalFlatteningForm_sub_swap`), which vanishes. The
-local Frobenius theorem `TauCeti.exists_contDiffOn_solution_family_of_isFrobeniusIntegrableAt`
-produces a smooth two-variable solution family, and smooth cutoffs make it globally smooth.
+On a finite-dimensional real normed space $`E`, writing $`\alpha = d\varphi`, the equation is the
+first-order total differential equation
+$`D(\varphi, \alpha)(u) = (\alpha u, v \mapsto \alpha(\Gamma(u, v)) + \Phi_{\alpha}(u, v))` on
+$`E \times (\mathbb{R} \times E^*)`, where $`\Gamma` are the Christoffel symbols of $`g`
+({name}`TauCeti.Manifold.christoffelSecondKind`) and $`\Phi_{\alpha}` is the right side of the
+equation. Its Frobenius integrability condition is checked without computing curvature in
+coordinates: at a point $`(y, c, \alpha)`, a quadratic function with this value, differential and
+prescribed second derivative solves the equation at $`y`, and along such a function the
+antisymmetrized derivative of the defect of the equation is
+$`-(C(X, Y, Z) + W(Z, Y, X, \operatorname{grad}(\varphi)))`
+({name}`TauCeti.Manifold.mvfderiv_hessian_sub_conformalFlatteningForm_sub_swap`), which vanishes.
+The local Frobenius theorem
+{name}`TauCeti.exists_contDiffOn_solution_family_of_isFrobeniusIntegrableAt` produces a smooth
+two-variable solution family, and smooth cutoffs make it globally smooth.
 
-On a general smooth manifold `M`, an interior point `x₀` has an open neighbourhood diffeomorphic
-to `E` (`TauCeti.exists_opens_diffeomorph_euclideanSpace`). Pulling the metric back to `E` makes
-the parametrization a local Riemannian isometry, which preserves vanishing of the Weyl and Cotton
-tensors and naturality of the conformal flattening equation
-(`TauCeti.IsLocalRiemannianIsometry.hessian_comp_eq_conformalFlatteningForm_iff`). Solving on `E`
-and extending from the coordinate domain by a smooth bump function gives the global solution on `M`.
+On a general smooth manifold $`M`, an interior point $`x_0` has an open neighbourhood diffeomorphic
+to $`E` ({name}`TauCeti.exists_opens_diffeomorph_euclideanSpace`). Pulling the metric back to $`E`
+makes the parametrization a local Riemannian isometry, which preserves vanishing of the Weyl and
+Cotton tensors and naturality of the conformal flattening equation
+({name}`TauCeti.IsLocalRiemannianIsometry.hessian_comp_eq_conformalFlatteningForm_iff`). Solving on
+$`E` and extending from the coordinate domain by a smooth bump function gives the global solution on
+$`M`.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_eventually_hessian_eq_of_isInteriorPoint`: near an interior point `x₀`
-  of a smooth Riemannian manifold whose Weyl and Cotton tensors vanish near `x₀`, the conformal
-  flattening equation has a smooth solution near `x₀` with any prescribed value and gradient at
-  `x₀`.
-* `TauCeti.Manifold.exists_eventually_hessian_eq`: specialization to boundaryless manifolds.
-* `TauCeti.Manifold.exists_contMDiff_hessian_eq_family_model_space`,
-  `TauCeti.Manifold.exists_contMDiff_hessian_eq_family_of_isInteriorPoint` and
-  `TauCeti.Manifold.exists_contMDiff_hessian_eq_family`: smooth initial-value families of solutions
-  on a model vector space, at an interior point of a manifold, and on a boundaryless manifold.
+* {forward}`TauCeti.Manifold.exists_eventually_hessian_eq_of_isInteriorPoint`: near an interior
+  point $`x_0` of a smooth Riemannian manifold whose Weyl and Cotton tensors vanish near $`x_0`, the
+  conformal flattening equation has a smooth solution near $`x_0` with any prescribed value and
+  gradient at $`x_0`.
+* {forward}`TauCeti.Manifold.exists_eventually_hessian_eq`: specialization to boundaryless
+  manifolds.
+* {forward}`TauCeti.Manifold.exists_contMDiff_hessian_eq_family_model_space`,
+  {forward}`TauCeti.Manifold.exists_contMDiff_hessian_eq_family_of_isInteriorPoint` and
+  {forward}`TauCeti.Manifold.exists_contMDiff_hessian_eq_family`: smooth initial-value families of
+  solutions on a model vector space, at an interior point of a manifold, and on a boundaryless
+  manifold.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Section 2.
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G (the Weyl–Schouten theorem).
-* J. Dieudonné, *Foundations of Modern Analysis*, Academic Press (1969), Section 10.9 (the
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Section 2.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G (the Weyl–Schouten theorem).
+* J. Dieudonné, _Foundations of Modern Analysis_, Academic Press (1969), Section 10.9 (the
   Frobenius theorem for total differential equations).
 -/
 
@@ -121,9 +132,12 @@ private theorem christoffel_comm (y u v : E) : Γ y u v = Γ y v u :=
     ContinuousLinearMap.isSymm_toBilinForm_iff.2 (metricCoeff_comm z)) u v
 
 variable (E) in
-/-- The conformal flattening equation `Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g` in linear coordinates,
-as a first-order total differential equation for the value and the differential `α` of `φ`:
-`D(φ, α)(u) = (α u, v ↦ α(Γ(u, v)) + P(u, v) + α u α v - (α(g⁻¹ α) / 2) g(u, v))`. -/
+/-- The conformal flattening equation
+$`\operatorname{Hess}(\varphi) = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g` in linear
+coordinates, as a first-order total differential equation for the value and the differential
+$`\alpha` of $`\varphi`:
+$`D(\varphi, \alpha)(u) = (\alpha u, v \mapsto \alpha(\Gamma(u, v)) + P(u, v) + \alpha u \alpha v - (\alpha(g^{-1} \alpha) / 2) g(u, v))`.
+-/
 private def flatteningField (p : E × ℝ × (E →L[ℝ] ℝ)) : E →L[ℝ] ℝ × (E →L[ℝ] ℝ) :=
   p.2.2.prod (ContinuousLinearMap.compL ℝ E E ℝ p.2.2 ∘L Γ p.1 +
     bilinearModel (lc).schoutenTensor p.1 +
@@ -168,8 +182,9 @@ private theorem contDiff_flatteningField : ContDiff ℝ ∞ (flatteningField E) 
   refine contDiff_clm_apply_iff.2 fun u ↦ ?_
   exact (hα.clm_apply contDiff_const).prodMk (contDiff_clm_apply_iff.2 (hsnd u))
 
-/-- In linear coordinates, the defect `Hess φ - Φ_(grad φ)` of the conformal flattening equation
-is `D²φ - f(y, φ y, Dφ y)`, the defect of the coordinate system. -/
+/-- In linear coordinates, the defect
+$`\operatorname{Hess}(\varphi) - \Phi_{\operatorname{grad}(\varphi)}` of the conformal flattening
+equation is $`D^2\varphi - f(y, \varphi(y), D\varphi(y))`, the defect of the coordinate system. -/
 private theorem hessian_sub_conformalFlatteningForm_model_space {φ : E → ℝ} {y : E}
     (hφ : ContDiffAt ℝ 2 φ y) (u v : E) :
     hessian 𝓘(ℝ, E) φ y ((tangentSpaceCastModel 𝓘(ℝ, E) y).symm u)
@@ -232,10 +247,10 @@ private theorem isFrobeniusIntegrableAt_flatteningField {y : E} (hW : (lc).weylT
   simp only [neg_apply, neg_inj]
   exact sub_eq_zero.1 h
 
-/-- **A smooth solution family of the flattening system near an initial jet.** Where the Weyl and
-Cotton tensors vanish near `x₀`, the coordinate conformal flattening system has, near any initial
-jet `q₀`, a smooth two-variable solution `s` on an open product neighbourhood `V ×ˢ Q'` of
-`(x₀, q₀)` with `s (x₀, q) = q`. -/
+/-- *A smooth solution family of the flattening system near an initial jet.* Where the Weyl and
+Cotton tensors vanish near {lean}`x₀`, the coordinate conformal flattening system has, near any
+initial jet {lean}`q₀`, a smooth two-variable solution $`s` on an open product neighbourhood
+{forward_lean}`V ×ˢ Q'` of $`(x_0, q_0)` with $`s (x_0, q) = q`. -/
 private theorem exists_contDiffOn_hasFDerivAt_flatteningField_family {x₀ : E}
     (hW : ∀ᶠ y in 𝓝 x₀, (lc).weylTensor y = 0) (hC : ∀ᶠ y in 𝓝 x₀, (lc).cottonTensor y = 0)
     (q₀ : ℝ × (E →L[ℝ] ℝ)) :
@@ -254,9 +269,10 @@ private theorem exists_contDiffOn_hasFDerivAt_flatteningField_family {x₀ : E}
   exact ⟨s, V, Q', hV, hx₀V, hQ', hq₀Q', (hs.mono hsub).of_le (by simp),
     fun q hq ↦ hs₀ q (hsub ⟨hx₀V, hq⟩), fun x hx q hq ↦ hsol (x, q) (hsub ⟨hx, hq⟩)⟩
 
-/-- If a smooth scalar function `φ` agrees on an open set `W ⊆ V` containing `x₀` with the first
-component of a coordinate flattening-system solution `σ` initialized at `(c, g(ξ, ·))`, then `φ`
-has value `c` and gradient `ξ` at `x₀` and solves the conformal flattening equation on `W`. -/
+/-- If a smooth scalar function {lean}`φ` agrees on an open set $`W \subseteq V` containing
+{lean}`x₀` with the first component of a coordinate flattening-system solution {lean}`σ` initialized
+at $`(c, g(\xi, \cdot))`, then {lean}`φ` has value {lean}`c` and gradient {lean}`ξ` at {lean}`x₀`
+and solves the conformal flattening equation on {lean}`W`. -/
 private theorem hessian_eq_of_hasFDerivAt_flatteningField {x₀ : E} {V W : Set E}
     (hV : IsOpen V) (hW : IsOpen W) (hx₀W : x₀ ∈ W) (hWV : W ⊆ V)
     {σ : E → ℝ × (E →L[ℝ] ℝ)} (hσsol : ∀ x ∈ V, HasFDerivAt σ (flatteningField E (x, σ x)) x)
@@ -292,12 +308,14 @@ private theorem hessian_eq_of_hasFDerivAt_flatteningField {x₀ : E} {V W : Set 
     rw [(hEqW y hy).fderiv.fderiv_eq, hD2φ₀ y (hWV hy), hjet, sub_self] at h
     simpa only [ContinuousLinearEquiv.symm_apply_apply, sub_eq_zero] using h
 
-/-- **Smooth initial-value dependence for the conformal flattening equation on a model space.**
-Where the Weyl and Cotton tensors of a smooth Riemannian metric on `E` vanish near `x₀`, around any
-initial value `c₀ : ℝ` and initial gradient `ξ₀ : TangentSpace 𝓘(ℝ, E) x₀` there exist open
-neighbourhoods `W` of `x₀` and `Q` of `(c₀, ξ₀)` and a globally smooth family
-`Φ : E × (ℝ × TangentSpace 𝓘(ℝ, E) x₀) → ℝ` such that for every `q ∈ Q`, the slice `y ↦ Φ (y, q)`
-has value `q.1` and gradient `q.2` at `x₀` and solves the conformal flattening equation on `W`. -/
+/-- *Smooth initial-value dependence for the conformal flattening equation on a model space.* Where
+the Weyl and Cotton tensors of a smooth Riemannian metric on {lean}`E` vanish near {lean}`x₀`,
+around any initial value $`c_0 : \mathbb{R}` and initial gradient
+{lean}`ξ₀ : TangentSpace 𝓘(ℝ, E) x₀` there exist open neighbourhoods $`W` of {lean}`x₀` and $`Q` of
+$`(c_0, \xi_0)` and a globally smooth family $`\Phi` of type
+{lean}`E × (ℝ × TangentSpace 𝓘(ℝ, E) x₀) → ℝ` such that for every $`q \in Q`, the slice
+$`y \mapsto \Phi (y, q)` has value the first component of $`q` and gradient the second component of
+$`q` at {lean}`x₀` and solves the conformal flattening equation on $`W`. -/
 theorem exists_contMDiff_hessian_eq_family_model_space {x₀ : E}
     (hW : ∀ᶠ y in 𝓝 x₀, (lc).weylTensor y = 0) (hC : ∀ᶠ y in 𝓝 x₀, (lc).cottonTensor y = 0)
     (c₀ : ℝ) (ξ₀ : TangentSpace 𝓘(ℝ, E) x₀) :
@@ -348,13 +366,14 @@ theorem exists_contMDiff_hessian_eq_family_model_space {x₀ : E}
     (hΦ_diff.comp (contDiff_id.prodMk contDiff_const))
     fun y hy ↦ by simp [Φ, χ, hW₁_sub y hy.1, hQ₁_sub q hq.1]
 
-/-- **Local solutions of the conformal flattening equation.** Let `g` be a smooth Riemannian
-metric on a finite-dimensional real normed space `E` whose Weyl and Cotton tensors vanish near
-`x₀`. Then for every `c : ℝ` and every tangent vector `ξ` at `x₀` there is a smooth function `φ`
-with `φ x₀ = c` and `grad φ x₀ = ξ` solving the conformal flattening equation
-`Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g` near `x₀`, where `P` is the Schouten tensor. When `E` has
-dimension at least `3`, this says equivalently that `e^(2φ) g` has vanishing Schouten tensor near
-`x₀`. -/
+/-- *Local solutions of the conformal flattening equation.* Let $`g` be a smooth Riemannian metric
+on a finite-dimensional real normed space {lean}`E` whose Weyl and Cotton tensors vanish near
+{lean}`x₀`. Then for every $`c : \mathbb{R}` and every tangent vector {lean}`ξ` at {lean}`x₀` there
+is a smooth function $`\varphi` with $`\varphi x_0 = c` and
+$`\operatorname{grad}(\varphi, x_0) = \xi` solving the conformal flattening equation
+$`\operatorname{Hess}(\varphi) = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g` near
+{lean}`x₀`, where $`P` is the Schouten tensor. When {lean}`E` has dimension at least $`3`, this says
+equivalently that $`e^{2\varphi} g` has vanishing Schouten tensor near {lean}`x₀`. -/
 private theorem exists_eventually_hessian_eq_model_space {x₀ : E}
     (hW : ∀ᶠ y in 𝓝 x₀, (lc).weylTensor y = 0) (hC : ∀ᶠ y in 𝓝 x₀, (lc).cottonTensor y = 0)
     (c : ℝ) (ξ : TangentSpace 𝓘(ℝ, E) x₀) :
@@ -379,11 +398,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Local solutions of the conformal flattening equation on a manifold.** Near an interior point
-`x₀` of a smooth Riemannian manifold `M` where the Weyl and Cotton tensors vanish in a
-neighbourhood, for every `c : ℝ` and every tangent vector `ξ` at `x₀` there is a smooth function
-`φ : M → ℝ` with `φ x₀ = c` and `grad φ x₀ = ξ` solving the conformal flattening equation
-`Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g` near `x₀`. -/
+/-- *Local solutions of the conformal flattening equation on a manifold.* Near an interior point
+{lean}`x₀` of a smooth Riemannian manifold {lean}`M` where the Weyl and Cotton tensors vanish in a
+neighbourhood, for every $`c : \mathbb{R}` and every tangent vector {lean}`ξ` at {lean}`x₀` there is
+a smooth function $`\varphi : M \to \mathbb{R}` with $`\varphi x_0 = c` and
+$`\operatorname{grad}(\varphi, x_0) = \xi` solving the conformal flattening equation
+$`\operatorname{Hess}(\varphi) = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g` near
+{lean}`x₀`. -/
 theorem exists_eventually_hessian_eq_of_isInteriorPoint {x₀ : M} (hx₀ : I.IsInteriorPoint x₀)
     (hW : ∀ᶠ y in 𝓝 x₀, (CovariantDerivative.leviCivitaConnection I M).weylTensor y = 0)
     (hC : ∀ᶠ y in 𝓝 x₀, (CovariantDerivative.leviCivitaConnection I M).cottonTensor y = 0)
@@ -434,10 +455,12 @@ theorem exists_eventually_hessian_eq_of_isInteriorPoint {x₀ : M} (hx₀ : I.Is
     rintro _ ⟨z, hz, rfl⟩
     exact hz
 
-/-- **Local solutions of the conformal flattening equation on a boundaryless manifold.** If the Weyl
-and Cotton tensors vanish near `x₀`, then for every `c : ℝ` and every tangent vector `ξ` at `x₀`
-there is a smooth function `φ : M → ℝ` with `φ x₀ = c` and `grad φ x₀ = ξ` solving the conformal
-flattening equation `Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g` near `x₀`. -/
+/-- *Local solutions of the conformal flattening equation on a boundaryless manifold.* If the Weyl
+and Cotton tensors vanish near {lean}`x₀`, then for every $`c : \mathbb{R}` and every tangent vector
+{lean}`ξ` at {lean}`x₀` there is a smooth function $`\varphi : M \to \mathbb{R}` with
+$`\varphi x_0 = c` and $`\operatorname{grad}(\varphi, x_0) = \xi` solving the conformal flattening
+equation $`\operatorname{Hess}(\varphi) = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g` near
+{lean}`x₀`. -/
 theorem exists_eventually_hessian_eq [BoundarylessManifold I M] {x₀ : M}
     (hW : ∀ᶠ y in 𝓝 x₀, (CovariantDerivative.leviCivitaConnection I M).weylTensor y = 0)
     (hC : ∀ᶠ y in 𝓝 x₀, (CovariantDerivative.leviCivitaConnection I M).cottonTensor y = 0)
@@ -448,10 +471,10 @@ theorem exists_eventually_hessian_eq [BoundarylessManifold I M] {x₀ : M}
           (mgradient I φ y) u v :=
   exists_eventually_hessian_eq_of_isInteriorPoint BoundarylessManifold.isInteriorPoint hW hC c ξ
 
-/-- Around an interior point `x₀` near which the Weyl and Cotton tensors vanish, there is an open
-neighbourhood `W₀` diffeomorphic to `E` and a smooth Riemannian metric `gE` on `E` with everywhere
-vanishing Weyl and Cotton tensors such that the coordinate diffeomorphism `W₀ ≃ₘ E` is a local
-Riemannian isometry. -/
+/-- Around an interior point {lean}`x₀` near which the Weyl and Cotton tensors vanish, there is an
+open neighbourhood $`W_0` diffeomorphic to {lean}`E` and a smooth Riemannian metric $`g_E` on
+{lean}`E` with everywhere vanishing Weyl and Cotton tensors such that the coordinate diffeomorphism
+from $`W_0` to {lean}`E` is a local Riemannian isometry. -/
 private theorem exists_isLocalRiemannianIsometry_model_space_of_isInteriorPoint {x₀ : M}
     (hx₀ : I.IsInteriorPoint x₀)
     (hW : ∀ᶠ y in 𝓝 x₀, (CovariantDerivative.leviCivitaConnection I M).weylTensor y = 0)
@@ -487,8 +510,8 @@ private theorem exists_isLocalRiemannianIsometry_model_space_of_isInteriorPoint 
   exact ⟨(hΨ_iso.weylTensor_eq_zero_iff _).2 ((hι₀.weylTensor_eq_zero_iff _).1 hWC.1),
     (hΨ_iso.cottonTensor_eq_zero_iff _).2 ((hι₀.cottonTensor_eq_zero_iff _).1 hWC.2)⟩
 
-/-- Transport gradient and conformal-flattening solution properties from `(E, gE)` to `M` across a
-nested open submanifold `W_op ≤ W₀` where `φM` agrees with `φE ∘ Ψ`. -/
+/-- Transport gradient and conformal-flattening solution properties from $`(E, g_E)` to {lean}`M`
+across a nested open submanifold {lean}`W_op ≤ W₀` where {lean}`φM` agrees with {lean}`φE ∘ Ψ`. -/
 private theorem mgradient_and_hessian_eq_of_comp_opens
     [RiemannianBundle (fun z : E ↦ TangentSpace 𝓘(ℝ, E) z)]
     [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun z : E ↦ TangentSpace 𝓘(ℝ, E) z)]
@@ -536,12 +559,13 @@ private theorem mgradient_and_hessian_eq_of_comp_opens
     exact (hιW.hessian_comp_eq_conformalFlatteningForm_iff (x := ⟨y, hy⟩)
       (hφM.contMDiffAt.of_le (by simp))).1 h₁ u v
 
-/-- **Smooth initial-value dependence for the conformal flattening equation at an interior point.**
-Let `x₀` be an interior point of a smooth Riemannian manifold `M` near which the Weyl and Cotton
-tensors vanish. Then around any `(c₀, ξ₀) : ℝ × TangentSpace I x₀` there exist open neighbourhoods
-`W` of `x₀` and `Q` of `(c₀, ξ₀)` and a globally smooth family `Φ : M × (ℝ × TangentSpace I x₀) → ℝ`
-such that for every `q ∈ Q`, the slice `y ↦ Φ (y, q)` has value `q.1` and gradient `q.2` at `x₀`
-and solves the conformal flattening equation on `W`. -/
+/-- *Smooth initial-value dependence for the conformal flattening equation at an interior point.*
+Let {lean}`x₀` be an interior point of a smooth Riemannian manifold {lean}`M` near which the Weyl
+and Cotton tensors vanish. Then around any {lean}`(c₀, ξ₀) : ℝ × TangentSpace I x₀` there exist open
+neighbourhoods $`W` of {lean}`x₀` and $`Q` of $`(c_0, \xi_0)` and a globally smooth family $`\Phi`
+of type {lean}`M × (ℝ × TangentSpace I x₀) → ℝ` such that for every $`q \in Q`, the slice
+$`y \mapsto \Phi (y, q)` has value the first component of $`q` and gradient the second component of
+$`q` at {lean}`x₀` and solves the conformal flattening equation on $`W`. -/
 theorem exists_contMDiff_hessian_eq_family_of_isInteriorPoint {x₀ : M} (hx₀ : I.IsInteriorPoint x₀)
     (hW : ∀ᶠ y in 𝓝 x₀, (CovariantDerivative.leviCivitaConnection I M).weylTensor y = 0)
     (hC : ∀ᶠ y in 𝓝 x₀, (CovariantDerivative.leviCivitaConnection I M).cottonTensor y = 0)
@@ -606,8 +630,8 @@ theorem exists_contMDiff_hessian_eq_family_of_isInteriorPoint {x₀ : M} (hx₀ 
     (by simpa [eQ, e₀, -Diffeomorph.mfderivToContinuousLinearEquiv_apply] using hgrad_E)
     hhess_E
 
-/-- **Smooth initial-value dependence for the conformal flattening equation on a boundaryless
-manifold.** -/
+/-- *Smooth initial-value dependence for the conformal flattening equation on a boundaryless
+manifold.* -/
 theorem exists_contMDiff_hessian_eq_family [BoundarylessManifold I M] {x₀ : M}
     (hW : ∀ᶠ y in 𝓝 x₀, (CovariantDerivative.leviCivitaConnection I M).weylTensor y = 0)
     (hC : ∀ᶠ y in 𝓝 x₀, (CovariantDerivative.leviCivitaConnection I M).cottonTensor y = 0)

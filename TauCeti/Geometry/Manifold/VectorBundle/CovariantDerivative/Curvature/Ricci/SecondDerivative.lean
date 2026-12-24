@@ -13,22 +13,26 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci.Contraction
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.SecondCovariantDerivative
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating the Ricci contractions
 
-`secondCovariantDerivativeRicciTensor` evaluates the second covariant derivative of Ricci
-on two derivative directions and two Ricci inputs.
-The pointwise Ricci identity gives the derivative commutator for a torsion-free connection.
+{forward (full := CovariantDerivative.secondCovariantDerivativeRicciTensor)}`secondCovariantDerivativeRicciTensor`
+evaluates the second covariant derivative of Ricci on two derivative directions and two Ricci
+inputs. The pointwise Ricci identity gives the derivative commutator for a torsion-free connection.
 Its Ricci slots are symmetric for a metric-compatible torsion-free connection. The two Hessian
 contractions come from the metric trace of Ricci and the twice contracted Bianchi identity.
-`sum_secondCovariantDerivativeRicciTensor_commutator_eq_sum_sub_sum` gives the contracted
-derivative commutator, and `sum_palatini_secondCovariantDerivativeRicciTensor_eq_sum_add_sub`
+{forward (full := CovariantDerivative.IsLeviCivitaConnection.sum_secondCovariantDerivativeRicciTensor_commutator_eq_sum_sub_sum)}`sum_secondCovariantDerivativeRicciTensor_commutator_eq_sum_sub_sum`
+gives the contracted derivative commutator, and
+{forward (full := CovariantDerivative.IsLeviCivitaConnection.sum_palatini_secondCovariantDerivativeRicciTensor_eq_sum_add_sub)}`sum_palatini_secondCovariantDerivativeRicciTensor_eq_sum_add_sub`
 combines the contractions in the Palatini formula.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, CUP (2006), §§2.3–2.5.
+* P. Topping, _Lectures on the Ricci Flow_, CUP (2006), §§2.3–2.5.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/

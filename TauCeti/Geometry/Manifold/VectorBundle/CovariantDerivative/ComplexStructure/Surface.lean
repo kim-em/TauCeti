@@ -11,6 +11,8 @@ import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.Geometry.Symplectic.Finrank
 
+set_option doc.verso true
+
 /-!
 # Parallel orthogonal almost complex structures on surfaces
 

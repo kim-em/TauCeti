@@ -12,26 +12,29 @@ import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar curvature of radial conformal metrics
 
-Let `F` be a finite-dimensional real inner product space of dimension `N`. In polar coordinates
-`y = e^s u`, the Euclidean metric is `e^(2 s) (ds² + g_(S^(N - 1)))`, so the metric
-`e^(2 w(s)) (ds² + g_(S^(N - 1)))` is the Euclidean metric multiplied by `e^(2 φ)` with the radial
-exponent `φ(z) = w(log ‖z‖) - log ‖z‖`. From the Laplacian and the gradient of that exponent
-(`TauCeti.laplacian_comp_log_norm_sub_log_norm` and
-`TauCeti.norm_gradient_comp_log_norm_sub_log_norm`), the conformal change of scalar curvature gives
-the scalar curvature
+Let $`F` be a finite-dimensional real inner product space of dimension $`N`. In polar coordinates
+$`y = e^s u`, the Euclidean metric is $`e^{2 s} (ds^2 + g_{S^{N - 1}})`, so the metric
+$`e^{2 w(s)} (ds^2 + g_{S^{N - 1}})` is the Euclidean metric multiplied by $`e^{2 \varphi}` with the
+radial exponent $`\varphi(z) = w(\log \|z\|) - \log \|z\|`. From the Laplacian and the gradient of
+that exponent ({name}`TauCeti.laplacian_comp_log_norm_sub_log_norm` and
+{name}`TauCeti.norm_gradient_comp_log_norm_sub_log_norm`), the conformal change of scalar curvature
+gives the scalar curvature
 
-`(N - 1) e^(-2 w(s)) ((N - 2) (1 - w'(s)²) - 2 w''(s))`
+$`(N - 1) e^{-2 w(s)} ((N - 2) (1 - w'(s)^2) - 2 w''(s))`
 
 away from the origin.
 
 ## Main results
 
-* `TauCeti.scalarCurvature_rescale_exp_radial`: the scalar curvature of the Euclidean metric
-  multiplied by `e^(2 (w(log ‖y‖) - log ‖y‖))`, away from the origin.
+* {forward}`TauCeti.scalarCurvature_rescale_exp_radial`: the scalar curvature of the Euclidean
+  metric multiplied by $`e^{2 (w(\log \|y\|) - \log \|y\|)}`, away from the origin.
 -/
 
 public section
@@ -45,11 +48,11 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **Scalar curvature of a radial conformal metric.** Let `φ` be a smooth function on a real inner
-product space of dimension `N` which, near a point `y ≠ 0`, is `w(log ‖z‖) - log ‖z‖` for a
-function `w`. Then the Euclidean metric multiplied by `e^(2 φ)` has
-scalar curvature `(N - 1) e^(-2 w(s)) ((N - 2) (1 - w'(s)²) - 2 w''(s))` at `y`. In polar
-coordinates `y = e^s u` this metric is `e^(2 w(s)) (ds² + g_(S^(N - 1)))`. -/
+/-- *Scalar curvature of a radial conformal metric.* Let {lean}`φ` be a smooth function on a real
+inner product space of dimension $`N` which, near a point $`y \ne 0`, is
+$`w(\log \|z\|) - \log \|z\|` for a function {lean}`w`. Then the Euclidean metric multiplied by
+$`e^{2 \varphi}` has scalar curvature $`(N - 1) e^{-2 w(s)} ((N - 2) (1 - w'(s)^2) - 2 w''(s))` at
+{lean}`y`. In polar coordinates $`y = e^s u` this metric is $`e^{2 w(s)} (ds^2 + g_{S^{N - 1}})`. -/
 theorem scalarCurvature_rescale_exp_radial {φ : F → ℝ} (hφ : ContDiff ℝ ∞ φ) {w : ℝ → ℝ} {y : F}
     (hy : y ≠ 0) (heq : φ =ᶠ[𝓝 y] fun z ↦ w (log ‖z‖) - log ‖z‖) :
     (((riemannianMetricVectorSpace F).ofLE le_top).rescale (fun z ↦ exp (2 * φ z))

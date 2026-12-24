@@ -12,59 +12,67 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Flat
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of the induced connection on alternating maps
 
-Connections `∇` on vector bundles `V` and `W` induce a connection on the bundle `⋀^ι(V, W)` of
-continuous alternating maps `(V x)^ι → W x` (`CovariantDerivative.continuousAlternatingMap`), the
-bundle of `W`-valued exterior forms on `V`. Its curvature `R^Λ` is the exterior curvature action:
+Connections $`\nabla` on vector bundles $`V` and $`W` induce a connection on the bundle
+$`\Lambda^{\iota}(V, W)` of continuous alternating maps $`(V x)^{\iota} \to W x`
+({name}`CovariantDerivative.continuousAlternatingMap`), the bundle of $`W`-valued exterior forms on
+$`V`. Its curvature $`R^{\Lambda}` is the exterior curvature action:
 
-`(R^Λ(u, v) B)(w₁, …, wₖ) = Rᵂ(u, v) (B(w₁, …, wₖ)) - ∑ᵢ B(w₁, …, Rⱽ(u, v) wᵢ, …, wₖ)`
+$`(R^{\Lambda}(u, v) B)(w_1, \dots, w_k) = R^W(u, v)(B(w_1, \dots, w_k)) - \sum_i B(w_1, \dots, R^V(u, v) w_i, \dots, w_k)`
 
-(`CovariantDerivative.curvatureTensor_continuousAlternatingMap_apply`). The connection on
-`⋀^ι(V, W)` is the restriction of the connection on all continuous multilinear maps
-(`CovariantDerivative.toContinuousMultilinearMap_continuousAlternatingMap_apply`), so its curvature
-is the restriction of theirs, `CovariantDerivative.curvatureTensor_continuousMultilinearMap_apply`.
+({forward}`CovariantDerivative.curvatureTensor_continuousAlternatingMap_apply`). The connection on
+$`\Lambda^{\iota}(V, W)` is the restriction of the connection on all continuous multilinear maps
+({name}`CovariantDerivative.toContinuousMultilinearMap_continuousAlternatingMap_apply`), so its
+curvature is the restriction of theirs,
+{name}`CovariantDerivative.curvatureTensor_continuousMultilinearMap_apply`.
 
-For real differential forms, `V = TM` and `W` is the trivial line with its flat connection, which
-contributes no curvature: `(R^Λ(u, v) B)(w₁, …, wₖ) = -∑ᵢ B(w₁, …, R(u, v) wᵢ, …, wₖ)`
-(`CovariantDerivative.curvatureTensor_continuousAlternatingMap_trivial_apply`). Combined with the
-Ricci identity, this commutes covariant derivatives of a form: for a torsion-free connection `∇ᵀ`
-on the tangent bundle, the second covariant derivative of a smooth `W`-valued form `A` satisfies
+For real differential forms, $`V = TM` and $`W` is the trivial line with its flat connection, which
+contributes no curvature:
+$`(R^{\Lambda}(u, v) B)(w_1, \dots, w_k) = -\sum_i B(w_1, \dots, R(u, v) w_i, \dots, w_k)`
+({forward}`CovariantDerivative.curvatureTensor_continuousAlternatingMap_trivial_apply`). Combined
+with the Ricci identity, this commutes covariant derivatives of a form: for a torsion-free
+connection $`\nabla^T` on the tangent bundle, the second covariant derivative of a smooth
+$`W`-valued form $`A` satisfies
 
-`∇²A(u, v)(w) - ∇²A(v, u)(w) = Rᵂ(u, v) (A(w)) - ∑ᵢ A(w₁, …, Rⱽ(u, v) wᵢ, …, wₖ)`
+$`\nabla^2 A(u, v)(w) - \nabla^2 A(v, u)(w) = R^W(u, v)(A(w)) - \sum_i A(w_1, \dots, R^V(u, v) w_i, \dots, w_k)`
 
-(`secondCovariantDerivative_continuousAlternatingMap_sub_swap_apply_of_isTorsionFree`, in the
-namespace `CovariantDerivative`). This is the curvature action entering the Weitzenböck formula
-`Δ = ∇*∇ + ℛ` on forms, where `ℛ = -∑_{i,j} eⁱ ∧ ι_{eⱼ} R^Λ(eᵢ, eⱼ)`.
+({forward (full := CovariantDerivative.secondCovariantDerivative_continuousAlternatingMap_sub_swap_apply_of_isTorsionFree)}`secondCovariantDerivative_continuousAlternatingMap_sub_swap_apply_of_isTorsionFree`,
+in the namespace {name}`CovariantDerivative`). This is the curvature action entering the Weitzenböck
+formula $`\Delta = \nabla\cdot\nabla + \mathcal{R}` on forms, where
+$`\mathcal{R} = -\sum_{i,j} e^i \land \iota_{e_j} R^{\Lambda}(e_i, e_j)`.
 
 A parallel form intertwines the curvatures
-(`CovariantDerivative.curvatureTensor_apply_of_continuousAlternatingMap_eq_zero`). For instance,
-for a parallel scalar form `A` the operators `R(u, v)` act as derivations killing `A`:
-`∑ᵢ A(w₁, …, R(u, v) wᵢ, …, wₖ) = 0`.
+({forward}`CovariantDerivative.curvatureTensor_apply_of_continuousAlternatingMap_eq_zero`). For
+instance, for a parallel scalar form $`A` the operators $`R(u, v)` act as derivations killing $`A`:
+$`\sum_i A(w_1, \dots, R(u, v) w_i, \dots, w_k) = 0`.
 
 ## Main results
 
-* `CovariantDerivative.curvatureOperator_continuousAlternatingMap_apply`: the curvature identity on
-  smooth sections and vector fields.
-* `CovariantDerivative.curvatureTensor_continuousAlternatingMap_apply`: the curvature tensor of the
-  induced connection on alternating maps.
-* `CovariantDerivative.curvatureTensor_continuousAlternatingMap_trivial_apply`: the curvature tensor
-  on forms with values in a trivial bundle.
-* `CovariantDerivative.curvatureTensor_apply_of_continuousAlternatingMap_eq_zero`: a parallel
-  alternating map intertwines the curvatures of `V` and `W`.
-* `secondCovariantDerivative_continuousAlternatingMap_sub_swap_apply_of_isTorsionFree`, in the
-  namespace `CovariantDerivative`: the Ricci identity for forms.
+* {forward}`CovariantDerivative.curvatureOperator_continuousAlternatingMap_apply`: the curvature
+  identity on smooth sections and vector fields.
+* {forward}`CovariantDerivative.curvatureTensor_continuousAlternatingMap_apply`: the curvature
+  tensor of the induced connection on alternating maps.
+* {forward}`CovariantDerivative.curvatureTensor_continuousAlternatingMap_trivial_apply`: the
+  curvature tensor on forms with values in a trivial bundle.
+* {forward}`CovariantDerivative.curvatureTensor_apply_of_continuousAlternatingMap_eq_zero`: a
+  parallel alternating map intertwines the curvatures of $`V` and $`W`.
+* {forward (full := CovariantDerivative.secondCovariantDerivative_continuousAlternatingMap_sub_swap_apply_of_isTorsionFree)}`secondCovariantDerivative_continuousAlternatingMap_sub_swap_apply_of_isTorsionFree`,
+  in the namespace {name}`CovariantDerivative`: the Ricci identity for forms.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, GTM 176, Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, GTM 176, Springer, 2018,
   Chapters 4 and 7 (induced connections on tensor bundles, their curvature and the Ricci
   identities).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter III
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Chapter III
   (connections induced on exterior bundles).
-* Y. Homma, *Bochner–Weitzenböck formulas and curvature actions on Riemannian manifolds*,
+* Y. Homma, _Bochner–Weitzenböck formulas and curvature actions on Riemannian manifolds_,
   Trans. Amer. Math. Soc. 358 (2006); arXiv:math/0307022 (the curvature action on forms in the
   Weitzenböck formula).
 -/
@@ -114,8 +122,9 @@ private theorem toContinuousMultilinearMap_continuousAlternatingMap_apply_eq
     ((hA y).mdifferentiableAt (by simp)) (Z y)
 
 omit [FiniteDimensional ℝ G] in
-/-- **Curvature of the induced connection on alternating maps**, evaluated on smooth sections and
-vector fields: `(R(X, Y) A)(s) = Rᵂ(X, Y) (A s) - ∑ᵢ A(s₁, …, Rⱽ(X, Y) sᵢ, …, sₖ)`. -/
+/-- *Curvature of the induced connection on alternating maps*, evaluated on smooth sections and
+vector fields:
+$`(R(X, Y) A)(s) = R^W(X, Y)(A(s)) - \sum_i A(s_1, \dots, R^V(X, Y) s_i, \dots, s_k)`. -/
 theorem curvatureOperator_continuousAlternatingMap_apply
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F [⋀^ι]→L[ℝ] G)) ∞
       (fun x ↦ TotalSpace.mk' (F [⋀^ι]→L[ℝ] G) (E := fun z ↦ V z [⋀^ι]→L[ℝ] W z) x (A x)))
@@ -146,10 +155,11 @@ theorem curvatureOperator_continuousAlternatingMap_apply
   rw [curvatureOperator_apply, sub_apply, sub_apply] at h
   simpa only [ContinuousAlternatingMap.coe_toContinuousMultilinearMap] using h
 
-/-- **Curvature of the induced connection on alternating maps.** The pointwise curvature tensor of
-the connection induced on continuous alternating maps acts on the values by the curvature of `W`
-and on each argument by the curvature of `V`:
-`(R(u, v) B)(w₁, …, wₖ) = Rᵂ(u, v) (B(w₁, …, wₖ)) - ∑ᵢ B(w₁, …, Rⱽ(u, v) wᵢ, …, wₖ)`. -/
+/-- *Curvature of the induced connection on alternating maps.* The pointwise curvature tensor of the
+connection induced on continuous alternating maps acts on the values by the curvature of {lean}`W`
+and on each argument by the curvature of {lean}`V`:
+$`(R(u, v) B)(w_1, \dots, w_k) = R^W(u, v)(B(w_1, \dots, w_k)) - \sum_i B(w_1, \dots, R^V(u, v) w_i, \dots, w_k)`.
+-/
 @[simp]
 theorem curvatureTensor_continuousAlternatingMap_apply (x : M) (u v : TangentSpace I x)
     (B : V x [⋀^ι]→L[ℝ] W x) (w : ι → V x) :
@@ -168,10 +178,11 @@ theorem curvatureTensor_continuousAlternatingMap_apply (x : M) (u v : TangentSpa
   simp only [curvatureTensor_apply _ x hX hY (hs _)]
   exact curvatureOperator_continuousAlternatingMap_apply covV covW hA hs hX hY x
 
-/-- **Curvature on forms with values in a trivial bundle.** For the trivial connection on the
-target, which is flat, the curvature of the induced connection on alternating maps only acts on the
-arguments: `(R(u, v) B)(w₁, …, wₖ) = -∑ᵢ B(w₁, …, Rⱽ(u, v) wᵢ, …, wₖ)`. For `V = TM` and `G = ℝ`
-this is the curvature of the connection induced on real differential forms. -/
+/-- *Curvature on forms with values in a trivial bundle.* For the trivial connection on the target,
+which is flat, the curvature of the induced connection on alternating maps only acts on the
+arguments: $`(R(u, v) B)(w_1, \dots, w_k) = -\sum_i B(w_1, \dots, R^V(u, v) w_i, \dots, w_k)`. For
+$`V = TM` and $`G = \mathbb{R}` this is the curvature of the connection induced on real differential
+forms. -/
 theorem curvatureTensor_continuousAlternatingMap_trivial_apply (x : M) (u v : TangentSpace I x)
     (B : V x [⋀^ι]→L[ℝ] Bundle.Trivial M G x) (w : ι → V x) :
     (covV.continuousAlternatingMap ι (trivial (I := I) G)).curvatureTensor x u v B w =
@@ -179,9 +190,9 @@ theorem curvatureTensor_continuousAlternatingMap_trivial_apply (x : M) (u v : Ta
   rw [curvatureTensor_continuousAlternatingMap_apply, curvatureTensor_trivial,
     LinearMap.zero_apply, LinearMap.zero_apply, LinearMap.zero_apply, zero_sub]
 
-/-- **A parallel alternating map intertwines the curvatures.** If the field `A` of continuous
-alternating maps is smooth and parallel on an open neighbourhood `U` of `x`, then
-`Rᵂ(u, v) (A(w₁, …, wₖ)) = ∑ᵢ A(w₁, …, Rⱽ(u, v) wᵢ, …, wₖ)` at `x`. -/
+/-- *A parallel alternating map intertwines the curvatures.* If the field {lean}`A` of continuous
+alternating maps is smooth and parallel on an open neighbourhood {lean}`U` of {lean}`x`, then
+$`R^W(u, v)(A(w_1, \dots, w_k)) = \sum_i A(w_1, \dots, R^V(u, v) w_i, \dots, w_k)` at {lean}`x`. -/
 theorem curvatureTensor_apply_of_continuousAlternatingMap_eq_zero {U : Set M} (hU : IsOpen U)
     {x : M} (hx : x ∈ U)
     (hA : ContMDiffOn I (I.prod 𝓘(ℝ, F [⋀^ι]→L[ℝ] G)) ∞
@@ -195,10 +206,11 @@ theorem curvatureTensor_apply_of_continuousAlternatingMap_eq_zero {U : Set M} (h
   rw [← sub_eq_zero, ← curvatureTensor_continuousAlternatingMap_apply, h,
     zero_apply]
 
-/-- **The Ricci identity for forms.** For a torsion-free connection `∇ᵀ` on the tangent bundle and
-a smooth field `A` of continuous alternating maps, the second covariant derivative of `A` commutes
-up to the curvature action:
-`∇²A(u, v)(w) - ∇²A(v, u)(w) = Rᵂ(u, v) (A(w)) - ∑ᵢ A(w₁, …, Rⱽ(u, v) wᵢ, …, wₖ)`. -/
+/-- *The Ricci identity for forms.* For a torsion-free connection $`\nabla^T` on the tangent bundle
+and a smooth field {lean}`A` of continuous alternating maps, the second covariant derivative of
+{lean}`A` commutes up to the curvature action:
+$`\nabla^2 A(u, v)(w) - \nabla^2 A(v, u)(w) = R^W(u, v)(A(w)) - \sum_i A(w_1, \dots, R^V(u, v) w_i, \dots, w_k)`.
+-/
 theorem secondCovariantDerivative_continuousAlternatingMap_sub_swap_apply_of_isTorsionFree
     (covT : CovariantDerivative I E (TangentSpace I : M → Type _)) (ht : covT.IsTorsionFree)
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F [⋀^ι]→L[ℝ] G)) ∞

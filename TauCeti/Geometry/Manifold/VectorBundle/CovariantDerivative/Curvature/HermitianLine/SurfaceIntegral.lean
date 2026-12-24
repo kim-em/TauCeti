@@ -7,59 +7,62 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine.EulerNumber
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature integral of a Hermitian line over a closed surface mapped into the base
 
-Let `(V, J, ∇)` be a Hermitian line over a manifold `M` of any dimension
-(`CovariantDerivative.IsHermitianLine`), with real curvature form `f`, so that `i F_∇ = -f`, and
-orient the real plane bundle `V` by the frames `(v, J v)`. For a smooth map `g : N → M` from a
-closed surface oriented by `oN`, this file proves
+Let $`(V, J, \nabla)` be a Hermitian line over a manifold $`M` of any dimension
+({name}`CovariantDerivative.IsHermitianLine`), with real curvature form $`f`, so that
+$`i F_\nabla = -f`, and orient the real plane bundle $`V` by the frames $`(v, J v)`. For a smooth
+map $`g : N \to M` from a closed surface oriented by $`oN`, this file proves
 
-`∫_N g^* f = -2π ⟨e(V), g_*[N]⟩`, that is `∫_N g^* (i F_∇ / 2π) = ⟨c₁(V), g_*[N]⟩`
+$`\int_N g^* f = -2\pi \langle e(V), g_*[N] \rangle`, that is
+$`\int_N g^* (i F_\nabla / 2\pi) = \langle c_1(V), g_*[N] \rangle`
 
-(`CovariantDerivative.IsHermitianLine.`
-`integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`),
-where `e(V)` is the Euler class of the oriented plane bundle `V`, the first Chern class of the
-complex line `(V, J)`, and `⟨e(V), g_*[N]⟩` its Kronecker pairing with the image of the
-fundamental class of `N`. This is rank-one Chern–Weil, read on every singular homology class of
-`M` represented by a closed oriented surface.
+({name}`CovariantDerivative.IsHermitianLine`.
+{forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`),
+where $`e(V)` is the Euler class of the oriented plane bundle $`V`, the first Chern class of the
+complex line $`(V, J)`, and $`\langle e(V), g_*[N] \rangle` its Kronecker pairing with the image of
+the fundamental class of $`N`. This is rank-one Chern–Weil, read on every singular homology class of
+$`M` represented by a closed oriented surface.
 
-The pulled-back line `g^*V` is a Hermitian line over `N` with curvature form `g^* f`
-(`CovariantDerivative.IsHermitianLine.lineCurvatureForm_pullback`), oriented by the pulled-back
-orientation, whose Euler class is the pullback of `e(V)`
-(`TauCeti.VectorBundleOrientation.eulerClass_pullback`). So the formula on `M` is the formula on
-the closed surface `N`
-(`CovariantDerivative.IsHermitianLine.`
-`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`) together
-with the naturality `⟨g^* c, [N]⟩ = ⟨c, g_*[N]⟩` of the Kronecker pairing
-(`TauCeti.HomologicalOrientation.evalFundamentalClass_id_singularCohomologyMap`).
+The pulled-back line $`g^*V` is a Hermitian line over $`N` with curvature form $`g^* f`
+({name}`CovariantDerivative.IsHermitianLine.lineCurvatureForm_pullback`), oriented by the
+pulled-back orientation, whose Euler class is the pullback of $`e(V)`
+({name}`TauCeti.VectorBundleOrientation.eulerClass_pullback`). So the formula on $`M` is the formula
+on the closed surface $`N` ({name}`CovariantDerivative.IsHermitianLine`.
+{name (full := CovariantDerivative.IsHermitianLine.integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`)
+together with the naturality $`\langle g^* c, [N] \rangle = \langle c, g_*[N] \rangle` of the
+Kronecker pairing
+({name}`TauCeti.HomologicalOrientation.evalFundamentalClass_id_singularCohomologyMap`).
 
 Consequently the curvature integral over a closed surface is a topological invariant of the map:
 
-* it is `-2π` times an integer;
+* it is $`-2\pi` times an integer;
 * it is the same for continuously homotopic smooth maps, and for any two unitary connections on
-  `(V, J)`
-  (`CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_mpullback_lineCurvatureForm_eq_of_homotopic`);
-* it vanishes when the Euler class of `V` has finite order, for instance when `V` is trivial
-  (`CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_mpullback_lineCurvatureForm_eq_zero_of_isOfFinAddOrder`): real Chern–Weil
-  integrals cannot see a torsion first Chern class.
+  $`(V, J)` ({name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_lineCurvatureForm_eq_of_homotopic)}`integralTopForm_mpullback_lineCurvatureForm_eq_of_homotopic`);
+* it vanishes when the Euler class of $`V` has finite order, for instance when $`V` is trivial
+  ({name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_lineCurvatureForm_eq_zero_of_isOfFinAddOrder)}`integralTopForm_mpullback_lineCurvatureForm_eq_zero_of_isOfFinAddOrder`):
+  real Chern–Weil integrals cannot see a torsion first Chern class.
 
 ## Main results
 
-* `CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`:
-  `∫_N g^* f = -2π ⟨e(V), g_*[N]⟩`.
-* `CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_lineCurvatureForm_eq_of_homotopic`:
-  the integral depends only on the homotopy class of `g`, not on the unitary connection.
+* {name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`:
+  $`\int_N g^* f = -2\pi \langle e(V), g_*[N] \rangle`.
+* {forward}`CovariantDerivative.IsHermitianLine.integralTopForm_mpullback_lineCurvatureForm_eq_of_homotopic`:
+  the integral depends only on the homotopy class of $`g`, not on the unitary connection.
 
 ## References
 
 * S.-S. Chern, *A simple intrinsic proof of the Gauss–Bonnet formula for closed Riemannian
   manifolds*, Ann. of Math. 45 (1944), 747–752.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, §11 (the global angular form and the Euler class).
 -/
 
@@ -86,11 +89,13 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
   {cov : CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
   {J : Π x : M, V x →L[ℝ] V x}
 
-/-- **The curvature integral of a Hermitian line over a closed surface mapped into the base is
-`-2π` times the Euler class evaluated on the image of the fundamental class.** Let `(V, J, ∇)` be a
-Hermitian line over `M` with real curvature form `f` (so that `i F_∇ = -f`), oriented by `o` as a
-complex line, and let `g : N → M` be a smooth map from a closed surface oriented by `oN`. Then
-`∫_N g^* f = -2π ⟨e(V), g_*[N]⟩`, that is `∫_N g^* (i F_∇ / 2π) = ⟨c₁(V), g_*[N]⟩`. -/
+/-- *The curvature integral of a Hermitian line over a closed surface mapped into the base is
+$`-2\pi` times the Euler class evaluated on the image of the fundamental class.* Let
+$`(V, J, \nabla)` be a Hermitian line over {lean}`M` with real curvature form $`f` (so that
+$`i F_\nabla = -f`), oriented by {lean}`o` as a complex line, and let $`g : N \to M` be a smooth map
+from a closed surface oriented by {lean}`oN`. Then
+$`\int_N g^* f = -2\pi \langle e(V), g_*[N] \rangle`, that is
+$`\int_N g^* (i F_\nabla / 2\pi) = \langle c_1(V), g_*[N] \rangle`. -/
 theorem
     integralTopForm_mpullback_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass
     (hX : finrank ℝ X = 2) (oN : Manifold.Orientation 𝓘(ℝ, X) N (Fin 2))
@@ -109,10 +114,11 @@ theorem
     VectorBundleOrientation.eulerClass_pullback,
     HomologicalOrientation.evalFundamentalClass_id_singularCohomologyMap]
 
-/-- **The curvature integral over a closed surface is a homotopy invariant of the map and does
-not depend on the unitary connection.** For two unitary connections `∇` and `∇'` on the same
-line `(V, J)`, with real curvature forms `f` and `f'`, and two smooth maps `g₀` and `g₁` from a
-closed oriented surface that are homotopic through continuous maps, `∫_N g₀^* f' = ∫_N g₁^* f`. -/
+/-- *The curvature integral over a closed surface is a homotopy invariant of the map and does not
+depend on the unitary connection.* For two unitary connections $`\nabla` and $`\nabla'` on the same
+line $`(V, J)`, with real curvature forms $`f` and $`f'`, and two smooth maps {lean}`g₀` and
+{lean}`g₁` from a closed oriented surface that are homotopic through continuous maps,
+$`\int_N g_0^* f' = \int_N g_1^* f`. -/
 theorem integralTopForm_mpullback_lineCurvatureForm_eq_of_homotopic
     {cov' : CovariantDerivative I F V} [ContMDiffCovariantDerivative cov' ∞]
     (hX : finrank ℝ X = 2) (oN : Manifold.Orientation 𝓘(ℝ, X) N (Fin 2))
@@ -130,9 +136,9 @@ theorem integralTopForm_mpullback_lineCurvatureForm_eq_of_homotopic
       hX oN hL o hJo g₁,
     HomologicalOrientation.evalFundamentalClass_eq_of_homotopic _ hX _ h]
 
-/-- **A torsion Euler class has zero curvature integrals over closed surfaces.** If the Euler
-class of the line `(V, J)`, its first Chern class, has finite order, for instance if `V` is
-trivial, then `∫_N g^* f = 0` for every smooth map `g` from a closed oriented surface. -/
+/-- *A torsion Euler class has zero curvature integrals over closed surfaces.* If the Euler
+class of the line $`(V, J)`, its first Chern class, has finite order, for instance if {lean}`V` is
+trivial, then $`\int_N g^* f = 0` for every smooth map {lean}`g` from a closed oriented surface. -/
 theorem integralTopForm_mpullback_lineCurvatureForm_eq_zero_of_isOfFinAddOrder
     (hX : finrank ℝ X = 2) (oN : Manifold.Orientation 𝓘(ℝ, X) N (Fin 2))
     (hL : cov.IsHermitianLine J) (o : VectorBundleOrientation F V (Fin 2))

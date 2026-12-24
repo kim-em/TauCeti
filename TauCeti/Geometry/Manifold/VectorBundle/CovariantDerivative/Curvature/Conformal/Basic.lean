@@ -19,105 +19,120 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature under a conformal change of metric
 
-Let `g` be a Riemannian metric on `M` and `f` a positive function, and let `ĝ = f g` be the
-conformally rescaled metric `Bundle.ContMDiffRiemannianMetric.rescale`. The Levi-Civita
+Let $`g` be a Riemannian metric on $`M` and $`f` a positive function, and let $`\hat{g} = f g` be
+the conformally rescaled metric {name}`Bundle.ContMDiffRiemannianMetric.rescale`. The Levi-Civita
 connections of the two metrics differ by the conformal connection tensor
-`A(Y, X) = (2 f)⁻¹ (df(X) Y + df(Y) X - g(X, Y) grad_g f)`
-(`TauCeti.Manifold.conformalConnectionTensor`), and this file computes the curvature of `ĝ`
-from that of `g`:
+$`A(Y, X) = (2 f)^{-1} (df(X) Y + df(Y) X - g(X, Y) \operatorname{grad}_g f)`
+({name}`TauCeti.Manifold.conformalConnectionTensor`), and this file computes the curvature of
+{forward_lean}`ĝ` from that of $`g`:
 
-`R^ĝ(X, Y) Z = R^g(X, Y) Z + (∇_X A)(Z, Y) - (∇_Y A)(Z, X) + A(A(Z, Y), X) - A(A(Z, X), Y)`,
+$`R^{\hat{g}}(X, Y) Z = R^g(X, Y) Z + (\nabla_X A)(Z, Y) - (\nabla_Y A)(Z, X) + A(A(Z, Y), X) - A(A(Z, X), Y)`,
 
-where `∇` is the Levi-Civita connection of `g` and
-`(∇_X A)(Z, Y) = ∇_X (A(Z, Y)) - A(∇_X Z, Y) - A(Z, ∇_X Y)`. Writing `f = e^(2φ)`, the tensor
-is `A(Y, X) = dφ(X) Y + dφ(Y) X - g(X, Y) grad_g φ`, and this is the classical transformation law
-of the Riemann curvature under the conformal change `e^(2φ) g`.
+where $`\nabla` is the Levi-Civita connection of $`g` and
+$`(\nabla_X A)(Z, Y) = \nabla_X (A(Z, Y)) - A(\nabla_X Z, Y) - A(Z, \nabla_X Y)`. Writing
+$`f = e^{2\varphi}`, the tensor is
+$`A(Y, X) = d\varphi(X) Y + d\varphi(Y) X - g(X, Y) \operatorname{grad}_g \varphi`, and this is the
+classical transformation law of the Riemann curvature under the conformal change $`e^{2\varphi} g`.
 
-The identity holds at a point `x` for a `Cⁿ` metric with `1 ≤ n`, and with the Levi-Civita
-connection of `g` replaced by any connection that is Levi-Civita for `g`. The conformal factor `f`
-is assumed `Cⁿ` on all of `M` and the vector field `Z` differentiable on all of `M`; the remaining
-hypotheses are differentiability at `x` of `X`, `Y`, `∇_X Z`, `∇_Y Z`, `A(Z, X)` and `A(Z, Y)`.
-For a smooth metric, a smooth conformal factor and smooth vector fields all the hypotheses hold.
-As for the conformal change of the Levi-Civita connection
-(`Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_apply`), connections do not depend
-on a metric, so each metric is installed in turn as the `RiemannianBundle` instance of the tangent
-bundle of `M` and the connections are compared directly on `M`.
+The identity holds at a point $`x` for a $`C^n` metric with $`1 \le n`, and with the Levi-Civita
+connection of $`g` replaced by any connection that is Levi-Civita for $`g`. The conformal factor
+$`f` is assumed $`C^n` on all of $`M` and the vector field $`Z` differentiable on all of $`M`; the
+remaining hypotheses are differentiability at $`x` of $`X`, $`Y`, $`\nabla_X Z`, $`\nabla_Y Z`,
+$`A(Z, X)` and $`A(Z, Y)`. For a smooth metric, a smooth conformal factor and smooth vector fields
+all the hypotheses hold. As for the conformal change of the Levi-Civita connection
+({name}`Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_apply`), connections do not
+depend on a metric, so each metric is installed in turn as the
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance of the tangent
+bundle of $`M` and the connections are compared directly on $`M`.
 
-For a smooth metric and a smooth conformal factor `f = e^(2φ)`, the difference of the two
-curvatures is a tensor built from the Hessian `Hess φ`, the differential `dφ` and the gradient
-`grad φ`, so it can be evaluated pointwise and contracted. The factor is given as a smooth
-positive function `f` together with a function `φ` satisfying `f = e^(2φ)`; such a `φ` is
-automatically smooth. With `n` the dimension, `Δ = div grad`
-the Laplace–Beltrami operator of `g` and `R(u, v) w = ∇_u ∇_v w - ∇_v ∇_u w - ∇_[u,v] w`, the
-contractions are the classical formulas
+For a smooth metric and a smooth conformal factor $`f = e^{2\varphi}`, the difference of the two
+curvatures is a tensor built from the Hessian $`\operatorname{Hess} \varphi`, the differential
+$`d\varphi` and the gradient $`\operatorname{grad}(\varphi)`, so it can be evaluated pointwise and
+contracted. The factor is given as a smooth positive function $`f` together with a function
+$`\varphi` satisfying $`f = e^{2\varphi}`; such a $`\varphi` is automatically smooth. With $`n` the
+dimension, $`\Delta = \operatorname{div} \operatorname{grad}` the Laplace–Beltrami operator of $`g`
+and $`R(u, v) w = \nabla_u \nabla_v w - \nabla_v \nabla_u w - \nabla_{[u,v]} w`, the contractions
+are the classical formulas
 
-`Ric^ĝ = Ric^g - (n - 2) (Hess φ - dφ ⊗ dφ) + (-Δφ - (n - 2) |dφ|²) g`,
+$`\operatorname{Ric}^{\hat{g}} = \operatorname{Ric}^g - (n - 2) (\operatorname{Hess} \varphi - d\varphi \otimes d\varphi) + (-\Delta\varphi - (n - 2) |d\varphi|^2) g`,
 
-`Scal^ĝ = e^(-2φ) (Scal^g - 2 (n - 1) Δφ - (n - 1) (n - 2) |dφ|²)`.
+$`\operatorname{Scal}^{\hat{g}} = e^{-2\varphi} (\operatorname{Scal}^g - 2 (n - 1) \Delta\varphi - (n - 1) (n - 2) |d\varphi|^2)`.
 
-The scalar formula is the input from which the conformal Laplacian of the Yamabe problem arises.
-In dimension two it becomes `Scal^ĝ = e^(-2φ) (Scal^g - 2 Δφ)`, the curvature equation of
-conformal metrics on surfaces.
+The scalar formula is the input from which the conformal Laplacian of the Yamabe problem arises. In
+dimension two it becomes
+$`\operatorname{Scal}^{\hat{g}} = e^{-2\varphi} (\operatorname{Scal}^g - 2 \Delta\varphi)`, the
+curvature equation of conformal metrics on surfaces.
 
-In dimension `n ≥ 3` the Ricci and scalar formulas combine into the transformation law of the
-Schouten tensor `P = (Ric - Scal g / (2 (n - 1))) / (n - 2)`,
+In dimension $`n \ge 3` the Ricci and scalar formulas combine into the transformation law of the
+Schouten tensor $`P = (\operatorname{Ric} - \operatorname{Scal} g / (2 (n - 1))) / (n - 2)`,
 
-`P^ĝ = P^g - Hess φ + dφ ⊗ dφ - (|dφ|² / 2) g`,
+$`P^{\hat{g}} = P^g - \operatorname{Hess} \varphi + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g`,
 
-Since the fully covariant curvature tensor of `ĝ` is `e^(2φ) (Rm^g - T ⊙ g)`, with ⊙ the
-Kulkarni–Nomizu product and `T = Hess φ - dφ ⊗ dφ + (|dφ|² / 2) g` the same correction, the Weyl
-tensor `W = Rm - P ⊙ g` satisfies `W^ĝ = f W^g` for `ĝ = f g`, away from dimension `2`.
-Equivalently, the Weyl tensor of type `(1, 3)` is a conformal invariant; in particular its
-vanishing depends only on the conformal class. This is the conformal invariance used in the
-characterization of local conformal flatness by the Weyl tensor.
+Since the fully covariant curvature tensor of {forward_lean}`ĝ` is
+$`e^{2\varphi} (\operatorname{Rm}^g - T \odot g)`, with ⊙ the Kulkarni–Nomizu product and
+$`T = \operatorname{Hess} \varphi - d\varphi \otimes d\varphi + (|d\varphi|^2 / 2) g` the same
+correction, the Weyl tensor $`W = \operatorname{Rm} - P \odot g` satisfies $`W^{\hat{g}} = f W^g`
+for $`\hat{g} = f g`, away from dimension $`2`. Equivalently, the Weyl tensor of type $`(1, 3)` is a
+conformal invariant; in particular its vanishing depends only on the conformal class. This is the
+conformal invariance used in the characterization of local conformal flatness by the Weyl tensor.
 
 Differentiating the Schouten law gives the transformation law of the Cotton tensor
-`C(X, Y, Z) = (∇_Z P)(X, Y) - (∇_Y P)(X, Z)`: for `ĝ = e^(2φ) g`, away from dimension `2`,
+$`C(X, Y, Z) = (\nabla_Z P)(X, Y) - (\nabla_Y P)(X, Z)`: for $`\hat{g} = e^{2\varphi} g`, away from
+dimension $`2`,
 
-`C^ĝ(X, Y, Z) = C^g(X, Y, Z) + W^g(Y, Z, grad φ, X)`.
+$`C^{\hat{g}}(X, Y, Z) = C^g(X, Y, Z) + W^g(Y, Z, \operatorname{grad} \varphi, X)`.
 
-The third derivatives of `φ` cancel by the Ricci identity for the Hessian
-(`TauCeti.Manifold.mvfderiv_hessian_sub_swap`), the change of connection contributes the
-Kulkarni–Nomizu part of the curvature, and only the Weyl tensor survives. In dimension `3` the
+The third derivatives of $`\varphi` cancel by the Ricci identity for the Hessian
+({name}`TauCeti.Manifold.mvfderiv_hessian_sub_swap`), the change of connection contributes the
+Kulkarni–Nomizu part of the curvature, and only the Weyl tensor survives. In dimension $`3` the
 Weyl tensor vanishes, so the Cotton tensor is a conformal invariant there; this is the
 conformal invariance used in the three-dimensional characterization of local conformal flatness.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.curvatureOperator_leviCivitaConnection_rescale`: the curvature
-  of `f g` in terms of a Levi-Civita connection of `g` and the conformal connection tensor of `f`.
-* `Bundle.ContMDiffRiemannianMetric.curvatureOperator_leviCivitaConnection_rescale_of_contMDiff`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.curvatureOperator_leviCivitaConnection_rescale`: the
+  curvature of $`f g` in terms of a Levi-Civita connection of $`g` and the conformal connection
+  tensor of $`f`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.curvatureOperator_leviCivitaConnection_rescale_of_contMDiff`:
   the same identity for a smooth metric, a smooth conformal factor and smooth vector fields.
-* `Bundle.ContMDiffRiemannianMetric.curvatureTensor_leviCivitaConnection_rescale`: the pointwise
-  curvature tensor of `e^(2φ) g` in terms of that of `g`, `Hess φ`, `dφ` and `grad φ`.
-* `Bundle.ContMDiffRiemannianMetric.ricciTensor_leviCivitaConnection_rescale`: the Ricci tensor of
-  `e^(2φ) g`.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale`: the scalar curvature of `e^(2φ) g`.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_of_finrank_eq_two`: on a surface,
-  `Scal^(e^(2φ) g) = e^(-2φ) (Scal^g - 2 Δφ)`.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_eq_iff_of_finrank_eq_two`: on a surface,
-  `e^(2φ) g` has scalar curvature `c` exactly when `-Δφ + Scal^g / 2 = (c / 2) e^(2φ)`.
-* `Bundle.ContMDiffRiemannianMetric.schoutenTensor_leviCivitaConnection_rescale`: the Schouten
-  tensor of `e^(2φ) g`.
-* `Bundle.ContMDiffRiemannianMetric.weylTensor_leviCivitaConnection_rescale`: the Weyl tensor of
-  `f g` is `f` times that of `g`.
-* `Bundle.ContMDiffRiemannianMetric.weylTensor_leviCivitaConnection_rescale_eq_zero_iff`: the Weyl
-  tensor of `f g` vanishes at a point exactly when that of `g` does.
-* `Bundle.ContMDiffRiemannianMetric.cottonTensor_leviCivitaConnection_rescale`: the Cotton tensor
-  of `e^(2φ) g` is that of `g` plus the Weyl tensor of `g` contracted with `grad φ`.
-* `Bundle.ContMDiffRiemannianMetric.cottonTensor_leviCivitaConnection_rescale_of_finrank_eq_three`:
-  in dimension `3` the Cotton tensor of `f g` equals that of `g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.curvatureTensor_leviCivitaConnection_rescale`: the
+  pointwise curvature tensor of $`e^{2\varphi} g` in terms of that of $`g`,
+  $`\operatorname{Hess} \varphi`, $`d\varphi` and $`\operatorname{grad}(\varphi)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.ricciTensor_leviCivitaConnection_rescale`: the Ricci
+  tensor of $`e^{2\varphi} g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale`: the scalar curvature of
+  $`e^{2\varphi} g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_of_finrank_eq_two`: on a
+  surface,
+  $`\operatorname{Scal}^{e^{2\varphi} g} = e^{-2\varphi} (\operatorname{Scal}^g - 2 \Delta\varphi)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_eq_iff_of_finrank_eq_two`: on a
+  surface, $`e^{2\varphi} g` has scalar curvature $`c` exactly when
+  $`-\Delta\varphi + \operatorname{Scal}^g / 2 = (c / 2) e^{2\varphi}`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.schoutenTensor_leviCivitaConnection_rescale`: the
+  Schouten tensor of $`e^{2\varphi} g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.weylTensor_leviCivitaConnection_rescale`: the Weyl
+  tensor of $`f g` is $`f` times that of $`g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.weylTensor_leviCivitaConnection_rescale_eq_zero_iff`:
+  the Weyl tensor of $`f g` vanishes at a point exactly when that of $`g` does.
+* {forward}`Bundle.ContMDiffRiemannianMetric.cottonTensor_leviCivitaConnection_rescale`: the Cotton
+  tensor of $`e^{2\varphi} g` is that of $`g` plus the Weyl tensor of $`g` contracted with
+  $`\operatorname{grad}(\varphi)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.cottonTensor_leviCivitaConnection_rescale_of_finrank_eq_three`:
+  in dimension $`3` the Cotton tensor of $`f g` equals that of $`g`.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Sections 1.G and 1.J.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Sections 1.G and 1.J.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7 (curvature of conformally related metrics).
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91,
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91,
   Section 2.
 -/
 
@@ -136,16 +151,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Curvature under conformal change.** Let `∇` be a Levi-Civita connection of a `C¹` metric `g`
-and `A` the conformal connection tensor of a positive function `f`. Then the curvature of the
-Levi-Civita connection of `f g` is
+/-- *Curvature under conformal change.* Let $`\nabla` be a Levi-Civita connection of a $`C^1` metric
+{lean}`g` and $`A` the conformal connection tensor of a positive function {lean}`f`. Then the
+curvature of the Levi-Civita connection of $`f g` is
 
-`R^(f g)(X, Y) Z = R^∇(X, Y) Z + (∇_X A)(Z, Y) - (∇_Y A)(Z, X) + A(A(Z, Y), X) - A(A(Z, X), Y)`,
+$`R^{f g}(X, Y) Z = R^{\nabla}(X, Y) Z + (\nabla_X A)(Z, Y) - (\nabla_Y A)(Z, X) + A(A(Z, Y), X) - A(A(Z, X), Y)`,
 
-with `(∇_X A)(Z, Y) = ∇_X (A(Z, Y)) - A(∇_X Z, Y) - A(Z, ∇_X Y)`. The metric `g` and the
-function `f` are assumed `Cⁿ` on all of `M` for some `1 ≤ n`, and `Z` differentiable on all of `M`;
-the remaining hypotheses are differentiability at `x` of `X`, `Y`, `∇_X Z`, `∇_Y Z`, `A(Z, X)` and
-`A(Z, Y)`. -/
+with $`(\nabla_X A)(Z, Y) = \nabla_X (A(Z, Y)) - A(\nabla_X Z, Y) - A(Z, \nabla_X Y)`. The metric
+{lean}`g` and the function {lean}`f` are assumed $`C^n` on all of {lean}`M` for some $`1 \le n`, and
+{lean}`Z` differentiable on all of {lean}`M`; the remaining hypotheses are differentiability at
+{lean}`x` of {lean}`X`, {lean}`Y`, $`\nabla_X Z`, $`\nabla_Y Z`, $`A(Z, X)` and $`A(Z, Y)`. -/
 theorem curvatureOperator_leviCivitaConnection_rescale [IsManifold I 2 M] {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x)
@@ -201,13 +216,14 @@ theorem curvatureOperator_leviCivitaConnection_rescale [IsManifold I 2 M] {n : �
     CovariantDerivative.curvatureOperator_addOneForm_of_torsion_eq_zero cov ht A hX hY hXZ hYZ
       hAX hAY]
 
-/-- **Curvature under conformal change**, for a smooth metric `g`, a smooth positive function `f`
-and smooth vector fields. With `∇` the Levi-Civita connection of `g` and `A` the conformal
-connection tensor of `f`, the curvature of the Levi-Civita connection of `f g` is
+/-- *Curvature under conformal change*, for a smooth metric {lean}`g`, a smooth positive function
+{lean}`f` and smooth vector fields. With $`\nabla` the Levi-Civita connection of {lean}`g` and $`A`
+the conformal connection tensor of {lean}`f`, the curvature of the Levi-Civita connection of $`f g`
+is
 
-`R^(f g)(X, Y) Z = R^g(X, Y) Z + (∇_X A)(Z, Y) - (∇_Y A)(Z, X) + A(A(Z, Y), X) - A(A(Z, X), Y)`,
+$`R^{f g}(X, Y) Z = R^g(X, Y) Z + (\nabla_X A)(Z, Y) - (\nabla_Y A)(Z, X) + A(A(Z, Y), X) - A(A(Z, X), Y)`,
 
-with `(∇_X A)(Z, Y) = ∇_X (A(Z, Y)) - A(∇_X Z, Y) - A(Z, ∇_X Y)`. -/
+with $`(\nabla_X A)(Z, Y) = \nabla_X (A(Z, Y)) - A(\nabla_X Z, Y) - A(Z, \nabla_X Y)`. -/
 theorem curvatureOperator_leviCivitaConnection_rescale_of_contMDiff [IsManifold I ∞ M]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x)
@@ -253,8 +269,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- The covariant derivative of the conformal connection tensor `A` of `e^(2φ)`:
-`(∇_X A)(Z, Y) = Hess φ(X, Y) Z + Hess φ(X, Z) Y - g(Z, Y) ∇_X grad φ`. -/
+/-- The covariant derivative of the conformal connection tensor $`A` of $`e^{2\varphi}`:
+$`(\nabla_X A)(Z, Y) = \operatorname{Hess} \varphi(X, Y) Z + \operatorname{Hess} \varphi(X, Z) Y - g(Z, Y) \nabla_X \operatorname{grad} \varphi`.
+-/
 private theorem leviCivitaConnection_conformalConnectionTensor_exp {φ : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) {X Y Z : Π x : M, TangentSpace I x}
     (hY : CMDiff ∞ (T% Y)) (hZ : CMDiff ∞ (T% Z)) (x : M) :
@@ -307,10 +324,12 @@ private theorem leviCivitaConnection_conformalConnectionTensor_exp {φ : M → �
     neg_apply, conformalConnectionTensor_exp_two_mul_apply, hHY, hHZ, hm]
   module
 
-/-- The derivative of `P^g - Hess φ + dφ ⊗ dφ - (|dφ|² / 2) g`, the Schouten tensor of `e^(2φ) g`
-paired with two smooth vector fields `X` and `W`, along a vector field `V`: it is the derivative of
-`P^g(X, W)` and of `Hess φ(X, W)`, plus the derivatives of the first-order terms computed through
-`Hess φ` and the Levi-Civita connection. -/
+/-- The derivative of
+$`P^g - \operatorname{Hess} \varphi + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g`, the
+Schouten tensor of $`e^{2\varphi} g` paired with two smooth vector fields {lean}`X` and {lean}`W`,
+along a vector field {lean}`V`: it is the derivative of $`P^g(X, W)` and of
+$`\operatorname{Hess} \varphi(X, W)`, plus the derivatives of the first-order terms computed through
+$`\operatorname{Hess} \varphi` and the Levi-Civita connection. -/
 private theorem mvfderiv_schoutenTensor_sub_hessian_add [T2Space M] {φ : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) {X W : Π x : M, TangentSpace I x}
     (hX : CMDiff ∞ (T% X)) (hW : CMDiff ∞ (T% W)) (V : Π x : M, TangentSpace I x) (x : M) :
@@ -384,13 +403,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- **Curvature tensor under conformal change.** Let `g` be a smooth metric and `f = e^(2φ)` a
-smooth positive function. With `Hess φ`, `∇` and `grad φ` taken for `g`, the curvature tensor of
-`f g` at `x` is
+/-- *Curvature tensor under conformal change.* Let {lean}`g` be a smooth metric and
+$`f = e^{2\varphi}` a smooth positive function. With $`\operatorname{Hess} \varphi`, $`\nabla` and
+$`\operatorname{grad}(\varphi)` taken for {lean}`g`, the curvature tensor of $`f g` at {lean}`x` is
 
-`R^(f g)(u, v) w = R^g(u, v) w + Hess φ(u, w) v - Hess φ(v, w) u + g(u, w) ∇_v grad φ`
-`- g(v, w) ∇_u grad φ + dφ(v) dφ(w) u - dφ(u) dφ(w) v + (dφ(u) g(v, w) - dφ(v) g(u, w)) grad φ`
-`- |dφ|² (g(v, w) u - g(u, w) v)`. -/
+$`R^{f g}(u, v) w = R^g(u, v) w + \operatorname{Hess} \varphi(u, w) v - \operatorname{Hess} \varphi(v, w) u + g(u, w) \nabla_v \operatorname{grad} \varphi`
+$`- g(v, w) \nabla_u \operatorname{grad} \varphi + d\varphi(v) d\varphi(w) u - d\varphi(u) d\varphi(w) v + (d\varphi(u) g(v, w) - d\varphi(v) g(u, w)) \operatorname{grad} \varphi`
+$`- |d\varphi|^2 (g(v, w) u - g(u, w) v)`. -/
 theorem curvatureTensor_leviCivitaConnection_rescale
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {φ : M → ℝ}
@@ -435,10 +454,12 @@ theorem curvatureTensor_leviCivitaConnection_rescale
     real_inner_comm (X x) (Y x)]
   module
 
-/-- **Ricci tensor under conformal change.** Let `g` be a smooth metric on a manifold of
-dimension `n` and `f = e^(2φ)` a smooth positive function. Then
-`Ric^(f g) = Ric^g - (n - 2) (Hess φ - dφ ⊗ dφ) + (-Δφ - (n - 2) |dφ|²) g`, where `Hess φ`,
-`Δφ = div grad φ` and `|dφ|` are taken for `g`. -/
+/-- *Ricci tensor under conformal change.* Let {lean}`g` be a smooth metric on a manifold of
+dimension $`n` and $`f = e^{2\varphi}` a smooth positive function. Then
+$`\operatorname{Ric}^{f g} = \operatorname{Ric}^g - (n - 2) (\operatorname{Hess} \varphi - d\varphi \otimes d\varphi) + (-\Delta\varphi - (n - 2) |d\varphi|^2) g`,
+where $`\operatorname{Hess} \varphi`,
+$`\Delta\varphi = \operatorname{div} \operatorname{grad} \varphi` and $`|d\varphi|` are taken for
+{lean}`g`. -/
 theorem ricciTensor_leviCivitaConnection_rescale
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {φ : M → ℝ}
@@ -502,10 +523,11 @@ theorem ricciTensor_leviCivitaConnection_rescale
   rw [hH₁, hdim, hH₂, hΔ, hP₁, hP₂, hsum v u, real_inner_comm v u]
   ring
 
-/-- **Scalar curvature under conformal change.** Let `g` be a smooth metric on a manifold of
-dimension `n` and `f = e^(2φ)` a smooth positive function. Then
-`Scal^(f g) = f⁻¹ (Scal^g - 2 (n - 1) Δφ - (n - 1) (n - 2) |dφ|²)`, where `Δφ = div grad φ` and
-`|dφ|` are taken for `g`. -/
+/-- *Scalar curvature under conformal change.* Let {lean}`g` be a smooth metric on a manifold of
+dimension $`n` and $`f = e^{2\varphi}` a smooth positive function. Then
+$`\operatorname{Scal}^{f g} = f^{-1} (\operatorname{Scal}^g - 2 (n - 1) \Delta\varphi - (n - 1) (n - 2) |d\varphi|^2)`,
+where $`\Delta\varphi = \operatorname{div} \operatorname{grad} \varphi` and $`|d\varphi|` are taken
+for {lean}`g`. -/
 theorem scalarCurvature_rescale
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {φ : M → ℝ}
@@ -528,9 +550,10 @@ theorem scalarCurvature_rescale
     Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, TauCeti.finrank_tangentSpace]
   ring
 
-/-- **Scalar curvature under conformal change on a surface.** Let `g` be a smooth metric on a
-surface and `f = e^(2φ)` a smooth positive function. Then
-`Scal^(f g) = f⁻¹ (Scal^g - 2 Δφ)`, where `Δφ = div grad φ` is taken for `g`. -/
+/-- *Scalar curvature under conformal change on a surface.* Let {lean}`g` be a smooth metric on a
+surface and $`f = e^{2\varphi}` a smooth positive function. Then
+$`\operatorname{Scal}^{f g} = f^{-1} (\operatorname{Scal}^g - 2 \Delta\varphi)`, where
+$`\Delta\varphi = \operatorname{div} \operatorname{grad} \varphi` is taken for {lean}`g`. -/
 theorem scalarCurvature_rescale_of_finrank_eq_two
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hE : Module.finrank ℝ E = 2) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -541,12 +564,14 @@ theorem scalarCurvature_rescale_of_finrank_eq_two
   rw [g.scalarCurvature_rescale hf hf_pos hfφ x, hE]
   norm_num
 
-/-- **The prescribed curvature equation on a surface.** Let `g` be a smooth metric on a surface
-and `f = e^(2φ)` a smooth positive function. Then `e^(2φ) g` has scalar curvature `c` at `x`
-exactly when `-Δφ + Scal^g / 2 = (c / 2) e^(2φ)` there, where `Δφ = div grad φ` is taken for
-`g`. Since the scalar curvature of a surface is twice its Gaussian curvature, for `c = -2` this is
-the equation `Δ⁺φ + K + e^(2φ) = 0` for a metric of Gaussian curvature `-1`, where
-`Δ⁺ = -div grad` and `K = Scal^g / 2`. -/
+/-- *The prescribed curvature equation on a surface.* Let {lean}`g` be a smooth metric on a surface
+and $`f = e^{2\varphi}` a smooth positive function. Then $`e^{2\varphi} g` has scalar curvature
+{lean}`c` at {lean}`x` exactly when
+$`-\Delta\varphi + \operatorname{Scal}^g / 2 = (c / 2) e^{2\varphi}` there, where
+$`\Delta\varphi = \operatorname{div} \operatorname{grad} \varphi` is taken for {lean}`g`. Since the
+scalar curvature of a surface is twice its Gaussian curvature, for $`c = -2` this is the equation
+$`\Delta^+\varphi + K + e^{2\varphi} = 0` for a metric of Gaussian curvature $`-1`, where
+$`\Delta^+ = -\operatorname{div} \operatorname{grad}` and $`K = \operatorname{Scal}^g / 2`. -/
 theorem scalarCurvature_rescale_eq_iff_of_finrank_eq_two
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hE : Module.finrank ℝ E = 2) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -558,9 +583,11 @@ theorem scalarCurvature_rescale_eq_iff_of_finrank_eq_two
     inv_mul_eq_iff_eq_mul₀ (hf_pos x).ne']
   constructor <;> intro h <;> linarith
 
-/-- **Schouten tensor under conformal change.** Let `g` be a smooth metric on a manifold of
-dimension `n ≥ 3` and `f = e^(2φ)` a smooth positive function. Then the Schouten tensor of `f g` is
-`P^(f g) = P^g - Hess φ + dφ ⊗ dφ - (|dφ|² / 2) g`, where `Hess φ` and `|dφ|` are taken for `g`. -/
+/-- *Schouten tensor under conformal change.* Let {lean}`g` be a smooth metric on a manifold of
+dimension $`n \ge 3` and $`f = e^{2\varphi}` a smooth positive function. Then the Schouten tensor of
+$`f g` is
+$`P^{f g} = P^g - \operatorname{Hess} \varphi + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g`,
+where $`\operatorname{Hess} \varphi` and $`|d\varphi|` are taken for {lean}`g`. -/
 theorem schoutenTensor_leviCivitaConnection_rescale
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {φ : M → ℝ}
@@ -600,9 +627,9 @@ theorem schoutenTensor_leviCivitaConnection_rescale
   field_simp
   ring
 
-/-- **Weyl tensor under conformal change.** Away from dimension `2`, the fully covariant Weyl
-tensor of a conformally rescaled smooth metric `f g` is `f` times that of `g`:
-`W^(f g)(u, v, w, z) = f W^g(u, v, w, z)`. Equivalently, the Weyl tensor of type `(1, 3)` is
+/-- *Weyl tensor under conformal change.* Away from dimension $`2`, the fully covariant Weyl
+tensor of a conformally rescaled smooth metric $`f g` is {lean}`f` times that of {lean}`g`:
+$`W^{f g}(u, v, w, z) = f W^g(u, v, w, z)`. Equivalently, the Weyl tensor of type $`(1, 3)` is
 conformally invariant. -/
 theorem weylTensor_leviCivitaConnection_rescale
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -642,8 +669,8 @@ theorem weylTensor_leviCivitaConnection_rescale
   simp only [map_add, map_sub, map_smul, add_apply, sub_apply, smul_apply, smul_eq_mul, hH, hd]
   ring
 
-/-- Away from dimension `2`, the Weyl tensor of a conformally rescaled smooth metric `f g` vanishes
-at a point exactly when that of `g` does. -/
+/-- Away from dimension $`2`, the Weyl tensor of a conformally rescaled smooth metric $`f g`
+vanishes at a point exactly when that of {lean}`g` does. -/
 theorem weylTensor_leviCivitaConnection_rescale_eq_zero_iff
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x)
@@ -659,7 +686,7 @@ theorem weylTensor_leviCivitaConnection_rescale_eq_zero_iff
   · simpa [h0, hf0] using (h u v w z).symm
   · simpa [h0] using h u v w z
 
-/-- The Cotton tensor law for `e^(2φ) g` in dimension at least `3`, the case in which the
+/-- The Cotton tensor law for $`e^{2\varphi} g` in dimension at least $`3`, the case in which the
 Schouten law applies. -/
 private theorem cottonTensor_leviCivitaConnection_rescale_of_three_le
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -731,10 +758,11 @@ private theorem cottonTensor_leviCivitaConnection_rescale_of_three_le
     hPs (mgradient I φ x) (Z x)] at hR ⊢
   linear_combination -hR
 
-/-- **Cotton tensor under conformal change.** Let `g` be a smooth metric on a manifold of
-dimension `n ≠ 2` and `f = e^(2φ)` a smooth positive function. Then the Cotton tensor of `f g` is
-`C^(f g)(u, v, w) = C^g(u, v, w) + W^g(v, w, grad φ, u)`, where `W^g` is the Weyl tensor of `g`
-and `grad φ` is taken for `g`. -/
+/-- *Cotton tensor under conformal change.* Let {lean}`g` be a smooth metric on a manifold of
+dimension $`n \ne 2` and $`f = e^{2\varphi}` a smooth positive function. Then the Cotton tensor of
+$`f g` is $`C^{f g}(u, v, w) = C^g(u, v, w) + W^g(v, w, \operatorname{grad} \varphi, u)`, where
+$`W^g` is the Weyl tensor of {lean}`g` and $`\operatorname{grad}(\varphi)` is taken for {lean}`g`.
+-/
 theorem cottonTensor_leviCivitaConnection_rescale
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {φ : M → ℝ}
@@ -763,9 +791,9 @@ theorem cottonTensor_leviCivitaConnection_rescale
     simp
   · exact cottonTensor_leviCivitaConnection_rescale_of_three_le g hf hf_pos hfφ (by omega) x u v w
 
-/-- **The Cotton tensor is conformally invariant in dimension `3`.** On a manifold of dimension
-`3`, where the Weyl tensor vanishes, the Cotton tensor of a conformally rescaled smooth metric
-`f g` equals that of `g`. -/
+/-- *The Cotton tensor is conformally invariant in dimension $`3`.* On a manifold of dimension
+$`3`, where the Weyl tensor vanishes, the Cotton tensor of a conformally rescaled smooth metric
+$`f g` equals that of {lean}`g`. -/
 theorem cottonTensor_leviCivitaConnection_rescale_of_finrank_eq_three
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x)

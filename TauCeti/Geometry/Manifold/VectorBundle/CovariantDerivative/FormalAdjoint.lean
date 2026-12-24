@@ -17,66 +17,81 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trace
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of a connection
 
-Let `∇` be a connection on a vector bundle `V` over a Riemannian manifold `M`, and `∇ᵀ` a
-connection on the tangent bundle. The connection is an operator `∇ : Γ(V) → Γ(T*M ⊗ V)` from
-sections of `V` to `V`-valued one-forms, here sections `α` of the bundle `Hom(TM, V)`. Its
-**formal adjoint** is the negative metric trace of the covariant derivative of a one-form,
+Let $`\nabla` be a connection on a vector bundle $`V` over a Riemannian manifold $`M`, and
+$`\nabla^T` a connection on the tangent bundle. The connection is an operator
+$`\nabla : \Gamma(V) \to \Gamma(T\cdot M \otimes V)` from sections of $`V` to $`V`-valued one-forms,
+here sections $`\alpha` of the bundle $`\operatorname{Hom}(TM, V)`. Its *formal adjoint* is the
+negative metric trace of the covariant derivative of a one-form,
 
-`∇*α = -tr_g ∇α = -∑ᵢ (∇_{eᵢ} α)(eᵢ)`,
+$`\nabla^*\alpha = -\operatorname{tr}_g \nabla\alpha = -\sum_i (\nabla_{e_i} \alpha)(e_i)`,
 
-for any orthonormal basis `eᵢ` of the tangent space, where `∇α` is the covariant derivative of
-`α` for the connection induced by `∇ᵀ` and `∇` on `Hom(TM, V)` (`CovariantDerivative.hom`).
+for any orthonormal basis $`e_i` of the tangent space, where $`\nabla\alpha` is the covariant
+derivative of $`\alpha` for the connection induced by $`\nabla^T` and $`\nabla` on
+$`\operatorname{Hom}(TM, V)` ({name}`CovariantDerivative.hom`).
 
-This file proves that `∇*` is the formal adjoint of `∇` and that the rough Laplacian factors
-through it:
+This file proves that $`\nabla^*` is the formal adjoint of $`\nabla` and that the rough Laplacian
+factors through it:
 
-* the rough Laplacian is the composite `∇*∇ σ = ∇*(∇σ)`, since the covariant derivative of the
-  one-form `∇σ` is the second covariant derivative `∇²σ`;
-* for a metric connection `∇` and the Levi-Civita connection `∇ᵀ` on a manifold without boundary,
-  **integration by parts** holds for the Riemannian volume `dV`:
+* the rough Laplacian is the composite $`\nabla\cdot\nabla \sigma = \nabla\cdot(\nabla\sigma)`,
+  since the covariant derivative of the one-form $`\nabla\sigma` is the second covariant derivative
+  $`\nabla^2\sigma`;
+* for a metric connection $`\nabla` and the Levi-Civita connection $`\nabla^T` on a manifold without
+  boundary, *integration by parts* holds for the Riemannian volume $`dV`:
 
-  `∫ ⟪∇*α, τ⟫ dV = ∫ ⟪α, ∇τ⟫ dV`
+  $`\int \langle \nabla^*\alpha, \tau \rangle \, dV = \int \langle \alpha, \nabla\tau \rangle \, dV`
 
-  for a smooth one-form `α` and a smooth section `τ`, one of which has compact support. Here
-  `⟪α, ∇τ⟫ = ∑ᵢ ⟪α(eᵢ), ∇_{eᵢ} τ⟫` is the pointwise inner product of `V`-valued one-forms, the
-  Hilbert–Schmidt inner product `ContinuousLinearMap.hilbertSchmidtInner`.
+  for a smooth one-form $`\alpha` and a smooth section $`\tau`, one of which has compact support.
+  Here $`\langle \alpha, \nabla\tau \rangle = \sum_i \langle \alpha(e_i), \nabla_{e_i} \tau \rangle`
+  is the pointwise inner product of $`V`-valued one-forms, the Hilbert–Schmidt inner product
+  {name}`ContinuousLinearMap.hilbertSchmidtInner`.
 
-For `α = ∇σ` the integration by parts is the energy identity `∫ ⟪∇*∇ σ, τ⟫ dV = ∫ ⟪∇σ, ∇τ⟫ dV`
-of the rough Laplacian, in `RoughLaplacian/Energy.lean`.
+For $`\alpha = \nabla\sigma` the integration by parts is the energy identity
+$`\int \langle \nabla^*\nabla \sigma, \tau \rangle \, dV = \int \langle \nabla\sigma, \nabla\tau \rangle \, dV`
+of the rough Laplacian, in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Energy`.
 
-The integration by parts comes from the divergence theorem. The vector field `X` metric-dual to
-the one-form `w ↦ ⟪α(w), τ⟫` has divergence `div X = ⟪α, ∇τ⟫ - ⟪∇*α, τ⟫`: at a point, with a
-smooth vector field `W`, metric compatibility of the two connections gives
-`⟪∇_u X, W⟫ = ⟪(∇_u α)(W), τ⟫ + ⟪α(W), ∇_u τ⟫`, and tracing over an orthonormal basis gives the
-divergence.
+The integration by parts comes from the divergence theorem. The vector field $`X` metric-dual to the
+one-form $`w \mapsto \langle \alpha(w), \tau \rangle` has divergence
+$`\operatorname{div} X = \langle \alpha, \nabla\tau \rangle - \langle \nabla^*\alpha, \tau \rangle`:
+at a point, with a smooth vector field $`W`, metric compatibility of the two connections gives
+$`\langle \nabla_u X, W \rangle = \langle (\nabla_u \alpha)(W), \tau \rangle + \langle \alpha(W), \nabla_u \tau \rangle`,
+and tracing over an orthonormal basis gives the divergence.
 
 ## Main definitions and results
 
-* `CovariantDerivative.formalAdjoint`: the formal adjoint `∇*α` of a `V`-valued one-form at a
-  point.
-* `CovariantDerivative.formalAdjoint_def`: it is the negative metric trace of `∇α`.
-* `CovariantDerivative.formalAdjoint_eq_sum`: its value in an orthonormal basis.
-* `CovariantDerivative.formalAdjoint_smul`: the Leibniz rule `∇*(f α) = f ∇*α - α(grad f)`.
-* `CovariantDerivative.contMDiffOn_formalAdjoint`: for a `C^n` tangent metric and induced Hom
-  connection on an open set, the adjoint takes `C^(n+1)` forms to `C^n` sections there.
-* `CovariantDerivative.contMDiff_formalAdjoint`: smoothness for smooth connections and forms.
-* `CovariantDerivative.roughLaplacian_eq_formalAdjoint`: `∇*∇ σ = ∇*(∇σ)` for a smooth section.
-* `CovariantDerivative.IsMetricCompatible.integral_inner_formalAdjoint` and
-  `CovariantDerivative.IsMetricCompatible.integral_inner_formalAdjoint_of_isCompact_left`:
-  **integration by parts**, `∫ ⟪∇*α, τ⟫ dV = ∫ ⟪α, ∇τ⟫ dV`, when `τ`, respectively `α`, has
-  compact support.
+* {forward}`CovariantDerivative.formalAdjoint`: the formal adjoint $`\nabla\cdot\alpha` of a
+  $`V`-valued one-form at a point.
+* {forward}`CovariantDerivative.formalAdjoint_def`: it is the negative metric trace of
+  $`\nabla\alpha`.
+* {forward}`CovariantDerivative.formalAdjoint_eq_sum`: its value in an orthonormal basis.
+* {forward}`CovariantDerivative.formalAdjoint_smul`: the Leibniz rule
+  $`\nabla\cdot(f(\alpha)) = f \nabla\cdot\alpha - \alpha(\operatorname{grad}(f))`.
+* {forward}`CovariantDerivative.contMDiffOn_formalAdjoint`: for a $`C^n` tangent metric and induced
+  Hom connection on an open set, the adjoint takes $`C^{n+1}` forms to $`C^n` sections there.
+* {forward}`CovariantDerivative.contMDiff_formalAdjoint`: smoothness for smooth connections and
+  forms.
+* {forward}`CovariantDerivative.roughLaplacian_eq_formalAdjoint`:
+  $`\nabla\cdot\nabla \sigma = \nabla\cdot(\nabla\sigma)` for a smooth section.
+* {forward}`CovariantDerivative.IsMetricCompatible.integral_inner_formalAdjoint` and
+  {forward}`CovariantDerivative.IsMetricCompatible.integral_inner_formalAdjoint_of_isCompact_left`:
+  *integration by parts*,
+  $`\int \langle \nabla^*\alpha, \tau \rangle \, dV = \int \langle \alpha, \nabla\tau \rangle \, dV`,
+  when $`\tau`, respectively $`\alpha`, has compact support.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989),
-  Chapter II, §8 (the connection Laplacian `∇*∇` as the composite of `∇` and its adjoint).
-* P. Gilkey, *The spectral geometry of operators of Dirac and Laplace type*, §2 (the rough
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989), Chapter II,
+  §8 (the connection Laplacian $`\nabla^*\nabla` as the composite of $`\nabla` and its adjoint).
+* P. Gilkey, _The spectral geometry of operators of Dirac and Laplace type_, §2 (the rough
   Laplacian and operators of Laplace type).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (the divergence theorem) and Chapter 4 (covariant derivatives of tensor fields).
 -/
 
@@ -107,13 +122,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The **formal adjoint** `∇*α = -tr_g ∇α` of the connection `∇`, applied to a `V`-valued
-one-form `α` at `x`: the negative metric trace (`LinearMap.BilinMap.metricTrace`) of the
-covariant derivative of `α` for the connection induced by `∇ᵀ` and `∇` on `Hom(TM, V)`. In an
-orthonormal basis it is `-∑ᵢ (∇_{eᵢ} α)(eᵢ)` (`formalAdjoint_eq_sum`). For a metric connection
-and the Levi-Civita connection it is the formal adjoint of `∇` for the Riemannian volume
-(`IsMetricCompatible.integral_inner_formalAdjoint`), and `∇*(∇σ)` is the rough Laplacian
-(`roughLaplacian_eq_formalAdjoint`). It is zero at points where `α` is not differentiable. -/
+/-- The *formal adjoint* $`\nabla\cdot\alpha = -tr_g \nabla\alpha` of the connection $`\nabla`,
+applied to a {lean}`V`-valued one-form {lean}`α` at {lean}`x`: the negative metric trace
+({name}`LinearMap.BilinMap.metricTrace`) of the covariant derivative of {lean}`α` for the connection
+induced by $`\nabla^T` and $`\nabla` on $`\operatorname{Hom}(TM, V)`. In an orthonormal basis it is
+$`-\sum_i (\nabla_{e_i} \alpha)(e_i)` ({forward}`formalAdjoint_eq_sum`). For a metric connection and
+the Levi-Civita connection it is the formal adjoint of $`\nabla` for the Riemannian volume
+({forward}`IsMetricCompatible.integral_inner_formalAdjoint`), and $`\nabla\cdot(\nabla\sigma)` is
+the rough Laplacian ({forward}`roughLaplacian_eq_formalAdjoint`). It is zero at points where
+{lean}`α` is not differentiable. -/
 def formalAdjoint (α : Π x : M, TangentSpace I x →L[ℝ] V x) (x : M) : V x :=
   -LinearMap.BilinMap.metricTrace (ContinuousLinearMap.toLinearMap₁₂ (covT.hom cov α x))
 
@@ -123,7 +140,8 @@ theorem formalAdjoint_def (α : Π x : M, TangentSpace I x →L[ℝ] V x) (x : M
       -LinearMap.BilinMap.metricTrace (ContinuousLinearMap.toLinearMap₁₂ (covT.hom cov α x)) :=
   (rfl)
 
-/-- The formal adjoint of a connection in an orthonormal basis: `∇*α = -∑ᵢ (∇_{eᵢ} α)(eᵢ)`. -/
+/-- The formal adjoint of a connection in an orthonormal basis:
+$`\nabla^*\alpha = -\sum_i (\nabla_{e_i} \alpha)(e_i)`. -/
 theorem formalAdjoint_eq_sum (α : Π x : M, TangentSpace I x →L[ℝ] V x) (x : M) {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     cov.formalAdjoint covT α x = -∑ i, covT.hom cov α x (b i) (b i) := by
@@ -190,8 +208,9 @@ theorem formalAdjoint_sub {β : Π x : M, TangentSpace I x →L[ℝ] V x} {x : M
     simpa using (mdifferentiableAt_const (c := (-1 : ℝ))).smul_section hβ
   rw [sub_eq_add_neg, formalAdjoint_add cov covT hα hβ', formalAdjoint_neg, sub_eq_add_neg]
 
-/-- **Leibniz rule for the formal adjoint.** For a function `f` and a one-form `α` differentiable
-at `x`, `∇*(f α) = f ∇*α - α(grad f)`. -/
+/-- *Leibniz rule for the formal adjoint.* For a function {lean}`f` and a one-form {lean}`α`
+differentiable at {lean}`x`,
+$`\nabla\cdot(f(\alpha)) = f \nabla\cdot\alpha - \alpha(\operatorname{grad}(f))`. -/
 theorem formalAdjoint_smul {f : M → ℝ} {x : M} (hf : MDiffAt f x)
     (hα : MDiffAt
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] F) (E := fun z ↦ TangentSpace I z →L[ℝ] V z) y (α y)) x) :
@@ -224,8 +243,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _))
   {σ : Π x : M, V x}
 
-/-- **The rough Laplacian is the composite of the connection and its formal adjoint**:
-`∇*∇ σ = ∇*(∇σ)` for a smooth section `σ`. -/
+/-- *The rough Laplacian is the composite of the connection and its formal adjoint*:
+$`\nabla\cdot\nabla \sigma = \nabla\cdot(\nabla\sigma)` for a smooth section {lean}`σ`. -/
 theorem roughLaplacian_eq_formalAdjoint (hσ : CMDiff ∞ (T% σ)) :
     cov.roughLaplacian covT σ = cov.formalAdjoint covT (cov σ) := by
   funext x
@@ -251,8 +270,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (cov : _root_.CovariantDerivative I F V)
   {α : Π x : M, TangentSpace I x →L[ℝ] V x}
 
-/-- For a `C^n` tangent metric, the adjoint sends `C^(n+1)` one-forms to `C^n` sections on any
-open set where the induced Hom connection is `C^n`. -/
+/-- For a $`C^n` tangent metric, the adjoint sends $`C^{n+1}` one-forms to $`C^n` sections on any
+open set where the induced Hom connection is $`C^n`. -/
 theorem contMDiffOn_formalAdjoint {n : ℕ∞ω} [IsManifold I 2 M] [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -299,7 +318,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : _root_.CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
   {α : Π x : M, TangentSpace I x →L[ℝ] V x} {τ : Π x : M, V x}
 
-/-- The vector field metric-dual to the one-form `w ↦ ⟪α(w), τ⟫`. -/
+/-- The vector field metric-dual to the one-form $`w \mapsto \langle \alpha(w), \tau \rangle`. -/
 private def pairingField (α : Π x : M, TangentSpace I x →L[ℝ] V x) (τ : Π x : M, V x) (y : M) :
     TangentSpace I y :=
   rieszDual y ((innerSL ℝ (τ y)).comp (α y))
@@ -325,7 +344,8 @@ private theorem contMDiff_pairingField
     (ContMDiffAt.clm_bundle_apply (hα x) hframe).inner_bundle (hτ x)
 
 omit [ContMDiffCovariantDerivative cov ∞] in
-/-- The divergence of the vector field dual to `⟪α, τ⟫` is `⟪α, ∇τ⟫ - ⟪∇*α, τ⟫`. -/
+/-- The divergence of the vector field dual to $`\langle \alpha, \tau \rangle` is
+$`\langle \alpha, \nabla\tau \rangle - \langle \nabla^*\alpha, \tau \rangle`. -/
 private theorem divergence_pairingField (hcov : cov.IsMetricCompatible)
     (hα : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] F) (E := fun y ↦ TangentSpace I y →L[ℝ] V y) x (α x)))
@@ -369,8 +389,9 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- Integration by parts for the formal adjoint, when the vector field dual to `⟪α, τ⟫` and the
-function `⟪α, ∇τ⟫` both vanish off a compact set. -/
+/-- Integration by parts for the formal adjoint, when the vector field dual to
+$`\langle \alpha, \tau \rangle` and the function $`\langle \alpha, \nabla\tau \rangle` both vanish
+off a compact set. -/
 private theorem integral_inner_formalAdjoint_of_subset (hcov : cov.IsMetricCompatible)
     (hα : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] F) (E := fun y ↦ TangentSpace I y →L[ℝ] V y) x (α x)))
@@ -396,11 +417,12 @@ private theorem integral_inner_formalAdjoint_of_subset (hcov : cov.IsMetricCompa
     simp only [Pi.sub_apply, divergence_pairingField hcov hα hτ]
     ring
 
-/-- **Integration by parts for the formal adjoint of a connection.** For a metric connection `∇`
-on a Riemannian vector bundle over a manifold without boundary, a smooth `V`-valued one-form `α`
-and a smooth section `τ` with compact support, `∫ ⟪∇*α, τ⟫ dV = ∫ ⟪α, ∇τ⟫ dV`, where
-`⟪α, ∇τ⟫ = ∑ᵢ ⟪α(eᵢ), ∇_{eᵢ} τ⟫`: `∇*` is the formal adjoint of `∇` for the Riemannian
-volume. -/
+/-- *Integration by parts for the formal adjoint of a connection.* For a metric connection $`\nabla`
+on a Riemannian vector bundle over a manifold without boundary, a smooth {lean}`V`-valued one-form
+{lean}`α` and a smooth section {lean}`τ` with compact support,
+$`\int \langle \nabla^*\alpha, \tau \rangle \, dV = \int \langle \alpha, \nabla\tau \rangle \, dV`,
+where $`\langle \alpha, \nabla\tau \rangle = \sum_i \langle \alpha(e_i), \nabla_{e_i} \tau \rangle`:
+$`\nabla^*` is the formal adjoint of $`\nabla` for the Riemannian volume. -/
 theorem integral_inner_formalAdjoint (hcov : cov.IsMetricCompatible)
     (hα : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] F) (E := fun y ↦ TangentSpace I y →L[ℝ] V y) x (α x)))
@@ -412,8 +434,10 @@ theorem integral_inner_formalAdjoint (hcov : cov.IsMetricCompatible)
   · simp [pairingField, Bundle.apply_eq_zero_of_notMem_closure hy, LinearIsometryEquiv.map_zero]
   · simp [cov.apply_eq_zero_of_notMem_closure hy]
 
-/-- **Integration by parts for the formal adjoint of a connection**, when the one-form has
-compact support: `∫ ⟪∇*α, τ⟫ dV = ∫ ⟪α, ∇τ⟫ dV`. -/
+/-- *Integration by parts for the formal adjoint of a connection*, when the one-form has compact
+support:
+$`\int \langle \nabla^*\alpha, \tau \rangle \, dV = \int \langle \alpha, \nabla\tau \rangle \, dV`.
+-/
 theorem integral_inner_formalAdjoint_of_isCompact_left (hcov : cov.IsMetricCompatible)
     (hα : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] F) (E := fun y ↦ TangentSpace I y →L[ℝ] V y) x (α x)))

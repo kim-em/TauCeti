@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Noncompact
 public import TauCeti.Topology.Algebra.Group.Pointwise
 public import TauCeti.Topology.Maps.IsEmpty
 
+set_option doc.verso true
+
 /-!
 # Closed normal discs over noncompact submanifolds
 
@@ -17,18 +19,18 @@ A closed embedded submanifold of a finite-dimensional Euclidean space admits a p
 continuous radius for which the closed normal discs embed as a closed neighbourhood and
 the normal spheres are the frontier of the open tube. The core need not be compact.
 
-For a proper `C¹` map into a proper real inner product space, a continuous uniformly
+For a proper $`C^1` map into a proper real inner product space, a continuous uniformly
 bounded radius gives closed normal disc images. A smaller positive radius inside an embedded
 open tube gives closed disc embeddings and identifies the frontier with the normal sphere
-image. For a `C²` Euclidean immersion that is a closed embedding, such a radius exists.
+image. For a $`C^2` Euclidean immersion that is a closed embedding, such a radius exists.
 For a compact core, a constant positive radius can be chosen. These closed normal
 neighbourhoods and their boundary spheres provide the neighbourhoods removed in surgery.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24,
   for the variable-radius normal addition construction.
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3,
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3,
   for the disc and sphere forms of tubular neighbourhoods.
 -/
 
@@ -94,9 +96,9 @@ theorem isClosedEmbedding_normalDiscBundleOfRadius (hf : ContMDiff I 𝓘(ℝ, V
   simpa only [range_domRestrict] using
     isClosed_image_normalDiscBundleOfRadius hf hproper hr hbound
 
-/-- For a proper core map and a positive, continuous, uniformly bounded radius `r` lying
-strictly inside a radius `s` whose open normal tube embeds openly, the frontier of the
-`r`-tube image is the image of the `r`-sphere bundle. -/
+/-- For a proper core map and a positive, continuous, uniformly bounded radius {lean}`r` lying
+strictly inside a radius {lean}`s` whose open normal tube embeds openly, the frontier of the
+{lean}`r`-tube image is the image of the {lean}`r`-sphere bundle. -/
 theorem frontier_image_normalTubeOfRadius (hf : ContMDiff I 𝓘(ℝ, V) 1 f)
     (hproper : IsProperMap f) (hr : Continuous r) (hpos : ∀ x, 0 < r x)
     {R : ℝ} (hbound : ∀ x, r x ≤ R) {s : M → ℝ} (hrs : ∀ x, r x < s x)
@@ -157,7 +159,7 @@ theorem frontier_image_normalTube (hf : ContMDiff I 𝓘(ℝ, V) 1 f) {ε R : �
 
 end Regularity
 
-/-- **Noncompact closed disc and sphere tubular theorem.** A closed `C²` Euclidean
+/-- *Noncompact closed disc and sphere tubular theorem.* A closed $`C^2` Euclidean
 embedding admits a positive continuous radius with a closed disc embedding and the
 normal sphere image as the frontier of its open tube. -/
 theorem exists_isClosedEmbedding_normalDiscBundleOfRadius [FiniteDimensional ℝ V]
@@ -197,8 +199,8 @@ theorem exists_isClosedEmbedding_normalDiscBundleOfRadius [FiniteDimensional ℝ
       ((isClosed_normalSphereBundleOfRadius hf1 r.continuous).preimage continuous_subtypeVal)),
     frontier_image_normalTubeOfRadius hf1 hclosed.isProperMap r.continuous hr hbound hrs h⟩
 
-/-- **Closed disc and sphere form of the tubular neighbourhood theorem.** For a compact
-`C²` embedded submanifold of a Euclidean space there is a positive radius for which the
+/-- *Closed disc and sphere form of the tubular neighbourhood theorem.* For a compact
+$`C^2` embedded submanifold of a Euclidean space there is a positive radius for which the
 closed normal disc and sphere bundles embed, and the frontier of the open tube is the normal
 sphere image. -/
 theorem exists_isClosedEmbedding_normalDiscBundleOfRadius_const [FiniteDimensional ℝ V]

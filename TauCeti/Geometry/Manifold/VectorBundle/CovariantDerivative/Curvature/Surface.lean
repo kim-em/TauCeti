@@ -13,40 +13,45 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Regul
 import TauCeti.Geometry.Manifold.VectorField.Constant
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed covariant derivatives on a parametrized surface
 
-Let `f` be a parametrized surface in a manifold, a map of two real parameters `(q, r)`, and let
-`W` be a vector field along it, so that `W q r` is a tangent vector at `f q r`. Covariant
-differentiation along the two families of parameter curves gives two operators `D_q` and `D_r` on
+Let $`f` be a parametrized surface in a manifold, a map of two real parameters $`(q, r)`, and let
+$`W` be a vector field along it, so that $`W(q, r)` is a tangent vector at $`f(q, r)`. Covariant
+differentiation along the two families of parameter curves gives two operators $`D_q` and $`D_r` on
 such fields. They do not commute: their commutator is the curvature of the connection,
 
-`D_q D_r W - D_r D_q W = R(∂_q f, ∂_r f) W`,
+$`D_q D_r W - D_r D_q W = R(\partial_q f, \partial_r f) W`,
 
 for any smooth connection on the tangent bundle, with no metric or torsion hypothesis. This is
 the identity behind the second variation of energy and behind the fact that the variation field of
 a family of geodesics is a Jacobi field.
 
-Along a parameter curve, `D_q` and `D_r` are covariant differentiation along the uncurried surface
-`(q, r) ↦ f q r` in the directions of the constant coordinate fields `∂_q` and `∂_r`
-(`CovariantDerivative.alongMap_curveVelocity`). These fields have zero Lie bracket, so the identity
-is the commutator of covariant derivatives along a map
-(`CovariantDerivative.alongMap_alongMap_sub_alongMap_alongMap`) for the source manifold `ℝ × ℝ`.
+Along a parameter curve, $`D_q` and $`D_r` are covariant differentiation along the uncurried surface
+$`(q, r) \mapsto f q r` in the directions of the constant coordinate fields $`\partial_q` and
+$`\partial_r` ({name}`CovariantDerivative.alongMap_curveVelocity`). These fields have zero Lie
+bracket, so the identity is the commutator of covariant derivatives along a map
+({name}`CovariantDerivative.alongMap_alongMap_sub_alongMap_alongMap`) for the source manifold
+$`\mathbb{R} \times \mathbb{R}`.
 
 ## Main results
 
-* `CovariantDerivative.alongCurve_alongCurve_sub_alongCurve_alongCurve`: the commutator of the two
-  covariant derivatives along a `C²` field on a parametrized surface is the curvature tensor.
-* `CovariantDerivative.differentiableAt_sectionCoord_alongCurve`: the covariant derivatives of a
-  `C²` field along the second-parameter curves form a differentiable field along the
+* {forward}`CovariantDerivative.alongCurve_alongCurve_sub_alongCurve_alongCurve`: the commutator of
+  the two covariant derivatives along a $`C^2` field on a parametrized surface is the curvature
+  tensor.
+* {forward}`CovariantDerivative.differentiableAt_sectionCoord_alongCurve`: the covariant derivatives
+  of a $`C^2` field along the second-parameter curves form a differentiable field along the
   first-parameter curves.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Proposition 7.5.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 4, Lemma 4.1.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 4, Lemma 4.1.
 -/
 
 public section
@@ -68,9 +73,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {f : ℝ → ℝ → M} {W : ∀ q r, TangentSpace I (f q r)} {u v : ℝ}
 
 omit [T2Space M] [ContMDiffCovariantDerivative cov ∞] in
-/-- Along a curve `γ` in the parameter plane with velocity `d` at `t`, covariant differentiation of
-a field on a parametrized surface is covariant differentiation along the uncurried surface in the
-direction `d`. -/
+/-- Along a curve {lean}`γ` in the parameter plane with velocity {lean}`d` at {lean}`t`, covariant
+differentiation of a field on a parametrized surface is covariant differentiation along the
+uncurried surface in the direction {lean}`d`. -/
 private theorem alongCurve_comp_eq_alongMap {V : Π z : ℝ × ℝ, TangentSpace I (f z.1 z.2)}
     {γ : ℝ → ℝ × ℝ} {d : ℝ × ℝ} {t : ℝ} (hγ : HasDerivAt γ d t)
     (hV : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I.tangent
@@ -83,9 +88,9 @@ private theorem alongCurve_comp_eq_alongMap {V : Π z : ℝ × ℝ, TangentSpace
   exact h.symm
 
 omit [T2Space M] [ContMDiffCovariantDerivative cov ∞] in
-/-- Along the second-parameter curve through `(q, r)`, covariant differentiation of a field on a
+/-- Along the second-parameter curve through $`(q, r)`, covariant differentiation of a field on a
 parametrized surface is covariant differentiation along the uncurried surface in the direction
-`∂_r = (0, 1)`. -/
+$`\partial_r = (0, 1)`. -/
 private theorem alongCurve_snd_eq_alongMap {V : Π z : ℝ × ℝ, TangentSpace I (f z.1 z.2)}
     {q r : ℝ} (hV : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I.tangent
       (fun z : ℝ × ℝ ↦ TotalSpace.mk' E (f z.1 z.2) (V z)) (q, r)) :
@@ -95,9 +100,9 @@ private theorem alongCurve_snd_eq_alongMap {V : Π z : ℝ × ℝ, TangentSpace 
     ((hasDerivAt_const r q).prodMk (hasDerivAt_id r)) hV
 
 omit [T2Space M] [ContMDiffCovariantDerivative cov ∞] in
-/-- Along the first-parameter curve through `(q, r)`, covariant differentiation of a field on a
+/-- Along the first-parameter curve through $`(q, r)`, covariant differentiation of a field on a
 parametrized surface is covariant differentiation along the uncurried surface in the direction
-`∂_q = (1, 0)`. -/
+$`\partial_q = (1, 0)`. -/
 private theorem alongCurve_fst_eq_alongMap {V : Π z : ℝ × ℝ, TangentSpace I (f z.1 z.2)}
     {q r : ℝ} (hV : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I.tangent
       (fun z : ℝ × ℝ ↦ TotalSpace.mk' E (f z.1 z.2) (V z)) (q, r)) :
@@ -107,8 +112,9 @@ private theorem alongCurve_fst_eq_alongMap {V : Π z : ℝ × ℝ, TangentSpace 
     ((hasDerivAt_id q).prodMk (hasDerivAt_const q r)) hV
 
 omit [T2Space M] [ContMDiffCovariantDerivative cov ∞] in
-/-- Near `u`, the covariant derivatives of `W` along the second-parameter curves through `(q, v)`
-are the covariant derivatives along the uncurried surface in the direction `∂_r`. -/
+/-- Near {lean}`u`, the covariant derivatives of {lean}`W` along the second-parameter curves through
+$`(q, v)` are the covariant derivatives along the uncurried surface in the direction $`\partial_r`.
+-/
 private theorem eventually_alongCurve_snd_eq_alongMap
     (hW : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent 2
       (fun z : ℝ × ℝ ↦ TotalSpace.mk' E (f z.1 z.2) (W z.1 z.2)) (u, v)) :
@@ -120,8 +126,9 @@ private theorem eventually_alongCurve_snd_eq_alongMap
       alongCurve_snd_eq_alongMap cov (V := fun z ↦ W z.1 z.2) (hq.mdifferentiableAt (by simp))
 
 omit [T2Space M] [ContMDiffCovariantDerivative cov ∞] in
-/-- Near `v`, the covariant derivatives of `W` along the first-parameter curves through `(u, r)`
-are the covariant derivatives along the uncurried surface in the direction `∂_q`. -/
+/-- Near {lean}`v`, the covariant derivatives of {lean}`W` along the first-parameter curves through
+$`(u, r)` are the covariant derivatives along the uncurried surface in the direction $`\partial_q`.
+-/
 private theorem eventually_alongCurve_fst_eq_alongMap
     (hW : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent 2
       (fun z : ℝ × ℝ ↦ TotalSpace.mk' E (f z.1 z.2) (W z.1 z.2)) (u, v)) :
@@ -132,11 +139,11 @@ private theorem eventually_alongCurve_fst_eq_alongMap
     ((contMDiffAt_iff_contMDiffAt_nhds (by simp)).mp hW) |>.mono fun _ hr ↦
       alongCurve_fst_eq_alongMap cov (V := fun z ↦ W z.1 z.2) (hr.mdifferentiableAt (by simp))
 
-/-- **Regularity of a covariant derivative across the surface.** For a `C²` vector field `W` along
-a parametrized surface `f`, the covariant derivatives `D_r W (q, v)` along the second-parameter
-curves form a field along the first-parameter curve `q ↦ f q v` whose reading in the chart at
-`f u v` is differentiable at `u`. This is what the outer covariant derivative `D_q D_r W` and the
-metric product rule along `q ↦ f q v` need. -/
+/-- *Regularity of a covariant derivative across the surface.* For a $`C^2` vector field {lean}`W`
+along a parametrized surface {lean}`f`, the covariant derivatives $`D_r W (q, v)` along the
+second-parameter curves form a field along the first-parameter curve $`q \mapsto f q v` whose
+reading in the chart at {lean}`f u v` is differentiable at {lean}`u`. This is what the outer
+covariant derivative $`D_q D_r W` and the metric product rule along $`q \mapsto f q v` need. -/
 theorem differentiableAt_sectionCoord_alongCurve
     (hW : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent 2
       (fun z : ℝ × ℝ ↦ TotalSpace.mk' E (f z.1 z.2) (W z.1 z.2)) (u, v)) :
@@ -152,11 +159,11 @@ theorem differentiableAt_sectionCoord_alongCurve
   filter_upwards [eventually_alongCurve_snd_eq_alongMap cov hW] with q hq
   rw [sectionCoord_apply, sectionCoord_apply, hq]
 
-/-- **Mixed covariant derivatives commute up to curvature.** For a `C²` vector field `W` along a
-parametrized surface `f`, the covariant derivative along the first-parameter curves of the
+/-- *Mixed covariant derivatives commute up to curvature.* For a $`C^2` vector field {lean}`W` along
+a parametrized surface {lean}`f`, the covariant derivative along the first-parameter curves of the
 covariant derivatives along the second-parameter curves, minus the same derivatives taken in the
-other order, is the curvature: `D_q D_r W - D_r D_q W = R(∂_q f, ∂_r f) W`. No metric or torsion
-hypothesis on the connection is needed. -/
+other order, is the curvature: $`D_q D_r W - D_r D_q W = R(\partial_q f, \partial_r f) W`. No metric
+or torsion hypothesis on the connection is needed. -/
 theorem alongCurve_alongCurve_sub_alongCurve_alongCurve
     (hW : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent 2
       (fun z : ℝ × ℝ ↦ TotalSpace.mk' E (f z.1 z.2) (W z.1 z.2)) (u, v)) :

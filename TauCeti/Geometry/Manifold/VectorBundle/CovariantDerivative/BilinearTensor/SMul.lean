@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Constant scaling of the covariant bilinear-tensor derivative
 
@@ -17,7 +19,7 @@ constant scaling preserves pairing differentiability, and both derivatives other
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325, CUP (2006), §2.3.
+* P. Topping, _Lectures on the Ricci Flow_, LMS Lecture Note Series 325, CUP (2006), §2.3.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/

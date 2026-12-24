@@ -11,38 +11,42 @@ public import TauCeti.Analysis.Complex.OperatorNorm
 public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Representing chart covector fields by `(0,1)`-forms
+# Representing chart covector fields by $`(0,1)`-forms
 
-Let `M` be a complex curve and `V → M` a real vector bundle with finite-dimensional model fibre
-`F`, a complex vector space, with a finite bundle atlas `A`, and smooth metrics on `TM` and `V`.
-In chart `i`, a `V`-valued one-form at the point read at `z` is read as a real linear map
-`ℂ →L[ℝ] F`, and a complex antilinear one, `w ↦ conj w • v`, is determined by its value `v` at
-`1` (`ContinuousLinearMap.antilinearOfOneL`).
+Let $`M` be a complex curve and $`V \to M` a real vector bundle with finite-dimensional model fibre
+$`F`, a complex vector space, with a finite bundle atlas $`A`, and smooth metrics on $`TM` and $`V`.
+In chart $`i`, a $`V`-valued one-form at the point read at $`z` is read as a continuous real linear
+map $`\mathbb{C} \to F`, and a complex antilinear one, $`w \mapsto \overline{w} \cdot v`, is
+determined by its value $`v` at $`1` ({name}`ContinuousLinearMap.antilinearOfOneL`).
 
-The Hilbert–Schmidt inner product of the one-forms read as the antilinear maps with values `u` and
-`v` at `1` is a bilinear form on `F`, the *chart Gram form*
-(`TauCeti.FiniteBundleAtlas.chartZeroOneGram`). Where the trivialization of one-forms is defined,
-it is smooth in `z` (`TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOneGram`) and nondegenerate
-(`TauCeti.FiniteBundleAtlas.isInvertible_chartZeroOneGram`), since the Hilbert–Schmidt inner
-product is positive definite. Inverting it represents a smooth covector field `g` on `F` by a
-smooth field `R` of values at `1`: the pairing of the one-form read as `antilinearOfOneL (R z)`
-with every one-form read as an antilinear map `a` is `g z (a 1)`
-(`TauCeti.FiniteBundleAtlas.exists_contDiffOn_hilbertSchmidtInner_eq`). This converts the chart
-pairings `∫ g z (a z 1) dz` of `(0,1)`-forms into Hilbert–Schmidt pairings on `M`.
+The Hilbert–Schmidt inner product of the one-forms read as the antilinear maps with values $`u` and
+$`v` at $`1` is a bilinear form on $`F`, the _chart Gram form_
+({forward}`TauCeti.FiniteBundleAtlas.chartZeroOneGram`). Where the trivialization of one-forms is
+defined, it is smooth in $`z` ({forward}`TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOneGram`) and
+nondegenerate ({forward}`TauCeti.FiniteBundleAtlas.isInvertible_chartZeroOneGram`), since the
+Hilbert–Schmidt inner product is positive definite. Inverting it represents a smooth covector field
+$`g` on $`F` by a smooth field $`R` of values at $`1`: the pairing of the one-form read as
+$`\operatorname{antilinearOfOneL}(R(z))` with every one-form read as an antilinear map $`a` is
+$`g(z)(a(1))` ({forward}`TauCeti.FiniteBundleAtlas.exists_contDiffOn_hilbertSchmidtInner_eq`). This
+converts the chart pairings $`\int g(z)(a(z)(1)) \, dz` of $`(0,1)`-forms into Hilbert–Schmidt
+pairings on $`M`.
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.chartZeroOneGram`: the chart Gram form.
+* {forward}`TauCeti.FiniteBundleAtlas.chartZeroOneGram`: the chart Gram form.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOneGram`: it is smooth where the trivialization of
-  one-forms is defined.
-* `TauCeti.FiniteBundleAtlas.isInvertible_chartZeroOneGram`: it is invertible there.
-* `TauCeti.FiniteBundleAtlas.exists_contDiffOn_hilbertSchmidtInner_eq`: smooth covector fields are
-  represented through the Hilbert–Schmidt inner product.
+* {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOneGram`: it is smooth where the
+  trivialization of one-forms is defined.
+* {forward}`TauCeti.FiniteBundleAtlas.isInvertible_chartZeroOneGram`: it is invertible there.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_contDiffOn_hilbertSchmidtInner_eq`: smooth covector
+  fields are represented through the Hilbert–Schmidt inner product.
 -/
 
 public section
@@ -66,10 +70,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(
   [RiemannianBundle V] [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x)]
   (A : FiniteBundleAtlas ℂ M F V) (i : Fin A.n)
 
-/-- **The chart Gram form.** At `z` in chart `i`, the bilinear form `(u, v) ↦ ⟪αᵤ, αᵥ⟫_HS` on `F`,
-where `αᵤ` is the one-form at the point read at `z` that reads as the antilinear map
-`antilinearOfOneL u` with value `u` at `1`, and `⟪·, ·⟫_HS` is the Hilbert–Schmidt inner product
-of the metrics on `TM` and `V` (`TauCeti.FiniteBundleAtlas.chartZeroOneGram_apply_apply`). -/
+/-- *The chart Gram form.* At {lean}`z` in chart {lean}`i`, the bilinear form
+$`(u, v) \mapsto \langle \alpha_u, \alpha_v \rangle_{HS}` on {lean}`F`, where $`\alpha_u` is the
+one-form at the point read at {lean}`z` that reads as the antilinear map
+$`\operatorname{antilinearOfOneL}(u)` with value $`u` at $`1`, and
+$`\langle \cdot, \cdot \rangle_{HS}` is the Hilbert–Schmidt inner product of the metrics on $`TM`
+and {lean}`V` ({forward}`TauCeti.FiniteBundleAtlas.chartZeroOneGram_apply_apply`). -/
 def chartZeroOneGram (z : ℂ) : F →L[ℝ] F →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap <|
     (LinearMap.toContinuousLinearMap : (F →ₗ[ℝ] ℝ) ≃ₗ[ℝ] F →L[ℝ] ℝ).toLinearMap ∘ₗ
@@ -87,7 +93,7 @@ def chartZeroOneGram (z : ℂ) : F →L[ℝ] F →L[ℝ] ℝ :=
           simp only [map_smul, ContinuousLinearMap.hilbertSchmidtInner_smul_right, smul_eq_mul])
 
 /-- The chart Gram form is the Hilbert–Schmidt inner product of the one-forms read as the
-antilinear maps with values `u` and `v` at `1`. -/
+antilinear maps with values {lean}`u` and {lean}`v` at $`1`. -/
 theorem chartZeroOneGram_apply_apply (z : ℂ) (u v : F) :
     A.chartZeroOneGram i z u v =
       ((A.tangentHom.triv i).symmL ℝ ((A.chart i).symm z)
@@ -95,8 +101,8 @@ theorem chartZeroOneGram_apply_apply (z : ℂ) (u v : F) :
           ((A.tangentHom.triv i).symmL ℝ ((A.chart i).symm z) (antilinearOfOneL F v)) :=
   (rfl)
 
-/-- **The chart Gram form is invertible** at every `z` read in chart `i` from a point of the base
-set of the trivialization of one-forms. -/
+/-- *The chart Gram form is invertible* at every {lean}`z` read in chart {lean}`i` from a point of
+the base set of the trivialization of one-forms. -/
 theorem isInvertible_chartZeroOneGram {z : ℂ}
     (hb : (A.chart i).symm z ∈ (A.tangentHom.triv i).baseSet) :
     (A.chartZeroOneGram i z).IsInvertible := by
@@ -116,8 +122,8 @@ variable [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ) ∞ F V]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ) ∞ ℂ (fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x)]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)]
 
-/-- **The chart Gram form is smooth** on the points of the target of chart `i` read from the base
-set of the trivialization of one-forms. -/
+/-- *The chart Gram form is smooth* on the points of the target of chart {lean}`i` read from the
+base set of the trivialization of one-forms. -/
 theorem contDiffOn_chartZeroOneGram :
     ContDiffOn ℝ ∞ (A.chartZeroOneGram i)
       ((A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.tangentHom.triv i).baseSet) := by
@@ -139,12 +145,13 @@ theorem contDiffOn_chartZeroOneGram :
   exact congrArg₂ ContinuousLinearMap.hilbertSchmidtInner (Trivialization.symmL_apply _ hb _)
     (Trivialization.symmL_apply _ hb _)
 
-/-- **Representing a chart covector field.** Let `W` be a set of points of the target of chart `i`
-read from the base set of the trivialization of one-forms, for instance a subset of the image of
-chart `i`, and `g` a covector field on `F` that is smooth on `W`. There is a field `R : ℂ → F`,
-smooth on `W`, such that at every `z ∈ W` the one-form read as the antilinear map
-`antilinearOfOneL (R z)` pairs with every one-form read as a complex antilinear map `a` to
-`g z (a 1)`, under the Hilbert–Schmidt inner product. -/
+/-- *Representing a chart covector field.* Let {lean}`W` be a set of points of the target of chart
+{lean}`i` read from the base set of the trivialization of one-forms, for instance a subset of the
+image of chart {lean}`i`, and {lean}`g` a covector field on {lean}`F` that is smooth on {lean}`W`.
+There is a field $`R : \mathbb{C} \to F`, smooth on {lean}`W`, such that at every $`z \in W` the
+one-form read as the antilinear map $`\operatorname{antilinearOfOneL}(R(z))` pairs with every
+one-form read as a complex antilinear map $`a` to $`g(z)(a(1))`, under the Hilbert–Schmidt inner
+product. -/
 theorem exists_contDiffOn_hilbertSchmidtInner_eq {W : Set ℂ}
     (hW : W ⊆ (A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.tangentHom.triv i).baseSet)
     {g : ℂ → F →L[ℝ] ℝ} (hg : ContDiffOn ℝ ∞ g W) :

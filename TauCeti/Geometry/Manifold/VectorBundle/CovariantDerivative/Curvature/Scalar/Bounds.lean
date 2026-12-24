@@ -9,30 +9,31 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Norm.Basic
 public import TauCeti.Analysis.InnerProductSpace.Positive.Trace
 
+set_option doc.verso true
+
 /-!
 # Scalar control of nonnegative curvature operators
 
 Quadratic nonnegativity of the curvature endomorphism gives the bound
-`⟪Rop z, z⟫ ≤ (Scal / 2) * ‖z‖²`; this quadratic-form bound does not require symmetry.
-For a symmetric endomorphism with nonnegative quadratic form, its operator norm is at most
-`Scal / 2`, and this controls four-vector curvature pairings and the vector `R(u,v)w`.
-The square of each Riemann tensor coefficient is bounded by the product of the two
-sectional numerators. The resulting full curvature norm estimate lets callers use any
-scalar curvature cap to bound the full tensor norm.
-Scalar curvature then vanishes exactly at flat points. No completeness or positive dimension
-is assumed.
+$`\langle \operatorname{Rop}(z), z \rangle \le (\operatorname{Scal} / 2) \cdot \|z\|^2`; this
+quadratic-form bound does not require symmetry. For a symmetric endomorphism with nonnegative
+quadratic form, its operator norm is at most $`\operatorname{Scal} / 2`, and this controls
+four-vector curvature pairings and the vector $`R(u,v)w`. The square of each Riemann tensor
+coefficient is bounded by the product of the two sectional numerators. The resulting full curvature
+norm estimate lets callers use any scalar curvature cap to bound the full tensor norm. Scalar
+curvature then vanishes exactly at flat points. No completeness or positive dimension is assumed.
 
 The metric-level pointwise consequences for a scalar cap and nonnegative curvature operator,
 including the full curvature-norm estimate, are provided in
-`TauCeti.Geometry.Manifold.Riemannian.Curvature.Bounds`.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Curvature.Bounds`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 4.
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Section 41.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 4.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Section 41.
 * [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions):
   the scalar and operator estimates adapt
-  `PoincareMT.LeviCivitaData.curvatureOperatorBound_scalarCurvature`, using the native
+  the source's lemma bounding the curvature operator by the scalar curvature, using the native
   exterior-square normalization in which scalar curvature is twice the operator trace.
 * [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -58,8 +59,8 @@ variable [IsContMDiffRiemannianBundle I 2 E (TangentSpace I : M → Type _)]
   (hcov : CovariantDerivative.IsMetricCompatible
     (V := fun x : M ↦ TangentSpace I x) cov)
 
-/-- Quadratic nonnegativity bounds the curvature quadratic form at `z` by
-`(Scal / 2) * ‖z‖²`, without requiring symmetry. -/
+/-- Quadratic nonnegativity bounds the curvature quadratic form at {lean}`z` by
+$`(\operatorname{Scal} / 2) \cdot \|z\|^2`, without requiring symmetry. -/
 theorem inner_curvatureEndomorphism_le_scalarCurvature_div_two_mul
     (x : M)
     (hpos : ∀ z : ⋀[ℝ]^2 (TangentSpace I x),
@@ -106,8 +107,8 @@ theorem abs_inner_curvatureTensor_le_scalarCurvature_div_two_mul
   gcongr
   exact cov.norm_curvatureEndomorphism_le_scalarCurvature_div_two hcov x hpos
 
-/-- A positive curvature endomorphism bounds `R(u,v)w` by half the scalar curvature times
-`‖u ∧ v‖ * ‖w‖`. -/
+/-- A positive curvature endomorphism bounds $`R(u,v)w` by half the scalar curvature times
+$`\|u \land v\| \cdot \|w\|`. -/
 theorem norm_curvatureTensor_le_scalarCurvature_div_two_mul_norm_ιMulti
     (x : M) (hpos : (cov.curvatureEndomorphism hcov x).IsPositive)
     (u v w : TangentSpace I x) :
@@ -119,7 +120,7 @@ theorem norm_curvatureTensor_le_scalarCurvature_div_two_mul_norm_ιMulti
   exact cov.norm_curvatureEndomorphism_le_scalarCurvature_div_two hcov x hpos
 
 /-- For a symmetric curvature endomorphism with nonnegative quadratic form, half the scalar
-curvature times the three input norms bounds the actual vector `R(u,v)w`. -/
+curvature times the three input norms bounds the actual vector $`R(u,v)w`. -/
 theorem norm_curvatureTensor_le_scalarCurvature_div_two_mul
     (x : M) (hpos : (cov.curvatureEndomorphism hcov x).IsPositive)
     (u v w : TangentSpace I x) :

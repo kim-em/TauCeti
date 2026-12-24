@@ -8,48 +8,56 @@ module
 public import TauCeti.Analysis.Calculus.ParametricFDeriv
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Coordinate.Frame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant differentiation on a parametrized surface
 
-A *parametrized surface* in a manifold `M` is a map `f` of two scalar parameters, here written in
-curried form so that `f u` and `fun q ↦ f q v` are the two families of parameter curves through
-the point `f u v`.  Each family carries a velocity field: `fun r ↦ γ'(u)` for `γ = fun q ↦ f q r`
-is a section of the tangent bundle along the curve `f u`, and symmetrically with the two
-parameters exchanged.  These are the fields written `∂f/∂u` and `∂f/∂v` in the classical notation,
-and differentiating them covariantly along the *other* parameter curve is the two-parameter
-operation on which variational arguments rest.
+A _parametrized surface_ in a manifold $`M` is a map $`f` of two scalar parameters, here written in
+curried form so that $`f(u)` and $`q \mapsto f(q)(v)` are the two families of parameter curves
+through the point $`f(u)(v)`. Each family carries a velocity field: $`r \mapsto \gamma'(u)` for
+$`\gamma = (q \mapsto f(q)(r))` is a section of the tangent bundle along the curve $`f(u)`, and
+symmetrically with the two parameters exchanged. These are the fields written
+$`\partial f/\partial u` and $`\partial f/\partial v` in the classical notation, and differentiating
+them covariantly along the _other_ parameter curve is the two-parameter operation on which
+variational arguments rest.
 
 This file computes that mixed derivative in a chart and proves that it is symmetric in the two
-parameters: `D/∂v (∂f/∂u) = D/∂u (∂f/∂v)` for a torsion-free connection.  In a chart the mixed
-derivative is `∂²f/∂v∂u + Γ (∂f/∂u, ∂f/∂v)`, so the symmetry comes from two independent
-symmetries: iterated partial derivatives of the chart reading commute, and the Christoffel map of
-a torsion-free connection is a symmetric bilinear map.  Both partial velocity fields are read
-through the moving-chart operator `CovariantDerivative.alongCurve` of `AlongCurve/Basic.lean`.
+parameters: $`D/\partial v (\partial f/\partial u) = D/\partial u (\partial f/\partial v)` for a
+torsion-free connection. In a chart the mixed derivative is
+$`\partial^2 f/\partial v \partial u + \Gamma(\partial f/\partial u, \partial f/\partial v)`, so the
+symmetry comes from two independent symmetries: iterated partial derivatives of the chart reading
+commute, and the Christoffel map of a torsion-free connection is a symmetric bilinear map. Both
+partial velocity fields are read through the moving-chart operator
+{name}`CovariantDerivative.alongCurve` of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Basic`.
 
-The symmetry is what lets the radial derivative of a family `exp_p (t • v s)` be exchanged with
-its transverse derivative, and in that form it is the step behind the Gauss lemma and the
+The symmetry is what lets the radial derivative of a family $`\exp_p(t \cdot v(s))` be exchanged
+with its transverse derivative, and in that form it is the step behind the Gauss lemma and the
 first-variation formula for the energy of a curve.
 
 ## Main results
 
-* `CovariantDerivative.alongCurveInChartWithin_curveVelocity_fst` and
-  `CovariantDerivative.alongCurveInChartWithin_curveVelocity_snd`: the moving-chart coordinate
-  formula for the field of first-parameter velocities along a second-parameter curve is the
-  classical expression `∂²f/∂v∂u + Γ (∂f/∂u, ∂f/∂v)`, and symmetrically with the two parameters
-  exchanged.
-* `ContMDiffAt.differentiableAt_sectionCoord_curveVelocity_fst` and
-  `ContMDiffAt.differentiableAt_sectionCoord_curveVelocity_snd`: the corresponding
-  coordinate readings are differentiable when the surface is `C²`.
-* `CovariantDerivative.alongCurve_curveVelocity_comm`: **the symmetry lemma**, that for a
-  torsion-free connection the two mixed covariant derivatives of a `C²` parametrized surface
+* {forward}`CovariantDerivative.alongCurveInChartWithin_curveVelocity_fst` and
+  {forward}`CovariantDerivative.alongCurveInChartWithin_curveVelocity_snd`: the moving-chart
+  coordinate formula for the field of first-parameter velocities along a second-parameter curve is
+  the classical expression
+  $`\partial^2 f/\partial v \partial u + \Gamma(\partial f/\partial u, \partial f/\partial v)`, and
+  symmetrically with the two parameters exchanged.
+* {forward}`ContMDiffAt.differentiableAt_sectionCoord_curveVelocity_fst` and
+  {forward}`ContMDiffAt.differentiableAt_sectionCoord_curveVelocity_snd`: the corresponding
+  coordinate readings are differentiable when the surface is $`C^2`.
+* {forward}`CovariantDerivative.alongCurve_curveVelocity_comm`: *the symmetry lemma*, that for a
+  torsion-free connection the two mixed covariant derivatives of a $`C^2` parametrized surface
   agree.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhauser, 1992, Ch. 3, §3, Lemma 3.4, the symmetry
+* M. P. do Carmo, _Riemannian Geometry_, Birkhauser, 1992, Ch. 3, §3, Lemma 3.4, the symmetry
   lemma preceding the Gauss lemma.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2nd ed., 2018, Lemma 6.2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2nd ed., 2018, Lemma 6.2.
 -/
 
 public section
@@ -73,9 +81,9 @@ variable
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-/-- Near `v`, the coordinate reading in the chart at `x` of the field of first-parameter
-velocities of the surface `f` along the curve `f u` is the first partial derivative of the surface
-read in that chart. -/
+/-- Near {lean}`v`, the coordinate reading in the chart at {lean}`x` of the field of first-parameter
+velocities of the surface {lean}`f` along the curve {lean}`f u` is the first partial derivative of
+the surface read in that chart. -/
 private theorem sectionCoord_curveVelocity_fst_eventuallyEq
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I 1 (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (u, v))
     (hx : f u v ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
@@ -104,8 +112,8 @@ private theorem sectionCoord_curveVelocity_fst_eventuallyEq
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-/-- A parametrized surface which is `Cⁿ` at `(u, v)` reads in the chart at `x` as a `Cⁿ` map of
-its two parameters, as soon as that chart is defined at the point `f u v`. -/
+/-- A parametrized surface which is $`C^n` at $`(u, v)` reads in the chart at {lean}`x` as a $`C^n`
+map of its two parameters, as soon as that chart is defined at the point {lean}`f u v`. -/
 private theorem contDiffAt_extChartAt_comp_surface {n : ℕ∞ω} [IsManifold I n M]
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I n (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (u, v))
     (hx : f u v ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
@@ -118,11 +126,12 @@ private theorem contDiffAt_extChartAt_comp_surface {n : ℕ∞ω} [IsManifold I 
   rw [Function.comp_def] at hcomp
   exact contMDiffAt_iff_contDiffAt.mp hcomp
 
-/-- **The chart formula for the mixed derivative of a parametrized surface.**  Reading the surface
-`f` in the extended chart at `x`, the moving-chart coordinate formula for the field of
-first-parameter velocities along the second-parameter curve `f u` is the classical second-order
-expression `∂²f/∂v∂u + Γ (∂f/∂u, ∂f/∂v)`.  The chart need not be the one centred at the point
-`f u v` of the surface. -/
+/-- *The chart formula for the mixed derivative of a parametrized surface.* Reading the surface
+{lean}`f` in the extended chart at {lean}`x`, the moving-chart coordinate formula for the field of
+first-parameter velocities along the second-parameter curve {lean}`f u` is the classical
+second-order expression
+$`\partial^2 f/\partial v \partial u + \Gamma(\partial f/\partial u, \partial f/\partial v)`. The
+chart need not be the one centred at the point {lean}`f u v` of the surface. -/
 theorem alongCurveInChartWithin_curveVelocity_fst
     (cov : _root_.CovariantDerivative I E (fun y : M ↦ TangentSpace I y))
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I 1 (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (u, v))
@@ -137,10 +146,11 @@ theorem alongCurveInChartWithin_curveVelocity_fst
   rw [alongCurveInChartWithin_apply, derivWithin_univ, derivWithin_univ, hcoord.deriv_eq,
     hcoord.self_of_nhds, Function.comp_def]
 
-/-- **The chart formula for the mixed derivative of a parametrized surface**, with the two
-parameters exchanged: the moving-chart coordinate formula for the field of second-parameter
-velocities along the first-parameter curve `fun q ↦ f q v` is `∂²f/∂u∂v + Γ (∂f/∂v, ∂f/∂u)`.
-The chart need not be the one centred at the point `f u v` of the surface. -/
+/-- *The chart formula for the mixed derivative of a parametrized surface*, with the two parameters
+exchanged: the moving-chart coordinate formula for the field of second-parameter velocities along
+the first-parameter curve {lean}`fun q ↦ f q v` is
+$`\partial^2 f/\partial u \partial v + \Gamma(\partial f/\partial v, \partial f/\partial u)`. The
+chart need not be the one centred at the point {lean}`f u v` of the surface. -/
 theorem alongCurveInChartWithin_curveVelocity_snd
     (cov : _root_.CovariantDerivative I E (fun y : M ↦ TangentSpace I y))
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I 1 (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (u, v))
@@ -159,11 +169,12 @@ theorem alongCurveInChartWithin_curveVelocity_snd
 
 variable [IsManifold I (minSmoothness 𝕜 2) M]
 
-/-- **The symmetry lemma.**  For a torsion-free connection and a parametrized surface `f` which is
-smooth enough at `(u, v)` for its chart reading to have a symmetric second derivative, the
-covariant derivative along `f u` of the first-parameter velocity field agrees with the covariant
-derivative along `fun q ↦ f q v` of the second-parameter velocity field: in the classical
-notation, `D/∂v (∂f/∂u) = D/∂u (∂f/∂v)`. -/
+/-- *The symmetry lemma.* For a torsion-free connection and a parametrized surface {lean}`f` which
+is smooth enough at $`(u, v)` for its chart reading to have a symmetric second derivative, the
+covariant derivative along {lean}`f u` of the first-parameter velocity field agrees with the
+covariant derivative along {lean}`fun q ↦ f q v` of the second-parameter velocity field: in the
+classical notation, $`D/\partial v (\partial f/\partial u) = D/\partial u (\partial f/\partial v)`.
+-/
 theorem alongCurve_curveVelocity_comm
     (cov : _root_.CovariantDerivative I E (fun y : M ↦ TangentSpace I y))
     (hcov : cov.IsTorsionFree)
@@ -198,7 +209,7 @@ variable
   {f : 𝕜 → 𝕜 → M} {u v : 𝕜} {x : M}
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
-/-- The coordinate reading of the first-parameter velocity field of a `C²` parametrized surface is
+/-- The coordinate reading of the first-parameter velocity field of a $`C^2` parametrized surface is
 differentiable along the second-parameter curve. -/
 theorem differentiableAt_sectionCoord_curveVelocity_fst [IsManifold I 2 M]
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I 2 (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (u, v))
@@ -222,7 +233,7 @@ theorem differentiableAt_sectionCoord_curveVelocity_fst [IsManifold I 2 M]
   exact (hpartial.congr_of_eventuallyEq heq).congr_of_eventuallyEq hcoord
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
-/-- The coordinate reading of the second-parameter velocity field of a `C²` parametrized surface
+/-- The coordinate reading of the second-parameter velocity field of a $`C^2` parametrized surface
 is differentiable along the first-parameter curve. -/
 theorem differentiableAt_sectionCoord_curveVelocity_snd [IsManifold I 2 M]
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I 2 (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (u, v))

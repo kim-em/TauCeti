@@ -8,10 +8,12 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Endomorphism.Hessian
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian
 
+set_option doc.verso true
+
 /-!
 # The Laplacian of an endomorphism's trace square
 
-The scalar Laplacian of the trace is minus the trace of the rough Laplacian. For `tr(A²)`,
+The scalar Laplacian of the trace is minus the trace of the rough Laplacian. For $`tr(A^2)`,
 this gives the derivative-square trace and the pairing with the rough Laplacian. These identities
 require no metric on the vector bundle and no metric compatibility of its connection. The metric
 of the base determines the scalar Laplacian. Trace commutes with the rough Laplacian for
@@ -75,8 +77,8 @@ theorem laplaceBeltrami_trace_endomorphism
   rw [roughLaplacian_trivial hA.trace_clm_bundle x] at h
   exact neg_eq_iff_eq_neg.mp h
 
-/-- The scalar Laplacian of `tr(A²)` is twice the derivative-square trace minus twice the
-trace pairing of `A` with its rough Laplacian. -/
+/-- The scalar Laplacian of $`tr(A^2)` is twice the derivative-square trace minus twice the
+trace pairing of {lean}`A` with its rough Laplacian. -/
 theorem laplaceBeltrami_trace_comp_self
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (A y)))

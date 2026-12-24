@@ -12,36 +12,39 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Regul
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connector as covariant differentiation along the projection
 
-Let `∇` be a covariant derivative on a vector bundle `V → M` of finite rank, with projection `π`.
-The tautological section `w ↦ w` of `V` is a section along `π`, and covariant differentiation
-along `π` (`CovariantDerivative.alongMap`) turns it, at each point `w` of the total space, into a
-linear map `T_w V → V_(π w)`. This map is the connector `K` of `∇`
-(`IsCovariantDerivativeOn.connector`): both are the covariant derivative on derivatives of
-sections and the identity on vertical vectors, and these two properties characterize the connector
-(`IsCovariantDerivativeOn.eq_connector_iff`).
+Let $`\nabla` be a covariant derivative on a vector bundle $`V \to M` of finite rank, with
+projection $`\pi`. The tautological section $`w \mapsto w` of $`V` is a section along $`\pi`, and
+covariant differentiation along $`\pi` ({name}`CovariantDerivative.alongMap`) turns it, at each
+point $`w` of the total space, into a linear map $`T_w V \to V_{\pi w}`. This map is the connector
+$`K` of $`\nabla` ({name}`IsCovariantDerivativeOn.connector`): both are the covariant derivative on
+derivatives of sections and the identity on vertical vectors, and these two properties characterize
+the connector ({name}`IsCovariantDerivativeOn.eq_connector_iff`).
 
 Through this identity the regularity of covariant differentiation along maps
-(`CovariantDerivative.contMDiffAt_alongMap_apply_of_contMDiffAt`) gives the regularity of the
-connector of a `C^n` connection: it sends vector fields on the total space `C^n` at a point to
-sections of `V` along `π` `C^n` there, and it is a `C^n` section of `Hom(T V, π^* V)` over the
-total space.
+({name}`CovariantDerivative.contMDiffAt_alongMap_apply_of_contMDiffAt`) gives the regularity of the
+connector of a $`C^n` connection: it sends vector fields on the total space $`C^n` at a point to
+sections of $`V` along $`\pi` $`C^n` there, and it is a $`C^n` section of
+$`\operatorname{Hom}(T V, \pi^* V)` over the total space.
 
 ## Main results
 
-* `CovariantDerivative.alongMap_proj_snd_eq_connector`: the connector is covariant differentiation
-  of the tautological section along the projection.
-* `CovariantDerivative.contMDiffAt_connector_apply`: the connector of a `C^n` connection applied
-  to a `C^n` vector field is `C^n`.
-* `CovariantDerivative.contMDiff_connector`: the connector of a `C^n` connection is a `C^n`
-  section of `Hom(T V, π^* V)`.
+* {forward}`CovariantDerivative.alongMap_proj_snd_eq_connector`: the connector is covariant
+  differentiation of the tautological section along the projection.
+* {forward}`CovariantDerivative.contMDiffAt_connector_apply`: the connector of a $`C^n` connection
+  applied to a $`C^n` vector field is $`C^n`.
+* {forward}`CovariantDerivative.contMDiff_connector`: the connector of a $`C^n` connection is a
+  $`C^n` section of $`\operatorname{Hom}(T V, \pi^* V)`.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §11.11 (the connector of a linear connection).
 -/
 
@@ -71,9 +74,10 @@ section
 
 variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I]
 
-/-- **The connector is covariant differentiation of the tautological section.** Differentiating
-the tautological section `w ↦ w` of `V`, a section along the bundle projection `π : V → M`, gives
-at each point `w` of the total space the connector `K : T_w V → V_(π w)` of the connection. -/
+/-- *The connector is covariant differentiation of the tautological section.* Differentiating the
+tautological section $`w \mapsto w` of {lean}`V`, a section along the bundle projection
+$`\pi : V \to M`, gives at each point {lean}`w` of the total space the connector
+$`K : T_w V \to V_{\pi w}` of the connection. -/
 theorem alongMap_proj_snd_eq_connector (w : TotalSpace F V) :
     cov.alongMap (I.prod 𝓘(ℝ, F)) (TotalSpace.proj : TotalSpace F V → M) (fun w ↦ w.snd) w =
       (cov.isCovariantDerivativeOn (s := univ)).connector w := by
@@ -132,9 +136,10 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E] [T2Space M] {n : ℕ∞�
   [ContMDiffVectorBundle 1 F V I] [ContMDiffVectorBundle (n + 1) F V I]
   [ContMDiffCovariantDerivative cov n]
 
-/-- **The connector of a `C^n` connection is `C^n` on `C^n` vector fields.** For a vector field
-`Y` on the total space of a `C^(n + 1)` bundle `V`, `C^n` at `w₀`, the section `w ↦ K (Y w)` of `V`
-along the projection is `C^n` at `w₀`, for the connector `K` of a `C^n` connection. -/
+/-- *The connector of a $`C^n` connection is $`C^n` on $`C^n` vector fields.* For a vector field
+{lean}`Y` on the total space of a $`C^{n + 1}` bundle {lean}`V`, $`C^n` at {lean}`w₀`, the section
+$`w \mapsto K(Y(w))` of {lean}`V` along the projection is $`C^n` at {lean}`w₀`, for the connector
+$`K` of a $`C^n` connection. -/
 theorem contMDiffAt_connector_apply
     {Y : Π w : TotalSpace F V, TangentSpace (I.prod 𝓘(ℝ, F)) w} {w₀ : TotalSpace F V}
     (hY : ContMDiffAt (I.prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, F)).tangent n
@@ -147,9 +152,9 @@ theorem contMDiffAt_connector_apply
   exact cov.contMDiffAt_alongMap_apply_of_contMDiffAt (contMDiff_proj V w₀) contMDiffAt_id hY
 
 omit [ContMDiffVectorBundle (n + 1) F V I] in
-/-- **The connector of a `C^n` connection is `C^n`.** On a smooth bundle `V`, the connector
-`K : T_w V → V_(π w)` of a `C^n` connection is a `C^n` section over the total space of the bundle
-`Hom(T V, π^* V)`. -/
+/-- *The connector of a $`C^n` connection is $`C^n`.* On a smooth bundle {lean}`V`, the connector
+$`K : T_w V \to V_{\pi w}` of a $`C^n` connection is a $`C^n` section over the total space of the
+bundle $`\operatorname{Hom}(T V, \pi^* V)`. -/
 theorem contMDiff_connector [ContMDiffVectorBundle ∞ F V I] :
     ContMDiff (I.prod 𝓘(ℝ, F)) ((I.prod 𝓘(ℝ, F)).prod 𝓘(ℝ, E × F →L[ℝ] F)) n
       (fun w ↦ TotalSpace.mk' (E × F →L[ℝ] F)

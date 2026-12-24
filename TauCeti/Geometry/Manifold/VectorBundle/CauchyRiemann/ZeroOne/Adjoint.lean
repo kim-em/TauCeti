@@ -14,94 +14,101 @@ import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Smooth
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of a real Cauchy–Riemann operator in a chart
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle. Fix a finite bundle atlas
-`A`, a smooth conformal metric on `TM` and a real metric on `V`. Let `D` be a real Cauchy–Riemann
-operator for a smooth almost complex structure `j` on `M`. Write `D*` for the operator built
-from `D` and an auxiliary smooth connection
-(`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint`).
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle. Fix a finite bundle atlas $`A`,
+a smooth conformal metric on $`TM` and a real metric on $`V`. Let $`D` be a real Cauchy–Riemann
+operator for a smooth almost complex structure $`j` on $`M`. Write $`D^*` for the operator built
+from $`D` and an auxiliary smooth connection
+({name}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint`).
 
-The type of a `(0,1)`-form `η` here refers to the complex structure of the atlas. When `D` is
+The type of a $`(0,1)`-form $`\eta` here refers to the complex structure of the atlas. When $`D` is
 smooth and uses that same complex structure, the fibre metric is smooth and Hermitian, and the
-connection preserves it, `D*` is the formal adjoint of `D` on smooth `(0,1)`-forms. The chart
-formula itself allows any `j` and needs no compatibility of the fibre metric with the
+connection preserves it, $`D^*` is the formal adjoint of $`D` on smooth $`(0,1)`-forms. The chart
+formula itself allows any $`j` and needs no compatibility of the fibre metric with the
 connection or complex structure.
 
-In chart `i`, the reading of `η` is a complex antilinear map, so it is determined by the field
-`r = ηᵢ(·)(1) : ℂ → F` of its values at `1`. The chart formula
-(`TauCeti.FiniteBundleAtlas.coord_formalAdjoint_eq`) expresses `D*` as a first-order operator
+In chart $`i`, the reading of $`\eta` is a complex antilinear map, so it is determined by the field
+$`r = \eta_i(\cdot)(1) : \mathbb{C} \to F` of its values at $`1`. The chart formula
+({forward}`TauCeti.FiniteBundleAtlas.coord_formalAdjoint_eq`) expresses $`D^*` as a first-order
+operator
 
-`(D* η)ᵢ = Kᵢ r - λᵢ⁻¹ (∂ₛ r - i ∂ₜ r)`.
+$`(D^* \eta)_i = K_i r - \lambda_i^{-1} (\partial_s r - i \partial_t r)`.
 
-Here `λᵢ` is the squared length of the tangent vector read as `1`
-(`TauCeti.FiniteBundleAtlas.chartConformalFactor`). The zeroth-order coefficient `Kᵢ`
-(`TauCeti.FiniteBundleAtlas.chartZeroOneZeroOrder`) reads `D*` on the chart frame of
-`(0,1)`-forms (`TauCeti.FiniteBundleAtlas.zeroOneFrame`). This is the chart form
-McDuff–Salamon use to put `D*` in the form of a Cauchy–Riemann operator of `∂`-type.
+Here $`\lambda_i` is the squared length of the tangent vector read as $`1`
+({forward}`TauCeti.FiniteBundleAtlas.chartConformalFactor`). The zeroth-order coefficient $`K_i`
+({forward}`TauCeti.FiniteBundleAtlas.chartZeroOneZeroOrder`) reads $`D^*` on the chart frame of
+$`(0,1)`-forms ({forward}`TauCeti.FiniteBundleAtlas.zeroOneFrame`). This is the chart form
+McDuff–Salamon use to put $`D^*` in the form of a Cauchy–Riemann operator of $`\partial`-type.
 
-The coefficients have the following regularity on real surfaces modeled on `ℂ`.
+The coefficients have the following regularity on real surfaces modeled on $`\mathbb{C}`.
 
-* For a `C^n` fibre metric, `Kᵢ` is `C^n` on the chart overlap above any open set where `D` is
-  `C^m` with `n ≤ m ≤ ∞`. This uses a smooth surface, tangent metric and connection. The
+* For a $`C^n` fibre metric, $`K_i` is $`C^n` on the chart overlap above any open set where $`D` is
+  $`C^m` with $`n \le m \le \infty`. This uses a smooth surface, tangent metric and connection. The
   overlap consists of points in the chart target whose inverse images lie in the base set of
   the one-form trivialization. It contains a neighbourhood of the closure of the chart image.
-* The factor `λᵢ` is positive on the chart target for any tangent metric on a `C¹` surface.
-  For a `C^n` tangent metric on a `C^(n+1)` surface it is `C^n` there.
-* The chart frame itself only needs a `C¹` surface and a real vector bundle with complex
-  model fibre. Its interpretation as a frame of `(0,1)`-forms uses the complex structures of
+* The factor $`\lambda_i` is positive on the chart target for any tangent metric on a $`C^1`
+  surface. For a $`C^n` tangent metric on a $`C^{n+1}` surface it is $`C^n` there.
+* The chart frame itself only needs a $`C^1` surface and a real vector bundle with complex
+  model fibre. Its interpretation as a frame of $`(0,1)`-forms uses the complex structures of
   the atlas and bundle.
 
-The proof writes `η` near the point as `∑ₖ rₖ eₖ` in the chart frame (`rₖ` the coordinates of `r`)
-and applies the Leibniz rule `D* (f e) = f D* e - e (grad f)`
-(`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_smul`). Pairing the gradient with the
-coordinate directions `1` and `i` in the conformal metric gives its two components. Applying
-the antilinear frame form `eₖ` then gives `λᵢ⁻¹ (∂ₛ rₖ - i ∂ₜ rₖ) bₖ`. This calculation only
-needs orthogonality on the tangent space at the point, antilinearity of `η` nearby, and
-differentiability of `r` at the chart point.
+The proof writes $`\eta` near the point as $`\sum_k r_k e_k` in the chart frame ($`r_k` the
+coordinates of $`r`) and applies the Leibniz rule
+$`D^*(f(e)) = f(D^*, e) - e(\operatorname{grad}(f))`
+({name}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_smul`). Pairing the gradient with the
+coordinate directions $`1` and $`i` in the conformal metric gives its two components. Applying the
+antilinear frame form $`e_k` then gives $`\lambda_i^{-1} (\partial_s r_k - i \partial_t r_k) b_k`.
+This calculation only needs orthogonality on the tangent space at the point, antilinearity of
+$`\eta` nearby, and differentiability of $`r` at the chart point.
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.zeroOneFrame`: the chart frame of `(0,1)`-forms.
-* `TauCeti.FiniteBundleAtlas.chartZeroOneZeroOrder`: the zeroth-order term in chart `i` of an
-  operator from one-forms to sections, read on the chart frame of `(0,1)`-forms.
-* `TauCeti.FiniteBundleAtlas.chartConformalFactor`: the conformal factor of the metric in chart `i`.
+* {forward}`TauCeti.FiniteBundleAtlas.zeroOneFrame`: the chart frame of $`(0,1)`-forms.
+* {forward}`TauCeti.FiniteBundleAtlas.chartZeroOneZeroOrder`: the zeroth-order term in chart $`i` of
+  an operator from one-forms to sections, read on the chart frame of $`(0,1)`-forms.
+* {forward}`TauCeti.FiniteBundleAtlas.chartConformalFactor`: the conformal factor of the metric in
+  chart $`i`.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.coord_formalAdjoint_eq`: the chart form of `D*`.
-* `TauCeti.FiniteBundleAtlas.fderiv_coord_apply_one_sub_I_smul_eq_of_formalAdjoint_eq_zero`: the
-  equation `∂ₛ r - i ∂ₜ r = λᵢ Kᵢ r` in a chart.
-* `TauCeti.FiniteBundleAtlas.`
-  `norm_complexLinearPartL_fderiv_coord_apply_one_le_of_formalAdjoint_eq_zero`: the equation as the
-  inequality `‖∂r‖ ≤ (λᵢ ‖Kᵢ‖ / 2) ‖r‖`.
-* `TauCeti.FiniteBundleAtlas.eq_sum_smul_zeroOneFrame`,
-  `TauCeti.FiniteBundleAtlas.formalAdjoint_eq_sum_zeroOneFrame`: a `(0,1)`-form in the chart
-  frame, and the Leibniz expansion of `D*` in it.
-* `TauCeti.FiniteBundleAtlas.continuousLinearMapAt_zeroOneFrame_mgradient`: the gradient term
-  in a chart.
-* `TauCeti.FiniteBundleAtlas.zeroOneFrame_ne_zero`,
-  `TauCeti.FiniteBundleAtlas.isSubbundleFrameOn_zeroOneFrame`: each frame form is nonzero on
-  the base set of the one-form trivialization. For a line bundle it spans the `(0,1)`-forms
+* {forward}`TauCeti.FiniteBundleAtlas.coord_formalAdjoint_eq`: the chart form of $`D^*`.
+* {forward}`TauCeti.FiniteBundleAtlas.fderiv_coord_apply_one_sub_I_smul_eq_of_formalAdjoint_eq_zero`:
+  the equation $`\partial_s r - i \partial_t r = \lambda_i K_i r` in a chart.
+* {name}`TauCeti.FiniteBundleAtlas`
+  {forward (full := TauCeti.FiniteBundleAtlas.norm_complexLinearPartL_fderiv_coord_apply_one_le_of_formalAdjoint_eq_zero)}`norm_complexLinearPartL_fderiv_coord_apply_one_le_of_formalAdjoint_eq_zero`:
+  the equation as the inequality $`\|\partial r\| \le (\lambda_i \|K_i\| / 2) \|r\|`.
+* {forward}`TauCeti.FiniteBundleAtlas.eq_sum_smul_zeroOneFrame`,
+  {forward}`TauCeti.FiniteBundleAtlas.formalAdjoint_eq_sum_zeroOneFrame`: a $`(0,1)`-form in the
+  chart frame, and the Leibniz expansion of $`D^*` in it.
+* {forward}`TauCeti.FiniteBundleAtlas.continuousLinearMapAt_zeroOneFrame_mgradient`: the gradient
+  term in a chart.
+* {forward}`TauCeti.FiniteBundleAtlas.zeroOneFrame_ne_zero`,
+  {forward}`TauCeti.FiniteBundleAtlas.isSubbundleFrameOn_zeroOneFrame`: each frame form is nonzero
+  on the base set of the one-form trivialization. For a line bundle it spans the $`(0,1)`-forms
   there.
-* `TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_antilinearOfOneL`: a `(0,1)`-form reads as the
-  antilinear map with its value at `1`, so it vanishes exactly where that value does
-  (`TauCeti.FiniteBundleAtlas.coord_tangentHom_apply_one_eq_zero_iff`).
-* `TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOneZeroOrder` and
-  `TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOneZeroOrder_of_univ`: `Kᵢ` is `C^n` for a
-  `C^n` fibre metric and a `C^m` operator with `n ≤ m ≤ ∞`, locally or on the full chart overlap.
-* `TauCeti.FiniteBundleAtlas.contDiffOn_chartConformalFactor` and
-  `TauCeti.FiniteBundleAtlas.chartConformalFactor_pos`: the conformal factor is positive
-  and is `C^n` for a `C^n` tangent metric.
-* `TauCeti.FiniteBundleAtlas.inner_eq_chartConformalFactor_mul`: when the complex structure
-  of the atlas is orthogonal, the metric reads as `λᵢ |dz|²`.
+* {forward}`TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_antilinearOfOneL`: a $`(0,1)`-form reads
+  as the antilinear map with its value at $`1`, so it vanishes exactly where that value does
+  ({forward}`TauCeti.FiniteBundleAtlas.coord_tangentHom_apply_one_eq_zero_iff`).
+* {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOneZeroOrder` and
+  {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOneZeroOrder_of_univ`: $`K_i` is $`C^n`
+  for a $`C^n` fibre metric and a $`C^m` operator with $`n \le m \le \infty`, locally or on the full
+  chart overlap.
+* {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_chartConformalFactor` and
+  {forward}`TauCeti.FiniteBundleAtlas.chartConformalFactor_pos`: the conformal factor is positive
+  and is $`C^n` for a $`C^n` tangent metric.
+* {forward}`TauCeti.FiniteBundleAtlas.inner_eq_chartConformalFactor_mul`: when the complex structure
+  of the atlas is orthogonal, the metric reads as $`\lambda_i |dz|^2`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, the formal adjoint after Lemma C.1.9.
 -/
 
@@ -143,9 +150,10 @@ private theorem symm_mem_tangent_baseSet {z : ℂ} (hz : z ∈ (A.chart i).targe
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x)]
 
-/-- **The conformal factor of the metric in chart `i`.** At `z`, the squared length of the tangent
-vector at the point read at `z` that the tangent trivialization at the centre of chart `i` reads as
-`1`. For a metric for which `i` is orthogonal, the metric reads in chart `i` as `λᵢ z |dz|²`. -/
+/-- *The conformal factor of the metric in chart {lean}`i`.* At {lean}`z`, the squared length of the
+tangent vector at the point read at {lean}`z` that the tangent trivialization at the centre of chart
+{lean}`i` reads as $`1`. For a metric for which {lean}`i` is orthogonal, the metric reads in chart
+{lean}`i` as $`\lambda_i(z) |dz|^2`. -/
 def chartConformalFactor (z : ℂ) : ℝ :=
   ‖(trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) (A.center i)).symmL ℝ ((A.chart i).symm z) 1‖ ^ 2
 
@@ -155,7 +163,7 @@ theorem chartConformalFactor_def (z : ℂ) :
         1‖ ^ 2 := by
   rw [chartConformalFactor]
 
-/-- The conformal factor is positive on the target of chart `i`. -/
+/-- The conformal factor is positive on the target of chart {lean}`i`. -/
 theorem chartConformalFactor_pos {z : ℂ} (hz : z ∈ (A.chart i).target) :
     0 < A.chartConformalFactor i z := by
   have hb := A.symm_mem_tangent_baseSet i hz
@@ -166,8 +174,8 @@ end RealSurface
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x)]
 
-/-- On a real `C^(n+1)` surface with a `C^n` tangent metric, the conformal factor is `C^n`
-on the target of chart `i`. -/
+/-- On a real $`C^{n+1}` surface with a $`C^n` tangent metric, the conformal factor is $`C^n`
+on the target of chart {lean}`i`. -/
 theorem contDiffOn_chartConformalFactor {n : ℕ∞ω} [IsManifold 𝓘(ℝ, ℂ) (n + 1) M] :
     haveI : IsManifold 𝓘(ℝ, ℂ) 1 M := .of_le (n := n + 1) le_add_self
     ∀ [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ) n ℂ (fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x)],
@@ -187,9 +195,11 @@ theorem contDiffOn_chartConformalFactor {n : ℕ∞ω} [IsManifold 𝓘(ℝ, ℂ
 
 variable [IsManifold 𝓘(ℂ) ∞ M]
 
-/-- **The metric is conformal in a chart.** If the almost complex structure is orthogonal at the
-point read at `z` in the chart target, the metric there is `λᵢ z` times the flat metric of the
-readings in the tangent trivialization at the centre of chart `i`: it reads as `λᵢ z |dz|²`. -/
+/-- *The metric is conformal in a chart.* If the almost complex structure is orthogonal at the point
+read at {lean}`z` in the chart target, the metric there is $`\lambda_i(z)` times the flat metric of
+the readings in the tangent trivialization at the centre of chart {lean}`i`: it reads as
+$`\lambda_i(z) |dz|^2`.
+-/
 theorem inner_eq_chartConformalFactor_mul {z : ℂ} (hz : z ∈ (A.chart i).target)
     (hJ : ∀ u v : TangentSpace 𝓘(ℝ, ℂ) ((A.chart i).symm z),
       ⟪ofComplexManifold ℂ M _ u, ofComplexManifold ℂ M _ v⟫ = ⟪u, v⟫)
@@ -245,9 +255,10 @@ section RealSurface
 
 variable [IsManifold 𝓘(ℝ, ℂ) 1 M]
 
-/-- **The chart frame from antilinear maps on the model plane.** The reading in the
-trivialization of one-forms of chart `i` is the antilinear map `w ↦ conj w • bₖ`, where `bₖ` is
-the `k`th vector of `Module.finBasis ℝ F`. The frame vanishes off the base set. -/
+/-- *The chart frame from antilinear maps on the model plane.* The reading in the trivialization of
+one-forms of chart {lean}`i` is the antilinear map $`w \mapsto \operatorname{conj}(w) \cdot b_k`,
+where $`b_k` is the {lean}`k`th vector of {lean}`Module.finBasis ℝ F`. The frame vanishes off the
+base set. -/
 def zeroOneFrame (k : Fin (finrank ℝ F)) : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x :=
   fun x ↦ (A.tangentHom.triv i).symmL ℝ x (antilinearOfOneL F (finBasis ℝ F k))
 
@@ -264,7 +275,7 @@ theorem zeroOneFrame_def (k : Fin (finrank ℝ F)) (x : M) :
   rw [zeroOneFrame_def, Trivialization.symmL_apply_of_notMem _ h]
 
 /-- On the base set of the trivialization of one-forms, the chart frame reads as the
-antilinear map with value `bₖ` at `1`. -/
+antilinear map with value $`b_k` at $`1`. -/
 @[simp] theorem coord_zeroOneFrame (k : Fin (finrank ℝ F)) {y : ℂ}
     (hy : (A.chart i).symm y ∈ (A.chart i).source ∧ (A.chart i).symm y ∈ (A.triv i).baseSet) :
     A.tangentHom.coord i (A.zeroOneFrame i k) y = antilinearOfOneL F (finBasis ℝ F k) :=
@@ -279,10 +290,11 @@ antilinear map with value `bₖ` at `1`. -/
   exact (map_ne_zero_iff _ ContinuousLinearMap.antilinearOfOneL_injective).2
     ((finBasis ℝ F).ne_zero k)
 
-/-- **The zeroth-order term of an operator on one-forms in chart `i`.** For an operator `P` from
-`V`-valued one-forms to sections of `V`, the map sending `v = ∑ₖ vᵏ bₖ` to `∑ₖ vᵏ • (P eₖ)ᵢ z`,
-where `eₖ` is the chart frame (`TauCeti.FiniteBundleAtlas.zeroOneFrame`) and
-`(P eₖ)ᵢ` the reading of `P eₖ` in chart `i`. -/
+/-- *The zeroth-order term of an operator on one-forms in chart {lean}`i`.* For an operator
+{lean}`P` from {lean}`V`-valued one-forms to sections of {lean}`V`, the map sending
+$`v = \sum_k v^k b_k` to $`\sum_k v^k \cdot (P e_k)_i(z)`, where $`e_k` is the chart frame
+({name}`TauCeti.FiniteBundleAtlas.zeroOneFrame`) and $`(P e_k)_i` the reading of $`P e_k` in chart
+{lean}`i`. -/
 def chartZeroOneZeroOrder (P : (Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x) → Π x : M, V x)
     (z : ℂ) : F →L[ℝ] F :=
   (finBasis ℝ F).constrL fun k ↦ A.coord i (P (A.zeroOneFrame i k)) z
@@ -295,7 +307,7 @@ theorem chartZeroOneZeroOrder_apply
 
 end RealSurface
 
-/-- For a `C^n` real bundle, over a real `C^(n+1)` surface, the chart frame is `C^n` on the
+/-- For a $`C^n` real bundle, over a real $`C^{n+1}` surface, the chart frame is $`C^n` on the
 base set of the trivialization of one-forms. -/
 theorem contMDiffOn_zeroOneFrame {n : ℕ∞ω} [IsManifold 𝓘(ℝ, ℂ) (n + 1) M]
     [ContMDiffVectorBundle n F V 𝓘(ℝ, ℂ)] (k : Fin (finrank ℝ F)) :
@@ -315,10 +327,10 @@ theorem contMDiffOn_zeroOneFrame {n : ℕ∞ω} [IsManifold 𝓘(ℝ, ℂ) (n + 
 
 variable [IsManifold 𝓘(ℂ) ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x)]
 
-/-- **The gradient term in a chart.** If the complex structure is orthogonal at the point
-read at `y`, then the frame form `eₖ` on the gradient of `g` pulled back through the chart
-reads as `λᵢ⁻¹ (∂ₛ g • bₖ - ∂ₜ g • i • bₖ)`. Both sides vanish when `g` is not differentiable
-at `y`. -/
+/-- *The gradient term in a chart.* If the complex structure is orthogonal at the point read at
+{lean}`y`, then the frame form $`e_k` on the gradient of {lean}`g` pulled back through the chart
+reads as $`\lambda_i^{-1} (\partial_s g \cdot b_k - \partial_t g \cdot i \cdot b_k)`. Both sides
+vanish when {lean}`g` is not differentiable at {lean}`y`. -/
 theorem continuousLinearMapAt_zeroOneFrame_mgradient {y : ℂ}
     (hy : y ∈ (A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.tangentHom.triv i).baseSet)
     (hJ : ∀ u v : TangentSpace 𝓘(ℝ, ℂ) ((A.chart i).symm y),
@@ -390,9 +402,9 @@ variable [IsManifold 𝓘(ℝ, ℂ) ∞ M] [FiniteDimensional ℝ F]
   {m n : ℕ∞ω} [ENat.LEInfty m] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ) n F V]
   [_root_.CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
 
-/-- **Regularity of the zeroth-order term of `D*`.** For a smooth connection and tangent metric
-and a `C^n` fibre metric, the coefficient is `C^n` on the part of the chart overlap lying over any
-open set `u` where the operator is `C^m` with `n ≤ m ≤ ∞`. -/
+/-- *Regularity of the zeroth-order term of $`D^*`.* For a smooth connection and tangent metric
+and a $`C^n` fibre metric, the coefficient is $`C^n` on the part of the chart overlap lying over any
+open set {lean}`u` where the operator is $`C^m` with $`n \le m \le \infty`. -/
 theorem contDiffOn_chartZeroOneZeroOrder {u : Set M} (hu : IsOpen u)
     (hDs : ContMDiffCovariantDerivativeOn F m D u) (hn : n ≤ m) :
     ContDiffOn ℝ n (A.chartZeroOneZeroOrder i (hD.formalAdjoint cov))
@@ -411,8 +423,8 @@ theorem contDiffOn_chartZeroOneZeroOrder {u : Set M} (hu : IsOpen u)
   exact (hc.contDiffOn_comp_symm_of_mem_maximalAtlas
     (IsManifold.chart_mem_maximalAtlas (A.center i))).congr fun z _ ↦ A.coord_def i _ z
 
-/-- For a globally `C^m` operator and a `C^n` fibre metric with `n ≤ m ≤ ∞`, the zeroth-order
-coefficient of `D*` is `C^n` on the full chart overlap. -/
+/-- For a globally $`C^m` operator and a $`C^n` fibre metric with $`n \le m \le \infty`, the
+zeroth-order coefficient of $`D^*` is $`C^n` on the full chart overlap. -/
 theorem contDiffOn_chartZeroOneZeroOrder_of_univ (hDs : ContMDiffCovariantDerivativeOn F m D univ)
     (hn : n ≤ m) :
     ContDiffOn ℝ n (A.chartZeroOneZeroOrder i (hD.formalAdjoint cov))
@@ -425,8 +437,8 @@ end Coefficient
 
 variable [IsManifold 𝓘(ℂ) ∞ M]
 
-/-- At the points read from the base set of the trivialization of one-forms, a `(0,1)`-form reads
-as the antilinear map with its value at `1`. -/
+/-- At the points read from the base set of the trivialization of one-forms, a $`(0,1)`-form reads
+as the antilinear map with its value at $`1`. -/
 theorem coord_tangentHom_eq_antilinearOfOneL {θ : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     {y : ℂ} (hy : (A.chart i).symm y ∈ (A.tangentHom.triv i).baseSet)
     (hθ : (ofComplexManifold ℂ M).IsZeroOneForm (θ ((A.chart i).symm y))) :
@@ -438,8 +450,8 @@ theorem coord_tangentHom_eq_antilinearOfOneL {θ : Π x : M, TangentSpace 𝓘(�
   exact (isZeroOneForm_iff_inCoordinates (x₀ := A.center i) (y₀ := A.center i)
     (inTangentCoordinates_ofComplexManifold hy'.1) hy'.2).1 hθ v
 
-/-- Over the base set of the trivialization of one-forms, a `(0,1)`-form vanishes at `x` exactly
-when its reading at `1` vanishes at the chart point. -/
+/-- Over the base set of the trivialization of one-forms, a $`(0,1)`-form vanishes at {lean}`x`
+exactly when its reading at $`1` vanishes at the chart point. -/
 theorem coord_tangentHom_apply_one_eq_zero_iff
     {θ : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x} {x : M}
     (hθ : (ofComplexManifold ℂ M).IsZeroOneForm (θ x)) (hx : x ∈ (A.tangentHom.triv i).baseSet) :
@@ -453,7 +465,7 @@ theorem coord_tangentHom_apply_one_eq_zero_iff
 
 variable [FiniteDimensional ℝ F]
 
-/-- The chart frame of `(0,1)`-forms consists of `(0,1)`-forms. -/
+/-- The chart frame of $`(0,1)`-forms consists of $`(0,1)`-forms. -/
 @[simp] theorem isZeroOneForm_zeroOneFrame (k : Fin (finrank ℝ F)) (x : M) :
     (ofComplexManifold ℂ M).IsZeroOneForm (A.zeroOneFrame i k x) := by
   by_cases hx : x ∈ (A.chart i).source ∧ x ∈ (A.triv i).baseSet
@@ -468,9 +480,10 @@ variable [FiniteDimensional ℝ F]
   rw [← hc]
   exact ContinuousLinearMap.antilinearOfOneL_apply_I_smul _ v
 
-/-- **A chart frame form spans the `(0,1)`-forms of a line bundle.** If `V` has complex rank one,
-any single chart frame form `zeroOneFrame A i k` is a local frame, on the base set of the
-trivialization of one-forms, of the bundle of `(0,1)`-forms with values in `V`. -/
+/-- *A chart frame form spans the $`(0,1)`-forms of a line bundle.* If {lean}`V` has complex rank
+one, any single chart frame form {name}`TauCeti.FiniteBundleAtlas.zeroOneFrame` of $`A`, $`i` and
+$`k` is a local frame, on the base set of the trivialization of one-forms, of the bundle of
+$`(0,1)`-forms with values in {lean}`V`. -/
 theorem isSubbundleFrameOn_zeroOneFrame [∀ x, ContinuousSMul ℂ (V x)]
     (hF : finrank ℂ F = 1) {ι : Type*} [Unique ι]
     (k : Fin (finrank ℝ F)) :
@@ -494,10 +507,10 @@ theorem isSubbundleFrameOn_zeroOneFrame [∀ x, ContinuousSMul ℂ (V x)]
     exact (eq_span_singleton_of_mem_of_finrank_eq_one hdim hmem
       (A.zeroOneFrame_ne_zero i k (A.mem_tangentHom_triv_baseSet_iff.1 hx))).symm
 
-/-- **A `(0,1)`-form in the chart frame.** At a point of the base set of the trivialization of
-one-forms where `θ` is a `(0,1)`-form, `θ` is `∑ₖ rₖ eₖ`, where `eₖ` is the chart frame of
-`(0,1)`-forms and `rₖ` are the coordinates, in the basis `Module.finBasis ℝ F`, of the value at `1`
-of the reading of `θ` at the chart point. -/
+/-- *A $`(0,1)`-form in the chart frame.* At a point of the base set of the trivialization of
+one-forms where {lean}`θ` is a $`(0,1)`-form, {lean}`θ` is $`\sum_k r_k e_k`, where $`e_k` is the
+chart frame of $`(0,1)`-forms and $`r_k` are the coordinates, in the basis
+{lean}`Module.finBasis ℝ F`, of the value at $`1` of the reading of {lean}`θ` at the chart point. -/
 theorem eq_sum_smul_zeroOneFrame {θ : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x} {x : M}
     (hθ : (ofComplexManifold ℂ M).IsZeroOneForm (θ x)) (hx : x ∈ (A.tangentHom.triv i).baseSet) :
     θ x = (∑ k, (fun x' ↦ (finBasis ℝ F).coord k (A.tangentHom.coord i θ (A.chart i x') 1)) •
@@ -523,10 +536,10 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x)] [Riema
   {j : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ) M} (hD : IsRealCauchyRiemannOperator F j D)
   (cov : _root_.CovariantDerivative 𝓘(ℝ, ℂ) F V)
 
-/-- **Leibniz expansion of `D*` in the chart frame.** Over the base set of the trivialization of
-one-forms, suppose that `η` is locally a `(0,1)`-form and its reading at `1` is differentiable at
-the chart point. Writing `rₖ` for its coordinates in the chart frame `eₖ`, we have
-`D* η = ∑ₖ (rₖ D* eₖ - eₖ (grad rₖ))`. -/
+/-- *Leibniz expansion of $`D^*` in the chart frame.* Over the base set of the trivialization of
+one-forms, suppose that {lean}`η` is locally a $`(0,1)`-form and its reading at $`1` is
+differentiable at the chart point. Writing $`r_k` for its coordinates in the chart frame $`e_k`, we
+have $`D^* \eta = \sum_k (r_k D^* e_k - e_k(\operatorname{grad}(r_k)))`. -/
 theorem formalAdjoint_eq_sum_zeroOneFrame {η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     {x : M} (hx : x ∈ (A.tangentHom.triv i).baseSet)
     (hη01 : ∀ᶠ x' in 𝓝 x, (ofComplexManifold ℂ M).IsZeroOneForm (η x'))
@@ -557,15 +570,16 @@ theorem formalAdjoint_eq_sum_zeroOneFrame {η : Π x : M, TangentSpace 𝓘(ℝ,
     hD.formalAdjoint_sum cov _ fun k _ ↦ hRE k]
   exact Finset.sum_congr rfl fun k _ ↦ hD.formalAdjoint_smul cov (hR k) (hE k)
 
-/-- **The formal adjoint in a chart** (McDuff–Salamon, Appendix C.1, `D*` as an operator of
-`∂`-type). Suppose the complex structure of the atlas is orthogonal at the point read at `y`,
-`η` is antilinear for that structure nearby and `r z = ηᵢ(z)(1)` is differentiable at `y`. Then
+/-- *The formal adjoint in a chart* (McDuff–Salamon, Appendix C.1, $`D^*` as an operator of
+$`\partial`-type). Suppose the complex structure of the atlas is orthogonal at the point read at
+{lean}`y`, {lean}`η` is antilinear for that structure nearby and $`r z = \eta_i(z)(1)` is
+differentiable at {lean}`y`. Then
 
-`(D* η)ᵢ(y) = Kᵢ(y) (r y) - λᵢ(y)⁻¹ (∂ₛ r(y) - i ∂ₜ r(y))`,
+$`(D^* \eta)_i(y) = K_i(y)(r(y)) - \lambda_i(y)^{-1} (\partial_s r(y) - i \partial_t r(y))`,
 
-where `Kᵢ` is the zeroth-order term of `D*` in chart `i`
-(`TauCeti.FiniteBundleAtlas.chartZeroOneZeroOrder`) and `λᵢ` the conformal factor of the metric
-(`TauCeti.FiniteBundleAtlas.chartConformalFactor`). -/
+where $`K_i` is the zeroth-order term of $`D^*` in chart {lean}`i`
+({name}`TauCeti.FiniteBundleAtlas.chartZeroOneZeroOrder`) and $`\lambda_i` the conformal factor of
+the metric ({name}`TauCeti.FiniteBundleAtlas.chartConformalFactor`). -/
 theorem coord_formalAdjoint_eq
     {η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x} {y : ℂ}
     (hy : y ∈ (A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.tangentHom.triv i).baseSet)
@@ -617,15 +631,16 @@ theorem coord_formalAdjoint_eq
 
 variable {η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
 
-/-- **The adjoint equation in a chart.** Suppose the complex structure of the atlas is
-orthogonal at the point read at `y`, the form `η` is antilinear for that structure nearby and
-`D* η = 0` at the point. If the reading `r z = ηᵢ(z)(1)` is differentiable at `y`, then
+/-- *The adjoint equation in a chart.* Suppose the complex structure of the atlas is orthogonal at
+the point read at {lean}`y`, the form {lean}`η` is antilinear for that structure nearby and
+$`D^* \eta = 0` at the point. If the reading $`r z = \eta_i(z)(1)` is differentiable at {lean}`y`,
+then
 
-`∂ₛ r(y) - i ∂ₜ r(y) = λᵢ(y) Kᵢ(y) (r y)`,
+$`\partial_s r(y) - i \partial_t r(y) = \lambda_i(y) K_i(y)(r(y))`,
 
-where `λᵢ` is the conformal factor of the metric (`TauCeti.FiniteBundleAtlas.chartConformalFactor`)
-and `Kᵢ` the zeroth-order term of `D*` in chart `i`
-(`TauCeti.FiniteBundleAtlas.chartZeroOneZeroOrder`). -/
+where $`\lambda_i` is the conformal factor of the metric
+({name}`TauCeti.FiniteBundleAtlas.chartConformalFactor`) and $`K_i` the zeroth-order term of $`D^*`
+in chart {lean}`i` ({name}`TauCeti.FiniteBundleAtlas.chartZeroOneZeroOrder`). -/
 theorem fderiv_coord_apply_one_sub_I_smul_eq_of_formalAdjoint_eq_zero
     (i : Fin A.n) {y : ℂ}
     (hy : y ∈ (A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.tangentHom.triv i).baseSet)
@@ -643,15 +658,16 @@ theorem fderiv_coord_apply_one_sub_I_smul_eq_of_formalAdjoint_eq_zero
   rw [A.coord_eq_continuousLinearMapAt (i := i) hx, hη0, map_zero, eq_comm, sub_eq_zero] at h
   rw [h, smul_inv_smul₀ (A.chartConformalFactor_pos i hy.1).ne']
 
-/-- **The adjoint equation as a Cauchy–Riemann inequality for `∂`.** Suppose the complex
-structure of the atlas is orthogonal at the point read at `y`, the form `η` is antilinear for
-that structure nearby and `D* η = 0` at the point. The reading `r z = ηᵢ(z)(1)` satisfies
+/-- *The adjoint equation as a Cauchy–Riemann inequality for $`\partial`.* Suppose the complex
+structure of the atlas is orthogonal at the point read at {lean}`y`, the form {lean}`η` is
+antilinear for that structure nearby and $`D^* \eta = 0` at the point. The reading
+$`r z = \eta_i(z)(1)` satisfies
 
-`‖∂r(y)‖ ≤ (λᵢ(y) ‖Kᵢ(y)‖ / 2) ‖r y‖`,
+$`\|\partial r(y)\| \le (\lambda_i(y) \|K_i(y)\| / 2) \|r(y)\|`,
 
-where `∂r(y)` is the complex-linear part of the real derivative of `r`, `λᵢ` the conformal factor
-and `Kᵢ` the zeroth-order term of `D*` in chart `i`. This holds even when `r` is not differentiable
-at `y`, since the derivative then defaults to zero. -/
+where $`\partial r(y)` is the complex-linear part of the real derivative of $`r`, $`\lambda_i` the
+conformal factor and $`K_i` the zeroth-order term of $`D^*` in chart {lean}`i`. This holds even when
+$`r` is not differentiable at {lean}`y`, since the derivative then defaults to zero. -/
 theorem norm_complexLinearPartL_fderiv_coord_apply_one_le_of_formalAdjoint_eq_zero
     (i : Fin A.n) {y : ℂ}
     (hy : y ∈ (A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.tangentHom.triv i).baseSet)

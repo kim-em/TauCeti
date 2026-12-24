@@ -11,77 +11,79 @@ import TauCeti.Topology.Connected.Basic
 import TauCeti.Topology.DiscreteSubset
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
 import Mathlib.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique continuation for the formal adjoint of a real Cauchy–Riemann operator
 
-Let `M` be a complex curve without boundary, `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`
-(so `M` is compact and Hausdorff), a smooth conformal metric on `TM` and a continuous real metric
-on `V`. For a `C^n` real Cauchy–Riemann operator `D` on `V`, let `D*` be the operator built from
-`D` and a smooth connection (`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint`).
-We study `C¹` forms `η` of type `(0,1)` for the complex structure of the atlas. The operator `D`
-may use any smooth almost complex structure on the base, since this choice affects only the
-zeroth-order term of `D*`.
-When `D` uses the structure of the atlas and is smooth, the smooth `(0,1)`-forms `η` with `D* η = 0`
-for a smooth Hermitian metric and a metric connection
-(`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjoint`) represent the cokernel of `D`.
-The following unique continuation results hold for all `C¹` solutions with any smooth connection
-and a continuous fibre metric, even when `n = 0`.
+Let $`M` be a complex curve without boundary, $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas $`A`
+(so $`M` is compact and Hausdorff), a smooth conformal metric on $`TM` and a continuous real metric
+on $`V`. For a $`C^n` real Cauchy–Riemann operator $`D` on $`V`, let $`D^*` be the operator built
+from $`D` and a smooth connection ({name}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint`). We
+study $`C^1` forms $`\eta` of type $`(0,1)` for the complex structure of the atlas. The operator
+$`D` may use any smooth almost complex structure on the base, since this choice affects only the
+zeroth-order term of $`D^*`. When $`D` uses the structure of the atlas and is smooth, the smooth
+$`(0,1)`-forms $`\eta` with $`D^* \eta = 0` for a smooth Hermitian metric and a metric connection
+({name}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjoint`) represent the cokernel of $`D`. The
+following unique continuation results hold for all $`C^1` solutions with any smooth connection and a
+continuous fibre metric, even when $`n = 0`.
 
-* on a connected `M`, such an `η` vanishing on a nonempty open set vanishes identically
-  (`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_eqOn_zero_of_formalAdjoint_eq_zero`), and so does
-  one whose reading in a chart of `A` vanishes to infinite order at a point
-  (`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_forall_isBigO_of_formalAdjoint_eq_zero`);
-* near every point, such an `η` vanishes identically or has no other zero
-  (`TauCeti.IsRealCauchyRiemannOperator.`
-  `eventually_eq_zero_or_eventually_ne_zero_of_formalAdjoint_eq_zero`),
-  so on a connected `M` a nonzero `η` has finitely many zeros
-  (`TauCeti.IsRealCauchyRiemannOperator.finite_setOf_eq_zero_of_formalAdjoint_eq_zero`).
+* on a connected $`M`, such an $`\eta` vanishing on a nonempty open set vanishes identically
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_eqOn_zero_of_formalAdjoint_eq_zero`),
+  and so does one whose reading in a chart of $`A` vanishes to infinite order at a point
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_forall_isBigO_of_formalAdjoint_eq_zero`);
+* near every point, such an $`\eta` vanishes identically or has no other zero
+  ({name}`TauCeti.IsRealCauchyRiemannOperator`.
+  {forward (full := TauCeti.IsRealCauchyRiemannOperator.eventually_eq_zero_or_eventually_ne_zero_of_formalAdjoint_eq_zero)}`eventually_eq_zero_or_eventually_ne_zero_of_formalAdjoint_eq_zero`),
+  so on a connected $`M` a nonzero $`\eta` has finitely many zeros
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.finite_setOf_eq_zero_of_formalAdjoint_eq_zero`).
 
 These are the two inputs from the cokernel side in McDuff–Salamon's proof of Riemann–Roch and of
 the vanishing theorem on a line bundle (Theorem C.1.10): exactness of the sequence comparing the
-cokernels before and after twisting at a point uses unique continuation for `D*`, and the zero
-count of a nonzero element of `ker D*` needs its zeros to be finite in number.
+cokernels before and after twisting at a point uses unique continuation for $`D^*`, and the zero
+count of a nonzero element of $`\ker D^*` needs its zeros to be finite in number.
 
-**The equation in a chart.** In chart `i`, a `(0,1)`-form `η` is determined by the field
-`r = ηᵢ(·)(1)` of its values at `1`, and `D*` reads
-`(D* η)ᵢ = Kᵢ r - λᵢ⁻¹ (∂ₛ r - i ∂ₜ r)`, with `λᵢ > 0` the conformal factor of the metric and `Kᵢ`
-a continuous zeroth-order term (`TauCeti.FiniteBundleAtlas.coord_formalAdjoint_eq`). So `D* η = 0`
-reads
+*The equation in a chart.* In chart $`i`, a $`(0,1)`-form $`\eta` is determined by the field
+$`r = \eta_i(\cdot)(1)` of its values at $`1`, and $`D^*` reads
+$`(D^* \eta)_i = K_i r - \lambda_i^{-1} (\partial_s r - i \partial_t r)`, with $`\lambda_i > 0` the
+conformal factor of the metric and $`K_i` a continuous zeroth-order term
+({name}`TauCeti.FiniteBundleAtlas.coord_formalAdjoint_eq`). So $`D^* \eta = 0` reads
 
-`∂ₛ r - i ∂ₜ r = λᵢ Kᵢ r`
+$`\partial_s r - i \partial_t r = \lambda_i K_i r`
 
-(`TauCeti.FiniteBundleAtlas.fderiv_coord_apply_one_sub_I_smul_eq_of_formalAdjoint_eq_zero`). This is
-a linear Cauchy–Riemann equation `∂ₛ r + J ∂ₜ r + C r = 0` for the constant complex structure
-`J = -i` on `F`, so the Carleman similarity principle applies to `r`
-(`TauCeti.eqOn_zero_of_contDiffOn_of_eqOn_zero_of_complexStructure`,
-`TauCeti.eqOn_zero_of_contDiffOn_of_forall_isBigO_of_complexStructure`,
-`TauCeti.eventually_eq_zero_or_eventually_ne_zero_of_contDiffOn_of_complexStructure`). Since a
-`(0,1)`-form is complex antilinear, `η` vanishes at a point exactly when `r` vanishes there
-(`TauCeti.FiniteBundleAtlas.coord_tangentHom_apply_one_eq_zero_iff`). In terms of the
-complex-linear Wirtinger derivative `∂r`, the equation is the Cauchy–Riemann inequality
-`‖∂r‖ ≤ (λᵢ ‖Kᵢ‖ / 2) ‖r‖` (`TauCeti.FiniteBundleAtlas.`
-`norm_complexLinearPartL_fderiv_coord_apply_one_le_of_formalAdjoint_eq_zero`), the input of the
-zero count for sections solving it
-(`TauCeti.Topology.VectorBundle.Orientation.SectionIndex.AntiCauchyRiemann`).
+({name}`TauCeti.FiniteBundleAtlas.fderiv_coord_apply_one_sub_I_smul_eq_of_formalAdjoint_eq_zero`).
+This is a linear Cauchy–Riemann equation $`\partial_s r + J \partial_t r + C r = 0` for the constant
+complex structure $`J = -i` on $`F`, so the Carleman similarity principle applies to $`r`
+({name}`TauCeti.eqOn_zero_of_contDiffOn_of_eqOn_zero_of_complexStructure`,
+{name}`TauCeti.eqOn_zero_of_contDiffOn_of_forall_isBigO_of_complexStructure`,
+{name}`TauCeti.eventually_eq_zero_or_eventually_ne_zero_of_contDiffOn_of_complexStructure`). Since a
+$`(0,1)`-form is complex antilinear, $`\eta` vanishes at a point exactly when $`r` vanishes there
+({name}`TauCeti.FiniteBundleAtlas.coord_tangentHom_apply_one_eq_zero_iff`). In terms of the
+complex-linear Wirtinger derivative $`\partial r`, the equation is the Cauchy–Riemann inequality
+$`\|\partial r\| \le (\lambda_i \|K_i\| / 2) \|r\|` ({name}`TauCeti.FiniteBundleAtlas`.
+{name (full := TauCeti.FiniteBundleAtlas.norm_complexLinearPartL_fderiv_coord_apply_one_le_of_formalAdjoint_eq_zero)}`norm_complexLinearPartL_fderiv_coord_apply_one_le_of_formalAdjoint_eq_zero`),
+the input of the zero count for sections solving it
+({module -checked}`TauCeti.Topology.VectorBundle.Orientation.SectionIndex.AntiCauchyRiemann`).
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_eqOn_zero_of_formalAdjoint_eq_zero`: unique
-  continuation from a nonempty open set.
-* `TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_forall_isBigO_of_formalAdjoint_eq_zero`: unique
-  continuation from a zero of infinite order in a chart.
-* `TauCeti.IsRealCauchyRiemannOperator.`
-  `eventually_eq_zero_or_eventually_ne_zero_of_formalAdjoint_eq_zero`
-  and `TauCeti.IsRealCauchyRiemannOperator.finite_setOf_eq_zero_of_formalAdjoint_eq_zero`: isolated
-  zeros, and finitely many of them on a connected surface.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_eqOn_zero_of_formalAdjoint_eq_zero`:
+  unique continuation from a nonempty open set.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_forall_isBigO_of_formalAdjoint_eq_zero`:
+  unique continuation from a zero of infinite order in a chart.
+* {name}`TauCeti.IsRealCauchyRiemannOperator`.
+  {forward (full := TauCeti.IsRealCauchyRiemannOperator.eventually_eq_zero_or_eventually_ne_zero_of_formalAdjoint_eq_zero)}`eventually_eq_zero_or_eventually_ne_zero_of_formalAdjoint_eq_zero`
+  and {forward}`TauCeti.IsRealCauchyRiemannOperator.finite_setOf_eq_zero_of_formalAdjoint_eq_zero`:
+  isolated zeros, and finitely many of them on a connected surface.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Theorem 2.3.5 (the similarity principle), Appendix C.1 (the
-  formal adjoint as an operator of `∂`-type) and Theorem C.1.10.
+  formal adjoint as an operator of $`\partial`-type) and Theorem C.1.10.
 -/
 
 public section
@@ -120,7 +122,8 @@ variable [RiemannianBundle V] [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘
 
 /-! ### The Carleman equation of a reading -/
 
-/-- The coefficient `-λᵢ Kᵢ` of the equation `∂ₛ r - i ∂ₜ r - λᵢ Kᵢ r = 0` in chart `i`. -/
+/-- The coefficient $`-\lambda_i K_i` of the equation
+$`\partial_s r - i \partial_t r - \lambda_i K_i r = 0` in chart {lean}`i`. -/
 private def coeff (i : Fin A.n) (z : ℂ) : F →L[ℝ] F :=
   -(A.chartConformalFactor i z • A.chartZeroOneZeroOrder i (hD.formalAdjoint cov) z)
 
@@ -139,11 +142,11 @@ variable {n : ℕ∞ω} [ENat.LEInfty n] [IsContMDiffRiemannianBundle 𝓘(ℝ, 
 
 include hJ hDs hηs hη01 hη0
 
-/-- **The Carleman equation in a chart.** On the overlap of the
-chart target and the inverse image of the base set of the one-form trivialization, the
-reading `r z = ηᵢ(z)(1)` of a `C¹` `(0,1)`-form `η` with `D* η = 0` is `C¹`
-and solves `∂ₛ r + J ∂ₜ r + C r = 0` for the constant complex structure `J = -i` on `F` and the
-continuous coefficient `C = -λᵢ Kᵢ`, which is measurable and locally bounded. -/
+/-- *The Carleman equation in a chart.* On the overlap of the chart target and the inverse image of
+the base set of the one-form trivialization, the reading $`r z = \eta_i(z)(1)` of a $`C^1`
+$`(0,1)`-form {lean}`η` with $`D^* \eta = 0` is $`C^1` and solves
+$`\partial_s r + J \partial_t r + C r = 0` for the constant complex structure $`J = -i` on {lean}`F`
+and the continuous coefficient $`C = -\lambda_i K_i`, which is measurable and locally bounded. -/
 private theorem coord_equation (i : Fin A.n) :
     let U := (A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.tangentHom.triv i).baseSet
     IsOpen U ∧ ContDiffOn ℝ 1 (fun z ↦ A.tangentHom.coord i η z 1) U ∧
@@ -180,10 +183,9 @@ section
 
 variable [T2Space M]
 
-/-- **The zeros of a solution of the formal adjoint are isolated.** On a compact complex
-curve, with a conformal metric and a smooth connection, a `C¹` `(0,1)`-form `η` with `D* η = 0`
-either vanishes on a neighbourhood of a point, or has no zero on a punctured neighbourhood of
-it. -/
+/-- *The zeros of a solution of the formal adjoint are isolated.* On a compact complex curve, with a
+conformal metric and a smooth connection, a $`C^1` $`(0,1)`-form {lean}`η` with $`D^* \eta = 0`
+either vanishes on a neighbourhood of a point, or has no zero on a punctured neighbourhood of it. -/
 theorem eventually_eq_zero_or_eventually_ne_zero_of_formalAdjoint_eq_zero
     [CompactSpace M] (x : M) :
     (∀ᶠ y in 𝓝 x, η y = 0) ∨ ∀ᶠ y in 𝓝[≠] x, η y ≠ 0 := by
@@ -208,9 +210,9 @@ theorem eventually_eq_zero_or_eventually_ne_zero_of_formalAdjoint_eq_zero
     exact fun h ↦ hx' ((A.coord_tangentHom_apply_one_eq_zero_iff i (hη01 x')
       (A.tangentHom.dom_subset_baseSet i hx'N)).2 h)
 
-/-- **A nonzero solution of the formal adjoint has finitely many zeros.** On a compact
-connected complex curve, with a conformal metric and a smooth connection, a `C¹` `(0,1)`-form
-`η` with `D* η = 0` which is not identically zero vanishes at only finitely many points. -/
+/-- *A nonzero solution of the formal adjoint has finitely many zeros.* On a compact connected
+complex curve, with a conformal metric and a smooth connection, a $`C^1` $`(0,1)`-form {lean}`η`
+with $`D^* \eta = 0` which is not identically zero vanishes at only finitely many points. -/
 theorem finite_setOf_eq_zero_of_formalAdjoint_eq_zero [CompactSpace M]
     [ConnectedSpace M] (hne : ∃ x, η x ≠ 0) :
     {x | η x = 0}.Finite :=
@@ -220,9 +222,9 @@ theorem finite_setOf_eq_zero_of_formalAdjoint_eq_zero [CompactSpace M]
 
 /-! ### Unique continuation -/
 
-/-- **Unique continuation for the formal adjoint equation.** On a compact connected complex
-curve, with a conformal metric and a smooth connection, a `C¹` `(0,1)`-form `η` with `D* η = 0`
-that vanishes on a nonempty open set vanishes identically. -/
+/-- *Unique continuation for the formal adjoint equation.* On a compact connected complex curve,
+with a conformal metric and a smooth connection, a $`C^1` $`(0,1)`-form {lean}`η` with
+$`D^* \eta = 0` that vanishes on a nonempty open set vanishes identically. -/
 theorem eq_zero_of_eqOn_zero_of_formalAdjoint_eq_zero
     [CompactSpace M] [ConnectedSpace M] {U : Set M}
     (hU : IsOpen U) (hUne : U.Nonempty) (hηU : ∀ x ∈ U, η x = 0) : η = 0 := by
@@ -233,10 +235,10 @@ theorem eq_zero_of_eqOn_zero_of_formalAdjoint_eq_zero
 
 end
 
-/-- **Unique continuation from a zero of infinite order.** On a connected complex curve with
-a conformal metric, let `A` be a finite bundle atlas and `η` a `C¹` `(0,1)`-form with
-`D* η = 0`. If its reading at `1` vanishes to infinite order at a chart point over the base set
-of the one-form trivialization, then `η` vanishes identically. -/
+/-- *Unique continuation from a zero of infinite order.* On a connected complex curve with a
+conformal metric, let {lean}`A` be a finite bundle atlas and {lean}`η` a $`C^1` $`(0,1)`-form with
+$`D^* \eta = 0`. If its reading at $`1` vanishes to infinite order at a chart point over the base
+set of the one-form trivialization, then {lean}`η` vanishes identically. -/
 theorem eq_zero_of_forall_isBigO_of_formalAdjoint_eq_zero
     [ConnectedSpace M] {i : Fin A.n} {x₀ : M}
     (hx₀ : x₀ ∈ (A.tangentHom.triv i).baseSet)

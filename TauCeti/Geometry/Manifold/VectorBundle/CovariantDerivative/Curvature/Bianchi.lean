@@ -11,11 +11,13 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 
+set_option doc.verso true
+
 /-!
 # The first Bianchi identity
 
 For a torsion-free smooth connection on the tangent bundle, curvature satisfies
-`R(X,Y)Z + R(Y,Z)X + R(Z,X)Y = 0`.
+$`R(X,Y)Z + R(Y,Z)X + R(Z,X)Y = 0`.
 
 Together with the skew-adjointness of metric curvature, this identity gives the
 pair-interchange symmetry of the Riemann tensor and symmetry of its Ricci contraction.

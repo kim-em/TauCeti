@@ -14,54 +14,59 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Coordinate.Frame
 import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior differentiation and the torsion correction
 
-For a connection `∇` on the tangent bundle, a fixed-coefficient differential form has an induced
-covariant derivative: the connection induced on the bundle of alternating maps, with ordinary
-differentiation on the coefficients. The exterior derivative is the alternation of this covariant
-derivative, corrected by evaluating the form on the torsion `T` of `∇`. For a form `φ` of degree
-`k ≥ 1`, with connection `cov.continuousAlternatingMap (Fin k) (trivial F)`,
+For a connection $`\nabla` on the tangent bundle, a fixed-coefficient differential form has an
+induced covariant derivative: the connection induced on the bundle of alternating maps, with
+ordinary differentiation on the coefficients. The exterior derivative is the alternation of this
+covariant derivative, corrected by evaluating the form on the torsion $`T` of $`\nabla`. For a form
+$`\varphi` of degree $`k \ge 1`, with connection
+{name}`CovariantDerivative.continuousAlternatingMap` of $`\mathrm{cov}` with index type
+$`\operatorname{Fin}(k)` and the trivial bundle with fiber $`F` (trivial F),
 
-`dφ(v₀, …, vₖ) = ∑ᵢ (-1)ⁱ (∇_{vᵢ} φ)(v₀, …, v̂ᵢ, …, vₖ)
-  - ∑_{i < j} (-1)^(i + j) φ(T(vᵢ, vⱼ), v₀, …, v̂ᵢ, …, v̂ⱼ, …, vₖ)`
+$`d\varphi(v_0, \ldots, v_k) = \sum_i (-1)^i (\nabla_{v_i} \varphi)(v_0, \ldots, \hat{v}_i, \ldots, v_k) - \sum_{i < j} (-1)^{i + j} \varphi(T(v_i, v_j), v_0, \ldots, \hat{v}_i, \ldots, \hat{v}_j, \ldots, v_k)`
 
-(`CovariantDerivative.mextDeriv_apply`), and for a torsion-free connection the first sum alone is
-`dφ` in every degree, functions included (`CovariantDerivative.mextDeriv_apply_of_torsion_eq_zero`).
-So a form is closed at a torsion-free point exactly when the alternating sum of its covariant
-derivative vanishes there, and a parallel form is closed. For the Levi-Civita connection this is
-the classical expression `d = ∑ᵢ eⁱ ∧ ∇_{eᵢ}` in an orthonormal frame `(eᵢ)`, the starting point for
+({forward}`CovariantDerivative.mextDeriv_apply`), and for a torsion-free connection the first sum
+alone is $`d\varphi` in every degree, functions included
+({forward}`CovariantDerivative.mextDeriv_apply_of_torsion_eq_zero`). So a form is closed at a
+torsion-free point exactly when the alternating sum of its covariant derivative vanishes there, and
+a parallel form is closed. For the Levi-Civita connection this is the classical expression
+$`d = \sum_i e^i \wedge \nabla_{e_i}` in an orthonormal frame $`(e_i)`, the starting point for
 expanding the codifferential and the Laplacians of forms through the connection.
 
-The proof evaluates the invariant formula for `dφ`
-(`TauCeti.mextDeriv_apply_vectorField_of_mlieBracket_eq_zero`) on the vector fields with constant
-coordinates in the chart at the point, which commute. The Leibniz rule turns each derivative of
-`φ` evaluated on these fields into `∇φ` plus the terms inserting the covariant derivatives
-`∇_a W` of the fields, a bilinear map of `(a, w)` read off the Christoffel map of the chart, `W`
-being the field of `w`. The alternation of these insertion terms only sees the antisymmetric part
-`∇_a W - ∇_w A`, `A` being the field of `a`
-(`ContinuousAlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinCLM_comp_apply`), and this
-is the torsion `T(a, w)` because the fields commute.
+The proof evaluates the invariant formula for $`d\varphi`
+({name}`TauCeti.mextDeriv_apply_vectorField_of_mlieBracket_eq_zero`) on the vector fields with
+constant coordinates in the chart at the point, which commute. The Leibniz rule turns each
+derivative of $`\varphi` evaluated on these fields into $`\nabla\varphi` plus the terms inserting
+the covariant derivatives $`\nabla_a W` of the fields, a bilinear map of $`(a, w)` read off the
+Christoffel map of the chart, $`W` being the field of $`w`. The alternation of these insertion terms
+only sees the antisymmetric part $`\nabla_a W - \nabla_w A`, $`A` being the field of $`a`
+({name}`ContinuousAlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinCLM_comp_apply`), and
+this is the torsion $`T(a, w)` because the fields commute.
 
-For a one-form the comparison is also stated with the one-form read as a section of the Hom
-bundle, connection `cov.hom (trivial F)`:
+For a one-form the comparison is also stated with the one-form read as a section of the Hom bundle,
+connection {name}`CovariantDerivative.hom` of $`\mathrm{cov}` and the trivial bundle with fiber $`F`
+(trivial F):
 
-`dα(u,v) = (∇_u α)(v) - (∇_v α)(u) + α(T(u,v))`
+$`d\alpha(u,v) = (\nabla_u \alpha)(v) - (\nabla_v \alpha)(u) + \alpha(T(u,v))`
 
-(`CovariantDerivative.mextDeriv_ofSubsingleton`). For a two-form the general formula reads
+({forward}`CovariantDerivative.mextDeriv_ofSubsingleton`). For a two-form the general formula reads
 
-`dφ(u,v,w) = (∇_u φ)(v,w) - (∇_v φ)(u,w) + (∇_w φ)(u,v)
-  + φ(T(u,v),w) - φ(T(u,w),v) + φ(T(v,w),u)`
+$`d\varphi(u,v,w) = (\nabla_u \varphi)(v,w) - (\nabla_v \varphi)(u,w) + (\nabla_w \varphi)(u,v) + \varphi(T(u,v),w) - \varphi(T(u,w),v) + \varphi(T(v,w),u)`
 
-(`CovariantDerivative.mextDeriv_apply_two`).
+({forward}`CovariantDerivative.mextDeriv_apply_two`).
 
-The induced covariant derivative also obeys a Leibniz rule for the interior product `ι_Y φ` with a
-vector field `Y` differentiable at the point,
+The induced covariant derivative also obeys a Leibniz rule for the interior product
+$`\iota_Y \varphi` with a vector field $`Y` differentiable at the point,
 
-`(∇_u (ι_Y φ))(w) = (∇_u φ)(Y, w) + φ(∇_u Y, w)`
+$`(\nabla_u (\iota_Y \varphi))(w) = (\nabla_u \varphi)(Y, w) + \varphi(\nabla_u Y, w)`
 
-(`CovariantDerivative.continuousAlternatingMap_interior_apply`).
+({forward}`CovariantDerivative.continuousAlternatingMap_interior_apply`).
 
 These comparisons apply at a single differentiability point, so local coframes are allowed. They
 give the scalar torsion comparison in Cartan's first structure equation. No metric or regularity
@@ -69,29 +74,29 @@ of the connection is required.
 
 ## Main results
 
-* `CovariantDerivative.mextDeriv_apply`: `dφ` is the alternation of `∇φ` plus the torsion terms,
-  in every positive degree.
-* `CovariantDerivative.mextDeriv_apply_of_torsion_eq_zero`: at a torsion-free point `dφ` is the
-  alternation of `∇φ`, in every degree.
-* `CovariantDerivative.mextDeriv_eq_zero_iff_of_torsion_eq_zero`,
-  `CovariantDerivative.mextDeriv_eq_zero_of_continuousAlternatingMap_eq_zero`: a form is closed at
-  a torsion-free point exactly when the alternating sum of its covariant derivative vanishes, in
-  particular when it is parallel there.
-* `CovariantDerivative.mextDeriv_ofSubsingleton`,
-  `CovariantDerivative.mextDeriv_ofSubsingleton_eq_zero_iff`: the one-form comparison through the
-  Hom connection and the closedness criterion at a torsion-free point.
-* `CovariantDerivative.mextDeriv_apply_two`,
-  `CovariantDerivative.mextDeriv_apply_two_of_torsion_eq_zero`: the two-form comparison,
+* {forward}`CovariantDerivative.mextDeriv_apply`: $`d\varphi` is the alternation of $`\nabla\varphi`
+  plus the torsion terms, in every positive degree.
+* {forward}`CovariantDerivative.mextDeriv_apply_of_torsion_eq_zero`: at a torsion-free point
+  $`d\varphi` is the alternation of $`\nabla\varphi`, in every degree.
+* {forward}`CovariantDerivative.mextDeriv_eq_zero_iff_of_torsion_eq_zero`,
+  {forward}`CovariantDerivative.mextDeriv_eq_zero_of_continuousAlternatingMap_eq_zero`: a form is
+  closed at a torsion-free point exactly when the alternating sum of its covariant derivative
+  vanishes, in particular when it is parallel there.
+* {forward}`CovariantDerivative.mextDeriv_ofSubsingleton`,
+  {forward}`CovariantDerivative.mextDeriv_ofSubsingleton_eq_zero_iff`: the one-form comparison
+  through the Hom connection and the closedness criterion at a torsion-free point.
+* {forward}`CovariantDerivative.mextDeriv_apply_two`,
+  {forward}`CovariantDerivative.mextDeriv_apply_two_of_torsion_eq_zero`: the two-form comparison,
   with and without torsion.
-* `CovariantDerivative.continuousAlternatingMap_interior_apply`: the Leibniz rule for the interior
-  product with a vector field.
+* {forward}`CovariantDerivative.continuousAlternatingMap_interior_apply`: the Leibniz rule for the
+  interior product with a vector field.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 4 and 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 4 and 7
   (induced connections and torsion).
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989),
-  Chapter II (the operator `d = ∑ⱼ eⱼ ∧ ∇_{eⱼ}` on the exterior bundle).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989),
+  Chapter II (the operator $`d = \sum_j e_j \wedge \nabla_{e_j}` on the exterior bundle).
 -/
 
 public noncomputable section
@@ -170,9 +175,10 @@ section AnyDegree
 
 variable {n : ℕ} {φ : TauCeti.RoughForm I M F n}
 
-/-- The covariant derivatives at `x` of the vector fields with constant coordinates in the chart
-at `x`, as a bilinear map `(a, w) ↦ ∇_a W` of the model space, `W` being the field of `w`: the
-flipped Christoffel map of the chart at `x` (`extendDeriv_apply`). -/
+/-- The covariant derivatives at {lean}`x` of the vector fields with constant coordinates in the
+chart at {lean}`x`, as a bilinear map $`(a, w) \mapsto \nabla_a W` of the model space, $`W` being
+the field of $`w`: the flipped Christoffel map of the chart at {lean}`x`
+({forward}`CovariantDerivative.extendDeriv_apply`). -/
 private def extendDeriv (x : M) : E →L[ℝ] E →L[ℝ] E :=
   have : IsManifold I (minSmoothness ℝ 2) M := .of_le (n := 2) (by simp)
   (TauCeti.Manifold.christoffelMap (Module.finBasis ℝ E) (cov.isCovariantDerivativeOn
@@ -183,7 +189,7 @@ private theorem extendDeriv_apply (a w : TangentSpace I x) :
   have : IsManifold I (minSmoothness ℝ 2) M := .of_le (n := 2) (by simp)
   exact (TauCeti.Manifold.covariantDerivative_extend_eq_christoffelMap _ a w).symm
 
-/-- The antisymmetric part of `extendDeriv` is the torsion, since the fields commute. -/
+/-- The antisymmetric part of {name}`extendDeriv` is the torsion, since the fields commute. -/
 private theorem extendDeriv_sub_extendDeriv (a w : TangentSpace I x) :
     cov.extendDeriv x a w - cov.extendDeriv x w a = cov.torsion x a w := by
   have : IsManifold I (minSmoothness ℝ 2) M := .of_le (n := 2) (by simp)
@@ -192,9 +198,10 @@ private theorem extendDeriv_sub_extendDeriv (a w : TangentSpace I x) :
   -- The two sides differ only by reading `TangentSpace I x` as the model space `E`.
   rfl
 
-/-- **The Leibniz rule on the coordinate fields.** The derivative along `a` of `φ` evaluated on
-the fields with constant coordinates `u` is `(∇_a φ)(u)` plus the terms inserting `∇_a` of these
-fields, for any model-space representative `ψ` of `φ x`. -/
+/-- *The Leibniz rule on the coordinate fields.* The derivative along {lean}`a` of {lean}`φ`
+evaluated on the fields with constant coordinates {lean}`u` is $`(\nabla_a \varphi)(u)` plus the
+terms inserting $`\nabla_a` of these fields, for any model-space representative {lean}`ψ` of
+{lean}`φ x`. -/
 private theorem mvfderiv_apply_extend
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin n]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin n]→L[ℝ] F) y (φ y)) x)
@@ -214,9 +221,9 @@ private theorem mvfderiv_apply_extend
     -- `u j` is read in the model space `E`, where the identity map fixes it.
     exact ContinuousLinearMap.id_apply (R₁ := ℝ) (M₁ := E) (u j)
 
-/-- `dφ` at `x` is the alternating sum of `∇φ` plus the alternation of the terms inserting the
-covariant derivatives of the coordinate fields, for model-space representatives `A` of `∇φ x` and
-`ψ` of `φ x`. -/
+/-- $`d\varphi` at {lean}`x` is the alternating sum of $`\nabla\varphi` plus the alternation of the
+terms inserting the covariant derivatives of the coordinate fields, for model-space representatives
+{lean}`A` of $`\nabla\varphi x` and {lean}`ψ` of {lean}`φ x`. -/
 private theorem mextDeriv_apply_eq_sum_add
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin n]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin n]→L[ℝ] F) y (φ y)) x)
@@ -245,13 +252,13 @@ private theorem mextDeriv_apply_eq_sum_add
     (extend_apply_self (F := E) (E := TangentSpace I) (x := x) (v i))).trans ?_
   exact cov.mvfderiv_apply_extend hφ hψ (v i) (i.removeNth v)
 
-/-- **Exterior differentiation through a connection.** The exterior derivative of a differentiable
+/-- *Exterior differentiation through a connection.* The exterior derivative of a differentiable
 fixed-coefficient form of positive degree is the alternation of its induced covariant derivative
 plus its evaluations on the torsion:
-`dφ(v₀, …, v_{n+1}) = ∑ᵢ (-1)ⁱ (∇_{vᵢ} φ)(v₀, …, v̂ᵢ, …)
-  - ∑_{i < j} (-1)^(i + j) φ(T(vᵢ, vⱼ), v₀, …, v̂ᵢ, …, v̂ⱼ, …)`.
-In the statement a pair `i < j` of `Fin (n + 2)` is written `(i.castSucc, j.succ)` with `i ≤ j`
-in `Fin (n + 1)`, so its sign `-(-1)^(i + (j + 1))` reads `(-1)^(i + j)`. -/
+$`d\varphi(v_0, \ldots, v_{n+1}) = \sum_i (-1)^i (\nabla_{v_i} \varphi)(v_0, \ldots, \hat{v}_i, \ldots) - \sum_{i < j} (-1)^{i + j} \varphi(T(v_i, v_j), v_0, \ldots, \hat{v}_i, \ldots, \hat{v}_j, \ldots)`.
+In the statement a pair $`i < j` of {lean}`Fin (n + 2)` is written
+$`(\operatorname{castSucc}(i), \operatorname{succ}(j))` with $`i \le j` in {lean}`Fin (n + 1)`, so
+its sign $`-(-1)^{i + (j + 1)}` reads $`(-1)^{i + j}`. -/
 theorem mextDeriv_apply {φ : TauCeti.RoughForm I M F (n + 1)}
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin (n + 1)]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin (n + 1)]→L[ℝ] F) y (φ y)) x)
@@ -276,8 +283,9 @@ theorem mextDeriv_apply {φ : TauCeti.RoughForm I M F (n + 1)}
   exact (hψ _).trans (congrArg (fun w ↦ φ x (Matrix.vecCons w _))
     (cov.extendDeriv_sub_extendDeriv (v i.castSucc) (v j.succ)))
 
-/-- `mextDeriv_apply_of_torsion_eq_zero` for model-space representatives `A` of `∇φ x`: the
-insertion terms alternate to zero because `extendDeriv` is symmetric. -/
+/-- {forward}`mextDeriv_apply_of_torsion_eq_zero` for model-space representatives {lean}`A` of
+$`\nabla\varphi x`: the insertion terms alternate to zero because {name}`extendDeriv` is symmetric.
+-/
 private theorem mextDeriv_apply_of_torsion_eq_zero_aux (ht : cov.torsion x = 0)
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin n]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin n]→L[ℝ] F) y (φ y)) x)
@@ -296,10 +304,11 @@ private theorem mextDeriv_apply_of_torsion_eq_zero_aux (ht : cov.torsion x = 0)
     ContinuousAlternatingMap.alternatizeUncurryFin_fderivCompContinuousLinearMap_eq_zero _ _
       hsymm, zero_apply, add_zero]
 
-/-- **Exterior differentiation through a torsion-free connection.** At a point where the torsion
-of the connection vanishes, the exterior derivative of a differentiable fixed-coefficient form of
-any degree is the alternation of its induced covariant derivative:
-`dφ(v₀, …, vₙ) = ∑ᵢ (-1)ⁱ (∇_{vᵢ} φ)(v₀, …, v̂ᵢ, …, vₙ)`. -/
+/-- *Exterior differentiation through a torsion-free connection.* At a point where the torsion of
+the connection vanishes, the exterior derivative of a differentiable fixed-coefficient form of any
+degree is the alternation of its induced covariant derivative:
+$`d\varphi(v_0, \ldots, v_n) = \sum_i (-1)^i (\nabla_{v_i} \varphi)(v_0, \ldots, \hat{v}_i, \ldots, v_n)`.
+-/
 theorem mextDeriv_apply_of_torsion_eq_zero (ht : cov.torsion x = 0)
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin n]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin n]→L[ℝ] F) y (φ y)) x)
@@ -337,10 +346,10 @@ section TwoForm
 
 variable {φ : TauCeti.RoughForm I M F 2}
 
-/-- The exterior derivative of a differentiable fixed-coefficient two-form is the alternation of
-its induced covariant derivative plus its evaluations on torsion:
-`dφ(u, v, w) = (∇_u φ)(v, w) - (∇_v φ)(u, w) + (∇_w φ)(u, v)
-  + φ(T(u, v), w) - φ(T(u, w), v) + φ(T(v, w), u)`. -/
+/-- The exterior derivative of a differentiable fixed-coefficient two-form is the alternation of its
+induced covariant derivative plus its evaluations on torsion:
+$`d\varphi(u, v, w) = (\nabla_u \varphi)(v, w) - (\nabla_v \varphi)(u, w) + (\nabla_w \varphi)(u, v) + \varphi(T(u, v), w) - \varphi(T(u, w), v) + \varphi(T(v, w), u)`.
+-/
 theorem mextDeriv_apply_two
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 2]→L[ℝ] F) y (φ y)) x)
@@ -360,9 +369,10 @@ theorem mextDeriv_apply_two
   simp [Fin.sum_univ_succ, h₁, h₂, h₃, h₄, hI]
   abel
 
-/-- For a torsion-free tangent connection, the exterior derivative of a differentiable
-two-form is the alternation of its induced covariant derivative:
-`dφ(u, v, w) = (∇_u φ)(v, w) - (∇_v φ)(u, w) + (∇_w φ)(u, v)`. -/
+/-- For a torsion-free tangent connection, the exterior derivative of a differentiable two-form is
+the alternation of its induced covariant derivative:
+$`d\varphi(u, v, w) = (\nabla_u \varphi)(v, w) - (\nabla_v \varphi)(u, w) + (\nabla_w \varphi)(u, v)`.
+-/
 theorem mextDeriv_apply_two_of_torsion_eq_zero (ht : cov.torsion x = 0)
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 2]→L[ℝ] F) y (φ y)) x)
@@ -382,9 +392,9 @@ section Interior
 
 variable {k : ℕ} {φ : TauCeti.RoughForm I M F (k + 1)}
 
-/-- **The Leibniz rule for the covariant derivative of an interior product**: for a
-fixed-coefficient `(k + 1)`-form `φ` and a vector field `Y`, both differentiable at `x`,
-`(∇_u (ι_Y φ))(w) = (∇_u φ)(Y, w) + φ(∇_u Y, w)`. -/
+/-- *The Leibniz rule for the covariant derivative of an interior product*: for a fixed-coefficient
+$`(k + 1)`-form {lean}`φ` and a vector field {lean}`Y`, both differentiable at {lean}`x`,
+$`(\nabla_u (\iota_Y \varphi))(w) = (\nabla_u \varphi)(Y, w) + \varphi(\nabla_u Y, w)`. -/
 theorem continuousAlternatingMap_interior_apply
     (hφ : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin (k + 1)]→L[ℝ] F))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin (k + 1)]→L[ℝ] F) y (φ y)) x)

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.VectorBundle.Basic
 
+set_option doc.verso true
+
 /-!
 # Tubular-neighborhood data
 
@@ -16,13 +18,13 @@ here keeps that existence theorem separate from the interface consumed by disc
 and sphere bundle constructions.
 
 The interface follows the tubular-neighborhood theorem of J. M. Lee,
-*Introduction to Smooth Manifolds*, 2nd ed., Theorem 6.24, and the corresponding
-existence theorem of M. Hirsch, *Differential Topology*, Theorem 6.3.
+_Introduction to Smooth Manifolds_, 2nd ed., Theorem 6.24, and the corresponding
+existence theorem of M. Hirsch, _Differential Topology_, Theorem 6.3.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 6.24.
-* M. Hirsch, *Differential Topology*, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 6.24.
+* M. Hirsch, _Differential Topology_, Theorem 6.3.
 -/
 
 public section
@@ -39,12 +41,12 @@ variable [TopologicalSpace B] [TopologicalSpace (TotalSpace F E)]
 
 /-- The data supplied by a tubular-neighborhood theorem.
 
-`U` is an open, fiberwise star-shaped neighborhood of the zero section in a
+{lean}`U` is an open, fiberwise star-shaped neighborhood of the zero section in a
 family of fibers.  A vector-bundle or smooth normal-bundle construction can
 instantiate this interface with its additional linear and differentiable
-structure.  `toFun` identifies `U` with an open subset of the ambient space
-`N`, and agrees with the given core embedding `f` on the zero section.  The
-star-shaped condition is stated with real scalars in `[0, 1]`, which is the
+structure.  {lean}`toFun` identifies {lean}`U` with an open subset of the ambient space
+{lean}`N`, and agrees with the given core embedding {lean}`f` on the zero section.  The
+star-shaped condition is stated with real scalars in $`[0, 1]`, which is the
 form used by the radial deformation of a tubular neighborhood.
 -/
 structure IsTubularNeighborhood (f : B → N) (U : Set (TotalSpace F E))
@@ -72,7 +74,7 @@ structure IsTubularNeighborhood (f : B → N) (U : Set (TotalSpace F E))
 /-- The canonical zero-section model on the whole total space.
 
 The continuity hypothesis records the vector-bundle topology needed by the
-radial contraction; `hzero` supplies the embedding of the zero section. -/
+radial contraction; {lean}`hzero` supplies the embedding of the zero section. -/
 theorem isTubularNeighborhood_zeroSection
     (hzero : IsEmbedding (zeroSection F E))
     (hradial : Continuous (fun p : Icc (0 : ℝ) 1 × TotalSpace F E =>
@@ -93,7 +95,7 @@ namespace IsTubularNeighborhood
 variable {f : B → N} {U : Set (TotalSpace F E)} {toFun : U → N}
 
 /-- The radial contraction of a tubular neighborhood, with its image kept in
-the tubular domain by `fiberwise_starConvex`. -/
+the tubular domain by {name}`fiberwise_starConvex`. -/
 def radialContraction (T : IsTubularNeighborhood f U toFun) : Icc (0 : ℝ) 1 × U → U :=
   fun p => ⟨⟨p.2.val.proj, (p.1 : ℝ) • p.2.val.snd⟩,
     (T.fiberwise_starConvex p.2.val.proj).smul_mem p.2.property p.1.property.1 p.1.property.2⟩

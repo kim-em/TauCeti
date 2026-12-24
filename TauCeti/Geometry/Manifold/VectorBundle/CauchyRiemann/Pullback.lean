@@ -10,15 +10,17 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Pullback.Diffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Pulling back Cauchy–Riemann operators along a diffeomorphism
 
-A map that is pseudoholomorphic at a point pulls forms of type `(0,1)` back to forms of the same
-type there, and the pullback of a `dbarSMulRight` term is the corresponding term of the
-pulled-back data. A smooth pseudoholomorphic diffeomorphism identifies sections and type `(0,1)`
-forms with coefficients in a vector bundle with those of its pullback bundle. These
-identifications transport real and complex linear Cauchy–Riemann operators, their regularity on
-open sets and the solutions of the Cauchy–Riemann equation.
+A map that is pseudoholomorphic at a point pulls forms of type $`(0,1)` back to forms of the same
+type there, and the pullback of a {name}`TauCeti.SmoothAlmostComplexStructure.dbarSMulRight` term is
+the corresponding term of the pulled-back data. A smooth pseudoholomorphic diffeomorphism identifies
+sections and type $`(0,1)` forms with coefficients in a vector bundle with those of its pullback
+bundle. These identifications transport real and complex linear Cauchy–Riemann operators, their
+regularity on open sets and the solutions of the Cauchy–Riemann equation.
 -/
 
 public noncomputable section
@@ -39,8 +41,8 @@ variable {E E' H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ y, TopologicalSpace (V y)] {f : M → N}
   {j : SmoothAlmostComplexStructure I M} {j' : SmoothAlmostComplexStructure J N}
 
-/-- A map that is pseudoholomorphic at `x` pulls a form of type `(0,1)` at `f x` back to a form of
-the same type at `x`. -/
+/-- A map that is pseudoholomorphic at {lean}`x` pulls a form of type $`(0,1)` at {lean}`f x` back
+to a form of the same type at {lean}`x`. -/
 theorem isZeroOneForm_formPullback {x : M} (hf : IsPseudoholomorphicAt j j' f x)
     {η : ∀ y, TangentSpace J y →L[ℝ] V y} (h : j'.IsZeroOneForm (η (f x))) :
     j.IsZeroOneForm (formPullback I J f η x) := by
@@ -49,8 +51,10 @@ theorem isZeroOneForm_formPullback {x : M} (hf : IsPseudoholomorphicAt j j' f x)
   simp only [formPullback_apply, hf.mfderiv_apply_commute]
   exact h (mfderiv I J f x v)
 
-/-- At a point `x` where `f` is pseudoholomorphic and `g` is differentiable at `f x`, the pullback
-of `j'.dbarSMulRight g σ` is the `j.dbarSMulRight` term of `g ∘ f` and the pulled-back section. -/
+/-- At a point {lean}`x` where {lean}`f` is pseudoholomorphic and {lean}`g` is differentiable at
+{lean}`f x`, the pullback of {lean}`j'.dbarSMulRight g σ` is the
+{name}`TauCeti.SmoothAlmostComplexStructure.dbarSMulRight` of $`j` term of $`g \circ f` and the
+pulled-back section. -/
 theorem formPullback_dbarSMulRight [∀ y, IsTopologicalAddGroup (V y)]
     [∀ y, ContinuousSMul ℝ (V y)] {x : M} (hf : IsPseudoholomorphicAt j j' f x) (g : N → ℝ)
     (σ : ∀ y, V y) (hg : MDifferentiableAt J 𝓘(ℝ, ℝ) g (f x)) :
@@ -93,8 +97,8 @@ section Forms
 variable {j : SmoothAlmostComplexStructure I M} {j' : SmoothAlmostComplexStructure J N}
 
 omit [∀ y, Nonempty (V y)] [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] in
-/-- A diffeomorphism that is pseudoholomorphic at `x` pulls a form of type `(0,1)` back to a form
-of the same type, and the form type can be checked after the pullback. -/
+/-- A diffeomorphism that is pseudoholomorphic at {lean}`x` pulls a form of type $`(0,1)` back to a
+form of the same type, and the form type can be checked after the pullback. -/
 theorem isZeroOneForm_formPullback_iff {x : M} (hφ : IsPseudoholomorphicAt j j' φ x)
     {η : ∀ y, TangentSpace J y →L[ℝ] V y} :
     j.IsZeroOneForm (formPullback I J φ η x) ↔ j'.IsZeroOneForm (η (φ x)) := by
@@ -198,8 +202,8 @@ theorem operatorPullback_sectionPullbackEquiv_eq_zero_iff
 
 omit [VectorBundle ℝ F V] [IsManifold I ∞ M] [IsManifold J ∞ N] [∀ y, Nonempty (V y)]
   [∀ y, Module ℂ (V y)] [∀ y, ContinuousSMul ℝ (V y)] in
-/-- The transport is additive at `x` whenever the original operator is additive at `φ x` on the
-corresponding original sections. -/
+/-- The transport is additive at {lean}`x` whenever the original operator is additive at {lean}`φ x`
+on the corresponding original sections. -/
 theorem operatorPullback_add_apply {D : (∀ y, V y) → ∀ y, TangentSpace J y →L[ℝ] V y}
     {σ σ' : ∀ x, PB x} {x : M}
     (h : D (φ.toEquiv.sectionPullbackEquiv.symm σ + φ.toEquiv.sectionPullbackEquiv.symm σ') (φ x) =
@@ -211,8 +215,8 @@ theorem operatorPullback_add_apply {D : (∀ y, V y) → ∀ y, TangentSpace J y
 
 omit [VectorBundle ℝ F V] [IsManifold I ∞ M] [IsManifold J ∞ N] [∀ y, Nonempty (V y)]
   [∀ y, Module ℂ (V y)] [∀ y, IsTopologicalAddGroup (V y)] [∀ y, ContinuousSMul ℝ (V y)] in
-/-- The transport commutes at `x` with a constant scalar whenever the original operator does at
-`φ x` on the corresponding original section. -/
+/-- The transport commutes at {lean}`x` with a constant scalar whenever the original operator does
+at {lean}`φ x` on the corresponding original section. -/
 theorem operatorPullback_const_smul_apply {R : Type*} [CommSemiring R] [Algebra ℝ R]
     [TopologicalSpace R] [∀ y, Module R (V y)] [∀ y, IsScalarTower ℝ R (V y)]
     [∀ y, ContinuousSMul R (V y)] {D : (∀ y, V y) → ∀ y, TangentSpace J y →L[ℝ] V y} (c : R)
@@ -275,8 +279,9 @@ theorem isComplexLinearOperator_operatorPullback [∀ y, IsScalarTower ℝ ℂ (
     (hD.complex_I_smul (φ.mdifferentiableAt_sectionPullbackEquiv_symm hσ))
 
 omit [∀ y, Module ℂ (V y)] in
-/-- If `D` takes sections of class `C^(n + 1)` on an open set `s` to forms of class `Cⁿ` there,
-with `n + 1 ≤ ∞`, then its transport `φ.operatorPullback D` does the same on `φ ⁻¹' s`. -/
+/-- If {lean}`D` takes sections of class $`C^{n + 1}` on an open set {lean}`s` to forms of class
+$`C^n` there, with $`n + 1 \le \infty`, then its transport {lean}`φ.operatorPullback D` does the
+same on {lean}`φ ⁻¹' s`. -/
 theorem contMDiffCovariantDerivativeOn_operatorPullback [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ E'] {n : ℕ∞ω} (hn : n + 1 ≤ ∞)
     {D : (∀ y, V y) → ∀ y, TangentSpace J y →L[ℝ] V y} {s : Set N} (hs : IsOpen s)

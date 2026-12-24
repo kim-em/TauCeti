@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.HolomorphicFrame.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Smooth
 
+set_option doc.verso true
+
 /-!
 # Smooth coefficients and local kernel frames
 
@@ -17,7 +19,7 @@ admits local kernel frames without any additional local-coordinate regularity hy
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix C.1.
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix C.1.
 -/
 
 public section
@@ -40,8 +42,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(
   {D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
 
 omit [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)] in
-/-- On the open set `u` where the operator is covariantly smooth, its scalar coefficient is
-smooth near every chart centre in `u`. -/
+/-- On the open set {lean}`u` where the operator is covariantly smooth, its scalar coefficient is
+smooth near every chart centre in {lean}`u`. -/
 theorem eventually_contDiffAt_cauchyRiemannChartCoeff
     (hD : IsRealCauchyRiemannOperator F
       (SmoothAlmostComplexStructure.ofComplexManifold ℂ M) D)
@@ -85,9 +87,9 @@ theorem eventually_contDiffAt_cauchyRiemannChartCoeff
   filter_upwards [hW.mem_nhds hxW] with z hz
   exact (hc z hz).contDiffAt (hW.mem_nhds hz)
 
-/-- If `finrank ℂ F = 1`, a complex-linear real Cauchy–Riemann operator covariantly smooth on
-an open set `u` has a nonzero smooth kernel frame near every point of `u`, with no independently
-assumed smooth chart coefficient. -/
+/-- If {lean}`finrank ℂ F = 1`, a complex-linear real Cauchy–Riemann operator covariantly smooth on
+an open set {lean}`u` has a nonzero smooth kernel frame near every point of {lean}`u`, with no
+independently assumed smooth chart coefficient. -/
 theorem exists_isNonvanishingHolomorphicOn_of_contMDiffCovariantDerivativeOn
     (hD : IsRealCauchyRiemannOperator F
       (SmoothAlmostComplexStructure.ofComplexManifold ℂ M) D)

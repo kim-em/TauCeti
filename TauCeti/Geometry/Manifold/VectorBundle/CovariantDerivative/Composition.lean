@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
+set_option doc.verso true
+
 /-!
 # Covariant differentiation and composition of bundle maps
 
 The induced Hom connections respect contraction of a target slot with a source slot:
-`∇(B ∘ A) = (∇B) ∘ A + B ∘ ∇A`. In particular, the induced connection on
-endomorphisms differentiates their commutator by the ordinary Leibniz rule. This is the
+$`\nabla(B \circ A) = (\nabla B) \circ A + B \circ \nabla A`. In particular, the induced connection
+on endomorphisms differentiates their commutator by the ordinary Leibniz rule. This is the
 coefficient-level rule used for products and brackets of endomorphism-valued forms.
 
 The formulas hold for sections differentiable at the evaluated point, with no regularity
@@ -21,12 +23,12 @@ assumption on the connections. The first two bundles have finite rank, as requir
 native induced Hom connections; the final target can have arbitrary rank. No metric or
 torsion hypothesis is needed.
 
-The proof uses `CovariantDerivative.hom_apply` and local section extensions, without
+The proof uses {name}`CovariantDerivative.hom_apply` and local section extensions, without
 choosing connection matrices or introducing new bundle carriers.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4
   (induced connections and tensor contractions).
 -/
 

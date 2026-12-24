@@ -8,29 +8,34 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parameter derivative of the Koszul expression
 
-Let `b_s` be a one-parameter family of fields of bilinear forms on `TM`, jointly `C²` in `(s, x)`
-as a map into the bundle of bilinear forms on `TM`, with parameter derivative `h = ∂ₛ b`. This file
-proves that the Koszul expression `TauCeti.Manifold.koszulBilinear` of `b_s` on vector fields that
-are `C²` at `x` is differentiable in `s`, with derivative the Koszul expression of `h`. Symmetry,
-nondegeneracy and finite dimensionality are not needed. The proof commutes the parameter derivative
-with the differentials of the pairings, `TauCeti.Manifold.hasDerivAt_mvfderiv_apply_apply`.
+Let $`b_s` be a one-parameter family of fields of bilinear forms on $`TM`, jointly $`C^2` in
+$`(s, x)` as a map into the bundle of bilinear forms on $`TM`, with parameter derivative
+$`h = \partial_s b`. This file proves that the Koszul expression
+{name}`TauCeti.Manifold.koszulBilinear` of $`b_s` on vector fields that are $`C^2` at $`x` is
+differentiable in $`s`, with derivative the Koszul expression of $`h`. Symmetry, nondegeneracy and
+finite dimensionality are not needed. The proof commutes the parameter derivative with the
+differentials of the pairings, {name}`TauCeti.Manifold.hasDerivAt_mvfderiv_apply_apply`.
 
 ## Main results
 
-* `TauCeti.Manifold.hasDerivAt_koszulBilinear_of_hasDerivAt_mvfderiv`: the Koszul expression
-  differentiates termwise from the derivatives of its differential terms and pointwise pairings.
-* `TauCeti.Manifold.differentiableAt_koszulBilinear`: the Koszul expression of a jointly `C²`
-  family of fields of bilinear forms is differentiable in the parameter.
-* `TauCeti.Manifold.hasDerivAt_koszulBilinear`: its parameter derivative is the Koszul expression
-  of the parameter derivative of the family.
+* {forward}`TauCeti.Manifold.hasDerivAt_koszulBilinear_of_hasDerivAt_mvfderiv`: the Koszul
+  expression differentiates termwise from the derivatives of its differential terms and pointwise
+  pairings.
+* {forward}`TauCeti.Manifold.differentiableAt_koszulBilinear`: the Koszul expression of a jointly
+  $`C^2` family of fields of bilinear forms is differentiable in the parameter.
+* {forward}`TauCeti.Manifold.hasDerivAt_koszulBilinear`: its parameter derivative is the Koszul
+  expression of the parameter derivative of the family.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.K, Theorem 1.174.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.K, Theorem 1.174.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -52,9 +57,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [IsManifold I ∞ M]
 
-/-- The Koszul expression `K_{b_s}(X, Y, Z)` at `x` of a family of fields of bilinear forms,
-jointly `C²` at `(t, x)`, is differentiable in the parameter at `t`, for vector fields `X`, `Y`, `Z`
-that are `C²` at `x`. -/
+/-- The Koszul expression $`K_{b_s}(X, Y, Z)` at {lean}`x` of a family of fields of bilinear forms,
+jointly $`C^2` at $`(t, x)`, is differentiable in the parameter at {lean}`t`, for vector fields
+{lean}`X`, {lean}`Y`, {lean}`Z` that are $`C^2` at {lean}`x`. -/
 theorem differentiableAt_koszulBilinear
     (hb : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 2
       (fun q : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -90,10 +95,11 @@ theorem hasDerivAt_koszulBilinear_of_hasDerivAt_mvfderiv
   simp only [koszulBilinear_apply]
   exact ((((hX.add hY).sub hZ).add (hp _ _)).sub (hp _ _)).sub (hp _ _)
 
-/-- **Variation of the Koszul expression.** Let `b_s` be a family of fields of bilinear forms on
-`TM`, jointly `C²` in `(s, y)` at `(t, x)`, with parameter derivative `h = ∂ₛ b` at `s = t` near
-`x`. Then for vector fields `X`, `Y`, `Z` that are `C²` at `x`, the parameter derivative of the
-Koszul expression `K_{b_s}(X, Y, Z)` at `x` is the Koszul expression `K_h(X, Y, Z)` of `h`. -/
+/-- *Variation of the Koszul expression.* Let $`b_s` be a family of fields of bilinear forms on
+$`TM`, jointly $`C^2` in $`(s, y)` at $`(t, x)`, with parameter derivative $`h = \partial_s b` at
+$`s = t` near {lean}`x`. Then for vector fields {lean}`X`, {lean}`Y`, {lean}`Z` that are $`C^2` at
+{lean}`x`, the parameter derivative of the Koszul expression $`K_{b_s}(X, Y, Z)` at {lean}`x` is the
+Koszul expression $`K_h(X, Y, Z)` of {lean}`h`. -/
 theorem hasDerivAt_koszulBilinear
     (hb : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 2
       (fun q : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)

@@ -8,10 +8,12 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Radius
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Noncompact
 
+set_option doc.verso true
+
 /-!
 # Smooth tubular radii
 
-The Euclidean tubular neighbourhood of a `C²` embedding of a smooth boundaryless manifold can be
+The Euclidean tubular neighbourhood of a $`C^2` embedding of a smooth boundaryless manifold can be
 chosen with a positive smooth radius. Its entire closed normal disc bundle can be made to
 map into any prescribed open neighbourhood of the embedded image. The open normal tube
 retains the normal addition map as an open embedding.
@@ -20,7 +22,7 @@ This supplies smooth radii for fibrewise radial reparametrization. It asserts an
 embedding, rather than smoothness of the inverse addition map, which requires a separate
 local normal-coordinate argument.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public section
@@ -37,7 +39,7 @@ variable {V E H M : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable [FiniteDimensional ℝ V] [FiniteDimensional ℝ E] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-/-- A `C²` Euclidean embedding of a smooth manifold admits a positive smooth tubular radius.
+/-- A $`C^2` Euclidean embedding of a smooth manifold admits a positive smooth tubular radius.
 Even the ambient closed balls of this radius stay inside the prescribed neighbourhood. -/
 theorem exists_isOpenEmbedding_normalTubeOfRadius_contMDiff_subset {f : M → V}
     (hf : ContMDiff I 𝓘(ℝ, V) 2 f)

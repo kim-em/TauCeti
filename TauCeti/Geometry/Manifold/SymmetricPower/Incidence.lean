@@ -11,43 +11,51 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import TauCeti.Geometry.Manifold.ChartedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic sheets of the incidence correspondence
 
-Let `α` be a Hausdorff complex curve, so that its symmetric power `Sym α n` is a complex manifold
-for its elementary-symmetric charts (`TauCeti.isManifold_symChartedSpace`), and let
-`v : Y → Sym α n` be a map from a complex manifold, holomorphic on an open set `s`. The *incidence
-correspondence* of `v`, the set of pairs `(y, z)` with `z` a point of `v y`, is the pullback of the
-universal divisor of `Sym α n × α`. Over the points `y` at which `v y` has no repeated point its
-projection to `Y` is an `n`-sheeted covering (`Sym.isCoveringMapOn_fst_mem`). This file shows that
-its sheets are holomorphic: near such a point `y₀ ∈ s` the points of `v y` are
-`σ 0 y, …, σ (n - 1) y` for holomorphic maps `σ i` into `α`, pairwise distinct at every `y`
-(`TauCeti.exists_isOpen_mdifferentiableOn_ofFn_eq`). So near `y₀` the incidence correspondence is
-the disjoint union of the graphs of `n` holomorphic maps.
+Let $`\alpha` be a Hausdorff complex curve, so that its symmetric power
+$`\operatorname{Sym} \alpha n` is a complex manifold for its elementary-symmetric charts
+({name}`TauCeti.isManifold_symChartedSpace`), and let $`v : Y \to \operatorname{Sym} \alpha n` be a
+map from a complex manifold, holomorphic on an open set $`s`. The *incidence correspondence* of
+$`v`, the set of pairs $`(y, z)` with $`z` a point of $`v(y)`, is the pullback of the universal
+divisor of $`\operatorname{Sym} \alpha n \times \alpha`. Over the points $`y` at which $`v(y)` has
+no repeated point its projection to $`Y` is an $`n`-sheeted covering
+({name (scope := "TauCeti.Topology.Sym.Incidence")}`TauCeti.Sym.isCoveringMapOn_fst_mem`). This file
+shows that its sheets are holomorphic: near such a point $`y_0 \in s` the points of $`v(y)` are
+$`\sigma 0 y, \ldots, \sigma (n - 1) y` for holomorphic maps $`\sigma i` into $`\alpha`, pairwise
+distinct at every $`y` ({forward}`TauCeti.exists_isOpen_mdifferentiableOn_ofFn_eq`). So near $`y_0`
+the incidence correspondence is the disjoint union of the graphs of $`n` holomorphic maps.
 
-For a holomorphic disk `v : 𝔻 → Sym^g(Σ)` in the symmetric product of a Heegaard surface, the
-incidence correspondence is the surface `{(y, z) | z ∈ v y}` over `𝔻`, with its map `(y, z) ↦ z`
-to `Σ`, through which Lipshitz compares holomorphic disks in `Sym^g(Σ)` with holomorphic curves in
-`Σ × [0, 1] × ℝ`; the result here describes it away from the points where `v` meets the diagonal.
-It is the inverse construction to taking the unordered fibres of a branched cover
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym`).
+For a holomorphic disk $`v : \mathbb{D} \to \operatorname{Sym}^g(\Sigma)` in the symmetric product
+of a Heegaard surface, the incidence correspondence is the surface $`\{(y, z) \mid z \in v(y)\}`
+over $`\mathbb{D}`, with its map $`(y, z) \mapsto z` to $`\Sigma`, through which Lipshitz compares
+holomorphic disks in $`\operatorname{Sym}^g(\Sigma)` with holomorphic curves in
+$`\Sigma \times [0, 1] \times \mathbb{R}`; the result here describes it away from the points where
+$`v` meets the diagonal. It is the inverse construction to taking the unordered fibres of a branched
+cover
+({name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.Fiber")}`TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym`).
 
-The proof reads `v` in the elementary-symmetric chart with one block per point of `v y₀`. Built from
-pairwise disjoint coordinate patches `V i` around the points of `v y₀`, it reads a tuple with one
-point `wᵢ` in each `V i` as the negated coordinates of the `wᵢ`
-(`TauCeti.ofFn_mem_source_and_symOpenPartialHomeomorph_ofFn_eq`). This chart belongs to the maximal
-analytic atlas (`TauCeti.symOpenPartialHomeomorph_mem_maximalAtlas`), so `σ i` is the composition
-of `v`, this chart, a coordinate projection and the inverse of the chart of `α` at the `i`-th point.
+The proof reads $`v` in the elementary-symmetric chart with one block per point of $`v y_0`. Built
+from pairwise disjoint coordinate patches $`V_i` around the points of $`v y_0`, it reads a tuple
+with one point $`w_i` in each $`V_i` as the negated coordinates of the $`w_i`
+({name}`TauCeti.ofFn_mem_source_and_symOpenPartialHomeomorph_ofFn_eq`). This chart belongs to the
+maximal analytic atlas ({name}`TauCeti.symOpenPartialHomeomorph_mem_maximalAtlas`), so $`\sigma i`
+is the composition of $`v`, this chart, a coordinate projection and the inverse of the chart of
+$`\alpha` at the $`i`-th point.
 
-For a holomorphic curve `f : ℂ → Sym α n`, composing with a chart of the atlas shows that the
-coordinates of `f` in the chosen chart at each of its values are analytic
-(`TauCeti.analyticAt_symChartAt_of_mdifferentiableOn`), the hypothesis on curves used in
-`TauCeti/Geometry/Manifold/SymmetricPower/Diagonal.lean`.
+For a holomorphic curve $`f : \mathbb{C} \to \operatorname{Sym} \alpha n`, composing with a chart of
+the atlas shows that the coordinates of $`f` in the chosen chart at each of its values are analytic
+({forward}`TauCeti.analyticAt_symChartAt_of_mdifferentiableOn`), the hypothesis on curves used in
+{module -checked}`TauCeti.Geometry.Manifold.SymmetricPower.Diagonal`.
 
 ## References
 
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. **10**
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. *10*
   (2006), 955–1097, §13.
 -/
 
@@ -63,7 +71,8 @@ variable {α : Type*} [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] [
   {I : ModelWithCorners ℂ E H} {Y : Type*} [TopologicalSpace Y] [ChartedSpace H Y]
 
 /-- A coordinate of a holomorphic map into the symmetric power, read in a chart of the maximal
-atlas, negated and carried back to `α` by the inverse of a chart of `α`, is holomorphic. -/
+atlas, negated and carried back to {lean}`α` by the inverse of a chart of {lean}`α`, is holomorphic.
+-/
 private theorem mdifferentiableOn_chartAt_symm_neg_apply {v : Y → Sym α n} {U : Set Y}
     {Φ : OpenPartialHomeomorph (Sym α n) (Fin n → ℂ)}
     (hΦ : letI := symChartedSpace (K := ℂ) (α := α) (n := n)
@@ -82,11 +91,12 @@ private theorem mdifferentiableOn_chartAt_symm_neg_apply {v : Y → Sym α n} {U
   exact (mdifferentiableOn_atlas_symm (chart_mem_atlas ℂ a)).comp
     (hproj.mdifferentiableOn.comp (hΦd.comp hv hvΦ) subset_preimage_univ) ha
 
-/-- **The points of a holomorphic family of reduced tuples move holomorphically.** Let `v` be a
+/-- *The points of a holomorphic family of reduced tuples move holomorphically.* Let {lean}`v` be a
 map from a complex manifold to the symmetric power of a Hausdorff complex curve, holomorphic on an
-open set `s` for the elementary-symmetric charts. If `v y₀` has no repeated point for some
-`y₀ ∈ s`, there are an open neighbourhood `U ⊆ s` of `y₀` and holomorphic maps `σ i` on `U` such
-that, for every `y ∈ U`, `v y` consists of the pairwise distinct points `σ i y`. -/
+open set {lean}`s` for the elementary-symmetric charts. If {lean}`v y₀` has no repeated point for
+some $`y_0 \in s`, there are an open neighbourhood $`U \subseteq s` of {lean}`y₀` and holomorphic
+maps $`\sigma i` on $`U` such that, for every $`y \in U`, $`v(y)` consists of the pairwise distinct
+points $`\sigma i y`. -/
 theorem exists_isOpen_mdifferentiableOn_ofFn_eq {v : Y → Sym α n} {s : Set Y} (hs : IsOpen s)
     (hv : letI := symChartedSpace (K := ℂ) (α := α) (n := n)
       MDifferentiableOn I 𝓘(ℂ, Fin n → ℂ) v s)
@@ -139,10 +149,10 @@ theorem exists_isOpen_mdifferentiableOn_ofFn_eq {v : Y → Sym α n} {s : Set Y}
   · refine hVdisj.eq (not_disjoint_iff.2 ⟨x i, (x i).property, ?_⟩)
     exact (hσ x hx i).symm.trans (hij.trans (hσ x hx j)) ▸ (x j).property
 
-/-- **A holomorphic curve has analytic chart coordinates.** If `f` is holomorphic on an open set
-`s` for the elementary-symmetric charts of `Sym α n`, then at every `w ∈ s` its coordinates in the
-chosen chart at `f w` are analytic. These are the hypotheses on curves used in
-`TauCeti/Geometry/Manifold/SymmetricPower/Diagonal.lean`. -/
+/-- *A holomorphic curve has analytic chart coordinates.* If {lean}`f` is holomorphic on an open set
+{lean}`s` for the elementary-symmetric charts of {lean}`Sym α n`, then at every $`w \in s` its
+coordinates in the chosen chart at {lean}`f w` are analytic. These are the hypotheses on curves used
+in {module -checked}`TauCeti.Geometry.Manifold.SymmetricPower.Diagonal`. -/
 theorem analyticAt_symChartAt_of_mdifferentiableOn {f : ℂ → Sym α n} {s : Set ℂ} (hs : IsOpen s)
     (hf : letI := symChartedSpace (K := ℂ) (α := α) (n := n)
       MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ, Fin n → ℂ) f s) {w : ℂ} (hw : w ∈ s) :

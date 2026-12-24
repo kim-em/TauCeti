@@ -14,10 +14,12 @@ import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Topology.Algebra.Module.BilinearForm
 
+set_option doc.verso true
+
 /-!
 # Levi-Civita Christoffel maps on open subsets
 
-For a `C¹` Riemannian metric on an open subset of a finite-dimensional real normed space,
+For a $`C^1` Riemannian metric on an open subset of a finite-dimensional real normed space,
 metric compatibility and torsion-freeness identify the native Levi-Civita Christoffel map
 with the second-kind Christoffel map of its coordinate bilinear-form field.
 
@@ -102,7 +104,7 @@ theorem fderiv_metric_opens_apply {ι : Type*} [Fintype ι]
   simpa only [e, TangentBundle.trivializationAt_symm_apply_self,
     fderiv_const_apply, map_zero, zero_apply, add_zero] using hcomp
 
-/-- The native Levi-Civita Christoffel map of a `C¹` metric on an open subset agrees with
+/-- The native Levi-Civita Christoffel map of a $`C^1` metric on an open subset agrees with
 its coordinate Christoffel map, with the field argument before the direction argument. -/
 theorem christoffelMap_opens_eq_christoffelSecondKind {ι : Type*} [Fintype ι]
     {G : E → E →L[ℝ] E →L[ℝ] ℝ}

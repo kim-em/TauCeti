@@ -9,28 +9,31 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCu
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import TauCeti.Geometry.Manifold.MFDeriv.Curve.Lift
 
+set_option doc.verso true
+
 /-!
 # Regularity of covariant differentiation along curves
 
-A `C^(n + 1)` tangent field along a `C^(n + 1)` curve has a `C^n` covariant derivative.
+A $`C^{n + 1}` tangent field along a $`C^{n + 1}` curve has a $`C^n` covariant derivative.
 The field is an arbitrary section along the curve, with its original tangent-space carriers;
 it need not extend to a vector field on the manifold. The within-set version applies to
 parameter sets with unique derivatives, including nondegenerate closed intervals.
 
 In a fixed chart, the coordinates of the covariant derivative are the derivative of the section
 coordinates plus the Christoffel contraction of the section coordinates and the curve velocity.
-The connection is required to be `C^n` locally on the trivialization base sets, as in
-`ContMDiffCovariantDerivativeOn E n`.
+The connection is required to be $`C^n` locally on the trivialization base sets, as in
+{name}`ContMDiffCovariantDerivativeOn` applied to $`E` and $`n`.
 
-Repeated differentiation supplies regularity for second covariant derivatives: for a locally
-`C¹` connection and the stated manifold and tangent-bundle hypotheses, a `C²` section lift has
-a `C¹` first covariant derivative and hence a continuous second covariant derivative. This
-ensures continuity of the second covariant derivative occurring in the Jacobi equation. We also
-record subset restriction of `alongCurveWithin` for `C¹` tangent-bundle sections.
+Repeated differentiation supplies regularity for second covariant derivatives: for a locally $`C^1`
+connection and the stated manifold and tangent-bundle hypotheses, a $`C^2` section lift has a $`C^1`
+first covariant derivative and hence a continuous second covariant derivative. This ensures
+continuity of the second covariant derivative occurring in the Jacobi equation. We also record
+subset restriction of {name (full := CovariantDerivative.alongCurveWithin)}`alongCurveWithin` for
+$`C^1` tangent-bundle sections.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2018, Ch. 4 and 10.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2018, Ch. 4 and 10.
 -/
 
 public section
@@ -55,7 +58,7 @@ variable
   (cov : _root_.CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
   (γ : 𝕜 → M) (V : ∀ t, TangentSpace I (γ t))
 
-/-- Near a parameter where the curve and section lift are `C¹`, the reading of the native
+/-- Near a parameter where the curve and section lift are $`C^1`, the reading of the native
 covariant derivative in any fixed chart is its defining fixed-chart coordinate formula. -/
 theorem eventuallyEq_sectionCoord_alongCurveWithin {s : Set 𝕜} {t : 𝕜} {x : M}
     (hx : γ t ∈ (trivializationAt E (TangentSpace I) x).baseSet)
@@ -89,7 +92,7 @@ variable {n : ℕ∞ω}
   [ContMDiffVectorBundle (n + 1) E (TangentSpace I : M → Type _) I]
 
 /-- Covariant differentiation loses one derivative for an arbitrary section lift along a curve.
-Only local `C^n` regularity of the connection in one chart containing `γ t` is needed. -/
+Only local $`C^n` regularity of the connection in one chart containing {lean}`γ t` is needed. -/
 theorem contMDiffWithinAt_alongCurveWithin {s : Set 𝕜} {t : 𝕜} {x : M}
     [ContMDiffCovariantDerivativeOn E n cov.toFun
       (trivializationAt E (TangentSpace I) x).baseSet]
@@ -129,8 +132,8 @@ theorem contMDiffWithinAt_alongCurveWithin {s : Set 𝕜} {t : 𝕜} {x : M}
     (eventuallyEq_sectionCoord_alongCurveWithin cov γ V hx
       (hV.of_le h1)) ht
 
-/-- On a parameter set with unique derivatives, differentiating a `C^(n + 1)` section lift
-along a `C^(n + 1)` curve produces a `C^n` section lift. The connection is `C^n` on each
+/-- On a parameter set with unique derivatives, differentiating a $`C^{n + 1}` section lift
+along a $`C^{n + 1}` curve produces a $`C^n` section lift. The connection is $`C^n` on each
 canonical trivialization base set. -/
 theorem contMDiffOn_alongCurveWithin {s : Set 𝕜}
     (hcov : ∀ x : M, ContMDiffCovariantDerivativeOn E n cov.toFun
@@ -145,8 +148,8 @@ theorem contMDiffOn_alongCurveWithin {s : Set 𝕜}
   exact contMDiffWithinAt_alongCurveWithin cov γ V hs ht
     (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t)) (hV t ht)
 
-/-- The unrestricted covariant derivative of a `C^(n + 1)` section along a `C^(n + 1)` curve
-is `C^n`, for a connection `C^n` on the canonical trivialization base sets. -/
+/-- The unrestricted covariant derivative of a $`C^{n + 1}` section along a $`C^{n + 1}` curve
+is $`C^n`, for a connection $`C^n` on the canonical trivialization base sets. -/
 theorem contMDiff_alongCurve
     (hcov : ∀ x : M, ContMDiffCovariantDerivativeOn E n cov.toFun
       (trivializationAt E (TangentSpace I) x).baseSet)
@@ -158,8 +161,8 @@ theorem contMDiff_alongCurve
   simpa only [alongCurveWithin_univ] using
     contMDiffOn_alongCurveWithin cov γ V hcov uniqueDiffOn_univ hV.contMDiffOn
 
-/-- The covariant acceleration within a set with unique derivatives has a `C^n`
-tangent-bundle lift when the curve is `C^(n+2)` there and the connection is `C^n` locally. -/
+/-- The covariant acceleration within a set with unique derivatives has a $`C^n`
+tangent-bundle lift when the curve is $`C^{n+2}` there and the connection is $`C^n` locally. -/
 theorem contMDiffWithinAt_accelerationWithin {s : Set 𝕜} {t : 𝕜} {x : M}
     [ContMDiffCovariantDerivativeOn E n cov.toFun
       (trivializationAt E (TangentSpace I) x).baseSet]
@@ -174,8 +177,8 @@ theorem contMDiffWithinAt_accelerationWithin {s : Set 𝕜} {t : 𝕜} {x : M}
   exact hγ.contMDiffWithinAt_curveVelocityLiftWithin ht
     (by simp only [add_assoc, one_add_one_eq_two, le_refl]) hs.uniqueMDiffOn
 
-/-- The covariant acceleration of a curve that is `C^(n+2)` at a parameter has a `C^n`
-tangent-bundle lift there, for a connection that is `C^n` near the image parameter. -/
+/-- The covariant acceleration of a curve that is $`C^{n+2}` at a parameter has a $`C^n`
+tangent-bundle lift there, for a connection that is $`C^n` near the image parameter. -/
 theorem contMDiffAt_acceleration {t : 𝕜} {x : M}
     [ContMDiffCovariantDerivativeOn E n cov.toFun
       (trivializationAt E (TangentSpace I) x).baseSet]
@@ -189,8 +192,8 @@ theorem contMDiffAt_acceleration {t : 𝕜} {x : M}
 
 end Regularity
 
-/-- Restricting `alongCurveWithin` from `u` to a subset `s ⊆ u` at a point of unique
-differentiability for a `C¹` tangent-bundle section along `γ`. -/
+/-- Restricting {name}`alongCurveWithin` from {lean}`u` to a subset $`s \subseteq u` at a point of
+unique differentiability for a $`C^1` tangent-bundle section along {lean}`γ`. -/
 theorem alongCurveWithin_subset_of_contMDiffOn_one
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]

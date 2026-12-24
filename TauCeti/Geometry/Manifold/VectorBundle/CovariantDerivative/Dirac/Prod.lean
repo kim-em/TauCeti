@@ -7,54 +7,65 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chiral pieces of the Dirac operator of a direct sum
 
-Let `V₁` and `V₂` be vector bundles over a Riemannian manifold `M`, with connections `∇¹` and `∇²`,
-and let `c` be a Clifford multiplication on the direct sum `V₁ ⊕ V₂ = V₁ ×ᵇ V₂` which exchanges the
-summands,
+Let $`V_1` and $`V_2` be vector bundles over a Riemannian manifold $`M`, with connections
+$`\nabla^1` and $`\nabla^2`, and let $`c` be a Clifford multiplication on the direct sum
+$`V_1 \oplus V_2 = V_1 \times^b V_2` which exchanges the summands,
 
-`c(v) (s₁, s₂) = (c₁(v) s₂, c₂(v) s₁)`,  `c₁(v) : V₂ → V₁`,  `c₂(v) : V₁ → V₂`.
+$`c(v) (s_1, s_2) = (c_1(v) s_2, c_2(v) s_1)`,  $`c_1(v) : V_2 \to V_1`,  $`c_2(v) : V_1 \to V_2`.
 
-This is the situation of the spinor bundle `W = W⁺ ⊕ W⁻` of an even-dimensional manifold, on which
-Clifford multiplication by a vector exchanges the half-spinor bundles. The Dirac operator `D` of the
-direct-sum connection `∇¹ ⊕ ∇²` (`CovariantDerivative.prod`) and of `c` then has the block form
+This is the situation of the spinor bundle $`W = W^+ \oplus W^-` of an even-dimensional manifold, on
+which Clifford multiplication by a vector exchanges the half-spinor bundles. The Dirac operator $`D`
+of the direct-sum connection $`\nabla^1 \oplus \nabla^2` ({name}`CovariantDerivative.prod`) and of
+$`c` then has the block form
 
-`D = [[0, D⁻], [D⁺, 0]]`,  that is  `D (σ₁, σ₂) = (D⁻ σ₂, D⁺ σ₁)`
+$`D = [[0, D^-], [D^+, 0]]`,  that is  $`D (\sigma_1, \sigma_2) = (D^- \sigma_2, D^+ \sigma_1)`
 
-(`CovariantDerivative.diracOperator_prod_apply`), with the **chiral pieces**
+({forward}`CovariantDerivative.diracOperator_prod_apply`), with the *chiral pieces*
 
-`D⁺ σ₁ = ∑ᵢ c₂(eᵢ) ∇¹_{eᵢ} σ₁` from `V₁` to `V₂`  and  `D⁻ σ₂ = ∑ᵢ c₁(eᵢ) ∇²_{eᵢ} σ₂` from `V₂`
-to `V₁`,
+$`D^+ \sigma_1 = \sum_i c_2(e_i) \nabla^1_{e_i} \sigma_1` from $`V_1` to $`V_2` and
+$`D^- \sigma_2 = \sum_i c_1(e_i) \nabla^2_{e_i} \sigma_2` from $`V_2` to $`V_1`,
 
-the Dirac operators of `(∇¹, c₂)` and of `(∇², c₁)` (`CovariantDerivative.diracOperator` with a
-multiplication between two bundles). In particular `D` sends sections of `V₁` to sections of `V₂`,
-`D (σ₁, 0) = (0, D⁺ σ₁)`, and sections of `V₂` to sections of `V₁`, `D (0, σ₂) = (D⁻ σ₂, 0)`
-(`CovariantDerivative.diracOperator_prod_apply_mk_zero`,
-`CovariantDerivative.diracOperator_prod_apply_zero_mk`), and its square is block diagonal,
+the Dirac operators of $`(\nabla^1, c_2)` and of $`(\nabla^2, c_1)`
+({name}`CovariantDerivative.diracOperator` with a multiplication between two bundles). In particular
+$`D` sends sections of $`V_1` to sections of $`V_2`, $`D (\sigma_1, 0) = (0, D^+ \sigma_1)`, and
+sections of $`V_2` to sections of $`V_1`, $`D (0, \sigma_2) = (D^- \sigma_2, 0)`
+({forward}`CovariantDerivative.diracOperator_prod_apply_mk_zero`,
+{forward}`CovariantDerivative.diracOperator_prod_apply_zero_mk`), and its square is block diagonal,
 
-`D² (σ₁, σ₂) = (D⁻ D⁺ σ₁, D⁺ D⁻ σ₂)`
+$`D^2 (\sigma_1, \sigma_2) = (D^- D^+ \sigma_1, D^+ D^- \sigma_2)`
 
-(`CovariantDerivative.diracOperator_diracOperator_prod_apply`). For the spinor bundle of a `Spinᶜ`
-structure on a four-manifold, `D⁺` is the Dirac operator `D_A : Γ(W⁺) → Γ(W⁻)` of the
-Seiberg–Witten equations, and `D⁻ D⁺` is the operator of its Weitzenböck formula.
+({forward}`CovariantDerivative.diracOperator_diracOperator_prod_apply`). For the spinor bundle of a
+$`\operatorname{Spin}^c` structure on a four-manifold, $`D^+` is the Dirac operator
+$`D_A : \Gamma(W^+) \to \Gamma(W^-)` of the Seiberg–Witten equations, and $`D^- D^+` is the operator
+of its Weitzenböck formula.
 
-The first-order calculus of `CovariantDerivative.diracOperator` applies to the chiral pieces
-directly: for instance the Leibniz rule `D⁺ (f σ) = f D⁺ σ + c₂(grad f) σ`
-(`CovariantDerivative.diracOperator_smul`), so the principal symbol of `D⁺` at `ξ` is `c₂(ξ♯)`, and
-its ellipticity under the Clifford relation `c₁(v) c₂(v) = -⟪v, v⟫`, which is the first component
-of the Clifford relation `c(v) c(v) = -⟪v, v⟫` of `c` on the direct sum
-(`CovariantDerivative.eq_zero_of_diracOperator_smul_sub_eq_zero` with `c' = c₁ x`). When `V₁` and
-`V₂` are Riemannian, `c₁(v)` is minus the adjoint of `c₂(v)` and the connections are metric and
-compatible with `c` and the Levi-Civita connection, `D⁻` is a formal adjoint of `D⁺`,
-`∫ ⟪D⁺ σ₁, σ₂⟫ dV = ∫ ⟪σ₁, D⁻ σ₂⟫ dV` for smooth sections one of which has compact support
-(`CovariantDerivative.IsMetricCompatible.integral_inner_diracOperator_left_eq_right` in
-`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.DifferentialOperator`).
+The first-order calculus of {name}`CovariantDerivative.diracOperator` applies to the chiral pieces
+directly: for instance the Leibniz rule
+$`D^+ (f \sigma) = f D^+ \sigma + c_2(\operatorname{grad} f) \sigma`
+({name}`CovariantDerivative.diracOperator_smul`), so the principal symbol of $`D^+` at $`\xi` is
+$`c_2(\xi^\sharp)`, and its ellipticity under the Clifford relation
+$`c_1(v) c_2(v) = -\langle v, v \rangle`, which is the first component of the Clifford relation
+$`c(v) c(v) = -\langle v, v \rangle` of $`c` on the direct sum
+({name}`CovariantDerivative.eq_zero_of_diracOperator_smul_sub_eq_zero` with $`c' = c_1 x`). When
+$`V_1` and $`V_2` are Riemannian, $`c_1(v)` is minus the adjoint of $`c_2(v)` and the connections
+are metric and compatible with $`c` and the Levi-Civita connection, $`D^-` is a formal adjoint of
+$`D^+`,
+$`\int \langle D^+ \sigma_1, \sigma_2 \rangle \, dV = \int \langle \sigma_1, D^- \sigma_2 \rangle \, dV`
+for smooth sections one of which has compact support
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.DifferentialOperator")}`CovariantDerivative.IsMetricCompatible.integral_inner_diracOperator_left_eq_right`
+in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.DifferentialOperator`).
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, §5 (Dirac bundles and their gradings).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
@@ -85,10 +96,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {c₁ : Π x : M, TangentSpace I x →L[ℝ] V₂ x →L[ℝ] V₁ x}
   {c₂ : Π x : M, TangentSpace I x →L[ℝ] V₁ x →L[ℝ] V₂ x}
 
-/-- **The block form of the Dirac operator of a direct sum.** If the Clifford multiplication of
-`V₁ ⊕ V₂` exchanges the summands, `c(v) (s₁, s₂) = (c₁(v) s₂, c₂(v) s₁)`, then the Dirac operator
-of `∇¹ ⊕ ∇²` and `c` is `D (σ₁, σ₂) = (D⁻ σ₂, D⁺ σ₁)`, where `D⁺` is the Dirac operator of
-`(∇¹, c₂)` from `V₁` to `V₂` and `D⁻` that of `(∇², c₁)` from `V₂` to `V₁`. -/
+/-- *The block form of the Dirac operator of a direct sum.* If the Clifford multiplication of
+$`V_1 \oplus V_2` exchanges the summands, $`c(v) (s_1, s_2) = (c_1(v) s_2, c_2(v) s_1)`, then the
+Dirac operator of $`\nabla^1 \oplus \nabla^2` and {lean}`c` is
+$`D (\sigma_1, \sigma_2) = (D^- \sigma_2, D^+ \sigma_1)`, where $`D^+` is the Dirac operator of
+$`(\nabla^1, c_2)` from {lean}`V₁` to {lean}`V₂` and $`D^-` that of $`(\nabla^2, c_1)` from
+{lean}`V₂` to {lean}`V₁`. -/
 theorem diracOperator_prod_apply (hc : ∀ x v s, c x v s = (c₁ x v s.2, c₂ x v s.1))
     (σ : Π x, V₁ x × V₂ x) (x : M) :
     (cov₁.prod cov₂).diracOperator c σ x =
@@ -99,24 +112,25 @@ theorem diracOperator_prod_apply (hc : ∀ x v s, c x v s = (c₁ x v s.2, c₂ 
   simp only [hc, prod_apply]
   ext <;> simp [Prod.fst_sum, Prod.snd_sum]
 
-/-- **The Dirac operator of a direct sum sends `V₁` to `V₂`.** Under the hypotheses of
-`CovariantDerivative.diracOperator_prod_apply`, `D (σ₁, 0) = (0, D⁺ σ₁)`. -/
+/-- *The Dirac operator of a direct sum sends {lean}`V₁` to {lean}`V₂`.* Under the hypotheses of
+{name}`CovariantDerivative.diracOperator_prod_apply`, $`D (\sigma_1, 0) = (0, D^+ \sigma_1)`. -/
 theorem diracOperator_prod_apply_mk_zero [VectorBundle ℝ F₂ V₂]
     (hc : ∀ x v s, c x v s = (c₁ x v s.2, c₂ x v s.1)) (σ₁ : Π x, V₁ x) (x : M) :
     (cov₁.prod cov₂).diracOperator c (fun y ↦ (σ₁ y, 0)) x = (0, cov₁.diracOperator c₂ σ₁ x) := by
   rw [diracOperator_prod_apply hc]
   exact Prod.ext (cov₂.diracOperator_zero c₁ x) rfl
 
-/-- **The Dirac operator of a direct sum sends `V₂` to `V₁`.** Under the hypotheses of
-`CovariantDerivative.diracOperator_prod_apply`, `D (0, σ₂) = (D⁻ σ₂, 0)`. -/
+/-- *The Dirac operator of a direct sum sends {lean}`V₂` to {lean}`V₁`.* Under the hypotheses of
+{name}`CovariantDerivative.diracOperator_prod_apply`, $`D (0, \sigma_2) = (D^- \sigma_2, 0)`. -/
 theorem diracOperator_prod_apply_zero_mk [VectorBundle ℝ F₁ V₁]
     (hc : ∀ x v s, c x v s = (c₁ x v s.2, c₂ x v s.1)) (σ₂ : Π x, V₂ x) (x : M) :
     (cov₁.prod cov₂).diracOperator c (fun y ↦ (0, σ₂ y)) x = (cov₂.diracOperator c₁ σ₂ x, 0) := by
   rw [diracOperator_prod_apply hc]
   exact Prod.ext rfl (cov₁.diracOperator_zero c₂ x)
 
-/-- **The square of the Dirac operator of a direct sum is block diagonal.** Under the hypotheses
-of `CovariantDerivative.diracOperator_prod_apply`, `D² (σ₁, σ₂) = (D⁻ D⁺ σ₁, D⁺ D⁻ σ₂)`. -/
+/-- *The square of the Dirac operator of a direct sum is block diagonal.* Under the hypotheses of
+{name}`CovariantDerivative.diracOperator_prod_apply`,
+$`D^2 (\sigma_1, \sigma_2) = (D^- D^+ \sigma_1, D^+ D^- \sigma_2)`. -/
 theorem diracOperator_diracOperator_prod_apply
     (hc : ∀ x v s, c x v s = (c₁ x v s.2, c₂ x v s.1)) (σ : Π x, V₁ x × V₂ x) (x : M) :
     (cov₁.prod cov₂).diracOperator c ((cov₁.prod cov₂).diracOperator c σ) x =

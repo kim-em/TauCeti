@@ -12,51 +12,56 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Winding
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.UnitSection
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature integral of a Hermitian line over a surface and local degrees
 
-Let `(V, J, ∇)` be a Hermitian line over an oriented boundaryless surface `M`
-(`CovariantDerivative.IsHermitianLine`), with real curvature form `f`, so that `i F_∇ = -f`. This
-file carries out Chern's computation of `∫ f`, the rank-one Chern–Weil integral, through the zeros
-of a section.
+Let $`(V, J, \nabla)` be a Hermitian line over an oriented boundaryless surface $`M`
+({name}`CovariantDerivative.IsHermitianLine`), with real curvature form $`f`, so that
+$`i F_\nabla = -f`. This file carries out Chern's computation of $`\int f`, the rank-one Chern–Weil
+integral, through the zeros of a section.
 
-* **Change of unit section.** If `e` and `u` are sections of unit length and
-  `u = z₀ e + z₁ J e`, the phase forms `θ = ⟪J e, ∇e⟫` and `η = ⟪J u, ∇u⟫` differ by the angle form
-  of `(z₀, z₁)`: `η = θ + z₀ dz₁ - z₁ dz₀`
-  (`CovariantDerivative.IsHermitianLine.phaseForm_apply_eq_add`, in the base file on Hermitian
+* *Change of unit section.* If $`e` and $`u` are sections of unit length and $`u = z_0 e + z_1 J e`,
+  the phase forms $`\theta = \langle J e, \nabla e \rangle` and
+  $`\eta = \langle J u, \nabla u \rangle` differ by the angle form of $`(z_0, z_1)`:
+  $`\eta = \theta + z_0 dz_1 - z_1 dz_0`
+  ({name}`CovariantDerivative.IsHermitianLine.phaseForm_apply_eq_add`, in the base file on Hermitian
   lines).
-* **Stokes' theorem in a unit frame.** Where `e` has unit length, `f = dθ`, so
-  `∫ dφ ∧ θ = -∫ φ f` for a cutoff `φ` supported there
-  (`CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_smul_lineCurvatureForm`).
-* **The contribution of a zero.** Around an isolated point `p` where `u` is undefined, take a unit
-  frame `e` on a disc about `p` and a cutoff `ψ` equal to `1` near `p`. The two facts above and
-  the cutoff integral of an angle form
-  (`TauCeti.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_two_pi_mul_degree`) give
-  `∫ dψ ∧ η = -∫ ψ f - 2π deg d`, where `d` is the loop of coordinates of `u` in the frame
-  `(e, J e)` along a small circle about `p`
-  (`CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_sub_two_pi_mul_degree`).
-* **The curvature integral.** On a closed surface, let `σ` be a smooth section with finitely many
-  zeros, and `u = σ / ‖σ‖` off them. Away from the zeros `f = dη`, and Stokes' theorem against
-  `1 - ∑ ψ_p` for cutoffs `ψ_p` at the zeros (`TauCeti.integralTopForm_one_sub_sum_smul_eq_sum`)
-  reduces `∫ f` to the contributions of the zeros, in which the terms `∫ ψ_p f` cancel. So
-  `∫ f = -2π ∑_p deg d_p`, that is, `∫_M i F_∇ / 2π` is the sum of the local degrees of `σ`
-  (`CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree`).
+* *Stokes' theorem in a unit frame.* Where $`e` has unit length, $`f = d\theta`, so
+  $`\int d\varphi \wedge \theta = -\int \varphi f` for a cutoff $`\varphi` supported there
+  ({name}`CovariantDerivative.IsHermitianLine`,
+  {forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_smul_lineCurvatureForm)}`integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_smul_lineCurvatureForm`).
+* *The contribution of a zero.* Around an isolated point $`p` where $`u` is undefined, take a unit
+  frame $`e` on a disc about $`p` and a cutoff $`\psi` equal to $`1` near $`p`. The two facts above
+  and the cutoff integral of an angle form
+  ({name}`TauCeti.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_two_pi_mul_degree`) give
+  $`\int d\psi \wedge \eta = -\int \psi f - 2\pi \deg d`, where $`d` is the loop of coordinates of
+  $`u` in the frame $`(e, J e)` along a small circle about $`p`
+  ({name}`CovariantDerivative.IsHermitianLine`,
+  {forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_sub_two_pi_mul_degree)}`integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_sub_two_pi_mul_degree`).
+* *The curvature integral.* On a closed surface, let $`\sigma` be a smooth section with finitely
+  many zeros, and $`u = \sigma / \|\sigma\|` off them. Away from the zeros $`f = d\eta`, and Stokes'
+  theorem against $`1 - \sum \psi_p` for cutoffs $`\psi_p` at the zeros
+  ({name}`TauCeti.integralTopForm_one_sub_sum_smul_eq_sum`) reduces $`\int f` to the contributions
+  of the zeros, in which the terms $`\int \psi_p f` cancel. So $`\int f = -2\pi \sum_p \deg d_p`,
+  that is, $`\int_M i F_\nabla / 2\pi` is the sum of the local degrees of $`\sigma`
+  ({name}`CovariantDerivative.IsHermitianLine`,
+  {forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree)}`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree`).
   No error term appears: the frames, cutoffs and discs at the zeros are arbitrary.
 
-The local degree `deg d_p` is the degree of the boundary loop of `σ` in a unit frame
-(`CovariantDerivative.IsHermitianLine.exists_continuousMap_frameCoordinate`). Its
-identification with the local index of `σ` at `p`, which would identify `∑_p deg d_p` with the
-Euler number `⟨e(V), [M]⟩ = c₁(V)[M]`, is not made here.
+The local degree $`\deg d_p` is the degree of the boundary loop of $`\sigma` in a unit frame
+({forward}`CovariantDerivative.IsHermitianLine.exists_continuousMap_frameCoordinate`). Its
+identification with the local index of $`\sigma` at $`p`, which would identify $`\sum_p \deg d_p`
+with the Euler number $`\langle e(V), [M]\rangle = c_1(V)[M]`, is not made here.
 
 ## References
 
 * S.-S. Chern, *A simple intrinsic proof of the Gauss–Bonnet formula for closed Riemannian
   manifolds*, Ann. of Math. 45 (1944), 747–752.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, §11 (the global angular form and the Euler class).
 -/
 
@@ -81,11 +86,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : CovariantDerivative I F V} {J : Π x : M, V x →L[ℝ] V x}
 
 omit [FiniteDimensional ℝ E] in
-/-- **The frame coordinates of a section along a continuous map.** Let `σ` be a smooth section of a
-Hermitian line, `u : N → M` a smooth map and `e` a smooth section of `V` along `u`. Along a
-continuous map `γ : Y → N` on which `σ ∘ u` does not vanish and `e` has length one, the coordinates
-`⟪e, σ / ‖σ‖⟫ + i ⟪J e, σ / ‖σ‖⟫` of `σ / ‖σ‖` in the frame `(e, J e)` form a continuous map `d`
-to the unit circle. For `Y` the circle, `d` is a loop; for `Y = P × S¹` it is a family of loops. -/
+/-- *The frame coordinates of a section along a continuous map.* Let {lean}`σ` be a smooth section
+of a Hermitian line, $`u : N \to M` a smooth map and {lean}`e` a smooth section of {lean}`V` along
+{lean}`u`. Along a continuous map $`\gamma : Y \to N` on which $`\sigma \circ u` does not vanish and
+{lean}`e` has length one, the coordinates
+$`\langle e, \sigma / \|\sigma\| \rangle + i \langle J e, \sigma / \|\sigma\| \rangle` of
+$`\sigma / \|\sigma\|` in the frame $`(e, J e)` form a continuous map $`d` to the unit circle. For
+{lean}`Y` the circle, $`d` is a loop; for $`Y = P \times S^1` it is a family of loops. -/
 theorem exists_continuousMap_frameCoordinate (hL : cov.IsHermitianLine J) {σ : Π x : M, V x}
     (hσ : CMDiff ∞ (T% σ)) {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
@@ -120,10 +127,11 @@ theorem exists_continuousMap_frameCoordinate (hL : cov.IsHermitianLine J) {σ : 
 variable [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The curvature against a cutoff in a unit frame.** Let `e` be a smooth section of a
-Hermitian line over an oriented boundaryless surface, of length one on an open set `U`, and let
-`θ` be a smooth one-form representing its phase form. Then every compactly supported `C¹` function
-`φ` with `tsupport φ ⊆ U` satisfies `∫ dφ ∧ θ = -∫ φ f`, where `f` is the curvature form. -/
+/-- *The curvature against a cutoff in a unit frame.* Let {lean}`e` be a smooth section of a
+Hermitian line over an oriented boundaryless surface, of length one on an open set {lean}`U`, and
+let {lean}`θ` be a smooth one-form representing its phase form. Then every compactly supported
+$`C^1` function {lean}`φ` with {lean}`tsupport φ ⊆ U` satisfies
+$`\int d\varphi \wedge \theta = -\int \varphi f`, where $`f` is the curvature form. -/
 theorem integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_smul_lineCurvatureForm
     (o : Manifold.Orientation I M (Fin 2)) (hL : cov.IsHermitianLine J)
     {e : Π x : M, V x} (he : CMDiff ∞ (T% e)) {U : Set M} (hU : IsOpen U)
@@ -153,9 +161,10 @@ theorem integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_smul_lineCurvatureForm
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
   [ContMDiffCovariantDerivative cov ∞] in
-/-- Pointwise form of `CovariantDerivative.IsHermitianLine.phaseForm_apply_eq_add` against `dψ`:
-where `η` and `θ` are the phase forms of `u` and of a unit frame `e`,
-`dψ ∧ η = dψ ∧ θ + dψ ∧ (z₀ dz₁ - z₁ dz₀)` with `z₀ = ⟪e, u⟫` and `z₁ = ⟪J e, u⟫`. -/
+/-- Pointwise form of {name}`CovariantDerivative.IsHermitianLine.phaseForm_apply_eq_add` against
+$`d\psi`: where {lean}`η` and {lean}`θ` are the phase forms of {lean}`u` and of a unit frame
+{lean}`e`, $`d\psi \wedge \eta = d\psi \wedge \theta + d\psi \wedge (z_0 dz_1 - z_1 dz_0)` with
+$`z_0 = \langle e, u \rangle` and $`z_1 = \langle J e, u \rangle`. -/
 private theorem wedge_apply_eq_add_wedge_angleForm (hL : cov.IsHermitianLine J) (ψ : M → ℝ)
     {e u : Π x : M, V x} {θ η : RoughForm I M ℝ 1} {y : M} (he : MDiffAt (T% e) y)
     (hu : MDiffAt (T% u) y) (he₁ : ∀ᶠ y' in 𝓝 y, ‖e y'‖ = 1) (hu₁ : ‖u y‖ = 1)
@@ -180,18 +189,20 @@ private theorem wedge_apply_eq_add_wedge_angleForm (hL : cov.IsHermitianLine J) 
   simp only [add_apply, RoughForm.wedge_apply_one_one, hη', sub_apply, smul_apply, smul_eq_mul]
   ring
 
-/-- **The contribution of a zero to the curvature integral of a Hermitian line.** Let `g` be an
-oriented parametrization of a neighbourhood of a point `g 0` of an oriented boundaryless surface,
-`e` a smooth section of the Hermitian line of length one near `g (closedBall 0 b)`, with smooth
-phase form `θ`, and `u` a section of length one and class `C²` on the image `g {x | r ≤ ‖x‖ ≤ b}`
-of an annulus, with phase form `η` there. Let `ψ` be a `C¹` cutoff supported in `g (ball 0 b)` and
-equal to `1` on `g (closedBall 0 r)`. Then
+/-- *The contribution of a zero to the curvature integral of a Hermitian line.* Let {lean}`g` be an
+oriented parametrization of a neighbourhood of a point {lean}`g 0` of an oriented boundaryless
+surface, {lean}`e` a smooth section of the Hermitian line of length one near
+$`g(\operatorname{closedBall}(0, b))`, with smooth phase form {lean}`θ`, and {lean}`u` a section of
+length one and class $`C^2` on the image $`g(\{x \mid r \le \|x\| \le b\})` of an annulus, with
+phase form {lean}`η` there. Let {lean}`ψ` be a $`C^1` cutoff supported in
+$`g(\operatorname{ball}(0, b))` and equal to $`1` on $`g(\operatorname{closedBall}(0, r))`. Then
 
-`∫ dψ ∧ η = -∫ ψ f - 2π deg d`,
+$`\int d\psi \wedge \eta = -\int \psi f - 2\pi \deg d`,
 
-where `f` is the curvature form and `d` is the loop of coordinates `⟪e, u⟫ + i ⟪J e, u⟫` of `u`
-in the frame `(e, J e)` along the circle of radius `r`. The values of `u` and `η` on
-`g (ball 0 r)` play no role. -/
+where $`f` is the curvature form and {lean}`d` is the loop of coordinates
+$`\langle e, u \rangle + i \langle J e, u \rangle` of {lean}`u` in the frame $`(e, J e)` along the
+circle of radius {lean}`r`. The values of {lean}`u` and {lean}`η` on $`g(\operatorname{ball}(0, r))`
+play no role. -/
 theorem integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_sub_two_pi_mul_degree
     (o : Manifold.Orientation I M (Fin 2)) (hL : cov.IsHermitianLine J)
     {U : Opens (EuclideanSpace ℝ (Fin 2))} {g : EuclideanSpace ℝ (Fin 2) → M}
@@ -270,8 +281,9 @@ theorem integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_sub_two_pi_mul_degree
   ring
 
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
-/-- Near a point where a smooth section `σ` does not vanish, a one-form `η` equal there to the
-phase form of `σ / ‖σ‖` is `C¹`, and its exterior derivative is the curvature form. -/
+/-- Near a point where a smooth section {lean}`σ` does not vanish, a one-form {lean}`η` equal there
+to the phase form of $`\sigma / \|\sigma\|` is $`C^1`, and its exterior derivative is the curvature
+form. -/
 private theorem contMDiffAt_and_mextDeriv_eq_of_ne_zero (hL : cov.IsHermitianLine J)
     {σ : Π x : M, V x} (hσ : CMDiff ∞ (T% σ)) {η : RoughForm I M ℝ 1}
     (hη : ∀ y, σ y ≠ 0 → ∀ v : TangentSpace I y,
@@ -300,17 +312,18 @@ private theorem contMDiffAt_and_mextDeriv_eq_of_ne_zero (hL : cov.IsHermitianLin
     (hηθ.mono fun y hy ↦ by simp only [hy]), ?_⟩
   rw [hL.lineCurvatureForm_eq_mextDeriv hu hN hN1 θ hθ hxN, mextDeriv_congr_of_eventuallyEq hηθ]
 
-/-- **Chern's computation of the curvature integral of a Hermitian line over a closed surface.**
-Let `σ` be a smooth section of a Hermitian line over a closed oriented surface, vanishing exactly
-on a finite set `Z`, and let `η` be a one-form equal to the phase form of `σ / ‖σ‖` off `Z`. For
-each zero `p`, choose the data of `CovariantDerivative.IsHermitianLine.`
-`integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_sub_two_pi_mul_degree`: an oriented
-parametrization `g p` of a neighbourhood of `p = g p 0` meeting `Z` only in `p`, a smooth
-section `e p` of unit length there with phase form `θ p`, a cutoff `ψ p` equal to `1` near `p`,
-and the loop `d p` of coordinates of `σ / ‖σ‖` in the frame
-`(e p, J e p)` along a small circle. Then the integral of the curvature form `f` is
-`-2π ∑_{p ∈ Z} deg (d p)`: the integral of `i F / 2π = -f / 2π` is the sum of the local degrees
-of `σ` at its zeros. -/
+/-- *Chern's computation of the curvature integral of a Hermitian line over a closed surface.* Let
+{lean}`σ` be a smooth section of a Hermitian line over a closed oriented surface, vanishing exactly
+on a finite set {lean}`Z`, and let {lean}`η` be a one-form equal to the phase form of
+$`\sigma / \|\sigma\|` off {lean}`Z`. For each zero $`p`, choose the data of
+{name}`CovariantDerivative.IsHermitianLine`,
+{name}`integralTopForm_mextDeriv_ofFunction_wedge_eq_neg_sub_two_pi_mul_degree`: an oriented
+parametrization $`g(p)` of a neighbourhood of $`p = g(p)(0)` meeting {lean}`Z` only in $`p`, a
+smooth section $`e(p)` of unit length there with phase form $`\theta p`, a cutoff $`\psi p` equal to
+$`1` near $`p`, and the loop $`d(p)` of coordinates of $`\sigma / \|\sigma\|` in the frame
+$`(e(p), J e(p))` along a small circle. Then the integral of the curvature form $`f` is
+$`-2\pi \sum_{p \in Z} \deg(d(p))`: the integral of $`i F / 2\pi = -f / 2\pi` is the sum of the
+local degrees of {lean}`σ` at its zeros. -/
 theorem integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree [CompactSpace M]
     (o : Manifold.Orientation I M (Fin 2)) (hL : cov.IsHermitianLine J)
     {σ : Π x : M, V x} (hσ : CMDiff ∞ (T% σ)) {Z : Finset M} (hZ : ∀ y, σ y = 0 ↔ y ∈ Z)

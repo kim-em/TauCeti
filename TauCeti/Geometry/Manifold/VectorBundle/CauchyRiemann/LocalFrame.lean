@@ -8,38 +8,47 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Connection
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame
 import Mathlib.Geometry.Manifold.Notation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Cauchy–Riemann operators read in a local frame
 
-Let `V` be a complex vector bundle of finite rank over a manifold `M` with an almost complex
-structure `j`, let `e` be a trivialization of `V` and `b` a basis of the model fibre over `ℝ`, so
-that `e.localFrame b` is a smooth real frame of `V` over `e.baseSet`. This file reads a real
-Cauchy–Riemann operator `D` on `V` in that frame.
+Let $`V` be a complex vector bundle of finite rank over a manifold $`M` with an almost complex
+structure $`j`, let $`e` be a trivialization of $`V` and $`b` a basis of the model fibre over
+$`\mathbb{R}`, so that {name}`Bundle.Trivialization.localFrame` of $`e` and $`b` is a smooth real
+frame of $`V` over {name}`Bundle.Pretrivialization.baseSet` of $`e`. This file reads a real
+Cauchy–Riemann operator $`D` on $`V` in that frame.
 
-Writing `σ = ∑ i, σⁱ • eᵢ` over `e.baseSet`, with real coefficients `σⁱ`, the Leibniz rule gives
+Writing $`\sigma = \sum_i \sigma^i \cdot e_i` over {name}`Bundle.Pretrivialization.baseSet` of $`e`,
+with real coefficients $`\sigma^i`, the Leibniz rule gives
 
-`D σ = ∑ i, (∂bar σⁱ) ⊗ eᵢ + ∑ i, σⁱ • D eᵢ`
+$`D \sigma = \sum_i (\bar\partial \sigma^i) \otimes e_i + \sum_i \sigma^i \cdot D e_i`
 
-at points of `e.baseSet` where `σ` is differentiable. The first summand is the `(0,1)`-part of
-the flat covariant derivative of the frame; it is `frameCauchyRiemannOperator`, which satisfies the
-axioms of a real Cauchy–Riemann operator over `e.baseSet` and kills the frame sections. The second
-summand is a zeroth-order term: the difference of `D` and the flat operator is tensorial at each
-point of `e.baseSet` (`TauCeti.IsRealCauchyRiemannOperator.tensorialAt_sub_zeroOnePart`).
+at points of {name}`Bundle.Pretrivialization.baseSet` of $`e` where $`\sigma` is differentiable.
+The first summand is the $`(0,1)`-part of the flat covariant derivative of the frame; it is
+{forward (full := TauCeti.Manifold.frameCauchyRiemannOperator)}`frameCauchyRiemannOperator`, which
+satisfies the axioms of a real Cauchy–Riemann operator over {name}`Bundle.Pretrivialization.baseSet`
+of $`e` and kills the frame sections. The second summand is a zeroth-order term: the difference of
+$`D` and the flat operator is tensorial at each point of
+{name}`Bundle.Pretrivialization.baseSet` of $`e`
+({name}`TauCeti.IsRealCauchyRiemannOperator.tensorialAt_sub_zeroOnePart`).
 
 ## Main results
 
-* `TauCeti.Manifold.frameCauchyRiemannOperator`: the flat real Cauchy–Riemann operator of a local
-  frame, with `TauCeti.Manifold.frameCauchyRiemannOperator_eq_sum` computing it as
-  `∑ i, (∂bar σⁱ) ⊗ eᵢ`, and `TauCeti.Manifold.frameCauchyRiemannOperator_add` and
-  `TauCeti.Manifold.frameCauchyRiemannOperator_leibniz` its Cauchy–Riemann axioms over the base
-  set.
-* `TauCeti.IsRealCauchyRiemannOperator.eq_frameCauchyRiemannOperator_add_sum`: the local frame
-  formula.
+* {forward}`TauCeti.Manifold.frameCauchyRiemannOperator`: the flat real Cauchy–Riemann operator of a
+  local frame, with {forward}`TauCeti.Manifold.frameCauchyRiemannOperator_eq_sum` computing it as
+  $`\sum_i (\bar\partial \sigma^i) \otimes e_i`, and
+  {forward}`TauCeti.Manifold.frameCauchyRiemannOperator_add` and
+  {forward}`TauCeti.Manifold.frameCauchyRiemannOperator_leibniz` its Cauchy–Riemann axioms over the
+  base set.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.eq_frameCauchyRiemannOperator_add_sum`: the local
+  frame formula.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, Definition C.1.5 and Exercise C.1.7.
 -/
 
@@ -75,10 +84,11 @@ variable [VectorBundle ℝ F V] [ContMDiffVectorBundle 1 F V I]
   {e : Trivialization F (TotalSpace.proj : TotalSpace F V → M)} [MemTrivializationAtlas e]
 
 variable (j) in
-/-- The flat real Cauchy–Riemann operator of the local frame induced by a trivialization `e` of
-`V` and a real basis `b` of the model fibre: the `(0,1)`-part of the flat covariant derivative
-`TauCeti.Manifold.frameCovariantDerivative` of the frame. It satisfies the axioms of a real
-Cauchy–Riemann operator over `e.baseSet`; outside that set it carries a junk value. -/
+/-- The flat real Cauchy–Riemann operator of the local frame induced by a trivialization {lean}`e`
+of {lean}`V` and a real basis {lean}`b` of the model fibre: the $`(0,1)`-part of the flat covariant
+derivative {name}`TauCeti.Manifold.frameCovariantDerivative` of the frame. It satisfies the axioms
+of a real Cauchy–Riemann operator over {lean}`e.baseSet`; outside that set it carries a junk value.
+-/
 def frameCauchyRiemannOperator (b : Basis ι ℝ F)
     (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M)) [MemTrivializationAtlas e]
     (σ : Π x : M, V x) (x : M) : TangentSpace I x →L[ℝ] V x :=
@@ -88,8 +98,9 @@ theorem frameCauchyRiemannOperator_apply :
     frameCauchyRiemannOperator j b e σ x = j.zeroOnePart (frameCovariantDerivative I b e σ x) :=
   (rfl)
 
-/-- The flat real Cauchy–Riemann operator of a frame is `∑ i, (∂bar σⁱ) ⊗ eᵢ`, where `σⁱ` are the
-real coefficients of `σ` in the frame. -/
+/-- The flat real Cauchy–Riemann operator of a frame is
+$`\sum_i (\bar\partial \sigma^i) \otimes e_i`, where $`\sigma^i` are the real coefficients of
+{lean}`σ` in the frame. -/
 theorem frameCauchyRiemannOperator_eq_sum :
     frameCauchyRiemannOperator j b e σ x =
       ∑ i, j.dbarSMulRight ((LinearMap.piApply (e.localFrameCoeff I b i)) σ)
@@ -103,7 +114,7 @@ theorem frameCauchyRiemannOperator_eq_sum :
   rw [frameCauchyRiemannOperator_apply, h, zeroOnePart_sum]
   exact Finset.sum_congr rfl fun i _ ↦ zeroOnePart_smulRight _ _ x
 
-/-- The flat real Cauchy–Riemann operator of a frame takes values in `(0,1)`-forms. -/
+/-- The flat real Cauchy–Riemann operator of a frame takes values in $`(0,1)`-forms. -/
 theorem isZeroOneForm_frameCauchyRiemannOperator :
     j.IsZeroOneForm (frameCauchyRiemannOperator j b e σ x) :=
   isZeroOneForm_zeroOnePart _
@@ -117,7 +128,8 @@ theorem frameCauchyRiemannOperator_add (hx : x ∈ e.baseSet) (hσ : MDiffAt (T%
     (isCovariantDerivativeOn_frameCovariantDerivative b).zeroOnePart_add j hx hσ hσ']
 
 /-- The flat real Cauchy–Riemann operator of a frame satisfies the Leibniz rule
-`D (g • σ) = g • D σ + (∂bar g) ⊗ σ` at points of the base set. -/
+$`D(g \cdot \sigma) = g \cdot D(\sigma) + (\partial\operatorname{bar}(g)) \otimes \sigma` at points
+of the base set. -/
 theorem frameCauchyRiemannOperator_leibniz (hx : x ∈ e.baseSet) {g : M → ℝ}
     (hσ : MDiffAt (T% σ) x) (hg : MDiffAt g x) :
     frameCauchyRiemannOperator j b e (g • σ) x =
@@ -148,9 +160,10 @@ variable [VectorBundle ℝ F V] [ContMDiffVectorBundle 1 F V I]
   {ι : Type*} [Fintype ι] (b : Basis ι ℝ F)
   {e : Trivialization F (TotalSpace.proj : TotalSpace F V → M)} [MemTrivializationAtlas e]
 
-/-- **The local frame formula.** At points of the base set of a trivialization where `σ` is
+/-- *The local frame formula.* At points of the base set of a trivialization where {lean}`σ` is
 differentiable, a real Cauchy–Riemann operator is the flat real Cauchy–Riemann operator
-`∑ i, (∂bar σⁱ) ⊗ eᵢ` of the frame plus the zeroth-order term `∑ i, σⁱ • D eᵢ`. -/
+$`\sum_i (\bar\partial \sigma^i) \otimes e_i` of the frame plus the zeroth-order term
+$`\sum_i \sigma^i \cdot D e_i`. -/
 theorem eq_frameCauchyRiemannOperator_add_sum (hD : IsRealCauchyRiemannOperator F j D)
     (hx : x ∈ e.baseSet) (hσ : MDiffAt (T% σ) x) :
     D σ x = Manifold.frameCauchyRiemannOperator j b e σ x +

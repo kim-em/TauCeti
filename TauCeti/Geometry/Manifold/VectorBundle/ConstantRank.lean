@@ -11,32 +11,35 @@ import Mathlib.Geometry.Manifold.Notation
 import TauCeti.Geometry.Manifold.ContMDiff.Kernel
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C^n` kernel subbundles of constant-rank bundle maps
+# $`C^n` kernel subbundles of constant-rank bundle maps
 
-A `C^n` bundle map of constant rank between finite-rank bundles has `C^n` local kernel
+A $`C^n` bundle map of constant rank between finite-rank bundles has $`C^n` local kernel
 frames, of size the source rank minus the map rank, near every point of an open set on which it
-is `C^n` of that rank (`TauCeti.exists_isSubbundleFrameOn_ker`); globally this is
-`TauCeti.hasLocalContMDiffSubbundleFrames_ker`. In particular this applies to fibrewise
-surjective bundle maps (`TauCeti.exists_isSubbundleFrameOn_ker_of_surjective` and
-`TauCeti.hasLocalContMDiffSubbundleFrames_ker_of_surjective`).
+is $`C^n` of that rank ({forward}`TauCeti.exists_isSubbundleFrameOn_ker`); globally this is
+{forward}`TauCeti.hasLocalContMDiffSubbundleFrames_ker`. In particular this applies to fibrewise
+surjective bundle maps ({forward}`TauCeti.exists_isSubbundleFrameOn_ker_of_surjective` and
+{forward}`TauCeti.hasLocalContMDiffSubbundleFrames_ker_of_surjective`).
 
 Over the real or complex numbers these frames give the kernels, with their subspace topology,
-a `C^n` vector bundle by `TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`.
-The same API supplies the `C^n` inclusion
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_inclusion`) and the `C^n`
+a $`C^n` vector bundle by {name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`.
+The same API supplies the $`C^n` inclusion
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_inclusion`) and the $`C^n`
 criterion for maps into the kernel
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffAt_totalSpace_mk`).
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffAt_totalSpace_mk`).
 No fibre norms, Hausdorffness of the base, or global trivialization are required.
 
-Bundle maps are supplied as `C^n` sections of Mathlib's Hom bundle. Read in local bundle
-coordinates, they become `C^n` families of operators between the model fibres, and the frames
-come from `ContMDiffOn.exists_contMDiffOn_basis_ker`.
+Bundle maps are supplied as $`C^n` sections of Mathlib's Hom bundle. Read in local bundle
+coordinates, they become $`C^n` families of operators between the model fibres, and the frames
+come from {name}`ContMDiffOn.exists_contMDiffOn_basis_ker`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Theorem 10.34.
 -/
 
@@ -61,10 +64,10 @@ variable {𝕜 EB HB B F₁ F₂ : Type*} [NontriviallyNormedField 𝕜] [Comple
   {n : ℕ∞ω} [ContMDiffVectorBundle n F₁ E₁ I] [ContMDiffVectorBundle n F₂ E₂ I]
   {φ : Π x, E₁ x →L[𝕜] E₂ x} {r : ℕ}
 
-/-- **Local kernel frames of a constant-rank bundle map.** Let `φ` be a bundle map that is `C^n`
-on an open set `S` of the base and has rank `r` at every point of `S`. Then every point of `S` has
-an open neighbourhood `U ⊆ S` on which the kernels of `φ` have a `C^n` local frame with
-`finrank 𝕜 F₁ - r` members. -/
+/-- *Local kernel frames of a constant-rank bundle map.* Let {lean}`φ` be a bundle map that is
+$`C^n` on an open set {lean}`S` of the base and has rank {lean}`r` at every point of {lean}`S`. Then
+every point of {lean}`S` has an open neighbourhood $`U \subseteq S` on which the kernels of
+{lean}`φ` have a $`C^n` local frame with {lean}`finrank 𝕜 F₁ - r` members. -/
 theorem exists_isSubbundleFrameOn_ker {S : Set B} (hS : IsOpen S)
     (hφ : ContMDiffOn I (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) x (φ x)) S)
@@ -114,9 +117,10 @@ theorem exists_isSubbundleFrameOn_ker {S : Set B} (hS : IsOpen S)
   exact ⟨U, fun x hx ↦ (hUW hx).2, hU, hx₀U, _, hframes, fun i ↦
     e.contMDiffOn_section_symm hUe (hv i)⟩
 
-/-- The kernels of a `C^n` bundle map of constant rank `r` have `C^n` local frames with
-`finrank 𝕜 F₁ - r` members. Over `ℝ` or `ℂ` these frames construct a `C^n` kernel subbundle
-with the subspace topology via `HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`. -/
+/-- The kernels of a $`C^n` bundle map of constant rank {lean}`r` have $`C^n` local frames with
+{lean}`finrank 𝕜 F₁ - r` members. Over $`\mathbb{R}` or $`\mathbb{C}` these frames construct a
+$`C^n` kernel subbundle with the subspace topology via
+{name}`HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`. -/
 theorem hasLocalContMDiffSubbundleFrames_ker
     (hφ : ContMDiff I (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) x (φ x)))
@@ -128,10 +132,10 @@ theorem hasLocalContMDiffSubbundleFrames_ker
   exact ⟨U, hU⟩
 
 omit [FiniteDimensional 𝕜 F₂] in
-/-- **Local kernel frames of a fibrewise surjective bundle map.** Let `φ` be a bundle map that is
-`C^n` and fibrewise surjective on an open set `S` of the base. Then every point of `S` has an open
-neighbourhood `U ⊆ S` on which the kernels of `φ` have a `C^n` local frame with
-`finrank 𝕜 F₁ - finrank 𝕜 F₂` members. -/
+/-- *Local kernel frames of a fibrewise surjective bundle map.* Let {lean}`φ` be a bundle map that
+is $`C^n` and fibrewise surjective on an open set {lean}`S` of the base. Then every point of
+{lean}`S` has an open neighbourhood $`U \subseteq S` on which the kernels of {lean}`φ` have a $`C^n`
+local frame with {lean}`finrank 𝕜 F₁ - finrank 𝕜 F₂` members. -/
 theorem exists_isSubbundleFrameOn_ker_of_surjective {S : Set B} (hS : IsOpen S)
     (hφ : ContMDiffOn I (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) x (φ x)) S)
@@ -152,8 +156,8 @@ theorem exists_isSubbundleFrameOn_ker_of_surjective {S : Set B} (hS : IsOpen S)
         (FiberBundle.mem_baseSet_trivializationAt' x)).toLinearEquiv.finrank_eq]) hx₀
 
 omit [FiniteDimensional 𝕜 F₂] in
-/-- A fibrewise surjective `C^n` bundle map has `C^n` local kernel frames with
-`finrank 𝕜 F₁ - finrank 𝕜 F₂` members. -/
+/-- A fibrewise surjective $`C^n` bundle map has $`C^n` local kernel frames with
+{lean}`finrank 𝕜 F₁ - finrank 𝕜 F₂` members. -/
 theorem hasLocalContMDiffSubbundleFrames_ker_of_surjective
     (hφ : ContMDiff I (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) x (φ x)))

@@ -10,28 +10,36 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 public import TauCeti.Geometry.Diffeomorphism.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent bundles of open submanifolds
 
-For an open subset `U` of a manifold `M`, the differential of its inclusion identifies
-its tangent spaces with the ambient tangent spaces. Dualizing gives the canonical inclusion
-`CotangentBundle.openInclusion : T*U → T*M`. It identifies `T*U` diffeomorphically with the
-open inverse image of `U` under the cotangent projection (`CotangentBundle.restrictOpen`).
-The pairing formula uses the differential of the base inclusion, so it does not depend on
-unfolding the model-space implementation of tangent spaces.
+For an open subset $`U` of a manifold $`M`, the differential of its inclusion identifies its tangent
+spaces with the ambient tangent spaces. Dualizing gives the canonical inclusion
+{forward (full := TauCeti.CotangentBundle.openInclusion)}`CotangentBundle.openInclusion`
+$`: T^*U \to T^*M`. It identifies $`T\cdot U` diffeomorphically with the open inverse image of $`U`
+under the cotangent projection
+({forward (full := TauCeti.CotangentBundle.restrictOpen)}`CotangentBundle.restrictOpen`). The
+pairing formula uses the differential of the base inclusion, so it does not depend on unfolding the
+model-space implementation of tangent spaces.
 
-Conjugating by `CotangentBundle.restrictOpen` (through `Diffeomorph.diffCongr`) transports the
-fibre dilation of `T*U` by a nowhere-zero function `a` on `U` to the fibre dilation
-`CotangentBundle.overOpenScalarDiffeomorph` of `π⁻¹(U)`, sending a covector `p` over `x ∈ U` to
-`a(x) • p`. It is the identity for `a = 1`, multiplies the functions under composition, and
-inverts them under inversion. When `a` is the restriction of a function on `M`, it is the
-restriction of the fibre dilation of `T*M`, because the cotangent inclusion intertwines the two
-dilations (`CotangentBundle.openInclusion_vectorBundleScalarDiffeomorph`).
+Conjugating by
+{forward (full := TauCeti.CotangentBundle.restrictOpen)}`CotangentBundle.restrictOpen` (through
+{name}`Diffeomorph.diffCongr`) transports the fibre dilation of $`T\cdot U` by a nowhere-zero
+function $`a` on $`U` to the fibre dilation
+{forward (full := TauCeti.CotangentBundle.overOpenScalarDiffeomorph)}`CotangentBundle.overOpenScalarDiffeomorph`
+of $`\pi^{-1}(U)`, sending a covector $`p` over $`x \in U` to $`a(x) \cdot p`. It is the identity
+for $`a = 1`, multiplies the functions under composition, and inverts them under inversion. When
+$`a` is the restriction of a function on $`M`, it is the restriction of the fibre dilation of
+$`T\cdot M`, because the cotangent inclusion intertwines the two dilations
+({forward (full := TauCeti.CotangentBundle.openInclusion_vectorBundleScalarDiffeomorph)}`CotangentBundle.openInclusion_vectorBundleScalarDiffeomorph`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 11.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 11.
 -/
 
 public section
@@ -53,7 +61,7 @@ def openInclusion (U : Opens M) (z : CotangentBundle I U) : CotangentBundle I M 
   TotalSpace.mk' (E →L[𝕜] 𝕜) (z.proj : M)
     (z.snd ∘L (Manifold.tangentSpaceOpenEquiv (I := I) z.proj).symm.toContinuousLinearMap)
 
-/-- The cotangent inclusion extends a covector over `x ∈ U` to the covector over `x ∈ M`
+/-- The cotangent inclusion extends a covector over $`x \in U` to the covector over $`x \in M`
 obtained by composing with the inverse tangent-space identification. -/
 theorem openInclusion_def (U : Opens M) (z : CotangentBundle I U) :
     openInclusion U z = TotalSpace.mk' (E →L[𝕜] 𝕜) (z.proj : M)
@@ -103,7 +111,8 @@ variable {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace 𝕜 EX]
   [TopologicalSpace HX] {IX : ModelWithCorners 𝕜 EX HX}
   [TopologicalSpace X] [ChartedSpace HX X]
 
-/-- Smoothness of a map into `T*U` can be tested after the canonical inclusion into `T*M`. -/
+/-- Smoothness of a map into $`T\cdot U` can be tested after the canonical inclusion into
+$`T\cdot M`. -/
 @[simp]
 theorem contMDiffAt_openInclusion_iff (U : Opens M) (f : X → CotangentBundle I U) (x : X) :
     ContMDiffAt IX (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) ∞ (openInclusion U ∘ f) x ↔
@@ -129,7 +138,7 @@ theorem contMDiff_openInclusion (U : Opens M) :
       (openInclusion (I := I) U) :=
   fun z ↦ (contMDiffAt_openInclusion_iff U id z).mpr contMDiffAt_id
 
-/-- The open subset of `T*M` lying over `U`. -/
+/-- The open subset of $`T\cdot M` lying over {lean}`U`. -/
 def overOpen (U : Opens M) : Opens (CotangentBundle I M) :=
   ⟨{z | z.proj ∈ U}, U.isOpen.preimage
     (FiberBundle.continuous_proj (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜))⟩
@@ -186,8 +195,8 @@ cotangent inclusion. -/
 theorem coe_restrictOpen (U : Opens M) (z : CotangentBundle I U) :
     (restrictOpen U z).val = openInclusion U z := (rfl)
 
-/-- The inverse restriction identification reads an ambient covector over `x ∈ U` through the
-tangent-space identification `T_x U = T_x M`. -/
+/-- The inverse restriction identification reads an ambient covector over $`x \in U` through the
+tangent-space identification $`T_x U = T_x M`. -/
 theorem restrictOpen_symm_apply (U : Opens M) (z : overOpen (I := I) U) :
     (restrictOpen U).symm z = TotalSpace.mk' (E →L[𝕜] 𝕜)
       (⟨z.val.proj, (mem_overOpen U _).1 z.property⟩ : U)
@@ -241,9 +250,9 @@ theorem restrictOpen_symm_snd_apply (U : Opens M) (z : overOpen (I := I) U)
 
 /-! ### Fibre dilation over an open subset -/
 
-/-- The cotangent inclusion `T*U → T*M` intertwines the fibre dilation of `T*U` by the
-restriction to `U` of a nowhere-zero function `a` on `M` with the fibre dilation of `T*M`
-by `a`. -/
+/-- The cotangent inclusion $`T\cdot U \to T\cdot M` intertwines the fibre dilation of $`T\cdot U`
+by the restriction to {lean}`U` of a nowhere-zero function {lean}`a` on {lean}`M` with the fibre
+dilation of $`T\cdot M` by {lean}`a`. -/
 theorem openInclusion_vectorBundleScalarDiffeomorph (U : Opens M) {a : M → 𝕜}
     (ha : ContMDiff I 𝓘(𝕜) ∞ a) (ha0 : ∀ x, a x ≠ 0) (z : CotangentBundle I U) :
     openInclusion U (vectorBundleScalarDiffeomorph (F := E →L[𝕜] 𝕜)
@@ -255,9 +264,10 @@ theorem openInclusion_vectorBundleScalarDiffeomorph (U : Opens M) {a : M → �
   refine CotangentBundle.ext rfl fun v ↦ ?_
   simp
 
-/-- The **fibre dilation of `π⁻¹(U)` by a nowhere-zero function `a` on `U`**: a covector `p` of
-`M` over a point `x ∈ U` is sent to `a(x) • p`. It is the fibre dilation of `T*U` by `a`,
-transported along the open-restriction diffeomorphism `T*U ≃ π⁻¹(U)`. -/
+/-- The *fibre dilation of $`\pi^{-1}(U)` by a nowhere-zero function {lean}`a` on {lean}`U`*: a
+covector $`p` of {lean}`M` over a point $`x \in U` is sent to $`a(x) \cdot p`. It is the fibre
+dilation of $`T\cdot U` by {lean}`a`, transported along the open-restriction diffeomorphism
+$`T\cdot U \simeq \pi^{-1}(U)`. -/
 def overOpenScalarDiffeomorph (U : Opens M) (a : U → 𝕜) (ha : ContMDiff I 𝓘(𝕜) ∞ a)
     (ha0 : ∀ x, a x ≠ 0) :
     overOpen (I := I) U ≃ₘ⟮I.prod 𝓘(𝕜, E →L[𝕜] 𝕜), I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)⟯
@@ -265,8 +275,8 @@ def overOpenScalarDiffeomorph (U : Opens M) (a : U → 𝕜) (ha : ContMDiff I �
   Diffeomorph.diffCongr (restrictOpen U) (vectorBundleScalarDiffeomorph (F := E →L[𝕜] 𝕜)
     (V := fun x : U ↦ TangentSpace I x →L[𝕜] 𝕜) a ha ha0)
 
-/-- The fibre dilation of `π⁻¹(U)` is the conjugate of the fibre dilation of `T*U` by the
-open-restriction diffeomorphism. -/
+/-- The fibre dilation of $`\pi^{-1}(U)` is the conjugate of the fibre dilation of $`T\cdot U` by
+the open-restriction diffeomorphism. -/
 theorem overOpenScalarDiffeomorph_eq_diffCongr (U : Opens M) (a : U → 𝕜)
     (ha : ContMDiff I 𝓘(𝕜) ∞ a) (ha0 : ∀ x, a x ≠ 0) :
     overOpenScalarDiffeomorph U a ha ha0 =
@@ -274,7 +284,8 @@ theorem overOpenScalarDiffeomorph_eq_diffCongr (U : Opens M) (a : U → 𝕜)
         (V := fun x : U ↦ TangentSpace I x →L[𝕜] 𝕜) a ha ha0) :=
   (rfl)
 
-/-- The fibre dilation of `π⁻¹(U)` by `a` multiplies a covector over `x ∈ U` by `a(x)`. -/
+/-- The fibre dilation of $`\pi^{-1}(U)` by {lean}`a` multiplies a covector over $`x \in U` by
+$`a(x)`. -/
 @[simp]
 theorem coe_overOpenScalarDiffeomorph (U : Opens M) (a : U → 𝕜) (ha : ContMDiff I 𝓘(𝕜) ∞ a)
     (ha0 : ∀ x, a x ≠ 0) (z : overOpen (I := I) U) :
@@ -287,13 +298,13 @@ theorem coe_overOpenScalarDiffeomorph (U : Opens M) (a : U → 𝕜) (ha : ContM
     Diffeomorph.symm_apply_apply, coe_restrictOpen, vectorBundleScalarDiffeomorph_apply]
   exact CotangentBundle.ext rfl fun v ↦ rfl
 
-/-- The fibre dilation of `π⁻¹(U)` covers the identity of `U`. -/
+/-- The fibre dilation of $`\pi^{-1}(U)` covers the identity of {lean}`U`. -/
 theorem proj_overOpenScalarDiffeomorph (U : Opens M) (a : U → 𝕜) (ha : ContMDiff I 𝓘(𝕜) ∞ a)
     (ha0 : ∀ x, a x ≠ 0) (z : overOpen (I := I) U) :
     (overOpenScalarDiffeomorph U a ha ha0 z).val.proj = z.val.proj := by
   simp
 
-/-- Dilating the fibres of `π⁻¹(U)` by the constant one function is the identity. -/
+/-- Dilating the fibres of $`\pi^{-1}(U)` by the constant one function is the identity. -/
 @[simp]
 theorem overOpenScalarDiffeomorph_one (U : Opens M) :
     overOpenScalarDiffeomorph U (fun _ ↦ (1 : 𝕜)) contMDiff_const (fun _ ↦ one_ne_zero) =
@@ -301,7 +312,7 @@ theorem overOpenScalarDiffeomorph_one (U : Opens M) :
   (congrArg (Diffeomorph.diffCongr (restrictOpen U))
     (vectorBundleScalarDiffeomorph_one (F := E →L[𝕜] 𝕜))).trans (map_one _)
 
-/-- Successive fibre dilations of `π⁻¹(U)` multiply the scalar functions on `U`. -/
+/-- Successive fibre dilations of $`\pi^{-1}(U)` multiply the scalar functions on {lean}`U`. -/
 theorem overOpenScalarDiffeomorph_trans (U : Opens M) (a b : U → 𝕜)
     (ha : ContMDiff I 𝓘(𝕜) ∞ a) (hb : ContMDiff I 𝓘(𝕜) ∞ b)
     (ha0 : ∀ x, a x ≠ 0) (hb0 : ∀ x, b x ≠ 0) :
@@ -314,7 +325,8 @@ theorem overOpenScalarDiffeomorph_trans (U : Opens M) (a b : U → 𝕜)
     (vectorBundleScalarDiffeomorph (F := E →L[𝕜] 𝕜) a ha ha0)).symm.trans
     (congrArg _ (vectorBundleScalarDiffeomorph_trans (F := E →L[𝕜] 𝕜) a b ha hb ha0 hb0))
 
-/-- The inverse of the fibre dilation of `π⁻¹(U)` by `a` is the dilation by `a⁻¹`. -/
+/-- The inverse of the fibre dilation of $`\pi^{-1}(U)` by {lean}`a` is the dilation by $`a^{-1}`.
+-/
 @[simp]
 theorem overOpenScalarDiffeomorph_symm (U : Opens M) (a : U → 𝕜) (ha : ContMDiff I 𝓘(𝕜) ∞ a)
     (ha0 : ∀ x, a x ≠ 0) :
@@ -326,8 +338,8 @@ theorem overOpenScalarDiffeomorph_symm (U : Opens M) (a : U → 𝕜) (ha : Cont
   (Diffeomorph.diffCongr_inv _ _).trans
     (congrArg _ (vectorBundleScalarDiffeomorph_symm (F := E →L[𝕜] 𝕜) a ha ha0))
 
-/-- For the restriction to `U` of a nowhere-zero function `a` on `M`, the fibre dilation of
-`π⁻¹(U)` is the restriction of the fibre dilation of `T*M` by `a`. -/
+/-- For the restriction to {lean}`U` of a nowhere-zero function {lean}`a` on {lean}`M`, the fibre
+dilation of $`\pi^{-1}(U)` is the restriction of the fibre dilation of $`T\cdot M` by {lean}`a`. -/
 theorem coe_overOpenScalarDiffeomorph_comp_subtype_val (U : Opens M) {a : M → 𝕜}
     (ha : ContMDiff I 𝓘(𝕜) ∞ a) (ha0 : ∀ x, a x ≠ 0) (z : overOpen (I := I) U) :
     (overOpenScalarDiffeomorph U (a ∘ Subtype.val) (ha.comp contMDiff_subtypeVal)

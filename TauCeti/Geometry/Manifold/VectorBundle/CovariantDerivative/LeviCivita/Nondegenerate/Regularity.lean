@@ -10,57 +10,65 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Family
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Musical
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of Levi-Civita connections of nondegenerate metrics
 
 A Levi-Civita connection of a smooth symmetric nondegenerate metric is smooth, regardless of
-the signature of the metric. More precisely, on an open set it sends a `C^(n+1)` vector field
-to a `C^n` section of `Hom(TM, TM)`, for every `n ≤ ∞`.
+the signature of the metric. More precisely, on an open set it sends a $`C^{n+1}` vector field
+to a $`C^n` section of $`\operatorname{Hom}(TM, TM)`, for every $`n \le \infty`.
 
-This holds jointly in parameters. Let `g_p` be a family of smooth nondegenerate metrics,
-parametrized by a manifold `P` and jointly `C^(n+1)` in `(p, x)`, and let `∇ᵖ` be a Levi-Civita
-connection of `g_p` for each `p`. For a vector field `Y` which is `C^(n+1)` on an open set `u`,
-the map `(p, x) ↦ ∇ᵖY(x)` into `Hom(TM, TM)` is `C^n` on `P × u`. Applied to the vector fields of
-a local frame, this is joint regularity of the connection coefficients in `(p, x)`; for a smooth
-nondegenerate metric family the connections are jointly smooth. A single metric is the constant
-family.
+This holds jointly in parameters. Let $`g_p` be a family of smooth nondegenerate metrics,
+parametrized by a manifold $`P` and jointly $`C^{n+1}` in $`(p, x)`, and let $`\nabla^p` be a
+Levi-Civita connection of $`g_p` for each $`p`. For a vector field $`Y` which is $`C^{n+1}` on an
+open set $`u`, the map $`(p, x) \mapsto \nabla^p Y(x)` into $`\operatorname{Hom}(TM, TM)` is $`C^n`
+on $`P \times u`. Applied to the vector fields of a local frame, this is joint regularity of the
+connection coefficients in $`(p, x)`; for a smooth nondegenerate metric family the connections are
+jointly smooth. A single metric is the constant family.
 
-The Koszul formula gives regularity of the contractions of the connection with the metric,
-jointly in the parameter by `TauCeti.Manifold.contMDiffOn_koszulBilinear_family`.
-Testing those covectors on a chart-local frame proves their regularity as bundle sections over
-`P × M`; the fibrewise inverses of the metrics, which are jointly smooth, then recover the vectors
-themselves. This supplies the native `ContMDiffCovariantDerivative` interface without imposing
-positivity or choosing an auxiliary Riemannian metric. The result applies to any Levi-Civita
-connection and does not constrain its junk values on vector fields that are not differentiable.
+The Koszul formula gives regularity of the contractions of the connection with the metric, jointly
+in the parameter by {name}`TauCeti.Manifold.contMDiffOn_koszulBilinear_family`. Testing those
+covectors on a chart-local frame proves their regularity as bundle sections over $`P \times M`; the
+fibrewise inverses of the metrics, which are jointly smooth, then recover the vectors themselves.
+This supplies the native
+{name (full := CovariantDerivative.ContMDiffCovariantDerivative)}`ContMDiffCovariantDerivative`
+interface without imposing positivity or choosing an auxiliary Riemannian metric. The result applies
+to any Levi-Civita connection and does not constrain its junk values on vector fields that are not
+differentiable.
 
 ## Main results
 
 In the namespace `TauCeti.Manifold`:
 
-* `contMDiffOn_covariantDerivative_of_isLeviCivitaConnection`: joint regularity of
-  `(p, x) ↦ ∇ᵖY(x)` for a family of metrics.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiffOn_covariantDerivative_of_isLeviCivitaConnection)}`contMDiffOn_covariantDerivative_of_isLeviCivitaConnection`:
+  joint regularity of $`(p, x) \mapsto \nabla^p Y(x)` for a family of metrics.
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetric`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric`:
 
-* `IsLeviCivitaConnection.contMDiffOn`: regularity of the hom-bundle section `∇Y`.
-* `IsLeviCivitaConnection.contMDiffCovariantDerivative`: smoothness in the native class form.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.contMDiffOn)}`IsLeviCivitaConnection.contMDiffOn`:
+  regularity of the hom-bundle section $`\nabla Y`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.contMDiffCovariantDerivative)}`IsLeviCivitaConnection.contMDiffCovariantDerivative`:
+  smoothness in the native class form.
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`:
 
-* `contMDiffOn_covariantDerivative_of_isLeviCivitaConnection` and
-  `contMDiff_covariantDerivative_of_isLeviCivitaConnection`: joint regularity of the Levi-Civita
-  connections of a smooth nondegenerate metric family.
-* `contMDiffAt_covariantDerivative_apply_of_isLeviCivitaConnection`: joint regularity of
-  `(s, y) ↦ ∇ˢ_X Z (y)` along a parameter curve.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiffOn_covariantDerivative_of_isLeviCivitaConnection)}`contMDiffOn_covariantDerivative_of_isLeviCivitaConnection`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiff_covariantDerivative_of_isLeviCivitaConnection)}`contMDiff_covariantDerivative_of_isLeviCivitaConnection`:
+  joint regularity of the Levi-Civita connections of a smooth nondegenerate metric family.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiffAt_covariantDerivative_apply_of_isLeviCivitaConnection)}`contMDiffAt_covariantDerivative_apply_of_isLeviCivitaConnection`:
+  joint regularity of $`(s, y) \mapsto \nabla^s_X Z(y)` along a parameter curve.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press,
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press,
   1983, Chapter 3, Theorem 11.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176, 2018,
   Theorem 5.10.
-* `TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity`:
+* {module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity`:
   the local-frame argument for the positive metric, adapted here using the sharp map in
   place of the Riesz dual.
 -/
@@ -87,10 +95,10 @@ variable {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
   {g : P → ContMDiffNondegenerateMetric (I := I) (M := M)}
   {cov : P → CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
 
-/-- Levi-Civita connections of a family of nondegenerate metrics, jointly `C^(n+1)` in the
-parameter and the point, have jointly `C^n` pairings `g_p(∇ᵖ_X Y, Z)` with a `C^(n+1)` vector field
-`Z`, on `P × s` for an open set `s` on which `X`, `Y` and `Z` are `C^(n+1)`. This is the Koszul
-formula, half of which is the pairing. -/
+/-- Levi-Civita connections of a family of nondegenerate metrics, jointly $`C^{n+1}` in the
+parameter and the point, have jointly $`C^n` pairings $`g_p(\nabla^p_X Y, Z)` with a $`C^{n+1}`
+vector field {lean}`Z`, on $`P \times s` for an open set {lean}`s` on which {lean}`X`, {lean}`Y` and
+{lean}`Z` are $`C^{n+1}`. This is the Koszul formula, half of which is the pairing. -/
 private theorem contMDiffOn_metric_covariantDerivative_apply_of_isLeviCivitaConnection
     {s : Set M} {Z : Π x : M, TangentSpace I x}
     (hcov : ∀ p, (g p).IsLeviCivitaConnection (cov p)) (hn : n ≤ ∞) (hs : IsOpen s)
@@ -120,10 +128,10 @@ private theorem contMDiffOn_metric_covariantDerivative_apply_of_isLeviCivitaConn
   simp only [Pi.mul_apply]
   linarith
 
-/-- Levi-Civita connections of a family of nondegenerate metrics, jointly `C^(n+1)` in the
-parameter and the point, differentiate vector fields jointly in the parameter and the point with
-one derivative lost: `(p, x) ↦ ∇ᵖ_X Y(x)` is `C^n` on `P × u` when `X` and `Y` are `C^(n+1)` on
-the open set `u`. -/
+/-- Levi-Civita connections of a family of nondegenerate metrics, jointly $`C^{n+1}` in the
+parameter and the point, differentiate vector fields jointly in the parameter and the point with one
+derivative lost: $`(p, x) \mapsto \nabla^p_X Y(x)` is $`C^n` on $`P \times u` when {lean}`X` and
+{lean}`Y` are $`C^{n+1}` on the open set {lean}`u`. -/
 private theorem contMDiffOn_covariantDerivative_apply_of_isLeviCivitaConnection
     (hcov : ∀ p, (g p).IsLeviCivitaConnection (cov p)) (hn : n ≤ ∞) (hu : IsOpen u)
     (hg : ContMDiffOn (IP.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) (n + 1)
@@ -180,9 +188,10 @@ private theorem contMDiffOn_covariantDerivative_apply_of_isLeviCivitaConnection
   refine ((hsharp.congr fun q _ ↦ ?_).contMDiffAt (hW.mem_nhds hxW)).contMDiffWithinAt
   simp only [((g q.1).isStrong.isInvertible q.2).inverse_apply_self]
 
-/-- Levi-Civita connections of a family of nondegenerate metrics, jointly `C^(n+1)` in the
-parameter and the point, are jointly `C^n`: for a vector field `Y` which is `C^(n+1)` on the open
-set `u`, the map `(p, x) ↦ ∇ᵖY(x)` into `Hom(TM, TM)` is `C^n` on `P × u`. -/
+/-- Levi-Civita connections of a family of nondegenerate metrics, jointly $`C^{n+1}` in the
+parameter and the point, are jointly $`C^n`: for a vector field {lean}`Y` which is $`C^{n+1}` on the
+open set {lean}`u`, the map $`(p, x) \mapsto \nabla^p Y(x)` into $`\operatorname{Hom}(TM, TM)` is
+$`C^n` on $`P \times u`. -/
 theorem contMDiffOn_covariantDerivative_of_isLeviCivitaConnection
     (hcov : ∀ p, (g p).IsLeviCivitaConnection (cov p)) (hn : n ≤ ∞) (hu : IsOpen u)
     (hg : ContMDiffOn (IP.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) (n + 1)
@@ -227,8 +236,8 @@ namespace ContMDiffNondegenerateMetric
 variable {g : ContMDiffNondegenerateMetric (I := I) (M := M)}
   {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
 
-/-- On an open set, a Levi-Civita connection of a smooth nondegenerate metric carries a
-`C^(n+1)` vector field to a `C^n` section of `Hom(TM, TM)`, for `n ≤ ∞`. -/
+/-- On an open set, a Levi-Civita connection of a smooth nondegenerate metric carries a $`C^{n+1}`
+vector field to a $`C^n` section of $`\operatorname{Hom}(TM, TM)`, for $`n \le \infty`. -/
 theorem IsLeviCivitaConnection.contMDiffOn (h : g.IsLeviCivitaConnection cov)
     (hn : n ≤ ∞) (hu : IsOpen u)
     (hY : ContMDiffOn I (I.prod 𝓘(ℝ, E)) (n + 1) (fun y ↦ TotalSpace.mk' E y (Y y)) u) :
@@ -241,8 +250,8 @@ theorem IsLeviCivitaConnection.contMDiffOn (h : g.IsLeviCivitaConnection cov)
     ((g.contMDiff.of_le (by simpa using hn)).comp contMDiff_snd).contMDiffOn hY
   exact hfam.comp (contMDiffOn_const.prodMk contMDiffOn_id) fun x hx ↦ ⟨mem_univ 0, hx⟩
 
-/-- A Levi-Civita connection of a smooth nondegenerate metric is of class `C^n` for every
-`n ≤ ∞`, in the native covariant-derivative class. In particular it is smooth. -/
+/-- A Levi-Civita connection of a smooth nondegenerate metric is of class $`C^n` for every
+$`n \le \infty`, in the native covariant-derivative class. In particular it is smooth. -/
 theorem IsLeviCivitaConnection.contMDiffCovariantDerivative
     (h : g.IsLeviCivitaConnection cov) (hn : n ≤ ∞) : ContMDiffCovariantDerivative cov n where
   contMDiff := ⟨fun hY ↦ h.contMDiffOn hn isOpen_univ hY⟩
@@ -257,10 +266,10 @@ variable {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
   {g : ContMDiffNondegenerateMetricFamily I M IP P}
   {cov : P → CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
 
-/-- **Levi-Civita connections of a smooth nondegenerate metric family are jointly regular.** For
-a vector field `Y` which is `C^(n+1)` on the open set `u`, the map `(p, x) ↦ ∇ᵖY(x)` into
-`Hom(TM, TM)` is `C^n` on `P × u`, where `∇ᵖ` is a Levi-Civita connection of the metric at the
-parameter `p`. -/
+/-- *Levi-Civita connections of a smooth nondegenerate metric family are jointly regular.* For a
+vector field {lean}`Y` which is $`C^{n+1}` on the open set {lean}`u`, the map
+$`(p, x) \mapsto \nabla^p Y(x)` into $`\operatorname{Hom}(TM, TM)` is $`C^n` on $`P \times u`, where
+$`\nabla^p` is a Levi-Civita connection of the metric at the parameter $`p`. -/
 theorem contMDiffOn_covariantDerivative_of_isLeviCivitaConnection
     (hcov : ∀ p, (g.metric p).IsLeviCivitaConnection (cov p)) (hn : n ≤ ∞) (hu : IsOpen u)
     (hY : ContMDiffOn I (I.prod 𝓘(ℝ, E)) (n + 1) (fun y ↦ TotalSpace.mk' E y (Y y)) u) :
@@ -275,10 +284,10 @@ theorem contMDiffOn_covariantDerivative_of_isLeviCivitaConnection
     (g.contMDiff.of_le (by simpa using hn)).contMDiffOn.congr fun q _ ↦ by simp
   exact TauCeti.Manifold.contMDiffOn_covariantDerivative_of_isLeviCivitaConnection hcov hn hu hg hY
 
-/-- **Levi-Civita connections of a smooth nondegenerate metric family are jointly regular.** For
-a `C^(n+1)` vector field `Y`, the map `(p, x) ↦ ∇ᵖY(x)` into `Hom(TM, TM)` is `C^n`, where `∇ᵖ`
-is a Levi-Civita connection of the metric at the parameter `p`. In particular it is smooth for a
-smooth vector field. -/
+/-- *Levi-Civita connections of a smooth nondegenerate metric family are jointly regular.* For a
+$`C^{n+1}` vector field {lean}`Y`, the map $`(p, x) \mapsto \nabla^p Y(x)` into
+$`\operatorname{Hom}(TM, TM)` is $`C^n`, where $`\nabla^p` is a Levi-Civita connection of the metric
+at the parameter $`p`. In particular it is smooth for a smooth vector field. -/
 theorem contMDiff_covariantDerivative_of_isLeviCivitaConnection
     (hcov : ∀ p, (g.metric p).IsLeviCivitaConnection (cov p)) (hn : n ≤ ∞)
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) (n + 1) (fun y ↦ TotalSpace.mk' E y (Y y))) :
@@ -289,10 +298,11 @@ theorem contMDiff_covariantDerivative_of_isLeviCivitaConnection
   exact contMDiffOn_covariantDerivative_of_isLeviCivitaConnection hcov hn isOpen_univ
     hY.contMDiffOn
 
-/-- **Joint regularity of Levi-Civita connections along a parameter curve.** Let `c` be a parameter
-curve which is `C²` at `t`, and let `∇ˢ` be a Levi-Civita connection of the metric at `c s` for
-`s` near `t`. For `X` which is `C²` and `Z` which is `C³` at `x`, the vector fields `∇ˢ_X Z` are
-jointly `C²` in `(s, y)` at `(t, x)`, as a map into the tangent bundle. -/
+/-- *Joint regularity of Levi-Civita connections along a parameter curve.* Let {lean}`c` be a
+parameter curve which is $`C^2` at {lean}`t`, and let $`\nabla^s` be a Levi-Civita connection of the
+metric at $`c(s)` for $`s` near {lean}`t`. For {lean}`X` which is $`C^2` and {lean}`Z` which is
+$`C^3` at {lean}`x`, the vector fields $`\nabla^s_X Z` are jointly $`C^2` in $`(s, y)` at $`(t, x)`,
+as a map into the tangent bundle. -/
 theorem contMDiffAt_covariantDerivative_apply_of_isLeviCivitaConnection
     (g : ContMDiffNondegenerateMetricFamily I M IP P) {c : ℝ → P}
     {cov : ℝ → CovariantDerivative I E (fun x : M ↦ TangentSpace I x)} {t : ℝ} {x : M}

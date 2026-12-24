@@ -8,47 +8,53 @@ module
 public import TauCeti.Geometry.Manifold.Sobolev.Completion
 import TauCeti.Analysis.Sobolev.BesselPotential.ZeroAtInfty
 import TauCeti.Geometry.Manifold.ContMDiff.ChartCutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements of every Sobolev space of a compact manifold are smooth
 
-Let `M` be a manifold modelled on `ℝⁿ`, and let `ψᵢ` be finitely many cutoffs in charts `eᵢ` whose
-readings `ψᵢ ∘ eᵢ` on `M`, extended by `0`, add up to `1`. The Sobolev space `H^s(M)` of this chart
-partition is the closure of the chart readings `(ψᵢ · (u ∘ eᵢ⁻¹))ᵢ` of the smooth functions `u` in
-the Hilbert sum `⨁ᵢ H^s(ℝⁿ)` (`TauCeti.chartSobolevSpace`), and for `s ≤ t` the space `H^t(M)` is
-included in `H^s(M)` (`TauCeti.chartSobolevInclusion`). Such chart partitions exist on every
-compact manifold (`IsCompact.exists_sum_cutoffPullback_eq_one`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, and let $`\psi_i` be finitely many cutoffs in
+charts $`e_i` whose readings $`\psi_i \circ e_i` on $`M`, extended by $`0`, add up to $`1`. The
+Sobolev space $`H^s(M)` of this chart partition is the closure of the chart readings
+$`(\psi_i \cdot (u \circ e_i^{-1}))_i` of the smooth functions $`u` in the Hilbert sum
+$`\bigoplus_i H^s(\mathbb{R}^n)` ({name}`TauCeti.chartSobolevSpace`), and for $`s \le t` the space
+$`H^t(M)` is included in $`H^s(M)` ({name}`TauCeti.chartSobolevInclusion`). Such chart partitions
+exist on every compact manifold ({name}`IsCompact.exists_sum_cutoffPullback_eq_one`).
 
-This file proves that `C^∞(M) = ⋂ₜ H^t(M)`: an element of `H^s(M)` is the chart reading of a
-smooth function exactly when it lies in `H^t(M)` for every `t ≥ s`
-(`TauCeti.mem_range_toChartSobolevSpace_iff`). This is the form in which elliptic regularity
-shows that Sobolev solutions of elliptic equations with smooth data are smooth: a parametrix
-places such a solution in every `H^t(M)`.
+This file proves that $`C^\infty(M) = \bigcap_t H^t(M)`: an element of $`H^s(M)` is the chart
+reading of a smooth function exactly when it lies in $`H^t(M)` for every $`t \ge s`
+({forward}`TauCeti.mem_range_toChartSobolevSpace_iff`). This is the form in which elliptic
+regularity shows that Sobolev solutions of elliptic equations with smooth data are smooth: a
+parametrix places such a solution in every $`H^t(M)`.
 
 ## The argument
 
-Let `x ∈ H^s(M)` lie in `H^t(M)` for every `t ≥ s`. By the Sobolev embedding
-(`BesselPotentialSpace.toZeroAtInfty`), the `i`-th component of `x`, an element of `H^t(ℝⁿ)` for
-every large `t`, has a continuous representative `gᵢ`, which is `C^k` for every `k`
-(`BesselPotentialSpace.contDiff_toZeroAtInfty`), hence smooth. Point evaluations of continuous
-representatives are continuous on `H^t(ℝⁿ)` for `t > n / 2`, so pointwise identities satisfied by
-the chart readings of all smooth functions pass to their closure `H^t(M)`. Two such identities are
-used:
+Let $`x \in H^s(M)` lie in $`H^t(M)` for every $`t \ge s`. By the Sobolev embedding
+({name}`BesselPotentialSpace.toZeroAtInfty`), the $`i`-th component of $`x`, an element of
+$`H^t(\mathbb{R}^n)` for every large $`t`, has a continuous representative $`g_i`, which is $`C^k`
+for every $`k` ({name}`BesselPotentialSpace.contDiff_toZeroAtInfty`), hence smooth. Point
+evaluations of continuous representatives are continuous on $`H^t(\mathbb{R}^n)` for $`t > n / 2`,
+so pointwise identities satisfied by the chart readings of all smooth functions pass to their
+closure $`H^t(M)`. Two such identities are used:
 
-* `gᵢ` vanishes outside the support of `ψᵢ`, as every reading `ψᵢ · (v ∘ eᵢ⁻¹)` does;
-* `gⱼ = ψⱼ · (u ∘ eⱼ⁻¹)` for the function `u = ∑ᵢ gᵢ ∘ eᵢ` on `M` (each term extended by `0`
-  outside the chart source), since a smooth `v` satisfies `v = ∑ᵢ (ψᵢ ∘ eᵢ) v`.
+* $`g_i` vanishes outside the support of $`\psi_i`, as every reading
+  $`\psi_i \cdot (v \circ e_i^{-1})` does;
+* $`g_j = \psi_j \cdot (u \circ e_j^{-1})` for the function $`u = \sum_i g_i \circ e_i` on $`M`
+  (each term extended by $`0` outside the chart source), since a smooth $`v` satisfies
+  $`v = \sum_i (\psi_i \circ e_i) v`.
 
-The first makes `u` smooth, and the second says that `x` is the chart reading of `u`.
+The first makes $`u` smooth, and the second says that $`x` is the chart reading of $`u`.
 
 ## Main results
 
-* `TauCeti.mem_range_toChartSobolevSpace_iff`: an element of `H^s(M)` is the chart reading of a
-  smooth function if and only if it lies in `H^t(M)` for every `t ≥ s`.
+* {forward}`TauCeti.mem_range_toChartSobolevSpace_iff`: an element of $`H^s(M)` is the chart reading
+  of a smooth function if and only if it lies in $`H^t(M)` for every $`t \ge s`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces on compact manifolds and the Sobolev embedding theorem).
 -/
 
@@ -70,8 +76,9 @@ variable {t : ℝ} (ht : finrank ℝ (CoordinateSpace n) < 2 * t)
 include ht
 
 omit [T2Space M] in
-/-- For `t > n / 2`, the continuous representative of the `i`-th component of an element of
-`H^t(M)` vanishes outside the support of `ψᵢ`, as every reading `ψᵢ · (v ∘ eᵢ⁻¹)` does. -/
+/-- For $`t > n / 2`, the continuous representative of the {lean}`i`-th component of an element of
+$`H^t(M)` vanishes outside the support of $`\psi_i`, as every reading
+$`\psi_i \cdot (v \circ e_i^{-1})` does. -/
 private theorem toZeroAtInfty_apply_eq_zero_of_notMem_tsupport (z : chartSobolevSpace he ψ t)
     (i : ι) {w : CoordinateSpace n} (hw : w ∉ tsupport (ψ i)) :
     toZeroAtInfty ht ((z : PiLp 2 fun _ : ι ↦ H^{t}(CoordinateSpace n)) i) w = 0 :=
@@ -80,9 +87,9 @@ private theorem toZeroAtInfty_apply_eq_zero_of_notMem_tsupport (z : chartSobolev
     (isClosed_eq (continuous_toZeroAtInfty_piLp_apply ht i w) continuous_const)
     (fun v ↦ by simp [image_eq_zero_of_notMem_tsupport hw]) z.property
 
-/-- For `t > n / 2`, the continuous representatives `gᵢ` of the components of an element of
-`H^t(M)` satisfy `gⱼ = ψⱼ · (u ∘ eⱼ⁻¹)` for `u = ∑ᵢ gᵢ ∘ eᵢ`, each term extended by `0` outside
-the chart source, as the readings of every smooth function do. -/
+/-- For $`t > n / 2`, the continuous representatives $`g_i` of the components of an element of
+$`H^t(M)` satisfy $`g_j = \psi_j \cdot (u \circ e_j^{-1})` for $`u = \sum_i g_i \circ e_i`, each
+term extended by $`0` outside the chart source, as the readings of every smooth function do. -/
 private theorem toZeroAtInfty_apply_eq_smul_sum_indicator
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1) (z : chartSobolevSpace he ψ t)
     (j : ι) (w : CoordinateSpace n) :
@@ -103,9 +110,9 @@ private theorem toZeroAtInfty_apply_eq_smul_sum_indicator
       SchwartzMap.toZeroAtInfty_apply]
     rw [sum_indicator_cutoffPushforwardSchwartz_apply he ψ hψ, cutoffPushforwardSchwartz_apply]
 
-/-- For `t > n / 2`, an element of `H^t(M)` whose components have smooth continuous
-representatives `gᵢ` is the element of the smooth function `∑ᵢ gᵢ ∘ eᵢ`, each term extended by `0`
-outside the chart source. -/
+/-- For $`t > n / 2`, an element of $`H^t(M)` whose components have smooth continuous
+representatives $`g_i` is the element of the smooth function $`\sum_i g_i \circ e_i`, each term
+extended by $`0` outside the chart source. -/
 private theorem exists_toChartSobolevSpace_eq_of_contDiff
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1) (z : chartSobolevSpace he ψ t)
     (hz : ∀ i, ContDiff ℝ ∞
@@ -137,9 +144,9 @@ private theorem exists_toChartSobolevSpace_eq_of_contDiff
 omit ht
 
 variable (he ψ) in
-/-- **`C^∞(M) = ⋂ₜ H^t(M)`.** For a chart partition `ψᵢ` of `M`, whose readings on `M` add up to
-`1`, an element of the Sobolev space `H^s(M)` is the chart reading of a smooth function on `M` if
-and only if it lies in `H^t(M)` for every `t ≥ s`. -/
+/-- *$`C^\infty(M) = \bigcap_t H^t(M)`.* For a chart partition $`\psi_i` of {lean}`M`, whose
+readings on {lean}`M` add up to $`1`, an element of the Sobolev space $`H^s(M)` is the chart reading
+of a smooth function on {lean}`M` if and only if it lies in $`H^t(M)` for every $`t \ge s`. -/
 theorem mem_range_toChartSobolevSpace_iff
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1) {s : ℝ}
     (x : chartSobolevSpace he ψ s) :

@@ -16,6 +16,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
+set_option doc.verso true
+
 /-!
 # The connection induced on covariant bilinear forms
 
@@ -118,8 +120,8 @@ instance : ContMDiffCovariantDerivative cov.bilinear ∞ := by
   rw [bilinear_def]
   infer_instance
 
-/-- Evaluating the derivative of a bilinear form that is `C²` at `x` on three sections
-differentiable at `x` gives a scalar function differentiable at `x`. -/
+/-- Evaluating the derivative of a bilinear form that is $`C^2` at {lean}`x` on three sections
+differentiable at {lean}`x` gives a scalar function differentiable at {lean}`x`. -/
 theorem mdifferentiableAt_bilinear_apply
     {b : Π y : M, V y →L[ℝ] V y →L[ℝ] ℝ} {x : M}
     (hb : ContMDiffAt I (I.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) 2
@@ -209,7 +211,7 @@ theorem contMDiff_bilinearDerivativeApplyRight
       (E₁ := TangentSpace I) (E₂ := Bundle.Trivial M ℝ) hW
 
 /-- The scalar evaluation of the right contraction of the derivative of a bilinear form
-that is `C²` at `x` is differentiable at `x` when the contracted field and both input
+that is $`C^2` at {lean}`x` is differentiable at {lean}`x` when the contracted field and both input
 sections are differentiable there. -/
 theorem mdifferentiableAt_bilinearDerivativeApplyRight_apply
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))

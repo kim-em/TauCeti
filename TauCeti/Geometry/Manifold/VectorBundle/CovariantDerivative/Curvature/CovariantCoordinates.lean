@@ -10,14 +10,15 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFr
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
+set_option doc.verso true
+
 /-!
 # Components of the covariant curvature derivative
 
-In a smooth local tangent frame, write `Rⁱⱼₖₗ` for the components of `R` and `Γⁱₐⱼ`
-for the connection coefficients. The components of `∇R` are
+In a smooth local tangent frame, write $`R^i_{jkl}` for the components of $`R` and $`\Gamma^i_{aj}`
+for the connection coefficients. The components of $`\nabla R` are
 
-`(∇ₐR)ⁱⱼₖₗ = eₐ(Rⁱⱼₖₗ) + Σₘ Γⁱₐₘ Rᵐⱼₖₗ
-  - Σₘ Γᵐₐⱼ Rⁱₘₖₗ - Σₘ Γᵐₐₖ Rⁱⱼₘₗ - Σₘ Γᵐₐₗ Rⁱⱼₖₘ`.
+$`(\nabla_a R)^i{}_{jkl} = e_a(R^i{}_{jkl}) + \sum_m \Gamma^i_{am} R^m{}_{jkl} - \sum_m \Gamma^m_{aj} R^i{}_{mkl} - \sum_m \Gamma^m_{ak} R^i{}_{jml} - \sum_m \Gamma^m_{al} R^i{}_{jkm}`.
 
 The formula uses the existing pointwise curvature derivative and the coefficient maps of
 bundle trivializations. It applies to noncoordinate frames as well as coordinate frames,
@@ -27,10 +28,10 @@ in terms of scalar functions and connection coefficients.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4
   (covariant differentiation of tensors) and Chapter 7 (curvature).
-* `CovariantDerivative.derivCurvatureTensor` and
-  `TauCeti.Manifold.covariantDerivative_apply_localFrame_eq_sum` supply the intrinsic
+* {name}`CovariantDerivative.derivCurvatureTensor` and
+  {name}`TauCeti.Manifold.covariantDerivative_apply_localFrame_eq_sum` supply the intrinsic
   tensor and the local connection formula used here.
 -/
 

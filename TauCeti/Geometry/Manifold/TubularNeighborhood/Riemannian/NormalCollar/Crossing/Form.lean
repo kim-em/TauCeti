@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.NormalCol
 public import TauCeti.Geometry.Manifold.DifferentialForm.LocalPrimitive.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 
+set_option doc.verso true
+
 /-!
 # The crossing form of a compact hypersurface collar
 
@@ -18,7 +20,7 @@ collar construction of the form dual to a hypersurface in Bott and Tu.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Chapter I, §5.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Chapter I, §5.
 -/
 
 public section

@@ -8,36 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.Diffeomorph.Cotangent
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent relation of a map
 
-A differentiable map `f : M → N` pulls a covector at `f x` back to a covector at `x`.
-It need not induce a map from `T*M` to `T*N`: the transpose of its differential need
-not be invertible. `TauCeti.CotangentBundle.cotangentRel I J f` records instead the
-relation between `(x, p)` and `(f x, q)` given by `p = q ∘ df_x`.
+A differentiable map $`f : M \to N` pulls a covector at $`f(x)` back to a covector at $`x`. It need
+not induce a map from $`T\cdot M` to $`T\cdot N`: the transpose of its differential need not be
+invertible. {forward}`TauCeti.CotangentBundle.cotangentRel` applied to $`I`, $`J` and $`f` records
+instead the relation between $`(x, p)` and $`(f(x), q)` given by $`p = q \circ df_x`.
 
 The relation of the identity is equality, and the relation of a composite is exactly
 the composite of the relations. For diffeomorphisms it is the graph of the existing
-cotangent lift `Diffeomorph.cotangent`. For a map invariant under a group action, the
+cotangent lift {name}`Diffeomorph.cotangent`. For a map invariant under a group action, the
 relation does not see the cotangent-lifted action
-(`TauCeti.CotangentBundle.cotangentRel_smul_iff`), and the relation of a map with
-`f (g • x) = r • f x` intertwines the cotangent-lifted actions of `g` and `r`
-(`TauCeti.CotangentBundle.cotangentRel_smul_smul_iff`). Under
-`TauCeti.CotangentBundle.prodDiffeomorph`, the cotangent relation of a product map
-`Prod.map i₁ i₂` splits into the cotangent relations of its factors
-(`TauCeti.CotangentBundle.cotangentRel_prodMap_iff`). For constant maps, all target
+({forward}`TauCeti.CotangentBundle.cotangentRel_smul_iff`), and the relation of a map with
+$`f (g \cdot x) = r \cdot f x` intertwines the cotangent-lifted actions of $`g` and $`r`
+({forward}`TauCeti.CotangentBundle.cotangentRel_smul_smul_iff`). Under
+{name}`TauCeti.CotangentBundle.prodDiffeomorph`, the cotangent relation of a product map
+{forward_lean}`Prod.map i₁ i₂` splits into the cotangent relations of its factors
+({forward}`TauCeti.CotangentBundle.cotangentRel_prodMap_iff`). For constant maps, all target
 covectors over the constant value are related to the zero source covector; this
 illustrates why a relation is necessary for general maps.
 
-The definition uses Mathlib's `mfderiv`, with its usual zero value at points where
+The definition uses Mathlib's {name}`mfderiv`, with its usual zero value at points where
 the map is not differentiable. The composition and product theorems assume
 differentiability only at the source point (and its image, for composition). No
 finite-dimensionality or boundaryless assumptions are needed.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013,
   Chapter 11 (pullback of covectors).
 -/
 
@@ -61,9 +64,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
 
-/-- The cotangent relation of `f` relates a source covector `p` to a target covector `q`
-when their base points lie over `f` and `p` is the pullback of `q` by the differential.
-At nondifferentiable points this uses the usual zero convention for `mfderiv`. -/
+/-- The cotangent relation of {lean}`f` relates a source covector $`p` to a target covector $`q`
+when their base points lie over {lean}`f` and $`p` is the pullback of $`q` by the differential.
+At nondifferentiable points this uses the usual zero convention for {name}`mfderiv`. -/
 def cotangentRel (f : M → N) (z : CotangentBundle I M) (w : CotangentBundle J N) : Prop :=
   f z.proj = w.proj ∧ z.snd = w.snd ∘L mfderiv I J f z.proj
 
@@ -199,9 +202,9 @@ section Action
 variable {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M] [IsManifold I 2 M]
 variable {I J}
 
-/-- If `f` is invariant under `g` and differentiable at `g • x`, then `g • (x, p)` is related to a
-covector exactly when `(x, p)` is: the pullbacks along `f` do not see the cotangent-lifted
-action. -/
+/-- If {lean}`f` is invariant under {lean}`g` and differentiable at $`g \cdot x`, then
+$`g \cdot (x, p)` is related to a covector exactly when $`(x, p)` is: the pullbacks along {lean}`f`
+do not see the cotangent-lifted action. -/
 theorem cotangentRel_smul_iff {f : M → N} (g : G) (hinv : ∀ x, f (g • x) = f x)
     (z : CotangentBundle I M) (hf : MDifferentiableAt I J f (g • z.proj))
     (w : CotangentBundle J N) :
@@ -216,9 +219,9 @@ theorem cotangentRel_smul_iff {f : M → N} (g : G) (hinv : ∀ x, f (g • x) =
   rw [h]
   simp only [Relation.Comp, cotangentRel_diffeomorph_iff, ← smul_def, exists_eq_left']
 
-/-- **Equivariant maps intertwine the cotangent-lifted actions.** Let `R` act on `N` and let
-`f (g • x) = r • f x` for every `x`. If `f` is differentiable at `x`, then `g • (x, p)` is related
-to `r • (y, q)` exactly when `(x, p)` is related to `(y, q)`. -/
+/-- *Equivariant maps intertwine the cotangent-lifted actions.* Let {lean}`R` act on {lean}`N` and
+let $`f (g \cdot x) = r \cdot f x` for every $`x`. If {lean}`f` is differentiable at $`x`, then
+$`g \cdot (x, p)` is related to $`r \cdot (y, q)` exactly when $`(x, p)` is related to $`(y, q)`. -/
 theorem cotangentRel_smul_smul_iff {R : Type*} [Group R] [MulAction R N]
     [ContMDiffConstSMul J ∞ R N] [IsManifold J 2 N] {f : M → N} (g : G) (r : R)
     (hf : ∀ x, f (g • x) = r • f x) (z : CotangentBundle I M)
@@ -263,10 +266,11 @@ variable {E₁ E₂ F₁ F₂ : Type*}
   [IsManifold I₁ 2 M₁] [IsManifold I₂ 2 M₂]
   [IsManifold J₁ 2 Q₁] [IsManifold J₂ 2 Q₂]
 
-/-- **The cotangent relation of a product map splits under `prodDiffeomorph`.** Assuming `i₁` and
-`i₂` are differentiable at the two components of `z.proj`, `Prod.map i₁ i₂` relates `z` to `w` if
-and only if `i₁` and `i₂` relate the corresponding factors of `prodDiffeomorph z` and
-`prodDiffeomorph w`. -/
+/-- *The cotangent relation of a product map splits under {name}`prodDiffeomorph`.* Assuming
+{lean}`i₁` and {lean}`i₂` are differentiable at the two components of {lean}`z.proj`,
+{lean}`Prod.map i₁ i₂` relates {lean}`z` to {lean}`w` if and only if {lean}`i₁` and {lean}`i₂`
+relate the corresponding factors of $`\operatorname{prodDiffeomorph}(z)` and
+$`\operatorname{prodDiffeomorph}(w)`. -/
 theorem cotangentRel_prodMap_iff {i₁ : Q₁ → M₁} {i₂ : Q₂ → M₂}
     (z : CotangentBundle (J₁.prod J₂) (Q₁ × Q₂))
     (w : CotangentBundle (I₁.prod I₂) (M₁ × M₂))

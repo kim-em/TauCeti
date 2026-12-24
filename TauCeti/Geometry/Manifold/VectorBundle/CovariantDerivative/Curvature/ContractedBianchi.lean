@@ -16,75 +16,85 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trace
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting the covariant derivative of the curvature
 
-Let `∇` be a smooth connection on the tangent bundle of a Riemannian manifold `M`. This file
+Let $`\nabla` be a smooth connection on the tangent bundle of a Riemannian manifold $`M`. This file
 contracts the covariant derivative of its curvature, the tensor
-`CovariantDerivative.derivCurvatureTensor`, whose value on vector fields is
+{name}`CovariantDerivative.derivCurvatureTensor`, whose value on vector fields is
 
-`(∇_v R)(Y, Z) σ = ∇_v (R(Y, Z) σ) - R(∇_v Y, Z) σ - R(Y, ∇_v Z) σ - R(Y, Z) (∇_v σ)`
+$`(\nabla_v R)(Y, Z) \sigma = \nabla_v (R(Y, Z) \sigma) - R(\nabla_v Y, Z) \sigma - R(Y, \nabla_v Z) \sigma - R(Y, Z) (\nabla_v \sigma)`
 
-(`CovariantDerivative.derivCurvatureTensor_apply`). It shows that the trace defining the Ricci
-tensor commutes with covariant differentiation. For a metric-compatible torsion-free connection,
-the contractions use pair symmetry of `⟪(∇_v R)(Y, Z) σ, U⟫`, from
-`CovariantDerivative.IsMetricCompatible.inner_derivCurvatureTensor_swap_pairs` in
-`DifferentiatedSymmetries`.
+({name}`CovariantDerivative.derivCurvatureTensor_apply`). It shows that the trace defining the Ricci
+tensor commutes with covariant differentiation. For a metric-compatible torsion-free connection, the
+contractions use pair symmetry of $`\langle\langle (\nabla_v R)(Y, Z) \sigma, U \rangle\rangle`,
+from {name}`CovariantDerivative.IsMetricCompatible.inner_derivCurvatureTensor_swap_pairs` in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.DifferentiatedSymmetries`.
 
 The trace is taken in a local frame at the point: the frame of a trivialization, cut off by a
 bump function to globally smooth vector fields. Differentiating the frame coefficients by the
-local frame formula `TauCeti.Manifold.covariantDerivative_eq_frameCovariantDerivative_add_sum`
+local frame formula {name}`TauCeti.Manifold.covariantDerivative_eq_frameCovariantDerivative_add_sum`
 shows that the trace commutes with covariant differentiation. The cyclic form is the second
-Bianchi identity `CovariantDerivative.derivCurvatureTensor_cyclic_eq_zero`.
+Bianchi identity {name}`CovariantDerivative.derivCurvatureTensor_cyclic_eq_zero`.
 
-On tangent vectors, `derivRicciTensor_eq_trace` identifies `∇Ric` with the trace of `∇R`.
-Contracting the second Bianchi identity gives
+On tangent vectors,
+{forward (full := CovariantDerivative.derivRicciTensor_eq_trace)}`derivRicciTensor_eq_trace`
+identifies $`\nabla \operatorname{Ric}` with the trace of $`\nabla R`. Contracting the second
+Bianchi identity gives
 
-`tr (z ↦ (∇_z R)(u, v) w) = (∇_u Ric)(v, w) - (∇_v Ric)(u, w)`.
+$`\operatorname{tr}(z \mapsto (\nabla_z R)(u, v) w) = (\nabla_u \operatorname{Ric})(v, w) - (\nabla_v \operatorname{Ric})(u, w)`.
 
 This identity requires only a torsion-free affine connection. An orthonormal basis computes
 its trace when a metric is present. For a metric-compatible connection, pair interchange
 gives the Riemannian divergence formula
 
-`∑ᵢ (∇_{eᵢ} Rm)(eᵢ, u, v, w) = (∇_w Ric)(u, v) - (∇_v Ric)(u, w)`,
+$`\sum_i (\nabla_{e_i} \operatorname{Rm})(e_i, u, v, w) = (\nabla_w \operatorname{Ric})(u, v) - (\nabla_v \operatorname{Ric})(u, w)`,
 
-with `Rm(u, v, w, z) = ⟨R(u, v)w, z⟩`. Contracting once more, and using that the metric trace
-commutes with covariant differentiation for a metric-compatible connection, gives the twice
-contracted second Bianchi identity
+with $`\operatorname{Rm}(u, v, w, z) = \langle R(u, v)w, z \rangle`. Contracting once more, and
+using that the metric trace commutes with covariant differentiation for a metric-compatible
+connection, gives the twice contracted second Bianchi identity
 
-`2 ∑ᵢ (∇_{eᵢ} Ric)(eᵢ, v) = d Scal(v)`,
+$`2 \sum_i (\nabla_{e_i} \operatorname{Ric})(e_i, v) = d \operatorname{Scal}(v)`,
 
-that is `2 div Ric = d Scal`. These differential contractions underlie the divergence
-of the Weyl tensor and the Cotton tensor. The derivative of the Ricci tensor is the covariant
-derivative of a bilinear tensor; `exists_frame_sum_derivCurvatureTensor` identifies it with the
-trace of `derivCurvatureTensor`.
+that is $`2 \operatorname{div} \operatorname{Ric} = d \operatorname{Scal}`. These differential
+contractions underlie the divergence of the Weyl tensor and the Cotton tensor. The derivative of the
+Ricci tensor is the covariant derivative of a bilinear tensor;
+{forward (full := CovariantDerivative.exists_frame_sum_derivCurvatureTensor)}`exists_frame_sum_derivCurvatureTensor`
+identifies it with the trace of
+{name (full := CovariantDerivative.derivCurvatureTensor)}`derivCurvatureTensor`.
 
 ## Main results
 
-* `CovariantDerivative.exists_frame_sum_derivCurvatureTensor`: contracting `(∇_v R)(·, B) C`
-  against the output gives `(∇_v Ric)(B, C)`.
-* `CovariantDerivative.derivRicciTensor_eq_trace`: covariant differentiation commutes with
+* {forward}`CovariantDerivative.exists_frame_sum_derivCurvatureTensor`: contracting
+  $`(\nabla_v R)(\cdot, B) C` against the output gives $`(\nabla_v \operatorname{Ric})(B, C)`.
+* {forward}`CovariantDerivative.derivRicciTensor_eq_trace`: covariant differentiation commutes with
   the Ricci trace, without a metric assumption.
-* `CovariantDerivative.trace_derivCurvatureTensor_eq_sub`: the metric-free first contracted
+* {forward}`CovariantDerivative.trace_derivCurvatureTensor_eq_sub`: the metric-free first contracted
   second Bianchi identity.
-* `CovariantDerivative.sum_inner_derivCurvatureTensor_eq_sub`: its orthonormal-basis form.
-* `CovariantDerivative.IsMetricCompatible.sum_inner_derivCurvatureTensor_self_eq_sub`: the
+* {forward}`CovariantDerivative.sum_inner_derivCurvatureTensor_eq_sub`: its orthonormal-basis form.
+* {forward}`CovariantDerivative.IsMetricCompatible.sum_inner_derivCurvatureTensor_self_eq_sub`: the
   Riemannian divergence formula.
-* `CovariantDerivative.IsMetricCompatible.sum_derivRicciTensor_self_eq_mvfderiv_scalarCurvature`:
-  the trace of `∇Ric` is the derivative of scalar curvature.
-* `CovariantDerivative.IsMetricCompatible.two_mul_sum_derivRicciTensor_eq_mvfderiv_scalarCurvature`:
-  the twice contracted second Bianchi identity `2 div Ric = d Scal`.
-* `IsMetricCompatible.two_smul_divergenceBilinearTensor_ricciTensor_eq_mvfderiv_scalarCurvature`,
-  in the namespace `CovariantDerivative`: the same identity for the divergence of the Ricci tensor
-  as a field of bilinear forms.
-* `CovariantDerivative.rieszDual_divergenceBilinearTensor_ricciTensor_eq_mgradient` and
-  `CovariantDerivative.divergence_rieszDual_divergenceBilinearTensor_ricciTensor`: for the
-  Levi-Civita connection, `div Ric = ½ grad Scal` and `div (div Ric) = ½ Δ Scal`.
+* {forward}`CovariantDerivative.IsMetricCompatible.sum_derivRicciTensor_self_eq_mvfderiv_scalarCurvature`:
+  the trace of $`\nabla \operatorname{Ric}` is the derivative of scalar curvature.
+* {forward}`CovariantDerivative.IsMetricCompatible.two_mul_sum_derivRicciTensor_eq_mvfderiv_scalarCurvature`:
+  the twice contracted second Bianchi identity
+  $`2 \operatorname{div} \operatorname{Ric} = d \operatorname{Scal}`.
+* {forward (full := CovariantDerivative.IsMetricCompatible.two_smul_divergenceBilinearTensor_ricciTensor_eq_mvfderiv_scalarCurvature)}`IsMetricCompatible.two_smul_divergenceBilinearTensor_ricciTensor_eq_mvfderiv_scalarCurvature`,
+  in the namespace {name}`CovariantDerivative`: the same identity for the divergence of the Ricci
+  tensor as a field of bilinear forms.
+* {forward}`CovariantDerivative.rieszDual_divergenceBilinearTensor_ricciTensor_eq_mgradient` and
+  {forward}`CovariantDerivative.divergence_rieszDual_divergenceBilinearTensor_ricciTensor`: for the
+  Levi-Civita connection,
+  $`\operatorname{div} \operatorname{Ric} = \frac{1}{2} \operatorname{grad} \operatorname{Scal}` and
+  $`\operatorname{div} (\operatorname{div} \operatorname{Ric}) = \frac{1}{2} \Delta \operatorname{Scal}`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7 (the contracted Bianchi identity).
 -/
 
@@ -109,9 +119,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
-/-- Near `x`, the Ricci tensor `Ric(B, C)` is the trace `∑ₖ cₖ(R(Fₖ, B) C)` in a frame `F` of
-globally smooth fields agreeing with the local frame of `e`, so its derivative at `x` is the
-sum of the derivatives of the coefficient functions. -/
+/-- Near {lean}`x`, the Ricci tensor $`\operatorname{Ric}(B, C)` is the trace
+$`\sum_k c_k(R(F_k, B) C)` in a frame {lean}`F` of globally smooth fields agreeing with the local
+frame of {lean}`e`, so its derivative at {lean}`x` is the sum of the derivatives of the coefficient
+functions. -/
 private theorem mvfderiv_ricciTensor_eq_sum_localFrameCoeff
     (e : Trivialization E (π E (TangentSpace I : M → Type _))) [MemTrivializationAtlas e]
     (b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E) {x : M} (hx : x ∈ e.baseSet)
@@ -140,8 +151,9 @@ private theorem mvfderiv_ricciTensor_eq_sum_localFrameCoeff
   rw [hRic.mvfderiv_eq, TauCeti.mvfderiv_fun_sum fun k _ ↦ hcoeff k,
     _root_.sum_apply]
 
-/-- The local frame formula for `∇_v (R(Fₖ, B) C)`, read in the `k`-th coordinate of a frame `F`
-of globally smooth fields agreeing with the local frame of `e` near `x`. -/
+/-- The local frame formula for $`\nabla_v (R(F_k, B) C)`, read in the {lean}`k`-th coordinate of a
+frame {lean}`F` of globally smooth fields agreeing with the local frame of {lean}`e` near {lean}`x`.
+-/
 private theorem localFrameCoeff_cov_curvatureOperator
     (e : Trivialization E (π E (TangentSpace I : M → Type _))) [MemTrivializationAtlas e]
     (b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E) {x : M} (hx : x ∈ e.baseSet)
@@ -183,10 +195,11 @@ private theorem localFrameCoeff_cov_curvatureOperator
     ite_true, hpi, hsx] at h
   exact h
 
-/-- Contracting `(∇_v R)(·, B) C` against the output, in a local frame at `x`, gives the
-covariant derivative `(∇_v Ric)(B, C) = v (Ric(B, C)) - Ric(∇_v B, C) - Ric(B, ∇_v C)` of the
-Ricci tensor. The frame is a family of global smooth vector fields `F` forming a basis at `x`,
-with dual coordinate functionals `c` at `x`. -/
+/-- Contracting $`(\nabla_v R)(\cdot, B) C` against the output, in a local frame at {lean}`x`, gives
+the covariant derivative
+$`(\nabla_v \operatorname{Ric})(B, C) = v(\operatorname{Ric}(B, C)) - \operatorname{Ric}(\nabla_v B, C) - \operatorname{Ric}(B, \nabla_v C)`
+of the Ricci tensor. The frame is a family of global smooth vector fields $`F` forming a basis at
+{lean}`x`, with dual coordinate functionals $`c` at {lean}`x`. -/
 theorem exists_frame_sum_derivCurvatureTensor (x : M) :
     ∃ (F : Fin (Module.finrank ℝ E) → Π y : M, TangentSpace I y)
       (c : Fin (Module.finrank ℝ E) → TangentSpace I x →ₗ[ℝ] ℝ),
@@ -256,7 +269,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ContMDiffCovariantDerivative cov ∞]
 
 /-- Covariant differentiation commutes with the trace defining Ricci curvature:
-`(∇_v Ric)(u, w) = tr (z ↦ (∇_v R)(z, u) w)`. No metric is needed. -/
+$`(\nabla_v \operatorname{Ric})(u, w) = \operatorname{tr}(z \mapsto (\nabla_v R)(z, u) w)`. No
+metric is needed. -/
 theorem derivRicciTensor_eq_trace (x : M) (u w v : TangentSpace I x) :
     cov.derivRicciTensor x u w v =
       LinearMap.trace ℝ (TangentSpace I x)
@@ -282,7 +296,8 @@ theorem derivRicciTensor_eq_trace (x : M) (u w v : TangentSpace I x) :
       simp only [map_sum, LinearMap.trace_smulRight]
 
 /-- The metric-free first contracted second Bianchi identity:
-`tr (z ↦ (∇_z R)(u, v) w) = (∇_u Ric)(v, w) - (∇_v Ric)(u, w)`. -/
+$`\operatorname{tr}(z \mapsto (\nabla_z R)(u, v) w) = (\nabla_u \operatorname{Ric})(v, w) - (\nabla_v \operatorname{Ric})(u, w)`.
+-/
 theorem trace_derivCurvatureTensor_eq_sub (ht : cov.torsion = 0) (x : M)
     (u v w : TangentSpace I x) :
     LinearMap.trace ℝ (TangentSpace I x)
@@ -303,8 +318,8 @@ theorem trace_derivCurvatureTensor_eq_sub (ht : cov.torsion = 0) (x : M)
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- In any orthonormal basis, contracting the first curvature argument of `∇R` against the
-output gives `∇Ric`. The connection need not preserve the metric. -/
+/-- In any orthonormal basis, contracting the first curvature argument of $`\nabla R` against the
+output gives $`\nabla \operatorname{Ric}`. The connection need not preserve the metric. -/
 theorem sum_inner_derivCurvatureTensor_eq_derivRicciTensor {ι : Type*} [Fintype ι]
     (x : M) (b : OrthonormalBasis ι ℝ (TangentSpace I x)) (u w v : TangentSpace I x) :
     ∑ i, inner ℝ (b i) (cov.derivCurvatureTensor cov x v (b i) u w) =
@@ -337,7 +352,7 @@ theorem IsMetricCompatible.derivRicciTensor_comm
     (fun y a b ↦ IsMetricCompatible.ricciTensor_comm (cov := cov) hcov ht y a b) u v
 
 /-- The divergence of the metric-lowered Riemann tensor is the antisymmetrized derivative of
-Ricci curvature. The sign uses `Rm(u, v, w, z) = ⟨R(u, v)w, z⟩`. -/
+Ricci curvature. The sign uses $`\operatorname{Rm}(u, v, w, z) = \langle R(u, v)w, z \rangle`. -/
 theorem IsMetricCompatible.sum_inner_derivCurvatureTensor_self_eq_sub {ι : Type*} [Fintype ι]
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov) (ht : cov.torsion = 0)
@@ -356,8 +371,9 @@ theorem IsMetricCompatible.sum_inner_derivCurvatureTensor_self_eq_sub {ι : Type
   ring
 
 /-- For a metric-compatible connection, the metric trace of the covariant derivative of Ricci
-curvature is the derivative of scalar curvature: `∑ᵢ (∇_v Ric)(eᵢ, eᵢ) = d Scal(v)` in any
-orthonormal basis. -/
+curvature is the derivative of scalar curvature:
+$`\sum_i (\nabla_v \operatorname{Ric})(e_i, e_i) = d \operatorname{Scal}(v)` in any orthonormal
+basis. -/
 theorem IsMetricCompatible.sum_derivRicciTensor_self_eq_mvfderiv_scalarCurvature
     {ι : Type*} [Fintype ι]
     (hcov : CovariantDerivative.IsMetricCompatible
@@ -373,8 +389,11 @@ theorem IsMetricCompatible.sum_derivRicciTensor_self_eq_mvfderiv_scalarCurvature
     simpa only [LinearMap.toContinuousBilinearMap_apply] using
       cov.mdifferentiableAt_ricciTensor_apply h₁ h₂) b v]
 
-/-- **The twice contracted second Bianchi identity** `2 div Ric = d Scal`: for a metric-compatible
-torsion-free connection, `2 ∑ᵢ (∇_{eᵢ} Ric)(eᵢ, v) = d Scal(v)` in any orthonormal basis. -/
+/-- *The twice contracted second Bianchi identity*
+$`2 \operatorname{div} \operatorname{Ric} = d \operatorname{Scal}`: for a metric-compatible
+torsion-free connection,
+$`2 \sum_i (\nabla_{e_i} \operatorname{Ric})(e_i, v) = d \operatorname{Scal}(v)` in any orthonormal
+basis. -/
 theorem IsMetricCompatible.two_mul_sum_derivRicciTensor_eq_mvfderiv_scalarCurvature
     {ι : Type*} [Fintype ι]
     (hcov : CovariantDerivative.IsMetricCompatible
@@ -396,8 +415,9 @@ theorem IsMetricCompatible.two_mul_sum_derivRicciTensor_eq_mvfderiv_scalarCurvat
       hcov.derivRicciTensor_comm ht x v]
   linarith
 
-/-- **The twice contracted second Bianchi identity** `2 div Ric = d Scal`, as an identity of
-covectors with the divergence `CovariantDerivative.divergenceBilinearTensor` of the Ricci tensor. -/
+/-- *The twice contracted second Bianchi identity*
+$`2 \operatorname{div} \operatorname{Ric} = d \operatorname{Scal}`, as an identity of covectors with
+the divergence {name}`CovariantDerivative.divergenceBilinearTensor` of the Ricci tensor. -/
 theorem IsMetricCompatible.two_smul_divergenceBilinearTensor_ricciTensor_eq_mvfderiv_scalarCurvature
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov) (ht : cov.torsion = 0) (x : M) :
@@ -409,7 +429,8 @@ theorem IsMetricCompatible.two_smul_divergenceBilinearTensor_ricciTensor_eq_mvfd
     ← derivRicciTensor_def, hcov.two_mul_sum_derivRicciTensor_eq_mvfderiv_scalarCurvature ht]
 
 open TauCeti.Manifold in
-/-- **The contracted second Bianchi identity for vector fields** `div Ric = ½ grad Scal`: the
+/-- *The contracted second Bianchi identity for vector fields*
+$`\operatorname{div} \operatorname{Ric} = \frac{1}{2} \operatorname{grad} \operatorname{Scal}`: the
 vector field dual to the divergence of the Ricci tensor of the Levi-Civita connection is half the
 gradient of scalar curvature. -/
 theorem rieszDual_divergenceBilinearTensor_ricciTensor_eq_mgradient :
@@ -425,8 +446,9 @@ theorem rieszDual_divergenceBilinearTensor_ricciTensor_eq_mgradient :
   norm_num
 
 open TauCeti.Manifold in
-/-- **The doubly contracted second Bianchi identity** `div (div Ric) = ½ Δ Scal` for the
-Levi-Civita connection, with `Δ = div ∘ grad`. -/
+/-- *The doubly contracted second Bianchi identity*
+$`\operatorname{div} (\operatorname{div} \operatorname{Ric}) = \frac{1}{2} \Delta \operatorname{Scal}`
+for the Levi-Civita connection, with $`\Delta = \operatorname{div} \circ \operatorname{grad}`. -/
 theorem divergence_rieszDual_divergenceBilinearTensor_ricciTensor (x : M) :
     divergence I (fun y ↦ Riemannian.Tensor.rieszDual y
       ((leviCivitaConnection I M).divergenceBilinearTensor

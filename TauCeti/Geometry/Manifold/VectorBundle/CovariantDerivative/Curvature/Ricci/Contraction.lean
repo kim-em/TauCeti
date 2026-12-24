@@ -8,15 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.Basic
 
+set_option doc.verso true
+
 /-!
 # Quadratic Ricci and curvature contractions
 
-The metric trace of `R(u, ·) ·` gives Ricci curvature. Applying a bilinear form to that trace
-gives its coefficient pairing with Ricci. The resulting Ricci square is symmetric.
+The metric trace of $`R(u, \cdot) \cdot` gives Ricci curvature. Applying a bilinear form to that
+trace gives its coefficient pairing with Ricci. The resulting Ricci square is symmetric.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, CUP (2006), §2.5.
+* P. Topping, _Lectures on the Ricci Flow_, CUP (2006), §2.5.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/
@@ -36,7 +38,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- The metric trace of `R(u, ·) ·`, paired with a vector, is Ricci curvature. -/
+/-- The metric trace of $`R(u, \cdot) \cdot`, paired with a vector, is Ricci curvature. -/
 theorem IsMetricCompatible.sum_inner_curvatureTensor_last_two_diag_eq_ricciTensor
     (hcov : CovariantDerivative.IsMetricCompatible (V := (TangentSpace I : M → Type _)) cov)
     (x : M) {ι : Type*} [Fintype ι]

@@ -10,58 +10,68 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import TauCeti.Analysis.Normed.Module.Alternating.TopDegree
 public import TauCeti.Topology.VectorBundle.ContinuousAlternatingMap
 public import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical line bundle of a manifold
 
-Let `M` be a manifold modelled on `I : ModelWithCorners 𝕜 E H`, with `E` of finite dimension
-`n`. Its canonical bundle `K_M = ⋀ⁿ T*M` is the top exterior power of the cotangent bundle. Its
-fibre at `x` is realised here as the space `TangentSpace I x [⋀^Fin n]→L[𝕜] 𝕜` of top-degree
-scalar-valued alternating forms on the tangent space, that is, as the dual `(⋀ⁿ T_xM)*`, which in
-finite dimension is canonically isomorphic to `⋀ⁿ T*_xM`. The family of these fibres is
-`TauCeti.CanonicalBundle I M`.
+Let $`M` be a manifold modelled on $`I` a {name}`ModelWithCorners` for $`\mathbb{k}`, $`E` and $`H`,
+with $`E` of finite dimension $`n`. Its canonical bundle $`K_M = \bigwedge^n T^*M` is the top
+exterior power of the cotangent bundle. Its fibre at $`x` is realised here as the space of
+continuous alternating maps $`(T_xM)^{\operatorname{Fin} n} \to \mathbb{k}`
+({name}`ContinuousAlternatingMap` on {name}`TangentSpace`), the top-degree scalar-valued
+alternating forms on the tangent space, that is, as the dual $`(\bigwedge^n T_xM)^*`, which in
+finite dimension is canonically isomorphic to $`\bigwedge^n T^*_xM`. The family of these fibres is
+{forward}`TauCeti.CanonicalBundle` applied to $`I` and $`M`.
 
-This is Mathlib's bundle of continuous alternating maps, the carrier of differential forms,
-applied to the tangent bundle and the trivial line bundle. No topology, trivialization or atlas is
-chosen here: the fibre bundle and vector bundle structures of `K_M` are Mathlib's, and over a field
-of characteristic zero a `C^(k+1)` manifold has a `C^k` canonical bundle by
-`ContMDiffVectorBundle.continuousAlternatingMap`. For a complex manifold, modelled on
-`𝓘(ℂ, E)` with regularity `∞`, this is the holomorphic canonical line bundle, whose holomorphic
-sections are the holomorphic forms of top degree `n = finrank ℂ E`.
+This is Mathlib's bundle of continuous alternating maps, the carrier of differential forms, applied
+to the tangent bundle and the trivial line bundle. No topology, trivialization or atlas is chosen
+here: the fibre bundle and vector bundle structures of $`K_M` are Mathlib's, and over a field of
+characteristic zero a $`C^{k+1}` manifold has a $`C^k` canonical bundle by
+{name}`ContMDiffVectorBundle.continuousAlternatingMap`. For a complex manifold, modelled on
+$`\mathcal{I}(\mathbb{C}, E)` with regularity $`\infty`, this is the holomorphic canonical line
+bundle, whose holomorphic sections are the holomorphic forms of top degree
+$`n = \operatorname{finrank}(\mathbb{C}, E)`.
 
-Every fibre is a line (`TauCeti.CanonicalBundle.finrank_eq_one`). In the trivialization of `K_M`
-induced by the chart at `x₀`, a form `ω` at `x` becomes `ω` evaluated on the coordinate tangent
-vectors of that chart (`FiberBundle.trivializationAt_continuousAlternatingMap_apply_snd`). Passing
-from the chart at `x₀` to the chart at `x₁` multiplies its value on a basis `b` of `E` by the
-determinant of `tangentCoordChange I x₁ x₀ x`, the derivative of the change from the coordinates of
-the chart at `x₁` to those of the chart at `x₀`
-(`TauCeti.CanonicalBundle.trivializationAt_apply_snd_basis_eq_det_mul`). Thus the transition
-functions of the canonical bundle are the Jacobian determinants of the coordinate changes.
+Every fibre is a line ({forward}`TauCeti.CanonicalBundle.finrank_eq_one`). In the trivialization of
+$`K_M` induced by the chart at $`x_0`, a form $`\omega` at $`x` becomes $`\omega` evaluated on the
+coordinate tangent vectors of that chart
+({name}`FiberBundle.trivializationAt_continuousAlternatingMap_apply_snd`). Passing from the chart at
+$`x_0` to the chart at $`x_1` multiplies its value on a basis $`b` of $`E` by the determinant of
+$`\operatorname{tangentCoordChange}(I, x_1, x_0, x)`, the derivative of the change from the
+coordinates of the chart at $`x_1` to those of the chart at $`x_0`
+({forward}`TauCeti.CanonicalBundle.trivializationAt_apply_snd_basis_eq_det_mul`). Thus the
+transition functions of the canonical bundle are the Jacobian determinants of the coordinate
+changes.
 
-The same law, read on sections, concerns the coordinate form `dz₁ ∧ ⋯ ∧ dzₙ` of a chart,
-`TauCeti.CanonicalBundle.coordForm`, the determinant form of `b` read through the chart. On the
-source of the chart it vanishes nowhere and is `C^k` whenever the canonical bundle is a `C^k`
-vector bundle, so it is holomorphic on a complex manifold. Every top-degree form there is a
+The same law, read on sections, concerns the coordinate form $`dz_1 \land \cdots \land dz_n` of a
+chart, {forward}`TauCeti.CanonicalBundle.coordForm`, the determinant form of $`b` read through the
+chart. On the source of the chart it vanishes nowhere and is $`C^k` whenever the canonical bundle is
+a $`C^k` vector bundle, so it is holomorphic on a complex manifold. Every top-degree form there is a
 multiple of it, with coefficient its value read in the trivialization of the chart, and the
-coordinate forms of two charts satisfy `dz⁰₁ ∧ ⋯ ∧ dz⁰ₙ = det (∂z⁰/∂z¹) dz¹₁ ∧ ⋯ ∧ dz¹ₙ`.
+coordinate forms of two charts satisfy
+$`dz^0_1 \land \cdots \land dz^0_n = \det (\partial z^0/\partial z^1) dz^1_1 \land \cdots \land dz^1_n`.
 
 ## Main declarations
 
-* `TauCeti.CanonicalBundle`: the canonical bundle, with fibres the top-degree alternating forms on
-  the tangent spaces.
-* `TauCeti.CanonicalBundle.finrank_eq_one`: its fibres are lines.
-* `TauCeti.CanonicalBundle.trivializationAt_apply_snd_basis_eq_det_mul`: the transition functions
-  are the Jacobian determinants of the coordinate changes.
-* `TauCeti.CanonicalBundle.coordForm`: the coordinate form `dz₁ ∧ ⋯ ∧ dzₙ` of a chart, with
-  `TauCeti.CanonicalBundle.contMDiffOn_coordForm`, `TauCeti.CanonicalBundle.coordForm_ne_zero`,
-  `TauCeti.CanonicalBundle.eq_smul_coordForm` and
-  `TauCeti.CanonicalBundle.coordForm_eq_det_smul_coordForm`.
+* {forward}`TauCeti.CanonicalBundle`: the canonical bundle, with fibres the top-degree alternating
+  forms on the tangent spaces.
+* {forward}`TauCeti.CanonicalBundle.finrank_eq_one`: its fibres are lines.
+* {forward}`TauCeti.CanonicalBundle.trivializationAt_apply_snd_basis_eq_det_mul`: the transition
+  functions are the Jacobian determinants of the coordinate changes.
+* {forward}`TauCeti.CanonicalBundle.coordForm`: the coordinate form $`dz_1 \land \cdots \land dz_n`
+  of a chart, with {forward}`TauCeti.CanonicalBundle.contMDiffOn_coordForm`,
+  {forward}`TauCeti.CanonicalBundle.coordForm_ne_zero`,
+  {forward}`TauCeti.CanonicalBundle.eq_smul_coordForm` and
+  {forward}`TauCeti.CanonicalBundle.coordForm_eq_det_smul_coordForm`.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2 (the
-  canonical bundle `K_X = det Ω_X` and its transition functions).
-* Phillip Griffiths and Joseph Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2 (the
+  canonical bundle $`K_X = \det \Omega_X` and its transition functions).
+* Phillip Griffiths and Joseph Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1,
   Section 1 (the canonical bundle of a complex manifold).
 -/
 
@@ -75,12 +85,14 @@ namespace TauCeti
 variable {𝕜 E H : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [TopologicalSpace H]
 
-/-- The canonical bundle `K_M = ⋀ⁿ T*M` of a manifold `M` modelled on `I`, where
-`n = finrank 𝕜 E`: the fibre at `x` is the space of top-degree scalar-valued continuous
-alternating forms on `TangentSpace I x`, the dual of `⋀ⁿ T_xM`. Its fibre bundle and vector bundle
-structures, with model fibre `E [⋀^Fin n]→L[𝕜] 𝕜`, are Mathlib's bundle of continuous alternating
-maps from the tangent bundle to the trivial line bundle. For a complex manifold modelled on
-`𝓘(ℂ, E)` it is the holomorphic canonical line bundle. -/
+/-- The canonical bundle $`K_M = \bigwedge^n T^*M` of a manifold {lean}`M` modelled on {lean}`I`,
+where $`n = \operatorname{finrank}(\mathbb{k}, E)`: the fibre at $`x` is the space of top-degree
+scalar-valued continuous alternating forms on {name}`TangentSpace` of {lean}`I` at $`x`, the dual of
+$`\bigwedge^n T_xM`. Its fibre bundle and vector bundle structures, with model fibre the space of
+continuous alternating maps $`E^n \to \mathbb{k}` ({name}`ContinuousAlternatingMap`, indexed by
+$`\operatorname{Fin}(n)`), are Mathlib's bundle of continuous alternating maps from the tangent
+bundle to the trivial line bundle. For a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)`
+it is the holomorphic canonical line bundle. -/
 abbrev CanonicalBundle (I : ModelWithCorners 𝕜 E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] : M → Type _ :=
   fun x ↦ TangentSpace I x [⋀^Fin (finrank 𝕜 E)]→L[𝕜] 𝕜
@@ -96,11 +108,11 @@ theorem finrank_eq_one [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] (x : M) :
 
 variable [IsManifold I 1 M]
 
-/-- The transition functions of the canonical bundle are the Jacobian determinants of the
-coordinate changes. Evaluated on a basis `b` of the model space, a form at `x` read in the
-trivialization of the chart at `x₁` is its value read in the trivialization of the chart at `x₀`,
-multiplied by the determinant of the derivative `tangentCoordChange I x₁ x₀ x` of the change from
-the coordinates at `x₁` to those at `x₀`. -/
+/-- The transition functions of the canonical bundle are the Jacobian determinants of the coordinate
+changes. Evaluated on a basis {lean}`b` of the model space, a form at {lean}`x` read in the
+trivialization of the chart at {lean}`x₁` is its value read in the trivialization of the chart at
+{lean}`x₀`, multiplied by the determinant of the derivative {lean}`tangentCoordChange I x₁ x₀ x` of
+the change from the coordinates at {lean}`x₁` to those at {lean}`x₀`. -/
 theorem trivializationAt_apply_snd_basis_eq_det_mul {x₀ x₁ x : M}
     (hx₀ : x ∈ (chartAt H x₀).source) (hx₁ : x ∈ (chartAt H x₁).source)
     (ω : CanonicalBundle I M x) (b : Basis (Fin (finrank 𝕜 E)) 𝕜 E) :
@@ -134,12 +146,12 @@ section CoordForm
 variable [CompleteSpace 𝕜]
 
 variable (I) in
-/-- The coordinate form `dz₁ ∧ ⋯ ∧ dzₙ` of the chart at `x₀`, relative to a basis `b` of the
-model space: at `x` it is the determinant form of `b` read through the tangent-bundle
-trivialization of that chart. On the source of the chart it is a nowhere-vanishing section of the
-canonical bundle, `C^k` when the canonical bundle is a `C^k` vector bundle, so holomorphic on a
-complex manifold. Outside the source the trivialization is zero, and so is this form in positive
-dimension. -/
+/-- The coordinate form $`dz_1 \land \cdots \land dz_n` of the chart at {lean}`x₀`, relative to a
+basis {lean}`b` of the model space: at {lean}`x` it is the determinant form of {lean}`b` read
+through the tangent-bundle trivialization of that chart. On the source of the chart it is a
+nowhere-vanishing section of the canonical bundle, $`C^k` when the canonical bundle is a $`C^k`
+vector bundle, so holomorphic on a complex manifold. Outside the source the trivialization is zero,
+and so is this form in positive dimension. -/
 noncomputable def coordForm (x₀ : M) (b : Basis (Fin (finrank 𝕜 E)) 𝕜 E) (x : M) :
     CanonicalBundle I M x :=
   b.continuousDet.compContinuousLinearMap
@@ -157,7 +169,7 @@ theorem coordForm_apply (v : Fin (finrank 𝕜 E) → TangentSpace I x) :
 
 /-- Evaluated on the coordinate tangent vectors of its own chart, the coordinate form is the
 constant determinant form of the basis. This is the simp normal form of
-`TauCeti.CanonicalBundle.trivializationAt_apply_snd_coordForm`. -/
+{forward}`TauCeti.CanonicalBundle.trivializationAt_apply_snd_coordForm`. -/
 @[simp]
 theorem coordForm_compContinuousLinearMap_symmL (hx : x ∈ (chartAt H x₀).source) :
     (coordForm I x₀ b x).compContinuousLinearMap
@@ -175,8 +187,8 @@ theorem trivializationAt_apply_snd_coordForm (hx : x ∈ (chartAt H x₀).source
   rw [FiberBundle.trivializationAt_continuousAlternatingMap_apply_snd,
     coordForm_compContinuousLinearMap_symmL hx]
 
-/-- Read in the trivialization of its own chart, a multiple `c` of the coordinate form is `c` times
-the constant determinant form of the basis. -/
+/-- Read in the trivialization of its own chart, a multiple {lean}`c` of the coordinate form is
+{lean}`c` times the constant determinant form of the basis. -/
 theorem trivializationAt_apply_snd_smul_coordForm (hx : x ∈ (chartAt H x₀).source) (c : 𝕜) :
     (trivializationAt (E [⋀^Fin (finrank 𝕜 E)]→L[𝕜] 𝕜) (CanonicalBundle I M) x₀
       ⟨x, c • coordForm I x₀ b x⟩).2 = c • b.continuousDet := by
@@ -193,8 +205,9 @@ theorem coordForm_ne_zero (hx : x ∈ (chartAt H x₀).source) : coordForm I x�
     (trivializationAt (E [⋀^Fin (finrank 𝕜 E)]→L[𝕜] 𝕜) (CanonicalBundle I M) x₀ ⟨x, ω⟩).2 b) h
   simp [trivializationAt_apply_snd_coordForm hx, b.det_self] at this
 
-/-- On the source of the chart at `x₀`, every top-degree form is a multiple of the coordinate form
-of that chart, with coefficient the value of the form read in the trivialization of the chart. -/
+/-- On the source of the chart at {lean}`x₀`, every top-degree form is a multiple of the coordinate
+form of that chart, with coefficient the value of the form read in the trivialization of the chart.
+-/
 theorem eq_smul_coordForm (hx : x ∈ (chartAt H x₀).source) (ω : CanonicalBundle I M x) :
     ω = (trivializationAt (E [⋀^Fin (finrank 𝕜 E)]→L[𝕜] 𝕜) (CanonicalBundle I M) x₀
       ⟨x, ω⟩).2 b • coordForm I x₀ b x := by
@@ -211,8 +224,9 @@ theorem eq_smul_coordForm (hx : x ∈ (chartAt H x₀).source) (ω : CanonicalBu
   exact h
 
 /-- The coordinate forms of two charts differ by the Jacobian determinant of the coordinate change:
-`dz⁰₁ ∧ ⋯ ∧ dz⁰ₙ = det (∂z⁰/∂z¹) dz¹₁ ∧ ⋯ ∧ dz¹ₙ`, where `tangentCoordChange I x₁ x₀ x` is the
-derivative of the change from the coordinates `z¹` at `x₁` to the coordinates `z⁰` at `x₀`. -/
+$`dz^0_1 \land \cdots \land dz^0_n = \det (\partial z^0/\partial z^1) dz^1_1 \land \cdots \land dz^1_n`,
+where {lean}`tangentCoordChange I x₁ x₀ x` is the derivative of the change from the coordinates
+$`z^1` at {lean}`x₁` to the coordinates $`z^0` at {lean}`x₀`. -/
 theorem coordForm_eq_det_smul_coordForm (hx₀ : x ∈ (chartAt H x₀).source)
     (hx₁ : x ∈ (chartAt H x₁).source) :
     coordForm I x₀ b x =
@@ -224,8 +238,8 @@ theorem coordForm_eq_det_smul_coordForm (hx₀ : x ∈ (chartAt H x₀).source)
 variable {k : WithTop ℕ∞}
   [ContMDiffVectorBundle k (E [⋀^Fin (finrank 𝕜 E)]→L[𝕜] 𝕜) (CanonicalBundle I M) I]
 
-/-- The coordinate form is a `C^k` section of the canonical bundle over the source of its chart,
-whenever the canonical bundle is a `C^k` vector bundle; for a complex manifold it is
+/-- The coordinate form is a $`C^k` section of the canonical bundle over the source of its chart,
+whenever the canonical bundle is a $`C^k` vector bundle; for a complex manifold it is
 holomorphic. -/
 theorem contMDiffOn_coordForm (x₀ : M) (b : Basis (Fin (finrank 𝕜 E)) 𝕜 E) :
     ContMDiffOn I (I.prod 𝓘(𝕜, E [⋀^Fin (finrank 𝕜 E)]→L[𝕜] 𝕜)) k

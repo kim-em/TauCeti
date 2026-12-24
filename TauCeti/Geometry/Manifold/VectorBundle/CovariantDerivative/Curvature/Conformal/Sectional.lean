@@ -10,41 +10,43 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Polarization
 import TauCeti.Geometry.Manifold.ContMDiff.Log
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sectional curvature under conformal change
 
-For `ĝ = e^(2φ) g`, the sectional curvature on a `g`-orthonormal pair `u, v` is
+For $`\hat{g} = e^{2\varphi} g`, the sectional curvature on a $`g`-orthonormal pair $`u, v` is
 
-`K_ĝ(u,v) = e^(-2φ) (K_g(u,v) - Hess φ(u,u) - Hess φ(v,v)
-  + dφ(u)² + dφ(v)² - |grad φ|²)`.
+$`K_{\hat{g}}(u,v) = e^{-2\varphi} \left(K_g(u,v) - \operatorname{Hess} \varphi(u,u) - \operatorname{Hess} \varphi(v,v) + d\varphi(u)^2 + d\varphi(v)^2 - |\operatorname{grad} \varphi|^2\right)`.
 
 This file also gives the formula for an arbitrary independent spanning pair, with its Gram
-determinant, and the surface formula `K_ĝ = e^(-2φ) (K_g - Δφ)`, where `Δ = div grad`.
-All differentials, Hessians and norms on the right are for `g`. The orthonormal pair is for
-`g`, rather than the rescaled metric; sectional curvature is independent of its normalization.
-The independent-pair hypotheses exclude the totalized quotient on degenerate pairs.
+determinant, and the surface formula $`K_{\hat{g}} = e^{-2\varphi} (K_g - \Delta\varphi)`, where
+$`\Delta = \operatorname{div} \operatorname{grad}`. All differentials, Hessians and norms on the
+right are for $`g`. The orthonormal pair is for $`g`, rather than the rescaled metric; sectional
+curvature is independent of its normalization. The independent-pair hypotheses exclude the totalized
+quotient on degenerate pairs.
 
 These are contractions of the conformal curvature tensor, with convention
-`R(X,Y)Z = ∇_X∇_Y Z - ∇_Y∇_X Z - ∇_[X,Y]Z`, so the round sphere has curvature `+1`.
-No completeness, compactness, connectedness or dimension restriction is used in the general
-formula. The surface formula explicitly requires dimension two.
+$`R(X,Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X,Y]} Z`, so the round sphere has
+curvature $`+1`. No completeness, compactness, connectedness or dimension restriction is used in the
+general formula. The surface formula explicitly requires dimension two.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.sectionalCurvature_leviCivitaConnection_rescale`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.sectionalCurvature_leviCivitaConnection_rescale`:
   transformation on arbitrary independent spanning vectors.
-* `Bundle.ContMDiffRiemannianMetric.sectionalCurvature_leviCivitaConnection_rescale_of_orthonormal`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.sectionalCurvature_leviCivitaConnection_rescale_of_orthonormal`:
   transformation on a pair orthonormal for the original metric.
 * The surface specialization
-  `sectionalCurvature_leviCivitaConnection_rescale_of_finrank_eq_two`
-  in `Bundle.ContMDiffRiemannianMetric`:
-  Gaussian curvature transformation on a surface.
+  {forward (full := Bundle.ContMDiffRiemannianMetric.sectionalCurvature_leviCivitaConnection_rescale_of_finrank_eq_two)}`sectionalCurvature_leviCivitaConnection_rescale_of_finrank_eq_two`
+  in {name}`Bundle.ContMDiffRiemannianMetric`: Gaussian curvature transformation on a surface.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.J.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer (2018), Chapter 7.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.J.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer (2018), Chapter 7.
 -/
 
 public section
@@ -62,9 +64,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- Under `ĝ = f g = e^(2φ) g`, the sectional curvature of an independent pair is obtained by
-contracting the Hessian and differential of `φ` against that pair and dividing by its original
-Gram determinant. All quantities on the right are computed for `g`. -/
+/-- Under $`\hat{g} = f g = e^{2\varphi} g`, the sectional curvature of an independent pair is
+obtained by contracting the Hessian and differential of {lean}`φ` against that pair and dividing by
+its original Gram determinant. All quantities on the right are computed for {lean}`g`. -/
 theorem sectionalCurvature_leviCivitaConnection_rescale
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {φ : M → ℝ}
@@ -115,7 +117,7 @@ theorem sectionalCurvature_leviCivitaConnection_rescale
   field_simp [hdet, (hf_pos x).ne']
   ring
 
-/-- For a pair orthonormal in `g`, conformal change subtracts the two directional Hessians and
+/-- For a pair orthonormal in {lean}`g`, conformal change subtracts the two directional Hessians and
 adds the squared differential in the plane minus the full squared gradient norm. -/
 theorem sectionalCurvature_leviCivitaConnection_rescale_of_orthonormal
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -141,8 +143,9 @@ theorem sectionalCurvature_leviCivitaConnection_rescale_of_orthonormal
   simp only [hu, hv, hzero]
   ring
 
-/-- **Gaussian curvature under conformal change.** On a surface, for any independent pair,
-`K_(e^(2φ)g) = e^(-2φ) (K_g - Δφ)`, where `Δ = div grad` for `g`. -/
+/-- *Gaussian curvature under conformal change.* On a surface, for any independent pair,
+$`K_{e^{2\varphi} g} = e^{-2\varphi} (K_g - \Delta\varphi)`, where
+$`\Delta = \operatorname{div} \operatorname{grad}` for {lean}`g`. -/
 theorem sectionalCurvature_leviCivitaConnection_rescale_of_finrank_eq_two
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hE : Module.finrank ℝ E = 2) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)

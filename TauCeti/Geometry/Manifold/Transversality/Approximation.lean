@@ -8,46 +8,51 @@ module
 public import TauCeti.Geometry.Manifold.SmoothApprox.Relative
 public import TauCeti.Geometry.Manifold.Transversality.RelativeTranslate
 import TauCeti.Geometry.Manifold.PartitionOfUnity.ZeroSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse smooth approximation on manifolds with corners
 
-Let `D` be a Hausdorff σ-compact smooth manifold over a finite-dimensional real model with
-corners `I`, let `j : N → V` be a `C^n` map from a boundaryless Lindelöf manifold into a
-finite-dimensional real normed space, and let `f : D → V` be continuous. Suppose that on a closed
-set `A ⊆ D` containing the boundary `I.boundary D`, `f` agrees with a map `e` which is smooth and
-transverse to `j` on a neighbourhood of `A`. Then `f` is approximated, to within any continuous
-positive precision, by a smooth map `g` which is transverse to `j` at every point of `D` and has
-the same germ as `e` along `A`
-(`Continuous.exists_contMDiff_approx_and_eventuallyEq_and_isTransverseAt`). The smoothness `n`
-of `j` must reach the Morse–Sard threshold `dim E + dim F - dim V + 1`. Taking for `A` the
-boundary itself, a continuous map `f` which agrees on the boundary with a map `e` that is smooth
-and transverse to `j` on a neighbourhood of the boundary is approximated by smooth maps
-transverse to `j` that have the same germ as `e` along the boundary; this applies to compact
+Let $`D` be a Hausdorff σ-compact smooth manifold over a finite-dimensional real model with corners
+$`I`, let $`j : N \to V` be a $`C^n` map from a boundaryless Lindelöf manifold into a
+finite-dimensional real normed space, and let $`f : D \to V` be continuous. Suppose that on a closed
+set $`A \subseteq D` containing the boundary {name}`ModelWithCorners.boundary` $`D` of $`I`, $`f`
+agrees with a map $`e` which is smooth and transverse to $`j` on a neighbourhood of $`A`. Then $`f`
+is approximated, to within any continuous positive precision, by a smooth map $`g` which is
+transverse to $`j` at every point of $`D` and has the same germ as $`e` along $`A`
+({forward}`Continuous.exists_contMDiff_approx_and_eventuallyEq_and_isTransverseAt`). The smoothness
+$`n` of $`j` must reach the Morse–Sard threshold $`\dim E + \dim F - \dim V + 1`. Taking for $`A`
+the boundary itself, a continuous map $`f` which agrees on the boundary with a map $`e` that is
+smooth and transverse to $`j` on a neighbourhood of the boundary is approximated by smooth maps
+transverse to $`j` that have the same germ as $`e` along the boundary; this applies to compact
 sources with boundary or corners, such as the interval, the square or the closed disc.
 
-The perturbation is made on the interior of `D`, which is a boundaryless manifold, and the map is
-left equal to `e` near `A`; this is why `A` is asked to contain the boundary. Parametric
-transversality perturbs a map by `β • p` for a cutoff `β ≥ 0`, and keeps transversality where `β`
-vanishes because a zero of `β` is a critical point of `β`. At a boundary point a minimum need not
-be a critical point: on `[0, ∞)` the cutoff `β x = x` vanishes at `0` with derivative `1`.
+The perturbation is made on the interior of $`D`, which is a boundaryless manifold, and the map is
+left equal to $`e` near $`A`; this is why $`A` is asked to contain the boundary. Parametric
+transversality perturbs a map by $`\beta \cdot p` for a cutoff $`\beta \ge 0`, and keeps
+transversality where $`\beta` vanishes because a zero of $`\beta` is a critical point of $`\beta`.
+At a boundary point a minimum need not be a critical point: on $`[0, \infty)` the cutoff
+$`\beta x = x` vanishes at $`0` with derivative $`1`.
 
 ## Implementation notes
 
-Relative smooth approximation (`Continuous.exists_contMDiff_approx_and_eventuallyEq`) gives a
-smooth `g₀` within `ε / 2` of `f`, equal to `e` on an open neighbourhood `W` of `A` inside the set
-where `e` is transverse to `j`. Choose a closed neighbourhood `C ⊆ W` of `A` and a smooth cutoff
-`β ≥ 0`, smaller than `ε / 2`, vanishing exactly on `C`
-(`IsClosed.exists_contMDiff_nonneg_lt_and_eq_zero_iff`). The map `g₀` is transverse to `j` at
-the zeros of `β`, which lie in `W`. Parametric transversality relative to the zero set of `β`,
-applied on the interior `I.interior D`, a second-countable boundaryless manifold modelled on `E`
-(`TauCeti.exists_forall_mem_interior_isTransverseAt_relativeTranslate`), gives `p` with
-`‖p‖ < 1` for which `g = g₀ + β • p` is transverse to `j` at every interior point. On the
-interior of `C`, which contains the boundary, `g = g₀ = e` is transverse to `j` as well.
+Relative smooth approximation ({name}`Continuous.exists_contMDiff_approx_and_eventuallyEq`) gives a
+smooth $`g_0` within $`\varepsilon / 2` of $`f`, equal to $`e` on an open neighbourhood $`W` of $`A`
+inside the set where $`e` is transverse to $`j`. Choose a closed neighbourhood $`C \subseteq W` of
+$`A` and a smooth cutoff $`\beta \ge 0`, smaller than $`\varepsilon / 2`, vanishing exactly on $`C`
+({name}`IsClosed.exists_contMDiff_nonneg_lt_and_eq_zero_iff`). The map $`g_0` is transverse to $`j`
+at the zeros of $`\beta`, which lie in $`W`. Parametric transversality relative to the zero set of
+$`\beta`, applied on the interior {name}`ModelWithCorners.interior` $`D` of $`I`, a second-countable
+boundaryless manifold modelled on $`E`
+({name}`TauCeti.exists_forall_mem_interior_isTransverseAt_relativeTranslate`), gives $`p` with
+$`\|p\| < 1` for which $`g = g_0 + \beta \cdot p` is transverse to $`j` at every interior point. On
+the interior of $`C`, which contains the boundary, $`g = g_0 = e` is transverse to $`j` as well.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorems 6.21 (Whitney approximation relative to a closed set) and 6.36
   (transversality homotopy).
 -/
@@ -66,13 +71,14 @@ variable {E F H G D N V : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [LindelofSpace N]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Transverse smooth approximation relative to a closed set containing the boundary.** Let
-`f : D → V` be continuous, `A ⊆ D` a closed set containing the boundary of `D`, and `e` a map
-which is smooth on a neighbourhood `O` of `A`, transverse to the `C^n` map `j : N → V` at every
-point of some neighbourhood of `A`, and agrees with `f` on `A`, with `n` at least
-`dim E + dim F - dim V + 1`. Then for every continuous
-positive precision `ε` there is a smooth `g : D → V` with `dist (g x) (f x) < ε x` for all `x`,
-equal to `e` on a neighbourhood of `A`, and transverse to `j` at every point of `D`. -/
+/-- *Transverse smooth approximation relative to a closed set containing the boundary.* Let
+$`f : D \to V` be continuous, $`A \subseteq D` a closed set containing the boundary of {lean}`D`,
+and {lean}`e` a map which is smooth on a neighbourhood {lean}`O` of {lean}`A`, transverse to the
+$`C^n` map $`j : N \to V` at every point of some neighbourhood of {lean}`A`, and agrees with
+{lean}`f` on {lean}`A`, with {lean}`n` at least $`\dim E + \dim F - \dim V + 1`. Then for every
+continuous positive precision {lean}`ε` there is a smooth $`g : D \to V` with
+$`\operatorname{dist}(g(x), f(x)) < \varepsilon(x)` for all $`x`, equal to {lean}`e` on a
+neighbourhood of {lean}`A`, and transverse to {lean}`j` at every point of {lean}`D`. -/
 theorem Continuous.exists_contMDiff_approx_and_eventuallyEq_and_isTransverseAt
     {f e : D → V} {j : N → V} {ε : D → ℝ} {A O : Set D} {n : ℕ∞ω} [IsManifold J n N]
     (hf : Continuous f) (hε : Continuous ε) (hε_pos : ∀ x, 0 < ε x) (hA : IsClosed A)

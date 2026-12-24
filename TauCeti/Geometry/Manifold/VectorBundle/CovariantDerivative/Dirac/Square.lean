@@ -8,91 +8,100 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square of a Dirac operator split along a unit vector field
 
-Let `D σ = ∑ᵢ c(eᵢ) ∇_{eᵢ} σ` be the Dirac operator of a connection `∇` and a Clifford
-multiplication `c` on a vector bundle over a Riemannian manifold
-(`CovariantDerivative.diracOperator`), and let `T` be a vector field of unit length. Separating
-the direction `T` splits the Dirac operator as
+Let $`D \sigma = \sum_i c(e_i) \nabla_{e_i} \sigma` be the Dirac operator of a connection $`\nabla`
+and a Clifford multiplication $`c` on a vector bundle over a Riemannian manifold
+({name}`CovariantDerivative.diracOperator`), and let $`T` be a vector field of unit length.
+Separating the direction $`T` splits the Dirac operator as
 
-`D σ = c(T) ∇_T σ + B_T σ`,
+$`D \sigma = c(T) \nabla_T \sigma + B_T \sigma`,
 
-where the **transverse Dirac operator** `B_T σ = D σ - c(T) ∇_T σ`
-(`CovariantDerivative.transverseDiracOperator`) only differentiates in directions orthogonal to
-`T`: in an orthonormal basis `(T, e₁, …, eₖ)` it is `∑ᵢ c(eᵢ) ∇_{eᵢ} σ`
-(`CovariantDerivative.transverseDiracOperator_eq_sum`).
+where the *transverse Dirac operator* $`B_T \sigma = D \sigma - c(T) \nabla_T \sigma`
+({forward}`CovariantDerivative.transverseDiracOperator`) only differentiates in directions
+orthogonal to $`T`: in an orthonormal basis $`(T, e_1, \ldots, e_k)` it is
+$`\sum_i c(e_i) \nabla_{e_i} \sigma`
+({forward}`CovariantDerivative.transverseDiracOperator_eq_sum`).
 
-On a product `X = S¹ × Y` with the product metric and `T = ∂ₛ`, this is the splitting
-`D = c(ds) ∇_T + B_A` of the Seiberg–Witten Dirac operator, and its square is
+On a product $`X = S^1 \times Y` with the product metric and $`T = \partial_s`, this is the
+splitting $`D = c(ds) \nabla_T + B_A` of the Seiberg–Witten Dirac operator, and its square is
 
-`D² = -∇_T² + B_T² + c(T) ∑ᵢ c(eᵢ) R(T, eᵢ)`,
+$`D^2 = -\nabla_T^2 + B_T^2 + c(T) \sum_i c(e_i) R(T, e_i)`,
 
-where `eᵢ` completes `T` to an orthonormal frame and `R` is the curvature of `∇`
-(`CovariantDerivative.curvatureOperator`). For the spin connection of a unitary connection `A`
-on the determinant line, the Riemannian part of `R(T, eᵢ)` vanishes on a product and
-`R(T, eᵢ) = F_A(T, eᵢ) / 2`, so that the last term is `(1 / 2) c₂(ds ∧ ι_T F_A)`; that
+where $`e_i` completes $`T` to an orthonormal frame and $`R` is the curvature of $`\nabla`
+({name}`CovariantDerivative.curvatureOperator`). For the spin connection of a unitary connection
+$`A` on the determinant line, the Riemannian part of $`R(T, e_i)` vanishes on a product and
+$`R(T, e_i) = F_A(T, e_i) / 2`, so that the last term is $`(1 / 2) c_2(ds \land \iota_T F_A)`; that
 identification of the curvature is not made here. The pairing of this term with a Seiberg–Witten
 spinor is computed in
-`TauCeti.SeibergWitten.re_inner_I_div_two_smul_ι_mul_ι_twoVectorContraction`.
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Product.Energy")}`TauCeti.SeibergWitten.re_inner_I_div_two_smul_ι_mul_ι_twoVectorContraction`.
 
-The identity rests on two properties of the product, assumed here at a single point `x`:
+The identity rests on two properties of the product, assumed here at a single point $`x`:
 
-* Clifford multiplication by `T` anticommutes with Clifford multiplication by covectors
-  orthogonal to `T` and squares to `-1`: the Clifford relation
-  `c(u) c(T) + c(T) c(u) = -2 ⟪u, T⟫`, together with `‖T x‖ = 1`;
-* `c(T)` is parallel, `∇ (c(T) τ) = c(T) ∇ τ`, which holds when `T` is parallel and `c` is
-  compatible with `∇` and the Levi-Civita connection.
+* Clifford multiplication by $`T` anticommutes with Clifford multiplication by covectors
+  orthogonal to $`T` and squares to $`-1`: the Clifford relation
+  $`c(u) c(T) + c(T) c(u) = -2 \langle u, T \rangle`, together with $`\|T x\| = 1`;
+* $`c(T)` is parallel, $`\nabla (c(T) \tau) = c(T) \nabla \tau`, which holds when $`T` is parallel
+  and $`c` is compatible with $`\nabla` and the Levi-Civita connection.
 
-Under these, Clifford multiplication by `T` anticommutes with the Dirac operator up to a
-derivative along `T`: `D (c(T) τ) = -c(T) D τ - 2 ∇_T τ`
-(`CovariantDerivative.diracOperator_clifford_eq`), and it anticommutes with the transverse Dirac
-operator, `B_T (c(T) τ) = -c(T) B_T τ` (`CovariantDerivative.transverseDiracOperator_clifford_eq`).
-Expanding `D (D σ)` then gives
+Under these, Clifford multiplication by $`T` anticommutes with the Dirac operator up to a derivative
+along $`T`: $`D(c(T) \tau) = -c(T) D \tau - 2 \nabla_T \tau`
+({forward}`CovariantDerivative.diracOperator_clifford_eq`), and it anticommutes with the transverse
+Dirac operator, $`B_T (c(T) \tau) = -c(T) B_T \tau`
+({forward}`CovariantDerivative.transverseDiracOperator_clifford_eq`). Expanding $`D(D \sigma)` then
+gives
 
-`D² σ = -∇_T ∇_T σ + B_T (B_T σ) + c(T) (∇_T (B_T σ) - B_T (∇_T σ))`
+$`D^2 \sigma = -\nabla_T \nabla_T \sigma + B_T(B_T \sigma) + c(T) (\nabla_T(B_T \sigma) - B_T(\nabla_T \sigma))`
 
-(`CovariantDerivative.diracOperator_diracOperator_eq`). The commutator of `∇_T` with `B_T` is a
-curvature term: if near `x` the fields `T, e₁, …, eₖ` form an orthonormal frame, each `c(eᵢ)` is
-parallel along `T` at `x` and the brackets `[T, eᵢ]` vanish at `x`, as for the coordinate
-field `∂ₛ` and fields lifted from `Y`, then
+({forward}`CovariantDerivative.diracOperator_diracOperator_eq`). The commutator of $`\nabla_T` with
+$`B_T` is a curvature term: if near $`x` the fields $`T, e_1, \ldots, e_k` form an orthonormal
+frame, each $`c(e_i)` is parallel along $`T` at $`x` and the brackets $`[T, e_i]` vanish at $`x`, as
+for the coordinate field $`\partial_s` and fields lifted from $`Y`, then
 
-`∇_T (B_T σ) - B_T (∇_T σ) = ∑ᵢ c(eᵢ) R(T, eᵢ) σ`
+$`\nabla_T(B_T \sigma) - B_T(\nabla_T \sigma) = \sum_i c(e_i) R(T, e_i) \sigma`
 
-at `x` (`CovariantDerivative.covariantDerivative_transverseDiracOperator_sub_eq_sum`), and the
-square of the Dirac operator is the displayed product formula
-(`CovariantDerivative.diracOperator_diracOperator_eq_sum_curvatureOperator`).
+at $`x` ({forward}`CovariantDerivative.covariantDerivative_transverseDiracOperator_sub_eq_sum`), and
+the square of the Dirac operator is the displayed product formula
+({forward}`CovariantDerivative.diracOperator_diracOperator_eq_sum_curvatureOperator`).
 
 ## Main definitions
 
-* `CovariantDerivative.transverseDiracOperator`: the transverse Dirac operator
-  `B_T σ = D σ - c(T) ∇_T σ`.
+* {forward}`CovariantDerivative.transverseDiracOperator`: the transverse Dirac operator
+  $`B_T \sigma = D \sigma - c(T) \nabla_T \sigma`.
 
 ## Main results
 
-* `CovariantDerivative.transverseDiracOperator_eq_sum`: `B_T σ = ∑ᵢ c(eᵢ) ∇_{eᵢ} σ` in an
-  orthonormal basis `(T, e₁, …, eₖ)`.
-* `CovariantDerivative.transverseDiracOperator_add`, `transverseDiracOperator_smul` and their
-  companions: linearity and the Leibniz rule
-  `B_T (f σ) = f B_T σ + c(grad f) σ - df(T) c(T) σ`.
-* `CovariantDerivative.diracOperator_clifford_eq`: `D (c(T) τ) = -c(T) D τ - 2 ∇_T τ`.
-* `CovariantDerivative.transverseDiracOperator_clifford_eq`: `B_T (c(T) τ) = -c(T) B_T τ` for a
-  unit vector `T`.
-* `CovariantDerivative.diracOperator_diracOperator_eq`:
-  `D² σ = -∇_T ∇_T σ + B_T² σ + c(T) (∇_T (B_T σ) - B_T (∇_T σ))`.
-* `CovariantDerivative.covariantDerivative_transverseDiracOperator_sub_eq_sum`: the commutator
-  `∇_T B_T - B_T ∇_T` is `∑ᵢ c(eᵢ) R(T, eᵢ)` in a frame commuting with `T`.
-* `CovariantDerivative.diracOperator_diracOperator_eq_sum_curvatureOperator`:
-  `D² σ = -∇_T ∇_T σ + B_T² σ + c(T) ∑ᵢ c(eᵢ) R(T, eᵢ) σ`.
+* {forward}`CovariantDerivative.transverseDiracOperator_eq_sum`:
+  $`B_T \sigma = \sum_i c(e_i) \nabla_{e_i} \sigma` in an orthonormal basis
+  $`(T, e_1, \ldots, e_k)`.
+* {forward}`CovariantDerivative.transverseDiracOperator_add`,
+  {forward (full := CovariantDerivative.transverseDiracOperator_smul)}`transverseDiracOperator_smul`
+  and their companions: linearity and the Leibniz rule
+  $`B_T(f \sigma) = f B_T \sigma + c(\operatorname{grad} f) \sigma - df(T) c(T) \sigma`.
+* {forward}`CovariantDerivative.diracOperator_clifford_eq`:
+  $`D(c(T) \tau) = -c(T) D \tau - 2 \nabla_T \tau`.
+* {forward}`CovariantDerivative.transverseDiracOperator_clifford_eq`:
+  $`B_T (c(T) \tau) = -c(T) B_T \tau` for a unit vector $`T`.
+* {forward}`CovariantDerivative.diracOperator_diracOperator_eq`:
+  $`D^2 \sigma = -\nabla_T \nabla_T \sigma + B_T^2 \sigma + c(T) (\nabla_T(B_T \sigma) - B_T(\nabla_T \sigma))`.
+* {forward}`CovariantDerivative.covariantDerivative_transverseDiracOperator_sub_eq_sum`: the
+  commutator $`\nabla_T B_T - B_T \nabla_T` is $`\sum_i c(e_i) R(T, e_i)` in a frame commuting with
+  $`T`.
+* {forward}`CovariantDerivative.diracOperator_diracOperator_eq_sum_curvatureOperator`:
+  $`D^2 \sigma = -\nabla_T \nabla_T \sigma + B_T^2 \sigma + c(T) \sum_i c(e_i) R(T, e_i) \sigma`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, §5 and §8 (Dirac operators of Clifford bundles and their squares).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §5.2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -121,10 +130,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The **transverse Dirac operator** `B_T σ = D σ - c(T) ∇_T σ` of a connection `∇` and a
-Clifford multiplication `c`, along a vector field `T`. When `T` has unit length, it is the part
-of the Dirac operator differentiating orthogonally to `T`: in an orthonormal basis
-`(T, e₁, …, eₖ)` it is `∑ᵢ c(eᵢ) ∇_{eᵢ} σ` (`transverseDiracOperator_eq_sum`). -/
+/-- The *transverse Dirac operator* $`B_T \sigma = D \sigma - c(T) \nabla_T \sigma` of a connection
+$`\nabla` and a Clifford multiplication {lean}`c`, along a vector field {lean}`T`. When {lean}`T`
+has unit length, it is the part of the Dirac operator differentiating orthogonally to {lean}`T`: in
+an orthonormal basis $`(T, e_1, \ldots, e_k)` it is $`\sum_i c(e_i) \nabla_{e_i} \sigma`
+({forward}`transverseDiracOperator_eq_sum`). -/
 def transverseDiracOperator (σ : Π y : M, V y) (x : M) : V x :=
   cov.diracOperator c σ x - c x (T x) (cov σ x (T x))
 
@@ -133,7 +143,8 @@ theorem transverseDiracOperator_def (σ : Π y : M, V y) (x : M) :
       cov.diracOperator c σ x - c x (T x) (cov σ x (T x)) :=
   (rfl)
 
-/-- **Splitting the Dirac operator along `T`.** `D σ = c(T) ∇_T σ + B_T σ`. -/
+/-- *Splitting the Dirac operator along {lean}`T`.* $`D \sigma = c(T) \nabla_T \sigma + B_T \sigma`.
+-/
 theorem diracOperator_eq_add_transverseDiracOperator (σ : Π y : M, V y) (x : M) :
     cov.diracOperator c σ x =
       c x (T x) (cov σ x (T x)) + cov.transverseDiracOperator c T σ x := by
@@ -145,8 +156,8 @@ theorem transverseDiracOperator_zero [VectorBundle ℝ F V] (x : M) :
     cov.transverseDiracOperator c T (0 : Π y : M, V y) x = 0 := by
   simp [transverseDiracOperator_def]
 
-/-- The transverse Dirac operator of a section whose covariant derivative vanishes at `x`
-vanishes at `x`. -/
+/-- The transverse Dirac operator of a section whose covariant derivative vanishes at {lean}`x`
+vanishes at {lean}`x`. -/
 theorem transverseDiracOperator_eq_zero_of_eq_zero (x : M) (hσ : cov σ x = 0) :
     cov.transverseDiracOperator c T σ x = 0 := by
   simp [transverseDiracOperator_def, cov.diracOperator_eq_zero_of_eq_zero c x hσ, hσ]
@@ -179,10 +190,11 @@ theorem transverseDiracOperator_sub [VectorBundle ℝ F V] {x : M} (hσ : MDiffA
   rw [sub_eq_add_neg, cov.transverseDiracOperator_add c T hσ (mdifferentiableAt_neg_section hτ),
     cov.transverseDiracOperator_neg c T hτ, sub_eq_add_neg]
 
-/-- **The Leibniz rule for the transverse Dirac operator.** For a function `f` and a section
-`σ`, both differentiable at `x`, `B_T (f σ) = f B_T σ + c(grad f) σ - df(T) c(T) σ`: the
-commutator of `B_T` with multiplication by `f` is Clifford multiplication by the part
-`grad f - df(T) T` of the gradient transverse to a unit vector `T`. -/
+/-- *The Leibniz rule for the transverse Dirac operator.* For a function {lean}`f` and a section
+{lean}`σ`, both differentiable at {lean}`x`,
+$`B_T(f \sigma) = f B_T \sigma + c(\operatorname{grad} f) \sigma - df(T) c(T) \sigma`: the
+commutator of $`B_T` with multiplication by {lean}`f` is Clifford multiplication by the part
+$`\operatorname{grad} f - df(T) T` of the gradient transverse to a unit vector {lean}`T`. -/
 theorem transverseDiracOperator_smul [IsManifold I 1 M] {f : M → ℝ} {x : M} (hf : MDiffAt f x)
     (hσ : MDiffAt (T% σ) x) :
     cov.transverseDiracOperator c T (f • σ) x =
@@ -193,19 +205,22 @@ theorem transverseDiracOperator_smul [IsManifold I 1 M] {f : M → ℝ} {x : M} 
     ContinuousLinearMap.smulRight_apply, map_add, map_smul]
   module
 
-/-- **The transverse Dirac operator in an orthonormal frame.** If `b` is an orthonormal basis of
-the tangent space at `x`, indexed by `Option ι`, whose vector `b none` is `T x`, then
-`B_T σ = ∑ᵢ c(b i) ∇_{b i} σ`, the sum running over the remaining basis vectors. -/
+/-- *The transverse Dirac operator in an orthonormal frame.* If {lean}`b` is an orthonormal basis of
+the tangent space at {lean}`x`, indexed by {lean}`Option ι`, whose vector {lean}`b none` is
+{lean}`T x`, then $`B_T \sigma = \sum_i c(b(i)) \nabla_{b(i)} \sigma`, the sum running over the
+remaining basis vectors.
+-/
 theorem transverseDiracOperator_eq_sum (σ : Π y : M, V y) {x : M} {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis (Option ι) ℝ (TangentSpace I x)) (hb : b none = T x) :
     cov.transverseDiracOperator c T σ x = ∑ i, c x (b (some i)) (cov σ x (b (some i))) := by
   rw [transverseDiracOperator_def, diracOperator_eq_sum cov c σ x b, Fintype.sum_option, hb,
     add_sub_cancel_left]
 
-/-- **Clifford multiplication by `T` anticommutes with the Dirac operator up to `∇_T`.** Suppose
-that at `x` Clifford multiplication satisfies the Clifford relation
-`c(u) c(T) + c(T) c(u) = -2 ⟪u, T⟫` with `T`, and that `c(T)` is parallel at `x`,
-`∇ (c(T) τ) = c(T) ∇ τ`. Then `D (c(T) τ) = -c(T) D τ - 2 ∇_T τ` at `x`. -/
+/-- *Clifford multiplication by {lean}`T` anticommutes with the Dirac operator up to $`\nabla_T`.*
+Suppose that at {lean}`x` Clifford multiplication satisfies the Clifford relation
+$`c(u) c(T) + c(T) c(u) = -2 \langle u, T \rangle` with {lean}`T`, and that $`c(T)` is parallel at
+{lean}`x`, $`\nabla (c(T) \tau) = c(T) \nabla \tau`. Then
+$`D(c(T) \tau) = -c(T) D \tau - 2 \nabla_T \tau` at {lean}`x`. -/
 theorem diracOperator_clifford_eq {x : M}
     (hc : ∀ u w, c x u (c x (T x) w) + c x (T x) (c x u w) = -(2 * ⟪u, T x⟫) • w)
     (hT : cov (fun y ↦ c y (T y) (τ y)) x = c x (T x) ∘L cov τ x) :
@@ -223,8 +238,8 @@ theorem diracOperator_clifford_eq {x : M}
     Finset.sum_neg_distrib, ← map_sum, ← Finset.smul_sum, b.sum_repr']
 
 omit [FiniteDimensional ℝ E] in
-/-- Under the Clifford relation with `T`, Clifford multiplication by a unit vector `T x` squares
-to `-1`. -/
+/-- Under the Clifford relation with {lean}`T`, Clifford multiplication by a unit vector {lean}`T x`
+squares to $`-1`. -/
 private theorem clifford_clifford_self_eq_neg {x : M} (hTx : ‖T x‖ = 1)
     (hc : ∀ u w, c x u (c x (T x) w) + c x (T x) (c x u w) = -(2 * ⟪u, T x⟫) • w) (w : V x) :
     c x (T x) (c x (T x) w) = -w := by
@@ -232,11 +247,11 @@ private theorem clifford_clifford_self_eq_neg {x : M} (hTx : ‖T x‖ = 1)
   rw [real_inner_self_eq_norm_sq, hTx] at h
   linear_combination (norm := module) (2⁻¹ : ℝ) • h
 
-/-- **Clifford multiplication by a unit vector anticommutes with the transverse Dirac
-operator.** Suppose that at `x` the vector `T x` has unit length, Clifford multiplication
-satisfies the Clifford relation `c(u) c(T) + c(T) c(u) = -2 ⟪u, T⟫` with `T`, and `c(T)` is
-parallel on the section `τ`, `∇ (c(T) τ) = c(T) ∇ τ`. Then `B_T (c(T) τ) = -c(T) B_T τ` at
-`x`. -/
+/-- *Clifford multiplication by a unit vector anticommutes with the transverse Dirac operator.*
+Suppose that at {lean}`x` the vector {lean}`T x` has unit length, Clifford multiplication satisfies
+the Clifford relation $`c(u) c(T) + c(T) c(u) = -2 \langle u, T \rangle` with {lean}`T`, and $`c(T)`
+is parallel on the section {lean}`τ`, $`\nabla (c(T) \tau) = c(T) \nabla \tau`. Then
+$`B_T (c(T) \tau) = -c(T) B_T \tau` at {lean}`x`. -/
 theorem transverseDiracOperator_clifford_eq {x : M} (hTx : ‖T x‖ = 1)
     (hc : ∀ u w, c x u (c x (T x) w) + c x (T x) (c x u w) = -(2 * ⟪u, T x⟫) • w)
     (hT : cov (fun y ↦ c y (T y) (τ y)) x = c x (T x) ∘L cov τ x) :
@@ -247,12 +262,14 @@ theorem transverseDiracOperator_clifford_eq {x : M} (hTx : ‖T x‖ = 1)
     ContinuousLinearMap.comp_apply, hsq, transverseDiracOperator_def, map_sub, hsq]
   module
 
-/-- **The square of the Dirac operator split along a unit vector field.** Suppose that at `x`
-the vector `T x` has unit length, Clifford multiplication satisfies the Clifford relation
-`c(u) c(T) + c(T) c(u) = -2 ⟪u, T⟫` with `T`, and `c(T)` is parallel on the section `∇_T σ`.
-If `c(T) ∇_T σ` and `B_T σ` are differentiable at `x`, then at `x`
+/-- *The square of the Dirac operator split along a unit vector field.* Suppose that at {lean}`x`
+the vector {lean}`T x` has unit length, Clifford multiplication satisfies the Clifford relation
+$`c(u) c(T) + c(T) c(u) = -2 \langle u, T \rangle` with {lean}`T`, and $`c(T)` is parallel on the
+section $`\nabla_T \sigma`. If $`c(T) \nabla_T \sigma` and $`B_T \sigma` are differentiable at
+{lean}`x`, then at {lean}`x`
 
-`D (D σ) = -∇_T ∇_T σ + B_T (B_T σ) + c(T) (∇_T (B_T σ) - B_T (∇_T σ))`. -/
+$`D(D \sigma) = -\nabla_T \nabla_T \sigma + B_T(B_T \sigma) + c(T) (\nabla_T(B_T \sigma) - B_T(\nabla_T \sigma))`.
+-/
 theorem diracOperator_diracOperator_eq {x : M} (hTx : ‖T x‖ = 1)
     (hc : ∀ u w, c x u (c x (T x) w) + c x (T x) (c x u w) = -(2 * ⟪u, T x⟫) • w)
     (hT : cov (fun y ↦ c y (T y) (cov σ y (T y))) x =
@@ -274,13 +291,13 @@ theorem diracOperator_diracOperator_eq {x : M} (hTx : ‖T x‖ = 1)
     map_add, hsq, map_sub]
   module
 
-/-- **The commutator of `∇_T` with the transverse Dirac operator is a curvature term.** Let
-`e₁, …, eₖ` be vector fields which, together with `T`, form an orthonormal frame near `x`.
-Suppose that at `x` each `c(eᵢ)` is parallel along `T` on the section `∇_{eᵢ} σ` and each
-bracket `[T, eᵢ]` vanishes. If `B_T σ` and the sections `c(eᵢ) ∇_{eᵢ} σ` are differentiable at
-`x`, then at `x`
+/-- *The commutator of $`\nabla_T` with the transverse Dirac operator is a curvature term.* Let
+$`e_1, \ldots, e_k` be vector fields which, together with {lean}`T`, form an orthonormal frame near
+{lean}`x`. Suppose that at {lean}`x` each $`c(e_i)` is parallel along {lean}`T` on the section
+$`\nabla_{e_i} \sigma` and each bracket $`[T, e_i]` vanishes. If $`B_T \sigma` and the sections
+$`c(e_i) \nabla_{e_i} \sigma` are differentiable at {lean}`x`, then at {lean}`x`
 
-`∇_T (B_T σ) - B_T (∇_T σ) = ∑ᵢ c(eᵢ) R(T, eᵢ) σ`. -/
+$`\nabla_T(B_T \sigma) - B_T(\nabla_T \sigma) = \sum_i c(e_i) R(T, e_i) \sigma`. -/
 theorem covariantDerivative_transverseDiracOperator_sub_eq_sum [VectorBundle ℝ F V]
     {ι : Type*} [Fintype ι] (e : ι → Π y : M, TangentSpace I y) {x : M}
     (hframe : ∀ᶠ y in 𝓝 x, ∃ b : OrthonormalBasis (Option ι) ℝ (TangentSpace I y),
@@ -309,19 +326,20 @@ theorem covariantDerivative_transverseDiracOperator_sub_eq_sum [VectorBundle ℝ
   simp only [he, FunLike.coe_sum, Finset.sum_apply, hpar, ← Finset.sum_sub_distrib,
     ← map_sub, curvatureOperator_def, hbr, map_zero, sub_zero]
 
-/-- **The square of the Dirac operator on a product.** Let `T` be a vector field and
-`e₁, …, eₖ` vector fields forming with `T` an orthonormal frame near `x`. Suppose that at `x`
-Clifford multiplication satisfies the Clifford relation `c(u) c(T) + c(T) c(u) = -2 ⟪u, T⟫` with
-`T`, that `c(T)` is parallel on `∇_T σ` and each `c(eᵢ)` parallel along `T` on `∇_{eᵢ} σ`, and that
-the brackets `[T, eᵢ]` vanish. Under the differentiability hypotheses at `x`, the square of the
-Dirac operator is
+/-- *The square of the Dirac operator on a product.* Let {lean}`T` be a vector field and
+$`e_1, \ldots, e_k` vector fields forming with {lean}`T` an orthonormal frame near {lean}`x`.
+Suppose that at {lean}`x` Clifford multiplication satisfies the Clifford relation
+$`c(u) c(T) + c(T) c(u) = -2 \langle u, T \rangle` with {lean}`T`, that $`c(T)` is parallel on
+$`\nabla_T \sigma` and each $`c(e_i)` parallel along {lean}`T` on $`\nabla_{e_i} \sigma`, and that
+the brackets $`[T, e_i]` vanish. Under the differentiability hypotheses at {lean}`x`, the square of
+the Dirac operator is
 
-`D (D σ) = -∇_T ∇_T σ + B_T (B_T σ) + c(T) ∑ᵢ c(eᵢ) R(T, eᵢ) σ`
+$`D(D \sigma) = -\nabla_T \nabla_T \sigma + B_T(B_T \sigma) + c(T) \sum_i c(e_i) R(T, e_i) \sigma`
 
-at `x`. These are the hypotheses met by the coordinate field `T = ∂ₛ` of a product `S¹ × Y`
-with the product metric, fields `eᵢ` lifted from an orthonormal frame of `Y`, and a Clifford
-multiplication compatible with `∇` and the Levi-Civita connection; checking them in that
-setting is not done here. -/
+at {lean}`x`. These are the hypotheses met by the coordinate field $`T = \partial_s` of a product
+$`S^1 \times Y` with the product metric, fields $`e_i` lifted from an orthonormal frame of $`Y`, and
+a Clifford multiplication compatible with $`\nabla` and the Levi-Civita connection; checking them in
+that setting is not done here. -/
 theorem diracOperator_diracOperator_eq_sum_curvatureOperator [VectorBundle ℝ F V]
     {ι : Type*} [Fintype ι] (e : ι → Π y : M, TangentSpace I y) {x : M}
     (hframe : ∀ᶠ y in 𝓝 x, ∃ b : OrthonormalBasis (Option ι) ℝ (TangentSpace I y),

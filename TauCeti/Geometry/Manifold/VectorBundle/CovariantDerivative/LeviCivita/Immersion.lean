@@ -9,35 +9,40 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 import TauCeti.Geometry.Manifold.MFDeriv.Inner
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi-Civita connection of an isometric immersion
 
-Let `f : M → F` be a `C²` map from a Riemannian manifold to a real inner product space whose
-differential preserves inner products, `⟪v, w⟫ = ⟪df v, df w⟫`. For a vector field `Y` on `M`,
-`df Y : y ↦ df_y (Y y)` is an `F`-valued function on `M`, and `D_X (df Y)` denotes its derivative
-along a vector field `X`. The **Gauss formula** says that the Levi-Civita connection of `M` is the
-tangential part of this ambient derivative:
+Let $`f : M \to F` be a $`C^2` map from a Riemannian manifold to a real inner product space whose
+differential preserves inner products, $`\langle v, w\rangle = \langle df(v), df(w)\rangle`. For a
+vector field $`Y` on $`M`, $`df(Y) : y \mapsto df_y(Y(y))` is an $`F`-valued function on $`M`, and
+$`D_X(df(Y))` denotes its derivative along a vector field $`X`. The *Gauss formula* says that the
+Levi-Civita connection of $`M` is the tangential part of this ambient derivative:
 
-`⟪∇_X Y, w⟫ = ⟪D_X (df Y), df w⟫` for every tangent vector `w`.
+$`\langle \nabla_X Y, w\rangle = \langle D_X(df(Y)), df(w)\rangle` for every tangent vector $`w`.
 
-Equivalently, `df (∇_X Y)` is the orthogonal projection of `D_X (df Y)` onto the image of `df`.
-This computes the connection of a submanifold of Euclidean space, such as the round sphere, from
-ordinary derivatives in the ambient space.
+Equivalently, $`df(\nabla_X Y)` is the orthogonal projection of $`D_X(df(Y))` onto the image of
+$`df`. This computes the connection of a submanifold of Euclidean space, such as the round sphere,
+from ordinary derivatives in the ambient space.
 
-The proof evaluates the Koszul formula: the derivative of `⟪Y, Z⟫ = ⟪df Y, df Z⟫` follows the
-product rule `TauCeti.mvfderiv_inner_apply`, and `df [X, Y] = D_X (df Y) - D_Y (df X)` by
-`mvfderiv_mlieBracket`.
+The proof evaluates the Koszul formula: the derivative of
+$`\langle Y, Z\rangle = \langle df(Y), df(Z)\rangle` follows the product rule
+{name}`TauCeti.mvfderiv_inner_apply`, and $`df([X, Y]) = D_X(df(Y)) - D_Y(df(X))` by
+{name}`mvfderiv_mlieBracket`.
 
 ## Main result
 
-* `CovariantDerivative.IsLeviCivitaConnection.inner_apply_eq_inner_mvfderiv`: the Gauss formula.
+* {forward}`CovariantDerivative.IsLeviCivitaConnection.inner_apply_eq_inner_mvfderiv`: the Gauss
+  formula.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Theorem 8.2 (the Gauss formula) and Theorem 5.10 (the Koszul formula).
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser (1992), Chapter 6, §2.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser (1992), Chapter 6, §2.
 -/
 
 public section
@@ -59,10 +64,11 @@ variable
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {f : M → F} {x : M}
 
-/-- **The Gauss formula.** If `f : M → F` is a `C²` map into a real inner product space whose
-differential preserves inner products near `x`, then `⟪∇_X Y, w⟫ = ⟪D_X (df Y), df w⟫` for a
-Levi-Civita connection `∇`: it is the tangential part of the ambient derivative of
-`df Y : y ↦ df_y (Y y)`. -/
+/-- *The Gauss formula.* If $`f : M \to F` is a $`C^2` map into a real inner product space whose
+differential preserves inner products near {lean}`x`, then
+$`\langle \nabla_X Y, w\rangle = \langle D_X(df(Y)), df(w)\rangle` for a Levi-Civita connection
+$`\nabla`: it is the tangential part of the ambient derivative of $`df(Y) : y \mapsto df_y(Y(y))`.
+-/
 theorem IsLeviCivitaConnection.inner_apply_eq_inner_mvfderiv (h : cov.IsLeviCivitaConnection)
     (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f x)
     (hg : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,

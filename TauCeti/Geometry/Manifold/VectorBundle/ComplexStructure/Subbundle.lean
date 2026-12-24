@@ -9,10 +9,12 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Subbundle
 public import TauCeti.Topology.VectorBundle.Complex.Structure
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 
+set_option doc.verso true
+
 /-!
 # Complex structures on invariant subbundles
 
-An invariant real subbundle inherits multiplication by `i` from the ambient complex structure.
+An invariant real subbundle inherits multiplication by $`i` from the ambient complex structure.
 Smoothness follows by taking the restriction of its map of total spaces along the smooth
 inclusion of the subbundle.
 -/

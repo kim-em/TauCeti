@@ -8,40 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Relative.Family
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Poincaré lemma near an embedded submanifold
 
-Let `f : M → N` be a smooth embedding of finite-dimensional boundaryless manifolds, with `N`
-Hausdorff and second countable, and let `O` be an open neighbourhood of its image. This file
-proves that `O` contains an open neighbourhood `W` of the image of `f` with the following
-property. Every closed `C^r` form `η` of positive degree on `N`, with `r ≥ 1`, that restricts to
-zero along `f` becomes exact on restriction to `W`, with a `C^r` primitive vanishing along the
-image of `f` as a full ambient tensor
-(`TauCeti.SmoothEmbedding.exists_isSmoothForm_relative_primitive`). The ambient form `η` itself
-need not vanish along the image of `f`, only its pullback `f^* η` does; at the points of the
-image where `η` does vanish as a full ambient tensor, the primitive moreover has zero first jet.
-The neighbourhood `W` is chosen before the form, so it serves every such form of every degree at
-once.
+Let $`f : M \to N` be a smooth embedding of finite-dimensional boundaryless manifolds, with $`N`
+Hausdorff and second countable, and let $`O` be an open neighbourhood of its image. This file proves
+that $`O` contains an open neighbourhood $`W` of the image of $`f` with the following property.
+Every closed $`C^r` form $`\eta` of positive degree on $`N`, with $`r \ge 1`, that restricts to zero
+along $`f` becomes exact on restriction to $`W`, with a $`C^r` primitive vanishing along the image
+of $`f` as a full ambient tensor
+({forward}`TauCeti.SmoothEmbedding.exists_isSmoothForm_relative_primitive`). The ambient form
+$`\eta` itself need not vanish along the image of $`f`, only its pullback $`f^* \eta` does; at the
+points of the image where $`\eta` does vanish as a full ambient tensor, the primitive moreover has
+zero first jet. The neighbourhood $`W` is chosen before the form, so it serves every such form of
+every degree at once.
 
-The neighbourhood `W` is a tubular neighbourhood: by the tubular neighbourhood theorem
-(`TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`) it is the image of a
-diffeomorphism from the total space of the normal bundle of `f`, sending the zero section to
-`f`. The primitive is transported from the fibre-scaling primitive on that total space
-(`Diffeomorph.exists_isSmoothForm_relative_primitive`). Neither compactness nor closedness of the
-image of `f` is needed.
+The neighbourhood $`W` is a tubular neighbourhood: by the tubular neighbourhood theorem
+({name}`TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`) it is the image of a
+diffeomorphism from the total space of the normal bundle of $`f`, sending the zero section to $`f`.
+The primitive is transported from the fibre-scaling primitive on that total space
+({name}`Diffeomorph.exists_isSmoothForm_relative_primitive`). Neither compactness nor closedness of
+the image of $`f` is needed.
 
 The same neighbourhood construction gives the relative Poincaré lemma for families
-(`TauCeti.SmoothEmbedding.exists_isSmoothForm_family_relative_primitive`): for a form `η` on
-`P × N` whose slices `η_p` are closed and restrict to zero along `f`, the slices of the
-restriction of `η` to `P × W` have primitives that depend jointly `C^r` on the parameter, given by
-the family version on a tube (`Diffeomorph.exists_isSmoothForm_family_relative_primitive`).
+({forward}`TauCeti.SmoothEmbedding.exists_isSmoothForm_family_relative_primitive`): for a form
+$`\eta` on $`P \times N` whose slices $`\eta_p` are closed and restrict to zero along $`f`, the
+slices of the restriction of $`\eta` to $`P \times W` have primitives that depend jointly $`C^r` on
+the parameter, given by the family version on a tube
+({name}`Diffeomorph.exists_isSmoothForm_family_relative_primitive`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, §6.2 (the relative Poincaré lemma).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 universe uV
@@ -67,12 +71,13 @@ variable {E : Type*} {V : Type uV} {H G M N : Type*}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- **Tubular neighbourhoods, in elimination form.** Every open neighbourhood `O` of the image of a
-smooth embedding `f : M → N` contains an open neighbourhood `W` of that image that is the image of
-a smooth diffeomorphism `Φ` from the total space of a smooth vector bundle over `M`, sending the
-zero section to `f`. To prove a property of such a `W`, it suffices to prove it from `Φ`, with the
-bundle instances in place, from the identification of each point `f x` of `W` with `Φ (0_x)`, and
-from the identity `(Φ ∘ 0)^* (η|_W) = f^* η` for forms `η` on `N`. -/
+/-- *Tubular neighbourhoods, in elimination form.* Every open neighbourhood {lean}`O` of the image
+of a smooth embedding $`f : M \to N` contains an open neighbourhood $`W` of that image that is the
+image of a smooth diffeomorphism $`\Phi` from the total space of a smooth vector bundle over
+{lean}`M`, sending the zero section to {lean}`f`. To prove a property of such a $`W`, it suffices to
+prove it from $`\Phi`, with the bundle instances in place, from the identification of each point
+$`f(x)` of $`W` with $`\Phi (0_x)`, and from the identity $`(\Phi \circ 0)^* (\eta|_W) = f^* \eta`
+for forms $`\eta` on {lean}`N`. -/
 private theorem exists_tube (f : SmoothEmbedding I J ∞ M N) {O : Set N} (hO : IsOpen O)
     (hfO : range f ⊆ O) {motive : (W : TopologicalSpace.Opens N) → range f ⊆ W → Prop}
     (h : ∀ (W : TopologicalSpace.Opens N) (hfW : range f ⊆ W) {FV : Type} {ν : M → Type uV}
@@ -105,13 +110,14 @@ private theorem exists_tube (f : SmoothEmbedding I J ∞ M N) {O : Set N} (hO : 
   rw [← mpullback_comp ((Φ.contMDiff.comp (contMDiff_zeroSection ℝ _)).mdifferentiable (by simp))
     ((contMDiff_subtypeVal (n := 1)).mdifferentiable one_ne_zero), hcomp]
 
-/-- **The relative Poincaré lemma near an embedded submanifold.** Every open neighbourhood `O` of
-the image of a smooth embedding `f : M → N` contains an open neighbourhood `W` of that image with
-the following property. Every closed `C^r` form `η` of positive degree on `N`, with `1 ≤ r` and
-`f^* η = 0`, restricts on `W` to the exterior derivative of a `C^r` form `β` that vanishes at
-every point of the image of `f` as a full ambient tensor. At every point `f x` where `η` itself
-vanishes as a full ambient tensor, `β` moreover has zero first jet: its coordinate expression in
-the chart at `f x` has zero derivative at the chart point of `f x`. -/
+/-- *The relative Poincaré lemma near an embedded submanifold.* Every open neighbourhood {lean}`O`
+of the image of a smooth embedding $`f : M \to N` contains an open neighbourhood $`W` of that image
+with the following property. Every closed $`C^r` form $`\eta` of positive degree on {lean}`N`, with
+$`1 \le r` and $`f^* \eta = 0`, restricts on $`W` to the exterior derivative of a $`C^r` form
+$`\beta` that vanishes at every point of the image of {lean}`f` as a full ambient tensor. At every
+point $`f(x)` where $`\eta` itself vanishes as a full ambient tensor, $`\beta` moreover has zero
+first jet: its coordinate expression in the chart at $`f(x)` has zero derivative at the chart point
+of $`f(x)`. -/
 theorem exists_isSmoothForm_relative_primitive (f : SmoothEmbedding I J ∞ M N) {O : Set N}
     (hO : IsOpen O) (hfO : range f ⊆ O) :
     ∃ W : TopologicalSpace.Opens N, (W : Set N) ⊆ O ∧ ∃ hfW : range f ⊆ W,
@@ -144,13 +150,14 @@ theorem exists_isSmoothForm_relative_primitive (f : SmoothEmbedding I J ∞ M N)
 variable {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
   {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P] [IsManifold IP ∞ P]
 
-/-- **The relative Poincaré lemma for families near an embedded submanifold.** Every open
-neighbourhood `O` of the image of a smooth embedding `f : M → N` contains an open neighbourhood
-`W` of that image with the following property. Let `η` be a `C^r` form of positive degree on
-`P × N`, with `1 ≤ r`, whose slices `η_p = ι_p^* η` are closed and satisfy `f^* η_p = 0`. Then
-its restriction to `P × W` has a `C^r` form `β` on `P × W` whose slices are primitives of the
-slices of that restriction, `d β_p = η_p|_W`, and which vanishes as a full ambient tensor of
-`P × W` at every point `(p, f x)`. The neighbourhood `W` does not depend on the family. -/
+/-- *The relative Poincaré lemma for families near an embedded submanifold.* Every open
+neighbourhood {lean}`O` of the image of a smooth embedding $`f : M \to N` contains an open
+neighbourhood $`W` of that image with the following property. Let $`\eta` be a $`C^r` form of
+positive degree on $`P \times N`, with $`1 \le r`, whose slices $`\eta_p = \iota_p^* \eta` are
+closed and satisfy $`f^* \eta_p = 0`. Then its restriction to $`P \times W` has a $`C^r` form
+$`\beta` on $`P \times W` whose slices are primitives of the slices of that restriction,
+$`d \beta_p = \eta_p|_W`, and which vanishes as a full ambient tensor of $`P \times W` at every
+point $`(p, f(x))`. The neighbourhood $`W` does not depend on the family. -/
 theorem exists_isSmoothForm_family_relative_primitive (f : SmoothEmbedding I J ∞ M N) {O : Set N}
     (hO : IsOpen O) (hfO : range f ⊆ O) :
     ∃ W : TopologicalSpace.Opens N, (W : Set N) ⊆ O ∧ ∃ hfW : range f ⊆ W,

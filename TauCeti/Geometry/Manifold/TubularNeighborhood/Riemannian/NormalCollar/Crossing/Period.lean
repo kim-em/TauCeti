@@ -13,6 +13,8 @@ import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 
+set_option doc.verso true
+
 /-!
 # The period of a normal crossing
 
@@ -23,8 +25,8 @@ argument for hypersurfaces in Euclidean space.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Chapter I, §5.
-* E. L. Lima, *The Jordan–Brouwer separation theorem for smooth hypersurfaces*,
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Chapter I, §5.
+* E. L. Lima, _The Jordan–Brouwer separation theorem for smooth hypersurfaces_,
   American Mathematical Monthly 95 (1988), 39–42.
 -/
 

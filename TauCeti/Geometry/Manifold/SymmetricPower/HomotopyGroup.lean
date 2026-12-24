@@ -11,55 +11,67 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
 import TauCeti.Algebra.Polynomial.Binomial
 import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Projectivization
 import TauCeti.Topology.Sym.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second homotopy group of a symmetric power of the Riemann sphere
 
-The binary form identifies the `n`-th symmetric power of the Riemann sphere with complex
-projective space (`Sym.binaryFormDiffeomorph`). Read in the sphere-quotient model of `CPⁿ`, this
-is a homeomorphism `Sym.homeomorphComplexProjectiveSpace : Sym (OnePoint ℂ) n ≃ₜ CPⁿ`, along which
-the homotopy theory of `CPⁿ` carries over to the symmetric power:
+The binary form identifies the $`n`-th symmetric power of the Riemann sphere with complex projective
+space ({name}`Sym.binaryFormDiffeomorph`). Read in the sphere-quotient model of $`\mathrm{CP}^n`,
+this is a homeomorphism
+{forward_lean (ns := TauCeti)}`(Sym.homeomorphComplexProjectiveSpace : Sym (OnePoint ℂ) n ≃ₜ ComplexProjectiveSpace n)`,
+along which the homotopy theory of $`\mathrm{CP}^n` carries over to the symmetric power:
 
-* `Sym (OnePoint ℂ) n` is simply connected (`Sym.instSimplyConnectedSpaceOnePointComplex`);
-* for `n ≥ 1`, its second homotopy group is infinite cyclic, at every base point
-  (`Sym.pi2MulEquivInt`), by the isomorphism `π₂(CPⁿ) ≃* ℤ` of the Hopf fibration
-  (`TauCeti.ComplexProjectiveSpace.pi2MulEquivInt`).
+* {forward_lean}`Sym (OnePoint ℂ) n` is simply connected
+  ({forward}`Sym.instSimplyConnectedSpaceOnePointComplex`);
+* for $`n \ge 1`, its second homotopy group is infinite cyclic, at every base point
+  ({forward}`Sym.pi2MulEquivInt`), by the isomorphism $`\pi_2(\mathrm{CP}^n) \simeq_{*} \mathbb{Z}`
+  of the Hopf fibration ({name}`TauCeti.ComplexProjectiveSpace.pi2MulEquivInt`).
 
 The classes of the spheres along which some of the points move together are computed. Fix an
-unordered tuple `s` of `m` points and let `k` further points move together over the Riemann
-sphere: the sphere `z ↦ k • z + s` of `Sym (OnePoint ℂ) (k + m)` is sent to `k`
-(`Sym.pi2MulEquivInt_map_riemannSphereSquare_of_append_replicate`). Indeed, with the points of `s`
-written `[wᵢ₀ : wᵢ₁]` and `Q = ∏ᵢ (wᵢ₁ X - wᵢ₀)`, the binary form of `k • z + s` at a finite point
-`z` has the coefficients of `(X - z) ^ k Q` (`Sym.binaryForm_replicate_append_ofFn_mk`). These
-are polynomials of degree at most `k` in `z` (`TauCeti.coeffXSubCPowMul`),
-whose coefficients of `z ^ k` are those of `(-1) ^ k Q`, the binary form of `k • ∞ + s`. So the
-sphere is a polynomial sphere of degree `k` in `CPᵏ⁺ᵐ`, whose class is `k` times the generator
-(`TauCeti.ComplexProjectiveSpace.pi2MulEquivInt_map_riemannSphereSquare_of_polynomial`).
+unordered tuple $`s` of $`m` points and let $`k` further points move together over the Riemann
+sphere: the sphere $`z \mapsto k \cdot z + s` of {forward_lean}`Sym (OnePoint ℂ) (k + m)` is sent to
+$`k` ({forward}`Sym.pi2MulEquivInt_map_riemannSphereSquare_of_append_replicate`). Indeed, with the
+points of $`s` written $`[w_{i0} : w_{i1}]` and $`Q = \prod_i (w_{i1} X - w_{i0})`, the binary form
+of $`k \cdot z + s` at a finite point $`z` has the coefficients of $`(X - z)^k Q`
+({name}`Sym.binaryForm_replicate_append_ofFn_mk`). These are polynomials of degree at most $`k` in
+$`z` ({name}`TauCeti.coeffXSubCPowMul`), whose coefficients of $`z^k` are those of $`(-1)^k Q`, the
+binary form of $`k \cdot \infty + s`. So the sphere is a polynomial sphere of degree $`k` in
+$`\mathrm{CP}^{k+m}`, whose class is $`k` times the generator
+({name}`TauCeti.ComplexProjectiveSpace.pi2MulEquivInt_map_riemannSphereSquare_of_polynomial`).
 
-In particular the sphere of a single moving point, `z ↦ z ::ₛ s`, generates `π₂(Sym^(m+1)(S²)) ≅ ℤ`
-(`Sym.pi2MulEquivInt_symm_ofAdd_one`), and the diagonal sphere `z ↦ n • z` is `n` times the
-generator. For a Heegaard diagram on the sphere with `m + 2` basepoints, whose symmetric product is
-`Sym^(m+1)(S²)`, the sphere of one moving point is the sphere class of Heegaard Floer homology.
+In particular the sphere of a single moving point, {forward_lean}`fun z => z ::ₛ s`, generates
+$`\pi_2(\operatorname{Sym}^{m+1}(S^2)) \cong \mathbb{Z}`
+({forward}`Sym.pi2MulEquivInt_symm_ofAdd_one`), and the diagonal sphere $`z \mapsto n \cdot z` is
+$`n` times the generator. For a Heegaard diagram on the sphere with $`m + 2` basepoints, whose
+symmetric product is $`\operatorname{Sym}^{m+1}(S^2)`, the sphere of one moving point is the sphere
+class of Heegaard Floer homology.
 
 ## Main declarations
 
-* `Sym.homeomorphComplexProjectiveSpace`: the homeomorphism `Sym (OnePoint ℂ) n ≃ₜ CPⁿ`.
-* `Sym.isLocalDiffeomorph_homeomorphComplexProjectiveSpace`: it is a local biholomorphism.
-* `Sym.instSimplyConnectedSpaceOnePointComplex`: the symmetric powers of the Riemann sphere are
-  simply connected.
-* `Sym.pi2MulEquivInt`: `π₂(Sym^n(S²)) ≃* ℤ` for `n ≥ 1`.
-* `Sym.pi2MulEquivInt_map_riemannSphereSquare_of_append_replicate`: the sphere `z ↦ k • z + s` is
-  sent to `k`.
-* `Sym.pi2MulEquivInt_symm_ofAdd_one`: the sphere `z ↦ z ::ₛ s` generates `π₂`.
-* `Sym.pi2MulEquivInt_map_riemannSphereSquare_replicate`: the diagonal sphere `z ↦ n • z` is sent
-  to `n`.
+* {forward}`Sym.homeomorphComplexProjectiveSpace`: the homeomorphism from
+  {forward_lean}`Sym (OnePoint ℂ) n` to $`\mathrm{CP}^n`.
+* {forward}`Sym.isLocalDiffeomorph_homeomorphComplexProjectiveSpace`: it is a local biholomorphism.
+* {forward}`Sym.instSimplyConnectedSpaceOnePointComplex`: the symmetric powers of the Riemann sphere
+  are simply connected.
+* {forward}`Sym.pi2MulEquivInt`: $`\pi_2(\operatorname{Sym}^n(S^2)) \simeq_{*} \mathbb{Z}` for
+  $`n \ge 1`.
+* {forward}`Sym.pi2MulEquivInt_map_riemannSphereSquare_of_append_replicate`: the sphere
+  $`z \mapsto k \cdot z + s` is sent to $`k`.
+* {forward}`Sym.pi2MulEquivInt_symm_ofAdd_one`: the sphere {forward_lean}`fun z => z ::ₛ s`
+  generates $`\pi_2`.
+* {forward}`Sym.pi2MulEquivInt_map_riemannSphereSquare_replicate`: the diagonal sphere
+  $`z \mapsto n \cdot z` is sent to $`n`.
 
 ## References
 
-* I. G. Macdonald, *Symmetric products of an algebraic curve*, Topology **1** (1962), 319–343
-  (the symmetric products of a curve; `Sym^n(ℙ¹) ≅ ℙⁿ` is the genus-zero case).
+* I. G. Macdonald, _Symmetric products of an algebraic curve_, Topology *1* (1962), 319–343 (the
+  symmetric products of a curve; $`\operatorname{Sym}^n(\mathbb{P}^1) \cong \mathbb{P}^n` is the
+  genus-zero case).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004), 1027–1158, Section 2.4 (`π₂` of the symmetric
+  three-manifolds*, Ann. of Math. *159* (2004), 1027–1158, Section 2.4 ($`\pi_2` of the symmetric
   products of a surface and the sphere class).
 -/
 
@@ -74,17 +86,17 @@ namespace Sym
 
 variable {n : ℕ}
 
-/-- **The symmetric power of the Riemann sphere is homeomorphic to `CPⁿ`**: the binary form
-`Sym.binaryFormDiffeomorph`, followed by the identification of the projectivization of `ℂⁿ⁺¹` with
-the sphere-quotient model `TauCeti.ComplexProjectiveSpace n`. -/
+/-- *The symmetric power of the Riemann sphere is homeomorphic to $`\mathrm{CP}^n`*: the binary form
+{name}`Sym.binaryFormDiffeomorph`, followed by the identification of the projectivization of
+$`\mathbb{C}^{n+1}` with the sphere-quotient model {lean}`TauCeti.ComplexProjectiveSpace n`. -/
 noncomputable def homeomorphComplexProjectiveSpace :
     Sym (OnePoint ℂ) n ≃ₜ ComplexProjectiveSpace n :=
   letI := symChartedSpace (K := ℂ) (α := OnePoint ℂ) (n := n)
   binaryFormDiffeomorph.toHomeomorph.trans
     (ComplexProjectiveSpace.homeomorphProjectivization n).symm
 
-/-- The homeomorphism `Sym (OnePoint ℂ) n ≃ₜ CPⁿ`, read in the projectivization, is the binary
-form. -/
+/-- The homeomorphism from {forward_lean}`Sym (OnePoint ℂ) n` to $`\mathrm{CP}^n`, read in the
+projectivization, is the binary form. -/
 @[simp]
 theorem homeomorphProjectivization_homeomorphComplexProjectiveSpace (t : Sym (OnePoint ℂ) n) :
     ComplexProjectiveSpace.homeomorphProjectivization n (homeomorphComplexProjectiveSpace t) =
@@ -92,9 +104,9 @@ theorem homeomorphProjectivization_homeomorphComplexProjectiveSpace (t : Sym (On
   let := symChartedSpace (K := ℂ) (α := OnePoint ℂ) (n := n)
   simp [homeomorphComplexProjectiveSpace]
 
-/-- The homeomorphism `Sym (OnePoint ℂ) n ≃ₜ CPⁿ` is a local biholomorphism: it is the binary form
-`Sym.binaryFormDiffeomorph` followed by the biholomorphism between the projectivization and the
-sphere-quotient model of `CPⁿ`. -/
+/-- The homeomorphism from {forward_lean}`Sym (OnePoint ℂ) n` to $`\mathrm{CP}^n` is a local
+biholomorphism: it is the binary form {name}`Sym.binaryFormDiffeomorph` followed by the
+biholomorphism between the projectivization and the sphere-quotient model of $`\mathrm{CP}^n`. -/
 theorem isLocalDiffeomorph_homeomorphComplexProjectiveSpace :
     letI := symChartedSpace (K := ℂ) (α := OnePoint ℂ) (n := n)
     IsLocalDiffeomorph 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin n → ℂ) ω
@@ -105,16 +117,17 @@ theorem isLocalDiffeomorph_homeomorphComplexProjectiveSpace :
   ext t
   simp [(ComplexProjectiveSpace.homeomorphProjectivization n).eq_symm_apply]
 
-/-- **The symmetric powers of the Riemann sphere are simply connected**, as `CPⁿ` is. -/
+/-- *The symmetric powers of the Riemann sphere are simply connected*, as $`\mathrm{CP}^n` is. -/
 instance instSimplyConnectedSpaceOnePointComplex : SimplyConnectedSpace (Sym (OnePoint ℂ) n) :=
   (homeomorphComplexProjectiveSpace (n := n)).toHomotopyEquiv.simplyConnectedSpace
 
 /-! ### The second homotopy group -/
 
-/-- **`π₂` of the `n`-th symmetric power of the Riemann sphere is `ℤ`**, for `n ≥ 1`: the
-homeomorphism `Sym (OnePoint ℂ) n ≃ₜ CPⁿ` followed by the isomorphism `π₂(CPⁿ) ≃* ℤ` of the Hopf
-fibration, at a base point `t` sent to the class of a unit vector `v`. Every point of `CPⁿ` is such
-a class (`TauCeti.ComplexProjectiveSpace.mk_surjective`). -/
+/-- *$`\pi_2` of the {lean}`n`-th symmetric power of the Riemann sphere is $`\mathbb{Z}`*, for
+$`n \ge 1`: the homeomorphism from {forward_lean}`Sym (OnePoint ℂ) n` to $`\mathrm{CP}^n` followed
+by the isomorphism $`\pi_2(\mathrm{CP}^n) \simeq_{*} \mathbb{Z}` of the Hopf fibration, at a base
+point {lean}`t` sent to the class of a unit vector {lean}`v`. Every point of $`\mathrm{CP}^n` is
+such a class ({name}`TauCeti.ComplexProjectiveSpace.mk_surjective`). -/
 noncomputable def pi2MulEquivInt (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) (hn : n ≠ 0)
     {t : Sym (OnePoint ℂ) n}
     (ht : homeomorphComplexProjectiveSpace t = ComplexProjectiveSpace.mk n v) :
@@ -122,8 +135,8 @@ noncomputable def pi2MulEquivInt (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1
   (homeomorphMulEquivOfEq homeomorphComplexProjectiveSpace ht).trans
     (ComplexProjectiveSpace.pi2MulEquivInt v hn)
 
-/-- `π₂(Sym^n(S²)) ≃* ℤ` evaluated on a class `a`: push `a` forward to `CPⁿ` and apply
-`π₂(CPⁿ) ≃* ℤ`. -/
+/-- $`\pi_2(\operatorname{Sym}^n(S^2)) \simeq_{*} \mathbb{Z}` evaluated on a class {lean}`a`: push
+{lean}`a` forward to $`\mathrm{CP}^n` and apply $`\pi_2(\mathrm{CP}^n) \simeq_{*} \mathbb{Z}`. -/
 theorem pi2MulEquivInt_apply (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) (hn : n ≠ 0)
     {t : Sym (OnePoint ℂ) n}
     (ht : homeomorphComplexProjectiveSpace t = ComplexProjectiveSpace.mk n v)
@@ -132,10 +145,12 @@ theorem pi2MulEquivInt_apply (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 
       (HomotopyGroup.map ⟨_, homeomorphComplexProjectiveSpace.continuous⟩ ht a) :=
   (rfl)
 
-/-- **The class of the sphere of `k` points moving together.** Let `s` be an unordered tuple of `m`
-points of the Riemann sphere and `w` the sphere `z ↦ k • z + s` of `Sym (OnePoint ℂ) (k + m)`, with
-`k + m ≥ 1`. Read through the standard sphere `TauCeti.riemannSphereSquare` of the Riemann sphere
-and based at `w ∞ = k • ∞ + s`, its class is sent to `k` by `π₂(Sym^(k+m)(S²)) ≃* ℤ`. -/
+/-- *The class of the sphere of {lean}`k` points moving together.* Let {lean}`s` be an unordered
+tuple of {lean}`m` points of the Riemann sphere and {lean}`w` the sphere $`z \mapsto k \cdot z + s`
+of {lean}`Sym (OnePoint ℂ) (k + m)`, with $`k + m \ge 1`. Read through the standard sphere
+{name}`TauCeti.riemannSphereSquare` of the Riemann sphere and based at
+$`w \infty = k \cdot \infty + s`, its class is sent to {lean}`k` by
+$`\pi_2(\operatorname{Sym}^{k+m}(S^2)) \simeq_{*} \mathbb{Z}`. -/
 theorem pi2MulEquivInt_map_riemannSphereSquare_of_append_replicate {k m : ℕ} (hn : k + m ≠ 0)
     (s : Sym (OnePoint ℂ) m) {w : C(OnePoint ℂ, Sym (OnePoint ℂ) (k + m))}
     (hw : ∀ z, w z = (replicate k z).append s)
@@ -167,10 +182,11 @@ theorem pi2MulEquivInt_map_riemannSphereSquare_of_append_replicate {k m : ℕ} (
     (fun z => hform z _ (OnePoint.equivProjectivization_apply_coe ℂ z)
       (funext fun j => by simp)) v hv
 
-/-- **The sphere of one moving point generates `π₂`.** Let `s` be an unordered tuple of `m` points
-of the Riemann sphere and `w` the sphere `z ↦ z ::ₛ s` of `Sym (OnePoint ℂ) (m + 1)`. Read through
-the standard sphere of the Riemann sphere and based at `w ∞ = ∞ ::ₛ s`, its class is the generator
-of `π₂(Sym^(m+1)(S²)) ≃* ℤ`. -/
+/-- *The sphere of one moving point generates $`\pi_2`.* Let {lean}`s` be an unordered tuple of
+{lean}`m` points of the Riemann sphere and {lean}`w` the sphere {forward_lean}`fun z => z ::ₛ s` of
+{lean}`Sym (OnePoint ℂ) (m + 1)`. Read through the standard sphere of the Riemann sphere and based
+at $`w(\infty) = \infty \mathbin{::_s} s`, its class is the generator of
+$`\pi_2(\operatorname{Sym}^{m+1}(S^2)) \simeq_{*} \mathbb{Z}`. -/
 theorem pi2MulEquivInt_symm_ofAdd_one {m : ℕ} (s : Sym (OnePoint ℂ) m)
     {w : C(OnePoint ℂ, Sym (OnePoint ℂ) (m + 1))} (hw : ∀ z, w z = z ::ₛ s)
     (v : sphere (0 : EuclideanSpace ℂ (Fin (m + 1 + 1))) 1)
@@ -191,9 +207,10 @@ theorem pi2MulEquivInt_symm_ofAdd_one {m : ℕ} (s : Sym (OnePoint ℂ) m)
     (pi2MulEquivInt_map_riemannSphereSquare_of_append_replicate hn s
       (fun z => (hw z).trans Sym.cast_rfl) v hv).symm
 
-/-- **The diagonal sphere is `n` times the generator.** The sphere `z ↦ n • z` of the `n`-th
-symmetric power of the Riemann sphere, `n ≥ 1`, read through the standard sphere of the Riemann
-sphere and based at `n • ∞`, is sent to `n` by `π₂(Sym^n(S²)) ≃* ℤ`. -/
+/-- *The diagonal sphere is {lean}`n` times the generator.* The sphere $`z \mapsto n \cdot z` of the
+{lean}`n`-th symmetric power of the Riemann sphere, $`n \ge 1`, read through the standard sphere of
+the Riemann sphere and based at $`n \cdot \infty`, is sent to {lean}`n` by
+$`\pi_2(\operatorname{Sym}^n(S^2)) \simeq_{*} \mathbb{Z}`. -/
 theorem pi2MulEquivInt_map_riemannSphereSquare_replicate (hn : n ≠ 0)
     (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
     (hv : homeomorphComplexProjectiveSpace (replicate n ∞) = ComplexProjectiveSpace.mk n v) :

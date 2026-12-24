@@ -8,16 +8,19 @@ module
 public import Mathlib.Geometry.Manifold.Submersion
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local sections of a surjective submersion with a subordinate partition of unity
 
-A surjective `C^n` submersion `f : M → N` with boundaryless source over a Hausdorff `σ`-compact
-base admits global set-theoretic sections, each `C^n` on a member of an open cover of `N`, together
-with a smooth partition of unity on `N` subordinate to that cover
-(`Manifold.IsSubmersion.exists_smoothPartitionOfUnity_sections_of_surjective`). Gluing local
-constructions along such sections is the standard way to pass from the local section theorem
-(`Manifold.IsSubmersion.exists_contMDiffOn_section_of_surjective`) to global statements.
+A surjective $`C^n` submersion $`f : M \to N` with boundaryless source over a Hausdorff
+$`\sigma`-compact base admits global set-theoretic sections, each $`C^n` on a member of an open
+cover of $`N`, together with a smooth partition of unity on $`N` subordinate to that cover
+({forward}`Manifold.IsSubmersion.exists_smoothPartitionOfUnity_sections_of_surjective`). Gluing
+local constructions along such sections is the standard way to pass from the local section theorem
+({name}`Manifold.IsSubmersion.exists_contMDiffOn_section_of_surjective`) to global statements.
 -/
 
 public section
@@ -35,10 +38,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   {n : ℕ∞ω} {f : M → N}
 
-/-- **Local sections of a surjective submersion with a partition of unity.** A surjective `C^n`
-submersion `f : M → N` with boundaryless source over a Hausdorff `σ`-compact base admits global
-set-theoretic sections `s i` of `f`, each `C^n` on an open set `U i`, together with a smooth
-partition of unity on `N` subordinate to the cover `U`. -/
+/-- *Local sections of a surjective submersion with a partition of unity.* A surjective $`C^n`
+submersion $`f : M \to N` with boundaryless source over a Hausdorff $`\sigma`-compact base admits
+global set-theoretic sections $`s(i)` of {lean}`f`, each $`C^n` on an open set $`U(i)`, together
+with a smooth partition of unity on {lean}`N` subordinate to the cover $`U`. -/
 theorem IsSubmersion.exists_smoothPartitionOfUnity_sections_of_surjective [I.Boundaryless]
     [T2Space N] [SigmaCompactSpace N] (h : IsSubmersion I J n f) (hsurj : Surjective f) :
     ∃ (ρ : SmoothPartitionOfUnity N J N univ) (U : N → Set N) (s : N → N → M),

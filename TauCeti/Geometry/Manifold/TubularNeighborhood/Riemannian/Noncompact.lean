@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Coordinates
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ClosedNeighborhood
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed normal discs over closed submanifolds
@@ -27,18 +30,20 @@ coordinates around the closed core before selecting the radius.
 
 Without closedness of the image, the normal exponential is still a partial diffeomorphism whose
 source is exactly an open normal disc bundle of positive smooth radius
-(`SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_lt_subset`). Since that source is
-described by the normal metric alone, it is preserved by every bundle map over the identity of
-`M` acting isometrically on the fibres, as in equivariant tubular neighbourhoods.
+({forward (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_lt_subset)}`SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_lt_subset`).
+Since that source is described by the normal metric alone, it is preserved by every bundle map over
+the identity of $`M` acting isometrically on the fibres, as in equivariant tubular neighbourhoods.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 
-The construction uses `SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset`,
-`SmoothEmbedding.isContMDiffRiemannianBundle_normalRiemannianMetric`, and closed disc selection
-in bundle coordinates. `SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset`
+The construction uses
+{name (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset)}`SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset`,
+{name (full := TauCeti.SmoothEmbedding.isContMDiffRiemannianBundle_normalRiemannianMetric)}`SmoothEmbedding.isContMDiffRiemannianBundle_normalRiemannianMetric`,
+and closed disc selection in bundle coordinates.
+{forward (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset)}`SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset`
 provides the coordinates and radius together.
 -/
 
@@ -61,12 +66,13 @@ variable {E V P H G M N : Type*}
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ V (fun y : N ↦ TangentSpace J y)]
 
-/-- **Normal-exponential coordinates on an open disc bundle.** For a smooth embedding into a
-Riemannian manifold, there are a positive smooth radius `r` on `M` and a partial diffeomorphism
-equal to the normal exponential whose source is exactly the open disc bundle `{ν | ‖ν‖ < r}`, for
-the metric induced by orthogonal representatives, and whose target lies in any prescribed open
-neighbourhood `O` of `f(M)`. Neither compactness nor closedness of `f(M)` is used. Nonemptiness of
-`M` is used only to define the inverse away from the target. -/
+/-- *Normal-exponential coordinates on an open disc bundle.* For a smooth embedding into a
+Riemannian manifold, there are a positive smooth radius $`r` on {lean}`M` and a partial
+diffeomorphism equal to the normal exponential whose source is exactly the open disc bundle
+$`\{\nu \mid \|\nu\| < r\}`, for the metric induced by orthogonal representatives, and whose target
+lies in any prescribed open neighbourhood {lean}`O` of $`f(M)`. Neither compactness nor closedness
+of $`f(M)` is used. Nonemptiness of {lean}`M` is used only to define the inverse away from the
+target. -/
 theorem exists_partialDiffeomorph_normalExp_norm_lt_subset [Nonempty M]
     (f : SmoothEmbedding I J ∞ M N)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
@@ -153,7 +159,7 @@ theorem exists_partialDiffeomorph_normalExp_norm_le_subset [Nonempty M]
       (I := I) hzero (by convert hclosed using 2; exact hcore) hε hεpos ⊤
   exact ⟨Φ, r, hΦ, hr, hrε, hdisc, hsource, htarget, hopen, hd, hs⟩
 
-/-- **Closed normal disc theorem for a closed smooth submanifold.** The normal exponential
+/-- *Closed normal disc theorem for a closed smooth submanifold.* The normal exponential
 embeds closed discs and spheres of a positive smooth radius as closed subsets of any prescribed
 open neighbourhood of the core. The open discs embed openly. The core may be noncompact,
 and the ambient Riemannian metric need not be complete. -/

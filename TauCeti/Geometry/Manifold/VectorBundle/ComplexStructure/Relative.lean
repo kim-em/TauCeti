@@ -6,65 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Cayley homotopies of complex structures on a symplectic vector bundle
 
-Let `V → B` be a smooth real vector bundle of finite rank over a manifold, carrying a field `σ` of
-symplectic forms on its fibres, and let `n ≤ ∞`. The `C^n` complex structures on `V` tamed by,
-respectively compatible with, `σ` (`TauCeti.Bundle.tameComplexStructures`,
-`TauCeti.Bundle.compatibleComplexStructures`) carry the compact derivative topology of a covering
-frame system of `End(V)`. This file proves the relative forms of their contractibility, relative
-both to a set of parameters and to a region of the base.
+Let $`V \to B` be a smooth real vector bundle of finite rank over a manifold, carrying a field
+$`\sigma` of symplectic forms on its fibres, and let $`n \le \infty`. The $`C^n` complex structures
+on $`V` tamed by, respectively compatible with, $`\sigma`
+({name}`TauCeti.Bundle.tameComplexStructures`, {name}`TauCeti.Bundle.compatibleComplexStructures`)
+carry the compact derivative topology of a covering frame system of $`\operatorname{End}(V)`. This
+file proves the relative forms of their contractibility, relative both to a set of parameters and to
+a region of the base.
 
-**Homotopies of families.** Let `f` and `g` be continuous families, over a parameter space `X`, of
-`C^n` complex structures on `V`, with `f` compatible and `g` tame. Running the Cayley path from
-`f p` to `g p` (`TauCeti.Bundle.ContinuousComplexStructure.cayleyPath`) for each `p` gives a
-homotopy from `f` to `g` through tame `C^n` complex structures
-(`TauCeti.Bundle.tameCayleyHomotopy`), and through compatible ones when `g` is compatible too
-(`TauCeti.Bundle.compatibleCayleyHomotopy`). It is continuous for the `C^n` topology because the
-Cayley path depends continuously on both endpoints and the time
-(`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family_frameTopology`). It is
-relative in two senses, because the Cayley path from a structure to itself is constant, pointwise
-(`TauCeti.Bundle.ContinuousComplexStructure.cayleyPath_apply_of_apply_eq`):
+*Homotopies of families.* Let $`f` and $`g` be continuous families, over a parameter space $`X`, of
+$`C^n` complex structures on $`V`, with $`f` compatible and $`g` tame. Running the Cayley path from
+$`f(p)` to $`g(p)` ({name}`TauCeti.Bundle.ContinuousComplexStructure.cayleyPath`) for each $`p`
+gives a homotopy from $`f` to $`g` through tame $`C^n` complex structures
+({forward}`TauCeti.Bundle.tameCayleyHomotopy`), and through compatible ones when $`g` is compatible
+too ({forward}`TauCeti.Bundle.compatibleCayleyHomotopy`). It is continuous for the $`C^n` topology
+because the Cayley path depends continuously on both endpoints and the time
+({name}`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family_frameTopology`). It
+is relative in two senses, because the Cayley path from a structure to itself is constant, pointwise
+({name}`TauCeti.Bundle.ContinuousComplexStructure.cayleyPath_apply_of_apply_eq`):
 
-* *relative to parameters*: it is stationary at every parameter `p` with `f p = g p`, for instance
-  on a closed face of the parameter space on which two families have been prescribed alike;
-* *relative to regions of the base*: at every time, at a point `b` where `f p b = g p b` the
-  homotopy keeps the common value
-  (`TauCeti.Bundle.tameCayleyHomotopy_apply_of_eq`,
-  `TauCeti.Bundle.compatibleCayleyHomotopy_apply_of_eq`). So two families that agree with
-  prescribed data over a region `A ⊆ B` are joined through families agreeing with the same data
-  over `A`.
+* _relative to parameters_: it is stationary at every parameter $`p` with $`f(p) = g(p)`, for
+  instance on a closed face of the parameter space on which two families have been prescribed alike;
+* _relative to regions of the base_: at every time, at a point $`b` where $`f(p)(b) = g(p)(b)` the
+  homotopy keeps the common value ({forward}`TauCeti.Bundle.tameCayleyHomotopy_apply_of_eq`,
+  {forward}`TauCeti.Bundle.compatibleCayleyHomotopy_apply_of_eq`). So two families that agree with
+  prescribed data over a region $`A \subseteq B` are joined through families agreeing with the same
+  data over $`A`.
 
-**Relative contractibility.** The companion statement, that for a compatible `C^n` complex
-structure `S₀` and any set `A ⊆ B` the compatible, respectively tame, `C^n` complex structures
-agreeing with `S₀` over `A` form a contractible space, is
-`TauCeti.Bundle.contractibleSpace_compatibleComplexStructures_eqOn_frameTopology` and
-`TauCeti.Bundle.contractibleSpace_tameComplexStructures_eqOn_frameTopology` in the file on
+*Relative contractibility.* The companion statement, that for a compatible $`C^n` complex structure
+$`S_0` and any set $`A \subseteq B` the compatible, respectively tame, $`C^n` complex structures
+agreeing with $`S_0` over $`A` form a contractible space, is
+{name}`TauCeti.Bundle.contractibleSpace_compatibleComplexStructures_eqOn_frameTopology` and
+{name}`TauCeti.Bundle.contractibleSpace_tameComplexStructures_eqOn_frameTopology` in the file on
 contractibility.
 
 ## Main definitions
 
-* `TauCeti.Bundle.tameCayleyHomotopy`: for continuous families `f` compatible and `g` tame, the
-  Cayley homotopy from `f` to `g` through tame structures, relative to the parameters where
-  `f = g`.
-* `TauCeti.Bundle.compatibleCayleyHomotopy`: the same through compatible structures, when both
-  families are compatible.
+* {forward}`TauCeti.Bundle.tameCayleyHomotopy`: for continuous families $`f` compatible and $`g`
+  tame, the Cayley homotopy from $`f` to $`g` through tame structures, relative to the parameters
+  where $`f = g`.
+* {forward}`TauCeti.Bundle.compatibleCayleyHomotopy`: the same through compatible structures, when
+  both families are compatible.
 
 ## Main results
 
-* `TauCeti.Bundle.coe_tameCayleyHomotopy_apply`: at time `t` and parameter `p` the homotopy is the
-  Cayley path from `f p` to `g p` at time `t`.
-* `TauCeti.Bundle.tameCayleyHomotopy_apply_of_eq`,
-  `TauCeti.Bundle.compatibleCayleyHomotopy_apply_of_eq`: where `f p` and `g p` agree at a point of
-  the base, the homotopy keeps their common value there.
-* `TauCeti.Bundle.tameCayleyHomotopy_mem_compatibleComplexStructures`: when `g p` is compatible,
-  so is the homotopy at `p`.
+* {forward}`TauCeti.Bundle.coe_tameCayleyHomotopy_apply`: at time $`t` and parameter $`p` the
+  homotopy is the Cayley path from $`f(p)` to $`g(p)` at time $`t`.
+* {forward}`TauCeti.Bundle.tameCayleyHomotopy_apply_of_eq`,
+  {forward}`TauCeti.Bundle.compatibleCayleyHomotopy_apply_of_eq`: where $`f(p)` and $`g(p)` agree at
+  a point of the base, the homotopy keeps their common value there.
+* {forward}`TauCeti.Bundle.tameCayleyHomotopy_mem_compatibleComplexStructures`: when $`g(p)` is
+  compatible, so is the homotopy at $`p`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.6 (contractibility of the spaces of compatible and tame
   complex structures on a symplectic vector bundle) and Section 4.1 (compatible structures with
   prescribed values on a closed set).
@@ -92,8 +95,8 @@ variable {B : Type*} [TopologicalSpace B]
 
 section Path
 
-/-- The Cayley path from a compatible `C^n` complex structure `S₀` to a tame `C^n` complex
-structure `S₁`, at time `t`, as a `C^n` section of the endomorphism bundle. -/
+/-- The Cayley path from a compatible $`C^n` complex structure {lean}`S₀` to a tame $`C^n` complex
+structure {lean}`S₁`, at time {lean}`t`, as a $`C^n` section of the endomorphism bundle. -/
 private def pathSection (S₀ : compatibleComplexStructures IB F n σ)
     (S₁ : tameComplexStructures IB F n σ) (t : ℝ) :
     Cₛ^n⟮IB; F →L[ℝ] F, fun b ↦ V b →L[ℝ] V b⟯ :=
@@ -104,8 +107,8 @@ private def pathSection (S₀ : compatibleComplexStructures IB F n σ)
       (Set.inclusion compatibleComplexStructures_subset_tameComplexStructures S₀) S₀.property)
     S₁ t
 
-/-- The value of the Cayley path section between `S₀` and `S₁` is the Cayley path between any
-continuous complex structures equal to them. -/
+/-- The value of the Cayley path section between {lean}`S₀` and {lean}`S₁` is the Cayley path
+between any continuous complex structures equal to them. -/
 private theorem pathSection_apply_eq (S₀ : compatibleComplexStructures IB F n σ)
     (S₁ : tameComplexStructures IB F n σ) {J₀ J₁ : ContinuousComplexStructure F V}
     (h₀ : ∀ b, (σ b).Compatible (J₀.almostComplexStructureAt b))
@@ -159,12 +162,12 @@ variable [IsManifold IB ∞ B] [LocallyCompactSpace EB] [ContMDiffVectorBundle �
   (U : ι → Opens B) (hU : ∀ i, (U i : Set B) ⊆ (e i).baseSet)
   {X : Type*} [TopologicalSpace X]
 
-/-- **The Cayley homotopy between families of tame complex structures.** Let `f` and `g` be
-continuous families over `X` of `C^n` complex structures on `V`, with `f p` compatible with `σ`
-and `g p` tamed by `σ`. At time `t` and parameter `p` the homotopy is the Cayley path from `f p`
-to `g p` at time `t`. For the `C^n` topology of a covering frame system of `End(V)`, it is a
-homotopy from `f` to `g` through tame `C^n` complex structures, stationary at the parameters where
-`f p = g p`. -/
+/-- *The Cayley homotopy between families of tame complex structures.* Let {lean}`f` and {lean}`g`
+be continuous families over {lean}`X` of $`C^n` complex structures on {lean}`V`, with $`f(p)`
+compatible with {lean}`σ` and $`g(p)` tamed by {lean}`σ`. At time $`t` and parameter $`p` the
+homotopy is the Cayley path from $`f(p)` to $`g(p)` at time $`t`. For the $`C^n` topology of a
+covering frame system of $`\operatorname{End}(V)`, it is a homotopy from {lean}`f` to {lean}`g`
+through tame $`C^n` complex structures, stationary at the parameters where $`f(p) = g(p)`. -/
 def tameCayleyHomotopy (hcover : ∀ b, ∃ i, b ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := IB) (n := n) e U hU
     ∀ (f : C(X, compatibleComplexStructures IB F n σ)) (g : C(X, tameComplexStructures IB F n σ)),
@@ -180,9 +183,9 @@ def tameCayleyHomotopy (hcover : ∀ b, ∃ i, b ∈ U i) :
     prop' t _ hp := Subtype.ext <| ContMDiffSection.ext fun b ↦
       cayleyPathSection_apply_of_eq _ _ _ (congrArg (fun S ↦ S b) hp).symm t }
 
-/-- **The Cayley homotopy is the Cayley path.** At time `t` and parameter `p` the homotopy
-`tameCayleyHomotopy` is, at every point, the Cayley path at time `t` from any continuous complex
-structure equal to `f p` to any continuous complex structure equal to `g p`. -/
+/-- *The Cayley homotopy is the Cayley path.* At time {lean}`t` and parameter {lean}`p` the homotopy
+{name}`tameCayleyHomotopy` is, at every point, the Cayley path at time {lean}`t` from any continuous
+complex structure equal to {lean}`f p` to any continuous complex structure equal to {lean}`g p`. -/
 theorem coe_tameCayleyHomotopy_apply (hcover : ∀ b, ∃ i, b ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := IB) (n := n) e U hU
     ∀ (f : C(X, compatibleComplexStructures IB F n σ)) (g : C(X, tameComplexStructures IB F n σ))
@@ -196,8 +199,9 @@ theorem coe_tameCayleyHomotopy_apply (hcover : ∀ b, ∃ i, b ∈ U i) :
   intro _ f g t p J₀ J₁ h₀ h₁ hf hg b
   exact pathSection_apply_eq _ _ h₀ h₁ hf hg _ b
 
-/-- **The Cayley homotopy is relative to regions of the base.** At a point `b` where `f p` and
-`g p` agree, the homotopy `tameCayleyHomotopy` keeps their common value at every time. -/
+/-- *The Cayley homotopy is relative to regions of the base.* At a point {lean}`b` where {lean}`f p`
+and {lean}`g p` agree, the homotopy {name}`tameCayleyHomotopy` keeps their common value at every
+time. -/
 theorem tameCayleyHomotopy_apply_of_eq (hcover : ∀ b, ∃ i, b ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := IB) (n := n) e U hU
     ∀ (f : C(X, compatibleComplexStructures IB F n σ)) (g : C(X, tameComplexStructures IB F n σ))
@@ -209,8 +213,9 @@ theorem tameCayleyHomotopy_apply_of_eq (hcover : ∀ b, ∃ i, b ∈ U i) :
   intro _ f g t p b hb
   exact cayleyPathSection_apply_of_eq _ _ _ hb.symm _
 
-/-- **The tame Cayley homotopy keeps compatible structures compatible.** If `g p` is compatible
-with `σ`, then at every time the homotopy `tameCayleyHomotopy` is compatible with `σ` at `p`. -/
+/-- *The tame Cayley homotopy keeps compatible structures compatible.* If $`g(p)` is compatible with
+{lean}`σ`, then at every time the homotopy {name}`tameCayleyHomotopy` is compatible with {lean}`σ`
+at $`p`. -/
 theorem tameCayleyHomotopy_mem_compatibleComplexStructures (hcover : ∀ b, ∃ i, b ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := IB) (n := n) e U hU
     ∀ (f : C(X, compatibleComplexStructures IB F n σ)) (g : C(X, tameComplexStructures IB F n σ))
@@ -225,11 +230,12 @@ theorem tameCayleyHomotopy_mem_compatibleComplexStructures (hcover : ∀ b, ∃ 
     (coe_tameCayleyHomotopy_apply e U hU hcover f g x.1 x.2 h₀ (fun b ↦ (h₁ b).tames) hJ₀ hJ₁)
     (ContinuousComplexStructure.compatible_cayleyPath h₀ h₁ _)
 
-/-- **The Cayley homotopy between families of compatible complex structures.** Let `f` and `g`
-be continuous families over `X` of `C^n` complex structures on `V` compatible with `σ`. The Cayley
-homotopy `tameCayleyHomotopy` from `f` to `g` consists of compatible structures, so it is, for the
-`C^n` topology of a covering frame system of `End(V)`, a homotopy from `f` to `g` through
-compatible `C^n` complex structures, stationary at the parameters where `f p = g p`. -/
+/-- *The Cayley homotopy between families of compatible complex structures.* Let {lean}`f` and
+{lean}`g` be continuous families over {lean}`X` of $`C^n` complex structures on {lean}`V` compatible
+with {lean}`σ`. The Cayley homotopy {name}`tameCayleyHomotopy` from {lean}`f` to {lean}`g` consists
+of compatible structures, so it is, for the $`C^n` topology of a covering frame system of
+$`\operatorname{End}(V)`, a homotopy from {lean}`f` to {lean}`g` through compatible $`C^n` complex
+structures, stationary at the parameters where $`f(p) = g(p)`. -/
 def compatibleCayleyHomotopy (hcover : ∀ b, ∃ i, b ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := IB) (n := n) e U hU
     ∀ f g : C(X, compatibleComplexStructures IB F n σ),
@@ -246,7 +252,8 @@ def compatibleCayleyHomotopy (hcover : ∀ b, ∃ i, b ∈ U i) :
     map_one_left p := Subtype.ext congr(Subtype.val $(H.apply_one p))
     prop' t _ hp := Subtype.ext congr(Subtype.val $(H.eq_fst t hp)) }
 
-/-- The homotopy `compatibleCayleyHomotopy` is `tameCayleyHomotopy` on compatible families. -/
+/-- The homotopy {name}`compatibleCayleyHomotopy` is {name}`tameCayleyHomotopy` on compatible
+families. -/
 @[simp]
 theorem coe_compatibleCayleyHomotopy_apply (hcover : ∀ b, ∃ i, b ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := IB) (n := n) e U hU
@@ -260,9 +267,9 @@ theorem coe_compatibleCayleyHomotopy_apply (hcover : ∀ b, ∃ i, b ∈ U i) :
   -- `compatibleCayleyHomotopy` is defined as `tameCayleyHomotopy` with a restricted codomain.
   rfl
 
-/-- **The compatible Cayley homotopy is relative to regions of the base.** At a point `b` where
-`f p` and `g p` agree, the homotopy `compatibleCayleyHomotopy` keeps their common value at every
-time. -/
+/-- *The compatible Cayley homotopy is relative to regions of the base.* At a point {lean}`b` where
+{lean}`f p` and {lean}`g p` agree, the homotopy {name}`compatibleCayleyHomotopy` keeps their common
+value at every time. -/
 theorem compatibleCayleyHomotopy_apply_of_eq (hcover : ∀ b, ∃ i, b ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := IB) (n := n) e U hU
     ∀ (f g : C(X, compatibleComplexStructures IB F n σ)) (t : unitInterval) (p : X) {b : B},

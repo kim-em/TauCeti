@@ -10,50 +10,59 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ricci identity for the Hessian
 
-For a smooth function `φ` on a Riemannian manifold, the Hessian `Hess φ(u, v) = ⟪∇_u grad φ, v⟫`
-(`TauCeti.Manifold.hessian`) is symmetric, but its covariant derivative is not: the third
-covariant derivative of `φ` commutes in its last two slots only up to curvature. With
+For a smooth function $`\varphi` on a Riemannian manifold, the Hessian
+$`\operatorname{Hess}\varphi(u, v) = \langle \nabla_u \operatorname{grad}\varphi, v \rangle`
+({name}`TauCeti.Manifold.hessian`) is symmetric, but its covariant derivative is not: the third
+covariant derivative of $`\varphi` commutes in its last two slots only up to curvature. With
 
-`(∇_Z Hess φ)(X, Y) = Z (Hess φ(X, Y)) - Hess φ(∇_Z X, Y) - Hess φ(X, ∇_Z Y)`
+$`(\nabla_Z \operatorname{Hess}\varphi)(X, Y) = Z(\operatorname{Hess}\varphi(X, Y)) - \operatorname{Hess}\varphi(\nabla_Z X, Y) - \operatorname{Hess}\varphi(X, \nabla_Z Y)`
 
-and the curvature convention `R(u, v) w = ∇_u ∇_v w - ∇_v ∇_u w - ∇_[u,v] w`, the identity is
+and the curvature convention
+$`R(u, v) w = \nabla_u \nabla_v w - \nabla_v \nabla_u w - \nabla_{[u,v]} w`, the identity is
 
-`(∇_Z Hess φ)(X, Y) - (∇_Y Hess φ)(X, Z) = ⟪R(Z, Y) grad φ, X⟫`.
+$`(\nabla_Z \operatorname{Hess}\varphi)(X, Y) - (\nabla_Y \operatorname{Hess}\varphi)(X, Z) = \langle R(Z, Y) \operatorname{grad}\varphi, X \rangle`.
 
-It is the Ricci identity `∇²σ(u, v) - ∇²σ(v, u) = R(u, v) σ`
-(`CovariantDerivative.secondCovariantDerivative_sub_swap_of_isTorsionFree`) for `σ = grad φ`,
-transported to the Hessian by metric compatibility and the symmetry of `Hess φ`. It is the
-commutation rule for third derivatives of functions used in the conformal transformation law of
-the Cotton tensor and in Bochner-type formulas.
+It is the Ricci identity $`\nabla^2\sigma(u, v) - \nabla^2\sigma(v, u) = R(u, v) \sigma`
+({name}`CovariantDerivative.secondCovariantDerivative_sub_swap_of_isTorsionFree`) for
+$`\sigma = \operatorname{grad}(\varphi)`, transported to the Hessian by metric compatibility and the
+symmetry of $`\operatorname{Hess}\varphi`. It is the commutation rule for third derivatives of
+functions used in the conformal transformation law of the Cotton tensor and in Bochner-type
+formulas.
 
 The identity is stated on smooth vector fields, since the covariant derivative of the Hessian is
 evaluated through them.
 
 The module also records two Hessian identities used in the Bochner formula. Metric compatibility
-gives `Hess |σ|²(u, v) = 2 ⟪∇²σ(u, v), σ⟫ + 2 ⟪∇_u σ, ∇_v σ⟫` for every smooth section `σ` of a
-Riemannian vector bundle with a metric connection `∇`, where `∇²σ(u, v) = ∇_u ∇_W σ - ∇_{∇_u W} σ`
-is the second covariant derivative; the case of a vector field is the one used by Bochner. Pairing
-`∇²(grad φ)(u, v)` with `w` gives `(∇_u Hess φ)(v, w)`, so since `Hess φ` is symmetric, the
-third covariant derivative of `φ` is symmetric in its last two slots.
+gives
+$`\operatorname{Hess} |\sigma|^2(u, v) = 2 \langle \nabla^2\sigma(u, v), \sigma \rangle + 2 \langle \nabla_u \sigma, \nabla_v \sigma \rangle`
+for every smooth section $`\sigma` of a Riemannian vector bundle with a metric connection $`\nabla`,
+where $`\nabla^2\sigma(u, v) = \nabla_u \nabla_W \sigma - \nabla_{\nabla_u W} \sigma` is the second
+covariant derivative; the case of a vector field is the one used by Bochner. Pairing
+$`\nabla^2(\operatorname{grad}\varphi)(u, v)` with $`w` gives
+$`(\nabla_u \operatorname{Hess}\varphi)(v, w)`, so since $`\operatorname{Hess}\varphi` is symmetric,
+the third covariant derivative of $`\varphi` is symmetric in its last two slots.
 
 ## Main results
 
-* `TauCeti.Manifold.mvfderiv_hessian_sub_swap`: the Ricci identity for the Hessian.
-* `CovariantDerivative.IsMetricCompatible.hessian_norm_sq`: the Hessian of the squared length of
-  a smooth section of a Riemannian vector bundle with a metric connection.
-* `TauCeti.Manifold.inner_secondCovariantDerivative_mgradient_eq_mvfderiv_hessian`: pairing the
-  second covariant derivative of `grad φ` with a vector field is the covariant derivative of the
-  Hessian.
-* `TauCeti.Manifold.inner_secondCovariantDerivative_mgradient_comm`: the third covariant
+* {forward}`TauCeti.Manifold.mvfderiv_hessian_sub_swap`: the Ricci identity for the Hessian.
+* {forward}`CovariantDerivative.IsMetricCompatible.hessian_norm_sq`: the Hessian of the squared
+  length of a smooth section of a Riemannian vector bundle with a metric connection.
+* {forward}`TauCeti.Manifold.inner_secondCovariantDerivative_mgradient_eq_mvfderiv_hessian`: pairing
+  the second covariant derivative of $`\operatorname{grad}(\varphi)` with a vector field is the
+  covariant derivative of the Hessian.
+* {forward}`TauCeti.Manifold.inner_secondCovariantDerivative_mgradient_comm`: the third covariant
   derivative of a smooth function is symmetric in its last two slots.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7 (the Ricci identities).
 -/
 
@@ -72,11 +81,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The Ricci identity for the Hessian.** For a smooth function `φ` and smooth vector fields
-`X`, `Y`, `Z`, the covariant derivative of `Hess φ` is symmetric in its last two slots up to
-curvature: `(∇_Z Hess φ)(X, Y) - (∇_Y Hess φ)(X, Z) = ⟪R(Z, Y) grad φ, X⟫`, where
-`(∇_Z Hess φ)(X, Y) = Z (Hess φ(X, Y)) - Hess φ(∇_Z X, Y) - Hess φ(X, ∇_Z Y)` and `∇` is the
-Levi-Civita connection. -/
+/-- *The Ricci identity for the Hessian.* For a smooth function {lean}`φ` and smooth vector fields
+{lean}`X`, {lean}`Y`, {lean}`Z`, the covariant derivative of $`\operatorname{Hess}\varphi` is
+symmetric in its last two slots up to curvature:
+$`(\nabla_Z \operatorname{Hess}\varphi)(X, Y) - (\nabla_Y \operatorname{Hess}\varphi)(X, Z) = \langle R(Z, Y) \operatorname{grad}\varphi, X \rangle`,
+where
+$`(\nabla_Z \operatorname{Hess}\varphi)(X, Y) = Z(\operatorname{Hess}\varphi(X, Y)) - \operatorname{Hess}\varphi(\nabla_Z X, Y) - \operatorname{Hess}\varphi(X, \nabla_Z Y)`
+and $`\nabla` is the Levi-Civita connection. -/
 theorem mvfderiv_hessian_sub_swap {φ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
     {X Y Z : Π x : M, TangentSpace I x}
     (hX : CMDiff ∞ (T% X)) (hY : CMDiff ∞ (T% Y)) (hZ : CMDiff ∞ (T% Z)) (x : M) :
@@ -132,11 +143,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
   {cov : _root_.CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The Hessian of the squared length of a section.** For a metric connection `∇` on a
-Riemannian vector bundle and a smooth section `σ`,
-`Hess |σ|²(u, v) = 2 ⟪∇²σ(u, v), σ⟫ + 2 ⟪∇_u σ, ∇_v σ⟫`, where
-`∇²σ(u, v) = ∇_u ∇_W σ - ∇_{∇_u W} σ`, for any smooth vector field `W` with `W x = v`, is the
-second covariant derivative of `σ` built with the Levi-Civita connection on the tangent bundle. -/
+/-- *The Hessian of the squared length of a section.* For a metric connection $`\nabla` on a
+Riemannian vector bundle and a smooth section {lean}`σ`,
+$`\operatorname{Hess} |\sigma|^2(u, v) = 2 \langle \nabla^2\sigma(u, v), \sigma \rangle + 2 \langle \nabla_u \sigma, \nabla_v \sigma \rangle`,
+where $`\nabla^2\sigma(u, v) = \nabla_u \nabla_W \sigma - \nabla_{\nabla_u W} \sigma`, for any
+smooth vector field $`W` with $`W(x) = v`, is the second covariant derivative of {lean}`σ` built
+with the Levi-Civita connection on the tangent bundle. -/
 theorem hessian_norm_sq (hcov : cov.IsMetricCompatible) {σ : Π x : M, V x}
     (hσ : CMDiff ∞ (T% σ)) (x : M) (u v : TangentSpace I x) :
     TauCeti.Manifold.hessian I (fun y ↦ ‖σ y‖ ^ 2) x u v =
@@ -172,10 +184,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- Pairing the second covariant derivative of `grad φ` with a vector field is the covariant
-derivative of the Hessian: for smooth vector fields `V` and `W`,
-`⟪∇²(grad φ)(u, V), W⟫ = u (Hess φ(V, W)) - Hess φ(∇_u V, W) - Hess φ(V, ∇_u W)`, where `∇` is the
-Levi-Civita connection. -/
+/-- Pairing the second covariant derivative of $`\operatorname{grad}(\varphi)` with a vector field
+is the covariant derivative of the Hessian: for smooth vector fields {lean}`V` and {lean}`W`,
+$`\langle \nabla^2(\operatorname{grad}\varphi)(u, V), W \rangle = u(\operatorname{Hess}\varphi(V, W)) - \operatorname{Hess}\varphi(\nabla_u V, W) - \operatorname{Hess}\varphi(V, \nabla_u W)`,
+where $`\nabla` is the Levi-Civita connection. -/
 theorem inner_secondCovariantDerivative_mgradient_eq_mvfderiv_hessian {φ : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) ∞ φ) {V W : Π x : M, TangentSpace I x} (hV : CMDiff ∞ (T% V))
     {x : M} (hW : MDiffAt (T% W) x) (u : TangentSpace I x) :
@@ -197,8 +209,8 @@ theorem inner_secondCovariantDerivative_mgradient_eq_mvfderiv_hessian {φ : M �
   ring
 
 /-- The third covariant derivative of a smooth function is symmetric in its last two slots:
-`⟪∇²(grad φ)(u, v), w⟫ = ⟪∇²(grad φ)(u, w), v⟫`, since it is the covariant derivative of the
-symmetric Hessian. -/
+$`\langle \nabla^2(\operatorname{grad}\varphi)(u, v), w \rangle = \langle \nabla^2(\operatorname{grad}\varphi)(u, w), v \rangle`,
+since it is the covariant derivative of the symmetric Hessian. -/
 theorem inner_secondCovariantDerivative_mgradient_comm {φ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
     (x : M) (u v w : TangentSpace I x) :
     letI cov := CovariantDerivative.leviCivitaConnection I M

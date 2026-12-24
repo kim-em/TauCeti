@@ -9,25 +9,27 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCu
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import TauCeti.Analysis.Calculus.ContDiff.ClosedInterval
 
+set_option doc.verso true
+
 /-!
 # Recovering regularity from a tangent-bundle covariant derivative
 
-If a tangent-bundle section along a curve and its covariant derivative are both `C^n`,
-with `n ≥ 1`,
-the section is `C^(n + 1)`, provided the connection is `C^n` and the base curve is `C^(n + 1)`.
+If a tangent-bundle section along a curve and its covariant derivative are both $`C^n`,
+with $`n \ge 1`,
+the section is $`C^{n + 1}`, provided the connection is $`C^n` and the base curve is $`C^{n + 1}`.
 This is the converse regularity estimate to differentiation losing one derivative.
 It allows bootstrapping differential equations for sections without extending them to
 ambient vector fields or choosing a parallel frame. Derivatives remain within the
 parameter set, including at closed interval endpoints.
 
-In a fixed trivialization, solve `DV = v' + Γ(v, γ')` for `v'` and apply the usual
-criterion for continuous differentiability in terms of the derivative. We also record `C¹` gluing
-across an interior point `c ∈ (a, b)` of a closed real interval when `γ` is `C¹` within `[a, b]` at
-`c` and the two one-sided covariant derivatives agree there.
+In a fixed trivialization, solve $`DV = v' + \Gamma(v, \gamma')` for $`v'` and apply the usual
+criterion for continuous differentiability in terms of the derivative. We also record $`C^1` gluing
+across an interior point $`c \in (a, b)` of a closed real interval when $`\gamma` is $`C^1` within
+$`[a, b]` at $`c` and the two one-sided covariant derivatives agree there.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 4.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 4.
 -/
 
 public section
@@ -52,10 +54,10 @@ variable
   [ContMDiffVectorBundle (n + 1 : ℕ) E (TangentSpace I : M → Type _) I]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
 
-/-- **The connection candidate for the derivative.** At a point `t` of the parameter set, solving
-the fixed-chart connection formula `DV = v' + Γ(v, γ')` for `v'` gives a `C^n` function of the
-parameter: the coordinates of `DV`, minus the Christoffel term of the coordinates of `V` and
-`γ'`. -/
+/-- *The connection candidate for the derivative.* At a point {lean}`t` of the parameter set,
+solving the fixed-chart connection formula $`DV = v' + \Gamma(v, \gamma')` for $`v'` gives a $`C^n`
+function of the parameter: the coordinates of $`DV`, minus the Christoffel term of the coordinates
+of {lean}`V` and $`\gamma'`. -/
 private theorem contDiffWithinAt_alongCurveWithin_sub_christoffel
     (cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
     (γ : 𝕜 → M) (V : ∀ t, TangentSpace I (γ t)) {s : Set 𝕜}
@@ -105,9 +107,9 @@ private theorem contDiffWithinAt_alongCurveWithin_sub_christoffel
   exact hd.sub (((hΓ.comp_contMDiffWithinAt t hγn).contDiffWithinAt.clm_apply hv).clm_apply
       (hu.derivWithin hs (by simp) ht))
 
-/-- For a tangent-bundle connection that is `C^n` on the trivialization at each point
-of a `C^(n + 1)` curve in the parameter set, a section along the curve of class `C^n`,
-with `n ≥ 1`, whose covariant derivative is `C^n` is of class `C^(n + 1)`.
+/-- For a tangent-bundle connection that is $`C^n` on the trivialization at each point
+of a $`C^{n + 1}` curve in the parameter set, a section along the curve of class $`C^n`,
+with $`n \ge 1`, whose covariant derivative is $`C^n` is of class $`C^{n + 1}`.
 The statement holds within any parameter set with unique derivatives. -/
 theorem contMDiffOn_succ_of_alongCurveWithin
     (cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
@@ -167,8 +169,8 @@ variable
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
 
-/-- Matching one-sided covariant derivatives at `c ∈ (a, b)` imply matching one-sided derivatives
-of `sectionCoord` at `c`. -/
+/-- Matching one-sided covariant derivatives at $`c \in (a, b)` imply matching one-sided derivatives
+of {name}`sectionCoord` at {lean}`c`. -/
 private lemma derivWithin_sectionCoord_eq_of_alongCurveWithin_eq
     (cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {a c b : ℝ} (hac : a < c) (hcb : c < b)
@@ -189,8 +191,8 @@ private lemma derivWithin_sectionCoord_eq_of_alongCurveWithin_eq
     continuousLinearMapAt_alongCurveWithin cov rfl V, hu₁, hu₂] at hCLM
   exact add_right_cancel hCLM
 
-/-- `C¹` smoothness within `[a, b]` at an interior parameter `c` where two `C¹` tangent-bundle
-lifts have matching one-sided covariant derivatives. -/
+/-- $`C^1` smoothness within $`[a, b]` at an interior parameter {lean}`c` where two $`C^1`
+tangent-bundle lifts have matching one-sided covariant derivatives. -/
 private theorem contMDiffWithinAt_one_union_Icc_at_corner
     (cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {a c b : ℝ} (hac : a < c) (hcb : c < b)
@@ -246,10 +248,10 @@ private theorem contMDiffWithinAt_one_union_Icc_at_corner
   exact mem_nhdsWithin.2 ⟨Ioo (c - δ) (c + δ), isOpen_Ioo, ⟨by linarith, by linarith⟩,
     fun r hr ↦ Ioo_subset_Icc_self hr.1⟩
 
-/-- If `V` has `C¹` tangent-bundle lifts along `γ` on `[a, c]` and `[c, b]` and, when `a < c < b`,
-`γ` is `C¹` within `[a, b]` at `c` and the one-sided covariant derivatives of `V` agree at `c`,
-then `V` has a `C¹` tangent-bundle lift on `[a, b]`. When `c ≤ a` or `b ≤ c`, one piece already
-covers `[a, b]`. -/
+/-- If {lean}`V` has $`C^1` tangent-bundle lifts along {lean}`γ` on $`[a, c]` and $`[c, b]` and,
+when $`a < c < b`, {lean}`γ` is $`C^1` within $`[a, b]` at {lean}`c` and the one-sided covariant
+derivatives of {lean}`V` agree at {lean}`c`, then {lean}`V` has a $`C^1` tangent-bundle lift on
+$`[a, b]`. When $`c \le a` or $`b \le c`, one piece already covers $`[a, b]`. -/
 theorem contMDiffOn_one_union_Icc_of_alongCurveWithin_eq
     (cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)} {a c b : ℝ}

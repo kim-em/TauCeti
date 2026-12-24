@@ -11,47 +11,52 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing submersions with local diffeomorphisms
 
-Mathlib defines `Manifold.IsSubmersionAt` by a normal form in charts: around `x` there are charts
-of the source and target in which the map reads as the projection `(u, v) ↦ u`. This file proves
-that composing with a `C^n` **local diffeomorphism**, on either side, preserves this normal form at
-a point, with the same complement. It is the submersion counterpart of
-`TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph`.
+Mathlib defines {name}`Manifold.IsSubmersionAt` by a normal form in charts: around $`x` there are
+charts of the source and target in which the map reads as the projection $`(u, v) \mapsto u`. This
+file proves that composing with a $`C^n` *local diffeomorphism*, on either side, preserves this
+normal form at a point, with the same complement. It is the submersion counterpart of
+{module -checked}`TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph`.
 
-Nothing has to be recombined. A partial diffeomorphism `Φ` of the source carries a chart `ψ` of
-the maximal atlas to the chart `Φ ≫ ψ`, and `f ∘ Φ` read in it is `f` read in `ψ`. On the target,
-a partial diffeomorphism `Θ` near `f x` pulls a chart `χ` back to `Θ⁻¹ ≫ χ`, and `Θ ∘ f` read in
-it is `f` read in `χ`, once the source chart is shrunk so that `f` maps it into the source of `Θ`.
+Nothing has to be recombined. A partial diffeomorphism $`\Phi` of the source carries a chart $`\psi`
+of the maximal atlas to the chart $`\Phi \gg \psi`, and $`f \circ \Phi` read in it is $`f` read in
+$`\psi`. On the target, a partial diffeomorphism $`\Theta` near $`f(x)` pulls a chart $`\chi` back
+to $`\Theta^{-1} \gg \chi`, and $`\Theta \circ f` read in it is $`f` read in $`\chi`, once the
+source chart is shrunk so that $`f` maps it into the source of $`\Theta`.
 
-Precomposition with a local diffeomorphism `g` also reflects the normal form: `f` is a submersion
-at `g x` as soon as `f ∘ g` is a submersion at `x`, because near `g x` the map `f` agrees with
-`f ∘ g` composed with a local inverse of `g`, again a local diffeomorphism. This is how a map out
-of a quotient manifold, such as the orbit space of a free properly discontinuous action, is shown
-to be a submersion: the orbit projection is a local diffeomorphism, so it suffices to check the
-lift of the map to the covering manifold.
+Precomposition with a local diffeomorphism $`g` also reflects the normal form: $`f` is a submersion
+at $`g(x)` as soon as $`f \circ g` is a submersion at $`x`, because near $`g(x)` the map $`f` agrees
+with $`f \circ g` composed with a local inverse of $`g`, again a local diffeomorphism. This is how a
+map out of a quotient manifold, such as the orbit space of a free properly discontinuous action, is
+shown to be a submersion: the orbit projection is a local diffeomorphism, so it suffices to check
+the lift of the map to the covering manifold.
 
 ## Main results
 
-* `IsLocalDiffeomorphAt.isSubmersionAtOfComplement_comp`,
-  `IsLocalDiffeomorphAt.comp_isSubmersionAtOfComplement`: the pointwise normal form with a
+* {forward}`IsLocalDiffeomorphAt.isSubmersionAtOfComplement_comp`,
+  {forward}`IsLocalDiffeomorphAt.comp_isSubmersionAtOfComplement`: the pointwise normal form with a
   fixed complement survives composing with a local diffeomorphism on the source or on the target.
-* `IsLocalDiffeomorph.isSubmersion_comp`, `IsLocalDiffeomorph.comp_isSubmersion`: the global
-  statements, for composing with a local diffeomorphism everywhere.
-* `IsLocalDiffeomorph.isSubmersionOfComplement_comp_iff`: precomposing with a surjective local
-  diffeomorphism neither creates nor destroys being a submersion with complement `F`.
-* `Manifold.IsSubmersion.isLocalDiffeomorph_iff_finrank_eq`: a submersion with boundaryless
+* {forward}`IsLocalDiffeomorph.isSubmersion_comp`, {forward}`IsLocalDiffeomorph.comp_isSubmersion`:
+  the global statements, for composing with a local diffeomorphism everywhere.
+* {forward}`IsLocalDiffeomorph.isSubmersionOfComplement_comp_iff`: precomposing with a surjective
+  local diffeomorphism neither creates nor destroys being a submersion with complement $`F`.
+* {forward}`Manifold.IsSubmersion.isLocalDiffeomorph_iff_finrank_eq`: a submersion with boundaryless
   source is a local diffeomorphism exactly when source and target have the same dimension.
-* `IsLocalDiffeomorphAt.isSubmersionAtOfComplement_comp_iff`: precomposing with a local
-  diffeomorphism at `x` neither creates nor destroys the normal form at `x`.
-* `IsLocalDiffeomorphAt.isSubmersionAt_comp_iff`,
-  `IsLocalDiffeomorphAt.comp_isSubmersionAt`: the same statements for `IsSubmersionAt`.
+* {forward}`IsLocalDiffeomorphAt.isSubmersionAtOfComplement_comp_iff`: precomposing with a local
+  diffeomorphism at $`x` neither creates nor destroys the normal form at $`x`.
+* {forward}`IsLocalDiffeomorphAt.isSubmersionAt_comp_iff`,
+  {forward}`IsLocalDiffeomorphAt.comp_isSubmersionAt`: the same statements for
+  {name}`Manifold.IsSubmersionAt`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 4,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 4,
   for submersions and their behaviour under composition.
 -/
 
@@ -111,9 +116,10 @@ theorem isSubmersionAtOfComplement_comp [IsManifold I n M']
       _ = h.codChart.extend J (f (h.domChart.symm (I.symm u))) := by rw [hgΦ']
       _ = _ := h.writtenInCharts hu'
 
-/-- **Submersions out of a local diffeomorphism.** If `g` is a local diffeomorphism at `x`, then
-`f ∘ g` is a submersion at `x` with complement `F` exactly when `f` is a submersion at `g x` with
-complement `F`. Near `g x`, the map `f` is `f ∘ g` composed with a local inverse of `g`. -/
+/-- *Submersions out of a local diffeomorphism.* If {lean}`g` is a local diffeomorphism at
+{lean}`x`, then $`f \circ g` is a submersion at {lean}`x` with complement {lean}`F` exactly when
+{lean}`f` is a submersion at {lean}`g x` with complement {lean}`F`. Near {lean}`g x`, the map
+{lean}`f` is $`f \circ g` composed with a local inverse of {lean}`g`. -/
 theorem isSubmersionAtOfComplement_comp_iff [IsManifold I n M]
     [IsManifold I n M'] {g : M' → M} {x : M'} (hg : IsLocalDiffeomorphAt I I n g x) :
     IsSubmersionAtOfComplement F I J n (f ∘ g) x ↔ IsSubmersionAtOfComplement F I J n f (g x) := by
@@ -128,8 +134,8 @@ theorem isSubmersionAtOfComplement_comp_iff [IsManifold I n M]
   simp only [Function.comp_apply] at hy ⊢
   rw [hy, id]
 
-/-- Precomposing with a local diffeomorphism at `x` neither creates nor destroys being a
-submersion at `x`. -/
+/-- Precomposing with a local diffeomorphism at {lean}`x` neither creates nor destroys being a
+submersion at {lean}`x`. -/
 theorem isSubmersionAt_comp_iff [IsManifold I n M] [IsManifold I n M']
     {g : M' → M} {x : M'} (hg : IsLocalDiffeomorphAt I I n g x) :
     IsSubmersionAt I J n (f ∘ g) x ↔ IsSubmersionAt I J n f (g x) :=
@@ -220,10 +226,10 @@ theorem comp_isSubmersion [IsManifold J n P] {k : N → P} (hk : IsLocalDiffeomo
   (isSubmersionOfComplement_iff.mpr fun x ↦ (hk (f x)).comp_isSubmersionAtOfComplement
     (h.isSubmersionOfComplement_complement.isSubmersionAt x)).isSubmersion
 
-/-- **Submersions out of a surjective local diffeomorphism.** If `g` is a surjective local
-diffeomorphism, then `f ∘ g` is a submersion with complement `F` exactly when `f` is. This is how a
-map out of a quotient manifold is shown to be a submersion: check its lift through the quotient
-map. -/
+/-- *Submersions out of a surjective local diffeomorphism.* If {lean}`g` is a surjective local
+diffeomorphism, then $`f \circ g` is a submersion with complement {lean}`F` exactly when {lean}`f`
+is. This is how a map out of a quotient manifold is shown to be a submersion: check its lift through
+the quotient map. -/
 theorem isSubmersionOfComplement_comp_iff {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [IsManifold I n M] [IsManifold I n M'] {g : M' → M} (hg : IsLocalDiffeomorph I I n g)
     (hsurj : Function.Surjective g) :
@@ -249,8 +255,8 @@ variable {𝕂 : Type*} [RCLike 𝕂]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω} [IsManifold I n M] [IsManifold J n N] {f : M → N}
 
-/-- A `C^n` submersion, `1 ≤ n`, with boundaryless source between manifolds modelled on spaces of
-the same finite dimension is a `C^n` local diffeomorphism: its surjective differentials are
+/-- A $`C^n` submersion, $`1 \le n`, with boundaryless source between manifolds modelled on spaces
+of the same finite dimension is a $`C^n` local diffeomorphism: its surjective differentials are
 injective. -/
 theorem isLocalDiffeomorph_of_finrank_eq (h : IsSubmersion I J n f) (hn : 1 ≤ n)
     (hdim : finrank 𝕂 E = finrank 𝕂 F) : IsLocalDiffeomorph I J n f := fun x ↦ by
@@ -262,8 +268,8 @@ theorem isLocalDiffeomorph_of_finrank_eq (h : IsSubmersion I J n f) (hn : 1 ≤ 
   exact TauCeti.isLocalDiffeomorphAt_of_injective_mfderiv (s := Set.univ) h.contMDiff.contMDiffOn
     isOpen_univ (Set.mem_univ x) BoundarylessManifold.isInteriorPoint hn hinj hdim
 
-/-- A `C^n` submersion, `1 ≤ n`, out of a nonempty boundaryless manifold with finite-dimensional
-model is a `C^n` local diffeomorphism exactly when the source and target models have the same
+/-- A $`C^n` submersion, $`1 \le n`, out of a nonempty boundaryless manifold with finite-dimensional
+model is a $`C^n` local diffeomorphism exactly when the source and target models have the same
 dimension. -/
 theorem isLocalDiffeomorph_iff_finrank_eq [Nonempty M] (h : IsSubmersion I J n f) (hn : 1 ≤ n) :
     IsLocalDiffeomorph I J n f ↔ finrank 𝕂 E = finrank 𝕂 F := by

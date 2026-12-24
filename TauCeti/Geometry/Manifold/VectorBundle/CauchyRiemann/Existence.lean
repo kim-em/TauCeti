@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Connection
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of smooth real Cauchy–Riemann operators
 
-Let `V` be a complex vector bundle of finite rank over a σ-compact Hausdorff manifold `M` with a
-smooth almost complex structure `j`, modelled on a finite-dimensional space. If `V` is `C^k`, then
-for `n + 1 ≤ k` it carries a `C^n` real Cauchy–Riemann operator: the `(0,1)`-part of a `C^n`
-covariant derivative, which exists by a partition of unity
-(`CovariantDerivative.exists_contMDiffCovariantDerivative`), is a real Cauchy–Riemann operator
-(`IsCovariantDerivativeOn.isRealCauchyRiemannOperator_zeroOnePart`) and is `C^n`
-(`ContMDiffCovariantDerivativeOn.zeroOnePart`).
+Let $`V` be a complex vector bundle of finite rank over a σ-compact Hausdorff manifold $`M` with a
+smooth almost complex structure $`j`, modelled on a finite-dimensional space. If $`V` is $`C^k`,
+then for $`n + 1 \le k` it carries a $`C^n` real Cauchy–Riemann operator: the $`(0,1)`-part of a
+$`C^n` covariant derivative, which exists by a partition of unity
+({name}`CovariantDerivative.exists_contMDiffCovariantDerivative`), is a real Cauchy–Riemann operator
+({name}`IsCovariantDerivativeOn.isRealCauchyRiemannOperator_zeroOnePart`) and is $`C^n`
+({name}`ContMDiffCovariantDerivativeOn.zeroOnePart`).
 
 ## Main results
 
-* `TauCeti.exists_isRealCauchyRiemannOperator_contMDiffCovariantDerivativeOn`: existence of a
-  `C^n` real Cauchy–Riemann operator on a `C^k` complex vector bundle, `n + 1 ≤ k`.
+* {forward}`TauCeti.exists_isRealCauchyRiemannOperator_contMDiffCovariantDerivativeOn`: existence of
+  a $`C^n` real Cauchy–Riemann operator on a $`C^k` complex vector bundle, $`n + 1 \le k`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1.
 -/
 
@@ -49,11 +52,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 open SmoothAlmostComplexStructure
 
-/-- **Existence of smooth real Cauchy–Riemann operators.** A `C^k` complex vector bundle of
-finite rank over a σ-compact Hausdorff manifold with a smooth almost complex structure, modelled on
-a finite-dimensional space, carries a `C^n` real Cauchy–Riemann operator whenever `n + 1 ≤ k`: the
-`(0,1)`-part of a `C^n` covariant derivative
-(`CovariantDerivative.exists_contMDiffCovariantDerivative`). -/
+/-- *Existence of smooth real Cauchy–Riemann operators.* A $`C^k` complex vector bundle of finite
+rank over a σ-compact Hausdorff manifold with a smooth almost complex structure, modelled on a
+finite-dimensional space, carries a $`C^n` real Cauchy–Riemann operator whenever $`n + 1 \le k`: the
+$`(0,1)`-part of a $`C^n` covariant derivative
+({name}`CovariantDerivative.exists_contMDiffCovariantDerivative`). -/
 theorem exists_isRealCauchyRiemannOperator_contMDiffCovariantDerivativeOn [FiniteDimensional ℝ E]
     [T2Space M] [SigmaCompactSpace M] [FiniteDimensional ℝ F] {n : ℕ∞} {k : ℕ∞ω}
     [ContMDiffVectorBundle k F V I] (hk : n + 1 ≤ k) :

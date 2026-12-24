@@ -15,51 +15,57 @@ import TauCeti.Geometry.Manifold.Riemannian.Gradient.ChainRule
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi-Civita connection under a conformal change of metric
 
-Let `g` be a Riemannian metric on `M` and `f` a positive function, and let `ĝ = f g` be the
-conformally rescaled metric `Bundle.ContMDiffRiemannianMetric.rescale`. The Levi-Civita
-connections of `g` and `ĝ` differ by the tensor
+Let $`g` be a Riemannian metric on $`M` and $`f` a positive function, and let $`\hat{g} = f g` be
+the conformally rescaled metric {name}`Bundle.ContMDiffRiemannianMetric.rescale`. The Levi-Civita
+connections of $`g` and {forward_lean}`ĝ` differ by the tensor
 
-`A(Y, X) = (2 f)⁻¹ (df(X) Y + df(Y) X - g(X, Y) grad_g f)`,
+$`A(Y, X) = (2 f)^{-1} (df(X) Y + df(Y) X - g(X, Y) \operatorname{grad}_g f)`,
 
-that is, `∇^ĝ_X Y = ∇^g_X Y + A(Y, X)` for every vector field `Y` differentiable at the point.
-Writing `f = e^(2φ)`, this is the classical formula
-`∇^ĝ_X Y = ∇^g_X Y + dφ(X) Y + dφ(Y) X - g(X, Y) grad_g φ`. It is the first-order input for the
-transformation laws of curvature under conformal change, and hence for the conformal Laplacian.
-For the metrics `u ^ p g` of the Yamabe problem, with `p = 4 / (n - 2)`, the tensor is `p` times
-the tensor of `u` (`TauCeti.Manifold.conformalConnectionTensor_rpow`).
+that is, $`\nabla^{\hat{g}}_X Y = \nabla^g_X Y + A(Y, X)` for every vector field $`Y` differentiable
+at the point. Writing $`f = e^{2\varphi}`, this is the classical formula
+$`\nabla^{\hat{g}}_X Y = \nabla^g_X Y + d\varphi(X) Y + d\varphi(Y) X - g(X, Y) \operatorname{grad}_g \varphi`.
+It is the first-order input for the transformation laws of curvature under conformal change, and
+hence for the conformal Laplacian. For the metrics $`u^p g` of the Yamabe problem, with
+$`p = 4 / (n - 2)`, the tensor is $`p` times the tensor of $`u`
+({forward}`TauCeti.Manifold.conformalConnectionTensor_rpow`).
 
-The tensor `A` is built from `g` alone and the difference is added to a connection with Mathlib's
-`CovariantDerivative.addOneForm`. Adding `A` to a Levi-Civita connection of `g` gives a
-torsion-free connection, since `A` is symmetric, compatible with `f g`, by a direct computation
+The tensor $`A` is built from $`g` alone and the difference is added to a connection with Mathlib's
+{name}`CovariantDerivative.addOneForm`. Adding $`A` to a Levi-Civita connection of $`g` gives a
+torsion-free connection, since $`A` is symmetric, compatible with $`f g`, by a direct computation
 with the product rule. Uniqueness of the Levi-Civita connection on differentiable vector fields,
-`CovariantDerivative.IsLeviCivitaConnection.uniqueness`, then identifies it with Mathlib's
-Levi-Civita connection of `f g`. As in
-`TauCeti.Geometry.Manifold.Riemannian.Scaling`, connections do not depend on a metric, so each
-metric is installed in turn as the `RiemannianBundle` instance of the tangent bundle of `M` and
-the connections are compared directly on `M`.
+{name}`CovariantDerivative.IsLeviCivitaConnection.uniqueness`, then identifies it with Mathlib's
+Levi-Civita connection of $`f g`. As in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Scaling`, connections do not depend on a
+metric, so each metric is installed in turn as the
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance of the tangent
+bundle of $`M` and the connections are compared directly on $`M`.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.conformalConnectionTensor`: the tensor `A` above, for the metric of the
-  `RiemannianBundle` instance; `TauCeti.Manifold.conformalConnectionTensor_apply` evaluates it,
-  and `TauCeti.Manifold.inner_conformalConnectionTensor` pairs it with a third vector.
-* `TauCeti.Manifold.contMDiff_conformalConnectionTensor_apply`: evaluated on `C^n` vector fields,
-  the tensor of a nowhere vanishing `C^(n + 1)` function is a `C^n` vector field.
-* `TauCeti.Manifold.conformalConnectionTensor_rpow`: the tensor of `u ^ p` is `p` times the
-  tensor of `u`.
-* `Bundle.ContMDiffRiemannianMetric.isLeviCivitaConnection_rescale_addOneForm`: adding the tensor
-  of `f` to a Levi-Civita connection of `g` gives a Levi-Civita connection of `f g`.
-* `Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_apply`: the Levi-Civita
-  connection of `f g` is that of `g` plus the tensor of `f`, on differentiable vector fields.
+* {forward}`TauCeti.Manifold.conformalConnectionTensor`: the tensor $`A` above, for the metric of
+  the {forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance;
+  {forward}`TauCeti.Manifold.conformalConnectionTensor_apply` evaluates it, and
+  {forward}`TauCeti.Manifold.inner_conformalConnectionTensor` pairs it with a third vector.
+* {forward}`TauCeti.Manifold.contMDiff_conformalConnectionTensor_apply`: evaluated on $`C^n` vector
+  fields, the tensor of a nowhere vanishing $`C^{n + 1}` function is a $`C^n` vector field.
+* {forward}`TauCeti.Manifold.conformalConnectionTensor_rpow`: the tensor of $`u^p` is $`p` times the
+  tensor of $`u`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLeviCivitaConnection_rescale_addOneForm`: adding the
+  tensor of $`f` to a Levi-Civita connection of $`g` gives a Levi-Civita connection of $`f g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.leviCivitaConnection_rescale_apply`: the Levi-Civita
+  connection of $`f g` is that of $`g` plus the tensor of $`f`, on differentiable vector fields.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.J.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91,
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.J.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91,
   Section 2.
 -/
 
@@ -78,11 +84,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 variable (I) in
-/-- The difference between the Levi-Civita connections of the metric `g` of the
-`RiemannianBundle` instance and of its conformal rescaling `f g`:
-`A(v, w) = (2 f)⁻¹ (df(w) v + df(v) w - ⟪v, w⟫ grad f)`. As for
-`CovariantDerivative.addOneForm`, the first argument `v` is the value of the vector field being
-differentiated and the second argument `w` is the direction of differentiation. -/
+/-- The difference between the Levi-Civita connections of the metric $`g` of the
+{name}`RiemannianBundle` instance and of its conformal rescaling $`f g`:
+$`A(v, w) = (2 f)^{-1} (df(w) v + df(v) w - \langle v, w \rangle \operatorname{grad} f)`. As for
+{name}`CovariantDerivative.addOneForm`, the first argument $`v` is the value of the vector field
+being differentiated and the second argument $`w` is the direction of differentiation. -/
 def conformalConnectionTensor (f : M → ℝ) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
   (2 * f x)⁻¹ • (StrongDual.smulRightL ℝ _ _ (mvfderiv I f x) +
@@ -110,7 +116,8 @@ theorem conformalConnectionTensor_comm (f : M → ℝ) (x : M) (v w : TangentSpa
     add_comm (mvfderiv I f x w • v)]
 
 /-- The pairing of the conformal connection tensor with a third vector:
-`⟪A(v, w), z⟫ = (2 f)⁻¹ (df(w) ⟪v, z⟫ + df(v) ⟪w, z⟫ - df(z) ⟪v, w⟫)`. -/
+$`\langle A(v, w), z \rangle = (2 f)^{-1} (df(w) \langle v, z \rangle + df(v) \langle w, z \rangle - df(z) \langle v, w \rangle)`.
+-/
 theorem inner_conformalConnectionTensor (f : M → ℝ) (x : M) (v w z : TangentSpace I x) :
     inner ℝ (conformalConnectionTensor I f x v w) z =
       (2 * f x)⁻¹ * (mvfderiv I f x w * inner ℝ v z + mvfderiv I f x v * inner ℝ w z -
@@ -119,8 +126,8 @@ theorem inner_conformalConnectionTensor (f : M → ℝ) (x : M) (v w z : Tangent
     inner_add_left, inner_mgradient]
   ring
 
-/-- The conformal connection tensor of a nowhere vanishing `C^(n + 1)` function, evaluated on two
-`C^n` vector fields, is a `C^n` vector field for a `C^n` metric. -/
+/-- The conformal connection tensor of a nowhere vanishing $`C^{n + 1}` function, evaluated on two
+$`C^n` vector fields, is a $`C^n` vector field for a $`C^n` metric. -/
 theorem contMDiff_conformalConnectionTensor_apply {n : ℕ∞ω} [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)] {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) (n + 1) f) (hf₀ : ∀ x, f x ≠ 0)
@@ -139,8 +146,8 @@ theorem contMDiff_conformalConnectionTensor_apply {n : ℕ∞ω} [IsManifold I (
         ((hinner hY hZ).smul_section hgrad))).congr fun y ↦ ?_
   simp [conformalConnectionTensor_apply, inner_mgradient]
 
-/-- The conformal connection tensor of a real power `u ^ p` of a positive function is `p` times
-that of `u`. For `p = 4 / (n - 2)` this is the conformal factor of the Yamabe problem. -/
+/-- The conformal connection tensor of a real power $`u^p` of a positive function is {lean}`p` times
+that of {lean}`u`. For $`p = 4 / (n - 2)` this is the conformal factor of the Yamabe problem. -/
 theorem conformalConnectionTensor_rpow {u : M → ℝ} {x : M} (hu : MDiffAt u x) (hux : 0 < u x)
     (p : ℝ) :
     conformalConnectionTensor I (fun y ↦ u y ^ p) x = p • conformalConnectionTensor I u x := by
@@ -153,8 +160,9 @@ theorem conformalConnectionTensor_rpow {u : M → ℝ} {x : M} (hu : MDiffAt u x
   simp only [conformalConnectionTensor_apply, smul_apply, hd, hgrad, Real.rpow_sub_one hux.ne']
   match_scalars <;> field_simp
 
-/-- The conformal connection tensor of an exponential factor `e^(2φ)` is the classical tensor
-`A(v, w) = dφ(w) v + dφ(v) w - ⟪v, w⟫ grad φ` of the conformal change `e^(2φ) g`. -/
+/-- The conformal connection tensor of an exponential factor $`e^{2\varphi}` is the classical tensor
+$`A(v, w) = d\varphi(w) v + d\varphi(v) w - \langle v, w \rangle \operatorname{grad} \varphi` of the
+conformal change $`e^{2\varphi} g`. -/
 theorem conformalConnectionTensor_exp_two_mul_apply {φ : M → ℝ} {x : M}
     (v w : TangentSpace I x) :
     conformalConnectionTensor I (fun y ↦ Real.exp (2 * φ y)) x v w =
@@ -195,9 +203,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M] {n : ℕ∞ω}
 
-/-- **Conformal change of the Levi-Civita connection.** If `∇` is a Levi-Civita connection of a
-`C¹` metric `g`, then `∇ + A` is a Levi-Civita connection of `f g` for every positive function
-`f` of the same regularity, where `A` is the conformal connection tensor of `f` for `g`. -/
+/-- *Conformal change of the Levi-Civita connection.* If $`\nabla` is a Levi-Civita connection of a
+$`C^1` metric {lean}`g`, then $`\nabla + A` is a Levi-Civita connection of $`f g` for every positive
+function {lean}`f` of the same regularity, where $`A` is the conformal connection tensor of
+{lean}`f` for {lean}`g`. -/
 theorem isLeviCivitaConnection_rescale_addOneForm
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x)
@@ -257,10 +266,11 @@ theorem isLeviCivitaConnection_rescale_addOneForm
     IsContMDiffRiemannianBundle.of_le hn
   exact ⟨(isMetricCompatible_iff_inner _ hn _).2 hm, htA⟩
 
-/-- **Levi-Civita connection under conformal change.** For a positive function `f`, the
-Levi-Civita connection of `f g` is the Levi-Civita connection of `g` plus the conformal connection
-tensor of `f`, `∇^(f g)_v Y = ∇^g_v Y + (2 f)⁻¹ (df(v) Y + df(Y) v - g(Y, v) grad_g f)`, on every
-vector field `Y` differentiable at the point. -/
+/-- *Levi-Civita connection under conformal change.* For a positive function {lean}`f`, the
+Levi-Civita connection of $`f g` is the Levi-Civita connection of {lean}`g` plus the conformal
+connection tensor of {lean}`f`,
+$`\nabla^{f g}_v Y = \nabla^g_v Y + (2 f)^{-1} (df(v) Y + df(Y) v - g(Y, v) \operatorname{grad}_g f)`,
+on every vector field {lean}`Y` differentiable at the point. -/
 theorem leviCivitaConnection_rescale_apply
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (hn : 1 ≤ n)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x)

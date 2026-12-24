@@ -10,32 +10,42 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.CompTime
 import TauCeti.Analysis.Calculus.ContDiff.Bilinear.Jet
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar curvature of a metric composed with a map of the time coordinate
 
-For a smooth metric `G` on `M × ℝ` and a smooth `φ : ℝ → ℝ`,
-`Bundle.ContMDiffRiemannianMetric.compTime` is the metric whose value at `(x, t)` is the value of
-`G` at `(x, φ t)`. This file records two properties of its scalar curvature.
+For a smooth metric $`G` on $`M \times \mathbb{R}` and a smooth
+$`\varphi : \mathbb{R} \to \mathbb{R}`, {name}`Bundle.ContMDiffRiemannianMetric.compTime` is the
+metric whose value at $`(x, t)` is the value of $`G` at $`(x, \varphi t)`. This file records two
+properties of its scalar curvature.
 
-Translating the time coordinate is a pullback along `(x, t) ↦ (x, t + c)`, whose differential is
-the identity, so the scalar curvature of `compTime` along `τ ↦ φ (τ + c)` at `(x, t)` is that of
-`compTime` along `φ` at `(x, t + c)`.
+Translating the time coordinate is a pullback along $`(x, t) \mapsto (x, t + c)`, whose differential
+is the identity, so the scalar curvature of
+{name (full := Bundle.ContMDiffRiemannianMetric.compTime)}`compTime` along
+$`\tau \mapsto \varphi (\tau + c)` at $`(x, t)` is that of
+{name (full := Bundle.ContMDiffRiemannianMetric.compTime)}`compTime` along $`\varphi` at
+$`(x, t + c)`.
 
-For the affine maps `τ ↦ s + c τ`, the metrics `compTime` read, in the chart at `(x, 0)`, the
-chart metric of `G` along the affine map `(z, τ) ↦ (z, s + c τ)`. Their coordinate `2`-jets
-therefore depend continuously on `(c, s)` and the chart point, and since scalar curvature is a
-continuous function of the coordinate `2`-jet
-(`TauCeti.Manifold.continuousAt_scalarCurvature_of_continuousAt_chartMetric`), so does their scalar
-curvature at `(x, 0)`.
+For the affine maps $`\tau \mapsto s + c \tau`, the metrics
+{name (full := Bundle.ContMDiffRiemannianMetric.compTime)}`compTime` read, in the chart at
+$`(x, 0)`, the chart metric of $`G` along the affine map $`(z, \tau) \mapsto (z, s + c \tau)`. Their
+coordinate $`2`-jets therefore depend continuously on $`(c, s)` and the chart point, and since
+scalar curvature is a continuous function of the coordinate $`2`-jet
+({name}`TauCeti.Manifold.continuousAt_scalarCurvature_of_continuousAt_chartMetric`), so does their
+scalar curvature at $`(x, 0)`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_compTime_of_eq_add`: translation invariance of
-  the scalar curvature of `compTime`.
-* `Bundle.ContMDiffRiemannianMetric.continuousAt_scalarCurvature_compTime_affine`: the scalar
-  curvature at `(x, 0)` of `compTime` along `τ ↦ s + c τ` is jointly continuous in `(c, s)` and
-  `x`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_compTime_of_eq_add`: translation
+  invariance of the scalar curvature of
+  {name (full := Bundle.ContMDiffRiemannianMetric.compTime)}`compTime`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.continuousAt_scalarCurvature_compTime_affine`: the
+  scalar curvature at $`(x, 0)` of
+  {name (full := Bundle.ContMDiffRiemannianMetric.compTime)}`compTime` along
+  $`\tau \mapsto s + c \tau` is jointly continuous in $`(c, s)` and $`x`.
 -/
 
 public section
@@ -55,8 +65,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {G : ContMDiffRiemannianMetric (I.prod 𝓘(ℝ)) ∞ (E × ℝ)
     (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p)} {φ : ℝ → ℝ}
 
-/-- **Translation invariance.** If `ψ τ = φ (τ + c)`, then the scalar curvature of the metric
-`compTime` along `ψ` at `(x, t)` is that of the metric `compTime` along `φ` at `(x, t + c)`. -/
+/-- *Translation invariance.* If $`\psi \tau = \varphi (\tau + c)`, then the scalar curvature of the
+metric {name}`compTime` along {lean}`ψ` at $`(x, t)` is that of the metric {name}`compTime` along
+{lean}`φ` at $`(x, t + c)`. -/
 theorem scalarCurvature_compTime_of_eq_add {ψ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hψ : ContDiff ℝ ∞ ψ) {c : ℝ} (h : ∀ τ, ψ τ = φ (τ + c)) (p : M × ℝ) :
     (G.compTime hψ).scalarCurvature p = (G.compTime hφ).scalarCurvature (p.1, p.2 + c) := by
@@ -82,8 +93,8 @@ theorem scalarCurvature_compTime_of_eq_add {ψ : ℝ → ℝ} (hφ : ContDiff �
   rw [heq]
   exact scalarCurvature_pullback_of_isInvertible _ hc hinv p
 
-/-- The scalar curvature at `(x, 0)` of `τ ↦ G (x, s + c τ)` is jointly continuous in `(c, s)`
-and `x`. -/
+/-- The scalar curvature at $`(x, 0)` of $`\tau \mapsto G(x, s + c \tau)` is jointly continuous in
+$`(c, s)` and $`x`. -/
 theorem continuousAt_scalarCurvature_compTime_affine [I.Boundaryless] (q₀ : ℝ × ℝ) (x₀ : M) :
     ContinuousAt (fun r : (ℝ × ℝ) × M ↦
       (G.compTime (φ := fun τ ↦ r.1.2 + r.1.1 * τ)

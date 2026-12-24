@@ -7,39 +7,48 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.SymmetricPower.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The elementary symmetric chart of `Sym ℂ n` is a biholomorphism onto `ℂⁿ`
+# The elementary symmetric chart of $`\operatorname{Sym} \mathbb{C} n` is a biholomorphism onto
+$`\mathbb{C}^n`
 
-The `n`-th symmetric power of the plane carries two descriptions as a complex manifold.
+The $`n`-th symmetric power of the plane carries two descriptions as a complex manifold.
 
-* **Local charts.** As the symmetric power of a complex curve, `Sym ℂ n` carries the
-  elementary-symmetric charted structure `TauCeti.symChartedSpace`: near an unordered tuple it is
-  charted by the elementary symmetric functions of the points lying in disjoint coordinate patches
-  around its distinct points, one patch at a time. Its transitions are analytic
-  (`TauCeti.isManifold_symChartedSpace`).
-* **One global chart.** The coefficients of the monic polynomial `∏_{a ∈ s} (X - a)` identify
-  `Sym ℂ n` with `ℂⁿ` as a topological space (`Sym.coeffHomeomorph`), collisions of points
-  included: this is the fundamental theorem of algebra together with the continuity of roots.
+* *Local charts.* As the symmetric power of a complex curve, $`\operatorname{Sym} \mathbb{C} n`
+  carries the elementary-symmetric charted structure {name}`TauCeti.symChartedSpace`: near an
+  unordered tuple it is charted by the elementary symmetric functions of the points lying in
+  disjoint coordinate patches around its distinct points, one patch at a time. Its transitions are
+  analytic ({name}`TauCeti.isManifold_symChartedSpace`).
+* *One global chart.* The coefficients of the monic polynomial $`\prod_{a \in s} (X - a)` identify
+  $`\operatorname{Sym} \mathbb{C} n` with $`\mathbb{C}^n` as a topological space
+  ({name}`Sym.coeffHomeomorph`), collisions of points included: this is the fundamental theorem of
+  algebra together with the continuity of roots.
 
 This file shows that the two agree. The global chart is the explicit elementary-symmetric chart
-built from a single coordinate patch, the whole plane with its identity chart, so it belongs to
-the maximal analytic atlas of `TauCeti.symChartedSpace`
-(`Sym.coeffHomeomorph_mem_maximalAtlas`). Since its source and target are everything, it is a
-biholomorphism `Sym ℂ n ≃ ℂⁿ` (`Sym.coeffDiffeomorph`), and in particular a diffeomorphism of the
-underlying real manifolds. So a map into or out of `Sym ℂ n` is holomorphic, or smooth, exactly
-when its composite with the coefficient map is; the symmetric product of `n` points of the plane,
-as a complex manifold, is affine `n`-space.
+built from a single coordinate patch, the whole plane with its identity chart, so it belongs to the
+maximal analytic atlas of {name}`TauCeti.symChartedSpace`
+({forward}`Sym.coeffHomeomorph_mem_maximalAtlas`). Since its source and target are everything, it is
+a biholomorphism $`\operatorname{Sym} \mathbb{C} n \simeq \mathbb{C}^n`
+({forward}`Sym.coeffDiffeomorph`), and in particular a diffeomorphism of the underlying real
+manifolds. So a map into or out of $`\operatorname{Sym} \mathbb{C} n` is holomorphic, or smooth,
+exactly when its composite with the coefficient map is; the symmetric product of $`n` points of the
+plane, as a complex manifold, is affine $`n`-space.
 
 ## Main results
 
-* `Sym.coeffHomeomorph_mem_maximalAtlas`: the elementary symmetric chart belongs to the maximal
-  analytic atlas of `Sym ℂ n`.
-* `Sym.coeffDiffeomorph`: the elementary symmetric chart as a biholomorphism `Sym ℂ n ≃ ℂⁿ`.
-* `Sym.mdifferentiableOn_iff_differentiableOn_coeffEquiv`: a map into `Sym ℂ n` is holomorphic
-  exactly when its elementary symmetric coordinates are.
-* `Sym.differentiableOn_eval_toMonic`: along a holomorphic map into `Sym ℂ n`, the monic
-  polynomial of the tuple, evaluated at a fixed point, is holomorphic.
+* {forward}`Sym.coeffHomeomorph_mem_maximalAtlas`: the elementary symmetric chart belongs to the
+  maximal analytic atlas of $`\operatorname{Sym} \mathbb{C} n`.
+* {forward}`Sym.coeffDiffeomorph`: the elementary symmetric chart as a biholomorphism
+  $`\operatorname{Sym} \mathbb{C} n \simeq \mathbb{C}^n`.
+* {forward}`Sym.mdifferentiableOn_iff_differentiableOn_coeffEquiv`: a map into
+  $`\operatorname{Sym} \mathbb{C} n` is holomorphic exactly when its elementary symmetric
+  coordinates are.
+* {forward}`Sym.differentiableOn_eval_toMonic`: along a holomorphic map into
+  $`\operatorname{Sym} \mathbb{C} n`, the monic polynomial of the tuple, evaluated at a fixed point,
+  is holomorphic.
 
 ## References
 
@@ -56,18 +65,18 @@ namespace Sym
 
 variable (n : ℕ)
 
-/-- Every unordered tuple of points of `ℂ` is the concatenation of the single unordered tuple of
-points of the whole plane that it defines. -/
+/-- Every unordered tuple of points of $`\mathbb{C}` is the concatenation of the single unordered
+tuple of points of the whole plane that it defines. -/
 private theorem sumSubtype_univ_map_mk (s : Sym ℂ n) :
     sumSubtype (fun _ : Unit ↦ (Set.univ : Set ℂ)) (fun _ ↦ n) (by simp)
       (fun _ ↦ s.map fun z ↦ ⟨z, Set.mem_univ z⟩) = s := by
   ext1
   simp [Multiset.map_map]
 
-/-- **The elementary symmetric chart belongs to the maximal analytic atlas of `Sym ℂ n`.** The
-coefficient chart `Sym.coeffHomeomorph`, sending an unordered tuple `s` to the lower coefficients
-of `∏_{a ∈ s} (X - a)`, is the explicit elementary-symmetric chart of a single coordinate patch,
-the whole plane with its identity chart. -/
+/-- *The elementary symmetric chart belongs to the maximal analytic atlas of {lean}`Sym ℂ n`.* The
+coefficient chart {name}`Sym.coeffHomeomorph`, sending an unordered tuple $`s` to the lower
+coefficients of $`\prod_{a \in s} (X - a)`, is the explicit elementary-symmetric chart of a single
+coordinate patch, the whole plane with its identity chart. -/
 theorem coeffHomeomorph_mem_maximalAtlas :
     letI := symChartedSpace (K := ℂ) (α := ℂ) (n := n)
     (coeffHomeomorph ℂ n).toOpenPartialHomeomorph ∈
@@ -90,10 +99,11 @@ theorem coeffHomeomorph_mem_maximalAtlas :
     ext j
     simp [Sym.map_map]
 
-/-- **The symmetric product of `n` points of the plane is biholomorphic to `ℂⁿ`.** The elementary
-symmetric chart `Sym.coeffHomeomorph`, sending an unordered tuple `s` to the lower coefficients of
-`∏_{a ∈ s} (X - a)`, is a biholomorphism from `Sym ℂ n`, with its elementary-symmetric charted
-structure `TauCeti.symChartedSpace`, onto `ℂⁿ`. Collisions of points are included. -/
+/-- *The symmetric product of {lean}`n` points of the plane is biholomorphic to $`\mathbb{C}^n`.*
+The elementary symmetric chart {name}`Sym.coeffHomeomorph`, sending an unordered tuple $`s` to the
+lower coefficients of $`\prod_{a \in s} (X - a)`, is a biholomorphism from {lean}`Sym ℂ n`, with its
+elementary-symmetric charted structure {name}`TauCeti.symChartedSpace`, onto $`\mathbb{C}^n`.
+Collisions of points are included. -/
 noncomputable def coeffDiffeomorph :
     letI := symChartedSpace (K := ℂ) (α := ℂ) (n := n)
     Sym ℂ n ≃ₘ^ω⟮𝓘(ℂ, Fin n → ℂ), 𝓘(ℂ, Fin n → ℂ)⟯ (Fin n → ℂ) :=
@@ -107,21 +117,23 @@ noncomputable def coeffDiffeomorph :
       rw [← contMDiffOn_univ]
       simpa using contMDiffOn_symm_of_mem_maximalAtlas (coeffHomeomorph_mem_maximalAtlas n) }
 
-/-- The biholomorphism `Sym.coeffDiffeomorph` is the elementary symmetric chart. -/
+/-- The biholomorphism {name}`Sym.coeffDiffeomorph` is the elementary symmetric chart. -/
 @[simp]
 theorem coeffDiffeomorph_apply (s : Sym ℂ n) :
     letI := symChartedSpace (K := ℂ) (α := ℂ) (n := n)
     coeffDiffeomorph n s = coeffEquiv ℂ n s :=
   coeffHomeomorph_apply ℂ n s
 
-/-- The inverse of `Sym.coeffDiffeomorph` sends coefficients to the unordered tuple of roots. -/
+/-- The inverse of {name}`Sym.coeffDiffeomorph` sends coefficients to the unordered tuple of roots.
+-/
 @[simp]
 theorem coeffDiffeomorph_symm_apply (c : Fin n → ℂ) :
     letI := symChartedSpace (K := ℂ) (α := ℂ) (n := n)
     (coeffDiffeomorph n).symm c = (coeffEquiv ℂ n).symm c :=
   coeffHomeomorph_symm_apply ℂ n c
 
-/-- The underlying homeomorphism of `Sym.coeffDiffeomorph` is the elementary symmetric chart. -/
+/-- The underlying homeomorphism of {name}`Sym.coeffDiffeomorph` is the elementary symmetric chart.
+-/
 @[simp]
 theorem coeffDiffeomorph_toHomeomorph :
     letI := symChartedSpace (K := ℂ) (α := ℂ) (n := n)
@@ -130,10 +142,11 @@ theorem coeffDiffeomorph_toHomeomorph :
 
 variable {n}
 
-/-- **A map into `Sym ℂ n` is holomorphic exactly when its elementary symmetric coordinates are.**
-A map `f` from a complex normed space to `Sym ℂ n`, with its elementary-symmetric charted structure
-`TauCeti.symChartedSpace`, is complex differentiable on a set `s` exactly when the lower
-coefficients `Sym.coeffEquiv ℂ n (f z)` of the monic polynomials `∏_{a ∈ f z} (X - a)` are. -/
+/-- *A map into {lean}`Sym ℂ n` is holomorphic exactly when its elementary symmetric coordinates
+are.* A map {lean}`f` from a complex normed space to {lean}`Sym ℂ n`, with its elementary-symmetric
+charted structure {name}`TauCeti.symChartedSpace`, is complex differentiable on a set {lean}`s`
+exactly when the lower coefficients {lean}`fun z ↦ Sym.coeffEquiv ℂ n (f z)` of the monic
+polynomials $`\prod_{a \in f z} (X - a)` are. -/
 theorem mdifferentiableOn_iff_differentiableOn_coeffEquiv {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : E → Sym ℂ n} {s : Set E} :
     letI := symChartedSpace (K := ℂ) (α := ℂ) (n := n)
@@ -148,10 +161,10 @@ theorem mdifferentiableOn_iff_differentiableOn_coeffEquiv {E : Type*} [NormedAdd
   · simpa [Function.comp_def] using
       ((coeffDiffeomorph n).symm.contMDiff.mdifferentiable (by simp)).comp_mdifferentiableOn hf
 
-/-- Along a map `f` into `Sym ℂ n`, holomorphic on `s` for the elementary-symmetric charted
-structure `TauCeti.symChartedSpace`, the monic polynomial `∏_{a ∈ f z} (X - a)` evaluated at a
-fixed point `q` is holomorphic on `s`: its coefficients are the coordinates
-`Sym.coeffEquiv ℂ n (f z)`. -/
+/-- Along a map {lean}`f` into {lean}`Sym ℂ n`, holomorphic on {lean}`s` for the
+elementary-symmetric charted structure {name}`TauCeti.symChartedSpace`, the monic polynomial
+$`\prod_{a \in f z} (X - a)` evaluated at a fixed point {lean}`q` is holomorphic on {lean}`s`: its
+coefficients are the coordinates {lean}`fun z ↦ Sym.coeffEquiv ℂ n (f z)`. -/
 theorem differentiableOn_eval_toMonic {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : E → Sym ℂ n} {s : Set E}
     (hf : letI := symChartedSpace (K := ℂ) (α := ℂ) (n := n)

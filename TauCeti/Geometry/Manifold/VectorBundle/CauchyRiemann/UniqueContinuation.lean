@@ -10,38 +10,42 @@ import TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation.VariableStructu
 import TauCeti.Analysis.Normed.Operator.ComplexLinearPart
 import TauCeti.Topology.Connected.Basic
 import Mathlib.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique continuation for real Cauchy–Riemann operators on a Riemann surface
 
-Let `M` be a compact connected complex curve, `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, and `D` a real Cauchy–Riemann
-operator on `V` with continuous coefficients. A `C¹` section `s` with `D s = 0` that vanishes on a
-nonempty open set vanishes identically
-(`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_eqOn_zero`), and so does one whose reading in a
-chart of a finite bundle atlas `A` of `V` vanishes to infinite order at a point
-(`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_forall_isBigO`).
+Let $`M` be a compact connected complex curve, $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, and $`D` a real Cauchy–Riemann
+operator on $`V` with continuous coefficients. A $`C^1` section $`s` with $`D s = 0` that vanishes
+on a nonempty open set vanishes identically
+({forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_eqOn_zero`), and so does one whose reading
+in a chart of a finite bundle atlas $`A` of $`V` vanishes to infinite order at a point
+({forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_forall_isBigO`).
 
-In chart `i`, the reading `u` of `s` solves `∂ₛu + i ∂ₜu + 2 Zᵢ(u)(1) = 0`, where `Zᵢ` is the
-continuous zeroth-order term of `D` in chart `i`
-(`TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder`).
-This is a linear Cauchy–Riemann equation for the constant complex structure `i` on `F`, so by
-the Carleman similarity principle `u` vanishes on every disc in the chart image on which it vanishes
-near one point (`TauCeti.eqOn_zero_of_contDiffOn_of_eqOn_zero_of_complexStructure`) or to infinite
-order at one point (`TauCeti.eqOn_zero_of_contDiffOn_of_forall_isBigO_of_complexStructure`).
-Hence the set of points near which `s` vanishes is open and closed in `M`
-(`TauCeti.eq_zero_of_eventually_eq_zero_of_forall_mem_nhds`).
+In chart $`i`, the reading $`u` of $`s` solves $`\partial_s u + i\, \partial_t u + 2 Z_i(u)(1) = 0`,
+where $`Z_i` is the continuous zeroth-order term of $`D` in chart $`i`
+({name}`TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder`).
+This is a linear Cauchy–Riemann equation for the constant complex structure $`i` on $`F`, so by the
+Carleman similarity principle $`u` vanishes on every disc in the chart image on which it vanishes
+near one point ({name}`TauCeti.eqOn_zero_of_contDiffOn_of_eqOn_zero_of_complexStructure`) or to
+infinite order at one point
+({name}`TauCeti.eqOn_zero_of_contDiffOn_of_forall_isBigO_of_complexStructure`). Hence the set of
+points near which $`s` vanishes is open and closed in $`M`
+({name}`TauCeti.eq_zero_of_eventually_eq_zero_of_forall_mem_nhds`).
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_eqOn_zero`: unique continuation from a nonempty
-  open set.
-* `TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_forall_isBigO`: unique continuation from a zero
-  of infinite order in a chart.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_eqOn_zero`: unique continuation from a
+  nonempty open set.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_forall_isBigO`: unique continuation from
+  a zero of infinite order in a chart.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 2.3.5 (the similarity principle) and Theorem C.1.10 (iii).
 -/
 
@@ -72,7 +76,7 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ℂ M] [IsMa
   (hDs : ContMDiffCovariantDerivativeOn F 0 D univ)
   {s : Π x, V x} (hs : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, F)) 1 (T% s)) (hs0 : D s = 0)
 
-/-- The coefficient `2 Zᵢ(z)(·)(1)` of the equation of a reading in chart `i`. -/
+/-- The coefficient $`2 Z_i(z)(\cdot)(1)` of the equation of a reading in chart {lean}`i`. -/
 private def coeff (i : Fin A.n) (z : ℂ) : F →L[ℝ] F :=
   ((2 : ℝ) • ContinuousLinearMap.compL ℝ F (ℂ →L[ℝ] F) F (ContinuousLinearMap.apply ℝ F 1))
     (A.chartZeroOrder D i z)
@@ -84,9 +88,10 @@ private theorem coeff_apply (i : Fin A.n) (z : ℂ) (v : F) :
   rfl
 
 include hD hDs hs hs0 in
-/-- **The equation in a chart.** On the image of chart `i`, the reading `u` of a `C¹` section in
-the kernel of `D` is `C¹` and solves `∂ₛu + i ∂ₜu + 2 Zᵢ(u)(1) = 0`, with a continuous, hence
-measurable and locally bounded, coefficient. -/
+/-- *The equation in a chart.* On the image of chart {lean}`i`, the reading $`u` of a $`C^1` section
+in the kernel of {lean}`D` is $`C^1` and solves
+$`\partial_s u + i\, \partial_t u + 2 Z_i(u)(1) = 0`, with a continuous, hence measurable and
+locally bounded, coefficient. -/
 private theorem coord_equation (i : Fin A.n) :
     ContDiffOn ℝ 1 (A.coord i s) (A.image i) ∧
       MeasureTheory.AEStronglyMeasurable (coeff A (D := D) i)
@@ -125,8 +130,8 @@ omit [T2Space M] [IsManifold 𝓘(ℂ) ∞ M] [NormedSpace ℂ F] [IsScalarTower
   [FiniteDimensional ℝ F] [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)] [VectorBundle ℂ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] [∀ x, Module ℂ (V x)] in
-/-- If the reading of `s` in chart `i` vanishes on a disc, then `s` vanishes at the points of `M`
-read in chart `i` inside the disc. -/
+/-- If the reading of {lean}`s` in chart {lean}`i` vanishes on a disc, then {lean}`s` vanishes at
+the points of {lean}`M` read in chart {lean}`i` inside the disc. -/
 private theorem eq_zero_of_coord_eq_zero {i : Fin A.n} {y : ℂ} {r : ℝ}
     (hu : EqOn (A.coord i s) 0 (ball y r)) :
     ∀ x ∈ A.dom i ∩ A.chart i ⁻¹' ball y r, s x = 0 := by
@@ -136,8 +141,9 @@ private theorem eq_zero_of_coord_eq_zero {i : Fin A.n} {y : ℂ} {r : ℝ}
   rwa [(A.chart i).left_inv (A.dom_subset_chart_source i hx)] at h
 
 include hD hDs hs hs0 in
-/-- If the reading of `s` in chart `i` vanishes near one point of a disc in the chart image, then
-`s` vanishes on the points of `M` read in chart `i` inside the disc. -/
+/-- If the reading of {lean}`s` in chart {lean}`i` vanishes near one point of a disc in the chart
+image, then {lean}`s` vanishes on the points of {lean}`M` read in chart {lean}`i` inside the disc.
+-/
 private theorem eqOn_zero_of_eventually_coord_eq_zero {i : Fin A.n} {y : ℂ} {r : ℝ}
     (hr : ball y r ⊆ A.image i) {z₀ : ℂ} (hz₀ : z₀ ∈ ball y r)
     (h₀ : ∀ᶠ z in 𝓝 z₀, A.coord i s z = 0) :
@@ -151,7 +157,7 @@ private theorem eqOn_zero_of_eventually_coord_eq_zero {i : Fin A.n} {y : ℂ} {r
     (hto.inter isOpen_ball) ⟨z₀, hzt, hz₀⟩ inter_subset_right fun z hz ↦ hts z hz.1)
 
 include hD hDs hs hs0 in
-/-- **Unique continuation.** On a compact connected complex curve, a `C¹` section of a smooth
+/-- *Unique continuation.* On a compact connected complex curve, a $`C^1` section of a smooth
 complex vector bundle with finite-dimensional fibre, in the kernel of a real Cauchy–Riemann
 operator with continuous coefficients, that vanishes on a nonempty open set vanishes identically. -/
 theorem IsRealCauchyRiemannOperator.eq_zero_of_eqOn_zero [CompactSpace M] [ConnectedSpace M]
@@ -181,10 +187,10 @@ theorem IsRealCauchyRiemannOperator.eq_zero_of_eqOn_zero [CompactSpace M] [Conne
   exact eqOn_zero_of_eventually_coord_eq_zero A hD hDs hs hs0 hri hx'N.2 h₀
 
 include hD hDs hs hs0 in
-/-- **Unique continuation from a zero of infinite order.** On a compact connected complex curve with
-a finite bundle atlas `A` of a smooth complex vector bundle `V`, a `C¹` section in the kernel of a
-real Cauchy–Riemann operator with continuous coefficients, whose reading in a chart of `A`
-vanishes to infinite order at a point of the chart domain, vanishes identically. -/
+/-- *Unique continuation from a zero of infinite order.* On a compact connected complex curve with a
+finite bundle atlas {lean}`A` of a smooth complex vector bundle {lean}`V`, a $`C^1` section in the
+kernel of a real Cauchy–Riemann operator with continuous coefficients, whose reading in a chart of
+{lean}`A` vanishes to infinite order at a point of the chart domain, vanishes identically. -/
 theorem IsRealCauchyRiemannOperator.eq_zero_of_forall_isBigO [ConnectedSpace M] {i : Fin A.n}
     {x₀ : M} (hx₀ : x₀ ∈ A.dom i)
     (h₀ : ∀ n : ℕ, A.coord i s =O[𝓝 (A.chart i x₀)] fun z ↦ (z - A.chart i x₀) ^ n) :

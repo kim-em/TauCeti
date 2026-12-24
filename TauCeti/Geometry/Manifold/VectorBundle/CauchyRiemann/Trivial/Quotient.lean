@@ -8,14 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.Algebra.Quotient
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
 import TauCeti.Geometry.Manifold.Algebra.Quotient.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `∂bar` on functions over a quotient `ℂ ⧸ Λ`
+# $`\partial\operatorname{bar}` on functions over a quotient $`\mathbb{C} / \Lambda`
 
-Let `Λ` be a discrete subgroup of `ℂ`, so that `ℂ ⧸ Λ` is a complex manifold whose tangent spaces
-are all `ℂ`. For a function `σ` on `ℂ ⧸ Λ`, `∂bar σ` at the class of `z` is the conjugate
-Wirtinger derivative of its lift `σ ∘ (↑)` at `z`
-(`TauCeti.SmoothAlmostComplexStructure.dbarFunction_ofComplexManifold_quotientMk_apply`).
+Let $`\Lambda` be a discrete subgroup of $`\mathbb{C}`, so that $`\mathbb{C} / \Lambda` is a complex
+manifold whose tangent spaces are all $`\mathbb{C}`. For a function $`\sigma` on
+$`\mathbb{C} / \Lambda`, $`\partial\operatorname{bar}(\sigma)` at the class of $`z` is the conjugate
+Wirtinger derivative of its lift $`\sigma` composed with the quotient map
+$`\mathbb{C} \to \mathbb{C} / \Lambda` at $`z`
+({forward}`TauCeti.SmoothAlmostComplexStructure.dbarFunction_ofComplexManifold_quotientMk_apply`).
 -/
 
 public section
@@ -26,8 +31,8 @@ namespace TauCeti
 
 variable {Λ : AddSubgroup ℂ} [DiscreteTopology Λ]
 
-/-- `∂bar` of a function on `ℂ ⧸ Λ`, at the class of `z`, is the conjugate Wirtinger derivative
-of its lift to `ℂ` at `z`. -/
+/-- $`\partial\operatorname{bar}` of a function on $`\mathbb{C} / \Lambda`, at the class of
+{lean}`z`, is the conjugate Wirtinger derivative of its lift to $`\mathbb{C}` at {lean}`z`. -/
 theorem SmoothAlmostComplexStructure.dbarFunction_ofComplexManifold_quotientMk_apply
     (σ : ℂ ⧸ Λ → ℂ) (z v : ℂ) :
     (ofComplexManifold ℂ (ℂ ⧸ Λ)).dbarFunction σ z v =

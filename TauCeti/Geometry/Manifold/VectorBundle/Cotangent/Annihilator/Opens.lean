@@ -11,84 +11,96 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Opens
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricting the annihilator bundle `D⁰` to an open subset
+# Restricting the annihilator bundle $`D^0` to an open subset
 
-Let `D` be a smooth (`C^∞`) distribution of rank `k` on a manifold `M` of dimension `k + r`, and
-let `U` be an open subset of `M`, with inclusion `ι : U → M`. The restriction of `D` to `U` is its
-pullback `D|_U : x ↦ (dι_x)⁻¹ (D x)`, a smooth distribution of the same rank
-(`TauCeti.IsContMDiffDistribution.comap_mfderiv_subtypeVal`), so it has its own annihilator bundle
-`(D|_U)⁰ ⊆ T*U` (`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`). As `dι_x` identifies
-`T_x U` with `T_x M`, composing with its inverse identifies each annihilator `(D|_U)⁰_x` with
-`D⁰_x` (`TauCeti.CotangentBundle.annihilatorOpensEquiv`). This file shows that these
-identifications match the smooth structures: `(D|_U)⁰` is the part of `D⁰` over `U`.
+Let $`D` be a smooth ($`C^{\infty}`) distribution of rank $`k` on a manifold $`M` of dimension
+$`k + r`, and let $`U` be an open subset of $`M`, with inclusion $`\iota : U \to M`. The restriction
+of $`D` to $`U` is its pullback $`D|_U : x \mapsto (d\iota_x)^{-1}(D(x))`, a smooth distribution of
+the same rank ({name}`TauCeti.IsContMDiffDistribution.comap_mfderiv_subtypeVal`), so it has its own
+annihilator bundle $`(D|_U)^0 \subseteq T\cdot U`
+({name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`). As $`d\iota_x` identifies $`T_x U`
+with $`T_x M`, composing with its inverse identifies each annihilator $`(D|_U)^0_x` with $`D^0_x`
+({forward}`TauCeti.CotangentBundle.annihilatorOpensEquiv`). This file shows that these
+identifications match the smooth structures: $`(D|_U)^0` is the part of $`D^0` over $`U`.
 
-The fibrewise identifications form a smooth diffeomorphism from `(D|_U)⁰` onto the open subset
-`TauCeti.CotangentBundle.annihilatorOpens` of `D⁰` lying over `U`
-(`TauCeti.IsContMDiffDistribution.annihilatorOpensDiffeomorph`). Read in the cotangent bundles,
-it is the canonical inclusion `T*U → T*M` of covectors of an open subset
-(`TauCeti.CotangentBundle.openInclusion`): the square formed by the two annihilator inclusions
-commutes (`TauCeti.IsContMDiffDistribution.annihilatorInclusion_annihilatorOpensDiffeomorph`).
+The fibrewise identifications form a smooth diffeomorphism from $`(D|_U)^0` onto the open subset
+{forward}`TauCeti.CotangentBundle.annihilatorOpens` of $`D^0` lying over $`U`
+({forward}`TauCeti.IsContMDiffDistribution.annihilatorOpensDiffeomorph`). Read in the cotangent
+bundles, it is the canonical inclusion $`T\cdot U \to T\cdot M` of covectors of an open subset
+({name}`TauCeti.CotangentBundle.openInclusion`): the square formed by the two annihilator inclusions
+commutes
+({forward}`TauCeti.IsContMDiffDistribution.annihilatorInclusion_annihilatorOpensDiffeomorph`).
 Smoothness in both directions follows, because the annihilator inclusions are smooth embeddings
-(`TauCeti.IsContMDiffDistribution.isSmoothEmbedding_annihilatorInclusion`) and a map into `T*U` is
-smooth exactly when it is after the inclusion into `T*M`
-(`TauCeti.CotangentBundle.contMDiffAt_openInclusion_iff`). The inverse of each fibrewise
-identification is the pullback of annihilating covectors along the inclusion of `U`
-(`IsLocalDiffeomorphAt.annihilatorPullback`).
+({name}`TauCeti.IsContMDiffDistribution.isSmoothEmbedding_annihilatorInclusion`) and a map into
+$`T\cdot U` is smooth exactly when it is after the inclusion into $`T\cdot M`
+({name}`TauCeti.CotangentBundle.contMDiffAt_openInclusion_iff`). The inverse of each fibrewise
+identification is the pullback of annihilating covectors along the inclusion of $`U`
+({name}`IsLocalDiffeomorphAt.annihilatorPullback`).
 
 The identification intertwines the lifts of diffeomorphisms to annihilators
-(`Diffeomorph.annihilatorMap`, `Diffeomorph.annihilatorLift`): if a diffeomorphism `Φ : M → N`
-carrying `D` onto `D'` restricts to a diffeomorphism `Ψ` from `U` onto an open subset `U'` of `N`,
-then the lift of `Ψ` to `(D|_U)⁰ → (D'|_U')⁰` is the restriction of the lift of `Φ` to
-`D⁰ → D'⁰` (`Diffeomorph.annihilatorMap_mk_annihilatorOpensEquiv`, and for the smooth bundle
-isomorphisms `TauCeti.IsContMDiffDistribution.coe_annihilatorOpensDiffeomorph_annihilatorLift`).
+({name}`Diffeomorph.annihilatorMap`, {name}`Diffeomorph.annihilatorLift`): if a diffeomorphism
+$`\Phi : M \to N` carrying $`D` onto $`D'` restricts to a diffeomorphism $`\Psi` from $`U` onto an
+open subset $`U'` of $`N`, then the lift of $`\Psi` to $`(D|_U)^0 \to (D'|_U')^0` is the restriction
+of the lift of $`\Phi` to $`D^0 \to D'^0`
+({forward}`Diffeomorph.annihilatorMap_mk_annihilatorOpensEquiv`, and for the smooth bundle
+isomorphisms
+{forward}`TauCeti.IsContMDiffDistribution.coe_annihilatorOpensDiffeomorph_annihilatorLift`).
 
-A diffeomorphism `Ψ` from `U` onto an open subset `U'` of `N` whose differential carries `D` onto
-`D'` need not be the restriction of a diffeomorphism of the ambient manifolds; local charts are the
-typical example. Its lift `(x, p) ↦ (Ψ x, p ∘ (dΨ_x)⁻¹)` is a smooth diffeomorphism from the part
-of `D⁰` over `U` onto the part of `D'⁰` over `U'` (`Diffeomorph.annihilatorOpensLift`): the lift
-`Diffeomorph.annihilatorLift` of `Ψ` to the annihilator bundles of the restrictions, read through
-the identifications above. It covers `Ψ` (`Diffeomorph.proj_annihilatorOpensLift`), preserves the
-pairing of covectors with tangent vectors (`Diffeomorph.annihilatorOpensLift_snd_apply_mfderiv`),
-is functorial (`Diffeomorph.annihilatorOpensLift_refl`, `Diffeomorph.annihilatorOpensLift_symm`,
-`Diffeomorph.annihilatorOpensLift_trans`), and for the restriction of a diffeomorphism `Φ` of the
-ambient manifolds it is the restriction of the lift of `Φ`
-(`Diffeomorph.coe_annihilatorOpensLift_apply_of_comp_eq`).
+A diffeomorphism $`\Psi` from $`U` onto an open subset $`U'` of $`N` whose differential carries $`D`
+onto $`D'` need not be the restriction of a diffeomorphism of the ambient manifolds; local charts
+are the typical example. Its lift $`(x, p) \mapsto (\Psi(x), p \circ (d\Psi_x)^{-1})` is a smooth
+diffeomorphism from the part of $`D^0` over $`U` onto the part of $`D'^0` over $`U'`
+({forward}`Diffeomorph.annihilatorOpensLift`): the lift {name}`Diffeomorph.annihilatorLift` of
+$`\Psi` to the annihilator bundles of the restrictions, read through the identifications above. It
+covers $`\Psi` ({forward}`Diffeomorph.proj_annihilatorOpensLift`), preserves the pairing of
+covectors with tangent vectors ({forward}`Diffeomorph.annihilatorOpensLift_snd_apply_mfderiv`), is
+functorial ({forward}`Diffeomorph.annihilatorOpensLift_refl`,
+{forward}`Diffeomorph.annihilatorOpensLift_symm`,
+{forward}`Diffeomorph.annihilatorOpensLift_trans`), and for the restriction of a diffeomorphism
+$`\Phi` of the ambient manifolds it is the restriction of the lift of $`\Phi`
+({forward}`Diffeomorph.coe_annihilatorOpensLift_apply_of_comp_eq`).
 
-For a contact structure `ξ` the annihilator bundle is the annihilator line `ξ⁰`, whose complement
-of the zero section is the symplectization of `ξ`; so the annihilator line of the restriction of
-`ξ` to an open subset is the restriction of the annihilator line. The companion statement for the
-quotient bundle `TM ⧸ D` is `TauCeti.IsContMDiffDistribution.quotientOpensDiffeomorph`.
+For a contact structure $`\xi` the annihilator bundle is the annihilator line $`\xi^0`, whose
+complement of the zero section is the symplectization of $`\xi`; so the annihilator line of the
+restriction of $`\xi` to an open subset is the restriction of the annihilator line. The companion
+statement for the quotient bundle $`TM / D` is
+{name (scope := "TauCeti.Geometry.Manifold.Distribution.Quotient.Opens")}`TauCeti.IsContMDiffDistribution.quotientOpensDiffeomorph`.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.annihilatorOpensEquiv D x`: the identification
-  `(D|_U)⁰_x ≃ D⁰_x`, `p ↦ p ∘ (dι_x)⁻¹`.
-* `TauCeti.CotangentBundle.annihilatorOpens D P U`: the part of the annihilator bundle `D⁰` over
-  `U`, as an open subset of its total space.
-* `TauCeti.IsContMDiffDistribution.annihilatorOpensDiffeomorph`: the smooth diffeomorphism from
-  `(D|_U)⁰` onto the part of `D⁰` over `U`.
-* `Diffeomorph.annihilatorOpensLift`: the lift of a diffeomorphism between open subsets carrying
-  `D` onto `D'`, from the part of `D⁰` over `U` onto the part of `D'⁰` over `U'`.
+* {forward}`TauCeti.CotangentBundle.annihilatorOpensEquiv` applied to $`D` and $`x`: the
+  identification $`(D|_U)^0_x \simeq D^0_x`, $`p \mapsto p \circ (d\iota_x)^{-1}`.
+* {forward}`TauCeti.CotangentBundle.annihilatorOpens` applied to $`D`, $`P` and $`U`: the part of
+  the annihilator bundle $`D^0` over $`U`, as an open subset of its total space.
+* {forward}`TauCeti.IsContMDiffDistribution.annihilatorOpensDiffeomorph`: the smooth diffeomorphism
+  from $`(D|_U)^0` onto the part of $`D^0` over $`U`.
+* {forward}`Diffeomorph.annihilatorOpensLift`: the lift of a diffeomorphism between open subsets
+  carrying $`D` onto $`D'`, from the part of $`D^0` over $`U` onto the part of $`D'^0` over $`U'`.
 
 ## Main results
 
-* `TauCeti.IsContMDiffDistribution.annihilatorInclusion_annihilatorOpensDiffeomorph`: in the
-  cotangent bundles, the diffeomorphism is the canonical inclusion `T*U → T*M`.
-* `Diffeomorph.annihilatorMap_mk_annihilatorOpensEquiv`,
-  `TauCeti.IsContMDiffDistribution.coe_annihilatorOpensDiffeomorph_annihilatorLift`: restriction to
-  open subsets commutes with the lifts of diffeomorphisms to annihilators.
-* `Diffeomorph.annihilatorOpensLift_snd_apply_mfderiv`, `Diffeomorph.annihilatorOpensLift_trans`,
-  `Diffeomorph.annihilatorOpensLift_symm`: the lift of a diffeomorphism between open subsets
-  preserves the pairing with tangent vectors and is compatible with composition and inverses.
+* {forward}`TauCeti.IsContMDiffDistribution.annihilatorInclusion_annihilatorOpensDiffeomorph`: in
+  the cotangent bundles, the diffeomorphism is the canonical inclusion $`T\cdot U \to T\cdot M`.
+* {forward}`Diffeomorph.annihilatorMap_mk_annihilatorOpensEquiv`,
+  {forward}`TauCeti.IsContMDiffDistribution.coe_annihilatorOpensDiffeomorph_annihilatorLift`:
+  restriction to open subsets commutes with the lifts of diffeomorphisms to annihilators.
+* {forward}`Diffeomorph.annihilatorOpensLift_snd_apply_mfderiv`,
+  {forward}`Diffeomorph.annihilatorOpensLift_trans`,
+  {forward}`Diffeomorph.annihilatorOpensLift_symm`: the lift of a diffeomorphism between open
+  subsets preserves the pairing with tangent vectors and is compatible with composition and
+  inverses.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 10
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 10
   (restrictions of vector bundles), Chapter 11 (covectors) and Chapter 19 (annihilators of
   distributions).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008, Section 1.1
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Section 1.1
   (the annihilator line of a contact structure).
 -/
 
@@ -114,19 +126,20 @@ section Fibre
 
 variable (D : Π x : M, Submodule 𝕜 (TangentSpace I x)) {U : Opens M}
 
-/-- **The annihilators of a restriction.** At a point `x` of an open subset `U` of `M`, composing
-with the inverse of the differential of the inclusion `ι : U → M`, which identifies `T_x U` with
-`T_x M`, sends a covector annihilating the restriction `(dι_x)⁻¹ (D x)` of `D` to `U` to a covector
-annihilating `D x`. It is the inverse of the pullback of annihilating covectors along `ι`
-(`IsLocalDiffeomorphAt.annihilatorPullback`), which composes with `dι_x`. -/
+/-- *The annihilators of a restriction.* At a point {lean}`x` of an open subset {lean}`U` of
+{lean}`M`, composing with the inverse of the differential of the inclusion $`\iota : U \to M`, which
+identifies $`T_x U` with $`T_x M`, sends a covector annihilating the restriction
+$`(d\iota_x)^{-1}(D(x))` of {lean}`D` to {lean}`U` to a covector annihilating {lean}`D x`. It is the
+inverse of the pullback of annihilating covectors along $`\iota`
+({name}`IsLocalDiffeomorphAt.annihilatorPullback`), which composes with $`d\iota_x`. -/
 def annihilatorOpensEquiv (x : U) :
     annihilatorSpace I (fun y : U ↦ (D y).comap (mfderiv I I (Subtype.val : U → M) y).toLinearMap)
       x ≃ₗ[𝕜] annihilatorSpace I D (x : M) :=
   ((isLocalDiffeomorph_subtype_val (n := 1) x).annihilatorPullback one_ne_zero
     (D := fun y : U ↦ (D y).comap (mfderiv I I (Subtype.val : U → M) y).toLinearMap) rfl).symm
 
-/-- The covector of `D⁰_x` given by `p ∈ (D|_U)⁰_x` is `p` composed with the inverse of the
-identification `T_x U ≃ T_x M`. -/
+/-- The covector of $`D^0_x` given by $`p \in (D|_U)^0_x` is {lean}`p` composed with the inverse of
+the identification $`T_x U \simeq T_x M`. -/
 theorem coe_annihilatorOpensEquiv_apply (x : U)
     (p : annihilatorSpace I
       (fun y : U ↦ (D y).comap (mfderiv I I (Subtype.val : U → M) y).toLinearMap) x) :
@@ -143,15 +156,15 @@ theorem coe_annihilatorOpensEquiv_apply (x : U)
     ((Manifold.mfderiv_subtype_val_apply x _).trans
       (Manifold.tangentSpaceOpenEquiv_symm_apply x w)).symm
 
-/-- The covector of `(D|_U)⁰_x` given by `q ∈ D⁰_x` is `q` composed with the differential of the
-inclusion of `U`. -/
+/-- The covector of $`(D|_U)^0_x` given by $`q \in D^0_x` is {lean}`q` composed with the
+differential of the inclusion of {lean}`U`. -/
 theorem coe_annihilatorOpensEquiv_symm_apply (x : U) (q : annihilatorSpace I D (x : M)) :
     ((annihilatorOpensEquiv D x).symm q : TangentSpace I x →L[𝕜] 𝕜) =
       (q : TangentSpace I (x : M) →L[𝕜] 𝕜) ∘L mfderiv I I (Subtype.val : U → M) x :=
   (isLocalDiffeomorph_subtype_val (n := 1) x).coe_annihilatorPullback_apply one_ne_zero rfl q
 
-/-- The covector of `D⁰_x` given by `p ∈ (D|_U)⁰_x` takes at `w` the value of `p` at `w`, the
-tangent spaces `T_x U` and `T_x M` being the same. -/
+/-- The covector of $`D^0_x` given by $`p \in (D|_U)^0_x` takes at {lean}`w` the value of {lean}`p`
+at {lean}`w`, the tangent spaces $`T_x U` and $`T_x M` being the same. -/
 @[simp]
 theorem annihilatorOpensEquiv_apply_apply (x : U)
     (p : annihilatorSpace I
@@ -162,8 +175,8 @@ theorem annihilatorOpensEquiv_apply_apply (x : U)
   (DFunLike.congr_fun (coe_annihilatorOpensEquiv_apply D x p) w).trans
     (congrArg (p : TangentSpace I x →L[𝕜] 𝕜) (Manifold.tangentSpaceOpenEquiv_symm_apply x w))
 
-/-- **The identification `(D|_U)⁰_x ≃ D⁰_x` preserves the pairing with tangent vectors:** the
-covector given by `p` takes at `dι_x v` the value of `p` at `v`. -/
+/-- *The identification $`(D|_U)^0_x \simeq D^0_x` preserves the pairing with tangent vectors:* the
+covector given by {lean}`p` takes at $`d\iota_x(v)` the value of {lean}`p` at {lean}`v`. -/
 theorem annihilatorOpensEquiv_apply_mfderiv (x : U)
     (p : annihilatorSpace I
       (fun y : U ↦ (D y).comap (mfderiv I I (Subtype.val : U → M) y).toLinearMap) x)
@@ -173,7 +186,8 @@ theorem annihilatorOpensEquiv_apply_mfderiv (x : U)
   (annihilatorOpensEquiv_apply_apply D x p _).trans
     (congrArg (p : TangentSpace I x →L[𝕜] 𝕜) (Manifold.mfderiv_subtype_val_apply x v))
 
-/-- The covector of `(D|_U)⁰_x` given by `q ∈ D⁰_x` takes at `v` the value of `q` at `dι_x v`. -/
+/-- The covector of $`(D|_U)^0_x` given by $`q \in D^0_x` takes at {lean}`v` the value of {lean}`q`
+at $`d\iota_x(v)`. -/
 @[simp]
 theorem annihilatorOpensEquiv_symm_apply_apply (x : U) (q : annihilatorSpace I D (x : M))
     (v : TangentSpace I x) :
@@ -181,9 +195,10 @@ theorem annihilatorOpensEquiv_symm_apply_apply (x : U) (q : annihilatorSpace I D
       (q : TangentSpace I (x : M) →L[𝕜] 𝕜) (mfderiv I I (Subtype.val : U → M) x v) :=
   DFunLike.congr_fun (coe_annihilatorOpensEquiv_symm_apply D x q) v
 
-/-- **In the cotangent bundles, `(D|_U)⁰_x ≃ D⁰_x` is the inclusion `T*U → T*M`.** The covector
-of `D⁰` given by `p ∈ (D|_U)⁰`, read in `T*M`, is the covector `p` of `T*U` extended to `T*M` by
-`TauCeti.CotangentBundle.openInclusion`. -/
+/-- *In the cotangent bundles, $`(D|_U)^0_x \simeq D^0_x` is the inclusion
+$`T\cdot U \to T\cdot M`.* The covector of $`D^0` given by $`p \in (D|_U)^0`, read in $`T\cdot M`,
+is the covector $`p` of $`T\cdot U` extended to $`T\cdot M` by
+{name}`TauCeti.CotangentBundle.openInclusion`. -/
 theorem annihilatorInclusion_mk_annihilatorOpensEquiv {P : Type*}
     (z : TotalSpace P fun x : U ↦ annihilatorSpace I
       (fun y : U ↦ (D y).comap (mfderiv I I (Subtype.val : U → M) y).toLinearMap) x) :
@@ -192,9 +207,10 @@ theorem annihilatorInclusion_mk_annihilatorOpensEquiv {P : Type*}
   rw [annihilatorInclusion_apply, openInclusion_def, annihilatorInclusion_proj,
     annihilatorInclusion_snd, coe_annihilatorOpensEquiv_apply]
 
-/-- **In the cotangent bundles, the inverse of `(D|_U)⁰_x ≃ D⁰_x` is undone by `T*U → T*M`.** The
-covector of `(D|_U)⁰` given by `q ∈ D⁰`, read in `T*U` and extended to `T*M` by
-`TauCeti.CotangentBundle.openInclusion`, is `q` read in `T*M`. -/
+/-- *In the cotangent bundles, the inverse of $`(D|_U)^0_x \simeq D^0_x` is undone by
+$`T\cdot U \to T\cdot M`.* The covector of $`(D|_U)^0` given by $`q \in D^0`, read in $`T\cdot U`
+and extended to $`T\cdot M` by {name}`TauCeti.CotangentBundle.openInclusion`, is {lean}`q` read in
+$`T\cdot M`. -/
 theorem openInclusion_annihilatorInclusion_mk_annihilatorOpensEquiv_symm {P : Type*} (x : U)
     (q : annihilatorSpace I D (x : M)) :
     openInclusion U (annihilatorInclusion I
@@ -212,9 +228,9 @@ section Opens
 
 variable [IsManifold I 1 M] (D : Π x : M, Submodule 𝕜 (TangentSpace I x)) (P : Type*)
 
-/-- The part of the annihilator bundle `D⁰` lying over an open subset `U` of `M`, as an open subset
-of its total space, with the topology of a subspace of `T*M`. The model-fibre parameter `P` of
-`Bundle.TotalSpace` plays no role. -/
+/-- The part of the annihilator bundle $`D^0` lying over an open subset {lean}`U` of {lean}`M`, as
+an open subset of its total space, with the topology of a subspace of $`T\cdot M`. The model-fibre
+parameter {lean}`P` of {name}`Bundle.TotalSpace` plays no role. -/
 def annihilatorOpens (U : Opens M) : Opens (TotalSpace P fun x ↦ annihilatorSpace I D x) :=
   ⟨TotalSpace.proj ⁻¹' (U : Set M), U.isOpen.preimage <| by
     rw [show (TotalSpace.proj : TotalSpace P (fun x ↦ annihilatorSpace I D x) → M) =
@@ -224,7 +240,7 @@ def annihilatorOpens (U : Opens M) : Opens (TotalSpace P fun x ↦ annihilatorSp
       (isEmbedding_annihilatorInclusion I D P).continuous⟩
 
 variable {D P} in
-/-- A covector of `D⁰` lies over `U` exactly when its base point does. -/
+/-- A covector of $`D^0` lies over {lean}`U` exactly when its base point does. -/
 @[simp]
 theorem mem_annihilatorOpens {U : Opens M} {z : TotalSpace P fun x ↦ annihilatorSpace I D x} :
     z ∈ annihilatorOpens D P U ↔ z.proj ∈ U :=
@@ -248,11 +264,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {D : Π x : M, Submodule 𝕜 (TangentSpace I x)} {D' : Π y : N, Submodule 𝕜 (TangentSpace J y)}
   (P : Type*)
 
-/-- **The identification `(D|_U)⁰ ≃ D⁰|_U` commutes with the lifts of diffeomorphisms to
-annihilators.** Let a diffeomorphism `Φ : M → N` carry `D` onto `D'` and restrict to a
-diffeomorphism `Ψ` from an open subset `U` of `M` onto an open subset `U'` of `N`. Lifting a
-covector of `(D|_U)⁰` by `Ψ` and reading it in `D'⁰` gives the same covector as reading it in `D⁰`
-and lifting it by `Φ`. -/
+/-- *The identification $`(D|_U)^0 \simeq D^0|_U` commutes with the lifts of diffeomorphisms to
+annihilators.* Let a diffeomorphism $`\Phi : M \to N` carry {lean}`D` onto {lean}`D'` and restrict
+to a diffeomorphism {lean}`Ψ` from an open subset {lean}`U` of {lean}`M` onto an open subset
+{lean}`U'` of {lean}`N`. Lifting a covector of $`(D|_U)^0` by {lean}`Ψ` and reading it in $`D'^0`
+gives the same covector as reading it in $`D^0` and lifting it by {lean}`Φ`. -/
 theorem annihilatorMap_mk_annihilatorOpensEquiv (Φ : M ≃ₘ⟮I, J⟯ N)
     (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I J Φ x v ∈ D' (Φ x)) (Ψ : U ≃ₘ⟮I, J⟯ U')
     (hΨ : Subtype.val ∘ Ψ = Φ ∘ Subtype.val)
@@ -295,17 +311,18 @@ namespace IsContMDiffDistribution
 variable [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I ∞ M] {k r : ℕ}
   {D : Π x : M, Submodule 𝕜 (TangentSpace I x)}
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle` at smoothness $`\infty`. -/
 local instance instIsManifoldAnnihilatorOpens : IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
 variable (hD : IsContMDiffDistribution I ∞ k D) (hr : k + r = finrank 𝕜 E) (U : Opens M)
 
-/-- **The annihilator bundle of a restriction is the restriction of the annihilator bundle.** For
-an open subset `U` of `M`, the identifications `TauCeti.CotangentBundle.annihilatorOpensEquiv`
-form a smooth diffeomorphism from the annihilator bundle `(D|_U)⁰` of the restriction of `D` to
-`U` onto the part of `D⁰` lying over `U`, covering the inclusion of `U`. -/
+/-- *The annihilator bundle of a restriction is the restriction of the annihilator bundle.* For an
+open subset {lean}`U` of {lean}`M`, the identifications
+{name}`TauCeti.CotangentBundle.annihilatorOpensEquiv` form a smooth diffeomorphism from the
+annihilator bundle $`(D|_U)^0` of the restriction of {lean}`D` to {lean}`U` onto the part of $`D^0`
+lying over {lean}`U`, covering the inclusion of {lean}`U`. -/
 def annihilatorOpensDiffeomorph :
     letI := (hD.comap_mfderiv_subtypeVal U).annihilatorFiberBundle hr
     letI := hD.annihilatorFiberBundle hr
@@ -340,8 +357,8 @@ def annihilatorOpensDiffeomorph :
 
 variable {hD hr U}
 
-/-- The diffeomorphism `(D|_U)⁰ ≃ D⁰|_U` covers the inclusion of `U` and is
-`TauCeti.CotangentBundle.annihilatorOpensEquiv` on each fibre. -/
+/-- The diffeomorphism $`(D|_U)^0 \simeq D^0|_U` covers the inclusion of {lean}`U` and is
+{name}`TauCeti.CotangentBundle.annihilatorOpensEquiv` on each fibre. -/
 theorem coe_annihilatorOpensDiffeomorph_apply
     (z : TotalSpace (Fin r → 𝕜) fun x : U ↦ annihilatorSpace I
       (fun y : U ↦ (D y).comap (mfderiv I I (Subtype.val : U → M) y).toLinearMap) x) :
@@ -352,7 +369,7 @@ theorem coe_annihilatorOpensDiffeomorph_apply
       ⟨z.proj, annihilatorOpensEquiv D z.proj z.snd⟩ :=
   (rfl)
 
-/-- The diffeomorphism `(D|_U)⁰ ≃ D⁰|_U` covers the inclusion of `U`. -/
+/-- The diffeomorphism $`(D|_U)^0 \simeq D^0|_U` covers the inclusion of {lean}`U`. -/
 @[simp]
 theorem proj_annihilatorOpensDiffeomorph
     (z : TotalSpace (Fin r → 𝕜) fun x : U ↦ annihilatorSpace I
@@ -363,8 +380,8 @@ theorem proj_annihilatorOpensDiffeomorph
         TotalSpace (Fin r → 𝕜) fun x : M ↦ annihilatorSpace I D x).proj = z.proj :=
   (rfl)
 
-/-- The inverse of `(D|_U)⁰ ≃ D⁰|_U` is the inverse of
-`TauCeti.CotangentBundle.annihilatorOpensEquiv` on each fibre. -/
+/-- The inverse of $`(D|_U)^0 \simeq D^0|_U` is the inverse of
+{name}`TauCeti.CotangentBundle.annihilatorOpensEquiv` on each fibre. -/
 theorem annihilatorOpensDiffeomorph_symm_apply :
     letI := (hD.comap_mfderiv_subtypeVal U).annihilatorFiberBundle hr
     letI := hD.annihilatorFiberBundle hr
@@ -373,7 +390,7 @@ theorem annihilatorOpensDiffeomorph_symm_apply :
         (annihilatorOpensEquiv D ⟨z.val.proj, mem_annihilatorOpens.1 z.property⟩).symm z.val.snd⟩ :=
   fun _ ↦ rfl
 
-/-- The inverse of `(D|_U)⁰ ≃ D⁰|_U` covers the inverse of the inclusion of `U`. -/
+/-- The inverse of $`(D|_U)^0 \simeq D^0|_U` covers the inverse of the inclusion of {lean}`U`. -/
 @[simp]
 theorem proj_annihilatorOpensDiffeomorph_symm :
     letI := (hD.comap_mfderiv_subtypeVal U).annihilatorFiberBundle hr
@@ -382,9 +399,9 @@ theorem proj_annihilatorOpensDiffeomorph_symm :
       ⟨z.val.proj, mem_annihilatorOpens.1 z.property⟩ :=
   fun _ ↦ rfl
 
-/-- **In the cotangent bundles, the restriction of `D⁰` is the restriction of `T*M`.** The
-diffeomorphism `(D|_U)⁰ ≃ D⁰|_U`, followed by the inclusion `D⁰ → T*M`, is the inclusion
-`(D|_U)⁰ → T*U` followed by the canonical inclusion `T*U → T*M`. -/
+/-- *In the cotangent bundles, the restriction of $`D^0` is the restriction of $`T\cdot M`.* The
+diffeomorphism $`(D|_U)^0 \simeq D^0|_U`, followed by the inclusion $`D^0 \to T\cdot M`, is the
+inclusion $`(D|_U)^0 \to T\cdot U` followed by the canonical inclusion $`T\cdot U \to T\cdot M`. -/
 @[simp]
 theorem annihilatorInclusion_annihilatorOpensDiffeomorph
     (z : TotalSpace (Fin r → 𝕜) fun x : U ↦ annihilatorSpace I
@@ -396,8 +413,8 @@ theorem annihilatorInclusion_annihilatorOpensDiffeomorph
   rw [coe_annihilatorOpensDiffeomorph_apply]
   exact annihilatorInclusion_mk_annihilatorOpensEquiv D z
 
-/-- The diffeomorphism `(D|_U)⁰ ≃ D⁰|_U` sends the zero covector over `x ∈ U` to the zero covector
-over `x`. -/
+/-- The diffeomorphism $`(D|_U)^0 \simeq D^0|_U` sends the zero covector over $`x \in U` to the zero
+covector over {lean}`x`. -/
 @[simp]
 theorem annihilatorOpensDiffeomorph_zeroSection (x : U) :
     letI := (hD.comap_mfderiv_subtypeVal U).annihilatorFiberBundle hr
@@ -407,7 +424,8 @@ theorem annihilatorOpensDiffeomorph_zeroSection (x : U) :
       zeroSection (Fin r → 𝕜) (fun x : M ↦ annihilatorSpace I D x) x := by
   simp only [coe_annihilatorOpensDiffeomorph_apply, zeroSection, LinearEquiv.map_zero]
 
-/-- The diffeomorphism `(D|_U)⁰ ≃ D⁰|_U` sends a covector to zero exactly when it is zero. -/
+/-- The diffeomorphism $`(D|_U)^0 \simeq D^0|_U` sends a covector to zero exactly when it is zero.
+-/
 @[simp]
 theorem annihilatorOpensDiffeomorph_snd_eq_zero_iff
     {z : TotalSpace (Fin r → 𝕜) fun x : U ↦ annihilatorSpace I
@@ -429,15 +447,15 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensio
   {D' : Π y : N, Submodule 𝕜 (TangentSpace J y)} {hD' : IsContMDiffDistribution J ∞ k' D'}
   {hr' : k' + r = finrank 𝕜 F} {U' : Opens N}
 
-/-- `C^(∞ + 1)` charts on the target, as for the source. -/
+/-- $`C^{\infty + 1}` charts on the target, as for the source. -/
 local instance instIsManifoldAnnihilatorOpensTarget : IsManifold J ((∞ : WithTop ℕ∞) + 1) N :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- **Restriction commutes with the lifts of diffeomorphisms to annihilator bundles.** Let a
-diffeomorphism `Φ : M → N` carry `D` onto `D'` and restrict to a diffeomorphism `Ψ` from an open
-subset `U` of `M` onto an open subset `U'` of `N`. Then the lift `(D|_U)⁰ ≃ (D'|_U')⁰` of `Ψ`,
-followed by `(D'|_U')⁰ ≃ D'⁰|_U'`, is `(D|_U)⁰ ≃ D⁰|_U` followed by the lift `D⁰ ≃ D'⁰` of
-`Φ`. -/
+/-- *Restriction commutes with the lifts of diffeomorphisms to annihilator bundles.* Let a
+diffeomorphism $`\Phi : M \to N` carry {lean}`D` onto {lean}`D'` and restrict to a diffeomorphism
+{lean}`Ψ` from an open subset {lean}`U` of {lean}`M` onto an open subset {lean}`U'` of {lean}`N`.
+Then the lift $`(D|_U)^0 \simeq (D'|_U')^0` of {lean}`Ψ`, followed by $`(D'|_U')^0 \simeq D'^0|_U'`,
+is $`(D|_U)^0 \simeq D^0|_U` followed by the lift $`D^0 \simeq D'^0` of {lean}`Φ`. -/
 theorem coe_annihilatorOpensDiffeomorph_annihilatorLift (Φ : M ≃ₘ⟮I, J⟯ N)
     (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I J Φ x v ∈ D' (Φ x)) (Ψ : U ≃ₘ⟮I, J⟯ U')
     (hΨ : Subtype.val ∘ Ψ = Φ ∘ Subtype.val)
@@ -478,23 +496,24 @@ section OpensLift
 variable [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
   [IsManifold I ∞ M] [IsManifold J ∞ N] {k k' r : ℕ}
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle` at smoothness $`\infty`. -/
 local instance instIsManifoldAnnihilatorOpensLiftSource : IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- `C^(∞ + 1)` charts on the target, as for the source. -/
+/-- $`C^{\infty + 1}` charts on the target, as for the source. -/
 local instance instIsManifoldAnnihilatorOpensLiftTarget : IsManifold J ((∞ : WithTop ℕ∞) + 1) N :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- The **lift of a diffeomorphism between open subsets to annihilator bundles**. Let `D` and `D'`
-be smooth distributions of corank `r`, and let `Ψ` be a diffeomorphism from an open subset `U` of
-`M` onto an open subset `U'` of `N` whose differential carries `D` onto `D'`, such as a local
-chart. Then `(x, p) ↦ (Ψ x, p ∘ (dΨ_x)⁻¹)` is a smooth diffeomorphism from the part of the
-annihilator bundle `D⁰` over `U` onto the part of `D'⁰` over `U'`. It is the lift
-`Diffeomorph.annihilatorLift` of `Ψ` to the annihilator bundles of the restrictions of `D` and
-`D'`, read in `D⁰` and `D'⁰` through
-`TauCeti.IsContMDiffDistribution.annihilatorOpensDiffeomorph`. -/
+/-- The *lift of a diffeomorphism between open subsets to annihilator bundles*. Let {lean}`D` and
+{lean}`D'` be smooth distributions of corank {lean}`r`, and let {lean}`Ψ` be a diffeomorphism from
+an open subset {lean}`U` of {lean}`M` onto an open subset {lean}`U'` of {lean}`N` whose differential
+carries {lean}`D` onto {lean}`D'`, such as a local chart. Then
+$`(x, p) \mapsto (\Psi(x), p \circ (d\Psi_x)^{-1})` is a smooth diffeomorphism from the part of the
+annihilator bundle $`D^0` over {lean}`U` onto the part of $`D'^0` over {lean}`U'`. It is the lift
+{name}`Diffeomorph.annihilatorLift` of {lean}`Ψ` to the annihilator bundles of the restrictions of
+{lean}`D` and {lean}`D'`, read in $`D^0` and $`D'^0` through
+{name}`TauCeti.IsContMDiffDistribution.annihilatorOpensDiffeomorph`. -/
 def annihilatorOpensLift (Ψ : U ≃ₘ⟮I, J⟯ U')
     (hΨ : ∀ (x : U) (v : TangentSpace I (x : M)), v ∈ D x ↔ mfderiv I J Ψ x v ∈ D' (Ψ x))
     (hD : IsContMDiffDistribution I ∞ k D) (hD' : IsContMDiffDistribution J ∞ k' D')
@@ -516,8 +535,8 @@ variable (Ψ : U ≃ₘ⟮I, J⟯ U')
   (hD : IsContMDiffDistribution I ∞ k D) (hD' : IsContMDiffDistribution J ∞ k' D')
   (hk : k + r = finrank 𝕜 E) (hk' : k' + r = finrank 𝕜 F)
 
-/-- The lift of `Ψ` to `D⁰|_U → D'⁰|_U'` is the lift `Diffeomorph.annihilatorLift` of `Ψ` to the
-annihilator bundles of the restrictions, read in `D⁰` and `D'⁰`. -/
+/-- The lift of {lean}`Ψ` to $`D^0|_U \to D'^0|_U'` is the lift {name}`Diffeomorph.annihilatorLift`
+of {lean}`Ψ` to the annihilator bundles of the restrictions, read in $`D^0` and $`D'^0`. -/
 theorem coe_annihilatorOpensLift :
     letI := hD.annihilatorFiberBundle hk
     letI := hD'.annihilatorFiberBundle hk'
@@ -529,7 +548,7 @@ theorem coe_annihilatorOpensLift :
           (hD'.comap_mfderiv_subtypeVal U') hk hk' ∘ (hD.annihilatorOpensDiffeomorph hk U).symm :=
   (rfl)
 
-/-- The lift of `Ψ` to annihilator bundles covers `Ψ`. -/
+/-- The lift of {lean}`Ψ` to annihilator bundles covers {lean}`Ψ`. -/
 @[simp]
 theorem proj_annihilatorOpensLift :
     letI := hD.annihilatorFiberBundle hk
@@ -541,8 +560,8 @@ theorem proj_annihilatorOpensLift :
   rw [coe_annihilatorOpensLift]
   simp
 
-/-- **The lift to annihilator bundles preserves the pairing of covectors with tangent vectors:**
-the lifted covector evaluated on `dΨ_x v` is the original covector evaluated on `v`. -/
+/-- *The lift to annihilator bundles preserves the pairing of covectors with tangent vectors:*
+the lifted covector evaluated on $`d\Psi_x(v)` is the original covector evaluated on {lean}`v`. -/
 @[simp]
 theorem annihilatorOpensLift_snd_apply_mfderiv :
     letI := hD.annihilatorFiberBundle hk
@@ -572,7 +591,8 @@ theorem annihilatorOpensLift_snd_apply_mfderiv :
   exact (annihilatorOpensEquiv_symm_apply_apply D _ _ v).trans
     (congrArg _ (Manifold.mfderiv_subtype_val_apply _ v))
 
-/-- The lift of `Ψ` to annihilator bundles sends a covector to zero exactly when it is zero. -/
+/-- The lift of {lean}`Ψ` to annihilator bundles sends a covector to zero exactly when it is zero.
+-/
 @[simp]
 theorem annihilatorOpensLift_snd_eq_zero_iff :
     letI := hD.annihilatorFiberBundle hk
@@ -589,10 +609,10 @@ theorem annihilatorOpensLift_snd_eq_zero_iff :
     annihilatorMap_snd_eq_zero_iff, IsContMDiffDistribution.annihilatorOpensDiffeomorph_symm_apply]
   exact LinearEquiv.map_eq_zero_iff _
 
-/-- **The lift of a diffeomorphism between open subsets restricts the global lift.** If `Ψ` is
-the restriction of a diffeomorphism `Φ : M → N` carrying `D` onto `D'`, then the lift of `Ψ` to
-`D⁰|_U → D'⁰|_U'` is the restriction of the lift `Diffeomorph.annihilatorLift` of `Φ` to
-`D⁰ → D'⁰`. -/
+/-- *The lift of a diffeomorphism between open subsets restricts the global lift.* If {lean}`Ψ` is
+the restriction of a diffeomorphism $`\Phi : M \to N` carrying {lean}`D` onto {lean}`D'`, then the
+lift of {lean}`Ψ` to $`D^0|_U \to D'^0|_U'` is the restriction of the lift
+{name}`Diffeomorph.annihilatorLift` of {lean}`Φ` to $`D^0 \to D'^0`. -/
 theorem coe_annihilatorOpensLift_apply_of_comp_eq (Φ : M ≃ₘ⟮I, J⟯ N)
     (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I J Φ x v ∈ D' (Φ x))
     (hΨΦ : Subtype.val ∘ Ψ = Φ ∘ Subtype.val) :
@@ -612,7 +632,7 @@ theorem coe_annihilatorOpensLift_apply_of_comp_eq (Φ : M ≃ₘ⟮I, J⟯ N)
     ((hD.annihilatorOpensDiffeomorph hk U).symm z)).trans ?_
   rw [Diffeomorph.apply_symm_apply]
 
-/-- The lift of the identity of `U` to annihilator bundles is the identity. -/
+/-- The lift of the identity of {lean}`U` to annihilator bundles is the identity. -/
 @[simp]
 theorem annihilatorOpensLift_refl
     (hD₀ : ∀ (x : U) (v : TangentSpace I (x : M)),
@@ -626,7 +646,7 @@ theorem annihilatorOpensLift_refl
   rw [coe_annihilatorOpensLift, Function.comp_apply, Function.comp_apply, coe_annihilatorLift]
   exact (congrArg _ (annihilatorMap_refl _ _ _)).trans (Diffeomorph.apply_symm_apply _ z)
 
-/-- The inverse of the lift of `Ψ` to annihilator bundles is the lift of `Ψ⁻¹`. -/
+/-- The inverse of the lift of {lean}`Ψ` to annihilator bundles is the lift of $`\Psi^{-1}`. -/
 @[simp]
 theorem annihilatorOpensLift_symm :
     letI := hD.annihilatorFiberBundle hk
@@ -662,7 +682,7 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] [FiniteDimensio
   {X : Type*} [TopologicalSpace X] [ChartedSpace H'' X] [IsManifold K ∞ X] {k'' : ℕ}
   {U'' : Opens X} {D'' : Π z : X, Submodule 𝕜 (TangentSpace K z)}
 
-/-- `C^(∞ + 1)` charts on the third manifold, as for the source. -/
+/-- $`C^{\infty + 1}` charts on the third manifold, as for the source. -/
 local instance instIsManifoldAnnihilatorOpensLiftThird : IsManifold K ((∞ : WithTop ℕ∞) + 1) X :=
   IsManifold.of_le (n := ∞) (by simp)
 

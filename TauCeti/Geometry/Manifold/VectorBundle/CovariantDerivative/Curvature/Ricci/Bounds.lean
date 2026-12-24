@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 import TauCeti.Topology.VectorBundle.Riemannian.Comparison
 
+set_option doc.verso true
+
 /-!
 # Ambient Ricci bounds on compact sets
 

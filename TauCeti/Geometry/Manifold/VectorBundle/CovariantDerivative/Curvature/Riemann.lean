@@ -7,44 +7,47 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import TauCeti.LinearAlgebra.Multilinear.SectionalPolarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The metric-lowered Riemann curvature tensor
 
-Pairing the output of the pointwise `(1,3)` curvature tensor with the metric gives the
-`(0,4)` Riemann curvature tensor
+Pairing the output of the pointwise $`(1,3)` curvature tensor with the metric gives the
+$`(0,4)` Riemann curvature tensor
 
-`Rm(u, v, w, z) = ⟨R(u, v)w, z⟩`.
+$`\operatorname{Rm}(u, v, w, z) = \langle R(u, v)w, z\rangle`.
 
-This file bundles that expression as a quadrilinear map and records its algebraic symmetries.
-Every connection gives antisymmetry in the first pair. Metric compatibility gives antisymmetry
-in the last pair, torsion-freeness gives the first Bianchi identity, and together these imply
-pair-interchange symmetry. The latter symmetry also makes the Ricci contraction symmetric.
-By polarization, these symmetries determine `Rm` from its values `Rm(u, v, v, u)` on linearly
-independent pairs `u, v`, the numerators of the sectional curvatures.
+This file bundles that expression as a quadrilinear map and records its algebraic symmetries. Every
+connection gives antisymmetry in the first pair. Metric compatibility gives antisymmetry in the last
+pair, torsion-freeness gives the first Bianchi identity, and together these imply pair-interchange
+symmetry. The latter symmetry also makes the Ricci contraction symmetric. By polarization, these
+symmetries determine $`\operatorname{Rm}` from its values $`\operatorname{Rm}(u, v, v, u)` on
+linearly independent pairs $`u, v`, the numerators of the sectional curvatures.
 
-The sign and argument conventions follow J. M. Lee, *Introduction to Riemannian Manifolds*,
+The sign and argument conventions follow J. M. Lee, _Introduction to Riemannian Manifolds_,
 2nd ed., Springer GTM 176 (2018), Chapter 7.
 
 ## Main declarations
 
-* `CovariantDerivative.riemannCurvatureTensor`: the metric-lowered curvature tensor.
-* `CovariantDerivative.riemannCurvatureTensorMiddleSlice`: the bilinear form with the outer
+* {forward}`CovariantDerivative.riemannCurvatureTensor`: the metric-lowered curvature tensor.
+* {forward}`CovariantDerivative.riemannCurvatureTensorMiddleSlice`: the bilinear form with the outer
   slots fixed.
-* `CovariantDerivative.IsMetricCompatible.riemannCurvatureTensor_swap_pairs`:
+* {forward}`CovariantDerivative.IsMetricCompatible.riemannCurvatureTensor_swap_pairs`:
   pair-interchange symmetry.
-* `CovariantDerivative.IsMetricCompatible.twentyFour_mul_riemannCurvatureTensor_eq`:
+* {forward}`CovariantDerivative.IsMetricCompatible.twentyFour_mul_riemannCurvatureTensor_eq`:
   mixed-difference polarization through the sectional-curvature numerators.
-* `CovariantDerivative.IsMetricCompatible.riemannCurvatureTensor_eq_of_forall_linearIndependent`:
-  `Rm` is the unique tensor with the curvature symmetries and the same values `T(u, v, v, u)` on
-  linearly independent pairs.
-* `CovariantDerivative.IsMetricCompatible.ricciTensor_comm` and
-  `CovariantDerivative.IsMetricCompatible.ricciTensor_isSymm`: symmetry of Ricci curvature.
-* `CovariantDerivative.ricciTensor_eq_sum_riemannCurvatureTensor` and
-  `CovariantDerivative.scalarCurvature_eq_sum_riemannCurvatureTensor`: the Ricci and scalar
+* {forward}`CovariantDerivative.IsMetricCompatible.riemannCurvatureTensor_eq_of_forall_linearIndependent`:
+  $`\operatorname{Rm}` is the unique tensor with the curvature symmetries and the same values
+  $`T(u, v, v, u)` on linearly independent pairs.
+* {name}`CovariantDerivative.IsMetricCompatible.ricciTensor_comm` and
+  {name}`CovariantDerivative.IsMetricCompatible.ricciTensor_isSymm`: symmetry of Ricci curvature.
+* {forward}`CovariantDerivative.ricciTensor_eq_sum_riemannCurvatureTensor` and
+  {forward}`CovariantDerivative.scalarCurvature_eq_sum_riemannCurvatureTensor`: the Ricci and scalar
   contractions in an orthonormal basis.
-* `CovariantDerivative.scalarCurvature_nonneg_of_riemannCurvatureTensor_nonneg`: nonnegative
-  sectional numerators imply nonnegative scalar curvature.
+* {forward}`CovariantDerivative.scalarCurvature_nonneg_of_riemannCurvatureTensor_nonneg`:
+  nonnegative sectional numerators imply nonnegative scalar curvature.
 -/
 
 public section
@@ -68,7 +71,7 @@ local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
 /-- The metric-lowered Riemann curvature tensor, with convention
-`Rm(u, v, w, z) = ⟨R(u, v)w, z⟩`. -/
+$`\operatorname{Rm}(u, v, w, z) = \langle R(u, v)w, z\rangle`. -/
 def riemannCurvatureTensor (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ]
       TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
@@ -165,10 +168,11 @@ theorem IsMetricCompatible.riemannCurvatureTensor_swap_pairs
   simpa only [riemannCurvatureTensor_apply] using
     hcov.inner_curvatureTensor_swap_pairs ht x u v w z
 
-/-- Mixed-difference polarization of the metric-lowered curvature tensor of a
-metric-compatible torsion-free connection. Each term on the right is a sectional-curvature
-numerator `Rm(a, b, b, a)`, defined even when `a` and `b` are dependent. The order of the two
-mixed differences corresponds to the convention `Rm(u, v, w, z) = ⟨R(u, v)w, z⟩`. -/
+/-- Mixed-difference polarization of the metric-lowered curvature tensor of a metric-compatible
+torsion-free connection. Each term on the right is a sectional-curvature numerator
+$`\operatorname{Rm}(a, b, b, a)`, defined even when $`a` and $`b` are dependent. The order of the
+two mixed differences corresponds to the convention
+$`\operatorname{Rm}(u, v, w, z) = \langle R(u, v)w, z\rangle`. -/
 theorem IsMetricCompatible.twentyFour_mul_riemannCurvatureTensor_eq
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov) (ht : cov.torsion = 0)
@@ -189,10 +193,10 @@ theorem IsMetricCompatible.twentyFour_mul_riemannCurvatureTensor_eq
       (cov.riemannCurvatureTensor_cyclic_eq_zero ht x) u v w z
 
 variable {cov} in
-/-- For a metric-compatible torsion-free connection, the Riemann curvature tensor at `x` is the
-only quadrilinear form with the algebraic symmetries of a curvature tensor whose values
-`T(u, v, v, u)` on linearly independent pairs are the sectional-curvature numerators
-`⟨R(u, v)v, u⟩`. -/
+/-- For a metric-compatible torsion-free connection, the Riemann curvature tensor at {lean}`x` is
+the only quadrilinear form with the algebraic symmetries of a curvature tensor whose values
+$`T(u, v, v, u)` on linearly independent pairs are the sectional-curvature numerators
+$`\langle R(u, v)v, u\rangle`. -/
 theorem IsMetricCompatible.riemannCurvatureTensor_eq_of_forall_linearIndependent
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov) (ht : cov.torsion = 0) (x : M)

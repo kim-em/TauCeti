@@ -11,89 +11,99 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Log
 import TauCeti.Geometry.Manifold.Riemannian.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally conformally flat metrics
 
-A smooth Riemannian metric `g` on `M` is *locally conformally flat* if every point has a
-neighbourhood on which some conformal rescaling `f g`, by a smooth positive function `f`, is flat.
+A smooth Riemannian metric $`g` on $`M` is _locally conformally flat_ if every point has a
+neighbourhood on which some conformal rescaling $`f g`, by a smooth positive function $`f`, is flat.
 This file defines the notion and proves its first properties: it depends only on the conformal
-class of `g`, flat metrics are locally conformally flat, a flattening factor can be normalized to
-take the value `1` at a given point, the Weyl tensor vanishes identically away from dimension `2`,
+class of $`g`, flat metrics are locally conformally flat, a flattening factor can be normalized to
+take the value $`1` at a given point, the Weyl tensor vanishes identically away from dimension $`2`,
 and the Cotton tensor vanishes identically in every dimension.
 
 The last statements are one half of the Weyl–Schouten theorem; the converse (vanishing of the Weyl
-tensor in dimension at least `4`, or of the Cotton tensor in dimension `3`, implies local conformal
-flatness) is a Frobenius integrability argument and is not proved here: this file only reduces it
-to local solvability of the conformal flattening equation (see below). The proof of the forward
-direction combines two facts: the Weyl tensor of a flat metric vanishes, and the Weyl tensor of
-`f g` is `f` times that of `g`, so its vanishing at a point is a conformal invariant. For the Cotton
-tensor, in dimension `2` both the Schouten and Cotton tensors vanish identically by the
-`(2 - 2)⁻¹ = 0` convention; away from dimension `2`, the Cotton tensor of `f g` vanishes at a point
-near which `f g` is flat, and it differs from that of `g` by a contraction of the Weyl tensor of
-`g`, which has just been shown to vanish.
+tensor in dimension at least $`4`, or of the Cotton tensor in dimension $`3`, implies local
+conformal flatness) is a Frobenius integrability argument and is not proved here: this file only
+reduces it to local solvability of the conformal flattening equation (see below). The proof of the
+forward direction combines two facts: the Weyl tensor of a flat metric vanishes, and the Weyl tensor
+of $`f g` is $`f` times that of $`g`, so its vanishing at a point is a conformal invariant. For the
+Cotton tensor, in dimension $`2` both the Schouten and Cotton tensors vanish identically by the
+$`(2 - 2)^{-1} = 0` convention; away from dimension $`2`, the Cotton tensor of $`f g` vanishes at a
+point near which $`f g` is flat, and it differs from that of $`g` by a contraction of the Weyl
+tensor of $`g`, which has just been shown to vanish.
 
-This file reduces the converse to local solvability of a PDE. In dimension at least `3`, the metric
-`e^(2φ) g` is flat exactly where the Weyl tensor of `g` vanishes and `φ` solves the conformal
-flattening equation `Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g`, since the curvature tensor vanishes
-exactly when both the Weyl and the Schouten tensor do, the Weyl tensor transforms by a positive
-factor, and the Schouten tensor of `e^(2φ) g` vanishes exactly where the equation holds. Hence `g`
-is locally conformally flat exactly when its Weyl tensor vanishes and the equation has a smooth
-solution near every point. In dimension `3` the Weyl condition is automatic
-(`CovariantDerivative.IsMetricCompatible.weylTensor_eq_zero_of_finrank_eq_three`).
+This file reduces the converse to local solvability of a PDE. In dimension at least $`3`, the metric
+$`e^{2\varphi} g` is flat exactly where the Weyl tensor of $`g` vanishes and $`\varphi` solves the
+conformal flattening equation
+$`\operatorname{Hess} \varphi = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g`, since the
+curvature tensor vanishes exactly when both the Weyl and the Schouten tensor do, the Weyl tensor
+transforms by a positive factor, and the Schouten tensor of $`e^{2\varphi} g` vanishes exactly where
+the equation holds. Hence $`g` is locally conformally flat exactly when its Weyl tensor vanishes and
+the equation has a smooth solution near every point. In dimension $`3` the Weyl condition is
+automatic ({name}`CovariantDerivative.IsMetricCompatible.weylTensor_eq_zero_of_finrank_eq_three`).
 
-The conformal factor in the definition is a smooth positive function on all of `M`, while
-flatness of `f g` is only required near the point. Classically the factor is only defined near the
-point; the two formulations agree because curvature at a point only depends on the metric near
-that point, and a local positive factor can be extended to a global one by a smooth cutoff without
-changing it near the point. Requiring a global factor lets the definition use
-`Bundle.ContMDiffRiemannianMetric.rescale` directly instead of metrics on open subsets. As for
-`Bundle.ContMDiffRiemannianMetric.weylTensor_leviCivitaConnection_rescale`, the metric `f g` is
-installed as the `RiemannianBundle` instance of the tangent bundle of `M` when its curvature is
-evaluated.
+The conformal factor in the definition is a smooth positive function on all of $`M`, while flatness
+of $`f g` is only required near the point. Classically the factor is only defined near the point;
+the two formulations agree because curvature at a point only depends on the metric near that point,
+and a local positive factor can be extended to a global one by a smooth cutoff without changing it
+near the point. Requiring a global factor lets the definition use
+{name}`Bundle.ContMDiffRiemannianMetric.rescale` directly instead of metrics on open subsets. As for
+{name}`Bundle.ContMDiffRiemannianMetric.weylTensor_leviCivitaConnection_rescale`, the metric $`f g`
+is installed as the
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat)}`RiemannianBundle`
+instance of the tangent bundle of $`M` when its curvature is evaluated.
 
-Dimension `2` is excluded from the Weyl statement because there the Schouten tensor carries the
-factor `1 / (n - 2)`, which is `0` by the convention for division by zero, so the Weyl tensor is
+Dimension $`2` is excluded from the Weyl statement because there the Schouten tensor carries the
+factor $`1 / (n - 2)`, which is $`0` by the convention for division by zero, so the Weyl tensor is
 the full curvature tensor (while the Cotton tensor vanishes identically).
 
 ## Main declarations
 
-* `Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt` and
-  `Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat`: pointwise and global local conformal
-  flatness of a smooth Riemannian metric on the tangent bundle.
-* `Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_rescale_iff` and
-  `Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_rescale_iff`: local conformal flatness
-  of `f g` is equivalent to that of `g`.
-* `Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt.of_mem_conformalClass` and
-  `Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat.of_mem_conformalClass`: local
+* {forward}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat`: pointwise and global local
+  conformal flatness of a smooth Riemannian metric on the tangent bundle.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_rescale_iff` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_rescale_iff`: local conformal
+  flatness of $`f g` is equivalent to that of $`g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt.of_mem_conformalClass` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat.of_mem_conformalClass`: local
   conformal flatness depends only on the conformal class.
-* `Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_of_curvatureTensor_eq_zero`: flat
-  metrics are locally conformally flat.
-* `IsLocallyConformallyFlatAt.exists_apply_eq_one_and_eventually_curvatureTensor_rescale_eq_zero`
-  and `IsLocallyConformallyFlat.exists_apply_eq_one_and_eventually_curvatureTensor_rescale_eq_zero`
-  (in `Bundle.ContMDiffRiemannianMetric`): normalizing a flattening conformal factor so `f x₀ = 1`.
-* `TauCeti.Manifold.isLocallyConformallyFlat_rescale_model_space`: every metric conformal to the
-  Euclidean metric is locally conformally flat.
-* `Bundle.ContMDiffRiemannianMetric.weylTensor_eq_zero_of_curvatureTensor_rescale_eq_zero`,
-  `Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt.weylTensor_eq_zero`, and
-  `Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat.weylTensor_eq_zero`: away from
-  dimension `2`, flatness of a conformal rescaling at a point (hence local conformal flatness)
+* {forward}`Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_of_curvatureTensor_eq_zero`:
+  flat metrics are locally conformally flat.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt.exists_apply_eq_one_and_eventually_curvatureTensor_rescale_eq_zero)}`IsLocallyConformallyFlatAt.exists_apply_eq_one_and_eventually_curvatureTensor_rescale_eq_zero`
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat.exists_apply_eq_one_and_eventually_curvatureTensor_rescale_eq_zero)}`IsLocallyConformallyFlat.exists_apply_eq_one_and_eventually_curvatureTensor_rescale_eq_zero`
+  (in {name}`Bundle.ContMDiffRiemannianMetric`): normalizing a flattening conformal factor so
+  $`f x_0 = 1`.
+* {forward}`TauCeti.Manifold.isLocallyConformallyFlat_rescale_model_space`: every metric conformal
+  to the Euclidean metric is locally conformally flat.
+* {forward}`Bundle.ContMDiffRiemannianMetric.weylTensor_eq_zero_of_curvatureTensor_rescale_eq_zero`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt.weylTensor_eq_zero`, and
+  {forward}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat.weylTensor_eq_zero`: away from
+  dimension $`2`, flatness of a conformal rescaling at a point (hence local conformal flatness)
   forces the Weyl tensor to vanish.
-* `cottonTensor_eq_zero_of_eventually_curvatureTensor_rescale_eq_zero`,
-  `IsLocallyConformallyFlatAt.cottonTensor_eq_zero`, and
-  `IsLocallyConformallyFlat.cottonTensor_eq_zero` (in `Bundle.ContMDiffRiemannianMetric`): in every
-  dimension, flatness of a conformal rescaling near a point (hence local conformal flatness) forces
-  the Cotton tensor to vanish.
-* `Bundle.ContMDiffRiemannianMetric.curvatureTensor_leviCivitaConnection_rescale_eq_zero_iff`:
-  `e^(2φ) g` is flat at `x` exactly when `W = 0` and the conformal flattening equation holds at `x`.
-* `isLocallyConformallyFlat_iff_forall_weylTensor_eq_zero_and_forall_exists_eventually_hessian_eq`
-  (in `Bundle.ContMDiffRiemannianMetric`): in dimension at least `3`, local conformal flatness is
-  equivalent to `W = 0` together with local solvability of the conformal flattening equation.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.cottonTensor_eq_zero_of_eventually_curvatureTensor_rescale_eq_zero)}`cottonTensor_eq_zero_of_eventually_curvatureTensor_rescale_eq_zero`,
+  {forward (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt.cottonTensor_eq_zero)}`IsLocallyConformallyFlatAt.cottonTensor_eq_zero`,
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat.cottonTensor_eq_zero)}`IsLocallyConformallyFlat.cottonTensor_eq_zero`
+  (in {name}`Bundle.ContMDiffRiemannianMetric`): in every dimension, flatness of a conformal
+  rescaling near a point (hence local conformal flatness) forces the Cotton tensor to vanish.
+* {forward}`Bundle.ContMDiffRiemannianMetric.curvatureTensor_leviCivitaConnection_rescale_eq_zero_iff`:
+  $`e^{2\varphi} g` is flat at $`x` exactly when $`W = 0` and the conformal flattening equation
+  holds at $`x`.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_forall_weylTensor_eq_zero_and_forall_exists_eventually_hessian_eq)}`isLocallyConformallyFlat_iff_forall_weylTensor_eq_zero_and_forall_exists_eventually_hessian_eq`
+  (in {name}`Bundle.ContMDiffRiemannianMetric`): in dimension at least $`3`, local conformal
+  flatness is equivalent to $`W = 0` together with local solvability of the conformal flattening
+  equation.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91,
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91,
   Section 2.
 -/
 
@@ -110,9 +120,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- A smooth Riemannian metric `g` is **locally conformally flat at `x`** if there is a smooth
-positive function `f : M → ℝ` such that the rescaled metric `f g` has vanishing Levi-Civita
-curvature tensor on a neighbourhood of `x`. -/
+/-- A smooth Riemannian metric {lean}`g` is *locally conformally flat at {lean}`x`* if there is a
+smooth positive function $`f : M \to \mathbb{R}` such that the rescaled metric $`f g` has vanishing
+Levi-Civita curvature tensor on a neighbourhood of {lean}`x`. -/
 def IsLocallyConformallyFlatAt
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (x : M) : Prop :=
   ∃ (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ y, 0 < f y),
@@ -120,7 +130,7 @@ def IsLocallyConformallyFlatAt
         ⟨(g.rescale f hf hf_pos).toRiemannianMetric⟩;
       (CovariantDerivative.leviCivitaConnection I M).curvatureTensor y) = 0
 
-/-- Unfolding lemma for `Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt`. -/
+/-- Unfolding lemma for {name}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt`. -/
 theorem isLocallyConformallyFlatAt_iff
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {x : M} :
     g.IsLocallyConformallyFlatAt x ↔
@@ -130,7 +140,7 @@ theorem isLocallyConformallyFlatAt_iff
           (CovariantDerivative.leviCivitaConnection I M).curvatureTensor y) = 0 :=
   Iff.rfl
 
-/-- Local conformal flatness at `x` holds on a neighbourhood of `x`. -/
+/-- Local conformal flatness at {lean}`x` holds on a neighbourhood of {lean}`x`. -/
 theorem IsLocallyConformallyFlatAt.eventually
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {x : M}
     (hg : g.IsLocallyConformallyFlatAt x) :
@@ -138,14 +148,15 @@ theorem IsLocallyConformallyFlatAt.eventually
   obtain ⟨f, hf, hf_pos, hflat⟩ := hg
   exact hflat.eventually_nhds.mono fun _ hy ↦ ⟨f, hf, hf_pos, hy⟩
 
-/-- A smooth Riemannian metric `g` is **locally conformally flat** if every point `x` has a
-neighbourhood on which a conformal rescaling `f g`, by a smooth positive function `f`, is flat:
-the curvature tensor of the Levi-Civita connection of `f g` vanishes at every point near `x`. -/
+/-- A smooth Riemannian metric {lean}`g` is *locally conformally flat* if every point $`x` has a
+neighbourhood on which a conformal rescaling $`f g`, by a smooth positive function $`f`, is flat:
+the curvature tensor of the Levi-Civita connection of $`f g` vanishes at every point near $`x`. -/
 def IsLocallyConformallyFlat
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) : Prop :=
   ∀ x : M, g.IsLocallyConformallyFlatAt x
 
-/-- `g` is locally conformally flat if and only if it is locally conformally flat at every point. -/
+/-- {lean}`g` is locally conformally flat if and only if it is locally conformally flat at every
+point. -/
 theorem isLocallyConformallyFlat_iff_forall_isLocallyConformallyFlatAt
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) :
     g.IsLocallyConformallyFlat ↔ ∀ x : M, g.IsLocallyConformallyFlatAt x :=
@@ -157,7 +168,7 @@ theorem IsLocallyConformallyFlat.isLocallyConformallyFlatAt
     (hg : g.IsLocallyConformallyFlat) (x : M) : g.IsLocallyConformallyFlatAt x :=
   hg x
 
-/-- Unfolding lemma for `Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat`. -/
+/-- Unfolding lemma for {name}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat`. -/
 theorem isLocallyConformallyFlat_iff
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) :
     g.IsLocallyConformallyFlat ↔
@@ -167,7 +178,7 @@ theorem isLocallyConformallyFlat_iff
           (CovariantDerivative.leviCivitaConnection I M).curvatureTensor y) = 0 :=
   Iff.rfl
 
-/-- A flat metric is locally conformally flat, with the constant conformal factor `1`. -/
+/-- A flat metric is locally conformally flat, with the constant conformal factor $`1`. -/
 theorem isLocallyConformallyFlat_of_curvatureTensor_eq_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (h : ∀ x, (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
@@ -179,8 +190,9 @@ theorem isLocallyConformallyFlat_of_curvatureTensor_eq_zero
     (curvatureTensor_leviCivitaConnection_eq_of_riemannianBundle_eq (by rw [rescale_one]; rfl)
       y).trans (h y)⟩
 
-/-- If `g` is locally conformally flat at `x`, then so is every conformal rescaling `h g` of `g`: a
-conformal factor `f` flattening `g` near `x` gives the factor `f / h` flattening `h g`. -/
+/-- If {lean}`g` is locally conformally flat at {lean}`x`, then so is every conformal rescaling
+$`h g` of {lean}`g`: a conformal factor $`f` flattening {lean}`g` near {lean}`x` gives the factor
+$`f / h` flattening $`h g`. -/
 theorem IsLocallyConformallyFlatAt.rescale
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {x : M}
     (hg : g.IsLocallyConformallyFlatAt x) {h : M → ℝ} (hh : ContMDiff I 𝓘(ℝ) ∞ h)
@@ -198,7 +210,8 @@ theorem IsLocallyConformallyFlatAt.rescale
         ⟨(g.rescale f hf hf_pos).toRiemannianMetric⟩
       (curvatureTensor_leviCivitaConnection_eq_of_riemannianBundle_eq (by rw [heq]; rfl) _).trans⟩
 
-/-- A conformal rescaling `h g` of `g` is locally conformally flat at `x` exactly when `g` is. -/
+/-- A conformal rescaling $`h g` of {lean}`g` is locally conformally flat at {lean}`x` exactly when
+{lean}`g` is. -/
 @[simp]
 theorem isLocallyConformallyFlatAt_rescale_iff
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {x : M} {h : M → ℝ}
@@ -216,15 +229,17 @@ theorem IsLocallyConformallyFlatAt.of_mem_conformalClass
   obtain ⟨h, hh, hh_pos, rfl⟩ := mem_conformalClass_iff.1 hg'
   exact hg.rescale hh hh_pos
 
-/-- If `g` is locally conformally flat, then so is every conformal rescaling `h g` of `g`: a
-conformal factor `f` flattening `g` near a point gives the factor `f / h` flattening `h g`. -/
+/-- If {lean}`g` is locally conformally flat, then so is every conformal rescaling $`h g` of
+{lean}`g`: a conformal factor $`f` flattening {lean}`g` near a point gives the factor $`f / h`
+flattening $`h g`. -/
 theorem IsLocallyConformallyFlat.rescale
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
     (hg : g.IsLocallyConformallyFlat) {h : M → ℝ} (hh : ContMDiff I 𝓘(ℝ) ∞ h)
     (hh_pos : ∀ x, 0 < h x) : (g.rescale h hh hh_pos).IsLocallyConformallyFlat :=
   fun x ↦ (hg x).rescale hh hh_pos
 
-/-- A conformal rescaling `h g` of a metric `g` is locally conformally flat exactly when `g` is. -/
+/-- A conformal rescaling $`h g` of a metric {lean}`g` is locally conformally flat exactly when
+{lean}`g` is. -/
 @[simp]
 theorem isLocallyConformallyFlat_rescale_iff
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {h : M → ℝ}
@@ -243,9 +258,10 @@ theorem IsLocallyConformallyFlat.of_mem_conformalClass
 
 namespace IsLocallyConformallyFlatAt
 
-/-- **Pointwise normalization of a local flattening conformal factor.** If `g` is locally
-conformally flat at `x₀`, then rescaling a local flattening factor `f₀` by `(f₀ x₀)⁻¹` yields a
-smooth positive factor `f : M → ℝ` normalized by `f x₀ = 1` such that `f g` is flat near `x₀`. -/
+/-- *Pointwise normalization of a local flattening conformal factor.* If {lean}`g` is locally
+conformally flat at {lean}`x₀`, then rescaling a local flattening factor $`f_0` by $`(f_0 x_0)^{-1}`
+yields a smooth positive factor $`f : M \to \mathbb{R}` normalized by $`f x_0 = 1` such that $`f g`
+is flat near {lean}`x₀`. -/
 theorem exists_apply_eq_one_and_eventually_curvatureTensor_rescale_eq_zero
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {x₀ : M}
     (hg : g.IsLocallyConformallyFlatAt x₀) :
@@ -275,9 +291,9 @@ end IsLocallyConformallyFlatAt
 
 namespace IsLocallyConformallyFlat
 
-/-- **Pointwise normalization of a flattening conformal factor.** If `g` is locally conformally
-flat, then around every point `x₀` there is a smooth positive conformal factor `f : M → ℝ`
-normalized by `f x₀ = 1` such that `f g` is flat near `x₀`. -/
+/-- *Pointwise normalization of a flattening conformal factor.* If {lean}`g` is locally conformally
+flat, then around every point {lean}`x₀` there is a smooth positive conformal factor
+$`f : M \to \mathbb{R}` normalized by $`f x_0 = 1` such that $`f g` is flat near {lean}`x₀`. -/
 theorem exists_apply_eq_one_and_eventually_curvatureTensor_rescale_eq_zero
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
     (hg : g.IsLocallyConformallyFlat) (x₀ : M) :
@@ -290,8 +306,8 @@ theorem exists_apply_eq_one_and_eventually_curvatureTensor_rescale_eq_zero
 
 end IsLocallyConformallyFlat
 
-/-- **Pointwise Weyl necessity.** Away from dimension `2`, if a conformal rescaling `f g` has
-vanishing curvature tensor at `x`, then the Weyl tensor of `g` vanishes at `x`. -/
+/-- *Pointwise Weyl necessity.* Away from dimension $`2`, if a conformal rescaling $`f g` has
+vanishing curvature tensor at {lean}`x`, then the Weyl tensor of {lean}`g` vanishes at {lean}`x`. -/
 theorem weylTensor_eq_zero_of_curvatureTensor_rescale_eq_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ z, 0 < f z)
@@ -307,8 +323,9 @@ theorem weylTensor_eq_zero_of_curvatureTensor_rescale_eq_zero
   exact (CovariantDerivative.leviCivitaConnection I M).weylTensor_eq_zero_of_curvatureTensor_eq_zero
     x hflat
 
-/-- **Local conformal flatness at `x` forces the Weyl tensor to vanish at `x`.** Away from dimension
-`2`, if `g` is locally conformally flat at `x`, then its Weyl tensor vanishes at `x`. -/
+/-- *Local conformal flatness at {lean}`x` forces the Weyl tensor to vanish at {lean}`x`.* Away from
+dimension $`2`, if {lean}`g` is locally conformally flat at {lean}`x`, then its Weyl tensor vanishes
+at {lean}`x`. -/
 theorem IsLocallyConformallyFlatAt.weylTensor_eq_zero
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {x : M}
     (hg : g.IsLocallyConformallyFlatAt x) (hn : Module.finrank ℝ E ≠ 2) :
@@ -317,7 +334,7 @@ theorem IsLocallyConformallyFlatAt.weylTensor_eq_zero
   obtain ⟨f, hf, hf_pos, hflat⟩ := hg
   exact g.weylTensor_eq_zero_of_curvatureTensor_rescale_eq_zero hf hf_pos hn hflat.self_of_nhds
 
-/-- **Local conformal flatness forces the Weyl tensor to vanish.** Away from dimension `2`, the
+/-- *Local conformal flatness forces the Weyl tensor to vanish.* Away from dimension $`2`, the
 Weyl tensor of a locally conformally flat metric vanishes at every point. This is the easy half of
 the Weyl–Schouten theorem. -/
 theorem IsLocallyConformallyFlat.weylTensor_eq_zero
@@ -327,9 +344,9 @@ theorem IsLocallyConformallyFlat.weylTensor_eq_zero
       (CovariantDerivative.leviCivitaConnection I M).weylTensor x) = 0 :=
   (hg x).weylTensor_eq_zero hn
 
-/-- **Germ-to-point Cotton necessity.** In every dimension, if a conformal rescaling `f g` is flat
-near `x`, then the Cotton tensor of `g` vanishes at `x` (in dimension `2`, the Schouten and Cotton
-tensors vanish identically by the `(2 - 2)⁻¹ = 0` convention). -/
+/-- *Germ-to-point Cotton necessity.* In every dimension, if a conformal rescaling $`f g` is flat
+near {lean}`x`, then the Cotton tensor of {lean}`g` vanishes at {lean}`x` (in dimension $`2`, the
+Schouten and Cotton tensors vanish identically by the $`(2 - 2)^{-1} = 0` convention). -/
 theorem cottonTensor_eq_zero_of_eventually_curvatureTensor_rescale_eq_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ z, 0 < f z) {x : M}
@@ -355,8 +372,9 @@ theorem cottonTensor_eq_zero_of_eventually_curvatureTensor_rescale_eq_zero
       hflat.self_of_nhds] at h
     simpa using h.symm
 
-/-- **Local conformal flatness at `x` forces the Cotton tensor to vanish at `x`.** In every
-dimension, if `g` is locally conformally flat at `x`, then its Cotton tensor vanishes at `x`. -/
+/-- *Local conformal flatness at {lean}`x` forces the Cotton tensor to vanish at {lean}`x`.* In
+every dimension, if {lean}`g` is locally conformally flat at {lean}`x`, then its Cotton tensor
+vanishes at {lean}`x`. -/
 theorem IsLocallyConformallyFlatAt.cottonTensor_eq_zero
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {x : M}
     (hg : g.IsLocallyConformallyFlatAt x) :
@@ -365,10 +383,10 @@ theorem IsLocallyConformallyFlatAt.cottonTensor_eq_zero
   obtain ⟨f, hf, hf_pos, hflat⟩ := hg
   exact g.cottonTensor_eq_zero_of_eventually_curvatureTensor_rescale_eq_zero hf hf_pos hflat
 
-/-- **Local conformal flatness forces the Cotton tensor to vanish.** In every dimension, the Cotton
-tensor of a locally conformally flat metric vanishes at every point (in dimension `2`, the Schouten
-and Cotton tensors vanish identically by the `(2 - 2)⁻¹ = 0` convention). In dimension `3` this is
-the easy half of the characterization of local conformal flatness by the Cotton tensor. -/
+/-- *Local conformal flatness forces the Cotton tensor to vanish.* In every dimension, the Cotton
+tensor of a locally conformally flat metric vanishes at every point (in dimension $`2`, the Schouten
+and Cotton tensors vanish identically by the $`(2 - 2)^{-1} = 0` convention). In dimension $`3` this
+is the easy half of the characterization of local conformal flatness by the Cotton tensor. -/
 theorem IsLocallyConformallyFlat.cottonTensor_eq_zero
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
     (hg : g.IsLocallyConformallyFlat) (x : M) :
@@ -376,10 +394,11 @@ theorem IsLocallyConformallyFlat.cottonTensor_eq_zero
       (CovariantDerivative.leviCivitaConnection I M).cottonTensor x) = 0 :=
   (hg x).cottonTensor_eq_zero
 
-/-- **When `e^(2φ) g` is flat.** In dimension at least `3`, the metric `f g` with `f = e^(2φ)` has
-vanishing curvature tensor at `x` exactly when the Weyl tensor of `g` vanishes at `x` and `φ` solves
-the conformal flattening equation `Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g` at `x`, where the Hessian,
-the gradient and the Schouten tensor `P` are those of `g`. -/
+/-- *When $`e^{2\varphi} g` is flat.* In dimension at least $`3`, the metric $`f g` with
+$`f = e^{2\varphi}` has vanishing curvature tensor at {lean}`x` exactly when the Weyl tensor of
+{lean}`g` vanishes at {lean}`x` and {lean}`φ` solves the conformal flattening equation
+$`\operatorname{Hess} \varphi = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g` at {lean}`x`,
+where the Hessian, the gradient and the Schouten tensor $`P` are those of {lean}`g`. -/
 theorem curvatureTensor_leviCivitaConnection_rescale_eq_zero_iff
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) {φ : M → ℝ}
@@ -400,11 +419,12 @@ theorem curvatureTensor_leviCivitaConnection_rescale_eq_zero_iff
   exact and_congr (weylTensor_leviCivitaConnection_rescale_eq_zero_iff g hf hf_pos (by omega) x)
     (schoutenTensor_leviCivitaConnection_rescale_eq_zero_iff g hf hf_pos hfφ hn x)
 
-/-- **Local conformal flatness and the conformal flattening equation.** In dimension at least `3`,
-a smooth metric `g` is locally conformally flat exactly when its Weyl tensor vanishes and every
-point has a neighbourhood on which a smooth function `φ` solves the conformal flattening equation
-`Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g`. A solution `φ` near `x` gives the conformal factor
-`e^(2φ)` flattening `g` near `x`, and conversely `φ = (log f) / 2` for a flattening factor `f`. -/
+/-- *Local conformal flatness and the conformal flattening equation.* In dimension at least $`3`, a
+smooth metric {lean}`g` is locally conformally flat exactly when its Weyl tensor vanishes and every
+point has a neighbourhood on which a smooth function $`\varphi` solves the conformal flattening
+equation $`\operatorname{Hess} \varphi = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g`. A
+solution $`\varphi` near $`x` gives the conformal factor $`e^{2\varphi}` flattening {lean}`g` near
+$`x`, and conversely $`\varphi = (\log f) / 2` for a flattening factor $`f`. -/
 theorem
     isLocallyConformallyFlat_iff_forall_weylTensor_eq_zero_and_forall_exists_eventually_hessian_eq
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -435,9 +455,9 @@ namespace TauCeti.Manifold
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **Conformally Euclidean metrics are locally conformally flat.** On a finite-dimensional real
-inner-product space `F`, every conformal rescaling `f g` of the Euclidean metric `g` by a smooth
-positive function `f` is locally conformally flat. -/
+/-- *Conformally Euclidean metrics are locally conformally flat.* On a finite-dimensional real
+inner-product space {lean}`F`, every conformal rescaling $`f g` of the Euclidean metric $`g` by a
+smooth positive function {lean}`f` is locally conformally flat. -/
 theorem isLocallyConformallyFlat_rescale_model_space {f : F → ℝ}
     (hf : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ) ∞ f) (hf_pos : ∀ x, 0 < f x) :
     (((riemannianMetricVectorSpace F).ofLE le_top).rescale f hf hf_pos).IsLocallyConformallyFlat :=

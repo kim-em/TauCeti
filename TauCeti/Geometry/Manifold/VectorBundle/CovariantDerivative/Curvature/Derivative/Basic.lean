@@ -13,47 +13,56 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Seco
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Tensoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant derivative of the curvature tensor
 
-Let `∇` be a smooth connection on a finite-rank vector bundle `V` with curvature tensor `R`, and
-let `∇ᵀ` be a connection on the tangent bundle. The covariant derivative of the curvature is
+Let $`\nabla` be a smooth connection on a finite-rank vector bundle $`V` with curvature tensor $`R`,
+and let $`\nabla^T` be a connection on the tangent bundle. The covariant derivative of the curvature
+is
 
-`(∇_X R)(Y, Z) σ = ∇_X (R(Y, Z) σ) - R(∇ᵀ_X Y, Z) σ - R(Y, ∇ᵀ_X Z) σ - R(Y, Z) (∇_X σ)`.
+$`(\nabla_X R)(Y, Z)\, \sigma = \nabla_X (R(Y, Z)\, \sigma) - R(\nabla^T_X Y, Z)\, \sigma - R(Y, \nabla^T_X Z)\, \sigma - R(Y, Z)(\nabla_X \sigma)`.
 
-Its value at a point depends only on the values of `X`, `Y`, `Z` and `σ` there, so it is a
-pointwise tensor, `CovariantDerivative.derivCurvatureTensor`, linear in three tangent vectors and
-one bundle vector. On the tangent bundle with `∇ = ∇ᵀ` this is the classical tensor `∇R` of an
-affine connection, whose vanishing says the connection has parallel curvature, and which enters
-the contracted Bianchi identity and the normal-coordinate expansion of a Riemannian metric.
+Its value at a point depends only on the values of $`X`, $`Y`, $`Z` and $`\sigma` there, so it is a
+pointwise tensor, {forward}`CovariantDerivative.derivCurvatureTensor`, linear in three tangent
+vectors and one bundle vector. On the tangent bundle with $`\nabla = \nabla^T` this is the classical
+tensor $`\nabla R` of an affine connection, whose vanishing says the connection has parallel
+curvature, and which enters the contracted Bianchi identity and the normal-coordinate expansion of a
+Riemannian metric.
 
 The construction uses globally smooth extensions of fibre vectors and the tensoriality criterion
-`TauCeti.Manifold.eq_of_contMDiff_tensorial`. Its characteristic equation
-`derivCurvatureTensor_apply` evaluates it on any smooth fields and section. In this form the second
-Bianchi identity `covariantDerivative_curvatureOperator_cyclic_eq_zero` becomes the pointwise
-identity `derivCurvatureTensor_cyclic_eq_zero`.
+{name}`TauCeti.Manifold.eq_of_contMDiff_tensorial`. Its characteristic equation
+{forward (full := CovariantDerivative.derivCurvatureTensor_apply)}`derivCurvatureTensor_apply`
+evaluates it on any smooth fields and section. In this form the second Bianchi identity
+{name (full := CovariantDerivative.covariantDerivative_curvatureOperator_cyclic_eq_zero)}`covariantDerivative_curvatureOperator_cyclic_eq_zero`
+becomes the pointwise identity
+{forward (full := CovariantDerivative.derivCurvatureTensor_cyclic_eq_zero)}`derivCurvatureTensor_cyclic_eq_zero`.
 
 ## Main definitions and results
 
-* `CovariantDerivative.derivCurvatureTensor`: the covariant derivative `∇R` of the curvature
-  tensor, with `derivCurvatureTensor cov covT x v u w s = (∇_v R)(u, w) s`.
-* `CovariantDerivative.derivCurvatureTensor_apply` and
-  `CovariantDerivative.derivCurvatureTensor_apply_eq_curvatureOperator`: its value on smooth
-  fields and sections.
-* `CovariantDerivative.derivCurvatureTensor_apply_of_contMDiffOn`: evaluation on local smooth
-  fields and sections, including local frames.
-* `CovariantDerivative.derivCurvatureTensor_antisymm`: `∇R` is antisymmetric in its two curvature
-  arguments.
-* `CovariantDerivative.derivCurvatureTensor_eq_zero_of_curvatureTensor_eq_zero`: `∇R = 0` for a
-  flat connection `∇`.
-* `CovariantDerivative.derivCurvatureTensor_cyclic_eq_zero`: the **second Bianchi identity**
-  `(∇_u R)(v, w) + (∇_v R)(w, u) + (∇_w R)(u, v) = 0`, for a smooth torsion-free `∇ᵀ`.
+* {forward}`CovariantDerivative.derivCurvatureTensor`: the covariant derivative $`\nabla R` of the
+  curvature tensor, with
+  $`\operatorname{derivCurvatureTensor}(\mathrm{cov}, \mathrm{covT}, x, v, u, w, s) = (\nabla_v R)(u, w)\, s`.
+* {forward}`CovariantDerivative.derivCurvatureTensor_apply` and
+  {forward}`CovariantDerivative.derivCurvatureTensor_apply_eq_curvatureOperator`: its value on
+  smooth fields and sections.
+* {forward}`CovariantDerivative.derivCurvatureTensor_apply_of_contMDiffOn`: evaluation on local
+  smooth fields and sections, including local frames.
+* {forward}`CovariantDerivative.derivCurvatureTensor_antisymm`: $`\nabla R` is antisymmetric in its
+  two curvature arguments.
+* {forward}`CovariantDerivative.derivCurvatureTensor_eq_zero_of_curvatureTensor_eq_zero`:
+  $`\nabla R = 0` for a flat connection $`\nabla`.
+* {forward}`CovariantDerivative.derivCurvatureTensor_cyclic_eq_zero`: the *second Bianchi identity*
+  $`(\nabla_u R)(v, w) + (\nabla_v R)(w, u) + (\nabla_w R)(u, v) = 0`, for a smooth torsion-free
+  $`\nabla^T`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 7,
-  Proposition 7.5 (the differential Bianchi identity, with `∇R` as a tensor field).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 7,
+  Proposition 7.5 (the differential Bianchi identity, with $`\nabla R` as a tensor field).
 -/
 
 public section
@@ -78,8 +87,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (cov : CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
   (covT : CovariantDerivative I E (TangentSpace I : M → Type _))
 
-/-- The expression `(∇_v R)(Y, Z) σ` on sections, at the point `x`;
-`CovariantDerivative.derivCurvatureTensor` is the tensor it induces. -/
+/-- The expression $`(\nabla_v R)(Y, Z)\, \sigma` on sections, at the point {lean}`x`;
+{forward}`CovariantDerivative.derivCurvatureTensor` is the tensor it induces. -/
 private def derivCurvatureAux (Y Z : Π y : M, TangentSpace I y) (σ : Π y : M, V y) (x : M)
     (v : TangentSpace I x) : V x :=
   cov (fun y ↦ cov.curvatureTensor y (Y y) (Z y) (σ y)) x v -
@@ -89,7 +98,7 @@ private def derivCurvatureAux (Y Z : Π y : M, TangentSpace I y) (σ : Π y : M,
 
 variable {cov covT} {Y Y' Z : Π y : M, TangentSpace I y} {σ σ' : Π y : M, V y} {x : M}
 
-/-- On smooth inputs, the section `y ↦ R(Y y, Z y) (σ y)` is differentiable. -/
+/-- On smooth inputs, the section $`y \mapsto R(Y y, Z y) (\sigma y)` is differentiable. -/
 private theorem mdifferentiable_curvatureTensor_apply (hY : CMDiff ∞ (T% Y))
     (hZ : CMDiff ∞ (T% Z)) (hσ : CMDiff ∞ (T% σ)) :
     MDiff (T% (fun y ↦ cov.curvatureTensor y (Y y) (Z y) (σ y))) := by
@@ -183,7 +192,8 @@ private theorem derivCurvatureAux_smul_section {f : M → ℝ} (hf : ContMDiff I
     ContinuousLinearMap.smulRight_apply, map_add, map_smul]
   module
 
-/-- On smooth inputs, `(∇_v R)(Y, Z) σ` at `x` depends only on `Y x`, `Z x` and `σ x`. -/
+/-- On smooth inputs, $`(\nabla_v R)(Y, Z)\, \sigma` at {lean}`x` depends only on {lean}`Y x`,
+{lean}`Z x` and {lean}`σ x`. -/
 private theorem derivCurvatureAux_congr {Z' : Π y : M, TangentSpace I y}
     (hY : CMDiff ∞ (T% Y)) (hY' : CMDiff ∞ (T% Y')) (hZ : CMDiff ∞ (T% Z))
     (hZ' : CMDiff ∞ (T% Z')) (hσ : CMDiff ∞ (T% σ)) (hσ' : CMDiff ∞ (T% σ'))
@@ -211,7 +221,7 @@ private theorem derivCurvatureAux_congr {Z' : Π y : M, TangentSpace I y}
 
 variable (cov covT)
 
-/-- The value of `∇R` on fibre vectors, computed on chosen smooth extensions. -/
+/-- The value of $`\nabla R` on fibre vectors, computed on chosen smooth extensions. -/
 private def derivCurvatureValue (x : M) (v u w : TangentSpace I x) (s : V x) : V x :=
   derivCurvatureAux cov covT
     (contMDiffExtend I E u)
@@ -296,8 +306,8 @@ private theorem derivCurvatureValue_smul_section (x : M) (c : ℝ) (v u w : Tang
   rw [h, derivCurvatureAux_smul_section contMDiff_const hY hZ hσ, Pi.smul_apply,
     derivCurvatureValue_eq cov covT x v hY hZ hσ]
 
-/-- The value of `∇R` at a fixed direction and first curvature argument, as a bilinear map in the
-second curvature argument and the bundle vector. -/
+/-- The value of $`\nabla R` at a fixed direction and first curvature argument, as a bilinear map in
+the second curvature argument and the bundle vector. -/
 private def derivCurvatureBilin (x : M) (v u : TangentSpace I x) :
     TangentSpace I x →ₗ[ℝ] V x →ₗ[ℝ] V x :=
   LinearMap.mk₂ ℝ (fun w s ↦ derivCurvatureValue cov covT x v u w s)
@@ -310,14 +320,16 @@ private def derivCurvatureBilin (x : M) (v u : TangentSpace I x) :
     (fun w s s' ↦ derivCurvatureValue_add_section cov covT x v u w s s')
     (fun c w s ↦ derivCurvatureValue_smul_section cov covT x c v u w s)
 
-/-- The **covariant derivative of the curvature tensor** of a smooth connection `∇` on `V`, taken
-with `∇` on `V` and a connection `∇ᵀ` on the tangent bundle: the tensor with
-`derivCurvatureTensor cov covT x v u w s = (∇_v R)(u, w) s`, where on smooth fields and sections
+/-- The *covariant derivative of the curvature tensor* of a smooth connection $`\nabla` on
+{lean}`V`, taken with $`\nabla` on {lean}`V` and a connection $`\nabla^T` on the tangent bundle: the
+tensor with
+$`\operatorname{derivCurvatureTensor}(\mathrm{cov}, \mathrm{covT}, x, v, u, w, s) = (\nabla_v R)(u, w)\, s`,
+where on smooth fields and sections
 
-`(∇_X R)(Y, Z) σ = ∇_X (R(Y, Z) σ) - R(∇ᵀ_X Y, Z) σ - R(Y, ∇ᵀ_X Z) σ - R(Y, Z) (∇_X σ)`,
+$`(\nabla_X R)(Y, Z)\, \sigma = \nabla_X (R(Y, Z)\, \sigma) - R(\nabla^T_X Y, Z)\, \sigma - R(Y, \nabla^T_X Z)\, \sigma - R(Y, Z)(\nabla_X \sigma)`,
 
-by `CovariantDerivative.derivCurvatureTensor_apply`. On the tangent bundle, with `∇ = ∇ᵀ`, this
-is the tensor `∇R` of an affine connection. -/
+by {forward}`CovariantDerivative.derivCurvatureTensor_apply`. On the tangent bundle, with
+$`\nabla = \nabla^T`, this is the tensor $`\nabla R` of an affine connection. -/
 def derivCurvatureTensor (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] V x →ₗ[ℝ] V x :=
   LinearMap.mk₂ ℝ (derivCurvatureBilin cov covT x)
@@ -327,7 +339,8 @@ def derivCurvatureTensor (x : M) :
     (fun c v u ↦ LinearMap.ext₂ fun w s ↦ derivCurvatureValue_smul_first cov covT x c v u w s)
 
 /-- The covariant derivative of the curvature tensor on smooth fields and a smooth section:
-`(∇_v R)(Y, Z) σ = ∇_v (R(Y, Z) σ) - R(∇ᵀ_v Y, Z) σ - R(Y, ∇ᵀ_v Z) σ - R(Y, Z) (∇_v σ)`. -/
+$`(\nabla_v R)(Y, Z)\, \sigma = \nabla_v (R(Y, Z)\, \sigma) - R(\nabla^T_v Y, Z)\, \sigma - R(Y, \nabla^T_v Z)\, \sigma - R(Y, Z)(\nabla_v \sigma)`.
+-/
 theorem derivCurvatureTensor_apply (x : M) (v : TangentSpace I x)
     (hY : CMDiff ∞ (T% Y)) (hZ : CMDiff ∞ (T% Z)) (hσ : CMDiff ∞ (T% σ)) :
     cov.derivCurvatureTensor covT x v (Y x) (Z x) (σ x) =
@@ -341,7 +354,7 @@ theorem derivCurvatureTensor_apply (x : M) (v : TangentSpace I x)
   exact derivCurvatureValue_eq cov covT x v hY hZ hσ
 
 /-- Two smooth connections which agree on every smooth section have the same covariant derivative
-of curvature; compare `CovariantDerivative.curvatureTensor_congr`. -/
+of curvature; compare {name}`CovariantDerivative.curvatureTensor_congr`. -/
 theorem derivCurvatureTensor_congr {cov' : CovariantDerivative I F V}
     [ContMDiffCovariantDerivative cov' ∞]
     (h : ∀ σ : Π y : M, V y, CMDiff ∞ (T% σ) → ∀ y, cov σ y = cov' σ y) (x : M) :
@@ -412,9 +425,10 @@ theorem derivCurvatureTensor_apply_of_contMDiffOn (x : M) {U : Set M}
     cov.isCovariantDerivativeOn.congr_of_eventuallyEq hdσ
       (hσ'.mdifferentiableAt (by simp)) Filter.univ_mem hσσ']
 
-/-- For a smooth connection `∇ᵀ` on the tangent bundle, the covariant derivative of the curvature
-tensor along a smooth vector field `X` is given entirely by curvature operators:
-`(∇_X R)(Y, Z) σ = ∇_X (R(Y, Z) σ) - R(∇ᵀ_X Y, Z) σ - R(Y, ∇ᵀ_X Z) σ - R(Y, Z) (∇_X σ)`. -/
+/-- For a smooth connection $`\nabla^T` on the tangent bundle, the covariant derivative of the
+curvature tensor along a smooth vector field {lean}`X` is given entirely by curvature operators:
+$`(\nabla_X R)(Y, Z)\, \sigma = \nabla_X (R(Y, Z)\, \sigma) - R(\nabla^T_X Y, Z)\, \sigma - R(Y, \nabla^T_X Z)\, \sigma - R(Y, Z)(\nabla_X \sigma)`.
+-/
 theorem derivCurvatureTensor_apply_eq_curvatureOperator [ContMDiffCovariantDerivative covT ∞]
     {X : Π y : M, TangentSpace I y} (x : M) (hX : CMDiff ∞ (T% X)) (hY : CMDiff ∞ (T% Y))
     (hZ : CMDiff ∞ (T% Z)) (hσ : CMDiff ∞ (T% σ)) :
@@ -429,7 +443,7 @@ theorem derivCurvatureTensor_apply_eq_curvatureOperator [ContMDiffCovariantDeriv
     ← curvatureTensor_apply cov x hY hZ (cov.contMDiff_apply hX hσ)]
 
 /-- The covariant derivative of the curvature tensor is antisymmetric in its two curvature
-arguments: `(∇_v R)(u, w) = -(∇_v R)(w, u)`. -/
+arguments: $`(\nabla_v R)(u, w) = -(\nabla_v R)(w, u)`. -/
 theorem derivCurvatureTensor_antisymm (x : M) (v u w : TangentSpace I x) :
     cov.derivCurvatureTensor covT x v u w = -cov.derivCurvatureTensor covT x v w u := by
   ext s
@@ -454,9 +468,9 @@ theorem derivCurvatureTensor_eq_zero_of_curvatureTensor_eq_zero
     funext fun y ↦ by simp [← curvatureTensor_apply cov y hY hZ hσ, h y]
   simp [derivCurvatureTensor_apply cov covT x v hY hZ hσ, hR, h x]
 
-/-- **The second Bianchi identity**, pointwise: for a smooth connection `∇` on `V` and a smooth
-torsion-free connection `∇ᵀ` on the tangent bundle,
-`(∇_u R)(v, w) + (∇_v R)(w, u) + (∇_w R)(u, v) = 0`. -/
+/-- *The second Bianchi identity*, pointwise: for a smooth connection $`\nabla` on {lean}`V` and a
+smooth torsion-free connection $`\nabla^T` on the tangent bundle,
+$`(\nabla_u R)(v, w) + (\nabla_v R)(w, u) + (\nabla_w R)(u, v) = 0`. -/
 theorem derivCurvatureTensor_cyclic_eq_zero [ContMDiffCovariantDerivative covT ∞]
     (ht : covT.torsion = 0) (x : M) (u v w : TangentSpace I x) :
     cov.derivCurvatureTensor covT x u v w + cov.derivCurvatureTensor covT x v w u +

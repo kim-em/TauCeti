@@ -10,73 +10,82 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.S
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.Square
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity of a Dirac operator split along a parallel unit field
 
-Let `V` be a Riemannian vector bundle over a Riemannian manifold `M` without boundary, with a
-metric connection `∇` and a smooth Clifford multiplication `c` by skew-adjoint endomorphisms,
-satisfying the Clifford relation `c(v) c(v) = -‖v‖²` and compatible with `∇` and the
-Levi-Civita connection. For a unit vector field `T`, the Dirac operator splits as
-`D σ = c(T) ∇_T σ + B_T σ` (`CovariantDerivative.diracOperator_eq_add_transverseDiracOperator`),
-where the transverse Dirac operator `B_T` differentiates only orthogonally to `T`.
+Let $`V` be a Riemannian vector bundle over a Riemannian manifold $`M` without boundary, with a
+metric connection $`\nabla` and a smooth Clifford multiplication $`c` by skew-adjoint endomorphisms,
+satisfying the Clifford relation $`c(v) c(v) = -\|v\|^2` and compatible with $`\nabla` and the
+Levi-Civita connection. For a unit vector field $`T`, the Dirac operator splits as
+$`D \sigma = c(T) \nabla_T \sigma + B_T \sigma`
+({name}`CovariantDerivative.diracOperator_eq_add_transverseDiracOperator`), where the transverse
+Dirac operator $`B_T` differentiates only orthogonally to $`T`.
 
-This file integrates that splitting. When `T` is a Killing field of constant length, both `D`
-and `c(T) ∇_T` are formally self-adjoint, hence so is their difference `B_T`
-(`CovariantDerivative.IsMetricCompatible.integral_inner_transverseDiracOperator_left_eq_right`).
-When `T` is moreover parallel and of unit length, as the field `∂ₛ` of a product `S¹ × Y` with
-the product metric, Clifford multiplication by `T` anticommutes with `B_T`
-(`CovariantDerivative.transverseDiracOperator_clifford_eq`). Integrating the cross term of
-`‖c(T) ∇_T σ + B_T σ‖²` by parts in two ways then turns it into a commutator, and for every
-compactly supported smooth section `σ`
+This file integrates that splitting. When $`T` is a Killing field of constant length, both $`D` and
+$`c(T) \nabla_T` are formally self-adjoint, hence so is their difference $`B_T`
+({forward}`CovariantDerivative.IsMetricCompatible.integral_inner_transverseDiracOperator_left_eq_right`).
+When $`T` is moreover parallel and of unit length, as the field $`\partial_s` of a product
+$`S^1 \times Y` with the product metric, Clifford multiplication by $`T` anticommutes with $`B_T`
+({name}`CovariantDerivative.transverseDiracOperator_clifford_eq`). Integrating the cross term of
+$`\|c(T) \nabla_T \sigma + B_T \sigma\|^2` by parts in two ways then turns it into a commutator, and
+for every compactly supported smooth section $`\sigma`
 
-`∫ ‖D σ‖² dV = ∫ ‖∇_T σ‖² dV + ∫ ‖B_T σ‖² dV + ∫ ⟪σ, c(T) (∇_T (B_T σ) - B_T (∇_T σ))⟫ dV`
+$`\int \|D \sigma\|^2 \, dV = \int \|\nabla_T \sigma\|^2 \, dV + \int \|B_T \sigma\|^2 \, dV + \int \langle \sigma, c(T) (\nabla_T (B_T \sigma) - B_T (\nabla_T \sigma)) \rangle \, dV`
 
-for the Riemannian volume `dV`
-(`CovariantDerivative.IsMetricCompatible.integral_norm_diracOperator_sq_eq`). The last term is
-the integral of the curvature term of `D²`: under the frame hypotheses of
-`CovariantDerivative.covariantDerivative_transverseDiracOperator_sub_eq_sum`, the commutator
-`∇_T B_T - B_T ∇_T` is `∑ᵢ c(eᵢ) R(T, eᵢ)`. For a harmonic spinor, `D σ = 0`, the identity
-expresses the vanishing of the sum of the three terms. When smooth fields `e₁, …, eₖ` complete `T`
-to an orthonormal frame at every point and commute with `T`, as fields lifted from an orthonormal
-frame of `Y` do on `S¹ × Y`, the identity takes its curvature form
-(`CovariantDerivative.IsMetricCompatible.integral_norm_diracOperator_sq_eq_sum_curvatureOperator`).
+for the Riemannian volume $`dV`
+({forward}`CovariantDerivative.IsMetricCompatible.integral_norm_diracOperator_sq_eq`). The last term
+is the integral of the curvature term of $`D^2`: under the frame hypotheses of
+{name}`CovariantDerivative.covariantDerivative_transverseDiracOperator_sub_eq_sum`, the commutator
+$`\nabla_T B_T - B_T \nabla_T` is $`\sum_i c(e_i) R(T, e_i)`. For a harmonic spinor,
+$`D \sigma = 0`, the identity expresses the vanishing of the sum of the three terms. When smooth
+fields $`e_1, \ldots, e_k` complete $`T` to an orthonormal frame at every point and commute with
+$`T`, as fields lifted from an orthonormal frame of $`Y` do on $`S^1 \times Y`, the identity takes
+its curvature form
+({forward}`CovariantDerivative.IsMetricCompatible.integral_norm_diracOperator_sq_eq_sum_curvatureOperator`).
 
-On a product `S¹ × Y` with the product metric, `T = ∂ₛ`, the spinor bundle of a `Spinᶜ`
-structure and the spin connection of a unitary connection `A` on its determinant line `L`, the
-curvature term `c(T) ∑ᵢ c(eᵢ) R(T, eᵢ)` is `(1 / 2) c₂(ds ∧ ι_T F_A)`, and its pairing with a
-solution of the unperturbed Seiberg–Witten equations is computed in
-`TauCeti.SeibergWitten.re_inner_I_div_two_smul_ι_mul_ι_twoVectorContraction`. Together they turn
-the identity, for such a solution `(A, ψ)`, into Taubes's energy identity
-`0 = ‖∇_T ψ‖² + ‖B_A ψ‖² + ‖ι_T F_A‖² + 2π² ⟨c₁(L)², [S¹ × Y]⟩`. That identification of the
-curvature of the spin connection is not made here.
+On a product $`S^1 \times Y` with the product metric, $`T = \partial_s`, the spinor bundle of a
+$`\operatorname{Spin}^c` structure and the spin connection of a unitary connection $`A` on its
+determinant line $`L`, the curvature term $`c(T) \sum_i c(e_i) R(T, e_i)` is
+$`(1 / 2) c_2(ds \land \iota_T F_A)`, and its pairing with a solution of the unperturbed
+Seiberg–Witten equations is computed in
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Product.Energy")}`TauCeti.SeibergWitten.re_inner_I_div_two_smul_ι_mul_ι_twoVectorContraction`.
+Together they turn the identity, for such a solution $`(A, \psi)`, into Taubes's energy identity
+$`0 = \|\nabla_T \psi\|^2 + \|B_A \psi\|^2 + \|\iota_T F_A\|^2 + 2\pi^2 \langle c_1(L)^2, [S^1 \times Y] \rangle`.
+That identification of the curvature of the spin connection is not made here.
 
 ## Main results
 
-* `CovariantDerivative.contMDiff_transverseDiracOperator`: `B_T` preserves smooth sections.
-* `CovariantDerivative.IsMetricCompatible.integral_inner_transverseDiracOperator_left_eq_right`:
-  `B_T` is formally self-adjoint along a Killing field of constant length.
-* `IsMetricCompatible.integral_inner_transverseDiracOperator_transverseDiracOperator_self`, in
-  the namespace `CovariantDerivative`: `∫ ⟪B_T² σ, σ⟫ dV = ∫ ‖B_T σ‖² dV`.
-* `CovariantDerivative.IsMetricCompatible.`
-  `two_mul_integral_inner_clifford_covariantDerivative_transverseDiracOperator_eq`:
-  along a parallel unit field, the integrated cross term `2 ∫ ⟪c(T) ∇_T σ, B_T σ⟫` is the
-  integral of `⟪σ, c(T) (∇_T B_T - B_T ∇_T) σ⟫`.
-* `CovariantDerivative.IsMetricCompatible.integral_norm_diracOperator_sq_eq`: the integrated
-  splitting of `‖D σ‖²` along a parallel unit field.
-* `IsMetricCompatible.integral_norm_diracOperator_sq_eq_sum_curvatureOperator`, in the
-  namespace `CovariantDerivative`: its curvature form in a frame commuting with `T`.
+* {forward}`CovariantDerivative.contMDiff_transverseDiracOperator`: $`B_T` preserves smooth
+  sections.
+* {forward}`CovariantDerivative.IsMetricCompatible.integral_inner_transverseDiracOperator_left_eq_right`:
+  $`B_T` is formally self-adjoint along a Killing field of constant length.
+* {forward (full := CovariantDerivative.IsMetricCompatible.integral_inner_transverseDiracOperator_transverseDiracOperator_self)}`IsMetricCompatible.integral_inner_transverseDiracOperator_transverseDiracOperator_self`,
+  in the namespace {name}`CovariantDerivative`:
+  $`\int \langle B_T^2 \sigma, \sigma \rangle \, dV = \int \|B_T \sigma\|^2 \, dV`.
+* {name}`CovariantDerivative.IsMetricCompatible`.
+  {forward (full := CovariantDerivative.IsMetricCompatible.two_mul_integral_inner_clifford_covariantDerivative_transverseDiracOperator_eq)}`two_mul_integral_inner_clifford_covariantDerivative_transverseDiracOperator_eq`:
+  along a parallel unit field, the integrated cross term
+  $`2 \int \langle c(T) \nabla_T \sigma, B_T \sigma \rangle` is the integral of
+  $`\langle \sigma, c(T) (\nabla_T B_T - B_T \nabla_T) \sigma \rangle`.
+* {forward}`CovariantDerivative.IsMetricCompatible.integral_norm_diracOperator_sq_eq`: the
+  integrated splitting of $`\|D \sigma\|^2` along a parallel unit field.
+* {forward (full := CovariantDerivative.IsMetricCompatible.integral_norm_diracOperator_sq_eq_sum_curvatureOperator)}`IsMetricCompatible.integral_norm_diracOperator_sq_eq_sum_curvatureOperator`,
+  in the namespace {name}`CovariantDerivative`: its curvature form in a frame commuting with $`T`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, §5 and §8 (Dirac operators of Clifford bundles, their squares and their formal
   self-adjointness).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §5.2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
-* S. Baldridge, *Seiberg–Witten invariants, orbifolds, and circle actions*, Trans. Amer. Math.
+* S. Baldridge, _Seiberg–Witten invariants, orbifolds, and circle actions_, Trans. Amer. Math.
   Soc. 355 (2003), 1669–1697, Theorem 15.
 -/
 
@@ -126,8 +135,8 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
 omit [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] [I.Boundaryless] in
-/-- If a smooth section `f` vanishes off the compact closure of the nonzero locus of `σ`, then its
-pairing with any smooth section is integrable for the Riemannian volume. -/
+/-- If a smooth section {lean}`f` vanishes off the compact closure of the nonzero locus of
+{lean}`σ`, then its pairing with any smooth section is integrable for the Riemannian volume. -/
 private theorem integrable_inner_of_forall_notMem_closure_eq_zero {σ f g : Π y : M, V y}
     (hσc : IsCompact (closure {x | σ x ≠ 0})) (hf : CMDiff ∞ (T% f)) (hg : CMDiff ∞ (T% g))
     (h : ∀ y ∉ closure {x | σ x ≠ 0}, f y = 0) :
@@ -151,12 +160,13 @@ namespace IsMetricCompatible
 
 include hc hskew hcomp
 
-/-- **The transverse Dirac operator is formally self-adjoint along a Killing field.** Let `∇` be
-a metric connection compatible with a smooth Clifford multiplication `c` by skew-adjoint
-endomorphisms and with the Levi-Civita connection, and let `T` be a Killing field of constant
-length. For smooth sections `σ` and `τ`, one of which has compact support,
-`∫ ⟪B_T σ, τ⟫ dV = ∫ ⟪σ, B_T τ⟫ dV` for the Riemannian volume: `B_T = D - c(T) ∇_T` is the
-difference of two formally self-adjoint operators. -/
+/-- *The transverse Dirac operator is formally self-adjoint along a Killing field.* Let $`\nabla` be
+a metric connection compatible with a smooth Clifford multiplication {lean}`c` by skew-adjoint
+endomorphisms and with the Levi-Civita connection, and let {lean}`T` be a Killing field of constant
+length. For smooth sections {lean}`σ` and {lean}`τ`, one of which has compact support,
+$`\int \langle B_T \sigma, \tau \rangle \, dV = \int \langle \sigma, B_T \tau \rangle \, dV` for the
+Riemannian volume: $`B_T = D - c(T) \nabla_T` is the difference of two formally self-adjoint
+operators. -/
 theorem integral_inner_transverseDiracOperator_left_eq_right (hcov : cov.IsMetricCompatible)
     (hT : IsKillingField I T) {r : ℝ} (hTr : ∀ x, ‖T x‖ = r) {σ τ : Π y : M, V y}
     (hσ : CMDiff ∞ (T% σ)) (hτ : CMDiff ∞ (T% τ))
@@ -193,9 +203,10 @@ theorem integral_inner_transverseDiracOperator_left_eq_right (hcov : cov.IsMetri
     (by simpa only [ContMDiffSection.tsupport_def, ContMDiffSection.coeFn_mk] using hστ)
   simpa [transverseDiracOperator_def, smoothDiracOperator_apply, hP] using h
 
-/-- **The energy identity of the transverse Dirac operator.** Under the hypotheses of
-`CovariantDerivative.IsMetricCompatible.integral_inner_transverseDiracOperator_left_eq_right`, for
-a compactly supported smooth section `σ`, `∫ ⟪B_T² σ, σ⟫ dV = ∫ ‖B_T σ‖² dV`. -/
+/-- *The energy identity of the transverse Dirac operator.* Under the hypotheses of
+{name}`CovariantDerivative.IsMetricCompatible.integral_inner_transverseDiracOperator_left_eq_right`,
+for a compactly supported smooth section {lean}`σ`,
+$`\int \langle B_T^2 \sigma, \sigma \rangle \, dV = \int \|B_T \sigma\|^2 \, dV`. -/
 theorem integral_inner_transverseDiracOperator_transverseDiracOperator_self
     (hcov : cov.IsMetricCompatible) (hT : IsKillingField I T) {r : ℝ} (hTr : ∀ x, ‖T x‖ = r)
     {σ : Π y : M, V y} (hσ : CMDiff ∞ (T% σ)) (hσc : IsCompact (closure {x | σ x ≠ 0})) :
@@ -206,13 +217,14 @@ theorem integral_inner_transverseDiracOperator_transverseDiracOperator_self
     (cov.contMDiff_transverseDiracOperator hc hT.contMDiff hσ) hσ (.inr hσc)]
   simp only [real_inner_self_eq_norm_sq]
 
-/-- **The cross term of the split Dirac operator is a commutator.** Let `∇` be a metric
-connection compatible with a smooth Clifford multiplication `c` by skew-adjoint endomorphisms
-satisfying the Clifford relation `c(v) c(v) = -⟪v, v⟫`, and with the Levi-Civita connection, and
-let `T` be a parallel vector field of unit length. For every compactly supported smooth section
-`σ`, the cross term of `‖c(T) ∇_T σ + B_T σ‖²` integrates to
+/-- *The cross term of the split Dirac operator is a commutator.* Let $`\nabla` be a metric
+connection compatible with a smooth Clifford multiplication {lean}`c` by skew-adjoint endomorphisms
+satisfying the Clifford relation $`c(v) c(v) = -\langle v, v \rangle`, and with the Levi-Civita
+connection, and let {lean}`T` be a parallel vector field of unit length. For every compactly
+supported smooth section {lean}`σ`, the cross term of $`\|c(T) \nabla_T \sigma + B_T \sigma\|^2`
+integrates to
 
-`2 ∫ ⟪c(T) ∇_T σ, B_T σ⟫ dV = ∫ ⟪σ, c(T) (∇_T (B_T σ) - B_T (∇_T σ))⟫ dV`
+$`2 \int \langle c(T) \nabla_T \sigma, B_T \sigma \rangle \, dV = \int \langle \sigma, c(T) (\nabla_T (B_T \sigma) - B_T (\nabla_T \sigma)) \rangle \, dV`
 
 for the Riemannian volume. -/
 theorem two_mul_integral_inner_clifford_covariantDerivative_transverseDiracOperator_eq
@@ -269,15 +281,15 @@ theorem two_mul_integral_inner_clifford_covariantDerivative_transverseDiracOpera
   exact integral_congr_ae (.of_forall fun x ↦ by
     simp only [sub_eq_add_neg, map_add, map_neg, inner_add_right])
 
-/-- **The energy identity of a Dirac operator split along a parallel unit field.** Let `∇` be a
-metric connection compatible with a smooth Clifford multiplication `c` by skew-adjoint
-endomorphisms satisfying the Clifford relation `c(v) c(v) = -⟪v, v⟫`, and with the Levi-Civita
-connection, and let `T` be a parallel vector field of unit length. For every compactly supported
-smooth section `σ`,
+/-- *The energy identity of a Dirac operator split along a parallel unit field.* Let $`\nabla` be a
+metric connection compatible with a smooth Clifford multiplication {lean}`c` by skew-adjoint
+endomorphisms satisfying the Clifford relation $`c(v) c(v) = -\langle v, v \rangle`, and with the
+Levi-Civita connection, and let {lean}`T` be a parallel vector field of unit length. For every
+compactly supported smooth section {lean}`σ`,
 
-`∫ ‖D σ‖² dV = ∫ ‖∇_T σ‖² dV + ∫ ‖B_T σ‖² dV + ∫ ⟪σ, c(T) (∇_T (B_T σ) - B_T (∇_T σ))⟫ dV`
+$`\int \|D \sigma\|^2 \, dV = \int \|\nabla_T \sigma\|^2 \, dV + \int \|B_T \sigma\|^2 \, dV + \int \langle \sigma, c(T) (\nabla_T (B_T \sigma) - B_T (\nabla_T \sigma)) \rangle \, dV`
 
-for the Riemannian volume, where `B_T = D - c(T) ∇_T` is the transverse Dirac operator. -/
+for the Riemannian volume, where $`B_T = D - c(T) \nabla_T` is the transverse Dirac operator. -/
 theorem integral_norm_diracOperator_sq_eq (hcov : cov.IsMetricCompatible)
     (hcl : ∀ x (v : TangentSpace I x) (s : V x), c x v (c x v s) = -⟪v, v⟫ • s)
     (hTs : CMDiff ∞ (T% T)) (hTpar : ∀ x, leviCivitaConnection I M T x = 0)
@@ -329,15 +341,15 @@ theorem integral_norm_diracOperator_sq_eq (hcov : cov.IsMetricCompatible)
     two_mul_integral_inner_clifford_covariantDerivative_transverseDiracOperator_eq hc hskew hcomp
       hcov hcl hTs hTpar hT1 hσ hσc]
 
-/-- **The energy identity of the Dirac operator on a product.** Under the hypotheses of
-`CovariantDerivative.IsMetricCompatible.integral_norm_diracOperator_sq_eq`, let `e₁, …, eₖ` be
-smooth vector fields which at every point complete `T` to an orthonormal basis and whose brackets
-`[T, eᵢ]` vanish, as for fields lifted from an orthonormal frame of `Y` on `S¹ × Y`. Then for a
-compactly supported smooth section `σ`,
+/-- *The energy identity of the Dirac operator on a product.* Under the hypotheses of
+{name}`CovariantDerivative.IsMetricCompatible.integral_norm_diracOperator_sq_eq`, let
+$`e_1, \ldots, e_k` be smooth vector fields which at every point complete {lean}`T` to an
+orthonormal basis and whose brackets $`[T, e_i]` vanish, as for fields lifted from an orthonormal
+frame of $`Y` on $`S^1 \times Y`. Then for a compactly supported smooth section {lean}`σ`,
 
-`∫ ‖D σ‖² dV = ∫ ‖∇_T σ‖² dV + ∫ ‖B_T σ‖² dV + ∫ ⟪σ, c(T) ∑ᵢ c(eᵢ) R(T, eᵢ) σ⟫ dV`,
+$`\int \|D \sigma\|^2 \, dV = \int \|\nabla_T \sigma\|^2 \, dV + \int \|B_T \sigma\|^2 \, dV + \int \langle \sigma, c(T) \sum_i c(e_i) R(T, e_i) \sigma \rangle \, dV`,
 
-where `R` is the curvature of `∇`. -/
+where $`R` is the curvature of $`\nabla`. -/
 theorem integral_norm_diracOperator_sq_eq_sum_curvatureOperator (hcov : cov.IsMetricCompatible)
     (hcl : ∀ x (v : TangentSpace I x) (s : V x), c x v (c x v s) = -⟪v, v⟫ • s)
     (hTs : CMDiff ∞ (T% T)) (hTpar : ∀ x, leviCivitaConnection I M T x = 0)

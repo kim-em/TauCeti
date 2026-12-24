@@ -8,53 +8,61 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivative
 public import TauCeti.Topology.FiberBundle.Associated.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced covariant derivatives along a morphism of principal bundles
 
-Let `P` be a smooth principal `G`-bundle and `Q` a smooth principal `H`-bundle over the same base
-`B`, and let `φ : P → Q` be a smooth fibrewise map that is equivariant along a homomorphism
-`ρ : G →* H`, `φ (p · g) = φ p · ρ g`. This covers a reduction of `Q` to a subgroup and a lift of
-`Q` along a covering homomorphism, such as a `Spinᶜ` structure over the frame bundle. If `G` acts
-linearly on `F` through `ρ`, then `[p, v] ↦ [φ p, v]` identifies `P ×_G F` with `Q ×_H F`
-(`TauCeti.AssociatedBundle.equivOfEquivariant`).
+Let $`P` be a smooth principal $`G`-bundle and $`Q` a smooth principal $`H`-bundle over the same
+base $`B`, and let $`\varphi : P \to Q` be a smooth fibrewise map that is equivariant along a
+homomorphism $`\rho : G \to H`, $`\varphi (p \cdot g) = \varphi p \cdot \rho g`. This covers a
+reduction of $`Q` to a subgroup and a lift of $`Q` along a covering homomorphism, such as a
+$`\operatorname{Spin}^c` structure over the frame bundle. If $`G` acts linearly on $`F` through
+$`\rho`, then $`[p, v] \mapsto [\varphi p, v]` identifies $`P \times_G F` with $`Q \times_H F`
+({name}`TauCeti.AssociatedBundle.equivOfEquivariant`).
 
-Connection forms `A` on `P` and `A'` on `Q` are *related by `φ`* when `φ^* A' = dρ ∘ A`, where `dρ`
-is the differential of `ρ` at the identity. Related connection forms induce the same covariant
-derivative under this identification:
+Connection forms $`A` on $`P` and $`A'` on $`Q` are _related by $`\varphi`_ when
+$`\varphi^* A' = d\rho \circ A`, where $`d\rho` is the differential of $`\rho` at the identity.
+Related connection forms induce the same covariant derivative under this identification:
 
-`∇^{A'}_v (φ_* σ) = φ_* (∇^A_v σ)`
+$`\nabla^{A'}_v (\varphi_* \sigma) = \varphi_* (\nabla^A_v \sigma)`
 
-(`TauCeti.AssociatedBundle.covariantDerivative_equivOfEquivariant`). Near a point, write
-`σ = [s, w]` along a local section `s` of `P`; then `φ_* σ = [φ ∘ s, w]`, the local potential of
-`A'` along `φ ∘ s` is `dρ` of that of `A` along `s`, and `dρ ξ` acts on `F` as `ξ` does
-(`MonoidHom.fundamentalLinearMap_groupLieAlgebraMap`). The local expression `d + ρ_*(A)` of the
-induced connection (`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`) thus
-gives the same coefficient in the frames `s` and `φ ∘ s`.
+({forward}`TauCeti.AssociatedBundle.covariantDerivative_equivOfEquivariant`). Near a point, write
+$`\sigma = [s, w]` along a local section $`s` of $`P`; then
+$`\varphi_* \sigma = [\varphi \circ s, w]`, the local potential of $`A'` along $`\varphi \circ s` is
+$`d\rho` of that of $`A` along $`s`, and $`d\rho(\xi)` acts on $`F` as $`\xi` does
+({name}`MonoidHom.fundamentalLinearMap_groupLieAlgebraMap`). The local expression $`d + \rho_*(A)`
+of the induced connection
+({name}`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`) thus gives the same
+coefficient in the frames $`s` and $`\varphi \circ s`.
 
-When `dρ` is a linear isomorphism `e`, as for a covering homomorphism, every connection form `A'`
-on `Q` lifts to the connection form `e⁻¹ ∘ φ^* A'` on `P`
-(`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_symm_mpullback`), and the two are related by
-`φ`. So the covariant derivative induced by the lift agrees with the one induced by `A'`
-(`TauCeti.AssociatedBundle.covariantDerivative_mapCoeff_symm_mpullback_equivOfEquivariant`). For
-a `Spinᶜ` structure `P`, mapped to the fibre product `Q` of the oriented orthonormal frame bundle
-and the determinant circle bundle along the covering `Spinᶜ(n) → SO(n) × U(1)`, this compares the
-connection that a lifted `Spinᶜ` connection induces on `P ×_{Spinᶜ(n)} ℝⁿ` with the one that the
-underlying pair of connections induces on `Q ×_{SO(n) × U(1)} ℝⁿ`.
+When $`d\rho` is a linear isomorphism $`e`, as for a covering homomorphism, every connection form
+$`A'` on $`Q` lifts to the connection form $`e^{-1} \circ \varphi^* A'` on $`P`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_symm_mpullback`), and the two are related
+by $`\varphi`. So the covariant derivative induced by the lift agrees with the one induced by $`A'`
+({forward}`TauCeti.AssociatedBundle.covariantDerivative_mapCoeff_symm_mpullback_equivOfEquivariant`).
+For a $`\operatorname{Spin}^c` structure $`P`, mapped to the fibre product $`Q` of the oriented
+orthonormal frame bundle and the determinant circle bundle along the covering
+$`\operatorname{Spin}^c(n) \to \operatorname{SO}(n) \times \operatorname{U}(1)`, this compares the
+connection that a lifted $`\operatorname{Spin}^c` connection induces on
+$`P \times_{\operatorname{Spin}^c(n)} \mathbb{R}^n` with the one that the underlying pair of
+connections induces on $`Q \times_{\operatorname{SO}(n) \times \operatorname{U}(1)} \mathbb{R}^n`.
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.covariantDerivative_equivOfEquivariant`: related connection forms
-  induce the same covariant derivative.
-* `TauCeti.AssociatedBundle.covariantDerivative_mapCoeff_symm_mpullback_equivOfEquivariant`: the
-  case of a connection form lifted along a homomorphism with invertible differential.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_equivOfEquivariant`: related connection
+  forms induce the same covariant derivative.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_mapCoeff_symm_mpullback_equivOfEquivariant`:
+  the case of a connection form lifted along a homomorphism with invertible differential.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §6 (mappings of connections) and Chapter III, §1 (covariant differentiation on
   associated bundles).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §11.8 and §11.10 (connections induced on associated bundles).
 -/
 
@@ -89,13 +97,15 @@ variable {B G H F : Type*}
   [DistribMulAction H F] [SMulCommClass H ℝ F] [ContinuousSMul H F]
   [ContMDiffSMul IH 𝓘(ℝ, F) 1 H F]
 
-/-- **Related connection forms induce the same covariant derivative.** Let `φ : P → Q` be a smooth
-fibrewise map equivariant along `ρ : G →* H`, with `ρ` differentiable at the identity and `G`
-acting on `F` through `ρ`, and let `A`, `A'` be connection forms on `P`, `Q` related by `φ`,
-`φ^* A' = dρ ∘ A`. For a section `σ` of `P ×_G F` differentiable at `x`, its image
-`φ_* σ = [φ p, v]` in `Q ×_H F` (`TauCeti.AssociatedBundle.equivOfEquivariant`) satisfies
+/-- *Related connection forms induce the same covariant derivative.* Let $`\varphi : P \to Q` be a
+smooth fibrewise map equivariant along {lean}`ρ : G →* H`, with {lean}`ρ` differentiable at the
+identity and {lean}`G` acting on {lean}`F` through {lean}`ρ`, and let {lean}`A`, {lean}`A'` be
+connection forms on {lean}`P`, {lean}`Q` related by {lean}`φ`, $`\varphi^* A' = d\rho \circ A`. For
+a section {lean}`σ` of $`P \times_G F` differentiable at {lean}`x`, its image
+$`\varphi_* \sigma = [\varphi(p), v]` in $`Q \times_H F`
+({name}`TauCeti.AssociatedBundle.equivOfEquivariant`) satisfies
 
-`∇^{A'}_v (φ_* σ) = φ_* (∇^A_v σ)`. -/
+$`\nabla^{A'}_v (\varphi_* \sigma) = \varphi_* (\nabla^A_v \sigma)`. -/
 theorem covariantDerivative_equivOfEquivariant (ρ : G →* H) (hρ : MDifferentiableAt IG IH ρ 1)
     (φ : ∀ b, P b → Q b) (hφ : ∀ b (p : P b) (g : G), φ b (op g • p) = op (ρ g) • φ b p)
     (hφs : ContMDiff (IB.prod IG) (IB.prod IH) ∞ (fiberwiseMap (F := G) (F' := H) φ))
@@ -158,14 +168,16 @@ theorem covariantDerivative_equivOfEquivariant (ρ : G →* H) (hρ : MDifferent
     covariantDerivative_apply_of_eventuallyEq_mk hA hs hw hσs, hpot, equivOfEquivariant_mk,
     ρ.fundamentalLinearMap_groupLieAlgebraMap hρ hF ξ]
 
-/-- **Lifted connection forms induce the same covariant derivative.** Let `φ : P → Q` be a smooth
-fibrewise map equivariant along `ρ : G →* H`, whose differential at the identity is a continuous
-linear isomorphism `e`, as for a covering homomorphism, and let `G` act on `F` through `ρ`. For a
-connection form `A'` on `Q`, its lift `e⁻¹ ∘ φ^* A'` to `P`
-(`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_symm_mpullback`) induces on `P ×_G F` the
-covariant derivative that `A'` induces on `Q ×_H F`: for a section `σ` differentiable at `x`,
+/-- *Lifted connection forms induce the same covariant derivative.* Let $`\varphi : P \to Q` be a
+smooth fibrewise map equivariant along {lean}`ρ : G →* H`, whose differential at the identity is a
+continuous linear isomorphism {lean}`e`, as for a covering homomorphism, and let {lean}`G` act on
+{lean}`F` through {lean}`ρ`. For a connection form {lean}`A'` on {lean}`Q`, its lift
+$`e^{-1} \circ \varphi^* A'` to {lean}`P`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_symm_mpullback`) induces on
+$`P \times_G F` the covariant derivative that {lean}`A'` induces on $`Q \times_H F`: for a section
+{lean}`σ` differentiable at {lean}`x`,
 
-`∇^{A'}_v (φ_* σ) = φ_* (∇^{e⁻¹ ∘ φ^* A'}_v σ)`. -/
+$`\nabla^{A'}_v (\varphi_* \sigma) = \varphi_* (\nabla^{e^{-1} \circ \varphi^* A'}_v \sigma)`. -/
 theorem covariantDerivative_mapCoeff_symm_mpullback_equivOfEquivariant (ρ : G →* H)
     (hρ : MDifferentiableAt IG IH ρ 1) (e : EG ≃L[ℝ] EH)
     (he : (e : EG →L[ℝ] EH) = ρ.groupLieAlgebraMap IG IH)

@@ -7,41 +7,45 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Musical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the Levi-Civita connection for a nondegenerate metric
 
-The Koszul expression of a smooth symmetric nondegenerate metric is tensorial in its first
-and third arguments. Raising its third index produces a covariant derivative, without any
-positivity assumption. The resulting `leviCivitaConnection` is metric compatible and torsion
-free. Its positive-definite specialization agrees with Mathlib's connection on differentiable
-vector fields.
+The Koszul expression of a smooth symmetric nondegenerate metric is tensorial in its first and third
+arguments. Raising its third index produces a covariant derivative, without any positivity
+assumption. The resulting
+{forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection)}`leviCivitaConnection`
+is metric compatible and torsion free. Its positive-definite specialization agrees with Mathlib's
+connection on differentiable vector fields.
 
 The value on a vector field not differentiable at the evaluation point is chosen to be zero;
 connection laws and uniqueness only concern differentiable fields.
 
 ## Main results
 
-* `ContMDiffNondegenerateMetric.leviCivitaConnection`: the connection obtained
-  from the Koszul formula of a smooth symmetric nondegenerate metric.
-* `ContMDiffNondegenerateMetric.two_apply_leviCivitaConnection_eq_koszul`:
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection)}`ContMDiffNondegenerateMetric.leviCivitaConnection`:
+  the connection obtained from the Koszul formula of a smooth symmetric nondegenerate metric.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.two_apply_leviCivitaConnection_eq_koszul)}`ContMDiffNondegenerateMetric.two_apply_leviCivitaConnection_eq_koszul`:
   it satisfies the Koszul formula.
-* `ContMDiffNondegenerateMetric.isLeviCivitaConnection_leviCivitaConnection`:
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isLeviCivitaConnection_leviCivitaConnection)}`ContMDiffNondegenerateMetric.isLeviCivitaConnection_leviCivitaConnection`:
   it is metric compatible and torsion free.
-* `ContMDiffNondegenerateMetric.leviCivitaConnection_eq_zero_of_not_mdifferentiableAt`:
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_eq_zero_of_not_mdifferentiableAt)}`ContMDiffNondegenerateMetric.leviCivitaConnection_eq_zero_of_not_mdifferentiableAt`:
   it vanishes on a vector field not differentiable at the point.
-* `ContMDiffNondegenerateMetric.leviCivitaConnection_apply_eq_of_apply_eq_inner`:
-  for a positive metric it agrees with Mathlib's Levi-Civita connection on differentiable
-  vector fields.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection_apply_eq_of_apply_eq_inner)}`ContMDiffNondegenerateMetric.leviCivitaConnection_apply_eq_of_apply_eq_inner`:
+  for a positive metric it agrees with Mathlib's Levi-Civita connection on differentiable vector
+  fields.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Ch. 3, Thm. 11.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Thm. 5.10.
-* `TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic`: the
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Ch. 3, Thm. 11.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Thm. 5.10.
+* {module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic`: the
   shared bilinear Koszul tensoriality and Leibniz identities used in the construction.
-* `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita`: the construction
-  using `TensorialAt.mkHom₂`, adapted here by replacing the Riesz isomorphism with the
+* {module}`Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita`: the construction
+  using {name}`TensorialAt.mkHom₂`, adapted here by replacing the Riesz isomorphism with the
   nondegenerate metric's sharp isomorphism.
 -/
 

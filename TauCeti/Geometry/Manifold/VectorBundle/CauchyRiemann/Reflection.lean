@@ -11,19 +11,21 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
+set_option doc.verso true
+
 /-!
 # Reflection of smooth Cauchy–Riemann operators
 
 Over a smooth anti-pseudoholomorphic base involution, a smooth conjugate-linear lift acts on
 sections and on bundle-valued tangent forms. The anti-complex signs on the tangent and on the
-coefficient fibre preserve the space of `(0,1)`-forms. Conjugation of an operator by the two
+coefficient fibre preserve the space of $`(0,1)`-forms. Conjugation of an operator by the two
 actions preserves the Cauchy–Riemann Leibniz rule. Averaging the complex linear part of a smooth
 Cauchy–Riemann operator with its conjugate gives a smooth complex linear operator commuting with
 reflection. This is the reflection-and-averaging step of McDuff–Salamon's doubling argument.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C, proof of Theorem C.1.10.
 -/
 
@@ -173,15 +175,15 @@ theorem mdifferentiableAt_reflectSection {σ : ∀ x, V x} {x : M}
   have h := (R.contMDiff_lift.mdifferentiableAt (by simp)).comp x hs
   rwa [bundleReflectionMap_comp_section] at h
 
-/-- Reflection takes a `C^n` section to a `C^n` section. -/
+/-- Reflection takes a $`C^n` section to a $`C^n` section. -/
 theorem contMDiff_reflectSection {n : ℕ∞ω} (hn : n ≤ ∞) {σ : ∀ x, V x}
     (hσ : ContMDiff I (I.prod 𝓘(ℝ, F)) n (T% σ)) :
     ContMDiff I (I.prod 𝓘(ℝ, F)) n (T% (R.reflectSection σ)) := by
   have h := (R.contMDiff_lift.of_le hn).comp (hσ.comp (R.contMDiff_base.of_le hn))
   rwa [bundleReflectionMap_comp_section] at h
 
-/-- Reflection preserves type `(0,1)`: a `(0,1)` form at `R.base x` reflects to a `(0,1)` form
-at `x`. -/
+/-- Reflection preserves type $`(0,1)`: a $`(0,1)` form at {lean}`R.base x` reflects to a $`(0,1)`
+form at {lean}`x`. -/
 theorem isZeroOneForm_reflectForm {η : ∀ x, TangentSpace I x →L[ℝ] V x} {x : M}
     (hη : j.IsZeroOneForm (η (R.base x))) : j.IsZeroOneForm (R.reflectForm η x) := by
   rw [SmoothAlmostComplexStructure.isZeroOneForm_iff] at hη ⊢
@@ -257,7 +259,7 @@ section Smoothness
 
 variable [FiniteDimensional ℝ E] [VectorBundle ℝ F V]
 
-/-- Reflection sends `C^n` tangent forms to `C^n` tangent forms. -/
+/-- Reflection sends $`C^n` tangent forms to $`C^n` tangent forms. -/
 theorem contMDiff_reflectForm {n : ℕ∞ω} (hn : n + 1 ≤ ∞)
     {η : ∀ x, TangentSpace I x →L[ℝ] V x}
     (hη : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) n
@@ -273,7 +275,7 @@ theorem contMDiff_reflectForm {n : ℕ∞ω} (hn : n + 1 ≤ ∞)
   simp only [Function.comp_apply, tangentMap, reflectForm_apply]
   exact (bundleReflectionMap_mk R.base R.base_involutive (fun x ↦ R.fiberMap x) z.proj _).symm
 
-/-- Conjugation preserves the property of taking `C^(n + 1)` sections to `C^n` forms. -/
+/-- Conjugation preserves the property of taking $`C^{n + 1}` sections to $`C^n` forms. -/
 theorem contMDiffCovariantDerivativeOn_reflectOperator {n : ℕ∞ω} (hn : n + 1 ≤ ∞)
     (hD : ContMDiffCovariantDerivativeOn F n D univ) :
     ContMDiffCovariantDerivativeOn F n (R.reflectOperator D) univ where
@@ -322,7 +324,7 @@ theorem averageOperator_apply
     R.averageOperator D σ x = (2⁻¹ : ℝ) • D σ x + (2⁻¹ : ℝ) • R.reflectOperator D σ x :=
   (rfl)
 
-/-- The average as a sum of sections scaled by the constant weight `2⁻¹`. -/
+/-- The average as a sum of sections scaled by the constant weight $`2^{-1}`. -/
 theorem averageOperator_def (D : (∀ x, V x) → ∀ x, TangentSpace I x →L[ℝ] V x) :
     R.averageOperator D = fun σ ↦
       (fun _ : M ↦ (2⁻¹ : ℝ)) • D σ + (fun _ : M ↦ (2⁻¹ : ℝ)) • R.reflectOperator D σ :=
@@ -369,9 +371,9 @@ theorem contMDiffCovariantDerivativeOn_averageOperator
   rw [averageOperator_def]
   exact h
 
-/-- If a real Cauchy–Riemann operator taking `C^(n + 1)` sections to `C^n` forms exists, then
+/-- If a real Cauchy–Riemann operator taking $`C^{n + 1}` sections to $`C^n` forms exists, then
 there is a complex linear real Cauchy–Riemann operator with the same regularity that commutes
-with reflection. The case `n = ∞` is smooth. -/
+with reflection. The case $`n = \infty` is smooth. -/
 theorem exists_reflectionInvariant_complexLinear
     [FiniteDimensional ℝ E] [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F]
     [VectorBundle ℝ F V] [VectorBundle ℂ F V] [ContMDiffVectorBundle ∞ F V I]

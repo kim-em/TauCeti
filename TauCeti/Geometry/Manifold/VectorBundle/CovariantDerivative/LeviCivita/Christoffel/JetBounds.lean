@@ -10,6 +10,8 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.ContinuousLinearMapInverse
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic
 import TauCeti.Topology.Algebra.Module.BilinearForm
 
+set_option doc.verso true
+
 /-!
 # Quantitative bounds on Christoffel derivatives
 
@@ -19,9 +21,10 @@ Uniform ellipticity supplies the needed inverse-norm bound.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 3–4.
-* The Ricci-flow coordinate estimates in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 3–4.
+* The Ricci-flow coordinate estimates in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -95,8 +98,8 @@ private theorem norm_koszulCovectorCLM_le (u v : E) :
   LinearMap.mkContinuous_norm_le (koszulCovectorLinear u v) (by positivity)
     (norm_koszulCovectorLinear_apply_le u v)
 
-/-- The order-`q` derivative of the first-kind Christoffel covector is bounded by the
-order-`q + 1` derivative of the metric. -/
+/-- The order-{lean}`q` derivative of the first-kind Christoffel covector is bounded by the
+order-$`q + 1` derivative of the metric. -/
 theorem norm_iteratedFDeriv_christoffelFirstKind_le
     {G : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (q : ℕ)
     (hG : ContDiffAt ℝ (q + 1) G x) (u v : E) :
@@ -145,7 +148,7 @@ theorem norm_iteratedFDeriv_christoffelSecondKind_apply_le [CompleteSpace E]
 variable [FiniteDimensional ℝ E]
 
 /-- With a uniform ellipticity constant and bounds on the metric jets through order
-`q + 1`, the same constant bounds every Christoffel derivative through order `q`. -/
+$`q + 1`, the same constant bounds every Christoffel derivative through order {lean}`q`. -/
 theorem exists_norm_iteratedFDeriv_christoffelSecondKind_le (q : ℕ) {a A : ℝ}
     (ha : 0 < a) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -193,7 +196,7 @@ theorem exists_norm_iteratedFDeriv_christoffelSecondKind_le (q : ℕ) {a A : ℝ
     (mul_le_mul_of_nonneg_left hsum (by norm_num)) (norm_nonneg u)) (norm_nonneg v)
 
 /-- Under uniform ellipticity, the bilinear-operator norm of each Christoffel derivative
-through order `q` is bounded in terms of the metric derivatives through order `q + 1`. -/
+through order {lean}`q` is bounded in terms of the metric derivatives through order $`q + 1`. -/
 theorem exists_norm_iteratedFDeriv_christoffelSecondKind_opNorm_le
     (q : ℕ) {a A : ℝ} (ha : 0 < a) :
     ∃ C : ℝ, 0 ≤ C ∧

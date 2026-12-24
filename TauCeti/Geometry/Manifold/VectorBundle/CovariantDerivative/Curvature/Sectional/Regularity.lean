@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Smoothness
 
+set_option doc.verso true
+
 /-!
 # Regularity of sectional curvature
 
@@ -19,7 +21,7 @@ asserted for the quotient's junk values at dependent pairs.
 
 The proof uses smooth curvature evaluation and the Gram determinant.
 No frame or Grassmannian carrier is chosen.
-The convention and quotient follow J. M. Lee, *Introduction to Riemannian Manifolds*,
+The convention and quotient follow J. M. Lee, _Introduction to Riemannian Manifolds_,
 second edition, Chapter 8.
 -/
 
@@ -45,7 +47,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ∞} [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
   {f : P → M} {u v : (p : P) → TangentSpace I (f p)} {s : Set P} {p : P}
 
-/-- Sectional curvature of a `C^n` family of tangent pairs is `C^n` within a set at an
+/-- Sectional curvature of a $`C^n` family of tangent pairs is $`C^n` within a set at an
 independent pair. Both the vectors and their common base point may vary. -/
 theorem contMDiffWithinAt_sectionalCurvature
     (hu : ContMDiffWithinAt J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (u q)) s p)
@@ -71,7 +73,7 @@ theorem contMDiffWithinAt_sectionalCurvature
   ext q
   simp only [sectionalCurvature_apply, Matrix.real_det_gram_fin_two, Pi.div_apply, Pi.mul_apply]
 
-/-- Sectional curvature is `C^n` at an independent pair in a `C^n` family. -/
+/-- Sectional curvature is $`C^n` at an independent pair in a $`C^n` family. -/
 theorem contMDiffAt_sectionalCurvature
     (hu : ContMDiffAt J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (u q)) p)
     (hv : ContMDiffAt J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (v q)) p)
@@ -79,7 +81,7 @@ theorem contMDiffAt_sectionalCurvature
     ContMDiffAt J 𝓘(ℝ) n (fun q ↦ cov.sectionalCurvature hcov (f q) (u q) (v q)) p :=
   cov.contMDiffWithinAt_sectionalCurvature hcov hu hv huv
 
-/-- Sectional curvature is `C^n` on a parameter set where a `C^n` family of tangent pairs
+/-- Sectional curvature is $`C^n` on a parameter set where a $`C^n` family of tangent pairs
 is independent. No openness or unique-derivative hypothesis on the set is required. -/
 theorem contMDiffOn_sectionalCurvature
     (hu : ContMDiffOn J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (u q)) s)
@@ -88,7 +90,7 @@ theorem contMDiffOn_sectionalCurvature
     ContMDiffOn J 𝓘(ℝ) n (fun q ↦ cov.sectionalCurvature hcov (f q) (u q) (v q)) s :=
   fun q hq ↦ cov.contMDiffWithinAt_sectionalCurvature hcov (hu q hq) (hv q hq) (huv q hq)
 
-/-- Sectional curvature of an everywhere independent `C^n` family of tangent pairs is `C^n`.
+/-- Sectional curvature of an everywhere independent $`C^n` family of tangent pairs is $`C^n`.
 The family may have a varying base point. -/
 theorem contMDiff_sectionalCurvature
     (hu : ContMDiff J I.tangent n (fun q ↦ TotalSpace.mk' E (f q) (u q)))

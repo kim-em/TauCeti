@@ -8,20 +8,23 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.LocalFrame
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric connection coefficients along a curve
 
 The connection coefficients of a local frame orthonormal along a curve are skew-symmetric
-(`IsLocalFrameOn.coeff_covariantDerivative_curveVelocity_add_eq_zero`). This curvewise version
-of `IsLocalFrameOn.coeff_covariantDerivative_add_eq_zero` only needs differentiability of the
-curve at the parameter and of the two frame sections at its image, with orthonormality along
+({forward}`IsLocalFrameOn.coeff_covariantDerivative_curveVelocity_add_eq_zero`). This curvewise
+version of {name}`IsLocalFrameOn.coeff_covariantDerivative_add_eq_zero` only needs differentiability
+of the curve at the parameter and of the two frame sections at its image, with orthonormality along
 the curve near that parameter. It supplies the coefficient identities used when differentiating
 moving-frame coordinates.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018,
   Chapter 9 (geodesic curvature and Gauss–Bonnet).
 -/
 
@@ -40,10 +43,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   {n : ℕ∞ω} {u : Set M} {γ : ℝ → M} {t : ℝ}
 
-/-- **Curvewise skewness of the connection matrix.** For a metric connection, the coefficient of
-`∇_{γ'} sⱼ` along `sᵢ` at `γ t` is minus the coefficient of `∇_{γ'} sᵢ` along `sⱼ`, when the
-local frame is orthonormal along `γ` near `t`. Only `γ` differentiable at `t` and the two frame
-sections differentiable at `γ t` are needed. -/
+/-- *Curvewise skewness of the connection matrix.* For a metric connection, the coefficient of
+$`\nabla_{\gamma'} s_j` along $`s_i` at {lean}`γ t` is minus the coefficient of
+$`\nabla_{\gamma'} s_i` along $`s_j`, when the local frame is orthonormal along {lean}`γ` near
+{lean}`t`. Only {lean}`γ` differentiable at {lean}`t` and the two frame sections differentiable at
+{lean}`γ t` are needed. -/
 theorem coeff_covariantDerivative_curveVelocity_add_eq_zero {ι : Type*} [Finite ι]
     {s : ι → Π x : M, TangentSpace I x} (hs : IsLocalFrameOn I E n s u) (hu : γ t ∈ u)
     (ho : ∀ᶠ r in 𝓝 t, Orthonormal ℝ (fun i ↦ s i (γ r)))

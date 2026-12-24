@@ -17,6 +17,9 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Conf
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Polarization
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Weyl.Divergence
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Weyl.Solvability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl–Schouten theorem on Riemannian manifolds
@@ -24,61 +27,77 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 This file proves the Weyl–Schouten theorem characterizing locally conformally flat metrics on smooth
 Riemannian manifolds:
 
-* In dimension `n ≥ 4`, a smooth Riemannian metric `g` on a boundaryless manifold is locally
+* In dimension $`n \ge 4`, a smooth Riemannian metric $`g` on a boundaryless manifold is locally
   conformally flat if and only if its Weyl tensor vanishes identically.
-* In dimension `n = 3`, a smooth Riemannian metric `g` on a boundaryless manifold is locally
+* In dimension $`n = 3`, a smooth Riemannian metric $`g` on a boundaryless manifold is locally
   conformally flat if and only if its Cotton tensor vanishes identically.
-* Uniformly away from dimension `2` (`n ≠ 2`), `g` is locally conformally flat if and only if both
-  its Weyl and Cotton tensors vanish identically.
+* Uniformly away from dimension $`2` ($`n \ne 2`), $`g` is locally conformally flat if and only if
+  both its Weyl and Cotton tensors vanish identically.
 
-Each theorem is first proved as a germ equivalence around an arbitrary interior point `x₀` of a
-manifold (allowing nonempty boundary): away from dimension `2`, existence of a smooth positive
-conformal factor flattening `g` near `x₀` is equivalent to vanishing of the Weyl and Cotton tensors
-in a neighbourhood of `x₀` (hence to vanishing of Weyl alone for `n ≥ 4`, by the divergence
-identity `div W = (n - 3) C`, and to vanishing of Cotton alone for `n = 3`, where `W` vanishes
-identically). Dimension `2` is excluded from the Weyl–Schouten equivalences because the
-`(2 - 2)⁻¹ = 0` convention in `CovariantDerivative.schoutenTensor` sets `P = 0` and `C = 0`, so
-`CovariantDerivative.weylTensor` equals the full Riemann curvature tensor rather than vanishing on
-curved surfaces.
+Each theorem is first proved as a germ equivalence around an arbitrary interior point $`x_0` of a
+manifold (allowing nonempty boundary): away from dimension $`2`, existence of a smooth positive
+conformal factor flattening $`g` near $`x_0` is equivalent to vanishing of the Weyl and Cotton
+tensors in a neighbourhood of $`x_0` (hence to vanishing of Weyl alone for $`n \ge 4`, by the
+divergence identity $`\operatorname{div}(W) = (n - 3)(C)`, and to vanishing of Cotton alone for
+$`n = 3`, where $`W` vanishes identically). Dimension $`2` is excluded from the Weyl–Schouten
+equivalences because the $`(2 - 2)^{-1} = 0` convention in
+{name}`CovariantDerivative.schoutenTensor` sets $`P = 0` and $`C = 0`, so
+{name}`CovariantDerivative.weylTensor` equals the full Riemann curvature tensor rather than
+vanishing on curved surfaces.
 
-Moreover, in every dimension (`n ≥ 0`), if `W` and `C` vanish near an interior point `x₀` (which in
-dimension `2` means `g` is already flat near `x₀`, since `P = 0` and `W = Rm` by `(2 - 2)⁻¹ = 0`),
-for any prescribed value `c : ℝ` and tangent vector `ξ` at `x₀` there is a smooth function
-`φ : M → ℝ` with `φ x₀ = c` and `grad φ x₀ = ξ` making `e^(2φ) g` flat near `x₀` (via Frobenius
-integration of `Hess φ = P + dφ ⊗ dφ - (|dφ|² / 2) g` for `n ≥ 3`, harmonicity of affine functions
-in flat coordinates for `n = 2`, and automatic flatness for `n ≤ 1`). Consequently, any metric that
-is conformally flat near an interior point `x₀` admits a smooth positive flattening conformal factor
-`f` normalized simultaneously to first order (`f x₀ = 1` and `grad f x₀ = 0`), with no dimension
-bound.
+Moreover, in every dimension ($`n \ge 0`), if $`W` and $`C` vanish near an interior point $`x_0`
+(which in dimension $`2` means $`g` is already flat near $`x_0`, since $`P = 0` and
+$`W = \operatorname{Rm}` by $`(2 - 2)^{-1} = 0`), for any prescribed value $`c : \mathbb{R}` and
+tangent vector $`\xi` at $`x_0` there is a smooth function $`\varphi : M \to \mathbb{R}` with
+$`\varphi x_0 = c` and $`\operatorname{grad}(\varphi, x_0) = \xi` making $`e^{2\varphi} g` flat near
+$`x_0` (via Frobenius integration of
+$`\operatorname{Hess}(\varphi) = P + d\varphi \otimes d\varphi - (|d\varphi|^2 / 2) g` for
+$`n \ge 3`, harmonicity of affine functions in flat coordinates for $`n = 2`, and automatic flatness
+for $`n \le 1`). Consequently, any metric that is conformally flat near an interior point $`x_0`
+admits a smooth positive flattening conformal factor $`f` normalized simultaneously to first order
+($`f x_0 = 1` and $`\operatorname{grad}(f, x_0) = 0`), with no dimension bound.
 
 ## Main declarations
 
-In `Bundle.ContMDiffRiemannianMetric`:
+In {name}`Bundle.ContMDiffRiemannianMetric`:
 
-* `exists_eventually_curvatureTensor_rescale_exp_eq_zero_of_isInteriorPoint` and
-  `exists_eventually_curvatureTensor_rescale_exp_eq_zero`: local conformal flattening `e^(2φ) g`
-  with prescribed value and gradient of `φ` at an interior point when `W` and `C` vanish nearby, in
-  all dimensions (in dimension `2`, `W = Rm` by `(2 - 2)⁻¹ = 0`, so `W = 0` assumes `g` is already
-  flat near `x₀`).
-* `isLocallyConformallyFlatAt_iff_eventually_weylTensor_and_cottonTensor_eq_zero_of_isInteriorPoint`
-  (`n ≠ 2`), `isLocallyConformallyFlatAt_iff_eventually_weylTensor_eq_zero_of_isInteriorPoint`
-  (`n ≥ 4`), and `isLocallyConformallyFlatAt_iff_eventually_cottonTensor_eq_zero_of_isInteriorPoint`
-  (`n = 3`): pointwise Weyl–Schouten equivalences at an interior point.
-* `exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero_of_isInteriorPoint` and
-  `exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero` (in both
-  `IsLocallyConformallyFlatAt` and `IsLocallyConformallyFlat`): existence of a positive flattening
-  conformal factor with `f x₀ = 1` and `mgradient I f x₀ = 0`, in all dimensions.
-* `isLocallyConformallyFlat_iff_weylTensor_eq_zero_and_cottonTensor_eq_zero` (`n ≠ 2`),
-  `isLocallyConformallyFlat_iff_weylTensor_eq_zero` (`n ≥ 4`), and
-  `isLocallyConformallyFlat_iff_cottonTensor_eq_zero` (`n = 3`): the global Weyl–Schouten theorem on
-  boundaryless manifolds, together with negated existential forms
-  `not_isLocallyConformallyFlat_iff_exists_weylTensor_ne_zero` and
-  `not_isLocallyConformallyFlat_iff_exists_cottonTensor_ne_zero`.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.exists_eventually_curvatureTensor_rescale_exp_eq_zero_of_isInteriorPoint)}`exists_eventually_curvatureTensor_rescale_exp_eq_zero_of_isInteriorPoint`
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.exists_eventually_curvatureTensor_rescale_exp_eq_zero)}`exists_eventually_curvatureTensor_rescale_exp_eq_zero`:
+  local conformal flattening $`e^{2\varphi} g` with prescribed value and gradient of $`\varphi` at
+  an interior point when $`W` and $`C` vanish nearby, in all dimensions (in dimension $`2`,
+  $`W = \operatorname{Rm}` by $`(2 - 2)^{-1} = 0`, so $`W = 0` assumes $`g` is already flat near
+  $`x_0`).
+* {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_iff_eventually_weylTensor_and_cottonTensor_eq_zero_of_isInteriorPoint)}`isLocallyConformallyFlatAt_iff_eventually_weylTensor_and_cottonTensor_eq_zero_of_isInteriorPoint`
+  ($`n \ne 2`),
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_iff_eventually_weylTensor_eq_zero_of_isInteriorPoint)}`isLocallyConformallyFlatAt_iff_eventually_weylTensor_eq_zero_of_isInteriorPoint`
+  ($`n \ge 4`), and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlatAt_iff_eventually_cottonTensor_eq_zero_of_isInteriorPoint)}`isLocallyConformallyFlatAt_iff_eventually_cottonTensor_eq_zero_of_isInteriorPoint`
+  ($`n = 3`): pointwise Weyl–Schouten equivalences at an interior point.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt.exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero_of_isInteriorPoint)}`exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero_of_isInteriorPoint`
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt.exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero)}`exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero`
+  (in both
+  {name (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlatAt)}`IsLocallyConformallyFlatAt`
+  and
+  {name (full := Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat)}`IsLocallyConformallyFlat`):
+  existence of a positive flattening conformal factor with $`f x_0 = 1` and
+  $`\operatorname{mgradient}(I, f, x_0) = 0`, in all dimensions.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_weylTensor_eq_zero_and_cottonTensor_eq_zero)}`isLocallyConformallyFlat_iff_weylTensor_eq_zero_and_cottonTensor_eq_zero`
+  ($`n \ne 2`),
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_weylTensor_eq_zero)}`isLocallyConformallyFlat_iff_weylTensor_eq_zero`
+  ($`n \ge 4`), and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.isLocallyConformallyFlat_iff_cottonTensor_eq_zero)}`isLocallyConformallyFlat_iff_cottonTensor_eq_zero`
+  ($`n = 3`): the global Weyl–Schouten theorem on boundaryless manifolds, together with negated
+  existential forms
+  {forward (full := Bundle.ContMDiffRiemannianMetric.not_isLocallyConformallyFlat_iff_exists_weylTensor_ne_zero)}`not_isLocallyConformallyFlat_iff_exists_weylTensor_ne_zero`
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.not_isLocallyConformallyFlat_iff_exists_cottonTensor_ne_zero)}`not_isLocallyConformallyFlat_iff_exists_cottonTensor_ne_zero`.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91,
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91,
   Section 2.
 -/
 
@@ -93,8 +112,9 @@ namespace Bundle.ContMDiffRiemannianMetric
 
 section ModelSurface
 
-/-- On a `2`-dimensional real inner-product space `F`, rescaling the Euclidean metric by
-`e^(2 (c + ⟪v₀, ·⟫))` yields a flat metric, since `z ↦ c + ⟪v₀, z⟫` is harmonic. -/
+/-- On a $`2`-dimensional real inner-product space {lean}`F`, rescaling the Euclidean metric by
+$`e^{2 (c + \langle v_0, \cdot \rangle)}` yields a flat metric, since
+$`z \mapsto c + \langle v_0, z \rangle` is harmonic. -/
 private theorem curvatureTensor_rescale_exp_inner_model_space_eq_zero
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (hF : Module.finrank ℝ F = 2) (c : ℝ) (v₀ : F) (z : F) :
@@ -151,9 +171,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### Interior-point solvability and germ Weyl–Schouten equivalences -/
 
-/-- If `fW : W → F` is a local Riemannian isometry from `(W, g|_W)` into a `2`-dimensional real
-inner-product space `F` and `G : M → ℝ` agrees near `xW : W` with `z ↦ c + ⟪v₀, fW z⟫`, then
-`e^(2G) g` has vanishing curvature tensor near `(xW : M)`. -/
+/-- If {lean}`fW : W → F` is a local Riemannian isometry from $`(W, g|_W)` into a $`2`-dimensional
+real inner-product space {lean}`F` and $`G : M \to \mathbb{R}` agrees near {lean}`xW : W` with
+$`z \mapsto c + \langle v_0, \mathit{fW}(z) \rangle`, then $`e^{2G} g` has vanishing curvature
+tensor near {lean}`(xW : M)`. -/
 private theorem eventually_curvatureTensor_rescale_exp_eq_zero_of_isLocalRiemannianIsometry_two
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (hF : Module.finrank ℝ F = 2)
@@ -209,11 +230,11 @@ private theorem eventually_curvatureTensor_rescale_exp_eq_zero_of_isLocalRiemann
     (hG_sub.fun_comp (fun t ↦ Real.exp (2 * t)))).2
     (Eventually.of_forall hWRes_flat)
 
-/-- Surface case (`dim = 2`) of
-`exists_eventually_curvatureTensor_rescale_exp_eq_zero_of_isInteriorPoint`: when `W = 0` near an
-interior point `x₀`, `g` is already flat near `x₀` (since `P = 0` in dimension `2`), and pulling
-back an affine function along a local Euclidean isometry produces `φ` with prescribed value and
-gradient making `e^(2φ) g` flat near `x₀`. -/
+/-- Surface case ($`\dim = 2`) of
+{forward}`exists_eventually_curvatureTensor_rescale_exp_eq_zero_of_isInteriorPoint`: when $`W = 0`
+near an interior point {lean}`x₀`, {lean}`g` is already flat near {lean}`x₀` (since $`P = 0` in
+dimension $`2`), and pulling back an affine function along a local Euclidean isometry produces
+$`\varphi` with prescribed value and gradient making $`e^{2\varphi} g` flat near {lean}`x₀`. -/
 private theorem exists_eventually_curvatureTensor_rescale_exp_eq_zero_of_finrank_eq_two
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : Module.finrank ℝ E = 2) {x₀ : M} (hx₀ : I.IsInteriorPoint x₀)
@@ -277,12 +298,14 @@ private theorem exists_eventually_curvatureTensor_rescale_exp_eq_zero_of_finrank
   apply (hfW.mfderiv_injective xW)
   rw [hfW.mfderiv_mgradient_comp (hψ.mdifferentiableAt (by simp)), hgrad_ψ0, he₀]
 
-/-- **Local conformal flattening with prescribed first jet at an interior point.** In every
-dimension, near an interior point `x₀` where the Weyl and Cotton tensors vanish in a neighbourhood
-(note that in dimension `2` the `(2 - 2)⁻¹ = 0` convention in `CovariantDerivative.schoutenTensor`
-gives `P = 0` and `W = Rm`, so the hypothesis `W = 0` means `g` is already flat near `x₀`), for
-every `c : ℝ` and `ξ : TangentSpace I x₀` there is a smooth function `φ : M → ℝ` with `φ x₀ = c`
-and `grad φ x₀ = ξ` such that `e^(2φ) g` is flat near `x₀`. -/
+/-- *Local conformal flattening with prescribed first jet at an interior point.* In every dimension,
+near an interior point {lean}`x₀` where the Weyl and Cotton tensors vanish in a neighbourhood (note
+that in dimension $`2` the $`(2 - 2)^{-1} = 0` convention in
+{name}`CovariantDerivative.schoutenTensor` gives $`P = 0` and $`W = \operatorname{Rm}`, so the
+hypothesis $`W = 0` means {lean}`g` is already flat near {lean}`x₀`), for every $`c : \mathbb{R}`
+and {lean}`ξ : TangentSpace I x₀` there is a smooth function $`\varphi : M \to \mathbb{R}` with
+$`\varphi x_0 = c` and $`\operatorname{grad}(\varphi, x_0) = \xi` such that $`e^{2\varphi} g` is
+flat near {lean}`x₀`. -/
 theorem exists_eventually_curvatureTensor_rescale_exp_eq_zero_of_isInteriorPoint
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀)
@@ -322,9 +345,9 @@ theorem exists_eventually_curvatureTensor_rescale_exp_eq_zero_of_isInteriorPoint
         (Real.contDiff_exp.comp_contMDiff (contMDiff_const.mul hφ)) (fun _ ↦ Real.exp_pos _)
         (fun _ ↦ rfl) hn3 y).2 ⟨hyW, hy⟩
 
-/-- **Pointwise Weyl–Schouten equivalence away from dimension two.** At an interior point `x₀` of
-dimension `n ≠ 2`, `g` is locally conformally flat at `x₀` if and only if both its Weyl and Cotton
-tensors vanish near `x₀`. -/
+/-- *Pointwise Weyl–Schouten equivalence away from dimension two.* At an interior point {lean}`x₀`
+of dimension $`n \ne 2`, {lean}`g` is locally conformally flat at {lean}`x₀` if and only if both its
+Weyl and Cotton tensors vanish near {lean}`x₀`. -/
 theorem
     isLocallyConformallyFlatAt_iff_eventually_weylTensor_and_cottonTensor_eq_zero_of_isInteriorPoint
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -346,9 +369,9 @@ theorem
     exact g.isLocallyConformallyFlatAt_iff.2 ⟨fun z ↦ Real.exp (2 * φ z),
       Real.contDiff_exp.comp_contMDiff (contMDiff_const.mul hφ), fun _ ↦ Real.exp_pos _, hflat⟩
 
-/-- **Pointwise Weyl–Schouten equivalence in dimension at least four.** At an interior point `x₀` of
-dimension `n ≥ 4`, `g` is locally conformally flat at `x₀` if and only if its Weyl tensor vanishes
-near `x₀`. -/
+/-- *Pointwise Weyl–Schouten equivalence in dimension at least four.* At an interior point
+{lean}`x₀` of dimension $`n \ge 4`, {lean}`g` is locally conformally flat at {lean}`x₀` if and only
+if its Weyl tensor vanishes near {lean}`x₀`. -/
 theorem isLocallyConformallyFlatAt_iff_eventually_weylTensor_eq_zero_of_isInteriorPoint
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : 4 ≤ Module.finrank ℝ E) {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) :
@@ -366,9 +389,9 @@ theorem isLocallyConformallyFlatAt_iff_eventually_weylTensor_eq_zero_of_isInteri
   exact hcov.cottonTensor_eq_zero_of_eventually_weylTensor_eq_zero
     (CovariantDerivative.torsion_leviCivitaConnection_eq_zero I) (by omega) (by omega) hyW
 
-/-- **Pointwise Weyl–Schouten equivalence in dimension three.** At an interior point `x₀` of
-dimension `3`, `g` is locally conformally flat at `x₀` if and only if its Cotton tensor vanishes
-near `x₀`. -/
+/-- *Pointwise Weyl–Schouten equivalence in dimension three.* At an interior point {lean}`x₀` of
+dimension $`3`, {lean}`g` is locally conformally flat at {lean}`x₀` if and only if its Cotton tensor
+vanishes near {lean}`x₀`. -/
 theorem isLocallyConformallyFlatAt_iff_eventually_cottonTensor_eq_zero_of_isInteriorPoint
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : Module.finrank ℝ E = 3) {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) :
@@ -389,9 +412,10 @@ theorem isLocallyConformallyFlatAt_iff_eventually_cottonTensor_eq_zero_of_isInte
 
 namespace IsLocallyConformallyFlatAt
 
-/-- **First-order normalized flattening conformal factor at an interior point.** In every dimension,
-if `g` is locally conformally flat at an interior point `x₀`, then there is a smooth positive
-function `f : M → ℝ` with `f x₀ = 1` and `grad f x₀ = 0` such that `f g` is flat near `x₀`. -/
+/-- *First-order normalized flattening conformal factor at an interior point.* In every dimension,
+if {lean}`g` is locally conformally flat at an interior point {lean}`x₀`, then there is a smooth
+positive function $`f : M \to \mathbb{R}` with $`f x_0 = 1` and $`\operatorname{grad}(f, x_0) = 0`
+such that $`f g` is flat near {lean}`x₀`. -/
 theorem exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero_of_isInteriorPoint
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {x₀ : M}
     (hg : g.IsLocallyConformallyFlatAt x₀) (hx₀ : I.IsInteriorPoint x₀) :
@@ -455,9 +479,10 @@ end IsLocallyConformallyFlatAt
 
 namespace IsLocallyConformallyFlat
 
-/-- **First-order normalized flattening conformal factor at an interior point.** In every dimension,
-if `g` is locally conformally flat and `x₀` is an interior point, then there is a smooth positive
-function `f : M → ℝ` with `f x₀ = 1` and `grad f x₀ = 0` such that `f g` is flat near `x₀`. -/
+/-- *First-order normalized flattening conformal factor at an interior point.* In every dimension,
+if {lean}`g` is locally conformally flat and {lean}`x₀` is an interior point, then there is a smooth
+positive function $`f : M \to \mathbb{R}` with $`f x_0 = 1` and $`\operatorname{grad}(f, x_0) = 0`
+such that $`f g` is flat near {lean}`x₀`. -/
 theorem exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero_of_isInteriorPoint
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
     (hg : g.IsLocallyConformallyFlat) {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) :
@@ -479,12 +504,14 @@ section Boundaryless
 
 variable [BoundarylessManifold I M]
 
-/-- **Local conformal flattening with prescribed first jet on a boundaryless manifold.** In every
-dimension, near a point `x₀` where the Weyl and Cotton tensors vanish in a neighbourhood (note that
-in dimension `2` the `(2 - 2)⁻¹ = 0` convention in `CovariantDerivative.schoutenTensor` gives
-`P = 0` and `W = Rm`, so the hypothesis `W = 0` means `g` is already flat near `x₀`), for every
-`c : ℝ` and `ξ : TangentSpace I x₀` there is a smooth function `φ : M → ℝ` with `φ x₀ = c` and
-`grad φ x₀ = ξ` such that `e^(2φ) g` is flat near `x₀`. -/
+/-- *Local conformal flattening with prescribed first jet on a boundaryless manifold.* In every
+dimension, near a point {lean}`x₀` where the Weyl and Cotton tensors vanish in a neighbourhood (note
+that in dimension $`2` the $`(2 - 2)^{-1} = 0` convention in
+{name}`CovariantDerivative.schoutenTensor` gives $`P = 0` and $`W = \operatorname{Rm}`, so the
+hypothesis $`W = 0` means {lean}`g` is already flat near {lean}`x₀`), for every $`c : \mathbb{R}`
+and {lean}`ξ : TangentSpace I x₀` there is a smooth function $`\varphi : M \to \mathbb{R}` with
+$`\varphi x_0 = c` and $`\operatorname{grad}(\varphi, x_0) = \xi` such that $`e^{2\varphi} g` is
+flat near {lean}`x₀`. -/
 theorem exists_eventually_curvatureTensor_rescale_exp_eq_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {x₀ : M}
     (hW : ∀ᶠ y in 𝓝 x₀, (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
@@ -508,9 +535,10 @@ theorem exists_eventually_curvatureTensor_rescale_exp_eq_zero
 
 namespace IsLocallyConformallyFlatAt
 
-/-- **First-order normalized flattening conformal factor at a point of a boundaryless manifold.** In
-every dimension, if `g` is locally conformally flat at `x₀`, then there is a smooth positive
-function `f : M → ℝ` with `f x₀ = 1` and `grad f x₀ = 0` such that `f g` is flat near `x₀`. -/
+/-- *First-order normalized flattening conformal factor at a point of a boundaryless manifold.* In
+every dimension, if {lean}`g` is locally conformally flat at {lean}`x₀`, then there is a smooth
+positive function $`f : M \to \mathbb{R}` with $`f x_0 = 1` and $`\operatorname{grad}(f, x_0) = 0`
+such that $`f g` is flat near {lean}`x₀`. -/
 theorem exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {x₀ : M}
     (hg : g.IsLocallyConformallyFlatAt x₀) :
@@ -528,10 +556,10 @@ end IsLocallyConformallyFlatAt
 
 namespace IsLocallyConformallyFlat
 
-/-- **First-order normalized flattening conformal factor on a boundaryless manifold.** In every
-dimension, if `g` is locally conformally flat, then around every point `x₀` there is a smooth
-positive function `f : M → ℝ` with `f x₀ = 1` and `grad f x₀ = 0` such that `f g` is flat near
-`x₀`. -/
+/-- *First-order normalized flattening conformal factor on a boundaryless manifold.* In every
+dimension, if {lean}`g` is locally conformally flat, then around every point {lean}`x₀` there is a
+smooth positive function $`f : M \to \mathbb{R}` with $`f x_0 = 1` and
+$`\operatorname{grad}(f, x_0) = 0` such that $`f g` is flat near {lean}`x₀`. -/
 theorem exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero
     {g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
     (hg : g.IsLocallyConformallyFlat) (x₀ : M) :
@@ -547,8 +575,8 @@ theorem exists_apply_eq_one_and_mgradient_eq_zero_and_curvatureTensor_eq_zero
 
 end IsLocallyConformallyFlat
 
-/-- **Uniform Weyl–Schouten theorem away from dimension two.** On a boundaryless smooth manifold of
-dimension `n ≠ 2`, a smooth Riemannian metric is locally conformally flat if and only if both its
+/-- *Uniform Weyl–Schouten theorem away from dimension two.* On a boundaryless smooth manifold of
+dimension $`n \ne 2`, a smooth Riemannian metric is locally conformally flat if and only if both its
 Weyl tensor and its Cotton tensor vanish identically. -/
 theorem isLocallyConformallyFlat_iff_weylTensor_eq_zero_and_cottonTensor_eq_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -565,8 +593,8 @@ theorem isLocallyConformallyFlat_iff_weylTensor_eq_zero_and_cottonTensor_eq_zero
       g hn BoundarylessManifold.isInteriorPoint).2
       ⟨Eventually.of_forall hW, Eventually.of_forall hC⟩
 
-/-- **Weyl–Schouten theorem in dimension at least four.** On a boundaryless smooth manifold of
-dimension at least `4`, a smooth Riemannian metric is locally conformally flat if and only if its
+/-- *Weyl–Schouten theorem in dimension at least four.* On a boundaryless smooth manifold of
+dimension at least $`4`, a smooth Riemannian metric is locally conformally flat if and only if its
 Weyl tensor vanishes identically. -/
 theorem isLocallyConformallyFlat_iff_weylTensor_eq_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -579,7 +607,7 @@ theorem isLocallyConformallyFlat_iff_weylTensor_eq_zero
   exact (g.isLocallyConformallyFlatAt_iff_eventually_weylTensor_eq_zero_of_isInteriorPoint
     hn BoundarylessManifold.isInteriorPoint).2 (Eventually.of_forall hW)
 
-/-- **Weyl–Schouten theorem in dimension three.** On a boundaryless smooth `3`-manifold, a smooth
+/-- *Weyl–Schouten theorem in dimension three.* On a boundaryless smooth $`3`-manifold, a smooth
 Riemannian metric is locally conformally flat if and only if its Cotton tensor vanishes
 identically. -/
 theorem isLocallyConformallyFlat_iff_cottonTensor_eq_zero
@@ -593,8 +621,8 @@ theorem isLocallyConformallyFlat_iff_cottonTensor_eq_zero
   exact (g.isLocallyConformallyFlatAt_iff_eventually_cottonTensor_eq_zero_of_isInteriorPoint
     hn BoundarylessManifold.isInteriorPoint).2 (Eventually.of_forall hC)
 
-/-- **Characterization of non-locally-conformally-flat metrics in dimension at least four.** On a
-boundaryless smooth manifold of dimension at least `4`, a smooth Riemannian metric fails to be
+/-- *Characterization of non-locally-conformally-flat metrics in dimension at least four.* On a
+boundaryless smooth manifold of dimension at least $`4`, a smooth Riemannian metric fails to be
 locally conformally flat if and only if its Weyl tensor is nonzero at some point. -/
 theorem not_isLocallyConformallyFlat_iff_exists_weylTensor_ne_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -604,9 +632,9 @@ theorem not_isLocallyConformallyFlat_iff_exists_weylTensor_ne_zero
         ∃ x, (CovariantDerivative.leviCivitaConnection I M).weylTensor x ≠ 0) := by
   rw [g.isLocallyConformallyFlat_iff_weylTensor_eq_zero hn, not_forall]
 
-/-- **Characterization of non-locally-conformally-flat metrics in dimension three.** On a
-boundaryless smooth `3`-manifold, a smooth Riemannian metric fails to be locally conformally flat if
-and only if its Cotton tensor is nonzero at some point. -/
+/-- *Characterization of non-locally-conformally-flat metrics in dimension three.* On a boundaryless
+smooth $`3`-manifold, a smooth Riemannian metric fails to be locally conformally flat if and only if
+its Cotton tensor is nonzero at some point. -/
 theorem not_isLocallyConformallyFlat_iff_exists_cottonTensor_ne_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : Module.finrank ℝ E = 3) :
@@ -634,12 +662,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- **Smooth initial-value family of conformal flattenings around an interior point.** Let `x₀` be
-an interior point of `M` near which the Weyl and Cotton tensors of `g` vanish, in dimension at least
-`3`. Around any `(c₀, ξ₀) : ℝ × TangentSpace I x₀` there exist open neighbourhoods `W` of `x₀` and
-`Q` of `(c₀, ξ₀)` and a smooth family `Φ : M × (ℝ × TangentSpace I x₀) → ℝ` such that for every
-`q ∈ Q`, the slice `y ↦ Φ (y, q)` has value `q.1` and `g`-gradient `q.2` at `x₀`, and the rescaled
-metric `e^(2 Φ(·, q)) g` has vanishing curvature tensor at every point of `W`. -/
+/-- *Smooth initial-value family of conformal flattenings around an interior point.* Let {lean}`x₀`
+be an interior point of {lean}`M` near which the Weyl and Cotton tensors of {lean}`g` vanish, in
+dimension at least $`3`. Around any {lean}`(c₀, ξ₀) : ℝ × TangentSpace I x₀` there exist open
+neighbourhoods $`W` of {lean}`x₀` and $`Q` of $`(c_0, \xi_0)` and a smooth family
+$`\Phi : M \times (\mathbb{R} \times \operatorname{TangentSpace}(I, x_0)) \to \mathbb{R}` such that
+for every $`q \in Q`, the slice $`y \mapsto \Phi (y, q)` has value $`q_1` and {lean}`g`-gradient
+$`q_2` at {lean}`x₀`, and the rescaled metric $`e^{2 \Phi(\cdot, q)} g` has vanishing curvature
+tensor at every point of $`W`. -/
 theorem exists_contMDiff_curvatureTensor_rescale_exp_eq_zero_family_of_isInteriorPoint
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : 3 ≤ Module.finrank ℝ E) {x₀ : M} (hx₀ : I.IsInteriorPoint x₀)
@@ -682,7 +712,7 @@ section Boundaryless
 
 variable [BoundarylessManifold I M]
 
-/-- **Smooth initial-value family of conformal flattenings on a boundaryless manifold.** -/
+/-- *Smooth initial-value family of conformal flattenings on a boundaryless manifold.* -/
 theorem exists_contMDiff_curvatureTensor_rescale_exp_eq_zero_family
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : 3 ≤ Module.finrank ℝ E) {x₀ : M}
@@ -709,9 +739,9 @@ theorem exists_contMDiff_curvatureTensor_rescale_exp_eq_zero_family
   g.exists_contMDiff_curvatureTensor_rescale_exp_eq_zero_family_of_isInteriorPoint hn
     BoundarylessManifold.isInteriorPoint hW hC c₀ ξ₀
 
-/-- **Converse of the Weyl–Schouten theorem in dimension at least `4`.** On a boundaryless smooth
-manifold of dimension `n ≥ 4`, a smooth Riemannian metric whose Weyl tensor vanishes everywhere is
-locally conformally flat (Eisenhart 1926, §28; Lee–Parker 1987, p. 43). -/
+/-- *Converse of the Weyl–Schouten theorem in dimension at least $`4`.* On a boundaryless smooth
+manifold of dimension $`n \ge 4`, a smooth Riemannian metric whose Weyl tensor vanishes everywhere
+is locally conformally flat (Eisenhart 1926, §28; Lee–Parker 1987, p. 43). -/
 theorem isLocallyConformallyFlat_of_weylTensor_eq_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : 4 ≤ Module.finrank ℝ E)
@@ -720,8 +750,8 @@ theorem isLocallyConformallyFlat_of_weylTensor_eq_zero
     g.IsLocallyConformallyFlat :=
   (g.isLocallyConformallyFlat_iff_weylTensor_eq_zero hn).2 hW
 
-/-- **Converse of the Cotton–Schouten theorem in dimension `3`.** On a boundaryless smooth
-`3`-manifold, a smooth Riemannian metric whose Cotton tensor vanishes everywhere is locally
+/-- *Converse of the Cotton–Schouten theorem in dimension $`3`.* On a boundaryless smooth
+$`3`-manifold, a smooth Riemannian metric whose Cotton tensor vanishes everywhere is locally
 conformally flat (Cotton 1899, Chapter III, n° 18, p. 412). -/
 theorem isLocallyConformallyFlat_of_cottonTensor_eq_zero
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -731,7 +761,7 @@ theorem isLocallyConformallyFlat_of_cottonTensor_eq_zero
     g.IsLocallyConformallyFlat :=
   (g.isLocallyConformallyFlat_iff_cottonTensor_eq_zero hn).2 hC
 
-/-- **Weyl–Schouten in dimension at least `4` for an installed `RiemannianBundle`.** -/
+/-- *Weyl–Schouten in dimension at least $`4` for an installed {name}`RiemannianBundle`.* -/
 theorem isLocallyConformallyFlat_iff_weylTensor_eq_zero_of_riemannianBundle_eq
     [inst : RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
@@ -743,7 +773,7 @@ theorem isLocallyConformallyFlat_iff_weylTensor_eq_zero_of_riemannianBundle_eq
   subst hg
   exact g.isLocallyConformallyFlat_iff_weylTensor_eq_zero hn
 
-/-- **Cotton–Schouten in dimension `3` for an installed `RiemannianBundle`.** -/
+/-- *Cotton–Schouten in dimension $`3` for an installed {name}`RiemannianBundle`.* -/
 theorem isLocallyConformallyFlat_iff_cottonTensor_eq_zero_of_riemannianBundle_eq
     [inst : RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]

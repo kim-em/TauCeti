@@ -8,38 +8,45 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.TensorProduct
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connection on an external tensor product
 
-Let `∇¹` be a connection on a vector bundle `V` over `M` and `∇²` one on a vector bundle `W` over
-`N`. The external tensor product `V ⊠ W` over `M × N` (`TauCeti.ExternalTensor`) is the tensor
-product of the pullbacks of `V` and `W` along the two projections, so the pullbacks of `∇¹` and
-`∇²` (`CovariantDerivative.pullback`) induce a connection on it
-(`CovariantDerivative.tensorProduct`): the **external tensor product connection**
-`∇¹ ⊠ ∇² = ∇¹ ⊗ 1 + 1 ⊗ ∇²` (`CovariantDerivative.externalTensor`). On the section
-`(x, y) ↦ s x ⊗ t y` it is given by the Leibniz rule
+Let $`\nabla^1` be a connection on a vector bundle $`V` over $`M` and $`\nabla^2` one on a vector
+bundle $`W` over $`N`. The external tensor product $`V \boxtimes W` over $`M \times N`
+({name}`TauCeti.ExternalTensor`) is the tensor product of the pullbacks of $`V` and $`W` along the
+two projections, so the pullbacks of $`\nabla^1` and $`\nabla^2`
+({name}`CovariantDerivative.pullback`) induce a connection on it
+({name}`CovariantDerivative.tensorProduct`): the *external tensor product connection*
+$`\nabla^1 \boxtimes \nabla^2 = \nabla^1 \otimes 1 + 1 \otimes \nabla^2`
+({forward}`CovariantDerivative.externalTensor`). On the section $`(x, y) \mapsto s x \otimes t y` it
+is given by the Leibniz rule
 
-`(∇¹ ⊠ ∇²)_(u, v) (s ⊗ t) = ∇¹_u s ⊗ t + s ⊗ ∇²_v t`
+$`(\nabla^1 \boxtimes \nabla^2)_{(u, v)} (s \otimes t) = \nabla^1_u s \otimes t + s \otimes \nabla^2_v t`
 
-(`CovariantDerivative.externalTensor_tmul_apply`): the first factor is differentiated only along
-`M` and the second only along `N` (`CovariantDerivative.externalTensor_tmul_apply_mk_zero`,
-`CovariantDerivative.externalTensor_tmul_apply_zero_mk`), and this Leibniz rule characterizes it
-among the connections on `V ⊠ W` (`CovariantDerivative.eq_externalTensor`), by comparison on the
-local frame `eᵢ ⊗ fⱼ` induced by local frames of `V` and `W`. Smooth connections give a smooth
+({forward}`CovariantDerivative.externalTensor_tmul_apply`): the first factor is differentiated only
+along $`M` and the second only along $`N`
+({forward}`CovariantDerivative.externalTensor_tmul_apply_mk_zero`,
+{forward}`CovariantDerivative.externalTensor_tmul_apply_zero_mk`), and this Leibniz rule
+characterizes it among the connections on $`V \boxtimes W`
+({forward}`CovariantDerivative.eq_externalTensor`), by comparison on the local frame
+$`e_i \otimes f_j` induced by local frames of $`V` and $`W`. Smooth connections give a smooth
 external tensor product connection
-(`CovariantDerivative.instContMDiffCovariantDerivativeExternalTensor`), since the pullback of a
-smooth connection along a smooth map is smooth
-(`CovariantDerivative.contMDiffCovariantDerivative_pullback`).
+({forward}`CovariantDerivative.instContMDiffCovariantDerivativeExternalTensor`), since the pullback
+of a smooth connection along a smooth map is smooth
+({name}`CovariantDerivative.contMDiffCovariantDerivative_pullback`).
 
-This is the connection on `V ⊠ W` used to build the Laplacian of an external product of elliptic
-operators, whose rough Laplacian is the sum of the rough Laplacians of the factors.
+This is the connection on $`V \boxtimes W` used to build the Laplacian of an external product of
+elliptic operators, whose rough Laplacian is the sum of the rough Laplacians of the factors.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 4
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 4
   (induced connections on tensor bundles and the product rule).
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9
   (the external product of elliptic operators).
 -/
 
@@ -73,10 +80,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [FiberBundle G W] [VectorBundle 𝕜 G W] [ContMDiffVectorBundle 1 G W J]
   (cov₁ : CovariantDerivative I F V) (cov₂ : CovariantDerivative J G W)
 
-/-- The **external tensor product** `∇¹ ⊠ ∇²` of a connection `∇¹` on `V` over `M` and a
-connection `∇²` on `W` over `N`: the connection on `V ⊠ W` over `M × N` induced on the tensor
-product of the pullbacks of `V` and `W` along the projections by the pullbacks of `∇¹` and `∇²`.
-It is characterized by the Leibniz rule `externalTensor_tmul_apply`. -/
+/-- The *external tensor product* $`\nabla^1 \boxtimes \nabla^2` of a connection $`\nabla^1` on
+{lean}`V` over {lean}`M` and a connection $`\nabla^2` on {lean}`W` over {lean}`N`: the connection on
+$`V \boxtimes W` over $`M \times N` induced on the tensor product of the pullbacks of {lean}`V` and
+{lean}`W` along the projections by the pullbacks of $`\nabla^1` and $`\nabla^2`. It is characterized
+by the Leibniz rule {forward}`externalTensor_tmul_apply`. -/
 def externalTensor :
     CovariantDerivative (I.prod J) (ProjectiveTensor 𝕜 F G) (ExternalTensor 𝕜 V W) :=
   (cov₁.pullback ContinuousMap.fst).tensorProduct (cov₂.pullback ContinuousMap.snd)
@@ -88,9 +96,11 @@ theorem externalTensor_def :
       (cov₁.pullback ContinuousMap.fst).tensorProduct (cov₂.pullback ContinuousMap.snd) :=
   (rfl)
 
-/-- **The Leibniz rule for the external tensor product connection**: on the section
-`(x, y) ↦ s x ⊗ t y`, with `s` and `t` differentiable at `p.1` and `p.2`,
-`(∇¹ ⊠ ∇²)_v (s ⊗ t) = ∇¹_{v.1} s ⊗ t + s ⊗ ∇²_{v.2} t`. -/
+/-- *The Leibniz rule for the external tensor product connection*: on the section
+$`(x, y) \mapsto s x \otimes t y`, with {lean}`s` and {lean}`t` differentiable at {lean}`p.1` and
+{lean}`p.2`,
+$`(\nabla^1 \boxtimes \nabla^2)_v (s \otimes t) = \nabla^1_{v_1} s \otimes t + s \otimes \nabla^2_{v_2} t`.
+-/
 theorem externalTensor_tmul_apply {s : Π x : M, V x} {t : Π y : N, W y} {p : M × N}
     (hs : MDiffAt (T% s) p.1) (ht : MDiffAt (T% t) p.2) (v : TangentSpace (I.prod J) p) :
     cov₁.externalTensor cov₂ (fun q ↦ (s q.1 ⊗ₜ[𝕜] t q.2 : ExternalTensor 𝕜 V W q)) p v =
@@ -118,8 +128,9 @@ theorem externalTensor_tmul_apply {s : Π x : M, V x} {t : Π y : N, W y} {p : M
       (Manifold.mdifferentiableAt_pullback_of_mdifferentiableAt ContinuousMap.snd
         (ht.comp p mdifferentiableAt_snd)) v, h₁, h₂]
 
-/-- Along a tangent vector `(v, 0)` of the first factor, the external tensor product connection
-differentiates only the first factor: `(∇¹ ⊠ ∇²)_(v, 0) (s ⊗ t) = ∇¹_v s ⊗ t`. -/
+/-- Along a tangent vector $`(v, 0)` of the first factor, the external tensor product connection
+differentiates only the first factor:
+$`(\nabla^1 \boxtimes \nabla^2)_{(v, 0)} (s \otimes t) = \nabla^1_v s \otimes t`. -/
 theorem externalTensor_tmul_apply_mk_zero {s : Π x : M, V x} {t : Π y : N, W y} {p : M × N}
     (hs : MDiffAt (T% s) p.1) (ht : MDiffAt (T% t) p.2) (v : TangentSpace I p.1) :
     cov₁.externalTensor cov₂ (fun q ↦ (s q.1 ⊗ₜ[𝕜] t q.2 : ExternalTensor 𝕜 V W q)) p
@@ -129,8 +140,9 @@ theorem externalTensor_tmul_apply_mk_zero {s : Π x : M, V x} {t : Π y : N, W y
       ((v, 0) : TangentSpace I p.1 × TangentSpace J p.2), map_zero, ExternalTensor.tmul_zero,
     add_zero]
 
-/-- Along a tangent vector `(0, v)` of the second factor, the external tensor product connection
-differentiates only the second factor: `(∇¹ ⊠ ∇²)_(0, v) (s ⊗ t) = s ⊗ ∇²_v t`. -/
+/-- Along a tangent vector $`(0, v)` of the second factor, the external tensor product connection
+differentiates only the second factor:
+$`(\nabla^1 \boxtimes \nabla^2)_{(0, v)} (s \otimes t) = s \otimes \nabla^2_v t`. -/
 theorem externalTensor_tmul_apply_zero_mk {s : Π x : M, V x} {t : Π y : N, W y} {p : M × N}
     (hs : MDiffAt (T% s) p.1) (ht : MDiffAt (T% t) p.2) (v : TangentSpace J p.2) :
     cov₁.externalTensor cov₂ (fun q ↦ (s q.1 ⊗ₜ[𝕜] t q.2 : ExternalTensor 𝕜 V W q)) p
@@ -140,7 +152,7 @@ theorem externalTensor_tmul_apply_zero_mk {s : Π x : M, V x} {t : Π y : N, W y
       ((0, v) : TangentSpace I p.1 × TangentSpace J p.2), map_zero, ExternalTensor.zero_tmul,
     zero_add]
 
-/-- At a section that is not differentiable at `p`, the external tensor product connection
+/-- At a section that is not differentiable at {lean}`p`, the external tensor product connection
 vanishes. -/
 @[simp] theorem externalTensor_eq_zero_of_not_mdifferentiableAt
     {σ : Π q : M × N, ExternalTensor 𝕜 V W q} {p : M × N}
@@ -150,10 +162,11 @@ vanishes. -/
   rw [externalTensor_def]
   exact tensorProduct_eq_zero_of_not_mdifferentiableAt _ _ hσ
 
-/-- **The Leibniz rule characterizes the external tensor product connection** at a point. If a
-connection on `V ⊠ W` differentiates the sections `(x, y) ↦ s x ⊗ t y`, with `s` and `t`
-differentiable at `p.1` and `p.2`, by `∇_v (s ⊗ t) = ∇¹_{v.1} s ⊗ t + s ⊗ ∇²_{v.2} t`, then it
-agrees at `p` with `∇¹ ⊠ ∇²` on every section differentiable at `p`. -/
+/-- *The Leibniz rule characterizes the external tensor product connection* at a point. If a
+connection on $`V \boxtimes W` differentiates the sections $`(x, y) \mapsto s x \otimes t y`, with
+$`s` and $`t` differentiable at {lean}`p.1` and {lean}`p.2`, by
+$`\nabla_v (s \otimes t) = \nabla^1_{v_1} s \otimes t + s \otimes \nabla^2_{v_2} t`, then it agrees
+at {lean}`p` with $`\nabla^1 \boxtimes \nabla^2` on every section differentiable at {lean}`p`. -/
 theorem eq_externalTensor_apply
     {cov : CovariantDerivative (I.prod J) (ProjectiveTensor 𝕜 F G) (ExternalTensor 𝕜 V W)}
     {p : M × N}
@@ -196,10 +209,11 @@ theorem eq_externalTensor_apply
   ext v
   exact (h _ _ hs ht v).trans (cov₁.externalTensor_tmul_apply cov₂ hs ht v).symm
 
-/-- **The Leibniz rule characterizes the external tensor product connection.** A connection on
-`V ⊠ W` that differentiates the sections `(x, y) ↦ s x ⊗ t y` of differentiable `s` and `t` by
-`∇_v (s ⊗ t) = ∇¹_{v.1} s ⊗ t + s ⊗ ∇²_{v.2} t` and vanishes on sections that are not differentiable
-at the base point is `∇¹ ⊠ ∇²`. -/
+/-- *The Leibniz rule characterizes the external tensor product connection.* A connection on
+$`V \boxtimes W` that differentiates the sections $`(x, y) \mapsto s x \otimes t y` of
+differentiable $`s` and $`t` by
+$`\nabla_v (s \otimes t) = \nabla^1_{v_1} s \otimes t + s \otimes \nabla^2_{v_2} t` and vanishes on
+sections that are not differentiable at the base point is $`\nabla^1 \boxtimes \nabla^2`. -/
 theorem eq_externalTensor
     {cov : CovariantDerivative (I.prod J) (ProjectiveTensor 𝕜 F G) (ExternalTensor 𝕜 V W)}
     (h : ∀ (p : M × N) (s : Π x : M, V x) (t : Π y : N, W y), MDiffAt (T% s) p.1 →

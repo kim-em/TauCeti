@@ -8,19 +8,24 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Conormal.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.ModelSpace
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conormal sets of affine subspaces
 
-For normed spaces `F` and `E`, a continuous linear map `L : F →L[𝕜] E` and a point `x : E`, the
-affine map `q ↦ x + L q` has differential `L` at every point. So, in the global coordinates
-`T*E ≃ E × (E →L[𝕜] 𝕜)` (`TauCeti.CotangentBundle.modelSpaceDiffeomorph`), its conormal set is
-the product of its image, the affine subspace `x + L(F)`, with the covectors vanishing on the image
-of `L` (`TauCeti.CotangentBundle.image_modelSpaceDiffeomorph_conormal_const_add`).
+For normed spaces $`F` and $`E`, a continuous linear map $`L` from $`F` to $`E` over $`\Bbbk` and a
+point $`x : E`, the affine map $`q \mapsto x + L q` has differential $`L` at every point. So, in the
+global coordinates $`T^*E \simeq E \times \operatorname{Hom}(E, \Bbbk)`, with
+$`\operatorname{Hom}(E, \Bbbk)` the continuous $`\Bbbk`-linear maps from $`E` to $`\Bbbk`
+({name}`TauCeti.CotangentBundle.modelSpaceDiffeomorph`), its conormal set is the product of its
+image, the affine subspace $`x + L(F)`, with the covectors vanishing on the image of $`L`
+({forward}`TauCeti.CotangentBundle.image_modelSpaceDiffeomorph_conormal_const_add`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 11.
 -/
 
@@ -35,9 +40,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A covector `p` at `y` is conormal to the affine map `q ↦ x + L q` exactly when `y` lies in its
-image and `p` vanishes on the image of `L`, read in the global coordinates
-`T*E ≃ E × (E →L[𝕜] 𝕜)`. -/
+/-- A covector $`p` at $`y` is conormal to the affine map $`q \mapsto x + L q` exactly when $`y`
+lies in its image and $`p` vanishes on the image of {lean}`L`, read in the global coordinates
+$`T^*E \simeq E \times \operatorname{Hom}(E, \Bbbk)`, with $`\operatorname{Hom}(E, \Bbbk)` the
+continuous $`\Bbbk`-linear maps from $`E` to $`\Bbbk`. -/
 theorem mem_conormal_const_add_iff (x : E) (L : F →L[𝕜] E) {w : CotangentBundle 𝓘(𝕜, E) E} :
     w ∈ conormal 𝓘(𝕜, F) 𝓘(𝕜, E) (fun q ↦ x + L q) ↔
       w.proj ∈ range (fun q ↦ x + L q) ∧ (modelSpaceDiffeomorph E w).2 ∘L L = 0 := by
@@ -57,9 +63,10 @@ theorem mem_conormal_const_add_iff (x : E) (L : F →L[𝕜] E) {w : CotangentBu
     rw [ContinuousLinearMap.comp_apply, hd]
     exact congr($h v)
 
-/-- **The conormal set of an affine subspace.** In the global coordinates
-`T*E ≃ E × (E →L[𝕜] 𝕜)`, the conormal set of the affine map `q ↦ x + L q` is the product of the
-affine subspace `x + L(F)` with the covectors vanishing on the image of `L`. -/
+/-- *The conormal set of an affine subspace.* In the global coordinates
+$`T^*E \simeq E \times \operatorname{Hom}(E, \Bbbk)` (continuous $`\Bbbk`-linear maps), the conormal
+set of the affine map $`q \mapsto x + L q` is the product of the affine subspace $`x + L(F)` with
+the covectors vanishing on the image of {lean}`L`. -/
 @[simp]
 theorem image_modelSpaceDiffeomorph_conormal_const_add (x : E) (L : F →L[𝕜] E) :
     modelSpaceDiffeomorph E '' conormal 𝓘(𝕜, F) 𝓘(𝕜, E) (fun q ↦ x + L q) =

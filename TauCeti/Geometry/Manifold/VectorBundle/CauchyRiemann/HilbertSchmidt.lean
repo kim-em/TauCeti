@@ -10,19 +10,25 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Inner
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import TauCeti.Geometry.Symplectic.Complex.HilbertSchmidt
 import Mathlib.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert–Schmidt pairing of native zero-one forms
 
-The native projection `j.zeroOnePart A` is `½ (A + I • A ∘ j)`. For a `j`-compatible tangent
-metric and a Hermitian fibre metric, this projection is self-adjoint for the real metric-trace
-pairing `ContinuousLinearMap.hilbertSchmidtInner`. In particular, pairing any native zero-one
-form against `j.zeroOnePart A` gives the same result as pairing against `A`.
+The native projection {name}`TauCeti.SmoothAlmostComplexStructure.zeroOnePart` of $`j` applied to
+$`A` is $`\tfrac{1}{2}(A + I \cdot A \circ j)`. For a $`j`-compatible tangent metric and a Hermitian
+fibre metric, this projection is self-adjoint for the real metric-trace pairing
+{name}`ContinuousLinearMap.hilbertSchmidtInner`. In particular, pairing any native zero-one form
+against {name}`TauCeti.SmoothAlmostComplexStructure.zeroOnePart` of $`j` applied to $`A` gives the
+same result as pairing against $`A`.
 
-In real source dimension two, for every unit vector `v` and zero-one forms `η` and `θ`,
-their Hilbert–Schmidt pairing is
-`2 * ⟪η v, θ v⟫_ℝ`. Applying this to `θ = j.zeroOnePart A` cancels the projection's factor
-`½`, giving `⟪η v, A v + I • A (j v)⟫_ℝ` for an arbitrary real-linear `A`.
+In real source dimension two, for every unit vector $`v` and zero-one forms $`\eta` and $`\theta`,
+their Hilbert–Schmidt pairing is $`2 \langle \eta(v), \theta(v) \rangle_{\mathbb{R}}`. Applying this
+to $`\theta = \operatorname{zeroOnePart}_j(A)` cancels the projection's factor $`\tfrac{1}{2}`,
+giving $`\langle \eta(v), A(v) + I \cdot A(j(v)) \rangle_{\mathbb{R}}` for an arbitrary real-linear
+$`A`.
 
 The target fibres may have arbitrary dimension and need no completeness. The self-adjoint
 pairing includes source dimension zero. All these statements are pointwise identities for
@@ -30,18 +36,20 @@ orthogonal almost complex structures, specialized here to tangent fibres.
 
 ## Main results
 
-* `hilbertSchmidtInner_zeroOnePart_left_eq_right`: self-adjoint pairing.
-* `IsZeroOneForm.hilbertSchmidtInner_zeroOnePart_right`:
+* {forward (full := TauCeti.SmoothAlmostComplexStructure.hilbertSchmidtInner_zeroOnePart_left_eq_right)}`hilbertSchmidtInner_zeroOnePart_left_eq_right`:
+  self-adjoint pairing.
+* {forward (full := TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.hilbertSchmidtInner_zeroOnePart_right)}`IsZeroOneForm.hilbertSchmidtInner_zeroOnePart_right`:
   a zero-one form pairs identically against a map and its zero-one part.
-* `IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply`:
+* {forward (full := TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply)}`IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply`:
   the intrinsic factor-two formula in real dimension two, and
-  `IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply_div`, its form at a nonzero vector.
-* `IsZeroOneForm.hilbertSchmidtInner_zeroOnePart_eq_inner_apply`:
+  {forward (full := TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply_div)}`IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply_div`,
+  its form at a nonzero vector.
+* {forward (full := TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.hilbertSchmidtInner_zeroOnePart_eq_inner_apply)}`IsZeroOneForm.hilbertSchmidtInner_zeroOnePart_eq_inner_apply`:
   cancellation of the Hilbert–Schmidt factor two with the native half-normalized projection.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, in particular the metric convention preceding Lemma C.1.9.
 -/
 
@@ -160,8 +168,8 @@ theorem IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply
     (by simpa only [orthogonalSmulI_apply] using hV) hDim v hv
 
 omit [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)] in
-/-- On a real two-dimensional tangent fibre, the Hilbert–Schmidt pairing of native zero-one
-forms is read off any nonzero vector `v`: it is `2 ⟪η v, θ v⟫ / ⟪v, v⟫`, for compatible
+/-- On a real two-dimensional tangent fibre, the Hilbert–Schmidt pairing of native zero-one forms is
+read off any nonzero vector {lean}`v`: it is {lean}`2 * ⟪η v, θ v⟫_ℝ / ⟪v, v⟫_ℝ`, for compatible
 metrics. -/
 theorem IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply_div
     {η θ : TangentSpace I x →L[ℝ] V x} (hη : j.IsZeroOneForm η) (hθ : j.IsZeroOneForm θ)
@@ -177,7 +185,7 @@ theorem IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply_div
   field_simp
 
 /-- In real source dimension two, the Hilbert–Schmidt factor two cancels the native projection's
-factor one half, giving `⟪η v, A v + I • A (j v)⟫_ℝ`. -/
+factor one half, giving $`\langle \eta(v), A(v) + I \cdot A(j(v)) \rangle_{\mathbb{R}}`. -/
 theorem IsZeroOneForm.hilbertSchmidtInner_zeroOnePart_eq_inner_apply
     {η : TangentSpace I x →L[ℝ] V x} (hη : j.IsZeroOneForm η)
     (hJ : ∀ u v, ⟪j x u, j x v⟫_ℝ = ⟪u, v⟫_ℝ)

@@ -10,33 +10,37 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal curvature of a warped product
 
-For the warped metric `g_M + f² g_N`, horizontal vectors have exactly the curvature of the
-base: `R((u, 0), (v, 0)) (w, 0) = (R_M(u, v) w, 0)`. Consequently a horizontal plane has the
+For the warped metric $`g_M + f^2 g_N`, horizontal vectors have exactly the curvature of the
+base: $`R((u, 0), (v, 0)) (w, 0) = (R_M(u, v) w, 0)`. Consequently a horizontal plane has the
 same sectional curvature as the corresponding plane in the base. These identities supply
 the horizontal terms in curvature contractions of warped products.
 
 The tangent-product equivalence identifies horizontal vectors without introducing another
 tangent-space carrier. The proof uses horizontal lifts of smooth base fields and the
-Levi-Civita connection formula for a warped product. No nonvanishing assumption on `f` is
+Levi-Civita connection formula for a warped product. No nonvanishing assumption on $`f` is
 needed: all correction terms vanish on horizontal fields. The sectional formula also holds
 on dependent pairs, since both sides use the same totalized Gram-determinant quotient.
 
-The curvature convention is `R(X,Y)Z = ∇_X∇_Y Z - ∇_Y∇_X Z - ∇_[X,Y] Z`.
+The curvature convention is
+$`R(X,Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X,Y]} Z`.
 
 ## Main results
 
-* `TauCeti.Manifold.IsWarpedProduct.tangentSpaceProdEquiv_curvatureTensor_horizontal`:
+* {forward}`TauCeti.Manifold.IsWarpedProduct.tangentSpaceProdEquiv_curvatureTensor_horizontal`:
   horizontal curvature agrees with base curvature.
-* `TauCeti.Manifold.IsWarpedProduct.sectionalCurvature_horizontal`:
+* {forward}`TauCeti.Manifold.IsWarpedProduct.sectionalCurvature_horizontal`:
   horizontal sectional curvature agrees with base sectional curvature.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7, Proposition 42.
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7, Proposition 42.
 -/
 
 public section

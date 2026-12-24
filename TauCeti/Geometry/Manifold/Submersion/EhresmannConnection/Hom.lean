@@ -8,54 +8,61 @@ module
 public import TauCeti.Geometry.Manifold.Submersion.EhresmannConnection.Basic
 public import Mathlib.Geometry.Manifold.Diffeomorph
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of Ehresmann connections
 
-Let `D` be an Ehresmann connection on `π : P → B` and `D'` one on `ρ : Q → C`. A pair of
-differentiable maps `Φ : P → Q` and `φ : B → C` is a **morphism of Ehresmann connections**
-(`TauCeti.IsEhresmannConnectionHom`) when it covers the projections, `ρ ∘ Φ = φ ∘ π`, and the
-derivative of `Φ` carries horizontal vectors to horizontal vectors. Writing `h` and `k` for the
-horizontal lifts of the two connections, the second condition is equivalent to the identity
-`dΦ ∘ h = k ∘ dφ` of maps `T_(π x) B → T_(Φ x) Q`
-(`TauCeti.IsEhresmannConnectionHom.mfderiv_horizontalLift` and
-`TauCeti.IsEhresmannConnectionHom.of_mfderiv_horizontalLift`). As `Φ` covers `φ`, its derivative
-also carries vertical vectors to vertical vectors, so it intertwines the projections of the
-splittings `T_x P = D x ⊕ ker (dπ_x)` and `T_y Q = D' y ⊕ ker (dρ_y)` onto their horizontal and
-vertical parts.
+Let $`D` be an Ehresmann connection on $`\pi : P \to B` and $`D'` one on $`\rho : Q \to C`. A pair
+of differentiable maps $`\Phi : P \to Q` and $`\varphi : B \to C` is a *morphism of Ehresmann
+connections* ({forward}`TauCeti.IsEhresmannConnectionHom`) when it covers the projections,
+$`\rho \circ \Phi = \varphi \circ \pi`, and the derivative of $`\Phi` carries horizontal vectors to
+horizontal vectors. Writing $`h` and $`k` for the horizontal lifts of the two connections, the
+second condition is equivalent to the identity $`d\Phi \circ h = k \circ d\varphi` of maps
+$`T_{\pi x} B \to T_{\Phi x} Q` ({forward}`TauCeti.IsEhresmannConnectionHom.mfderiv_horizontalLift`
+and {forward}`TauCeti.IsEhresmannConnectionHom.of_mfderiv_horizontalLift`). As $`\Phi` covers
+$`\varphi`, its derivative also carries vertical vectors to vertical vectors, so it intertwines the
+projections of the splittings $`T_x P = D(x) \oplus \ker(d\pi_x)` and
+$`T_y Q = D'(y) \oplus \ker(d\rho_y)` onto their horizontal and vertical parts.
 
-The identity is a morphism and morphisms compose, so Ehresmann connections and their morphisms
-form a category. If `Φ` has a differentiable two-sided inverse `Φ'` and `φ` a differentiable left
-inverse `φ'`, then `(Φ', φ')` is a morphism in the opposite direction. In particular, if `Φ` and
-`φ` are diffeomorphisms then the pair of inverse diffeomorphisms is again a morphism, so `(Φ, φ)`
-is an isomorphism of connections. Such isomorphisms compare connections related by changes of
-coordinates or by symmetries.
+The identity is a morphism and morphisms compose, so Ehresmann connections and their morphisms form
+a category. If $`\Phi` has a differentiable two-sided inverse $`\Phi'` and $`\varphi` a
+differentiable left inverse $`\varphi'`, then $`(\Phi', \varphi')` is a morphism in the opposite
+direction. In particular, if $`\Phi` and $`\varphi` are diffeomorphisms then the pair of inverse
+diffeomorphisms is again a morphism, so $`(\Phi, \varphi)` is an isomorphism of connections. Such
+isomorphisms compare connections related by changes of coordinates or by symmetries.
 
-The base field `𝕜` is arbitrary. Over `ℂ` with complex manifolds the differentiable maps are the
-holomorphic ones, so the same predicate describes morphisms of holomorphic connections.
+The base field $`\mathbb{k}` is arbitrary. Over $`\mathbb{C}` with complex manifolds the
+differentiable maps are the holomorphic ones, so the same predicate describes morphisms of
+holomorphic connections.
 
 ## Main definitions
 
-* `TauCeti.IsEhresmannConnectionHom I J I' J' π D ρ D' Φ φ`: `(Φ, φ)` is a morphism from the
-  connection `D` on `π` to the connection `D'` on `ρ`.
+* {forward_lean (ns := TauCeti)}`TauCeti.IsEhresmannConnectionHom I J I' J' π D ρ D' Φ φ`:
+  $`(\Phi, \varphi)` is a morphism from the connection $`D` on $`\pi` to the connection
+  $`D'` on $`\rho`.
 
 ## Main results
 
-* `TauCeti.IsEhresmannConnectionHom.mfderiv_horizontalLift`: a morphism intertwines the horizontal
-  lifts, `dΦ ∘ h = k ∘ dφ`.
-* `TauCeti.IsEhresmannConnectionHom.of_mfderiv_horizontalLift`: conversely, a covering pair of
-  differentiable maps intertwining the horizontal lifts is a morphism.
-* `TauCeti.IsEhresmannConnectionHom.mfderiv_projection` and
-  `TauCeti.IsEhresmannConnectionHom.mfderiv_projection_ker`: a morphism intertwines the
+* {forward}`TauCeti.IsEhresmannConnectionHom.mfderiv_horizontalLift`: a morphism intertwines the
+  horizontal lifts, $`d\Phi \circ h = k \circ d\varphi`.
+* {forward}`TauCeti.IsEhresmannConnectionHom.of_mfderiv_horizontalLift`: conversely, a covering pair
+  of differentiable maps intertwining the horizontal lifts is a morphism.
+* {forward}`TauCeti.IsEhresmannConnectionHom.mfderiv_projection` and
+  {forward}`TauCeti.IsEhresmannConnectionHom.mfderiv_projection_ker`: a morphism intertwines the
   projections onto the horizontal and vertical parts.
-* `TauCeti.IsEhresmannConnectionHom.id` and `TauCeti.IsEhresmannConnectionHom.comp`: identities
-  and composites of morphisms are morphisms.
-* `TauCeti.IsEhresmannConnectionHom.inverse` and `TauCeti.IsEhresmannConnectionHom.symm`: the
-  inverse of an invertible morphism, in particular of a pair of diffeomorphisms, is a morphism.
+* {forward}`TauCeti.IsEhresmannConnectionHom.id` and
+  {forward}`TauCeti.IsEhresmannConnectionHom.comp`: identities and composites of morphisms are
+  morphisms.
+* {forward}`TauCeti.IsEhresmannConnectionHom.inverse` and
+  {forward}`TauCeti.IsEhresmannConnectionHom.symm`: the inverse of an invertible morphism, in
+  particular of a pair of diffeomorphisms, is a morphism.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §9.3 (connections on fibred manifolds) and §9.6 (connections related by fibred
   morphisms).
 -/
@@ -92,10 +99,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {Φ : P → Q} {φ : B → C}
 
 variable (I J I' J') in
-/-- A pair of maps `Φ : P → Q` and `φ : B → C` is a **morphism of Ehresmann connections** from the
-horizontal distribution `D` of `π : P → B` to the horizontal distribution `D'` of `ρ : Q → C` when
-both maps are differentiable, `Φ` covers `φ` (`ρ ∘ Φ = φ ∘ π`), and the derivative of `Φ` maps
-every horizontal space `D x` into the horizontal space `D' (Φ x)`. -/
+/-- A pair of maps $`\Phi : P \to Q` and $`\varphi : B \to C` is a *morphism of Ehresmann
+connections* from the horizontal distribution {lean}`D` of $`\pi : P \to B` to the horizontal
+distribution {lean}`D'` of $`\rho : Q \to C` when both maps are differentiable, {lean}`Φ` covers
+{lean}`φ` ($`\rho \circ \Phi = \varphi \circ \pi`), and the derivative of {lean}`Φ` maps every
+horizontal space $`D(x)` into the horizontal space $`D'(\Phi(x))`. -/
 @[mk_iff]
 structure IsEhresmannConnectionHom (π : P → B) (D : Π x : P, Submodule 𝕜 (TangentSpace I x))
     (ρ : Q → C) (D' : Π y : Q, Submodule 𝕜 (TangentSpace I' y)) (Φ : P → Q) (φ : B → C) :
@@ -116,7 +124,8 @@ section Lifts
 variable (h : IsEhresmannConnectionHom I J I' J' π D ρ D' Φ φ)
 include h
 
-/-- A morphism intertwines the derivatives of the projections: `dρ ∘ dΦ = dφ ∘ dπ`. -/
+/-- A morphism intertwines the derivatives of the projections:
+$`d\rho \circ d\Phi = d\varphi \circ d\pi`. -/
 theorem mfderiv_apply_mfderiv_apply {x : P} (hπ : MDifferentiableAt I J π x)
     (hρ : MDifferentiableAt I' J' ρ (Φ x)) (v : TangentSpace I x) :
     mfderiv I' J' ρ (Φ x) (mfderiv I I' Φ x v) = mfderiv J J' φ (π x) (mfderiv I J π x v) := by
@@ -134,16 +143,16 @@ variable [IsManifold I 1 P] [IsManifold I' 1 Q] {n n' : ℕ∞ω}
   (hD : IsEhresmannConnection I J n π D) (hD' : IsEhresmannConnection I' J' n' ρ D')
 include hD hD'
 
-/-- **Morphisms intertwine horizontal lifts.** If `(Φ, φ)` is a morphism of Ehresmann
-connections with horizontal lifts `h` and `k`, then `dΦ ∘ h = k ∘ dφ`. -/
+/-- *Morphisms intertwine horizontal lifts.* If $`(\Phi, \varphi)` is a morphism of Ehresmann
+connections with horizontal lifts {lean}`h` and $`k`, then $`d\Phi \circ h = k \circ d\varphi`. -/
 theorem mfderiv_horizontalLift (x : P) (v : TangentSpace J (π x)) :
     mfderiv I I' Φ x (hD.horizontalLift x v) = hD'.horizontalLift (Φ x) (mfderiv J J' φ (π x) v) :=
   congrArg Subtype.val <| hD'.eq_horizontalLift_iff (w := ⟨_, h.mfderiv_mem x (Subtype.prop _)⟩)
     |>.2 <| (h.mfderiv_apply_mfderiv_apply (hD.mdifferentiable x) (hD'.mdifferentiable _) _).trans
       <| by rw [hD.mfderiv_horizontalLift]
 
-/-- **Morphisms intertwine horizontal projections.** The derivative of a morphism carries the
-horizontal part of a tangent vector `v` to the horizontal part of its image. -/
+/-- *Morphisms intertwine horizontal projections.* The derivative of a morphism carries the
+horizontal part of a tangent vector {lean}`v` to the horizontal part of its image. -/
 theorem mfderiv_projection (x : P) (v : TangentSpace I x) :
     mfderiv I I' Φ x ((D x).projection (mfderiv I J π x).ker (hD.isCompl_ker x) v) =
       (D' (Φ x)).projection (mfderiv I' J' ρ (Φ x)).ker (hD'.isCompl_ker (Φ x))
@@ -152,8 +161,8 @@ theorem mfderiv_projection (x : P) (v : TangentSpace I x) :
     hD'.projection_apply_eq_horizontalLift,
     h.mfderiv_apply_mfderiv_apply (hD.mdifferentiable x) (hD'.mdifferentiable _)]
 
-/-- **Morphisms intertwine vertical projections.** The derivative of a morphism carries the
-vertical part of a tangent vector `v` to the vertical part of its image. -/
+/-- *Morphisms intertwine vertical projections.* The derivative of a morphism carries the
+vertical part of a tangent vector {lean}`v` to the vertical part of its image. -/
 theorem mfderiv_projection_ker (x : P) (v : TangentSpace I x) :
     mfderiv I I' Φ x ((mfderiv I J π x).ker.projection (D x) (hD.isCompl_ker x).symm v) =
       (mfderiv I' J' ρ (Φ x)).ker.projection (D' (Φ x)) (hD'.isCompl_ker (Φ x)).symm
@@ -165,7 +174,7 @@ theorem mfderiv_projection_ker (x : P) (v : TangentSpace I x) :
 omit h
 
 /-- A covering pair of differentiable maps which intertwines the horizontal lifts,
-`dΦ ∘ h = k ∘ dφ`, is a morphism of Ehresmann connections. -/
+$`d\Phi \circ h = k \circ d\varphi`, is a morphism of Ehresmann connections. -/
 theorem of_mfderiv_horizontalLift (hΦ : MDifferentiable I I' Φ) (hφ : MDifferentiable J J' φ)
     (hcomm : ρ ∘ Φ = φ ∘ π)
     (hlift : ∀ x (v : TangentSpace J (π x)), mfderiv I I' Φ x (hD.horizontalLift x v) =
@@ -181,7 +190,7 @@ theorem of_mfderiv_horizontalLift (hΦ : MDifferentiable I I' Φ) (hφ : MDiffer
     exact Subtype.prop _
 
 /-- A covering pair of differentiable maps is a morphism of Ehresmann connections if and only if
-it intertwines the horizontal lifts, `dΦ ∘ h = k ∘ dφ`. -/
+it intertwines the horizontal lifts, $`d\Phi \circ h = k \circ d\varphi`. -/
 theorem _root_.TauCeti.isEhresmannConnectionHom_iff_mfderiv_horizontalLift
     (hΦ : MDifferentiable I I' Φ) (hφ : MDifferentiable J J' φ) (hcomm : ρ ∘ Φ = φ ∘ π) :
     IsEhresmannConnectionHom I J I' J' π D ρ D' Φ φ ↔
@@ -212,9 +221,10 @@ theorem comp {Ψ : Q → R} {ψ : C → A} (h₂ : IsEhresmannConnectionHom I' J
     rw [mfderiv_comp_apply x (h₂.mdifferentiable _) (h₁.mdifferentiable x)]
     exact h₂.mfderiv_mem _ (h₁.mfderiv_mem x hv)
 
-/-- **Inverses of morphisms.** If `(Φ, φ)` is a morphism of Ehresmann connections and `Φ'`, `φ'`
-are differentiable maps, `Φ'` a two-sided inverse of `Φ` and `φ'` a left inverse of `φ`, then
-`(Φ', φ')` is a morphism in the opposite direction. -/
+/-- *Inverses of morphisms.* If $`(\Phi, \varphi)` is a morphism of Ehresmann connections and
+{lean}`Φ'`, {lean}`φ'` are differentiable maps, {lean}`Φ'` a two-sided inverse of {lean}`Φ` and
+{lean}`φ'` a left inverse of {lean}`φ`, then $`(\Phi', \varphi')` is a morphism in the opposite
+direction. -/
 theorem inverse [IsManifold I 1 P] [IsManifold I' 1 Q] {n n' : ℕ∞ω}
     (h : IsEhresmannConnectionHom I J I' J' π D ρ D' Φ φ)
     (hD : IsEhresmannConnection I J n π D) (hD' : IsEhresmannConnection I' J' n' ρ D')
@@ -250,7 +260,7 @@ theorem inverse [IsManifold I 1 P] [IsManifold I' 1 Q] {n n' : ℕ∞ω}
     rw [hz]
     exact Subtype.prop _
 
-/-- **Isomorphisms of Ehresmann connections.** If a pair of `C^m` diffeomorphisms, `m ≠ 0`, is a
+/-- *Isomorphisms of Ehresmann connections.* If a pair of $`C^m` diffeomorphisms, $`m \ne 0`, is a
 morphism of Ehresmann connections, then so is the pair of inverse diffeomorphisms. -/
 theorem symm [IsManifold I 1 P] [IsManifold I' 1 Q] {n n' m : ℕ∞ω}
     {Ψ : P ≃ₘ^m⟮I, I'⟯ Q} {ψ : B ≃ₘ^m⟮J, J'⟯ C}

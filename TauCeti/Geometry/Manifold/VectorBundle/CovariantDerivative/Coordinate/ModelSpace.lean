@@ -8,28 +8,31 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.OpensModelSpace
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Christoffel map on the model space
 
-A normed space `F` is a manifold with a single chart, and the tangent trivialization reads every
-tangent space of `F` as `F` itself. In the frame of that trivialization the constant vector fields
+A normed space $`F` is a manifold with a single chart, and the tangent trivialization reads every
+tangent space of $`F` as $`F` itself. In the frame of that trivialization the constant vector fields
 have constant coefficients, so the flat covariant derivative of the frame kills them, and the
-Christoffel map of any covariant derivative on `F` is its value on constant fields:
-`Γₓ(v, u) = ∇_u v`. This turns an explicit computation of a connection on constant fields into
-its Christoffel map, the input of the coordinate curvature formula of
-`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Coordinates`.
+Christoffel map of any covariant derivative on $`F` is its value on constant fields:
+$`\Gamma_x(v, u) = \nabla_u v`. This turns an explicit computation of a connection on constant
+fields into its Christoffel map, the input of the coordinate curvature formula of
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Coordinates`.
 
 ## Main results
 
-* `TauCeti.Manifold.frameCovariantDerivative_const_model_space`: the flat covariant derivative of
-  the tangent trivialization of `F` kills constant fields.
-* `TauCeti.Manifold.christoffelMap_model_space`: on the model space, the Christoffel map of a
-  covariant derivative is its value on constant fields.
+* {forward}`TauCeti.Manifold.frameCovariantDerivative_const_model_space`: the flat covariant
+  derivative of the tangent trivialization of $`F` kills constant fields.
+* {forward}`TauCeti.Manifold.christoffelMap_model_space`: on the model space, the Christoffel map of
+  a covariant derivative is its value on constant fields.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 4, the Christoffel symbols of a connection in coordinates.
 -/
 
@@ -72,9 +75,10 @@ theorem frameCovariantDerivative_const_model_space (x₀ x v : F) :
   rw [hcoeff i, mvfderiv_const]
   simp
 
-/-- On the model space `F`, the Christoffel map of a covariant derivative of the tangent bundle,
-in the tangent trivialization at `x` and any basis, is the covariant derivative of constant
-fields: `Γₓ(v, u) = ∇_u v`, with the field value `v` first and the direction `u` second. -/
+/-- On the model space {lean}`F`, the Christoffel map of a covariant derivative of the tangent
+bundle, in the tangent trivialization at {lean}`x` and any basis, is the covariant derivative of
+constant fields: $`\Gamma_x(v, u) = \nabla_u v`, with the field value {lean}`v` first and the
+direction {lean}`u` second. -/
 theorem christoffelMap_model_space [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] {x : F}
     (hcov : IsCovariantDerivativeOn F cov (trivializationAt F (TangentSpace 𝓘(𝕜, F)) x).baseSet)
     (v u : F) :

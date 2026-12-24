@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Basic
 import Mathlib.Geometry.Manifold.Notation
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructions of real Cauchy–Riemann operators
@@ -21,47 +24,51 @@ show that the Fredholm index is invariant and additive. This file only construct
 and proves that they are again real Cauchy–Riemann operators; it contains no Fredholm or index
 statements.
 
-* The direct sum `D₁ ⊕ D₂ : σ ↦ (D₁ σ.1, D₂ σ.2)` of operators on `V` and `W` is an operator on
-  `V ×ᵇ W`.
-* An operator `D` on `V` is transported along a fibrewise complex linear isomorphism
-  `Φ x : V x ≃L[ℂ] W x` to the operator `σ ↦ Φ ∘ D (Φ⁻¹ σ)` on `W`.
-* Two operators `D₀`, `D₁` on `V` are joined by the straight-line path
-  `t ↦ (1 - t) • D₀ + t • D₁`.
+* The direct sum $`D_1 \oplus D_2 : \sigma \mapsto (D_1(\sigma_1), D_2(\sigma_2))` of operators on
+  $`V` and $`W` is an operator on $`V \times^{b} W`.
+* An operator $`D` on $`V` is transported along a fibrewise complex linear isomorphism
+  $`\Phi_x : V_x \simeq_{L[\mathbb{C}]} W_x` to the operator
+  $`\sigma \mapsto \Phi \circ D(\Phi^{-1}(\sigma))` on $`W`.
+* Two operators $`D_0`, $`D_1` on $`V` are joined by the straight-line path
+  $`t \mapsto (1 - t) \cdot D_0 + t \cdot D_1`.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.prod`: the direct sum of real Cauchy–Riemann operators is a
-  real Cauchy–Riemann operator, complex linear when both summands are
-  (`TauCeti.IsComplexLinearOperator.prod`). Its complex linear part, difference and antilinear
-  part are the direct sums of those of the summands
-  (`TauCeti.sectionComplexLinearPart_sectionProdMap`,
-  `TauCeti.IsRealCauchyRiemannOperator.difference_prod`,
-  `TauCeti.IsRealCauchyRiemannOperator.antilinearPart_prod`), and it is `Cⁿ` when both summands
-  are (`ContMDiffCovariantDerivativeOn.sectionProdMap`).
-* `TauCeti.IsRealCauchyRiemannOperator.transport`: the transport of a real Cauchy–Riemann operator
-  along a fibrewise complex linear isomorphism `Φ` whose inverse preserves differentiability of
-  sections is a real Cauchy–Riemann operator. When both `Φ` and `Φ⁻¹` preserve differentiability
-  of sections, the transport is a real Cauchy–Riemann operator, respectively complex linear,
-  exactly when the operator is (`TauCeti.isRealCauchyRiemannOperator_sectionTransport_iff`,
-  `TauCeti.isComplexLinearOperator_sectionTransport_iff`). Transport commutes with taking the
-  complex linear part, the difference and the antilinear part
-  (`TauCeti.sectionComplexLinearPart_sectionTransport`,
-  `TauCeti.IsRealCauchyRiemannOperator.difference_transport`,
-  `TauCeti.IsRealCauchyRiemannOperator.antilinearPart_transport`), is the identity along the
-  identity (`TauCeti.sectionTransport_refl`) and composes
-  (`TauCeti.sectionTransport_sectionTransport`).
-* `TauCeti.IsRealCauchyRiemannOperator.smul_add_smul`: for weight functions `a b : M → ℝ` with
-  `a + b = 1`, the pointwise combination `a • D₀ + b • D₁` of two real Cauchy–Riemann operators is
-  a real Cauchy–Riemann operator, differing from `D₀` by `b` times the difference of `D₁` and `D₀`
-  (`TauCeti.IsRealCauchyRiemannOperator.difference_smul_add_smul`). Special cases are the affine
-  combination `t • D₀ + (1 - t) • D₁`, in the convention of
-  `IsCovariantDerivativeOn.affine_combination`
-  (`TauCeti.IsRealCauchyRiemannOperator.affineCombination`), and the straight line
-  `(1 - t) • D₀ + t • D₁` between them (`TauCeti.IsRealCauchyRiemannOperator.lineMap`).
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.prod`: the direct sum of real Cauchy–Riemann
+  operators is a real Cauchy–Riemann operator, complex linear when both summands are
+  ({forward}`TauCeti.IsComplexLinearOperator.prod`). Its complex linear part, difference and
+  antilinear part are the direct sums of those of the summands
+  ({forward}`TauCeti.sectionComplexLinearPart_sectionProdMap`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.difference_prod`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.antilinearPart_prod`), and it is $`C^n` when both
+  summands are ({forward}`ContMDiffCovariantDerivativeOn.sectionProdMap`).
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.transport`: the transport of a real Cauchy–Riemann
+  operator along a fibrewise complex linear isomorphism $`\Phi` whose inverse preserves
+  differentiability of sections is a real Cauchy–Riemann operator. When both $`\Phi` and
+  $`\Phi^{-1}` preserve differentiability of sections, the transport is a real Cauchy–Riemann
+  operator, respectively complex linear, exactly when the operator is
+  ({forward}`TauCeti.isRealCauchyRiemannOperator_sectionTransport_iff`,
+  {forward}`TauCeti.isComplexLinearOperator_sectionTransport_iff`). Transport commutes with taking
+  the complex linear part, the difference and the antilinear part
+  ({forward}`TauCeti.sectionComplexLinearPart_sectionTransport`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.difference_transport`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.antilinearPart_transport`), is the identity along
+  the identity ({forward}`TauCeti.sectionTransport_refl`) and composes
+  ({forward}`TauCeti.sectionTransport_sectionTransport`).
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.smul_add_smul`: for weight functions
+  $`a b : M \to \mathbb{R}` with $`a + b = 1`, the pointwise combination
+  $`a \cdot D_0 + b \cdot D_1` of two real Cauchy–Riemann operators is a real Cauchy–Riemann
+  operator, differing from $`D_0` by $`b` times the difference of $`D_1` and $`D_0`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.difference_smul_add_smul`). Special cases are the
+  affine combination $`t \cdot D_0 + (1 - t) \cdot D_1`, in the convention of
+  {name}`IsCovariantDerivativeOn.affine_combination`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.affineCombination`), and the straight line
+  $`(1 - t) \cdot D_0 + t \cdot D_1` between them
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.lineMap`).
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, proof of Theorem C.1.10.
 -/
 
@@ -89,7 +96,7 @@ variable {V : M → Type*} [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup 
   [∀ x, Module ℂ (W x)] [∀ x, Module ℝ (W x)]
   [IsManifold I ∞ M] {j : SmoothAlmostComplexStructure I M}
 
-/-- A pair of one-forms is a `(0,1)`-form exactly when both components are. -/
+/-- A pair of one-forms is a $`(0,1)`-form exactly when both components are. -/
 @[simp]
 theorem isZeroOneForm_prod_iff {x : M} {η : TangentSpace I x →L[ℝ] V x}
     {η' : TangentSpace I x →L[ℝ] W x} :
@@ -98,7 +105,7 @@ theorem isZeroOneForm_prod_iff {x : M} {η : TangentSpace I x →L[ℝ] V x}
     Prod.mk.injEq, forall_and]
 
 variable [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, IsScalarTower ℝ ℂ (W x)] in
-/-- Composing a `(0,1)`-form with a complex linear map gives a `(0,1)`-form. -/
+/-- Composing a $`(0,1)`-form with a complex linear map gives a $`(0,1)`-form. -/
 theorem IsZeroOneForm.restrictScalars_comp {x : M} {η : TangentSpace I x →L[ℝ] V x}
     (h : j.IsZeroOneForm η) (L : V x →L[ℂ] W x) :
     j.IsZeroOneForm ((L.restrictScalars ℝ).comp η) :=
@@ -116,15 +123,16 @@ variable {V : M → Type*} [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup 
   [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul ℝ (W x)]
   [IsManifold I ∞ M] {j : SmoothAlmostComplexStructure I M}
 
-/-- The term `(∂bar g) ⊗ ξ` of a section of a direct-sum bundle is the pair of the terms of its
-components. -/
+/-- The term $`(\partial\operatorname{bar}(g)) \otimes \xi` of a section of a direct-sum bundle is
+the pair of the terms of its components. -/
 theorem dbarSMulRight_prod (g : M → ℝ) (σ : Π x : M, V x × W x) (x : M) :
     j.dbarSMulRight (V := V ×ᵇ W) g σ x =
       (j.dbarSMulRight g (fun y ↦ (σ y).1) x).prod (j.dbarSMulRight g (fun y ↦ (σ y).2) x) := by
   ext v <;> simp [dbarSMulRight_apply]
 
 variable [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, IsScalarTower ℝ ℂ (W x)] in
-/-- A fibrewise complex linear map commutes with the term `(∂bar g) ⊗ ξ`. -/
+/-- A fibrewise complex linear map commutes with the term
+$`(\partial\operatorname{bar}(g)) \otimes \xi`. -/
 theorem restrictScalars_comp_dbarSMulRight (L : Π x : M, V x →L[ℂ] W x) (g : M → ℝ)
     (σ : Π x : M, V x) (x : M) :
     ((L x).restrictScalars ℝ).comp (j.dbarSMulRight g σ x) =
@@ -149,8 +157,9 @@ variable {V : M → Type*} [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup 
   {W : M → Type*} [∀ x, TopologicalSpace (W x)] [∀ x, AddCommGroup (W x)]
   [∀ x, Module ℝ (W x)]
 
-/-- The direct sum `D₁ ⊕ D₂` of operators on sections of `V` and of `W`, an operator on sections
-of `V ×ᵇ W`: `(D₁ ⊕ D₂) σ = (D₁ σ.1, D₂ σ.2)`. -/
+/-- The direct sum $`D_1 \oplus D_2` of operators on sections of {lean}`V` and of {lean}`W`, an
+operator on sections of {lean}`V ×ᵇ W`:
+$`(D_1 \oplus D_2)(\sigma) = (D_1(\sigma_1), D_2(\sigma_2))`. -/
 def sectionProdMap (D₁ : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x)
     (D₂ : (Π x : M, W x) → Π x : M, TangentSpace I x →L[ℝ] W x) (σ : Π x : M, V x × W x)
     (x : M) : TangentSpace I x →L[ℝ] V x × W x :=
@@ -163,16 +172,16 @@ theorem sectionProdMap_apply (σ : Π x : M, V x × W x) (x : M) :
     sectionProdMap D₁ D₂ σ x = (D₁ (fun y ↦ (σ y).1) x).prod (D₂ (fun y ↦ (σ y).2) x) :=
   (rfl)
 
-/-- The direct sum `D₁ ⊕ D₂` applied to a constant multiple `c • σ` applies `D₁` and `D₂` to the
-constant multiples of the components of `σ`. -/
+/-- The direct sum $`D_1 \oplus D_2` applied to a constant multiple $`c \cdot \sigma` applies
+{lean}`D₁` and {lean}`D₂` to the constant multiples of the components of {lean}`σ`. -/
 theorem sectionProdMap_smul {S : Type*} [∀ x, SMul S (V x)] [∀ x, SMul S (W x)] (c : S)
     (σ : Π x : M, V x × W x) (x : M) :
     sectionProdMap D₁ D₂ (c • σ) x =
       (D₁ (c • fun y ↦ (σ y).1) x).prod (D₂ (c • fun y ↦ (σ y).2) x) :=
   (rfl)
 
-/-- The direct sum `D₁ ⊕ D₂` applied to a function multiple `g • σ` applies `D₁` and `D₂` to the
-function multiples of the components of `σ`. -/
+/-- The direct sum $`D_1 \oplus D_2` applied to a function multiple $`g \cdot \sigma` applies
+{lean}`D₁` and {lean}`D₂` to the function multiples of the components of {lean}`σ`. -/
 theorem sectionProdMap_smul' {S : M → Type*} [∀ x, SMul (S x) (V x)] [∀ x, SMul (S x) (W x)]
     (g : Π x : M, S x) (σ : Π x : M, V x × W x) (x : M) :
     sectionProdMap D₁ D₂ (g • σ) x =
@@ -194,8 +203,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {D₁ : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
   {D₂ : (Π x : M, W x) → Π x : M, TangentSpace I x →L[ℝ] W x}
 
-/-- A direct sum is additive on two sections differentiable at `x` when both summands are
-additive on sections differentiable at `x`. -/
+/-- A direct sum is additive on two sections differentiable at {lean}`x` when both summands are
+additive on sections differentiable at {lean}`x`. -/
 theorem sectionProdMap_add {x : M}
     (h₁ : ∀ {τ τ' : Π x : M, V x}, MDiffAt (T% τ) x → MDiffAt (T% τ') x →
       D₁ (τ + τ') x = D₁ τ x + D₁ τ' x)
@@ -228,8 +237,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [IsManifold I 1 M] {D₁ : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
   {D₂ : (Π x : M, W x) → Π x : M, TangentSpace I x →L[ℝ] W x} {n : ℕ∞ω} {u : Set M}
 
-/-- A direct sum of `Cⁿ` operators is a `Cⁿ` operator: it sends `C^(n+1)` sections of `V ×ᵇ W`
-to `Cⁿ` one-forms. -/
+/-- A direct sum of $`C^n` operators is a $`C^n` operator: it sends $`C^{n+1}` sections of
+{lean}`V ×ᵇ W` to $`C^n` one-forms. -/
 theorem _root_.ContMDiffCovariantDerivativeOn.sectionProdMap
     (h₁ : ContMDiffCovariantDerivativeOn F n D₁ u) (h₂ : ContMDiffCovariantDerivativeOn G n D₂ u) :
     ContMDiffCovariantDerivativeOn (F × G) (V := V ×ᵇ W) n (sectionProdMap D₁ D₂) u where
@@ -375,8 +384,9 @@ variable {V : M → Type*} [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup 
   {Φ : Π x : M, V x ≃L[ℂ] W x} {D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
 
 variable (Φ) in
-/-- The transport `σ ↦ Φ ∘ D (Φ⁻¹ σ)` of an operator `D` on sections of `V` to sections of `W`,
-along a fibrewise complex linear isomorphism `Φ x : V x ≃L[ℂ] W x`. -/
+/-- The transport $`\sigma \mapsto \Phi \circ D(\Phi^{-1}(\sigma))` of an operator {lean}`D` on
+sections of {lean}`V` to sections of {lean}`W`, along a fibrewise complex linear isomorphism
+{lean}`Φ x : V x ≃L[ℂ] W x`. -/
 def sectionTransport (D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x)
     (σ : Π x : M, W x) (x : M) : TangentSpace I x →L[ℝ] W x :=
   ((Φ x : V x →L[ℂ] W x).restrictScalars ℝ).comp (D (fun y ↦ (Φ y).symm (σ y)) x)
@@ -395,7 +405,7 @@ theorem sectionTransport_refl :
   ext v
   simp [sectionTransport_apply]
 
-/-- Transport along `Φ` and then along `Ψ` is transport along the composite. -/
+/-- Transport along {lean}`Φ` and then along {lean}`Ψ` is transport along the composite. -/
 theorem sectionTransport_sectionTransport {X : M → Type*} [∀ x, TopologicalSpace (X x)]
     [∀ x, AddCommGroup (X x)] [∀ x, Module ℂ (X x)] [∀ x, Module ℝ (X x)]
     [∀ x, IsScalarTower ℝ ℂ (X x)] (Ψ : Π x : M, W x ≃L[ℂ] X x) :
@@ -405,7 +415,7 @@ theorem sectionTransport_sectionTransport {X : M → Type*} [∀ x, TopologicalS
   ext v
   simp [sectionTransport_apply]
 
-/-- Transporting back along `Φ⁻¹` recovers the operator. -/
+/-- Transporting back along $`\Phi^{-1}` recovers the operator. -/
 @[simp]
 theorem sectionTransport_symm_sectionTransport :
     sectionTransport (fun x ↦ (Φ x).symm) (sectionTransport Φ D) = D := by
@@ -413,15 +423,15 @@ theorem sectionTransport_symm_sectionTransport :
   ext v
   simp [sectionTransport_apply]
 
-/-- Transporting along `Φ⁻¹` and then back along `Φ` recovers the operator. -/
+/-- Transporting along $`\Phi^{-1}` and then back along {lean}`Φ` recovers the operator. -/
 @[simp]
 theorem sectionTransport_sectionTransport_symm
     {D' : (Π x : M, W x) → Π x : M, TangentSpace I x →L[ℝ] W x} :
     sectionTransport Φ (sectionTransport (fun x ↦ (Φ x).symm) D') = D' :=
   sectionTransport_symm_sectionTransport (Φ := fun x ↦ (Φ x).symm)
 
-/-- The transport `sectionTransport Φ D` applied to a function multiple `g • σ` is `Φ` composed
-with `D` applied to the function multiple `g • Φ⁻¹ σ`. -/
+/-- The transport {lean}`sectionTransport Φ D` applied to a function multiple $`g \cdot \sigma` is
+{lean}`Φ` composed with {lean}`D` applied to the function multiple $`g \cdot \Phi^{-1} \sigma`. -/
 theorem sectionTransport_smul' {S : M → Type*} [∀ x, SMul (S x) (V x)] [∀ x, SMul (S x) (W x)]
     [∀ x, LinearMap.CompatibleSMul (W x) (V x) (S x) ℂ] (g : Π x : M, S x) (σ : Π x : M, W x)
     (x : M) :
@@ -431,8 +441,8 @@ theorem sectionTransport_smul' {S : M → Type*} [∀ x, SMul (S x) (V x)] [∀ 
   congr 2 with y
   exact LinearMapClass.map_smul_of_tower _ _ _
 
-/-- The transport `sectionTransport Φ D` applied to a constant multiple `c • σ` is `Φ` composed
-with `D` applied to the constant multiple `c • Φ⁻¹ σ`. -/
+/-- The transport {lean}`sectionTransport Φ D` applied to a constant multiple $`c \cdot \sigma` is
+{lean}`Φ` composed with {lean}`D` applied to the constant multiple $`c \cdot \Phi^{-1} \sigma`. -/
 theorem sectionTransport_smul {S : Type*} [∀ x, SMul S (V x)] [∀ x, SMul S (W x)]
     [∀ x, LinearMap.CompatibleSMul (W x) (V x) S ℂ] (c : S) (σ : Π x : M, W x) (x : M) :
     sectionTransport Φ D (c • σ) x =
@@ -454,9 +464,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, IsScalarTower ℝ ℂ (W x)]
   {Φ : Π x : M, V x ≃L[ℂ] W x} {D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
 
-/-- The transport of an operator additive on sections differentiable at `x` along a fibrewise
-complex linear isomorphism whose inverse preserves differentiability of sections at `x` is
-additive on sections differentiable at `x`. -/
+/-- The transport of an operator additive on sections differentiable at {lean}`x` along a fibrewise
+complex linear isomorphism whose inverse preserves differentiability of sections at {lean}`x` is
+additive on sections differentiable at {lean}`x`. -/
 theorem sectionTransport_add {x : M}
     (hΦ : ∀ ⦃σ : Π x : M, W x⦄, MDiffAt (T% σ) x → MDiffAt (T% fun y ↦ (Φ y).symm (σ y)) x)
     (hD : ∀ {τ τ' : Π x : M, V x}, MDiffAt (T% τ) x → MDiffAt (T% τ') x →
@@ -631,9 +641,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {D₀ D₁ : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
 
 omit [∀ x, ContinuousSMul ℝ (V x)] in
-/-- A pointwise linear combination `a • D₀ + b • D₁` of two complex linear operators, with weights
-`a b : Π x, S x` acting on the fibres, is complex linear; in particular so is every point
-`(1 - t) • D₀ + t • D₁` of the straight line between them. -/
+/-- A pointwise linear combination $`a \cdot D_0 + b \cdot D_1` of two complex linear operators,
+with weights $`a b : \Pi x, S x` acting on the fibres, is complex linear; in particular so is every
+point $`(1 - t) \cdot D_0 + t \cdot D_1` of the straight line between them. -/
 theorem IsComplexLinearOperator.smul_add_smul [∀ x, IsScalarTower ℝ ℂ (V x)]
     [∀ x, ContinuousSMul ℂ (V x)] {S : M → Type*} [∀ x, DistribSMul (S x) (V x)]
     [∀ x, SMulCommClass ℝ (S x) (V x)] [∀ x, SMulCommClass ℂ (S x) (V x)]
@@ -652,8 +662,9 @@ variable [IsManifold I ∞ M] {j : SmoothAlmostComplexStructure I M}
 
 namespace IsRealCauchyRiemannOperator
 
-/-- For weight functions `a b : M → ℝ` with `a + b = 1`, the pointwise combination
-`a • D₀ + b • D₁` of two real Cauchy–Riemann operators is a real Cauchy–Riemann operator. -/
+/-- For weight functions $`a b : M \to \mathbb{R}` with $`a + b = 1`, the pointwise combination
+$`a \cdot D_0 + b \cdot D_1` of two real Cauchy–Riemann operators is a real Cauchy–Riemann operator.
+-/
 theorem smul_add_smul [∀ x, IsScalarTower ℝ ℂ (V x)]
     (hD₀ : IsRealCauchyRiemannOperator F j D₀) (hD₁ : IsRealCauchyRiemannOperator F j D₁)
     (a b : M → ℝ) (hab : ∀ x, a x + b x = 1) :
@@ -670,17 +681,17 @@ theorem smul_add_smul [∀ x, IsScalarTower ℝ ℂ (V x)]
     simp only [hD₀.leibniz hσ hg, hD₁.leibniz hσ hg, smul_add, smul_comm (g x)]
     rw [add_add_add_comm, ← add_smul, hab, one_smul]
 
-/-- For every function `t : M → ℝ`, the affine combination `t • D₀ + (1 - t) • D₁` of two real
-Cauchy–Riemann operators is a real Cauchy–Riemann operator. This is the convention of
-`IsCovariantDerivativeOn.affine_combination`. -/
+/-- For every function $`t : M \to \mathbb{R}`, the affine combination
+$`t \cdot D_0 + (1 - t) \cdot D_1` of two real Cauchy–Riemann operators is a real Cauchy–Riemann
+operator. This is the convention of {name}`IsCovariantDerivativeOn.affine_combination`. -/
 theorem affineCombination [∀ x, IsScalarTower ℝ ℂ (V x)]
     (hD₀ : IsRealCauchyRiemannOperator F j D₀) (hD₁ : IsRealCauchyRiemannOperator F j D₁)
     (t : M → ℝ) :
     IsRealCauchyRiemannOperator F j fun σ ↦ t • D₀ σ + (1 - t) • D₁ σ :=
   hD₀.smul_add_smul hD₁ t (1 - t) fun x ↦ add_sub_cancel (t x) 1
 
-/-- Every point `(1 - t) • D₀ + t • D₁` of the straight line between two real Cauchy–Riemann
-operators is a real Cauchy–Riemann operator. -/
+/-- Every point $`(1 - t) \cdot D_0 + t \cdot D_1` of the straight line between two real
+Cauchy–Riemann operators is a real Cauchy–Riemann operator. -/
 theorem lineMap [∀ x, IsScalarTower ℝ ℂ (V x)] (hD₀ : IsRealCauchyRiemannOperator F j D₀)
     (hD₁ : IsRealCauchyRiemannOperator F j D₁) (t : ℝ) :
     IsRealCauchyRiemannOperator F j fun σ x ↦ (1 - t) • D₀ σ x + t • D₁ σ x :=
@@ -691,8 +702,8 @@ section Difference
 variable [∀ x, IsScalarTower ℝ ℂ (V x)] [VectorBundle ℝ F V] [FiniteDimensional ℝ F]
   [ContMDiffVectorBundle 1 F V I]
 
-/-- The combination `a • D₀ + b • D₁` with `a + b = 1` differs from `D₀` by `b` times the
-difference of `D₁` and `D₀`. -/
+/-- The combination $`a \cdot D_0 + b \cdot D_1` with $`a + b = 1` differs from {lean}`D₀` by
+{lean}`b` times the difference of {lean}`D₁` and {lean}`D₀`. -/
 theorem difference_smul_add_smul (hD₀ : IsRealCauchyRiemannOperator F j D₀)
     (hD₁ : IsRealCauchyRiemannOperator F j D₁) (a b : M → ℝ) (hab : ∀ x, a x + b x = 1) (x : M) :
     (hD₀.smul_add_smul hD₁ a b hab).difference hD₀ x = b x • hD₁.difference hD₀ x := by
@@ -704,15 +715,15 @@ theorem difference_smul_add_smul (hD₀ : IsRealCauchyRiemannOperator F j D₀)
   rw [smul_apply, k, k', eq_sub_of_add_eq (hab x)]
   module
 
-/-- The affine combination `t • D₀ + (1 - t) • D₁` differs from `D₀` by `1 - t` times the
-difference of `D₁` and `D₀`. -/
+/-- The affine combination $`t \cdot D_0 + (1 - t) \cdot D_1` differs from {lean}`D₀` by $`1 - t`
+times the difference of {lean}`D₁` and {lean}`D₀`. -/
 theorem difference_affineCombination (hD₀ : IsRealCauchyRiemannOperator F j D₀)
     (hD₁ : IsRealCauchyRiemannOperator F j D₁) (t : M → ℝ) (x : M) :
     (hD₀.affineCombination hD₁ t).difference hD₀ x = (1 - t x) • hD₁.difference hD₀ x :=
   hD₀.difference_smul_add_smul hD₁ t (1 - t) (fun y ↦ add_sub_cancel (t y) 1) x
 
-/-- The point `(1 - t) • D₀ + t • D₁` of the straight line differs from `D₀` by `t` times the
-difference of `D₁` and `D₀`. -/
+/-- The point $`(1 - t) \cdot D_0 + t \cdot D_1` of the straight line differs from {lean}`D₀` by
+{lean}`t` times the difference of {lean}`D₁` and {lean}`D₀`. -/
 theorem difference_lineMap (hD₀ : IsRealCauchyRiemannOperator F j D₀)
     (hD₁ : IsRealCauchyRiemannOperator F j D₁) (t : ℝ) (x : M) :
     (hD₀.lineMap hD₁ t).difference hD₀ x = t • hD₁.difference hD₀ x :=

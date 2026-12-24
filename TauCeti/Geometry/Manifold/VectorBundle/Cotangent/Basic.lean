@@ -13,79 +13,88 @@ public import TauCeti.Topology.FiberBundle.LocallyCompact
 public import TauCeti.Topology.VectorBundle.Dual
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent bundle of a manifold
 
-The cotangent bundle `T*M` of a manifold `M` modelled on `I : ModelWithCorners 𝕜 E H` is the
-total space of the bundle of continuous linear functionals on the tangent spaces,
+The cotangent bundle $`T\cdot M` of a manifold $`M` modelled on $`I` (a {name}`ModelWithCorners`
+over 𝕜 from $`E` to $`H`) is the total space of the bundle of continuous linear functionals on the
+tangent spaces: {forward}`TauCeti.CotangentBundle` applied to $`I` and $`M` is
 
-`TauCeti.CotangentBundle I M = Bundle.TotalSpace (E →L[𝕜] 𝕜) (fun x ↦ TangentSpace I x →L[𝕜] 𝕜)`.
+$`\operatorname{TotalSpace}\,(E \to_{L[\Bbbk]} \Bbbk)\,(x \mapsto (T_x M \to_{L[\Bbbk]} \Bbbk))`.
 
 No new structure is chosen: its topology, fibre-bundle and vector-bundle structure, charts and
-manifold structure, modelled on `I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)`, are those of Mathlib's bundle of
-continuous linear maps from the tangent bundle to the trivial line bundle. In particular, the
-projection is a submersion by `Bundle.isSubmersion_proj`, the zero section is smooth by
-`Bundle.contMDiff_zeroSection`, and the fibrewise addition and scalar multiplication are the vector
-space structures of the fibres.
+manifold structure, modelled on $`I \times \mathcal{I}(\Bbbk, E \to_{L[\Bbbk]} \Bbbk)`, are those
+of Mathlib's bundle of continuous linear maps from the tangent bundle to the trivial line bundle.
+In particular, the projection is a submersion by
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Submersion")}`Bundle.isSubmersion_proj`, the
+zero section is smooth by {name}`Bundle.contMDiff_zeroSection`, and the fibrewise addition and
+scalar multiplication are the vector space structures of the fibres.
 
 This file computes the trivializations and charts in coordinates. The canonical trivialization at
-`x` reads a covector `p` at `y` as `p ∘ (dφ_y)⁻¹`, where `φ` is the extended chart at `x` (the
-tangent case of `TauCeti.dual_trivializationAt_apply_snd`), and it is the identity over `x` itself
-(`TauCeti.CotangentBundle.inCoordinates_self`,
-`TauCeti.CotangentBundle.continuousLinearMapAt_trivializationAt_self`,
-`TauCeti.CotangentBundle.symmL_trivializationAt_self`). The preferred chart at a covector over
-`x₀` sends a covector `p` at `x` to `(φ₀ x, p ∘ d(φ₀⁻¹))`, where `φ₀` is the extended chart of `M`
-at `x₀` (`TauCeti.CotangentBundle.extChartAt_apply`,
-`TauCeti.CotangentBundle.extChartAt_symm_apply`).
-Consequently, a change of base chart `φ = φ₁ ∘ φ₀⁻¹` acts on cotangent coordinates by
+$`x` reads a covector $`p` at $`y` as $`p \circ (d\varphi_y)^{-1}`, where $`\varphi` is the extended
+chart at $`x` (the tangent case of {name}`TauCeti.dual_trivializationAt_apply_snd`), and it is the
+identity over $`x` itself ({forward}`TauCeti.CotangentBundle.inCoordinates_self`,
+{forward}`TauCeti.CotangentBundle.continuousLinearMapAt_trivializationAt_self`,
+{forward}`TauCeti.CotangentBundle.symmL_trivializationAt_self`). The preferred chart at a covector
+over $`x_0` sends a covector $`p` at $`x` to $`(\varphi_0 x, p \circ d(\varphi_0^{-1}))`, where
+$`\varphi_0` is the extended chart of $`M` at $`x_0`
+({forward}`TauCeti.CotangentBundle.extChartAt_apply`,
+{forward}`TauCeti.CotangentBundle.extChartAt_symm_apply`). Consequently, a change of base chart
+$`\varphi = \varphi_1 \circ \varphi_0^{-1}` acts on cotangent coordinates by
 
-`(q, p) ↦ (φ q, p ∘ (dφ_q)⁻¹)`,
+$`(q, p) \mapsto (\varphi(q), p \circ (d\varphi_q)^{-1})`,
 
-the derivative of the inverse change of charts at `φ q`
-(`TauCeti.CotangentBundle.extChartAt_extChartAt_symm`). The new covector pairs with the
+the derivative of the inverse change of charts at $`\varphi q`
+({forward}`TauCeti.CotangentBundle.extChartAt_extChartAt_symm`). The new covector pairs with the
 pushed-forward tangent vector as the old covector pairs with the original one
-(`TauCeti.CotangentBundle.extChartAt_extChartAt_symm_snd_apply_fderivWithin`).
-This is the transformation law of covector components, dual to that of tangent vectors.
-A map into the single fibre over a fixed point `q` moves only the fibre coordinate in these
-charts, so its derivative is that of its covector part (`TauCeti.CotangentBundle.hasMFDerivAt_mk`),
-and it is stationary exactly when its covector part is
-(`TauCeti.CotangentBundle.mfderiv_mk_apply_eq_zero_iff`). The inclusion of that fibre is smooth
-(`TauCeti.CotangentBundle.contMDiff_mk`).
+({forward}`TauCeti.CotangentBundle.extChartAt_extChartAt_symm_snd_apply_fderivWithin`). This is the
+transformation law of covector components, dual to that of tangent vectors. A map into the single
+fibre over a fixed point $`q` moves only the fibre coordinate in these charts, so its derivative is
+that of its covector part ({forward}`TauCeti.CotangentBundle.hasMFDerivAt_mk`), and it is stationary
+exactly when its covector part is ({forward}`TauCeti.CotangentBundle.mfderiv_mk_apply_eq_zero_iff`).
+The inclusion of that fibre is smooth ({forward}`TauCeti.CotangentBundle.contMDiff_mk`).
 
-Covectors pull back along the differential of a map `f : M → N`: a covector `p` at `f x` gives the
-covector `p ∘ df_x` at `x`. For a family of covectors over a parameter manifold this is smooth:
-`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv` loses one degree of smoothness of `f`, as
-the differential does. It gives the smoothness of the cotangent lift of a diffeomorphism
-(`Diffeomorph.cotangent`). The map may also vary smoothly with the parameter
-(`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv_uncurry`), as the slice inclusions of a
-product manifold do. Over an arbitrary topological parameter space, pulling back a continuous
-family of covectors along a `C¹` map gives a continuous family
-(`TauCeti.CotangentBundle.continuousAt_mk_comp_mfderiv`), and pairing a continuous family of
-covectors at `f x` with the images under `df_x` of a continuous family of tangent vectors at `x` is
-continuous when `f` is `C¹` (`TauCeti.CotangentBundle.continuousAt_snd_apply_mfderiv`).
+Covectors pull back along the differential of a map $`f : M \to N`: a covector $`p` at $`f(x)` gives
+the covector $`p \circ df_x` at $`x`. For a family of covectors over a parameter manifold this is
+smooth: {forward}`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv` loses one degree of
+smoothness of $`f`, as the differential does. It gives the smoothness of the cotangent lift of a
+diffeomorphism
+({name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.Cotangent")}`Diffeomorph.cotangent`). The
+map may also vary smoothly with the parameter
+({forward}`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv_uncurry`), as the slice inclusions of
+a product manifold do. Over an arbitrary topological parameter space, pulling back a continuous
+family of covectors along a $`C^1` map gives a continuous family
+({forward}`TauCeti.CotangentBundle.continuousAt_mk_comp_mfderiv`), and pairing a continuous family
+of covectors at $`f(x)` with the images under $`df_x` of a continuous family of tangent vectors at
+$`x` is continuous when $`f` is $`C^1`
+({forward}`TauCeti.CotangentBundle.continuousAt_snd_apply_mfderiv`).
 
-Pairing a covector field along a map `u` with the image of a tangent field under a section `B` of
-`End(TM)` is continuous wherever both fields are continuous into their bundles
-(`ContMDiffSection.continuousAt_apply_apply`).
+Pairing a covector field along a map $`u` with the image of a tangent field under a section $`B` of
+$`\operatorname{End}(TM)` is continuous wherever both fields are continuous into their bundles
+({forward}`ContMDiffSection.continuousAt_apply_apply`).
 
-In a chart `c` into a normed space, differentiable with its inverse, a covector `ξ` at `x` is read
-as the covector `ξ ∘ D(c⁻¹)(c x)` of the model space, and this reading is a bijection
-(`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_symm_bijective`); in particular only the zero
-covector is read as zero (`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_symm_eq_zero_iff`),
-and only the zero covector of the model space pulls back along `c` to zero
-(`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_eq_zero_iff`).
-If charts `c` of `M` and `φ` of `N` read a map `ι : N → M` as a continuous linear map `L`, then by
-the chain rule a covector at `ι y` vanishes on the image of `dι_y` exactly when its reading in `c`
-vanishes on the range of `L` (`TauCeti.comp_mfderiv_eq_zero_iff_of_eq_linearMap`).
+In a chart $`c` into a normed space, differentiable with its inverse, a covector $`\xi` at $`x` is
+read as the covector $`\xi \circ D(c^{-1})(c x)` of the model space, and this reading is a bijection
+({forward}`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_symm_bijective`); in particular only
+the zero covector is read as zero
+({forward}`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_symm_eq_zero_iff`), and only the zero
+covector of the model space pulls back along $`c` to zero
+({forward}`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_eq_zero_iff`). If charts $`c` of $`M`
+and $`\varphi` of $`N` read a map $`\iota : N \to M` as a continuous linear map $`L`, then by the
+chain rule a covector at $`\iota y` vanishes on the image of $`d\iota_y` exactly when its reading in
+$`c` vanishes on the range of $`L` ({forward}`TauCeti.comp_mfderiv_eq_zero_iff_of_eq_linearMap`).
 
-The construction follows the Zulip discussion `Cotangent Bundle as a Manifold` in the channel
-`Is there code for X?`, which observed that Mathlib's continuous-linear-map bundle operations
+The construction follows the Zulip discussion _Cotangent Bundle as a Manifold_ in the channel
+_Is there code for X?_, which observed that Mathlib's continuous-linear-map bundle operations
 already supply the cotangent total space with its manifold structure.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 11.
 -/
 
@@ -99,9 +108,9 @@ namespace TauCeti
 variable {𝕜 E H : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [TopologicalSpace H]
 
-/-- The cotangent bundle of a manifold `M` modelled on `I`: the total space of the bundle whose
-fibre at `x` is the space of continuous linear functionals on `TangentSpace I x`. It is a manifold
-modelled on `I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)`. -/
+/-- The cotangent bundle of a manifold {lean}`M` modelled on {lean}`I`: the total space of the
+bundle whose fibre at $`x` is the space of continuous linear functionals on {name}`TangentSpace`
+{lean}`I` $`x`. It is a manifold modelled on {lean}`I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)`. -/
 abbrev CotangentBundle (I : ModelWithCorners 𝕜 E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] :=
   TotalSpace (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜)
@@ -118,17 +127,17 @@ theorem ext {z w : CotangentBundle I M} (hproj : z.proj = w.proj)
   obtain rfl : x = y := hproj
   exact congrArg (TotalSpace.mk' (E →L[𝕜] 𝕜) x) (ContinuousLinearMap.ext h)
 
-/-- The cotangent bundle of a `C^2` manifold is a `C^1` manifold. This is a case of the general
+/-- The cotangent bundle of a $`C^2` manifold is a $`C^1` manifold. This is a case of the general
 instance for total spaces of vector bundles. It is declared again so that a search for it asks
-only for the order of `M`, and does not search the orders of the bundle of functionals. -/
+only for the order of {lean}`M`, and does not search the orders of the bundle of functionals. -/
 instance isManifold_one [IsManifold I 2 M] :
     IsManifold (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) 1 (CotangentBundle I M) :=
   inferInstance
 
 variable [IsManifold I 1 M]
 
-/-- Read in the tangent trivialization at `x`, a covector at `x` itself is its own coordinate
-covector, as tangent vectors at `x` are their own coordinates there. -/
+/-- Read in the tangent trivialization at {lean}`x`, a covector at {lean}`x` itself is its own
+coordinate covector, as tangent vectors at {lean}`x` are their own coordinates there. -/
 @[simp]
 theorem inCoordinates_self (x : M) (p : TangentSpace I x →L[𝕜] 𝕜) :
     ContinuousLinearMap.inCoordinates E (TangentSpace I) 𝕜 (fun _ : M ↦ 𝕜) x x x x p = p := by
@@ -137,8 +146,9 @@ theorem inCoordinates_self (x : M) (p : TangentSpace I x →L[𝕜] 𝕜) :
     Trivial.continuousLinearMapAt_trivialization, ContinuousLinearMap.id_comp]
   exact congrArg p (Manifold.symmL_trivializationAt_self x v)
 
-/-- Read in the canonical trivialization at `x`, a covector at `x` itself is its own coordinate
-covector, as tangent vectors at `x` are in the tangent trivialization at `x`. -/
+/-- Read in the canonical trivialization at {lean}`x`, a covector at {lean}`x` itself is its own
+coordinate covector, as tangent vectors at {lean}`x` are in the tangent trivialization at {lean}`x`.
+-/
 @[simp]
 theorem continuousLinearMapAt_trivializationAt_self (x : M) (p : TangentSpace I x →L[𝕜] 𝕜) :
     (trivializationAt (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) x).continuousLinearMapAt
@@ -149,8 +159,8 @@ theorem continuousLinearMapAt_trivializationAt_self (x : M) (p : TangentSpace I 
   rw [hom_trivializationAt_apply]
   exact inCoordinates_self x p
 
-/-- **The inclusion of a fibre is smooth.** The covectors at a fixed point `x` form a smooth
-family: the inclusion of the fibre over `x` into the cotangent bundle is smooth. -/
+/-- *The inclusion of a fibre is smooth.* The covectors at a fixed point {lean}`x` form a smooth
+family: the inclusion of the fibre over {lean}`x` into the cotangent bundle is smooth. -/
 theorem contMDiff_mk (x : M) {n : WithTop ℕ∞} :
     ContMDiff 𝓘(𝕜, E →L[𝕜] 𝕜) (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) n
       fun p : E →L[𝕜] 𝕜 ↦
@@ -160,8 +170,8 @@ theorem contMDiff_mk (x : M) {n : WithTop ℕ∞} :
   exact ⟨contMDiffAt_const, contMDiffAt_id.congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun p ↦ inCoordinates_self x p)⟩
 
-/-- The inverse of the canonical trivialization at `x` sends a model covector to itself, read as
-a covector at `x`. -/
+/-- The inverse of the canonical trivialization at {lean}`x` sends a model covector to itself, read
+as a covector at {lean}`x`. -/
 theorem symmL_trivializationAt_self (x : M) (p : E →L[𝕜] 𝕜) :
     (trivializationAt (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) x).symmL 𝕜 x p = p :=
   -- `p` is read as a covector at `x`, whose coordinates at `x` are itself.
@@ -170,25 +180,27 @@ theorem symmL_trivializationAt_self (x : M) (p : E →L[𝕜] 𝕜) :
       (FiberBundle.mem_baseSet_trivializationAt (E →L[𝕜] 𝕜)
         (fun y : M ↦ TangentSpace I y →L[𝕜] 𝕜) x) p)
 
-/-- The preferred chart of the cotangent bundle at `z₀` sends a covector `z` to the chart image of
-its base point and to the covector precomposed with the inverse of the tangent chart at `z₀`. -/
+/-- The preferred chart of the cotangent bundle at {lean}`z₀` sends a covector {lean}`z` to the
+chart image of its base point and to the covector precomposed with the inverse of the tangent chart
+at {lean}`z₀`. -/
 theorem extChartAt_apply (z₀ z : CotangentBundle I M) :
     extChartAt (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) z₀ z =
       (extChartAt I z₀.proj z.proj,
         z.snd ∘L (trivializationAt E (TangentSpace I) z₀.proj).symmL 𝕜 z.proj) := by
   simp [ContinuousLinearMap.inCoordinates]
 
-/-- A covector lies in the source of the preferred chart of the cotangent bundle at `z₀` as soon
-as its base point lies in the source of the extended chart of `M` at the base point of `z₀`. -/
+/-- A covector lies in the source of the preferred chart of the cotangent bundle at {lean}`z₀` as
+soon as its base point lies in the source of the extended chart of {lean}`M` at the base point of
+{lean}`z₀`. -/
 theorem mk'_mem_extChartAt_source (z₀ : CotangentBundle I M) {x : M}
     (hx : x ∈ (extChartAt I z₀.proj).source) (ξ : TangentSpace I x →L[𝕜] 𝕜) :
     TotalSpace.mk' (E →L[𝕜] 𝕜) x ξ ∈ (extChartAt (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) z₀).source := by
   simp only [extChartAt_source] at hx
   simpa [FiberBundle.chartedSpace_chartAt, hom_trivializationAt_apply] using hx
 
-/-- The inverse of the preferred chart of the cotangent bundle at `z₀` sends a point `q` of the
-base chart and a model covector `p` to the covector `p` composed with the tangent chart, at the
-point of `M` with coordinates `q`. -/
+/-- The inverse of the preferred chart of the cotangent bundle at {lean}`z₀` sends a point {lean}`q`
+of the base chart and a model covector {lean}`p` to the covector {lean}`p` composed with the tangent
+chart, at the point of {lean}`M` with coordinates {lean}`q`. -/
 theorem extChartAt_symm_apply (z₀ : CotangentBundle I M) {q : E} (p : E →L[𝕜] 𝕜)
     (hq : q ∈ (extChartAt I z₀.proj).target) :
     (extChartAt (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) z₀).symm (q, p) =
@@ -206,9 +218,11 @@ theorem extChartAt_symm_apply (z₀ : CotangentBundle I M) {q : E} (p : E →L[�
     rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
       (trivializationAt E (TangentSpace I) z₀.proj).continuousLinearMapAt_symmL hb]
 
-/-- **Transition maps of the cotangent bundle.** Changing from the preferred chart at `z₀` to the
-preferred chart at `z₁` sends `(q, p)` to `(φ q, p ∘ (dφ_q)⁻¹)`, where `φ` is the change of base
-charts; `(dφ_q)⁻¹` is the derivative of the inverse change of charts at `φ q`. -/
+/-- *Transition maps of the cotangent bundle.* Changing from the preferred chart at {lean}`z₀` to
+the preferred chart at {lean}`z₁` sends $`(q, p)` to $`(\varphi(q), p \circ (d\varphi_q)^{-1})`,
+where $`\varphi` is the change of base charts; $`(d\varphi_q)^{-1}` is the derivative of the inverse
+change of charts at $`\varphi q`.
+-/
 theorem extChartAt_extChartAt_symm (z₀ z₁ : CotangentBundle I M) {q : E} (p : E →L[𝕜] 𝕜)
     (hq : q ∈ (extChartAt I z₀.proj).target)
     (hq₁ : (extChartAt I z₀.proj).symm q ∈ (extChartAt I z₁.proj).source) :
@@ -231,8 +245,8 @@ theorem extChartAt_extChartAt_symm (z₀ z₁ : CotangentBundle I M) {q : E} (p 
     Function.comp_apply]
 
 /-- A change of charts of the cotangent bundle preserves the pairing of covectors with tangent
-vectors: the new covector, evaluated on the image of `v` under the derivative of the change of base
-charts, is the old covector evaluated on `v`. -/
+vectors: the new covector, evaluated on the image of {lean}`v` under the derivative of the change of
+base charts, is the old covector evaluated on {lean}`v`. -/
 theorem extChartAt_extChartAt_symm_snd_apply_fderivWithin (z₀ z₁ : CotangentBundle I M) {q : E}
     (p : E →L[𝕜] 𝕜) (hq : q ∈ (extChartAt I z₀.proj).target)
     (hq₁ : (extChartAt I z₀.proj).symm q ∈ (extChartAt I z₁.proj).source) (v : E) :
@@ -248,8 +262,8 @@ theorem extChartAt_extChartAt_symm_snd_apply_fderivWithin (z₀ z₁ : Cotangent
     Function.comp_apply, ← tangentCoordChange_def, tangentCoordChange_comp ⟨⟨hx, hq₁⟩, hx⟩,
     tangentCoordChange_self hx]
 
-/-- Pulling a `C^n` family of model covectors back through tangent-bundle coordinates gives a
-`C^n` cotangent section wherever the coordinates are defined. -/
+/-- Pulling a $`C^n` family of model covectors back through tangent-bundle coordinates gives a
+$`C^n` cotangent section wherever the coordinates are defined. -/
 theorem contMDiffOn_mk_comp_continuousLinearMapAt {n : WithTop ℕ∞}
     [IsManifold I (n + 1) M] (x : M) {U : Set M}
     (hU : U ⊆ (trivializationAt E (TangentSpace I) x).baseSet)
@@ -276,10 +290,11 @@ theorem contMDiffOn_mk_comp_continuousLinearMapAt {n : WithTop ℕ∞}
 
 variable {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace 𝕜 EX] [TopologicalSpace HX]
   {IX : ModelWithCorners 𝕜 EX HX} [TopologicalSpace X] [ChartedSpace HX X] in
-/-- **The derivative of a map into one fibre.** If `c : X → E →L[𝕜] 𝕜` has derivative `c'` at `y`,
-then `y ↦ (q, c y)`, a map into the fibre of the cotangent bundle over the fixed point `q`, has
-derivative `w ↦ (0, c' w)` at `y`, read in the preferred chart at `(q, c y)`: the base coordinate
-does not move, and over `q` the tangent trivialization at `q` is the identity. -/
+/-- *The derivative of a map into one fibre.* If {lean}`c : X → E →L[𝕜] 𝕜` has derivative {lean}`c'`
+at {lean}`y`, then $`y \mapsto (q, c y)`, a map into the fibre of the cotangent bundle over the
+fixed point {lean}`q`, has derivative $`w \mapsto (0, c' w)` at {lean}`y`, read in the preferred
+chart at {lean}`(q, c y)`: the base coordinate does not move, and over {lean}`q` the tangent
+trivialization at {lean}`q` is the identity. -/
 theorem hasMFDerivAt_mk (q : M) {c : X → E →L[𝕜] 𝕜} {y : X}
     {c' : TangentSpace IX y →L[𝕜] E →L[𝕜] 𝕜} (hc : HasMFDerivAt IX 𝓘(𝕜, E →L[𝕜] 𝕜) c y c') :
     HasMFDerivAt IX (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜))
@@ -308,9 +323,9 @@ theorem hasMFDerivAt_mk (q : M) {c : X → E →L[𝕜] 𝕜} {y : X}
 
 variable {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace 𝕜 EX] [TopologicalSpace HX]
   {IX : ModelWithCorners 𝕜 EX HX} [TopologicalSpace X] [ChartedSpace HX X] in
-/-- If `c : X → E →L[𝕜] 𝕜` has derivative `c'` at `y`, then the map `y ↦ (q, c y)` into the fibre
-of the cotangent bundle over a fixed point `q` is stationary in a direction `v` exactly when `c`
-is: `c' v = 0`. -/
+/-- If {lean}`c : X → E →L[𝕜] 𝕜` has derivative {lean}`c'` at {lean}`y`, then the map
+$`y \mapsto (q, c y)` into the fibre of the cotangent bundle over a fixed point {lean}`q` is
+stationary in a direction {lean}`v` exactly when {lean}`c` is: {lean}`c' v = 0`. -/
 theorem mfderiv_mk_apply_eq_zero_iff (q : M) {c : X → E →L[𝕜] 𝕜} {y : X}
     {c' : TangentSpace IX y →L[𝕜] E →L[𝕜] 𝕜} (hc : HasMFDerivAt IX 𝓘(𝕜, E →L[𝕜] 𝕜) c y c')
     (v : TangentSpace IX y) :
@@ -332,9 +347,9 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [Topologi
   {IX : ModelWithCorners 𝕜 EX HX} [TopologicalSpace X] [ChartedSpace HX X]
   {m n : WithTop ℕ∞}
 
-/-- In bundle coordinates near `z₀`, a family of covectors `Ψ z` at `f z (g z)` pulled back along
-the differentials of `f z` is the coordinate expression of `Ψ z` composed with that of the
-differentials. -/
+/-- In bundle coordinates near {lean}`z₀`, a family of covectors $`\Psi z` at $`f(z)(g(z))` pulled
+back along the differentials of $`f(z)` is the coordinate expression of $`\Psi z` composed with that
+of the differentials. -/
 private theorem eventuallyEq_inCoordinates_comp_mfderiv {S : Type*} [TopologicalSpace S]
     {Ψ : S → CotangentBundle J N} {g : S → M} {f : S → M → N} {z₀ : S}
     (hΨg : ∀ z, (Ψ z).proj = f z (g z)) (hfg : ContinuousAt (fun z ↦ f z (g z)) z₀) :
@@ -358,10 +373,10 @@ private theorem eventuallyEq_inCoordinates_comp_mfderiv {S : Type*} [Topological
     Trivial.continuousLinearMapAt_trivialization, ContinuousLinearMap.id_apply]
   rw [Trivialization.symmL_continuousLinearMapAt _ (b := f z (g z)) hz]
 
-/-- In bundle coordinates, a family of covectors `Ψ z` at `f z (g z)` pulled back along the
-differentials of `f z` is the coordinate expression of `Ψ z` composed with that of the
-differentials. Hence the pulled-back family is `C^m` once `Ψ`, `g` and the differentials in
-tangent coordinates are. -/
+/-- In bundle coordinates, a family of covectors $`\Psi z` at $`f(z)(g(z))` pulled back along the
+differentials of $`f(z)` is the coordinate expression of $`\Psi z` composed with that of the
+differentials. Hence the pulled-back family is $`C^m` once {lean}`Ψ`, {lean}`g` and the
+differentials in tangent coordinates are. -/
 private theorem contMDiffAt_mk_comp_mfderiv_of_inTangentCoordinates {Ψ : X → CotangentBundle J N}
     {g : X → M} {f : X → M → N} {z₀ : X} (hΨg : ∀ z, (Ψ z).proj = f z (g z))
     (hΨ : ContMDiffAt IX (J.prod 𝓘(𝕜, E' →L[𝕜] 𝕜)) m Ψ z₀) (hg : ContMDiffAt IX I m g z₀)
@@ -375,10 +390,11 @@ private theorem contMDiffAt_mk_comp_mfderiv_of_inTangentCoordinates {Ψ : X → 
   exact ⟨hg, (hΨ.2.clm_comp hd).congr_of_eventuallyEq
     (eventuallyEq_inCoordinates_comp_mfderiv hΨg hfg)⟩
 
-/-- **Pulling covectors back along a map is smooth.** Let `Ψ z` be a covector at `f (g z)`,
-depending on a parameter `z`. Its pullback along the differential of `f` at `g z`,
-`Ψ z ∘ df_(g z)`, is a covector at `g z`. If `Ψ` and `g` are `C^m` at `z₀` and `f` is `C^n` at
-`g z₀` with `m + 1 ≤ n`, the family of pulled-back covectors is `C^m` at `z₀`. -/
+/-- *Pulling covectors back along a map is smooth.* Let $`\Psi z` be a covector at $`f(g(z))`,
+depending on a parameter $`z`. Its pullback along the differential of {lean}`f` at $`g(z)`,
+$`\Psi z \circ df_{g z}`, is a covector at $`g(z)`. If {lean}`Ψ` and {lean}`g` are $`C^m` at
+{lean}`z₀` and {lean}`f` is $`C^n` at {lean}`g z₀` with $`m + 1 \le n`, the family of pulled-back
+covectors is $`C^m` at {lean}`z₀`. -/
 theorem contMDiffAt_mk_comp_mfderiv {Ψ : X → CotangentBundle J N} {g : X → M} {f : M → N}
     {z₀ : X} (hΨg : ∀ z, (Ψ z).proj = f (g z))
     (hΨ : ContMDiffAt IX (J.prod 𝓘(𝕜, E' →L[𝕜] 𝕜)) m Ψ z₀) (hg : ContMDiffAt IX I m g z₀)
@@ -390,8 +406,8 @@ theorem contMDiffAt_mk_comp_mfderiv {Ψ : X → CotangentBundle J N} {g : X → 
   contMDiffAt_mk_comp_mfderiv_of_inTangentCoordinates (f := fun _ ↦ f) hΨg hΨ hg
     (hf.continuousAt.comp hg.continuousAt) ((hf.mfderiv_const hmn).comp z₀ hg)
 
-/-- **Pulling covectors back along a map is smooth.** The global version of
-`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv`. -/
+/-- *Pulling covectors back along a map is smooth.* The global version of
+{name}`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv`. -/
 theorem contMDiff_mk_comp_mfderiv {Ψ : X → CotangentBundle J N} {g : X → M} {f : M → N}
     (hΨg : ∀ z, (Ψ z).proj = f (g z))
     (hΨ : ContMDiff IX (J.prod 𝓘(𝕜, E' →L[𝕜] 𝕜)) m Ψ) (hg : ContMDiff IX I m g)
@@ -401,11 +417,11 @@ theorem contMDiff_mk_comp_mfderiv {Ψ : X → CotangentBundle J N} {g : X → M}
         CotangentBundle I M)) :=
   fun z ↦ contMDiffAt_mk_comp_mfderiv hΨg (hΨ z) (hg z) (hf (g z)) hmn
 
-/-- **Pulling continuous covector fields back along a `C¹` map is continuous.** Let `Ψ z` be a
-covector at `f (g z)`, depending on a parameter `z` in a topological space. If `Ψ` and `g` are
-continuous at `z₀` and `f` is `C¹` at `g z₀`, the family of pulled-back covectors
-`Ψ z ∘ df_(g z)` is continuous at `z₀`. This is the continuous counterpart of
-`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv`. -/
+/-- *Pulling continuous covector fields back along a $`C^1` map is continuous.* Let $`\Psi z` be a
+covector at $`f(g(z))`, depending on a parameter $`z` in a topological space. If {lean}`Ψ` and
+{lean}`g` are continuous at {lean}`z₀` and {lean}`f` is $`C^1` at {lean}`g z₀`, the family of
+pulled-back covectors $`\Psi z \circ df_{g z}` is continuous at {lean}`z₀`. This is the continuous
+counterpart of {name}`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv`. -/
 theorem continuousAt_mk_comp_mfderiv {S : Type*} [TopologicalSpace S]
     {Ψ : S → CotangentBundle J N} {g : S → M} {f : M → N} {z₀ : S}
     (hΨg : ∀ z, (Ψ z).proj = f (g z)) (hΨ : ContinuousAt Ψ z₀) (hg : ContinuousAt g z₀)
@@ -418,12 +434,13 @@ theorem continuousAt_mk_comp_mfderiv {S : Type*} [TopologicalSpace S]
   exact ⟨hg, (hΨ.2.clm_comp hd).congr_of_eventuallyEq
     (eventuallyEq_inCoordinates_comp_mfderiv (f := fun _ ↦ f) hΨg (hf.continuousAt.comp hg))⟩
 
-/-- **Pulling covectors back along a family of maps is smooth.** Let `Ψ z` be a covector at
-`f z (g z)`, depending on a parameter `z`. Its pullback along the differential of `f z` at `g z`,
-`Ψ z ∘ d(f z)_(g z)`, is a covector at `g z`. If `Ψ` and `g` are `C^m` at `z₀` and
-`(z, x) ↦ f z x` is `C^n` at `(z₀, g z₀)` with `m + 1 ≤ n`, the family of pulled-back covectors is
-`C^m` at `z₀`. Unlike `TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv`, the map may vary with
-the parameter, which is then required to range over a `C¹` manifold. -/
+/-- *Pulling covectors back along a family of maps is smooth.* Let $`\Psi z` be a covector at
+$`f(z)(g(z))`, depending on a parameter $`z`. Its pullback along the differential of $`f(z)` at
+$`g(z)`, $`\Psi z \circ d(f z)_{g z}`, is a covector at $`g(z)`. If {lean}`Ψ` and {lean}`g` are
+$`C^m` at {lean}`z₀` and $`(z, x) \mapsto f z x` is $`C^n` at {lean}`(z₀, g z₀)` with
+$`m + 1 \le n`, the family of pulled-back covectors is $`C^m` at {lean}`z₀`. Unlike
+{name}`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv`, the map may vary with the parameter,
+which is then required to range over a $`C^1` manifold. -/
 theorem contMDiffAt_mk_comp_mfderiv_uncurry [IsManifold IX 1 X] {Ψ : X → CotangentBundle J N}
     {g : X → M} {f : X → M → N} {z₀ : X} (hΨg : ∀ z, (Ψ z).proj = f z (g z))
     (hΨ : ContMDiffAt IX (J.prod 𝓘(𝕜, E' →L[𝕜] 𝕜)) m Ψ z₀) (hg : ContMDiffAt IX I m g z₀)
@@ -435,10 +452,11 @@ theorem contMDiffAt_mk_comp_mfderiv_uncurry [IsManifold IX 1 X] {Ψ : X → Cota
     (hf.continuousAt.comp (f := fun z ↦ (z, g z)) (continuousAt_id.prodMk hg.continuousAt))
     (hf.mfderiv f g hg hmn)
 
-/-- **Pairing covectors with pushed-forward tangent vectors is continuous.** Let `v s` be a
-tangent vector of `M` and `Ψ s` a covector at `f (v s).proj`, depending on a parameter `s` in a
-topological space. If `Ψ` and `v` are continuous at `s₀` and `f` is `C¹` at `(v s₀).proj`, then
-`s ↦ Ψ s (df (v s))` is continuous at `s₀`. -/
+/-- *Pairing covectors with pushed-forward tangent vectors is continuous.* Let $`v(s)` be a tangent
+vector of {lean}`M` and $`\Psi s` a covector at $`f` applied to the base point
+({name}`Bundle.TotalSpace.proj`) of $`v(s)`, depending on a parameter $`s` in a topological space.
+If {lean}`Ψ` and {lean}`v` are continuous at {lean}`s₀` and {lean}`f` is $`C^1` at
+{lean}`(v s₀).proj`, then $`s \mapsto \Psi(s)(df(v(s)))` is continuous at {lean}`s₀`. -/
 theorem continuousAt_snd_apply_mfderiv {S : Type*} [TopologicalSpace S]
     {Ψ : S → CotangentBundle J N} {v : S → TangentBundle I M} {f : M → N} {s₀ : S}
     (hΨv : ∀ s, (Ψ s).proj = f (v s).proj) (hΨ : ContinuousAt Ψ s₀) (hv : ContinuousAt v s₀)
@@ -464,10 +482,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- The cotangent bundle of a σ-compact manifold with a finite-dimensional real model is
-σ-compact: the base is second countable and locally compact, so the total space is too, as a fibre
-bundle with finite-dimensional fibre (`TauCeti.FiberBundle.secondCountableTopology_totalSpace`,
-`TauCeti.FiberBundle.locallyCompactSpace_totalSpace`). -/
+/-- The cotangent bundle of a σ-compact manifold with a finite-dimensional real model is σ-compact:
+the base is second countable and locally compact, so the total space is too, as a fibre bundle with
+finite-dimensional fibre ({name}`TauCeti.FiberBundle.secondCountableTopology_totalSpace`,
+{name}`TauCeti.FiberBundle.locallyCompactSpace_totalSpace`). -/
 instance sigmaCompactSpace [SigmaCompactSpace M] : SigmaCompactSpace (CotangentBundle I M) := by
   have : SecondCountableTopology H := I.secondCountableTopology
   have : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
@@ -490,8 +508,9 @@ variable {𝕜 E H : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [ChartedSpace H M] [IsManifold I 1 M] {n : WithTop ℕ∞} {S : Type*} [TopologicalSpace S]
   {u : S → M} {w : (z : S) → TangentSpace I (u z)} {η : (z : S) → TangentSpace I (u z) →L[𝕜] 𝕜}
 
-/-- A section `B` of `End(TM)`, evaluated along `u` on a tangent field `w` and paired with a
-covector field `η`, is continuous wherever both fields are continuous into their bundles. -/
+/-- A section {lean}`B` of $`\operatorname{End}(TM)`, evaluated along {lean}`u` on a tangent field
+{lean}`w` and paired with a covector field {lean}`η`, is continuous wherever both fields are
+continuous into their bundles. -/
 theorem continuousAt_apply_apply
     (B : Cₛ^n⟮I; E →L[𝕜] E, fun x : M ↦ TangentSpace I x →L[𝕜] TangentSpace I x⟯) {z : S}
     (hw : ContinuousAt (fun z ↦ (⟨u z, w z⟩ : TangentBundle I M)) z)
@@ -512,9 +531,9 @@ variable {𝕜 E H G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [NormedAddCommGroup G] [NormedSpace 𝕜 G] {c : OpenPartialHomeomorph M G}
 
-/-- **Covectors read in a chart.** For an open partial homeomorphism `c` into a normed space,
-differentiable with its inverse, and `x` in its source, reading a covector `ξ` at `x` in `c` as
-`ξ ∘ D(c⁻¹)(c x)` is a bijection onto the covectors of `G`. -/
+/-- *Covectors read in a chart.* For an open partial homeomorphism {lean}`c` into a normed space,
+differentiable with its inverse, and {lean}`x` in its source, reading a covector $`\xi` at {lean}`x`
+in {lean}`c` as $`\xi \circ D(c^{-1})(c x)` is a bijection onto the covectors of {lean}`G`. -/
 theorem comp_mfderiv_symm_bijective (hc : c.MDifferentiable I 𝓘(𝕜, G)) {x : M}
     (hx : x ∈ c.source) :
     Function.Bijective fun ξ : TangentSpace I x →L[𝕜] 𝕜 ↦ ξ ∘L mfderiv 𝓘(𝕜, G) I c.symm (c x) := by
@@ -524,10 +543,11 @@ theorem comp_mfderiv_symm_bijective (hc : c.MDifferentiable I 𝓘(𝕜, G)) {x 
   · refine ⟨η ∘L mfderiv I 𝓘(𝕜, G) c (c.symm (c x)), ContinuousLinearMap.ext fun u ↦ ?_⟩
     exact congr_arg η congr($(hc.comp_symm_deriv (c.map_source hx)) u)
 
-/-- For an open partial homeomorphism `c` into a normed space, differentiable with its inverse, and
-`y` in its target, the covector `η ∘ Dc(c⁻¹ y)` at `c⁻¹ y` pulled back from a covector `η` of `G` is
-read in `c` as `η`: pulling back along `c` inverts the reading of covectors in `c`
-(`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_symm_bijective`). -/
+/-- For an open partial homeomorphism {lean}`c` into a normed space, differentiable with its
+inverse, and {lean}`y` in its target, the covector $`\eta \circ Dc(c^{-1} y)` at $`c^{-1} y` pulled
+back from a covector {lean}`η` of {lean}`G` is read in {lean}`c` as {lean}`η`: pulling back along
+{lean}`c` inverts the reading of covectors in {lean}`c`
+({name}`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_symm_bijective`). -/
 theorem comp_mfderiv_comp_mfderiv_symm (hc : c.MDifferentiable I 𝓘(𝕜, G)) {y : G}
     (hy : y ∈ c.target) (η : G →L[𝕜] 𝕜) :
     (η ∘L mfderiv I 𝓘(𝕜, G) c (c.symm y)) ∘L mfderiv 𝓘(𝕜, G) I c.symm (c (c.symm y)) = η := by
@@ -537,27 +557,29 @@ theorem comp_mfderiv_comp_mfderiv_symm (hc : c.MDifferentiable I 𝓘(𝕜, G)) 
   rw [c.right_inv hy] at *
   exact congr_arg η h
 
-/-- For an open partial homeomorphism `c` into a normed space, differentiable with its inverse, and
-`x` in its source, the reading `ξ ∘ D(c⁻¹)(c x)` of a covector `ξ` at `x` in `c` pulls back along
-`c` to `ξ`: reading covectors in `c` inverts pulling back along `c`
-(`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_symm_bijective`). -/
+/-- For an open partial homeomorphism {lean}`c` into a normed space, differentiable with its
+inverse, and {lean}`x` in its source, the reading $`\xi \circ D(c^{-1})(c x)` of a covector
+{lean}`ξ` at {lean}`x` in {lean}`c` pulls back along {lean}`c` to {lean}`ξ`: reading covectors in
+{lean}`c` inverts pulling back along {lean}`c`
+({name}`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_symm_bijective`). -/
 theorem comp_mfderiv_symm_comp_mfderiv (hc : c.MDifferentiable I 𝓘(𝕜, G)) {x : M}
     (hx : x ∈ c.source) (ξ : TangentSpace I x →L[𝕜] 𝕜) :
     (ξ ∘L mfderiv 𝓘(𝕜, G) I c.symm (c x)) ∘L mfderiv I 𝓘(𝕜, G) c x = ξ := by
   ext v
   exact congr_arg ξ congr($(hc.symm_comp_deriv hx) v)
 
-/-- For an open partial homeomorphism `c` into a normed space, differentiable with its inverse, and
-`x` in its source, a covector `ξ` at `x` is read in `c` as the zero covector `ξ ∘ D(c⁻¹)(c x)`
-exactly when it is zero. -/
+/-- For an open partial homeomorphism {lean}`c` into a normed space, differentiable with its
+inverse, and {lean}`x` in its source, a covector {lean}`ξ` at {lean}`x` is read in {lean}`c` as the
+zero covector $`\xi \circ D(c^{-1})(c x)` exactly when it is zero. -/
 theorem comp_mfderiv_symm_eq_zero_iff (hc : c.MDifferentiable I 𝓘(𝕜, G)) {x : M}
     (hx : x ∈ c.source) {ξ : TangentSpace I x →L[𝕜] 𝕜} :
     ξ ∘L mfderiv 𝓘(𝕜, G) I c.symm (c x) = 0 ↔ ξ = 0 :=
   (comp_mfderiv_symm_bijective hc hx).1.eq_iff' (ContinuousLinearMap.zero_comp _)
 
-/-- For an open partial homeomorphism `c` into a normed space, differentiable with its inverse, and
-`y` in its target, a covector `η` of `G` pulls back along `c` at `c⁻¹ y` to the zero covector
-`η ∘ Dc(c⁻¹ y)` exactly when it is zero, since `Dc(c⁻¹ y)` has the right inverse `D(c⁻¹)(y)`. -/
+/-- For an open partial homeomorphism {lean}`c` into a normed space, differentiable with its
+inverse, and {lean}`y` in its target, a covector {lean}`η` of {lean}`G` pulls back along {lean}`c`
+at $`c^{-1} y` to the zero covector $`\eta \circ Dc(c^{-1} y)` exactly when it is zero, since
+$`Dc(c^{-1} y)` has the right inverse $`D(c^{-1})(y)`. -/
 theorem comp_mfderiv_eq_zero_iff (hc : c.MDifferentiable I 𝓘(𝕜, G)) {y : G}
     (hy : y ∈ c.target) {η : G →L[𝕜] 𝕜} :
     η ∘L mfderiv I 𝓘(𝕜, G) c (c.symm y) = 0 ↔ η = 0 := by
@@ -579,11 +601,13 @@ variable {𝕜 E H G E' H' : Type*} [NontriviallyNormedField 𝕜] [NormedAddCom
   {J : ModelWithCorners 𝕜 E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
 open Filter Topology in
-/-- **Conormal covectors in charts straightening a map.** Let `c` and `φ` be open partial
-homeomorphisms of `M` into `G` and of `N` into `E'` in which a map `ι : N → M` reads as a
-continuous linear map `L`: `c ∘ ι = L ∘ φ` on the source of `φ`. A covector `ξ` at `ι y₀`
-vanishes on the image of `dι_{y₀}` exactly when its reading `ξ ∘ D(c⁻¹)(c (ι y₀))` in `c` vanishes
-on the range of `L`, since near `y₀` the map `ι` is `c⁻¹ ∘ L ∘ φ`. -/
+/-- *Conormal covectors in charts straightening a map.* Let {lean}`c` and {lean}`φ` be open partial
+homeomorphisms of {lean}`M` into {lean}`G` and of {lean}`N` into {lean}`E'` in which a map
+$`\iota : N \to M` reads as a continuous linear map {lean}`L`: $`c \circ \iota = L \circ \varphi` on
+the source of {lean}`φ`. A covector {lean}`ξ` at {lean}`ι y₀` vanishes on the image of
+$`d\iota_{y_0}` exactly when its reading $`\xi \circ D(c^{-1})(c(\iota(y_0)))` in {lean}`c` vanishes
+on the range of {lean}`L`, since near {lean}`y₀` the map {lean}`ι` is
+$`c^{-1} \circ L \circ \varphi`. -/
 theorem comp_mfderiv_eq_zero_iff_of_eq_linearMap {ι : N → M} {y₀ : N}
     (hι : MDifferentiableAt J I ι y₀) {c : OpenPartialHomeomorph M G}
     {φ : OpenPartialHomeomorph N E'} {L : E' →L[𝕜] G}

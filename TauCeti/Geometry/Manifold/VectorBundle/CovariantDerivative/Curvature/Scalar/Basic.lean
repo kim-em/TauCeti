@@ -11,34 +11,36 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar curvature of a smooth connection
 
-The scalar curvature of a connection on a Riemannian tangent bundle is the metric trace of its
-Ricci tensor. The definition is basis-free; in an orthonormal basis it is the sum of the diagonal
-Ricci curvatures. In the chart-local frame of a tangent trivialization it is the classical
-contraction `gⁱʲ Rᵢⱼ` of the Ricci coefficients against the inverse Gram matrix. Applying it to
-the Levi-Civita connection gives the scalar curvature of a Riemannian manifold; for a smooth
-metric `g`, `Bundle.ContMDiffRiemannianMetric.scalarCurvature` records it as a function of `g`, so
-that several metrics on one manifold can be compared. For a metric `f g` rescaled by a positive
-function, `Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_eq_sum` computes its scalar
-curvature in an orthonormal basis for `g`.
+The scalar curvature of a connection on a Riemannian tangent bundle is the metric trace of its Ricci
+tensor. The definition is basis-free; in an orthonormal basis it is the sum of the diagonal Ricci
+curvatures. In the chart-local frame of a tangent trivialization it is the classical contraction
+$`g^{ij} R_{ij}` of the Ricci coefficients against the inverse Gram matrix. Applying it to the
+Levi-Civita connection gives the scalar curvature of a Riemannian manifold; for a smooth metric
+$`g`, {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature` records it as a function of $`g`,
+so that several metrics on one manifold can be compared. For a metric $`f g` rescaled by a positive
+function, {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_eq_sum` computes its
+scalar curvature in an orthonormal basis for $`g`.
 
-As for `CovariantDerivative.ricciTensor`, the connection need not preserve the metric or be torsion
-free. The pointwise formulas do not need the metric to vary smoothly; for a smooth metric, the
-chart formula shows that scalar curvature is a smooth function. Compactness and absence of
+As for {name}`CovariantDerivative.ricciTensor`, the connection need not preserve the metric or be
+torsion free. The pointwise formulas do not need the metric to vary smoothly; for a smooth metric,
+the chart formula shows that scalar curvature is a smooth function. Compactness and absence of
 boundary are not required.
 
-For the convention
-`R(w,u)v = κ (⟨u,v⟩ w - ⟨w,v⟩ u)`, the scalar curvature is `n (n - 1) κ` in
-real dimension `n`. Consequently, in dimension at least two, a function `κ` for which the curvature
-has this form near a point is differentiable there
-(`CovariantDerivative.mdifferentiableAt_of_eventually_curvatureTensor_eq_smul_inner_sub`).
-Likewise, a function `a` with `Ric = a g` near a point is smooth there, in every dimension
-(`CovariantDerivative.contMDiffAt_of_eventually_ricciTensor_eq_smul_inner`).
+For the convention $`R(w,u)v = \kappa (\langle u,v\rangle w - \langle w,v\rangle u)`, the scalar
+curvature is $`n (n - 1) \kappa` in real dimension $`n`. Consequently, in dimension at least two, a
+function $`\kappa` for which the curvature has this form near a point is differentiable there
+({forward}`CovariantDerivative.mdifferentiableAt_of_eventually_curvatureTensor_eq_smul_inner_sub`).
+Likewise, a function $`a` with $`\operatorname{Ric} = a g` near a point is smooth there, in every
+dimension ({forward}`CovariantDerivative.contMDiffAt_of_eventually_ricciTensor_eq_smul_inner`).
 
-The definition and convention follow J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed.,
+The definition and convention follow J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed.,
 Springer GTM 176 (2018), Chapter 7.
 -/
 
@@ -80,9 +82,9 @@ theorem scalarCurvature_eq_sum {i : Type*} [Fintype i] (x : M)
   exact LinearMap.BilinMap.metricTrace_eq_sum _ b
 
 open Riemannian.Tensor in
-/-- In the chart-local frame `eᵢ` at `a`, scalar curvature is the contraction `gⁱʲ Ric(eᵢ, eⱼ)`
-of the Ricci coefficients against the inverse Gram matrix of the frame. This holds at every point
-of the chart source; the frame need not be orthonormal. -/
+/-- In the chart-local frame $`e_i` at {lean}`a`, scalar curvature is the contraction
+$`g^{ij} \operatorname{Ric}(e_i, e_j)` of the Ricci coefficients against the inverse Gram matrix of
+the frame. This holds at every point of the chart source; the frame need not be orthonormal. -/
 theorem scalarCurvature_eq_sum_chartInvGramMatrix (a : M) {x : M}
     (hx : x ∈ (chartAt H a).source) :
     cov.scalarCurvature x = ∑ i, ∑ j, chartInvGramMatrix (I := I) a x i j *
@@ -91,8 +93,8 @@ theorem scalarCurvature_eq_sum_chartInvGramMatrix (a : M) {x : M}
   simp only [smul_eq_mul]
 
 open Riemannian.Tensor in
-/-- The scalar curvature of a smooth connection on the tangent bundle is `C^n` when the metric is
-`C^n`. Neither metric compatibility nor vanishing torsion is required, so this applies in
+/-- The scalar curvature of a smooth connection on the tangent bundle is $`C^n` when the metric is
+$`C^n`. Neither metric compatibility nor vanishing torsion is required, so this applies in
 particular to the Levi-Civita connection of a smooth metric. -/
 theorem contMDiff_scalarCurvature {n : ℕ∞}
     [IsContMDiffRiemannianBundle I n E (TangentSpace I : M → Type _)] :
@@ -124,7 +126,7 @@ theorem continuous_scalarCurvature
   exact (cov.contMDiff_scalarCurvature (n := 0)).continuous
 
 /-- On a compact manifold with a smooth metric, the scalar curvature of a smooth connection on the
-tangent bundle is bounded below: `-K ≤ scalarCurvature` for some `K ≥ 0`. -/
+tangent bundle is bounded below: $`-K \le \operatorname{scalarCurvature}` for some $`K \ge 0`. -/
 theorem exists_nonneg_forall_neg_le_scalarCurvature [CompactSpace M]
     [IsContMDiffRiemannianBundle I ∞ E (TangentSpace I : M → Type _)] :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ x, -K ≤ cov.scalarCurvature x := by
@@ -163,7 +165,7 @@ theorem scalarCurvature_eq_zero_of_curvatureTensor_eq_zero (x : M)
   scalarCurvature_eq_zero_of_ricciTensor_eq_zero cov x
     (ricciTensor_eq_zero_of_curvatureTensor_eq_zero cov x h)
 
-/-- On a base of tangent dimension at most `1`, the scalar curvature of every smooth connection
+/-- On a base of tangent dimension at most $`1`, the scalar curvature of every smooth connection
 vanishes. -/
 theorem scalarCurvature_eq_zero_of_finrank_le_one (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) ≤ 1) : cov.scalarCurvature x = 0 :=
@@ -179,9 +181,10 @@ theorem scalarCurvature_eq_of_ricciTensor_eq_smul_inner (x : M) (c : ℝ)
   simp only [smul_eq_mul]
   ring
 
-/-- **`Ric = a g` forces `a` to be smooth.** If the Ricci tensor is `a g` near `x`, then `a` is
-smooth at `x`, in every dimension: it is the scalar curvature divided by the dimension `n` when
-`n ≠ 0`, and any function on a zero-dimensional, hence discrete, manifold is smooth. -/
+/-- *$`\operatorname{Ric} = a g` forces {lean}`a` to be smooth.* If the Ricci tensor is $`a g` near
+{lean}`x`, then {lean}`a` is smooth at {lean}`x`, in every dimension: it is the scalar curvature
+divided by the dimension $`n` when $`n \ne 0`, and any function on a zero-dimensional, hence
+discrete, manifold is smooth. -/
 theorem contMDiffAt_of_eventually_ricciTensor_eq_smul_inner
     [IsContMDiffRiemannianBundle I ∞ E (TangentSpace I : M → Type _)] {a : M → ℝ} {x : M}
     (ha : ∀ᶠ y in 𝓝 x, cov.ricciTensor y = a y • innerₗ (TangentSpace I y)) :
@@ -198,8 +201,8 @@ theorem contMDiffAt_of_eventually_ricciTensor_eq_smul_inner
   rw [cov.scalarCurvature_eq_of_ricciTensor_eq_smul_inner y (a y) hy,
     TauCeti.finrank_tangentSpace, mul_div_cancel_left₀ _ hn]
 
-/-- Contracting curvature of the form `R(w,u)v = B(u,v)w - B(w,v)u` gives scalar curvature
-`(dim - 1) trace(B)`. -/
+/-- Contracting curvature of the form $`R(w,u)v = B(u,v)w - B(w,v)u` gives scalar curvature
+$`(\dim - 1) \operatorname{trace}(B)`. -/
 theorem scalarCurvature_eq_of_curvatureTensor_eq_smul_sub (x : M)
     (B : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (h : ∀ w u v, curvature x w u v = B u v • w - B w v • u) :
@@ -210,7 +213,7 @@ theorem scalarCurvature_eq_of_curvatureTensor_eq_smul_sub (x : M)
   simp only [smul_eq_mul]
 
 /-- The scalar curvature of the constant-curvature model
-`R(w,u)v = κ (⟨u,v⟩ w - ⟨w,v⟩ u)` is `n (n - 1) κ`. -/
+$`R(w,u)v = \kappa (\langle u,v\rangle w - \langle w,v\rangle u)` is $`n (n - 1) \kappa`. -/
 theorem scalarCurvature_eq_of_curvatureTensor_eq_smul_inner_sub (x : M) (k : ℝ)
     (h : ∀ w u v, curvature x w u v =
       k • (inner ℝ u v • w - inner ℝ w v • u)) :
@@ -221,9 +224,10 @@ theorem scalarCurvature_eq_of_curvatureTensor_eq_smul_inner_sub (x : M) (k : ℝ
   simp only [smul_eq_mul]
   ring
 
-/-- In dimension at least two, a function `κ` for which the curvature tensor has the pointwise
-constant-curvature form `R(w, u)v = κ(y) (⟨u, v⟩ w - ⟨w, v⟩ u)` at every point `y` near `x` is
-differentiable at `x`: near `x` it is the smooth scalar curvature divided by `n (n - 1)`. -/
+/-- In dimension at least two, a function {lean}`κ` for which the curvature tensor has the pointwise
+constant-curvature form $`R(w, u)v = \kappa(y) (\langle u, v\rangle w - \langle w, v\rangle u)` at
+every point $`y` near {lean}`x` is differentiable at {lean}`x`: near {lean}`x` it is the smooth
+scalar curvature divided by $`n(n - 1)`. -/
 theorem mdifferentiableAt_of_eventually_curvatureTensor_eq_smul_inner_sub
     [IsContMDiffRiemannianBundle I ∞ E (TangentSpace I : M → Type _)]
     (hdim : 2 ≤ Module.finrank ℝ E) {κ : M → ℝ} {x : M}
@@ -248,23 +252,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I ∞ M]
   (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
 
-/-- The scalar curvature of a smooth Riemannian metric `g`: the scalar curvature of the
-Levi-Civita connection of `g`, with `g` as the fibre inner product. -/
+/-- The scalar curvature of a smooth Riemannian metric {lean}`g`: the scalar curvature of the
+Levi-Civita connection of {lean}`g`, with {lean}`g` as the fibre inner product. -/
 def scalarCurvature (x : M) : ℝ :=
   letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩
   (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x
 
-/-- The scalar curvature of `g` is that of its Levi-Civita connection, with `g` installed as the
-fibre inner product. -/
+/-- The scalar curvature of {lean}`g` is that of its Levi-Civita connection, with {lean}`g`
+installed as the fibre inner product. -/
 theorem scalarCurvature_def (x : M) :
     g.scalarCurvature x =
       letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩
       (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x :=
   (rfl)
 
-/-- If the installed fibre metric is `g`, the scalar curvature of `g` is that of the Levi-Civita
-connection. This transports scalar curvature along an equality of fibre metrics, such as
-`toRiemannianMetric_ofLE`, which cannot be rewritten inside the instance-dependent arguments. -/
+/-- If the installed fibre metric is {lean}`g`, the scalar curvature of {lean}`g` is that of the
+Levi-Civita connection. This transports scalar curvature along an equality of fibre metrics, such as
+{name}`toRiemannianMetric_ofLE`, which cannot be rewritten inside the instance-dependent arguments.
+-/
 theorem scalarCurvature_eq_scalarCurvature_leviCivitaConnection
     [inst : RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
@@ -285,9 +290,10 @@ theorem scalarCurvature_eq_sum_ricciTensor {ι : Type*} [Fintype ι] (x : M)
     CovariantDerivative.scalarCurvature_eq_sum _ x b,
     g.ricciTensor_eq_ricciTensor_leviCivitaConnection rfl x]
 
-/-- The scalar curvature of a rescaled metric `f g` at `x`, computed in an orthonormal basis `b` of
-`T_x M` for `g`: it is `(f x)⁻¹ ∑ⱼ Ric^(f g)_x (b j) (b j)`, since dividing `b` by `√(f x)` gives a
-basis orthonormal for `f g`. -/
+/-- The scalar curvature of a rescaled metric $`f g` at {lean}`x`, computed in an orthonormal basis
+{lean}`b` of $`T_x M` for {lean}`g`: it is
+$`(f(x))^{-1} \sum_j \operatorname{Ric}^{f g}_x(b(j), b(j))`, since dividing {lean}`b` by
+{lean}`√(f x)` gives a basis orthonormal for $`f g`. -/
 theorem scalarCurvature_rescale_eq_sum {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hf_pos : ∀ x, 0 < f x) {x : M} {ι : Type*} [Fintype ι]
     (b : letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩;
@@ -326,8 +332,8 @@ theorem le_scalarCurvature_of_dense {s : Set M} (hs : Dense s) {c : ℝ}
     (h : ∀ y ∈ s, c ≤ g.scalarCurvature y) (x : M) : c ≤ g.scalarCurvature x :=
   le_on_closure h continuous_const.continuousOn g.continuous_scalarCurvature.continuousOn (hs x)
 
-/-- A value taken by the scalar curvature at every point near `x`, except possibly `x` itself, is
-also taken at `x`, by continuity. -/
+/-- A value taken by the scalar curvature at every point near {lean}`x`, except possibly {lean}`x`
+itself, is also taken at {lean}`x`, by continuity. -/
 theorem scalarCurvature_eq_of_eventually_nhdsNE {x : M} [(𝓝[≠] x).NeBot] {c : ℝ}
     (h : ∀ᶠ y in 𝓝[≠] x, g.scalarCurvature y = c) : g.scalarCurvature x = c :=
   ((g.continuous_scalarCurvature.continuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE

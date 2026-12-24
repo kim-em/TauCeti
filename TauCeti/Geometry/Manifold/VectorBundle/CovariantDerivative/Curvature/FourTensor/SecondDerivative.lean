@@ -12,6 +12,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLa
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trace
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
+set_option doc.verso true
+
 /-!
 # Second derivatives of the lowered curvature tensor
 
@@ -20,7 +22,7 @@ and the resulting trace formula for the rough Laplacian.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, Cambridge University Press (2006), Section 2.4,
+* P. Topping, _Lectures on the Ricci Flow_, Cambridge University Press (2006), Section 2.4,
   Proposition 2.4.1.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)

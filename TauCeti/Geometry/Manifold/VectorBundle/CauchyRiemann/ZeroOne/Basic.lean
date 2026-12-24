@@ -11,19 +11,22 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Geometry.Symplectic.Finrank
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 
-/-!
-# The smooth complex bundle of `(0,1)`-forms
+set_option doc.verso true
 
-For an arbitrary smooth almost complex structure, the existing `(0,1)`-projection on real bundle
+/-!
+# The smooth complex bundle of $`(0,1)`-forms
+
+For an arbitrary smooth almost complex structure, the existing $`(0,1)`-projection on real bundle
 homomorphisms has a smooth complex range bundle. Its fibres are exactly the native
-`SmoothAlmostComplexStructure.IsZeroOneForm` predicate. No metric or integrability is required.
+{name (full := TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm)}`SmoothAlmostComplexStructure.IsZeroOneForm`
+predicate. No metric or integrability is required.
 
 The range has complex rank half the real base dimension times the complex rank of the coefficient
 bundle. The construction includes zero dimensions and the empty base.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix C.1.
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix C.1.
 -/
 
 public noncomputable section
@@ -45,7 +48,7 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℂ (V x)]
 
-/-- The existing `(0,1)`-projection, bundled as a complex-linear map on the real Hom fibre. -/
+/-- The existing $`(0,1)`-projection, bundled as a complex-linear map on the real Hom fibre. -/
 def zeroOnePartLinearMap (x : M) :
     (TangentSpace I x →L[ℝ] V x) →ₗ[ℂ] TangentSpace I x →L[ℝ] V x where
   toFun := j.zeroOnePart
@@ -57,7 +60,7 @@ theorem zeroOnePartLinearMap_apply (x : M) (η : TangentSpace I x →L[ℝ] V x)
     j.zeroOnePartLinearMap x η = j.zeroOnePart η := by
   simp only [zeroOnePartLinearMap, LinearMap.coe_mk, AddHom.coe_mk]
 
-/-- The complex range submodule of the native `(0,1)`-projection. -/
+/-- The complex range submodule of the native $`(0,1)`-projection. -/
 def zeroOneFormSubmodule (x : M) : Submodule ℂ (TangentSpace I x →L[ℝ] V x) :=
   LinearMap.range (j.zeroOnePartLinearMap x)
 
@@ -71,8 +74,8 @@ theorem mem_zeroOneFormSubmodule_iff (x : M) (η : TangentSpace I x →L[ℝ] V 
   · intro hη
     exact ⟨η, hη.zeroOnePart_eq⟩
 
-/-- The `(0,1)`-projection is a `C^n` map on the actual total space of the real Hom bundle.
-The atlas need only be continuous; all varying coefficients come from the smooth structure `j`. -/
+/-- The $`(0,1)`-projection is a $`C^n` map on the actual total space of the real Hom bundle. The
+atlas need only be continuous; all varying coefficients come from the smooth structure {lean}`j`. -/
 theorem contMDiff_totalSpace_zeroOnePart {n : ℕ∞ω} (hn : n ≤ ∞) :
     ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] F)) (I.prod 𝓘(ℝ, E →L[ℝ] F)) n
       (fun p : TotalSpace (E →L[ℝ] F) (fun x ↦ TangentSpace I x →L[ℝ] V x) ↦
@@ -97,7 +100,7 @@ section Rank
 
 variable [FiniteDimensional ℝ E]
 
-/-- In coordinates intertwining multiplication by `i` with `-j`, `(0,1)`-forms are complex
+/-- In coordinates intertwining multiplication by $`i` with $`-j`, $`(0,1)`-forms are complex
 linear maps. Finite real tangent dimension makes the inverse of an arbitrary algebraic
 coordinate map continuous; no tangent norm is changed. -/
 def zeroOneFormLinearEquiv {G : Type*} [AddCommGroup G] [Module ℝ G] [Module ℂ G]
@@ -148,7 +151,7 @@ def zeroOneFormLinearEquiv {G : Type*} [AddCommGroup G] [Module ℝ G] [Module �
   simp [zeroOneFormLinearEquiv]
 
 omit [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F] [VectorBundle ℝ F V] in
-/-- The complex rank of the actual `(0,1)`-range is half the real base dimension times the
+/-- The complex rank of the actual $`(0,1)`-range is half the real base dimension times the
 complex coefficient rank. This includes zero-dimensional models and zero-rank coefficients. -/
 theorem finrank_zeroOneFormSubmodule [FiniteDimensional ℂ F] (x : M) :
     finrank ℂ (j.zeroOneFormSubmodule (V := V) x) = finrank ℝ E / 2 * finrank ℂ F := by
@@ -166,7 +169,7 @@ theorem finrank_zeroOneFormSubmodule [FiniteDimensional ℂ F] (x : M) :
 
 end Rank
 
-/-- The native `(0,1)`-projection with codomain restricted to its actual complex range. -/
+/-- The native $`(0,1)`-projection with codomain restricted to its actual complex range. -/
 def zeroOnePartToRange (x : M) :
     (TangentSpace I x →L[ℝ] V x) →ₗ[ℂ] j.zeroOneFormSubmodule (V := V) x :=
   (j.zeroOnePartLinearMap x).rangeRestrict
@@ -176,7 +179,7 @@ theorem coe_zeroOnePartToRange (x : M) (η : TangentSpace I x →L[ℝ] V x) :
     (j.zeroOnePartToRange x η : TangentSpace I x →L[ℝ] V x) = j.zeroOnePart η := by
   exact LinearMap.congr_fun (LinearMap.subtype_comp_rangeRestrict (j.zeroOnePartLinearMap x)) η
 
-/-- The range projection fixes every `(0,1)`-form. -/
+/-- The range projection fixes every $`(0,1)`-form. -/
 @[simp]
 theorem zeroOnePartToRange_coe (x : M) (η : j.zeroOneFormSubmodule (V := V) x) :
     j.zeroOnePartToRange x (η : TangentSpace I x →L[ℝ] V x) = η := by
@@ -184,14 +187,14 @@ theorem zeroOnePartToRange_coe (x : M) (η : j.zeroOneFormSubmodule (V := V) x) 
   rw [coe_zeroOnePartToRange]
   exact ((j.mem_zeroOneFormSubmodule_iff x _).mp η.property).zeroOnePart_eq
 
-/-- The canonical inclusion of the actual `(0,1)`-range into the real Hom total space.
-The model tag `P` of the range total space does not affect the map. -/
+/-- The canonical inclusion of the actual $`(0,1)`-range into the real Hom total space.
+The model tag {lean}`P` of the range total space does not affect the map. -/
 def zeroOneFormInclusion (P : Type*) :
     TotalSpace P (fun x ↦ j.zeroOneFormSubmodule (V := V) x) →
       TotalSpace (E →L[ℝ] F) (fun x ↦ TangentSpace I x →L[ℝ] V x) :=
   fun p ↦ ⟨p.proj, p.snd⟩
 
-/-- The actual `(0,1)`-projection on total spaces, with codomain its range. -/
+/-- The actual $`(0,1)`-projection on total spaces, with codomain its range. -/
 def zeroOneFormProjection (P : Type*) :
     TotalSpace (E →L[ℝ] F) (fun x ↦ TangentSpace I x →L[ℝ] V x) →
       TotalSpace P (fun x ↦ j.zeroOneFormSubmodule (V := V) x) :=
@@ -215,7 +218,7 @@ theorem zeroOneFormProjection_apply (P : Type*)
 
 omit [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V] [VectorBundle ℂ F V] in
-/-- Inclusion after projection recovers the original native total-space `(0,1)`-projection. -/
+/-- Inclusion after projection recovers the original native total-space $`(0,1)`-projection. -/
 theorem zeroOneFormInclusion_projection (P : Type*)
     (p : TotalSpace (E →L[ℝ] F) (fun x ↦ TangentSpace I x →L[ℝ] V x)) :
     j.zeroOneFormInclusion P (j.zeroOneFormProjection P p) =
@@ -236,7 +239,7 @@ section Bundle
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℂ F]
 
-/-- The actual complex `(0,1)`-ranges have local `C^n` frames of the derived rank. -/
+/-- The actual complex $`(0,1)`-ranges have local $`C^n` frames of the derived rank. -/
 theorem hasLocalContMDiffSubbundleFrames_zeroOneFormSubmodule {n : ℕ∞ω} (hn : n ≤ ∞)
     [ContMDiffVectorBundle n F V I] :
     HasLocalContMDiffSubbundleFrames I n (E →L[ℝ] F)
@@ -254,8 +257,8 @@ theorem hasLocalContMDiffSubbundleFrames_zeroOneFormSubmodule {n : ℕ∞ω} (hn
   · intro x
     simp only [zeroOneFormSubmodule]
 
-/-- The native range fibre bundle with the `C^n` frame atlas. Install this with `letI`, after
-installing `TauCeti.subbundleTopology (E →L[ℝ] F)` on its total space. -/
+/-- The native range fibre bundle with the $`C^n` frame atlas. Install this with {tactic}`letI`,
+after installing {name}`TauCeti.subbundleTopology` for {lean}`E →L[ℝ] F` on its total space. -/
 @[instance_reducible]
 def zeroOneFiberBundle (n : ℕ∞ω) (hn : n ≤ ∞) [ContMDiffVectorBundle n F V I] :
     letI := subbundleTopology (E →L[ℝ] F)
@@ -273,7 +276,7 @@ theorem zeroOneVectorBundle (n : ℕ∞ω) (hn : n ≤ ∞) [ContMDiffVectorBund
       (fun x ↦ j.zeroOneFormSubmodule (V := V) x) :=
   (j.hasLocalContMDiffSubbundleFrames_zeroOneFormSubmodule (F := F) (V := V) hn).vectorBundle
 
-/-- The literal `(0,1)`-range bundle is `C^n`. For a smooth coefficient bundle, install the
+/-- The literal $`(0,1)`-range bundle is $`C^n`. For a smooth coefficient bundle, install the
 infinity construction once and use native monotonicity for every finite regularity. -/
 theorem zeroOneContMDiffVectorBundle (n : ℕ∞ω) (hn : n ≤ ∞)
     [ContMDiffVectorBundle n F V I] :
@@ -290,7 +293,8 @@ theorem zeroOneContMDiffVectorBundle (n : ℕ∞ω) (hn : n ≤ ∞)
   exact (j.hasLocalContMDiffSubbundleFrames_zeroOneFormSubmodule (F := F) (V := V) hn
     ).contMDiffVectorBundle
 
-/-- The canonical inclusion of the actual `(0,1)`-range bundle into raw real one-forms is `C^n`. -/
+/-- The canonical inclusion of the actual $`(0,1)`-range bundle into raw real one-forms is $`C^n`.
+-/
 theorem contMDiff_zeroOneFormInclusion (n : ℕ∞ω) (hn : n ≤ ∞)
     [ContMDiffVectorBundle n F V I] :
     letI := subbundleTopology (E →L[ℝ] F)
@@ -307,7 +311,7 @@ theorem contMDiff_zeroOneFormInclusion (n : ℕ∞ω) (hn : n ≤ ∞)
   exact (j.hasLocalContMDiffSubbundleFrames_zeroOneFormSubmodule (F := F) (V := V) hn
     ).contMDiff_totalSpace_inclusion.congr fun p ↦ j.zeroOneFormInclusion_apply _ p
 
-/-- The native `(0,1)`-projection, with codomain the actual range bundle, is `C^n`. -/
+/-- The native $`(0,1)`-projection, with codomain the actual range bundle, is $`C^n`. -/
 theorem contMDiff_zeroOneFormProjection (n : ℕ∞ω) (hn : n ≤ ∞)
     [ContMDiffVectorBundle n F V I] :
     letI := subbundleTopology (E →L[ℝ] F)

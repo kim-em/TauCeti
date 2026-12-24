@@ -10,10 +10,12 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.HolomorphicOn
 import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
 
+set_option doc.verso true
+
 /-!
 # Closed complex-antilinear one-forms on Riemann surfaces
 
-A `C¹` complex-valued `(0,1)`-form is antiholomorphic exactly when it is closed. Coefficient
+A $`C^1` complex-valued $`(0,1)`-form is antiholomorphic exactly when it is closed. Coefficient
 conjugation turns it into a complex-linear one-form, preserves regularity and commutes with the
 exterior derivative. Thus the characterization reduces to the Cauchy–Riemann equation for a
 complex-linear one-form.
@@ -40,7 +42,7 @@ private theorem ofSubsingleton_conjZeroOne (ω : OneForm X) :
     ContinuousAlternatingMap.ofSubsingleton_apply_apply, OneForm.conjZeroOne_apply]
   simp only [ContinuousLinearEquiv.coe_coe, Complex.conjCLE_apply]
 
-/-- An antiholomorphic `(0,1)`-form is a smooth section of the bundle of real linear maps. -/
+/-- An antiholomorphic $`(0,1)`-form is a smooth section of the bundle of real linear maps. -/
 theorem contMDiff_of_mem_antiholomorphicZeroOneForms
     {η : Π x : X, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] ℂ}
     (hη : η ∈ antiholomorphicZeroOneForms X) {n : WithTop ℕ∞} :
@@ -51,7 +53,7 @@ theorem contMDiff_of_mem_antiholomorphicZeroOneForms
   rw [ofSubsingleton_conjZeroOne]
   exact (ω.isSmoothForm_toRoughForm (mem_holomorphicOneForms.1 hω)).mapCoeff _
 
-/-- A complex-valued `(0,1)`-form is antiholomorphic exactly when its real form is `C¹` and
+/-- A complex-valued $`(0,1)`-form is antiholomorphic exactly when its real form is $`C^1` and
 closed. -/
 theorem mem_antiholomorphicZeroOneForms_iff_closed
     {η : Π x : X, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] ℂ}

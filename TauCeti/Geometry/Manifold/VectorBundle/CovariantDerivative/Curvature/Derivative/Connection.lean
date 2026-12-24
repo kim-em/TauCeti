@@ -10,13 +10,16 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
+set_option doc.verso true
+
 /-!
 # The induced connection on the curvature tensor
 
-The curvature tensor is a section of `Hom(TM, Hom(TM, End(V)))`. The connections on
-`TM` and `V` induce a connection on this bundle by three applications of
-`CovariantDerivative.hom`. Its derivative of curvature agrees with
-`CovariantDerivative.derivCurvatureTensorCLM`.
+The curvature tensor is a section of
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, \operatorname{End}(V)))`. The connections on $`TM`
+and $`V` induce a connection on this bundle by three applications of
+{name}`CovariantDerivative.hom`. Its derivative of curvature agrees with
+{name}`CovariantDerivative.derivCurvatureTensorCLM`.
 
 This comparison permits further covariant differentiation of curvature using the native
 Hom-bundle connections, while retaining the existing pointwise tensor and its identities.
@@ -24,7 +27,7 @@ Neither metric compatibility nor vanishing torsion is required.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 4 and 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 4 and 7
   (induced tensor connections and covariant derivatives of curvature).
 -/
 
@@ -48,7 +51,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (covT : CovariantDerivative I E (TangentSpace I : M → Type _))
 
 /-- The covariant derivative of curvature is the derivative for the connection induced on
-`Hom(TM, Hom(TM, End(V)))`. The tangent connection need not be torsion-free or smooth. -/
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, \operatorname{End}(V)))`. The tangent connection
+need not be torsion-free or smooth. -/
 theorem derivCurvatureTensorCLM_eq_hom (x : M) :
     cov.derivCurvatureTensorCLM covT x =
       (covT.hom (covT.hom (cov.hom cov))) cov.curvatureTensorCLM x := by

@@ -9,51 +9,63 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Topology.VectorBundle.Descent
 import TauCeti.Data.Bundle
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C^n` cocycle morphisms and `C^n` bundle equivalences
+# $`C^n` cocycle morphisms and $`C^n` bundle equivalences
 
-Let `Z` and `W` be vector bundle cores over a manifold `B` whose transition functions are `C^n`
-(`VectorBundleCore.IsContMDiff`), so that the bundles glued from them are `C^n` vector bundles.
-A morphism of the underlying cocycles, `VectorBundleCore.CoordinateHom`, consists of continuous
-chart operators intertwining the two families of transition functions. This file shows that,
-for a finite-dimensional source fibre, these operators are `C^n` exactly when the glued map of
-total spaces is `C^n`, and that a cocycle morphism with `C^n` operators and bijective fibre maps
-glues to a `C^n` diffeomorphism of total spaces covering the identity of `B`. Conversely, every
-`C^n` fibrewise linear map of the glued total spaces is the glued map of a unique cocycle
-morphism, `CoordinateHom.ofContinuous`, and its operators are then `C^n` by the same criterion.
+Let $`Z` and $`W` be vector bundle cores over a manifold $`B` whose transition functions are $`C^n`
+({name}`VectorBundleCore.IsContMDiff`), so that the bundles glued from them are $`C^n` vector
+bundles. A morphism of the underlying cocycles, {name}`VectorBundleCore.CoordinateHom`, consists of
+continuous chart operators intertwining the two families of transition functions. This file shows
+that, for a finite-dimensional source fibre, these operators are $`C^n` exactly when the glued map
+of total spaces is $`C^n`, and that a cocycle morphism with $`C^n` operators and bijective fibre
+maps glues to a $`C^n` diffeomorphism of total spaces covering the identity of $`B`. Conversely,
+every $`C^n` fibrewise linear map of the glued total spaces is the glued map of a unique cocycle
+morphism, {name (full := VectorBundleCore.CoordinateHom.ofContinuous)}`CoordinateHom.ofContinuous`,
+and its operators are then $`C^n` by the same criterion.
 
-Over the model `𝓘(ℂ, EB)` and with `n = ∞`, these say that holomorphic cocycle isomorphisms are
-the same as holomorphic bundle equivalences of the glued holomorphic vector bundles.
+Over the model $`\mathcal{I}(\mathbb{C}, \mathit{EB})` and with $`n = \infty`, these say that
+holomorphic cocycle isomorphisms are the same as holomorphic bundle equivalences of the glued
+holomorphic vector bundles.
 
 ## Main results
 
-* `VectorBundleCore.contMDiff_hom_bundle_iff_forall_contMDiffOn`: a section of the Hom bundle
-  between two `C^n` cores is `C^n` exactly when it is `C^n` in every pair of a source chart and
-  a target chart, on their common domain.
-* `VectorBundleCore.CoordinateHom.contMDiffOn_inChartCoordinates_id`,
-  `VectorBundleCore.CoordinateHom.contMDiffOn_inChartCoordinates_comp`,
-  `VectorBundleCore.CoordinateHom.contMDiffOn_inChartCoordinates_add`,
-  `VectorBundleCore.CoordinateHom.contMDiffOn_inChartCoordinates_zero`,
-  `VectorBundleCore.CoordinateHom.contMDiffOn_inChartCoordinates_neg`, and the corresponding
-  `contMDiff_totalSpaceMap_*` lemmas: `C^n` regularity of chart operators and of glued total-space
-  maps is preserved by identity, composition, and the group operations.
-* `VectorBundleCore.CoordinateHom.toDiffeomorphOfInv`: two mutually inverse cocycle morphisms with
-  `C^n` total-space maps form a `C^n` diffeomorphism of total spaces without completeness or
-  finite-dimensionality assumptions.
-* `VectorBundleCore.CoordinateHom.contMDiff_totalSpaceMap_iff`: for a finite-dimensional source
-  fibre, the glued map of a cocycle morphism is `C^n` exactly when all its chart operators are.
-* `VectorBundleCore.CoordinateHom.toDiffeomorph`: a cocycle morphism with `C^n` chart operators
-  and bijective fibre maps is a `C^n` diffeomorphism of total spaces.
-* `VectorBundleCore.CoordinateHom.exists_diffeomorph_iff`: for a finite-dimensional source fibre,
-  the glued map of a cocycle morphism underlies a `C^n` diffeomorphism exactly when its chart
-  operators are `C^n` and its fibre maps are bijective.
+* {forward}`VectorBundleCore.contMDiff_hom_bundle_iff_forall_contMDiffOn`: a section of the Hom
+  bundle between two $`C^n` cores is $`C^n` exactly when it is $`C^n` in every pair of a source
+  chart and a target chart, on their common domain.
+* {forward}`VectorBundleCore.CoordinateHom.contMDiffOn_inChartCoordinates_id`,
+  {forward}`VectorBundleCore.CoordinateHom.contMDiffOn_inChartCoordinates_comp`,
+  {forward}`VectorBundleCore.CoordinateHom.contMDiffOn_inChartCoordinates_add`,
+  {forward}`VectorBundleCore.CoordinateHom.contMDiffOn_inChartCoordinates_zero`,
+  {forward}`VectorBundleCore.CoordinateHom.contMDiffOn_inChartCoordinates_neg`, and the
+  corresponding total-space lemmas
+  {forward}`VectorBundleCore.CoordinateHom.contMDiff_totalSpaceMap_id`,
+  {forward}`VectorBundleCore.CoordinateHom.contMDiff_totalSpaceMap_comp`,
+  {forward}`VectorBundleCore.CoordinateHom.contMDiff_totalSpaceMap_add`,
+  {forward}`VectorBundleCore.CoordinateHom.contMDiff_totalSpaceMap_zero` and
+  {forward}`VectorBundleCore.CoordinateHom.contMDiff_totalSpaceMap_neg`: $`C^n` regularity of chart
+  operators and of glued total-space maps is preserved by identity, composition, and the group
+  operations.
+* {forward}`VectorBundleCore.CoordinateHom.toDiffeomorphOfInv`: two mutually inverse cocycle
+  morphisms with $`C^n` total-space maps form a $`C^n` diffeomorphism of total spaces without
+  completeness or finite-dimensionality assumptions.
+* {forward}`VectorBundleCore.CoordinateHom.contMDiff_totalSpaceMap_iff`: for a finite-dimensional
+  source fibre, the glued map of a cocycle morphism is $`C^n` exactly when all its chart operators
+  are.
+* {forward}`VectorBundleCore.CoordinateHom.toDiffeomorph`: a cocycle morphism with $`C^n` chart
+  operators and bijective fibre maps is a $`C^n` diffeomorphism of total spaces.
+* {forward}`VectorBundleCore.CoordinateHom.exists_diffeomorph_iff`: for a finite-dimensional source
+  fibre, the glued map of a cocycle morphism underlies a $`C^n` diffeomorphism exactly when its
+  chart operators are $`C^n` and its fibre maps are bijective.
 
 ## References
 
-* Norman Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §2–§3
+* Norman Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §2–§3
   (equivalence of coordinate bundles through their transition functions).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2.
 -/
 
 public section
@@ -69,8 +81,8 @@ variable {𝕜 B F G ι κ : Type*} [NontriviallyNormedField 𝕜] {n : WithTop 
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {Z : VectorBundleCore 𝕜 B F ι} {W : VectorBundleCore 𝕜 B G κ}
 
-/-- A section of the Hom bundle between two `C^n` cores that is `C^n` on the common domain of a
-source chart and a target chart is `C^n` in those charts there. -/
+/-- A section of the Hom bundle between two $`C^n` cores that is $`C^n` on the common domain of a
+source chart and a target chart is $`C^n` in those charts there. -/
 theorem contMDiffOn_inChartCoordinates [Z.IsContMDiff IB n] [W.IsContMDiff IB n]
     {f : B → F →L[𝕜] G} {i : ι} {j : κ}
     (hf : ContMDiffOn IB (IB.prod 𝓘(𝕜, F →L[𝕜] G)) n (fun x ↦
@@ -86,9 +98,9 @@ theorem contMDiffOn_inChartCoordinates [Z.IsContMDiff IB n] [W.IsContMDiff IB n]
     subset_rfl).1 hf
   exact he.congr fun x hx ↦ inChartCoordinates_eq_localTriv_comp hx.1 hx.2 (f x)
 
-/-- A family of fibre maps is a `C^n` section of the Hom bundle between two `C^n` cores exactly
-when it is `C^n` in every pair of charts. This is the `C^n` counterpart of
-`VectorBundleCore.continuous_hom_bundle_iff_forall_continuousOn`. -/
+/-- A family of fibre maps is a $`C^n` section of the Hom bundle between two $`C^n` cores exactly
+when it is $`C^n` in every pair of charts. This is the $`C^n` counterpart of
+{name}`VectorBundleCore.continuous_hom_bundle_iff_forall_continuousOn`. -/
 theorem contMDiff_hom_bundle_iff_forall_contMDiffOn [Z.IsContMDiff IB n] [W.IsContMDiff IB n]
     {f : B → F →L[𝕜] G} :
     ContMDiff IB (IB.prod 𝓘(𝕜, F →L[𝕜] G)) n (fun x ↦
@@ -110,7 +122,7 @@ theorem contMDiff_hom_bundle_iff_forall_contMDiffOn [Z.IsContMDiff IB n] [W.IsCo
 
 namespace CoordinateHom
 
-/-- On a `C^n` core, the chart operators of the identity cocycle morphism are `C^n`. -/
+/-- On a $`C^n` core, the chart operators of the identity cocycle morphism are $`C^n`. -/
 theorem contMDiffOn_inChartCoordinates_id [Z.IsContMDiff IB n] (i j : ι) :
     ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun x ↦ Z.inChartCoordinates Z i j x ((id Z).fiberMap x))
       (Z.baseSet i ∩ Z.baseSet j) :=
@@ -119,7 +131,7 @@ theorem contMDiffOn_inChartCoordinates_id [Z.IsContMDiff IB n] (i j : ι) :
     simp only [fiberMap_id, inChartCoordinates_apply, ContinuousLinearMap.id_apply]
     exact Z.coordChange_comp i (Z.indexAt x) j x ⟨⟨hx.1, Z.mem_baseSet_at x⟩, hx.2⟩ v
 
-/-- The chart operators of the zero cocycle morphism are `C^n`. -/
+/-- The chart operators of the zero cocycle morphism are $`C^n`. -/
 theorem contMDiffOn_inChartCoordinates_zero (i : ι) (j : κ) :
     ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] G) n
       (fun x ↦ Z.inChartCoordinates W i j x ((0 : CoordinateHom Z W).fiberMap x))
@@ -127,7 +139,7 @@ theorem contMDiffOn_inChartCoordinates_zero (i : ι) (j : κ) :
   (contMDiffOn_const (c := (0 : F →L[𝕜] G))).congr fun x hx ↦
     ((0 : CoordinateHom Z W).operator_eq i j ⟨x, hx⟩).symm
 
-/-- Pointwise addition of cocycle morphisms preserves `C^n` regularity of chart operators. -/
+/-- Pointwise addition of cocycle morphisms preserves $`C^n` regularity of chart operators. -/
 theorem contMDiffOn_inChartCoordinates_add {a b : CoordinateHom Z W} {i : ι} {j : κ}
     (ha : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] G) n
       (fun x ↦ Z.inChartCoordinates W i j x (a.fiberMap x)) (Z.baseSet i ∩ W.baseSet j))
@@ -143,7 +155,7 @@ theorem contMDiffOn_inChartCoordinates_add {a b : CoordinateHom Z W} {i : ι} {j
   · ext v
     simp [inChartCoordinates_apply]
 
-/-- Negation of a cocycle morphism preserves `C^n` regularity of chart operators. -/
+/-- Negation of a cocycle morphism preserves $`C^n` regularity of chart operators. -/
 theorem contMDiffOn_inChartCoordinates_neg {a : CoordinateHom Z W} {i : ι} {j : κ}
     (ha : ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] G) n
       (fun x ↦ Z.inChartCoordinates W i j x (a.fiberMap x)) (Z.baseSet i ∩ W.baseSet j)) :
@@ -156,7 +168,7 @@ theorem contMDiffOn_inChartCoordinates_neg {a : CoordinateHom Z W} {i : ι} {j :
   · ext v
     simp [inChartCoordinates_apply]
 
-/-- Composition of cocycle morphisms preserves `C^n` regularity of chart operators. -/
+/-- Composition of cocycle morphisms preserves $`C^n` regularity of chart operators. -/
 theorem contMDiffOn_inChartCoordinates_comp {H ν : Type*} [NormedAddCommGroup H] [NormedSpace 𝕜 H]
     {V : VectorBundleCore 𝕜 B H ν} {b : CoordinateHom W V} {a : CoordinateHom Z W}
     (hb : ∀ j k, ContMDiffOn IB 𝓘(𝕜, G →L[𝕜] H) n
@@ -182,9 +194,9 @@ theorem contMDiffOn_inChartCoordinates_comp {H ν : Type*} [NormedAddCommGroup H
         rw [fiberMap_comp, inChartCoordinates_comp Z W V i k hx.1.2]
   exact ((hcomp x₀ hx₀U).contMDiffAt (hUopen.mem_nhds hx₀U)).contMDiffWithinAt
 
-/-- A cocycle morphism between two `C^n` cores whose chart operators are `C^n` glues to a `C^n`
-map of total spaces. Unlike `VectorBundleCore.CoordinateHom.contMDiff_totalSpaceMap_iff`, this
-direction needs no finite-dimensionality. -/
+/-- A cocycle morphism between two $`C^n` cores whose chart operators are $`C^n` glues to a $`C^n`
+map of total spaces. Unlike {forward}`VectorBundleCore.CoordinateHom.contMDiff_totalSpaceMap_iff`,
+this direction needs no finite-dimensionality. -/
 theorem contMDiff_totalSpaceMap [Z.IsContMDiff IB n] [W.IsContMDiff IB n] (a : CoordinateHom Z W)
     (ha : ∀ i j, ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] G) n
       (fun x ↦ Z.inChartCoordinates W i j x (a.fiberMap x)) (Z.baseSet i ∩ W.baseSet j)) :
@@ -193,13 +205,13 @@ theorem contMDiff_totalSpaceMap [Z.IsContMDiff IB n] [W.IsContMDiff IB n] (a : C
   exact ((contMDiff_hom_bundle_iff_forall_contMDiffOn.2 ha).comp
     (contMDiff_proj Z.Fiber)).clm_bundle_apply contMDiff_id
 
-/-- The glued total-space map of the identity cocycle morphism is `C^n`. -/
+/-- The glued total-space map of the identity cocycle morphism is $`C^n`. -/
 theorem contMDiff_totalSpaceMap_id (Z : VectorBundleCore 𝕜 B F ι) :
     ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n (id Z).totalSpaceMap := by
   rw [totalSpaceMap_id]
   exact contMDiff_id
 
-/-- The glued total-space map of the zero cocycle morphism is `C^n`. -/
+/-- The glued total-space map of the zero cocycle morphism is $`C^n`. -/
 theorem contMDiff_totalSpaceMap_zero :
     ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, G)) n (0 : CoordinateHom Z W).totalSpaceMap :=
   ((contMDiff_zeroSection 𝕜 W.Fiber).comp (contMDiff_proj Z.Fiber)).congr fun _ ↦ by
@@ -208,7 +220,7 @@ theorem contMDiff_totalSpaceMap_zero :
     -- The zero element of the core fibre `W.Fiber _` is `0 : G`.
     rfl
 
-/-- Pointwise addition of cocycle morphisms preserves `C^n` regularity of glued total-space
+/-- Pointwise addition of cocycle morphisms preserves $`C^n` regularity of glued total-space
 maps. -/
 theorem contMDiff_totalSpaceMap_add {a b : CoordinateHom Z W}
     (ha : ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, G)) n a.totalSpaceMap)
@@ -220,7 +232,7 @@ theorem contMDiff_totalSpaceMap_add {a b : CoordinateHom Z W}
   -- Addition on `F →L[𝕜] G` applied to `p.2 : Z.Fiber p.proj` is addition on `W.Fiber p.proj`.
   rfl
 
-/-- Negation of a cocycle morphism preserves `C^n` regularity of its glued total-space map. -/
+/-- Negation of a cocycle morphism preserves $`C^n` regularity of its glued total-space map. -/
 theorem contMDiff_totalSpaceMap_neg {a : CoordinateHom Z W}
     (ha : ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, G)) n a.totalSpaceMap) :
     ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, G)) n (-a).totalSpaceMap := by
@@ -237,7 +249,7 @@ theorem contMDiff_totalSpaceMap_neg {a : CoordinateHom Z W}
   simp only [totalSpaceMap_mk, localTriv_apply, fiberMap_neg]
   exact map_neg (W.coordChange (W.indexAt x) (W.indexAt p₀.proj) x) (a.fiberMap x v)
 
-/-- Composition of cocycle morphisms preserves `C^n` regularity of glued total-space maps. -/
+/-- Composition of cocycle morphisms preserves $`C^n` regularity of glued total-space maps. -/
 theorem contMDiff_totalSpaceMap_comp {H ν : Type*} [NormedAddCommGroup H] [NormedSpace 𝕜 H]
     {V : VectorBundleCore 𝕜 B H ν} {b : CoordinateHom W V} {a : CoordinateHom Z W}
     (hb : ContMDiff (IB.prod 𝓘(𝕜, G)) (IB.prod 𝓘(𝕜, H)) n b.totalSpaceMap)
@@ -246,10 +258,10 @@ theorem contMDiff_totalSpaceMap_comp {H ν : Type*} [NormedAddCommGroup H] [Norm
   rw [totalSpaceMap_comp]
   exact hb.comp ha
 
-/-- Two mutually inverse cocycle morphisms whose glued total-space maps are `C^n` form a `C^n`
-diffeomorphism of total spaces. Unlike `VectorBundleCore.CoordinateHom.toDiffeomorph`, neither
-completeness of the scalar field, finite-dimensionality of the fibre, nor `C^n` regularity of the
-cores is needed when an explicit inverse cocycle morphism is given. -/
+/-- Two mutually inverse cocycle morphisms whose glued total-space maps are $`C^n` form a $`C^n`
+diffeomorphism of total spaces. Unlike {forward}`VectorBundleCore.CoordinateHom.toDiffeomorph`,
+neither completeness of the scalar field, finite-dimensionality of the fibre, nor $`C^n` regularity
+of the cores is needed when an explicit inverse cocycle morphism is given. -/
 def toDiffeomorphOfInv (a : CoordinateHom Z W) (b : CoordinateHom W Z)
     (hba : b.comp a = id Z) (hab : a.comp b = id W)
     (ha : ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, G)) n a.totalSpaceMap)
@@ -283,9 +295,10 @@ theorem coe_toDiffeomorphOfInv_symm (a : CoordinateHom Z W) (b : CoordinateHom W
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [Z.IsContMDiff IB n] [W.IsContMDiff IB n]
 
 /-- For a finite-dimensional source fibre, the map of total spaces glued from a cocycle morphism
-between two `C^n` cores is `C^n` exactly when every chart operator is `C^n` on its domain. By
-`VectorBundleCore.CoordinateHom.operator_eq`, the function on the right-hand side is the chart
-operator `a.operator i j` on `Z.baseSet i ∩ W.baseSet j`. -/
+between two $`C^n` cores is $`C^n` exactly when every chart operator is $`C^n` on its domain. By
+{name}`VectorBundleCore.CoordinateHom.operator_eq`, the function on the right-hand side is the chart
+operator {lean}`a.operator` at $`(i, j)` on the intersection of {lean}`Z.baseSet` at $`i` and
+{lean}`W.baseSet` at $`j`. -/
 theorem contMDiff_totalSpaceMap_iff (a : CoordinateHom Z W) :
     ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, G)) n a.totalSpaceMap ↔
       ∀ i j, ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] G) n
@@ -305,10 +318,10 @@ theorem fiberEquiv_apply (a : CoordinateHom Z W) (hbij : ∀ x, Function.Bijecti
     (x : B) (v : Z.Fiber x) : a.fiberEquiv hbij x v = a.fiberMap x v :=
   (rfl)
 
-/-- A cocycle morphism between two `C^n` cores whose chart operators are `C^n` and whose fibre
-maps are bijective glues to a `C^n` diffeomorphism of total spaces covering the identity of the
-base. Over `𝓘(ℂ, EB)` with `n = ∞`, this is the holomorphic bundle equivalence defined by a
-holomorphic cocycle isomorphism. -/
+/-- A cocycle morphism between two $`C^n` cores whose chart operators are $`C^n` and whose fibre
+maps are bijective glues to a $`C^n` diffeomorphism of total spaces covering the identity of the
+base. Over $`\mathcal{I}(\mathbb{C}, \mathit{EB})` with $`n = \infty`, this is the holomorphic
+bundle equivalence defined by a holomorphic cocycle isomorphism. -/
 noncomputable def toDiffeomorph (a : CoordinateHom Z W)
     (ha : ∀ i j, ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] G) n
       (fun x ↦ Z.inChartCoordinates W i j x (a.fiberMap x)) (Z.baseSet i ∩ W.baseSet j))
@@ -333,10 +346,10 @@ theorem toDiffeomorph_symm_apply (a : CoordinateHom Z W)
     (a.toDiffeomorph ha hbij).symm p = ⟨p.proj, (a.fiberEquiv hbij p.proj).symm p.snd⟩ :=
   TauCeti.bundleDiffeomorph_symm_apply _ _ p
 
-/-- Every `C^n` bundle equivalence between the bundles glued from two `C^n` cores, that is, every
-`C^n` family of fibrewise linear equivalences, is glued from a cocycle isomorphism with `C^n`
+/-- Every $`C^n` bundle equivalence between the bundles glued from two $`C^n` cores, that is, every
+$`C^n` family of fibrewise linear equivalences, is glued from a cocycle isomorphism with $`C^n`
 chart operators. The cocycle morphism is unique by
-`VectorBundleCore.CoordinateHom.totalSpaceMap_injective`. -/
+{name}`VectorBundleCore.CoordinateHom.totalSpaceMap_injective`. -/
 theorem exists_toDiffeomorph_eq (e : ∀ x, Z.Fiber x ≃L[𝕜] W.Fiber x)
     (he : ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, G)) n
       (fun p : Z.TotalSpace ↦ TotalSpace.mk' G p.proj (e p.proj p.snd))) :
@@ -364,9 +377,9 @@ theorem exists_toDiffeomorph_eq (e : ∀ x, Z.Fiber x ≃L[𝕜] W.Fiber x)
     -- the core fibre `Z.Fiber x`, which is `F` only up to unfolding.
     rfl
 
-/-- **Cocycle isomorphisms are bundle equivalences.** For a finite-dimensional source fibre, a
-cocycle morphism between two `C^n` cores glues to the underlying map of a `C^n` diffeomorphism of
-total spaces exactly when its chart operators are `C^n` and its fibre maps are bijective. -/
+/-- *Cocycle isomorphisms are bundle equivalences.* For a finite-dimensional source fibre, a
+cocycle morphism between two $`C^n` cores glues to the underlying map of a $`C^n` diffeomorphism of
+total spaces exactly when its chart operators are $`C^n` and its fibre maps are bijective. -/
 theorem exists_diffeomorph_iff (a : CoordinateHom Z W) :
     (∃ Φ : Z.TotalSpace ≃ₘ^n⟮IB.prod 𝓘(𝕜, F), IB.prod 𝓘(𝕜, G)⟯ W.TotalSpace,
         ⇑Φ = a.totalSpaceMap) ↔

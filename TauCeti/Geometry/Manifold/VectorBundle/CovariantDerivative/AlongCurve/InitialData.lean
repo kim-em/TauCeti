@@ -9,11 +9,13 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCu
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 
+set_option doc.verso true
+
 /-!
 # Prescribing initial covariant data
 
 A tangent field along a smooth curve can have any prescribed value and covariant derivative
-at one parameter. Consequently, at a tangent vector `(p, v)` over an interior point one can
+at one parameter. Consequently, at a tangent vector $`(p, v)` over an interior point one can
 choose a smooth curve
 of initial tangent vectors with any prescribed base velocity and covariant velocity. Such
 curves give variations of geodesic initial data, with the two independent initial data of
@@ -24,13 +26,13 @@ smooth near the parameter in question. No metric, torsion condition or regularit
 connection is needed. The field construction also works within a parameter set with unique
 derivatives, including endpoints of intervals, and does not require a boundaryless manifold.
 
-The construction uses Mathlib's `FiberBundle.extend` and the existing pullback and Leibniz
-laws for `CovariantDerivative.alongCurveWithin`: if `A` extends the desired value, add
-`(r - t) B` along the curve, choosing `B` to correct the initial covariant derivative.
+The construction uses Mathlib's {name}`FiberBundle.extend` and the existing pullback and Leibniz
+laws for {name}`CovariantDerivative.alongCurveWithin`: if $`A` extends the desired value, add
+$`(r - t) B` along the curve, choosing $`B` to correct the initial covariant derivative.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 10
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 10
   (geodesic variations with prescribed Jacobi initial data).
 -/
 
@@ -93,9 +95,9 @@ theorem exists_contMDiffWithinAt_alongCurveWithin_eq {γ : 𝕜 → M} {s : Set 
       hdt]
     simp [B]
 
-/-- Every pair of tangent vectors `(u, w)` at an interior point `p` is realized as the base
+/-- Every pair of tangent vectors $`(u, w)` at an interior point {lean}`p` is realized as the base
 velocity and covariant velocity of a locally smooth curve in the tangent bundle through
-`(p, v)`. This constructs
+$`(p, v)`. This constructs
 arbitrary infinitesimal variations of geodesic initial data, without a metric or a smoothness
 assumption on the connection. -/
 theorem exists_contMDiffAt_tangentCurve_initialData

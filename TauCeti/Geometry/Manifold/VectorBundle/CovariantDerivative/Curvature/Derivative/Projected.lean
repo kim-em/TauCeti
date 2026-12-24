@@ -10,77 +10,84 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Projection
 import TauCeti.Analysis.Normed.Group.FiniteSum
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant derivative of the curvature of the projected connection
 
-Let `∇` be a smooth connection on a vector bundle `V` with curvature `R`, let `∇ᵀ` be a connection
-on the tangent bundle, and let `P` be a smooth field of projections, `P² = P`. The projected
-connection `∇ᴾ = ∇ + (∇P)(1 - 2P)` (`CovariantDerivative.projected`) is the direct sum of the
-connections induced on the image and on the kernel of `P`, and its curvature `Rᴾ` is given by the
-Gauss equation `Rᴾ(u, v) = P R(u, v) P + (1 - P) R(u, v) (1 - P) + [A_u, A_v]`, where `A = ∇P`
-(`CovariantDerivative.curvatureTensor_projected`). This file computes the covariant derivative
-`∇ᴾRᴾ` of that curvature (`CovariantDerivative.derivCurvatureTensor`) and bounds it.
+Let $`\nabla` be a smooth connection on a vector bundle $`V` with curvature $`R`, let $`\nabla^T` be
+a connection on the tangent bundle, and let $`P` be a smooth field of projections, $`P^2 = P`. The
+projected connection $`\nabla^P = \nabla + (\nabla P)(1 - 2P)`
+({name}`CovariantDerivative.projected`) is the direct sum of the connections induced on the image
+and on the kernel of $`P`, and its curvature $`R^P` is given by the Gauss equation
+$`R^P(u, v) = P R(u, v) P + (1 - P) R(u, v) (1 - P) + [A_u, A_v]`, where $`A = \nabla P`
+({name}`CovariantDerivative.curvatureTensor_projected`). This file computes the covariant derivative
+$`\nabla^P R^P` of that curvature ({name}`CovariantDerivative.derivCurvatureTensor`) and bounds it.
 
-**The formula.** Write `D(w, u) = (∇_w A)(u)` for the second covariant derivative of `P`, taken
-with the connection induced on `Hom(TM, End V)`. For `a` in the image of `P`,
+*The formula.* Write $`D(w, u) = (\nabla_w A)(u)` for the second covariant derivative of $`P`, taken
+with the connection induced on $`\operatorname{Hom}(TM, \operatorname{End} V)`. For $`a` in the
+image of $`P`,
 
-`(∇ᴾ_w Rᴾ)(u, v) a = P ((∇_w R)(u, v) a) + A_w ((1 - P) R(u, v) a) + P (R(u, v) (A_w a)) +`
-`  P (D(w, u) (A_v a) + A_u (D(w, v) a) - D(w, v) (A_u a) - A_v (D(w, u) a))`
+$`(\nabla^P_w R^P)(u, v) a = P ((\nabla_w R)(u, v) a) + A_w ((1 - P) R(u, v) a) + P (R(u, v) (A_w a)) +`
+$`P (D(w, u) (A_v a) + A_u (D(w, v) a) - D(w, v) (A_u a) - A_v (D(w, u) a))`
 
-(`CovariantDerivative.derivCurvatureTensor_projected_of_apply_eq_self`), and the formula on the
-kernel of `P` is the same one for `1 - P`, which has the same projected connection, `∇(1 - P) = -A`
-and `∇∇(1 - P) = -D` (`CovariantDerivative.derivCurvatureTensor_projected_of_apply_eq_zero`). The
-first term is the restriction of `∇R`; the terms `A_w (1 - P) R` and `P R A_w` come from
-differentiating the diagonal blocks of the Gauss equation, the last from differentiating the
-commutator `[A_u, A_v]`. The proof evaluates `∇ᴾRᴾ` on smooth fields and a section `σ` of the image
-of `P`, where `∇ᴾ σ = P ∇σ` and `(1 - P) ∇σ = A σ`, and uses that `[A_u, A_v]` commutes with `P`
-(`CovariantDerivative.hom_apply_hom_apply_apply_eq_apply_hom_apply_hom_apply`).
+({forward}`CovariantDerivative.derivCurvatureTensor_projected_of_apply_eq_self`), and the formula on
+the kernel of $`P` is the same one for $`1 - P`, which has the same projected connection,
+$`\nabla(1 - P) = -A` and $`\nabla\nabla(1 - P) = -D`
+({forward}`CovariantDerivative.derivCurvatureTensor_projected_of_apply_eq_zero`). The first term is
+the restriction of $`\nabla R`; the terms $`A_w (1 - P) R` and $`P R A_w` come from differentiating
+the diagonal blocks of the Gauss equation, the last from differentiating the commutator
+$`[A_u, A_v]`. The proof evaluates $`\nabla^P R^P` on smooth fields and a section $`\sigma` of the
+image of $`P`, where $`\nabla^P \sigma = P \nabla\sigma` and $`(1 - P) \nabla\sigma = A \sigma`, and
+uses that $`[A_u, A_v]` commutes with $`P`
+({name}`CovariantDerivative.hom_apply_hom_apply_apply_eq_apply_hom_apply_hom_apply`).
 
-**The bounds.** For a field of orthogonal projections, if at `x` the curvature of `∇` satisfies
-`|R(u, v) s| ≤ K |u| |v| |s|`, the operator norm of `∇P` is at most `c₁` and
-`|D(p, q) b| ≤ c₂ |p| |q| |b|`, then on the image of `P`
+*The bounds.* For a field of orthogonal projections, if at $`x` the curvature of $`\nabla` satisfies
+$`|R(u, v) s| \le K |u| |v| |s|`, the operator norm of $`\nabla P` is at most $`c_1` and
+$`|D(p, q) b| \le c_2 |p| |q| |b|`, then on the image of $`P`
 
-`|(∇ᴾ_w Rᴾ)(u, v) a - P ((∇_w R)(u, v) a)| ≤ (2 K c₁ + 4 c₁ c₂) |w| |u| |v| |a|`
+$`|(\nabla^P_w R^P)(u, v) a - P ((\nabla_w R)(u, v) a)| \le (2 K c_1 + 4 c_1 c_2) |w| |u| |v| |a|`
 
-(`CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self`), with
-`1 - P` in place of `P` on the kernel. Summing over an orthonormal basis `(bᵢ)`, the divergence of
-the curvature of `∇ᴾ` is controlled by that of `∇`:
+({forward}`CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self`), with
+$`1 - P` in place of $`P` on the kernel. Summing over an orthonormal basis $`(b_i)`, the divergence
+of the curvature of $`\nabla^P` is controlled by that of $`\nabla`:
 
-`|∑ᵢ (∇ᴾ_{bᵢ} Rᴾ)(u, bᵢ) a| ≤ |∑ᵢ (∇_{bᵢ} R)(u, bᵢ) a| + n (2 K c₁ + 4 c₁ c₂) |u| |a|`
+$`|\sum_i (\nabla^P_{b_i} R^P)(u, b_i) a| \le |\sum_i (\nabla_{b_i} R)(u, b_i) a| + n (2 K c_1 + 4 c_1 c_2) |u| |a|`
 
-for `a` in the image or in the kernel of `P`
-(`CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_self`,
-`CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_zero`).
+for $`a` in the image or in the kernel of $`P`
+({forward}`CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_self`,
+{forward}`CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_zero`).
 
 On a symplectic four-manifold, the two components of a solution of the large-parameter
 Seiberg–Witten equations solve a coupled Ginzburg–Landau system in the projected connection of the
 spinor connection, for the splitting of the positive spinors into the canonical line and its
 complement. Taubes's gradient estimate for that system
-(`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`)
-needs the divergence of the curvature of `∇ᴾ`, applied to each component, to be `O(r)`, although
-`∇Rᴾ` itself is not bounded. Since `|R| = O(r)` while `P` and its derivatives are fixed by the
-almost Kähler geometry, the divergence bounds reduce this to the divergence of the curvature of the
-spinor connection, which the curvature equation controls
-(`CovariantDerivative.IsMetricCompatible.sum_derivCurvatureTensor_eq_two_smul_sum_hom_hom`).
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.DifferentiatedWeitzenbock")}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`)
+needs the divergence of the curvature of $`\nabla^P`, applied to each component, to be $`O(r)`,
+although $`\nabla R^P` itself is not bounded. Since $`|R| = O(r)` while $`P` and its derivatives are
+fixed by the almost Kähler geometry, the divergence bounds reduce this to the divergence of the
+curvature of the spinor connection, which the curvature equation controls
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Derivative.SelfDual")}`CovariantDerivative.IsMetricCompatible.sum_derivCurvatureTensor_eq_two_smul_sum_hom_hom`).
 
 ## Main results
 
-* `CovariantDerivative.derivCurvatureTensor_projected_of_apply_eq_self`,
-  `CovariantDerivative.derivCurvatureTensor_projected_of_apply_eq_zero`: the covariant derivative
-  of the curvature of `∇ᴾ` on the image and on the kernel of `P`.
-* `CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self`,
-  `CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_zero`: its distance
-  from the corresponding block of `∇R`.
-* `CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_self`,
-  `CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_zero`: the
+* {forward}`CovariantDerivative.derivCurvatureTensor_projected_of_apply_eq_self`,
+  {forward}`CovariantDerivative.derivCurvatureTensor_projected_of_apply_eq_zero`: the covariant
+  derivative of the curvature of $`\nabla^P` on the image and on the kernel of $`P`.
+* {forward}`CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self`,
+  {forward}`CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_zero`: its
+  distance from the corresponding block of $`\nabla R`.
+* {forward}`CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_self`,
+  {forward}`CovariantDerivative.norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_zero`: the
   divergence bounds.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Interscience,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Interscience,
   1969, Chapter VII, §3 (the equations of Gauss and Codazzi for subbundles).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
 -/
 
@@ -110,9 +117,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 include hP hPP
 
 omit hPP in
-/-- The Leibniz rule for the quadratic term `A_Y A_Z σ` of the Gauss equation, with `A = ∇P` and
-`D = ∇∇P`:
-`∇_w (A_Y A_Z σ) = (D(w, Y) + A_{∇_w Y}) A_Z σ + A_Y ((D(w, Z) + A_{∇_w Z}) σ + A_Z ∇_w σ)`. -/
+/-- The Leibniz rule for the quadratic term $`A_Y A_Z \sigma` of the Gauss equation, with
+$`A = \nabla P` and $`D = \nabla\nabla P`:
+$`\nabla_w (A_Y A_Z \sigma) = (D(w, Y) + A_{\nabla_w Y}) A_Z \sigma + A_Y ((D(w, Z) + A_{\nabla_w Z}) \sigma + A_Z \nabla_w \sigma)`.
+-/
 private theorem covariantDerivative_hom_apply_hom_apply {Y Z : Π y : M, TangentSpace I y}
     (hY : CMDiff ∞ (T% Y)) (hZ : CMDiff ∞ (T% Z)) {σ : Π y : M, V y} (hσ : CMDiff ∞ (T% σ))
     (x : M) (w : TangentSpace I x) :
@@ -142,9 +150,10 @@ private theorem covariantDerivative_hom_apply_hom_apply {Y Z : Π y : M, Tangent
     covariantDerivative_clm_apply covT (cov.hom cov) hAx (hZ.mdifferentiableAt (by simp))]
 
 /-- The covariant derivative for the projected connection of the Gauss section
-`Rᴾ(Y, Z) σ = P R(Y, Z) σ + [A_Y, A_Z] σ` of a section `σ` of the image of `P`:
-`∇ᴾ_w (Rᴾ(Y, Z) σ) = P ((∇_w P) (R(Y, Z) σ) + P ∇_w (R(Y, Z) σ) + ∇_w (A_Y A_Z σ) -`
-`  ∇_w (A_Z A_Y σ))`. -/
+$`R^P(Y, Z) \sigma = P R(Y, Z) \sigma + [A_Y, A_Z] \sigma` of a section {lean}`σ` of the image of
+{lean}`P`:
+$`\nabla^P_w (R^P(Y, Z) \sigma) = P ((\nabla_w P) (R(Y, Z) \sigma) + P \nabla_w (R(Y, Z) \sigma) + \nabla_w (A_Y A_Z \sigma) -`
+$`\nabla_w (A_Z A_Y \sigma))`. -/
 private theorem projected_curvatureOperator_projected_of_apply_eq_self
     {Y Z : Π y : M, TangentSpace I y} (hY : CMDiff ∞ (T% Y)) (hZ : CMDiff ∞ (T% Z))
     {σ : Π y : M, V y} (hσ : CMDiff ∞ (T% σ)) (hPσ : ∀ y, P y (σ y) = σ y) (x : M)
@@ -183,12 +192,12 @@ private theorem projected_curvatureOperator_projected_of_apply_eq_self
     cov.isCovariantDerivativeOnUniv.sub (hd hBCσ) (hd hCBσ), add_apply, sub_apply,
     covariantDerivative_clm_apply cov cov (hP.mdifferentiableAt (by simp)) (hd hr)]
 
-/-- **The covariant derivative of the curvature of the projected connection on the image of
-`P`.** For a smooth field of projections `P`, with `A = ∇P`, its second covariant derivative
-`D(w, u) = (∇_w (∇P))(u)` and `a` in the image of `P`,
+/-- *The covariant derivative of the curvature of the projected connection on the image of
+{lean}`P`.* For a smooth field of projections {lean}`P`, with $`A = \nabla P`, its second covariant
+derivative $`D(w, u) = (\nabla_w (\nabla P))(u)` and {lean}`a` in the image of {lean}`P`,
 
-`(∇ᴾ_w Rᴾ)(u, v) a = P ((∇_w R)(u, v) a) + A_w ((1 - P) R(u, v) a) + P (R(u, v) (A_w a)) +`
-`  P (D(w, u) (A_v a) + A_u (D(w, v) a) - D(w, v) (A_u a) - A_v (D(w, u) a))`. -/
+$`(\nabla^P_w R^P)(u, v) a = P ((\nabla_w R)(u, v) a) + A_w ((1 - P) R(u, v) a) + P (R(u, v) (A_w a)) +`
+$`P (D(w, u) (A_v a) + A_u (D(w, v) a) - D(w, v) (A_u a) - A_v (D(w, u) a))`. -/
 theorem derivCurvatureTensor_projected_of_apply_eq_self (x : M) (w u v : TangentSpace I x)
     {a : V x} (ha : P x a = a) :
     haveI := ContMDiffCovariantDerivative.projected cov hP
@@ -237,8 +246,8 @@ theorem derivCurvatureTensor_projected_of_apply_eq_self (x : M) (w u v : Tangent
   abel
 
 omit hPP in
-/-- The complementary projection `1 - P` has the same projected connection as `P`, hence the same
-covariant derivative of curvature. -/
+/-- The complementary projection $`1 - P` has the same projected connection as {lean}`P`, hence the
+same covariant derivative of curvature. -/
 private theorem derivCurvatureTensor_projected_one_sub (x : M) :
     haveI := ContMDiffCovariantDerivative.projected cov hP
     haveI := ContMDiffCovariantDerivative.projected cov (P := 1 - P)
@@ -250,12 +259,12 @@ private theorem derivCurvatureTensor_projected_one_sub (x : M) :
     (TauCeti.contMDiff_id_endomorphism.sub_section hP)
   exact derivCurvatureTensor_congr _ covT (fun σ _ y ↦ by rw [projected_one_sub]) x
 
-/-- **The covariant derivative of the curvature of the projected connection on the kernel of
-`P`.** For a smooth field of projections `P`, with `A = ∇P`, its second covariant derivative
-`D(w, u) = (∇_w (∇P))(u)` and `a` in the kernel of `P`,
+/-- *The covariant derivative of the curvature of the projected connection on the kernel of
+{lean}`P`.* For a smooth field of projections {lean}`P`, with $`A = \nabla P`, its second covariant
+derivative $`D(w, u) = (\nabla_w (\nabla P))(u)` and {lean}`a` in the kernel of {lean}`P`,
 
-`(∇ᴾ_w Rᴾ)(u, v) a = (1 - P) ((∇_w R)(u, v) a) - A_w (P R(u, v) a) - (1 - P) (R(u, v) (A_w a)) +`
-`  (1 - P) (D(w, u) (A_v a) + A_u (D(w, v) a) - D(w, v) (A_u a) - A_v (D(w, u) a))`. -/
+$`(\nabla^P_w R^P)(u, v) a = (1 - P) ((\nabla_w R)(u, v) a) - A_w (P R(u, v) a) - (1 - P) (R(u, v) (A_w a)) +`
+$`(1 - P) (D(w, u) (A_v a) + A_u (D(w, v) a) - D(w, v) (A_u a) - A_v (D(w, u) a))`. -/
 theorem derivCurvatureTensor_projected_of_apply_eq_zero (x : M) (w u v : TangentSpace I x)
     {a : V x} (ha : P x a = 0) :
     haveI := ContMDiffCovariantDerivative.projected cov hP
@@ -299,10 +308,10 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {P : Π x : M, V x →L[ℝ] V x}
 
 omit [T2Space M] [cov.ContMDiffCovariantDerivative ∞] in
-/-- The terms of the covariant derivative of the curvature of the projected connection that
-involve the second covariant derivative `D` of `P`:
-`|D(w, u) (A_v a) + A_u (D(w, v) a) - D(w, v) (A_u a) - A_v (D(w, u) a)| ≤ 4 c₁ c₂ |w| |u| |v| |a|`
-when `|A| ≤ c₁` and `|D(p, q) b| ≤ c₂ |p| |q| |b|`. -/
+/-- The terms of the covariant derivative of the curvature of the projected connection that involve
+the second covariant derivative $`D` of {lean}`P`:
+$`|D(w, u) (A_v a) + A_u (D(w, v) a) - D(w, v) (A_u a) - A_v (D(w, u) a)| \le 4 c_1 c_2 |w| |u| |v| |a|`
+when $`|A| \le c_1` and $`|D(p, q) b| \le c_2 |p| |q| |b|`. -/
 private theorem norm_hom_hom_add_sub_sub_le {x : M} {c₁ c₂ : ℝ}
     (hP₁ : ‖cov.hom cov P x‖ ≤ c₁)
     (hP₂ : ∀ p q b, ‖covT.hom (cov.hom cov) (cov.hom cov P) x p q b‖ ≤ c₂ * ‖p‖ * ‖q‖ * ‖b‖)
@@ -350,12 +359,14 @@ variable (hP : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
   (hP₂ : ∀ p q b, ‖covT.hom (cov.hom cov) (cov.hom cov P) x p q b‖ ≤ c₂ * ‖p‖ * ‖q‖ * ‖b‖)
 include hP hPP hPadj hR hP₁ hP₂
 
-/-- **The derivative of the curvature of the projected connection on the image of `P`.** Let `P`
-be a smooth field of projections, self-adjoint at `x`. If at `x` the curvature of `∇` satisfies
-`|R(u, v) s| ≤ K |u| |v| |s|`, the operator norm of `∇P` is at most `c₁` and its second covariant
-derivative satisfies `|D(p, q) b| ≤ c₂ |p| |q| |b|`, then for `a` in the image of `P`,
+/-- *The derivative of the curvature of the projected connection on the image of {lean}`P`.* Let
+{lean}`P` be a smooth field of projections, self-adjoint at {lean}`x`. If at {lean}`x` the curvature
+of $`\nabla` satisfies $`|R(u, v) s| \le K |u| |v| |s|`, the operator norm of $`\nabla P` is at most
+{lean}`c₁` and its second covariant derivative satisfies $`|D(p, q) b| \le c_2 |p| |q| |b|`, then
+for {lean}`a` in the image of {lean}`P`,
 
-`|(∇ᴾ_w Rᴾ)(u, v) a - P ((∇_w R)(u, v) a)| ≤ (2 K c₁ + 4 c₁ c₂) |w| |u| |v| |a|`. -/
+$`|(\nabla^P_w R^P)(u, v) a - P ((\nabla_w R)(u, v) a)| \le (2 K c_1 + 4 c_1 c_2) |w| |u| |v| |a|`.
+-/
 theorem norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self (w u v : TangentSpace I x)
     {a : V x} (ha : P x a = a) :
     haveI := ContMDiffCovariantDerivative.projected cov hP
@@ -394,11 +405,13 @@ theorem norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self (w u v : Tan
       (norm_add₃_le).trans (add_le_add_three h₁ h₂ h₃)
     _ = (2 * K * c₁ + 4 * c₁ * c₂) * ‖w‖ * ‖u‖ * ‖v‖ * ‖a‖ := by ring
 
-/-- **The derivative of the curvature of the projected connection on the kernel of `P`.** Under
-the hypotheses of `CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self`,
-for `a` in the kernel of `P`,
+/-- *The derivative of the curvature of the projected connection on the kernel of {lean}`P`.* Under
+the hypotheses of
+{name}`CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self`, for
+{lean}`a` in the kernel of {lean}`P`,
 
-`|(∇ᴾ_w Rᴾ)(u, v) a - (1 - P) ((∇_w R)(u, v) a)| ≤ (2 K c₁ + 4 c₁ c₂) |w| |u| |v| |a|`. -/
+$`|(\nabla^P_w R^P)(u, v) a - (1 - P) ((\nabla_w R)(u, v) a)| \le (2 K c_1 + 4 c_1 c_2) |w| |u| |v| |a|`.
+-/
 theorem norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_zero (w u v : TangentSpace I x)
     {a : V x} (ha : P x a = 0) :
     haveI := ContMDiffCovariantDerivative.projected cov hP
@@ -419,13 +432,14 @@ theorem norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_zero (w u v : Tan
   rw [derivCurvatureTensor_projected_one_sub cov covT hP x] at h
   simpa using h
 
-/-- **The divergence of the curvature of the projected connection on the image of `P`.** Under
-the hypotheses of `CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self`,
-for an orthonormal basis `(bᵢ)` of `T_x M`, a vector `u` and `a` in the image of `P`,
+/-- *The divergence of the curvature of the projected connection on the image of {lean}`P`.* Under
+the hypotheses of
+{name}`CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self`, for an
+orthonormal basis $`(b_i)` of $`T_x M`, a vector {lean}`u` and {lean}`a` in the image of {lean}`P`,
 
-`|∑ᵢ (∇ᴾ_{bᵢ} Rᴾ)(u, bᵢ) a| ≤ |∑ᵢ (∇_{bᵢ} R)(u, bᵢ) a| + n (2 K c₁ + 4 c₁ c₂) |u| |a|`,
+$`|\sum_i (\nabla^P_{b_i} R^P)(u, b_i) a| \le |\sum_i (\nabla_{b_i} R)(u, b_i) a| + n (2 K c_1 + 4 c_1 c_2) |u| |a|`,
 
-where `n` is the size of the basis. -/
+where $`n` is the size of the basis. -/
 theorem norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_self {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) (u : TangentSpace I x) {a : V x}
     (ha : P x a = a) :
@@ -442,13 +456,14 @@ theorem norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_self {ι : Type*}
     (C := (2 * K * c₁ + 4 * c₁ * c₂) * ‖u‖ * ‖a‖) hPs.norm_apply_le fun i _ ↦ h i).trans_eq
     (by rw [Finset.card_univ]; ring)
 
-/-- **The divergence of the curvature of the projected connection on the kernel of `P`.** Under
-the hypotheses of `CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self`,
-for an orthonormal basis `(bᵢ)` of `T_x M`, a vector `u` and `a` in the kernel of `P`,
+/-- *The divergence of the curvature of the projected connection on the kernel of {lean}`P`.* Under
+the hypotheses of
+{name}`CovariantDerivative.norm_derivCurvatureTensor_projected_sub_le_of_apply_eq_self`, for an
+orthonormal basis $`(b_i)` of $`T_x M`, a vector {lean}`u` and {lean}`a` in the kernel of {lean}`P`,
 
-`|∑ᵢ (∇ᴾ_{bᵢ} Rᴾ)(u, bᵢ) a| ≤ |∑ᵢ (∇_{bᵢ} R)(u, bᵢ) a| + n (2 K c₁ + 4 c₁ c₂) |u| |a|`,
+$`|\sum_i (\nabla^P_{b_i} R^P)(u, b_i) a| \le |\sum_i (\nabla_{b_i} R)(u, b_i) a| + n (2 K c_1 + 4 c_1 c_2) |u| |a|`,
 
-where `n` is the size of the basis. -/
+where $`n` is the size of the basis. -/
 theorem norm_sum_derivCurvatureTensor_projected_le_of_apply_eq_zero {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) (u : TangentSpace I x) {a : V x}
     (ha : P x a = 0) :

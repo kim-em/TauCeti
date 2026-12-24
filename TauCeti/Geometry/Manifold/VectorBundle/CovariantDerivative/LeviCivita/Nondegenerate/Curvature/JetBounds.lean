@@ -15,17 +15,20 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Chr
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.JetBounds
 import TauCeti.Topology.Algebra.Module.BilinearForm
 
+set_option doc.verso true
+
 /-!
 # Curvature derivative bounds in coordinates
 
-Metric derivatives through order `q + 2` and a positive ellipticity constant bound the
-coordinate derivatives through order `q` of the actual Levi-Civita curvature tensor.
+Metric derivatives through order $`q + 2` and a positive ellipticity constant bound the
+coordinate derivatives through order $`q` of the actual Levi-Civita curvature tensor.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 3–4.
-* The Ricci-flow coordinate estimates in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 3–4.
+* The Ricci-flow coordinate estimates in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -179,7 +182,7 @@ private theorem IsLeviCivitaConnection.chart_curvatureTensor_eq
   rfl
 
 /-- A positive ellipticity constant and bounds on the chart metric jets through order
-`q + 2` bound every derivative through order `q` of the Levi-Civita curvature tensor
+$`q + 2` bound every derivative through order {lean}`q` of the Levi-Civita curvature tensor
 read in that chart. The constant is uniform in the metric, chart and evaluation point. -/
 theorem exists_norm_iteratedFDeriv_leviCivita_curvatureTensor_le
     (q : ℕ) {a A : ℝ} (ha : 0 < a) :

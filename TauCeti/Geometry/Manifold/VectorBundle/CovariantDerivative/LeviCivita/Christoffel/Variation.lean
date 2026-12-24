@@ -9,49 +9,55 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variation of the Christoffel symbols of a family of metrics
 
-Let `g : ℝ → E → E →L[ℝ] E →L[ℝ] ℝ` be a one-parameter family of fields of bilinear forms on a
-finite-dimensional real normed space `E`, as a family of metrics `g_t` reads in a chart, and let
-`h = ∂ₜ g` be its parameter derivative at `t`. No positivity is assumed. This file computes the
-parameter derivative of the Christoffel symbols of `g_t`.
+Let $`g`, a map sending each $`t \in \mathbb{R}` and each point of $`E` to a continuous real
+bilinear form on $`E`, be a one-parameter family of fields of bilinear forms on a finite-dimensional
+real normed space $`E`, as a family of metrics $`g_t` reads in a chart, and let $`h = \partial_t g`
+be its parameter derivative at $`t`. No positivity is assumed. This file computes the parameter
+derivative of the Christoffel symbols of $`g_t`.
 
-For the Christoffel symbols of the first kind the variation is linear: `∂ₜ Γ₁(g) = Γ₁(h)`. This
-is where the joint `C²` regularity of `(t, x) ↦ g_t(x)` is used, to commute the parameter
-derivative with the spatial derivative of the metric. Raising the index with the nondegenerate
-metric `g_t(x)` then gives, for `Γ` the Christoffel symbols of the second kind of `g_t`,
+For the Christoffel symbols of the first kind the variation is linear:
+$`\partial_t \Gamma_1(g) = \Gamma_1(h)`. This is where the joint $`C^2` regularity of
+$`(t, x) \mapsto g_t(x)` is used, to commute the parameter derivative with the spatial derivative of
+the metric. Raising the index with the nondegenerate metric $`g_t(x)` then gives, for $`\Gamma` the
+Christoffel symbols of the second kind of $`g_t`,
 
-`g(∂ₜΓ(u, v), w) = Γ₁(h)(u, v)(w) - h(Γ(u, v), w)`.
+$`g(\partial_t\Gamma(u, v), w) = \Gamma_1(h)(u, v)(w) - h(\Gamma(u, v), w)`.
 
-When `g` is symmetric, this is the coordinate form of the variation formula for the Levi-Civita
-connection: writing `(∇_u h)(v, w) = Dh(u)(v, w) - h(Γ(u, v), w) - h(v, Γ(u, w))` for the
-covariant derivative of `h` in linear coordinates,
+When $`g` is symmetric, this is the coordinate form of the variation formula for the Levi-Civita
+connection: writing $`(\nabla_u h)(v, w) = Dh(u)(v, w) - h(\Gamma(u, v), w) - h(v, \Gamma(u, w))`
+for the covariant derivative of $`h` in linear coordinates,
 
-`2 g(∂ₜΓ(u, v), w) = (∇_u h)(v, w) + (∇_v h)(u, w) - (∇_w h)(u, v)`.
+$`2 g(\partial_t\Gamma(u, v), w) = (\nabla_u h)(v, w) + (\nabla_v h)(u, w) - (\nabla_w h)(u, v)`.
 
-For vector fields independent of `t`, the parameter derivative of `∇_X Y = DY(X) + Γ(X, Y)` is
-`∂ₜΓ(X, Y)`, so this is the identity `2 g((∂ₜ∇)_X Y, Z) = (∇_X h)(Y, Z) + (∇_Y h)(X, Z) -
-(∇_Z h)(X, Y)` read in a chart.
+For vector fields independent of $`t`, the parameter derivative of
+$`\nabla_X Y = DY(X) + \Gamma(X, Y)` is $`\partial_t\Gamma(X, Y)`, so this is the identity
+$`2 g((\partial_t\nabla)_X Y, Z) = (\nabla_X h)(Y, Z) + (\nabla_Y h)(X, Z) - (\nabla_Z h)(X, Y)`
+read in a chart.
 
 ## Main results
 
-* `TauCeti.Manifold.hasDerivAt_christoffelFirstKind_family`: the variation of the Christoffel
-  symbols of the first kind is the Christoffel symbols of the first kind of `h`.
-* `TauCeti.Manifold.hasDerivAt_christoffelSecondKind_family`: the variation of the Christoffel
-  symbols of the second kind at a point where the metric is nondegenerate.
-* `TauCeti.Manifold.two_mul_apply_deriv_christoffelSecondKind_family`: the variation formula in
-  terms of the covariant derivative of `h`.
+* {forward}`TauCeti.Manifold.hasDerivAt_christoffelFirstKind_family`: the variation of the
+  Christoffel symbols of the first kind is the Christoffel symbols of the first kind of $`h`.
+* {forward}`TauCeti.Manifold.hasDerivAt_christoffelSecondKind_family`: the variation of the
+  Christoffel symbols of the second kind at a point where the metric is nondegenerate.
+* {forward}`TauCeti.Manifold.two_mul_apply_deriv_christoffelSecondKind_family`: the variation
+  formula in terms of the covariant derivative of $`h`.
 
-The commutation of the parameter and spatial derivatives is `hasDerivAt_spatialFDeriv`, a
+The commutation of the parameter and spatial derivatives is {name}`hasDerivAt_spatialFDeriv`, a
 consequence of the symmetry of second derivatives.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.K, Theorem 1.174: the first
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.K, Theorem 1.174: the first
   variation of the Levi-Civita connection.
-* B. Chow and D. Knopf, *The Ricci Flow: An Introduction*, AMS (2004), Chapter 3, Lemma 3.2: the
+* B. Chow and D. Knopf, _The Ricci Flow: An Introduction_, AMS (2004), Chapter 3, Lemma 3.2: the
   variation of the Christoffel symbols in index notation.
 -/
 
@@ -67,10 +73,10 @@ namespace TauCeti.Manifold
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : ℝ → E → E →L[ℝ] E →L[ℝ] ℝ} {t : ℝ} {x : E}
 
-/-- **The variation of the Christoffel symbols of the first kind.** For a jointly `C²` family of
-fields of bilinear forms `g_t`, the parameter derivative of the Christoffel symbols of the first
-kind of `g_t` is the Christoffel symbols of the first kind of the parameter derivative
-`h = ∂ₜ g`. -/
+/-- *The variation of the Christoffel symbols of the first kind.* For a jointly $`C^2` family of
+fields of bilinear forms $`g_t`, the parameter derivative of the Christoffel symbols of the first
+kind of $`g_t` is the Christoffel symbols of the first kind of the parameter derivative
+$`h = \partial_t g`. -/
 theorem hasDerivAt_christoffelFirstKind_family (hg : ContDiffAt ℝ 2 (Function.uncurry g) (t, x))
     (u v : E) :
     HasDerivAt (fun s ↦ christoffelFirstKind (g s) x u v)
@@ -121,11 +127,11 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The variation of the Christoffel symbols of the second kind.** For a jointly `C²` family of
-fields of bilinear forms `g_t` with `g_t(x)` nondegenerate, the parameter derivative of the
-Christoffel symbols `Γ` of `g_t` at `x` is obtained by raising the index of
-`Γ₁(h)(u, v) - h(Γ(u, v), ·)`, where `h = ∂ₜ g` and `Γ₁` denotes the Christoffel symbols of the
-first kind. -/
+/-- *The variation of the Christoffel symbols of the second kind.* For a jointly $`C^2` family of
+fields of bilinear forms $`g_t` with $`g_t(x)` nondegenerate, the parameter derivative of the
+Christoffel symbols $`\Gamma` of $`g_t` at {lean}`x` is obtained by raising the index of
+$`\Gamma_1(h)(u, v) - h(\Gamma(u, v), \cdot)`, where $`h = \partial_t g` and $`\Gamma_1` denotes the
+Christoffel symbols of the first kind. -/
 theorem hasDerivAt_christoffelSecondKind_family
     (hg : ContDiffAt ℝ 2 (Function.uncurry g) (t, x))
     (hnd : (g t x).toBilinForm.Nondegenerate) (u v : E) :
@@ -151,12 +157,13 @@ theorem hasDerivAt_christoffelSecondKind_family
   rw [hgd, ← eq_sub_of_add_eq' heq]
   exact hinv.inverse_apply_self _
 
-/-- **The variation formula for the Christoffel symbols.** Let `g_t` be a jointly `C²` family of
-symmetric bilinear forms with `g_t(x)` nondegenerate, let `h = ∂ₜ g`, and let `Γ` be the
-Christoffel symbols of `g_t`. Writing `(∇_u h)(v, w) = Dh(u)(v, w) - h(Γ(u, v), w) -
-h(v, Γ(u, w))` for the covariant derivative of `h` in linear coordinates,
+/-- *The variation formula for the Christoffel symbols.* Let $`g_t` be a jointly $`C^2` family of
+symmetric bilinear forms with $`g_t(x)` nondegenerate, let $`h = \partial_t g`, and let $`\Gamma` be
+the Christoffel symbols of $`g_t`. Writing
+$`(\nabla_u h)(v, w) = Dh(u)(v, w) - h(\Gamma(u, v), w) - h(v, \Gamma(u, w))` for the covariant
+derivative of $`h` in linear coordinates,
 
-`2 g(∂ₜΓ(u, v), w) = (∇_u h)(v, w) + (∇_v h)(u, w) - (∇_w h)(u, v)`.
+$`2 g(\partial_t\Gamma(u, v), w) = (\nabla_u h)(v, w) + (\nabla_v h)(u, w) - (\nabla_w h)(u, v)`.
 
 This is the first variation formula for the Levi-Civita connection read in a chart. -/
 theorem two_mul_apply_deriv_christoffelSecondKind_family

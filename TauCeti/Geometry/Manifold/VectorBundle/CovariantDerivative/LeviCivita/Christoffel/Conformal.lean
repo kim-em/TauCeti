@@ -11,15 +11,17 @@ import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Christoffel symbols under conformal rescaling
 
-Rescaling an invertible metric by a nonvanishing scalar function adds an explicit correction
-to its Christoffel map. For a metric `g y = f y • innerSL ℝ` on a real Hilbert space, this
-correction is expressed using the differential
-and gradient of `f`. This gives a reusable coordinate formula for conformally flat models,
-including the round sphere in stereographic coordinates. The factor need only be nonzero at
-the point of computation; negative factors are allowed as well.
+Rescaling an invertible metric by a nonvanishing scalar function adds an explicit correction to its
+Christoffel map. For a metric $`g(y) = f(y) \cdot \operatorname{innerSL}(\mathbb{R})` on a real
+Hilbert space, this correction is expressed using the differential and gradient of $`f`. This gives
+a reusable coordinate formula for conformally flat models, including the round sphere in
+stereographic coordinates. The factor need only be nonzero at the point of computation; negative
+factors are allowed as well.
 
 ## Formalization source
 
@@ -28,7 +30,7 @@ formalization under the Apache 2.0 license. The port is by Riccardo Brasca.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 5.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 5.
 -/
 
 public noncomputable section

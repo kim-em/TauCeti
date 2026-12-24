@@ -8,35 +8,39 @@ module
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Riemann
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pointwise `(0, 4)` curvature tensor
+# The pointwise $`(0, 4)` curvature tensor
 
-Pairing the `(1, 3)` curvature tensor with the fibre inner product via
-`r ![u, v, z, w] = ⟪R(u, v)w, z⟫` defines `CovariantDerivative.curvatureFourTensor cov x`.
-Raising the lowered index recovers the tangent curvature operator. The Ricci and scalar
-contractions match `CovariantDerivative.ricciTensor` and `CovariantDerivative.scalarCurvature`.
-Metric compatibility and vanishing torsion give the algebraic curvature symmetries.
+Pairing the $`(1, 3)` curvature tensor with the fibre inner product via
+$`r(u, v, z, w) = \langle R(u, v)w, z \rangle` defines
+{forward}`CovariantDerivative.curvatureFourTensor` applied to $`cov` and $`x`. Raising the lowered
+index recovers the tangent curvature operator. The Ricci and scalar contractions match
+{name}`CovariantDerivative.ricciTensor` and {name}`CovariantDerivative.scalarCurvature`. Metric
+compatibility and vanishing torsion give the algebraic curvature symmetries.
 
 ## Main definitions & statements
 
-* `CovariantDerivative.curvatureFourTensor`
-* `CovariantDerivative.curvatureFourTensor_eq_riemannCurvatureTensor`
-* `CovariantDerivative.curvatureFourTensor_apply`
-* `CovariantDerivative.raisedCurvature_curvatureFourTensor`
-* `CovariantDerivative.curvatureFourTensor_antisymm_first`
-* `CovariantDerivative.ricci_curvatureFourTensor`
-* `CovariantDerivative.scalar_curvatureFourTensor`
-* `CovariantDerivative.curvatureFourTensor_eq_smul_constantCurvature`
-* `CovariantDerivative.IsMetricCompatible.curvatureFourTensor_antisymm_last`
-* `CovariantDerivative.IsMetricCompatible.isAlgebraicCurvature_curvatureFourTensor`
-* `CovariantDerivative.IsMetricCompatible.algebraicCurvature`
-* `CovariantDerivative.IsMetricCompatible.coe_algebraicCurvature`
-* `CovariantDerivative.curvatureFourTensor_leviCivitaConnection_mem_algebraicCurvatureSubmodule`
+* {forward}`CovariantDerivative.curvatureFourTensor`
+* {forward}`CovariantDerivative.curvatureFourTensor_eq_riemannCurvatureTensor`
+* {forward}`CovariantDerivative.curvatureFourTensor_apply`
+* {forward}`CovariantDerivative.raisedCurvature_curvatureFourTensor`
+* {forward}`CovariantDerivative.curvatureFourTensor_antisymm_first`
+* {forward}`CovariantDerivative.ricci_curvatureFourTensor`
+* {forward}`CovariantDerivative.scalar_curvatureFourTensor`
+* {forward}`CovariantDerivative.curvatureFourTensor_eq_smul_constantCurvature`
+* {forward}`CovariantDerivative.IsMetricCompatible.curvatureFourTensor_antisymm_last`
+* {forward}`CovariantDerivative.IsMetricCompatible.isAlgebraicCurvature_curvatureFourTensor`
+* {forward}`CovariantDerivative.IsMetricCompatible.algebraicCurvature`
+* {forward}`CovariantDerivative.IsMetricCompatible.coe_algebraicCurvature`
+* {forward}`CovariantDerivative.curvatureFourTensor_leviCivitaConnection_mem_algebraicCurvatureSubmodule`
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer (2018), Chapters 7–8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer (2018), Chapters 7–8.
 -/
 
 public section
@@ -57,25 +61,27 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- The pointwise `(0, 4)` curvature tensor `r ![u, v, z, w] = ⟪R(u, v)w, z⟫`. -/
+/-- The pointwise $`(0, 4)` curvature tensor $`r(u, v, z, w) = \langle R(u, v)w, z \rangle`. -/
 def curvatureFourTensor (x : M) : FourTensor (TangentSpace I x) :=
   ofLinearMap₄ <| LinearMap.mk₂ ℝ (fun u v ↦ (cov.riemannCurvatureTensor x u v).flip)
     (fun _ _ _ ↦ by ext; simp) (fun _ _ _ ↦ by ext; simp)
     (fun _ _ _ ↦ by ext; simp) (fun _ _ _ ↦ by ext; simp)
 
-/-- `curvatureFourTensor` agrees with `riemannCurvatureTensor` with the last two slots swapped. -/
+/-- {name}`curvatureFourTensor` agrees with {name}`riemannCurvatureTensor` with the last two slots
+swapped. -/
 theorem curvatureFourTensor_eq_riemannCurvatureTensor (x : M) (u v z w : TangentSpace I x) :
     cov.curvatureFourTensor x ![u, v, z, w] = cov.riemannCurvatureTensor x u v w z := by
   simp [curvatureFourTensor]
 
-/-- Evaluation of `curvatureFourTensor` on `![u, v, z, w]`. -/
+/-- Evaluation of {name}`curvatureFourTensor` on {lean}`![u, v, z, w]`. -/
 @[simp]
 theorem curvatureFourTensor_apply (x : M) (u v z w : TangentSpace I x) :
     cov.curvatureFourTensor x ![u, v, z, w] = inner ℝ (cov.curvatureTensor x u v w) z := by
   rw [cov.curvatureFourTensor_eq_riemannCurvatureTensor, cov.riemannCurvatureTensor_apply]
 
 variable {cov} in
-/-- Raising the lowered index of `curvatureFourTensor` recovers the tangent curvature operator. -/
+/-- Raising the lowered index of {name}`curvatureFourTensor` recovers the tangent curvature
+operator. -/
 @[simp] theorem raisedCurvature_curvatureFourTensor (x : M) (a b : TangentSpace I x) :
     (cov.curvatureFourTensor x).raisedCurvature a b = cov.curvatureTensor x a b := by
   ext w
@@ -83,13 +89,13 @@ variable {cov} in
   intro z
   rw [FourTensor.inner_raisedCurvature_left, cov.curvatureFourTensor_apply]
 
-/-- `curvatureFourTensor` is antisymmetric in its first pair of arguments. -/
+/-- {name}`curvatureFourTensor` is antisymmetric in its first pair of arguments. -/
 theorem curvatureFourTensor_antisymm_first (x : M) (u v z w : TangentSpace I x) :
     cov.curvatureFourTensor x ![u, v, z, w] = -cov.curvatureFourTensor x ![v, u, z, w] := by
   simpa only [cov.curvatureFourTensor_eq_riemannCurvatureTensor] using
     cov.riemannCurvatureTensor_antisymm_first x u v w z
 
-/-- The Ricci contraction of `curvatureFourTensor` is `ricciTensor`. -/
+/-- The Ricci contraction of {name}`curvatureFourTensor` is {name}`ricciTensor`. -/
 @[simp]
 theorem ricci_curvatureFourTensor (x : M) :
     ricci (cov.curvatureFourTensor x) = cov.ricciTensor x := by
@@ -97,7 +103,7 @@ theorem ricci_curvatureFourTensor (x : M) :
   rw [ricci_apply_orthonormalBasis b, cov.ricciTensor_eq_sum_riemannCurvatureTensor x b]
   simp [cov.curvatureFourTensor_eq_riemannCurvatureTensor]
 
-/-- The scalar contraction of `curvatureFourTensor` is `scalarCurvature`. -/
+/-- The scalar contraction of {name}`curvatureFourTensor` is {name}`scalarCurvature`. -/
 @[simp]
 theorem scalar_curvatureFourTensor (x : M) :
     scalar (cov.curvatureFourTensor x) = cov.scalarCurvature x := by
@@ -105,9 +111,9 @@ theorem scalar_curvatureFourTensor (x : M) :
   rw [scalar_apply_orthonormalBasis b, cov.scalarCurvature_eq_sum_riemannCurvatureTensor x b]
   simp [cov.curvatureFourTensor_eq_riemannCurvatureTensor]
 
-/-- If the curvature of `cov` at `x` has the constant-curvature form
-`R(w, u)v = κ (⟪u, v⟫ w - ⟪w, v⟫ u)`, its curvature four-tensor is `κ` times the
-constant-curvature tensor. -/
+/-- If the curvature of {lean}`cov` at {lean}`x` has the constant-curvature form
+$`R(w, u)v = \kappa (\langle u, v \rangle w - \langle w, v \rangle u)`, its curvature four-tensor is
+{lean}`κ` times the constant-curvature tensor. -/
 theorem curvatureFourTensor_eq_smul_constantCurvature (x : M) {κ : ℝ}
     (h : ∀ w u v : TangentSpace I x,
       cov.curvatureTensor x w u v = κ • (⟪u, v⟫_ℝ • w - ⟪w, v⟫_ℝ • u)) :
@@ -120,8 +126,8 @@ section MetricCompatible
 
 variable [IsContMDiffRiemannianBundle I 2 E (fun x : M ↦ TangentSpace I x)]
 
-/-- For a metric-compatible connection, `curvatureFourTensor` is antisymmetric in its last pair
-of arguments. -/
+/-- For a metric-compatible connection, {name}`curvatureFourTensor` is antisymmetric in its last
+pair of arguments. -/
 theorem IsMetricCompatible.curvatureFourTensor_antisymm_last
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (x : M) (u v z w : TangentSpace I x) :
@@ -129,7 +135,7 @@ theorem IsMetricCompatible.curvatureFourTensor_antisymm_last
   simpa only [cov.curvatureFourTensor_eq_riemannCurvatureTensor] using
     hcov.riemannCurvatureTensor_antisymm_last cov x u v w z
 
-/-- For a metric-compatible torsion-free connection, `curvatureFourTensor x` satisfies the
+/-- For a metric-compatible torsion-free connection, {lean}`cov.curvatureFourTensor x` satisfies the
 algebraic curvature symmetries. -/
 theorem IsMetricCompatible.isAlgebraicCurvature_curvatureFourTensor
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
@@ -148,14 +154,15 @@ theorem IsMetricCompatible.isAlgebraicCurvature_curvatureFourTensor
       hcov.riemannCurvatureTensor_antisymm_last cov x v z w u,
       hcov.riemannCurvatureTensor_antisymm_last cov x z u w v]
 
-/-- `curvatureFourTensor x` bundled in `algebraicCurvatureSubmodule (TangentSpace I x)`. -/
+/-- {lean}`cov.curvatureFourTensor x` bundled in
+{lean}`algebraicCurvatureSubmodule (TangentSpace I x)`. -/
 def IsMetricCompatible.algebraicCurvature
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (ht : cov.torsion = 0) (x : M) : algebraicCurvatureSubmodule (TangentSpace I x) :=
   ⟨cov.curvatureFourTensor x, mem_algebraicCurvatureSubmodule.2
     (hcov.isAlgebraicCurvature_curvatureFourTensor cov ht x)⟩
 
-/-- Coercion of `IsMetricCompatible.algebraicCurvature` to `FourTensor`. -/
+/-- Coercion of {name}`IsMetricCompatible.algebraicCurvature` to {name}`FourTensor`. -/
 @[simp]
 theorem IsMetricCompatible.coe_algebraicCurvature
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)

@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Topology.VectorBundle.Core.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Point-indexed coordinate cores of `C^n` vector bundles
+# Point-indexed coordinate cores of $`C^n` vector bundles
 
-A vector bundle `E` with model fibre `F` determines the core `TauCeti.pointIndexedCore 𝕜 F E`,
-whose chart at a base point `b` is the preferred trivialization of `E` at `b`, and whose
-reconstructed total space is homeomorphic to that of `E` by
-`TauCeti.pointIndexedCoreHomeomorph`. This file shows that the passage to coordinate data also
+A vector bundle $`E` over $`\Bbbk` with model fibre $`F` determines the core
+{name}`TauCeti.pointIndexedCore` (applied to $`\Bbbk`, $`F` and $`E`), whose chart at a base point
+$`b` is the preferred trivialization of $`E` at $`b`, and whose
+reconstructed total space is homeomorphic to that of $`E` by
+{name}`TauCeti.pointIndexedCoreHomeomorph`. This file shows that the passage to coordinate data also
 preserves smoothness:
 
-* the transitions of the core are the coordinate changes of `E` between preferred
-  trivializations, so the core of a `C^n` vector bundle is a `C^n` core
-  (`TauCeti.isContMDiff_pointIndexedCore`);
+* the transitions of the core are the coordinate changes of $`E` between preferred
+  trivializations, so the core of a $`C^n` vector bundle is a $`C^n` core
+  ({forward}`TauCeti.isContMDiff_pointIndexedCore`);
 * in the preferred charts at every point the reconstruction homeomorphism reads as the identity
-  of `F`, so it is a `C^n` diffeomorphism of total spaces over the identity of the base
-  (`TauCeti.pointIndexedCoreDiffeomorph`), for every regularity and with no smoothness
-  assumption on `E`.
+  of $`F`, so it is a $`C^n` diffeomorphism of total spaces over the identity of the base
+  ({forward}`TauCeti.pointIndexedCoreDiffeomorph`), for every regularity and with no smoothness
+  assumption on $`E`.
 
-Over `ℂ` with `n = ∞`, the coordinate core of a holomorphic vector bundle is a holomorphic core,
-and it reconstructs the bundle up to a biholomorphism of total spaces.
+Over $`\mathbb{C}` with $`n = \infty`, the coordinate core of a holomorphic vector bundle is a
+holomorphic core, and it reconstructs the bundle up to a biholomorphism of total spaces.
 -/
 
 public section
@@ -44,9 +48,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ x, TopologicalSpace (E x)] [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
 
-/-- **The coordinate core of a `C^n` vector bundle is `C^n`.** Its transitions are the coordinate
-changes of `E` between preferred trivializations. Over `ℂ` with `n = ∞`, the coordinate core of a
-holomorphic vector bundle is a holomorphic core. -/
+/-- *The coordinate core of a $`C^n` vector bundle is $`C^n`.* Its transitions are the coordinate
+changes of {lean}`E` between preferred trivializations. Over $`\mathbb{C}` with $`n = \infty`, the
+coordinate core of a holomorphic vector bundle is a holomorphic core. -/
 instance isContMDiff_pointIndexedCore [ContMDiffVectorBundle n F E IB] :
     (pointIndexedCore 𝕜 F E).IsContMDiff IB n where
   contMDiffOn_coordChange b c := by
@@ -55,7 +59,7 @@ instance isContMDiff_pointIndexedCore [ContMDiffVectorBundle n F E IB] :
     exact (contMDiffOn_coordChangeL (IB := IB) (trivializationAt F E b)
       (trivializationAt F E c)).congr fun x _ ↦ pointIndexedCore_coordChange 𝕜 F E b c x
 
-/-- The reconstruction of a point-indexed core is `C^n` on total spaces: in the preferred charts at
+/-- The reconstruction of a point-indexed core is $`C^n` on total spaces: in the preferred charts at
 every point it reads as the identity of the model fibre. -/
 theorem contMDiff_pointIndexedCoreHomeomorph :
     ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n (pointIndexedCoreHomeomorph 𝕜 F E) := by
@@ -67,7 +71,7 @@ theorem contMDiff_pointIndexedCoreHomeomorph :
   rw [pointIndexedCoreHomeomorph_apply] at h
   rw [pointIndexedCore_trivializationAt, ContinuousLinearMap.id_apply, ← h]
 
-/-- The inverse of the reconstruction of a point-indexed core is `C^n` on total spaces: in the
+/-- The inverse of the reconstruction of a point-indexed core is $`C^n` on total spaces: in the
 preferred charts at every point it reads as the identity of the model fibre. -/
 theorem contMDiff_pointIndexedCoreHomeomorph_symm :
     ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n (pointIndexedCoreHomeomorph 𝕜 F E).symm := by
@@ -82,18 +86,19 @@ theorem contMDiff_pointIndexedCoreHomeomorph_symm :
   rw [pointIndexedCore_trivializationAt, ContinuousLinearMap.id_apply, h]
 
 variable (IB n F E) in
-/-- **The coordinate core reconstructs the bundle up to a `C^n` diffeomorphism.** The
-reconstruction homeomorphism `TauCeti.pointIndexedCoreHomeomorph` of a point-indexed core is a
-`C^n` diffeomorphism of total spaces over the identity of the base, given on each fibre by
-`TauCeti.pointIndexedCoreFiberEquiv`. Over `ℂ` with `n = ∞` it is a biholomorphism. -/
+/-- *The coordinate core reconstructs the bundle up to a $`C^n` diffeomorphism.* The reconstruction
+homeomorphism {name}`TauCeti.pointIndexedCoreHomeomorph` of a point-indexed core is a $`C^n`
+diffeomorphism of total spaces over the identity of the base, given on each fibre by
+{name}`TauCeti.pointIndexedCoreFiberEquiv`. Over $`\mathbb{C}` with $`n = \infty` it is a
+biholomorphism. -/
 noncomputable def pointIndexedCoreDiffeomorph :
     (pointIndexedCore 𝕜 F E).TotalSpace ≃ₘ^n⟮IB.prod 𝓘(𝕜, F), IB.prod 𝓘(𝕜, F)⟯ TotalSpace F E where
   toEquiv := (pointIndexedCoreHomeomorph 𝕜 F E).toEquiv
   contMDiff_toFun := contMDiff_pointIndexedCoreHomeomorph
   contMDiff_invFun := contMDiff_pointIndexedCoreHomeomorph_symm
 
-/-- The underlying homeomorphism of `TauCeti.pointIndexedCoreDiffeomorph` is
-`TauCeti.pointIndexedCoreHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`TauCeti.pointIndexedCoreDiffeomorph` is
+{name}`TauCeti.pointIndexedCoreHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_pointIndexedCoreDiffeomorph :
     (pointIndexedCoreDiffeomorph IB n F E).toHomeomorph = pointIndexedCoreHomeomorph 𝕜 F E :=

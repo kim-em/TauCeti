@@ -10,11 +10,14 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Adjoint.Difference
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 
+set_option doc.verso true
+
 /-!
 # The formal adjoint of the Cauchy–Riemann operator on functions
 
-For the flat connection on a trivial bundle, the formal adjoint of `∂bar` is the formal adjoint
-of the connection on `(0,1)`-forms. Its formula has no correction from a difference of connections.
+For the flat connection on a trivial bundle, the formal adjoint of $`\bar{\partial}` is the formal
+adjoint of the connection on $`(0,1)`-forms. Its formula has no correction from a difference of
+connections.
 -/
 
 public section
@@ -28,7 +31,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The Cauchy–Riemann operator on functions is the `(0,1)`-part of the flat connection, so
+/-- The Cauchy–Riemann operator on functions is the $`(0,1)`-part of the flat connection, so
 its zeroth-order difference from that operator vanishes. -/
 theorem dbarFunction_difference_trivial_eq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [FiniteDimensional ℝ F]
@@ -56,8 +59,9 @@ variable [FiniteDimensional ℝ E]
 -- The real inner product on `F` is the one induced by its Hermitian inner product.
 attribute [local instance] InnerProductSpace.complexToReal
 
-/-- With the flat connection on a trivial bundle with Hermitian fibre `F`, the formal adjoint of
-`∂bar` equals the negative metric trace of the induced covariant derivative of the one-form. -/
+/-- With the flat connection on a trivial bundle with Hermitian fibre {lean}`F`, the formal adjoint
+of $`\bar{\partial}` equals the negative metric trace of the induced covariant derivative of the
+one-form. -/
 theorem formalAdjoint_dbarFunction (j : SmoothAlmostComplexStructure I M)
     (η : Π x : M, TangentSpace I x →L[ℝ] F) (x : M) :
     (j.isRealCauchyRiemannOperator_dbarFunction (F := F)).formalAdjoint

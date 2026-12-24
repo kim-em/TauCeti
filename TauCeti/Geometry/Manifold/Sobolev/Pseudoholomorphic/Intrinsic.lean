@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Sobolev.LocalMap.WeakDeriv.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Inhomogeneous.Basic
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.Locality
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.WeakDeriv.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic weak pseudoholomorphic equation
@@ -24,13 +27,14 @@ by the local Sobolev predicate.
 
 ## Main declarations
 
-* `TauCeti.IsCauchyRiemannEquationAEOn`: the equation for a specified differential field.
-* `TauCeti.IsWeakPseudoholomorphicOnGroupoid`: the weak equation on a fixed Sobolev carrier.
-* `TauCeti.isWeakPseudoholomorphicOnGroupoid_iff_locally`: locality on open sets.
+* {forward}`TauCeti.IsCauchyRiemannEquationAEOn`: the equation for a specified differential field.
+* {forward}`TauCeti.IsWeakPseudoholomorphicOnGroupoid`: the weak equation on a fixed Sobolev
+  carrier.
+* {forward}`TauCeti.isWeakPseudoholomorphicOnGroupoid_iff_locally`: locality on open sets.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 and Appendix B.
 -/
 
@@ -51,8 +55,8 @@ variable {HX X : Type*} [TopologicalSpace HX] [TopologicalSpace X] [ChartedSpace
   {ν : InhomogeneousTerm j J} {p : ENNReal} {u : X → M} {s t : Set X}
   {du du' : ∀ x, TangentSpace IX x →L[ℝ] TangentSpace I (u x)}
 
-/-- The intrinsic Cauchy–Riemann equation with a specified differential field holds off a
-chart-null subset of `s`. The definition compares continuous linear maps on each tangent fibre. -/
+/-- The intrinsic Cauchy–Riemann equation with a specified differential field holds off a chart-null
+subset of {lean}`s`. The definition compares continuous linear maps on each tangent fibre. -/
 def IsCauchyRiemannEquationAEOn (ν : InhomogeneousTerm j J) (u : X → M)
     (du : ∀ x, TangentSpace IX x →L[ℝ] TangentSpace I (u x)) (s : Set X) : Prop :=
   IsNullSet IX {x ∈ s | du x + (J.tangentEndomorphism (x, u x)).comp
@@ -65,8 +69,8 @@ theorem isCauchyRiemannEquationAEOn_iff :
         ((du x).comp (j.toEndomorphism x)) ≠ (2 : ℝ) • ν.val.tangentHom (x, u x)} :=
   Iff.rfl
 
-/-- A weak pseudoholomorphic map for an arbitrary almost complex structure `j` on the source
-has first-order local Sobolev regularity in the fixed structure groupoid `G` and admits a
+/-- A weak pseudoholomorphic map for an arbitrary almost complex structure {lean}`j` on the source
+has first-order local Sobolev regularity in the fixed structure groupoid {lean}`G` and admits a
 weak differential satisfying the intrinsic Cauchy–Riemann equation. -/
 def IsWeakPseudoholomorphicOnGroupoid (G : StructureGroupoid HX)
     (ν : InhomogeneousTerm j J) (p : ENNReal) (u : X → M) (s : Set X) : Prop :=
@@ -111,7 +115,7 @@ theorem intro (hu : MemWkpLocMapOnGroupoid G IX I p 1 u s)
     IsWeakPseudoholomorphicOnGroupoid G ν p u s :=
   isWeakPseudoholomorphicOnGroupoid_iff.2 ⟨hu, du, hdu, heq⟩
 
-/-- A weak solution for `G` is a first-order local Sobolev map in `G`. -/
+/-- A weak solution for {lean}`G` is a first-order local Sobolev map in {lean}`G`. -/
 theorem memWkpLocMapOnGroupoid (h : IsWeakPseudoholomorphicOnGroupoid G ν p u s) :
     MemWkpLocMapOnGroupoid G IX I p 1 u s := (isWeakPseudoholomorphicOnGroupoid_iff.1 h).1
 

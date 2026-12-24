@@ -12,67 +12,73 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Noncompac
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Topology.Semicontinuity.CompactInfimum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant tubular neighbourhoods of invariant submanifolds
 
-Let a group `K` act on a manifold `M` and on a Riemannian manifold `N`, by smooth maps whose
-differentials preserve the metric on `N`, and let `f : M → N` be an equivariant smooth embedding,
-`k • f x = f (k • x)`. Its image is an invariant submanifold, such as an orbit, whose points are
-moved by the action. Each `k` gives the commuting square `(k • ·) ∘ f = f ∘ (k • ·)`, so it acts on
-the normal bundle of `f` by the induced bundle map (`TauCeti.SmoothEmbedding.normalBundleMap`),
-sending the class of a tangent vector `w` at `f x` to the class of `d(k •)_(f x) w` at `f (k • x)`.
-This file shows that the normal exponential tubular neighbourhood of `f` is equivariant for this
-action. For a submanifold of fixed points this is the isotropy representation on the normal
-spaces, the case of the trivial action on `M`, derived from the results here in
-`TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Equivariant`.
+Let a group $`K` act on a manifold $`M` and on a Riemannian manifold $`N`, by smooth maps whose
+differentials preserve the metric on $`N`, and let $`f : M \to N` be an equivariant smooth
+embedding, $`k \cdot f x = f (k \cdot x)`. Its image is an invariant submanifold, such as an orbit,
+whose points are moved by the action. Each $`k` gives the commuting square
+$`(k \cdot \cdot) \circ f = f \circ (k \cdot \cdot)`, so it acts on the normal bundle of $`f` by the
+induced bundle map ({name}`TauCeti.SmoothEmbedding.normalBundleMap`), sending the class of a tangent
+vector $`w` at $`f(x)` to the class of $`d(k \cdot)_{f x} w` at $`f (k \cdot x)`. This file shows
+that the normal exponential tubular neighbourhood of $`f` is equivariant for this action. For a
+submanifold of fixed points this is the isotropy representation on the normal spaces, the case of
+the trivial action on $`M`, derived from the results here in
+{module -checked}`TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Equivariant`.
 
-* **Orthogonal representatives are equivariant.** The differential of `k` at `f x` is a linear
-  isometry carrying the tangent space of the submanifold at `f x` onto its tangent space at
-  `f (k • x)`, since it maps the first into the second and both have the dimension of `M`. So it
-  maps orthogonal complements onto orthogonal complements: the orthogonal representative of the
-  image of `ν` is `d(k •)_(f x)` applied to the orthogonal representative of `ν`
-  (`TauCeti.SmoothEmbedding.normalRepresentative_normalMap_smul`). Hence `K` preserves the norms
-  of the metric induced on the normal spaces
-  (`TauCeti.SmoothEmbedding.normalRiemannianMetric_inner_normalMap_smul`).
-* **The normal exponential is equivariant.** Isometries intertwine Riemannian exponential maps, so
-  the normal exponential of the image of `ν` is `k • exp^⊥(ν)`
-  (`TauCeti.SmoothEmbedding.normalExp_normalBundleMap_smul`).
-* **Invariant radii give equivariant discs.** If the normal exponential is a diffeomorphism from
-  the open disc bundle `{ν | ‖ν‖ < r}` of a radius `r` constant on the orbits, then this disc
-  bundle and its image are invariant, and the diffeomorphism and its inverse are equivariant
-  (`TauCeti.SmoothEmbedding.partialDiffeomorph_normalExp_normalBundleMap_smul`).
-* **Equivariant tubular neighbourhood.** For a compact group acting continuously on `M`, there is
-  a positive continuous radius `r` on `M`, constant on the orbits, such that the normal
-  exponential is a diffeomorphism from the open disc bundle `{ν | ‖ν‖ < r}` onto an open
-  neighbourhood of `f(M)` inside any prescribed open neighbourhood. The disc bundle and its image
+* *Orthogonal representatives are equivariant.* The differential of $`k` at $`f(x)` is a linear
+  isometry carrying the tangent space of the submanifold at $`f(x)` onto its tangent space at
+  $`f (k \cdot x)`, since it maps the first into the second and both have the dimension of $`M`. So
+  it maps orthogonal complements onto orthogonal complements: the orthogonal representative of the
+  image of $`\nu` is $`d(k \cdot)_{f x}` applied to the orthogonal representative of $`\nu`
+  ({forward}`TauCeti.SmoothEmbedding.normalRepresentative_normalMap_smul`). Hence $`K` preserves the
+  norms of the metric induced on the normal spaces
+  ({forward}`TauCeti.SmoothEmbedding.normalRiemannianMetric_inner_normalMap_smul`).
+* *The normal exponential is equivariant.* Isometries intertwine Riemannian exponential maps, so
+  the normal exponential of the image of $`\nu` is $`k \cdot \exp^{\perp}(\nu)`
+  ({forward}`TauCeti.SmoothEmbedding.normalExp_normalBundleMap_smul`).
+* *Invariant radii give equivariant discs.* If the normal exponential is a diffeomorphism from the
+  open disc bundle $`\{\nu \mid \lVert \nu \rVert < r\}` of a radius $`r` constant on the orbits,
+  then this disc bundle and its image are invariant, and the diffeomorphism and its inverse are
+  equivariant
+  ({forward}`TauCeti.SmoothEmbedding.partialDiffeomorph_normalExp_normalBundleMap_smul`).
+* *Equivariant tubular neighbourhood.* For a compact group acting continuously on $`M`, there is a
+  positive continuous radius $`r` on $`M`, constant on the orbits, such that the normal exponential
+  is a diffeomorphism from the open disc bundle $`\{\nu \mid \lVert \nu \rVert < r\}` onto an open
+  neighbourhood of $`f(M)` inside any prescribed open neighbourhood. The disc bundle and its image
   are invariant, and the diffeomorphism and its inverse are equivariant
-  (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_normalBundleMap_smul`). The radius
-  is the minimum over the orbit of a radius given by the non-equivariant theorem
-  (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_lt_subset`); compactness of
-  the group makes this minimum positive and continuous
-  (`TauCeti.exists_continuous_pos_le_smul_eq`). Neither compactness of `M` nor closedness
-  of `f(M)` is used.
+  ({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_normalBundleMap_smul`). The
+  radius is the minimum over the orbit of a radius given by the non-equivariant theorem
+  ({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_lt_subset`); compactness
+  of the group makes this minimum positive and continuous
+  ({name}`TauCeti.exists_continuous_pos_le_smul_eq`). Neither compactness of $`M` nor closedness of
+  $`f(M)` is used.
 
-This applies to an orbit `G • p ≅ G ⧸ G_p` of a smooth action of a compact Lie group, with its
-induced action of `G`, and to every compact invariant submanifold.
+This applies to an orbit $`G \cdot p \cong G / G_p` of a smooth action of a compact Lie group, with
+its induced action of $`G`, and to every compact invariant submanifold.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.normalRepresentative_normalMap_smul`: orthogonal normal representatives
-  are equivariant.
-* `TauCeti.SmoothEmbedding.normalRiemannianMetric_inner_normalMap_smul`: the action on the normal
-  bundle preserves the induced metric.
-* `TauCeti.SmoothEmbedding.normalExp_normalBundleMap_smul`: the normal exponential is equivariant.
-* `TauCeti.SmoothEmbedding.partialDiffeomorph_normalExp_normalBundleMap_smul`: the normal
+* {forward}`TauCeti.SmoothEmbedding.normalRepresentative_normalMap_smul`: orthogonal normal
+  representatives are equivariant.
+* {forward}`TauCeti.SmoothEmbedding.normalRiemannianMetric_inner_normalMap_smul`: the action on the
+  normal bundle preserves the induced metric.
+* {forward}`TauCeti.SmoothEmbedding.normalExp_normalBundleMap_smul`: the normal exponential is
+  equivariant.
+* {forward}`TauCeti.SmoothEmbedding.partialDiffeomorph_normalExp_normalBundleMap_smul`: the normal
   exponential on the disc bundle of an orbit-invariant radius is equivariant, as is its inverse.
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_normalBundleMap_smul`: the
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_normalBundleMap_smul`: the
   equivariant tubular neighbourhood theorem for an invariant submanifold of a compact group of
   isometries.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press, 1972,
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press, 1972,
   Chapter VI, §2 (equivariant tubular neighbourhoods of invariant submanifolds by the exponential
   map of an invariant metric).
 -/
@@ -96,7 +102,8 @@ variable {E V H G M N : Type*}
   {n : ℕ∞ω} {K : Type*} [SMul K M] [SMul K N]
   (f : SmoothEmbedding I J n M N) (hf : ∀ (k : K) (x : M), k • f x = f (k • x))
 
-/-- The differential of `k •` at `f x`, read in the tangent space at `f (k • x)`. -/
+/-- The differential of $`k \cdot` at {lean}`f x`, read in the tangent space at {lean}`f (k • x)`.
+-/
 private def smulTangentMap (k : K) (x : M) :
     TangentSpace J (f x) →L[ℝ] TangentSpace J (f (k • x)) :=
   (tangentSpaceCast J (k • f x) (f (k • x))).toContinuousLinearMap.comp
@@ -104,7 +111,8 @@ private def smulTangentMap (k : K) (x : M) :
 
 omit [FiniteDimensional ℝ V] in
 include hf in
-/-- If the differential of `k •` at `f x` preserves the metric, so does `smulTangentMap`. -/
+/-- If the differential of $`k \cdot` at {lean}`f x` preserves the metric, so does
+{name}`smulTangentMap`. -/
 private theorem inner_smulTangentMap {k : K} {x : M}
     (hK : ∀ u w : TangentSpace J (f x),
       inner ℝ (mfderiv J J (k • ·) (f x) u) (mfderiv J J (k • ·) (f x) w) = inner ℝ u w)
@@ -113,8 +121,8 @@ private theorem inner_smulTangentMap {k : K} {x : M}
   (inner_tangentSpace_congr (I := J) (hf k x).symm rfl rfl).trans (hK u w)
 
 include hf in
-/-- The differential of `k •` at `f x` carries the tangent space of the submanifold at `f x` onto
-its tangent space at `f (k • x)`, when it preserves the metric. -/
+/-- The differential of $`k \cdot` at {lean}`f x` carries the tangent space of the submanifold at
+{lean}`f x` onto its tangent space at {lean}`f (k • x)`, when it preserves the metric. -/
 private theorem map_smulTangentMap_tangentRange (hn : n ≠ 0) {k : K} {x : M}
     (hK : ∀ u w : TangentSpace J (f x),
       inner ℝ (mfderiv J J (k • ·) (f x) u) (mfderiv J J (k • ·) (f x) w) = inner ℝ u w) :
@@ -138,10 +146,11 @@ private theorem map_smulTangentMap_tangentRange (hn : n ≠ 0) {k : K} {x : M}
     finrank_tangentSpace, finrank_tangentSpace]
 
 include hf in
-/-- **Orthogonal normal representatives are equivariant.** If the differential of `k •` at `f x`
-preserves the metric, then the orthogonal representative of the image of a normal vector `ν` at
-`x` under the normal map of the square `(k • ·) ∘ f = f ∘ (k • ·)` is `d(k •)_(f x)` applied to the
-orthogonal representative of `ν`. -/
+/-- *Orthogonal normal representatives are equivariant.* If the differential of $`k \cdot` at
+{lean}`f x` preserves the metric, then the orthogonal representative of the image of a normal vector
+{lean}`ν` at {lean}`x` under the normal map of the square
+$`(k \cdot \cdot) \circ f = f \circ (k \cdot \cdot)` is $`d(k \cdot)_{f x}` applied to the
+orthogonal representative of {lean}`ν`. -/
 theorem normalRepresentative_normalMap_smul (x : M) (hn : n ≠ 0) (k : K)
     (hK : ∀ u w : TangentSpace J (f x),
       inner ℝ (mfderiv J J (k • ·) (f x) u) (mfderiv J J (k • ·) (f x) w) = inner ℝ u w)
@@ -162,10 +171,10 @@ theorem normalRepresentative_normalMap_smul (x : M) (hn : n ≠ 0) (k : K)
     rw [normalMap_normalClass]
 
 include hf in
-/-- **The action on the normal bundle preserves the induced metric.** If the differential of
-`k •` at `f x` preserves the metric, then the normal map of the square
-`(k • ·) ∘ f = f ∘ (k • ·)` at `x` preserves the metric induced on the normal spaces by orthogonal
-representatives. -/
+/-- *The action on the normal bundle preserves the induced metric.* If the differential of
+$`k \cdot` at {lean}`f x` preserves the metric, then the normal map of the square
+$`(k \cdot \cdot) \circ f = f \circ (k \cdot \cdot)` at {lean}`x` preserves the metric induced on
+the normal spaces by orthogonal representatives. -/
 theorem normalRiemannianMetric_inner_normalMap_smul (x : M) (hn : n ≠ 0) (k : K)
     (hK : ∀ u w : TangentSpace J (f x),
       inner ℝ (mfderiv J J (k • ·) (f x) u) (mfderiv J J (k • ·) (f x) w) = inner ℝ u w)
@@ -198,9 +207,10 @@ variable {E V H G M N : Type*}
   (f : SmoothEmbedding I J n M N) (hf : ∀ (k : K) (x : M), k • f x = f (k • x))
 
 include hf in
-/-- **The normal exponential is equivariant.** For a group acting on `N` by smooth maps preserving
-the metric, the normal exponential of an equivariant embedding intertwines the action on the
-normal bundle, by the maps of the squares `(k • ·) ∘ f = f ∘ (k • ·)`, with the action on `N`. -/
+/-- *The normal exponential is equivariant.* For a group acting on {lean}`N` by smooth maps
+preserving the metric, the normal exponential of an equivariant embedding intertwines the action on
+the normal bundle, by the maps of the squares $`(k \cdot \cdot) \circ f = f \circ (k \cdot \cdot)`,
+with the action on {lean}`N`. -/
 theorem normalExp_normalBundleMap_smul {P : Type*} (hn : n ≠ 0)
     (hK : ∀ (k : K) (y : N) (u w : TangentSpace J y),
       inner ℝ (mfderiv J J (k • ·) y u) (mfderiv J J (k • ·) y w) = inner ℝ u w)
@@ -231,14 +241,16 @@ variable {E V P H G M N : Type*}
   {K : Type*} [Group K] [MulAction K M] [MulAction K N] [ContMDiffConstSMul J ∞ K N]
 
 omit [I.Boundaryless] [SecondCountableTopology N] in
-/-- **Normal exponential discs of an invariant radius are equivariant.** Let a group `K` act on
-`M`, and on a Riemannian manifold `N` by smooth maps preserving the metric, and let `f` be an
-equivariant smooth embedding, `k • f x = f (k • x)`. Let `Φ` be a partial diffeomorphism, equal to
-the normal exponential, whose source is the open disc bundle `{ν | ‖ν‖ < r}` of the normal bundle,
-for the metric induced by orthogonal representatives, of a radius `r` constant on the orbits of
-`K`. Then its source and target are invariant under `K`, acting on the normal bundle by the maps
-`ρ k` of the squares `(k • ·) ∘ f = f ∘ (k • ·)`, and `Φ` intertwines the two actions:
-`Φ (ρ k ν) = k • Φ ν`, and `Φ⁻¹ (k • y) = ρ k (Φ⁻¹ y)` on the target. -/
+/-- *Normal exponential discs of an invariant radius are equivariant.* Let a group {lean}`K` act on
+{lean}`M`, and on a Riemannian manifold {lean}`N` by smooth maps preserving the metric, and let
+{lean}`f` be an equivariant smooth embedding, $`k \cdot f x = f (k \cdot x)`. Let {lean}`Φ` be a
+partial diffeomorphism, equal to the normal exponential, whose source is the open disc bundle
+$`\{\nu \mid \lVert \nu \rVert < r\}` of the normal bundle, for the metric induced by orthogonal
+representatives, of a radius {lean}`r` constant on the orbits of {lean}`K`. Then its source and
+target are invariant under {lean}`K`, acting on the normal bundle by the maps $`\rho k` of the
+squares $`(k \cdot \cdot) \circ f = f \circ (k \cdot \cdot)`, and {lean}`Φ` intertwines the two
+actions: $`\Phi(\rho(k)(\nu)) = k \cdot \Phi(\nu)`, and
+$`\Phi^{-1}(k \cdot y) = \rho(k)(\Phi^{-1}(y))` on the target. -/
 theorem partialDiffeomorph_normalExp_normalBundleMap_smul (f : SmoothEmbedding I J ∞ M N)
     (hf : ∀ (k : K) (x : M), k • f x = f (k • x))
     (hK : ∀ (k : K) (y : N) (u w : TangentSpace J y),
@@ -285,16 +297,18 @@ theorem partialDiffeomorph_normalExp_normalBundleMap_smul (f : SmoothEmbedding I
   rw [← h]
   exact Φ.left_inv ((hsmul_source k _).2 (Φ.map_target hy))
 
-/-- **Equivariant tubular neighbourhood of an invariant submanifold.** Let a compact group `K` act
-continuously on `M`, and on a Riemannian manifold `N` by smooth maps preserving the metric, and let
-`f` be an equivariant smooth embedding, `k • f x = f (k • x)`. Then there are a positive continuous
-radius `r` on `M`, constant on the orbits of `K`, and a partial diffeomorphism `Φ`, equal to the
-normal exponential, from the open disc bundle `{ν | ‖ν‖ < r}` of the normal bundle, for the
-metric induced by orthogonal representatives, onto an open subset of any prescribed open
-neighbourhood `O` of `f(M)`. Its source and target are invariant under `K`, acting on the normal
-bundle by the maps `ρ k` of the squares `(k • ·) ∘ f = f ∘ (k • ·)`, and `Φ` intertwines the two
-actions: `Φ (ρ k ν) = k • Φ ν`, and `Φ⁻¹ (k • y) = ρ k (Φ⁻¹ y)` on the target. Nonemptiness of `M`
-is used only to define the inverse away from the target. -/
+/-- *Equivariant tubular neighbourhood of an invariant submanifold.* Let a compact group {lean}`K`
+act continuously on {lean}`M`, and on a Riemannian manifold {lean}`N` by smooth maps preserving the
+metric, and let {lean}`f` be an equivariant smooth embedding, $`k \cdot f x = f (k \cdot x)`. Then
+there are a positive continuous radius $`r` on {lean}`M`, constant on the orbits of {lean}`K`, and a
+partial diffeomorphism $`\Phi`, equal to the normal exponential, from the open disc bundle
+$`\{\nu \mid \lVert \nu \rVert < r\}` of the normal bundle, for the metric induced by orthogonal
+representatives, onto an open subset of any prescribed open neighbourhood {lean}`O` of $`f(M)`. Its
+source and target are invariant under {lean}`K`, acting on the normal bundle by the maps $`\rho k`
+of the squares $`(k \cdot \cdot) \circ f = f \circ (k \cdot \cdot)`, and $`\Phi` intertwines the two
+actions: $`\Phi(\rho(k)(\nu)) = k \cdot \Phi(\nu)`, and
+$`\Phi^{-1}(k \cdot y) = \rho(k)(\Phi^{-1}(y))` on the target. Nonemptiness of {lean}`M` is used
+only to define the inverse away from the target. -/
 theorem exists_partialDiffeomorph_normalExp_normalBundleMap_smul [Nonempty M] [TopologicalSpace K]
     [CompactSpace K] [ContinuousSMul K M]
     (f : SmoothEmbedding I J ∞ M N) (hf : ∀ (k : K) (x : M), k • f x = f (k • x))

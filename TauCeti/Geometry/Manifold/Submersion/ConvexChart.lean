@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.Convex.LocalToGlobal
 public import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity charts at regular points
 
-Let `f : M → F` be a smooth map from a finite-dimensional boundaryless real manifold to a
-finite-dimensional real normed space, and let `x` be a regular point of `f`: the differential of
-`f` at `x` is surjective. By the submersion normal form
-(`ContMDiffOn.exists_domChart_mem_maximalAtlas_of_surjective_mfderiv`), `f` reads near `x` as a
-surjective linear map `F × K → F` in a suitable chart. The preimage of a small ball under that
-chart is then a convexity chart of `f` in the sense of the local-to-global principle
-(`TauCeti.IsConvexChart`): `f` maps it onto the open convex image of the ball under that linear
-map, it is open onto that image, and its fibres are images of convex slices of the ball, hence
-preconnected (`ContMDiffOn.exists_isConvexChart_subset_of_surjective_mfderiv`).
+Let $`f : M \to F` be a smooth map from a finite-dimensional boundaryless real manifold to a
+finite-dimensional real normed space, and let $`x` be a regular point of $`f`: the differential of
+$`f` at $`x` is surjective. By the submersion normal form
+({name}`ContMDiffOn.exists_domChart_mem_maximalAtlas_of_surjective_mfderiv`), $`f` reads near $`x`
+as a surjective linear map $`F \times K \to F` in a suitable chart. The preimage of a small ball
+under that chart is then a convexity chart of $`f` in the sense of the local-to-global principle
+({name}`TauCeti.IsConvexChart`): $`f` maps it onto the open convex image of the ball under that
+linear map, it is open onto that image, and its fibres are images of convex slices of the ball,
+hence preconnected ({forward}`ContMDiffOn.exists_isConvexChart_subset_of_surjective_mfderiv`).
 
 So near regular points every smooth map into a finite-dimensional space is locally convex. In the
 convexity theorems for moment maps this supplies the convexity charts at the points where the
@@ -28,13 +31,13 @@ of the action.
 
 ## Main results
 
-* `ContMDiffOn.exists_isConvexChart_subset_of_surjective_mfderiv`: every neighbourhood of a
+* {forward}`ContMDiffOn.exists_isConvexChart_subset_of_surjective_mfderiv`: every neighbourhood of a
   regular point of a smooth map into a finite-dimensional real normed space contains a convexity
   chart of the map around that point.
 
 ## References
 
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Section 3 (local convexity of maps).
 -/
 
@@ -50,10 +53,10 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} [IsManifold I n M] {f : M → F} {x : M}
 
-/-- **Convexity charts at a regular point.** Let `f : M → F` be a map from a finite-dimensional
-boundaryless real manifold to a finite-dimensional real normed space, `C^n` with `1 ≤ n` on an open
-neighbourhood of `x`, with surjective differential at `x`. Then every neighbourhood of `x` contains
-a convexity chart of `f` containing `x`. -/
+/-- *Convexity charts at a regular point.* Let $`f : M \to F` be a map from a finite-dimensional
+boundaryless real manifold to a finite-dimensional real normed space, $`C^n` with $`1 \le n` on an
+open neighbourhood of {lean}`x`, with surjective differential at {lean}`x`. Then every neighbourhood
+of {lean}`x` contains a convexity chart of {lean}`f` containing {lean}`x`. -/
 theorem _root_.ContMDiffOn.exists_isConvexChart_subset_of_surjective_mfderiv {U : Set M}
     (hfU : ContMDiffOn I 𝓘(ℝ, F) n f U) (hU : IsOpen U) (hxU : x ∈ U) (hn : 1 ≤ n)
     (hs : Surjective (mfderiv I 𝓘(ℝ, F) f x)) {N : Set M} (hN : N ∈ 𝓝 x) :

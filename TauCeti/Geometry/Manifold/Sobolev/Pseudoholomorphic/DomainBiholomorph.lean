@@ -11,38 +11,46 @@ import TauCeti.Geometry.Manifold.Diffeomorph.MaximalAtlas
 import TauCeti.Geometry.Manifold.Diffeomorph.RestrictScalars
 import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.SourceDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak pseudoholomorphic maps under biholomorphisms of the domain
 
-Let `f : X' → X` be a biholomorphism of Riemann surfaces without boundary. A domain-dependent
-almost complex structure `J` on `M` parametrized by `X` reparametrizes to `J ∘ f`
-(`TauCeti.ContMDiffAlmostComplexStructureFamily.compBiholomorph`), and an inhomogeneous term `ν`
-for `J` to `f^* ν`, `(x, y) ↦ ν(f x, y) ∘ df_x` (`TauCeti.InhomogeneousTerm.compBiholomorph`),
-which is again complex antilinear because `df` is complex linear. The weak pseudoholomorphic
-equation is invariant: `u` is weakly pseudoholomorphic on `s` for `(J, ν)` exactly when `u ∘ f`
-is on `f ⁻¹' s` for `(J ∘ f, f^* ν)` (`Diffeomorph.isWeakPseudoholomorphicOn_comp_diffeomorph_iff`).
+Let $`f : X' \to X` be a biholomorphism of Riemann surfaces without boundary. A domain-dependent
+almost complex structure $`J` on $`M` parametrized by $`X` reparametrizes to $`J \circ f`
+({forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.compBiholomorph`), and an inhomogeneous
+term $`\nu` for $`J` to $`f^* \nu`, $`(x, y) \mapsto \nu(f x, y) \circ df_x`
+({forward}`TauCeti.InhomogeneousTerm.compBiholomorph`), which is again complex antilinear because
+$`df` is complex linear. The weak pseudoholomorphic equation is invariant: $`u` is weakly
+pseudoholomorphic on $`s` for $`(J, \nu)` exactly when $`u \circ f` is on {forward_lean}`f ⁻¹' s`
+for $`(J \circ f, f^* \nu)` ({forward}`Diffeomorph.isWeakPseudoholomorphicOn_comp_diffeomorph_iff`).
 
-The holomorphic charts of `X'` are exactly the charts `f ≫ φ` for holomorphic charts `φ` of `X`.
-In a pair of such charts the coordinate expressions of `u` and `u ∘ f` coincide, and so do the
-structures and the terms read in the charts, since `(J ∘ f)(f⁻¹ (φ⁻¹ z)) = J(φ⁻¹ z)` and
-`df (d(f⁻¹ ∘ φ⁻¹) 1) = dφ⁻¹ 1`. So the invariance needs no change of variables in the plane.
+The holomorphic charts of $`X'` are exactly the charts $`f \gg \varphi` for holomorphic charts
+$`\varphi` of $`X`. In a pair of such charts the coordinate expressions of $`u` and $`u \circ f`
+coincide, and so do the structures and the terms read in the charts, since
+$`(J \circ f)(f^{-1}(\varphi^{-1}(z))) = J(\varphi^{-1}(z))` and
+$`df(d(f^{-1} \circ \varphi^{-1})(1)) = d\varphi^{-1}(1)`. So the invariance needs no change of
+variables in the plane.
 
 ## Main results
 
-* `TauCeti.InhomogeneousTerm.compBiholomorph`: the transported term `f^* ν`, linear in `ν`.
-* `Diffeomorph.isWeakPseudoholomorphicOn_comp_diffeomorph_iff`,
-  `Diffeomorph.isWeakPseudoholomorphic_comp_diffeomorph_iff`: **invariance under biholomorphisms
-  of the domain**, transporting `J` and `ν`.
-* `TauCeti.isWeakPseudoholomorphicOn_const_zero_comp_diffeomorph_iff`: for a structure independent
-  of the domain point and the zero term, nothing needs to be transported, so reparametrizing a
-  solution by a biholomorphism gives a solution of the same equation.
-* Example on `X = ℂ`: the maps `u` and `z ↦ u (2 z)` are weak solutions of the same homogeneous
-  equation together (`TauCeti.isWeakPseudoholomorphicOn_comp_two_mul_iff`).
+* {forward}`TauCeti.InhomogeneousTerm.compBiholomorph`: the transported term $`f^* \nu`, linear in
+  $`\nu`.
+* {forward}`Diffeomorph.isWeakPseudoholomorphicOn_comp_diffeomorph_iff`,
+  {forward}`Diffeomorph.isWeakPseudoholomorphic_comp_diffeomorph_iff`: *invariance under
+  biholomorphisms of the domain*, transporting $`J` and $`\nu`.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_const_zero_comp_diffeomorph_iff`: for a structure
+  independent of the domain point and the zero term, nothing needs to be transported, so
+  reparametrizing a solution by a biholomorphism gives a solution of the same equation.
+* Example on $`X = \mathbb{C}`: the maps $`u` and $`z \mapsto u (2 z)` are weak solutions of the
+  same homogeneous equation together
+  ({forward}`TauCeti.isWeakPseudoholomorphicOn_comp_two_mul_iff`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Sections 2.1 and 3.1 and Appendix B.4.
 -/
 
@@ -63,15 +71,15 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
 
 namespace ContMDiffAlmostComplexStructureFamily
 
-/-- The reparametrization `J ∘ f` of a domain-dependent almost complex structure along a
-biholomorphism `f : X' → X` of the domains. -/
+/-- The reparametrization $`J \circ f` of a domain-dependent almost complex structure along a
+biholomorphism $`f : X' \to X` of the domains. -/
 def compBiholomorph (J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X ℓ)
     (f : X' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ X) : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X' ℓ :=
   J.comp ⟨f, (f.contMDiff_modelWithCornersSelf_restrictScalars ℝ).of_le
     (by exact_mod_cast le_top)⟩
 
 omit [IsManifold 𝓘(ℂ) ∞ X] [IsManifold 𝓘(ℂ) ∞ X'] in
-/-- The reparametrized structure at `(x, y)` is the structure at `(f x, y)`. -/
+/-- The reparametrized structure at $`(x, y)` is the structure at $`(f(x), y)`. -/
 @[simp]
 theorem compBiholomorph_toEndomorphism_apply
     (J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X ℓ) (f : X' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ X)
@@ -92,9 +100,9 @@ namespace InhomogeneousTerm
 
 variable {J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X ℓ}
 
-/-- The reparametrization `f^* ν` of an inhomogeneous term along a biholomorphism
-`f : X' → X` of the domains: at `(x, y)` it is `ν(f x, y) ∘ df_x`, an inhomogeneous term for the
-structure of `X'` and the reparametrized family `J ∘ f`. -/
+/-- The reparametrization $`f^* \nu` of an inhomogeneous term along a biholomorphism $`f : X' \to X`
+of the domains: at $`(x, y)` it is $`\nu(f x, y) \circ df_x`, an inhomogeneous term for the
+structure of {lean}`X'` and the reparametrized family $`J \circ f`. -/
 def compBiholomorph
     (ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofComplexManifold ℂ X).toContMDiff ℓ) J)
     (f : X' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ X) :
@@ -106,8 +114,8 @@ def compBiholomorph
       simpa only [SmoothAlmostComplexStructure.toContMDiff_apply, ContMDiffMap.coeFn_mk] using
         ((f.contMDiff x).mdifferentiableAt (by simp)).mfderiv_ofComplexManifold_apply v
 
-/-- The reparametrized term at `(x, y)`, evaluated on a tangent vector `v`, is
-`ν(f x, y)(df_x v)`. -/
+/-- The reparametrized term at $`(x, y)`, evaluated on a tangent vector {lean}`v`, is
+$`\nu(f x, y)(df_x v)`. -/
 @[simp]
 theorem compBiholomorph_val_tangentHom_apply
     (ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofComplexManifold ℂ X).toContMDiff ℓ) J)
@@ -163,10 +171,11 @@ section Invariance
 
 variable [I.Boundaryless]
 
-/-- **Invariance in one pair of charts.** Let `φ'` be a holomorphic chart of `X'` and `φ` a chart
-of `X` with `f ∘ φ'⁻¹ = φ⁻¹` and the same target, such as `φ' = f ≫ φ`. In `φ'` and a chart `ψ`
-of `M`, the coordinate equation of `u ∘ f` for the reparametrized data is the coordinate equation
-of `u` in `φ` and `ψ`. -/
+/-- *Invariance in one pair of charts.* Let {lean}`φ'` be a holomorphic chart of {lean}`X'` and
+{lean}`φ` a chart of {lean}`X` with $`f \circ \varphi'^{-1} = \varphi^{-1}` and the same target,
+such as $`\varphi' = f \gg \varphi`. In {lean}`φ'` and a chart {lean}`ψ` of {lean}`M`, the
+coordinate equation of $`u \circ f` for the reparametrized data is the coordinate equation of
+{lean}`u` in {lean}`φ` and {lean}`ψ`. -/
 private theorem _root_.Diffeomorph.isWeakCauchyRiemannOn_chart_comp_iff (f : X' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ X)
     {φ' : OpenPartialHomeomorph X' ℂ} (hφ' : φ' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X')
     {φ : OpenPartialHomeomorph X ℂ} (hsymm : f ∘ φ'.symm = φ.symm)
@@ -201,9 +210,10 @@ private theorem _root_.Diffeomorph.isWeakCauchyRiemannOn_chart_comp_iff (f : X' 
           one_ne_zero)) _
   · rw [hset]
 
-/-- **Invariance under biholomorphisms of the domain.** For a biholomorphism `f : X' → X`, a map
-`u : X → M` is weakly pseudoholomorphic on `s` for `(J, ν)` exactly when `u ∘ f` is weakly
-pseudoholomorphic on `f ⁻¹' s` for the reparametrized structure `J ∘ f` and term `f^* ν`. -/
+/-- *Invariance under biholomorphisms of the domain.* For a biholomorphism $`f : X' \to X`, a map
+$`u : X \to M` is weakly pseudoholomorphic on {lean}`s` for $`(J, \nu)` exactly when $`u \circ f` is
+weakly pseudoholomorphic on {lean}`f ⁻¹' s` for the reparametrized structure $`J \circ f` and term
+$`f^* \nu`. -/
 theorem _root_.Diffeomorph.isWeakPseudoholomorphicOn_comp_diffeomorph_iff
     (f : X' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ X) :
     IsWeakPseudoholomorphicOn (J.compBiholomorph f) (ν.compBiholomorph f) p (u ∘ f) (f ⁻¹' s) ↔
@@ -219,9 +229,9 @@ theorem _root_.Diffeomorph.isWeakPseudoholomorphicOn_comp_diffeomorph_iff
     obtain ⟨φ, hφ, htarget, hsymm⟩ := f.exists_mem_maximalAtlas_symm_eq_comp hn hφ'
     exact (f.isWeakCauchyRiemannOn_chart_comp_iff hφ' hsymm.symm htarget.symm ψ).2 (h φ hφ ψ hψ)
 
-/-- **Invariance under biholomorphisms of the domain.** For a biholomorphism `f : X' → X`, a map
-`u : X → M` is weakly pseudoholomorphic for `(J, ν)` exactly when `u ∘ f` is weakly
-pseudoholomorphic for the reparametrized structure `J ∘ f` and term `f^* ν`. -/
+/-- *Invariance under biholomorphisms of the domain.* For a biholomorphism $`f : X' \to X`, a map
+$`u : X \to M` is weakly pseudoholomorphic for $`(J, \nu)` exactly when $`u \circ f` is weakly
+pseudoholomorphic for the reparametrized structure $`J \circ f` and term $`f^* \nu`. -/
 theorem _root_.Diffeomorph.isWeakPseudoholomorphic_comp_diffeomorph_iff
     (f : X' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ X) :
     IsWeakPseudoholomorphic (J.compBiholomorph f) (ν.compBiholomorph f) p (u ∘ f) ↔
@@ -229,10 +239,10 @@ theorem _root_.Diffeomorph.isWeakPseudoholomorphic_comp_diffeomorph_iff
   simpa only [preimage_univ, isWeakPseudoholomorphicOn_univ] using
     f.isWeakPseudoholomorphicOn_comp_diffeomorph_iff (ν := ν) (p := p) (u := u) (s := univ)
 
-/-- **Reparametrizing solutions of an autonomous homogeneous equation.** For a structure `K` on `M`
-independent of the domain point and the zero term, a map `u : X → M` is weakly pseudoholomorphic
-on `s` exactly when `u ∘ f` is on `f ⁻¹' s`, for every biholomorphism `f : X' → X`: no data has
-to be transported. -/
+/-- *Reparametrizing solutions of an autonomous homogeneous equation.* For a structure {lean}`K` on
+{lean}`M` independent of the domain point and the zero term, a map $`u : X \to M` is weakly
+pseudoholomorphic on {lean}`s` exactly when $`u \circ f` is on {lean}`f ⁻¹' s`, for every
+biholomorphism $`f : X' \to X`: no data has to be transported. -/
 theorem isWeakPseudoholomorphicOn_const_zero_comp_diffeomorph_iff
     (K : ContMDiffAlmostComplexStructure I ℓ M) (f : X' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ X) :
     IsWeakPseudoholomorphicOn (ContMDiffAlmostComplexStructureFamily.const K) 0 p (u ∘ f)
@@ -246,9 +256,10 @@ theorem isWeakPseudoholomorphicOn_const_zero_comp_diffeomorph_iff
 /-! ### Example: dilations of the plane -/
 
 omit [IsManifold 𝓘(ℂ) ∞ X] in
-/-- **Dilation by `2`.** On `X = ℂ`, for a structure `K` on `M` independent of the domain
-point and the zero term, a map `u : ℂ → M` is weakly pseudoholomorphic on `s` exactly when
-`z ↦ u (2 z)` is weakly pseudoholomorphic on `{z | 2 z ∈ s}`. -/
+/-- *Dilation by $`2`.* On $`X = \mathbb{C}`, for a structure {lean}`K` on {lean}`M` independent of
+the domain point and the zero term, a map $`u : \mathbb{C} \to M` is weakly pseudoholomorphic on
+{lean}`s` exactly when $`z \mapsto u (2 z)` is weakly pseudoholomorphic on
+{lean}`{z : ℂ | 2 * z ∈ s}`. -/
 theorem isWeakPseudoholomorphicOn_comp_two_mul_iff (K : ContMDiffAlmostComplexStructure I ℓ M)
     {u : ℂ → M} {s : Set ℂ} :
     IsWeakPseudoholomorphicOn (ContMDiffAlmostComplexStructureFamily.const K) 0 p

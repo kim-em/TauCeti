@@ -13,6 +13,9 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Geometry.Manifold.ContMDiff.ContinuousAlternatingMap
 import TauCeti.Topology.VectorBundle.ContinuousAlternatingMap
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth bundles of continuous alternating maps
@@ -21,28 +24,28 @@ Continuous alternating maps between two smooth vector bundles form a smooth vect
 bundle. This equips the bundles underlying differential forms with smooth coordinate
 changes, without changing Mathlib's topology, trivializations, or atlas.
 
-Mathlib's `Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap` provides the
+Mathlib's {module}`Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap` provides the
 same construction over characteristic-zero fields, together with the fibre-coordinate
-regularity criteria such as `contMDiffAt_continuousAlternatingMap_bundle`. The results here
+regularity criteria such as {name}`contMDiffAt_continuousAlternatingMap_bundle`. The results here
 remove the characteristic-zero assumption.
 
-A family of alternating maps of two vectors whose values are given by a `C^n` section of the
-bundle of bilinear maps is itself a `C^n` section of the alternating-map bundle
-(`TauCeti.contMDiffAt_continuousAlternatingMap_bundle_of_bilinear`). This lets a two-form be
-built from a smooth bilinear tensor field without repeating a coordinate computation.
+A family of alternating maps of two vectors whose values are given by a $`C^n` section of the bundle
+of bilinear maps is itself a $`C^n` section of the alternating-map bundle
+({forward}`TauCeti.contMDiffAt_continuousAlternatingMap_bundle_of_bilinear`). This lets a two-form
+be built from a smooth bilinear tensor field without repeating a coordinate computation.
 
-Given a `C^n` fibrewise bilinear pairing of target bundles, the fibrewise paired wedge of two `C^n`
-alternating-bundle sections on an arbitrary source vector bundle is again `C^n`
-(`ContMDiffWithinAt.pairedWedge_bundle`, `ContMDiffOn.pairedWedge_bundle`,
-`ContMDiffAt.pairedWedge_bundle`), computed in coordinates by
-`ContinuousAlternatingMap.inCoordinates_pairedWedge`.
+Given a $`C^n` fibrewise bilinear pairing of target bundles, the fibrewise paired wedge of two
+$`C^n` alternating-bundle sections on an arbitrary source vector bundle is again $`C^n`
+({forward}`ContMDiffWithinAt.pairedWedge_bundle`, {forward}`ContMDiffOn.pairedWedge_bundle`,
+{forward}`ContMDiffAt.pairedWedge_bundle`), computed in coordinates by
+{name}`ContinuousAlternatingMap.inCoordinates_pairedWedge`.
 
 The coordinate-change proof follows Floris van Doorn's smooth Hom-bundle construction
-in `Mathlib.Geometry.Manifold.VectorBundle.Hom`, using the topological alternating-map
+in {module}`Mathlib.Geometry.Manifold.VectorBundle.Hom`, using the topological alternating-map
 bundle of Yury Kudryashov, Heather Macbeth, and Floris van Doorn. Its domain pullback is
 smooth, while its codomain postcomposition is continuous linear. The construction
-works over every nontrivially normed field at finite orders and `∞`. At the analytic
-order `ω`, the construction assumes a nonzero arity factorial, automatically including
+works over every nontrivially normed field at finite orders and $`\infty`. At the analytic
+order $`\omega`, the construction assumes a nonzero arity factorial, automatically including
 characteristic-zero fields. Models with corners are arbitrary, with no dimension or
 completeness assumptions.
 -/
@@ -77,10 +80,9 @@ variable [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E�
   [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁']
   [MemTrivializationAtlas e₂] [MemTrivializationAtlas e₂']
 
-/-- Coordinate changes of the alternating-map bundle have the same regularity as the
-coordinate changes of its domain and codomain bundles, provided the arity factorial is
-nonzero in `𝕜` at the analytic order `ω`. Finite orders and `∞` have no characteristic
-restriction. -/
+/-- Coordinate changes of the alternating-map bundle have the same regularity as the coordinate
+changes of its domain and codomain bundles, provided the arity factorial is nonzero in {lean}`𝕜` at
+the analytic order $`\omega`. Finite orders and $`\infty` have no characteristic restriction. -/
 theorem contMDiffOn_continuousAlternatingMapCoordChange
     (hn : n = ω → ((Fintype.card ι).factorial : 𝕜) ≠ 0 := by
       intro h
@@ -109,7 +111,7 @@ theorem contMDiffOn_continuousAlternatingMapCoordChange
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
 /-- Mathlib's alternating-map vector prebundle has smooth coordinate changes.
-The analytic order `ω` requires a nonzero arity factorial in `𝕜`. -/
+The analytic order $`\omega` requires a nonzero arity factorial in {lean}`𝕜`. -/
 theorem isContMDiff_continuousAlternatingMap_vectorPrebundle
     (hn : n = ω → ((Fintype.card ι).factorial : 𝕜) ≠ 0 := by
       intro h
@@ -121,14 +123,14 @@ theorem isContMDiff_continuousAlternatingMap_vectorPrebundle
       contMDiffOn_continuousAlternatingMapCoordChange hn,
       continuousAlternatingMapCoordChange_apply⟩
 
-/-- When the arity factorial is nonzero in `𝕜`, the alternating-map prebundle has `C^n`
-coordinate changes at every order `n`, including `ω`. -/
+/-- When the arity factorial is nonzero in {lean}`𝕜`, the alternating-map prebundle has $`C^n`
+coordinate changes at every order {lean}`n`, including $`\omega`. -/
 instance instIsContMDiffContinuousAlternatingMapVectorPrebundleOfFactorialNeZero
     [NeZero ((Fintype.card ι).factorial : 𝕜)] :
     (Bundle.ContinuousAlternatingMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).IsContMDiff IB n :=
   isContMDiff_continuousAlternatingMap_vectorPrebundle
 
-/-- Smooth coordinate changes of Mathlib's alternating-map prebundle induce a `C^n`
+/-- Smooth coordinate changes of Mathlib's alternating-map prebundle induce a $`C^n`
 vector bundle with its existing topology and atlas. -/
 instance instContMDiffVectorBundleContinuousAlternatingMap
     [(Bundle.ContinuousAlternatingMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).IsContMDiff IB n] :
@@ -138,7 +140,7 @@ instance instContMDiffVectorBundleContinuousAlternatingMap
 end CoordinateChange
 
 /-- Coordinate changes of the alternating-map bundle are differentiable when the domain and
-codomain bundles have `C^1` coordinate changes. -/
+codomain bundles have $`C^1` coordinate changes. -/
 theorem mdifferentiableOn_continuousAlternatingMapCoordChange
     [ContMDiffVectorBundle 1 F₁ E₁ IB] [ContMDiffVectorBundle 1 F₂ E₂ IB]
     {e₁ e₁' : Trivialization F₁ (π F₁ E₁)} {e₂ e₂' : Trivialization F₂ (π F₂ E₂)}
@@ -155,7 +157,7 @@ variable [ENat.LEInfty n] [ContMDiffVectorBundle n F₁ E₁ IB]
   [ContMDiffVectorBundle n F₂ E₂ IB]
   [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
-/-- At finite orders and `∞`, alternating-map coordinate changes are smooth in every
+/-- At finite orders and $`\infty`, alternating-map coordinate changes are smooth in every
 characteristic. -/
 instance instIsContMDiffContinuousAlternatingMapVectorPrebundle :
     (Bundle.ContinuousAlternatingMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).IsContMDiff IB n :=
@@ -172,8 +174,8 @@ section Bilinear
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
   [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
-/-- A family of alternating maps of two vectors whose values are given by a `C^n` section of
-the bundle of bilinear maps is a `C^n` section of the alternating-map bundle. -/
+/-- A family of alternating maps of two vectors whose values are given by a $`C^n` section of
+the bundle of bilinear maps is a $`C^n` section of the alternating-map bundle. -/
 theorem contMDiffAt_continuousAlternatingMap_bundle_of_bilinear
     {α : ∀ x, E₁ x [⋀^Fin 2]→L[𝕜] E₂ x} {β : ∀ x, E₁ x →L[𝕜] E₁ x →L[𝕜] E₂ x} {x₀ : B}
     (hβ : ContMDiffAt IB (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₁ →L[𝕜] F₂)) n
@@ -232,8 +234,8 @@ section Regularity
 variable [∀ x, IsTopologicalAddGroup (V₁ x)] [∀ x, ContinuousSMul ℝ (V₁ x)]
   [∀ x, IsTopologicalAddGroup (V₂ x)] [∀ x, ContinuousSMul ℝ (V₂ x)]
 
-/-- A `C^n` bundle pairing takes two `C^n` alternating-bundle sections on an arbitrary source
-bundle to a `C^n` section within an arbitrary set. -/
+/-- A $`C^n` bundle pairing takes two $`C^n` alternating-bundle sections on an arbitrary source
+bundle to a $`C^n` section within an arbitrary set. -/
 theorem _root_.ContMDiffWithinAt.pairedWedge_bundle
     {μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y}
     (hμ : ∀ y, Continuous (Function.uncurry fun a b ↦ μ y a b))
@@ -270,8 +272,8 @@ theorem _root_.ContMDiffWithinAt.pairedWedge_bundle
     exact ContinuousAlternatingMap.inCoordinates_pairedWedge μ hμ φ ψ x y h₁ h₂ h₃
   exact h.congr_of_eventuallyEq (heq.filter_mono nhdsWithin_le_nhds) heq.eq_of_nhds
 
-/-- A `C^n` bundle pairing takes `C^n` alternating-bundle sections on an arbitrary source bundle
-to a `C^n` section on a set. -/
+/-- A $`C^n` bundle pairing takes $`C^n` alternating-bundle sections on an arbitrary source bundle
+to a $`C^n` section on a set. -/
 theorem _root_.ContMDiffOn.pairedWedge_bundle
     {μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y}
     (hμ : ∀ y, Continuous (Function.uncurry fun a b ↦ μ y a b))

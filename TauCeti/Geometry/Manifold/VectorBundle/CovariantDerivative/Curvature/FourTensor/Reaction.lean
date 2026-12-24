@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Reaction.SlotAction
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.Basic
 
+set_option doc.verso true
+
 /-!
 # The traced curvature action on the curvature four-tensor
 
@@ -17,7 +19,7 @@ and the negative of Hamilton's quadratic reaction tensor.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, Cambridge University Press (2006), Section 2.4,
+* P. Topping, _Lectures on the Ricci Flow_, Cambridge University Press (2006), Section 2.4,
   equation (2.4.2) and the ensuing antisymmetrization.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)

@@ -14,47 +14,55 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Compactness.Uniform
 import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Atlas
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.WeakDeriv.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform estimates for weak pseudoholomorphic maps with manifold target
 
-Let weak pseudoholomorphic maps `u n : X → M` on exhausting open domains `U n` converge locally
-uniformly to a continuous map `v`. In McDuff–Salamon's proof of their Theorem B.4.2 this is the
-situation after a subsequence converging in `C⁰` has been extracted; this file passes from there
-to convergence in `C^ℓ` and to the limiting equation.
+Let weak pseudoholomorphic maps $`u n : X \to M` on exhausting open domains $`U n` converge locally
+uniformly to a continuous map $`v`. In McDuff–Salamon's proof of their Theorem B.4.2 this is the
+situation after a subsequence converging in $`C^0` has been extracted; this file passes from there
+to convergence in $`C^{\mathcal{l}}` and to the limiting equation.
 
-**The local step.** Fix a preferred source chart at `x`, a point `x₀` of its source and a preferred
-target chart at a point `y` whose source contains `v x₀`. Assume that the chart data of the almost
-complex structures and inhomogeneous terms converge in `C^ℓ` on the product of the two chart
-targets (hypotheses `hJt` and `hνt`) and that the weak chart differentials are eventually bounded
-in `Lᵖ` on patches with compact closure in the source chart target (hypothesis `hGrad`). Then
-`exists_ball_forall_le_tendstoLocallyUniformlyOn_of_isWeakPseudoholomorphicOn` gives a ball of the
-source chart about the image of `x₀`, mapped by `v` and the late `u n` into the target chart, with
-eventual `W^(ℓ+1,p)` bounds on subsets with compact closure in that ball, `C^ℓ` regularity of the
-limit, the limiting weak equation and locally uniform convergence of the chart derivatives
-through order `ℓ`.
+*The local step.* Fix a preferred source chart at $`x`, a point $`x_0` of its source and a preferred
+target chart at a point $`y` whose source contains $`v x_0`. Assume that the chart data of the
+almost complex structures and inhomogeneous terms converge in $`C^{\mathcal{l}}` on the product of
+the two chart targets (hypotheses the chart convergence hypothesis for the almost complex structures
+and the chart convergence hypothesis for the inhomogeneous terms) and that the weak chart
+differentials are eventually bounded in $`L^p` on patches with compact closure in the source chart
+target (the gradient bound hypothesis). Then
+{forward (full := TauCeti.exists_ball_forall_le_tendstoLocallyUniformlyOn_of_isWeakPseudoholomorphicOn)}`exists_ball_forall_le_tendstoLocallyUniformlyOn_of_isWeakPseudoholomorphicOn`
+gives a ball of the source chart about the image of $`x_0`, mapped by $`v` and the late $`u n` into
+the target chart, with eventual $`W^{\mathcal{l}+1,p}` bounds on subsets with compact closure in
+that ball, $`C^{\mathcal{l}}` regularity of the limit, the limiting weak equation and locally
+uniform convergence of the chart derivatives through order $`\mathcal{l}`.
 
-**The global statements.** If the hypotheses hold at every `x` for the preferred target chart at
-`v x`, then `v` is weakly pseudoholomorphic for the limiting data on all of `X`
-(`isWeakPseudoholomorphic_of_tendstoLocallyUniformly_of_isWeakPseudoholomorphicOn`), hence of
-class `C^ℓ`. If they hold for a pair of preferred charts at `x` and `y`, then the chart derivatives
-through order `ℓ` converge locally uniformly on the whole part of the source chart target that `v`
-maps into the target chart
-(`tendstoLocallyUniformlyOn_iteratedFDeriv_of_isWeakPseudoholomorphicOn`), not only near the
-chart centre: this is convergence in `C^ℓ` on compact subsets, read in charts.
+*The global statements.* If the hypotheses hold at every $`x` for the preferred target chart at
+$`v x`, then $`v` is weakly pseudoholomorphic for the limiting data on all of $`X`
+({forward (full := TauCeti.isWeakPseudoholomorphic_of_tendstoLocallyUniformly_of_isWeakPseudoholomorphicOn)}`isWeakPseudoholomorphic_of_tendstoLocallyUniformly_of_isWeakPseudoholomorphicOn`),
+hence of class $`C^{\mathcal{l}}`. If they hold for a pair of preferred charts at $`x` and $`y`,
+then the chart derivatives through order $`\mathcal{l}` converge locally uniformly on the whole part
+of the source chart target that $`v` maps into the target chart
+({forward (full := TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_of_isWeakPseudoholomorphicOn)}`tendstoLocallyUniformlyOn_iteratedFDeriv_of_isWeakPseudoholomorphicOn`),
+not only near the chart centre: this is convergence in $`C^{\mathcal{l}}` on compact subsets, read
+in charts.
 
 The common coordinates come from the topological theorem
-`exists_common_chart_ball_of_tendstoLocallyUniformly`, and the planar estimate is
-`forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_contDiffOn`. The limiting
-equation is checked in one pair of charts near each point by
-`isWeakPseudoholomorphicOn_iff_of_subset_maximalAtlas` and glued by
-`isWeakPseudoholomorphic_iff_locally`. This is the interior case with manifold target of
-McDuff–Salamon, Theorem B.4.2 with Remark B.4.3, in the gradient-bound form of their
-Theorem 4.1.1, once the maps converge in `C⁰`.
+{name (full := TauCeti.exists_common_chart_ball_of_tendstoLocallyUniformly)}`exists_common_chart_ball_of_tendstoLocallyUniformly`,
+and the planar estimate is
+{name (full := TauCeti.forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_contDiffOn)}`forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_contDiffOn`.
+The limiting equation is checked in one pair of charts near each point by
+{name (full := TauCeti.isWeakPseudoholomorphicOn_iff_of_subset_maximalAtlas)}`isWeakPseudoholomorphicOn_iff_of_subset_maximalAtlas`
+and glued by
+{name (full := TauCeti.isWeakPseudoholomorphic_iff_locally)}`isWeakPseudoholomorphic_iff_locally`.
+This is the interior case with manifold target of McDuff–Salamon, Theorem B.4.2 with Remark B.4.3,
+in the gradient-bound form of their Theorem 4.1.1, once the maps converge in $`C^0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012: Theorem 4.1.1, Theorem B.4.2 and
   Remark B.4.3.
 -/
@@ -98,17 +106,17 @@ private theorem weak_equation_and_derivative_on_sourceChart
   exact ((hasWeakMFDerivOn_iff_chartAt hs).1 hdu).2 x y
     |>.mono (W.isOpen.subset_interior_iff.2 hsub)
 
-/-- **Local manifold-target estimates** (McDuff–Salamon, Theorem B.4.2 and Remark B.4.3, local
-manifold-target step). Suppose maps with a common source complex
-structure converge locally uniformly to a continuous map. Each map satisfies the weak equation
-on its open domain, and the domains eventually contain every compact subset of the source.
-Near any point `x₀` of the source of the preferred chart at `x`, work in that source chart and a
-preferred target chart at `y` containing the limit value at `x₀`. If the chart data converge in
-`C^ℓ` and the weak chart differentials are eventually bounded in `Lᵖ` on patches with compact
-image in the chart, there is a common chart ball about the image of `x₀` with eventual uniform
-`W^(ℓ+1,p)` bounds on relatively compact subsets, convergence of derivatives through order `ℓ`,
-and the limiting weak equation.
-Here `2 < p < ∞` and `1 ≤ ℓ`. -/
+/-- *Local manifold-target estimates* (McDuff–Salamon, Theorem B.4.2 and Remark B.4.3, local
+manifold-target step). Suppose maps with a common source complex structure converge locally
+uniformly to a continuous map. Each map satisfies the weak equation on its open domain, and the
+domains eventually contain every compact subset of the source. Near any point {lean}`x₀` of the
+source of the preferred chart at {lean}`x`, work in that source chart and a preferred target chart
+at {lean}`y` containing the limit value at {lean}`x₀`. If the chart data converge in
+$`C^{\mathcal{l}}` and the weak chart differentials are eventually bounded in $`L^p` on patches with
+compact image in the chart, there is a common chart ball about the image of {lean}`x₀` with eventual
+uniform $`W^{\mathcal{l}+1,p}` bounds on relatively compact subsets, convergence of derivatives
+through order {lean}`ℓ`, and the limiting weak equation. Here $`2 < p < \infty` and
+$`1 \le \mathcal{l}`. -/
 theorem exists_ball_forall_le_tendstoLocallyUniformlyOn_of_isWeakPseudoholomorphicOn
     (hp : 2 < p) (hp' : p ≠ ⊤) (hℓ : 1 ≤ ℓ)
     {J : ℕ → ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X ℓ}
@@ -236,15 +244,16 @@ theorem exists_ball_forall_le_tendstoLocallyUniformlyOn_of_isWeakPseudoholomorph
   · intro k hk
     exact map_add_atTop_eq_nat N ▸ tendstoLocallyUniformlyOn_map_iff.2 (ht k hk)
 
-/-- **The limit is weakly pseudoholomorphic** (McDuff–Salamon, Theorem B.4.2 and Remark B.4.3,
-interior case with manifold target, given convergence in `C⁰`). Let weak pseudoholomorphic maps
-`u n : X → M` for `(J n, ν n)` on exhausting open domains converge locally uniformly to a
-continuous map `v`. Suppose that for every `x`, in the preferred charts at `x` and at `v x`, the
-chart data converge in `C^ℓ` to those of `(J₀, ν₀)` and the weak chart differentials are
-eventually bounded in `Lᵖ` on patches with compact image in the target chart. Then `v` is weakly
-pseudoholomorphic for `(J₀, ν₀)` on all of `X`, so of class `C^ℓ` by
-`TauCeti.IsWeakPseudoholomorphic.contMDiff`.
-Here `2 < p < ∞` and `1 ≤ ℓ`. -/
+/-- *The limit is weakly pseudoholomorphic* (McDuff–Salamon, Theorem B.4.2 and Remark B.4.3,
+interior case with manifold target, given convergence in $`C^0`). Let weak pseudoholomorphic maps
+$`u n : X \to M` for $`(J n, \nu n)` on exhausting open domains converge locally uniformly to a
+continuous map {lean}`v`. Suppose that for every $`x`, in the preferred charts at $`x` and at
+$`v x`, the chart data converge in $`C^{\mathcal{l}}` to those of $`(J_0, \nu_0)` and the weak chart
+differentials are eventually bounded in $`L^p` on patches with compact image in the target chart.
+Then {lean}`v` is weakly pseudoholomorphic for $`(J_0, \nu_0)` on all of {lean}`X`, so of class
+$`C^{\mathcal{l}}` by
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Regularity")}`TauCeti.IsWeakPseudoholomorphic.contMDiff`.
+Here $`2 < p < \infty` and $`1 \le \mathcal{l}`. -/
 theorem isWeakPseudoholomorphic_of_tendstoLocallyUniformly_of_isWeakPseudoholomorphicOn
     (hp : 2 < p) (hp' : p ≠ ⊤) (hℓ : 1 ≤ ℓ)
     {J : ℕ → ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X ℓ}
@@ -307,15 +316,17 @@ theorem isWeakPseudoholomorphic_of_tendstoLocallyUniformly_of_isWeakPseudoholomo
   refine hsol.mono fun w hw ↦ ?_
   simpa only [mem_preimage, q.right_inv hw.1] using hw.2.1.2
 
-/-- **Convergence in `C^ℓ` in every pair of charts** (McDuff–Salamon, Theorem B.4.2 and
-Remark B.4.3, interior case with manifold target, given convergence in `C⁰`). Let weak
-pseudoholomorphic maps `u n : X → M` for `(J n, ν n)` on exhausting open domains converge locally
-uniformly to a continuous map `v`. Fix a preferred chart `q` of `X` at `x` and a preferred chart
-`ψ` of `M` at `y`, read in `E` as `e`, and suppose that the chart data converge in `C^ℓ` to those
-of `(J₀, ν₀)` and that the weak chart differentials are eventually bounded in `Lᵖ` on patches
-with compact image in `e`. Then the chart expressions `e ∘ u n ∘ q⁻¹` converge to `e ∘ v ∘ q⁻¹`
-together with their derivatives of every order `k ≤ ℓ`, locally uniformly on the whole part of the
-chart target of `q` that `v` maps into the source of `ψ`. Here `2 < p < ∞` and `1 ≤ ℓ`. -/
+/-- *Convergence in $`C^{\mathcal{l}}` in every pair of charts* (McDuff–Salamon, Theorem B.4.2 and
+Remark B.4.3, interior case with manifold target, given convergence in $`C^0`). Let weak
+pseudoholomorphic maps $`u n : X \to M` for $`(J n, \nu n)` on exhausting open domains converge
+locally uniformly to a continuous map {lean}`v`. Fix a preferred chart $`q` of {lean}`X` at
+{lean}`x` and a preferred chart $`\psi` of {lean}`M` at {lean}`y`, read in {lean}`E` as $`e`, and
+suppose that the chart data converge in $`C^{\mathcal{l}}` to those of $`(J_0, \nu_0)` and that the
+weak chart differentials are eventually bounded in $`L^p` on patches with compact image in $`e`.
+Then the chart expressions $`e \circ u n \circ q^{-1}` converge to $`e \circ v \circ q^{-1}`
+together with their derivatives of every order $`k \le \mathcal{l}`, locally uniformly on the whole
+part of the chart target of $`q` that {lean}`v` maps into the source of $`\psi`. Here
+$`2 < p < \infty` and $`1 \le \mathcal{l}`. -/
 theorem tendstoLocallyUniformlyOn_iteratedFDeriv_of_isWeakPseudoholomorphicOn
     (hp : 2 < p) (hp' : p ≠ ⊤) (hℓ : 1 ≤ ℓ)
     {J : ℕ → ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X ℓ}

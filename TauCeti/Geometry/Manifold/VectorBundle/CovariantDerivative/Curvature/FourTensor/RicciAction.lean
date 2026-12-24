@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Decompositio
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.SecondDerivative
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.Reaction
 
+set_option doc.verso true
+
 /-!
 # Ricci slot action in the lowered curvature identity
 
@@ -17,7 +19,7 @@ Hamilton's quadratic reaction and the Ricci action on the four curvature slots.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, Cambridge University Press (2006), §2.5.
+* P. Topping, _Lectures on the Ricci Flow_, Cambridge University Press (2006), §2.5.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 -/
@@ -39,8 +41,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsLeviCivitaConnection
 
-/-- The pointwise Ricci and second Ricci derivative expression in the lowered curvature
-variation along `-2 Ric` equals the negative lowered rough Laplacian plus Hamilton's reaction,
+/-- The pointwise Ricci and second Ricci derivative expression in the lowered curvature variation
+along $`-2 \operatorname{Ric}` equals the negative lowered rough Laplacian plus Hamilton's reaction,
 with the four Ricci endomorphism slot terms subtracted. -/
 theorem neg_two_mul_ricciTensor_curvatureTensor_sub_secondCovariantDerivativeRicciTensor_eq
     (hLC : cov.IsLeviCivitaConnection I) (x : M) (u v z w : TangentSpace I x) :

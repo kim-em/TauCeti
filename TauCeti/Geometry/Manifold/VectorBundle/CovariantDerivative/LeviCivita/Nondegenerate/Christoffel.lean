@@ -12,45 +12,56 @@ import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Christoffel symbols of a nondegenerate Levi-Civita connection in a chart
 
-Let `g` be a symmetric nondegenerate metric of class `C¹` or better (`1 ≤ k`), of any signature.
-In the chart at `x₀`, it gives a field `chartMetric g x₀ : E → E →L[ℝ] E →L[ℝ] ℝ` of symmetric
-nondegenerate bilinear forms on the chart target. The Christoffel map of a Levi-Civita connection
-of `g`, read in the canonical tangent-bundle trivialization at `x₀`, agrees at interior chart
-points with the Christoffel symbols of the second kind `christoffelSecondKind` of the chart metric.
+Let $`g` be a symmetric nondegenerate metric of class $`C^1` or better ($`1 \le k`), of any
+signature. In the chart at $`x_0`, it gives a field
+{name (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.chartMetric)}`chartMetric`
+$`g\,x_0 : E \to (E \to_{L[\mathbb{R}]} E \to_{L[\mathbb{R}]} \mathbb{R})` of
+symmetric nondegenerate bilinear forms on the chart target. The Christoffel map of a Levi-Civita
+connection of $`g`, read in the canonical tangent-bundle trivialization at $`x_0`, agrees at
+interior chart points with the Christoffel symbols of the second kind
+{name (full := TauCeti.Manifold.christoffelSecondKind)}`christoffelSecondKind` of the chart metric.
 The scalar index formulas give the classical formula
 
-`Γᵏᵢⱼ = (1/2) Σ_l g^(kl) (∂ᵢ g_jl + ∂ⱼ g_il - ∂_l g_ij)`.
+$`\Gamma^k_{ij} = \frac{1}{2} \sum_l g^{kl} (\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij})`.
 
 The index formula using derivatives within the chart target holds throughout the chart domain,
 including boundary and corner points. At interior chart points it also holds with unrestricted
-Fréchet derivatives. With `1 ≤ k`, the coordinate form
-`Dg(u)(v, w) = g(Γ(u, v), w) + g(v, Γ(u, w))` of metric compatibility holds for every compatible
-connection. The within-derivative formula assumes no extension of the chart metric to an open
-model domain.
+Fréchet derivatives. With $`1 \le k`, the coordinate form
+$`Dg(u)(v, w) = g(\Gamma(u, v), w) + g(v, \Gamma(u, w))` of metric compatibility holds for every
+compatible connection. The within-derivative formula assumes no extension of the chart metric to an
+open model domain.
 
 ## Main definitions and results
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetric`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric`:
 
-* `IsMetricCompatible.fderivWithin_chartMetric_apply`: metric compatibility throughout a chart
-  target, using within derivatives; `fderiv_chartMetric_apply` is its interior form.
-* `IsLeviCivitaConnection.christoffelMap_apply_eq_christoffelSecondKind`: the Christoffel map of a
-  Levi-Civita connection is given by the Christoffel symbols of the second kind of the chart
-  metric.
-* `IsLeviCivitaConnection.christoffelSymbol_eq_fderivWithin`: the inverse-matrix index formula
-  throughout the chart domain; `christoffelSymbol_eq` is its interior form.
-* `IsLeviCivitaConnection.christoffelSymbol_eventuallyEq`: near a point, the scalar Christoffel
-  symbols are the coordinates of the Christoffel symbols of the second kind of the chart metric.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsMetricCompatible.fderivWithin_chartMetric_apply)}`IsMetricCompatible.fderivWithin_chartMetric_apply`:
+  metric compatibility throughout a chart target, using within derivatives;
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsMetricCompatible.fderiv_chartMetric_apply)}`fderiv_chartMetric_apply`
+  is its interior form.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.christoffelMap_apply_eq_christoffelSecondKind)}`IsLeviCivitaConnection.christoffelMap_apply_eq_christoffelSecondKind`:
+  the Christoffel map of a Levi-Civita connection is given by the Christoffel symbols of the second
+  kind of the chart metric.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.christoffelSymbol_eq_fderivWithin)}`IsLeviCivitaConnection.christoffelSymbol_eq_fderivWithin`:
+  the inverse-matrix index formula throughout the chart domain;
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.christoffelSymbol_eq)}`christoffelSymbol_eq`
+  is its interior form.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.christoffelSymbol_eventuallyEq)}`IsLeviCivitaConnection.christoffelSymbol_eventuallyEq`:
+  near a point, the scalar Christoffel symbols are the coordinates of the Christoffel symbols of the
+  second kind of the chart metric.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press, 1983,
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press, 1983,
   Ch. 3, the Christoffel symbols of the Levi-Civita connection in a coordinate system.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Ch. 5,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Ch. 5,
   the formula for the Christoffel symbols of the Levi-Civita connection in coordinates.
 -/
 
@@ -78,12 +89,12 @@ section FiniteRegularity
 
 variable {k : ℕ∞ω} {g : ContMDiffNondegenerateMetric (I := I) (M := M) k}
 
-/-- **Metric compatibility in coordinates.** Let `∇` be compatible with the nondegenerate metric
-`g`, and let `y` be any point of the chart domain at `x₀`, including a boundary or corner point.
-Writing `G` for the chart metric and `Γ(u, v) = christoffelMap b _ y v u` for the
-Christoffel map of `∇` in the trivialization at `x₀`, applied to the field value `v` and the
-direction `u`, the derivative within the chart target is
-`DG(u)(v, w) = G(Γ(u, v), w) + G(v, Γ(u, w))`.
+/-- *Metric compatibility in coordinates.* Let $`\nabla` be compatible with the nondegenerate metric
+{lean}`g`, and let {lean}`y` be any point of the chart domain at {lean}`x₀`, including a boundary or
+corner point. Writing $`G` for the chart metric and
+$`\Gamma(u, v) = \operatorname{christoffelMap}(b_y, v, u)` for the Christoffel map of $`\nabla` in
+the trivialization at {lean}`x₀`, applied to the field value {lean}`v` and the direction {lean}`u`,
+the derivative within the chart target is $`DG(u)(v, w) = G(\Gamma(u, v), w) + G(v, \Gamma(u, w))`.
 -/
 theorem IsMetricCompatible.fderivWithin_chartMetric_apply (h : g.IsMetricCompatible cov)
     (hk : 1 ≤ k) (hy : y ∈ (extChartAt I x₀).source)
@@ -141,11 +152,12 @@ theorem IsMetricCompatible.fderivWithin_chartMetric_apply (h : g.IsMetricCompati
     (extChartAt I x₀ y) (mfderiv% (extChartAt I x₀) y (e.symm y u)) v w
   rw [hφ]
 
-/-- **Metric compatibility in coordinates.** Let `∇` be compatible with the nondegenerate metric
-`g`, and let `y` be a point of the chart domain at `x₀` whose chart image lies in the interior of
-the model. Writing `G` for the chart metric and `Γ(u, v) = christoffelMap b _ y v u` for the
-Christoffel map of `∇` in the trivialization at `x₀`, applied to the field value `v` and the
-direction `u`, the derivative of the chart metric is `DG(u)(v, w) = G(Γ(u, v), w) + G(v, Γ(u, w))`.
+/-- *Metric compatibility in coordinates.* Let $`\nabla` be compatible with the nondegenerate metric
+{lean}`g`, and let {lean}`y` be a point of the chart domain at {lean}`x₀` whose chart image lies in
+the interior of the model. Writing $`G` for the chart metric and
+$`\Gamma(u, v) = \operatorname{christoffelMap}(b_y, v, u)` for the Christoffel map of $`\nabla` in
+the trivialization at {lean}`x₀`, applied to the field value {lean}`v` and the direction {lean}`u`,
+the derivative of the chart metric is $`DG(u)(v, w) = G(\Gamma(u, v), w) + G(v, \Gamma(u, w))`.
 -/
 theorem IsMetricCompatible.fderiv_chartMetric_apply (h : g.IsMetricCompatible cov)
     (hk : 1 ≤ k) (hy : y ∈ (extChartAt I x₀).source)
@@ -165,12 +177,12 @@ theorem IsMetricCompatible.fderiv_chartMetric_apply (h : g.IsMetricCompatible co
 
 /-! ### The Christoffel symbols of a Levi-Civita connection -/
 
-/-- **The Christoffel map of a Levi-Civita connection in a chart.** Let `∇` be a Levi-Civita
-connection of the nondegenerate metric `g`, and let `y` be a point of the chart domain at `x₀`
-whose chart image lies in the interior of the model. The Christoffel map of `∇` in the
-trivialization at `x₀`, applied to the field value `v` and the direction `u`, is the Christoffel
-symbol of the second kind `christoffelSecondKind` of the chart metric at the chart image of `y`,
-applied to `u` and `v`. -/
+/-- *The Christoffel map of a Levi-Civita connection in a chart.* Let $`\nabla` be a Levi-Civita
+connection of the nondegenerate metric {lean}`g`, and let {lean}`y` be a point of the chart domain
+at {lean}`x₀` whose chart image lies in the interior of the model. The Christoffel map of $`\nabla`
+in the trivialization at {lean}`x₀`, applied to the field value {lean}`v` and the direction
+{lean}`u`, is the Christoffel symbol of the second kind {name}`christoffelSecondKind` of the chart
+metric at the chart image of {lean}`y`, applied to {lean}`u` and {lean}`v`. -/
 theorem IsLeviCivitaConnection.christoffelMap_apply_eq_christoffelSecondKind
     (h : g.IsLeviCivitaConnection cov) (hk : 1 ≤ k) (hy : y ∈ (extChartAt I x₀).source)
     (hint : extChartAt I x₀ y ∈ interior (range I)) (v u : E) :
@@ -215,7 +227,7 @@ theorem IsLeviCivitaConnection.christoffelMap_extChartAt_symm_eq
   rw [he] at h
   exact h
 
-/-- **The index formula on the whole chart domain.** The coordinate partial derivatives are
+/-- *The index formula on the whole chart domain.* The coordinate partial derivatives are
 Fréchet derivatives within the chart target, so the formula includes boundary and corner points
 and requires no extension of the metric to an open subset of the model space. -/
 theorem IsLeviCivitaConnection.christoffelSymbol_eq_fderivWithin [DecidableEq ι]
@@ -264,13 +276,13 @@ theorem IsLeviCivitaConnection.christoffelSymbol_eq_fderivWithin [DecidableEq ι
   rw [← hpair]
   ring
 
-/-- **The index formula for the Christoffel symbols of a Levi-Civita connection.** Let `∇` be a
-Levi-Civita connection of the nondegenerate metric `g`, and `b` a basis of the model space. At a
-point `y` of the chart domain at `x₀` whose chart image lies in the interior of the model, the
-Christoffel symbols of `∇` in the coordinate frame of `b` are
-`Γᵏᵢⱼ = (1/2) Σ_l g^(kl) (∂ᵢ g_jl + ∂ⱼ g_il - ∂_l g_ij)`, where `g_ij` is the Gram matrix of the
-chart metric in the basis `b`, `g^(kl)` its inverse, and `∂ᵢ` the derivative in the direction
-`b i`. -/
+/-- *The index formula for the Christoffel symbols of a Levi-Civita connection.* Let $`\nabla` be a
+Levi-Civita connection of the nondegenerate metric {lean}`g`, and {lean}`b` a basis of the model
+space. At a point {lean}`y` of the chart domain at {lean}`x₀` whose chart image lies in the interior
+of the model, the Christoffel symbols of $`\nabla` in the coordinate frame of {lean}`b` are
+$`\Gamma^k_{ij} = \frac{1}{2} \sum_l g^{kl} (\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij})`,
+where $`g_{ij}` is the Gram matrix of the chart metric in the basis {lean}`b`, $`g^{kl}` its
+inverse, and $`\partial_i` the derivative in the direction {lean}`b i`. -/
 theorem IsLeviCivitaConnection.christoffelSymbol_eq [DecidableEq ι]
     (h : g.IsLeviCivitaConnection cov) (hk : 1 ≤ k) (hy : y ∈ (extChartAt I x₀).source)
     (hint : extChartAt I x₀ y ∈ interior (range I)) (i j k : ι) :
@@ -286,9 +298,9 @@ theorem IsLeviCivitaConnection.christoffelSymbol_eq [DecidableEq ι]
     h.christoffelSymbol_eq_fderivWithin b hk hy i j k
 
 omit [Fintype ι] in
-/-- Near a point of the chart domain at `x₀` whose chart image is interior, the Christoffel
-symbols of a Levi-Civita connection of `g`, in the frame of `b`, are the coordinates of the
-Christoffel symbols of the second kind of the chart metric. -/
+/-- Near a point of the chart domain at {lean}`x₀` whose chart image is interior, the Christoffel
+symbols of a Levi-Civita connection of {lean}`g`, in the frame of {lean}`b`, are the coordinates of
+the Christoffel symbols of the second kind of the chart metric. -/
 theorem IsLeviCivitaConnection.christoffelSymbol_eventuallyEq [Finite ι]
     (h : g.IsLeviCivitaConnection cov) (hk : 1 ≤ k) (hy : y ∈ (extChartAt I x₀).source)
     (hint : extChartAt I x₀ y ∈ interior (range I)) (i j k : ι) :

@@ -12,82 +12,96 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.B
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Clifford two-form of a section and its divergence
 
-Let `V` be a bundle of real inner product spaces over a Riemannian manifold `M`, with a Clifford
-multiplication `c x : T_x M → End (V x)` and a field `J` of endomorphisms of `V`, such as
-multiplication by `i` on the spinor bundle of a `Spinᶜ` structure. To a section `ψ` of `V` this
-file attaches the field of bilinear forms on the tangent spaces
+Let $`V` be a bundle of real inner product spaces over a Riemannian manifold $`M`, with a Clifford
+multiplication $`c(x) : T_x M \to \operatorname{End}(V(x))` and a field $`J` of endomorphisms of
+$`V`, such as multiplication by $`i` on the spinor bundle of a $`\operatorname{Spin}^c` structure.
+To a section $`\psi` of $`V` this file attaches the field of bilinear forms on the tangent spaces
 
-`σ_ψ(u, w) = ⟪ψ, c(u) c(w) J ψ⟫`
+$`\sigma_{\psi}(u, w) = \langle \psi, c(u) c(w) J \psi \rangle`
 
-(`TauCeti.cliffordTwoForm`). When `c` satisfies the Clifford relation `c(v)² = -⟪v, v⟫` and `J` is
-skew-adjoint, `σ_ψ` is alternating (`TauCeti.cliffordTwoForm_apply_swap`). On the positive spinors
-of a `Spinᶜ` structure on a four-manifold, with `J` multiplication by `i`, it is the quadratic map
-`q` of the Seiberg–Witten curvature equation `F_A⁺ = q(ψ) + η`, read on two-forms: for orthonormal
-`u` and `w` the Clifford map `C(iα) = i c₂(α)` sends `u ∧ w` to `i c(u) c(w) = c(u) c(w) J`, so
-`σ_ψ(u, w) = 4 ⟪q(ψ), u ∧ w⟫` by `⟪q(ψ), α⟫ = Re ⟪ψ, C(iα) ψ⟫ / 4`
-(`TauCeti.SeibergWitten.inner_quadraticTwoForm_eq_re_inner`).
+({forward}`TauCeti.cliffordTwoForm`). When $`c` satisfies the Clifford relation
+$`c(v)^2 = -\langle v, v \rangle` and $`J` is skew-adjoint, $`\sigma_{\psi}` is alternating
+({forward}`TauCeti.cliffordTwoForm_apply_swap`). On the positive spinors of a
+$`\operatorname{Spin}^c` structure on a four-manifold, with $`J` multiplication by $`i`, it is the
+quadratic map $`q` of the Seiberg–Witten curvature equation $`F_A^+ = q(\psi) + \eta`, read on
+two-forms: for orthonormal $`u` and $`w` the Clifford map $`C(i\alpha) = i c_2(\alpha)` sends
+$`u \land w` to $`i c(u) c(w) = c(u) c(w) J`, so
+$`\sigma_{\psi}(u, w) = 4 \langle q(\psi), u \land w \rangle` by
+$`\langle q(\psi), \alpha \rangle = \operatorname{Re} \langle \psi, C(i\alpha) \psi \rangle / 4`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.QuadraticTwoForm")}`TauCeti.SeibergWitten.inner_quadraticTwoForm_eq_re_inner`).
 
-**The covariant derivative.** Let `∇` be a metric connection on `V`, compatible with `c` and a
-connection `∇ᵀ` on the tangent bundle (`CovariantDerivative.IsCliffordCompatibleAt`), and let `J`
-be parallel. Then the covariant derivative of `σ_ψ` for `∇ᵀ`
-(`CovariantDerivative.derivBilinearTensor`) sees only the derivative of `ψ`:
+*The covariant derivative.* Let $`\nabla` be a metric connection on $`V`, compatible with $`c` and a
+connection $`\nabla^T` on the tangent bundle ({name}`CovariantDerivative.IsCliffordCompatibleAt`),
+and let $`J` be parallel. Then the covariant derivative of $`\sigma_{\psi}` for $`\nabla^T`
+({name}`CovariantDerivative.derivBilinearTensor`) sees only the derivative of $`\psi`:
 
-`(∇_v σ_ψ)(u, w) = ⟪∇_v ψ, c(u) c(w) J ψ⟫ + ⟪ψ, c(u) c(w) J ∇_v ψ⟫`
+$`(\nabla_v \sigma_{\psi})(u, w) = \langle \nabla_v \psi, c(u) c(w) J \psi \rangle + \langle \psi, c(u) c(w) J \nabla_v \psi \rangle`
 
-(`CovariantDerivative.derivBilinearTensor_cliffordTwoForm`). No condition on `∇ᵀ` is needed: the
-terms in `∇ᵀu` and `∇ᵀw` cancel by Clifford compatibility.
+({forward}`CovariantDerivative.derivBilinearTensor_cliffordTwoForm`). No condition on $`\nabla^T` is
+needed: the terms in $`\nabla^T u` and $`\nabla^T w` cancel by Clifford compatibility.
 
-**The divergence.** If moreover `c` satisfies the Clifford relation at `x`, each `c(v)` and `J` are
-skew-adjoint there and `J` commutes with `c`, then the divergence
-`(div σ_ψ)(a) = ∑ᵢ (∇_{eᵢ} σ_ψ)(eᵢ, a)` (`CovariantDerivative.divergenceBilinearTensor`) is
+*The divergence.* If moreover $`c` satisfies the Clifford relation at $`x`, each $`c(v)` and $`J`
+are skew-adjoint there and $`J` commutes with $`c`, then the divergence
+$`(\operatorname{div} \sigma_{\psi})(a) = \sum_i (\nabla_{e_i} \sigma_{\psi})(e_i, a)`
+({name}`CovariantDerivative.divergenceBilinearTensor`) is
 
-`(div σ_ψ)(a) = -2 ⟪D ψ, c(a) J ψ⟫ + 2 ⟪∇_a ψ, J ψ⟫`
+$`(\operatorname{div} \sigma_{\psi})(a) = -2 \langle D \psi, c(a) J \psi \rangle + 2 \langle \nabla_a \psi, J \psi \rangle`
 
-(`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm`), where `D` is the Dirac operator
-of `(∇, c)` (`CovariantDerivative.diracOperator`). The first term collects the Clifford
-contraction `∑ᵢ c(eᵢ) ∇_{eᵢ} ψ` of the derivative; the second is what the Clifford relation
-`c(eᵢ) c(a) + c(a) c(eᵢ) = -2 ⟪eᵢ, a⟫` leaves over. At a solution of the Dirac equation the
-divergence of `σ_ψ` is therefore the current `2 ⟪∇ ψ, J ψ⟫`
-(`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm_of_diracOperator_eq_zero`), which
-involves only the first derivative of `ψ`, and it is bounded by `2 ‖J‖ ‖∇_a ψ‖ ‖ψ‖`
-(`CovariantDerivative.abs_divergenceBilinearTensor_cliffordTwoForm_le_of_diracOperator_eq_zero`).
+({forward}`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm`), where $`D` is the Dirac
+operator of $`(\nabla, c)` ({name}`CovariantDerivative.diracOperator`). The first term collects the
+Clifford contraction $`\sum_i c(e_i) \nabla_{e_i} \psi` of the derivative; the second is what the
+Clifford relation $`c(e_i) c(a) + c(a) c(e_i) = -2 \langle e_i, a \rangle` leaves over. At a
+solution of the Dirac equation the divergence of $`\sigma_{\psi}` is therefore the current
+$`2 \langle \nabla \psi, J \psi \rangle`
+({forward}`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm_of_diracOperator_eq_zero`),
+which involves only the first derivative of $`\psi`, and it is bounded by
+$`2 \|J\| \|\nabla_a \psi\| \|\psi\|`
+({forward}`CovariantDerivative.abs_divergenceBilinearTensor_cliffordTwoForm_le_of_diracOperator_eq_zero`).
 
-This is the identity by which the Seiberg–Witten equations control the divergence of the
-curvature. Over a four-manifold the divergence of the curvature of a connection is twice that of
-its self-dual part
-(`CovariantDerivative.IsMetricCompatible.sum_derivCurvatureTensor_eq_two_smul_sum_hom_hom`). For a
-solution of `D_A ψ = 0` and `F_A⁺ = q(ψ) + η`, the curvature equation turns this into the
-divergence of `q(ψ) + η`, and the identity above computes the divergence of `q(ψ)` from `∇ψ` and
-`ψ` alone, with no second derivative: this is the second-order equation of Seiberg–Witten theory
-expressing `d* F_A` through the current of `ψ`. Bounds on the divergence of the curvature of this
-form are the divergence hypotheses of Taubes's gradient bound
-(`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`).
+This is the identity by which the Seiberg–Witten equations control the divergence of the curvature.
+Over a four-manifold the divergence of the curvature of a connection is twice that of its self-dual
+part
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Derivative.SelfDual")}`CovariantDerivative.IsMetricCompatible.sum_derivCurvatureTensor_eq_two_smul_sum_hom_hom`).
+For a solution of $`D_A \psi = 0` and $`F_A^+ = q(\psi) + \eta`, the curvature equation turns this
+into the divergence of $`q(\psi) + \eta`, and the identity above computes the divergence of
+$`q(\psi)` from $`\nabla\psi` and $`\psi` alone, with no second derivative: this is the second-order
+equation of Seiberg–Witten theory expressing $`d^* F_A` through the current of $`\psi`. Bounds on
+the divergence of the curvature of this form are the divergence hypotheses of Taubes's gradient
+bound
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.DifferentiatedWeitzenbock")}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`).
 
 ## Main definitions
 
-* `TauCeti.cliffordTwoForm c J ψ`: the field of bilinear forms `(u, w) ↦ ⟪ψ, c(u) c(w) J ψ⟫`.
+* {forward}`TauCeti.cliffordTwoForm`, for $`c`, $`J` and $`\psi`: the field of bilinear forms
+  $`(u, w) \mapsto \langle \psi, c(u) c(w) J \psi \rangle`.
 
 ## Main results
 
-* `TauCeti.cliffordTwoForm_apply_swap`: `σ_ψ` is alternating.
-* `CovariantDerivative.derivBilinearTensor_cliffordTwoForm`: the covariant derivative of `σ_ψ`.
-* `CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm`: its divergence,
-  `-2 ⟪D ψ, c(a) J ψ⟫ + 2 ⟪∇_a ψ, J ψ⟫`.
-* `CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm_of_diracOperator_eq_zero` and
-  `CovariantDerivative.abs_divergenceBilinearTensor_cliffordTwoForm_le_of_diracOperator_eq_zero`:
-  at a solution of the Dirac equation the divergence is the current `2 ⟪∇_a ψ, J ψ⟫`.
+* {forward}`TauCeti.cliffordTwoForm_apply_swap`: $`\sigma_{\psi}` is alternating.
+* {forward}`CovariantDerivative.derivBilinearTensor_cliffordTwoForm`: the covariant derivative of
+  $`\sigma_{\psi}`.
+* {forward}`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm`: its divergence,
+  $`-2 \langle D \psi, c(a) J \psi \rangle + 2 \langle \nabla_a \psi, J \psi \rangle`.
+* {forward}`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm_of_diracOperator_eq_zero`
+  and
+  {forward}`CovariantDerivative.abs_divergenceBilinearTensor_cliffordTwoForm_le_of_diracOperator_eq_zero`:
+  at a solution of the Dirac equation the divergence is the current
+  $`2 \langle \nabla_a \psi, J \psi \rangle`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, §5 (Dirac bundles).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996.
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
 -/
 
@@ -110,11 +124,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace TauCeti
 
 variable (c J ψ) in
-/-- The **Clifford two-form** of a section `ψ` of a bundle with a Clifford multiplication `c` and
-a field of endomorphisms `J`: the field of bilinear forms `(u, w) ↦ ⟪ψ, c(u) c(w) J ψ⟫` on the
-tangent spaces. For the positive spinors of a `Spinᶜ` structure on a four-manifold, with `J`
-multiplication by `i`, it is `4` times the quadratic map `q(ψ)` of the Seiberg–Witten curvature
-equation, read on two-forms. -/
+/-- The *Clifford two-form* of a section {lean}`ψ` of a bundle with a Clifford multiplication
+{lean}`c` and a field of endomorphisms {lean}`J`: the field of bilinear forms
+$`(u, w) \mapsto \langle \psi, c(u) c(w) J \psi \rangle` on the tangent spaces. For the positive
+spinors of a $`\operatorname{Spin}^c` structure on a four-manifold, with {lean}`J` multiplication by
+$`i`, it is $`4` times the quadratic map $`q(\psi)` of the Seiberg–Witten curvature equation, read
+on two-forms. -/
 def cliffordTwoForm (y : M) : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
   letI (z : M) : IsNormableSpace ℝ (TangentSpace I z) := instIsNormableSpaceTangentSpace I z
   ((ContinuousLinearMap.compL ℝ (TangentSpace I y) (V y) ℝ (innerSL ℝ (ψ y))).comp
@@ -128,10 +143,11 @@ theorem cliffordTwoForm_apply (y : M) (u w : TangentSpace I y) :
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- **The Clifford two-form is alternating.** If `c` satisfies the Clifford relation
-`c(v)² = -⟪v, v⟫` at `y` and `J` is skew-adjoint there, then
-`σ_ψ(w, u) = -σ_ψ(u, w)`: the symmetric part `c(u) c(w) + c(w) c(u) = -2 ⟪u, w⟫` pairs `ψ` with
-`J ψ`, which is orthogonal to `ψ`. -/
+/-- *The Clifford two-form is alternating.* If {lean}`c` satisfies the Clifford relation
+$`c(v)^2 = -\langle v, v \rangle` at {lean}`y` and {lean}`J` is skew-adjoint there, then
+$`\sigma_{\psi}(w, u) = -\sigma_{\psi}(u, w)`: the symmetric part
+$`c(u) c(w) + c(w) c(u) = -2 \langle u, w \rangle` pairs {lean}`ψ` with $`J \psi`, which is
+orthogonal to {lean}`ψ`. -/
 theorem cliffordTwoForm_apply_swap {y : M}
     (hcl : ∀ (v : TangentSpace I y) (s : V y), c y v (c y v s) = -⟪v, v⟫ • s)
     (hJskew : ∀ s t : V y, ⟪J y s, t⟫ = -⟪s, J y t⟫) (u w : TangentSpace I y) :
@@ -153,10 +169,11 @@ variable [IsManifold I 2 M] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] 
   (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _)) {x : M}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [ContMDiffVectorBundle 1 F V I] in
-/-- The Clifford two-form pairs vector fields differentiable at `x` to a function differentiable at
-`x`, when `ψ` and `J` are differentiable at `x` and Clifford multiplication carries differentiable
-vector fields and sections to differentiable sections. This is the condition under which its
-covariant derivative `CovariantDerivative.derivBilinearTensor` is defined. -/
+/-- The Clifford two-form pairs vector fields differentiable at {lean}`x` to a function
+differentiable at {lean}`x`, when {lean}`ψ` and {lean}`J` are differentiable at {lean}`x` and
+Clifford multiplication carries differentiable vector fields and sections to differentiable
+sections. This is the condition under which its covariant derivative
+{name}`CovariantDerivative.derivBilinearTensor` is defined. -/
 theorem _root_.TauCeti.mdifferentiableAt_cliffordTwoForm_apply (hψ : MDiffAt (T% ψ) x)
     (hcd : ∀ {Y : Π y : M, TangentSpace I y} {s : Π y : M, V y}, MDiffAt (T% Y) x →
       MDiffAt (T% s) x → MDiffAt (T% (fun y ↦ c y (Y y) (s y))) x)
@@ -175,10 +192,12 @@ variable (hcov : cov.IsMetricCompatible) (hcomp : cov.IsCliffordCompatibleAt cov
   (hJpar : cov.hom cov J x = 0)
 include hcov hcomp hψ hcd hJs hJpar
 
-/-- **The covariant derivative of the Clifford two-form.** Let `∇` be a metric connection on `V`,
-Clifford compatible at `x` with `c` and a connection `∇ᵀ` on the tangent bundle, and let `J` be
-parallel at `x`. Then the covariant derivative of `σ_ψ(u, w) = ⟪ψ, c(u) c(w) J ψ⟫` for `∇ᵀ` is
-`(∇_v σ_ψ)(u, w) = ⟪∇_v ψ, c(u) c(w) J ψ⟫ + ⟪ψ, c(u) c(w) J ∇_v ψ⟫` at `x`. -/
+/-- *The covariant derivative of the Clifford two-form.* Let $`\nabla` be a metric connection on
+{lean}`V`, Clifford compatible at {lean}`x` with {lean}`c` and a connection $`\nabla^T` on the
+tangent bundle, and let {lean}`J` be parallel at {lean}`x`. Then the covariant derivative of
+$`\sigma_{\psi}(u, w) = \langle \psi, c(u) c(w) J \psi \rangle` for $`\nabla^T` is
+$`(\nabla_v \sigma_{\psi})(u, w) = \langle \nabla_v \psi, c(u) c(w) J \psi \rangle + \langle \psi, c(u) c(w) J \nabla_v \psi \rangle`
+at {lean}`x`. -/
 theorem derivBilinearTensor_cliffordTwoForm (v u w : TangentSpace I x) :
     covT.derivBilinearTensor (cliffordTwoForm c J ψ) x u w v =
       ⟪cov ψ x v, c x u (c x w (J x (ψ x)))⟫ + ⟪ψ x, c x u (c x w (J x (cov ψ x v)))⟫ := by
@@ -206,15 +225,15 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   (hJc : ∀ (v : TangentSpace I x) (s : V x), J x (c x v s) = c x v (J x s))
 include hskew hcl hJskew hJc
 
-/-- **The divergence of the Clifford two-form.** Under the hypotheses of
-`CovariantDerivative.derivBilinearTensor_cliffordTwoForm`, let moreover `c` satisfy the Clifford
-relation `c(v)² = -⟪v, v⟫` at `x`, let each `c(v)` and `J` be skew-adjoint at `x`, and let `J`
-commute with `c` there. Then the divergence of `σ_ψ`
-(`CovariantDerivative.divergenceBilinearTensor`) is
+/-- *The divergence of the Clifford two-form.* Under the hypotheses of
+{name}`CovariantDerivative.derivBilinearTensor_cliffordTwoForm`, let moreover {lean}`c` satisfy the
+Clifford relation $`c(v)^2 = -\langle v, v \rangle` at {lean}`x`, let each $`c(v)` and {lean}`J` be
+skew-adjoint at {lean}`x`, and let {lean}`J` commute with {lean}`c` there. Then the divergence of
+$`\sigma_{\psi}` ({name}`CovariantDerivative.divergenceBilinearTensor`) is
 
-`(div σ_ψ)(a) = -2 ⟪D ψ, c(a) J ψ⟫ + 2 ⟪∇_a ψ, J ψ⟫`,
+$`(\operatorname{div} \sigma_{\psi})(a) = -2 \langle D \psi, c(a) J \psi \rangle + 2 \langle \nabla_a \psi, J \psi \rangle`,
 
-where `D` is the Dirac operator of `(∇, c)`. -/
+where $`D` is the Dirac operator of $`(\nabla, c)`. -/
 theorem divergenceBilinearTensor_cliffordTwoForm (a : TangentSpace I x) :
     covT.divergenceBilinearTensor (cliffordTwoForm c J ψ) x a =
       -2 * ⟪cov.diracOperator c ψ x, c x a (J x (ψ x))⟫ + 2 * ⟪cov ψ x a, J x (ψ x)⟫ := by
@@ -252,10 +271,10 @@ theorem divergenceBilinearTensor_cliffordTwoForm (a : TangentSpace I x) :
     Finset.sum_neg_distrib, ← Finset.mul_sum, hcurrent, hD, hJcur]
   ring
 
-/-- **The divergence of the Clifford two-form at a solution of the Dirac equation** is the current
-`2 ⟪∇_a ψ, J ψ⟫`: under the hypotheses of
-`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm`, if `D ψ = 0` at `x`, then
-`(div σ_ψ)(a) = 2 ⟪∇_a ψ, J ψ⟫`. -/
+/-- *The divergence of the Clifford two-form at a solution of the Dirac equation* is the current
+$`2 \langle \nabla_a \psi, J \psi \rangle`: under the hypotheses of
+{name}`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm`, if $`D \psi = 0` at {lean}`x`,
+then $`(\operatorname{div} \sigma_{\psi})(a) = 2 \langle \nabla_a \psi, J \psi \rangle`. -/
 theorem divergenceBilinearTensor_cliffordTwoForm_of_diracOperator_eq_zero (a : TangentSpace I x)
     (hD : cov.diracOperator c ψ x = 0) :
     covT.divergenceBilinearTensor (cliffordTwoForm c J ψ) x a = 2 * ⟪cov ψ x a, J x (ψ x)⟫ := by
@@ -263,10 +282,10 @@ theorem divergenceBilinearTensor_cliffordTwoForm_of_diracOperator_eq_zero (a : T
     hJc, hD, inner_zero_left]
   ring
 
-/-- **The divergence of the Clifford two-form at a solution of the Dirac equation is first
-order**: under the hypotheses of
-`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm_of_diracOperator_eq_zero`,
-`|(div σ_ψ)(a)| ≤ 2 ‖J‖ ‖∇_a ψ‖ ‖ψ‖` at `x`. -/
+/-- *The divergence of the Clifford two-form at a solution of the Dirac equation is first
+order*: under the hypotheses of
+{name}`CovariantDerivative.divergenceBilinearTensor_cliffordTwoForm_of_diracOperator_eq_zero`,
+$`|(\operatorname{div} \sigma_{\psi})(a)| \le 2 \|J\| \|\nabla_a \psi\| \|\psi\|` at {lean}`x`. -/
 theorem abs_divergenceBilinearTensor_cliffordTwoForm_le_of_diracOperator_eq_zero
     (a : TangentSpace I x) (hD : cov.diracOperator c ψ x = 0) :
     |covT.divergenceBilinearTensor (cliffordTwoForm c J ψ) x a| ≤

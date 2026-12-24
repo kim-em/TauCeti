@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Coordinat
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric
 public import TauCeti.Topology.VectorBundle.DiscSphere
 
+set_option doc.verso true
+
 /-!
 # Closed normal discs in a Riemannian ambient manifold
 
@@ -26,8 +28,8 @@ tubular neighbourhood in surgery.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public noncomputable section
@@ -49,7 +51,7 @@ variable {E V P H G M N : Type*}
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ V (fun y : N ↦ TangentSpace J y)]
 
-/-- **Closed normal disc and sphere tubular neighbourhood theorem.** For a compact smooth
+/-- *Closed normal disc and sphere tubular neighbourhood theorem.* For a compact smooth
 submanifold in a Riemannian manifold, the normal exponential embeds closed normal discs of
 positive smooth radius inside any prescribed open neighbourhood. Their interiors map openly,
 and their bounding normal spheres are exactly the frontier of that open image. Norms are

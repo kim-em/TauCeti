@@ -15,60 +15,65 @@ import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic frames of complex linear Cauchy–Riemann operators
 
-Let `D` be a complex linear real Cauchy–Riemann operator on a complex vector bundle `V` over a
-complex manifold `M`, for the almost complex structure
-`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold` of `M`. A *nonvanishing holomorphic
-section* of `D` on a set `U` is a smooth section of `V` which is nowhere zero on `U` and in the
-kernel of `D` on `U`. On a complex line bundle, such a section is a *holomorphic frame* of `D` on
-`U`: its value at each point of `U` is a basis of the fibre.
+Let $`D` be a complex linear real Cauchy–Riemann operator on a complex vector bundle $`V` over a
+complex manifold $`M`, for the almost complex structure
+{name}`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold` of $`M`. A *nonvanishing holomorphic
+section* of $`D` on a set $`U` is a smooth section of $`V` which is nowhere zero on $`U` and in the
+kernel of $`D` on $`U`. On a complex line bundle, such a section is a _holomorphic frame_ of $`D` on
+$`U`: its value at each point of $`U` is a basis of the fibre.
 
 On a complex line bundle over a complex curve, such an operator has holomorphic frames near every
 point, by the similarity principle; two of them differ by nowhere-zero holomorphic functions, and
-the kernel of `D` near a point consists of the holomorphic multiples of a holomorphic frame. So `D`
-is a holomorphic structure on `V`, whose holomorphic sections are the kernel of `D`.
+the kernel of $`D` near a point consists of the holomorphic multiples of a holomorphic frame. So
+$`D` is a holomorphic structure on $`V`, whose holomorphic sections are the kernel of $`D`.
 
-The frame near `x₀` is built from the frame `s` of the trivialization `e` of `V` at `x₀` and the
-chart `φ` at `x₀`. Over the chart domain and the base set of `e`, `D s = (B • conj dz) ⊗ s` for
-the coefficient `B = TauCeti.cauchyRiemannChartCoeff D b x₀`
-(`TauCeti.IsRealCauchyRiemannOperator.apply_localFrame_mfderivWithin_extChartAt_symm`), assumed
-smooth near the chart point of `x₀`. A smooth solution `g` of `∂bar g = -B`
-(`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eventually_eq`) gives the holomorphic frame
-`exp (g ∘ φ) • s`, by the complex Leibniz rule
-`TauCeti.IsRealCauchyRiemannOperator.leibniz_complex`.
+The frame near $`x_0` is built from the frame $`s` of the trivialization $`e` of $`V` at $`x_0` and
+the chart $`\varphi` at $`x_0`. Over the chart domain and the base set of $`e`,
+$`D(s) = (B \cdot \operatorname{conj}(dz)) \otimes s` for the coefficient
+$`B` = {name}`TauCeti.cauchyRiemannChartCoeff` applied to $`D`, $`b` and $`x_0`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.apply_localFrame_mfderivWithin_extChartAt_symm`),
+assumed smooth near the chart point of $`x_0`. A smooth solution $`g` of
+$`\partial\operatorname{bar}(g) = -B`
+({name}`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eventually_eq`) gives the holomorphic
+frame $`\exp (g \circ \varphi) \cdot s`, by the complex Leibniz rule
+{name}`TauCeti.IsRealCauchyRiemannOperator.leibniz_complex`.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.apply_smul_eq_zero_iff` and
-  `TauCeti.IsRealCauchyRiemannOperator.forall_apply_smul_eq_zero_iff`: against a nonvanishing
-  holomorphic section `σ`, the section `f • σ` is in the kernel of `D` exactly when `f` is
-  holomorphic.
-* `TauCeti.IsRealCauchyRiemannOperator.apply_localFrame_mfderivWithin_extChartAt_symm`: the
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.apply_smul_eq_zero_iff` and
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.forall_apply_smul_eq_zero_iff`: against a
+  nonvanishing holomorphic section $`\sigma`, the section $`f \cdot \sigma` is in the kernel of $`D`
+  exactly when $`f` is holomorphic.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.apply_localFrame_mfderivWithin_extChartAt_symm`: the
   operator on the frame of a trivialization, through its chart coefficient.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_isNonvanishingHolomorphicOn`: local
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_isNonvanishingHolomorphicOn`: local
   holomorphic frames on a line bundle over a complex curve.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_mdifferentiableOn_eq_smul`: on a line bundle, every
-  section in the kernel of `D` is a holomorphic multiple of a holomorphic frame.
-* `IsRealCauchyRiemannOperator.exists_mdifferentiableOn_eq_smul_of_isNonvanishingHolomorphicOn`:
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_mdifferentiableOn_eq_smul`: on a line bundle,
+  every section in the kernel of $`D` is a holomorphic multiple of a holomorphic frame.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.exists_mdifferentiableOn_eq_smul_of_isNonvanishingHolomorphicOn)}`IsRealCauchyRiemannOperator.exists_mdifferentiableOn_eq_smul_of_isNonvanishingHolomorphicOn`:
   two holomorphic frames differ by a nowhere-zero holomorphic function.
 
 ## Implementation notes
 
-In the curve construction, the model fibre may be any complex rank-one normed space. A
-continuous complex-linear equivalence `b` with `ℂ` chooses the scalar coordinate. The chart
-coefficient is assumed smooth
-near the chart centre. `HolomorphicFrame.Smooth` derives the assumption from native covariant
-regularity of the given operator; `CauchyRiemann.LineBundle` constructs its actual
-holomorphic bundle and the smooth comparison with the original bundle.
+In the curve construction, the model fibre may be any complex rank-one normed space. A continuous
+complex-linear equivalence $`b` with $`\mathbb{C}` chooses the scalar coordinate. The chart
+coefficient is assumed smooth near the chart centre. the module HolomorphicFrame.Smooth derives the
+assumption from native covariant regularity of the given operator; the module
+CauchyRiemann.LineBundle constructs its actual holomorphic bundle and the smooth comparison with the
+original bundle.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1.
-* I. N. Vekua, *Generalized Analytic Functions*, Chapter I.
+* I. N. Vekua, _Generalized Analytic Functions_, Chapter I.
 -/
 
 public section
@@ -90,9 +95,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
 
 variable (F) in
-/-- A *nonvanishing holomorphic section* of an operator `D` on a set `U`: a smooth section of `V`
-which is nowhere zero on `U` and is in the kernel of `D` at every point of `U`. On a line bundle
-it is a holomorphic frame of `D` on `U`. -/
+/-- A _nonvanishing holomorphic section_ of an operator {lean}`D` on a set {lean}`U`: a smooth
+section of {lean}`V` which is nowhere zero on {lean}`U` and is in the kernel of {lean}`D` at every
+point of {lean}`U`. On a line bundle it is a holomorphic frame of {lean}`D` on {lean}`U`. -/
 structure IsNonvanishingHolomorphicOn (D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x)
     (σ : Π x : M, V x) (U : Set M) : Prop where
   contMDiffOn : ContMDiffOn I (I.prod 𝓘(ℝ, F)) ∞ (T% σ) U
@@ -151,9 +156,9 @@ variable (hD : IsRealCauchyRiemannOperator F (ofComplexManifold E M) D)
   (hDℂ : IsComplexLinearOperator F D)
 include hD hDℂ
 
-/-- Against a nonzero section `σ` in the kernel of a complex linear real Cauchy–Riemann operator
-on a complex manifold, `f • σ` is in the kernel at a point exactly when `f` is holomorphic
-there. -/
+/-- Against a nonzero section {lean}`σ` in the kernel of a complex linear real Cauchy–Riemann
+operator on a complex manifold, $`f \cdot \sigma` is in the kernel at a point exactly when {lean}`f`
+is holomorphic there. -/
 theorem apply_smul_eq_zero_iff {σ : Π x : M, V x} {f : M → ℂ} {x : M}
     (hσ : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, F)) (T% σ) x) (hσ0 : σ x ≠ 0)
     (hDσ : D σ x = 0) (hf : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℂ) f x) :
@@ -162,11 +167,11 @@ theorem apply_smul_eq_zero_iff {σ : Π x : M, V x} {f : M → ℂ} {x : M}
     zeroOnePart_smulRight_eq_zero_iff _ hσ0,
     mdifferentiableAt_iff_mvfderiv_ofComplexManifold_apply hf]
 
-/-- **Holomorphic multiples of a nonvanishing holomorphic section.** If `σ` is a nonvanishing
-holomorphic section of a complex linear real Cauchy–Riemann operator `D` on an open set `U` of a
-complex manifold, a section `f • σ`
-with `f` real differentiable on `U` is in the kernel of `D` on `U` exactly when `f` is holomorphic
-on `U`. -/
+/-- *Holomorphic multiples of a nonvanishing holomorphic section.* If {lean}`σ` is a nonvanishing
+holomorphic section of a complex linear real Cauchy–Riemann operator {lean}`D` on an open set
+{lean}`U` of a complex manifold, a section $`f \cdot \sigma` with {lean}`f` real differentiable on
+{lean}`U` is in the kernel of {lean}`D` on {lean}`U` exactly when {lean}`f` is holomorphic on
+{lean}`U`. -/
 theorem forall_apply_smul_eq_zero_iff {σ : Π x : M, V x} {U : Set M}
     (hσ : IsNonvanishingHolomorphicOn F D σ U) (hU : IsOpen U) {f : M → ℂ}
     (hf : MDifferentiableOn 𝓘(ℝ, E) 𝓘(ℝ, ℂ) f U) :
@@ -181,10 +186,10 @@ theorem forall_apply_smul_eq_zero_iff {σ : Π x : M, V x} {U : Set M}
 
 /-! ### Line bundles -/
 
-/-- **The kernel is the space of holomorphic sections.** If `σ` is a holomorphic frame of a complex
-linear real Cauchy–Riemann operator on a line bundle over a complex manifold, on an open set `U`,
-every section `τ` differentiable on `U` and in the kernel of `D` on `U` is `h • σ` on `U` for a
-function `h` holomorphic on `U`. -/
+/-- *The kernel is the space of holomorphic sections.* If {lean}`σ` is a holomorphic frame of a
+complex linear real Cauchy–Riemann operator on a line bundle over a complex manifold, on an open set
+{lean}`U`, every section {lean}`τ` differentiable on {lean}`U` and in the kernel of {lean}`D` on
+{lean}`U` is $`h \cdot \sigma` on {lean}`U` for a function $`h` holomorphic on {lean}`U`. -/
 theorem exists_mdifferentiableOn_eq_smul (hF : Module.finrank ℂ F = 1)
     {σ τ : Π x : M, V x} {U : Set M}
     (hσ : IsNonvanishingHolomorphicOn F D σ U) (hU : IsOpen U)
@@ -224,7 +229,7 @@ theorem exists_mdifferentiableOn_eq_smul (hF : Module.finrank ℂ F = 1)
   exact ((hD.apply_smul_eq_zero_iff hDℂ (hσ.mdifferentiableAt hU hx₀) (hσ.ne_zero x₀ hx₀)
     (hσ.apply_eq_zero x₀ hx₀) hhR).1 hker).mdifferentiableWithinAt
 
-/-- **Holomorphic transition functions.** Two holomorphic frames of a complex linear real
+/-- *Holomorphic transition functions.* Two holomorphic frames of a complex linear real
 Cauchy–Riemann operator on a line bundle over a complex manifold differ, on the overlap of their
 open domains, by a nowhere-zero holomorphic function. -/
 theorem exists_mdifferentiableOn_eq_smul_of_isNonvanishingHolomorphicOn
@@ -260,13 +265,14 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)] [∀ x, Topologic
   [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)]
   [VectorBundle ℂ F V] [VectorBundle ℝ F V]
 
-/-- The coefficient of an operator `D` on a complex line bundle `V` over a complex curve, in the
-chart `φ` and the trivialization `e` at `x₀`: at `z`, the coordinate through `b` in `e` of
-`D s`, for the frame `s = e⁻¹ (b⁻¹ 1)` of `e` (`Bundle.Trivialization.localFrame`), evaluated on the
-coordinate vector `∂/∂x = dφ⁻¹ 1` of the chart. For a real Cauchy–Riemann operator, whose values
-are `(0,1)`-forms, `D s = (B • conj dz) ⊗ s` at the points of the chart domain in the base set
-of `e`, where `B` is this coefficient
-(`TauCeti.IsRealCauchyRiemannOperator.apply_localFrame_mfderivWithin_extChartAt_symm`). -/
+/-- The coefficient of an operator {lean}`D` on a complex line bundle {lean}`V` over a complex
+curve, in the chart $`\varphi` and the trivialization $`e` at {lean}`x₀`: at {lean}`z`, the
+coordinate through {lean}`b` in $`e` of $`D(s)`, for the frame $`s = e^{-1} (b^{-1} 1)` of $`e`
+({name}`Bundle.Trivialization.localFrame`), evaluated on the coordinate vector
+$`\partial/\partial x = d\varphi^{-1}(1)` of the chart. For a real Cauchy–Riemann operator, whose
+values are $`(0,1)`-forms, $`D(s) = (B \cdot \operatorname{conj}(dz)) \otimes s` at the points of
+the chart domain in the base set of $`e`, where $`B` is this coefficient
+({forward}`TauCeti.IsRealCauchyRiemannOperator.apply_localFrame_mfderivWithin_extChartAt_symm`). -/
 def cauchyRiemannChartCoeff (D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x)
     (b : F ≃L[ℂ] ℂ) (x₀ : M) (z : ℂ) : ℂ :=
   b ((trivializationAt F V x₀).continuousLinearMapAt ℂ ((extChartAt 𝓘(ℝ, ℂ) x₀).symm z)
@@ -278,7 +284,7 @@ def cauchyRiemannChartCoeff (D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘
 
 omit [IsManifold 𝓘(ℂ, ℂ) ∞ M] [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)] [VectorBundle ℝ F V] in
-/-- The defining equation of `TauCeti.cauchyRiemannChartCoeff`. -/
+/-- The defining equation of {name}`TauCeti.cauchyRiemannChartCoeff`. -/
 theorem cauchyRiemannChartCoeff_apply
     (D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x)
     (b : F ≃L[ℂ] ℂ) (x₀ : M) (z : ℂ) :
@@ -293,7 +299,7 @@ theorem cauchyRiemannChartCoeff_apply
 
 omit [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)] in
 /-- The scalar chart coefficient is the hom-bundle coordinate of the operator applied to the
-constant local frame, evaluated on the model vector `1`. This identifies the native hom-bundle
+constant local frame, evaluated on the model vector $`1`. This identifies the native hom-bundle
 reading used for covariant smoothness with the inverse-chart formula. -/
 theorem cauchyRiemannChartCoeff_eq_hom_trivializationAt
     (D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x)
@@ -324,10 +330,12 @@ variable (b : F ≃L[ℂ] ℂ)
   {D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
 
 omit [∀ x, ContinuousSMul ℂ (V x)] [VectorBundle ℝ F V] in
-/-- **The operator in a chart and a trivialization.** At a point `φ⁻¹ z` of the chart domain at
-`x₀` lying in the base set of the trivialization `e` at `x₀`, a real Cauchy–Riemann operator sends
-the frame `s` of `e` to `(B • conj dz) ⊗ s`: on the tangent vector `dφ⁻¹ w` it is
-`(conj w * B z) • s`, for the chart coefficient `B = TauCeti.cauchyRiemannChartCoeff D b x₀`. -/
+/-- *The operator in a chart and a trivialization.* At a point $`\varphi^{-1} z` of the chart domain
+at {lean}`x₀` lying in the base set of the trivialization $`e` at {lean}`x₀`, a real Cauchy–Riemann
+operator sends the frame $`s` of $`e` to $`(B \cdot \operatorname{conj}(dz)) \otimes s`: on the
+tangent vector $`d\varphi^{-1}(w)` it is $`(\operatorname{conj}(w) \cdot B(z)) \cdot s`, for the
+chart coefficient $`B` = {name}`TauCeti.cauchyRiemannChartCoeff` applied to $`D`, $`b` and $`x_0`.
+-/
 theorem IsRealCauchyRiemannOperator.apply_localFrame_mfderivWithin_extChartAt_symm
     (hD : IsRealCauchyRiemannOperator F (ofComplexManifold ℂ M) D) {x₀ : M} {z : ℂ}
     (hz : z ∈ (extChartAt 𝓘(ℝ, ℂ) x₀).target)
@@ -428,11 +436,11 @@ private theorem apply_exp_smul_localFrame_one_eq_zero (x₀ : M) {G : ℂ → �
   push_cast
   linear_combination Complex.exp (G z) * hGeq
 
-/-- **Local holomorphic frames** (McDuff–Salamon, Appendix C, via the similarity principle).
-A complex linear real Cauchy–Riemann operator on a complex line bundle over a complex curve,
-whose coefficient in the chart and trivialization at `x₀` is smooth near `x₀`, has a holomorphic
-frame on an open neighbourhood of `x₀`: a smooth section, nowhere zero there, in the kernel of
-`D`. -/
+/-- *Local holomorphic frames* (McDuff–Salamon, Appendix C, via the similarity principle). A complex
+linear real Cauchy–Riemann operator on a complex line bundle over a complex curve, whose coefficient
+in the chart and trivialization at {lean}`x₀` is smooth near {lean}`x₀`, has a holomorphic frame on
+an open neighbourhood of {lean}`x₀`: a smooth section, nowhere zero there, in the kernel of
+{lean}`D`. -/
 theorem exists_isNonvanishingHolomorphicOn (x₀ : M)
     (hB : ∀ᶠ z in 𝓝 (extChartAt 𝓘(ℝ, ℂ) x₀ x₀), ContDiffAt ℝ ∞ (cauchyRiemannChartCoeff D b x₀) z) :
     ∃ U : Set M, IsOpen U ∧ x₀ ∈ U ∧ ∃ σ : Π x : M, V x, IsNonvanishingHolomorphicOn F D σ U := by

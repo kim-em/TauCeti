@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Derivative bounds from coordinate connection transformations
 
@@ -19,7 +21,7 @@ and the maps and their first derivatives are uniformly bounded.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 5.6.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 5.6.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

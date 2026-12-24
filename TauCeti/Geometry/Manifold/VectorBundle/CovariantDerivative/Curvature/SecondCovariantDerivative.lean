@@ -9,37 +9,44 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ricci identity for the second covariant derivative
 
-Let `∇` be a smooth connection on a vector bundle `V` and `∇ᵀ` a connection on the tangent
-bundle, and let `∇²σ(X, Y) = ∇_X (∇_Y σ) - ∇_{∇ᵀ_X Y} σ` be the second covariant derivative of a
-smooth section `σ` of `V` (`CovariantDerivative.secondCovariantDerivative`).
+Let $`\nabla` be a smooth connection on a vector bundle $`V` and $`\nabla^T` a connection on the
+tangent bundle, and let
+$`\nabla^2\sigma(X, Y) = \nabla_X (\nabla_Y \sigma) - \nabla_{\nabla^T_X Y} \sigma` be the second
+covariant derivative of a smooth section $`\sigma` of $`V`
+({name}`CovariantDerivative.secondCovariantDerivative`).
 
-The **Ricci identity** expresses the failure of `∇²σ` to be symmetric through the curvature `R`
-of `∇` and the torsion `T` of `∇ᵀ`:
+The *Ricci identity* expresses the failure of $`\nabla^2\sigma` to be symmetric through the
+curvature $`R` of $`\nabla` and the torsion $`T` of $`\nabla^T`:
 
-`∇²σ(u, v) - ∇²σ(v, u) = R(u, v) σ - ∇_{T(u, v)} σ`,
+$`\nabla^2\sigma(u, v) - \nabla^2\sigma(v, u) = R(u, v) \sigma - \nabla_{T(u, v)} \sigma`,
 
-where `T(X, Y) = ∇ᵀ_X Y - ∇ᵀ_Y X - [X, Y]` is Mathlib's `CovariantDerivative.torsion`.
-For a torsion-free `∇ᵀ`, such as a Levi-Civita connection, the torsion term disappears and the
-antisymmetrized difference `∇²σ(u, v) - ∇²σ(v, u)` is the curvature `R(u, v) σ`. For `V` the
-tangent bundle this is the Ricci identity for vector fields. It is the rule for commuting
-covariant derivatives used in Bochner and Weitzenböck formulas.
+where $`T(X, Y) = \nabla^T_X Y - \nabla^T_Y X - [X, Y]` is Mathlib's
+{name}`CovariantDerivative.torsion`. For a torsion-free $`\nabla^T`, such as a Levi-Civita
+connection, the torsion term disappears and the antisymmetrized difference
+$`\nabla^2\sigma(u, v) - \nabla^2\sigma(v, u)` is the curvature $`R(u, v) \sigma`. For $`V` the
+tangent bundle this is the Ricci identity for vector fields. It is the rule for commuting covariant
+derivatives used in Bochner and Weitzenböck formulas.
 
 ## Main results
 
-* `CovariantDerivative.secondCovariantDerivative_sub_swap`: the Ricci identity with its torsion
-  correction.
-* `CovariantDerivative.secondCovariantDerivative_sub_swap_of_torsion_eq_zero`: the Ricci identity
-  at a point of vanishing tangent-bundle torsion.
-* `CovariantDerivative.secondCovariantDerivative_sub_swap_of_isTorsionFree`: the Ricci identity
-  `∇²σ(u, v) - ∇²σ(v, u) = R(u, v) σ` for a torsion-free connection on the tangent bundle.
+* {forward}`CovariantDerivative.secondCovariantDerivative_sub_swap`: the Ricci identity with its
+  torsion correction.
+* {forward}`CovariantDerivative.secondCovariantDerivative_sub_swap_of_torsion_eq_zero`: the Ricci
+  identity at a point of vanishing tangent-bundle torsion.
+* {forward}`CovariantDerivative.secondCovariantDerivative_sub_swap_of_isTorsionFree`: the Ricci
+  identity $`\nabla^2\sigma(u, v) - \nabla^2\sigma(v, u) = R(u, v) \sigma` for a torsion-free
+  connection on the tangent bundle.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7 (the Ricci identities).
 -/
 
@@ -68,12 +75,12 @@ section RicciIdentity
 
 variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
 
-/-- **The Ricci identity**, with its torsion correction. For a smooth section `σ`, the
-antisymmetrized difference `∇²σ(u, v) - ∇²σ(v, u)` of its second covariant derivative is the
-curvature of `∇` applied to `σ`,
-corrected by the covariant derivative of `σ` along the torsion of `∇ᵀ`:
+/-- *The Ricci identity*, with its torsion correction. For a smooth section {lean}`σ`, the
+antisymmetrized difference $`\nabla^2\sigma(u, v) - \nabla^2\sigma(v, u)` of its second covariant
+derivative is the curvature of $`\nabla` applied to {lean}`σ`, corrected by the covariant derivative
+of {lean}`σ` along the torsion of $`\nabla^T`:
 
-`∇²σ(u, v) - ∇²σ(v, u) = R(u, v) σ - ∇_{T(u, v)} σ`. -/
+$`\nabla^2\sigma(u, v) - \nabla^2\sigma(v, u) = R(u, v) \sigma - \nabla_{T(u, v)} \sigma`. -/
 theorem secondCovariantDerivative_sub_swap (hσ : CMDiff ∞ (T% σ)) (x : M)
     (u v : TangentSpace I x) :
     cov.secondCovariantDerivative covT σ x u v - cov.secondCovariantDerivative covT σ x v u =
@@ -95,9 +102,10 @@ theorem secondCovariantDerivative_sub_swap_of_torsion_eq_zero {x : M}
   rw [secondCovariantDerivative_sub_swap cov covT hσ x u v, ht]
   simp
 
-/-- **The Ricci identity.** For a torsion-free connection `∇ᵀ` on the tangent bundle, the
-antisymmetrized difference of the second covariant derivative of a smooth section `σ` is the
-curvature of `∇` applied to `σ`: `∇²σ(u, v) - ∇²σ(v, u) = R(u, v) σ`. -/
+/-- *The Ricci identity.* For a torsion-free connection $`\nabla^T` on the tangent bundle, the
+antisymmetrized difference of the second covariant derivative of a smooth section {lean}`σ` is the
+curvature of $`\nabla` applied to {lean}`σ`:
+$`\nabla^2\sigma(u, v) - \nabla^2\sigma(v, u) = R(u, v) \sigma`. -/
 theorem secondCovariantDerivative_sub_swap_of_isTorsionFree (ht : covT.IsTorsionFree)
     (hσ : CMDiff ∞ (T% σ)) (x : M) (u v : TangentSpace I x) :
     cov.secondCovariantDerivative covT σ x u v - cov.secondCovariantDerivative covT σ x v u =
@@ -105,9 +113,9 @@ theorem secondCovariantDerivative_sub_swap_of_isTorsionFree (ht : covT.IsTorsion
   exact secondCovariantDerivative_sub_swap_of_torsion_eq_zero cov covT
     (by simp [(isTorsionFree_iff_torsion_eq_zero covT).1 ht]) hσ u v
 
-/-- If the torsion of `∇ᵀ` and the curvature of `∇` both vanish at `x`, then the second
-covariant derivative of every section at `x` is symmetric. (For a section that is not smooth,
-both sides are the junk value `0`.) -/
+/-- If the torsion of $`\nabla^T` and the curvature of $`\nabla` both vanish at {lean}`x`, then the
+second covariant derivative of every section at {lean}`x` is symmetric. (For a section that is not
+smooth, both sides are the junk value $`0`.) -/
 theorem secondCovariantDerivative_comm_of_curvatureTensor_eq_zero {x : M}
     (hT : covT.torsion x = 0) (hR : cov.curvatureTensor x = 0) (u v : TangentSpace I x) :
     cov.secondCovariantDerivative covT σ x u v = cov.secondCovariantDerivative covT σ x v u := by

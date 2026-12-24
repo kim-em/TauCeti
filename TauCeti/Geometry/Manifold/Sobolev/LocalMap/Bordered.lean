@@ -25,11 +25,11 @@ $`H`. A map $`u : X \to M` lies in the local Sobolev class $`W^{k,p}_{\mathrm{lo
 boundary ({forward}`TauCeti.MemWkpLocMapBordered` applied to $`I`, $`p`, $`k` and $`u`) when it is
 continuous and every coordinate expression
 $`\operatorname{extend}(\psi, I) \circ u \circ \operatorname{extend}(\varphi, \operatorname{closedUpperHalfPlaneModel})^{-1}`
-belongs to the planar local Sobolev class `TauCeti.MemWkpLoc p _ k` on the part of the extended
-target of $`\varphi` where $`u` maps into the source of $`\psi`. Here $`\varphi` runs over all
-bordered holomorphic charts of $`X`, the charts of the maximal atlas of
-{name}`TauCeti.borderedHolomorphicGroupoid`, and $`\psi` over all charts of the maximal smooth atlas
-of $`M`.
+belongs to the planar local Sobolev class {name}`TauCeti.MemWkpLoc` with exponent $`p` and order
+$`k` on the part of the extended target of $`\varphi` where $`u` maps into the source of $`\psi`.
+Here $`\varphi` runs over all bordered holomorphic charts of $`X`, the charts of the maximal atlas
+of {name}`TauCeti.borderedHolomorphicGroupoid`, and $`\psi` over all charts of the maximal smooth
+atlas of $`M`.
 
 The extended target of a chart of $`X` lies in the closed upper half-plane
 {lean}`{z : ℂ | 0 ≤ z.im}` of $`\mathbb{C}`, and the domain of a coordinate expression is relatively
@@ -72,10 +72,10 @@ boundary.
 ## Implementation notes
 
 As for {name}`TauCeti.MemWkpLocMapOn`, the charts tested are those of the maximal atlases and the
-definitions carry no manifold hypotheses; they are meant for
-`HasGroupoid X borderedHolomorphicGroupoid` and `IsManifold I ∞ M`. That it suffices to test one
-atlas of $`X` near the boundary, and the converse of the comparison with the interior class, are
-proved for orders $`k \le 1` in
+definitions carry no manifold hypotheses; they are meant for a {name}`HasGroupoid` instance of $`X`
+for {name}`TauCeti.borderedHolomorphicGroupoid` and an {name}`IsManifold` instance of $`M` over
+$`I` of smoothness $`\infty`. That it suffices to test one atlas of $`X` near the boundary, and the
+converse of the comparison with the interior class, are proved for orders $`k \le 1` in
 {module -checked}`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas`:
 {name (scope := "TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas")}`TauCeti.memWkpLocMapOnBordered_iff_of_subset_maximalAtlas`
 changes variables along bordered holomorphic chart changes through their Schwarz reflection, and
@@ -118,10 +118,10 @@ $`W^{k,p}_{\mathrm{loc}}` on $`s \subseteq X` if it is continuous on {lean}`s` a
 bordered holomorphic chart $`\varphi` of {lean}`X` and every smooth chart $`\psi` of {lean}`M`, the
 coordinate expression
 $`\operatorname{extend}(\psi, I) \circ u \circ \operatorname{extend}(\varphi, \operatorname{closedUpperHalfPlaneModel})^{-1}`
-is in the planar class {lean}`MemWkpLoc (F := F) p (_ : Set ℂ) k` on the part of the extended target of $`\varphi` over
-{lean}`s` where {lean}`u` maps into the source of $`\psi`. That part is relatively open in the
-closed upper half-plane, and the $`L^p` bounds reach the real axis. The definition is intended for
-open {lean}`s`. -/
+is in the planar class {lean}`MemWkpLoc (F := F) p (_ : Set ℂ) k` on the part of the extended
+target of $`\varphi` over {lean}`s` where {lean}`u` maps into the source of $`\psi`. That part is
+relatively open in the closed upper half-plane, and the $`L^p` bounds reach the real axis. The
+definition is intended for open {lean}`s`. -/
 abbrev MemWkpLocMapOnBordered (p : ENNReal) (k : ℕ) (u : X → M) (s : Set X) : Prop :=
   MemWkpLocMapOnGroupoid borderedHolomorphicGroupoid closedUpperHalfPlaneModel I p k u s
 
@@ -130,8 +130,9 @@ variable (I) in
 $`W^{k,p}_{\mathrm{loc}}(X, M)` if it is continuous and, for every bordered holomorphic chart
 $`\varphi` of {lean}`X` and every smooth chart $`\psi` of {lean}`M`, the coordinate expression
 $`\operatorname{extend}(\psi, I) \circ u \circ \operatorname{extend}(\varphi, \operatorname{closedUpperHalfPlaneModel})^{-1}`
-is in the planar class {lean}`MemWkpLoc (F := F) p (_ : Set ℂ) k` on the part of the extended target of $`\varphi` where
-{lean}`u` maps into the source of $`\psi`, with $`L^p` bounds reaching the real axis. -/
+is in the planar class {lean}`MemWkpLoc (F := F) p (_ : Set ℂ) k` on the part of the extended
+target of $`\varphi` where {lean}`u` maps into the source of $`\psi`, with $`L^p` bounds reaching
+the real axis. -/
 abbrev MemWkpLocMapBordered (p : ENNReal) (k : ℕ) (u : X → M) : Prop :=
   MemWkpLocMapGroupoid borderedHolomorphicGroupoid closedUpperHalfPlaneModel I p k u
 

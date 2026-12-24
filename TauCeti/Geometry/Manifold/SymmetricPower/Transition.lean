@@ -8,27 +8,30 @@ module
 public import TauCeti.Analysis.Polynomial.RootSum
 public import TauCeti.Geometry.Manifold.SymmetricPower
 public import TauCeti.Topology.PiCurry.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic transitions between elementary-symmetric charts
 
-An elementary-symmetric chart on `Sym^n X` separates a tuple into finitely many blocks lying in
-disjoint coordinate patches of `X`, and records each block by the elementary symmetric functions of
-its points read in the patch coordinate. Two such charts may separate a tuple into blocks in
-different ways. Where both are defined, a change from one to the other regroups the points: a block
-of the target chart collects, from every block of the source chart, the points that lie in its
-patch, applies the change of surface coordinate to them, and takes their elementary symmetric
-functions.
+An elementary-symmetric chart on $`\operatorname{Sym}^n X` separates a tuple into finitely many
+blocks lying in disjoint coordinate patches of $`X`, and records each block by the elementary
+symmetric functions of its points read in the patch coordinate. Two such charts may separate a tuple
+into blocks in different ways. Where both are defined, a change from one to the other regroups the
+points: a block of the target chart collects, from every block of the source chart, the points that
+lie in its patch, applies the change of surface coordinate to them, and takes their elementary
+symmetric functions.
 
 This file proves that this transition is holomorphic. The analytic input is
-`Sym.analyticAt_sum_map_filter_coeffEquiv_symm`: sums of a holomorphic function over the
-roots of a monic polynomial lying in a region depend analytically on the coefficients, colliding
-roots included. Applied to the power sums of the points of one target block, and combined with
-Newton's identities, it shows that each target block of coordinates is analytic in the source
-coordinates. Repeated points are included throughout. The regularity claims assume that, for every
-point `z` of a tuple lying in both chart sources, and for every source patch `V i` and target
-patch `W j` containing `z`, the change of surface coordinate `fun w : ℂ => ψ j ((φ i).symm w)` is
-analytic at `φ i z`; on a complex curve this holds for any two charts of the atlas.
+{name}`Sym.analyticAt_sum_map_filter_coeffEquiv_symm`: sums of a holomorphic function over the roots
+of a monic polynomial lying in a region depend analytically on the coefficients, colliding roots
+included. Applied to the power sums of the points of one target block, and combined with Newton's
+identities, it shows that each target block of coordinates is analytic in the source coordinates.
+Repeated points are included throughout. The regularity claims assume that, for every point $`z` of
+a tuple lying in both chart sources, and for every source patch $`V i` and target patch $`W j`
+containing $`z`, the change of surface coordinate $`w \mapsto \psi j((\varphi i)^{-1}(w))` is
+analytic at $`\varphi i z`; on a complex curve this holds for any two charts of the atlas.
 
 For background on the symmetric-power setting, see Ozsváth–Szabó, *Holomorphic disks and
 topological invariants for closed three-manifolds*
@@ -37,14 +40,14 @@ transition calculation in this file are developed here, rather than attributed t
 
 ## Main declarations
 
-* `TauCeti.symOpenPartialHomeomorph_transition_apply`: for two charts using the same block
+* {forward}`TauCeti.symOpenPartialHomeomorph_transition_apply`: for two charts using the same block
   partition, the transition is the blockwise change of surface coordinate on elementary symmetric
   coordinates.
-* `TauCeti.analyticAt_symOpenPartialHomeomorph_transition`: the transition between two
+* {forward}`TauCeti.analyticAt_symOpenPartialHomeomorph_transition`: the transition between two
   elementary-symmetric charts, with arbitrary block partitions, is analytic at the coordinates of
   every tuple lying in both sources.
-* `TauCeti.contDiffOn_symOpenPartialHomeomorph_trans`: the transition partial homeomorphism is
-  analytic on its source, in the form used by Mathlib's manifold atlas API.
+* {forward}`TauCeti.contDiffOn_symOpenPartialHomeomorph_trans`: the transition partial homeomorphism
+  is analytic on its source, in the form used by Mathlib's manifold atlas API.
 -/
 
 public section
@@ -56,7 +59,7 @@ namespace TauCeti
 
 variable {α : Type*} [TopologicalSpace α] {ι κ : Type*} [Fintype ι] [Fintype κ] {n : ℕ}
 
-/-- **The coefficient expression is the same-partition chart transition on the source target.** -/
+/-- *The coefficient expression is the same-partition chart transition on the source target.* -/
 theorem symOpenPartialHomeomorph_transition_apply
     (φ ψ : ι → OpenPartialHomeomorph α ℂ)
     (V : ι → Set α) (m : ι → ℕ) (hm : ∑ i, m i = n)
@@ -119,9 +122,10 @@ theorem symOpenPartialHomeomorph_transition_apply
   rw [hzφ]
 
 open scoped Classical in
-/-- The points of a concatenated tuple lying in the target patch `W j`, in the coordinate `ψ j`,
-collected block by block from the source patches: from the `i`-th block, read in the coordinate
-`φ i`, keep the points whose image lies in `φ i '' (V i ∩ W j)` and change coordinate. -/
+/-- The points of a concatenated tuple lying in the target patch {lean}`W j`, in the coordinate
+{lean}`ψ j`, collected block by block from the source patches: from the $`i`-th block, read in the
+coordinate $`\varphi i`, keep the points whose image lies in $`\varphi i '' (V i \cap W j)` and
+change coordinate. -/
 private theorem sum_map_filter_map_eq_map (φ : ι → OpenPartialHomeomorph α ℂ)
     (ψ : κ → OpenPartialHomeomorph α ℂ) {V : ι → Set α} {m : ι → ℕ} {hm : ∑ i, m i = n}
     {W : κ → Set α} {p : κ → ℕ} {hp : ∑ j, p j = n}
@@ -151,9 +155,9 @@ private theorem sum_map_filter_map_eq_map (φ : ι → OpenPartialHomeomorph α 
   exact Multiset.map_map _ _ _
 
 open scoped Classical in
-/-- The coefficient expression `F` of the target chart, built from the points `R c i` of the source
-blocks (`hRdef`) collected over the target patches (`hMdef`), agrees with the transition wherever
-the latter is defined (`hFdef`). -/
+/-- The coefficient expression {lean}`F` of the target chart, built from the points $`R(c, i)` of
+the source blocks ({lean}`hRdef`) collected over the target patches ({lean}`hMdef`), agrees with the
+transition wherever the latter is defined ({lean}`hFdef`). -/
 private theorem coeffExpr_eq_transition
     (φ : ι → OpenPartialHomeomorph α ℂ) (ψ : κ → OpenPartialHomeomorph α ℂ)
     (V : ι → Set α) (m : ι → ℕ) (hm : ∑ i, m i = n)
@@ -203,9 +207,9 @@ private theorem coeffExpr_eq_transition
 
 omit [Fintype κ] in
 open scoped Classical in
-/-- The coefficient expression `F` of the target chart is analytic at the source coordinates `c₀`
-of a tuple `t` lying in both chart sources, whose `i`-th source block is `q i` (`hRt`). Here `R`,
-`M` and `F` are as in `coeffExpr_eq_transition`. -/
+/-- The coefficient expression {lean}`F` of the target chart is analytic at the source coordinates
+{lean}`c₀` of a tuple {lean}`t` lying in both chart sources, whose $`i`-th source block is $`q(i)`
+({lean}`hRt`). Here {lean}`R`, {lean}`M` and {lean}`F` are as in {name}`coeffExpr_eq_transition`. -/
 private theorem analyticAt_coeffExpr
     (φ : ι → OpenPartialHomeomorph α ℂ) (ψ : κ → OpenPartialHomeomorph α ℂ)
     (V : ι → Set α) (m : ι → ℕ) (W : κ → Set α) (p : κ → ℕ)
@@ -279,12 +283,12 @@ private theorem analyticAt_coeffExpr
     rw [(φ i).injOn (hVsub i hyV) (hVsub i x.property) hyx] at hyW
     exact (hφψ i j x ⟨x.property, hyW⟩ (hmem_t i x hx)).fun_pow l
 
-/-- **The transition between two elementary-symmetric charts is analytic at every tuple lying in
-both sources.** The charts are built from disjoint patch families `V`, `W` with multiplicities
-`m`, `p`, surface coordinates `φ`, `ψ` and regrouping bijections `e`, `e'`, which may all differ.
-Repeated points in the tuple `t` are allowed. The hypothesis `hφψ` requires the change of surface
-coordinate `ψ j ∘ (φ i).symm` to be analytic at `φ i z` for every point `z` of `t` lying in
-`V i ∩ W j`. -/
+/-- *The transition between two elementary-symmetric charts is analytic at every tuple lying in both
+sources.* The charts are built from disjoint patch families {lean}`V`, {lean}`W` with multiplicities
+{lean}`m`, {lean}`p`, surface coordinates {lean}`φ`, {lean}`ψ` and regrouping bijections {lean}`e`,
+{lean}`e'`, which may all differ. Repeated points in the tuple {lean}`t` are allowed. The hypothesis
+{lean}`hφψ` requires the change of surface coordinate $`\psi j \circ (\varphi i)^{-1}` to be
+analytic at $`\varphi i z` for every point $`z` of {lean}`t` lying in $`V i \cap W j`. -/
 theorem analyticAt_symOpenPartialHomeomorph_transition
     (φ : ι → OpenPartialHomeomorph α ℂ) (ψ : κ → OpenPartialHomeomorph α ℂ)
     (V : ι → Set α) (m : ι → ℕ) (hm : ∑ i, m i = n)
@@ -354,11 +358,13 @@ theorem analyticAt_symOpenPartialHomeomorph_transition
   exact coeffExpr_eq_transition φ ψ V m hm W p hp hVo hVsub hVdisj hWo hWsub hWdisj e e' hq hr R M F
     hRdef hMdef hFdef c hc
 
-/-- **The transition partial homeomorphism between two elementary-symmetric charts is analytic on
-its source.** This is the source-and-target form consumed by `isManifold_of_contDiffOn`. Here
-`hφψ` requires the change of surface coordinate `ψ j ∘ (φ i).symm` to be analytic at `φ i z` for
-every point `z` of `V i ∩ W j` belonging to some tuple `t` in both chart sources; no condition is
-imposed at points of `V i ∩ W j` outside every such tuple. -/
+/-- *The transition partial homeomorphism between two elementary-symmetric charts is analytic on its
+source.* This is the source-and-target form consumed by
+{name (scope := "Mathlib.Geometry.Manifold.IsManifold.Basic")}`isManifold_of_contDiffOn`. Here
+{lean}`hφψ` requires the change of surface coordinate $`\psi j \circ (\varphi i)^{-1}` to be
+analytic at $`\varphi i z` for every point $`z` of $`V i \cap W j` belonging to some tuple $`t` in
+both chart sources; no condition is imposed at points of $`V i \cap W j` outside every such tuple.
+-/
 theorem contDiffOn_symOpenPartialHomeomorph_trans
     (φ : ι → OpenPartialHomeomorph α ℂ) (ψ : κ → OpenPartialHomeomorph α ℂ)
     (V : ι → Set α) (m : ι → ℕ) (hm : ∑ i, m i = n)

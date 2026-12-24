@@ -9,15 +9,18 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Smoothness
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating curvature along a curve
 
-The covariant product rule for curvature applies to arbitrary differentiable tangent fields
-along a differentiable curve, including within parameter sets with unique derivatives.
-In particular, when the curvature is parallel, applying curvature to three parallel fields
-again gives a parallel field. For a metric connection its pairing with a fourth parallel
-field is constant, and `HasParallelCurvature.curvatureTensor_eq_of_alongCurve_eq_zero`
+The covariant product rule for curvature applies to arbitrary differentiable tangent fields along a
+differentiable curve, including within parameter sets with unique derivatives. In particular, when
+the curvature is parallel, applying curvature to three parallel fields again gives a parallel field.
+For a metric connection its pairing with a fourth parallel field is constant, and
+{forward (full := CovariantDerivative.HasParallelCurvature.curvatureTensor_eq_of_alongCurve_eq_zero)}`HasParallelCurvature.curvatureTensor_eq_of_alongCurve_eq_zero`
 compares the curvature field directly with a parallel field by uniqueness.
 
 The connection need not be torsion free. A Riemannian bundle and metric compatibility
@@ -25,11 +28,12 @@ are used for the conservation and comparison results.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7
   (covariant differentiation of curvature and local symmetry).
-* `CovariantDerivative.derivCurvatureTensor` and `curvatureTensorCLM` supply the
-  pointwise derivative and smooth curvature tensor used here. The coordinate calculation
-  follows the hom-bundle reading in `CovariantDerivative.eventually_norm_curvatureTensor_le`.
+* {name}`CovariantDerivative.derivCurvatureTensor` and
+  {name}`CovariantDerivative.curvatureTensorCLM` supply the pointwise derivative and smooth
+  curvature tensor used here. The coordinate calculation follows the hom-bundle reading in
+  {name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Bound")}`CovariantDerivative.eventually_norm_curvatureTensor_le`.
 -/
 
 public section
@@ -49,8 +53,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {γ : ℝ → M} {s : Set ℝ} {t : ℝ}
   {U V W : ∀ r, TangentSpace I (γ r)}
 
-/-- Curvature, read in the trivialization of the tangent bundle at `x₀`, is a trilinear map `A x`
-depending differentiably on the base point `x`. -/
+/-- Curvature, read in the trivialization of the tangent bundle at {lean}`x₀`, is a trilinear map
+$`A(x)` depending differentiably on the base point $`x`. -/
 private theorem exists_curvatureTensor_coordinates (x₀ : M) :
     let _ : NormedAddCommGroup (E →L[ℝ] E) := inferInstance
     let _ : NormedSpace ℝ (E →L[ℝ] E) := inferInstance
@@ -91,8 +95,8 @@ private theorem exists_curvatureTensor_coordinates (x₀ : M) :
     (trivializationAt E (TangentSpace I) x₀).symmL_apply hx]
   simp only [Trivialization.symm_linearMapAt _ hx]
 
-/-- Coordinate reading `A` of the curvature at `γ t` together with the product rule for it in the
-model fibre, including the Christoffel term, for arbitrary differentiable input fields. -/
+/-- Coordinate reading $`A` of the curvature at {lean}`γ t` together with the product rule for it in
+the model fibre, including the Christoffel term, for arbitrary differentiable input fields. -/
 private theorem exists_coordinates_alongCurveWithin_curvatureTensor
     {C : TangentSpace I (γ t) →L[ℝ] E}
     (hC : C = (trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt ℝ (γ t))
@@ -181,7 +185,7 @@ theorem differentiableWithinAt_sectionCoord_curvatureTensor
 
 
 /-- The covariant product rule for curvature along a differentiable curve:
-`D(R(U,V)W) = (∇_γ' R)(U,V)W + R(DU,V)W + R(U,DV)W + R(U,V)DW`.
+$`D(R(U,V)W) = (\nabla_{\gamma'} R)(U,V)W + R(DU,V)W + R(U,DV)W + R(U,V)DW`.
 Only differentiability within the parameter set at the tested parameter is required. -/
 theorem alongCurveWithin_curvatureTensor
     (hu : UniqueDiffWithinAt ℝ s t) (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s t)
@@ -272,7 +276,7 @@ theorem HasParallelCurvature.inner_curvatureTensor_eq_of_alongCurveWithin_eq_zer
     (fun t ht ↦ h.alongCurveWithin_curvatureTensor_eq_zero cov (hs t ht) (hγ t ht)
       (hU t ht) (hV t ht) (hW t ht) (hU₀ t ht) (hV₀ t ht) (hW₀ t ht)) hZ₀ ha hb
 
-/-- On three differentiable fields that are parallel at `t`, covariant differentiation of
+/-- On three differentiable fields that are parallel at {lean}`t`, covariant differentiation of
 the curvature field differentiates only the curvature tensor, in the direction of the curve. -/
 theorem alongCurve_curvatureTensor_eq_of_alongCurve_eq_zero
     (hU : MDifferentiableAt 𝓘(ℝ) I.tangent (fun r ↦ TotalSpace.mk' E (γ r) (U r)) t)

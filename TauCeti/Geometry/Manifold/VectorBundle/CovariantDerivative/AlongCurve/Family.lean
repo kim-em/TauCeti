@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Manifold.MFDeriv.FamilyVariation
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Surface
 
+set_option doc.verso true
+
 /-!
 # Differentiability of tangent vectors moved by a family
 
-For a family `Φ t` which is jointly `C²` at `(t₀, x)`, the local bundle coordinates of
-`dΦ_t(x) v` along `t ↦ Φ t x` are differentiable at `t₀`. The derivative is read using
-a transverse curve through the interior point `x`.
+For a family $`\Phi t` which is jointly $`C^2` at $`(t_0, x)`, the local bundle coordinates of
+$`d\Phi_t(x)\, v` along $`t \mapsto \Phi t x` are differentiable at $`t_0`. The derivative is read
+using a transverse curve through the interior point $`x`.
 -/
 
 public section
@@ -34,7 +36,8 @@ variable
 
 variable [IsManifold I 2 M] [IsManifold J 2 N]
 
-/-- The coordinate reading of `t ↦ dΦ_t v` along `t ↦ Φ t x` is differentiable at `t₀`. -/
+/-- The coordinate reading of $`t \mapsto d\Phi_t\, v` along $`t \mapsto \Phi t x` is differentiable
+at {lean}`t₀`. -/
 theorem differentiableAt_sectionCoord_mfderiv_family
     (hΦ : ContMDiffAt (𝓘(ℝ).prod I) J 2 (uncurry Φ) (t₀, x)) (hx : I.IsInteriorPoint x)
     (v : TangentSpace I x) (y : N) (hy : Φ t₀ x ∈ (trivializationAt F (TangentSpace J) y).baseSet) :

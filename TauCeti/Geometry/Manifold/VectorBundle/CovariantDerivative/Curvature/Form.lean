@@ -10,15 +10,18 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap
 import TauCeti.LinearAlgebra.BilinearMap.Multilinear
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endomorphism-valued curvature two-form
 
 The curvature of a smooth connection is a smooth two-form with values in the native
-endomorphism bundle. `CovariantDerivative.curvatureForm` packages the existing curvature
-tensor in `TauCeti.CurvatureForm`, without choosing a frame or changing its normalization.
-Its value on `X, Y`, applied to a section `σ`, is
-`∇_X ∇_Y σ - ∇_Y ∇_X σ - ∇_[X,Y] σ`.
+endomorphism bundle. {forward}`CovariantDerivative.curvatureForm` packages the existing curvature
+tensor in {name}`TauCeti.CurvatureForm`, without choosing a frame or changing its normalization.
+Its value on $`X, Y`, applied to a section $`\sigma`, is
+$`\nabla_X \nabla_Y \sigma - \nabla_Y \nabla_X \sigma - \nabla_{[X,Y]} \sigma`.
 
 This identifies the tensor used for pointwise curvature computations with the differential
 form used in structure equations and exterior covariant differentiation. No metric or
@@ -26,8 +29,8 @@ torsion assumption is required.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7.
-* The construction uses `CovariantDerivative.curvatureTensorCLM` and its smoothness theorem;
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7.
+* The construction uses {name}`CovariantDerivative.curvatureTensorCLM` and its smoothness theorem;
   the alternating-map and endomorphism bundles have their existing Mathlib topologies.
 -/
 
@@ -76,7 +79,7 @@ private theorem contMDiff_curvatureAlternatingMap :
     (cov.contMDiff_curvatureTensorCLM x) cov.curvatureAlternatingMap_apply
 
 /-- The curvature of a smooth connection as a smooth endomorphism-valued two-form.
-Its evaluation is `R(X,Y)`, with no additional factor of two. -/
+Its evaluation is $`R(X,Y)`, with no additional factor of two. -/
 def curvatureForm : TauCeti.CurvatureForm I F V :=
   ⟨cov.curvatureAlternatingMap, TauCeti.mem_smoothBundleForms.mpr
     (TauCeti.isSmoothBundleForm_def ∞ _ |>.mpr cov.contMDiff_curvatureAlternatingMap)⟩

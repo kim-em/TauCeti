@@ -8,20 +8,22 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Riemannian
 
+set_option doc.verso true
+
 /-!
 # Smoothness of the normal exponential
 
-The natural domain of the normal exponential is open in the intrinsic normal bundle, and the
-normal exponential is smooth there. Both statements concern the total space, so the base point
-and normal vector vary together. The domain contains the zero section by
-`SmoothEmbedding.zeroSection_mem_normalExpDomain`.
+The natural domain of the normal exponential is open in the intrinsic normal bundle, and the normal
+exponential is smooth there. Both statements concern the total space, so the base point and normal
+vector vary together. The domain contains the zero section by
+{name (full := TauCeti.SmoothEmbedding.zeroSection_mem_normalExpDomain)}`SmoothEmbedding.zeroSection_mem_normalExpDomain`.
 
 These are the regularity inputs to the inverse function theorem in the construction of tubular
 neighbourhoods. They do not assert injectivity or the existence of a tubular diffeomorphism.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public noncomputable section
@@ -58,8 +60,8 @@ theorem isOpen_normalExpDomain [IsManifold I 1 M]
   ext p
   exact f.mem_normalExpDomain hn p
 
-/-- The normal exponential is `C^m` on its natural open domain in the total normal bundle for a
-`C^n` embedding with `m + 1 ≤ n`. -/
+/-- The normal exponential is $`C^m` on its natural open domain in the total normal bundle for a
+$`C^n` embedding with $`m + 1 \le n`. -/
 theorem contMDiffOn_normalExp {m : ℕ∞ω} [ENat.LEInfty m] [IsManifold I (m + 1) M]
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E) :

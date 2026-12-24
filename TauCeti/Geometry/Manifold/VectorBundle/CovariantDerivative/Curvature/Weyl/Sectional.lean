@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Weyl.Basic
 
+set_option doc.verso true
+
 /-!
 # Sectional curvature in dimension three
 
@@ -16,8 +18,8 @@ orthonormal pair in terms of Ricci and scalar curvature.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, §1.G.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 18.12.
+* A. L. Besse, _Einstein Manifolds_, §1.G.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 18.12.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

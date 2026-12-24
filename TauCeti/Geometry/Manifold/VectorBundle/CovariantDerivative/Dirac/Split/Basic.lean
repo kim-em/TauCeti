@@ -9,58 +9,67 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Conne
 public import TauCeti.Geometry.Manifold.Riemannian.Killing.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # Integration by parts along a Killing field for Clifford multiplication
 
-Let `V` be a Riemannian vector bundle over a Riemannian manifold `M` without boundary, with a
-metric connection `∇` and a Clifford multiplication `c x : T_x M → End (V x)` which is
-skew-adjoint, `⟪c(v) s, t⟫ = -⟪s, c(v) t⟫`, and compatible with `∇` and the Levi-Civita
-connection: `∇_u (c(Y) τ) = c(∇_u Y) τ + c(Y) ∇_u τ`. For a unit vector field `T`, the Dirac
-operator `D σ = ∑ᵢ c(eᵢ) ∇_{eᵢ} σ` (`CovariantDerivative.diracOperator`) splits as
+Let $`V` be a Riemannian vector bundle over a Riemannian manifold $`M` without boundary, with a
+metric connection $`\nabla` and a Clifford multiplication $`c_x : T_x M \to \operatorname{End}(V_x)`
+which is skew-adjoint, $`\langle c(v) s, t \rangle = -\langle s, c(v) t \rangle`, and compatible
+with $`\nabla` and the Levi-Civita connection:
+$`\nabla_u (c(Y) \tau) = c(\nabla_u Y) \tau + c(Y) \nabla_u \tau`. For a unit vector field $`T`,
+the Dirac operator $`D \sigma = \sum_i c(e_i) \nabla_{e_i} \sigma`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.Basic")}`CovariantDerivative.diracOperator`)
+splits as
 
-`D σ = c(T) ∇_T σ + B_T σ`,
+$`D \sigma = c(T) \nabla_T \sigma + B_T \sigma`,
 
-where the transverse Dirac operator `B_T` (`CovariantDerivative.transverseDiracOperator`)
-differentiates only in the directions orthogonal to `T`. On a product `S¹ × Y` with the product
-metric and `T = ∂ₛ`, this is the splitting `D = c(ds) ∇_T + B_A` of the Seiberg–Witten Dirac
-operator, whose square is `-∇_T² + B_A² + (1 / 2) c₂(ds ∧ ι_T F_A)`.
+where the transverse Dirac operator $`B_T`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.Square")}`CovariantDerivative.transverseDiracOperator`)
+differentiates only in the directions orthogonal to $`T`. On a product $`S^1 \times Y` with the
+product metric and $`T = \partial_s`, this is the splitting $`D = c(ds) \nabla_T + B_A` of the
+Seiberg–Witten Dirac operator, whose square is
+$`-\nabla_T^2 + B_A^2 + \tfrac{1}{2} c_2(ds \wedge \iota_T F_A)`.
 
-This file proves that the summand `c(T) ∇_T` is formally self-adjoint for the Riemannian volume
-`dV` whenever `T` is a Killing field of constant length, such as the parallel field `∂ₛ` on a
-product:
+This file proves that the summand $`c(T) \nabla_T` is formally self-adjoint for the Riemannian
+volume $`dV` whenever $`T` is a Killing field of constant length, such as the parallel field
+$`\partial_s` on a product:
 
-`∫ ⟪c(T) ∇_T σ, τ⟫ dV = ∫ ⟪σ, c(T) ∇_T τ⟫ dV`
+$`\int \langle c(T) \nabla_T \sigma, \tau \rangle \, dV = \int \langle \sigma, c(T) \nabla_T \tau \rangle \, dV`
 
-for smooth sections `σ` and `τ`, one of which has compact support. This is the theorem
-`CovariantDerivative.IsMetricCompatible.integral_inner_clifford_covariantDerivative_left_eq_right`
-below. A Killing field is divergence-free (`TauCeti.Manifold.IsKillingField.divergence_eq_zero`), so
-`∇_T` is formally skew-adjoint
-(`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField_neg`).
-A Killing field of constant length satisfies `∇_T T = 0`
-(`TauCeti.Manifold.IsKillingField.covariantDerivative_self_eq_zero`), so compatibility gives
-`∇_T (c(T) τ) = c(T) ∇_T τ`. The formal adjoint of `c(T) ∇_T` is therefore
-`(-∇_T)(-c(T)) = c(T) ∇_T`
-(`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_comp_alongVectorField`).
+for smooth sections $`\sigma` and $`\tau`, one of which has compact support. This is the theorem
+{forward}`CovariantDerivative.IsMetricCompatible.integral_inner_clifford_covariantDerivative_left_eq_right`
+below. A Killing field is divergence-free
+({name}`TauCeti.Manifold.IsKillingField.divergence_eq_zero`), so $`\nabla_T` is formally
+skew-adjoint
+({name}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_alongVectorField_neg`).
+A Killing field of constant length satisfies $`\nabla_T T = 0`
+({name}`TauCeti.Manifold.IsKillingField.covariantDerivative_self_eq_zero`), so compatibility gives
+$`\nabla_T (c(T) \tau) = c(T) \nabla_T \tau`. The formal adjoint of $`c(T) \nabla_T` is therefore
+$`(-\nabla_T)(-c(T)) = c(T) \nabla_T`
+({name}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_comp_alongVectorField`).
 
-Together with the formal skew-adjointness of `∇_T`, which gives
-`-∫ ⟪∇_T ∇_T ψ, ψ⟫ dV = ∫ ‖∇_T ψ‖² dV`
-(`CovariantDerivative.IsMetricCompatible.integral_inner_alongVectorField_alongVectorField`), this is
-the integration by parts in the direction of `T` behind the energy identity
-`0 = ‖∇_T ψ‖² + ‖B_A ψ‖² + ‖ι_T F_A‖² + 2π² ⟨c₁(L)², [S¹ × Y]⟩` for the unperturbed
-Seiberg–Witten equations on a product.
+Together with the formal skew-adjointness of $`\nabla_T`, which gives
+$`-\int \langle \nabla_T \nabla_T \psi, \psi \rangle \, dV = \int \lVert \nabla_T \psi \rVert^2 \, dV`
+({name}`CovariantDerivative.IsMetricCompatible.integral_inner_alongVectorField_alongVectorField`),
+this is the integration by parts in the direction of $`T` behind the energy identity
+$`0 = \lVert \nabla_T \psi \rVert^2 + \lVert B_A \psi \rVert^2 + \lVert \iota_T F_A \rVert^2 + 2\pi^2 \langle c_1(L)^2, [S^1 \times Y] \rangle`
+for the unperturbed Seiberg–Witten equations on a product.
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.integral_inner_clifford_covariantDerivative_left_eq_right`
-  : `c(T) ∇_T` is formally self-adjoint along a Killing field `T` of constant length.
+* {forward}`CovariantDerivative.IsMetricCompatible.integral_inner_clifford_covariantDerivative_left_eq_right`
+  says that $`c(T) \nabla_T` is formally self-adjoint along a Killing field $`T` of constant
+  length.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, §5 (Dirac operators of Clifford bundles and their formal self-adjointness).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §5.2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -91,17 +100,17 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **Formal self-adjointness of `c(T) ∇_T` along a Killing field.** Let `∇` be a metric
+/-- *Formal self-adjointness of $`c(T) \nabla_T` along a Killing field.* Let $`\nabla` be a metric
 connection on a Riemannian vector bundle over a Riemannian manifold without boundary, and let the
-Clifford multiplication `c` be skew-adjoint, compatible with `∇` and the Levi-Civita connection,
-and smooth on smooth fields and sections. For a Killing field `T` of constant length, such as the
-unit field `∂ₛ` on a product `S¹ × Y`, and smooth sections `σ`, `τ` one of which has compact
-support,
+Clifford multiplication {lean}`c` be skew-adjoint, compatible with $`\nabla` and the Levi-Civita
+connection, and smooth on smooth fields and sections. For a Killing field {lean}`T` of constant
+length, such as the unit field $`\partial_s` on a product $`S^1 \times Y`, and smooth sections
+{lean}`σ`, {lean}`τ` one of which has compact support,
 
-`∫ ⟪c(T) ∇_T σ, τ⟫ dV = ∫ ⟪σ, c(T) ∇_T τ⟫ dV`
+$`\int \langle c(T) \nabla_T \sigma, \tau \rangle \, dV = \int \langle \sigma, c(T) \nabla_T \tau \rangle \, dV`
 
-for the Riemannian volume `dV`: the summand `c(T) ∇_T` of the split Dirac operator
-`D = c(T) ∇_T + B_T` is formally self-adjoint. -/
+for the Riemannian volume $`dV`: the summand $`c(T) \nabla_T` of the split Dirac operator
+$`D = c(T) \nabla_T + B_T` is formally self-adjoint. -/
 theorem IsMetricCompatible.integral_inner_clifford_covariantDerivative_left_eq_right
     (hcov : cov.IsMetricCompatible)
     (hskew : ∀ (x : M) (v : TangentSpace I x) (s t : V x), ⟪c x v s, t⟫ = -⟪s, c x v t⟫)

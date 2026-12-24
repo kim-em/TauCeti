@@ -10,14 +10,17 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Smoothness
 import TauCeti.Topology.VectorBundle.Riemannian.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for the curvature and Ricci tensors
 
-Let `∇` be a smooth connection on a finite-rank vector bundle `V` over a manifold `M`, and give
-`V` and the tangent bundle of `M` continuous fibre metrics. The curvature tensor of `∇` is
-locally bounded: near each point, `‖R(u, v)w‖ ≤ C ‖u‖ ‖v‖ ‖w‖` for a single constant `C`, and
-hence the same holds on every compact subset of `M`. No metric compatibility or torsion
+Let $`\nabla` be a smooth connection on a finite-rank vector bundle $`V` over a manifold $`M`, and
+give $`V` and the tangent bundle of $`M` continuous fibre metrics. The curvature tensor of $`\nabla`
+is locally bounded: near each point, $`\|R(u, v)w\| \le C \|u\| \|v\| \|w\|` for a single constant
+$`C`, and hence the same holds on every compact subset of $`M`. No metric compatibility or torsion
 hypothesis is needed.
 
 For a smooth tangent connection with pointwise positive Ricci curvature, a continuous background
@@ -25,32 +28,32 @@ metric gives a uniform positive Ricci lower bound on each compact set. Specializ
 Levi-Civita connection of a smooth metric supplies the uniform Ricci hypothesis in Bonnet–Myers.
 
 For a compact nonempty subset of a manifold of positive dimension, the difference
-`Scal(x) − 2 Ricₓ(v,v)` attains a maximum over the unit tangent vectors based in the subset.
-Only continuity of the background metric is needed.
+$`\operatorname{Scal}(x) - 2 \operatorname{Ric}_x(v,v)` attains a maximum over the unit tangent
+vectors based in the subset. Only continuity of the background metric is needed.
 
-The curvature bound proof reads the tensor as continuous trilinear maps in the trivializations
-at the point (`CovariantDerivative.contMDiff_curvatureTensorCLM`), and compares the fibre norms
-with the model norms by Mathlib's `eventually_norm_trivializationAt_lt`
-and `eventually_norm_symmL_trivializationAt_lt`. Such bounds feed energy estimates for linear
+The curvature bound proof reads the tensor as continuous trilinear maps in the trivializations at
+the point ({name}`CovariantDerivative.contMDiff_curvatureTensorCLM`), and compares the fibre norms
+with the model norms by Mathlib's {name}`eventually_norm_trivializationAt_lt` and
+{name}`eventually_norm_symmL_trivializationAt_lt`. Such bounds feed energy estimates for linear
 equations whose coefficients involve curvature, such as the Jacobi equation along a geodesic.
 
 ## Main results
 
-* `CovariantDerivative.eventually_norm_curvatureTensor_le`: the curvature tensor is bounded near
-  each point.
-* `CovariantDerivative.exists_norm_curvatureTensor_le_of_isCompact`: the curvature tensor is
-  bounded on each compact set.
-* `IsCompact.exists_pos_mul_norm_sq_le_ricciTensor`: positive Ricci curvature has a uniform
+* {forward}`CovariantDerivative.eventually_norm_curvatureTensor_le`: the curvature tensor is bounded
+  near each point.
+* {forward}`CovariantDerivative.exists_norm_curvatureTensor_le_of_isCompact`: the curvature tensor
+  is bounded on each compact set.
+* {forward}`IsCompact.exists_pos_mul_norm_sq_le_ricciTensor`: positive Ricci curvature has a uniform
   positive lower bound on each compact set.
-* `CovariantDerivative.exists_pos_mul_norm_sq_le_ricciTensor_of_compactSpace`: the corresponding
-  bound on a compact manifold.
-* `IsCompact.exists_max_scalarCurvature_sub_two_mul_ricciTensor`: the ambient curvature maximum
-  in the traced Gauss equation.
+* {forward}`CovariantDerivative.exists_pos_mul_norm_sq_le_ricciTensor_of_compactSpace`: the
+  corresponding bound on a compact manifold.
+* {forward}`IsCompact.exists_max_scalarCurvature_sub_two_mul_ricciTensor`: the ambient curvature
+  maximum in the traced Gauss equation.
 
 The uniform positive Ricci bound proof originated in
-[`ColdingMinicozziTheory`](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/dc053c9/ForTauCeti/Geometry/Manifold/Riemannian/Curvature/Ricci/UniformPositive.lean).
+[the ColdingMinicozziTheory project](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/dc053c9/ForTauCeti/Geometry/Manifold/Riemannian/Curvature/Ricci/UniformPositive.lean).
 The traced Gauss maximum originated in the same project
-([`TotalCurvature/Ambient`](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/9dcd16306c431e362c8168f08667d5f9da72a2e8/ForTauCeti/Geometry/Manifold/Riemannian/Immersion/MinimalHypersurface/TotalCurvature/Ambient.lean)).
+([its file TotalCurvature/Ambient](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/9dcd16306c431e362c8168f08667d5f9da72a2e8/ForTauCeti/Geometry/Manifold/Riemannian/Immersion/MinimalHypersurface/TotalCurvature/Ambient.lean)).
 -/
 
 public section
@@ -77,7 +80,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open ContinuousLinearMap Filter in
 /-- The curvature tensor of a smooth connection is locally bounded for continuous fibre metrics:
-near each point, `‖R(u, v)w‖ ≤ C ‖u‖ ‖v‖ ‖w‖` for one constant `C`. -/
+near each point, $`\|R(u, v)w\| \le C \|u\| \|v\| \|w\|` for one constant $`C`. -/
 theorem eventually_norm_curvatureTensor_le (x₀ : M) :
     ∃ C, ∀ᶠ x in 𝓝 x₀, ∀ (u v : TangentSpace I x) (w : V x),
       ‖cov.curvatureTensor x u v w‖ ≤ C * ‖u‖ * ‖v‖ * ‖w‖ := by
@@ -139,7 +142,7 @@ theorem eventually_norm_curvatureTensor_le (x₀ : M) :
     _ = _ := by ring
 
 /-- On a compact set, the curvature tensor of a smooth connection is bounded for continuous fibre
-metrics: `‖R(u, v)w‖ ≤ C ‖u‖ ‖v‖ ‖w‖` at every point of the set. -/
+metrics: $`\|R(u, v)w\| \le C \|u\| \|v\| \|w\|` at every point of the set. -/
 theorem exists_norm_curvatureTensor_le_of_isCompact {K : Set M} (hK : IsCompact K) :
     ∃ C, ∀ x ∈ K, ∀ (u v : TangentSpace I x) (w : V x),
       ‖cov.curvatureTensor x u v w‖ ≤ C * ‖u‖ * ‖v‖ * ‖w‖ := by
@@ -166,8 +169,8 @@ variable
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 /-- For a smooth tangent connection and a continuous background metric, the expression
-`Scal(x) − 2 Ricₓ(v,v)` on unit tangent vectors over a nonempty compact set attains its
-maximum, provided the tangent space has positive dimension. -/
+$`\operatorname{Scal}(x) - 2 \operatorname{Ric}_x(v,v)` on unit tangent vectors over a nonempty
+compact set attains its maximum, provided the tangent space has positive dimension. -/
 theorem IsCompact.exists_max_scalarCurvature_sub_two_mul_ricciTensor
     {K : Set M} (hK : IsCompact K) (hne : K.Nonempty) [Nontrivial E]
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -196,8 +199,9 @@ theorem IsCompact.exists_max_scalarCurvature_sub_two_mul_ricciTensor
   have hwU : (⟨y, w⟩ : TangentBundle I M) ∈ U := ⟨hy, hw⟩
   exact hmax hwU
 
-/-- A compact set with positive Ricci tensor for a smooth tangent connection has a uniform
-bound `k ‖v‖² ≤ Ric(v,v)` with `k > 0`, measured in a continuous background metric. -/
+/-- A compact set with positive Ricci tensor for a smooth tangent connection has a uniform bound
+$`k \|v\|^2 \le \operatorname{Ric}(v,v)` with $`k > 0`, measured in a continuous background metric.
+-/
 theorem IsCompact.exists_pos_mul_norm_sq_le_ricciTensor
     {K : Set M} (hK : IsCompact K)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))

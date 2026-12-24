@@ -11,27 +11,31 @@ import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Curvature-operator bounds and Ricci curvature
 
 The curvature endomorphism on the exterior square has convention
-`⟪Rop(u ∧ v), w ∧ z⟫ = ⟪R(u,v)z,w⟫`. Contracting it in an orthonormal tangent basis
-recovers the Ricci tensor. Consequently a quadratic-form lower bound `Rop ≥ α Id` gives
-`Ric(u,u) ≥ (n - 1) α |u|²`, and an upper bound gives the reverse inequality.
-These statements include dimensions zero and one; no two-plane existence is assumed.
+$`\langle \operatorname{Rop}(u \wedge v), w \wedge z \rangle = \langle R(u,v)z, w \rangle`.
+Contracting it in an orthonormal tangent basis recovers the Ricci tensor. Consequently a
+quadratic-form lower bound $`\operatorname{Rop} \ge \alpha \operatorname{Id}` gives
+$`\operatorname{Ric}(u,u) \ge (n - 1) \alpha |u|^2`, and an upper bound gives the reverse
+inequality. These statements include dimensions zero and one; no two-plane existence is assumed.
 
 For a metric-compatible torsion-free connection the endomorphism is self-adjoint.
 Bounds on all its eigenvalues therefore give the same Ricci bounds, using the spectral
 diagonalization of the entire exterior square. Bounds on diagonal entries in a wedge basis
 alone are not sufficient. This is the Ricci input in curvature-operator pinching arguments.
 
-The construction uses `CovariantDerivative.curvatureEndomorphism`, its pure-wedge pairing,
-and `CovariantDerivative.ricciTensor_eq_sum_inner`. The spectral step uses
-`LinearMap.IsSymmetric.le_re_inner_apply_self_of_mem_spanIndices` and its upper-bound counterpart.
+The construction uses {name}`CovariantDerivative.curvatureEndomorphism`, its pure-wedge pairing, and
+{name}`CovariantDerivative.ricciTensor_eq_sum_inner`. The spectral step uses
+{name}`LinearMap.IsSymmetric.le_re_inner_apply_self_of_mem_spanIndices` and its upper-bound
+counterpart.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, third edition, Chapter 9 (curvature operators and
+* P. Petersen, _Riemannian Geometry_, third edition, Chapter 9 (curvature operators and
   curvature pinching).
 -/
 
@@ -56,7 +60,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (V := fun x : M ↦ TangentSpace I x) cov)
 
 /-- Ricci curvature is the contraction of the curvature endomorphism against the wedges
-`eᵢ ∧ u` and `eᵢ ∧ v` in any orthonormal tangent basis. No torsion hypothesis is needed. -/
+$`e_i \land u` and $`e_i \land v` in any orthonormal tangent basis. No torsion hypothesis is needed.
+-/
 theorem ricciTensor_eq_sum_inner_curvatureEndomorphism {ι : Type*} [Fintype ι]
     (x : M) (b : OrthonormalBasis ι ℝ (TangentSpace I x)) (u v : TangentSpace I x) :
     cov.ricciTensor x u v = ∑ i,
@@ -94,8 +99,9 @@ theorem ricciTensor_self_le_of_curvatureEndomorphism_le (x : M) {β : ℝ}
   rw [← Finset.mul_sum, b.sum_norm_sq_ιMulti_two] at hs
   simpa only [Fintype.card_fin, TauCeti.finrank_tangentSpace, mul_assoc, mul_left_comm] using hs
 
-/-- If every eigenvalue of the curvature endomorphism is at least `α`, then
-`Ric ≥ (n - 1) α g`. This uses self-adjointness on the entire exterior square. -/
+/-- If every eigenvalue of the curvature endomorphism is at least {lean}`α`, then
+$`\operatorname{Ric} \ge (n - 1) \alpha g`. This uses self-adjointness on the entire exterior
+square. -/
 theorem le_ricciTensor_self_of_le_eigenvalues_curvatureEndomorphism
     (ht : cov.torsion = 0) (x : M) {α : ℝ}
     (hα : ∀ μ : ℝ, (cov.curvatureEndomorphism hcov x).HasEigenvalue μ → α ≤ μ)
@@ -109,8 +115,9 @@ theorem le_ricciTensor_self_of_le_eigenvalues_curvatureEndomorphism
       (s := Set.univ) (fun i _ ↦ hα _ (hA.hasEigenvalue_eigenvalues rfl i))
       (x := z) (by simp)
 
-/-- If every eigenvalue of the curvature endomorphism is at most `β`, then
-`Ric ≤ (n - 1) β g`. This uses self-adjointness on the entire exterior square. -/
+/-- If every eigenvalue of the curvature endomorphism is at most {lean}`β`, then
+$`\operatorname{Ric} \le (n - 1) \beta g`. This uses self-adjointness on the entire exterior square.
+-/
 theorem ricciTensor_self_le_of_eigenvalues_curvatureEndomorphism_le
     (ht : cov.torsion = 0) (x : M) {β : ℝ}
     (hβ : ∀ μ : ℝ, (cov.curvatureEndomorphism hcov x).HasEigenvalue μ → μ ≤ β)

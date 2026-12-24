@@ -9,24 +9,28 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Subbundle
 import TauCeti.Geometry.Manifold.VectorBundle.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complementary smooth subbundles
 
-Let `V` and `W` be two families of subspaces of the fibres of a `C^n` vector bundle `E`, each with
-`C^n` local frames near every point, so that with the subspace topology they are `C^n` subbundles
-of `E` (`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). Adding a vector of `V`
-to a vector of `W` over the same point is a `C^n` map from the total space of the direct-sum bundle
-`V ×ᵇ W` to that of `E` (`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_add`).
+Let $`V` and $`W` be two families of subspaces of the fibres of a $`C^n` vector bundle $`E`, each
+with $`C^n` local frames near every point, so that with the subspace topology they are $`C^n`
+subbundles of $`E` ({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). Adding
+a vector of $`V` to a vector of $`W` over the same point is a $`C^n` map from the total space of the
+direct-sum bundle $`V \times^b W` to that of $`E`
+({forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_add`).
 
-When `V x` and `W x` are complementary in every fibre, this map is bijective on each fibre, and it
-is a `C^n` diffeomorphism of total spaces
-(`TauCeti.HasLocalContMDiffSubbundleFrames.exists_bundleDiffeomorph_prod_of_isCompl`): `E` is the
-Whitney sum of `V` and `W`. Smoothness of the inverse is automatic
-(`TauCeti.bundleDiffeomorph`), so the projections of `E` onto `V` along `W` and onto `W` along `V`
-are `C^n` maps of total spaces
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_projectionOnto_of_isCompl`). No
-metric is involved, and the subbundles need not be orthogonal for any metric.
+When $`V(x)` and $`W(x)` are complementary in every fibre, this map is bijective on each fibre, and
+it is a $`C^n` diffeomorphism of total spaces
+({forward}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_bundleDiffeomorph_prod_of_isCompl`): $`E`
+is the Whitney sum of $`V` and $`W`. Smoothness of the inverse is automatic
+({name}`TauCeti.bundleDiffeomorph`), so the projections of $`E` onto $`V` along $`W` and onto $`W`
+along $`V` are $`C^n` maps of total spaces
+({forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_projectionOnto_of_isCompl`).
+No metric is involved, and the subbundles need not be orthogonal for any metric.
 -/
 
 public section
@@ -50,11 +54,12 @@ variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormed
   [ContMDiffVectorBundle n F E IB]
   {ι ι' : Type*} [Fintype ι] [Fintype ι'] {V W : Π x, Submodule 𝕜' (E x)}
 
-/-- **Adding vectors of two smooth subbundles is smooth.** If the families of subspaces `V` and
-`W` of the fibres of a `C^n` vector bundle `E` have `C^n` local frames near every point, then
-`(x, v, w) ↦ (x, v + w)` is a `C^n` map from the total space of the direct-sum bundle `V ×ᵇ W`,
-each summand carrying the subbundle structure of
-`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`, to the total space of `E`. -/
+/-- *Adding vectors of two smooth subbundles is smooth.* If the families of subspaces {lean}`V` and
+{lean}`W` of the fibres of a $`C^n` vector bundle {lean}`E` have $`C^n` local frames near every
+point, then $`(x, v, w) \mapsto (x, v + w)` is a $`C^n` map from the total space of the direct-sum
+bundle {lean}`V ×ᵇ W`, each summand carrying the subbundle structure of
+{name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`, to the total space of
+{lean}`E`. -/
 theorem contMDiff_totalSpace_add (hV : HasLocalContMDiffSubbundleFrames IB n F ι V)
     (hW : HasLocalContMDiffSubbundleFrames IB n F ι' W) :
     letI := subbundleTopology F (F' := ι → 𝕜') V
@@ -94,12 +99,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜
   [FiberBundle F E] [VectorBundle 𝕜 F E] [ContMDiffVectorBundle n F E IB]
   {ι ι' : Type*} [Fintype ι] {V W : Π x, Submodule 𝕜 (E x)}
 
-/-- **Complementary smooth subbundles split a vector bundle.** Let `V` and `W` be families of
-subspaces of the fibres of a `C^n` vector bundle `E`, each with `C^n` local frames near every point,
-and complementary in every fibre. Then
-`(x, v, w) ↦ (x, v + w)` is a `C^n` diffeomorphism from the total space of the direct-sum bundle
-`V ×ᵇ W`, each summand carrying the subbundle structure of
-`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`, onto the total space of `E`. -/
+/-- *Complementary smooth subbundles split a vector bundle.* Let {lean}`V` and {lean}`W` be families
+of subspaces of the fibres of a $`C^n` vector bundle {lean}`E`, each with $`C^n` local frames near
+every point, and complementary in every fibre. Then $`(x, v, w) \mapsto (x, v + w)` is a $`C^n`
+diffeomorphism from the total space of the direct-sum bundle {lean}`V ×ᵇ W`, each summand carrying
+the subbundle structure of {name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`,
+onto the total space of {lean}`E`. -/
 theorem exists_bundleDiffeomorph_prod_of_isCompl [Fintype ι']
     (hV : HasLocalContMDiffSubbundleFrames IB n F ι V)
     (hW : HasLocalContMDiffSubbundleFrames IB n F ι' W) (hVW : ∀ x, IsCompl (V x) (W x)) :
@@ -134,10 +139,10 @@ theorem exists_bundleDiffeomorph_prod_of_isCompl [Fintype ι']
       using hV.contMDiff_totalSpace_add hW
   · simp
 
-/-- **Projecting onto a smooth subbundle along a complementary one is smooth.** Under the
-hypotheses of `TauCeti.HasLocalContMDiffSubbundleFrames.exists_bundleDiffeomorph_prod_of_isCompl`,
-the projection of `E` onto `V` along `W` is a `C^n` map from the total space of `E` to that of the
-subbundle `V`. -/
+/-- *Projecting onto a smooth subbundle along a complementary one is smooth.* Under the hypotheses
+of {name}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_bundleDiffeomorph_prod_of_isCompl`, the
+projection of {lean}`E` onto {lean}`V` along {lean}`W` is a $`C^n` map from the total space of
+{lean}`E` to that of the subbundle {lean}`V`. -/
 theorem contMDiff_totalSpace_projectionOnto_of_isCompl [Finite ι']
     (hV : HasLocalContMDiffSubbundleFrames IB n F ι V)
     (hW : HasLocalContMDiffSubbundleFrames IB n F ι' W) (hVW : ∀ x, IsCompl (V x) (W x)) :

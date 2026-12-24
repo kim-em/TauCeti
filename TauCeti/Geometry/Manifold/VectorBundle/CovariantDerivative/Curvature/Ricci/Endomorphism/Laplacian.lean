@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Endomorphism.TraceSquare
 
+set_option doc.verso true
+
 /-!
 # The rough Laplacian of raised Ricci curvature
 

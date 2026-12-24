@@ -11,39 +11,45 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 public import TauCeti.Topology.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LineTrivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Cauchy–Riemann operators on a complex line bundle read in a frame
 
-Let `V` be a complex line bundle, with model fibre `ℂ`, over a manifold `M` with an almost complex
-structure `j`, and let `e` be a section of `V` that vanishes nowhere. Then the coordinate along
-`e x` is a complex linear isomorphism `V x ≃ ℂ` on every fibre (`TauCeti.VectorBundle.lineCoord`),
-with inverse `c ↦ c • e x`, and these isomorphisms trivialize `V`. An operator `D` from sections
-of `V` to `V`-valued one-forms is read in this frame as the operator on complex functions
+Let $`V` be a complex line bundle, with model fibre $`\mathbb{C}`, over a manifold $`M` with an
+almost complex structure $`j`, and let $`e` be a section of $`V` that vanishes nowhere. Then the
+coordinate along $`e(x)` is a complex linear isomorphism $`V x \simeq \mathbb{C}` on every fibre
+({name}`TauCeti.VectorBundle.lineCoord`), with inverse $`c \mapsto c \cdot e x`, and these
+isomorphisms trivialize $`V`. An operator $`D` from sections of $`V` to $`V`-valued one-forms is
+read in this frame as the operator on complex functions
 
-`D_e σ = e⁻¹ D (σ e)`,
+$`D_e \sigma = e^{-1} D(\sigma e)`,
 
-the transport of `D` to the trivial line (`TauCeti.lineFrameOperator`, a case of
-`TauCeti.sectionTransport`). It is characterized by `D (σ e) x v = D_e σ x v • e x`
-(`TauCeti.apply_smul_eq_lineFrameOperator_smul`).
+the transport of $`D` to the trivial line ({forward}`TauCeti.lineFrameOperator`, a case of
+{name}`TauCeti.sectionTransport`). It is characterized by
+$`D(\sigma e)(x)(v) = D_e \sigma(x)(v) \cdot e(x)`
+({forward}`TauCeti.apply_smul_eq_lineFrameOperator_smul`).
 
-* If `D` is a real Cauchy–Riemann operator and `e` is differentiable, then `D_e` is a real
+* If $`D` is a real Cauchy–Riemann operator and $`e` is differentiable, then $`D_e` is a real
   Cauchy–Riemann operator on the trivial line
-  (`TauCeti.IsRealCauchyRiemannOperator.lineFrameOperator`).
-* If `D` sends `C^(k + 1)` sections to `Cᵏ` one-forms and `e` is smooth, then so does `D_e`
-  (`ContMDiffCovariantDerivativeOn.lineFrameOperator`): the coordinates along `e` form a smooth
-  section of the bundle of homomorphisms from `V` to the trivial line, since the coordinates of a
-  smooth section are smooth (`TauCeti.VectorBundle.contMDiff_lineCoord_apply`).
-* **Change of frame.** For a nowhere vanishing function `g`, the operator in the frame `g e` is
-  `D_(g e) σ = g⁻¹ D_e (g σ)` (`TauCeti.lineFrameOperator_smul_frame`).
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.lineFrameOperator`).
+* If $`D` sends $`C^{k + 1}` sections to $`C^k` one-forms and $`e` is smooth, then so does $`D_e`
+  ({forward}`ContMDiffCovariantDerivativeOn.lineFrameOperator`): the coordinates along $`e` form a
+  smooth section of the bundle of homomorphisms from $`V` to the trivial line, since the coordinates
+  of a smooth section are smooth ({name}`TauCeti.VectorBundle.contMDiff_lineCoord_apply`).
+* *Change of frame.* For a nowhere vanishing function $`g`, the operator in the frame $`g e` is
+  $`D_{g e} \sigma = g^{-1} D_e(g \sigma)` ({forward}`TauCeti.lineFrameOperator_smul_frame`).
 
 This is how the normal Cauchy–Riemann operator of an embedded pseudoholomorphic curve with trivial
-normal line becomes an operator `∂bar + ν + μ conj` on functions, whose coefficients change under a
-change of frame by the familiar law `ν ↦ ν + ∂bar g / g`, `μ ↦ μ conj g / g`.
+normal line becomes an operator $`\bar\partial + \nu + \mu \operatorname{conj}` on functions, whose
+coefficients change under a change of frame by the familiar law
+$`\nu \mapsto \nu + \bar\partial g / g`, $`\mu \mapsto \mu \operatorname{conj}(g) / g`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 (real Cauchy–Riemann operators in a trivialization).
 -/
 
@@ -67,17 +73,18 @@ variable [∀ x, Module ℝ (V x)] [∀ x, IsScalarTower ℝ ℂ (V x)]
   {e : Π x, V x} {he : ∀ x, e x ≠ 0}
 
 variable (e he) in
-/-- **An operator read in a frame.** For an operator `D` from sections of a complex line bundle `V`
-to `V`-valued one-forms and a nowhere vanishing section `e`, the operator `D_e σ = e⁻¹ D (σ e)` on
-complex functions: the transport of `D` along the coordinates `V x ≃ ℂ` along `e`
-(`TauCeti.VectorBundle.lineCoord`, `TauCeti.sectionTransport`). -/
+/-- *An operator read in a frame.* For an operator {lean}`D` from sections of a complex line bundle
+{lean}`V` to {lean}`V`-valued one-forms and a nowhere vanishing section {lean}`e`, the operator
+$`D_e \sigma = e^{-1} D(\sigma e)` on complex functions: the transport of {lean}`D` along the
+coordinates {lean}`V x ≃ ℂ` along {lean}`e` ({name}`TauCeti.VectorBundle.lineCoord`,
+{name}`TauCeti.sectionTransport`). -/
 def lineFrameOperator (D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x) :
     (M → ℂ) → Π x : M, TangentSpace I x →L[ℝ] ℂ :=
   sectionTransport (W := Trivial M ℂ)
     (fun x ↦ VectorBundle.lineCoord (Module.finrank_self ℂ) (he x)) D
 
 variable (e he) in
-/-- The operator `D_e` at `x` is the coordinate of `D (σ e)` along `e x`. -/
+/-- The operator $`D_e` at {lean}`x` is the coordinate of $`D(\sigma e)` along {lean}`e x`. -/
 theorem lineFrameOperator_apply (D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x)
     (σ : M → ℂ) (x : M) :
     lineFrameOperator e he D σ x =
@@ -86,15 +93,15 @@ theorem lineFrameOperator_apply (D : (Π x : M, V x) → Π x : M, TangentSpace 
   simp [lineFrameOperator, sectionTransport_apply]
 
 variable (e he) in
-/-- **The characterization of `D_e`.** `D (σ e) x v = D_e σ x v • e x`. -/
+/-- *The characterization of $`D_e`.* $`D(\sigma e)(x)(v) = D_e \sigma(x)(v) \cdot e(x)`. -/
 theorem apply_smul_eq_lineFrameOperator_smul
     (D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x) (σ : M → ℂ) (x : M)
     (v : TangentSpace I x) :
     D (fun y ↦ σ y • e y) x v = lineFrameOperator e he D σ x v • e x := by
   simp [lineFrameOperator_apply]
 
-/-- **Change of frame.** For a nowhere vanishing function `g`, the operator read in the frame
-`g e` is `D_(g e) σ = g⁻¹ D_e (g σ)`. -/
+/-- *Change of frame.* For a nowhere vanishing function {lean}`g`, the operator read in the frame
+$`g e` is $`D_{g e} \sigma = g^{-1} D_e(g \sigma)`. -/
 theorem lineFrameOperator_smul_frame (D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x)
     {g : M → ℂ} (hg : ∀ x, g x ≠ 0) (σ : M → ℂ) (x : M) :
     lineFrameOperator (fun y ↦ g y • e y) (fun y ↦ smul_ne_zero (hg y) (he y)) D σ x =
@@ -120,7 +127,7 @@ variable [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
 
 variable (he)
 
-/-- **A real Cauchy–Riemann operator in a differentiable frame** is a real Cauchy–Riemann
+/-- *A real Cauchy–Riemann operator in a differentiable frame* is a real Cauchy–Riemann
 operator on the trivial line. -/
 theorem IsRealCauchyRiemannOperator.lineFrameOperator (hD : IsRealCauchyRiemannOperator ℂ j D)
     (hes : MDifferentiable I (I.prod 𝓘(ℝ, ℂ)) fun y ↦ TotalSpace.mk' ℂ y (e y)) :
@@ -128,8 +135,9 @@ theorem IsRealCauchyRiemannOperator.lineFrameOperator (hD : IsRealCauchyRiemannO
   hD.transport fun _ x hσ ↦ by
     simpa using (Trivial.mdifferentiableAt_section_iff.1 hσ).smul_totalSpace (hes x)
 
-/-- **Smoothness in a smooth frame.** If `D` sends sections of `V` that are `C^(k + 1)` on `u` to
-one-forms that are `Cᵏ` on `u`, then so does the operator `D_e` read in a smooth frame `e`. -/
+/-- *Smoothness in a smooth frame.* If {lean}`D` sends sections of {lean}`V` that are $`C^{k + 1}`
+on {lean}`u` to one-forms that are $`C^k` on {lean}`u`, then so does the operator $`D_e` read in a
+smooth frame {lean}`e`. -/
 theorem _root_.ContMDiffCovariantDerivativeOn.lineFrameOperator [FiniteDimensional ℝ E]
     [T2Space M] [VectorBundle ℝ ℂ V] [ContMDiffVectorBundle ∞ ℂ V I] {k : ℕ∞} {u : Set M}
     (hDs : ContMDiffCovariantDerivativeOn ℂ k D u)

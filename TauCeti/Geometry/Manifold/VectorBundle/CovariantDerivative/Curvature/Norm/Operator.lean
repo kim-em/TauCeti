@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.ExteriorSquare.Basic
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 
+set_option doc.verso true
+
 /-!
 # Bounding the curvature endomorphism by the full curvature norm
 

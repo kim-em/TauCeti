@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Variation
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Varying the connection along a fixed curve
 
@@ -26,7 +28,7 @@ connection is Levi-Civita for the corresponding metric.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §19.2, and the correction.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §19.2, and the correction.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -50,10 +52,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {D : ℝ → CovariantDerivative I E (TangentSpace I : M → Type _)}
   {γ : ℝ → M} (V : ∀ r, TangentSpace I (γ r))
 
-/-- At a curve parameter `u` where `S` has unique derivatives, the metric-parameter derivative
-of `alongCurveWithin γ V S u` evaluates the connection variation on `V u` and the within
-velocity `curveVelocityWithin I γ S u`. The connection variation is the derivative at `t`
-of the difference tensors `D s - D t` at `γ u`. -/
+/-- At a curve parameter {lean}`u` where {lean}`S` has unique derivatives, the metric-parameter
+derivative of $`\operatorname{alongCurveWithin}(\gamma, V, S, u)` evaluates the connection variation
+on {lean}`V u` and the within velocity {lean}`curveVelocityWithin I γ S u`. The connection variation
+is the derivative at {lean}`t` of the difference tensors $`D(s) - D(t)` at {lean}`γ u`. -/
 theorem hasDerivAt_alongCurveWithin_of_isLeviCivitaConnection {S : Set ℝ}
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hD : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (D s))
@@ -72,7 +74,7 @@ theorem hasDerivAt_alongCurveWithin_of_isLeviCivitaConnection {S : Set ℝ}
 
 /-- The parameter derivative of the Levi-Civita derivative along a fixed curve evaluates
 the connection variation on the field and velocity. The variation differentiates the
-difference tensors `D s - D t` at the fixed point `γ u`. -/
+difference tensors $`D(s) - D(t)` at the fixed point {lean}`γ u`. -/
 theorem hasDerivAt_alongCurve_of_isLeviCivitaConnection
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hD : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (D s))
@@ -83,9 +85,9 @@ theorem hasDerivAt_alongCurve_of_isLeviCivitaConnection
     g.hasDerivAt_alongCurveWithin_of_isLeviCivitaConnection V hc hD uniqueDiffWithinAt_univ
       hγ.mdifferentiableWithinAt
 
-/-- The metric-parameter derivative of the acceleration of a fixed curve within `S`
+/-- The metric-parameter derivative of the acceleration of a fixed curve within {lean}`S`
 evaluates the connection variation on the pair of within velocities. The variation
-is the derivative at `t` of the difference tensors `D s - D t` at `γ u`. -/
+is the derivative at {lean}`t` of the difference tensors $`D(s) - D(t)` at {lean}`γ u`. -/
 theorem hasDerivAt_accelerationWithin_of_isLeviCivitaConnection {S : Set ℝ}
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hD : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (D s))
@@ -98,8 +100,8 @@ theorem hasDerivAt_accelerationWithin_of_isLeviCivitaConnection {S : Set ℝ}
     g.hasDerivAt_alongCurveWithin_of_isLeviCivitaConnection (curveVelocityWithin I γ S) hc hD hS hγ
 
 /-- The parameter derivative of acceleration along a fixed curve evaluates the connection
-variation on the velocity pair. The variation is the derivative at `t` of the
-difference tensors `D s - D t` at `γ u`. -/
+variation on the velocity pair. The variation is the derivative at {lean}`t` of the
+difference tensors $`D(s) - D(t)` at {lean}`γ u`. -/
 theorem hasDerivAt_acceleration_of_isLeviCivitaConnection
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hD : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (D s))
@@ -111,9 +113,10 @@ theorem hasDerivAt_acceleration_of_isLeviCivitaConnection
     g.hasDerivAt_accelerationWithin_of_isLeviCivitaConnection hc hD uniqueDiffWithinAt_univ
       hγ.mdifferentiableWithinAt
 
-/-- Twice the metric pairing of the variation of the covariant derivative within `S` with
-`w` is the Koszul expression `(∇_v h)(V u, w) + (∇_{V u} h)(v, w) - (∇_w h)(v, V u)`,
-where `v` is the within velocity and `h` is the first variation of the metric. -/
+/-- Twice the metric pairing of the variation of the covariant derivative within {lean}`S` with
+{lean}`w` is the Koszul expression
+$`(\nabla_v h)(V(u), w) + (\nabla_{V(u)} h)(v, w) - (\nabla_w h)(v, V(u))`, where $`v` is the within
+velocity and $`h` is the first variation of the metric. -/
 theorem two_mul_apply_deriv_alongCurveWithin_eq_derivBilinearTensor {S : Set ℝ}
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hD : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (D s))
@@ -133,7 +136,7 @@ theorem two_mul_apply_deriv_alongCurveWithin_eq_derivBilinearTensor {S : Set ℝ
     (V u) (curveVelocityWithin I γ S u) w
 
 /-- Twice the metric pairing of the covariant derivative variation along a fixed curve with
-`w` is the Koszul expression for the field and the curve velocity. -/
+{lean}`w` is the Koszul expression for the field and the curve velocity. -/
 theorem two_mul_apply_deriv_alongCurve_eq_derivBilinearTensor
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hD : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (D s))
@@ -150,8 +153,8 @@ theorem two_mul_apply_deriv_alongCurve_eq_derivBilinearTensor
     g.two_mul_apply_deriv_alongCurveWithin_eq_derivBilinearTensor V
       hc hD uniqueDiffWithinAt_univ hγ.mdifferentiableWithinAt w
 
-/-- Twice the metric pairing of the acceleration variation within `S` with `w` is
-`2 (∇_v h)(v, w) - (∇_w h)(v, v)`, where `v` is the within velocity. -/
+/-- Twice the metric pairing of the acceleration variation within {lean}`S` with {lean}`w` is
+$`2 (\nabla_v h)(v, w) - (\nabla_w h)(v, v)`, where $`v` is the within velocity. -/
 theorem two_mul_apply_deriv_accelerationWithin_eq_derivBilinearTensor {S : Set ℝ}
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hD : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (D s))
@@ -167,8 +170,8 @@ theorem two_mul_apply_deriv_accelerationWithin_eq_derivBilinearTensor {S : Set �
     g.two_mul_apply_deriv_alongCurveWithin_eq_derivBilinearTensor (curveVelocityWithin I γ S)
       hc hD hS hγ w
 
-/-- Twice the metric pairing of the acceleration variation with `w` equals
-`2 (∇_v h)(v, w) - (∇_w h)(v, v)`, with `v` the curve velocity and `h` the first
+/-- Twice the metric pairing of the acceleration variation with {lean}`w` equals
+$`2 (\nabla_v h)(v, w) - (\nabla_w h)(v, v)`, with $`v` the curve velocity and $`h` the first
 variation of the metric. -/
 theorem two_mul_apply_deriv_acceleration_eq_derivBilinearTensor
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
@@ -184,8 +187,8 @@ theorem two_mul_apply_deriv_acceleration_eq_derivBilinearTensor
     g.two_mul_apply_deriv_accelerationWithin_eq_derivBilinearTensor
       hc hD uniqueDiffWithinAt_univ hγ.mdifferentiableWithinAt w
 
-/-- If the first variation of the metric is parallel at the evaluation point, the
-metric-parameter derivative of the covariant derivative of any fixed field within `S` is zero. -/
+/-- If the first variation of the metric is parallel at the evaluation point, the metric-parameter
+derivative of the covariant derivative of any fixed field within {lean}`S` is zero. -/
 theorem hasDerivAt_alongCurveWithin_zero_of_derivBilinearTensor_eq_zero {S : Set ℝ}
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hD : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (D s))
@@ -214,7 +217,7 @@ theorem hasDerivAt_alongCurve_zero_of_derivBilinearTensor_eq_zero
       hc hD uniqueDiffWithinAt_univ hγ.mdifferentiableWithinAt hh
 
 /-- A parallel first metric variation gives zero parameter derivative of the acceleration
-within `S` at the evaluation point. -/
+within {lean}`S` at the evaluation point. -/
 theorem hasDerivAt_accelerationWithin_zero_of_derivBilinearTensor_eq_zero {S : Set ℝ}
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hD : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (D s))

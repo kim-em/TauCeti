@@ -13,25 +13,27 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
+set_option doc.verso true
+
 /-!
 # Vertical curvature of warped products
 
-For the warped metric `g_M + f² g_N`, the curvature on three vertical vectors is vertical:
+For the warped metric $`g_M + f^2 g_N`, the curvature on three vertical vectors is vertical:
 
-`R(U,V)W = R_N(U,V)W - |grad f|² (⟪V,W⟫_N U - ⟪U,W⟫_N V)`.
+$`R(U,V)W = R_N(U,V)W - |\operatorname{grad} f|^2 (\langle V,W\rangle_N U - \langle U,W\rangle_N V)`.
 
 Consequently a vertical two-plane has sectional curvature
-`(K_N - |grad f|²) / f²`. The vectors on the right are measured in the original fibre metric,
-not its rescaling by `f²`. These formulas supply the vertical components needed when tracing
-warped-product curvature. No completeness or curvature assumption on either factor is needed.
-The tensor formula includes dependent and zero vectors; the sectional formula requires an
+$`(K_N - |\operatorname{grad} f|^2) / f^2`. The vectors on the right are measured in the original
+fibre metric, not its rescaling by $`f^2`. These formulas supply the vertical components needed when
+tracing warped-product curvature. No completeness or curvature assumption on either factor is
+needed. The tensor formula includes dependent and zero vectors; the sectional formula requires an
 independent pair. The warping function is not assumed nonzero: where it vanishes there are no
 vertical vectors.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7, Proposition 42.
-  We use `R(X,Y)Z = ∇_X∇_Y Z - ∇_Y∇_X Z - ∇_[X,Y] Z`.
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7, Proposition 42.
+  We use $`R(X,Y)Z = \nabla_X\nabla_Y Z - \nabla_Y\nabla_X Z - \nabla_{[X,Y]} Z`.
 -/
 
 public section
@@ -193,8 +195,8 @@ private theorem IsWarpedProduct.curvatureOperator_vertical
 variable [T2Space M] [T2Space N]
 
 /-- On three vertical vectors, warped-product curvature is the fibre curvature minus the
-constant-curvature tensor with coefficient `|grad f|²`, and has no horizontal component.
-All inner products on the right use the original metric of `N`. -/
+constant-curvature tensor with coefficient $`|\operatorname{grad} f|^2`, and has no horizontal
+component. All inner products on the right use the original metric of {lean}`N`. -/
 theorem IsWarpedProduct.tangentSpaceProdEquiv_curvatureTensor_vertical
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (p : M × N) (u v w : TangentSpace J p.2) :
@@ -225,9 +227,9 @@ theorem IsWarpedProduct.tangentSpaceProdEquiv_curvatureTensor_vertical
     (contMDiff_prodVectorField hzero hV) (contMDiff_prodVectorField hzero hW),
     h.curvatureOperator_vertical hf hf₀ hU hV hW, curvatureTensor_apply _ _ hU hV hW]
 
-/-- A vertical two-plane in `g_M + f² g_N` has sectional curvature
-`(K_N - |grad f|²) / f²`. The spanning vectors and `K_N` on the right use the unscaled
-fibre metric. Independence is essential: the totalized sectional quotient is zero on
+/-- A vertical two-plane in $`g_M + f^2 g_N` has sectional curvature
+$`(K_N - |\operatorname{grad} f|^2) / f^2`. The spanning vectors and $`K_N` on the right use the
+unscaled fibre metric. Independence is essential: the totalized sectional quotient is zero on
 dependent pairs, whereas the displayed correction need not be. -/
 theorem IsWarpedProduct.sectionalCurvature_vertical
     (h : IsWarpedProduct I J N f) (hf : ContMDiff I 𝓘(ℝ) ∞ f)

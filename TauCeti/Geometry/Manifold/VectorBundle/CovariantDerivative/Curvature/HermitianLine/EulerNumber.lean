@@ -12,61 +12,65 @@ import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Generic
 import TauCeti.Geometry.Manifold.VectorBundle.UnitSection
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature integral of a Hermitian line over a closed surface is its Euler number
 
-Let `(V, J, ∇)` be a Hermitian line over a closed surface `M` oriented by `oM`
-(`CovariantDerivative.IsHermitianLine`), with real curvature form `f`, so that `i F_∇ = -f`, and
-orient the real plane bundle `V` by the frames `(v, J v)`. This file proves the rank-one
-Chern–Weil formula on `M`:
+Let $`(V, J, \nabla)` be a Hermitian line over a closed surface $`M` oriented by $`oM`
+({name}`CovariantDerivative.IsHermitianLine`), with real curvature form $`f`, so that
+$`i F_\nabla = -f`, and orient the real plane bundle $`V` by the frames $`(v, J v)`. This file
+proves the rank-one Chern–Weil formula on $`M`:
 
-`∫_M f = -2π ⟨e(V), [M]⟩`, that is `∫_M i F_∇ / 2π = ⟨e(V), [M]⟩`
+$`\int_M f = -2\pi \langle e(V), [M]\rangle`, that is
+$`\int_M i F_\nabla / 2\pi = \langle e(V), [M]\rangle`
 
-(`CovariantDerivative.IsHermitianLine.`
-`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`), where
-`e(V)` is the Euler class of the oriented plane bundle `V`, the first Chern class of the complex
-line `(V, J)`. So the integral of `i F_∇ / 2π` against the fundamental class is an integer that
-depends only on the topological line, not on the unitary connection: it is the degree of the line,
-read from any unitary connection.
+({name}`CovariantDerivative.IsHermitianLine`.
+{forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`),
+where $`e(V)` is the Euler class of the oriented plane bundle $`V`, the first Chern class of the
+complex line $`(V, J)`. So the integral of $`i F_\nabla / 2\pi` against the fundamental class is an
+integer that depends only on the topological line, not on the unitary connection: it is the degree
+of the line, read from any unitary connection.
 
 The proof assembles Chern's computation with the count of zeros of a section.
 
-* **A generic section.** `V` has a smooth section `σ` with finitely many zeros, all transverse
-  (`TauCeti.exists_contMDiffSection_regular_finite_zero_of_finrank_eq`), and `⟨e(V), [M]⟩` is the
-  sum of the local indices of `σ` at its zeros
-  (`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`).
-* **Chern's computation.** `∫_M f = -2π ∑_p deg d_p`, where `d_p` is the loop of coordinates of
-  `σ / ‖σ‖` in a unit frame `(e, J e)` along a small circle about the zero `p`
-  (`CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree`).
-* **The local data at a zero.** About each zero `p` we choose an orientation-preserving
-  parametrization `g` of a neighbourhood by `ℝ²` with `g 0 = p`
-  (`TauCeti.Manifold.Orientation.`
-  `exists_isOpenEmbedding_contMDiff_isOrientationPreservingAt_euclideanSpace`), a smooth section
-  `e` of unit length near `p` whose value at `p` begins a positive frame `(e p, J e p)`
-  (`TauCeti.VectorBundle.exists_contMDiff_section_eq_and_norm_eq_one`), a radius `b` so small that
-  the disc of radius `b` meets no other zero, and a cutoff equal to `1` near `p`
-  (`IsCompact.exists_contMDiff_one_nhds_tsupport_subset`).
-* **Winding numbers are local indices.** For every sufficiently small radius `r`, the loop `d_p`
-  of directions of `σ` in the frame `(e, J e)` along the circle of radius `r` has degree the local
-  index of `σ` at `p`
-  (`TauCeti.VectorBundleOrientation.eventually_degree_toBasedLoop_eq_sectionIndex`), since the
-  frame is positive at `p`.
+* *A generic section.* $`V` has a smooth section $`\sigma` with finitely many zeros, all transverse
+  ({name}`TauCeti.exists_contMDiffSection_regular_finite_zero_of_finrank_eq`), and
+  $`\langle e(V), [M]\rangle` is the sum of the local indices of $`\sigma` at its zeros
+  ({name}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`).
+* *Chern's computation.* $`\int_M f = -2\pi \sum_p \deg d_p`, where $`d_p` is the loop of
+  coordinates of $`\sigma / \|\sigma\|` in a unit frame $`(e, J e)` along a small circle about the
+  zero $`p` ({name}`CovariantDerivative.IsHermitianLine`.
+  {name (full := CovariantDerivative.IsHermitianLine.integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree)}`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree`).
+* *The local data at a zero.* About each zero $`p` we choose an orientation-preserving
+  parametrization $`g` of a neighbourhood by $`\mathbb{R}^2` with $`g(0) = p`
+  ({name}`TauCeti.Manifold.Orientation`.
+  {name (full := TauCeti.Manifold.Orientation.exists_isOpenEmbedding_contMDiff_isOrientationPreservingAt_euclideanSpace)}`exists_isOpenEmbedding_contMDiff_isOrientationPreservingAt_euclideanSpace`),
+  a smooth section $`e` of unit length near $`p` whose value at $`p` begins a positive frame
+  $`(e(p), J e(p))` ({name}`TauCeti.VectorBundle.exists_contMDiff_section_eq_and_norm_eq_one`), a
+  radius $`b` so small that the disc of radius $`b` meets no other zero, and a cutoff equal to $`1`
+  near $`p` ({name}`IsCompact.exists_contMDiff_one_nhds_tsupport_subset`).
+* *Winding numbers are local indices.* For every sufficiently small radius $`r`, the loop $`d_p` of
+  directions of $`\sigma` in the frame $`(e, J e)` along the circle of radius $`r` has degree the
+  local index of $`\sigma` at $`p`
+  ({name}`TauCeti.VectorBundleOrientation.eventually_degree_toBasedLoop_eq_sectionIndex`), since the
+  frame is positive at $`p`.
 
 ## Main results
 
-* `CovariantDerivative.IsHermitianLine.`
-  `integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`:
-  `∫_M f = -2π ⟨e(V), [M]⟩` for a Hermitian line over a closed oriented surface.
+* {name}`CovariantDerivative.IsHermitianLine`.
+  {forward (full := CovariantDerivative.IsHermitianLine.integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass)}`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass`:
+  $`\int_M f = -2\pi \langle e(V), [M]\rangle` for a Hermitian line over a closed oriented surface.
 
 ## References
 
 * S.-S. Chern, *A simple intrinsic proof of the Gauss–Bonnet formula for closed Riemannian
   manifolds*, Ann. of Math. 45 (1944), 747–752.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, §11 (the global angular form and the Euler class).
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §6 (the index of a nondegenerate zero).
 -/
 
@@ -91,15 +95,16 @@ variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDime
 
 variable [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The local data of Chern's computation at a transverse zero.** Let `p` be a point of the
-finite zero set `Z` of a section `σ` with transverse zeros. Then there are an
-orientation-preserving smooth open embedding `g : ℝ² → M` with `g 0 = p`; radii `r` and `b` with
-`0 < r` such that the closed disc of radius `b` meets `Z` only at its centre; a cutoff `ψ` equal to
-`1` on the disc of radius `r` and supported in the open disc of radius `b`; a smooth section `e` of
-unit length on an open set `W` containing the disc of radius `b`, with smooth phase form `θ`; and a
-loop `d` of coordinates of `σ / ‖σ‖` in the frame `(e, J e)` along the circle of radius `r`, whose
-degree is the local index of `σ` at `p`. For `p ∉ Z` the statement is empty; it is stated for every
-`p` so that the data can be chosen as functions of `p`. -/
+/-- *The local data of Chern's computation at a transverse zero.* Let {lean}`p` be a point of the
+finite zero set {lean}`Z` of a section {lean}`σ` with transverse zeros. Then there are an
+orientation-preserving smooth open embedding $`g : \mathbb{R}^2 \to M` with $`g(0) = p`; radii $`r`
+and $`b` with $`0 < r` such that the closed disc of radius $`b` meets {lean}`Z` only at its centre;
+a cutoff $`\psi` equal to $`1` on the disc of radius $`r` and supported in the open disc of radius
+$`b`; a smooth section $`e` of unit length on an open set $`W` containing the disc of radius $`b`,
+with smooth phase form $`\theta`; and a loop $`d` of coordinates of $`\sigma / \|\sigma\|` in the
+frame $`(e, J e)` along the circle of radius $`r`, whose degree is the local index of {lean}`σ` at
+{lean}`p`. For $`p \notin Z` the statement is empty; it is stated for every {lean}`p` so that the
+data can be chosen as functions of {lean}`p`. -/
 private theorem exists_zero_data (hX : finrank ℝ X = 2)
     (oM : Manifold.Orientation 𝓘(ℝ, X) M (Fin 2)) (hL : cov.IsHermitianLine J)
     (o : VectorBundleOrientation F V (Fin 2))
@@ -174,13 +179,14 @@ private theorem exists_zero_data (hX : finrank ℝ X = 2)
     fun x hx ↦ hψ1.self_of_nhdsSet _ ⟨x, hx, rfl⟩, hψb, he, hW, hbW, he₁, hθ,
     fun ζ y hy ↦ hy ▸ hd ζ, hrw d fun ζ ↦ by simpa using hd ζ⟩⟩
 
-/-- **The curvature integral of a Hermitian line over a closed surface is `-2π` times its Euler
-number.** Let `(V, J, ∇)` be a Hermitian line over a closed surface `M` oriented by `oM`, with real
-curvature form `f` (so that `i F_∇ = -f`), and let `o` be the orientation of `V` in which some
-orthonormal frame `(b₀, J b₀)` of each fibre is positive, the orientation of `V` as a complex line.
-Then `∫_M f = -2π ⟨e(V), [M]⟩`: the integral of `i F_∇ / 2π` over `M` is the Euler class of the
-oriented plane bundle `V` evaluated on the fundamental class of `M`. This is rank-one Chern–Weil
-on a closed surface, `⟨c₁(V), [M]⟩ = ∫_M i F_∇ / 2π`. -/
+/-- *The curvature integral of a Hermitian line over a closed surface is $`-2\pi` times its Euler
+number.* Let $`(V, J, \nabla)` be a Hermitian line over a closed surface {lean}`M` oriented by
+{lean}`oM`, with real curvature form $`f` (so that $`i F_\nabla = -f`), and let {lean}`o` be the
+orientation of {lean}`V` in which some orthonormal frame $`(b_0, J b_0)` of each fibre is positive,
+the orientation of {lean}`V` as a complex line. Then $`\int_M f = -2\pi \langle e(V), [M]\rangle`:
+the integral of $`i F_\nabla / 2\pi` over {lean}`M` is the Euler class of the oriented plane bundle
+{lean}`V` evaluated on the fundamental class of {lean}`M`. This is rank-one Chern–Weil on a closed
+surface, $`\langle c_1(V), [M]\rangle = \int_M i F_\nabla / 2\pi`. -/
 theorem integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_evalFundamentalClass_eulerClass
     [CompactSpace M] (hX : finrank ℝ X = 2) (oM : Manifold.Orientation 𝓘(ℝ, X) M (Fin 2))
     (hL : cov.IsHermitianLine J) (o : VectorBundleOrientation F V (Fin 2))

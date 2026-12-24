@@ -13,70 +13,87 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A moving-chart formula for covariant differentiation along a curve
 
-This file constructs a moving-chart candidate for the covariant derivative of a tangent field
-along a curve.  At a parameter `t`, both the curve and the field are read in the tangent-bundle
-trivialization coming from the chart centred at the current point `γ t`.  If `u` and `v` are those
-coordinate readings and `Γ` is the Christoffel map of the connection in that frame, the defining
-formula is
+This file constructs a moving-chart candidate for the covariant derivative of a tangent field along
+a curve. At a parameter $`t`, both the curve and the field are read in the tangent-bundle
+trivialization coming from the chart centred at the current point $`\gamma t`. If $`u` and $`v` are
+those coordinate readings and $`\Gamma` is the Christoffel map of the connection in that frame, the
+defining formula is
 
-`D V / dt = v' + Γ(v, u')`.
+$`D V / dt = v' + \Gamma(v, u')`.
 
-The result is transported back to `TangentSpace I (γ t)`.  Thus the definition uses the chart at
-the current point rather than a single global chart.  Derivatives are taken within a parameter
-set `s`, so that the construction applies on a closed interval as well as on all of `𝕜`; the
-unrestricted operator is the `s = Set.univ` case, exactly as Mathlib's `fderiv` is the
-`Set.univ` case of `fderivWithin`.  This first part of the along-curve API proves the
-characteristic additive and scalar Leibniz laws, locality in the field and parameter set, and
-naturality under differentiable reparametrization.  For a field pulled back from an ambient vector
-field, `AlongCurve/Pullback.lean` identifies the formula in an arbitrary fixed chart and with the
-ambient covariant derivative.
+The result is transported back to $`\operatorname{TangentSpace}(I, \gamma(t))`. Thus the definition
+uses the chart at the current point rather than a single global chart. Derivatives are taken within
+a parameter set $`s`, so that the construction applies on a closed interval as well as on all of
+$`\mathbb{k}`; the unrestricted operator is the {forward_lean}`s = Set.univ` case, exactly as
+Mathlib's {name}`fderiv` is the {name}`Set.univ` case of {name}`fderivWithin`. This first part of
+the along-curve API proves the characteristic additive and scalar Leibniz laws, locality in the
+field and parameter set, and naturality under differentiable reparametrization. For a field pulled
+back from an ambient vector field,
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Pullback`
+identifies the formula in an arbitrary fixed chart and with the ambient covariant derivative.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.sectionCoord`: the coordinate reading of a vector-bundle section along a map,
-  specialized here to tangent fields along curves; see `VectorBundle/SectionAlongMap/Basic.lean`.
-* `CovariantDerivative.alongCurveInChartWithin`: the model-space formula `v' + Γ(v, u')` within
-  a parameter set, computed by `CovariantDerivative.alongCurveInChartWithin_apply`.
-* `CovariantDerivative.alongCurveWithin`: the resulting tangent field along the curve, computed
-  by `CovariantDerivative.alongCurveWithin_apply`, and its unrestricted case
-  `CovariantDerivative.alongCurve`; `CovariantDerivative.alongCurveWithin_univ` relates them.
-* `CovariantDerivative.alongCurveWithin_add`, `CovariantDerivative.alongCurveWithin_smul` and
-  `CovariantDerivative.alongCurveWithin_const_smul`: additivity, the scalar Leibniz rule, and
-  scalar homogeneity; each has an unrestricted counterpart.
-* `CovariantDerivative.alongCurveWithin_zero`: the zero-field law, with
-  `CovariantDerivative.alongCurve_zero` its unrestricted case.
-* `CovariantDerivative.alongCurveWithin_sum` and `CovariantDerivative.alongCurve_sum`: additivity
-  over finite sums of fields with differentiable coordinate readings.
-* `CovariantDerivative.alongCurve_apply_apply`: the product rule for linear maps `Φ r`, such as a
-  frame along the curve, applied to a moving vector `c r`: the covariant derivative of
-  `r ↦ Φ r (c r)` is that of `r ↦ Φ r (c t)` plus `Φ t (c' t)`.
-* `CovariantDerivative.alongCurveWithin_const`: along a constant curve the candidate is the
-  ordinary derivative of the field, with `CovariantDerivative.alongCurve_const` its unrestricted
-  case; `CovariantDerivative.alongCurveWithin_const_of_hasDerivWithinAt` and
-  `CovariantDerivative.alongCurve_const_of_hasDerivAt` read off a known derivative, and
-  `CovariantDerivative.alongCurve_const_const` is the case of a constant field.
-* `CovariantDerivative.alongCurveWithin_inter`, `CovariantDerivative.alongCurveWithin_of_mem_nhds`,
-  `CovariantDerivative.alongCurveWithin_subset`, `CovariantDerivative.alongCurveWithin_congr`, and
-  `CovariantDerivative.alongCurveWithin_comp`: parameter-set and field locality and
-  reparametrization, with
-  `CovariantDerivative.alongCurve_congr` and `CovariantDerivative.alongCurve_comp` their
-  unrestricted cases, and `CovariantDerivative.alongCurveWithin_congr_covariantDerivative` and
-  `CovariantDerivative.alongCurve_congr_covariantDerivative` for congruence in the connection.
+* {name}`TauCeti.Manifold.sectionCoord`: the coordinate reading of a vector-bundle section along a
+  map, specialized here to tangent fields along curves; see
+  {module}`TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic`.
+* {forward}`CovariantDerivative.alongCurveInChartWithin`: the model-space formula
+  $`v' + \Gamma(v, u')` within a parameter set, computed by
+  {forward}`CovariantDerivative.alongCurveInChartWithin_apply`.
+* {forward}`CovariantDerivative.alongCurveWithin`: the resulting tangent field along the curve,
+  computed by {forward}`CovariantDerivative.alongCurveWithin_apply`, and its unrestricted case
+  {forward}`CovariantDerivative.alongCurve`; {forward}`CovariantDerivative.alongCurveWithin_univ`
+  relates them.
+* {forward}`CovariantDerivative.alongCurveWithin_add`,
+  {forward}`CovariantDerivative.alongCurveWithin_smul` and
+  {forward}`CovariantDerivative.alongCurveWithin_const_smul`: additivity, the scalar Leibniz rule,
+  and scalar homogeneity; each has an unrestricted counterpart.
+* {forward}`CovariantDerivative.alongCurveWithin_zero`: the zero-field law, with
+  {forward}`CovariantDerivative.alongCurve_zero` its unrestricted case.
+* {forward}`CovariantDerivative.alongCurveWithin_sum` and
+  {forward}`CovariantDerivative.alongCurve_sum`: additivity over finite sums of fields with
+  differentiable coordinate readings.
+* {forward}`CovariantDerivative.alongCurve_apply_apply`: the product rule for linear maps $`\Phi r`,
+  such as a frame along the curve, applied to a moving vector $`c(r)`: the covariant derivative of
+  $`r \mapsto \Phi(r)(c(r))` is that of $`r \mapsto \Phi(r)(c(t))` plus $`\Phi t (c' t)`.
+* {forward}`CovariantDerivative.alongCurveWithin_const`: along a constant curve the candidate is the
+  ordinary derivative of the field, with {forward}`CovariantDerivative.alongCurve_const` its
+  unrestricted case; {forward}`CovariantDerivative.alongCurveWithin_const_of_hasDerivWithinAt` and
+  {forward}`CovariantDerivative.alongCurve_const_of_hasDerivAt` read off a known derivative, and
+  {forward}`CovariantDerivative.alongCurve_const_const` is the case of a constant field.
+* {forward}`CovariantDerivative.alongCurveWithin_inter`,
+  {forward}`CovariantDerivative.alongCurveWithin_of_mem_nhds`,
+  {forward}`CovariantDerivative.alongCurveWithin_subset`,
+  {forward}`CovariantDerivative.alongCurveWithin_congr`, and
+  {forward}`CovariantDerivative.alongCurveWithin_comp`: parameter-set and field locality and
+  reparametrization, with {forward}`CovariantDerivative.alongCurve_congr` and
+  {forward}`CovariantDerivative.alongCurve_comp` their unrestricted cases, and
+  {forward}`CovariantDerivative.alongCurveWithin_congr_covariantDerivative` and
+  {forward}`CovariantDerivative.alongCurve_congr_covariantDerivative` for congruence in the
+  connection.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhauser, 1992, Ch. 2, Proposition 2.2.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhauser, 1992, Ch. 2, Proposition 2.2.
 * The moving-chart construction was informed by
-  `formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Connection/CovariantDerivativeAlong.lean` and
-  `formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Connection/AffineCovariantDerivativeAlong.lean`
-  in the Apache-2.0
-  [`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture) repository
-  at revision `24f32e4d600878bfaac6bc2f2f9324175571c321`; this implementation instead uses Mathlib's
-  `CovariantDerivative` and Tau Ceti's `christoffelMap` directly.
+  [CovariantDerivativeAlong.lean][CovariantDerivativeAlong] and
+  [AffineCovariantDerivativeAlong.lean][AffineCovariantDerivativeAlong], both in the directory
+  formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Connection of the Apache-2.0
+  [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture) repository
+  at revision [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4]; this
+  implementation instead uses Mathlib's {name}`CovariantDerivative` and Tau Ceti's
+  {name (full := TauCeti.Manifold.christoffelMap)}`christoffelMap` directly.
+
+[CovariantDerivativeAlong]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Connection/CovariantDerivativeAlong.lean
+[AffineCovariantDerivativeAlong]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Connection/AffineCovariantDerivativeAlong.lean
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -100,17 +117,19 @@ variable
 variable (cov : _root_.CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
   (γ : 𝕜 → M) (V : ∀ t, TangentSpace I (γ t))
 
-/-- The moving-chart coordinate formula for `V` along `γ` in the chart centred at `x`, taken
-within the parameter set `s`: `v' + Γ(v, u')`, where `u = extChartAt I x ∘ γ` and
-`v = sectionCoord 𝕜 γ V x` are the coordinate readings of the curve and the field, their
-derivatives are taken within `s`, and `Γ` is the Christoffel map of `cov` in the local frame of
-the fixed basis `Module.finBasis 𝕜 E`.  Its chart independence and agreement with an ambient
-derivative are established for fields pulled back from ambient vector fields by
-`CovariantDerivative.symmL_alongCurveInChartWithin_pullback`; they remain open here for a general
-section along the curve.  When the coordinate readings are not differentiable within `s` at `t`,
-`UniqueDiffWithinAt 𝕜 s t` fails,
-or `γ` does not stay in `(trivializationAt E (TangentSpace I) x).baseSet` near `t` within `s`, its
-components may carry their junk value `0`. -/
+/-- The moving-chart coordinate formula for {lean}`V` along {lean}`γ` in the chart centred at
+{lean}`x`, taken within the parameter set {lean}`s`: $`v' + \Gamma(v, u')`, where
+$`u = \operatorname{extChartAt}(I, x) \circ \gamma` and
+$`v = \operatorname{sectionCoord}(\mathbb{k}, \gamma, V, x)` are the coordinate readings of the
+curve and the field, their derivatives are taken within {lean}`s`, and $`\Gamma` is the Christoffel
+map of {lean}`cov` in the local frame of the fixed basis {lean}`Module.finBasis 𝕜 E`. Its chart
+independence and agreement with an ambient derivative are established for fields pulled back from
+ambient vector fields by
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Pullback")}`CovariantDerivative.symmL_alongCurveInChartWithin_pullback`;
+they remain open here for a general section along the curve. When the coordinate readings are not
+differentiable within {lean}`s` at {lean}`t`, {lean}`UniqueDiffWithinAt 𝕜 s t` fails, or {lean}`γ`
+does not stay in {lean}`(trivializationAt E (TangentSpace I) x).baseSet` near {lean}`t` within
+{lean}`s`, its components may carry their junk value $`0`. -/
 def alongCurveInChartWithin (s : Set 𝕜) (x : M) (t : 𝕜) : E :=
   derivWithin (sectionCoord 𝕜 (F := E) γ V x) s t +
     christoffelMap (Module.finBasis 𝕜 E)
@@ -126,12 +145,13 @@ theorem alongCurveInChartWithin_apply (s : Set 𝕜) (x : M) (t : 𝕜) :
             (γ t) (sectionCoord 𝕜 (F := E) γ V x t) (derivWithin (extChartAt I x ∘ γ) s t) :=
   (rfl)
 
-/-- The moving-chart candidate for the covariant derivative of `V` along `γ` within the parameter
-set `s`, transported from the model space to `TangentSpace I (γ t)`.  Its identification with the
-ambient covariant derivative is established for pulled-back fields by
-`CovariantDerivative.alongCurveWithin_pullback`; it remains open here for a general section along
-the curve.  It inherits the junk values of `alongCurveInChartWithin`.  The Christoffel map is read
-in the local frame of the fixed basis `Module.finBasis 𝕜 E`. -/
+/-- The moving-chart candidate for the covariant derivative of {lean}`V` along {lean}`γ` within the
+parameter set {lean}`s`, transported from the model space to {lean}`TangentSpace I (γ t)`. Its
+identification with the ambient covariant derivative is established for pulled-back fields by
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Pullback")}`CovariantDerivative.alongCurveWithin_pullback`;
+it remains open here for a general section along the curve. It inherits the junk values of
+{name}`alongCurveInChartWithin`. The Christoffel map is read in the local frame of the fixed basis
+{lean}`Module.finBasis 𝕜 E`. -/
 def alongCurveWithin (s : Set 𝕜) (t : 𝕜) : TangentSpace I (γ t) :=
   (trivializationAt E (TangentSpace I) (γ t)).symmL 𝕜 (γ t)
     (alongCurveInChartWithin cov γ V s (γ t) t)
@@ -145,8 +165,8 @@ theorem alongCurveWithin_apply (s : Set 𝕜) (t : 𝕜) :
   (rfl)
 
 variable {γ} in
-/-- In the trivialization `C` at `γ t`, the covariant derivative along `γ` of `Q` is the ordinary
-derivative of its coordinate reading plus the Christoffel term. -/
+/-- In the trivialization {lean}`C` at {lean}`γ t`, the covariant derivative along {lean}`γ` of
+{lean}`Q` is the ordinary derivative of its coordinate reading plus the Christoffel term. -/
 theorem continuousLinearMapAt_alongCurveWithin
     {s : Set 𝕜} {t : 𝕜} {C : TangentSpace I (γ t) →L[𝕜] E}
     (hC : C = (trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt 𝕜 (γ t))
@@ -163,7 +183,7 @@ theorem continuousLinearMapAt_alongCurveWithin
     alongCurveInChartWithin_apply, sectionCoord_apply]
 
 /-- The junk value of the along-curve candidate: it vanishes where the parameter set does not have
-unique derivatives, because `derivWithin` is then `0`. -/
+unique derivatives, because {name}`derivWithin` is then $`0`. -/
 theorem alongCurveWithin_of_not_uniqueDiffWithinAt {s : Set 𝕜} {t : 𝕜}
     (hu : ¬UniqueDiffWithinAt 𝕜 s t) : alongCurveWithin cov γ V s t = 0 := by
   simp [alongCurveWithin_apply, alongCurveInChartWithin_apply,
@@ -178,9 +198,9 @@ theorem alongCurveWithin_eq_derivWithin_sectionCoord_of_eq_zero {s : Set 𝕜} {
   simp [alongCurveWithin_apply, alongCurveInChartWithin_apply, sectionCoord_apply, hV, map_zero]
   rfl
 
-/-- The moving-chart candidate for the covariant derivative of `V` along `γ`, with unrestricted
-derivatives.  This is the `s = Set.univ` case of `alongCurveWithin`, and carries the same junk
-values and the same fixed local frame. -/
+/-- The moving-chart candidate for the covariant derivative of {lean}`V` along {lean}`γ`, with
+unrestricted derivatives. This is the {forward_lean}`s = Set.univ` case of {name}`alongCurveWithin`,
+and carries the same junk values and the same fixed local frame. -/
 def alongCurve (t : 𝕜) : TangentSpace I (γ t) :=
   alongCurveWithin cov γ V Set.univ t
 
@@ -342,10 +362,10 @@ theorem alongCurve_zero (t : 𝕜) :
 
 /-! ### Constant curves -/
 
-/-- Along a constant curve at `x`, the moving-chart candidate within a parameter set is the
-ordinary derivative within that set of the field, read in the model space `E = T_x M`.  No
-differentiability of the field is needed; where the set does not have unique derivatives at `t`,
-both sides are `0`. -/
+/-- Along a constant curve at {lean}`x`, the moving-chart candidate within a parameter set is the
+ordinary derivative within that set of the field, read in the model space $`E = T_x M`. No
+differentiability of the field is needed; where the set does not have unique derivatives at
+{lean}`t`, both sides are $`0`. -/
 @[simp]
 theorem alongCurveWithin_const (x : M) (W : 𝕜 → E) {s : Set 𝕜} {t : 𝕜} :
     alongCurveWithin cov (fun _ : 𝕜 ↦ x) W s t = derivWithin W s t := by
@@ -365,8 +385,8 @@ theorem alongCurveWithin_const (x : M) (W : 𝕜 → E) {s : Set 𝕜} {t : 𝕜
   rw [hcoord, hchart, map_zero, add_zero]
   exact symmL_trivializationAt_self (I := I) x (derivWithin W s t)
 
-/-- Along a constant curve at `x`, the unrestricted moving-chart candidate is the ordinary
-derivative of the field, read in the model space `E = T_x M`. -/
+/-- Along a constant curve at {lean}`x`, the unrestricted moving-chart candidate is the ordinary
+derivative of the field, read in the model space $`E = T_x M`. -/
 @[simp]
 theorem alongCurve_const (x : M) (W : 𝕜 → E) (t : 𝕜) :
     alongCurve cov (fun _ : 𝕜 ↦ x) W t = deriv W t :=
@@ -374,8 +394,8 @@ theorem alongCurve_const (x : M) (W : 𝕜 → E) (t : 𝕜) :
     ((alongCurveWithin_const cov x W).trans
       (congrFun (derivWithin_univ (f := W)) t))
 
-/-- Along a constant curve at `x`, the moving-chart candidate within a parameter set is the
-ordinary derivative of the field in the fixed tangent space `TangentSpace I x`. -/
+/-- Along a constant curve at {lean}`x`, the moving-chart candidate within a parameter set is the
+ordinary derivative of the field in the fixed tangent space {lean}`TangentSpace I x`. -/
 theorem alongCurveWithin_const_of_hasDerivWithinAt (x : M) {W : 𝕜 → TangentSpace I x}
     {W' : TangentSpace I x} {s : Set 𝕜} {t : 𝕜} (hW : HasDerivWithinAt W W' s t)
     (hs : UniqueDiffWithinAt 𝕜 s t) :
@@ -386,8 +406,8 @@ theorem alongCurveWithin_const_of_hasDerivWithinAt (x : M) {W : 𝕜 → Tangent
   let _ : NormedSpace 𝕜 (TangentSpace I x) := inferInstanceAs (NormedSpace 𝕜 E)
   exact (alongCurveWithin_const cov x W).trans (hW.derivWithin hs)
 
-/-- Along a constant curve at `x`, the unrestricted moving-chart candidate is the ordinary
-derivative of the field in the fixed tangent space `TangentSpace I x`. -/
+/-- Along a constant curve at {lean}`x`, the unrestricted moving-chart candidate is the ordinary
+derivative of the field in the fixed tangent space {lean}`TangentSpace I x`. -/
 theorem alongCurve_const_of_hasDerivAt (x : M) {W : 𝕜 → TangentSpace I x} {W' : TangentSpace I x}
     {t : 𝕜} (hW : HasDerivAt W W' t) :
     alongCurve cov (fun _ ↦ x) W t = W' := by
@@ -398,7 +418,7 @@ theorem alongCurve_const_of_hasDerivAt (x : M) {W : 𝕜 → TangentSpace I x} {
   -- `HasDerivAtFilter W W' t (𝓝 t)`, the definition of `HasDerivAt W W' t`.
   rwa [HasDerivWithinAt, nhdsWithin_univ]
 
-/-- Along a constant curve at `x`, a constant field has vanishing covariant derivative. -/
+/-- Along a constant curve at {lean}`x`, a constant field has vanishing covariant derivative. -/
 @[simp]
 theorem alongCurve_const_const (x : M) (w : TangentSpace I x) (t : 𝕜) :
     alongCurve cov (fun _ ↦ x) (fun _ ↦ w) t = 0 :=
@@ -407,14 +427,14 @@ theorem alongCurve_const_const (x : M) (w : TangentSpace I x) (t : 𝕜) :
 
 /-! ### Locality and reparametrization -/
 
-/-- Intersecting the parameter set with a neighbourhood of `t` does not change the moving-chart
-candidate there. -/
+/-- Intersecting the parameter set with a neighbourhood of {lean}`t` does not change the
+moving-chart candidate there. -/
 theorem alongCurveWithin_inter {s u : Set 𝕜} {t : 𝕜} (hu : u ∈ 𝓝 t) :
     alongCurveWithin cov γ V (s ∩ u) t = alongCurveWithin cov γ V s t := by
   rw [alongCurveWithin_apply, alongCurveWithin_apply, alongCurveInChartWithin_apply,
     alongCurveInChartWithin_apply, derivWithin_inter hu, derivWithin_inter hu]
 
-/-- On a parameter set which is a neighbourhood of `t`, the restricted moving-chart candidate
+/-- On a parameter set which is a neighbourhood of {lean}`t`, the restricted moving-chart candidate
 equals the unrestricted one. -/
 theorem alongCurveWithin_of_mem_nhds {s : Set 𝕜} {t : 𝕜} (hs : s ∈ 𝓝 t) :
     alongCurveWithin cov γ V s t = alongCurve cov γ V t := by
@@ -423,7 +443,7 @@ theorem alongCurveWithin_of_mem_nhds {s : Set 𝕜} {t : 𝕜} (hs : s ∈ 𝓝 
     derivWithin_univ, derivWithin_univ]
 
 /-- Restricting the parameter set preserves the moving-chart candidate when derivatives on the
-larger set are defined and the smaller set has a unique derivative at `t`. -/
+larger set are defined and the smaller set has a unique derivative at {lean}`t`. -/
 theorem alongCurveWithin_subset {s u : Set 𝕜} {t : 𝕜} (hsu : s ⊆ u)
     (hs : UniqueDiffWithinAt 𝕜 s t)
     (hV : DifferentiableWithinAt 𝕜 (sectionCoord 𝕜 (F := E) γ V (γ t)) u t)
@@ -500,7 +520,7 @@ theorem alongCurve_congr_heq {δ : 𝕜 → M} {W : ∀ r, TangentSpace I (δ r)
 
 /-- The moving-chart candidate within a parameter set is natural under differentiable
 reparametrization mapping that set into the parameter set of the original curve. The curve and the
-field must both read differentiably at `φ t` in the chart centred at `γ (φ t)`. -/
+field must both read differentiably at {lean}`φ t` in the chart centred at {lean}`γ (φ t)`. -/
 theorem alongCurveWithin_comp (φ : 𝕜 → 𝕜) {s s' : Set 𝕜} {t : 𝕜}
     (hφ : DifferentiableWithinAt 𝕜 φ s' t) (hmaps : Set.MapsTo φ s' s)
     (hγ : DifferentiableWithinAt 𝕜 (extChartAt I (γ (φ t)) ∘ γ) s (φ t))
@@ -519,8 +539,8 @@ theorem alongCurveWithin_comp (φ : 𝕜 → 𝕜) {s s' : Set 𝕜} {t : 𝕜}
   rw [hVcomp, hγcomp, map_smul, ← smul_add, map_smul]
 
 /-- The unrestricted moving-chart candidate is natural under differentiable reparametrization.
-The curve and the field must both read differentiably at `φ t` in the chart centred at
-`γ (φ t)`. -/
+The curve and the field must both read differentiably at {lean}`φ t` in the chart centred at
+{lean}`γ (φ t)`. -/
 theorem alongCurve_comp (φ : 𝕜 → 𝕜) {t : 𝕜} (hφ : DifferentiableAt 𝕜 φ t)
     (hγ : DifferentiableAt 𝕜 (extChartAt I (γ (φ t)) ∘ γ) (φ t))
     (hV : DifferentiableAt 𝕜 (sectionCoord 𝕜 (F := E) γ V (γ (φ t))) (φ t)) :
@@ -576,13 +596,14 @@ theorem alongCurve_sum {ι : Type*} (A : Finset ι) (W : ι → ∀ r, TangentSp
 
 /-! ### Frames along a curve -/
 
-/-- **Covariant product rule for linear maps applied to a moving vector.** Let `Φ r` be linear
-maps from the model fibre `E` to the tangent spaces along `γ`, such as a frame of the tangent
-bundle along the curve, whose fields `r ↦ Φ r v` have differentiable coordinate readings, and let
-`c` be a curve in `E` differentiable at `t`. The covariant derivative of the field
-`r ↦ Φ r (c r)` at `t` is that of the field `r ↦ Φ r (c t)`, whose coefficient is frozen at its
-value at `t`, plus `Φ t` applied to the ordinary derivative of `c`. This is the covariant form of
-`deriv_clm_apply`. -/
+/-- *Covariant product rule for linear maps applied to a moving vector.* Let $`\Phi r` be linear
+maps from the model fibre {lean}`E` to the tangent spaces along {lean}`γ`, such as a frame of the
+tangent bundle along the curve, whose fields $`r \mapsto \Phi r v` have differentiable coordinate
+readings, and let {lean}`c` be a curve in {lean}`E` differentiable at {lean}`t`. The covariant
+derivative of the field $`r \mapsto \Phi(r)(c(r))` at {lean}`t` is that of the field
+$`r \mapsto \Phi(r)(c(t))`, whose coefficient is frozen at its value at {lean}`t`, plus {lean}`Φ t`
+applied to the ordinary derivative of {lean}`c`. This is the covariant form of
+{name}`deriv_clm_apply`. -/
 theorem alongCurve_apply_apply (Φ : ∀ r, E →L[𝕜] TangentSpace I (γ r)) (c : 𝕜 → E) {t : 𝕜}
     (hΦ : ∀ v, DifferentiableAt 𝕜 (sectionCoord 𝕜 (F := E) γ (fun r ↦ Φ r v) (γ t)) t)
     (hc : DifferentiableAt 𝕜 c t) :
@@ -630,8 +651,8 @@ variable
 
 namespace CovariantDerivative
 
-/-- Along-curve covariant differentiation at `t` depends on the connection only through its action
-on vector fields differentiable at `γ t`. -/
+/-- Along-curve covariant differentiation at {lean}`t` depends on the connection only through its
+action on vector fields differentiable at {lean}`γ t`. -/
 theorem alongCurveWithin_congr_covariantDerivative
     {cov₁ cov₂ : _root_.CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
     {γ : 𝕜 → M} {V : ∀ r, TangentSpace I (γ r)} {s : Set 𝕜} {t : 𝕜}
@@ -641,8 +662,8 @@ theorem alongCurveWithin_congr_covariantDerivative
     alongCurveWithin_apply, alongCurveInChartWithin_apply,
     christoffelMap_congr (Module.finBasis 𝕜 E) _ _ fun _ _ hY ↦ h hY]
 
-/-- Unrestricted along-curve covariant differentiation at `t` depends on the connection only
-through its action on vector fields differentiable at `γ t`. -/
+/-- Unrestricted along-curve covariant differentiation at {lean}`t` depends on the connection only
+through its action on vector fields differentiable at {lean}`γ t`. -/
 theorem alongCurve_congr_covariantDerivative
     {cov₁ cov₂ : _root_.CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
     {γ : 𝕜 → M} {V : ∀ r, TangentSpace I (γ r)} {t : 𝕜}

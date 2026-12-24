@@ -13,45 +13,53 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Flat
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of the induced connection on multilinear maps
 
-Connections `∇` on vector bundles `V` and `W` induce a connection on the bundle of continuous
-multilinear maps `(V x)^ι → W x` (`CovariantDerivative.continuousMultilinearMap`), by the
-evaluation rule `(∇_v A)(s₁, …, sₖ) = ∇_v (A(s₁, …, sₖ)) - ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`. Its
-curvature acts on the values as the curvature of `W` and on each argument as the curvature of `V`:
+Connections $`\nabla` on vector bundles $`V` and $`W` induce a connection on the bundle of
+continuous multilinear maps $`(V x)^{\iota} \to W x`
+({name}`CovariantDerivative.continuousMultilinearMap`), by the evaluation rule
+$`(\nabla_v A)(s_1, \ldots, s_k) = \nabla_v (A(s_1, \ldots, s_k)) - \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`.
+Its curvature acts on the values as the curvature of $`W` and on each argument as the curvature of
+$`V`:
 
-`(R(X, Y) A)(w₁, …, wₖ) = Rᵂ(X, Y) (A(w₁, …, wₖ)) - ∑ᵢ A(w₁, …, Rⱽ(X, Y) wᵢ, …, wₖ)`
+$`(R(X, Y) A)(w_1, \ldots, w_k) = R^W(X, Y) (A(w_1, \ldots, w_k)) - \sum_i A(w_1, \ldots, R^V(X, Y) w_i, \ldots, w_k)`
 
-(`CovariantDerivative.curvatureTensor_continuousMultilinearMap_apply`). For one argument this is
-the same formula as for the induced Hom connection, `CovariantDerivative.curvatureTensor_hom_apply`.
+({forward}`CovariantDerivative.curvatureTensor_continuousMultilinearMap_apply`). For one argument
+this is the same formula as for the induced Hom connection,
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Hom")}`CovariantDerivative.curvatureTensor_hom_apply`.
 No metric or torsion assumption is needed.
 
-The proof expands both second covariant derivatives `∇_X ∇_Y A` and `∇_Y ∇_X A` by the evaluation
-rule (`curvatureOperator_continuousMultilinearMap_apply`). The terms differentiating `A` once and
-one argument once appear in both and cancel. So do the terms differentiating two different
-arguments once each, since replacing `wᵢ` by `∇_X wᵢ` and `wⱼ` by `∇_Y wⱼ` gives the same family
-in either order. The terms differentiating one argument twice give the curvature of `V`.
+The proof expands both second covariant derivatives $`\nabla_X \nabla_Y A` and
+$`\nabla_Y \nabla_X A` by the evaluation rule
+({forward (full := CovariantDerivative.curvatureOperator_continuousMultilinearMap_apply)}`curvatureOperator_continuousMultilinearMap_apply`).
+The terms differentiating $`A` once and one argument once appear in both and cancel. So do the terms
+differentiating two different arguments once each, since replacing $`w_i` by $`\nabla_X w_i` and
+$`w_j` by $`\nabla_Y w_j` gives the same family in either order. The terms differentiating one
+argument twice give the curvature of $`V`.
 
 A parallel multilinear map therefore intertwines the curvatures,
-`Rᵂ(u, v) (A(w₁, …, wₖ)) = ∑ᵢ A(w₁, …, Rⱽ(u, v) wᵢ, …, wₖ)`
-(`CovariantDerivative.curvatureTensor_apply_of_continuousMultilinearMap_eq_zero`).
+$`R^W(u, v) (A(w_1, \ldots, w_k)) = \sum_i A(w_1, \ldots, R^V(u, v) w_i, \ldots, w_k)`
+({forward}`CovariantDerivative.curvatureTensor_apply_of_continuousMultilinearMap_eq_zero`).
 
 ## Main results
 
-* `CovariantDerivative.curvatureOperator_continuousMultilinearMap_apply`: the curvature identity
-  on smooth sections and vector fields.
-* `CovariantDerivative.curvatureTensor_continuousMultilinearMap_apply`: the same identity for the
-  pointwise curvature tensor, on arbitrary fibre vectors.
-* `CovariantDerivative.curvatureTensor_apply_of_continuousMultilinearMap_eq_zero`: a parallel
-  multilinear map intertwines the curvatures of `V` and `W`.
+* {forward}`CovariantDerivative.curvatureOperator_continuousMultilinearMap_apply`: the curvature
+  identity on smooth sections and vector fields.
+* {forward}`CovariantDerivative.curvatureTensor_continuousMultilinearMap_apply`: the same identity
+  for the pointwise curvature tensor, on arbitrary fibre vectors.
+* {forward}`CovariantDerivative.curvatureTensor_apply_of_continuousMultilinearMap_eq_zero`: a
+  parallel multilinear map intertwines the curvatures of $`V` and $`W`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, GTM 176, Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, GTM 176, Springer, 2018,
   Chapters 4 and 7 (induced connections on tensor bundles and their curvature).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter III
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Chapter III
   (curvature of connections induced on tensor bundles).
 -/
 
@@ -84,8 +92,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {X Y : Π x : M, TangentSpace I x}
 
 omit [FiniteDimensional ℝ G] in
-/-- Expand the covariant derivative along `X` of the covariant derivative along `Y` of a smooth
-section of the bundle of multilinear maps, evaluated on a family of smooth sections. -/
+/-- Expand the covariant derivative along {lean}`X` of the covariant derivative along {lean}`Y` of a
+smooth section of the bundle of multilinear maps, evaluated on a family of smooth sections. -/
 private theorem continuousMultilinearMap_covariantDerivative_apply
     (hA : ContMDiff I (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : ι ↦ F) G)) ∞
       (fun x ↦ TotalSpace.mk' (ContinuousMultilinearMap ℝ (fun _ : ι ↦ F) G)
@@ -139,8 +147,9 @@ private theorem continuousMultilinearMap_covariantDerivative_apply
   abel
 
 omit [FiniteDimensional ℝ G] in
-/-- **Curvature of the induced connection on multilinear maps**, evaluated on smooth sections and
-vector fields: `(R(X, Y) A)(s) = Rᵂ(X, Y) (A s) - ∑ᵢ A(s₁, …, Rⱽ(X, Y) sᵢ, …, sₖ)`. -/
+/-- *Curvature of the induced connection on multilinear maps*, evaluated on smooth sections and
+vector fields:
+$`(R(X, Y) A)(s) = R^W(X, Y) (A(s)) - \sum_i A(s_1, \ldots, R^V(X, Y) s_i, \ldots, s_k)`. -/
 theorem curvatureOperator_continuousMultilinearMap_apply
     (hA : ContMDiff I (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : ι ↦ F) G)) ∞
       (fun x ↦ TotalSpace.mk' (ContinuousMultilinearMap ℝ (fun _ : ι ↦ F) G)
@@ -175,10 +184,11 @@ theorem curvatureOperator_continuousMultilinearMap_apply
     Finset.sum_sub_distrib]
   abel
 
-/-- **Curvature of the induced connection on multilinear maps.** The pointwise curvature tensor of
-the connection induced on continuous multilinear maps acts on the values by the curvature of `W`
-and on each argument by the curvature of `V`:
-`(R(u, v) B)(w₁, …, wₖ) = Rᵂ(u, v) (B(w₁, …, wₖ)) - ∑ᵢ B(w₁, …, Rⱽ(u, v) wᵢ, …, wₖ)`. -/
+/-- *Curvature of the induced connection on multilinear maps.* The pointwise curvature tensor of the
+connection induced on continuous multilinear maps acts on the values by the curvature of {lean}`W`
+and on each argument by the curvature of {lean}`V`:
+$`(R(u, v) B)(w_1, \ldots, w_k) = R^W(u, v) (B(w_1, \ldots, w_k)) - \sum_i B(w_1, \ldots, R^V(u, v) w_i, \ldots, w_k)`.
+-/
 @[simp]
 theorem curvatureTensor_continuousMultilinearMap_apply (x : M) (u v : TangentSpace I x)
     (B : ContinuousMultilinearMap ℝ (fun _ : ι ↦ V x) (W x)) (w : ι → V x) :
@@ -197,9 +207,10 @@ theorem curvatureTensor_continuousMultilinearMap_apply (x : M) (u v : TangentSpa
   simp only [curvatureTensor_apply _ x hX hY (hs _)]
   exact curvatureOperator_continuousMultilinearMap_apply covV covW hA hs hX hY x
 
-/-- **A parallel multilinear map intertwines the curvatures.** If the field `A` of continuous
-multilinear maps is smooth and parallel on an open neighbourhood `U` of `x`, then
-`Rᵂ(u, v) (A(w₁, …, wₖ)) = ∑ᵢ A(w₁, …, Rⱽ(u, v) wᵢ, …, wₖ)` at `x`. -/
+/-- *A parallel multilinear map intertwines the curvatures.* If the field {lean}`A` of continuous
+multilinear maps is smooth and parallel on an open neighbourhood {lean}`U` of {lean}`x`, then
+$`R^W(u, v) (A(w_1, \ldots, w_k)) = \sum_i A(w_1, \ldots, R^V(u, v) w_i, \ldots, w_k)` at {lean}`x`.
+-/
 theorem curvatureTensor_apply_of_continuousMultilinearMap_eq_zero {U : Set M} (hU : IsOpen U)
     {x : M} (hx : x ∈ U)
     (hA : ContMDiffOn I (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : ι ↦ F) G)) ∞

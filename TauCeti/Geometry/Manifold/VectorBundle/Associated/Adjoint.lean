@@ -12,40 +12,48 @@ public import Mathlib.Algebra.Lie.Abelian
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import TauCeti.Geometry.Lie.Subgroup.Commutative
 import TauCeti.Topology.Algebra.Lie.Bracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint bundle of a principal bundle
 
-Let `P` be a principal bundle over `B` whose structure group is a real Lie group `G` with Lie
-algebra `𝔤`. Its **adjoint bundle** `ad(P) = P ×_G 𝔤` (`TauCeti.AdjointBundle I G P`) is the vector
-bundle associated with the adjoint action of `G` on `𝔤`
-(`TauCeti.Lie.AdjointModule I G`): its points over `b` are the classes `[p, X]` of a point `p` of
-the fibre of `P` over `b` and of `X ∈ 𝔤`, with `[p • g, X] = [p, Ad_g X]`. Connection forms
-differ by `ad(P)`-valued one-forms and curvature forms are `ad(P)`-valued two-forms, so this is the
-bundle in which the gauge theory of `P` takes values.
+Let $`P` be a principal bundle over $`B` whose structure group is a real Lie group $`G` with Lie
+algebra $`\mathfrak{g}`. Its *adjoint bundle* $`\operatorname{ad}(P) = P \times_G \mathfrak{g}`
+({forward}`TauCeti.AdjointBundle` applied to $`I`, $`G` and $`P`) is the vector bundle associated
+with the adjoint action of $`G` on $`\mathfrak{g}` ({name}`TauCeti.Lie.AdjointModule` applied to
+$`I` and $`G`): its points over $`b` are the classes $`[p, X]` of a point $`p` of the fibre of $`P`
+over $`b` and of $`X \in \mathfrak{g}`, with $`[p \cdot g, X] = [p, \operatorname{Ad}_g(X)]`.
+Connection forms differ by $`\operatorname{ad}(P)`-valued one-forms and curvature forms are
+$`\operatorname{ad}(P)`-valued two-forms, so this is the bundle in which the gauge theory of $`P`
+takes values.
 
-Since `G` acts on `𝔤` by Lie algebra automorphisms, the bracket of `𝔤` read in any principal frame
-does not depend on the frame. So every fibre of `ad(P)` is a Lie algebra, with
-`⁅[p, X], [p, Y]⁆ = [p, ⁅X, Y⁆]` (`TauCeti.AdjointBundle.lie_mk`), and every associated chart is a
-Lie algebra isomorphism onto `𝔤` (`TauCeti.AdjointBundle.trivializationAt_lie_snd`). The pointwise
-bracket of two smooth sections of `ad(P)` is smooth (`ContMDiff.lie_adjointBundle`). For a
-commutative Lie group the adjoint action is trivial, so the class `[p, X]` does not depend on the
-frame `p` (`TauCeti.AdjointBundle.mk_eq_mk_of_isMulCommutative`), and the bracket of `ad(P)`
-vanishes (`TauCeti.AdjointBundle.instIsLieAbelian`).
+Since $`G` acts on $`\mathfrak{g}` by Lie algebra automorphisms, the bracket of $`\mathfrak{g}` read
+in any principal frame does not depend on the frame. So every fibre of $`\operatorname{ad}(P)` is a
+Lie algebra, with $`\left[[p, X], [p, Y]\right] = [p, [X, Y]]`
+({forward}`TauCeti.AdjointBundle.lie_mk`), and every associated chart is a Lie algebra isomorphism
+onto $`\mathfrak{g}` ({forward}`TauCeti.AdjointBundle.trivializationAt_lie_snd`). The pointwise
+bracket of two smooth sections of $`\operatorname{ad}(P)` is smooth
+({forward}`ContMDiff.lie_adjointBundle`). For a commutative Lie group the adjoint action is trivial,
+so the class $`[p, X]` does not depend on the frame $`p`
+({forward}`TauCeti.AdjointBundle.mk_eq_mk_of_isMulCommutative`), and the bracket of
+$`\operatorname{ad}(P)` vanishes ({forward}`TauCeti.AdjointBundle.instIsLieAbelian`).
 
-An `Ad`-invariant bilinear form `β` on `𝔤`, such as minus the Killing form of a compact semisimple
-group, induces a fibre pairing on `ad(P)`, `β_b ([p, X], [p, Y]) = β (X, Y)`. This is the
-general construction `TauCeti.AssociatedBundle.bilinMap` for the invariant bilinear maps on an
-associated bundle: it is nondegenerate when `β` is
-(`TauCeti.AssociatedBundle.nondegenerate_bilinMap_iff`), commutes with pullback
-(`TauCeti.AssociatedBundle.bilinMap_pullbackEquiv`) and pairs smooth sections to smooth functions
-(`ContMDiff.bilinMap_associatedBundle`). It is `ad`-invariant on each fibre,
-`β_b (⁅x, y⁆, z) = -β_b (y, ⁅x, z⁆)` (`TauCeti.AdjointBundle.bilinMap_lie_eq_neg_bilinMap_lie`).
+An {name}`TauCeti.Lie.Ad`-invariant bilinear form $`\beta` on $`\mathfrak{g}`, such as minus the
+Killing form of a compact semisimple group, induces a fibre pairing on $`\operatorname{ad}(P)`,
+$`\beta_b ([p, X], [p, Y]) = \beta (X, Y)`. This is the general construction
+{name}`TauCeti.AssociatedBundle.bilinMap` for the invariant bilinear maps on an associated bundle:
+it is nondegenerate when $`\beta` is ({name}`TauCeti.AssociatedBundle.nondegenerate_bilinMap_iff`),
+commutes with pullback ({name}`TauCeti.AssociatedBundle.bilinMap_pullbackEquiv`) and pairs smooth
+sections to smooth functions ({name}`ContMDiff.bilinMap_associatedBundle`). It is
+{name}`LieAlgebra.ad`-invariant on each fibre, $`\beta_b([x, y], z) = -\beta_b(y, [x, z])`
+({forward}`TauCeti.AdjointBundle.bilinMap_lie_eq_neg_bilinMap_lie`).
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, volume I, Chapter II, §5.
-* D. S. Freed and K. K. Uhlenbeck, *Instantons and Four-Manifolds*, second edition, Springer,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, volume I, Chapter II, §5.
+* D. S. Freed and K. K. Uhlenbeck, _Instantons and Four-Manifolds_, second edition, Springer,
   1991, Appendix A.
 -/
 
@@ -68,9 +76,9 @@ variable {n : ℕ∞ω} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [
 open Lie
 
 variable (I G P) in
-/-- The **adjoint bundle** `ad(P) = P ×_G 𝔤` of a principal `G`-bundle `P`: the bundle associated
-with the adjoint action of `G` on its Lie algebra `𝔤`. Its fibres are Lie algebras
-(`TauCeti.AdjointBundle.lie_mk`). -/
+/-- The *adjoint bundle* $`\operatorname{ad}(P) = P \times_G \mathfrak{g}` of a principal
+{lean}`G`-bundle {lean}`P`: the bundle associated with the adjoint action of {lean}`G` on its Lie
+algebra $`\mathfrak{g}`. Its fibres are Lie algebras ({forward}`TauCeti.AdjointBundle.lie_mk`). -/
 abbrev AdjointBundle : B → Type _ :=
   AssociatedBundle G P (AdjointModule I G)
 
@@ -80,8 +88,8 @@ open AssociatedBundle
 
 /-! ### The fibrewise Lie algebra structure -/
 
-/-- Each fibre of the adjoint bundle is a Lie ring, with the bracket of `𝔤` read in any principal
-frame (`TauCeti.AdjointBundle.lie_mk`). -/
+/-- Each fibre of the adjoint bundle is a Lie ring, with the bracket of $`\mathfrak{g}` read in any
+principal frame ({forward}`TauCeti.AdjointBundle.lie_mk`). -/
 instance instLieRing (b : B) : LieRing (AdjointBundle I G P b) :=
   -- The fibre is a type synonym of `𝔤`, with the additive structure of `𝔤`.
   inferInstanceAs (LieRing (AdjointModule I G))
@@ -89,8 +97,8 @@ instance instLieRing (b : B) : LieRing (AdjointBundle I G P b) :=
 instance instLieAlgebra (b : B) : LieAlgebra ℝ (AdjointBundle I G P b) :=
   inferInstanceAs (LieAlgebra ℝ (AdjointModule I G))
 
-/-- **The bracket of the adjoint bundle in a principal frame**: `⁅[p, X], [p, Y]⁆ = [p, ⁅X, Y⁆]`
-for every point `p` of the principal bundle. -/
+/-- *The bracket of the adjoint bundle in a principal frame*:
+$`\left[[p, X], [p, Y]\right] = [p, [X, Y]]` for every point {lean}`p` of the principal bundle. -/
 @[simp]
 theorem lie_mk {b : B} (p : P b) (X Y : AdjointModule I G) :
     ⁅mk G p X, mk G p Y⁆ = mk G p ⁅X, Y⁆ := by
@@ -99,7 +107,7 @@ theorem lie_mk {b : B} (p : P b) (X Y : AdjointModule I G) :
   -- `g • ⁅X, Y⁆`, and the fibre bracket is the bracket of `𝔤`.
   exact (AdjointModule.smul_lie _ X Y).symm
 
-/-- **Associated charts preserve the bracket**: on its base set, the chart at `i` sends the
+/-- *Associated charts preserve the bracket*: on its base set, the chart at {lean}`i` sends the
 bracket of two points of a fibre to the bracket of their coordinates. -/
 theorem trivializationAt_lie_snd {i b : B} (hb : b ∈ (trivializationAt G P i).baseSet)
     (x y : AdjointBundle I G P b) :
@@ -112,15 +120,15 @@ theorem trivializationAt_lie_snd {i b : B} (hb : b ∈ (trivializationAt G P i).
     AdjointModule.smul_lie]
 
 omit [CompleteSpace E] in
-/-- For a commutative structure group the adjoint action is trivial, so the class `[p, X]` in the
-adjoint bundle does not depend on the frame `p`. -/
+/-- For a commutative structure group the adjoint action is trivial, so the class $`[p, X]` in the
+adjoint bundle does not depend on the frame {lean}`p`. -/
 theorem mk_eq_mk_of_isMulCommutative [IsMulCommutative G] {b : B} (p q : P b)
     (X : AdjointModule I G) : mk G p X = mk G q X := by
   rw [mk_eq_mk_iff, AdjointModule.smul_eq_self]
 
 /-- For a commutative structure group, the fibres of the adjoint bundle are abelian Lie
 algebras, since the Lie algebra of a commutative Lie group is abelian
-(`TauCeti.Lie.isLieAbelian_groupLieAlgebra_of_isMulCommutative`). -/
+({name}`TauCeti.Lie.isLieAbelian_groupLieAlgebra_of_isMulCommutative`). -/
 instance instIsLieAbelian [FiniteDimensional ℝ E] [IsMulCommutative G] (b : B) :
     IsLieAbelian (AdjointBundle I G P b) := by
   have : T2Space G := I.t2Space_of_lieGroup ∞
@@ -135,10 +143,11 @@ instance instIsLieAbelian [FiniteDimensional ℝ E] [IsMulCommutative G] (b : B)
 
 /-! ### Invariant pairings -/
 
-/-- **The pairing induced by an `Ad`-invariant form is `ad`-invariant on each fibre**:
-`β_b (⁅x, y⁆, z) = -β_b (y, ⁅x, z⁆)`. An `Ad`-invariant bilinear form on `𝔤` is invariant under
-the bracket (`TauCeti.Lie.AdjointModule.lieInvariant_of_smul_invariant`), and the induced pairing
-reads it in a principal frame. -/
+/-- *The pairing induced by an {name}`Ad`-invariant form is {name}`LieAlgebra.ad`-invariant on each
+fibre*: $`\beta_b([x, y], z) = -\beta_b(y, [x, z])`. An {name}`Ad`-invariant bilinear form on
+$`\mathfrak{g}` is invariant under the bracket
+({name}`TauCeti.Lie.AdjointModule.lieInvariant_of_smul_invariant`), and the induced pairing reads it
+in a principal frame. -/
 theorem bilinMap_lie_eq_neg_bilinMap_lie [FiniteDimensional ℝ E]
     {β : AdjointModule I G →L[ℝ] AdjointModule I G →L[ℝ] ℝ}
     (hβ : ∀ (g : G) (X Y : AdjointModule I G), β (g • X) (g • Y) = β X Y) {b : B}
@@ -165,9 +174,9 @@ variable [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace HM M]
   {b : M → B} {v w : ∀ m, AdjointBundle I G P (b m)} {s : Set M} {x : M}
 
-/-- **The bracket of smooth maps into the adjoint bundle is smooth**, within a set: the pointwise
-bracket of two maps into `ad(P)` over a common base map, smooth within `s` at `x`, is smooth within
-`s` at `x`. -/
+/-- *The bracket of smooth maps into the adjoint bundle is smooth*, within a set: the pointwise
+bracket of two maps into $`\operatorname{ad}(P)` over a common base map, smooth within {lean}`s` at
+{lean}`x`, is smooth within {lean}`s` at {lean}`x`. -/
 theorem _root_.ContMDiffWithinAt.lie_adjointBundle
     (hv : ContMDiffWithinAt IM (IB.prod 𝓘(ℝ, AdjointModule I G)) n
       (fun m ↦ (⟨b m, v m⟩ : TotalSpace (AdjointModule I G) (AdjointBundle I G P))) s x)
@@ -202,8 +211,8 @@ theorem _root_.ContMDiffOn.lie_adjointBundle
       (fun m ↦ (⟨b m, ⁅v m, w m⁆⟩ : TotalSpace (AdjointModule I G) (AdjointBundle I G P))) s :=
   fun x hx ↦ (hv x hx).lie_adjointBundle (hw x hx)
 
-/-- **The pointwise bracket of two smooth maps into the adjoint bundle is smooth.** In particular
-the smooth sections of `ad(P)` are closed under the pointwise bracket. -/
+/-- *The pointwise bracket of two smooth maps into the adjoint bundle is smooth.* In particular
+the smooth sections of $`\operatorname{ad}(P)` are closed under the pointwise bracket. -/
 theorem _root_.ContMDiff.lie_adjointBundle
     (hv : ContMDiff IM (IB.prod 𝓘(ℝ, AdjointModule I G)) n
       (fun m ↦ (⟨b m, v m⟩ : TotalSpace (AdjointModule I G) (AdjointBundle I G P))))

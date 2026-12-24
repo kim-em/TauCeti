@@ -8,43 +8,49 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Jet
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.LinearAlgebra.Matrix.Trace.TransposeMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar curvature of a cylinder jet
 
-A metric of the form `g_t + dt²` on `M × ℝ`, for a path `t ↦ g_t` of metrics on `M`, reads in a
-product chart with coordinates `(z, t)` as the block Gram matrix `fromBlocks A 0 0 1`: the time
-direction is a unit vector orthogonal to the spatial directions, everywhere. Its coordinate jet
-therefore has vanishing derivatives in every coefficient involving the time direction, and its
-scalar curvature is a universal expression in the spatial jet and the first and second time
-derivatives `A' = ∂ₜ A`, `A'' = ∂ₜ² A` of the spatial Gram matrix:
+A metric of the form $`g_t + dt^2` on $`M \times \mathbb{R}`, for a path $`t \mapsto g_t` of metrics
+on $`M`, reads in a product chart with coordinates $`(z, t)` as the block Gram matrix
+$`\operatorname{fromBlocks}(A, 0, 0, 1)`: the time direction is a unit vector orthogonal to the
+spatial directions, everywhere. Its coordinate jet therefore has vanishing derivatives in every
+coefficient involving the time direction, and its scalar curvature is a universal expression in the
+spatial jet and the first and second time derivatives $`A' = \partial_t A`, $`A'' = \partial_t^2 A`
+of the spatial Gram matrix:
 
-`Scal = Scal(A) - tr (A⁻¹ A'') + (3 / 4) tr ((A⁻¹ A')²) - (1 / 4) (tr (A⁻¹ A'))²`
+$`\operatorname{Scal} = \operatorname{Scal}(A) - \operatorname{tr}(A^{-1} A'') + \frac{3}{4} \operatorname{tr}((A^{-1} A')^2) - \frac{1}{4} (\operatorname{tr}(A^{-1} A'))^2`
 
-(`TauCeti.Manifold.scalarCurvatureOfJet_fromBlocks_one`), where `Scal(A)` is the scalar curvature
-of the spatial jet, that of the slice metric `g_t`. Writing `S = A⁻¹ A' / 2` for the shape operator
-of the slices `t = const`, this is the classical identity
-`Scal = Scal(g_t) - 2 tr S' - tr (S²) - (tr S)²`, obtained from the Gauss equation and the Riccati
-equation of the slices. Here it is obtained from the Christoffel symbols of the block jet.
+({forward}`TauCeti.Manifold.scalarCurvatureOfJet_fromBlocks_one`), where $`\operatorname{Scal}(A)`
+is the scalar curvature of the spatial jet, that of the slice metric $`g_t`. Writing
+$`S = A^{-1} A' / 2` for the shape operator of the slices $`t = \mathrm{const}`, this is the
+classical identity
+$`\operatorname{Scal} = \operatorname{Scal}(g_t) - 2 \operatorname{tr} S' - \operatorname{tr}(S^2) - (\operatorname{tr} S)^2`,
+obtained from the Gauss equation and the Riccati equation of the slices. Here it is obtained from
+the Christoffel symbols of the block jet.
 
-The time derivatives enter only through the second derivative `A''` linearly and through `A'`
+The time derivatives enter only through the second derivative $`A''` linearly and through $`A'`
 quadratically, and no mixed space-time derivative survives. So reparametrising the time coordinate
-by a function `φ` with `φ' = a` and `φ'' = b`, which turns `A'` into `a A'` and `A''` into
-`a² A'' + b A'`, turns the scalar curvature `Scal` into
-`(1 - a²) Scal(A) + a² Scal - b tr (A⁻¹ A')`.
-On manifolds this is
-`Bundle.ContMDiffRiemannianMetric.scalarCurvature_compTime_of_forall_inner_eq_cylinder`, the source
-of the bending term in the Gromov–Lawson surgery construction.
+by a function $`\varphi` with $`\varphi' = a` and $`\varphi'' = b`, which turns $`A'` into $`a A'`
+and $`A''` into $`a^2 A'' + b A'`, turns the scalar curvature $`\operatorname{Scal}` into
+$`(1 - a^2) \operatorname{Scal}(A) + a^2 \operatorname{Scal} - b \operatorname{tr}(A^{-1} A')`. On
+manifolds this is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Bending.Cylinder")}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_compTime_of_forall_inner_eq_cylinder`,
+the source of the bending term in the Gromov–Lawson surgery construction.
 
 ## Main results
 
-* `TauCeti.Manifold.scalarCurvatureOfJet_fromBlocks_one`: the scalar curvature of the jet of a
-  cylinder metric `g_t + dt²`.
+* {forward}`TauCeti.Manifold.scalarCurvatureOfJet_fromBlocks_one`: the scalar curvature of the jet
+  of a cylinder metric $`g_t + dt^2`.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171 (2016), Chapter 3, §3.2 (the
-  curvature of metrics `dr² + g_r`, the radial curvature equation and the tangential curvature
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171 (2016), Chapter 3, §3.2 (the
+  curvature of metrics $`dr^2 + g_r`, the radial curvature equation and the tangential curvature
   equation).
 * M. Gromov, H. B. Lawson, *The classification of simply connected manifolds of positive scalar
   curvature*, Ann. of Math. 111 (1980), 423–434, proof of Theorem A.
@@ -63,7 +69,7 @@ variable {ι : Type*} [Fintype ι]
 /-! ### Contraction of the curvature coefficients -/
 
 /-- Contract the spatial and mixed curvature coefficients against the block inverse.
-Here `B` is the inverse spatial metric and `P`, `Q` are the time derivatives. -/
+Here {lean}`B` is the inverse spatial metric and {lean}`P`, {lean}`Q` are the time derivatives. -/
 private theorem sum_cylinder_eq {B P Q : Matrix ι ι ℝ} (R : ι → ι → ι → ι → ℝ)
     (hB : B.IsSymm) (hP : P.IsSymm) :
     ∑ j, ∑ k, B j k * ((∑ i, (R i j k i +
@@ -191,16 +197,18 @@ private theorem riemann_time (i l : ι) :
 /-! ### Scalar curvature -/
 
 include hdd_itjt hdd_titj in
-/-- **The scalar curvature of a cylinder jet.** Write `t` for the time index `Sum.inr ()`,
-`i` and `j` for spatial indices, and `k` for any index. Assume the spatial Gram matrix `A` and
-its first time derivative `A' i j = dg t i j` are symmetric.
+/-- *The scalar curvature of a cylinder jet.* Write $`t` for the time index {lean}`Sum.inr ()`, $`i`
+and $`j` for spatial indices, and $`k` for any index. Assume the spatial Gram matrix {lean}`A` and
+its first time derivative $`A'(i, j) = \operatorname{dg}(t, i, j)` are symmetric.
 
-As for `g_t + dt²` in a product chart, assume `dg k i t`, `dg k t i` and `dg k t t` vanish.
-The five second derivatives assumed to vanish are `ddg t i j t`, `ddg i t t j`, `ddg i j t t`,
-`ddg i t j t` and `ddg t i t j`. The remaining pattern with two time indices is the unrestricted
-second time derivative `A'' i j = ddg t t i j` of the spatial block.
+As for $`g_t + dt^2` in a product chart, assume $`\operatorname{dg}(k, i, t)`,
+$`\operatorname{dg}(k, t, i)` and $`\operatorname{dg}(k, t, t)` vanish. The five second derivatives
+assumed to vanish are $`\operatorname{ddg}(t, i, j, t)`, $`\operatorname{ddg}(i, t, t, j)`,
+$`\operatorname{ddg}(i, j, t, t)`, $`\operatorname{ddg}(i, t, j, t)` and
+$`\operatorname{ddg}(t, i, t, j)`. The remaining pattern with two time indices is the unrestricted
+second time derivative $`A''(i, j) = \operatorname{ddg}(t, t, i, j)` of the spatial block.
 
-The identity extends to singular `A`, when both sides vanish. -/
+The identity extends to singular {lean}`A`, when both sides vanish. -/
 theorem scalarCurvatureOfJet_fromBlocks_one (hAs : A.IsSymm)
     (hds : ∀ i j, dg (.inr ()) (.inl i) (.inl j) = dg (.inr ()) (.inl j) (.inl i)) :
     scalarCurvatureOfJet (fromBlocks A 0 0 1) dg ddg =

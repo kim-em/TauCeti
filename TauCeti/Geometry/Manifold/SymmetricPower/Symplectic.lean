@@ -16,61 +16,69 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Symplectic.Manifold.Opens
 import TauCeti.Geometry.Symplectic.Manifold.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product form on the reduced symmetric power, and Lagrangian Heegaard tori
 
-Let `α` be a Hausdorff complex curve, such as a Riemann surface `Σ`, and let `σ` be a two-form on
-the underlying real surface. The product form `σ ⊕ ⋯ ⊕ σ` on `αⁿ = Fin n → α`
-(`TauCeti.SmoothTwoForm.pi`) is invariant under the permutations of the factors. Away from the
-diagonals the quotient map `Sym.ofFn : αⁿ → Sym α n` is a local diffeomorphism whose fibres are
-the permutation orbits, so there the product form descends to the symmetric power.
+Let $`\alpha` be a Hausdorff complex curve, such as a Riemann surface $`\Sigma`, and let $`\sigma`
+be a two-form on the underlying real surface. The product form $`\sigma \oplus \cdots \oplus \sigma`
+on $`\alpha^n` = {forward_lean (ns := TauCeti)}`Fin n → α` ({name}`TauCeti.SmoothTwoForm.pi`) is
+invariant under the permutations of the factors. Away from the diagonals the quotient map
+{name}`Sym.ofFn` : $`\alpha^n \to \operatorname{Sym}(\alpha, n)` is a local diffeomorphism whose
+fibres are the permutation orbits, so there the product form descends to the symmetric power.
 
-Precisely, let `injectiveTupleOpens α n` be the open set of tuples of pairwise distinct points and
-`nodupSymOpens α n` the open set of unordered tuples without repeated points. The restriction
-`ofFnNodup` of `Sym.ofFn` between them is a surjective local diffeomorphism of the underlying real
-manifolds (`TauCeti.isLocalDiffeomorph_ofFnNodup`, in
-`TauCeti/Geometry/Manifold/SymmetricPower/Quotient.lean`), and two tuples have the same image
+Precisely, let $`\operatorname{injectiveTupleOpens}(\alpha, n)` be the open set of tuples of
+pairwise distinct points and $`\operatorname{nodupSymOpens}(\alpha, n)` the open set of unordered
+tuples without repeated points. The restriction {name (full := TauCeti.ofFnNodup)}`ofFnNodup` of
+{name}`Sym.ofFn` between them is a surjective local diffeomorphism of the underlying real manifolds
+({name}`TauCeti.isLocalDiffeomorph_ofFnNodup`, in
+{module}`TauCeti.Geometry.Manifold.SymmetricPower.Quotient`), and two tuples have the same image
 exactly when they differ by a permutation. The product form, restricted to
-`injectiveTupleOpens α n`, is therefore the pullback of exactly one two-form `σ.symPowerForm n` on
-`nodupSymOpens α n` (`TauCeti.SmoothTwoForm.mpullback_ofFnNodup_symPowerForm`,
-`TauCeti.SmoothTwoForm.eq_symPowerForm_iff`), which is symplectic when `σ` is
-(`TauCeti.SmoothTwoForm.IsSymplectic.symPowerForm`).
+$`\operatorname{injectiveTupleOpens}(\alpha, n)`, is therefore the pullback of exactly one two-form
+$`\operatorname{symPowerForm}(\sigma, n)` on $`\operatorname{nodupSymOpens}(\alpha, n)`
+({forward}`TauCeti.SmoothTwoForm.mpullback_ofFnNodup_symPowerForm`,
+{forward}`TauCeti.SmoothTwoForm.eq_symPowerForm_iff`), which is symplectic when $`\sigma` is
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.symPowerForm`).
 
-Let `γ₁, …, γₙ : S¹ → α` be smooth immersed circles with pairwise disjoint images, such as the
-attaching circles `α₁, …, α_g` of a Heegaard diagram. The torus
-`T_α = {(θᵢ)ᵢ ↦ {γ₁(θ₁), …, γₙ(θₙ)}}` lies in `nodupSymOpens α n`, and it is Lagrangian for
-`σ.symPowerForm n` whenever `σ` is symplectic
-(`TauCeti.SmoothTwoForm.IsSymplectic.isLagrangianMap_symPowerForm_ofFnNodup_map`): it is the image
-of the product of the circles, on which the product form restricts to the sum of the restrictions
-of `σ` to the circles, and a two-form on a circle vanishes. So near the Heegaard tori the symmetric
-power carries a symplectic form for which both tori are Lagrangian, the product form with which
-Perutz's global symplectic forms on `Sym^g(Σ)` are required to agree near the tori.
+Let $`\gamma_1, \ldots, \gamma_n : S^1 \to \alpha` be smooth immersed circles with pairwise disjoint
+images, such as the attaching circles $`\alpha_1, \ldots, \alpha_g` of a Heegaard diagram. The torus
+$`T_\alpha = \{(\theta_i)_i \mapsto \{\gamma_1(\theta_1), \ldots, \gamma_n(\theta_n)\}\}` lies in
+$`\operatorname{nodupSymOpens}(\alpha, n)`, and it is Lagrangian for
+$`\operatorname{symPowerForm}(\sigma, n)` whenever $`\sigma` is symplectic
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.isLagrangianMap_symPowerForm_ofFnNodup_map`): it is
+the image of the product of the circles, on which the product form restricts to the sum of the
+restrictions of $`\sigma` to the circles, and a two-form on a circle vanishes. So near the Heegaard
+tori the symmetric power carries a symplectic form for which both tori are Lagrangian, the product
+form with which Perutz's global symplectic forms on $`\operatorname{Sym}^g(\Sigma)` are required to
+agree near the tori.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.symPowerForm σ n`: the two-form on `nodupSymOpens α n` induced by the
-  product form of `σ`.
+* $`\operatorname{symPowerForm}(\sigma, n)`: the two-form on
+  $`\operatorname{nodupSymOpens}(\alpha, n)` induced by the product form of $`\sigma`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.mpullback_ofFnNodup_symPowerForm`,
-  `TauCeti.SmoothTwoForm.eq_symPowerForm_iff`: `σ.symPowerForm n` is the unique form pulling back
-  to the product form.
-* `TauCeti.SmoothTwoForm.IsSymplectic.symPowerForm`: it is symplectic when `σ` is.
-* `TauCeti.SmoothTwoForm.IsSymplectic.isLagrangianMap_symPowerForm_ofFnNodup_map`: the torus of a
-  family of disjoint immersed circles is Lagrangian for it.
+* {forward}`TauCeti.SmoothTwoForm.mpullback_ofFnNodup_symPowerForm`,
+  {forward}`TauCeti.SmoothTwoForm.eq_symPowerForm_iff`: $`\operatorname{symPowerForm}(\sigma, n)` is
+  the unique form pulling back to the product form.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.symPowerForm`: it is symplectic when $`\sigma` is.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.isLagrangianMap_symPowerForm_ofFnNodup_map`: the
+  torus of a family of disjoint immersed circles is Lagrangian for it.
 
 ## References
 
-* T. Perutz, *Hamiltonian handleslides for Heegaard Floer homology*, Proceedings of Gökova
+* T. Perutz, _Hamiltonian handleslides for Heegaard Floer homology_, Proceedings of Gökova
   Geometry-Topology Conference 2007, [arXiv:0801.0564](https://arxiv.org/abs/0801.0564), §1
-  (symplectic forms on `Sym^g(Σ)` agreeing with the product form near the Heegaard tori, for
-  which the tori are Lagrangian).
+  (symplectic forms on $`\operatorname{Sym}^g(\Sigma)` agreeing with the product form near the
+  Heegaard tori, for which the tori are Lagrangian).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.2 (the tori `T_α` and `T_β` in
-  `Sym^g(Σ)`).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.2 (the tori $`T_{\alpha}` and
+  $`T_{\beta}` in $`\operatorname{Sym}^g(\Sigma)`).
 -/
 
 public section
@@ -97,7 +105,7 @@ variable [ChartedSpace ℂ α] [IsManifold 𝓘(ℂ) 1 α]
 -- The symmetric power is charted by its elementary-symmetric charts throughout this file.
 attribute [local instance] symChartedSpace isManifold_symChartedSpace_real
 
-/-- A complex curve is a smooth real surface (`IsManifold.restrictScalars_of_ne_zero`). -/
+/-- A complex curve is a smooth real surface ({name}`IsManifold.restrictScalars_of_ne_zero`). -/
 local instance : IsManifold 𝓘(ℝ, ℂ) ∞ α := IsManifold.restrictScalars_of_ne_zero ∞ one_ne_zero ‹_›
 
 omit [IsManifold 𝓘(ℂ) 1 α] in
@@ -112,9 +120,9 @@ private theorem contMDiff_permTuple (e : Equiv.Perm (Fin n)) :
 
 namespace SmoothTwoForm
 
-/-- The restriction of the product form `σ ⊕ ⋯ ⊕ σ` to the tuples of distinct points is the
-pullback of a two-form on the reduced symmetric power: it is invariant under the permutations of
-the factors, which are transitive on the fibres of `ofFnNodup`. -/
+/-- The restriction of the product form $`\sigma \oplus \cdots \oplus \sigma` to the tuples of
+distinct points is the pullback of a two-form on the reduced symmetric power: it is invariant under
+the permutations of the factors, which are transitive on the fibres of {name}`ofFnNodup`. -/
 private theorem exists_mpullback_ofFnNodup_eq (σ : SmoothTwoForm 𝓘(ℝ, ℂ) α) (n : ℕ) :
     ∃ β : SmoothTwoForm 𝓘(ℝ, Fin n → ℂ) (nodupSymOpens α n),
       SmoothForm.mpullback ofFnNodup contMDiff_ofFnNodup β =
@@ -129,24 +137,24 @@ private theorem exists_mpullback_ofFnNodup_eq (σ : SmoothTwoForm 𝓘(ℝ, ℂ)
       contMDiff_subtypeVal (contMDiff_pi_iff.2 fun _ ↦ contMDiff_apply) rfl,
       mpullback_precomp_pi (e : Fin n ≃ Fin n) fun _ ↦ σ]
 
-/-- The two-form on the reduced symmetric power `nodupSymOpens α n` induced by a two-form `σ` on
-`α`: the unique form pulling back along `ofFnNodup` to the restriction of the product form
-`σ ⊕ ⋯ ⊕ σ` to the tuples of distinct points
-(`TauCeti.SmoothTwoForm.mpullback_ofFnNodup_symPowerForm`). -/
+/-- The two-form on the reduced symmetric power {lean}`nodupSymOpens α n` induced by a two-form
+{lean}`σ` on {lean}`α`: the unique form pulling back along {name}`ofFnNodup` to the restriction of
+the product form $`\sigma \oplus \cdots \oplus \sigma` to the tuples of distinct points
+({forward}`TauCeti.SmoothTwoForm.mpullback_ofFnNodup_symPowerForm`). -/
 def symPowerForm (σ : SmoothTwoForm 𝓘(ℝ, ℂ) α) (n : ℕ) :
     SmoothTwoForm 𝓘(ℝ, Fin n → ℂ) (nodupSymOpens α n) :=
   (exists_mpullback_ofFnNodup_eq σ n).choose
 
-/-- `σ.symPowerForm n` pulls back along the quotient map to the restriction of the product form
-`σ ⊕ ⋯ ⊕ σ` to the tuples of distinct points. -/
+/-- {lean}`σ.symPowerForm n` pulls back along the quotient map to the restriction of the product
+form $`\sigma \oplus \cdots \oplus \sigma` to the tuples of distinct points. -/
 theorem mpullback_ofFnNodup_symPowerForm (σ : SmoothTwoForm 𝓘(ℝ, ℂ) α) (n : ℕ) :
     SmoothForm.mpullback ofFnNodup contMDiff_ofFnNodup (σ.symPowerForm n) =
       SmoothForm.mpullback Subtype.val contMDiff_subtypeVal (pi fun _ : Fin n ↦ σ) :=
   (exists_mpullback_ofFnNodup_eq σ n).choose_spec
 
-/-- **Uniqueness of the induced form.** A two-form on the reduced symmetric power is
-`σ.symPowerForm n` exactly when it pulls back along the quotient map to the restriction of the
-product form `σ ⊕ ⋯ ⊕ σ`. -/
+/-- *Uniqueness of the induced form.* A two-form on the reduced symmetric power is
+{lean}`σ.symPowerForm n` exactly when it pulls back along the quotient map to the restriction of the
+product form $`\sigma \oplus \cdots \oplus \sigma`. -/
 theorem eq_symPowerForm_iff {σ : SmoothTwoForm 𝓘(ℝ, ℂ) α}
     {β : SmoothTwoForm 𝓘(ℝ, Fin n → ℂ) (nodupSymOpens α n)} :
     β = σ.symPowerForm n ↔ SmoothForm.mpullback ofFnNodup contMDiff_ofFnNodup β =
@@ -156,8 +164,8 @@ theorem eq_symPowerForm_iff {σ : SmoothTwoForm 𝓘(ℝ, ℂ) α}
   rw [← SmoothForm.coe_mpullback _ contMDiff_ofFnNodup,
     ← SmoothForm.coe_mpullback _ contMDiff_ofFnNodup, h, mpullback_ofFnNodup_symPowerForm]
 
-/-- **The induced form is symplectic.** If `σ` is a symplectic form on the surface `α`, then the
-form it induces on the reduced symmetric power is symplectic. -/
+/-- *The induced form is symplectic.* If {lean}`σ` is a symplectic form on the surface {lean}`α`,
+then the form it induces on the reduced symmetric power is symplectic. -/
 theorem IsSymplectic.symPowerForm {σ : SmoothTwoForm 𝓘(ℝ, ℂ) α} (hσ : σ.IsSymplectic) (n : ℕ) :
     (σ.symPowerForm n).IsSymplectic := by
   rw [← isLocalDiffeomorph_ofFnNodup.isSymplectic_mpullback_iff surjective_ofFnNodup,
@@ -168,11 +176,12 @@ theorem IsSymplectic.symPowerForm {σ : SmoothTwoForm 𝓘(ℝ, ℂ) α} (hσ : 
 
 variable {p : ℝ} [Fact (0 < p)] {γ : Fin n → AddCircle p → α}
 
-/-- **The Heegaard tori are Lagrangian for the induced form.** Let `σ` be a symplectic form on
-the complex curve `α`, and let `γ₁, …, γₙ : S¹ → α` be smooth immersed circles with pairwise
-disjoint images, such as the attaching circles of a Heegaard diagram. Then the torus
-`(θᵢ)ᵢ ↦ {γ₁(θ₁), …, γₙ(θₙ)}`, which lies in the reduced symmetric power, is a Lagrangian map for
-the form `σ.symPowerForm n` induced there by the product form. -/
+/-- *The Heegaard tori are Lagrangian for the induced form.* Let {lean}`σ` be a symplectic form on
+the complex curve {lean}`α`, and let $`\gamma_1, \ldots, \gamma_n : S^1 \to \alpha` be smooth
+immersed circles with pairwise disjoint images, such as the attaching circles of a Heegaard diagram.
+Then the torus $`(\theta_i)_i \mapsto \{\gamma_1(\theta_1), \ldots, \gamma_n(\theta_n)\}`, which
+lies in the reduced symmetric power, is a Lagrangian map for the form {lean}`σ.symPowerForm n`
+induced there by the product form. -/
 theorem IsSymplectic.isLagrangianMap_symPowerForm_ofFnNodup_map {σ : SmoothTwoForm 𝓘(ℝ, ℂ) α}
     (hσ : σ.IsSymplectic) (hγ : ∀ i, ContMDiff 𝓘(ℝ) 𝓘(ℝ, ℂ) ∞ (γ i))
     (hγ' : ∀ i y, Injective (mfderiv 𝓘(ℝ) 𝓘(ℝ, ℂ) (γ i) y))

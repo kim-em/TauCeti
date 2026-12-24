@@ -8,24 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A curvature bound bounds the sectional curvatures
 
-For a metric-compatible connection on the tangent bundle, a bound `‖R(u, v) w‖ ≤ Λ ‖u‖ ‖v‖ ‖w‖`
-at a point bounds every sectional curvature there by `Λ`: subtracting from `u` its component
-along `v` changes neither the curvature numerator `⟪R(u, v) v, u⟫` nor the Gram determinant, and
-for `u ⊥ v` the numerator is at most `Λ ‖u‖² ‖v‖²`. Together with the curvature bound on compact
-sets (`CovariantDerivative.exists_norm_curvatureTensor_le_of_isCompact`), this gives an upper
-sectional curvature bound on every compact set.
+For a metric-compatible connection on the tangent bundle, a bound
+$`\|R(u, v) w\| \le \Lambda \|u\| \|v\| \|w\|` at a point bounds every sectional curvature there by
+$`\Lambda`: subtracting from $`u` its component along $`v` changes neither the curvature numerator
+$`\langle R(u, v) v, u \rangle` nor the Gram determinant, and for $`u \bot v` the numerator is at
+most $`\Lambda \|u\|^2 \|v\|^2`. Together with the curvature bound on compact sets
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Bound")}`CovariantDerivative.exists_norm_curvatureTensor_le_of_isCompact`),
+this gives an upper sectional curvature bound on every compact set.
 
 Adapted from Giada Franz's formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/b9607e94168ac76bbc492b94319400c8f84fddd1/ForTauCeti/Geometry/Manifold/Riemannian/Curvature/SectionalBound.lean).
 
 ## Main results
 
-* `CovariantDerivative.sectionalCurvature_le_of_norm_curvatureTensor_le`: a curvature bound at a
-  point bounds the sectional curvatures there.
+* {forward}`CovariantDerivative.sectionalCurvature_le_of_norm_curvatureTensor_le`: a curvature bound
+  at a point bounds the sectional curvatures there.
 -/
 
 public section
@@ -45,9 +49,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- **A curvature bound bounds the sectional curvatures.** For a smooth metric-compatible
-connection on the tangent bundle, if `‖R(u, v) w‖ ≤ Λ ‖u‖ ‖v‖ ‖w‖` at `x`, then every sectional
-curvature at `x` is at most `Λ`. -/
+/-- *A curvature bound bounds the sectional curvatures.* For a smooth metric-compatible connection
+on the tangent bundle, if $`\|R(u, v) w\| \le \Lambda \|u\| \|v\| \|w\|` at {lean}`x`, then every
+sectional curvature at {lean}`x` is at most {lean}`Λ`. -/
 theorem sectionalCurvature_le_of_norm_curvatureTensor_le
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {x : M} {Λ : ℝ}

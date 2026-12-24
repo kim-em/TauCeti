@@ -10,29 +10,33 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.WarpedProd.Horizontal
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.WarpedProd.Vertical
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar curvature of warped products
 
-For the metric `g_M + f² g_N`, with `n = dim N`, scalar curvature is
+For the metric $`g_M + f^2 g_N`, with $`n = \dim N`, scalar curvature is
 
-`Scal_M + Scal_N / f² - 2n Δf / f - n(n-1)|grad f|² / f²`.
+$`\operatorname{Scal}_M + \operatorname{Scal}_N / f^2 - 2n \Delta f / f - n(n-1)|\operatorname{grad} f|^2 / f^2`.
 
-Here `Δ` is the native Laplace–Beltrami operator `div grad`, and the fibre scalar
-curvature and gradient use the original factor metrics. The formula follows by
-contracting the horizontal, mixed and vertical curvature identities in a warped
-orthonormal basis. It includes zero-dimensional factors and requires only that
-`f` be nonzero at the point evaluated, rather than positive everywhere.
+Here $`\Delta` is the native Laplace–Beltrami operator $`\operatorname{div} \operatorname{grad}`,
+and the fibre scalar curvature and gradient use the original factor metrics. The formula follows by
+contracting the horizontal, mixed and vertical curvature identities in a warped orthonormal basis.
+It includes zero-dimensional factors and requires only that $`f` be nonzero at the point evaluated,
+rather than positive everywhere.
 
 ## Main results
 
-* `TauCeti.Manifold.IsWarpedProduct.scalarCurvature`: the formula for an installed warped metric.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_warpedProdTangentSpace`: the formula for the
-  warped-product construction on smooth metrics.
+* {forward}`TauCeti.Manifold.IsWarpedProduct.scalarCurvature`: the formula for an installed warped
+  metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_warpedProdTangentSpace`: the formula
+  for the warped-product construction on smooth metrics.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7,
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7,
   Proposition 42 and Corollary 43 (warped-product curvature and its contractions).
 -/
 
@@ -82,7 +86,7 @@ private theorem IsWarpedProduct.sum_horizontal_curvature :
 
 include hf₀
 
-/-- One mixed block contributes minus `dim N` times the normalized base Hessian trace. -/
+/-- One mixed block contributes minus $`\dim N` times the normalized base Hessian trace. -/
 private theorem IsWarpedProduct.sum_mixed_curvature :
     (∑ j, ∑ k, ⟪(leviCivitaConnection (I.prod J) (M × N)).curvatureTensor p
       ((tangentSpaceProdEquiv p).symm (b k, 0))
@@ -135,9 +139,9 @@ private theorem IsWarpedProduct.sum_vertical_curvature :
   simp
   ring
 
-/-- Scalar curvature of `g_M + f² g_N`, with `Δ = div grad` on the base and the
-original fibre scalar curvature. The dimension coefficients are real, so the formula
-also includes zero-dimensional fibres. -/
+/-- Scalar curvature of $`g_M + f^2 g_N`, with $`\Delta = \operatorname{div} \operatorname{grad}` on
+the base and the original fibre scalar curvature. The dimension coefficients are real, so the
+formula also includes zero-dimensional fibres. -/
 theorem IsWarpedProduct.scalarCurvature :
     (leviCivitaConnection (I.prod J) (M × N)).scalarCurvature p =
       (leviCivitaConnection I M).scalarCurvature p.1 +
@@ -197,9 +201,10 @@ variable
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-/-- Scalar curvature of the warped product constructed from two smooth metrics.
-The Laplacian and gradient are taken with respect to the base metric `g₁`, with
-`Δ = div grad`. No positivity assumption on the nowhere-zero warping function is needed. -/
+/-- Scalar curvature of the warped product constructed from two smooth metrics. The Laplacian and
+gradient are taken with respect to the base metric {lean}`g₁`, with
+$`\Delta = \operatorname{div} \operatorname{grad}`. No positivity assumption on the nowhere-zero
+warping function is needed. -/
 theorem scalarCurvature_warpedProdTangentSpace
     (g₁ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf₀ : ∀ x, f x ≠ 0)

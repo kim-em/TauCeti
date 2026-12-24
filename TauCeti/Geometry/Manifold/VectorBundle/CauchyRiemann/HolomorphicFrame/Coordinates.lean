@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.HolomorphicFrame.Trivialization
 import TauCeti.Geometry.Manifold.Complex.Analytic
 
+set_option doc.verso true
+
 /-!
 # Kernel sections in holomorphic frame coordinates
 
@@ -18,7 +20,7 @@ the bundle are retained.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix C.1.
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix C.1.
 -/
 
 public section

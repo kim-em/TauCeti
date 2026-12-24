@@ -8,28 +8,31 @@ module
 public import TauCeti.Geometry.Manifold.TangentCone.Basic
 import TauCeti.Analysis.Calculus.TangentCone.Prod
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent cones of products of sets
 
-The tangent cone of a product `A ×ˢ B` of subsets of manifolds `M` and `N` at `p` lies in the
-product of the tangent cones of `A` at `p.1` and of `B` at `p.2`. When `p.1` is in the closure of
-`A` and `p.2` in that of `B`, it contains the tangent cone of `A` in the first factor and that of
-`B` in the second. So the tangent space of `A ×ˢ B`, the span of its tangent cone, is the product
-of the tangent spaces of `A` and of `B`. These are the manifold forms of
-`TauCeti.tangentConeAt_prod_subset` and `TauCeti.prod_span_tangentConeAt_le`, read in the product
-of the preferred charts. They make
-transversality pass to products: if `A` and `A'` are transverse in `M` and `B` and `B'` in `N`,
-then `A ×ˢ B` and `A' ×ˢ B'` are transverse in `M × N`.
+The tangent cone of a product {forward_lean}`A ×ˢ B` of subsets of manifolds $`M` and $`N` at $`p`
+lies in the product of the tangent cones of $`A` at $`p_1` and of $`B` at $`p_2`. When $`p_1` is in
+the closure of $`A` and $`p_2` in that of $`B`, it contains the tangent cone of $`A` in the first
+factor and that of $`B` in the second. So the tangent space of {forward_lean}`A ×ˢ B`, the span of
+its tangent cone, is the product of the tangent spaces of $`A` and of $`B`. These are the manifold
+forms of {name}`TauCeti.tangentConeAt_prod_subset` and {name}`TauCeti.prod_span_tangentConeAt_le`,
+read in the product of the preferred charts. They make transversality pass to products: if $`A` and
+$`A'` are transverse in $`M` and $`B` and $`B'` in $`N`, then {forward_lean}`A ×ˢ B` and
+{forward_lean}`A' ×ˢ B'` are transverse in $`M \times N`.
 
 ## Main results
 
-* `TauCeti.mtangentConeAt_prod_subset`: the tangent cone of `A ×ˢ B` at `p` lies in the product
-  of the tangent cones.
-* `TauCeti.prod_span_mtangentConeAt_le`: the product of the tangent spaces of `A` at `p.1` and of
-  `B` at `p.2` lies in the tangent space of `A ×ˢ B` at `p`.
-* `TauCeti.span_mtangentConeAt_prod`: the tangent space of `A ×ˢ B` at `p` is the product of the
-  tangent spaces of `A` at `p.1` and of `B` at `p.2`.
+* {forward}`TauCeti.mtangentConeAt_prod_subset`: the tangent cone of {forward_lean}`A ×ˢ B` at $`p`
+  lies in the product of the tangent cones.
+* {forward}`TauCeti.prod_span_mtangentConeAt_le`: the product of the tangent spaces of $`A` at
+  $`p_1` and of $`B` at $`p_2` lies in the tangent space of {forward_lean}`A ×ˢ B` at $`p`.
+* {forward}`TauCeti.span_mtangentConeAt_prod`: the tangent space of {forward_lean}`A ×ˢ B` at $`p`
+  is the product of the tangent spaces of $`A` at $`p_1` and of $`B` at $`p_2`.
 -/
 
 public section
@@ -44,8 +47,8 @@ variable {𝕜 E E' H H' M N : Type*} [NontriviallyNormedField 𝕜] [NormedAddC
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
   {A : Set M} {B : Set N} {p : M × N}
 
-/-- The tangent cone of `A ×ˢ B` at `p` is that of the product of the chart images of `A` and of
-`B`, at the product of the chart images of `p.1` and `p.2`. -/
+/-- The tangent cone of {lean}`A ×ˢ B` at {lean}`p` is that of the product of the chart images of
+{lean}`A` and of {lean}`B`, at the product of the chart images of {lean}`p.1` and {lean}`p.2`. -/
 private theorem mtangentConeAt_prod_eq :
     mtangentConeAt (I.prod I') (A ×ˢ B) p =
       tangentConeAt 𝕜 (((extChartAt I p.1).symm ⁻¹' A ∩ range I) ×ˢ
@@ -61,15 +64,16 @@ private theorem mtangentConeAt_prod_eq :
     tauto
   rw [mtangentConeAt_def, hset, extChartAt_prod, PartialEquiv.prod_coe]
 
-/-- **The tangent cone of a product of sets lies in the product of their tangent cones.** -/
+/-- *The tangent cone of a product of sets lies in the product of their tangent cones.* -/
 theorem mtangentConeAt_prod_subset :
     mtangentConeAt (I.prod I') (A ×ˢ B) p ⊆ mtangentConeAt I A p.1 ×ˢ mtangentConeAt I' B p.2 := by
   rw [mtangentConeAt_prod_eq, mtangentConeAt_def, mtangentConeAt_def]
   exact tangentConeAt_prod_subset
 
-/-- **The tangent space of a product of sets contains the product of their tangent spaces.** For
-`p.1` in the closure of `A` and `p.2` in that of `B`, the span of the tangent cone of `A ×ˢ B` at
-`p` contains the product of the spans of the tangent cones of `A` at `p.1` and of `B` at `p.2`. -/
+/-- *The tangent space of a product of sets contains the product of their tangent spaces.* For
+{lean}`p.1` in the closure of {lean}`A` and {lean}`p.2` in that of {lean}`B`, the span of the
+tangent cone of {lean}`A ×ˢ B` at {lean}`p` contains the product of the spans of the tangent cones
+of {lean}`A` at {lean}`p.1` and of {lean}`B` at {lean}`p.2`. -/
 theorem prod_span_mtangentConeAt_le (ha : p.1 ∈ closure A) (hb : p.2 ∈ closure B) :
     (Submodule.span 𝕜 (mtangentConeAt I A p.1)).prod
         (Submodule.span 𝕜 (mtangentConeAt I' B p.2)) ≤
@@ -78,9 +82,10 @@ theorem prod_span_mtangentConeAt_le (ha : p.1 ∈ closure A) (hb : p.2 ∈ closu
   exact prod_span_tangentConeAt_le (extChartAt_mem_closure_preimage_symm_inter_range ha)
     (extChartAt_mem_closure_preimage_symm_inter_range hb)
 
-/-- **The tangent space of a product of sets is the product of their tangent spaces.** For `p.1`
-in the closure of `A` and `p.2` in that of `B`, the span of the tangent cone of `A ×ˢ B` at `p` is
-the product of the spans of the tangent cones of `A` at `p.1` and of `B` at `p.2`. -/
+/-- *The tangent space of a product of sets is the product of their tangent spaces.* For {lean}`p.1`
+in the closure of {lean}`A` and {lean}`p.2` in that of {lean}`B`, the span of the tangent cone of
+{lean}`A ×ˢ B` at {lean}`p` is the product of the spans of the tangent cones of {lean}`A` at
+{lean}`p.1` and of {lean}`B` at {lean}`p.2`. -/
 @[simp]
 theorem span_mtangentConeAt_prod (ha : p.1 ∈ closure A) (hb : p.2 ∈ closure B) :
     Submodule.span 𝕜 (mtangentConeAt (I.prod I') (A ×ˢ B) p) =

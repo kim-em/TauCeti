@@ -11,31 +11,38 @@ public import TauCeti.Topology.VectorBundle.UnitSection
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal collar of a two-sided compact hypersurface
 
-Let `f : M → N` be a smooth embedding of a compact manifold into a Riemannian manifold, of
-codimension one, and `ν` a continuous field of unit normal vectors along `f`, a section of the
-normal bundle of `f` (`Manifold.IsImmersion.NormalSpace`, with its induced normal metric). The
-**normal collar** of `f` along `ν` is
+Let $`f : M \to N` be a smooth embedding of a compact manifold into a Riemannian manifold, of
+codimension one, and $`\nu` a continuous field of unit normal vectors along $`f`, a section of the
+normal bundle of $`f` ({name}`Manifold.IsImmersion.NormalSpace`, with its induced normal metric).
+The *normal collar* of $`f` along $`\nu` is
 
-`c_ν (x, t) = exp_{f x} (t ν x)`,
+$`c_{\nu} (x, t) = \exp_{f x} (t \nu x)`,
 
-the normal exponential `TauCeti.SmoothEmbedding.normalExp` at `t ν x`, with `c_ν (x, 0) = f x`.
+the normal exponential {name}`TauCeti.SmoothEmbedding.normalExp` at $`t \nu x`, with
+$`c_{\nu} (x, 0) = f x`.
 
-* `TauCeti.SmoothEmbedding.exists_isOpenEmbedding_normalCollar`: for some `ε > 0`, the normal
-  collar is defined on `M × (-ε, ε)` and is an open embedding there, that is, a homeomorphism onto
-  an open neighbourhood of `f M`.
-* `TauCeti.SmoothEmbedding.exists_isBicollar_normalCollar`: reparametrized by
-  `s ↦ (2ε / π) arctan s`, the normal collar is a bicollar of `f` (`TauCeti.IsBicollar`).
+* {forward}`TauCeti.SmoothEmbedding.exists_isOpenEmbedding_normalCollar`: for some
+  $`\varepsilon > 0`, the normal collar is defined on $`M \times (-\varepsilon, \varepsilon)` and is
+  an open embedding there, that is, a homeomorphism onto an open neighbourhood of $`f(M)`.
+* {forward}`TauCeti.SmoothEmbedding.exists_isBicollar_normalCollar`: reparametrized by
+  $`s \mapsto (2\varepsilon / \pi) \arctan s`, the normal collar is a bicollar of $`f`
+  ({name}`TauCeti.IsBicollar`).
 
-The unit normal field trivializes the normal line bundle, `(x, t) ↦ t ν x` being a homeomorphism
-`M × ℝ ≃ₜ ν_f` (`TauCeti.VectorBundle.unitSectionHomeomorph`) that carries `M × (-ε, ε)` onto the
-normal vectors of length less than `ε`. By the tubular neighbourhood theorem
-(`TauCeti.SmoothEmbedding.exists_isClosedEmbedding_normalExp_disc`), the normal exponential is an
-open embedding on the normal vectors of length less than a positive function `r`, and `M` being
-compact, `ε` can be taken below `r` everywhere.
+The unit normal field trivializes the normal line bundle, $`(x, t) \mapsto t \nu x` being a
+homeomorphism $`M \times \mathbb{R} \simeq_{t} \nu_f`
+({name}`TauCeti.VectorBundle.unitSectionHomeomorph`) that carries
+$`M \times (-\varepsilon, \varepsilon)` onto the normal vectors of length less than $`\varepsilon`.
+By the tubular neighbourhood theorem
+({name}`TauCeti.SmoothEmbedding.exists_isClosedEmbedding_normalExp_disc`), the normal exponential is
+an open embedding on the normal vectors of length less than a positive function $`r`, and $`M` being
+compact, $`\varepsilon` can be taken below $`r` everywhere.
 
 The unit normal field is only assumed continuous: a smooth one is in particular continuous. The
 smoothness of the collar, the crossing form and the defining function are not treated here.
@@ -61,10 +68,10 @@ variable {E V P H G M N : Type*}
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ V (fun y : N ↦ TangentSpace J y)]
 
-/-- The shared step of `exists_isOpenEmbedding_normalCollar` and `exists_isBicollar_normalCollar`:
-for some `ε > 0`, every open embedding `h` into `M × (-ε, ε)`, followed by
-`(x, t) ↦ exp_{f x} (t ν x)`, is an open embedding, with the normal vectors `t ν x` in the domain
-of the normal exponential. -/
+/-- The shared step of {forward}`exists_isOpenEmbedding_normalCollar` and
+{forward}`exists_isBicollar_normalCollar`: for some $`\varepsilon > 0`, every open embedding $`h`
+into $`M \times (-\varepsilon, \varepsilon)`, followed by $`(x, t) \mapsto \exp_{f x} (t \nu x)`, is
+an open embedding, with the normal vectors $`t \nu x` in the domain of the normal exponential. -/
 private theorem exists_isOpenEmbedding_normalExp_comp
     (f : SmoothEmbedding I J ∞ M N)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
@@ -121,11 +128,12 @@ private theorem exists_isOpenEmbedding_normalExp_comp
   funext y
   simp only [comp_apply, domRestrict_apply, g, Φ, TauCeti.VectorBundle.unitSectionHomeomorph_apply]
 
-/-- **The normal collar is an open embedding.** Let `f : M → N` be a smooth embedding of a compact
-manifold, of codimension one, into a Riemannian manifold, and `ν` a continuous unit normal field
-along `f`. For some `ε > 0`, the normal collar `(x, t) ↦ exp_{f x} (t ν x)` is defined on
-`M × (-ε, ε)` and is an open embedding there: a homeomorphism onto an open neighbourhood of
-`f M`, sending `(x, 0)` to `f x` (`TauCeti.SmoothEmbedding.normalExp_zeroSection`). -/
+/-- *The normal collar is an open embedding.* Let $`f : M \to N` be a smooth embedding of a compact
+manifold, of codimension one, into a Riemannian manifold, and $`\nu` a continuous unit normal field
+along {lean}`f`. For some $`\varepsilon > 0`, the normal collar
+$`(x, t) \mapsto \exp_{f x} (t \nu x)` is defined on $`M \times (-\varepsilon, \varepsilon)` and is
+an open embedding there: a homeomorphism onto an open neighbourhood of $`f(M)`, sending $`(x, 0)` to
+$`f(x)` ({name}`TauCeti.SmoothEmbedding.normalExp_zeroSection`). -/
 theorem exists_isOpenEmbedding_normalCollar
     (f : SmoothEmbedding I J ∞ M N)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
@@ -144,11 +152,12 @@ theorem exists_isOpenEmbedding_normalCollar
     (IsOpenEmbedding.id.prodMap isOpen_Ioo.isOpenEmbedding_subtypeVal) fun p ↦ ?_⟩
   exact abs_lt.mpr p.2.property
 
-/-- **The normal collar is a bicollar.** Let `f : M → N` be a smooth embedding of a compact
-manifold, of codimension one, into a Riemannian manifold, and `ν` a continuous unit normal field
-along `f`. For some `ε > 0`, the normal collar `c_ν (x, t) = exp_{f x} (t ν x)` reparametrized by
-`s ↦ (2ε / π) arctan s`, a homeomorphism of the real line onto `(-ε, ε)` fixing `0`, is a
-bicollar of `f`. -/
+/-- *The normal collar is a bicollar.* Let $`f : M \to N` be a smooth embedding of a compact
+manifold, of codimension one, into a Riemannian manifold, and $`\nu` a continuous unit normal field
+along {lean}`f`. For some $`\varepsilon > 0`, the normal collar
+$`c_{\nu} (x, t) = \exp_{f x} (t \nu x)` reparametrized by
+$`s \mapsto (2\varepsilon / \pi) \arctan s`, a homeomorphism of the real line onto
+$`(-\varepsilon, \varepsilon)` fixing $`0`, is a bicollar of {lean}`f`. -/
 theorem exists_isBicollar_normalCollar
     (f : SmoothEmbedding I J ∞ M N)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)

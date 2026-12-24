@@ -16,6 +16,9 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.ContMDiff.ContinuousAlternatingMap
 import TauCeti.LinearAlgebra.BilinearMap.Multilinear
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior covariant differentiation of two-forms
@@ -31,10 +34,10 @@ All forms and connections use the native alternating-map and Hom bundles.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I,
   Chapter III (exterior covariant differentiation and the second Bianchi identity).
-* The construction uses `CovariantDerivative.hom`, `CovariantDerivative.curvatureForm`
-  and `CovariantDerivative.derivCurvatureTensor_cyclic_eq_neg_torsion`.
+* The construction uses {name}`CovariantDerivative.hom`, {name}`CovariantDerivative.curvatureForm`
+  and {name}`CovariantDerivative.derivCurvatureTensor_cyclic_eq_neg_torsion`.
 -/
 
 public noncomputable section
@@ -292,7 +295,7 @@ private theorem exteriorTwoValue_smul (c : ℝ) (α : SmoothBundleForm I F V 2) 
 variable [ContMDiffCovariantDerivative cov ∞]
 
 /-- Exterior covariant differentiation of bundle-valued two-forms. The tangent connection
-is auxiliary: `exteriorCovariantDerivativeTwo_eq` proves independence of this choice,
+is auxiliary: {forward}`exteriorCovariantDerivativeTwo_eq` proves independence of this choice,
 including for tangent connections with torsion. The output is a smooth three-form. -/
 def exteriorCovariantDerivativeTwo :
     SmoothBundleForm I F V 2 →ₗ[ℝ] SmoothBundleForm I F V 3 where
@@ -350,7 +353,7 @@ theorem exteriorCovariantDerivativeTwo_eq
       (hX.mdifferentiableAt (by simp)) (hY.mdifferentiableAt (by simp))
       (hZ.mdifferentiableAt (by simp))]
 
-/-- **The second Bianchi identity as covariant closedness of the curvature form.**
+/-- *The second Bianchi identity as covariant closedness of the curvature form.*
 The coefficient connection is the actual induced endomorphism connection; no metric,
 torsion assumption or choice of frame is involved. -/
 @[simp]

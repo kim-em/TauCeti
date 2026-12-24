@@ -8,10 +8,12 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Adjoint.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
+set_option doc.verso true
+
 /-!
 # Formal adjoints with zero connection difference
 
-At a point where a real Cauchy–Riemann operator coincides with the `(0,1)` part of its
+At a point where a real Cauchy–Riemann operator coincides with the $`(0,1)` part of its
 reference connection, its formal adjoint there is the formal adjoint of the connection.
 -/
 

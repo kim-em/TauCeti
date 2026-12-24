@@ -10,48 +10,55 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the covariant derivative induced on an associated bundle
 
-Let `P → B` be a smooth principal `G`-bundle with a connection form `A`, and let `G` act smoothly
-and linearly on a finite-dimensional real normed space `F`. This file proves that the covariant
-derivative `∇ = TauCeti.AssociatedBundle.covariantDerivative A` induced on `V = P ×_G F` is smooth:
-it sends `C^(n + 1)` sections to `C^n` sections of `Hom(TB, V)`, that is, it is a
-`ContMDiffCovariantDerivative` of every order `n ≤ ∞`
-(`TauCeti.AssociatedBundle.contMDiffCovariantDerivative_covariantDerivative`).
+Let $`P \to B` be a smooth principal $`G`-bundle with a connection form $`A`, and let $`G` act
+smoothly and linearly on a finite-dimensional real normed space $`F`. This file proves that the
+covariant derivative $`\nabla` = {name}`TauCeti.AssociatedBundle.covariantDerivative` $`A` induced
+on $`V = P \times_G F` is smooth: it sends $`C^{n + 1}` sections to $`C^n` sections of
+$`\operatorname{Hom}(TB, V)`, that is, it is a
+{name (full := CovariantDerivative.ContMDiffCovariantDerivative)}`ContMDiffCovariantDerivative` of
+every order $`n \le \infty`
+({forward}`TauCeti.AssociatedBundle.contMDiffCovariantDerivative_covariantDerivative`).
 
 The induced covariant derivative is built point by point, from the preferred charts at each base
 point. Its smoothness comes from a single chart: over the base set of the preferred trivialization
-of `P` at `x₀`, every section `σ` with coordinate `u` in the preferred chart of `V` at `x₀` has
+of $`P` at $`x_0`, every section $`\sigma` with coordinate $`u` in the preferred chart of $`V` at
+$`x_0` has
 
-`∇σ y v = [s₀ y, du_y v + (s₀^* A)_y(v)_F (u y)]`,
+$`\nabla\sigma(y)(v) = [s_0(y), du_y(v) + (s_0^* A)_y(v)_F(u(y))]`,
 
-where `s₀` is the preferred section of `P` at `x₀`
-(`TauCeti.AssociatedBundle.covariantDerivative_apply_eq_symmL`). This is the local expression
-`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk` along `s₀`, read in the
-fixed chart at `x₀`, and `s₀` is smooth over that whole base set
-(`TauCeti.PrincipalBundle.contMDiffOn_preferredSection`). Testing `∇σ` on a local frame of the
-tangent bundle, each term is smooth: the derivative of the smooth coordinate `u`, and the action on
-`u` of the form `A` pulled back along `s₀` and evaluated on the frame
-(`ContMDiffAt.mpullback_form_apply`, `ContMDiffOn.fundamentalLinearMap_apply`).
+where $`s_0` is the preferred section of $`P` at $`x_0`
+({forward}`TauCeti.AssociatedBundle.covariantDerivative_apply_eq_symmL`). This is the local
+expression {name}`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk` along
+$`s_0`, read in the fixed chart at $`x_0`, and $`s_0` is smooth over that whole base set
+({name}`TauCeti.PrincipalBundle.contMDiffOn_preferredSection`). Testing $`\nabla\sigma` on a local
+frame of the tangent bundle, each term is smooth: the derivative of the smooth coordinate $`u`, and
+the action on $`u` of the form $`A` pulled back along $`s_0` and evaluated on the frame
+({name}`ContMDiffAt.mpullback_form_apply`, {name}`ContMDiffOn.fundamentalLinearMap_apply`).
 
-Results about covariant derivatives that assume `ContMDiffCovariantDerivative`, such as the
-regularity of `∇_X σ` and the Weitzenböck formulas for Dirac operators, therefore apply to the
-connections induced on associated bundles, for instance on spinor bundles.
+Results about covariant derivatives that assume
+{name (full := CovariantDerivative.ContMDiffCovariantDerivative)}`ContMDiffCovariantDerivative`,
+such as the regularity of $`\nabla_X \sigma` and the Weitzenböck formulas for Dirac operators,
+therefore apply to the connections induced on associated bundles, for instance on spinor bundles.
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.covariantDerivative_apply_eq_symmL`: the local expression of the
-  induced covariant derivative over the base set of a fixed preferred chart.
-* `TauCeti.AssociatedBundle.contMDiffCovariantDerivative_covariantDerivative`: the covariant
-  derivative induced by a connection form is `C^n` for every `n ≤ ∞`.
+* {forward}`TauCeti.AssociatedBundle.covariantDerivative_apply_eq_symmL`: the local expression of
+  the induced covariant derivative over the base set of a fixed preferred chart.
+* {forward}`TauCeti.AssociatedBundle.contMDiffCovariantDerivative_covariantDerivative`: the
+  covariant derivative induced by a connection form is $`C^n` for every $`n \le \infty`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §5 (covariant differentiation on associated vector bundles).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §11.10 (induced covariant derivatives).
 -/
 
@@ -78,14 +85,16 @@ variable {B G F : Type*}
   [DistribMulAction G F] [SMulCommClass G ℝ F] [ContinuousSMul G F]
   [ContMDiffSMul IG 𝓘(ℝ, F) 1 G F]
 
-/-- **The induced covariant derivative in a fixed preferred chart.** Let `A` be a connection form
-and `x₀` a point of `B`. Over the base set of the preferred trivialization of `P` at `x₀`, a
-section `σ` of `P ×_G F` differentiable at `y`, with coordinate `u` in the preferred chart of the
-associated bundle at `x₀`, has covariant derivative
+/-- *The induced covariant derivative in a fixed preferred chart.* Let {lean}`A` be a connection
+form and {lean}`x₀` a point of {lean}`B`. Over the base set of the preferred trivialization of
+{lean}`P` at {lean}`x₀`, a section {lean}`σ` of $`P \times_G F` differentiable at {lean}`y`, with
+coordinate $`u` in the preferred chart of the associated bundle at {lean}`x₀`, has covariant
+derivative
 
-`∇σ y v = [s₀ y, du_y v + (s₀^* A)_y(v)_F (u y)]`,
+$`\nabla\sigma(y)(v) = [s_0(y), du_y(v) + (s_0^* A)_y(v)_F(u(y))]`,
 
-written through the inverse of that chart, where `s₀` is the preferred section of `P` at `x₀`. -/
+written through the inverse of that chart, where $`s_0` is the preferred section of {lean}`P` at
+{lean}`x₀`. -/
 theorem covariantDerivative_apply_eq_symmL
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
     (hA : PrincipalBundle.IsConnectionForm A) {σ : ∀ y, AssociatedBundle G P F y} {x₀ y : B}
@@ -114,9 +123,9 @@ theorem covariantDerivative_apply_eq_symmL
     (trivializationAt G P x₀).apply_mk_symm hy, one_smul, PrincipalBundle.preferredSection_def]
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] in
-/-- The local potential of a smooth `𝔤`-valued one-form `A` along the preferred section of `P` at
-`x₀`, evaluated on a tangent field which is `C^n` on an open subset `s` of the base set of the
-preferred trivialization at `x₀`, is `C^n` on `s`. -/
+/-- The local potential of a smooth $`\mathfrak{g}`-valued one-form {lean}`A` along the preferred
+section of {lean}`P` at {lean}`x₀`, evaluated on a tangent field which is $`C^n` on an open subset
+{lean}`s` of the base set of the preferred trivialization at {lean}`x₀`, is $`C^n` on {lean}`s`. -/
 private theorem contMDiffOn_mpullback_preferredSection_apply
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1) (x₀ : B) {n : ℕ∞}
     (hn : (n : WithTop ℕ∞) + 1 ≤ ∞) {s : Set B} (hs : s ⊆ (trivializationAt G P x₀).baseSet)
@@ -137,9 +146,10 @@ private theorem contMDiffOn_mpullback_preferredSection_apply
 
 variable [FiniteDimensional ℝ EB] [ContMDiffSMul IG 𝓘(ℝ, F) ∞ G F]
 
-/-- **The induced covariant derivative is smooth.** For a connection form `A` on `P` and a smooth
-linear action of `G` on `F`, the covariant derivative induced by `A` on `P ×_G F` is `C^n` for every
-`n ≤ ∞`: it sends `C^(n + 1)` sections to `C^n` sections of `Hom(TB, P ×_G F)`. -/
+/-- *The induced covariant derivative is smooth.* For a connection form {lean}`A` on {lean}`P` and a
+smooth linear action of {lean}`G` on {lean}`F`, the covariant derivative induced by {lean}`A` on
+$`P \times_G F` is $`C^n` for every $`n \le \infty`: it sends $`C^{n + 1}` sections to $`C^n`
+sections of $`\operatorname{Hom}(TB, P \times_G F)`. -/
 theorem contMDiffCovariantDerivative_covariantDerivative
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
     (hA : PrincipalBundle.IsConnectionForm A) (n : ℕ∞) :

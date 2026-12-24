@@ -9,40 +9,47 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.TensorProduct
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of the induced tensor product connection
 
-Connections `∇¹` on `E₁` and `∇²` on `E₂` induce the connection `∇` on `E₁ ⊗ E₂` with
-`∇(s ⊗ t) = ∇¹s ⊗ t + s ⊗ ∇²t` (`CovariantDerivative.tensorProduct`). Its curvature is the
-derivation extension of the two curvatures,
+Connections $`\nabla^1` on $`E_1` and $`\nabla^2` on $`E_2` induce the connection $`\nabla` on
+$`E_1 \otimes E_2` with $`\nabla(s \otimes t) = \nabla^1 s \otimes t + s \otimes \nabla^2 t`
+({name}`CovariantDerivative.tensorProduct`). Its curvature is the derivation extension of the two
+curvatures,
 
-`R(X, Y) (s ⊗ t) = R¹(X, Y) s ⊗ t + s ⊗ R²(X, Y) t`,
+$`R(X, Y) (s \otimes t) = R^1(X, Y) s \otimes t + s \otimes R^2(X, Y) t`,
 
-that is, `R(u, v) = R¹(u, v) ⊗ 1 + 1 ⊗ R²(u, v)` on each fibre. In the computation of
-`∇_X ∇_Y (s ⊗ t) - ∇_Y ∇_X (s ⊗ t)` the mixed terms `∇¹_X s ⊗ ∇²_Y t` and `∇¹_Y s ⊗ ∇²_X t`
-cancel, and what is left is the curvature of each factor tensored with the other section.
+that is, $`R(u, v) = R^1(u, v) \otimes 1 + 1 \otimes R^2(u, v)` on each fibre. In the computation of
+$`\nabla_X \nabla_Y (s \otimes t) - \nabla_Y \nabla_X (s \otimes t)` the mixed terms
+$`\nabla^1_X s \otimes \nabla^2_Y t` and $`\nabla^1_Y s \otimes \nabla^2_X t` cancel, and what is
+left is the curvature of each factor tensored with the other section.
 
-In particular the tensor product of two flat connections is flat, and tensoring with a flat
-bundle, such as a trivial bundle with its trivial connection, does not change the curvature
-action. The curvature of the dual bundle `Hom(V, ℝ)` is the case of the trivial target bundle in
-`CovariantDerivative.curvatureTensor_hom_apply`, `(R*(u, v) B) w = -B (R(u, v) w)`, since the
-trivial connection is flat (`CovariantDerivative.curvatureTensor_trivial`).
+In particular the tensor product of two flat connections is flat, and tensoring with a flat bundle,
+such as a trivial bundle with its trivial connection, does not change the curvature action. The
+curvature of the dual bundle $`\operatorname{Hom}(V, \mathbb{R})` is the case of the trivial target
+bundle in
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Hom")}`CovariantDerivative.curvatureTensor_hom_apply`,
+$`(R^*(u, v) B)(w) = -B(R(u, v)(w))`, since the trivial connection is flat
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Trivial")}`CovariantDerivative.curvatureTensor_trivial`).
 
 ## Main results
 
-* `CovariantDerivative.curvatureOperator_tensorProduct_tmul`: the identity on smooth sections and
-  vector fields.
-* `CovariantDerivative.curvatureTensor_tensorProduct_tmul`: the same identity for the pointwise
-  curvature tensor, on arbitrary fibre vectors.
-* `CovariantDerivative.curvatureTensor_tensorProduct`: the pointwise curvature of `E₁ ⊗ E₂` is
-  `R¹(u, v) ⊗ 1 + 1 ⊗ R²(u, v)`.
+* {forward}`CovariantDerivative.curvatureOperator_tensorProduct_tmul`: the identity on smooth
+  sections and vector fields.
+* {forward}`CovariantDerivative.curvatureTensor_tensorProduct_tmul`: the same identity for the
+  pointwise curvature tensor, on arbitrary fibre vectors.
+* {forward}`CovariantDerivative.curvatureTensor_tensorProduct`: the pointwise curvature of
+  $`E_1 \otimes E_2` is $`R^1(u, v) \otimes 1 + 1 \otimes R^2(u, v)`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, GTM 176, Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, GTM 176, Springer, 2018,
   Chapters 4 and 7 (induced connections on tensor bundles and their curvature).
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   Springer, 1993, §11 (curvature of induced connections).
 -/
 
@@ -75,7 +82,7 @@ attribute [local instance] isTopologicalAddGroup_tensorProduct
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 /-- Two successive induced derivatives of a pure tensor of smooth sections, along smooth vector
-fields: `∇_X ∇_Y (s ⊗ t)` expands by the Leibniz rule into four terms. -/
+fields: $`\nabla_X \nabla_Y (s \otimes t)` expands by the Leibniz rule into four terms. -/
 private theorem tensorProduct_tensorProduct_tmul_apply (hs : CMDiff ∞ (T% s))
     (ht : CMDiff ∞ (T% t)) (hY : CMDiff ∞ (T% Y)) (x : M) :
     cov₁.tensorProduct cov₂
@@ -101,8 +108,8 @@ private theorem tensorProduct_tensorProduct_tmul_apply (hs : CMDiff ∞ (T% s))
       (hYt.mdifferentiableAt (by simp))]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **Curvature of the induced tensor product connection**, on smooth sections and vector fields:
-`R(X, Y) (s ⊗ t) = R¹(X, Y) s ⊗ t + s ⊗ R²(X, Y) t`. -/
+/-- *Curvature of the induced tensor product connection*, on smooth sections and vector fields:
+$`R(X, Y) (s \otimes t) = R^1(X, Y) s \otimes t + s \otimes R^2(X, Y) t`. -/
 theorem curvatureOperator_tensorProduct_tmul (hs : CMDiff ∞ (T% s)) (ht : CMDiff ∞ (T% t))
     (hX : CMDiff ∞ (T% X)) (hY : CMDiff ∞ (T% Y)) (x : M) :
     (cov₁.tensorProduct cov₂).curvatureOperator X Y (fun y ↦ s y ⊗ₜ[ℝ] t y) x =
@@ -115,8 +122,9 @@ theorem curvatureOperator_tensorProduct_tmul (hs : CMDiff ∞ (T% s)) (ht : CMDi
     TensorProduct.sub_tmul, TensorProduct.tmul_sub, TensorProduct.tmul_sub]
   abel
 
-/-- **Curvature of the induced tensor product connection**, pointwise:
-`R(u, v) (a ⊗ b) = R¹(u, v) a ⊗ b + a ⊗ R²(u, v) b` for arbitrary tangent and fibre vectors. -/
+/-- *Curvature of the induced tensor product connection*, pointwise:
+$`R(u, v) (a \otimes b) = R^1(u, v) a \otimes b + a \otimes R^2(u, v) b` for arbitrary tangent and
+fibre vectors. -/
 @[simp]
 theorem curvatureTensor_tensorProduct_tmul (x : M) (u v : TangentSpace I x) (a : E₁ x)
     (b : E₂ x) :
@@ -130,8 +138,8 @@ theorem curvatureTensor_tensorProduct_tmul (x : M) (u v : TangentSpace I x) (a :
     curvatureTensor_apply _ x hX hY ht]
   exact curvatureOperator_tensorProduct_tmul cov₁ cov₂ hs ht hX hY x
 
-/-- The pointwise curvature of the induced connection on `E₁ ⊗ E₂` is the derivation extension of
-the two curvatures: `R(u, v) = R¹(u, v) ⊗ 1 + 1 ⊗ R²(u, v)`. -/
+/-- The pointwise curvature of the induced connection on $`E_1 \otimes E_2` is the derivation
+extension of the two curvatures: $`R(u, v) = R^1(u, v) \otimes 1 + 1 \otimes R^2(u, v)`. -/
 theorem curvatureTensor_tensorProduct (x : M) (u v : TangentSpace I x) :
     (cov₁.tensorProduct cov₂).curvatureTensor x u v =
       (cov₁.curvatureTensor x u v).rTensor (E₂ x) + (cov₂.curvatureTensor x u v).lTensor (E₁ x) :=

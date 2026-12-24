@@ -11,56 +11,60 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Smooth
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.CovariantDerivative
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Cauchy–Riemann operators read in the charts of a finite bundle atlas
 
-Let `M` be a complex manifold modelled on `E`, let `V → M` be a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, and let `A` be a finite bundle
-atlas of `V`. A real Cauchy–Riemann operator `D` on `V` is read in chart `i` through the preferred
-trivializations of the tangent bundle and of `V` at the centre of the chart
-(`TauCeti.FiniteBundleAtlas.coord_tangentHom`). This file computes that reading:
+Let $`M` be a complex manifold modelled on $`E`, let $`V \to M` be a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, and let $`A` be a finite bundle
+atlas of $`V`. A real Cauchy–Riemann operator $`D` on $`V` is read in chart $`i` through the
+preferred trivializations of the tangent bundle and of $`V` at the centre of the chart
+({name}`TauCeti.FiniteBundleAtlas.coord_tangentHom`). This file computes that reading:
 
-`(D s)ᵢ = ∂bar sᵢ + Zᵢ sᵢ`,
+$`(D s)_i = \partial\operatorname{bar}(s_i) + Z_i s_i`,
 
-where `sᵢ = A.coord i s` is the reading of the section, `∂bar sᵢ` is the complex antilinear part of
-its derivative, and `Zᵢ = A.chartZeroOrder D i` is the zeroth-order term of chart `i`, the reading
-of `D` on the frame of chart `i`. It follows from the local frame formula
-`TauCeti.IsRealCauchyRiemannOperator.eq_frameCauchyRiemannOperator_add_sum`, because the flat
-covariant derivative of the frame of chart `i` reads as the derivative of the reading
-(`TauCeti.FiniteBundleAtlas.inCoordinates_frameCovariantDerivative`). On the overlap of two
-charts, the zeroth-order terms are related through the coordinate change `g` of `V` and the
-derivative of the chart transition, up to `∂bar g`
-(`TauCeti.FiniteBundleAtlas.complexAntilinearPartL_fderiv_coordChangeL_add_chartZeroOrder`).
+where $`s_i = \operatorname{coord}_A(i, s)` is the reading of the section,
+$`\partial\operatorname{bar}(s_i)` is the complex antilinear part of its derivative, and
+$`Z_i = \operatorname{chartZeroOrder}_A(D, i)` is the zeroth-order term of chart $`i`, the reading
+of $`D` on the frame of chart $`i`. It follows from the local frame formula
+{name}`TauCeti.IsRealCauchyRiemannOperator.eq_frameCauchyRiemannOperator_add_sum`, because the flat
+covariant derivative of the frame of chart $`i` reads as the derivative of the reading
+({name}`TauCeti.FiniteBundleAtlas.inCoordinates_frameCovariantDerivative`). On the overlap of two
+charts, the zeroth-order terms are related through the coordinate change $`g` of $`V` and the
+derivative of the chart transition, up to $`\partial\operatorname{bar}(g)`
+({forward}`TauCeti.FiniteBundleAtlas.complexAntilinearPartL_fderiv_coordChangeL_add_chartZeroOrder`).
 For a real Cauchy–Riemann operator on a real manifold with any smooth almost complex structure,
-sending smooth sections to smooth one-forms, the zeroth-order term of a chart is smooth, and
-bounded on the closure of the image of the chart.
+sending smooth sections to smooth one-forms, the zeroth-order term of a chart is smooth, and bounded
+on the closure of the image of the chart.
 
 This is the chart calculus behind the realization of a smooth real Cauchy–Riemann operator as a
 bounded operator between Sobolev spaces of sections, whose chart data are
-`∂bar uᵢ + Zᵢ uᵢ` for the chart data `uᵢ` of a Sobolev section.
+$`\partial\operatorname{bar}(u_i) + Z_i(u_i)` for the chart data $`u_i` of a Sobolev section.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder`:
+* {forward}`TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder`:
   the chart formula.
-* `TauCeti.FiniteBundleAtlas.chartZeroOrder_apply_eq_coord_tangentHom`: on the image of chart `i`,
-  `Zᵢ v` is the reading of `D` on the section reading as the constant `v` in the trivialization of
-  chart `i`, so it does not depend on the basis used to define it.
-* `TauCeti.FiniteBundleAtlas.chartZeroOrder_I_smul`: the zeroth-order term of a complex-linear
-  real Cauchy–Riemann operator is complex linear on the chart image.
-* `TauCeti.FiniteBundleAtlas.complexAntilinearPartL_fderiv_coordChangeL_add_chartZeroOrder`: the
-  zeroth-order terms of two charts on their overlap.
-* `TauCeti.FiniteBundleAtlas.exists_norm_complexAntilinearPartL_fderiv_coord_le`: a `C¹`
-  section in the kernel of `D` satisfies a Cauchy–Riemann inequality `‖\bar∂ sᵢ‖ ≤ C ‖sᵢ‖` in
-  each chart.
-* `TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOrder`,
-  `TauCeti.FiniteBundleAtlas.exists_norm_chartZeroOrder_apply_le`: smoothness and boundedness of
-  the zeroth-order term of a smooth operator.
+* {forward}`TauCeti.FiniteBundleAtlas.chartZeroOrder_apply_eq_coord_tangentHom`: on the image of
+  chart $`i`, $`Z_i v` is the reading of $`D` on the section reading as the constant $`v` in the
+  trivialization of chart $`i`, so it does not depend on the basis used to define it.
+* {forward}`TauCeti.FiniteBundleAtlas.chartZeroOrder_I_smul`: the zeroth-order term of a
+  complex-linear real Cauchy–Riemann operator is complex linear on the chart image.
+* {forward}`TauCeti.FiniteBundleAtlas.complexAntilinearPartL_fderiv_coordChangeL_add_chartZeroOrder`:
+  the zeroth-order terms of two charts on their overlap.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_norm_complexAntilinearPartL_fderiv_coord_le`: a $`C^1`
+  section in the kernel of $`D` satisfies a Cauchy–Riemann inequality
+  $`\|\bar\partial s_i\| \le C \|s_i\|` in each chart.
+* {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOrder`,
+  {forward}`TauCeti.FiniteBundleAtlas.exists_norm_chartZeroOrder_apply_le`: smoothness and
+  boundedness of the zeroth-order term of a smooth operator.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 and C.2.
 -/
 
@@ -92,9 +96,9 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x}
   {n : ℕ∞ω} [ENat.LEInfty n]
 
-/-- **Smoothness of the zeroth-order term.** If a real Cauchy–Riemann operator is `C^n` on an open
-set `u`, its zeroth-order term in chart `i` is `C^n` on the points of the chart target lying over
-`u` and the base set of the trivialization of chart `i`. -/
+/-- *Smoothness of the zeroth-order term.* If a real Cauchy–Riemann operator is $`C^n` on an open
+set {lean}`u`, its zeroth-order term in chart {lean}`i` is $`C^n` on the points of the chart target
+lying over {lean}`u` and the base set of the trivialization of chart {lean}`i`. -/
 theorem contDiffOn_chartZeroOrder (hD : IsRealCauchyRiemannOperator F j D) {u : Set M}
     (hDs : ContMDiffCovariantDerivativeOn F n D u) (hu : IsOpen u) (i : Fin A.n) :
     ContDiffOn ℝ n (A.chartZeroOrder D i)
@@ -104,27 +108,27 @@ theorem contDiffOn_chartZeroOrder (hD : IsRealCauchyRiemannOperator F j D) {u : 
   exact A.contDiffOn_chartZeroOrder_of_contMDiffCovariantDerivativeOn hu i
     (hD.contMDiffCovariantDerivativeOn_mono_of_isOpen hDs ha fun x hx ↦ hx.2.2)
 
-/-- **Smoothness of the zeroth-order term near the chart image.** If a real Cauchy–Riemann
-operator is `C^n` on `M`, its zeroth-order term in chart `i` is `C^n` on the open set of points of
-the chart target lying over the base set of the trivialization of chart `i`, which contains the
-chart image. -/
+/-- *Smoothness of the zeroth-order term near the chart image.* If a real Cauchy–Riemann operator is
+$`C^n` on {lean}`M`, its zeroth-order term in chart {lean}`i` is $`C^n` on the open set of points of
+the chart target lying over the base set of the trivialization of chart {lean}`i`, which contains
+the chart image. -/
 theorem contDiffOn_chartZeroOrder_of_univ (hD : IsRealCauchyRiemannOperator F j D)
     (hDs : ContMDiffCovariantDerivativeOn F n D univ) (i : Fin A.n) :
     ContDiffOn ℝ n (A.chartZeroOrder D i)
       ((A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.triv i).baseSet) := by
   simpa only [inter_univ] using A.contDiffOn_chartZeroOrder hD hDs isOpen_univ i
 
-/-- The zeroth-order term in chart `i` of a real Cauchy–Riemann operator which is `C^n` on `M` is
-`C^n` on the chart image. -/
+/-- The zeroth-order term in chart {lean}`i` of a real Cauchy–Riemann operator which is $`C^n` on
+{lean}`M` is $`C^n` on the chart image. -/
 theorem contDiffOn_chartZeroOrder_image (hD : IsRealCauchyRiemannOperator F j D)
     (hDs : ContMDiffCovariantDerivativeOn F n D univ) (i : Fin A.n) :
     ContDiffOn ℝ n (A.chartZeroOrder D i) (A.image i) :=
   (A.contDiffOn_chartZeroOrder_of_univ hD hDs i).mono
     (A.image_subset_target_inter_preimage_baseSet i)
 
-/-- **Boundedness of the zeroth-order term.** The zeroth-order term in chart `i` of a real
-Cauchy–Riemann operator which is `C^n` on `M` is bounded on the closure of the image of chart `i`,
-a compact subset of the open set where it is continuous. -/
+/-- *Boundedness of the zeroth-order term.* The zeroth-order term in chart {lean}`i` of a real
+Cauchy–Riemann operator which is $`C^n` on {lean}`M` is bounded on the closure of the image of chart
+{lean}`i`, a compact subset of the open set where it is continuous. -/
 theorem exists_norm_chartZeroOrder_apply_le (hD : IsRealCauchyRiemannOperator F j D)
     (hDs : ContMDiffCovariantDerivativeOn F n D univ) (i : Fin A.n) :
     ∃ C, ∀ z ∈ closure (A.image i : Set E), ∀ v, ‖A.chartZeroOrder D i z v‖ ≤ C * ‖v‖ :=
@@ -150,8 +154,9 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (A : FiniteBundleAtlas E M F V)
   {D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x}
 
-/-- **The chart formula.** In chart `i`, a real Cauchy–Riemann operator on a complex manifold
-reads as `∂bar` of the reading of the section plus the zeroth-order term `chartZeroOrder`. -/
+/-- *The chart formula.* In chart {lean}`i`, a real Cauchy–Riemann operator on a complex manifold
+reads as $`\partial\operatorname{bar}` of the reading of the section plus the zeroth-order term
+{name}`chartZeroOrder`. -/
 theorem coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder
     (hD : IsRealCauchyRiemannOperator F (ofComplexManifold E M) D) {i : Fin A.n} {z : E}
     (hz : z ∈ A.image i) {s : Π x, V x}
@@ -173,9 +178,10 @@ theorem coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [(A.triv i).localFrameCoeff_eq_coeff hx, Basis.coord_apply, coord_def]
 
-/-- On the image of chart `i`, the zeroth-order term of chart `i` applied to `v` is the reading of
-the operator on the section reading as the constant `v` in the trivialization of chart `i`. In
-particular it does not depend on the basis of `F` used to define it. -/
+/-- On the image of chart {lean}`i`, the zeroth-order term of chart {lean}`i` applied to {lean}`v`
+is the reading of the operator on the section reading as the constant {lean}`v` in the
+trivialization of chart {lean}`i`. In particular it does not depend on the basis of {lean}`F` used
+to define it. -/
 theorem chartZeroOrder_apply_eq_coord_tangentHom
     (hD : IsRealCauchyRiemannOperator F (ofComplexManifold E M) D) {i : Fin A.n} {z : E}
     (hz : z ∈ A.image i) (v : F) :
@@ -183,9 +189,9 @@ theorem chartZeroOrder_apply_eq_coord_tangentHom
   A.chartZeroOrder_apply_eq_coord_tangentHom_of_coord_tangentHom_eq complexAntilinearPartL hz
     (fun _ hs ↦ A.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder hD hz hs) v
 
-/-- **The zeroth-order term of a complex-linear operator is complex linear.** On the image of
-chart `i`, the zeroth-order term `Zᵢ` of a real Cauchy–Riemann operator commuting with
-multiplication by `i` satisfies `Zᵢ (i • v) = i • Zᵢ v`. -/
+/-- *The zeroth-order term of a complex-linear operator is complex linear.* On the image of
+chart {lean}`i`, the zeroth-order term $`Z_i` of a real Cauchy–Riemann operator commuting with
+multiplication by {lean}`i` satisfies $`Z_i (i \cdot v) = i \cdot Z_i v`. -/
 theorem chartZeroOrder_I_smul (hD : IsRealCauchyRiemannOperator F (ofComplexManifold E M) D)
     (hDc : IsComplexLinearOperator F D) {i : Fin A.n} {z : E} (hz : z ∈ A.image i) (v : F) :
     A.chartZeroOrder D i z (Complex.I • v) = Complex.I • A.chartZeroOrder D i z v := by
@@ -203,10 +209,10 @@ theorem chartZeroOrder_I_smul (hD : IsRealCauchyRiemannOperator F (ofComplexMani
     A.chartZeroOrder_apply_eq_coord_tangentHom hD hz, coord_tangentHom, coord_tangentHom, hD',
     ContinuousLinearMap.inCoordinates_smul]
 
-/-- **Change of chart.** On the overlap of charts `i` and `i'`, let `g` be the coordinate change of
-`V` from the trivialization of chart `i` to that of chart `i'`, read in chart `i'`, and let `τ` be
-the chart transition. The zeroth-order terms of the two charts are related by
-`∂bar (g v) + Z' (g v) = g ∘ Z v ∘ dτ`. -/
+/-- *Change of chart.* On the overlap of charts {lean}`i` and {lean}`i'`, let $`g` be the coordinate
+change of {lean}`V` from the trivialization of chart {lean}`i` to that of chart {lean}`i'`, read in
+chart {lean}`i'`, and let $`\tau` be the chart transition. The zeroth-order terms of the two charts
+are related by $`\partial\operatorname{bar}(g(v)) + Z'(g(v)) = g \circ Z(v) \circ d\tau`. -/
 theorem complexAntilinearPartL_fderiv_coordChangeL_add_chartZeroOrder
     (hD : IsRealCauchyRiemannOperator F (ofComplexManifold E M) D) {i i' : Fin A.n} {z : E}
     (hz : z ∈ A.overlap i i') (v : F) :
@@ -219,12 +225,13 @@ theorem complexAntilinearPartL_fderiv_coordChangeL_add_chartZeroOrder
     (fun _ hz _ ↦ A.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder hD hz)
     (fun _ hz _ ↦ A.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder hD hz) hz v
 
-/-- **A section in the kernel solves a Cauchy–Riemann inequality in each chart.** Let `D` be a real
-Cauchy–Riemann operator of class `C^n` on a complex vector bundle `V` over a complex manifold. In
-chart `i` of a finite bundle atlas, the reading `sᵢ` of a `C¹` section `s` with `D s = 0`
-satisfies `‖\bar∂ sᵢ‖ ≤ C ‖sᵢ‖` on the chart image, where `\bar∂ sᵢ` is the complex antilinear
-part of the derivative and `C ≥ 0` bounds the zeroth-order term of `D` in that chart: there
-`\bar∂ sᵢ = -Zᵢ sᵢ` by the chart formula. -/
+/-- *A section in the kernel solves a Cauchy–Riemann inequality in each chart.* Let {lean}`D` be a
+real Cauchy–Riemann operator of class $`C^n` on a complex vector bundle {lean}`V` over a complex
+manifold. In chart {lean}`i` of a finite bundle atlas, the reading $`s_i` of a $`C^1` section
+{lean}`s` with {lean}`D s = 0` satisfies $`\|\bar\partial s_i\| \le C \|s_i\|` on the chart image,
+where $`\bar\partial s_i` is the complex antilinear part of the derivative and $`C \ge 0` bounds the
+zeroth-order term of {lean}`D` in that chart: there $`\bar\partial s_i = -Z_i s_i` by the chart
+formula. -/
 theorem exists_norm_complexAntilinearPartL_fderiv_coord_le [FiniteDimensional ℝ E] [T2Space M]
     [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] {n : ℕ∞ω} [ENat.LEInfty n]
     (hD : IsRealCauchyRiemannOperator F (ofComplexManifold E M) D)

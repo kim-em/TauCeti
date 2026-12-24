@@ -9,21 +9,23 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Radial.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 public import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth radial coordinates with variable radius
 
-A positive `C^n` radius on the base identifies the entire smooth normal bundle of a
+A positive $`C^n` radius on the base identifies the entire smooth normal bundle of a
 Euclidean immersion with its variable-radius open ball bundle. The identification preserves
 base points and fixes the zero section. Unlike a constant radius, a variable radius can
 shrink towards infinity on a noncompact submanifold, as needed to parametrize its tubular
 neighbourhood by the whole normal bundle.
 
-The construction composes `normalBundleRadialPartialDiffeomorph` at unit radius with
-`vectorBundleScalarDiffeomorph`; it uses their smoothness and inverse laws rather than
+The construction composes {name}`TauCeti.normalBundleRadialPartialDiffeomorph` at unit radius with
+{name}`TauCeti.vectorBundleScalarDiffeomorph`; it uses their smoothness and inverse laws rather than
 reproving the radial calculus. As with the fixed-radius construction, install
-`normalFiberBundle` locally to use the resulting partial diffeomorphism.
+{name}`TauCeti.normalFiberBundle` locally to use the resulting partial diffeomorphism.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public section
@@ -43,7 +45,7 @@ variable {V E H M F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [I.Boundaryless] {n : ℕ∞} [IsManifold I (n + 1) M] {f : M → V}
 
 /-- Radial compression followed by fibrewise rescaling identifies the whole smooth normal
-bundle with its open ball bundle of positive `C^n` radius `r`. -/
+bundle with its open ball bundle of positive $`C^n` radius {lean}`r`. -/
 def normalBundleRadialPartialDiffeomorphOfRadius
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))

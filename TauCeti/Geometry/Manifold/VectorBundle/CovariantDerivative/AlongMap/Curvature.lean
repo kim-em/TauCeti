@@ -13,38 +13,45 @@ import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Coordinates
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of covariant differentiation along a map
 
-Let `f : M → N` be a map and `∇` a smooth covariant derivative on the tangent bundle of `N`. For a
-tangent field `V` along `f` and vector fields `X`, `Y` on `M`, `∇_Y V : y ↦ ∇_{Y y} V` is again a
-field along `f` (`CovariantDerivative.alongMap`). The commutator of two such derivatives is the
-curvature of `N` evaluated on the images of `X` and `Y`:
+Let $`f : M \to N` be a map and $`\nabla` a smooth covariant derivative on the tangent bundle of
+$`N`. For a tangent field $`V` along $`f` and vector fields $`X`, $`Y` on $`M`,
+$`\nabla_Y V : y \mapsto \nabla_{Y(y)} V` is again a field along $`f`
+({name}`CovariantDerivative.alongMap`). The commutator of two such derivatives is the curvature of
+$`N` evaluated on the images of $`X` and $`Y`:
 
-`∇_X ∇_Y V - ∇_Y ∇_X V - ∇_[X, Y] V = R(df X, df Y) V`.
+$`\nabla_X \nabla_Y V - \nabla_Y \nabla_X V - \nabla_{[X, Y]} V = R(df(X), df(Y)) V`.
 
-No metric or torsion hypothesis is needed, and `f` need not be an immersion. This is the identity
+No metric or torsion hypothesis is needed, and $`f` need not be an immersion. This is the identity
 behind the Gauss, Codazzi and Ricci equations of an immersion, and it specializes to the
-parametrized-surface identity `CovariantDerivative.alongCurve_alongCurve_sub_alongCurve_alongCurve`.
+parametrized-surface identity
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Surface")}`CovariantDerivative.alongCurve_alongCurve_sub_alongCurve_alongCurve`.
 
-The proof reads everything in the chart of `N` at `f x`. With `w` and `φ` the chart readings of
-`V` and of `f`, and `Γ` the Christoffel map of the chart, `∇_Y V` reads as
-`dw(Y) + Γ(w, dφ(Y))` near `x` (`CovariantDerivative.sectionCoord_alongMap_eventuallyEq`).
-Differentiating once more along `X` and antisymmetrizing, the second derivatives of `w` and `φ`
-give the bracket term (`mvfderiv_mlieBracket`), the mixed terms `Γ(dw(X), dφ(Y))` cancel, and the
+The proof reads everything in the chart of $`N` at $`f(x)`. With $`w` and $`\varphi` the chart
+readings of $`V` and of $`f`, and $`\Gamma` the Christoffel map of the chart, $`\nabla_Y V` reads as
+$`dw(Y) + \Gamma(w, d\varphi(Y))` near $`x`
+({name}`CovariantDerivative.sectionCoord_alongMap_eventuallyEq`). Differentiating once more along
+$`X` and antisymmetrizing, the second derivatives of $`w` and $`\varphi` give the bracket term
+({name}`mvfderiv_mlieBracket`), the mixed terms $`\Gamma(dw(X), d\varphi(Y))` cancel, and the
 remaining terms are the chart formula for the curvature tensor
-(`CovariantDerivative.curvatureTensor_symm_trivializationAt`).
+({name}`CovariantDerivative.curvatureTensor_symm_trivializationAt`).
 
 ## Main results
 
-* `CovariantDerivative.alongMap_alongMap_sub_alongMap_alongMap`: the commutator of covariant
-  derivatives along a map is the pulled-back curvature.
+* {forward}`CovariantDerivative.alongMap_alongMap_sub_alongMap_alongMap`: the commutator of
+  covariant derivatives along a map is the pulled-back curvature.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
-  Chapter 7 (the curvature convention `R(X,Y)Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X,Y] Z`).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 7
+  (the curvature convention
+  $`R(X,Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X,Y]} Z`).
 -/
 
 public section
@@ -69,9 +76,10 @@ variable
   [ContMDiffCovariantDerivative cov ∞]
   {f : M → N} {V : Π y : M, TangentSpace J (f y)} {x : M}
 
-/-- **The iterated covariant derivative in the chart at `f x`.** For a field `V` along `f` which is
-`C²` at `x` and a field `Y` differentiable at `x`, the covariant derivative of `∇_Y V` along `f`
-in the direction `v`, read in the chart of `N` at `f x`. -/
+/-- *The iterated covariant derivative in the chart at {lean}`f x`.* For a field {lean}`V` along
+{lean}`f` which is $`C^2` at {lean}`x` and a field {lean}`Y` differentiable at {lean}`x`, the
+covariant derivative of $`\nabla_Y V` along {lean}`f` in the direction {lean}`v`, read in the chart
+of {lean}`N` at {lean}`f x`. -/
 private theorem alongMap_alongMap_eq_symmL
     (hV : ContMDiffAt I J.tangent 2 (fun y ↦ TotalSpace.mk' F (f y) (V y)) x)
     {Y : Π y : M, TangentSpace I y}
@@ -120,11 +128,12 @@ private theorem alongMap_alongMap_eq_symmL
     ← Pi.add_def, mvfderiv_add h1 h3, add_apply,
     TauCeti.mvfderiv_comp_clm_apply_apply hΓd hfd hwd h2]
 
-/-- **Covariant derivatives along a map commute up to curvature.** For a smooth connection `∇` on
-the tangent bundle of `N`, a field `V` along `f : M → N` which is `C²` at `x` (as a map into the
-tangent bundle) and vector fields `X`, `Y` on `M` differentiable at `x`,
-`∇_X ∇_Y V - ∇_Y ∇_X V - ∇_[X, Y] V = R(df X, df Y) V` at `x`. No metric or torsion hypothesis on
-`∇` is needed. -/
+/-- *Covariant derivatives along a map commute up to curvature.* For a smooth connection $`\nabla`
+on the tangent bundle of {lean}`N`, a field {lean}`V` along $`f : M \to N` which is $`C^2` at
+{lean}`x` (as a map into the tangent bundle) and vector fields {lean}`X`, {lean}`Y` on {lean}`M`
+differentiable at {lean}`x`,
+$`\nabla_X \nabla_Y V - \nabla_Y \nabla_X V - \nabla_{[X, Y]} V = R(df(X), df(Y)) V` at {lean}`x`.
+No metric or torsion hypothesis on $`\nabla` is needed. -/
 theorem alongMap_alongMap_sub_alongMap_alongMap [CompleteSpace E]
     (hV : ContMDiffAt I J.tangent 2 (fun y ↦ TotalSpace.mk' F (f y) (V y)) x)
     {X Y : Π y : M, TangentSpace I y}

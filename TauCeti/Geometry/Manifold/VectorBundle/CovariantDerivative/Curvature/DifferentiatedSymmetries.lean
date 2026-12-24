@@ -10,32 +10,34 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic symmetries of the covariant curvature derivative
 
 Covariant differentiation preserves the algebraic first Bianchi identity of a torsion-free
-connection. Thus, for each fixed direction `d`, the tensor `(∇_d R)(u, v)w` has vanishing cyclic
-sum in `u, v, w`. This is distinct from the differential second Bianchi identity, whose cyclic
-sum includes the direction of differentiation.
+connection. Thus, for each fixed direction $`d`, the tensor $`(\nabla_d R)(u, v)w` has vanishing
+cyclic sum in $`u, v, w`. This is distinct from the differential second Bianchi identity, whose
+cyclic sum includes the direction of differentiation.
 
-On a real metric vector bundle, `(∇_d R)(u, v)` is skew-adjoint whenever the bundle connection
-is metric-compatible. The auxiliary connection differentiating the two tangent slots need not
-be metric-compatible or torsion-free. On the tangent bundle these identities, together with
-antisymmetry in the two curvature slots, give the algebraic symmetries needed to manipulate
-the curvature derivative in normal-coordinate expansions. For a metric-compatible connection on a
-metric bundle,
-`CovariantDerivative.IsMetricCompatible.inner_derivCurvatureTensor` expresses the metric lowering
-of `∇R` as the derivative of the metric-lowered curvature; on the tangent bundle with a
-torsion-free connection this gives pair interchange
-`CovariantDerivative.IsMetricCompatible.inner_derivCurvatureTensor_swap_pairs`.
+On a real metric vector bundle, $`(\nabla_d R)(u, v)` is skew-adjoint whenever the bundle connection
+is metric-compatible. The auxiliary connection differentiating the two tangent slots need not be
+metric-compatible or torsion-free. On the tangent bundle these identities, together with
+antisymmetry in the two curvature slots, give the algebraic symmetries needed to manipulate the
+curvature derivative in normal-coordinate expansions. For a metric-compatible connection on a metric
+bundle, {forward}`CovariantDerivative.IsMetricCompatible.inner_derivCurvatureTensor` expresses the
+metric lowering of $`\nabla R` as the derivative of the metric-lowered curvature; on the tangent
+bundle with a torsion-free connection this gives pair interchange
+{forward}`CovariantDerivative.IsMetricCompatible.inner_derivCurvatureTensor_swap_pairs`.
 
 The proofs differentiate the existing first Bianchi and metric-curvature identities using
-`CovariantDerivative.derivCurvatureTensor_apply` and the metric product rule.
+{name}`CovariantDerivative.derivCurvatureTensor_apply` and the metric product rule.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7
   (curvature symmetries and their covariant derivatives).
 -/
 
@@ -51,8 +53,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- The differentiated algebraic first Bianchi identity: the cyclic sum of `∇R` over its three
-curvature arguments vanishes for a torsion-free connection. The differentiation direction is
+/-- The differentiated algebraic first Bianchi identity: the cyclic sum of $`\nabla R` over its
+three curvature arguments vanishes for a torsion-free connection. The differentiation direction is
 held fixed, unlike in the second Bianchi identity. No metric is needed. -/
 theorem derivCurvatureTensor_cyclic_last_eq_zero
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -97,9 +99,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [IsContMDiffRiemannianBundle I 2 F V]
   {cov : CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
 
-/-- The covariant derivative of the curvature of a metric connection is skew-adjoint in its
-bundle arguments. The connection on the tangent slots is arbitrary. In particular, for a metric
-connection on the tangent bundle this is last-pair antisymmetry of the metric-lowered `∇R`. -/
+/-- The covariant derivative of the curvature of a metric connection is skew-adjoint in its bundle
+arguments. The connection on the tangent slots is arbitrary. In particular, for a metric connection
+on the tangent bundle this is last-pair antisymmetry of the metric-lowered $`\nabla R`. -/
 theorem IsMetricCompatible.inner_derivCurvatureTensor_eq_neg (hcov : cov.IsMetricCompatible)
     (covT : CovariantDerivative I E (TangentSpace I : M → Type _))
     (x : M) (d u v : TangentSpace I x) (s t : V x) :
@@ -130,9 +132,10 @@ theorem IsMetricCompatible.inner_derivCurvatureTensor_eq_neg (hcov : cov.IsMetri
   simp only [inner_sub_left, inner_sub_right, hcov.inner_curvatureTensor_eq_neg] at hd ⊢
   linarith
 
-/-- For a metric-compatible connection, pairing `(∇_v R)(Y, Z) σ` with a section `U` gives
-the covariant derivative of the metric-lowered curvature `⟪R(Y, Z) σ, U⟫`. The connection `covT`
-differentiating the two tangent slots is arbitrary. -/
+/-- For a metric-compatible connection, pairing $`(\nabla_v R)(Y, Z) \sigma` with a section
+{lean}`U` gives the covariant derivative of the metric-lowered curvature
+$`\langle R(Y, Z) \sigma, U \rangle`. The connection {lean}`covT` differentiating the two tangent
+slots is arbitrary. -/
 theorem IsMetricCompatible.inner_derivCurvatureTensor (hcov : cov.IsMetricCompatible)
     (covT : CovariantDerivative I E (TangentSpace I : M → Type _))
     (x : M) (v : TangentSpace I x) {Y Z : Π y : M, TangentSpace I y} {σ U : Π y : M, V y}
@@ -175,7 +178,7 @@ local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
 /-- Pair interchange for the metric-lowered covariant derivative of curvature:
-`(∇_d Rm)(u, v, w, z) = (∇_d Rm)(w, z, u, v)`. -/
+$`(\nabla_d \mathrm{Rm})(u, v, w, z) = (\nabla_d \mathrm{Rm})(w, z, u, v)`. -/
 theorem IsMetricCompatible.inner_derivCurvatureTensor_swap_pairs
     (hcov : CovariantDerivative.IsMetricCompatible
       (V := fun y : M ↦ TangentSpace I y) cov) (ht : cov.torsion = 0)

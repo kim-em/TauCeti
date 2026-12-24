@@ -9,29 +9,33 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMa
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.UnitSection
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback.Riemannian
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric properties of the pullback connection
 
-Let `∇` be a connection on a Riemannian bundle `V → M` and `f : N → M` a smooth map. The pullback
-bundle `f*V` carries the pulled-back metric (`Bundle.Pullback.isContMDiffRiemannianBundle`) and the
-pullback connection `f^*∇` (`CovariantDerivative.pullback`), which differentiates a section along
-`f`.
+Let $`\nabla` be a connection on a Riemannian bundle $`V \to M` and $`f : N \to M` a smooth map. The
+pullback bundle $`f\cdot V` carries the pulled-back metric
+({name}`Bundle.Pullback.isContMDiffRiemannianBundle`) and the pullback connection $`f^*\nabla`
+({name}`CovariantDerivative.pullback`), which differentiates a section along $`f`.
 
-* **Metric compatibility.** Differentiation along `f` is metric for a metric connection
-  (`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_alongMap`), so `f^*∇` is metric
-  (`CovariantDerivative.IsMetricCompatible.pullback`).
-* **Phase forms.** On a section `u ∘ f` pulled back from `V`, the pullback connection is `∇u`
-  composed with the differential of `f` (`CovariantDerivative.pullback_apply_comp`). So the phase
-  form `⟪J u, ∇u⟫` of `u` for a field `J` of endomorphisms pulls back to the phase form of `u ∘ f`
-  for `J ∘ f` (`CovariantDerivative.phaseForm_pullback_comp`).
+* *Metric compatibility.* Differentiation along $`f` is metric for a metric connection
+  ({name}`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_alongMap`), so $`f^*\nabla` is
+  metric ({forward}`CovariantDerivative.IsMetricCompatible.pullback`).
+* *Phase forms.* On a section $`u \circ f` pulled back from $`V`, the pullback connection is
+  $`\nabla u` composed with the differential of $`f`
+  ({name}`CovariantDerivative.pullback_apply_comp`). So the phase form
+  $`\langle J u, \nabla u \rangle` of $`u` for a field $`J` of endomorphisms pulls back to the phase
+  form of $`u \circ f` for $`J \circ f` ({forward}`CovariantDerivative.phaseForm_pullback_comp`).
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.pullback`: the pullback of a metric connection is
+* {forward}`CovariantDerivative.IsMetricCompatible.pullback`: the pullback of a metric connection is
   metric.
-* `CovariantDerivative.phaseForm_pullback_comp`: the phase form of a pulled-back section is the
-  pulled-back phase form.
+* {forward}`CovariantDerivative.phaseForm_pullback_comp`: the phase form of a pulled-back section is
+  the pulled-back phase form.
 -/
 
 public section
@@ -55,7 +59,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
   {cov : CovariantDerivative I F V}
 
-/-- **The pullback of a metric connection is metric.** -/
+/-- *The pullback of a metric connection is metric.* -/
 theorem IsMetricCompatible.pullback [IsContMDiffRiemannianBundle I ∞ F V] [IsManifold IN ∞ N]
     (hcov : cov.IsMetricCompatible) (f : C^∞⟮IN, N; I, M⟯) :
     (cov.pullback (J := IN) (ContinuousMap.ofClass f)).IsMetricCompatible := by
@@ -67,9 +71,10 @@ theorem IsMetricCompatible.pullback [IsContMDiffRiemannianBundle I ∞ F V] [IsM
     (TauCeti.Manifold.mdifferentiableAt_sectionCoord_of_mdifferentiableAt_pullback _ hσ)
     (TauCeti.Manifold.mdifferentiableAt_sectionCoord_of_mdifferentiableAt_pullback _ hτ) (X x)
 
-/-- **The phase form of a pulled-back section** is the pullback of its phase form: for the pullback
-connection on `f*V` along a map `f` differentiable at `y`, the field `J ∘ f` and a section `u` of
-`V` differentiable at `f y`, `⟪J u, ∇_v (u ∘ f)⟫ = ⟪J u, ∇_{df v} u⟫`. -/
+/-- *The phase form of a pulled-back section* is the pullback of its phase form: for the pullback
+connection on $`f\cdot V` along a map {lean}`f` differentiable at {lean}`y`, the field $`J \circ f`
+and a section {lean}`u` of {lean}`V` differentiable at {lean}`f y`,
+$`\langle J u, \nabla_v (u \circ f) \rangle = \langle J u, \nabla_{df\, v} u \rangle`. -/
 theorem phaseForm_pullback_comp (J : Π x : M, V x →L[ℝ] V x) {u : Π x : M, V x}
     {f : C(N, M)} {y : N} (hf : MDifferentiableAt IN I f y) (hu : MDiffAt (T% u) (f y))
     (v : TangentSpace IN y) :

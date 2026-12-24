@@ -9,65 +9,69 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.LinearAction
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving a connection by a linear action on a vector bundle
 
-Let a group `G` act on a manifold `B`, and on a vector bundle `E → B` by fibrewise linear
-isomorphisms `Φ g y : E (g⁻¹ • y) ≃L E y` covering this action (`TauCeti.LinearBundleAction`), so
-that `g` moves a section `σ` to `y ↦ Φ g y (σ (g⁻¹ • y))`. Suppose that each `g` acts
-differentiably on the total space. Then `g` moves a covariant derivative `∇` on `E` to the
-covariant derivative
+Let a group $`G` act on a manifold $`B`, and on a vector bundle $`E \to B` by fibrewise linear
+isomorphisms $`\Phi g y : E (g^{-1} \cdot y) \simeq L E y` covering this action
+({name}`TauCeti.LinearBundleAction`), so that $`g` moves a section $`\sigma` to
+$`y \mapsto \Phi g y (\sigma (g^{-1} \cdot y))`. Suppose that each $`g` acts differentiably on the
+total space. Then $`g` moves a covariant derivative `∇` on $`E` to the covariant derivative
 
-`(g • ∇) σ y = Φ g y ∘ ∇ (g⁻¹ • σ) (g⁻¹ • y) ∘ d(g⁻¹ •)_y`
+$`(g \cdot \nabla) \sigma y = \Phi g y \circ \nabla (g^{-1} \cdot \sigma) (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`
 
-(`TauCeti.LinearBundleAction.mapCovariantDerivative`): differentiate the section moved back by
-`g⁻¹`, at the point `g⁻¹ • y`, in the direction of the tangent vector moved back by `g⁻¹`, and move
-the result forward by `g`. It is characterized by
-`(g • ∇) (g • σ) y = Φ g y ∘ ∇ σ (g⁻¹ • y) ∘ d(g⁻¹ •)_y`
-(`TauCeti.LinearBundleAction.mapCovariantDerivative_apply_smul`), so a connection `∇` with
-`g • ∇ = ∇` for every `g` is invariant under the action:
-`∇ (g • σ) y = Φ g y ∘ ∇ σ (g⁻¹ • y) ∘ d(g⁻¹ •)_y`. The converse fails: invariance only constrains
-`∇` on sections differentiable at the point, while a covariant derivative takes arbitrary values on
-the other sections, so an invariant connection need not equal `g • ∇`. These maps form an action of
-`G` on
-covariant derivatives: `1 • ∇ = ∇` and `k • (g • ∇) = (k * g) • ∇`
-(`TauCeti.LinearBundleAction.mapCovariantDerivative_one`,
-`TauCeti.LinearBundleAction.mapCovariantDerivative_mapCovariantDerivative`).
+({forward}`TauCeti.LinearBundleAction.mapCovariantDerivative`): differentiate the section moved back
+by $`g^{-1}`, at the point $`g^{-1} \cdot y`, in the direction of the tangent vector moved back by
+$`g^{-1}`, and move the result forward by $`g`. It is characterized by
+$`(g \cdot \nabla) (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`
+({forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_apply_smul`), so a connection `∇` with
+$`g \cdot \nabla = \nabla` for every $`g` is invariant under the action:
+$`\nabla (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`.
+The converse fails: invariance only constrains `∇` on sections differentiable at the point, while a
+covariant derivative takes arbitrary values on the other sections, so an invariant connection need
+not equal $`g \cdot \nabla`. These maps form an action of $`G` on covariant derivatives:
+$`1 \cdot \nabla = \nabla` and $`k \cdot (g \cdot \nabla) = (k \cdot g) \cdot \nabla`
+({forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_one`,
+{forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_mapCovariantDerivative`).
 
-Moving keeps the compatibilities of a connection with structure on `E` that the action preserves.
-If `J` is a field of endomorphisms of the fibres commuting with the action and `∇ (J σ) = J ∇ σ` on
-differentiable sections, the same holds for `g • ∇`
-(`TauCeti.LinearBundleAction.mapCovariantDerivative_apply_comm`). If the action preserves a fibre
-metric and `∇` is metric, so is `g • ∇`
-(`TauCeti.LinearBundleAction.isMetricCompatible_mapCovariantDerivative`): the metric defect of
-`g • ∇` on `σ`, `τ` at `y` is that of `∇` at `g⁻¹ • y` on `σ`, `τ` moved back by `g`, since the
-inner product of the moved-back sections is `⟪σ, τ⟫` composed with the action of `g` on `B`, and the
-chain rule applies.
+Moving keeps the compatibilities of a connection with structure on $`E` that the action preserves.
+If $`J` is a field of endomorphisms of the fibres commuting with the action and
+$`\nabla (J \sigma) = J \nabla \sigma` on differentiable sections, the same holds for
+$`g \cdot \nabla` ({forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_apply_comm`). If the
+action preserves a fibre metric and `∇` is metric, so is $`g \cdot \nabla`
+({forward}`TauCeti.LinearBundleAction.isMetricCompatible_mapCovariantDerivative`): the metric defect
+of $`g \cdot \nabla` on $`\sigma`, $`\tau` at $`y` is that of `∇` at $`g^{-1} \cdot y` on $`\sigma`,
+$`\tau` moved back by $`g`, since the inner product of the moved-back sections is `⟪σ, τ⟫` composed
+with the action of $`g` on $`B`, and the chain rule applies.
 
 The differentiability of the action on the base and on sections, which this uses, is in
-`TauCeti.Geometry.Manifold.VectorBundle.LinearAction`. Averaging the moved connections over a
-compact group gives invariant connections
-(`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.HaarAverage`).
+{module}`TauCeti.Geometry.Manifold.VectorBundle.LinearAction`. Averaging the moved connections over
+a compact group gives invariant connections
+({module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.HaarAverage`).
 
 ## Main definitions
 
-* `TauCeti.LinearBundleAction.mapCovariantDerivative`: the connection `g • ∇`.
+* {forward}`TauCeti.LinearBundleAction.mapCovariantDerivative`: the connection $`g \cdot \nabla`.
 
 ## Main results
 
-* `TauCeti.LinearBundleAction.mapCovariantDerivative_apply_smul`: the value of `g • ∇` on a moved
-  section.
-* `TauCeti.LinearBundleAction.mapCovariantDerivative_one`,
-  `TauCeti.LinearBundleAction.mapCovariantDerivative_mapCovariantDerivative`: the action laws.
-* `TauCeti.LinearBundleAction.mapCovariantDerivative_apply_comm`: moving preserves commutation
-  with an endomorphism field commuting with the action.
-* `TauCeti.LinearBundleAction.isMetricCompatible_mapCovariantDerivative`: moving a metric
+* {forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_apply_smul`: the value of
+  $`g \cdot \nabla` on a moved section.
+* {forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_one`,
+  {forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_mapCovariantDerivative`: the action
+  laws.
+* {forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_apply_comm`: moving preserves
+  commutation with an endomorphism field commuting with the action.
+* {forward}`TauCeti.LinearBundleAction.isMetricCompatible_mapCovariantDerivative`: moving a metric
   connection by an isometric action gives a metric connection.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §6 (mappings of connections).
 -/
 
@@ -99,7 +103,7 @@ variable (hΦ : ∀ g : G, MDifferentiable (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘
 
 include hΦ
 
-/-- `g • ∇` is a covariant derivative. -/
+/-- $`g \cdot \nabla` is a covariant derivative. -/
 private theorem isCovariantDerivativeOn_mapCovariantDerivative (g : G)
     (cov : CovariantDerivative IB F E) :
     IsCovariantDerivativeOn F (fun (σ : ∀ x, E x) (y : B) ↦
@@ -144,17 +148,18 @@ private theorem isCovariantDerivativeOn_mapCovariantDerivative (g : G)
     exact congrArg (_ + ·)
       (congrArg₂ (fun (a : 𝕜) (u : E y) ↦ a • u) (DFunLike.congr_fun hcomp v) hval)
 
-/-- **A connection moved by an element of the group.** For a covariant derivative `∇` on `E` and
-`g : G` acting differentiably on the total space, the covariant derivative
-`(g • ∇) σ y = Φ g y ∘ ∇ (g⁻¹ • σ) (g⁻¹ • y) ∘ d(g⁻¹ •)_y`, where `g⁻¹ • σ` is the section
-`z ↦ Φ g⁻¹ z (σ (g⁻¹⁻¹ • z))`. -/
+/-- *A connection moved by an element of the group.* For a covariant derivative `∇` on {lean}`E` and
+$`g : G` acting differentiably on the total space, the covariant derivative
+$`(g \cdot \nabla) \sigma y = \Phi g y \circ \nabla (g^{-1} \cdot \sigma) (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`,
+where $`g^{-1} \cdot \sigma` is the section $`z \mapsto \Phi g^{-1} z (\sigma (g^{-1-1} \cdot z))`.
+-/
 def mapCovariantDerivative (g : G) (cov : CovariantDerivative IB F E) :
     CovariantDerivative IB F E where
   toFun σ y := (Φ g y : E (g⁻¹ • y) →L[𝕜] E y) ∘L
     cov (fun z ↦ Φ g⁻¹ z (σ (g⁻¹⁻¹ • z))) (g⁻¹ • y) ∘L mfderiv IB IB (fun z : B ↦ g⁻¹ • z) y
   isCovariantDerivativeOnUniv := Φ.isCovariantDerivativeOn_mapCovariantDerivative hΦ g cov
 
-/-- The value of `g • ∇` on a section and a tangent vector. -/
+/-- The value of $`g \cdot \nabla` on a section and a tangent vector. -/
 theorem mapCovariantDerivative_apply (g : G) (cov : CovariantDerivative IB F E)
     (σ : ∀ x, E x) (y : B) (v : TangentSpace IB y) :
     Φ.mapCovariantDerivative hΦ g cov σ y v =
@@ -162,8 +167,9 @@ theorem mapCovariantDerivative_apply (g : G) (cov : CovariantDerivative IB F E)
         (mfderiv IB IB (fun z : B ↦ g⁻¹ • z) y v)) :=
   (rfl)
 
-/-- **The moved connection on a moved section.** `(g • ∇) (g • σ) y` is `∇ σ` at `g⁻¹ • y`,
-composed with the actions of `g` on fibres and on tangent vectors. -/
+/-- *The moved connection on a moved section.* $`(g \cdot \nabla) (g \cdot \sigma) y` is
+$`\nabla \sigma` at $`g^{-1} \cdot y`, composed with the actions of {lean}`g` on fibres and on
+tangent vectors. -/
 theorem mapCovariantDerivative_apply_smul (g : G) (cov : CovariantDerivative IB F E)
     (σ : ∀ x, E x) (y : B) :
     Φ.mapCovariantDerivative hΦ g cov (fun z ↦ Φ g z (σ (g⁻¹ • z))) y =
@@ -173,10 +179,10 @@ theorem mapCovariantDerivative_apply_smul (g : G) (cov : CovariantDerivative IB 
   simp only [mapCovariantDerivative_apply, Φ.map_inv_map, ContinuousLinearMap.comp_apply,
     ContinuousLinearEquiv.coe_coe]
 
-/-- **Moving a connection keeps it compatible with an endomorphism field commuting with the
-action.** Let `J` be a field of endomorphisms of the fibres commuting with the action,
-`Φ g y ∘ J = J ∘ Φ g y`. If `∇ (J σ) = J ∇ σ` on sections differentiable at the point, then the same
-holds for the moved connection `g • ∇`. -/
+/-- *Moving a connection keeps it compatible with an endomorphism field commuting with the action.*
+Let {lean}`J` be a field of endomorphisms of the fibres commuting with the action,
+$`\Phi g y \circ J = J \circ \Phi g y`. If $`\nabla (J \sigma) = J \nabla \sigma` on sections
+differentiable at the point, then the same holds for the moved connection $`g \cdot \nabla`. -/
 theorem mapCovariantDerivative_apply_comm {J : ∀ x, E x →L[𝕜] E x}
     (hΦJ : ∀ (g : G) (y : B) (u : E (g⁻¹ • y)), Φ g y (J (g⁻¹ • y) u) = J y (Φ g y u))
     {cov : CovariantDerivative IB F E}
@@ -208,7 +214,8 @@ theorem mapCovariantDerivative_one (cov : CovariantDerivative IB F E) :
   -- space at `y`.
   exact Φ.map_one (fun z ↦ cov σ z v) y
 
-/-- **The action law.** Moving a connection by `g` and then by `k` is moving it by `k * g`. -/
+/-- *The action law.* Moving a connection by {lean}`g` and then by {lean}`k` is moving it by
+$`k \cdot g`. -/
 @[simp]
 theorem mapCovariantDerivative_mapCovariantDerivative (g k : G)
     (cov : CovariantDerivative IB F E) :
@@ -255,9 +262,9 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 include hΦ
 
-/-- **Moving a metric connection by an isometric action gives a metric connection.** If the action
+/-- *Moving a metric connection by an isometric action gives a metric connection.* If the action
 preserves the fibre metric, `⟪Φ g y u, Φ g y w⟫ = ⟪u, w⟫`, and `∇` is metric, then so is the moved
-connection `g • ∇`. -/
+connection $`g \cdot \nabla`. -/
 theorem isMetricCompatible_mapCovariantDerivative
     (hiso : ∀ (g : G) (y : B) (u w : E (g⁻¹ • y)),
       inner ℝ (Φ g y u) (Φ g y w) = inner ℝ u w)

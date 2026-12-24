@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.SmoothRadius
 
+set_option doc.verso true
+
 /-!
 # Shrinking tubular neighbourhoods inside the normal bundle
 
@@ -17,9 +19,9 @@ The radius is positive and smooth, and normal addition remains an open embedding
 
 This is the shrinking step for assembling smooth tubular inverses: choose a zero-section
 neighbourhood on which normal addition is a local diffeomorphism, then shrink the globally
-injective tube into it. The normal bundle retains its topology induced from `M × V`.
+injective tube into it. The normal bundle retains its topology induced from $`M \times V`.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public section
@@ -35,7 +37,7 @@ variable {V E F H M : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-/-- A `C²` Euclidean embedding of a smooth manifold admits a positive smooth tubular radius
+/-- A $`C^2` Euclidean embedding of a smooth manifold admits a positive smooth tubular radius
 whose closed normal discs lie in any prescribed open neighbourhood of the zero section.
 Even the ambient closed balls map into the prescribed neighbourhood of the embedded image. -/
 theorem exists_isOpenEmbedding_normalTubeOfRadius_contMDiff_subset_zeroSection {f : M → V}

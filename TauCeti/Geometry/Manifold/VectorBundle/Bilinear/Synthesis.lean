@@ -11,23 +11,28 @@ public import TauCeti.Analysis.InnerProductSpace.Frame.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 import Mathlib.Geometry.Manifold.Algebra.Monoid
 import Mathlib.Geometry.Manifold.Algebra.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fields of bilinear forms read through synthesis maps
 
-Let `Q` be a `C^n` field of bilinear forms on a vector bundle `V` with inner product fibres, and
-let `ε₁, …, ε_d` be `C^n` sections of `V` over a set `U`. At each `y ∈ U` the synthesis map
-`a ↦ ∑ i, a i • ε i y` reads `Q y` as a bilinear form on the fixed Euclidean space `ℝ^d`, with
-matrix entries `Q y (ε i y) (ε j y)`. This file shows that these coordinate forms and their Riesz
-operators depend `C^n` on `y`. When the sections form an orthonormal basis at each point, this
-turns `Q` into a `C^n` family of operators on a fixed Euclidean space, to which the spectral
+Let $`Q` be a $`C^n` field of bilinear forms on a vector bundle $`V` with inner product fibres, and
+let $`\varepsilon_1, \ldots, \varepsilon_d` be $`C^n` sections of $`V` over a set $`U`. At each
+$`y \in U` the synthesis map $`a \mapsto \sum_i a_i \cdot \varepsilon_i(y)` reads $`Q(y)` as a
+bilinear form on the fixed Euclidean space $`\mathbb{R}^d`, with matrix entries
+$`Q(y)(\varepsilon_i(y), \varepsilon_j(y))`. This file shows that these coordinate forms and their
+Riesz operators depend $`C^n` on $`y`. When the sections form an orthonormal basis at each point,
+this turns $`Q` into a $`C^n` family of operators on a fixed Euclidean space, to which the spectral
 calculus of a single space applies.
 
 ## Main results
 
-* `TauCeti.contMDiffOn_bilinearComp_synthesisMap`: the coordinate bilinear forms are `C^n`.
-* `TauCeti.contMDiffOn_continuousLinearMapOfBilin_bilinearComp_synthesisMap`: their Riesz
-  operators are `C^n`.
+* {forward}`TauCeti.contMDiffOn_bilinearComp_synthesisMap`: the coordinate bilinear forms are
+  $`C^n`.
+* {forward}`TauCeti.contMDiffOn_continuousLinearMapOfBilin_bilinearComp_synthesisMap`: their Riesz
+  operators are $`C^n`.
 -/
 
 public section
@@ -46,8 +51,8 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V]
   {n : ℕ∞ω} {Q : Π x, V x →L[ℝ] V x →L[ℝ] ℝ}
 
-/-- Read through the synthesis maps of a `C^n` family of sections, a `C^n` field of bilinear forms
-is a `C^n` family of bilinear forms on a fixed Euclidean space. -/
+/-- Read through the synthesis maps of a $`C^n` family of sections, a $`C^n` field of bilinear forms
+is a $`C^n` family of bilinear forms on a fixed Euclidean space. -/
 theorem contMDiffOn_bilinearComp_synthesisMap {d : ℕ}
     (hQ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) x (Q x)))
@@ -61,8 +66,8 @@ theorem contMDiffOn_bilinearComp_synthesisMap {d : ℕ}
   exact contMDiffOn_finsetSum fun i _ ↦ contMDiffOn_finsetSum fun j _ ↦
     (hc i j).smul contMDiffOn_const
 
-/-- Read through the synthesis maps of a `C^n` family of sections, a `C^n` field of bilinear forms
-has a `C^n` Riesz operator in coordinates. -/
+/-- Read through the synthesis maps of a $`C^n` family of sections, a $`C^n` field of bilinear forms
+has a $`C^n` Riesz operator in coordinates. -/
 theorem contMDiffOn_continuousLinearMapOfBilin_bilinearComp_synthesisMap {d : ℕ}
     (hQ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) x (Q x)))

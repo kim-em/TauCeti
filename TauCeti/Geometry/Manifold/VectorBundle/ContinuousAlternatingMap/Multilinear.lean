@@ -9,31 +9,37 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap
 public import TauCeti.Geometry.Manifold.VectorBundle.ContinuousMultilinearMap
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating-map sections as multilinear-map sections
 
-Let `V` and `W` be vector bundles over a manifold `M` and `ι` a finite index type. Every continuous
-alternating map `V x [⋀^ι]→L[𝕜] W x` is in particular a continuous multilinear map, so a section
-`A` of the bundle of continuous alternating maps is also a section of the bundle of continuous
-multilinear maps `(V x)^ι → W x`. This file compares the regularity of the two.
+Let $`V` and $`W` be vector bundles over a manifold $`M` and $`\iota` a finite index type. Every
+continuous alternating map from $`V x` to $`W x` (a {name}`ContinuousAlternatingMap` over $`\Bbbk`
+in $`\iota`-indexed arguments) is in particular a continuous multilinear map, so a section $`A` of
+the bundle of continuous alternating maps is also a section of the bundle of continuous multilinear
+maps $`(V x)^{\iota} \to W x`. This file compares the regularity of the two.
 
 Reading an alternating map in the trivializations commutes with forgetting that it is alternating
-(`ContinuousMultilinearMap.inCoordinates_toContinuousMultilinearMap`). Since the inclusion is
-continuous linear on the model fibres, a differentiable or `C^n` alternating section is a
-differentiable or `C^n` multilinear section (`MDifferentiableAt.toContinuousMultilinearMap_bundle`,
-`ContMDiffAt.toContinuousMultilinearMap_bundle`). Conversely, the alternatization of a continuous
-multilinear map (`ContinuousMultilinearMap.alternatizationL`) multiplies an alternating map by
-`(card ι)!`, so when `(card ι)!` is invertible in `𝕜`, as in characteristic zero, dividing it by
-`(card ι)!` recovers the alternating map
-(`ContinuousAlternatingMap.inv_factorial_smul_alternatization`).
-The coordinates of the alternating section are then recovered linearly from those of the
-multilinear one, and the two are differentiable and `C^n` at the same points
-(`TauCeti.mdifferentiableAt_toContinuousMultilinearMap_bundle_iff`,
-`TauCeti.contMDiffAt_toContinuousMultilinearMap_bundle_iff`).
+({forward}`ContinuousMultilinearMap.inCoordinates_toContinuousMultilinearMap`). Since the inclusion
+is continuous linear on the model fibres, a differentiable or $`C^n` alternating section is a
+differentiable or $`C^n` multilinear section
+({forward}`MDifferentiableAt.toContinuousMultilinearMap_bundle`,
+{forward}`ContMDiffAt.toContinuousMultilinearMap_bundle`). Conversely, the alternatization of a
+continuous multilinear map ({name}`ContinuousMultilinearMap.alternatizationL`) multiplies an
+alternating map by $`(\operatorname{card} \iota)!`, so when $`(\operatorname{card} \iota)!` is
+invertible in $`\mathbb{k}`, as in characteristic zero, dividing it by
+$`(\operatorname{card} \iota)!` recovers the alternating map
+({name}`ContinuousAlternatingMap.inv_factorial_smul_alternatization`). The coordinates of the
+alternating section are then recovered linearly from those of the multilinear one, and the two are
+differentiable and $`C^n` at the same points
+({forward}`TauCeti.mdifferentiableAt_toContinuousMultilinearMap_bundle_iff`,
+{forward}`TauCeti.contMDiffAt_toContinuousMultilinearMap_bundle_iff`).
 
 This lets constructions on the bundle of continuous multilinear maps, such as the connection it
-inherits from connections on `V` and `W`, be restricted to alternating maps.
+inherits from connections on $`V` and $`W`, be restricted to alternating maps.
 -/
 
 public section
@@ -83,7 +89,7 @@ theorem MDifferentiableAt.toContinuousMultilinearMap_bundle
   exact ((ContinuousAlternatingMap.toContinuousMultilinearMapCLM 𝕜).contMDiff.mdifferentiable
     one_ne_zero _).comp x hA.2
 
-/-- A `C^n` section of the bundle of continuous alternating maps is `C^n` as a section of the
+/-- A $`C^n` section of the bundle of continuous alternating maps is $`C^n` as a section of the
 bundle of continuous multilinear maps. -/
 theorem ContMDiffAt.toContinuousMultilinearMap_bundle
     (hA : ContMDiffAt I (I.prod 𝓘(𝕜, F [⋀^ι]→L[𝕜] G)) n
@@ -101,10 +107,11 @@ theorem ContMDiffAt.toContinuousMultilinearMap_bundle
 
 namespace TauCeti
 
-/-- When `(card ι)!` is invertible in `𝕜`, a section of the bundle of continuous alternating maps
-is differentiable at a point exactly when it is differentiable there as a section of the bundle of
-continuous multilinear maps. The coordinates of the section are recovered from their multilinear
-image by the alternatization, which multiplies alternating maps by `(card ι)!`. -/
+/-- When $`(\operatorname{card} \iota)!` is invertible in {lean}`𝕜`, a section of the bundle of
+continuous alternating maps is differentiable at a point exactly when it is differentiable there as
+a section of the bundle of continuous multilinear maps. The coordinates of the section are recovered
+from their multilinear image by the alternatization, which multiplies alternating maps by
+$`(\operatorname{card} \iota)!`. -/
 theorem mdifferentiableAt_toContinuousMultilinearMap_bundle_iff
     (hι : ((Fintype.card ι).factorial : 𝕜) ≠ 0) :
     MDifferentiableAt I (I.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G))
@@ -128,10 +135,11 @@ theorem mdifferentiableAt_toContinuousMultilinearMap_bundle_iff
     ContinuousMultilinearMap.alternatizationL_eq_alternatization,
     ContinuousAlternatingMap.inv_factorial_smul_alternatization]
 
-/-- When `(card ι)!` is invertible in `𝕜`, a section of the bundle of continuous alternating maps
-is `C^n` at a point exactly when it is `C^n` there as a section of the bundle of continuous
-multilinear maps. The coordinates of the section are recovered from their multilinear image by the
-alternatization, which multiplies alternating maps by `(card ι)!`. -/
+/-- When $`(\operatorname{card} \iota)!` is invertible in {lean}`𝕜`, a section of the bundle of
+continuous alternating maps is $`C^n` at a point exactly when it is $`C^n` there as a section of the
+bundle of continuous multilinear maps. The coordinates of the section are recovered from their
+multilinear image by the alternatization, which multiplies alternating maps by
+$`(\operatorname{card} \iota)!`. -/
 theorem contMDiffAt_toContinuousMultilinearMap_bundle_iff
     (hι : ((Fintype.card ι).factorial : 𝕜) ≠ 0) :
     ContMDiffAt I (I.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G)) n

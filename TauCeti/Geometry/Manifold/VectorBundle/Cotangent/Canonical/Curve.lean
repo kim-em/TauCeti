@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Canonical
 import TauCeti.Topology.VectorBundle.Hom
 
+set_option doc.verso true
+
 /-!
 # The canonical line of a complex curve is the tangent dual
 
@@ -29,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M]
 
 local instance : Subsingleton (Fin (finrank ℂ ℂ)) := by rw [finrank_self]; infer_instance
 
-/-- The unique index of a tuple of length `finrank ℂ ℂ = 1`. -/
+/-- The unique index of a tuple of length {lean}`finrank ℂ ℂ = 1`. -/
 def curveIndex : Fin (finrank ℂ ℂ) := ⟨0, by rw [finrank_self]; decide⟩
 
 /-- A top-degree complex covector on a curve is a continuous complex-linear functional on its
@@ -43,8 +45,8 @@ def complexCurveDualEquiv (x : M) :
   exact (ContinuousAlternatingMap.ofSubsingletonLIE (𝕜 := ℂ) (E := TangentSpace 𝓘(ℂ) x)
     (F := ℂ) curveIndex).symm.toContinuousLinearEquiv
 
-/-- The inverse fibre equivalence is `ContinuousAlternatingMap.ofSubsingleton` at
-`curveIndex`. -/
+/-- The inverse fibre equivalence is {name}`ContinuousAlternatingMap.ofSubsingleton` at
+{name}`curveIndex`. -/
 theorem complexCurveDualEquiv_symm_apply (x : M) (η : StrongDual ℂ (TangentSpace 𝓘(ℂ) x)) :
     (complexCurveDualEquiv x).symm η =
       ContinuousAlternatingMap.ofSubsingleton ℂ (TangentSpace 𝓘(ℂ) x) ℂ curveIndex η := by
@@ -96,7 +98,7 @@ private theorem continuous_complexCurveDualEquiv_symm :
     L, Function.comp_apply, ContinuousAlternatingMap.ofSubsingletonLIE_apply]
 
 /-- The canonical line and the strong dual of the complex tangent line have homeomorphic total
-spaces. The homeomorphism acts by `complexCurveDualEquiv` over the identity of the curve. -/
+spaces. The homeomorphism acts by {name}`complexCurveDualEquiv` over the identity of the curve. -/
 def complexCurveDualHomeomorph :
     TotalSpace (ℂ [⋀^Fin (finrank ℂ ℂ)]→L[ℂ] ℂ) (CanonicalBundle 𝓘(ℂ) M) ≃ₜ
       TotalSpace (StrongDual ℂ ℂ) (fun x : M ↦ StrongDual ℂ (TangentSpace 𝓘(ℂ) x)) :=

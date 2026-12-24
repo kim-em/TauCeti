@@ -12,55 +12,60 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of a product metric
 
-Give `M × N` the product of smooth Riemannian metrics on `M` and `N`. Its Riemann curvature tensor
-is the product of the curvature tensors of the factors:
+Give $`M \times N` the product of smooth Riemannian metrics on $`M` and $`N`. Its Riemann curvature
+tensor is the product of the curvature tensors of the factors:
 
-`R((u₁, u₂), (v₁, v₂)) (w₁, w₂) = (R(u₁, v₁) w₁, R(u₂, v₂) w₂)`,
+$`R((u_1, u_2), (v_1, v_2)) (w_1, w_2) = (R(u_1, v_1) w_1, R(u_2, v_2) w_2)`,
 
 its Ricci tensor is the sum of the Ricci tensors of the factors:
 
-`Ric((u₁, u₂), (v₁, v₂)) = Ric(u₁, v₁) + Ric(u₂, v₂)`,
+$`\operatorname{Ric}((u_1, u_2), (v_1, v_2)) = \operatorname{Ric}(u_1, v_1) + \operatorname{Ric}(u_2, v_2)`,
 
 and its scalar curvature is the sum of the scalar curvatures of the factors:
 
-`Scal(x, y) = Scal(x) + Scal(y)`.
+$`\operatorname{Scal}(x, y) = \operatorname{Scal}(x) + \operatorname{Scal}(y)`.
 
 So mixed curvature terms vanish, and a flat factor contributes nothing to the Ricci tensor. This
-reduces the Ricci tensor of the product geometries `S² × ℝ` and `ℍ² × ℝ` to that of their surface
-factor. Since every isometry preserves the Ricci tensor
-(`TauCeti.IsLocalRiemannianIsometry.ricciTensor_mfderiv`), it is the curvature input for showing
-that the isometries of these geometries preserve the line factor. The scalar curvature formula is
-the input for constructing metrics of positive scalar curvature on products.
+reduces the Ricci tensor of the product geometries $`S^2 \times \mathbb{R}` and
+$`\mathbb{H}^2 \times \mathbb{R}` to that of their surface factor. Since every isometry preserves
+the Ricci tensor
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature")}`TauCeti.IsLocalRiemannianIsometry.ricciTensor_mfderiv`),
+it is the curvature input for showing that the isometries of these geometries preserve the line
+factor. The scalar curvature formula is the input for constructing metrics of positive scalar
+curvature on products.
 
-The curvature tensor is evaluated on smooth product fields, on which the Levi-Civita connection
-of the product acts factor by factor (`TauCeti.Manifold.leviCivitaConnection_prodVectorField`) and
-whose Lie brackets are computed factor by factor
-(`TauCeti.Manifold.mlieBracket_prodVectorField`).
+The curvature tensor is evaluated on smooth product fields, on which the Levi-Civita connection of
+the product acts factor by factor ({name}`TauCeti.Manifold.leviCivitaConnection_prodVectorField`)
+and whose Lie brackets are computed factor by factor
+({name}`TauCeti.Manifold.mlieBracket_prodVectorField`).
 
 ## Main results
 
-* `TauCeti.Manifold.curvatureOperator_leviCivitaConnection_prodVectorField`: the curvature operator
-  of the product metric on smooth product fields.
-* `TauCeti.Manifold.tangentSpaceProdEquiv_curvatureTensor_leviCivitaConnection_prod`: the curvature
-  tensor of the product metric is the product of the curvature tensors.
-* `TauCeti.Manifold.riemannCurvatureTensor_leviCivitaConnection_prod`: the metric-lowered
+* {forward}`TauCeti.Manifold.curvatureOperator_leviCivitaConnection_prodVectorField`: the curvature
+  operator of the product metric on smooth product fields.
+* {forward}`TauCeti.Manifold.tangentSpaceProdEquiv_curvatureTensor_leviCivitaConnection_prod`: the
+  curvature tensor of the product metric is the product of the curvature tensors.
+* {forward}`TauCeti.Manifold.riemannCurvatureTensor_leviCivitaConnection_prod`: the metric-lowered
   curvature tensor is the sum of the factor tensors on their components.
-* `TauCeti.Manifold.ricciTensor_leviCivitaConnection_prod`: the Ricci tensor of the product metric
-  is the sum of the Ricci tensors.
-* `TauCeti.Manifold.scalarCurvature_leviCivitaConnection_prod`: the scalar curvature of the product
-  metric is the sum of the scalar curvatures.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_prodTangentSpace`: the same for the product
-  `Bundle.ContMDiffRiemannianMetric.prodTangentSpace` of two smooth metrics.
-* `Bundle.ContMDiffRiemannianMetric.ricciTensor_prodTangentSpace`: its Ricci tensor is the sum
-  of the factor Ricci tensors, with each metric installed locally.
+* {forward}`TauCeti.Manifold.ricciTensor_leviCivitaConnection_prod`: the Ricci tensor of the product
+  metric is the sum of the Ricci tensors.
+* {forward}`TauCeti.Manifold.scalarCurvature_leviCivitaConnection_prod`: the scalar curvature of the
+  product metric is the sum of the scalar curvatures.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_prodTangentSpace`: the same for the
+  product {name}`Bundle.ContMDiffRiemannianMetric.prodTangentSpace` of two smooth metrics.
+* {forward}`Bundle.ContMDiffRiemannianMetric.ricciTensor_prodTangentSpace`: its Ricci tensor is the
+  sum of the factor Ricci tensors, with each metric installed locally.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 7
   (the curvature tensor, the Ricci tensor and the scalar curvature).
 -/
 
@@ -126,8 +131,8 @@ theorem curvatureOperator_leviCivitaConnection_prodVectorField (hX₁ : CMDiff �
 
 variable [T2Space M] [T2Space N]
 
-/-- **The curvature tensor of a product metric** is the product of the curvature tensors of the
-factors: `R((u₁, u₂), (v₁, v₂)) (w₁, w₂) = (R(u₁, v₁) w₁, R(u₂, v₂) w₂)`. -/
+/-- *The curvature tensor of a product metric* is the product of the curvature tensors of the
+factors: $`R((u_1, u_2), (v_1, v_2)) (w_1, w_2) = (R(u_1, v_1) w_1, R(u_2, v_2) w_2)`. -/
 theorem tangentSpaceProdEquiv_curvatureTensor_leviCivitaConnection_prod (p : M × N)
     (u v w : TangentSpace (I.prod J) p) :
     tangentSpaceProdEquiv p ((leviCivitaConnection (I.prod J) (M × N)).curvatureTensor p u v w) =
@@ -169,8 +174,9 @@ theorem riemannCurvatureTensor_leviCivitaConnection_prod (p : M × N)
   simp only [riemannCurvatureTensor_apply]
   rw [inner_tangentSpace_prod, tangentSpaceProdEquiv_curvatureTensor_leviCivitaConnection_prod]
 
-/-- **The Ricci tensor of a product metric** is the sum of the Ricci tensors of the factors:
-`Ric((u₁, u₂), (v₁, v₂)) = Ric(u₁, v₁) + Ric(u₂, v₂)`. -/
+/-- *The Ricci tensor of a product metric* is the sum of the Ricci tensors of the factors:
+$`\operatorname{Ric}((u_1, u_2), (v_1, v_2)) = \operatorname{Ric}(u_1, v_1) + \operatorname{Ric}(u_2, v_2)`.
+-/
 theorem ricciTensor_leviCivitaConnection_prod (p : M × N) (u v : TangentSpace (I.prod J) p) :
     (leviCivitaConnection (I.prod J) (M × N)).ricciTensor p u v =
       (leviCivitaConnection I M).ricciTensor p.1 (tangentSpaceProdEquiv p u).1
@@ -192,8 +198,8 @@ theorem ricciTensor_leviCivitaConnection_prod (p : M × N) (u v : TangentSpace (
   rw [ricciTensor_apply, ricciTensor_apply, ricciTensor_apply,
     ← LinearMap.trace_conj' _ e.toLinearEquiv, hconj, LinearMap.trace_prodMap']
 
-/-- **The scalar curvature of a product metric** is the sum of the scalar curvatures of the
-factors: `Scal(x, y) = Scal(x) + Scal(y)`. -/
+/-- *The scalar curvature of a product metric* is the sum of the scalar curvatures of the
+factors: $`\operatorname{Scal}(x, y) = \operatorname{Scal}(x) + \operatorname{Scal}(y)`. -/
 theorem scalarCurvature_leviCivitaConnection_prod (p : M × N) :
     (leviCivitaConnection (I.prod J) (M × N)).scalarCurvature p =
       (leviCivitaConnection I M).scalarCurvature p.1 +
@@ -221,8 +227,9 @@ variable
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [T2Space N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-/-- **The scalar curvature of a product metric** `g₁ × g₂` is the sum of the scalar curvatures of
-the factors: `Scal(x, y) = Scal_{g₁}(x) + Scal_{g₂}(y)`. -/
+/-- *The scalar curvature of a product metric* $`g_1 \times g_2` is the sum of the scalar curvatures
+of the factors:
+$`\operatorname{Scal}(x, y) = \operatorname{Scal}_{g_1}(x) + \operatorname{Scal}_{g_2}(y)`. -/
 @[simp]
 theorem scalarCurvature_prodTangentSpace
     (g₁ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Musical
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
 
+set_option doc.verso true
+
 /-!
 # Ricci curvature with one raised index
 

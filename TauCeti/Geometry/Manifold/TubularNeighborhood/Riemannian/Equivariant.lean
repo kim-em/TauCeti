@@ -12,57 +12,61 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Noncompac
 
 import TauCeti.Geometry.Manifold.Riemannian.Invariant
 import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Invariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant tubular neighbourhoods of submanifolds of fixed points
 
-Let a group `K` act on a Riemannian manifold `N` by smooth maps whose differentials preserve the
-metric, and let `f : M → N` be a smooth embedding of a submanifold of fixed points:
-`k • f x = f x` for every `k` and `x`. No topology or Lie group structure on `K` is used. At each
-point `f x` the differentials of the action fix the tangent space of the submanifold, so `K` acts
-linearly on the normal space `T_(f x) N / df_x (T_x M)` by the isotropy representation
-`TauCeti.SmoothEmbedding.fixedNormalRepresentation`. This file shows that the normal exponential
-tubular neighbourhood of `f` is equivariant for this action. This is the case of the trivial
-action on `M` of the equivariant tubular neighbourhood theorem for invariant submanifolds in
-`TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Invariant`, since the isotropy
-representation of `k` is the normal map of the square `(k • ·) ∘ f = f ∘ id`
-(`TauCeti.SmoothEmbedding.fixedNormalRepresentation_eq_normalMap`).
+Let a group $`K` act on a Riemannian manifold $`N` by smooth maps whose differentials preserve the
+metric, and let $`f : M \to N` be a smooth embedding of a submanifold of fixed points:
+$`k \cdot f x = f x` for every $`k` and $`x`. No topology or Lie group structure on $`K` is used. At
+each point $`f(x)` the differentials of the action fix the tangent space of the submanifold, so $`K`
+acts linearly on the normal space $`T_{f(x)} N / df_x(T_x M)` by the isotropy representation
+{name}`TauCeti.SmoothEmbedding.fixedNormalRepresentation`. This file shows that the normal
+exponential tubular neighbourhood of $`f` is equivariant for this action. This is the case of the
+trivial action on $`M` of the equivariant tubular neighbourhood theorem for invariant submanifolds
+in {module}`TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Invariant`, since the isotropy
+representation of $`k` is the normal map of the square $`(k \cdot \cdot) \circ f = f \circ id`
+({name}`TauCeti.SmoothEmbedding.fixedNormalRepresentation_eq_normalMap`).
 
-* **Equivariant tubular neighbourhood.** There is a positive smooth radius `r` on `M` such that the
-  normal exponential is a diffeomorphism from the open disc bundle `{ν | ‖ν‖ < r}` onto an open
-  neighbourhood of `f(M)` inside any prescribed open neighbourhood
-  (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_lt_subset`). Since `K` acts on
-  the normal spaces by isometries, the disc bundle is invariant, and so is its image; the
-  diffeomorphism and its inverse intertwine the linear action of `K` on the normal bundle with its
-  action on `N`
-  (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_fixedNormalRepresentation`).
-  Neither compactness of `M` or `K`, nor closedness of `f(M)`, nor completeness of the metric is
+* *Equivariant tubular neighbourhood.* There is a positive smooth radius $`r` on $`M` such that the
+  normal exponential is a diffeomorphism from the open disc bundle $`\{\nu \mid \|\nu\| < r\}` onto
+  an open neighbourhood of $`f(M)` inside any prescribed open neighbourhood
+  ({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_lt_subset`). Since $`K`
+  acts on the normal spaces by isometries, the disc bundle is invariant, and so is its image; the
+  diffeomorphism and its inverse intertwine the linear action of $`K` on the normal bundle with its
+  action on $`N`
+  ({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_fixedNormalRepresentation`).
+  Neither compactness of $`M` or $`K`, nor closedness of $`f(M)`, nor completeness of the metric is
   used.
-* **Compact groups.** A compact Lie group acting smoothly preserves a metric obtained by averaging
-  (`TauCeti.exists_contMDiffRiemannianMetric_inner_mfderiv`). Hence for a smooth action of a
+* *Compact groups.* A compact Lie group acting smoothly preserves a metric obtained by averaging
+  ({name}`TauCeti.exists_contMDiffRiemannianMetric_inner_mfderiv`). Hence for a smooth action of a
   compact Lie group, with no metric given, a neighbourhood of a submanifold of fixed points is
-  equivariantly diffeomorphic to a neighbourhood of the zero section of its normal bundle, with
-  the linear isotropy action
-  (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_fixedNormalRepresentation_of_compactSpace`).
+  equivariantly diffeomorphic to a neighbourhood of the zero section of its normal bundle, with the
+  linear isotropy action
+  ({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_fixedNormalRepresentation_of_compactSpace`).
 
 So near a submanifold of fixed points the action of a group of isometries, or of a compact Lie
 group, is its linear isotropy representation on the normal bundle. This applies to the fixed
 components of torus actions: the components of the fixed set of a group of isometries are embedded
-submanifolds (`TauCeti.exists_isSmoothEmbedding_connectedComponentIn_fixedPoints`).
+submanifolds
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Isometry.FixedPoints.Submanifold")}`TauCeti.exists_isSmoothEmbedding_connectedComponentIn_fixedPoints`).
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_fixedNormalRepresentation`: the
-  equivariant tubular neighbourhood theorem for a group of isometries.
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_fixedNormalRepresentation_of_compactSpace`:
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_fixedNormalRepresentation`:
+  the equivariant tubular neighbourhood theorem for a group of isometries.
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_fixedNormalRepresentation_of_compactSpace`:
   the equivariant tubular neighbourhood theorem for a smooth action of a compact Lie group.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press, 1972,
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press, 1972,
   Chapter VI, §2 (equivariant tubular neighbourhoods by the exponential map of an invariant
   metric).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Homework 21, exercise 2 (fixed points of a group of symplectic isometries).
 -/
 
@@ -88,15 +92,16 @@ variable {E V P H G M N : Type*}
   [IsContMDiffRiemannianBundle J ∞ V (fun y : N ↦ TangentSpace J y)]
   {K : Type*} [Group K] [MulAction K N] [ContMDiffConstSMul J ∞ K N]
 
-/-- **Equivariant tubular neighbourhood of a submanifold of fixed points.** Let a group `K` act on
-a Riemannian manifold `N` by smooth maps preserving the metric, and let `f` be a smooth embedding
-of a submanifold of fixed points. Then there are a positive smooth radius `r` on `M` and a partial
-diffeomorphism `Φ`, equal to the normal exponential, from the open disc bundle
-`{ν | ‖ν‖ < r}` of the normal bundle, for the metric induced by orthogonal representatives, onto
-an open subset of any prescribed open neighbourhood `O` of `f(M)`. Its source and target are
-invariant under `K`, acting on the normal bundle by the isotropy representation `ρ`, and `Φ`
-intertwines the two actions: `Φ (k • ν) = k • Φ ν`, and `Φ⁻¹ (k • y) = k • Φ⁻¹ y` on the target.
-Nonemptiness of `M` is used only to define the inverse away from the target. -/
+/-- *Equivariant tubular neighbourhood of a submanifold of fixed points.* Let a group {lean}`K` act
+on a Riemannian manifold {lean}`N` by smooth maps preserving the metric, and let {lean}`f` be a
+smooth embedding of a submanifold of fixed points. Then there are a positive smooth radius $`r` on
+{lean}`M` and a partial diffeomorphism $`\Phi`, equal to the normal exponential, from the open disc
+bundle $`\{\nu \mid \|\nu\| < r\}` of the normal bundle, for the metric induced by orthogonal
+representatives, onto an open subset of any prescribed open neighbourhood {lean}`O` of $`f(M)`. Its
+source and target are invariant under {lean}`K`, acting on the normal bundle by the isotropy
+representation $`\rho`, and $`\Phi` intertwines the two actions:
+$`\Phi (k \cdot \nu) = k \cdot \Phi \nu`, and $`\Phi^{-1} (k \cdot y) = k \cdot \Phi^{-1} y` on the
+target. Nonemptiness of {lean}`M` is used only to define the inverse away from the target. -/
 theorem exists_partialDiffeomorph_normalExp_fixedNormalRepresentation [Nonempty M]
     (f : SmoothEmbedding I J ∞ M N) (hf : ∀ (k : K) (x : M), k • f x = f x)
     (hK : ∀ (k : K) (y : N) (u w : TangentSpace J y),
@@ -161,15 +166,16 @@ variable {E V P H G M N : Type*}
   [MulAction K N] [ContMDiffSMul IK J ∞ K N]
 
 variable (IK) in
-/-- **Equivariant tubular neighbourhood for a compact group.** Let a compact Lie group `K` act
-smoothly on a second countable manifold `N`, and let `f` be a smooth embedding of a submanifold of
-fixed points. Then a neighbourhood of `f(M)` inside any prescribed open neighbourhood `O` is
-equivariantly diffeomorphic to a neighbourhood of the zero section of the normal bundle, on which
-`K` acts linearly by the isotropy representation `ρ`: there is a partial diffeomorphism `Φ` whose
-source contains the zero section and is `K`-invariant, sending the zero normal vector at `x` to
-`f x`, with `K`-invariant target in `O`, and intertwining `ρ` with the action on `N`, as does its
-inverse. No metric is given: `Φ` is the normal exponential of a `K`-invariant metric obtained by
-averaging. Nonemptiness of `M` is used only to define the inverse away from the target. -/
+/-- *Equivariant tubular neighbourhood for a compact group.* Let a compact Lie group {lean}`K` act
+smoothly on a second countable manifold {lean}`N`, and let {lean}`f` be a smooth embedding of a
+submanifold of fixed points. Then a neighbourhood of $`f(M)` inside any prescribed open
+neighbourhood {lean}`O` is equivariantly diffeomorphic to a neighbourhood of the zero section of the
+normal bundle, on which {lean}`K` acts linearly by the isotropy representation $`\rho`: there is a
+partial diffeomorphism $`\Phi` whose source contains the zero section and is {lean}`K`-invariant,
+sending the zero normal vector at $`x` to $`f(x)`, with {lean}`K`-invariant target in {lean}`O`, and
+intertwining $`\rho` with the action on {lean}`N`, as does its inverse. No metric is given: $`\Phi`
+is the normal exponential of a {lean}`K`-invariant metric obtained by averaging. Nonemptiness of
+{lean}`M` is used only to define the inverse away from the target. -/
 theorem exists_partialDiffeomorph_fixedNormalRepresentation_of_compactSpace [Nonempty M]
     (f : SmoothEmbedding I J ∞ M N) (hf : ∀ (k : K) (x : M), k • f x = f x)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)

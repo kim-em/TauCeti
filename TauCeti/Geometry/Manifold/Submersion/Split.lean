@@ -13,37 +13,40 @@ import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Logic.Function.Const
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split differentials and submersion normal forms
 
-`TauCeti.IsDiffSubmersionAt` means that the manifold derivative has a continuous linear right
-inverse. It is meaningful for arbitrary models with corners, without a smoothness hypothesis.
+{forward}`TauCeti.IsDiffSubmersionAt` means that the manifold derivative has a continuous linear
+right inverse. It is meaningful for arbitrary models with corners, without a smoothness hypothesis.
 Over a complete scalar field, for a finite-dimensional target it is equivalent to surjectivity,
-hence to being a regular point. Precomposing with a `C^n` submersion (`n ≠ 0`) with boundaryless
+hence to being a regular point. Precomposing with a $`C^n` submersion ($`n \ne 0`) with boundaryless
 source preserves and reflects regular points
-(`Manifold.IsSubmersionAt.isRegularPoint_comp_iff`), and precomposing with a surjective one
-preserves and reflects regular values (`Manifold.IsSubmersion.isRegularValue_comp_iff`).
+({forward}`Manifold.IsSubmersionAt.isRegularPoint_comp_iff`), and precomposing with a surjective one
+preserves and reflects regular values ({forward}`Manifold.IsSubmersion.isRegularValue_comp_iff`).
 
 For maps between finite-dimensional real or complex manifolds with boundaryless source, a split
 differential and smoothness on a neighbourhood give Mathlib's submersion normal form. The complement
-can be chosen uniformly as `Fin (dim E - dim F) → 𝕜`, even when the source is empty. Consequently
-a smooth map is a submersion exactly when its differentials split, a composite of submersions is a
-submersion (`Manifold.IsSubmersion.comp`), and a smooth map whose composite with a smooth surjection
-is a submersion is itself one; in particular, a submersion precomposed with a diffeomorphism is a
-submersion. No separation or countability
-hypothesis on either manifold is needed. These comparisons allow constructions using submersion
-charts to be applied to maps specified by their differentials. In particular, a map between
-finite-dimensional normed spaces that is `C¹` with surjective Fréchet derivative at a point has the
-normal form there.
+can be chosen uniformly as $`\operatorname{Fin}(\dim E - \dim F) \to \Bbbk`, even when the source is
+empty. Consequently a smooth map is a submersion exactly when its differentials split, a composite
+of submersions is a submersion ({forward}`Manifold.IsSubmersion.comp`), and a smooth map whose
+composite with a smooth surjection is a submersion is itself one; in particular, a submersion
+precomposed with a diffeomorphism is a submersion. No separation or countability hypothesis on
+either manifold is needed. These comparisons allow constructions using submersion charts to be
+applied to maps specified by their differentials. In particular, a map between finite-dimensional
+normed spaces that is $`C^1` with surjective Fréchet derivative at a point has the normal form
+there.
 
-The normal-form construction uses `ContinuousLinearMap.implicitCoordEquiv` to identify the source
-model with the target model times the derivative kernel, then applies the manifold inverse function
-theorem to the map consisting of the target coordinates and the kernel projection.
+The normal-form construction uses {name}`ContinuousLinearMap.implicitCoordEquiv` to identify the
+source model with the target model times the derivative kernel, then applies the manifold inverse
+function theorem to the map consisting of the target coordinates and the kernel projection.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Theorem 4.12 (the rank theorem for submersions).
 -/
 
@@ -83,7 +86,7 @@ theorem IsDiffSubmersionAt.congr_of_eventuallyEq (hf : IsDiffSubmersionAt I J f 
 
 /-- Composites of maps with split-surjective differentials again have split-surjective
 differentials. No differentiability is assumed: where a map is not differentiable its manifold
-derivative is `0`, which forces the relevant tangent space to be trivial. -/
+derivative is $`0`, which forces the relevant tangent space to be trivial. -/
 theorem IsDiffSubmersionAt.comp {g : N → M'}
     (hg : IsDiffSubmersionAt J K g (f x)) (hf : IsDiffSubmersionAt I J f x) :
     IsDiffSubmersionAt I K (g ∘ f) x := by
@@ -117,9 +120,9 @@ section Submersion
 
 variable {n : ℕ∞ω}
 
-/-- **Regularity descends along a submersion.** Precomposing with a `C^n` submersion at `x`
-(`n ≠ 0`, boundaryless source) preserves and reflects regularity at `x`. Where `g` is not
-differentiable at `f x`, neither is `g ∘ f`, and both derivatives vanish. -/
+/-- *Regularity descends along a submersion.* Precomposing with a $`C^n` submersion at {lean}`x`
+($`n \ne 0`, boundaryless source) preserves and reflects regularity at {lean}`x`. Where {lean}`g` is
+not differentiable at {lean}`f x`, neither is $`g \circ f`, and both derivatives vanish. -/
 theorem _root_.Manifold.IsSubmersionAt.isRegularPoint_comp_iff [I.Boundaryless] {g : N → M'}
     (hf : IsSubmersionAt I J n f x) (hn : n ≠ 0) :
     IsRegularPoint I K (g ∘ f) x ↔ IsRegularPoint J K g (f x) := by
@@ -132,8 +135,8 @@ theorem _root_.Manifold.IsSubmersionAt.isRegularPoint_comp_iff [I.Boundaryless] 
     simp [isRegularPoint_iff, mfderiv_zero_of_not_mdifferentiableAt hg,
       mfderiv_zero_of_not_mdifferentiableAt hcomp, Function.Surjective]
 
-/-- **Regular values descend along a surjective submersion.** Precomposing with a surjective `C^n`
-submersion (`n ≠ 0`, boundaryless source) preserves and reflects regular values. -/
+/-- *Regular values descend along a surjective submersion.* Precomposing with a surjective $`C^n`
+submersion ($`n \ne 0`, boundaryless source) preserves and reflects regular values. -/
 theorem _root_.Manifold.IsSubmersion.isRegularValue_comp_iff [I.Boundaryless] {g : N → M'}
     {y : M'} (hf : IsSubmersion I J n f) (hsurj : Surjective f) (hn : n ≠ 0) :
     IsRegularValue I K (g ∘ f) y ↔ IsRegularValue J K g y := by
@@ -159,8 +162,8 @@ variable {𝕜 E F G H M N : Type*} [RCLike 𝕜]
   {f : M → N} {x : M}
 
 omit [I.Boundaryless] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] in
-/-- The coordinate map `y ↦ L.symm (c (f y), P (e y))` built from the implicit coordinates of a
-split surjective derivative has the identity as derivative at the base point. -/
+/-- The coordinate map $`y \mapsto L^{-1}(c(f(y)), P(e(y)))` built from the implicit coordinates of
+a split surjective derivative has the identity as derivative at the base point. -/
 private theorem mfderiv_implicitCoord_symm_eq_id [CompleteSpace E] [CompleteSpace F]
     (hf : ContMDiffAt I J n f x) (hn : 1 ≤ n)
     (D : E →L[𝕜] F) (hDf : mfderiv I J f x = D) (hD : D.range = ⊤)
@@ -199,8 +202,8 @@ private theorem mfderiv_implicitCoord_symm_eq_id [CompleteSpace E] [CompleteSpac
   exact L.symm_apply_apply v
 
 omit [I.Boundaryless] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] in
-/-- The coordinate map `y ↦ L.symm (c (f y), P (e y))` from the implicit coordinates of a split
-derivative is smooth on any set where `f` is smooth and both charts are defined. -/
+/-- The coordinate map $`y \mapsto L^{-1}(c(f(y)), P(e(y)))` from the implicit coordinates of a
+split derivative is smooth on any set where {lean}`f` is smooth and both charts are defined. -/
 private theorem contMDiffOn_implicitCoord_symm [CompleteSpace E] [CompleteSpace F] {U W : Set M}
     (hfU : ContMDiffOn I J n f U)
     (D : E →L[𝕜] F) (hD : D.range = ⊤) (hker : D.ker.ClosedComplemented)
@@ -212,11 +215,12 @@ private theorem contMDiffOn_implicitCoord_symm [CompleteSpace E] [CompleteSpace 
       ((Classical.choose hker).contMDiff.comp_contMDiffOn
         (contMDiffOn_extChartAt.mono hWe))
 
-/-- Around a regular point `x`, a map smooth on an open neighbourhood admits a chart `φ` in the
-maximal atlas of `M` sending `φ.source` into `(chartAt G (f x)).source` in which `f` reads against
-the preferred target chart `chartAt G (f x)` as the first projection `(L ·).1` with standard
-complement `Fin (dim E - dim F) → 𝕜`. The source model is boundaryless; neither manifold needs to
-be Hausdorff or second-countable. -/
+/-- Around a regular point {lean}`x`, a map smooth on an open neighbourhood admits a chart
+$`\varphi` in the maximal atlas of {lean}`M` sending the source of $`\varphi` into
+{lean}`(chartAt G (f x)).source` in which {lean}`f` reads against the preferred target chart
+{lean}`chartAt G (f x)` as the first projection $`\operatorname{pr}_1 \circ L` with standard
+complement $`\operatorname{Fin}(\dim E - \dim F) \to \Bbbk`. The source model is boundaryless;
+neither manifold needs to be Hausdorff or second-countable. -/
 theorem _root_.ContMDiffOn.exists_domChart_mem_maximalAtlas_of_surjective_mfderiv {U : Set M}
     (hfU : ContMDiffOn I J n f U) (hU : IsOpen U) (hxU : x ∈ U) (hn : 1 ≤ n)
     (hs : Surjective (mfderiv I J f x)) :
@@ -276,7 +280,7 @@ theorem _root_.ContMDiffOn.exists_domChart_mem_maximalAtlas_of_surjective_mfderi
   simpa [g, c, extChartAt] using hvL
 
 /-- A map smooth on an open neighbourhood of a regular point has the submersion normal form,
-with the standard vector space of dimension `dim E - dim F` as complement. The source model is
+with the standard vector space of dimension $`\dim E - \dim F` as complement. The source model is
 boundaryless; neither manifold needs to be Hausdorff or second-countable. -/
 theorem _root_.ContMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv {U : Set M}
     (hfU : ContMDiffOn I J n f U) (hU : IsOpen U) (hxU : x ∈ U) (hn : 1 ≤ n)
@@ -307,10 +311,11 @@ theorem _root_.ContMDiff.isSubmersionOfComplement_of_surjective_mfderiv
   exact fun x ↦ hf.contMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv
     isOpen_univ (mem_univ x) hn (hs x)
 
-/-- Around every point `x`, a `C^n` submersion (`1 ≤ n`) between finite-dimensional real or
-complex manifolds with boundaryless source admits a chart `φ` in the maximal atlas of `M` sending
-`φ.source` into `(chartAt G (f x)).source` in which `f` reads against `extChartAt J (f x)` as the
-first projection `(L ·).1` with complement `Fin (dim E - dim F) → 𝕜`. -/
+/-- Around every point {lean}`x`, a $`C^n` submersion ($`1 \le n`) between finite-dimensional real
+or complex manifolds with boundaryless source admits a chart $`\varphi` in the maximal atlas of
+{lean}`M` sending the source of $`\varphi` into {lean}`(chartAt G (f x)).source` in which {lean}`f`
+reads against {lean}`extChartAt J (f x)` as the first projection $`\operatorname{pr}_1 \circ L` with
+complement $`\operatorname{Fin}(\dim E - \dim F) \to \Bbbk`. -/
 theorem _root_.Manifold.IsSubmersion.exists_domChart_mem_maximalAtlas_chartAt
     (hf : IsSubmersion I J n f) (hn : 1 ≤ n) (x : M) :
     ∃ (φ : OpenPartialHomeomorph M H)
@@ -334,9 +339,9 @@ theorem submersion_iff_split_mfderiv (hf : ContMDiff I J n f) (hn : 1 ≤ n) :
   exact (hf.isSubmersionOfComplement_of_surjective_mfderiv hn
     (fun x ↦ (isRegularPoint_iff.mp (isDiffSubmersionAt_iff_isRegularPoint.mp (h x))))).isSubmersion
 
-/-- A smooth map `f` is a submersion when its composite `f ∘ π` with a smooth surjection `π` is
-one: by the chain rule, every differential of `f` is then surjective. The source of `π` may be
-modelled on any space. -/
+/-- A smooth map {lean}`f` is a submersion when its composite $`f \circ \pi` with a smooth
+surjection {lean}`π` is one: by the chain rule, every differential of {lean}`f` is then surjective.
+The source of {lean}`π` may be modelled on any space. -/
 theorem _root_.Manifold.IsSubmersion.of_comp {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] {π : M' → M} (hfπ : IsSubmersion I' J n (f ∘ π))
@@ -376,7 +381,7 @@ theorem _root_.Manifold.IsSubmersion.diffeomorph_comp {E' H' M' : Type*} [Normed
   exact (Φ.mfderivToContinuousLinearEquiv hn0 _).surjective.comp (hf.surjective_mfderiv hn0 x)
 
 omit [FiniteDimensional 𝕜 F] in
-/-- **A local diffeomorphism is a submersion.** A `C^n` local diffeomorphism (`1 ≤ n`) from a
+/-- *A local diffeomorphism is a submersion.* A $`C^n` local diffeomorphism ($`1 \le n`) from a
 finite-dimensional manifold with boundaryless model is a submersion: each of its differentials is
 a linear isomorphism. The two manifolds may have different models. -/
 theorem _root_.IsLocalDiffeomorph.isSubmersion (hf : IsLocalDiffeomorph I J n f) (hn : 1 ≤ n) :
@@ -392,8 +397,8 @@ theorem _root_.IsLocalDiffeomorph.isSubmersion (hf : IsLocalDiffeomorph I J n f)
   exact (hf.mfderivToContinuousLinearEquiv hn0 y).surjective
 
 omit [FiniteDimensional 𝕜 F] [IsManifold J n N] in
-/-- A composite of `C^n` submersions (`1 ≤ n`) is a submersion: each differential of the composite
-is the composite of two split-surjective differentials. The source and final target are
+/-- A composite of $`C^n` submersions ($`1 \le n`) is a submersion: each differential of the
+composite is the composite of two split-surjective differentials. The source and final target are
 finite-dimensional and the source is boundaryless; the intermediate model may be any space. -/
 theorem _root_.Manifold.IsSubmersion.comp {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] [FiniteDimensional 𝕜 E'] [TopologicalSpace H']
@@ -414,9 +419,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n : ℕ∞ω} {f : E → F} {x : E}
 
-/-- A map between finite-dimensional real or complex normed spaces that is `C^n`, `1 ≤ n`, on an
-open neighbourhood of `x` and has surjective derivative at `x` has the submersion normal form at
-`x`. The target is finite-dimensional as a quotient of the source. -/
+/-- A map between finite-dimensional real or complex normed spaces that is $`C^n`, $`1 \le n`, on an
+open neighbourhood of {lean}`x` and has surjective derivative at {lean}`x` has the submersion normal
+form at {lean}`x`. The target is finite-dimensional as a quotient of the source. -/
 theorem _root_.ContDiffOn.isSubmersionAt_of_surjective_fderiv {U : Set E}
     (hf : ContDiffOn 𝕜 n f U) (hU : IsOpen U) (hxU : x ∈ U) (hn : 1 ≤ n)
     (hs : Surjective (fderiv 𝕜 f x)) : IsSubmersionAt 𝓘(𝕜, E) 𝓘(𝕜, F) n f x := by
@@ -425,8 +430,8 @@ theorem _root_.ContDiffOn.isSubmersionAt_of_surjective_fderiv {U : Set E}
     (contMDiffOn_iff_contDiffOn.2 hf) hU hxU hn
     (isRegularPoint_iff.1 (isRegularPoint_iff_surjective_fderiv.2 hs))).isSubmersionAt
 
-/-- A map between finite-dimensional real or complex normed spaces that is `C¹` at `x` and has
-surjective derivative at `x` is a `C¹` submersion at `x`. -/
+/-- A map between finite-dimensional real or complex normed spaces that is $`C^1` at {lean}`x` and
+has surjective derivative at {lean}`x` is a $`C^1` submersion at {lean}`x`. -/
 theorem _root_.ContDiffAt.isSubmersionAt_of_surjective_fderiv (hf : ContDiffAt 𝕜 1 f x)
     (hs : Surjective (fderiv 𝕜 f x)) : IsSubmersionAt 𝓘(𝕜, E) 𝓘(𝕜, F) 1 f x := by
   obtain ⟨u, hu, hfu⟩ := hf.contDiffOn le_rfl (by simp)
@@ -434,7 +439,7 @@ theorem _root_.ContDiffAt.isSubmersionAt_of_surjective_fderiv (hf : ContDiffAt �
   exact (hfu.mono hUu).isSubmersionAt_of_surjective_fderiv hU hxU le_rfl hs
 
 /-- A surjective continuous linear map from a finite-dimensional real or complex normed space is a
-`C^n` submersion for every `1 ≤ n`. -/
+$`C^n` submersion for every $`1 \le n`. -/
 theorem _root_.ContinuousLinearMap.isSubmersion_of_surjective {L : E →L[𝕜] F}
     (hL : Function.Surjective L) (hn : 1 ≤ n) : IsSubmersion 𝓘(𝕜, E) 𝓘(𝕜, F) n L := by
   have : FiniteDimensional 𝕜 F := Module.Finite.of_surjective (L : E →ₗ[𝕜] F) hL

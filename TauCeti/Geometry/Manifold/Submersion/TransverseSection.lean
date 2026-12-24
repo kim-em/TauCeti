@@ -9,36 +9,40 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Slice
 import TauCeti.LinearAlgebra.Submodule.CommonComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local sections of one map transverse to another
 
-Let `s t : X → M` be maps between finite-dimensional manifolds, `X` boundaryless, which are `C^n`
-(`1 ≤ n`) near a point `p` and whose differentials are both surjective at `p`. Then `s` has a `C^n`
-local section `β` through `p`, defined on an open neighbourhood `U` of `s p`, along which `t` is an
-injective `C^n` local diffeomorphism on `U`
-(`TauCeti.exists_contMDiffOn_section_isLocalDiffeomorphOn_comp`).
+Let $`s t : X \to M` be maps between finite-dimensional manifolds, $`X` boundaryless, which are
+$`C^n` ($`1 \le n`) near a point $`p` and whose differentials are both surjective at $`p`. Then $`s`
+has a $`C^n` local section $`\beta` through $`p`, defined on an open neighbourhood $`U` of $`s(p)`,
+along which $`t` is an injective $`C^n` local diffeomorphism on $`U`
+({forward}`TauCeti.exists_contMDiffOn_section_isLocalDiffeomorphOn_comp`).
 
-The kernels `ker ds_p` and `ker dt_p` have the same dimension `dim X - dim M`, so they have a common
-complement `W` in `T_p X`, the range of an injective `L : E → T_p X`
-(`LinearMap.exists_injective_comp_of_surjective`). The affine slice through `p` in the direction
-`W`, read in the chart at `p`, is a `C^n` map `ψ` from the model space of `M` to `X` whose
-differential at `0` is `L`. Since `W` meets both kernels
-trivially, `s ∘ ψ` and `t ∘ ψ` have injective differentials at `0` between spaces of equal
-dimension, so by the inverse function theorem they are local diffeomorphisms there. The section is
-`β = ψ ∘ (s ∘ ψ)⁻¹`, and `t ∘ β = (t ∘ ψ) ∘ (s ∘ ψ)⁻¹`.
+The kernels $`\ker ds_p` and $`\ker dt_p` have the same dimension $`\dim X - \dim M`, so they have a
+common complement $`W` in $`T_p X`, the range of an injective $`L : E \to T_p X`
+({name}`LinearMap.exists_injective_comp_of_surjective`). The affine slice through $`p` in the
+direction $`W`, read in the chart at $`p`, is a $`C^n` map $`\psi` from the model space of $`M` to
+$`X` whose differential at $`0` is $`L`. Since $`W` meets both kernels trivially, $`s \circ \psi`
+and $`t \circ \psi` have injective differentials at $`0` between spaces of equal dimension, so by
+the inverse function theorem they are local diffeomorphisms there. The section is
+$`\beta = \psi \circ (s \circ \psi)^{-1}`, and
+$`t \circ \beta = (t \circ \psi) \circ (s \circ \psi)^{-1}`.
 
 Applied to the source and target maps of a Lie groupoid, this produces a local bisection through
 every arrow.
 
 ## Main results
 
-* `TauCeti.exists_contMDiffOn_section_isLocalDiffeomorphOn_comp`: a `C^n` local section of `s`
-  through `p` along which `t` is an injective local diffeomorphism.
+* {forward}`TauCeti.exists_contMDiffOn_section_isLocalDiffeomorphOn_comp`: a $`C^n` local section of
+  $`s` through $`p` along which $`t` is an injective local diffeomorphism.
 
 ## References
 
-* K. C. H. Mackenzie, *General Theory of Lie Groupoids and Lie Algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General Theory of Lie Groupoids and Lie Algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), Section 1.4.
 -/
 
@@ -59,11 +63,11 @@ variable {𝕂 : Type*} [RCLike 𝕂] {E H F G : Type*}
 
 variable [FiniteDimensional 𝕂 F]
 
-/-- **Local sections transverse to a second map.** Let `s t : X → M` be `C^n` (`1 ≤ n`) on an open
-neighbourhood `V` of `p`, where `X` is a boundaryless finite-dimensional manifold, with
-differentials surjective at `p`. Then there is a `C^n` local section `β` of `s` through `p`,
-defined on an open neighbourhood `U` of `s p`, along which `t` is an injective `C^n` local
-diffeomorphism on `U`. -/
+/-- *Local sections transverse to a second map.* Let $`s t : X \to M` be $`C^n` ($`1 \le n`) on an
+open neighbourhood {lean}`V` of {lean}`p`, where {lean}`X` is a boundaryless finite-dimensional
+manifold, with differentials surjective at {lean}`p`. Then there is a $`C^n` local section $`\beta`
+of {lean}`s` through {lean}`p`, defined on an open neighbourhood $`U` of {lean}`s p`, along which
+{lean}`t` is an injective $`C^n` local diffeomorphism on $`U`. -/
 theorem exists_contMDiffOn_section_isLocalDiffeomorphOn_comp {s t : X → M} {V : Set X}
     (hn : 1 ≤ n) (hV : IsOpen V) (hs : ContMDiffOn J I n s V) (ht : ContMDiffOn J I n t V)
     {p : X} (hpV : p ∈ V) (hsp : Surjective (mfderiv J I s p))

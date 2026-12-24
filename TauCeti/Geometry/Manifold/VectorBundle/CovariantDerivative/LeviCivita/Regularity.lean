@@ -12,81 +12,85 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFr
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
 public import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the Levi-Civita connection
 
-On a `C^m` manifold carrying a `C^k` Riemannian metric, Mathlib's Levi-Civita connection
-`CovariantDerivative.leviCivitaConnection` is `C^n` once `n + 2 ≤ m` and `n + 1 ≤ k`: it sends a
-`C^(n+1)` section of the tangent bundle to a `C^n` section of `Hom(TM, TM)`. This file proves
-that, in the class form `ContMDiffCovariantDerivative` which Mathlib's covariant-derivative API
-consumes — a class which already carries that one-derivative loss, asking a `C^(n+1)` section to
-produce a `C^n` one — together with the set-local form on an arbitrary open set. Taking
-`n = m = k = ∞` the loss is invisible and **the Levi-Civita connection of a `C^∞` metric on a
-`C^∞` manifold is `C^∞`**, which is the instance
-`CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`.
+On a $`C^m` manifold carrying a $`C^k` Riemannian metric, Mathlib's Levi-Civita connection
+{name}`CovariantDerivative.leviCivitaConnection` is $`C^n` once $`n + 2 \le m` and $`n + 1 \le k`:
+it sends a $`C^{n+1}` section of the tangent bundle to a $`C^n` section of `Hom(TM, TM)`. This file
+proves that, in the class form `ContMDiffCovariantDerivative` which Mathlib's covariant-derivative
+API consumes — a class which already carries that one-derivative loss, asking a $`C^{n+1}` section
+to produce a $`C^n` one — together with the set-local form on an arbitrary open set. Taking
+$`n = m = k = \infty` the loss is invisible and *the Levi-Civita connection of a $`C^{\infty}`
+metric on a $`C^{\infty}` manifold is $`C^{\infty}`*, which is the instance
+{forward}`CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`.
 
 The proof follows the Koszul formula `2 ⟪∇_X Y, Z⟫ = koszul I X Y Z`. The right-hand side is built
 from derivatives of pointwise inner products and from Lie brackets, so it loses exactly one degree
-of smoothness; that is where `n + 1 ≤ k` comes from, and the extra degree in `n + 2 ≤ m` is the
-one Mathlib's Lie-bracket regularity asks of the manifold. Concretely:
+of smoothness; that is where $`n + 1 \le k` comes from, and the extra degree in $`n + 2 \le m` is
+the one Mathlib's Lie-bracket regularity asks of the manifold. Concretely:
 
-* `TauCeti.Manifold.contMDiffOn_koszul` reads the Koszul expression as a sum of directional
-  derivatives of inner products (`ContMDiffOn.contMDiffOn_mvfderiv_apply`) and of inner products
-  with Lie brackets (`ContMDiffWithinAt.mlieBracketWithin_vectorField`);
-* the fibrewise Riesz dual of `Riemannian.Tensor.contMDiffAt_rieszDual` turns smoothness of the
-  numbers `⟪∇_{e_j} σ, e_k⟫` into smoothness of the vector fields `∇_{e_j} σ`, for `e` the
+* {forward}`TauCeti.Manifold.contMDiffOn_koszul` reads the Koszul expression as a sum of directional
+  derivatives of inner products ({name}`ContMDiffOn.contMDiffOn_mvfderiv_apply`) and of inner
+  products with Lie brackets ({name}`ContMDiffWithinAt.mlieBracketWithin_vectorField`);
+* the fibrewise Riesz dual of {name}`Riemannian.Tensor.contMDiffAt_rieszDual` turns smoothness of
+  the numbers `⟪∇_{e_j} σ, e_k⟫` into smoothness of the vector fields `∇_{e_j} σ`, for $`e` the
   chart-local frame;
-* `TauCeti.Manifold.contMDiffOn_hom_of_localFrame` assembles those directions into the hom-bundle
-  section `∇σ` demanded by `ContMDiffCovariantDerivativeOn`.
+* {name}`TauCeti.Manifold.contMDiffOn_hom_of_localFrame` assembles those directions into the
+  hom-bundle section $`\nabla\sigma` demanded by {name}`ContMDiffCovariantDerivativeOn`.
 
 With the class available, the local Christoffel data of
-`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame` becomes unconditional for
-the Levi-Civita connection: its scalar Christoffel symbols and its model-space Christoffel map are
-`C^n` on the base set of every trivialization in the atlas.
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame` becomes
+unconditional for the Levi-Civita connection: its scalar Christoffel symbols and its model-space
+Christoffel map are $`C^n` on the base set of every trivialization in the atlas.
 
-The ambient orders `m` and `k` are carried as instance arguments and compared to the conclusion by
-the hypotheses `n + 2 ≤ m` and `n + 1 ≤ k`, rather than being spelled `n + 2` and `n + 1`
-outright, so that the `C^∞` case remains an instantiation: Mathlib's instance search derives
-`IsManifold I m M` from `IsManifold I ∞ M` for `m = ∞`, but not `IsManifold I (n + 2) M` for a
-variable `n`. The low-order hypotheses `[IsManifold I 2 M]` and
-`[IsContMDiffRiemannianBundle I 1 E _]`, which `CovariantDerivative.leviCivitaConnection` needs
-merely to be written down, are carried for the same reason.
+The ambient orders $`m` and $`k` are carried as instance arguments and compared to the conclusion by
+the hypotheses $`n + 2 \le m` and $`n + 1 \le k`, rather than being spelled $`n + 2` and $`n + 1`
+outright, so that the $`C^{\infty}` case remains an instantiation: Mathlib's instance search derives
+`IsManifold I m M` from `IsManifold I ∞ M` for $`m = \infty`, but not `IsManifold I (n + 2) M` for a
+variable $`n`. The low-order hypotheses `[IsManifold I 2 M]` and
+`[IsContMDiffRiemannianBundle I 1 E _]`, which {name}`CovariantDerivative.leviCivitaConnection`
+needs merely to be written down, are carried for the same reason.
 
 ## Main results
 
-* `TauCeti.Manifold.contMDiffOn_koszulBilinear_family`: the same, jointly in the parameter and
-  the point, for a family of bilinear pairings parametrized by a manifold.
-* `TauCeti.Manifold.contMDiffOn_koszulBilinear`: the Koszul expression of a `C^(n+1)` bilinear
-  pairing and three `C^(n+1)` vector fields is `C^n`, without symmetry or nondegeneracy.
-* `TauCeti.Manifold.contMDiffOn_koszul`: the Koszul expression of three `C^(n+1)` sections is
-  `C^n`.
-* `CovariantDerivative.contMDiffOn_leviCivitaConnection` and
-  `CovariantDerivative.contMDiffOn_leviCivitaConnection_apply`: on an open set, the Levi-Civita
-  connection carries a `C^(n+1)` section to a `C^n` section of `Hom(TM, TM)`, and evaluating along
-  a `C^n` vector field gives a `C^n` vector field.
-* `CovariantDerivative.contMDiffCovariantDerivativeOn_leviCivitaConnection` and the instance
-  `CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`: **the Levi-Civita
-  connection is of class `C^n`**, and in particular `C^∞` for a `C^∞` metric.
-* `CovariantDerivative.contMDiffOn_christoffelSymbol_leviCivitaConnection` and
-  `CovariantDerivative.contMDiffOn_christoffelMap_leviCivitaConnection`: its Christoffel symbols and
-  its model-space Christoffel map are `C^n` on a trivialization base set.
-* `TauCeti.Manifold.contMDiffOn_alongCurveWithin_leviCivitaConnection` and
-  `TauCeti.Manifold.differentiableWithinAt_sectionCoord_alongCurveWithin_leviCivitaConnection`:
-  along a curve, the Levi-Civita derivative of a section with a `C^(n + 1)` tangent-bundle lift
-  has a `C^n` lift on a `C^(n + 2)` manifold with a `C^(n + 1)` metric. For `n = 1`, this gives
-  differentiable coordinate readings on a `C³` manifold with a `C²` metric.
-* `TauCeti.Manifold.contMDiffWithinAt_alongCurveWithin_leviCivitaConnection` and
-  `TauCeti.Manifold.contMDiffAt_alongCurve_leviCivitaConnection`: the pointwise forms, with one
-  derivative lost from the section lift at a single parameter.
-* `TauCeti.Manifold.contMDiffWithinAt_accelerationWithin_leviCivitaConnection` and
-  `TauCeti.Manifold.contMDiffAt_acceleration_leviCivitaConnection`: the acceleration of a
-  `C^(n+2)` curve has a `C^n` tangent-bundle lift at a parameter, within a set or unrestricted.
+* {forward}`TauCeti.Manifold.contMDiffOn_koszulBilinear_family`: the same, jointly in the parameter
+  and the point, for a family of bilinear pairings parametrized by a manifold.
+* {forward}`TauCeti.Manifold.contMDiffOn_koszulBilinear`: the Koszul expression of a $`C^{n+1}`
+  bilinear pairing and three $`C^{n+1}` vector fields is $`C^n`, without symmetry or nondegeneracy.
+* {forward}`TauCeti.Manifold.contMDiffOn_koszul`: the Koszul expression of three $`C^{n+1}` sections
+  is $`C^n`.
+* {forward}`CovariantDerivative.contMDiffOn_leviCivitaConnection` and
+  {forward}`CovariantDerivative.contMDiffOn_leviCivitaConnection_apply`: on an open set, the
+  Levi-Civita connection carries a $`C^{n+1}` section to a $`C^n` section of `Hom(TM, TM)`, and
+  evaluating along a $`C^n` vector field gives a $`C^n` vector field.
+* {forward}`CovariantDerivative.contMDiffCovariantDerivativeOn_leviCivitaConnection` and the
+  instance {forward}`CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`: *the
+  Levi-Civita connection is of class $`C^n`*, and in particular $`C^{\infty}` for a $`C^{\infty}`
+  metric.
+* {forward}`CovariantDerivative.contMDiffOn_christoffelSymbol_leviCivitaConnection` and
+  {forward}`CovariantDerivative.contMDiffOn_christoffelMap_leviCivitaConnection`: its Christoffel
+  symbols and its model-space Christoffel map are $`C^n` on a trivialization base set.
+* {forward}`TauCeti.Manifold.contMDiffOn_alongCurveWithin_leviCivitaConnection` and
+  {forward}`TauCeti.Manifold.differentiableWithinAt_sectionCoord_alongCurveWithin_leviCivitaConnection`:
+  along a curve, the Levi-Civita derivative of a section with a $`C^{n + 1}` tangent-bundle lift has
+  a $`C^n` lift on a $`C^{n + 2}` manifold with a $`C^{n + 1}` metric. For $`n = 1`, this gives
+  differentiable coordinate readings on a $`C^3` manifold with a $`C^2` metric.
+* {forward}`TauCeti.Manifold.contMDiffWithinAt_alongCurveWithin_leviCivitaConnection` and
+  {forward}`TauCeti.Manifold.contMDiffAt_alongCurve_leviCivitaConnection`: the pointwise forms, with
+  one derivative lost from the section lift at a single parameter.
+* {forward}`TauCeti.Manifold.contMDiffWithinAt_accelerationWithin_leviCivitaConnection` and
+  {forward}`TauCeti.Manifold.contMDiffAt_acceleration_leviCivitaConnection`: the acceleration of a
+  $`C^{n+2}` curve has a $`C^n` tangent-bundle lift at a parameter, within a set or unrestricted.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 2, §3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2018, Thm. 5.10.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 2, §3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2018, Thm. 5.10.
 -/
 
 public section
@@ -111,9 +115,10 @@ variable [CompleteSpace E]
   {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
   {P : Type*} [TopologicalSpace P] [ChartedSpace HP P] [IsManifold IP 1 P]
 
-/-- The Koszul expressions of a family of fields of bilinear forms, parametrized by `P` and jointly
-`C^(n+1)` in the parameter and the point, and of three `C^(n+1)` vector fields are jointly `C^n`
-on the product of `P` with an open set. Neither symmetry nor nondegeneracy is needed. -/
+/-- The Koszul expressions of a family of fields of bilinear forms, parametrized by {lean}`P` and
+jointly $`C^{n+1}` in the parameter and the point, and of three $`C^{n+1}` vector fields are jointly
+$`C^n` on the product of {lean}`P` with an open set. Neither symmetry nor nondegeneracy is needed.
+-/
 theorem contMDiffOn_koszulBilinear_family {s : Set M} (hs : IsOpen s) (hm : n + 2 ≤ m)
     {b : P → (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     (hb : ContMDiffOn (IP.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) (n + 1)
@@ -169,8 +174,8 @@ theorem contMDiffOn_koszulBilinear_family {s : Set M} (hs : IsOpen s) (hm : n + 
       |>.sub (hpair le_self_add (hbracket hX hZ) (hY.of_le le_self_add))
       |>.sub (hpair le_self_add (hbracket hY hZ) (hX.of_le le_self_add))
 
-/-- The Koszul expression of a `C^(n+1)` field of bilinear forms and three `C^(n+1)`
-vector fields is `C^n` on an open set. Neither symmetry nor nondegeneracy is needed. -/
+/-- The Koszul expression of a $`C^{n+1}` field of bilinear forms and three $`C^{n+1}`
+vector fields is $`C^n` on an open set. Neither symmetry nor nondegeneracy is needed. -/
 theorem contMDiffOn_koszulBilinear {s : Set M} (hs : IsOpen s) (hm : n + 2 ≤ m)
     {b : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     (hb : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) (n + 1)
@@ -195,7 +200,7 @@ variable
   [IsManifold I 1 M] [IsManifold I m M]
   [IsContMDiffRiemannianBundle I k E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The Koszul expression of three `C^(n+1)` sections is `C^n`.** Both the derivative terms and
+/-- *The Koszul expression of three $`C^{n+1}` sections is $`C^n`.* Both the derivative terms and
 the Lie-bracket terms lose one degree of smoothness, whence the two hypotheses on the smoothness
 of the manifold and of the metric. -/
 theorem contMDiffOn_koszul {s : Set M} (hs : IsOpen s) (hm : n + 2 ≤ m) (hk : n + 1 ≤ k)
@@ -228,9 +233,9 @@ section Finite
 variable {n m k : ℕ∞ω} [IsManifold I m M]
   [IsContMDiffRiemannianBundle I k E (fun x : M ↦ TangentSpace I x)]
 
-/-- The Levi-Civita connection differentiates a `C^(n+1)` vector field along a `C^(n+1)` vector
-field `Z` with one derivative lost, on an open subset `s` of a chart domain. Each direction of the
-connection is the Riesz dual of half the Koszul functional. -/
+/-- The Levi-Civita connection differentiates a $`C^{n+1}` vector field along a $`C^{n+1}` vector
+field {lean}`Z` with one derivative lost, on an open subset {lean}`s` of a chart domain. Each
+direction of the connection is the Riesz dual of half the Koszul functional. -/
 private theorem contMDiffOn_leviCivitaConnection_apply_of_subset_source [IsManifold I (n + 1) M]
     [IsManifold I (n + 1 + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)] {s : Set M} {a : M}
@@ -277,9 +282,9 @@ private theorem contMDiffOn_leviCivitaConnection_apply_of_subset_source [IsManif
     (Φ := fun y ↦ (rieszDual (I := I) y).symm (leviCivitaConnection I M σ y (Z y)))
     fun l ↦ (heval l).contMDiffAt (hs.mem_nhds hy)).contMDiffWithinAt
 
-/-- **The Levi-Civita connection differentiates with one derivative lost.** On an open set `u`, a
-section of the tangent bundle which is `C^(n+1)` on `u` has a covariant derivative which is `C^n`
-on `u` as a section of `Hom(TM, TM)`. -/
+/-- *The Levi-Civita connection differentiates with one derivative lost.* On an open set {lean}`u`,
+a section of the tangent bundle which is $`C^{n+1}` on {lean}`u` has a covariant derivative which is
+$`C^n` on {lean}`u` as a section of `Hom(TM, TM)`. -/
 theorem contMDiffOn_leviCivitaConnection {u : Set M} (hu : IsOpen u) (hm : n + 2 ≤ m)
     (hk : n + 1 ≤ k) {σ : Π x : M, TangentSpace I x}
     (hσ : ContMDiffOn I (I.prod 𝓘(ℝ, E)) (n + 1) (fun y ↦ TotalSpace.mk' E y (σ y)) u) :
@@ -321,8 +326,8 @@ theorem contMDiffOn_leviCivitaConnection {u : Set M} (hu : IsOpen u) (hm : n + 2
     (fun j ↦ by simpa only [← chartLocalFrame_def] using hdir j)
   exact (hhom.contMDiffAt (hsopen.mem_nhds hxs)).contMDiffWithinAt
 
-/-- On an open set `u`, evaluating the Levi-Civita derivative of a `C^(n+1)` vector field along a
-`C^n` vector field produces a `C^n` vector field. -/
+/-- On an open set {lean}`u`, evaluating the Levi-Civita derivative of a $`C^{n+1}` vector field
+along a $`C^n` vector field produces a $`C^n` vector field. -/
 theorem contMDiffOn_leviCivitaConnection_apply {u : Set M} (hu : IsOpen u) (hm : n + 2 ≤ m)
     (hk : n + 1 ≤ k) {X σ : Π x : M, TangentSpace I x}
     (hX : ContMDiffOn I (I.prod 𝓘(ℝ, E)) n (fun y ↦ TotalSpace.mk' E y (X y)) u)
@@ -331,7 +336,7 @@ theorem contMDiffOn_leviCivitaConnection_apply {u : Set M} (hu : IsOpen u) (hm :
       (fun y ↦ TotalSpace.mk' E y (leviCivitaConnection I M σ y (X y))) u :=
   (contMDiffOn_leviCivitaConnection hu hm hk hσ).clm_bundle_apply hX
 
-/-- **The Levi-Civita connection is of class `C^n`**, in the set-local form used to read it in a
+/-- *The Levi-Civita connection is of class $`C^n`*, in the set-local form used to read it in a
 local frame. -/
 theorem contMDiffCovariantDerivativeOn_leviCivitaConnection {u : Set M} (hu : IsOpen u)
     (hm : n + 2 ≤ m) (hk : n + 1 ≤ k) :
@@ -341,7 +346,7 @@ theorem contMDiffCovariantDerivativeOn_leviCivitaConnection {u : Set M} (hu : Is
 variable {ι : Type*} (b : Basis ι ℝ E)
   {e : Trivialization E (TotalSpace.proj : TangentBundle I M → M)} [MemTrivializationAtlas e]
 
-/-- The scalar Christoffel symbols of the Levi-Civita connection in a local frame are `C^n` on
+/-- The scalar Christoffel symbols of the Levi-Civita connection in a local frame are $`C^n` on
 the base set of the trivialization defining the frame. -/
 theorem contMDiffOn_christoffelSymbol_leviCivitaConnection (hm : n + 2 ≤ m) (hk : n + 1 ≤ k)
     (i j l : ι) :
@@ -358,7 +363,7 @@ theorem contMDiffOn_christoffelSymbol_leviCivitaConnection (hm : n + 2 ≤ m) (h
     TangentBundle.contMDiffVectorBundle
   exact contMDiffOn_christoffelSymbol b i j l
 
-/-- The model-space Christoffel map of the Levi-Civita connection is `C^n` on the base set of the
+/-- The model-space Christoffel map of the Levi-Civita connection is $`C^n` on the base set of the
 trivialization defining its coordinates. -/
 theorem contMDiffOn_christoffelMap_leviCivitaConnection [Fintype ι] (hm : n + 2 ≤ m)
     (hk : n + 1 ≤ k) :
@@ -378,7 +383,8 @@ theorem contMDiffOn_christoffelMap_leviCivitaConnection [Fintype ι] (hm : n + 2
 
 end Finite
 
-/-- **The Levi-Civita connection of a `C^∞` metric on a `C^∞` manifold is `C^∞`.** -/
+/-- *The Levi-Civita connection of a $`C^{\infty}` metric on a $`C^{\infty}` manifold is
+$`C^{\infty}`.* -/
 instance instContMDiffCovariantDerivativeLeviCivitaConnection [IsManifold I ∞ M]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] :
     ContMDiffCovariantDerivative (leviCivitaConnection I M) ∞ where
@@ -432,7 +438,7 @@ theorem contMDiffWithinAt_alongCurveWithin_leviCivitaConnection
     (leviCivitaConnection I M) γ V hs ht
     (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t)) hV
 
-/-- Covariant differentiation of a section with a `C^(n + 1)` lift produces a `C^n` lift
+/-- Covariant differentiation of a section with a $`C^{n + 1}` lift produces a $`C^n` lift
 within a set with unique derivatives, including for infinite regularity orders. -/
 theorem contMDiffOn_alongCurveWithin_leviCivitaConnection
     (hm : n + 2 ≤ m) (hk : n + 1 ≤ k) (hs : UniqueDiffOn ℝ s)
@@ -454,7 +460,7 @@ theorem contMDiffAt_alongCurve_leviCivitaConnection
     contMDiffWithinAt_alongCurveWithin_leviCivitaConnection hm hk uniqueDiffOn_univ (mem_univ t)
       hV.contMDiffWithinAt
 
-/-- Unrestricted covariant differentiation of a `C^(n + 1)` section lift has a `C^n` lift. -/
+/-- Unrestricted covariant differentiation of a $`C^{n + 1}` section lift has a $`C^n` lift. -/
 theorem contMDiff_alongCurve_leviCivitaConnection
     (hm : n + 2 ≤ m) (hk : n + 1 ≤ k)
     (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent (n + 1)
@@ -463,8 +469,8 @@ theorem contMDiff_alongCurve_leviCivitaConnection
       (fun r ↦ TotalSpace.mk' E (γ r) (alongCurve (leviCivitaConnection I M) γ V r)) :=
   fun _ ↦ contMDiffAt_alongCurve_leviCivitaConnection hm hk (hV _)
 
-/-- The Levi-Civita acceleration within a set with unique derivatives has a `C^n`
-tangent-bundle lift when the curve is `C^(n+2)` there. -/
+/-- The Levi-Civita acceleration within a set with unique derivatives has a $`C^n`
+tangent-bundle lift when the curve is $`C^{n+2}` there. -/
 theorem contMDiffWithinAt_accelerationWithin_leviCivitaConnection
     (hm : n + 2 ≤ m) (hk : n + 1 ≤ k) (hs : UniqueDiffOn ℝ s) (ht : t ∈ s)
     (hγ : ContMDiffWithinAt 𝓘(ℝ, ℝ) I (n + 2) γ s t) :
@@ -484,8 +490,9 @@ theorem contMDiffWithinAt_accelerationWithin_leviCivitaConnection
     (leviCivitaConnection I M) γ hs ht
     (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t)) hγ
 
-/-- The Levi-Civita acceleration of a curve that is `C^(n+2)` at a parameter has a `C^n`
-tangent-bundle lift there, for a `C^m` manifold and `C^k` metric with `n + 2 ≤ m`, `n + 1 ≤ k`. -/
+/-- The Levi-Civita acceleration of a curve that is $`C^{n+2}` at a parameter has a $`C^n`
+tangent-bundle lift there, for a $`C^m` manifold and $`C^k` metric with $`n + 2 \le m`,
+$`n + 1 \le k`. -/
 theorem contMDiffAt_acceleration_leviCivitaConnection (hm : n + 2 ≤ m) (hk : n + 1 ≤ k)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I (n + 2) γ t) :
     ContMDiffAt 𝓘(ℝ, ℝ) I.tangent n
@@ -494,7 +501,7 @@ theorem contMDiffAt_acceleration_leviCivitaConnection (hm : n + 2 ≤ m) (hk : n
     contMDiffWithinAt_accelerationWithin_leviCivitaConnection hm hk uniqueDiffOn_univ
       (mem_univ t) hγ.contMDiffWithinAt
 
-/-- The covariant derivative of a section with a `C²` lift at a parameter has differentiable
+/-- The covariant derivative of a section with a $`C^2` lift at a parameter has differentiable
 coordinate readings there. Only regularity at that parameter is needed. -/
 theorem differentiableWithinAt_sectionCoord_alongCurveWithin_leviCivitaConnection
     [IsManifold I 3 M] [IsContMDiffRiemannianBundle I 2 E (fun x : M ↦ TangentSpace I x)]
@@ -508,7 +515,7 @@ theorem differentiableWithinAt_sectionCoord_alongCurveWithin_leviCivitaConnectio
       (by norm_num) (by norm_num) hs ht hV).mdifferentiableWithinAt one_ne_zero)
     (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t))
 
-/-- The unrestricted covariant derivative of a section with a `C²` lift has differentiable
+/-- The unrestricted covariant derivative of a section with a $`C^2` lift has differentiable
 coordinate readings at the tested parameter. -/
 theorem differentiableAt_sectionCoord_alongCurve_leviCivitaConnection
     [IsManifold I 3 M] [IsContMDiffRiemannianBundle I 2 E (fun x : M ↦ TangentSpace I x)]

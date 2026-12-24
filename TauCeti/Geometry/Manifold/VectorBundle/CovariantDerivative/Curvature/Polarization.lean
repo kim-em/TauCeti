@@ -9,60 +9,68 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.LinearAlgebra.BilinearForm.KulkarniNomizu
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sectional curvature determines the curvature tensor
 
-For a metric-compatible torsion-free connection on a Riemannian tangent bundle, the
-metric-lowered curvature tensor `Rm(u, v, w, z) = ⟨R(u, v)w, z⟩` is antisymmetric in each pair of
-arguments and satisfies the first Bianchi identity. By the polarization identity
-`LinearMap.six_nsmul_apply_eq_of_cyclic_eq_zero` it is therefore determined by the numerators
-`⟨R(u, v)v, u⟩` of the sectional curvatures, and in fact by their values on linearly independent
-pairs `u, v`, which are the pairs spanning a tangent two-plane
-(`CovariantDerivative.IsMetricCompatible.riemannCurvatureTensor_eq_of_forall_linearIndependent`).
+For a metric-compatible torsion-free connection on a Riemannian tangent bundle, the metric-lowered
+curvature tensor $`\operatorname{Rm}(u, v, w, z) = \langle R(u, v)w, z\rangle` is antisymmetric in
+each pair of arguments and satisfies the first Bianchi identity. By the polarization identity
+{name (scope := "TauCeti.LinearAlgebra.Multilinear.SectionalPolarization")}`LinearMap.six_nsmul_apply_eq_of_cyclic_eq_zero`
+it is therefore determined by the numerators $`\langle R(u, v)v, u\rangle` of the sectional
+curvatures, and in fact by their values on linearly independent pairs $`u, v`, which are the pairs
+spanning a tangent two-plane
+({name}`CovariantDerivative.IsMetricCompatible.riemannCurvatureTensor_eq_of_forall_linearIndependent`).
 
-In particular, the tangent two-planes at a point all have sectional curvature `κ` exactly when
+In particular, the tangent two-planes at a point all have sectional curvature $`\kappa` exactly when
 the curvature tensor there has the constant-curvature form
 
-`R(w, u)v = κ (⟨u, v⟩ w - ⟨w, v⟩ u)`.
+$`R(w, u)v = \kappa (\langle u, v\rangle w - \langle w, v\rangle u)`.
 
-So constant sectional curvature `κ` is equivalent to the constant-curvature tensor equation
-`Bundle.RiemannianMetric.IsConstantCurvatureTensor`, and it forces `Ric = (n - 1) κ g` and
-`Scal = n (n - 1) κ` in dimension `n`. In dimension at most one there are no tangent two-planes,
-so every `κ` is a sectional curvature
-(`CovariantDerivative.hasSectionalCurvatureAt_of_finrank_le_one`), and correspondingly the
-constant-curvature equation then holds for every `κ`. From dimension two on the sectional
-curvature at a point is unique (`CovariantDerivative.HasSectionalCurvatureAt.eq_of_one_lt_finrank`).
+So constant sectional curvature $`\kappa` is equivalent to the constant-curvature tensor equation
+{name}`Bundle.RiemannianMetric.IsConstantCurvatureTensor`, and it forces
+$`\operatorname{Ric} = (n - 1) \kappa g` and $`\operatorname{Scal} = n (n - 1) \kappa` in dimension
+$`n`. In dimension at most one there are no tangent two-planes, so every $`\kappa` is a sectional
+curvature ({name}`CovariantDerivative.hasSectionalCurvatureAt_of_finrank_le_one`), and
+correspondingly the constant-curvature equation then holds for every $`\kappa`. From dimension two
+on the sectional curvature at a point is unique
+({name}`CovariantDerivative.HasSectionalCurvatureAt.eq_of_one_lt_finrank`).
 
 In dimension exactly two the tangent space is itself the only tangent two-plane, and its sectional
 curvature, the Gaussian curvature, is half the scalar curvature. So on a surface the scalar
 curvature alone determines the curvature tensor,
-`R(w, u)v = (Scal / 2) (⟨u, v⟩ w - ⟨w, v⟩ u)`, and a metric has constant curvature `κ` exactly
-when its scalar curvature is the constant `2 κ`. This is how the scalar-curvature equation of a
-conformal metric on a surface produces a metric of constant curvature.
+$`R(w, u)v = (\operatorname{Scal} / 2) (\langle u, v\rangle w - \langle w, v\rangle u)`, and a
+metric has constant curvature $`\kappa` exactly when its scalar curvature is the constant
+$`2 \kappa`. This is how the scalar-curvature equation of a conformal metric on a surface produces a
+metric of constant curvature.
 
 ## Main results
 
-* `CovariantDerivative.hasSectionalCurvatureAt_iff_curvatureTensor_eq_smul_inner_sub`: sectional
-  curvature `κ` at a point is the constant-curvature form of the curvature tensor there.
-* `CovariantDerivative.hasConstantSectionalCurvature_iff_isConstantCurvatureTensor`: the global
-  version.
-* `CovariantDerivative.HasSectionalCurvatureAt.ricciTensor_eq` and
-  `CovariantDerivative.HasSectionalCurvatureAt.scalarCurvature_eq`: the Ricci and scalar curvature
-  of a point of sectional curvature `κ`.
-* `CovariantDerivative.hasSectionalCurvatureAt_scalarCurvature_div_two`: in dimension two the
-  sectional curvature is half the scalar curvature.
-* `CovariantDerivative.exists_curvatureTensor_eq_smul_inner_sub_of_finrank_eq_two` and
-  `CovariantDerivative.curvatureTensor_eq_scalarCurvature_div_two_smul`: in dimension two a
-  metric-compatible connection has curvature tensor `R(w, u)v = (Scal / 2) (⟨u, v⟩ w - ⟨w, v⟩ u)`,
-  with no torsion hypothesis.
-* `isConstantCurvatureTensor_iff_scalarCurvature_eq_of_finrank_eq_two`, in the namespace
-  `Bundle.ContMDiffRiemannianMetric`: a metric on a surface has constant curvature `κ` exactly when
-  its scalar curvature is `2 κ`.
+* {forward}`CovariantDerivative.hasSectionalCurvatureAt_iff_curvatureTensor_eq_smul_inner_sub`:
+  sectional curvature $`\kappa` at a point is the constant-curvature form of the curvature tensor
+  there.
+* {forward}`CovariantDerivative.hasConstantSectionalCurvature_iff_isConstantCurvatureTensor`: the
+  global version.
+* {forward}`CovariantDerivative.HasSectionalCurvatureAt.ricciTensor_eq` and
+  {forward}`CovariantDerivative.HasSectionalCurvatureAt.scalarCurvature_eq`: the Ricci and scalar
+  curvature of a point of sectional curvature $`\kappa`.
+* {forward}`CovariantDerivative.hasSectionalCurvatureAt_scalarCurvature_div_two`: in dimension two
+  the sectional curvature is half the scalar curvature.
+* {forward}`CovariantDerivative.exists_curvatureTensor_eq_smul_inner_sub_of_finrank_eq_two` and
+  {forward}`CovariantDerivative.curvatureTensor_eq_scalarCurvature_div_two_smul`: in dimension two a
+  metric-compatible connection has curvature tensor
+  $`R(w, u)v = (\operatorname{Scal} / 2) (\langle u, v\rangle w - \langle w, v\rangle u)`, with no
+  torsion hypothesis.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.isConstantCurvatureTensor_iff_scalarCurvature_eq_of_finrank_eq_two)}`isConstantCurvatureTensor_iff_scalarCurvature_eq_of_finrank_eq_two`,
+  in the namespace {name}`Bundle.ContMDiffRiemannianMetric`: a metric on a surface has constant
+  curvature $`\kappa` exactly when its scalar curvature is $`2 \kappa`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 8, Propositions 8.31 and 8.36.
 -/
 
@@ -87,9 +95,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
-/-- At a point where every tangent two-plane has sectional curvature `κ`, the curvature tensor of
-a metric-compatible torsion-free connection has the constant-curvature form
-`R(w, u)v = κ (⟨u, v⟩ w - ⟨w, v⟩ u)`. -/
+/-- At a point where every tangent two-plane has sectional curvature {lean}`κ`, the curvature tensor
+of a metric-compatible torsion-free connection has the constant-curvature form
+$`R(w, u)v = \kappa (\langle u, v\rangle w - \langle w, v\rangle u)`. -/
 theorem HasSectionalCurvatureAt.curvatureTensor_eq_smul_inner_sub
     {hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov}
     {x : M} {κ : ℝ} (h : cov.HasSectionalCurvatureAt hcov x κ) (ht : cov.torsion = 0)
@@ -118,9 +126,9 @@ theorem HasSectionalCurvatureAt.curvatureTensor_eq_smul_inner_sub
   simp only [hz, inner_smul_left, inner_sub_left, RCLike.conj_to_real]
   ring
 
-/-- At a point where every tangent two-plane has sectional curvature `κ`, the Jacobi operator
-`w ↦ R(w, u)u` of a metric-compatible torsion-free connection acts on the orthogonal complement of
-`u` as multiplication by `κ ‖u‖²`. -/
+/-- At a point where every tangent two-plane has sectional curvature {lean}`κ`, the Jacobi operator
+$`w \mapsto R(w, u)u` of a metric-compatible torsion-free connection acts on the orthogonal
+complement of {lean}`u` as multiplication by $`\kappa \|u\|^2`. -/
 theorem HasSectionalCurvatureAt.curvatureTensor_apply_self_of_inner_eq_zero
     {hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov}
     {x : M} {κ : ℝ} (h : cov.HasSectionalCurvatureAt hcov x κ) (ht : cov.torsion = 0)
@@ -130,9 +138,9 @@ theorem HasSectionalCurvatureAt.curvatureTensor_apply_self_of_inner_eq_zero
     sub_zero, smul_smul]
 
 variable (cov) in
-/-- For a metric-compatible torsion-free connection, every tangent two-plane at `x` has sectional
-curvature `κ` if and only if the curvature tensor at `x` has the constant-curvature form
-`R(w, u)v = κ (⟨u, v⟩ w - ⟨w, v⟩ u)`. -/
+/-- For a metric-compatible torsion-free connection, every tangent two-plane at {lean}`x` has
+sectional curvature {lean}`κ` if and only if the curvature tensor at {lean}`x` has the
+constant-curvature form $`R(w, u)v = \kappa (\langle u, v\rangle w - \langle w, v\rangle u)`. -/
 theorem hasSectionalCurvatureAt_iff_curvatureTensor_eq_smul_inner_sub
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (ht : cov.torsion = 0) (x : M) (κ : ℝ) :
@@ -142,10 +150,11 @@ theorem hasSectionalCurvatureAt_iff_curvatureTensor_eq_smul_inner_sub
     cov.hasSectionalCurvatureAt_of_curvatureTensor_eq_smul_inner_sub hcov x κ⟩
 
 variable (cov) in
-/-- A metric-compatible torsion-free connection has constant sectional curvature `κ` if and only
-if its curvature tensor is the constant-curvature tensor `R(w, u)v = κ (⟨u, v⟩ w - ⟨w, v⟩ u)` at
-every point. Applied to the Levi-Civita connection, this identifies constant sectional curvature
-of a Riemannian manifold with the constant-curvature equation. -/
+/-- A metric-compatible torsion-free connection has constant sectional curvature {lean}`κ` if and
+only if its curvature tensor is the constant-curvature tensor
+$`R(w, u)v = \kappa (\langle u, v\rangle w - \langle w, v\rangle u)` at every point. Applied to the
+Levi-Civita connection, this identifies constant sectional curvature of a Riemannian manifold with
+the constant-curvature equation. -/
 theorem hasConstantSectionalCurvature_iff_isConstantCurvatureTensor
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (ht : cov.torsion = 0) (κ : ℝ) :
@@ -158,8 +167,8 @@ theorem hasConstantSectionalCurvature_iff_isConstantCurvatureTensor
   exact forall_congr' fun x ↦
     hasSectionalCurvatureAt_iff_curvatureTensor_eq_smul_inner_sub cov hcov ht x κ
 
-/-- At a point where every tangent two-plane has sectional curvature `κ`, the Ricci tensor of a
-metric-compatible torsion-free connection is `(n - 1) κ g` in dimension `n`. -/
+/-- At a point where every tangent two-plane has sectional curvature {lean}`κ`, the Ricci tensor of
+a metric-compatible torsion-free connection is $`(n - 1) \kappa g` in dimension $`n`. -/
 theorem HasSectionalCurvatureAt.ricciTensor_eq
     {hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov}
     {x : M} {κ : ℝ} (h : cov.HasSectionalCurvatureAt hcov x κ) (ht : cov.torsion = 0) :
@@ -168,8 +177,8 @@ theorem HasSectionalCurvatureAt.ricciTensor_eq
   cov.ricciTensor_eq_of_curvatureTensor_eq_smul_inner_sub x κ
     (h.curvatureTensor_eq_smul_inner_sub ht)
 
-/-- At a point where every tangent two-plane has sectional curvature `κ`, the scalar curvature of
-a metric-compatible connection is `n (n - 1) κ` in dimension `n`. -/
+/-- At a point where every tangent two-plane has sectional curvature {lean}`κ`, the scalar curvature
+of a metric-compatible connection is $`n (n - 1) \kappa` in dimension $`n`. -/
 theorem HasSectionalCurvatureAt.scalarCurvature_eq
     {hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov}
     {x : M} {κ : ℝ} (h : cov.HasSectionalCurvatureAt hcov x κ) :
@@ -204,10 +213,10 @@ theorem HasSectionalCurvatureAt.scalarCurvature_eq
 
 variable (cov) in
 /-- In dimension two the curvature tensor of a metric-compatible connection has the
-constant-curvature form `R(w, u)v = K (⟨u, v⟩ w - ⟨w, v⟩ u)` for some real `K`, the Gaussian
-curvature. Neither torsion-freeness nor the Bianchi identity is needed: in an orthonormal basis,
-antisymmetry in the first two arguments and metric compatibility leave the single number
-`⟨R(e₀, e₁)e₁, e₀⟩`. -/
+constant-curvature form $`R(w, u)v = K (\langle u, v\rangle w - \langle w, v\rangle u)` for some
+real $`K`, the Gaussian curvature. Neither torsion-freeness nor the Bianchi identity is needed: in
+an orthonormal basis, antisymmetry in the first two arguments and metric compatibility leave the
+single number $`\langle R(e_0, e_1)e_1, e_0\rangle`. -/
 theorem exists_curvatureTensor_eq_smul_inner_sub_of_finrank_eq_two
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {x : M} (hx : Module.finrank ℝ (TangentSpace I x) = 2) :
@@ -239,9 +248,9 @@ theorem exists_curvatureTensor_eq_smul_inner_sub_of_finrank_eq_two
   ring
 
 variable (cov) in
-/-- **The curvature tensor of a surface.** In dimension two the curvature tensor of a
+/-- *The curvature tensor of a surface.* In dimension two the curvature tensor of a
 metric-compatible connection is determined by the scalar curvature:
-`R(w, u)v = (Scal / 2) (⟨u, v⟩ w - ⟨w, v⟩ u)`. -/
+$`R(w, u)v = (\operatorname{Scal} / 2) (\langle u, v\rangle w - \langle w, v\rangle u)`. -/
 theorem curvatureTensor_eq_scalarCurvature_div_two_smul
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {x : M} (hx : Module.finrank ℝ (TangentSpace I x) = 2) (w u v : TangentSpace I x) :
@@ -264,9 +273,9 @@ theorem ricciTensor_eq_scalarCurvature_div_two_smul
   norm_num [hx]
 
 variable (cov) in
-/-- **The Gaussian curvature of a surface is half its scalar curvature.** In dimension two the
-tangent space at `x` is the only tangent two-plane there, and for a metric-compatible connection
-its sectional curvature is `Scal(x) / 2`. -/
+/-- *The Gaussian curvature of a surface is half its scalar curvature.* In dimension two the tangent
+space at {lean}`x` is the only tangent two-plane there, and for a metric-compatible connection its
+sectional curvature is $`\operatorname{Scal}(x) / 2`. -/
 theorem hasSectionalCurvatureAt_scalarCurvature_div_two
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {x : M} (hx : Module.finrank ℝ (TangentSpace I x) = 2) :
@@ -284,8 +293,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
 
 open CovariantDerivative in
-/-- A smooth metric has constant-curvature tensor `κ` exactly when its Levi-Civita connection
-has constant sectional curvature `κ`. -/
+/-- A smooth metric has constant-curvature tensor {lean}`κ` exactly when its Levi-Civita connection
+has constant sectional curvature {lean}`κ`. -/
 theorem isConstantCurvatureTensor_iff_hasConstantSectionalCurvature (κ : ℝ) :
     letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
     g.IsConstantCurvatureTensor κ ↔ (leviCivitaConnection I M).HasConstantSectionalCurvature
@@ -309,10 +318,10 @@ theorem ricciTensor_eq_scalarCurvature_div_two_mul_inner_of_finrank_eq_two
   rw [g.ricciTensor_def, g.scalarCurvature_def, hRic]
   simp only [LinearMap.smul_apply, innerₗ_apply_apply, smul_eq_mul, g.inner_eq]
 
-/-- **Constant curvature on a surface.** A smooth metric on a surface has constant curvature `κ`,
-in the tensor form `R(w, u)v = κ (⟨u, v⟩ w - ⟨w, v⟩ u)`, exactly when its scalar curvature is the
-constant `2 κ`. In particular it has constant curvature `-1` exactly when its scalar curvature
-is `-2`. -/
+/-- *Constant curvature on a surface.* A smooth metric on a surface has constant curvature
+{lean}`κ`, in the tensor form $`R(w, u)v = \kappa (\langle u, v\rangle w - \langle w, v\rangle u)`,
+exactly when its scalar curvature is the constant $`2 \kappa`. In particular it has constant
+curvature $`-1` exactly when its scalar curvature is $`-2`. -/
 theorem isConstantCurvatureTensor_iff_scalarCurvature_eq_of_finrank_eq_two
     (hE : Module.finrank ℝ E = 2) (κ : ℝ) :
     g.IsConstantCurvatureTensor κ ↔ ∀ x, g.scalarCurvature x = 2 * κ := by

@@ -8,23 +8,26 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Euclidean
 public import TauCeti.Topology.MetricSpace.ContinuousRadius
 
+set_option doc.verso true
+
 /-!
 # Tubular neighbourhoods with a variable radius
 
-Every `C²` embedded boundaryless manifold in a finite-dimensional real inner product
+Every $`C^2` embedded boundaryless manifold in a finite-dimensional real inner product
 space has a tubular neighbourhood with a positive continuous radius. Compactness and
 closedness of the embedded image are not required. The addition map on the normal
 bundle is an open embedding on this neighbourhood.
 
-The local normal-map theorem is `exists_injOn_isOpen_image_normalTube`. The continuous
-radius is chosen so that any two intersecting normal discs have their base points in
-one local injectivity neighbourhood: use the larger of their two radii. This avoids
-the uniform separation bound available only for a compact core.
+The local normal-map theorem is
+{name (full := TauCeti.exists_injOn_isOpen_image_normalTube)}`exists_injOn_isOpen_image_normalTube`.
+The continuous radius is chosen so that any two intersecting normal discs have their base points in
+one local injectivity neighbourhood: use the larger of their two radii. This avoids the uniform
+separation bound available only for a compact core.
 
 The result concerns the topology of the normal bundle and does not assert smoothness
 of the inverse tubular map.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition,
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition,
 Theorem 6.24.
 -/
 
@@ -42,7 +45,7 @@ variable {V E H M : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable [FiniteDimensional ℝ V]
   [I.Boundaryless] [IsManifold I 2 M]
 
-/-- **Noncompact Euclidean tubular neighbourhood theorem.** A `C²` immersion inducing
+/-- *Noncompact Euclidean tubular neighbourhood theorem.* A $`C^2` immersion inducing
 the source topology admits a positive continuous radius on which its normal addition
 map is an open embedding. -/
 theorem exists_isOpenEmbedding_normalTubeOfRadius {f : M → V}

@@ -8,14 +8,16 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Basic
 public import TauCeti.Topology.VectorBundle.Radial
 
+set_option doc.verso true
+
 /-!
 # Shrinking tubular coordinates to a star-convex domain
 
-An open embedding from an open neighbourhood of the zero section of a real vector bundle
-can be restricted to its radial core. The resulting domain is open, contains the zero
-section, and is fibrewise star-convex, so the restriction supplies `IsTubularNeighborhood`
-data and its continuous radial contraction. The core embedding follows from the open
-embedding of the coordinates and the vector-bundle zero section.
+An open embedding from an open neighbourhood of the zero section of a real vector bundle can be
+restricted to its radial core. The resulting domain is open, contains the zero section, and is
+fibrewise star-convex, so the restriction supplies {name}`TauCeti.IsTubularNeighborhood` data and
+its continuous radial contraction. The core embedding follows from the open embedding of the
+coordinates and the vector-bundle zero section.
 
 This is an assembly step for tubular neighbourhoods: after constructing injective coordinates
 on some open zero-section neighbourhood, it makes radial deformation available without
@@ -24,8 +26,8 @@ Euclidean normal addition and to normal-exponential coordinates in an ambient ma
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public section

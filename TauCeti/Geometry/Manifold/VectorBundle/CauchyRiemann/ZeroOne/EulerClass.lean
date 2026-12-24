@@ -12,54 +12,64 @@ import TauCeti.Topology.VectorBundle.Orientation.Complex.Conjugate
 import TauCeti.Topology.VectorBundle.Orientation.Complex.DisjointZeros
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Generic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first Chern class of the bundle of `(0,1)`-forms on a Riemann surface
+# The first Chern class of the bundle of $`(0,1)`-forms on a Riemann surface
 
-Let `M` be a Riemann surface and `L → M` a smooth complex line bundle. The `(0,1)`-forms with values
-in `L`, the real linear maps `η : T_x M → L_x` with `η (i v) = -i η v`, form a smooth complex line
-bundle `Λ^{0,1} ⊗ L` (`TauCeti.SmoothAlmostComplexStructure.zeroOneFormSubmodule`, with its bundle
-structure `TauCeti.SmoothAlmostComplexStructure.zeroOneFiberBundle`). It is the target bundle of a
-real Cauchy–Riemann operator on `L`. This file computes its first Chern class: for `M` compact,
+Let $`M` be a Riemann surface and $`L \to M` a smooth complex line bundle. The $`(0,1)`-forms with
+values in $`L`, the real linear maps $`\eta : T_x M \to L_x` with $`\eta(i v) = -i \eta(v)`, form a
+smooth complex line bundle $`\Lambda^{0,1} \otimes L`
+({name}`TauCeti.SmoothAlmostComplexStructure.zeroOneFormSubmodule`, with its bundle structure
+{name}`TauCeti.SmoothAlmostComplexStructure.zeroOneFiberBundle`). It is the target bundle of a real
+Cauchy–Riemann operator on $`L`. This file computes its first Chern class: for $`M` compact,
 
-`c₁(Λ^{0,1} ⊗ L) = c₁(L) + c₁(TM)`
+$`c_1(\Lambda^{0,1} \otimes L) = c_1(L) + c_1(TM)`
 
-(`TauCeti.complexEulerClass_zeroOneFormSubmodule`), where the first Chern class of a complex line
-bundle is its Euler class `TauCeti.complexEulerClass` and `TM` is the holomorphic tangent bundle.
-Evaluated on the fundamental class, `c₁(Λ^{0,1} ⊗ L)[M] = c₁(L)[M] + χ(M)`
-(`TauCeti.evalFundamentalClass_complexEulerClass_zeroOneFormSubmodule`), since
-`c₁(TM)[M] = χ(M)`.
+({forward}`TauCeti.complexEulerClass_zeroOneFormSubmodule`), where the first Chern class of a
+complex line bundle is its Euler class {name}`TauCeti.complexEulerClass` and $`TM` is the
+holomorphic tangent bundle. Evaluated on the fundamental class,
+$`c_1(\Lambda^{0,1} \otimes L)[M] = c_1(L)[M] + \chi(M)`
+({forward}`TauCeti.evalFundamentalClass_complexEulerClass_zeroOneFormSubmodule`), since
+$`c_1(TM)[M] = \chi(M)`.
 
-On a tangent plane `ℂ` a `(0,1)`-form is conjugate linear, `η v = conj v • η 1`
-(`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_eq_conj_smul`), so a nonzero one
-vanishes only at `0` (`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_ne_zero`). Hence
-evaluation `(η, v) ↦ η v` is a complex bilinear pairing of `Λ^{0,1} ⊗ L` with the conjugate
-`conj TM` of the tangent bundle (`TauCeti.ConjugateBundle`) into `L`, nondegenerate in each
-variable. Choose a vector field `X` with finitely many zeros and a `(0,1)`-form `η₀` with finitely
-many zeros, none of them a zero of `X`
-(`TauCeti.exists_contMDiffSection_regular_finite_zero_forall_mem_ne_zero`).
-Off the zeros of `X`, evaluation at `X` is an isomorphism `Λ^{0,1} ⊗ L ≃ L` carrying `η₀` to
-`η₀ X`; off the zeros of `η₀`, the map `conj v ↦ η₀ v` is an isomorphism `conj TM ≃ L` carrying
-`conj X` to `η₀ X`. Additivity of the Euler class for sections with disjoint zero sets
-(`TauCeti.complexEulerClass_eq_add_of_disjoint`) gives `c₁(L) = c₁(Λ^{0,1} ⊗ L) + c₁(conj TM)`,
-and `c₁(conj TM) = -c₁(TM)` (`TauCeti.complexEulerClass_conjugateBundle_eq_neg_of_finrank_eq_one`).
+On a tangent plane $`\mathbb{C}` a $`(0,1)`-form is conjugate linear,
+$`\eta(v) = \operatorname{conj}(v) \cdot \eta(1)`
+({name}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_eq_conj_smul`), so a nonzero one
+vanishes only at $`0` ({name}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_ne_zero`).
+Hence evaluation $`(\eta, v) \mapsto \eta v` is a complex bilinear pairing of
+$`\Lambda^{0,1} \otimes L` with the conjugate $`\operatorname{conj}(TM)` of the tangent bundle
+({name}`TauCeti.ConjugateBundle`) into $`L`, nondegenerate in each variable. Choose a vector field
+$`X` with finitely many zeros and a $`(0,1)`-form $`\eta_0` with finitely many zeros, none of them a
+zero of $`X` ({name}`TauCeti.exists_contMDiffSection_regular_finite_zero_forall_mem_ne_zero`). Off
+the zeros of $`X`, evaluation at $`X` is an isomorphism $`\Lambda^{0,1} \otimes L \simeq L` carrying
+$`\eta_0` to $`\eta_0 X`; off the zeros of $`\eta_0`, the map
+$`\operatorname{conj}(v) \mapsto \eta_0(v)` is an isomorphism $`\operatorname{conj}(TM) \simeq L`
+carrying $`\operatorname{conj}(X)` to $`\eta_0 X`. Additivity of the Euler class for sections with
+disjoint zero sets ({name}`TauCeti.complexEulerClass_eq_add_of_disjoint`) gives
+$`c_1(L) = c_1(\Lambda^{0,1} \otimes L) + c_1(\operatorname{conj}(TM))`, and
+$`c_1(\operatorname{conj}(TM)) = -c_1(TM)`
+({name}`TauCeti.complexEulerClass_conjugateBundle_eq_neg_of_finrank_eq_one`).
 
 This is the Euler number used in the surjectivity half of the vanishing theorem for real
 Cauchy–Riemann operators on line bundles (McDuff–Salamon, Theorem C.1.10 (iii)): the cokernel is
-read through the kernel of the formal adjoint, whose elements are sections of `Λ^{0,1} ⊗ L`, and
-it vanishes when `c₁(L)[M] + χ(M) > 0`.
+read through the kernel of the formal adjoint, whose elements are sections of
+$`\Lambda^{0,1} \otimes L`, and it vanishes when $`c_1(L)[M] + \chi(M) > 0`.
 
 ## Main results
 
-* `TauCeti.complexEulerClass_zeroOneFormSubmodule`: `c₁(Λ^{0,1} ⊗ L) = c₁(L) + c₁(TM)`.
-* `TauCeti.evalFundamentalClass_complexEulerClass_zeroOneFormSubmodule`:
-  `c₁(Λ^{0,1} ⊗ L)[M] = c₁(L)[M] + χ(M)`.
+* {forward}`TauCeti.complexEulerClass_zeroOneFormSubmodule`:
+  $`c_1(\Lambda^{0,1} \otimes L) = c_1(L) + c_1(TM)`.
+* {forward}`TauCeti.evalFundamentalClass_complexEulerClass_zeroOneFormSubmodule`:
+  $`c_1(\Lambda^{0,1} \otimes L)[M] = c_1(L)[M] + \chi(M)`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Appendix C.1, Theorem C.1.10 and its proof (p. 603).
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §20 (the first Chern class of a tensor product of line bundles).
 -/
 
@@ -83,16 +93,16 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(�
 local instance instVectorBundleRealZeroOneEulerClass : VectorBundle ℝ ℂ V :=
   VectorBundle.restrictScalars ℝ ℂ ℂ V
 
-/-- The model fibre `Fin (finrank ℝ ℂ / 2 * finrank ℂ ℂ) → ℂ` of the bundle of `(0,1)`-forms with
-values in a line bundle on a Riemann surface has complex dimension one. -/
+/-- The model fibre {lean}`Fin (finrank ℝ ℂ / 2 * finrank ℂ ℂ) → ℂ` of the bundle of $`(0,1)`-forms
+with values in a line bundle on a Riemann surface has complex dimension one. -/
 theorem SmoothAlmostComplexStructure.finrank_zeroOneFormSubmodule_model_eq_one :
     finrank ℂ (Fin (finrank ℝ ℂ / 2 * finrank ℂ ℂ) → ℂ) = 1 := by
   simp [Complex.finrank_real_complex]
 
 omit [TopologicalSpace (TotalSpace ℂ V)] [∀ x, ContinuousSMul ℂ (V x)] [FiberBundle ℂ V]
   [VectorBundle ℂ ℂ V] in
-/-- Evaluation of `(0,1)`-forms at a tangent vector `v`, a complex linear map
-`(Λ^{0,1} ⊗ L)_b → L_b`. -/
+/-- Evaluation of $`(0,1)`-forms at a tangent vector {lean}`v`, a complex linear map
+$`(\Lambda^{0,1} \otimes L)_b \to L_b`. -/
 private def evalCLM (b : M) (v : TangentSpace 𝓘(ℝ, ℂ) b) :
     (ofComplexManifold ℂ M).zeroOneFormSubmodule (V := V) b →L[ℂ] V b where
   toFun η := (η : TangentSpace 𝓘(ℝ, ℂ) b →L[ℝ] V b) v
@@ -103,8 +113,9 @@ private def evalCLM (b : M) (v : TangentSpace 𝓘(ℝ, ℂ) b) :
 omit [TopologicalSpace (TotalSpace ℂ V)] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousSMul ℝ (V x)] [∀ x, ContinuousSMul ℂ (V x)] [FiberBundle ℂ V]
   [VectorBundle ℂ ℂ V] in
-/-- A `(0,1)`-form `η` read on the conjugate of the holomorphic tangent plane, `conj v ↦ η v`,
-which is complex linear because `η` is conjugate linear. -/
+/-- A $`(0,1)`-form {lean}`η` read on the conjugate of the holomorphic tangent plane,
+$`\operatorname{conj}(v) \mapsto \eta(v)`, which is complex linear because {lean}`η` is conjugate
+linear. -/
 private def conjApplyCLM (b : M) {η : TangentSpace 𝓘(ℝ, ℂ) b →L[ℝ] V b}
     (hη : (ofComplexManifold ℂ M).IsZeroOneForm η) :
     Conjugate (TangentSpace 𝓘(ℂ, ℂ) b) →L[ℂ] V b where
@@ -120,8 +131,8 @@ private def conjApplyCLM (b : M) {η : TangentSpace 𝓘(ℝ, ℂ) b →L[ℝ] V
 
 variable [ContMDiffVectorBundle ∞ ℂ V 𝓘(ℝ, ℂ)]
 
-/-- Off the zeros of a continuous vector field `X`, evaluation at `X` is a continuous family of
-isomorphisms `Λ^{0,1} ⊗ L ≃ L`. -/
+/-- Off the zeros of a continuous vector field {lean}`X`, evaluation at {lean}`X` is a continuous
+family of isomorphisms $`\Lambda^{0,1} \otimes L \simeq L`. -/
 private theorem exists_zeroOneForm_equiv_of_ne_zero
     {X : ∀ x, TangentSpace 𝓘(ℝ, ℂ) x} (hX : Continuous fun x ↦ TotalSpace.mk' ℂ x (X x)) :
     letI := subbundleTopology (ℂ →L[ℝ] ℂ) (F' := Fin (finrank ℝ ℂ / 2 * finrank ℂ ℂ) → ℂ)
@@ -160,8 +171,9 @@ private theorem exists_zeroOneForm_equiv_of_ne_zero
     (f := fun b ↦ evalCLM (V := V) b (X b))
     (hincl.clm_bundle_apply (hX.comp (FiberBundle.continuous_proj _ _))).continuousOn hev
 
-/-- Off the zeros of a continuous `(0,1)`-form `η₀`, the maps `conj v ↦ η₀ v` are a continuous
-family of isomorphisms `conj TM ≃ L`. -/
+/-- Off the zeros of a continuous $`(0,1)`-form {lean}`η₀`, the maps
+$`\operatorname{conj}(v) \mapsto \eta_0(v)` are a continuous family of isomorphisms
+$`\operatorname{conj}(TM) \simeq L`. -/
 private theorem exists_conjugateBundle_equiv_of_ne_zero :
     letI := subbundleTopology (ℂ →L[ℝ] ℂ) (F' := Fin (finrank ℝ ℂ / 2 * finrank ℂ ℂ) → ℂ)
       ((ofComplexManifold ℂ M).zeroOneFormSubmodule (V := V))
@@ -207,11 +219,13 @@ private theorem exists_conjugateBundle_equiv_of_ne_zero :
     (f := fun b ↦ conjApplyCLM b (hη01 b))
     ((hηhom.comp (FiberBundle.continuous_proj _ _)).clm_bundle_apply hconj).continuousOn hmul
 
-/-- **Euler classes from a vector field and a `(0,1)`-form with disjoint zeros.** If a continuous
-vector field `X` and a continuous `(0,1)`-form `η₀` with values in `L` have their zeros in disjoint
-closed sets, then `c₁(L) = c₁(Λ^{0,1} ⊗ L) + c₁(conj TM)`: evaluation at `X` identifies
-`Λ^{0,1} ⊗ L` with `L` off the zeros of `X`, and `conj v ↦ η₀ v` identifies `conj TM` with `L` off
-the zeros of `η₀`, both carrying their sections to `η₀ X`. -/
+/-- *Euler classes from a vector field and a $`(0,1)`-form with disjoint zeros.* If a continuous
+vector field {lean}`X` and a continuous $`(0,1)`-form {lean}`η₀` with values in $`L` have their
+zeros in disjoint closed sets, then
+$`c_1(L) = c_1(\Lambda^{0,1} \otimes L) + c_1(\operatorname{conj}(TM))`: evaluation at {lean}`X`
+identifies $`\Lambda^{0,1} \otimes L` with $`L` off the zeros of {lean}`X`, and
+$`\operatorname{conj}(v) \mapsto \eta_0(v)` identifies $`\operatorname{conj}(TM)` with $`L` off the
+zeros of {lean}`η₀`, both carrying their sections to $`\eta_0 X`. -/
 private theorem complexEulerClass_eq_add_conjugateBundle_of_disjoint
     {X : ∀ x, TangentSpace 𝓘(ℝ, ℂ) x} (hX : Continuous fun x ↦ TotalSpace.mk' ℂ x (X x)) :
     letI := subbundleTopology (ℂ →L[ℝ] ℂ) (F' := Fin (finrank ℝ ℂ / 2 * finrank ℂ ℂ) → ℂ)
@@ -257,10 +271,10 @@ private theorem complexEulerClass_eq_add_conjugateBundle_of_disjoint
 
 variable [T2Space M] [CompactSpace M]
 
-/-- **The first Chern class of the bundle of `(0,1)`-forms.** On a compact Riemann surface `M`, the
-complex line bundle `Λ^{0,1} ⊗ L` of `(0,1)`-forms with values in a smooth complex line bundle `L`
-has first Chern class `c₁(L) + c₁(TM)`, with `TM` the holomorphic tangent bundle. First Chern
-classes are the Euler classes `TauCeti.complexEulerClass`. -/
+/-- *The first Chern class of the bundle of $`(0,1)`-forms.* On a compact Riemann surface {lean}`M`,
+the complex line bundle $`\Lambda^{0,1} \otimes L` of $`(0,1)`-forms with values in a smooth complex
+line bundle $`L` has first Chern class $`c_1(L) + c_1(TM)`, with $`TM` the holomorphic tangent
+bundle. First Chern classes are the Euler classes {name}`TauCeti.complexEulerClass`. -/
 theorem complexEulerClass_zeroOneFormSubmodule :
     letI := subbundleTopology (ℂ →L[ℝ] ℂ) (F' := Fin (finrank ℝ ℂ / 2 * finrank ℂ ℂ) → ℂ)
       ((ofComplexManifold ℂ M).zeroOneFormSubmodule (V := V))
@@ -296,9 +310,9 @@ theorem complexEulerClass_zeroOneFormSubmodule :
   rw [complexEulerClass_conjugateBundle_eq_neg_of_finrank_eq_one] at key
   rw [key, neg_add_cancel_right]
 
-/-- **The first Chern number of the bundle of `(0,1)`-forms.** On a compact Riemann surface `M`, the
-complex line bundle `Λ^{0,1} ⊗ L` of `(0,1)`-forms with values in a smooth complex line bundle `L`
-has first Chern number `c₁(L)[M] + χ(M)`. -/
+/-- *The first Chern number of the bundle of $`(0,1)`-forms.* On a compact Riemann surface
+{lean}`M`, the complex line bundle $`\Lambda^{0,1} \otimes L` of $`(0,1)`-forms with values in a
+smooth complex line bundle $`L` has first Chern number $`c_1(L)[M] + \chi(M)`. -/
 theorem evalFundamentalClass_complexEulerClass_zeroOneFormSubmodule :
     letI := subbundleTopology (ℂ →L[ℝ] ℂ) (F' := Fin (finrank ℝ ℂ / 2 * finrank ℂ ℂ) → ℂ)
       ((ofComplexManifold ℂ M).zeroOneFormSubmodule (V := V))

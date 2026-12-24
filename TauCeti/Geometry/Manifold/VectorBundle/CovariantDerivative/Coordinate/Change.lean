@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFr
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate changes for Christoffel maps
@@ -19,13 +22,13 @@ arguments, so its diagonal specialization is available for the geodesic spray.
 
 ## Main results
 
-* `TauCeti.Manifold.christoffelMap_coordChange`: the Christoffel transformation law under a
+* {forward}`TauCeti.Manifold.christoffelMap_coordChange`: the Christoffel transformation law under a
   change of tangent trivialization.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 3, §2.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2018, Ch. 4.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 3, §2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2018, Ch. 4.
 -/
 
 public section
@@ -57,9 +60,10 @@ variable [Fintype ι] [IsManifold I 2 M]
   [MemTrivializationAtlas e₀] [MemTrivializationAtlas e₁]
 
 omit [FiniteDimensional 𝕜 E] in
-/-- The coefficients of the field `z ↦ e₁.symmL z V` in the frame of the trivialization `e₀` at `x₀`
-are, near `x`, the coordinates of `tangentCoordChange I x x₀ z V`, so its flat derivative in that
-frame at `x` is `e₀.symmL x` applied to the derivative of the tangent coordinate change. -/
+/-- The coefficients of the field {lean}`fun z ↦ e₁.symmL 𝕜 z (V : E)` in the frame of the
+trivialization {lean}`e₀` at {lean}`x₀` are, near {lean}`x`, the coordinates of
+$`\operatorname{tangentCoordChange}(I, x, x_0, z, V)`, so its flat derivative in that frame at
+{lean}`x` is {lean}`e₀.symmL 𝕜 x` applied to the derivative of the tangent coordinate change. -/
 private theorem frameCovariantDerivative_symmL_coordChange
     (he₀ : e₀ = trivializationAt E (TangentSpace I) x₀)
     (he₁ : e₁ = trivializationAt E (TangentSpace I) x)
@@ -78,8 +82,8 @@ private theorem frameCovariantDerivative_symmL_coordChange
   subst he₀ he₁
   rw [continuousLinearMapAt_symmL_coordChange (I := I) (x := x) (x₀ := x₀) (y := z) hz₁ hz₀ V]
 
-/-- The Christoffel forms of a covariant derivative in the frames at `x₀` and `x` differ at `x` by
-the derivative of the tangent coordinate change. -/
+/-- The Christoffel forms of a covariant derivative in the frames at {lean}`x₀` and {lean}`x` differ
+at {lean}`x` by the derivative of the tangent coordinate change. -/
 private theorem christoffelForm_coordChange
     (he₀ : e₀ = trivializationAt E (TangentSpace I) x₀)
     (he₁ : e₁ = trivializationAt E (TangentSpace I) x)
@@ -103,8 +107,8 @@ private theorem christoffelForm_coordChange
   rw [frameCovariantDerivative_symmL_const b (V : E), hσx] at hp₁
   linear_combination (norm := module) (hp₀.symm.trans hp₁)
 
-/-- Reading the Christoffel form in the frame at `x` through the trivialization at `x₀` gives the
-tangent coordinate change of the Christoffel map. -/
+/-- Reading the Christoffel form in the frame at {lean}`x` through the trivialization at {lean}`x₀`
+gives the tangent coordinate change of the Christoffel map. -/
 private theorem continuousLinearMapAt_christoffelForm
     (he₀ : e₀ = trivializationAt E (TangentSpace I) x₀)
     (he₁ : e₁ = trivializationAt E (TangentSpace I) x)
@@ -129,11 +133,12 @@ private theorem continuousLinearMapAt_christoffelForm
 
 end Helpers
 
-/-- **The Christoffel transformation law.**  The Christoffel map of a covariant derivative on the
-tangent bundle, read in the trivialization centred at `x₀` and evaluated at the `x₀`-coordinates
-of a tangent vector `V` and direction `U`, is the pushforward by
-`tangentCoordChange I x x₀ x` of its value read in the trivialization centred at `x`, less the
-derivative of the tangent coordinate change between the two charts along `U` applied to `V`. -/
+/-- *The Christoffel transformation law.* The Christoffel map of a covariant derivative on the
+tangent bundle, read in the trivialization centred at {lean}`x₀` and evaluated at the
+{lean}`x₀`-coordinates of a tangent vector {lean}`V` and direction {lean}`U`, is the pushforward by
+{lean}`tangentCoordChange I x x₀ x` of its value read in the trivialization centred at {lean}`x`,
+less the derivative of the tangent coordinate change between the two charts along {lean}`U` applied
+to {lean}`V`. -/
 theorem christoffelMap_coordChange [Fintype ι] [IsManifold I 2 M]
     : haveI : IsManifold I 1 M := IsManifold.of_le (n := 2) one_le_two
       ∀ (_hx₀ : x ∈ (extChartAt I x₀).source) (U V : TangentSpace I x)

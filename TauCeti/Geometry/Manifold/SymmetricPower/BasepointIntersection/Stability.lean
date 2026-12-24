@@ -13,55 +13,60 @@ import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.MetricSpace.SeparatedBalls
 import TauCeti.Topology.Sym.Cons
 import TauCeti.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of the basepoint intersection number in families
 
-Let `F : P → ℂ → Sym α n` be a family of curves in a symmetric power of a complex curve `α`,
-parametrized by a topological space `P`, continuous on a bounded connected open set `U ⊆ ℂ`. The
-curves need analytic symmetric-chart coordinates only where they pass through a fixed open
-neighbourhood `N` of the basepoint divisor `V_z`; this is what curves that are pseudoholomorphic for
-almost complex structures equal to the complex structure on `N` provide. If the curve `F p₀` sends
-the frontier of `U` off `V_z`, and the family is jointly continuous along `{p₀} × closure U`, then
-the basepoint intersection number of `F p` on `U` equals that of `F p₀` for every `p` near `p₀`
-(`TauCeti.eventually_basepointIntersectionNumber_eq`). For a family that is jointly continuous on
-`P × closure U` and sends the frontier of `U` off `V_z` at every parameter, the intersection number
-is therefore a locally constant function of the parameter
-(`TauCeti.isLocallyConstant_basepointIntersectionNumber`), and so it is constant along any path of
-such curves.
+Let $`F : P \to \mathbb{C} \to \operatorname{Sym} \alpha n` be a family of curves in a symmetric
+power of a complex curve $`\alpha`, parametrized by a topological space $`P`, continuous on a
+bounded connected open set $`U \subseteq \mathbb{C}`. The curves need analytic symmetric-chart
+coordinates only where they pass through a fixed open neighbourhood $`N` of the basepoint divisor
+$`V_z`; this is what curves that are pseudoholomorphic for almost complex structures equal to the
+complex structure on $`N` provide. If the curve $`F p_0` sends the frontier of $`U` off $`V_z`, and
+the family is jointly continuous along $`\{p_0\} \times \operatorname{closure}(U)`, then the
+basepoint intersection number of $`F p` on $`U` equals that of $`F p_0` for every $`p` near $`p_0`
+({forward}`TauCeti.eventually_basepointIntersectionNumber_eq`). For a family that is jointly
+continuous on $`P \times \operatorname{closure}(U)` and sends the frontier of $`U` off $`V_z` at
+every parameter, the intersection number is therefore a locally constant function of the parameter
+({forward}`TauCeti.isLocallyConstant_basepointIntersectionNumber`), and so it is constant along any
+path of such curves.
 
-For pseudoholomorphic disks in `Sym^g(Σ)` with boundary on the Heegaard tori `T_α ∪ T_β`, for
-nearly symmetric almost complex structures, and a basepoint `z` off the attaching curves, this
-says that the multiplicity `n_z` of Ozsváth--Szabó, counted analytically as the sum of the positive
-local intersection orders with `V_z`, does not jump under deformations of the disk: it is constant
-on the connected components of a moduli space of disks and is preserved under limits that converge
-uniformly on the closed parameter domain.
+For pseudoholomorphic disks in $`\operatorname{Sym}^g(\Sigma)` with boundary on the Heegaard tori
+$`T_{\alpha} \cup T_{\beta}`, for nearly symmetric almost complex structures, and a basepoint $`z`
+off the attaching curves, this says that the multiplicity $`n_z` of Ozsváth--Szabó, counted
+analytically as the sum of the positive local intersection orders with $`V_z`, does not jump under
+deformations of the disk: it is constant on the connected components of a moduli space of disks and
+is preserved under limits that converge uniformly on the closed parameter domain.
 
-The proof is Hurwitz's theorem. Near each of the finitely many intersections of `F p₀` with `V_z`,
-choose a disc whose closure `F p₀` maps into one elementary-symmetric chart, in which `V_z` is an
-affine hyperplane `ℓ = b`. On that disc the intersection orders of `F p` are the orders of vanishing
-of the holomorphic function `ℓ ∘ C ∘ F p - b`, which converges uniformly to `ℓ ∘ C ∘ F p₀ - b` on
-the bounding circle, so its zero count with multiplicity is eventually that of the limit
-(`TauCeti.eventually_finsum_analyticOrderNatAt_ball_eq`). This is
-`TauCeti.eventually_basepointIntersectionNumber_ball_eq_and_finite`. Away from these discs `F p₀`
-misses the closed set `V_z` on a compact set, and so does `F p` for `p` near `p₀`.
+The proof is Hurwitz's theorem. Near each of the finitely many intersections of $`F p_0` with
+$`V_z`, choose a disc whose closure $`F p_0` maps into one elementary-symmetric chart, in which
+$`V_z` is an affine hyperplane $`\mathcal{l} = b`. On that disc the intersection orders of $`F p`
+are the orders of vanishing of the holomorphic function $`\mathcal{l} \circ C \circ F p - b`, which
+converges uniformly to $`\mathcal{l} \circ C \circ F p_0 - b` on the bounding circle, so its zero
+count with multiplicity is eventually that of the limit
+({name}`TauCeti.eventually_finsum_analyticOrderNatAt_ball_eq`). This is
+{forward}`TauCeti.eventually_basepointIntersectionNumber_ball_eq_and_finite`. Away from these discs
+$`F p_0` misses the closed set $`V_z` on a compact set, and so does $`F p` for $`p` near $`p_0`.
 
 ## Main results
 
-* `TauCeti.eventually_basepointIntersectionNumber_ball_eq_and_finite`: Hurwitz stability on a
-  disc whose closure is mapped into a single chart and whose bounding circle is mapped off the
+* {forward}`TauCeti.eventually_basepointIntersectionNumber_ball_eq_and_finite`: Hurwitz stability on
+  a disc whose closure is mapped into a single chart and whose bounding circle is mapped off the
   divisor.
-* `TauCeti.eventually_basepointIntersectionNumber_eq`: stability on a bounded connected domain
-  whose frontier is mapped off the divisor.
-* `TauCeti.isLocallyConstant_basepointIntersectionNumber`: the intersection number of a continuous
-  family of such curves is locally constant in the parameter.
+* {forward}`TauCeti.eventually_basepointIntersectionNumber_eq`: stability on a bounded connected
+  domain whose frontier is mapped off the divisor.
+* {forward}`TauCeti.isLocallyConstant_basepointIntersectionNumber`: the intersection number of a
+  continuous family of such curves is locally constant in the parameter.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), Section 2 (the multiplicity `n_z`).
-* L. Ahlfors, *Complex Analysis*, Ch. 5 (Hurwitz's theorem).
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), Section 2 (the multiplicity $`n_z`).
+* L. Ahlfors, _Complex Analysis_, Ch. 5 (Hurwitz's theorem).
 -/
 
 public section
@@ -74,11 +79,12 @@ namespace TauCeti
 variable {α : Type*} [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] [IsManifold 𝓘(ℂ) 1 α]
   {n : ℕ} {P : Type*} [TopologicalSpace P] {z : α} {F : P → ℂ → Sym α n} {p₀ : P}
 
-/-- On a disc whose closure a curve `f` maps into the chart `C` of `s`, with analytic chart
-coordinates, and whose bounding circle `f` maps off the basepoint divisor, the intersection orders
-of `f` with the divisor are the orders of vanishing of `ℓ ∘ C ∘ f - b`, for an affine equation
-`ℓ = b` of the divisor in `C`. So the basepoint intersection number of `f` on the disc is the zero
-count of this function, and `f` meets the divisor at finitely many parameters of the disc. -/
+/-- On a disc whose closure a curve {lean}`f` maps into the chart $`C` of {lean}`s`, with analytic
+chart coordinates, and whose bounding circle {lean}`f` maps off the basepoint divisor, the
+intersection orders of {lean}`f` with the divisor are the orders of vanishing of
+$`\mathcal{l} \circ C \circ f - b`, for an affine equation $`\mathcal{l} = b` of the divisor in
+$`C`. So the basepoint intersection number of {lean}`f` on the disc is the zero count of this
+function, and {lean}`f` meets the divisor at finitely many parameters of the disc. -/
 private theorem basepointIntersectionNumber_ball_eq_finsum_analyticOrderNatAt {f : ℂ → Sym α n}
     {s : Sym α n} {c : ℂ} {r : ℝ} (hr : 0 < r) {ℓ : (Fin n → ℂ) →L[ℂ] ℂ} {b : ℂ}
     (hℓ : ∀ x ∈ (symChartAt (K := ℂ) s).source,
@@ -119,13 +125,13 @@ private theorem basepointIntersectionNumber_ball_eq_finsum_analyticOrderNatAt {f
       basepointIntersectionOrder_eq_zero_iff (ha t (ball_subset_closedBall ht))] at h
     exact h htV
 
-/-- **Hurwitz stability of the basepoint intersection number on a disc.** Let `F` be a family of
-curves in `Sym α n`, jointly continuous at every point of `{p₀} × closedBall c r`, such that the
-curves `F p` for `p` near `p₀` are continuous on the closed disc with analytic symmetric-chart
-coordinates there. If `F p₀` maps the closed disc into the chart of a tuple `s` and its bounding
-circle off the basepoint divisor, then for `p` near `p₀` the curve `F p` meets the divisor at only
-finitely many parameters of the open disc, and its basepoint intersection number on the open disc
-is that of `F p₀`. -/
+/-- *Hurwitz stability of the basepoint intersection number on a disc.* Let {lean}`F` be a family of
+curves in {lean}`Sym α n`, jointly continuous at every point of {lean}`{p₀} ×ˢ closedBall c r`, such
+that the curves $`F p` for $`p` near {lean}`p₀` are continuous on the closed disc with analytic
+symmetric-chart coordinates there. If {lean}`F p₀` maps the closed disc into the chart of a tuple
+{lean}`s` and its bounding circle off the basepoint divisor, then for $`p` near {lean}`p₀` the curve
+$`F p` meets the divisor at only finitely many parameters of the open disc, and its basepoint
+intersection number on the open disc is that of {lean}`F p₀`. -/
 theorem eventually_basepointIntersectionNumber_ball_eq_and_finite {s : Sym α n} {c : ℂ} {r : ℝ}
     (hF : ∀ t ∈ closedBall c r, ContinuousAt (uncurry F) (p₀, t))
     (hFc : ∀ᶠ p in 𝓝 p₀, ∀ t ∈ closedBall c r, ContinuousAt (F p) t)
@@ -184,11 +190,11 @@ theorem eventually_basepointIntersectionNumber_ball_eq_and_finite {s : Sym α n}
   exact congrArg _ hH
 
 omit [IsManifold 𝓘(ℂ) 1 α] in
-/-- Around the finitely many intersections of `f` with the basepoint divisor in a bounded
-connected open set `U` whose frontier `f` maps off the divisor, there are closed discs of a common
-radius `r > 0` that lie in `U` and in prescribed neighbourhoods `B w` of their centres `w`, are
-mapped by `f` into the chart at the image of their centres and meet the divisor only at their
-centres, and whose interiors are pairwise disjoint. -/
+/-- Around the finitely many intersections of {lean}`f` with the basepoint divisor in a bounded
+connected open set {lean}`U` whose frontier {lean}`f` maps off the divisor, there are closed discs
+of a common radius $`r > 0` that lie in {lean}`U` and in prescribed neighbourhoods $`B(w)` of their
+centres $`w`, are mapped by {lean}`f` into the chart at the image of their centres and meet the
+divisor only at their centres, and whose interiors are pairwise disjoint. -/
 private theorem exists_pos_forall_closedBall_basepointDivisor {f : ℂ → Sym α n} {U : Set ℂ}
     (hUo : IsOpen U) (hU : IsPreconnected U) (hUc : IsCompact (closure U))
     (hf : ContinuousOn f (closure U))
@@ -220,9 +226,10 @@ private theorem exists_pos_forall_closedBall_basepointDivisor {f : ℂ → Sym �
     exact ⟨htU, htB, hts, hiso⟩
 
 omit [ChartedSpace ℂ α] [IsManifold 𝓘(ℂ) 1 α] in
-/-- If `F p₀` sends the frontier of a bounded open set `U` off the basepoint divisor, then outside
-the open discs of a radius `r > 0` around the intersections of `F p₀` with the divisor in `U`, the
-curves `F p` for `p` near `p₀` miss the divisor on the closure of `U`. -/
+/-- If {lean}`F p₀` sends the frontier of a bounded open set {lean}`U` off the basepoint divisor,
+then outside the open discs of a radius $`r > 0` around the intersections of {lean}`F p₀` with the
+divisor in {lean}`U`, the curves $`F p` for $`p` near {lean}`p₀` miss the divisor on the closure of
+{lean}`U`. -/
 private theorem eventually_forall_notMem_basepointDivisor_diff_ball {U : Set ℂ} (hUo : IsOpen U)
     (hUc : IsCompact (closure U))
     (hF : ∀ t ∈ closure U, ContinuousWithinAt (uncurry F) (univ ×ˢ closure U) (p₀, t))
@@ -237,17 +244,19 @@ private theorem eventually_forall_notMem_basepointDivisor_diff_ball {U : Set ℂ
   · exact htB (mem_biUnion ⟨ht, htV⟩ (mem_ball_self hr))
   · exact hfr t ⟨htU, by rwa [hUo.interior_eq]⟩ htV
 
-/-- **Stability of the basepoint intersection number.** Let `U ⊆ ℂ` be a bounded connected open
-set and `F` a family of curves in `Sym α n` that is jointly continuous within
-`P × closure U` at every point of `{p₀} × closure U`, such that the curves `F p` for `p` near `p₀`
-are continuous on `U`, with analytic symmetric-chart coordinates at the parameters that they send
-into a fixed open neighbourhood `N` of the basepoint divisor. If `F p₀` sends the frontier of `U`
-off the divisor, then for `p` near `p₀` the basepoint intersection number of `F p` on `U` is that
-of `F p₀`.
+/-- *Stability of the basepoint intersection number.* Let $`U \subseteq \mathbb{C}` be a bounded
+connected open set and {lean}`F` a family of curves in {lean}`Sym α n` that is jointly continuous
+within {lean}`P × closure U` at every point of $`\{p_0\} \times \operatorname{closure}(U)`, such
+that the curves $`F p` for $`p` near {lean}`p₀` are continuous on {lean}`U`, with analytic
+symmetric-chart coordinates at the parameters that they send into a fixed open neighbourhood
+{lean}`N` of the basepoint divisor. If {lean}`F p₀` sends the frontier of {lean}`U` off the divisor,
+then for $`p` near {lean}`p₀` the basepoint intersection number of $`F p` on {lean}`U` is that of
+{lean}`F p₀`.
 
-Curves with analytic chart coordinates on all of `U` are the case `N = univ`. Curves that are
-pseudoholomorphic for almost complex structures agreeing with the complex structure of `Sym α n`
-on `N`, such as the nearly symmetric ones, satisfy the hypothesis for that `N`. -/
+Curves with analytic chart coordinates on all of {lean}`U` are the case {lean}`N = univ`. Curves
+that are pseudoholomorphic for almost complex structures agreeing with the complex structure of
+{lean}`Sym α n` on {lean}`N`, such as the nearly symmetric ones, satisfy the hypothesis for that
+{lean}`N`. -/
 theorem eventually_basepointIntersectionNumber_eq {U : Set ℂ} (hUo : IsOpen U)
     (hU : IsPreconnected U) (hUc : IsCompact (closure U)) {N : Set (Sym α n)} (hN : IsOpen N)
     (hzN : Sym.basepointDivisor z ⊆ N)
@@ -307,12 +316,13 @@ theorem eventually_basepointIntersectionNumber_eq {U : Set ℂ} (hUo : IsOpen U)
     hdec p₀ (fun w hw => (hloc.self_of_nhds w hw).2) hoff.self_of_nhds]
   exact finsum_mem_congr rfl fun w hw => (hp w hw).1
 
-/-- **The basepoint intersection number is locally constant in families.** Let `U ⊆ ℂ` be a bounded
-connected open set and `F` a family of curves in `Sym α n`, jointly continuous on `P × closure U`,
-with analytic symmetric-chart coordinates at the parameters of `U` that they send into a fixed open
-neighbourhood `N` of the basepoint divisor, each sending the frontier of `U` off the divisor. Then
-the basepoint intersection number of `F p` on `U` is a locally constant function of `p`; in
-particular it is constant when `P` is preconnected. -/
+/-- *The basepoint intersection number is locally constant in families.* Let
+$`U \subseteq \mathbb{C}` be a bounded connected open set and {lean}`F` a family of curves in
+{lean}`Sym α n`, jointly continuous on {lean}`P × closure U`, with analytic symmetric-chart
+coordinates at the parameters of {lean}`U` that they send into a fixed open neighbourhood {lean}`N`
+of the basepoint divisor, each sending the frontier of {lean}`U` off the divisor. Then the basepoint
+intersection number of $`F p` on {lean}`U` is a locally constant function of $`p`; in particular it
+is constant when {lean}`P` is preconnected. -/
 theorem isLocallyConstant_basepointIntersectionNumber {U : Set ℂ} (hUo : IsOpen U)
     (hU : IsPreconnected U) (hUc : IsCompact (closure U)) {N : Set (Sym α n)} (hN : IsOpen N)
     (hzN : Sym.basepointDivisor z ⊆ N) (hF : ContinuousOn (uncurry F) (univ ×ˢ closure U))

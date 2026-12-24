@@ -12,22 +12,29 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Neighborhood
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth normal collar of a two-sided compact hypersurface
 
-Let `f : M → N` be a smooth embedding of a compact manifold into a Riemannian manifold, of
-codimension one, and `ν` a smooth field of unit normal vectors along `f`. The normal collar
-`c_ν (x, t) = exp_{f x} (t ν x)` (`TauCeti.SmoothEmbedding.exists_isOpenEmbedding_normalCollar`)
-is, for some `ε > 0`, a smooth diffeomorphism of `M × (-ε, ε)` onto an open neighbourhood `U` of
-`f M`: `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalCollar` gives it as a
-`PartialDiffeomorph` with source `M × (-ε, ε)`. Its inverse is smooth on `U`, so in particular the
-collar coordinate `t : U → (-ε, ε)`, the second component of the inverse, is smooth.
+Let $`f : M \to N` be a smooth embedding of a compact manifold into a Riemannian manifold, of
+codimension one, and $`\nu` a smooth field of unit normal vectors along $`f`. The normal collar
+$`c_{\nu} (x, t) = \exp_{f x} (t \nu x)`
+({name (scope := "TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.NormalCollar.Basic")}`TauCeti.SmoothEmbedding.exists_isOpenEmbedding_normalCollar`)
+is, for some $`\varepsilon > 0`, a smooth diffeomorphism of $`M \times (-\varepsilon, \varepsilon)`
+onto an open neighbourhood $`U` of $`f(M)`:
+{forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalCollar` gives it as a
+{name}`PartialDiffeomorph` with source $`M \times (-\varepsilon, \varepsilon)`. Its inverse is
+smooth on $`U`, so in particular the collar coordinate $`t : U \to (-\varepsilon, \varepsilon)`, the
+second component of the inverse, is smooth.
 
-The proof composes the smooth trivialization `(x, t) ↦ t • ν x` of the normal line bundle
-(`TauCeti.VectorBundle.unitSectionDiffeomorph`) with smooth normal exponential coordinates around
-`f M` (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset`), whose source
-contains every normal vector shorter than a positive smooth radius; `M` being compact, `ε` can be
+The proof composes the smooth trivialization $`(x, t) \mapsto t \cdot \nu x` of the normal line
+bundle ({name}`TauCeti.VectorBundle.unitSectionDiffeomorph`) with smooth normal exponential
+coordinates around $`f(M)`
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset`), whose source contains
+every normal vector shorter than a positive smooth radius; $`M` being compact, $`\varepsilon` can be
 taken below that radius everywhere.
 -/
 
@@ -51,11 +58,12 @@ variable {E V P H G M N : Type*}
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ V (fun y : N ↦ TangentSpace J y)]
 
-/-- **The smooth normal collar.** Let `f : M → N` be a smooth embedding of a compact manifold, of
-codimension one, into a Riemannian manifold, and `ν` a smooth unit normal field along `f`. For some
-`ε > 0` the normal collar `(x, t) ↦ exp_{f x} (t ν x)` is a smooth diffeomorphism of
-`M × (-ε, ε)` onto an open subset of `N`: it is a `PartialDiffeomorph` with source
-`M × (-ε, ε)`, and it sends `(x, 0)` to `f x`. -/
+/-- *The smooth normal collar.* Let $`f : M \to N` be a smooth embedding of a compact manifold, of
+codimension one, into a Riemannian manifold, and $`\nu` a smooth unit normal field along {lean}`f`.
+For some $`\varepsilon > 0` the normal collar $`(x, t) \mapsto \exp_{f x} (t \nu x)` is a smooth
+diffeomorphism of $`M \times (-\varepsilon, \varepsilon)` onto an open subset of {lean}`N`: it is a
+{name}`PartialDiffeomorph` with source $`M \times (-\varepsilon, \varepsilon)`, and it sends
+$`(x, 0)` to $`f(x)`. -/
 theorem exists_partialDiffeomorph_normalCollar
     [Nonempty M] (f : SmoothEmbedding I J ∞ M N)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)

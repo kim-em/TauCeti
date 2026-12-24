@@ -8,70 +8,80 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap.Multilinear
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ContinuousMultilinearMap
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced connection on a bundle of continuous alternating maps
 
-Let `V` and `W` be vector bundles over a manifold `M`, with `V` of finite rank, and `ι` a finite
-index type. Connections `∇` on `V` and `W` induce a connection on the bundle `⋀^ι(V, W)` with
-fibres the continuous alternating maps `V x [⋀^ι]→L[𝕜] W x`
-(`CovariantDerivative.continuousAlternatingMap`), by the same evaluation rule as on multilinear
-maps,
+Let $`V` and $`W` be vector bundles over a manifold $`M`, with $`V` of finite rank, and $`\iota` a
+finite index type. Connections $`\nabla` on $`V` and $`W` induce a connection on the bundle
+$`\bigwedge^{\iota}(V, W)` with fibres the continuous alternating maps $`(V x)^{\iota} \to W x` over
+$`\Bbbk` ({forward}`CovariantDerivative.continuousAlternatingMap`), by the same evaluation rule as
+on multilinear maps,
 
-`(∇_v A)(s₁, …, sₖ) = ∇_v (A(s₁, …, sₖ)) - ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`
+$`(\nabla_v A)(s_1, \ldots, s_k) = \nabla_v (A(s_1, \ldots, s_k)) - \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`
 
-(`CovariantDerivative.continuousAlternatingMap_apply`). These are the connections on exterior
-forms: `⋀^ι(V, W)` is the bundle of `W`-valued alternating forms on `V`, so for `V = TM` and `W` the
-trivial line it is the bundle of differential forms of degree `card ι`, and in top degree
-`n = dim M` it is the canonical bundle of `M` (`TauCeti.CanonicalBundle`). The evaluation rule is
-the pairing rule of these connections with `V` and `W`, and it determines the induced connection on
-differentiable sections (`CovariantDerivative.continuousAlternatingMap_eq_of_apply`).
+({forward}`CovariantDerivative.continuousAlternatingMap_apply`). These are the connections on
+exterior forms: $`\bigwedge^{\iota}(V, W)` is the bundle of $`W`-valued alternating forms on $`V`,
+so for $`V = TM` and $`W` the trivial line it is the bundle of differential forms of degree
+$`\operatorname{card} \iota`, and in top degree $`n = \dim M` it is the canonical bundle of $`M`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Canonical")}`TauCeti.CanonicalBundle`).
+The evaluation rule is the pairing rule of these connections with $`V` and $`W`, and it determines
+the induced connection on differentiable sections
+({forward}`CovariantDerivative.continuousAlternatingMap_eq_of_apply`).
 
 The connection is the restriction of the connection induced on the bundle of all continuous
-multilinear maps (`CovariantDerivative.continuousMultilinearMap`): forgetting that the values are
-alternating carries the one to the other
-(`CovariantDerivative.toContinuousMultilinearMap_continuousAlternatingMap_apply`). Changing the
-connections on `V` and `W` changes the induced connection by their difference tensors
-(`CovariantDerivative.continuousAlternatingMap_apply_sub_continuousAlternatingMap_apply`). Over a
-smooth real manifold, smooth connections on `V` and `W` induce a smooth connection
-(`CovariantDerivative.contMDiff_continuousAlternatingMap` and the `ContMDiffCovariantDerivative`
+multilinear maps ({name}`CovariantDerivative.continuousMultilinearMap`): forgetting that the values
+are alternating carries the one to the other
+({forward}`CovariantDerivative.toContinuousMultilinearMap_continuousAlternatingMap_apply`). Changing
+the connections on $`V` and $`W` changes the induced connection by their difference tensors
+({forward}`CovariantDerivative.continuousAlternatingMap_apply_sub_continuousAlternatingMap_apply`).
+Over a smooth real manifold, smooth connections on $`V` and $`W` induce a smooth connection
+({forward}`CovariantDerivative.contMDiff_continuousAlternatingMap` and the
+{name (full := CovariantDerivative.ContMDiffCovariantDerivative)}`ContMDiffCovariantDerivative`
 instance).
 
 ## Main definitions
 
-* `covV.continuousAlternatingMap ι covW`: the connection induced on the bundle of continuous
-  alternating maps `(V x)^ι → W x` by connections `covV` on `V` and `covW` on `W`.
+* {forward}`CovariantDerivative.continuousAlternatingMap` applied to covV, ι and covW: the
+  connection induced on the bundle of continuous alternating maps $`(V x)^{\iota} \to W x` by
+  connections $`\mathrm{covV}` on $`V` and $`\mathrm{covW}` on $`W`.
 
 ## Main results
 
-* `CovariantDerivative.continuousAlternatingMap_apply`,
-  `CovariantDerivative.continuousAlternatingMap_apply_vecCons`: the evaluation rule.
-* `CovariantDerivative.covariantDerivative_continuousAlternatingMap_apply`: the Leibniz rule
-  `∇_v (A(s₁, …, sₖ)) = (∇_v A)(s₁, …, sₖ) + ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`.
-* `CovariantDerivative.continuousAlternatingMap_eq_of_apply`: uniqueness.
-* `CovariantDerivative.toContinuousMultilinearMap_continuousAlternatingMap_apply`: comparison with
-  the connection on multilinear maps.
-* `CovariantDerivative.continuousAlternatingMap_apply_sub_continuousAlternatingMap_apply`:
+* {forward}`CovariantDerivative.continuousAlternatingMap_apply`,
+  {forward}`CovariantDerivative.continuousAlternatingMap_apply_vecCons`: the evaluation rule.
+* {forward}`CovariantDerivative.covariantDerivative_continuousAlternatingMap_apply`: the Leibniz
+  rule
+  $`\nabla_v (A(s_1, \ldots, s_k)) = (\nabla_v A)(s_1, \ldots, s_k) + \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`.
+* {forward}`CovariantDerivative.continuousAlternatingMap_eq_of_apply`: uniqueness.
+* {forward}`CovariantDerivative.toContinuousMultilinearMap_continuousAlternatingMap_apply`:
+  comparison with the connection on multilinear maps.
+* {forward}`CovariantDerivative.continuousAlternatingMap_apply_sub_continuousAlternatingMap_apply`:
   dependence on the connections through their difference tensors.
-* `CovariantDerivative.contMDiff_continuousAlternatingMap`: the covariant derivative of a smooth
-  section is a smooth section of `Hom(TM, ⋀^ι(V, W))`.
-* `CovariantDerivative.continuousAlternatingMap_apply_update_apply`: if `A` intertwines parallel
-  endomorphisms `J_V` of `V` and `J_W` of `W` in every slot near `x`, so does `∇_v A` at `x`.
+* {forward}`CovariantDerivative.contMDiff_continuousAlternatingMap`: the covariant derivative of a
+  smooth section is a smooth section of $`\operatorname{Hom}(TM, \bigwedge^{\iota}(V, W))`.
+* {forward}`CovariantDerivative.continuousAlternatingMap_apply_update_apply`: if $`A` intertwines
+  parallel endomorphisms $`J_V` of $`V` and $`J_W` of $`W` in every slot near $`x`, so does
+  $`\nabla_v A` at $`x`.
 
 ## Implementation notes
 
-The multilinear connection preserves alternating sections: if `sᵢ = sⱼ` for some `i ≠ j`, the first
-term of the evaluation rule differentiates the zero section, the terms that keep both `sᵢ` and `sⱼ`
-vanish, and the two remaining terms cancel by antisymmetry of `A x`. So the multilinear covariant
-derivative of an alternating section lifts to the alternating maps
-(`ContinuousAlternatingMap.liftCLM`). Smoothness is transferred through the comparison of the two
-bundles in `TauCeti.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap.Multilinear`.
+The multilinear connection preserves alternating sections: if $`s_i = s_j` for some $`i \ne j`, the
+first term of the evaluation rule differentiates the zero section, the terms that keep both $`s_i`
+and $`s_j` vanish, and the two remaining terms cancel by antisymmetry of $`A(x)`. So the multilinear
+covariant derivative of an alternating section lifts to the alternating maps
+({name}`ContinuousAlternatingMap.liftCLM`). Smoothness is transferred through the comparison of the
+two bundles in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap.Multilinear`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, GTM 176, Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, GTM 176, Springer, 2018,
   Chapter 4 (induced connections on tensor bundles).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter III
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Chapter III
   (connections induced on tensor and exterior bundles).
 -/
 
@@ -104,9 +114,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {ι : Type*} [Fintype ι]
   (covV : CovariantDerivative I F V) (covW : CovariantDerivative I G W)
 
-/-- **The multilinear connection preserves alternating sections.** For a differentiable section `A`
-of the bundle of continuous alternating maps, the covariant derivative of `A` as a section of the
-bundle of continuous multilinear maps vanishes on families with two equal entries. -/
+/-- *The multilinear connection preserves alternating sections.* For a differentiable section
+{lean}`A` of the bundle of continuous alternating maps, the covariant derivative of {lean}`A` as a
+section of the bundle of continuous multilinear maps vanishes on families with two equal entries. -/
 private theorem continuousMultilinearMap_apply_eq_zero_of_eq
     {A : Π x : M, V x [⋀^ι]→L[𝕜] W x} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(𝕜, F [⋀^ι]→L[𝕜] G))
@@ -142,9 +152,9 @@ private theorem continuousMultilinearMap_apply_eq_zero_of_eq
   simp
 
 open scoped Classical in
-/-- The value at `x` of the induced connection on a section `A`: the covariant derivative of `A`
-as a section of the bundle of continuous multilinear maps, whose values are alternating, or zero
-where `A` is not differentiable. -/
+/-- The value at {lean}`x` of the induced connection on a section {lean}`A`: the covariant
+derivative of {lean}`A` as a section of the bundle of continuous multilinear maps, whose values are
+alternating, or zero where {lean}`A` is not differentiable. -/
 private def alternatingValue (A : Π x : M, V x [⋀^ι]→L[𝕜] W x) (x : M) :
     TangentSpace I x →L[𝕜] (V x [⋀^ι]→L[𝕜] W x) :=
   if hA : MDifferentiableAt I (I.prod 𝓘(𝕜, F [⋀^ι]→L[𝕜] G))
@@ -165,10 +175,11 @@ private theorem alternatingValue_apply_apply
   simp [alternatingValue, hA, ContinuousAlternatingMap.liftCLM_apply]
 
 variable (ι) in
-/-- **The connection induced on the bundle of continuous alternating maps** `(V x)^ι → W x` by
-connections on `V` and `W`. It is characterized on differentiable inputs by the evaluation rule
-`(∇_v A)(s₁, …, sₖ) = ∇_v (A(s₁, …, sₖ)) - ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`
-(`CovariantDerivative.continuousAlternatingMap_apply`). -/
+/-- *The connection induced on the bundle of continuous alternating maps* $`(V x)^{\iota} \to W x`
+by connections on {lean}`V` and {lean}`W`. It is characterized on differentiable inputs by the
+evaluation rule
+$`(\nabla_v A)(s_1, \ldots, s_k) = \nabla_v (A(s_1, \ldots, s_k)) - \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`
+({forward}`CovariantDerivative.continuousAlternatingMap_apply`). -/
 def continuousAlternatingMap :
     CovariantDerivative I (F [⋀^ι]→L[𝕜] G) (fun x ↦ V x [⋀^ι]→L[𝕜] W x) where
   toFun := alternatingValue covV covW
@@ -193,9 +204,9 @@ def continuousAlternatingMap :
       rw [alternatingValue_apply_apply covV covW hfA, alternatingValue_apply_apply covV covW hA]
       exact congr($h v u) }
 
-/-- **Comparison with the connection on multilinear maps.** For a differentiable section `A` of the
-bundle of continuous alternating maps, forgetting that `∇_v A` is alternating gives the covariant
-derivative of `A` as a section of the bundle of continuous multilinear maps. -/
+/-- *Comparison with the connection on multilinear maps.* For a differentiable section {lean}`A` of
+the bundle of continuous alternating maps, forgetting that $`\nabla_v A` is alternating gives the
+covariant derivative of {lean}`A` as a section of the bundle of continuous multilinear maps. -/
 theorem toContinuousMultilinearMap_continuousAlternatingMap_apply
     {A : Π x : M, V x [⋀^ι]→L[𝕜] W x} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(𝕜, F [⋀^ι]→L[𝕜] G))
@@ -217,9 +228,10 @@ private theorem continuousAlternatingMap_apply_apply_eq
       covV.continuousMultilinearMap ι covW (fun y ↦ (A y).toContinuousMultilinearMap) x v u :=
   alternatingValue_apply_apply covV covW hA v u
 
-/-- **The evaluation rule of the induced connection.** For a differentiable section `A` of the
-bundle of continuous alternating maps and differentiable sections `sᵢ` of `V`,
-`(∇_v A)(s₁, …, sₖ) = ∇_v (A(s₁, …, sₖ)) - ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`. -/
+/-- *The evaluation rule of the induced connection.* For a differentiable section {lean}`A` of the
+bundle of continuous alternating maps and differentiable sections $`s_i` of {lean}`V`,
+$`(\nabla_v A)(s_1, \ldots, s_k) = \nabla_v (A(s_1, \ldots, s_k)) - \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`.
+-/
 theorem continuousAlternatingMap_apply [DecidableEq ι]
     {A : Π x : M, V x [⋀^ι]→L[𝕜] W x} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(𝕜, F [⋀^ι]→L[𝕜] G))
@@ -232,9 +244,11 @@ theorem continuousAlternatingMap_apply [DecidableEq ι]
   rw [continuousAlternatingMap_apply_apply_eq covV covW hA]
   exact continuousMultilinearMap_apply covV covW hA.toContinuousMultilinearMap_bundle hs v
 
-/-- **Leibniz rule for an alternating map applied to sections.** For a differentiable section `A`
-of the bundle of continuous alternating maps and differentiable sections `sᵢ` of `V`,
-`∇_v (A(s₁, …, sₖ)) = (∇_v A)(s₁, …, sₖ) + ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`. -/
+/-- *Leibniz rule for an alternating map applied to sections.* For a differentiable section
+{lean}`A` of the bundle of continuous alternating maps and differentiable sections $`s_i` of
+{lean}`V`,
+$`\nabla_v (A(s_1, \ldots, s_k)) = (\nabla_v A)(s_1, \ldots, s_k) + \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`.
+-/
 theorem covariantDerivative_continuousAlternatingMap_apply [DecidableEq ι]
     {A : Π x : M, V x [⋀^ι]→L[𝕜] W x} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(𝕜, F [⋀^ι]→L[𝕜] G))
@@ -246,8 +260,10 @@ theorem covariantDerivative_continuousAlternatingMap_apply [DecidableEq ι]
         ∑ i, A x (update (fun j ↦ s j x) i (covV (s i) x v)) := by
   rw [continuousAlternatingMap_apply covV covW hA hs v, sub_add_cancel]
 
-/-- **The evaluation rule on a family `(s₀, s₁, …, sₖ)`**, written with `Matrix.vecCons`:
-`(∇_v A)(s₀, s) = ∇_v (A(s₀, s)) - A(∇_v s₀, s) - ∑ᵢ A(s₀, s₁, …, ∇_v sᵢ, …, sₖ)`. -/
+/-- *The evaluation rule on a family $`(s_0, s_1, \ldots, s_k)`*, written with
+{name}`Matrix.vecCons`:
+$`(\nabla_v A)(s_0, s) = \nabla_v (A(s_0, s)) - A(\nabla_v s_0, s) - \sum_i A(s_0, s_1, \ldots, \nabla_v s_i, \ldots, s_k)`.
+-/
 theorem continuousAlternatingMap_apply_vecCons {n : ℕ}
     {A : Π x : M, V x [⋀^Fin (n + 1)]→L[𝕜] W x} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(𝕜, F [⋀^Fin (n + 1)]→L[𝕜] G))
@@ -314,11 +330,12 @@ section Difference
 
 variable [FiniteDimensional 𝕜 G] [ContMDiffVectorBundle 1 G W I]
 
-/-- **Changing the connections changes the induced connection by the difference tensors.** For a
-differentiable section `A`, replacing `covV` and `covW` by `covV'` and `covW'` changes
-`(∇_v A)(u₁, …, uₖ)` by `Δ_W(A(u₁, …, uₖ), v) - ∑ᵢ A(u₁, …, Δ_V(uᵢ, v), …, uₖ)`, where `Δ_V` and
-`Δ_W` are the difference tensors `CovariantDerivative.difference` of the two pairs of
-connections. -/
+/-- *Changing the connections changes the induced connection by the difference tensors.* For a
+differentiable section {lean}`A`, replacing {lean}`covV` and {lean}`covW` by {lean}`covV'` and
+{lean}`covW'` changes $`(\nabla_v A)(u_1, \ldots, u_k)` by
+$`\Delta_W(A(u_1, \ldots, u_k), v) - \sum_i A(u_1, \ldots, \Delta_V(u_i, v), \ldots, u_k)`, where
+$`\Delta_V` and $`\Delta_W` are the difference tensors {name}`CovariantDerivative.difference` of the
+two pairs of connections. -/
 theorem continuousAlternatingMap_apply_sub_continuousAlternatingMap_apply [DecidableEq ι]
     (covV' : CovariantDerivative I F V) (covW' : CovariantDerivative I G W)
     {A : Π x : M, V x [⋀^ι]→L[𝕜] W x} {x : M}
@@ -336,11 +353,12 @@ theorem continuousAlternatingMap_apply_sub_continuousAlternatingMap_apply [Decid
 
 end Difference
 
-/-- **The induced connection on alternating maps preserves intertwining sections.** Let `J_V` and
-`J_W` be endomorphisms of `V` and `W` that commute with the connections at `x`, with `J_V`
-differentiable at `x`. If a section `A` of the bundle of continuous alternating maps,
-differentiable at `x`, satisfies `A(u₁, …, J_V uᵢ, …, uₖ) = J_W A(u₁, …, uₖ)` in every slot near
-`x`, then so does its covariant derivative `∇_v A` at `x`. -/
+/-- *The induced connection on alternating maps preserves intertwining sections.* Let $`J_V` and
+$`J_W` be endomorphisms of {lean}`V` and {lean}`W` that commute with the connections at {lean}`x`,
+with $`J_V` differentiable at {lean}`x`. If a section {lean}`A` of the bundle of continuous
+alternating maps, differentiable at {lean}`x`, satisfies
+$`A(u_1, \ldots, J_V u_i, \ldots, u_k) = J_W A(u_1, \ldots, u_k)` in every slot near {lean}`x`, then
+so does its covariant derivative $`\nabla_v A` at {lean}`x`. -/
 theorem continuousAlternatingMap_apply_update_apply [DecidableEq ι]
     {JV : Π x : M, V x →L[𝕜] V x} {JW : Π x : M, W x →L[𝕜] W x}
     {A : Π x : M, V x [⋀^ι]→L[𝕜] W x} {x : M}
@@ -386,9 +404,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (covV : CovariantDerivative I F V) (covW : CovariantDerivative I G W)
   [ContMDiffCovariantDerivative covV ∞] [ContMDiffCovariantDerivative covW ∞]
 
-/-- **The covariant derivative of a smooth section of the bundle of continuous alternating maps is
-smooth**, as a section of `Hom(TM, ⋀^ι(V, W))`. Smoothness of the connections on `V` and `W`
-suffices. -/
+/-- *The covariant derivative of a smooth section of the bundle of continuous alternating maps is
+smooth*, as a section of $`\operatorname{Hom}(TM, \bigwedge^{\iota}(V, W))`. Smoothness of the
+connections on {lean}`V` and {lean}`W` suffices. -/
 theorem contMDiff_continuousAlternatingMap
     {A : Π x : M, V x [⋀^ι]→L[ℝ] W x}
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F [⋀^ι]→L[ℝ] G)) ∞

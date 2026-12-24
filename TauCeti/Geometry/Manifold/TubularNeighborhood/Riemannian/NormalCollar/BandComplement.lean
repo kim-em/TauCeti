@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.NormalCollar.Sides
 public import Mathlib.Topology.Connected.PathConnected
 
+set_option doc.verso true
+
 /-!
 # Pushing paths off a normal collar band
 

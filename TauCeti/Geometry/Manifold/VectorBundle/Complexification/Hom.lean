@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Topology.VectorBundle.Complexification.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth complexification of real Hom bundles
 
-`bundleHomComplexificationDiffeomorph` compares the original native total spaces of complexified
-real Hom and complex Hom into a complexified real vector bundle. Both directions are smooth and
-preserve the base point. `instContMDiffVectorBundleComplexificationHom` proves smoothness of the
-existing complex-Hom bundle atlas over a real base from the original real bundle transitions.
-There is no finite-rank or completeness assumption on the coefficient model.
+{forward (full := TauCeti.bundleHomComplexificationDiffeomorph)}`bundleHomComplexificationDiffeomorph`
+compares the original native total spaces of complexified real Hom and complex Hom into a
+complexified real vector bundle. Both directions are smooth and preserve the base point.
+{forward (full := TauCeti.instContMDiffVectorBundleComplexificationHom)}`instContMDiffVectorBundleComplexificationHom`
+proves smoothness of the existing complex-Hom bundle atlas over a real base from the original real
+bundle transitions. There is no finite-rank or completeness assumption on the coefficient model.
 -/
 
 public section
@@ -119,7 +123,7 @@ def bundleHomComplexificationDiffeomorph :
 variable [ContMDiffVectorBundle n F V IB] [ContMDiffVectorBundle n G L IB]
 
 /-- Complex Hom between complexifications of a real bundle and a real vector bundle is a
-real `C^n` vector bundle with its native Hom atlas. -/
+real $`C^n` vector bundle with its native Hom atlas. -/
 instance instContMDiffVectorBundleComplexificationHom :
     ContMDiffVectorBundle n (Complexification F →L[ℂ] Complexification G)
       (fun x ↦ (ℂ ⊗[ℝ] V x) →L[ℂ] (ℂ ⊗[ℝ] L x)) IB where

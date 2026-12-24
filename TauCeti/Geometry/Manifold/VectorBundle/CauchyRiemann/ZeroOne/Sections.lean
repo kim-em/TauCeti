@@ -10,10 +10,12 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Smooth
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 
+set_option doc.verso true
+
 /-!
 # Smooth sections and forms of a real Cauchy–Riemann operator
 
-The smooth forms of type `(0,1)` on a complex curve form a real submodule. A smooth real
+The smooth forms of type $`(0,1)` on a complex curve form a real submodule. A smooth real
 Cauchy–Riemann operator is a real linear map from smooth sections into this submodule.
 -/
 
@@ -38,7 +40,7 @@ local instance instVectorBundleRealSmoothZeroOne : VectorBundle ℝ F V :=
   VectorBundle.restrictScalars ℝ ℂ F V
 
 variable (F V) in
-/-- The real submodule of smooth forms of type `(0,1)` on a complex curve. -/
+/-- The real submodule of smooth forms of type $`(0,1)` on a complex curve. -/
 def smoothZeroOneSections :
     Submodule ℝ (Cₛ^∞⟮𝓘(ℝ, ℂ); ℂ →L[ℝ] F, fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x⟯) where
   carrier := {s | ∀ x, s x ∈ (ofComplexManifold ℂ M).zeroOneFormSubmodule x}

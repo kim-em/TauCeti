@@ -8,50 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric compatibility along a map
 
-For a map `f : N → M` and a metric-compatible covariant derivative `∇` on a Riemannian vector
-bundle `B → M`, this file proves the product rule for covariant differentiation of sections of `B`
-along `f` (`CovariantDerivative.alongMap`):
+For a map $`f : N \to M` and a metric-compatible covariant derivative $`\nabla` on a Riemannian
+vector bundle $`B \to M`, this file proves the product rule for covariant differentiation of
+sections of $`B` along $`f` ({name}`CovariantDerivative.alongMap`):
 
-`v ⟪V, W⟫ = ⟪∇_v V, W⟫ + ⟪V, ∇_v W⟫` for `v ∈ T_x N`.
+$`v\langle V, W\rangle = \langle \nabla_v V, W\rangle + \langle V, \nabla_v W\rangle` for
+$`v \in T_x N`.
 
-As for curves (`CovariantDerivative.hasDerivWithinAt_apply_alongCurveWithin`), the product rule is
-first proved for an arbitrary pointwise continuous bilinear pairing `b` of fibre vectors of `B`
-which pairs differentiable sections to differentiable functions and satisfies the ambient product
-rule `v (b(Y, Z)) = b(∇_v Y, Z) + b(Y, ∇_v Z)` at `f x`. Fields pulled back from differentiable
-sections satisfy it by the chain rule and `CovariantDerivative.alongMap_pullback`. A field
-along `f` with differentiable coordinate reading is near `x` a finite combination of pullbacks of
-smooth local-frame sections, with differentiable coefficients, and the additive and scalar Leibniz
-laws of `CovariantDerivative.alongMap` finish the argument. The Riemannian product rule is the
+As for curves
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric")}`CovariantDerivative.hasDerivWithinAt_apply_alongCurveWithin`),
+the product rule is first proved for an arbitrary pointwise continuous bilinear pairing $`b` of
+fibre vectors of $`B` which pairs differentiable sections to differentiable functions and satisfies
+the ambient product rule $`v(b(Y, Z)) = b(\nabla_v Y, Z) + b(Y, \nabla_v Z)` at $`f(x)`. Fields
+pulled back from differentiable sections satisfy it by the chain rule and
+{name}`CovariantDerivative.alongMap_pullback`. A field along $`f` with differentiable coordinate
+reading is near $`x` a finite combination of pullbacks of smooth local-frame sections, with
+differentiable coefficients, and the additive and scalar Leibniz laws of
+{name}`CovariantDerivative.alongMap` finish the argument. The Riemannian product rule is the
 specialization to the inner product, using Mathlib's ambient product rule
-`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_eq` at a constant direction field.
+{name}`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_eq` at a constant direction field.
 Differentiability of the pairing needs no covariant derivative and is proved in
-`SectionAlongMap/Pairing.lean`. The tangent bundle case is `B := TangentSpace I`.
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Pairing`. The tangent
+bundle case is $`B` equal to {name}`TangentSpace` of $`I`.
 
-Without the ambient product rule, the same local-frame expansion still differentiates `b(V, W)`
-at a zero of `V`: there `v (b(V, W)) = b(∇_v V, W)` for any pairing `b`
-(`CovariantDerivative.mvfderiv_apply_alongMap_of_eq_zero`).
+Without the ambient product rule, the same local-frame expansion still differentiates $`b(V, W)`
+at a zero of $`V`: there $`v(b(V, W)) = b(\nabla_v V, W)` for any pairing $`b`
+({forward}`CovariantDerivative.mvfderiv_apply_alongMap_of_eq_zero`).
 
 ## Main results
 
-* `CovariantDerivative.mvfderiv_apply_alongMap`: the product rule along a map for a pointwise
-  bilinear pairing satisfying the ambient product rule.
-* `CovariantDerivative.mvfderiv_apply_alongMap_of_eq_zero`: the product rule along a map at a zero
-  of the first field, for any pointwise bilinear pairing.
-* `CovariantDerivative.IsMetricCompatible.mvfderiv_inner_alongMap`: the metric product rule for
-  two sections of a Riemannian bundle along a differentiable map with differentiable coordinate
+* {forward}`CovariantDerivative.mvfderiv_apply_alongMap`: the product rule along a map for a
+  pointwise bilinear pairing satisfying the ambient product rule.
+* {forward}`CovariantDerivative.mvfderiv_apply_alongMap_of_eq_zero`: the product rule along a map at
+  a zero of the first field, for any pointwise bilinear pairing.
+* {forward}`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_alongMap`: the metric product rule
+  for two sections of a Riemannian bundle along a differentiable map with differentiable coordinate
   readings.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 2, Proposition 3.2 (the case of curves).
-* The proof organization is adapted, via `AlongCurve/Metric.lean`, from
-  `DoCarmoLib/Riemannian/Connection/MetricCompatibilityAlong.lean` in the Apache-2.0
-  [`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture)
-  repository, revision `24f32e4d600878bfaac6bc2f2f9324175571c321`.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 2, Proposition 3.2 (the case of curves).
+* The proof organization is adapted, via
+  {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric`,
+  from [DoCarmoLib/Riemannian/Connection/MetricCompatibilityAlong.lean][MetricCompatibilityAlong] in
+  the Apache-2.0
+  [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture) repository,
+  revision [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4].
+
+[MetricCompatibilityAlong]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Connection/MetricCompatibilityAlong.lean
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -86,9 +98,9 @@ section Linear
 
 variable {b : (z : M) → B z →ₗ[ℝ] B z →ₗ[ℝ] ℝ}
 
-/-- The product rule along `f` at `x` for a pointwise bilinear pairing `b`, packaged for the
-local-frame induction: `b(V, W)` is differentiable at `x`, with derivative
-`v ↦ b(∇_v V, W) + b(V, ∇_v W)`. -/
+/-- The product rule along {lean}`f` at {lean}`x` for a pointwise bilinear pairing {lean}`b`,
+packaged for the local-frame induction: $`b(V, W)` is differentiable at {lean}`x`, with derivative
+$`v \mapsto b(\nabla_v V, W) + b(V, \nabla_v W)`. -/
 private def HasPairingProductRuleAt
     (cov : _root_.CovariantDerivative I F₀ B) (f : N → M) (x : N)
     (b : (z : M) → B z →ₗ[ℝ] B z →ₗ[ℝ] ℝ)
@@ -197,7 +209,7 @@ private lemma HasPairingProductRuleAt.finsetSum_right
     HasPairingProductRuleAt (J := J) cov f x b V (fun y ↦ ∑ i ∈ A, U i y) :=
   (HasPairingProductRuleAt.finsetSum_left (hU := fun i hi ↦ (hU i hi).flip) hcU).of_flip
 
-/-- The product rule transfers along fields that agree near `x`. -/
+/-- The product rule transfers along fields that agree near {lean}`x`. -/
 private lemma HasPairingProductRuleAt.congr_of_eventuallyEq
     {V V' W W' : ∀ y, B (f y)}
     (h : HasPairingProductRuleAt (J := J) cov f x b V W)
@@ -215,7 +227,7 @@ end Linear
 
 variable {b : (z : M) → B z →L[ℝ] B z →L[ℝ] ℝ}
 
-/-- The product rule along `f` for fields pulled back from ambient differentiable vector
+/-- The product rule along {lean}`f` for fields pulled back from ambient differentiable vector
 fields. -/
 private theorem hasPairingProductRuleAt_pullback
     (hdiff : ∀ ⦃Y Z : Π z : M, B z⦄, MDiffAt (T% Y) (f x) →
@@ -236,8 +248,8 @@ private theorem hasPairingProductRuleAt_pullback
   rw [hcomp, hcompat hX hY, alongMap_pullback cov f hf hX, alongMap_pullback cov f hf hY]
   simp only [ContinuousLinearMap.comp_apply]
 
-/-- The product rule along `f` at `x` for a pairing `b` satisfying the ambient product rule, for
-two fields along `f` with differentiable coordinate readings. -/
+/-- The product rule along {lean}`f` at {lean}`x` for a pairing {lean}`b` satisfying the ambient
+product rule, for two fields along {lean}`f` with differentiable coordinate readings. -/
 private theorem hasPairingProductRuleAt
     (hdiff : ∀ ⦃Y Z : Π z : M, B z⦄, MDiffAt (T% Y) (f x) →
       MDiffAt (T% Z) (f x) → MDiffAt (fun z ↦ b z (Y z) (Z z)) (f x))
@@ -284,13 +296,14 @@ private theorem hasPairingProductRuleAt
         exact hy.symm
   exact hsum.congr_of_eventuallyEq (hexp V) (hexp W)
 
-/-- **The product rule along a map.** Let `b` be a pointwise bilinear pairing of fibre vectors
-of `B` that pairs sections differentiable at `f x` to a function differentiable at `f x`, such that
-the covariant derivative satisfies the ambient product rule
-`v (b(Y, Z)) = b(∇_v Y, Z) + b(Y, ∇_v Z)` there. Then for a map `f` differentiable at `x` and two
-fields `V`, `W` along `f` whose coordinate readings are differentiable at `x`,
-`v (b(V, W)) = b(∇_v V, W) + b(V, ∇_v W)` for every `v ∈ T_x N`, with `∇_v` covariant
-differentiation along `f`. Neither symmetry nor nondegeneracy of `b` is needed. -/
+/-- *The product rule along a map.* Let {lean}`b` be a pointwise bilinear pairing of fibre vectors
+of {lean}`B` that pairs sections differentiable at {lean}`f x` to a function differentiable at
+{lean}`f x`, such that the covariant derivative satisfies the ambient product rule
+$`v(b(Y, Z)) = b(\nabla_v Y, Z) + b(Y, \nabla_v Z)` there. Then for a map {lean}`f` differentiable
+at {lean}`x` and two fields {lean}`V`, {lean}`W` along {lean}`f` whose coordinate readings are
+differentiable at {lean}`x`, $`v(b(V, W)) = b(\nabla_v V, W) + b(V, \nabla_v W)` for every
+$`v \in T_x N`, with $`\nabla_v` covariant differentiation along {lean}`f`. Neither symmetry nor
+nondegeneracy of {lean}`b` is needed. -/
 theorem mvfderiv_apply_alongMap
     (hdiff : ∀ ⦃Y Z : Π z : M, B z⦄, MDiffAt (T% Y) (f x) →
       MDiffAt (T% Z) (f x) → MDiffAt (fun z ↦ b z (Y z) (Z z)) (f x))
@@ -306,13 +319,14 @@ theorem mvfderiv_apply_alongMap
       b (f x) (cov.alongMap J f V x v) (W x) + b (f x) (V x) (cov.alongMap J f W x v) :=
   (hasPairingProductRuleAt hdiff hcompat hf hV hW).2 v
 
-/-- **The product rule at a zero of the first field.** Let `b` be a pointwise bilinear pairing of
-fibre vectors of `B` and `W` a field along `f` such that `y ↦ b(Y (f y), W y)` is differentiable
-at `x` for every section `Y` of `B` differentiable at `f x`. If a field `V` along `f` with
-differentiable coordinate reading vanishes at `x`, then `v (b(V, W)) = b(∇_v V, W)` for every
-`v ∈ T_x N`, with `∇_v` covariant differentiation along `f`. No compatibility of `b` with the
-covariant derivative is needed: the term `(∇_v b)(V, W)` of the general product rule vanishes with
-`V x`. -/
+/-- *The product rule at a zero of the first field.* Let {lean}`b` be a pointwise bilinear pairing
+of fibre vectors of {lean}`B` and {lean}`W` a field along {lean}`f` such that
+$`y \mapsto b(Y(f(y)), W(y))` is differentiable at {lean}`x` for every section $`Y` of {lean}`B`
+differentiable at {lean}`f x`. If a field {lean}`V` along {lean}`f` with differentiable coordinate
+reading vanishes at {lean}`x`, then $`v(b(V, W)) = b(\nabla_v V, W)` for every $`v \in T_x N`, with
+$`\nabla_v` covariant differentiation along {lean}`f`. No compatibility of {lean}`b` with the
+covariant derivative is needed: the term $`(\nabla_v b)(V, W)` of the general product rule vanishes
+with {lean}`V x`. -/
 theorem mvfderiv_apply_alongMap_of_eq_zero {V W : ∀ y, B (f y)}
     (hdiff : ∀ ⦃Y : Π z : M, B z⦄, MDiffAt (T% Y) (f x) →
       MDifferentiableAt J 𝓘(ℝ, ℝ) (fun y ↦ b (f y) (Y (f y)) (W y)) x)
@@ -366,10 +380,11 @@ variable {B : M → Type*} [TopologicalSpace (TotalSpace F₀ B)]
   [IsContMDiffRiemannianBundle I 1 F₀ B]
   {cov : _root_.CovariantDerivative I F₀ B}
 
-/-- **Metric compatibility along a map.** For a metric-compatible covariant derivative `∇` on
-a Riemannian bundle `B`, a map `f` differentiable at `x`, and two sections `V`, `W` of `B` along `f`
-whose coordinate readings are differentiable at `x`, `v ⟪V, W⟫ = ⟪∇_v V, W⟫ + ⟪V, ∇_v W⟫` for every
-`v ∈ T_x N`, with `∇_v` covariant differentiation along `f`. -/
+/-- *Metric compatibility along a map.* For a metric-compatible covariant derivative $`\nabla` on a
+Riemannian bundle {lean}`B`, a map {lean}`f` differentiable at {lean}`x`, and two sections
+{lean}`V`, {lean}`W` of {lean}`B` along {lean}`f` whose coordinate readings are differentiable at
+{lean}`x`, $`v\langle V, W\rangle = \langle \nabla_v V, W\rangle + \langle V, \nabla_v W\rangle` for
+every $`v \in T_x N`, with $`\nabla_v` covariant differentiation along {lean}`f`. -/
 theorem IsMetricCompatible.mvfderiv_inner_alongMap
     (hcov : cov.IsMetricCompatible)
     (hf : MDifferentiableAt J I f x) {V W : ∀ y, B (f y)}

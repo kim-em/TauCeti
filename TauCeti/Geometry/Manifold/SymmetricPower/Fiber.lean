@@ -14,61 +14,68 @@ import TauCeti.Data.Set.Restrict
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.Geometry.Manifold.Diffeomorph.ChartLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unordered fibres of a finite holomorphic map as a holomorphic map to a symmetric power
 
-Let `f : X → Y` be a proper finite holomorphic map to a connected Riemann surface, of degree `d`,
-such as a nonconstant holomorphic map from a compact connected Riemann surface, and let
-`u : X → Z` be a map to a third Riemann surface. Sending a point `y` of `Y` to the images under
-`u` of the points of the fibre of `f` over `y`, each repeated according to the local multiplicity
-of `f` there, gives an unordered `d`-tuple of points of `Z`
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym`): the divisor `u_* (f^* y)`. For `u` the
-identity this is the classical map `Y → Sym^d X`, `y ↦ f^* y`.
+Let $`f : X \to Y` be a proper finite holomorphic map to a connected Riemann surface, of degree
+$`d`, such as a nonconstant holomorphic map from a compact connected Riemann surface, and let
+$`u : X \to Z` be a map to a third Riemann surface. Sending a point $`y` of $`Y` to the images under
+$`u` of the points of the fibre of $`f` over $`y`, each repeated according to the local multiplicity
+of $`f` there, gives an unordered $`d`-tuple of points of $`Z`
+({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym`): the divisor $`u_*(f^* y)`. For
+$`u` the identity this is the classical map $`Y \to \operatorname{Sym}^d X`, $`y \mapsto f^* y`.
 
-The main result is that this map is holomorphic, across the branch values of `f` included, for
-the elementary-symmetric complex structure of the symmetric power
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.contMDiff_fiberSym`), and continuous for continuous
-`u` (`TauCeti.RiemannSurface.FiniteHolomorphicMap.continuous_fiberSym`). Lipshitz's comparison of
-the cylindrical and symmetric-product formulations of Heegaard Floer homology applies this
-construction with `f` the projection of a holomorphic curve in `Σ × [0,1] × ℝ` to the strip and
-`u` its projection to `Σ`. There the source is a punctured surface with boundary and `f` is a
-proper branched cover of the strip. Properness of `f` is what the construction uses, not
-compactness of `X`: here the source is a Riemann surface without boundary, compact or not, and on
-the punctured surface the statement applies over the interior of the strip.
+The main result is that this map is holomorphic, across the branch values of $`f` included, for the
+elementary-symmetric complex structure of the symmetric power
+({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.contMDiff_fiberSym`), and continuous for
+continuous $`u` ({forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.continuous_fiberSym`).
+Lipshitz's comparison of the cylindrical and symmetric-product formulations of Heegaard Floer
+homology applies this construction with $`f` the projection of a holomorphic curve in
+$`\Sigma \times [0,1] \times \mathbb{R}` to the strip and $`u` its projection to $`\Sigma`. There
+the source is a punctured surface with boundary and $`f` is a proper branched cover of the strip.
+Properness of $`f` is what the construction uses, not compactness of $`X`: here the source is a
+Riemann surface without boundary, compact or not, and on the punctured surface the statement applies
+over the interior of the strip.
 
-In an elementary-symmetric chart of `Sym Z d` around the tuple over `y₀`, built from pairwise
-disjoint coordinate patches `V i`, the coordinates of a nearby tuple are the elementary symmetric
-functions of the coordinates of its points in each patch. The function equal to a power of the
-coordinate of `u x` when `u x` lies in `V i`, and to `0` otherwise, is holomorphic near the fibre
-over `y₀`, because the patches are disjoint and open. So its sums along the fibres of `f` are
-holomorphic (`TauCeti.RiemannSurface.analyticAt_sum_map_fiberMultiset_of_isProperMap`); these
-sums are the power sums of the coordinates of the points in `V i`, and the elementary symmetric
-functions follow by Newton's identities. The zeroth power counts the points in `V i`, which is
-therefore locally constant, and since the proper map `f` is closed the whole fibre stays in the
-patches: so the tuple over a nearby point stays in the chart.
+In an elementary-symmetric chart of {forward_lean}`Sym Z d` around the tuple over $`y_0`, built from
+pairwise disjoint coordinate patches $`V(i)`, the coordinates of a nearby tuple are the elementary
+symmetric functions of the coordinates of its points in each patch. The function equal to a power of
+the coordinate of $`u(x)` when $`u(x)` lies in $`V(i)`, and to $`0` otherwise, is holomorphic near
+the fibre over $`y_0`, because the patches are disjoint and open. So its sums along the fibres of
+$`f` are holomorphic
+({name}`TauCeti.RiemannSurface.analyticAt_sum_map_fiberMultiset_of_isProperMap`); these sums are the
+power sums of the coordinates of the points in $`V(i)`, and the elementary symmetric functions
+follow by Newton's identities. The zeroth power counts the points in $`V(i)`, which is therefore
+locally constant, and since the proper map $`f` is closed the whole fibre stays in the patches: so
+the tuple over a nearby point stays in the chart.
 
 ## Main declarations
 
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym`: the unordered fibre `u_* (f^* y)` as a
-  point of `Sym Z (degree f)`.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.mem_fiberSym`: its points are the images of the
-  points of the fibre.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.contMDiff_fiberSym`: it is holomorphic.
-* `TauCeti.RiemannSurface.FiniteHolomorphicMap.continuous_fiberSym`: it is continuous for
-  continuous `u`.
-* `TauCeti.exists_contMDiffOn_sym_mem_iff`: for a proper holomorphic map `u` between open subsets
-  `Ω` and `S` of `ℂ`, with one fibre a single point and the others of `n` points, the unordered
-  fibres `z ↦ Ω ∩ u⁻¹(z)` form a holomorphic map from `S` to `Sym ℂ n`. Its degree is computed by
-  `TauCeti.exists_finiteHolomorphicMap_degree_eq`. This is the form in which the local models of
-  holomorphic discs, such as a rectangle mapped onto a strip, use `fiberSym`.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym`: the unordered fibre $`u_*(f^* y)`
+  as a point of $`\operatorname{Sym}(Z, \operatorname{degree}(f))`.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.mem_fiberSym`: its points are the images of
+  the points of the fibre.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.contMDiff_fiberSym`: it is holomorphic.
+* {forward}`TauCeti.RiemannSurface.FiniteHolomorphicMap.continuous_fiberSym`: it is continuous for
+  continuous $`u`.
+* {forward}`TauCeti.exists_contMDiffOn_sym_mem_iff`: for a proper holomorphic map $`u` between open
+  subsets $`\Omega` and $`S` of $`\mathbb{C}`, with one fibre a single point and the others of $`n`
+  points, the unordered fibres $`z \mapsto \Omega \cap u^{-1}(z)` form a holomorphic map from $`S`
+  to $`\operatorname{Sym} \mathbb{C} n`. Its degree is computed by
+  {name}`TauCeti.exists_finiteHolomorphicMap_degree_eq`. This is the form in which the local models
+  of holomorphic discs, such as a rectangle mapped onto a strip, use
+  {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.fiberSym)}`fiberSym`.
 
 ## References
 
-* Robert Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geometry & Topology
+* Robert Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geometry & Topology
   10 (2006), §13, proof of Proposition 13.2 (the map to the symmetric product obtained from the
   fibres of the branched cover).
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §8 (symmetric functions of the values along the fibres of a branched covering).
 -/
 
@@ -87,35 +94,37 @@ namespace FiniteHolomorphicMap
 
 variable (f : FiniteHolomorphicMap X Y) (hp : IsProperMap f) (u : X → Z)
 
-/-- **The unordered fibre of a finite holomorphic map, pushed forward along `u`.** For a finite
-holomorphic map `f : X → Y` to a connected Riemann surface, proper by `hp`, and `u : X → Z`, the
-unordered `degree f`-tuple of the images under `u` of the points of the fibre of `f` over `y`,
-each repeated according to the local multiplicity of `f` there. -/
+/-- *The unordered fibre of a finite holomorphic map, pushed forward along {lean}`u`.* For a finite
+holomorphic map $`f : X \to Y` to a connected Riemann surface, proper by {lean}`hp`, and
+$`u : X \to Z`, the unordered {lean}`degree f`-tuple of the images under {lean}`u` of the points of
+the fibre of {lean}`f` over {lean}`y`, each repeated according to the local multiplicity of
+{lean}`f` there. -/
 def fiberSym (y : Y) : Sym Z (degree f) :=
   ⟨(fiberMultiset f y).map u, by rw [Multiset.card_map, f.card_fiberMultiset_of_isProperMap hp]⟩
 
-/-- The unordered fibre over `y`, as a multiset, is the image under `u` of the fibre multiset. -/
+/-- The unordered fibre over {lean}`y`, as a multiset, is the image under {lean}`u` of the fibre
+multiset. -/
 @[simp]
 theorem coe_fiberSym (y : Y) : (f.fiberSym hp u y : Multiset Z) = (fiberMultiset f y).map u :=
   (rfl)
 
-/-- The points of the unordered fibre over `y` are the images under `u` of the points of the fibre
-of `f` over `y`. -/
+/-- The points of the unordered fibre over {lean}`y` are the images under {lean}`u` of the points of
+the fibre of {lean}`f` over {lean}`y`. -/
 @[simp]
 theorem mem_fiberSym {y : Y} {z : Z} : z ∈ f.fiberSym hp u y ↔ ∃ x, f x = y ∧ u x = z := by
   rw [← Sym.mem_coe, coe_fiberSym, Multiset.mem_map]
   simp [mem_fiberMultiset (f.finite_fiber y), localMultiplicity_pos f]
 
-/-- Pushing the unordered fibres forward along `u` and then along `v` is pushing them forward along
-`v ∘ u`. -/
+/-- Pushing the unordered fibres forward along {lean}`u` and then along {lean}`v` is pushing them
+forward along $`v \circ u`. -/
 theorem fiberSym_comp {W : Type*} (v : Z → W) (y : Y) :
     f.fiberSym hp (v ∘ u) y = Sym.map v (f.fiberSym hp u y) :=
   Sym.coe_injective <| by simp [Multiset.map_map]
 
 /-! ### Holomorphy in elementary-symmetric charts
 
-Fix a finite family of pairwise disjoint open coordinate patches `V i` of `Z`, with charts `φ i`
-defined on them, such that every point of the tuple over `y₀` lies in one of them. -/
+Fix a finite family of pairwise disjoint open coordinate patches $`V(i)` of $`Z`, with charts
+$`\varphi i` defined on them, such that every point of the tuple over $`y_0` lies in one of them. -/
 
 section Chart
 
@@ -123,7 +132,7 @@ variable [TopologicalSpace Z] {ι : Type*} [Fintype ι] {V : ι → Set Z} [∀ 
   {y₀ : Y}
 
 omit [Fintype ι] [∀ i, DecidablePred (· ∈ V i)] in
-/-- Since `f` is a closed map, the tuples over points near `y₀` stay in the patches. -/
+/-- Since {lean}`f` is a closed map, the tuples over points near {lean}`y₀` stay in the patches. -/
 private theorem eventually_forall_mem_fiberSym {u : X → Z} (hu : Continuous u)
     (hVo : ∀ i, IsOpen (V i)) (hy₀ : ∀ a ∈ f.fiberSym hp u y₀, ∃ i, a ∈ V i) :
     ∀ᶠ y in 𝓝 y₀, ∀ a ∈ f.fiberSym hp u y, ∃ i, a ∈ V i := by
@@ -136,9 +145,9 @@ private theorem eventually_forall_mem_fiberSym {u : X → Z} (hu : Continuous u)
 variable [ChartedSpace ℂ Z] [IsManifold 𝓘(ℂ) 1 Z] {φ : ι → OpenPartialHomeomorph Z ℂ}
 
 omit [IsManifold 𝓘(ℂ) 1 X] [Fintype ι] [T2Space X] in
-/-- The `j`-th power of the `i`-th patch coordinate of `u`, extended by zero off the patch, is
-holomorphic near every point mapped into one of the patches, since the patches are disjoint and
-open. -/
+/-- The {lean}`j`-th power of the {lean}`i`-th patch coordinate of {lean}`u`, extended by zero off
+the patch, is holomorphic near every point mapped into one of the patches, since the patches are
+disjoint and open. -/
 private theorem eventually_mdifferentiableAt_patchPow {u : X → Z}
     (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u) (hVo : ∀ i, IsOpen (V i)) (hφ : ∀ i, φ i ∈ atlas ℂ Z)
     (hVsub : ∀ i, V i ⊆ (φ i).source) (hVdisj : Pairwise (Function.onFun Disjoint V)) {x : X}
@@ -160,8 +169,8 @@ private theorem eventually_mdifferentiableAt_patchPow {u : X → Z}
     simp [hx''i]
 
 omit [Fintype ι] in
-/-- Read in the chart at `y₀`, the power sums of the `i`-th patch coordinates of the points of the
-tuple over `y` are holomorphic, branch values included. -/
+/-- Read in the chart at {lean}`y₀`, the power sums of the {lean}`i`-th patch coordinates of the
+points of the tuple over $`y` are holomorphic, branch values included. -/
 private theorem analyticAt_sum_map_pow_filter_fiberSym {u : X → Z}
     (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u) (hVo : ∀ i, IsOpen (V i)) (hφ : ∀ i, φ i ∈ atlas ℂ Z)
     (hVsub : ∀ i, V i ⊆ (φ i).source) (hVdisj : Pairwise (Function.onFun Disjoint V))
@@ -183,8 +192,8 @@ private theorem analyticAt_sum_map_pow_filter_fiberSym {u : X → Z}
         (hy₀ (u x) ((f.mem_fiberSym hp u).2 ⟨x, hx, rfl⟩)) i j) hp
 
 omit [Fintype ι] in
-/-- The number of points of the tuple over `y` in each patch is the same for `y` near `y₀`: it is
-the zeroth power sum, so it is continuous, and it is a natural number. -/
+/-- The number of points of the tuple over $`y` in each patch is the same for $`y` near {lean}`y₀`:
+it is the zeroth power sum, so it is continuous, and it is a natural number. -/
 private theorem eventually_card_filter_fiberSym_eq {u : X → Z}
     (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u) (hVo : ∀ i, IsOpen (V i)) (hφ : ∀ i, φ i ∈ atlas ℂ Z)
     (hVsub : ∀ i, V i ⊆ (φ i).source) (hVdisj : Pairwise (Function.onFun Disjoint V))
@@ -200,11 +209,11 @@ private theorem eventually_card_filter_fiberSym_eq {u : X → Z}
 
 end Chart
 
-/-- **The unordered fibres of a finite holomorphic map form a holomorphic map to the symmetric
-power.** For a proper finite holomorphic map `f : X → Y` to a connected Riemann surface and a
-holomorphic map `u : X → Z` to a Hausdorff Riemann surface, `y ↦ u_* (f^* y)` is a
-holomorphic map from `Y` to `Sym Z (degree f)` with its elementary-symmetric charts, branch values
-of `f` included. -/
+/-- *The unordered fibres of a finite holomorphic map form a holomorphic map to the symmetric
+power.* For a proper finite holomorphic map $`f : X \to Y` to a connected Riemann surface and a
+holomorphic map $`u : X \to Z` to a Hausdorff Riemann surface, $`y \mapsto u_*(f^* y)` is a
+holomorphic map from {lean}`Y` to {lean}`Sym Z (degree f)` with its elementary-symmetric charts,
+branch values of {lean}`f` included. -/
 theorem contMDiff_fiberSym [TopologicalSpace Z] [T2Space Z] [ChartedSpace ℂ Z]
     [IsManifold 𝓘(ℂ) 1 Z] {u : X → Z} (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u) :
     letI := symChartedSpace (K := ℂ) (α := Z) (n := degree f)
@@ -259,9 +268,9 @@ theorem contMDiff_fiberSym [TopologicalSpace Z] [T2Space Z] [ChartedSpace ℂ Z]
   rw [symChartedSpace_chartAt]
   exact hFG
 
-/-- **The unordered fibres of a finite holomorphic map vary continuously.** For a proper finite
-holomorphic map `f : X → Y` to a connected Riemann surface and a continuous map `u : X → Z`,
-the map `y ↦ u_* (f^* y)` from `Y` to `Sym Z (degree f)` is continuous. -/
+/-- *The unordered fibres of a finite holomorphic map vary continuously.* For a proper finite
+holomorphic map $`f : X \to Y` to a connected Riemann surface and a continuous map $`u : X \to Z`,
+the map $`y \mapsto u_*(f^* y)` from {lean}`Y` to {lean}`Sym Z (degree f)` is continuous. -/
 theorem continuous_fiberSym [TopologicalSpace Z] {u : X → Z} (hu : Continuous u) :
     Continuous (f.fiberSym hp u) := by
   let := symChartedSpace (K := ℂ) (α := X) (n := degree f)
@@ -273,15 +282,16 @@ end FiniteHolomorphicMap
 
 end TauCeti.RiemannSurface
 
-/-! ### Proper holomorphic maps between open subsets of `ℂ` -/
+/-! ### Proper holomorphic maps between open subsets of $`\mathbb{C}` -/
 
 open TopologicalSpace
 
 namespace TauCeti
 
-/-- **The unordered fibres as a holomorphic map to the symmetric power.** Under the hypotheses of
-`exists_finiteHolomorphicMap_degree_eq`, there is a map `v` from `ℂ` to `Sym ℂ n`, holomorphic on
-`S`, such that for `z ∈ S` the points of `v z` are those of `Ω ∩ u⁻¹(z)`. -/
+/-- *The unordered fibres as a holomorphic map to the symmetric power.* Under the hypotheses of
+{name}`exists_finiteHolomorphicMap_degree_eq`, there is a map $`v` from $`\mathbb{C}` to
+{lean}`Sym ℂ n`, holomorphic on {lean}`S`, such that for $`z \in S` the points of $`v(z)` are those
+of $`\Omega \cap u^{-1}(z)`. -/
 theorem exists_contMDiffOn_sym_mem_iff {Ω S : Set ℂ} (hΩo : IsOpen Ω)
     (hSo : IsOpen S) (hSc : IsConnected S) {u : ℂ → ℂ} (hud : DifferentiableOn ℂ u Ω)
     (huΩ : MapsTo u Ω S) (hp : IsProperMap (huΩ.restrict u Ω S)) {b : ℂ} (hb : b ∈ Ω)

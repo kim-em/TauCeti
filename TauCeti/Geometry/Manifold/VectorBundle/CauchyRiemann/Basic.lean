@@ -21,69 +21,80 @@ import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Cauchy–Riemann operators
 
-Let `M` be a real manifold with an almost complex structure `j`, and let `V` be a complex vector
-bundle over `M`, smooth as a real vector bundle. A `(0,1)`-form with values in `V` at `x` is a real
-linear map `η : T_x M → V x` which is complex antilinear for `j`: `η (j v) = -(i • η v)`, that is
-`TauCeti.IsComplexAntilinear` for `j` and multiplication by `i`.
+Let $`M` be a real manifold with an almost complex structure $`j`, and let $`V` be a complex vector
+bundle over $`M`, smooth as a real vector bundle. A $`(0,1)`-form with values in $`V` at $`x` is a
+real linear map $`\eta : T_x M \to V x` which is complex antilinear for $`j`:
+$`\eta(j(v)) = -(i \cdot \eta(v))`, that is {name}`TauCeti.IsComplexAntilinear` for $`j` and
+multiplication by $`i`.
 
-A *real Cauchy–Riemann operator* on `V` (McDuff–Salamon, Definition C.1.5) is an operator `D`
-from sections of `V` to `V`-valued `(0,1)`-forms which is additive and satisfies the Leibniz rule
-`D (g • ξ) = g • D ξ + (∂bar g) ⊗ ξ` for real valued functions `g`, where
-`((∂bar g) ⊗ ξ) v = ½ (dg v • ξ + dg (j v) • i • ξ)`.
-As for Mathlib's `IsCovariantDerivativeOn`, the operator is a map on all sections, and its
-additivity and Leibniz laws are imposed at points where the sections and functions involved are
-differentiable.
+A _real Cauchy–Riemann operator_ on $`V` (McDuff–Salamon, Definition C.1.5) is an operator $`D` from
+sections of $`V` to $`V`-valued $`(0,1)`-forms which is additive and satisfies the Leibniz rule
+$`D(g \cdot \xi) = g \cdot D(\xi) + (\partial\operatorname{bar}(g)) \otimes \xi` for real valued
+functions $`g`, where
+$`((\partial\operatorname{bar}(g)) \otimes \xi)(v) = \frac{1}{2}(dg(v) \cdot \xi + dg(j(v)) \cdot i \cdot \xi)`.
+As for Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic")}`IsCovariantDerivativeOn`,
+the operator is a map on all sections, and its additivity and Leibniz laws are imposed at points
+where the sections and functions involved are differentiable.
 
 ## Main results
 
-* `TauCeti.SmoothAlmostComplexStructure.zeroOnePart`: the `(0,1)`-part of a `V`-valued one-form,
-  its complex antilinear part (`TauCeti.SmoothAlmostComplexStructure.toLinearMap_zeroOnePart`), a
-  projection onto the `(0,1)`-forms
-  (`TauCeti.SmoothAlmostComplexStructure.zeroOnePart_eq_self_iff`).
-* `TauCeti.SmoothAlmostComplexStructure.inCoordinates_zeroOnePart`,
-  `TauCeti.SmoothAlmostComplexStructure.isZeroOneForm_iff_inCoordinates`: where `j` reads as
-  multiplication by `i` in tangent coordinates, the `(0,1)`-part of a one-form is read as the
-  complex antilinear part `ContinuousLinearMap.complexAntilinearPartL` of its reading, and a
-  `(0,1)`-form is a one-form whose reading is complex antilinear.
-* `TauCeti.SmoothAlmostComplexStructure.zeroOnePart_smulRight_eq_zero_iff`: for `w ≠ 0`, the
-  `(0,1)`-part of `η ⊗ w` vanishes exactly when the complex valued one-form `η` is complex linear.
-* `TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_mul`: on a complex curve, a
-  `(0,1)`-form on a tangent plane `ℂ` is conjugate linear, so it is `w ↦ conj w • η 1`
-  (`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_eq_conj_smul`) and a nonzero one
-  vanishes only at `0` (`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_ne_zero`).
-  Read in a chart it is `w ↦ conj w • η (∂/∂x)`
-  (`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_mfderivWithin_extChartAt_symm`).
-* `TauCeti.IsRealCauchyRiemannOperator.apply_eq_of_eventuallyEq`: locality, a real Cauchy–Riemann
-  operator at `x` only sees the germ at `x` of a section differentiable at `x`, and
-  `TauCeti.IsRealCauchyRiemannOperator.apply_eq_zero_of_notMem_closure`: it vanishes off the
-  closure of the nonzero locus of the section.
-* `TauCeti.IsRealCauchyRiemannOperator.leibniz_complex`: the Leibniz rule
-  `D (f • ξ) = f • D ξ + (∂bar f) ⊗ ξ` of a complex linear real Cauchy–Riemann operator for
-  complex valued `f`.
-* `TauCeti.IsRealCauchyRiemannOperator.difference`: two real Cauchy–Riemann operators differ by a
-  zeroth-order term, a `(0,1)`-form with values in the real endomorphisms of `V`
-  (`TauCeti.IsRealCauchyRiemannOperator.isZeroOneForm_difference`).
-* `TauCeti.IsRealCauchyRiemannOperator.add_zeroOrder`: conversely, adding such a term to a real
-  Cauchy–Riemann operator gives a real Cauchy–Riemann operator.
-* `TauCeti.IsRealCauchyRiemannOperator.isRealCauchyRiemannOperator_sectionComplexLinearPart` and
-  `TauCeti.IsRealCauchyRiemannOperator.isComplexLinearOperator_sectionComplexLinearPart`: the
-  complex linear part `D^ℂ ξ = ½ (D ξ - i • D (i • ξ))` of a real Cauchy–Riemann operator is a
-  complex linear real Cauchy–Riemann operator.
-* `TauCeti.IsRealCauchyRiemannOperator.antilinearPart`: the remainder `D - D^ℂ` is a zeroth-order
-  term, complex antilinear on `V`, with `D ξ = D^ℂ ξ + A (ξ x)`
-  (`TauCeti.IsRealCauchyRiemannOperator.sectionComplexLinearPart_add_antilinearPart`).
-* `TauCeti.sectionComplexLinearPart_eq_of_eq_add` and
-  `TauCeti.IsRealCauchyRiemannOperator.antilinearPart_eq_of_eq_add`: the decomposition into a
-  complex linear real Cauchy–Riemann operator and a complex antilinear zeroth-order term is unique
+* {forward}`TauCeti.SmoothAlmostComplexStructure.zeroOnePart`: the $`(0,1)`-part of a $`V`-valued
+  one-form, its complex antilinear part
+  ({forward}`TauCeti.SmoothAlmostComplexStructure.toLinearMap_zeroOnePart`), a projection onto the
+  $`(0,1)`-forms ({forward}`TauCeti.SmoothAlmostComplexStructure.zeroOnePart_eq_self_iff`).
+* {forward}`TauCeti.SmoothAlmostComplexStructure.inCoordinates_zeroOnePart`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.isZeroOneForm_iff_inCoordinates`: where $`j` reads
+  as multiplication by $`i` in tangent coordinates, the $`(0,1)`-part of a one-form is read as the
+  complex antilinear part {name}`ContinuousLinearMap.complexAntilinearPartL` of its reading, and a
+  $`(0,1)`-form is a one-form whose reading is complex antilinear.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.zeroOnePart_smulRight_eq_zero_iff`: for $`w \ne 0`,
+  the $`(0,1)`-part of $`\eta \otimes w` vanishes exactly when the complex valued one-form $`\eta`
+  is complex linear.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_mul`: on a complex curve, a
+  $`(0,1)`-form on a tangent plane $`\mathbb{C}` is conjugate linear, so it is
+  $`w \mapsto \operatorname{conj}(w) \cdot \eta(1)`
+  ({forward}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_eq_conj_smul`) and a nonzero
+  one vanishes only at $`0`
+  ({forward}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_ne_zero`). Read in a chart it
+  is $`w \mapsto \operatorname{conj}(w) \cdot \eta(\partial/\partial x)`
+  ({forward}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_mfderivWithin_extChartAt_symm`).
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.apply_eq_of_eventuallyEq`: locality, a real
+  Cauchy–Riemann operator at $`x` only sees the germ at $`x` of a section differentiable at $`x`,
+  and {forward}`TauCeti.IsRealCauchyRiemannOperator.apply_eq_zero_of_notMem_closure`: it vanishes
+  off the closure of the nonzero locus of the section.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.leibniz_complex`: the Leibniz rule
+  $`D(f \cdot \xi) = f \cdot D(\xi) + (\partial\operatorname{bar}(f)) \otimes \xi` of a complex
+  linear real Cauchy–Riemann operator for complex valued $`f`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.difference`: two real Cauchy–Riemann operators
+  differ by a zeroth-order term, a $`(0,1)`-form with values in the real endomorphisms of $`V`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.isZeroOneForm_difference`).
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.add_zeroOrder`: conversely, adding such a term to a
+  real Cauchy–Riemann operator gives a real Cauchy–Riemann operator.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isRealCauchyRiemannOperator_sectionComplexLinearPart`
+  and
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.isComplexLinearOperator_sectionComplexLinearPart`:
+  the complex linear part $`D^{\mathbb{C}}(\xi) = \frac{1}{2}(D(\xi) - i \cdot D(i \cdot \xi))` of a
+  real Cauchy–Riemann operator is a complex linear real Cauchy–Riemann operator.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.antilinearPart`: the remainder $`D - D^{\mathbb{C}}`
+  is a zeroth-order term, complex antilinear on $`V`, with
+  $`D(\xi) = D^{\mathbb{C}}(\xi) + A(\xi(x))`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.sectionComplexLinearPart_add_antilinearPart`).
+* {forward}`TauCeti.sectionComplexLinearPart_eq_of_eq_add` and
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.antilinearPart_eq_of_eq_add`: the decomposition into
+  a complex linear real Cauchy–Riemann operator and a complex antilinear zeroth-order term is unique
   (McDuff–Salamon, Exercise C.1.7).
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, Definition C.1.5 and Exercise C.1.7.
 -/
 
@@ -113,9 +124,9 @@ variable [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)]
   {D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
 
 variable (F) in
-/-- An operator from sections of a complex vector bundle `V` to `V`-valued one-forms is *complex
-linear* if, on sections differentiable at a point, it is real linear and commutes with
-multiplication by `i`. -/
+/-- An operator from sections of a complex vector bundle {lean}`V` to {lean}`V`-valued one-forms is
+*complex linear* if, on sections differentiable at a point, it is real linear and commutes with
+multiplication by $`i`. -/
 structure IsComplexLinearOperator (D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x) :
     Prop where
   add {σ σ' : Π x : M, V x} {x : M} (hσ : MDiffAt (T% σ) x) (hσ' : MDiffAt (T% σ') x) :
@@ -125,8 +136,8 @@ structure IsComplexLinearOperator (D : (Π x : M, V x) → Π x : M, TangentSpac
   complex_I_smul {σ : Π x : M, V x} {x : M} (hσ : MDiffAt (T% σ) x) :
     D (Complex.I • σ) x = Complex.I • D σ x
 
-/-- The complex linear part `D^ℂ ξ = ½ (D ξ - i • D (i • ξ))` of an operator on sections of a
-complex vector bundle. -/
+/-- The complex linear part $`D^{\mathbb{C}}(\xi) = \frac{1}{2}(D(\xi) - i \cdot D(i \cdot \xi))` of
+an operator on sections of a complex vector bundle. -/
 def sectionComplexLinearPart (D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x)
     (σ : Π x : M, V x) (x : M) : TangentSpace I x →L[ℝ] V x :=
   (2⁻¹ : ℝ) • (D σ x - Complex.I • D (Complex.I • σ) x)
@@ -172,20 +183,20 @@ section Antilinearity
 omit [∀ x, IsTopologicalAddGroup (V x)]
 
 variable (j) in
-/-- A real linear map `η : T_x M → V x` is a `(0,1)`-form at `x` if it is complex antilinear for
-the almost complex structure `j`: `η (j v) = -(i • η v)`. -/
+/-- A real linear map $`\eta : T_x M \to V x` is a $`(0,1)`-form at {lean}`x` if it is complex
+antilinear for the almost complex structure {lean}`j`: $`\eta(j(v)) = -(i \cdot \eta(v))`. -/
 def IsZeroOneForm {x : M} (η : TangentSpace I x →L[ℝ] V x) : Prop :=
   ∀ v, η (j x v) = -(Complex.I • η v)
 
-/-- The defining condition of a `(0,1)`-form: `η (j v) = -(i • η v)` for all `v`. -/
+/-- The defining condition of a $`(0,1)`-form: $`\eta(j(v)) = -(i \cdot \eta(v))` for all $`v`. -/
 theorem isZeroOneForm_iff {x : M} {η : TangentSpace I x →L[ℝ] V x} :
     j.IsZeroOneForm η ↔ ∀ v, η (j x v) = -(Complex.I • η v) :=
   Iff.rfl
 
 variable [∀ x, IsScalarTower ℝ ℂ (V x)]
 
-/-- A `(0,1)`-form is a real linear map which is complex antilinear for `j` and multiplication by
-`i`, in the sense of `TauCeti.IsComplexAntilinear`. -/
+/-- A $`(0,1)`-form is a real linear map which is complex antilinear for {lean}`j` and
+multiplication by $`i`, in the sense of {name}`TauCeti.IsComplexAntilinear`. -/
 theorem isZeroOneForm_iff_isComplexAntilinear {x : M} (η : TangentSpace I x →L[ℝ] V x) :
     j.IsZeroOneForm η ↔ IsComplexAntilinear (j.toEndomorphism x).toLinearMap
       (DistribSMul.toLinearMap ℝ (V x) Complex.I) η.toLinearMap :=
@@ -193,12 +204,14 @@ theorem isZeroOneForm_iff_isComplexAntilinear {x : M} (η : TangentSpace I x →
 
 end Antilinearity
 
-/-! ### The `(0,1)`-part of a one-form -/
+/-! ### The $`(0,1)`-part of a one-form -/
 
 variable [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)]
 
 variable (j) in
-/-- The `(0,1)`-part `η^{0,1} v = ½ (η v + i • η (j v))` of a `V`-valued one-form `η`. -/
+/-- The $`(0,1)`-part $`\eta^{0,1}(v) = \frac{1}{2}(\eta(v) + i \cdot \eta(j(v)))` of a
+{lean}`V`-valued one-form {lean}`η`.
+-/
 def zeroOnePart {x : M} (η : TangentSpace I x →L[ℝ] V x) : TangentSpace I x →L[ℝ] V x :=
   (2⁻¹ : ℝ) • (η + Complex.I • η.comp (j.toEndomorphism x))
 
@@ -206,15 +219,15 @@ theorem zeroOnePart_apply {x : M} (η : TangentSpace I x →L[ℝ] V x) (v : Tan
     j.zeroOnePart η v = (2⁻¹ : ℝ) • (η v + Complex.I • η (j x v)) :=
   (rfl)
 
-/-- The `(0,1)`-part of a one-form is its complex antilinear part
-`TauCeti.complexAntilinearPart` for `j` and multiplication by `i`. -/
+/-- The $`(0,1)`-part of a one-form is its complex antilinear part
+{name}`TauCeti.complexAntilinearPart` for {lean}`j` and multiplication by $`i`. -/
 theorem toLinearMap_zeroOnePart {x : M} (η : TangentSpace I x →L[ℝ] V x) :
     (j.zeroOnePart η).toLinearMap = complexAntilinearPart (j.toEndomorphism x).toLinearMap
       (DistribSMul.toLinearMap ℝ (V x) Complex.I) η.toLinearMap := by
   ext v
   simp [zeroOnePart_apply, complexAntilinearPart_apply]
 
-/-- The `(0,1)`-part of a one-form is a `(0,1)`-form. -/
+/-- The $`(0,1)`-part of a one-form is a $`(0,1)`-form. -/
 theorem isZeroOneForm_zeroOnePart {x : M} (η : TangentSpace I x →L[ℝ] V x) :
     j.IsZeroOneForm (j.zeroOnePart η) := by
   rw [isZeroOneForm_iff_isComplexAntilinear, toLinearMap_zeroOnePart]
@@ -222,7 +235,7 @@ theorem isZeroOneForm_zeroOnePart {x : M} (η : TangentSpace I x →L[ℝ] V x) 
   exact isComplexAntilinear_complexAntilinearPart (j.almostComplexStructureAt x).square_neg
     Complex.toLinearMap_I_comp_toLinearMap_I _
 
-/-- A one-form is a `(0,1)`-form exactly when it is fixed by the `(0,1)`-projection. -/
+/-- A one-form is a $`(0,1)`-form exactly when it is fixed by the $`(0,1)`-projection. -/
 theorem zeroOnePart_eq_self_iff {x : M} {η : TangentSpace I x →L[ℝ] V x} :
     j.zeroOnePart η = η ↔ j.IsZeroOneForm η := by
   refine ⟨fun h ↦ h ▸ isZeroOneForm_zeroOnePart η, fun h ↦ ContinuousLinearMap.coe_injective ?_⟩
@@ -230,32 +243,32 @@ theorem zeroOnePart_eq_self_iff {x : M} {η : TangentSpace I x →L[ℝ] V x} :
   exact ((isZeroOneForm_iff_isComplexAntilinear η).1 h).complexAntilinearPart_eq
     Complex.toLinearMap_I_comp_toLinearMap_I
 
-/-- The `(0,1)`-projection fixes `(0,1)`-forms. -/
+/-- The $`(0,1)`-projection fixes $`(0,1)`-forms. -/
 @[simp]
 theorem IsZeroOneForm.zeroOnePart_eq {x : M} {η : TangentSpace I x →L[ℝ] V x}
     (h : j.IsZeroOneForm η) : j.zeroOnePart η = η :=
   zeroOnePart_eq_self_iff.2 h
 
-/-- The `(0,1)`-projection is idempotent. -/
+/-- The $`(0,1)`-projection is idempotent. -/
 @[simp]
 theorem zeroOnePart_zeroOnePart {x : M} (η : TangentSpace I x →L[ℝ] V x) :
     j.zeroOnePart (j.zeroOnePart η) = j.zeroOnePart η :=
   (isZeroOneForm_zeroOnePart η).zeroOnePart_eq
 
-/-- The `(0,1)`-projection is additive. -/
+/-- The $`(0,1)`-projection is additive. -/
 theorem zeroOnePart_add {x : M} (η η' : TangentSpace I x →L[ℝ] V x) :
     j.zeroOnePart (η + η') = j.zeroOnePart η + j.zeroOnePart η' := by
   ext v
   simp only [zeroOnePart_apply, add_apply, smul_add]
   abel
 
-/-- The `(0,1)`-part of the zero one-form is zero. -/
+/-- The $`(0,1)`-part of the zero one-form is zero. -/
 @[simp]
 theorem zeroOnePart_zero {x : M} : j.zeroOnePart (0 : TangentSpace I x →L[ℝ] V x) = 0 := by
   ext v
   simp [zeroOnePart_apply]
 
-/-- The `(0,1)`-projection commutes with finite sums. -/
+/-- The $`(0,1)`-projection commutes with finite sums. -/
 theorem zeroOnePart_sum {κ : Type*} (s : Finset κ) {x : M}
     (η : κ → TangentSpace I x →L[ℝ] V x) :
     j.zeroOnePart (∑ i ∈ s, η i) = ∑ i ∈ s, j.zeroOnePart (η i) := by
@@ -264,22 +277,22 @@ theorem zeroOnePart_sum {κ : Type*} (s : Finset κ) {x : M}
   | empty => simp
   | insert i s hi ih => rw [Finset.sum_insert hi, zeroOnePart_add, ih, Finset.sum_insert hi]
 
-/-- The `(0,1)`-projection commutes with real scalars. -/
+/-- The $`(0,1)`-projection commutes with real scalars. -/
 theorem zeroOnePart_smul (c : ℝ) {x : M} (η : TangentSpace I x →L[ℝ] V x) :
     j.zeroOnePart (c • η) = c • j.zeroOnePart η := by
   ext v
   simp only [zeroOnePart_apply, smul_apply, smul_add, smul_comm Complex.I c,
     smul_comm (2⁻¹ : ℝ) c]
 
-/-- The `(0,1)`-projection commutes with complex scalars. -/
+/-- The $`(0,1)`-projection commutes with complex scalars. -/
 theorem zeroOnePart_complex_smul (c : ℂ) {x : M} (η : TangentSpace I x →L[ℝ] V x) :
     j.zeroOnePart (c • η) = c • j.zeroOnePart η := by
   ext v
   simp only [zeroOnePart_apply, smul_apply, smul_add, smul_comm Complex.I c,
     smul_comm (2⁻¹ : ℝ) c]
 
-/-- For a nonzero vector `w`, the `(0,1)`-part of `η ⊗ w` vanishes exactly when the complex valued
-one-form `η` is complex linear for `j`. -/
+/-- For a nonzero vector {lean}`w`, the $`(0,1)`-part of $`\eta \otimes w` vanishes exactly when the
+complex valued one-form {lean}`η` is complex linear for {lean}`j`. -/
 theorem zeroOnePart_smulRight_eq_zero_iff {x : M} (η : TangentSpace I x →L[ℝ] ℂ)
     {w : V x} (hw : w ≠ 0) :
     j.zeroOnePart (η.smulRight w) = 0 ↔ ∀ v, η (j x v) = Complex.I * η v := by
@@ -295,12 +308,12 @@ theorem zeroOnePart_smulRight_eq_zero_iff {x : M} (η : TangentSpace I x →L[�
       simp only [ContinuousLinearMap.coe_coe, ContinuousLinearMap.smulRight_apply,
         DistribSMul.toLinearMap_apply, h, mul_smul]
 
-/-! ### `(0,1)`-forms in coordinates -/
+/-! ### $`(0,1)`-forms in coordinates -/
 
 variable [NormedSpace ℂ E] [IsScalarTower ℝ ℂ E]
 
-/-- Outside the chart at `x₀` a reading in the tangent coordinates at `x₀` vanishes, so it can
-only be multiplication by `i` if the model space is trivial. -/
+/-- Outside the chart at {lean}`x₀` a reading in the tangent coordinates at {lean}`x₀` vanishes, so
+it can only be multiplication by $`i` if the model space is trivial. -/
 private theorem subsingleton_of_inTangentCoordinates_eq {x₀ x : M}
     (hj : inTangentCoordinates I I id id (fun x ↦ j.toEndomorphism x) x₀ x =
       Complex.I • ContinuousLinearMap.id ℝ E)
@@ -315,8 +328,8 @@ private theorem subsingleton_of_inTangentCoordinates_eq {x₀ x : M}
     exact (smul_eq_zero.1 h.symm).resolve_left Complex.I_ne_zero
   exact ⟨fun v w ↦ (h v).trans (h w).symm⟩
 
-/-- Where `j` reads as multiplication by `i` in the tangent coordinates at `x₀`, it maps the
-inverse tangent coordinates of `v` to those of `i • v`. -/
+/-- Where {lean}`j` reads as multiplication by $`i` in the tangent coordinates at {lean}`x₀`, it
+maps the inverse tangent coordinates of {lean}`v` to those of $`i \cdot v`. -/
 private theorem toEndomorphism_symmL_of_inTangentCoordinates_eq {x₀ x : M}
     (hj : inTangentCoordinates I I id id (fun x ↦ j.toEndomorphism x) x₀ x =
       Complex.I • ContinuousLinearMap.id ℝ E)
@@ -331,9 +344,9 @@ private theorem toEndomorphism_symmL_of_inTangentCoordinates_eq {x₀ x : M}
 
 variable [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F] [VectorBundle ℝ F V] [VectorBundle ℂ F V]
 
-/-- At a point `x` where `j` reads as multiplication by `i` in the tangent coordinates at `x₀`, the
-`(0,1)`-part of a one-form read in these coordinates and the trivialization of `V` at `y₀` is the
-complex antilinear part of its reading. -/
+/-- At a point {lean}`x` where {lean}`j` reads as multiplication by $`i` in the tangent coordinates
+at {lean}`x₀`, the $`(0,1)`-part of a one-form read in these coordinates and the trivialization of
+{lean}`V` at {lean}`y₀` is the complex antilinear part of its reading. -/
 theorem inCoordinates_zeroOnePart {x₀ x : M} (y₀ : M)
     (hj : inTangentCoordinates I I id id (fun x ↦ j.toEndomorphism x) x₀ x =
       Complex.I • ContinuousLinearMap.id ℝ E)
@@ -352,9 +365,9 @@ theorem inCoordinates_zeroOnePart {x₀ x : M} (y₀ : M)
 
 omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, IsScalarTower ℝ ℂ (V x)]
   [∀ x, ContinuousSMul ℂ (V x)] [IsScalarTower ℝ ℂ F] in
-/-- At a point `x` of the base set of the trivialization of `V` at `y₀`, where `j` reads as
-multiplication by `i` in the tangent coordinates at `x₀`, a one-form is a `(0,1)`-form exactly when
-its reading in these coordinates is complex antilinear. -/
+/-- At a point {lean}`x` of the base set of the trivialization of {lean}`V` at {lean}`y₀`, where
+{lean}`j` reads as multiplication by $`i` in the tangent coordinates at {lean}`x₀`, a one-form is a
+$`(0,1)`-form exactly when its reading in these coordinates is complex antilinear. -/
 theorem isZeroOneForm_iff_inCoordinates {x₀ x y₀ : M}
     (hj : inTangentCoordinates I I id id (fun x ↦ j.toEndomorphism x) x₀ x =
       Complex.I • ContinuousLinearMap.id ℝ E)
@@ -393,12 +406,13 @@ end SmoothAlmostComplexStructure
 
 variable [∀ x, ContinuousSMul ℝ (V x)] [IsManifold I ∞ M] (j : SmoothAlmostComplexStructure I M)
 
-/-! ### The term `(∂bar g) ⊗ ξ` in the Leibniz rule -/
+/-! ### The term $`(\partial\operatorname{bar}(g)) \otimes \xi` in the Leibniz rule -/
 
 namespace SmoothAlmostComplexStructure
 
-/-- The `(0,1)`-part `(∂bar g) ⊗ ξ` of `dg ⊗ ξ`, for a real valued function `g` and a section `ξ` of
-a complex vector bundle: `v ↦ ½ (dg v • ξ + dg (j v) • i • ξ)`. -/
+/-- The $`(0,1)`-part $`(\partial\operatorname{bar}(g)) \otimes \xi` of $`dg \otimes \xi`, for a
+real valued function {lean}`g` and a section $`\xi` of a complex vector bundle:
+$`v \mapsto \frac{1}{2}(dg(v) \cdot \xi + dg(j(v)) \cdot i \cdot \xi)`. -/
 def dbarSMulRight (g : M → ℝ) (σ : Π x : M, V x) (x : M) : TangentSpace I x →L[ℝ] V x :=
   (2⁻¹ : ℝ) • ((d% g x).smulRight (σ x) +
     ((d% g x).comp (j.toEndomorphism x)).smulRight (Complex.I • σ x))
@@ -410,15 +424,16 @@ theorem dbarSMulRight_apply (g : M → ℝ) (σ : Π x : M, V x) (x : M) (v : Ta
       (2⁻¹ : ℝ) • (d% g x v • σ x + d% g x (j x v) • Complex.I • σ x) :=
   (rfl)
 
-/-- The term `(∂bar g) ⊗ ξ` vanishes for constant `g`. -/
+/-- The term $`(\partial\operatorname{bar}(g)) \otimes \xi` vanishes for constant $`g`. -/
 @[simp]
 theorem dbarSMulRight_const (c : ℝ) (σ : Π x : M, V x) (x : M) :
     j.dbarSMulRight (fun _ ↦ c) σ x = 0 := by
   ext v
   simp [dbarSMulRight_apply, mvfderiv_const]
 
-/-- For the complex vector bundle given by a continuous complex structure `K` on a real vector
-bundle `W`, the term `(∂bar g) ⊗ ξ` read in `W` is `½ (dg v • ξ + dg (j v) • K ξ)`. -/
+/-- For the complex vector bundle given by a continuous complex structure {lean}`K` on a real vector
+bundle {lean}`W`, the term $`(\partial\operatorname{bar}(g)) \otimes \xi` read in {lean}`W` is
+$`\frac{1}{2}(dg(v) \cdot \xi + dg(j(v)) \cdot K(\xi))`. -/
 theorem _root_.TauCeti.Bundle.ContinuousComplexStructure.fiberEquiv_dbarSMulRight_apply
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] {W : M → Type*}
     [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
@@ -433,7 +448,8 @@ theorem _root_.TauCeti.Bundle.ContinuousComplexStructure.fiberEquiv_dbarSMulRigh
 
 variable [∀ x, IsScalarTower ℝ ℂ (V x)]
 
-/-- The term `(∂bar g) ⊗ ξ` is a `(0,1)`-form: it is the complex antilinear part of `dg ⊗ ξ`. -/
+/-- The term $`(\partial\operatorname{bar}(g)) \otimes \xi` is a $`(0,1)`-form: it is the complex
+antilinear part of $`dg \otimes \xi`. -/
 theorem isZeroOneForm_dbarSMulRight (g : M → ℝ) (σ : Π x : M, V x) (x : M) :
     j.IsZeroOneForm (j.dbarSMulRight g σ x) := by
   have h : (j.dbarSMulRight g σ x).toLinearMap = complexAntilinearPart
@@ -449,14 +465,15 @@ theorem isZeroOneForm_dbarSMulRight (g : M → ℝ) (σ : Π x : M, V x) (x : M)
 variable [∀ x, ContinuousSMul ℂ (V x)]
 
 /-- The key identity of McDuff–Salamon, Exercise C.1.7:
-`(∂bar g) ⊗ (i • ξ) = i • ((∂bar g) ⊗ ξ)`. -/
+$`(\partial\operatorname{bar}(g)) \otimes (i \cdot \xi) = i \cdot ((\partial\operatorname{bar}(g)) \otimes \xi)`.
+-/
 theorem dbarSMulRight_complex_I_smul (g : M → ℝ) (σ : Π x : M, V x) (x : M) :
     j.dbarSMulRight g (Complex.I • σ) x = Complex.I • j.dbarSMulRight g σ x := by
   ext v
   simp only [dbarSMulRight_apply, Pi.smul_apply, smul_apply, smul_add,
     smul_comm Complex.I (_ : ℝ), Complex.I_smul_I_smul, smul_neg]
 
-/-- The `(0,1)`-part of `dg ⊗ ξ` is `(∂bar g) ⊗ ξ`. -/
+/-- The $`(0,1)`-part of $`dg \otimes \xi` is $`(\partial\operatorname{bar}(g)) \otimes \xi`. -/
 theorem zeroOnePart_smulRight (g : M → ℝ) (σ : Π x : M, V x) (x : M) :
     j.zeroOnePart ((d% g x).smulRight (σ x)) = j.dbarSMulRight g σ x := by
   ext v
@@ -470,11 +487,11 @@ open SmoothAlmostComplexStructure
 /-! ### Real Cauchy–Riemann operators -/
 
 variable (F) in
-/-- An operator `D` from sections of a complex vector bundle `V` to `V`-valued one-forms is a *real
-Cauchy–Riemann operator* for the almost complex structure `j` if its values are `(0,1)`-forms, it
-is additive on sections differentiable at a point, and it satisfies the Leibniz rule
-`D (g • ξ) = g • D ξ + (∂bar g) ⊗ ξ` for real valued `g` differentiable at that point
-(McDuff–Salamon, Definition C.1.5). -/
+/-- An operator {lean}`D` from sections of a complex vector bundle {lean}`V` to {lean}`V`-valued
+one-forms is a *real Cauchy–Riemann operator* for the almost complex structure {lean}`j` if its
+values are $`(0,1)`-forms, it is additive on sections differentiable at a point, and it satisfies
+the Leibniz rule $`D(g \cdot \xi) = g \cdot D(\xi) + (\partial\operatorname{bar}(g)) \otimes \xi`
+for real valued $`g` differentiable at that point (McDuff–Salamon, Definition C.1.5). -/
 structure IsRealCauchyRiemannOperator
     (D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x) : Prop where
   isZeroOneForm (σ : Π x : M, V x) (x : M) : j.IsZeroOneForm (D σ x)
@@ -498,7 +515,7 @@ theorem neg (hD : IsRealCauchyRiemannOperator F j D) {σ : Π x : M, V x} {x : M
     (hσ : MDiffAt (T% σ) x) : D (-σ) x = -D σ x := by
   simpa using hD.smul_const (-1) hσ
 
-/-- A real Cauchy–Riemann operator which commutes with multiplication by `i` is complex linear. -/
+/-- A real Cauchy–Riemann operator which commutes with multiplication by $`i` is complex linear. -/
 theorem isComplexLinearOperator [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)]
     (hD : IsRealCauchyRiemannOperator F j D)
     (hI : ∀ ⦃σ : Π x : M, V x⦄ ⦃x : M⦄, MDiffAt (T% σ) x →
@@ -510,8 +527,8 @@ theorem isComplexLinearOperator [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, Con
 
 /-! ### Locality -/
 
-/-- **Locality.** At `x`, a real Cauchy–Riemann operator only sees the germ of a section
-differentiable at `x`. -/
+/-- *Locality.* At {lean}`x`, a real Cauchy–Riemann operator only sees the germ of a section
+differentiable at {lean}`x`. -/
 theorem apply_eq_of_eventuallyEq (hD : IsRealCauchyRiemannOperator F j D)
     {σ σ' : Π x : M, V x} {x : M} (hσ' : MDiffAt (T% σ') x) (h : ∀ᶠ y in 𝓝 x, σ y = σ' y) :
     D σ x = D σ' x := by
@@ -539,7 +556,7 @@ theorem apply_eq_of_eventuallyEq (hD : IsRealCauchyRiemannOperator F j D)
   simpa only [hD.leibniz hσ hgx, hD.leibniz hσ' hgx, hg.self_of_nhds, one_smul, hterm,
     add_left_inj] using heq
 
-/-- **Locality.** A real Cauchy–Riemann operator vanishes off the closure of the nonzero locus of
+/-- *Locality.* A real Cauchy–Riemann operator vanishes off the closure of the nonzero locus of
 the section. -/
 theorem apply_eq_zero_of_notMem_closure [VectorBundle ℝ F V]
     (hD : IsRealCauchyRiemannOperator F j D) {σ : Π x : M, V x} {x : M}
@@ -553,8 +570,8 @@ theorem apply_eq_zero_of_notMem_closure [VectorBundle ℝ F V]
 
 /-! ### Zeroth-order terms -/
 
-/-- Adding a zeroth-order term `α`, a `(0,1)`-form with values in the real endomorphisms of `V`, to
-a real Cauchy–Riemann operator gives a real Cauchy–Riemann operator. -/
+/-- Adding a zeroth-order term {lean}`α`, a $`(0,1)`-form with values in the real endomorphisms of
+{lean}`V`, to a real Cauchy–Riemann operator gives a real Cauchy–Riemann operator. -/
 theorem add_zeroOrder (hD : IsRealCauchyRiemannOperator F j D)
     (α : Π x : M, V x →L[ℝ] TangentSpace I x →L[ℝ] V x)
     (hα : ∀ x e, j.IsZeroOneForm (α x e)) :
@@ -584,19 +601,19 @@ section Difference
 variable [VectorBundle ℝ F V] [FiniteDimensional ℝ F] [ContMDiffVectorBundle 1 F V I]
 
 /-- The difference of two real Cauchy–Riemann operators, a zeroth-order term: a one-form with
-values in the real endomorphisms of `V`, with `D ξ - D' ξ = α (ξ x)`
-(`TauCeti.IsRealCauchyRiemannOperator.difference_apply`). -/
+values in the real endomorphisms of {lean}`V`, with $`D(\xi) - D'(\xi) = \alpha(\xi(x))`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.difference_apply`). -/
 def difference (hD : IsRealCauchyRiemannOperator F j D) (hD' : IsRealCauchyRiemannOperator F j D')
     (x : M) : V x →L[ℝ] TangentSpace I x →L[ℝ] V x :=
   TensorialAt.mkHom _ x (tensorialAt_sub hD hD' x)
 
-/-- Two real Cauchy–Riemann operators differ by the zeroth-order term `difference`. -/
+/-- Two real Cauchy–Riemann operators differ by the zeroth-order term {name}`difference`. -/
 theorem difference_apply (hD : IsRealCauchyRiemannOperator F j D)
     (hD' : IsRealCauchyRiemannOperator F j D') {σ : Π x : M, V x} {x : M}
     (hσ : MDiffAt (T% σ) x) : hD.difference hD' x (σ x) = D σ x - D' σ x :=
   TensorialAt.mkHom_apply (tensorialAt_sub hD hD' x) hσ
 
-/-- The difference of two real Cauchy–Riemann operators takes values in `(0,1)`-forms. -/
+/-- The difference of two real Cauchy–Riemann operators takes values in $`(0,1)`-forms. -/
 theorem isZeroOneForm_difference (hD : IsRealCauchyRiemannOperator F j D)
     (hD' : IsRealCauchyRiemannOperator F j D') (x : M) (e : V x) :
     j.IsZeroOneForm (hD.difference hD' x e) := by
@@ -620,9 +637,10 @@ section ComplexPart
 variable [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)]
   [NormedSpace ℂ F] [VectorBundle ℂ F V]
 
-/-- **Complex Leibniz rule.** A complex linear real Cauchy–Riemann operator satisfies
-`D (f • ξ) = f • D ξ + (∂bar f) ⊗ ξ` for complex valued `f`, where `(∂bar f) ⊗ ξ` is the
-`(0,1)`-part of `df ⊗ ξ`. -/
+/-- *Complex Leibniz rule.* A complex linear real Cauchy–Riemann operator satisfies
+$`D(f \cdot \xi) = f \cdot D(\xi) + (\partial\operatorname{bar}(f)) \otimes \xi` for complex valued
+{lean}`f`, where $`(\partial\operatorname{bar}(f)) \otimes \xi` is the $`(0,1)`-part of
+$`df \otimes \xi`. -/
 theorem leibniz_complex (hD : IsRealCauchyRiemannOperator F j D)
     (hDℂ : IsComplexLinearOperator F D) {σ : Π x : M, V x} {f : M → ℂ} {x : M}
     (hσ : MDiffAt (T% σ) x) (hf : MDifferentiableAt I 𝓘(ℝ, ℂ) f x) :
@@ -688,8 +706,9 @@ theorem isComplexLinearOperator_sectionComplexLinearPart (hD : IsRealCauchyRiema
 
 variable [VectorBundle ℝ F V] [FiniteDimensional ℝ F] [ContMDiffVectorBundle 1 F V I]
 
-/-- The antilinear part `A = D - D^ℂ` of a real Cauchy–Riemann operator, a zeroth-order term:
-`A (ξ x) = ½ (D ξ + i • D (i • ξ))` (`TauCeti.IsRealCauchyRiemannOperator.antilinearPart_apply`).
+/-- The antilinear part $`A = D - D^{\mathbb{C}}` of a real Cauchy–Riemann operator, a zeroth-order
+term: $`A(\xi(x)) = \frac{1}{2}(D(\xi) + i \cdot D(i \cdot \xi))`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.antilinearPart_apply`).
 -/
 def antilinearPart (hD : IsRealCauchyRiemannOperator F j D) (x : M) :
     V x →L[ℝ] TangentSpace I x →L[ℝ] V x :=
@@ -714,12 +733,12 @@ theorem sectionComplexLinearPart_add_antilinearPart (hD : IsRealCauchyRiemannOpe
     sectionComplexLinearPart D σ x + hD.antilinearPart x (σ x) = D σ x :=
   (hD.eq_add_difference hD.isRealCauchyRiemannOperator_sectionComplexLinearPart hσ).symm
 
-/-- The antilinear part of a real Cauchy–Riemann operator takes values in `(0,1)`-forms. -/
+/-- The antilinear part of a real Cauchy–Riemann operator takes values in $`(0,1)`-forms. -/
 theorem isZeroOneForm_antilinearPart (hD : IsRealCauchyRiemannOperator F j D) (x : M) (e : V x) :
     j.IsZeroOneForm (hD.antilinearPart x e) :=
   hD.isZeroOneForm_difference _ x e
 
-/-- The antilinear part of a real Cauchy–Riemann operator is complex antilinear on `V`. -/
+/-- The antilinear part of a real Cauchy–Riemann operator is complex antilinear on {lean}`V`. -/
 theorem antilinearPart_complex_I_smul (hD : IsRealCauchyRiemannOperator F j D) (x : M) (e : V x) :
     hD.antilinearPart x (Complex.I • e) = -(Complex.I • hD.antilinearPart x e) := by
   have hσ := mdifferentiableAt_extend I F e
@@ -753,7 +772,7 @@ end IsRealCauchyRiemannOperator
 
 end Manifold
 
-/-! ### `(0,1)`-forms on complex curves -/
+/-! ### $`(0,1)`-forms on complex curves -/
 
 section Curve
 
@@ -765,16 +784,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(
   {V : M → Type*} [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)]
   [∀ x, Module ℝ (V x)]
 
-/-- On a complex curve, the almost complex structure is multiplication by `i` on every tangent
-space `ℂ`, so a one-form is a `(0,1)`-form exactly when `η (i • v) = -(i • η v)` for all `v`. -/
+/-- On a complex curve, the almost complex structure is multiplication by $`i` on every tangent
+space $`\mathbb{C}`, so a one-form is a $`(0,1)`-form exactly when
+$`\eta (i \cdot v) = -(i \cdot \eta v)` for all $`v`. -/
 theorem SmoothAlmostComplexStructure.isZeroOneForm_ofComplexManifold_iff {x : M}
     {η : TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x} :
     (ofComplexManifold ℂ M).IsZeroOneForm η ↔ ∀ v : ℂ, η (Complex.I • v) = -(Complex.I • η v) :=
   isZeroOneForm_iff.trans (forall_congr' fun v ↦ by rw [ofComplexManifold_apply_tangentSpace])
 
-/-- On a complex curve, the almost complex structure is multiplication by `i` on every tangent
-space `ℂ`, so the `(0,1)`-part of an `F`-valued one-form is its complex antilinear part
-`ContinuousLinearMap.complexAntilinearPartL`, at every point. -/
+/-- On a complex curve, the almost complex structure is multiplication by $`i` on every tangent
+space $`\mathbb{C}`, so the $`(0,1)`-part of an {lean}`F`-valued one-form is its complex antilinear
+part {name}`ContinuousLinearMap.complexAntilinearPartL`, at every point. -/
 theorem SmoothAlmostComplexStructure.zeroOnePart_ofComplexManifold {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℂ F] {x : M}
     (η : TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] Bundle.Trivial M F x) :
@@ -786,7 +806,8 @@ theorem SmoothAlmostComplexStructure.zeroOnePart_ofComplexManifold {F : Type*}
 
 namespace SmoothAlmostComplexStructure.IsZeroOneForm
 
-/-- On a complex curve, a nonzero `(0,1)`-form on a tangent plane `ℂ` vanishes only at `0`. -/
+/-- On a complex curve, a nonzero $`(0,1)`-form on a tangent plane $`\mathbb{C}` vanishes only at
+$`0`. -/
 theorem apply_ne_zero {x : M} {η : TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hη : (ofComplexManifold ℂ M).IsZeroOneForm η) (hη₀ : η ≠ 0) {w : ℂ} (hw : w ≠ 0) :
     η w ≠ 0 := by
@@ -802,8 +823,8 @@ theorem apply_ne_zero {x : M} {η : TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
       show L (Complex.I • w) = 0 from hi, smul_zero, smul_zero, add_zero]
   exact hη₀ (ContinuousLinearMap.ext fun v ↦ hL v)
 
-/-- On a complex curve, a `(0,1)`-form vanishes exactly when it vanishes on the nonzero
-coordinate vector `dφ⁻¹ 1`. -/
+/-- On a complex curve, a $`(0,1)`-form vanishes exactly when it vanishes on the nonzero
+coordinate vector $`d\varphi^{-1}(1)`. -/
 theorem eq_zero_iff_apply_mfderivWithin_extChartAt_symm_one
     {x₀ : M} {z : ℂ} (hz : z ∈ (extChartAt 𝓘(ℝ, ℂ) x₀).target)
     {η : TangentSpace 𝓘(ℝ, ℂ) ((extChartAt 𝓘(ℝ, ℂ) x₀).symm z) →L[ℝ]
@@ -823,8 +844,8 @@ theorem eq_zero_iff_apply_mfderivWithin_extChartAt_symm_one
 
 variable [∀ x, IsScalarTower ℝ ℂ (V x)]
 
-/-- On a complex curve, a `(0,1)`-form on a tangent plane `ℂ` is conjugate linear:
-`η (c * v) = conj c • η v`. -/
+/-- On a complex curve, a $`(0,1)`-form on a tangent plane $`\mathbb{C}` is conjugate linear:
+$`\eta(c \cdot v) = \operatorname{conj}(c) \cdot \eta(v)`. -/
 theorem apply_mul {x : M} {η : TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hη : (ofComplexManifold ℂ M).IsZeroOneForm η) (c v : ℂ) :
     η (c * v) = starRingEnd ℂ c • η v :=
@@ -832,16 +853,17 @@ theorem apply_mul {x : M} {η : TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
   (η.comp (ContinuousLinearMap.id ℝ ℂ)).toLinearMap.map_smul_eq_conj_smul_of_map_I_smul
     (isZeroOneForm_ofComplexManifold_iff.1 hη) c v
 
-/-- On a complex curve, a `(0,1)`-form on a tangent plane `ℂ` is determined by its value at `1`:
-on `w` it is `conj w` times that value. -/
+/-- On a complex curve, a $`(0,1)`-form on a tangent plane $`\mathbb{C}` is determined by its value
+at $`1`: on {lean}`w` it is $`\operatorname{conj}(w)` times that value. -/
 theorem apply_eq_conj_smul {x : M} {η : TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hη : (ofComplexManifold ℂ M).IsZeroOneForm η) (w : ℂ) :
     η w = starRingEnd ℂ w • η (1 : ℂ) := by
   simpa only [mul_one] using hη.apply_mul w 1
 
-/-- On a complex curve, a `(0,1)`-form at the point `φ⁻¹ z` of the chart `φ` at `x₀` is determined
-by its value on the coordinate vector `∂/∂x = dφ⁻¹ 1`: on `dφ⁻¹ w` it is `conj w` times that
-value. -/
+/-- On a complex curve, a $`(0,1)`-form at the point $`\varphi^{-1} z` of the chart $`\varphi` at
+{lean}`x₀` is determined by its value on the coordinate vector
+$`\partial/\partial x = d\varphi^{-1}(1)`: on $`d\varphi^{-1}(w)` it is $`\operatorname{conj}(w)`
+times that value. -/
 theorem apply_mfderivWithin_extChartAt_symm {x₀ : M}
     {z : ℂ} (hz : z ∈ (extChartAt 𝓘(ℝ, ℂ) x₀).target)
     {η : TangentSpace 𝓘(ℝ, ℂ) ((extChartAt 𝓘(ℝ, ℂ) x₀).symm z) →L[ℝ]

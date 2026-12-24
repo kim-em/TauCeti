@@ -10,17 +10,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Smooth
 import TauCeti.Topology.VectorBundle.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Trivializations defined by holomorphic kernel frames
 
 A nonvanishing smooth kernel section of a complex-linear Cauchy–Riemann operator on a line
 bundle defines a complex-linear trivialization in the original total-space topology. Its real
 smoothness follows by reading the frame as the real frame consisting of the section and its
-multiple by `I`. The resulting trivialization belongs to the original real smooth maximal atlas.
+multiple by $`I`. The resulting trivialization belongs to the original real smooth maximal atlas.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix C.1.
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix C.1.
 -/
 
 public section

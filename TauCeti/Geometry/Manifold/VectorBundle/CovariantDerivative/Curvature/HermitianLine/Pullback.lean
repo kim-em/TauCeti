@@ -9,51 +9,57 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMa
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.VectorBundle.UnitSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pullback of a Hermitian line along a smooth map
 
-Let `(V, J, ∇)` be a Hermitian line over a manifold `M` (`CovariantDerivative.IsHermitianLine`):
-a smooth Riemannian bundle of rank two with a parallel skew-adjoint complex structure `J` and a
-metric connection `∇`. For a smooth map `f : N → M`, the pullback bundle `f*V`, with fibres
-`V (f y)`, carries the pulled-back metric (`Bundle.Pullback.isContMDiffRiemannianBundle`), the
-complex structure `J ∘ f` and the pullback connection `f^*∇`
-(`CovariantDerivative.pullback`), which differentiates a section along `f`. This file shows that
-these form a Hermitian line again (`CovariantDerivative.IsHermitianLine.pullback`), and that its
-curvature form is the pullback of the curvature form of `V`:
+Let $`(V, J, \nabla)` be a Hermitian line over a manifold $`M`
+({name}`CovariantDerivative.IsHermitianLine`): a smooth Riemannian bundle of rank two with a
+parallel skew-adjoint complex structure $`J` and a metric connection $`\nabla`. For a smooth map
+$`f : N \to M`, the pullback bundle $`f\cdot V`, with fibres $`V(f(y))`, carries the pulled-back
+metric ({name}`Bundle.Pullback.isContMDiffRiemannianBundle`), the complex structure $`J \circ f` and
+the pullback connection $`f^*\nabla` ({name}`CovariantDerivative.pullback`), which differentiates a
+section along $`f`. This file shows that these form a Hermitian line again
+({forward}`CovariantDerivative.IsHermitianLine.pullback`), and that its curvature form is the
+pullback of the curvature form of $`V`:
 
-`f_{f^*∇} = f^* f_∇`
+$`f_{f^*\nabla} = f^* f_\nabla`
 
-(`CovariantDerivative.IsHermitianLine.lineCurvatureForm_pullback`).
+({forward}`CovariantDerivative.IsHermitianLine.lineCurvatureForm_pullback`).
 
-* **Metric compatibility.** The pullback of a metric connection is metric
-  (`CovariantDerivative.IsMetricCompatible.pullback`).
-* **`J ∘ f` is parallel.** On a section `s ∘ f` pulled back from `V`, the pullback connection is
-  `∇s` composed with the differential of `f` (`CovariantDerivative.pullback_apply_comp`), and
-  `∇ (J s) = J ∇s` on the Hermitian line `V`. Every fibre vector of `f*V` is the value of such a
-  section, so the covariant derivative of `J ∘ f` vanishes.
-* **Phase forms.** The phase form `⟪J u, ∇u⟫` of a section `u` pulls back to the phase form of
-  `u ∘ f` (`CovariantDerivative.phaseForm_pullback_comp`).
-* **Curvature.** Near every point the curvature form is the exterior derivative of the phase form
-  of a local unit section (`CovariantDerivative.IsHermitianLine.lineCurvatureForm_eq_mextDeriv`).
-  The pullback of a unit section is a unit section of `f*V` whose phase form is the pullback
-  form, and pullback commutes with the exterior derivative
-  (`TauCeti.mpullback_mextDeriv_at`).
+* *Metric compatibility.* The pullback of a metric connection is metric
+  ({name}`CovariantDerivative.IsMetricCompatible.pullback`).
+* *$`J \circ f` is parallel.* On a section $`s \circ f` pulled back from $`V`, the pullback
+  connection is $`\nabla s` composed with the differential of $`f`
+  ({name}`CovariantDerivative.pullback_apply_comp`), and $`\nabla (J s) = J \nabla s` on the
+  Hermitian line $`V`. Every fibre vector of $`f\cdot V` is the value of such a section, so the
+  covariant derivative of $`J \circ f` vanishes.
+* *Phase forms.* The phase form $`\langle\!\langle J u, \nabla u \rangle\!\rangle` of a section $`u`
+  pulls back to the phase form of $`u \circ f`
+  ({name}`CovariantDerivative.phaseForm_pullback_comp`).
+* *Curvature.* Near every point the curvature form is the exterior derivative of the phase form of a
+  local unit section ({name}`CovariantDerivative.IsHermitianLine.lineCurvatureForm_eq_mextDeriv`).
+  The pullback of a unit section is a unit section of $`f\cdot V` whose phase form is the pullback
+  form, and pullback commutes with the exterior derivative ({name}`TauCeti.mpullback_mextDeriv_at`).
 
-In Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic curves, the Hermitian line
-is the twisting line `E` over the four-manifold, and `f` is a disc mapped into it, along which the
-cutoff current is integrated (`TauCeti.Analysis.PDE.SeibergWitten.Bundle.DiscCharge.Pullback`).
+In Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic curves, the Hermitian line is
+the twisting line $`E` over the four-manifold, and $`f` is a disc mapped into it, along which the
+cutoff current is integrated
+({module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Bundle.DiscCharge.Pullback`).
 
 ## Main results
 
-* `CovariantDerivative.IsHermitianLine.pullback`: the pullback of a Hermitian line along a smooth
-  map is a Hermitian line.
-* `CovariantDerivative.IsHermitianLine.lineCurvatureForm_pullback`: its curvature form is the
-  pulled-back curvature form.
+* {forward}`CovariantDerivative.IsHermitianLine.pullback`: the pullback of a Hermitian line along a
+  smooth map is a Hermitian line.
+* {forward}`CovariantDerivative.IsHermitianLine.lineCurvatureForm_pullback`: its curvature form is
+  the pulled-back curvature form.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5–§6.
 -/
 
@@ -84,8 +90,8 @@ namespace IsHermitianLine
 variable {J : Π x : M, V x →L[ℝ] V x}
 
 omit [FiniteDimensional ℝ E] [T2Space M] [FiniteDimensional ℝ EN] [T2Space N] in
-/-- **The pullback of a Hermitian line is a Hermitian line**: for a smooth map `f`, the pullback
-bundle `f*V` with the pulled-back metric, complex structure `J ∘ f` and connection. -/
+/-- *The pullback of a Hermitian line is a Hermitian line*: for a smooth map {lean}`f`, the pullback
+bundle $`f\cdot V` with the pulled-back metric, complex structure $`J \circ f` and connection. -/
 theorem pullback (hL : cov.IsHermitianLine J)
     (f : C^∞⟮IN, N; I, M⟯) :
     (cov.pullback (J := IN) (ContinuousMap.ofClass f)).IsHermitianLine (fun y ↦ J (f y)) := by
@@ -125,7 +131,7 @@ theorem pullback (hL : cov.IsHermitianLine J)
   refine Eq.trans ?_ (congrArg (fun L : TangentSpace IN y →L[ℝ] V (f y) ↦ J (f y) (L v)) h₁).symm
   exact hL.apply_comm hsy _
 
-/-- **The curvature form of a pulled-back Hermitian line is the pulled-back curvature form.** -/
+/-- *The curvature form of a pulled-back Hermitian line is the pulled-back curvature form.* -/
 theorem lineCurvatureForm_pullback [ContMDiffCovariantDerivative cov ∞]
     (hL : cov.IsHermitianLine J) (f : C^∞⟮IN, N; I, M⟯) :
     (cov.pullback (J := IN) (ContinuousMap.ofClass f)).lineCurvatureForm (fun y ↦ J (f y)) =

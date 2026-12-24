@@ -11,18 +11,21 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of covariant differentiation along maps
 
-For a section `V = ∑ cᵢ (eᵢ ∘ g)` of a bundle `B` along a map `g`, written in a local frame
-`(eᵢ)` of `B`, covariant differentiation along `g` is
+For a section $`V = \sum_i c_i (e_i \circ g)` of a bundle $`B` along a map $`g`, written in a local
+frame $`(e_i)` of $`B`, covariant differentiation along $`g` is
 
-`∇_v V = ∑ (dcᵢ(v) eᵢ(g x) + cᵢ(x) ∇_{dg(v)} eᵢ)`
+$`\nabla_v V = \sum_i \left(dc_i(v)\, e_i(g(x)) + c_i(x) \nabla_{dg(v)} e_i\right)`
 
-(`CovariantDerivative.alongMap_eq_sum_localFrame`). Hence differentiating along a `C^(n + 1)` map
-a section which is `C^(n + 1)`, in the direction of a `C^n` vector field, gives a `C^n` section
-(`CovariantDerivative.contMDiffAt_alongMap_apply_of_contMDiffAt`).
+({forward}`CovariantDerivative.alongMap_eq_sum_localFrame`). Hence differentiating along a
+$`C^{n + 1}` map a section which is $`C^{n + 1}`, in the direction of a $`C^n` vector field, gives a
+$`C^n` section ({forward}`CovariantDerivative.contMDiffAt_alongMap_apply_of_contMDiffAt`).
 
 For tangent fields, a fixed target trivialization computes the covariant derivative along a map.
 It gives regularity up to the boundary of the source, since the frame expansion uses the full
@@ -30,7 +33,7 @@ manifold derivative and does not require a curve through the source point.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 2.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 2.
 -/
 
 public section
@@ -57,9 +60,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {J : ModelWithCorners 𝕜 F G} [TopologicalSpace N] [ChartedSpace G N]
   (cov : CovariantDerivative I F₀ B)
 
-/-- **Covariant differentiation along a map in a local frame.** If `g x` lies in the base set of
-a trivialization of `B` with local frame `(eᵢ)`, and `V = ∑ cᵢ (eᵢ ∘ g)` is a section along `g`
-differentiable at `x`, then `∇_v V = ∑ (dcᵢ(v) eᵢ(g x) + cᵢ(x) ∇_{dg(v)} eᵢ)`. -/
+/-- *Covariant differentiation along a map in a local frame.* If {lean}`g x` lies in the base set of
+a trivialization of {lean}`B` with local frame $`(e_i)`, and $`V = \sum_i c_i (e_i \circ g)` is a
+section along {lean}`g` differentiable at {lean}`x`, then
+$`\nabla_v V = \sum_i \left(dc_i(v)\, e_i(g(x)) + c_i(x) \nabla_{dg(v)} e_i\right)`. -/
 theorem alongMap_eq_sum_localFrame {g : N → M} {V : ∀ y, B (g y)} {ι : Type*} [Fintype ι]
     (b : Module.Basis ι 𝕜 F₀) {a : M} {x : N} (hg : MDifferentiableAt J I g x)
     (hV : MDifferentiableAt J (I.prod 𝓘(𝕜, F₀)) (fun y ↦ TotalSpace.mk' F₀ (g y) (V y)) x)
@@ -106,10 +110,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ContMDiffVectorBundle 1 F₀ B I] [ContMDiffVectorBundle (n + 1) F₀ B I]
   [ContMDiffCovariantDerivative cov n]
 
-/-- **Regularity of covariant differentiation along a map.** For a `C^n` connection on a
-`C^(n + 1)` bundle `B`, a map `g` and a section `V` of `B` along `g` which are `C^(n + 1)` at `x`,
-and a vector field `X` on the source which is `C^n` at `x`, the section `y ↦ ∇_{X y} V` along `g`
-is `C^n` at `x`. This also holds at boundary and corner points of the source. -/
+/-- *Regularity of covariant differentiation along a map.* For a $`C^n` connection on a $`C^{n + 1}`
+bundle {lean}`B`, a map {lean}`g` and a section {lean}`V` of {lean}`B` along {lean}`g` which are
+$`C^{n + 1}` at {lean}`x`, and a vector field {lean}`X` on the source which is $`C^n` at {lean}`x`,
+the section $`y \mapsto \nabla_{X(y)} V` along {lean}`g` is $`C^n` at {lean}`x`. This also holds at
+boundary and corner points of the source. -/
 theorem contMDiffAt_alongMap_apply_of_contMDiffAt {g : N → M} {V : ∀ y, B (g y)} {x : N}
     (hg : ContMDiffAt J I (n + 1) g x)
     (hV : ContMDiffAt J (I.prod 𝓘(ℝ, F₀)) (n + 1) (fun y ↦ TotalSpace.mk' F₀ (g y) (V y)) x)
@@ -220,9 +225,10 @@ theorem alongMap_apply_of_mem_baseSet
   simp only [c, X, w, e, g, Function.comp_def, LinearMap.coe_toContinuousLinearMap',
     Module.Basis.coord_apply]
 
-/-- Near `x`, the covariant derivative along `f` of a `C¹` tangent field `V` in the direction of a
-vector field `Y`, read in the chart of `N` at `f x`, is `dw(Y) + Γ(w, dφ(Y))`. Here `w` and `φ` are
-the chart readings of `V` and of `f`, and `Γ` is the Christoffel map of the chart. -/
+/-- Near {lean}`x`, the covariant derivative along {lean}`f` of a $`C^1` tangent field {lean}`V` in
+the direction of a vector field {lean}`Y`, read in the chart of {lean}`N` at {lean}`f x`, is
+$`dw(Y) + \Gamma(w, d\varphi(Y))`. Here $`w` and $`\varphi` are the chart readings of {lean}`V` and
+of {lean}`f`, and $`\Gamma` is the Christoffel map of the chart. -/
 theorem sectionCoord_alongMap_eventuallyEq [IsManifold I 1 M]
     (hV : ContMDiffAt I J.tangent 1 (fun y ↦ TotalSpace.mk' F (f y) (V y)) x)
     (Y : Π y : M, TangentSpace I y) :
@@ -251,7 +257,7 @@ variable [IsManifold I 1 M] [IsManifold J ∞ N] [T2Space N]
 
 /-- Differentiating a tangent field along a map loses one derivative of the map and field.
 This also holds at boundary and corner points of the source. This is the tangent-bundle case of
-`CovariantDerivative.contMDiffAt_alongMap_apply_of_contMDiffAt`. -/
+{name}`CovariantDerivative.contMDiffAt_alongMap_apply_of_contMDiffAt`. -/
 theorem contMDiffAt_alongMap_apply
     (hV : ContMDiffAt I J.tangent (n + 1) (fun y ↦ TotalSpace.mk' F (f y) (V y)) x)
     {X : Π y : M, TangentSpace I y} (hX : CMDiffAt n (T% X) x) :
@@ -266,9 +272,10 @@ theorem contMDiffAt_alongMap_apply
   exact cov.contMDiffAt_alongMap_apply_of_contMDiffAt
     ((Bundle.contMDiffAt_proj (IB := J) (F := F) (TangentSpace J)).comp x hV) hV hX
 
-/-- Differentiating a tangent field `V` along `f` which is `C²` at `x` (as a map into the tangent
-bundle), in the direction of a vector field differentiable at `x`, gives a field along `f`
-differentiable at `x`. This also holds at boundary and corner points of the source. -/
+/-- Differentiating a tangent field {lean}`V` along {lean}`f` which is $`C^2` at {lean}`x` (as a map
+into the tangent bundle), in the direction of a vector field differentiable at {lean}`x`, gives a
+field along {lean}`f` differentiable at {lean}`x`. This also holds at boundary and corner points of
+the source. -/
 theorem mdifferentiableAt_alongMap_apply (hn : 1 ≤ n)
     (hV : ContMDiffAt I J.tangent 2 (fun y ↦ TotalSpace.mk' F (f y) (V y)) x)
     {X : Π y : M, TangentSpace I y}

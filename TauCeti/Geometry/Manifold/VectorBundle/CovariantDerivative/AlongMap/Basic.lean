@@ -8,27 +8,32 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCu
 public import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # Covariant differentiation of vector-bundle sections along a map
 
-For a map `f : N → M`, a section of a bundle `B` along `f` assigns a vector in `B (f x)`
-to each `x : N`. Differentiating such fields along tangent directions of `N` is needed for
-the ambient derivative along an immersion, hence for the second fundamental form and normal
-connection in submanifold geometry. The source may also have several parameters.
+For a map $`f \colon N \to M`, a section of a bundle $`B` along $`f` assigns a vector in
+$`B(f(x))` to each $`x \in N`. Differentiating such fields along tangent directions of $`N` is
+needed for the ambient derivative along an immersion, hence for the second fundamental form and
+normal connection in submanifold geometry. The source may also have several parameters.
 
-`CovariantDerivative.alongMap` uses the preferred bundle trivialization at `f x` and the
+{forward}`CovariantDerivative.alongMap` uses the preferred bundle trivialization at $`f(x)` and the
 Christoffel map of the given connection. Additivity and scalar Leibniz hold for differentiable
 coordinate readings (and a differentiable scalar function for Leibniz). Restriction to curves
-agrees with `alongCurveWithin` when the curve is differentiable within its parameter set and
-the total-space section is differentiable at its image point. Pullback of an ambient field
-agrees with its covariant derivative when the base map and ambient field are differentiable.
+agrees with {name}`CovariantDerivative.alongCurveWithin` when the curve is differentiable within
+its parameter set and the total-space section is differentiable at its image point. Pullback of
+an ambient field agrees with its covariant derivative when the base map and ambient field are
+differentiable.
 
 ## References
 
-* C. Bär, [*Differential Geometry*, Section 2.4, Proposition 2.4.4]
-  (https://www.math.uni-potsdam.de/fileadmin/user_upload/Prof-Geometrie/Dokumente/Lehre/Lehrmaterialien/DiffGeo.pdf):
+* C. Bär, [_Differential Geometry_, Section 2.4, Proposition 2.4.4][Bar-DiffGeo]:
   covariant differentiation of vector fields along maps.
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 2: the specialization to curves.
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 2: the specialization to curves.
+
+[Bar-DiffGeo]: https://www.math.uni-potsdam.de/fileadmin/user_upload/Prof-Geometrie/Dokumente/Lehre/Lehrmaterialien/DiffGeo.pdf
 -/
 
 public section
@@ -51,12 +56,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable (cov : CovariantDerivative I F₀ B) (f : N → M) (V : ∀ x, B (f x))
 variable (J) in
 /-- Covariant differentiation of a section along a map, as a continuous linear map on source
-tangents. In the preferred bundle trivialization at `f x`, differentiate the coordinate reading
-and reconstruct it in the fibre; add the Christoffel form applied to `V x` and the derivative
-of `f`. The frame uses `Module.finBasis 𝕜 F₀`.
+tangents. In the preferred bundle trivialization at {lean}`f x`, differentiate the coordinate
+reading and reconstruct it in the fibre; add the Christoffel form applied to {lean}`V x` and the
+derivative of {lean}`f`. The frame uses {lean}`Module.finBasis 𝕜 F₀`.
 
-The coordinate derivative and `mfderiv` each contribute zero when their argument is not
-differentiable. The pullback comparison `alongMap_pullback` establishes agreement with the
+The coordinate derivative and {name}`mfderiv` each contribute zero when their argument is not
+differentiable. The pullback comparison {forward}`alongMap_pullback` establishes agreement with the
 ambient connection on differentiable pulled-back sections. -/
 def alongMap (x : N) : TangentSpace J x →L[𝕜] B (f x) :=
   (trivializationAt F₀ B (f x)).symmL 𝕜 (f x) ∘L
@@ -75,7 +80,7 @@ theorem alongMap_apply (x : N) (v : TangentSpace J x) :
         (f x) (V x) (mfderiv J I f x v) :=
   (rfl)
 
-/-! ### Algebra laws in the section -/
+/-! # Algebra laws in the section -/
 
 /-- Covariant differentiation along a map is additive in sections with differentiable
 coordinate readings. -/
@@ -205,9 +210,9 @@ theorem alongMap_id {X : ∀ y, B y} {x : M}
   -- The codomain is the model fibre, whose tangent identification is the identity.
   rfl
 
-/-- For a base map differentiable at `x` and an ambient section differentiable into the total
-space at `f x`, differentiation of the pulled-back section is the ambient covariant derivative
-composed with `mfderiv J I f x`. -/
+/-- For a base map differentiable at {lean}`x` and an ambient section differentiable into the total
+space at {lean}`f x`, differentiation of the pulled-back section is the ambient covariant derivative
+composed with {lean}`mfderiv J I f x`. -/
 theorem alongMap_pullback {X : ∀ y, B y} {x : N}
     (hf : MDifferentiableAt J I f x)
     (hX : MDifferentiableAt I (I.prod 𝓘(𝕜, F₀)) (T% X) (f x)) :
@@ -224,9 +229,9 @@ variable [FiniteDimensional 𝕜 E] [IsManifold I 1 M]
   (tangentCov : CovariantDerivative I E (TangentSpace I : M → Type _))
   (tangentV : ∀ x, TangentSpace I (f x))
 
-/-- Restriction to a curve differentiable within `s` agrees with covariant differentiation
-along that curve, provided the section is differentiable into the tangent bundle at `γ t`.
-No uniqueness assumption on derivatives within `s` is needed: both sides vanish otherwise. -/
+/-- Restriction to a curve differentiable within {lean}`s` agrees with covariant differentiation
+along that curve, provided the section is differentiable into the tangent bundle at {lean}`γ t`.
+No uniqueness assumption on derivatives within {lean}`s` is needed: both sides vanish otherwise. -/
 theorem alongMap_curveVelocityWithin {γ : 𝕜 → N} {s : Set 𝕜} {t : 𝕜}
     (hγ : MDifferentiableWithinAt 𝓘(𝕜, 𝕜) J γ s t)
     (hV : MDifferentiableAt J I.tangent

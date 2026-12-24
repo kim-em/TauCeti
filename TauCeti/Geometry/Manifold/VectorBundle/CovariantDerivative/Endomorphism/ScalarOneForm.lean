@@ -8,36 +8,42 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ScalarOneForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endomorphism connection of a connection twisted by a scalar one-form
 
-Let `V` be a real vector bundle with a connection `∇`, let `J` be a field of endomorphisms of `V`
-and `θ` a real one-form, and let `∇' = ∇ + θ ⊗ J` be the twisted connection
-(`CovariantDerivative.smulRightOneForm`). On the endomorphisms of `V`, the induced connections
-(`CovariantDerivative.hom`) differ by the commutator with `θ ⊗ J`:
-`(∇'_v A) u = (∇_v A) u + θ(v) (J A u - A J u)`. So they agree on every endomorphism field that
-commutes with `J` (`CovariantDerivative.hom_addOneForm_smulRightOneForm`).
+Let $`V` be a real vector bundle with a connection $`\nabla`, let $`J` be a field of endomorphisms
+of $`V` and $`\theta` a real one-form, and let $`\nabla' = \nabla + \theta \otimes J` be the twisted
+connection ({name}`CovariantDerivative.smulRightOneForm`). On the endomorphisms of $`V`, the induced
+connections ({name}`CovariantDerivative.hom`) differ by the commutator with $`\theta \otimes J`:
+$`(\nabla'_v A) u = (\nabla_v A) u + \theta(v) (J A u - A J u)`. So they agree on every endomorphism
+field that commutes with $`J` ({forward}`CovariantDerivative.hom_addOneForm_smulRightOneForm`).
 
-If `J` is moreover parallel for `∇`, the covariant derivatives of an endomorphism field commuting
-with `J` again commute with `J` (`CovariantDerivative.hom_apply_comp_comm`), so the second
-covariant derivatives, and hence the rough Laplacians, of such a field for `∇'` and for `∇`
-agree as well (`CovariantDerivative.roughLaplacian_hom_addOneForm_smulRightOneForm`).
+If $`J` is moreover parallel for $`\nabla`, the covariant derivatives of an endomorphism field
+commuting with $`J` again commute with $`J` ({forward}`CovariantDerivative.hom_apply_comp_comm`), so
+the second covariant derivatives, and hence the rough Laplacians, of such a field for $`\nabla'` and
+for $`\nabla` agree as well
+({forward}`CovariantDerivative.roughLaplacian_hom_addOneForm_smulRightOneForm`).
 
-For a complex vector bundle with `J` the multiplication by `i`, `∇'` is `∇ + i θ`, and the fields
-commuting with `J` are the complex-linear endomorphisms. On the spinor bundle of a `Spinᶜ`
-structure, changing the connection on the determinant line changes the spin connection in this
-way, so the derivatives of a complex-linear bundle map, such as Clifford multiplication by a fixed
-two-form, do not depend on that connection. This is what makes the constants in Taubes's
-pointwise estimates for the large-parameter Seiberg–Witten equations independent of the solution.
+For a complex vector bundle with $`J` the multiplication by $`i`, $`\nabla'` is
+$`\nabla + i \theta`, and the fields commuting with $`J` are the complex-linear endomorphisms. On
+the spinor bundle of a $`\mathrm{Spin}^c` structure, changing the connection on the determinant line
+changes the spin connection in this way, so the derivatives of a complex-linear bundle map, such as
+Clifford multiplication by a fixed two-form, do not depend on that connection. This is what makes
+the constants in Taubes's pointwise estimates for the large-parameter Seiberg–Witten equations
+independent of the solution.
 
 ## Main results
 
-* `CovariantDerivative.hom_addOneForm_smulRightOneForm`: `∇' A = ∇ A` at a point where `A`
-  commutes with `J`.
-* `CovariantDerivative.hom_apply_comp_comm`: if `J` is parallel and `A` commutes with `J`, so does
-  `∇_v A`.
-* `CovariantDerivative.roughLaplacian_hom_addOneForm_smulRightOneForm`: then `∇'*∇' A = ∇*∇ A`.
+* {forward}`CovariantDerivative.hom_addOneForm_smulRightOneForm`: $`\nabla' A = \nabla A` at a point
+  where $`A` commutes with $`J`.
+* {forward}`CovariantDerivative.hom_apply_comp_comm`: if $`J` is parallel and $`A` commutes with
+  $`J`, so does $`\nabla_v A`.
+* {forward}`CovariantDerivative.roughLaplacian_hom_addOneForm_smulRightOneForm`: then
+  $`\nabla'\cdot\nabla' A = \nabla\cdot\nabla A`.
 -/
 
 public section
@@ -62,9 +68,10 @@ section Point
 variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I]
   (cov : _root_.CovariantDerivative I F V)
 
-/-- **Twisting by `θ ⊗ J` does not change the derivative of an endomorphism commuting with `J`.**
-If `A` is differentiable at `x` and `A x` commutes with `J x`, then the connections induced on the
-endomorphisms by `∇ + θ ⊗ J` and by `∇` agree on `A` at `x`. -/
+/-- *Twisting by $`\theta \otimes J` does not change the derivative of an endomorphism commuting
+with {lean}`J`.* If {lean}`A` is differentiable at {lean}`x` and {lean}`A x` commutes with
+{lean}`J x`, then the connections induced on the endomorphisms by $`\nabla + \theta \otimes J` and
+by $`\nabla` agree on {lean}`A` at {lean}`x`. -/
 theorem hom_addOneForm_smulRightOneForm (θ : SmoothForm I M ℝ 1) (J : Π x : M, V x →L[ℝ] V x)
     {A : Π x : M, V x →L[ℝ] V x} {x : M}
     (hA : MDiffAt
@@ -79,9 +86,10 @@ theorem hom_addOneForm_smulRightOneForm (θ : SmoothForm I M ℝ 1) (J : Π x : 
     addOneForm_smulRightOneForm_apply, extend_apply_self, map_add, map_smul, hu]
   abel
 
-/-- **The derivatives of an endomorphism commuting with a parallel `J` commute with `J`.** If `J`
-is parallel at `x` for `∇` and the endomorphism field `A`, differentiable at `x`, commutes with
-`J` everywhere, then `∇_v A` commutes with `J x` for every tangent vector `v` at `x`. -/
+/-- *The derivatives of an endomorphism commuting with a parallel {lean}`J` commute with {lean}`J`.*
+If {lean}`J` is parallel at {lean}`x` for $`\nabla` and the endomorphism field {lean}`A`,
+differentiable at {lean}`x`, commutes with {lean}`J` everywhere, then $`\nabla_v A` commutes with
+{lean}`J x` for every tangent vector {lean}`v` at {lean}`x`. -/
 theorem hom_apply_comp_comm {A J : Π x : M, V x →L[ℝ] V x} {x : M}
     (hA : MDiffAt
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (A y)) x)
@@ -118,10 +126,11 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [ContMDiffVe
   (cov : _root_.CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
   (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _))
 
-/-- **Twisting by `θ ⊗ J` does not change the rough Laplacian of an endomorphism commuting with
-`J`.** If `J` is a smooth field of endomorphisms parallel for `∇`, then for every smooth
-endomorphism field `A` commuting with `J` the rough Laplacians of `A` for the connections induced
-by `∇ + θ ⊗ J` and by `∇` agree, for any connection `∇ᵀ` on the tangent bundle. -/
+/-- *Twisting by $`\theta \otimes J` does not change the rough Laplacian of an endomorphism
+commuting with {lean}`J`.* If {lean}`J` is a smooth field of endomorphisms parallel for $`\nabla`,
+then for every smooth endomorphism field {lean}`A` commuting with {lean}`J` the rough Laplacians of
+{lean}`A` for the connections induced by $`\nabla + \theta \otimes J` and by $`\nabla` agree, for
+any connection $`\nabla^T` on the tangent bundle. -/
 theorem roughLaplacian_hom_addOneForm_smulRightOneForm (θ : SmoothForm I M ℝ 1)
     {J : Π x : M, V x →L[ℝ] V x}
     (hJ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞

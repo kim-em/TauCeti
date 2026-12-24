@@ -21,96 +21,107 @@ import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Topology.Sym.Basic
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient map onto the symmetric power of a complex curve
 
-Let `α` be a Hausdorff one-dimensional complex manifold, such as a Riemann surface `Σ`. Its `n`-th
-symmetric power `Sym α n` is a complex manifold for the elementary-symmetric charts
-(`TauCeti.isManifold_symChartedSpace`), and the product `αⁿ = Fin n → α` is a complex manifold for
-the product charts. The quotient map
+Let $`\alpha` be a Hausdorff one-dimensional complex manifold, such as a Riemann surface $`\Sigma`.
+Its $`n`-th symmetric power $`\operatorname{Sym} \alpha n` is a complex manifold for the
+elementary-symmetric charts ({name}`TauCeti.isManifold_symChartedSpace`), and the product
+$`\alpha^n = \operatorname{Fin}(n) \to \alpha` is a complex manifold for the product charts. The
+quotient map
 
-`Sym.ofFn : αⁿ → Sym α n`, `(z₁, …, zₙ) ↦ {z₁, …, zₙ}`
+{name}`Sym.ofFn` $`\colon \alpha^n \to \operatorname{Sym} \alpha n`,
+$`(z_1, \ldots, z_n) \mapsto \{z_1, \ldots, z_n\}`
 
 forgets the order of the points. This file shows that it is holomorphic at every tuple
-(`Sym.contMDiff_ofFn`), and a local biholomorphism exactly at the tuples of pairwise distinct
-points (`Sym.isLocalDiffeomorphAt_ofFn_iff`).
+({forward}`Sym.contMDiff_ofFn`), and a local biholomorphism exactly at the tuples of pairwise
+distinct points ({forward}`Sym.isLocalDiffeomorphAt_ofFn_iff`).
 
-* **Everywhere.** At any tuple `p`, repeated points allowed, the chart of `Sym α n` at `Sym.ofFn p`
-  is built from disjoint coordinate patches `V i` around the distinct points of `p`. A tuple `w`
-  near `p` has its point `w j` in the patch of `p j`, and the coordinates of `Sym.ofFn w` in the
-  patch `V i` are the elementary symmetric functions of the points `w j` with `p j ∈ V i`, read in
-  the coordinate of `V i`. These are polynomials in the product coordinates of `w` composed with
-  changes of coordinate of `α`, so `Sym.ofFn` is holomorphic (`Sym.contMDiff_ofFn`). For two
-  points of `ℂ` near a collision `z₁ = z₂ = 0` the two coordinates are `z₁ z₂` and `-(z₁ + z₂)`,
-  which are polynomial in `(z₁, z₂)` through the collision.
-* **Off the diagonal.** At a tuple `p` of distinct points, read in the product chart at `p` and in
-  any chart of `Sym α n`, the quotient map is a complex analytic function of the product
-  coordinates with injective, hence bijective, derivative
-  (`TauCeti.exists_injective_hasFDerivAt_symChartAt_ofFn`). So `Sym.ofFn` has bijective
-  differential there (`Sym.bijective_mfderiv_ofFn`), and the
-  holomorphic inverse function theorem makes it a local biholomorphism
-  (`Sym.isLocalDiffeomorphAt_ofFn`). The tuples of distinct points form an open set, on which
-  `Sym.ofFn` is a local biholomorphism (`Sym.isLocalDiffeomorphOn_ofFn`).
-* **On the diagonal.** If `p i = p j` for `i ≠ j`, then `Sym.ofFn` is not injective near `p`: since
-  `α` has no isolated points, moving the `i`-th point of `p` slightly to `q ≠ p i` gives a tuple
-  `w` near `p`, and swapping its `i`-th and `j`-th points gives a different tuple near `p` with the
-  same image (`Sym.frequently_ofFn_eq_ofFn_and_ne`). So `Sym.ofFn` is not injective on any
-  neighbourhood of `p`, hence not a local diffeomorphism there
-  (`Sym.injective_of_isLocalDiffeomorphAt_ofFn`). For two points of `ℂ`, the
-  coordinates `(z₁ + z₂, z₁ z₂)` do not separate `(z₁, z₂)` from `(z₂, z₁)`, and the collision
-  `z₁ = z₂` is where these two tuples come together.
-* **One point.** For `n = 1` every tuple is injective, and the quotient map identifies `α` with
-  its first symmetric power: the singleton map `Sym.oneEquiv` is a biholomorphism
-  `α ≃ Sym α 1` (`Sym.oneDiffeomorph`).
+* *Everywhere.* At any tuple $`p`, repeated points allowed, the chart of
+  $`\operatorname{Sym} \alpha n` at {forward_lean}`Sym.ofFn p` is built from disjoint coordinate
+  patches $`V(i)` around the distinct points of $`p`. A tuple $`w` near $`p` has its point $`w(j)`
+  in the patch of $`p(j)`, and the coordinates of {forward_lean}`Sym.ofFn w` in the patch $`V(i)`
+  are the elementary symmetric functions of the points $`w(j)` with $`p j \in V i`, read in the
+  coordinate of $`V(i)`. These are polynomials in the product coordinates of $`w` composed with
+  changes of coordinate of $`\alpha`, so {name}`Sym.ofFn` is holomorphic
+  ({forward}`Sym.contMDiff_ofFn`). For two points of $`\mathbb{C}` near a collision $`z_1 = z_2 = 0`
+  the two coordinates are $`z_1 z_2` and $`-(z_1 + z_2)`, which are polynomial in $`(z_1, z_2)`
+  through the collision.
+* *Off the diagonal.* At a tuple $`p` of distinct points, read in the product chart at $`p` and in
+  any chart of $`\operatorname{Sym} \alpha n`, the quotient map is a complex analytic function of
+  the product coordinates with injective, hence bijective, derivative
+  ({name}`TauCeti.exists_injective_hasFDerivAt_symChartAt_ofFn`). So {name}`Sym.ofFn` has bijective
+  differential there ({forward}`Sym.bijective_mfderiv_ofFn`), and the holomorphic inverse function
+  theorem makes it a local biholomorphism ({forward}`Sym.isLocalDiffeomorphAt_ofFn`). The tuples of
+  distinct points form an open set, on which {name}`Sym.ofFn` is a local biholomorphism
+  ({forward}`Sym.isLocalDiffeomorphOn_ofFn`).
+* *On the diagonal.* If $`p(i) = p(j)` for $`i \ne j`, then {name}`Sym.ofFn` is not injective near
+  $`p`: since $`\alpha` has no isolated points, moving the $`i`-th point of $`p` slightly to
+  $`q \ne p i` gives a tuple $`w` near $`p`, and swapping its $`i`-th and $`j`-th points gives a
+  different tuple near $`p` with the same image ({name}`Sym.frequently_ofFn_eq_ofFn_and_ne`). So
+  {name}`Sym.ofFn` is not injective on any neighbourhood of $`p`, hence not a local diffeomorphism
+  there ({forward}`Sym.injective_of_isLocalDiffeomorphAt_ofFn`). For two points of $`\mathbb{C}`,
+  the coordinates $`(z_1 + z_2, z_1 z_2)` do not separate $`(z_1, z_2)` from $`(z_2, z_1)`, and the
+  collision $`z_1 = z_2` is where these two tuples come together.
+* *One point.* For $`n = 1` every tuple is injective, and the quotient map identifies $`\alpha` with
+  its first symmetric power: the singleton map {name}`Sym.oneEquiv` is a biholomorphism
+  $`\alpha \simeq \operatorname{Sym} \alpha 1` ({forward}`Sym.oneDiffeomorph`).
 
-The local inverses of `Sym.ofFn` off the diagonal are what carry objects on `αⁿ` that are invariant
-under permutations of the factors, such as the sum of the pullbacks of an area form of `Σ` along
-the projections, down to the part of `Sym α n` away from the diagonal. That part contains the tori
-`T_α = α₁ × ⋯ × α_g` of a Heegaard diagram, whose points are tuples of points on pairwise disjoint
-curves.
+The local inverses of {name}`Sym.ofFn` off the diagonal are what carry objects on $`\alpha^n` that
+are invariant under permutations of the factors, such as the sum of the pullbacks of an area form of
+$`\Sigma` along the projections, down to the part of $`\operatorname{Sym} \alpha n` away from the
+diagonal. That part contains the tori $`T_{\alpha} = \alpha_1 \times \cdots \times \alpha_g` of a
+Heegaard diagram, whose points are tuples of points on pairwise disjoint curves.
 
-Over `ℝ`, the quotient map is smooth with bijective differential at the tuples of distinct points
-(`Sym.contMDiffOn_ofFn_real`, `Sym.bijective_mfderiv_ofFn_real`), and its real differential is
-its complex differential (`Sym.mfderiv_ofFn_real_apply`); the symmetric power is a
-smooth real manifold (`TauCeti.isManifold_symChartedSpace_real`, in
-`TauCeti/Geometry/Manifold/SymmetricPower/Manifold.lean`). Its restriction
-`TauCeti.ofFnNodup` from the open set `TauCeti.injectiveTupleOpens α n` of tuples of distinct
-points to the open set `TauCeti.nodupSymOpens α n` of unordered tuples without repeated points
-(both defined with the topology, in `TauCeti/Topology/Constructions/Pi.lean` and
-`TauCeti/Topology/Sym/Incidence.lean`) is a smooth local diffeomorphism of the underlying real
-manifolds (`TauCeti.isLocalDiffeomorph_ofFnNodup`) whose real differential is complex linear
-(`TauCeti.mfderiv_ofFnNodup_smul`).
+Over $`\mathbb{R}`, the quotient map is smooth with bijective differential at the tuples of distinct
+points ({forward}`Sym.contMDiffOn_ofFn_real`, {forward}`Sym.bijective_mfderiv_ofFn_real`), and its
+real differential is its complex differential ({forward}`Sym.mfderiv_ofFn_real_apply`); the
+symmetric power is a smooth real manifold ({name}`TauCeti.isManifold_symChartedSpace_real`, in
+{module}`TauCeti.Geometry.Manifold.SymmetricPower.Manifold`). Its restriction
+{name}`TauCeti.ofFnNodup` from the open set {name}`TauCeti.injectiveTupleOpens` of tuples of
+distinct points to the open set {name}`TauCeti.nodupSymOpens` of unordered tuples without repeated
+points (both defined with the topology, in {module}`TauCeti.Topology.Constructions.Pi` and
+{module}`TauCeti.Topology.Sym.Incidence`) is a smooth local diffeomorphism of the underlying real
+manifolds ({forward}`TauCeti.isLocalDiffeomorph_ofFnNodup`) whose real differential is complex
+linear ({forward}`TauCeti.mfderiv_ofFnNodup_smul`).
 
 ## Main results
 
-* `Sym.contMDiff_ofFn`: the quotient map is holomorphic, of every regularity `C^k` including
-  `C^ω`, on the diagonal as well as off it.
-* `Sym.bijective_mfderiv_ofFn`: its differential at a tuple of distinct points is bijective.
-* `Sym.isLocalDiffeomorphAt_ofFn`, `Sym.isLocalDiffeomorphOn_ofFn`: it is a local biholomorphism at
-  the tuples of distinct points.
-* `Sym.injective_of_isLocalDiffeomorphAt_ofFn`, `Sym.isLocalDiffeomorphAt_ofFn_iff`: it is a local
-  biholomorphism at a tuple exactly when the points of the tuple are distinct.
-* `Sym.contMDiffOn_ofFn_real`, `Sym.bijective_mfderiv_ofFn_real`: the same smoothness and
-  bijectivity over `ℝ`.
-* `Sym.mfderiv_ofFn_real_apply`: the real differential of the quotient map is its complex
+* {forward}`Sym.contMDiff_ofFn`: the quotient map is holomorphic, of every regularity $`C^k`
+  including $`C^{\omega}`, on the diagonal as well as off it.
+* {forward}`Sym.bijective_mfderiv_ofFn`: its differential at a tuple of distinct points is
+  bijective.
+* {forward}`Sym.isLocalDiffeomorphAt_ofFn`, {forward}`Sym.isLocalDiffeomorphOn_ofFn`: it is a local
+  biholomorphism at the tuples of distinct points.
+* {forward}`Sym.injective_of_isLocalDiffeomorphAt_ofFn`,
+  {forward}`Sym.isLocalDiffeomorphAt_ofFn_iff`: it is a local biholomorphism at a tuple exactly when
+  the points of the tuple are distinct.
+* {forward}`Sym.contMDiffOn_ofFn_real`, {forward}`Sym.bijective_mfderiv_ofFn_real`: the same
+  smoothness and bijectivity over $`\mathbb{R}`.
+* {forward}`Sym.mfderiv_ofFn_real_apply`: the real differential of the quotient map is its complex
   differential.
-* `TauCeti.isLocalDiffeomorph_ofFnNodup`: the quotient map `TauCeti.ofFnNodup` from tuples of
-  distinct points to unordered tuples without repeated points is a smooth local diffeomorphism of
-  the underlying real manifolds.
-* `TauCeti.mfderiv_ofFnNodup_smul`: the real differential of `TauCeti.ofFnNodup` is complex linear.
-* `Sym.oneDiffeomorph`: the first symmetric power of a complex curve is biholomorphic to the curve.
+* {forward}`TauCeti.isLocalDiffeomorph_ofFnNodup`: the quotient map {name}`TauCeti.ofFnNodup` from
+  tuples of distinct points to unordered tuples without repeated points is a smooth local
+  diffeomorphism of the underlying real manifolds.
+* {forward}`TauCeti.mfderiv_ofFnNodup_smul`: the real differential of {name}`TauCeti.ofFnNodup` is
+  complex linear.
+* {forward}`Sym.oneDiffeomorph`: the first symmetric power of a complex curve is biholomorphic to
+  the curve.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.2 (the complex structure of
-  `Sym^g(Σ)`, for which the quotient map from `Σ^g` is holomorphic, and a local biholomorphism
-  off the diagonal).
-* T. Perutz, *Hamiltonian handleslides for Heegaard Floer homology*, Proceedings of Gökova
+  $`\operatorname{Sym}^g(\Sigma)`, for which the quotient map from $`\Sigma^g` is holomorphic, and a
+  local biholomorphism off the diagonal).
+* T. Perutz, _Hamiltonian handleslides for Heegaard Floer homology_, Proceedings of Gökova
   Geometry-Topology Conference 2007, [arXiv:0801.0564](https://arxiv.org/abs/0801.0564), §1
-  (forms on `Sym^g(Σ)` agreeing with the product form near the Heegaard tori).
+  (forms on $`\operatorname{Sym}^g(\Sigma)` agreeing with the product form near the Heegaard tori).
 -/
 
 public section
@@ -122,8 +133,8 @@ namespace Sym
 
 variable {α : Type*} [TopologicalSpace α] [ChartedSpace ℂ α] {n : ℕ} {p : Fin n → α}
 
-/-- The point of the product coordinates at a tuple `p` is the tuple of the chart coordinates of
-its points. -/
+/-- The point of the product coordinates at a tuple {lean}`p` is the tuple of the chart coordinates
+of its points. -/
 private theorem extChartAt_pi_self_eq (p : Fin n → α) :
     extChartAt (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℂ)) p p = fun j => chartAt ℂ (p j) (p j) :=
   funext fun j => by simp
@@ -134,9 +145,10 @@ section Everywhere
 
 variable [T2Space α]
 
-/-- If the chosen elementary-symmetric chart at `Sym.ofFn p` reads `Sym.ofFn w`, for `w` near `p`,
-as a function `T` of the product coordinates `(φⱼ(wⱼ))ⱼ`, then `T` is the quotient map written in
-the extended charts at `p` and at `Sym.ofFn p`, near the coordinates of `p`. -/
+/-- If the chosen elementary-symmetric chart at {lean}`Sym.ofFn p` reads {forward_lean}`Sym.ofFn w`,
+for $`w` near {lean}`p`, as a function {lean}`T` of the product coordinates $`(\varphi_j(w_j))_j`,
+then {lean}`T` is the quotient map written in the extended charts at {lean}`p` and at
+{lean}`Sym.ofFn p`, near the coordinates of {lean}`p`. -/
 private theorem writtenInExtChartAt_ofFn_eventuallyEq {T : (Fin n → ℂ) → Fin n → ℂ}
     (hT : ∀ᶠ w in 𝓝 p, symChartAt (K := ℂ) (ofFn p) (ofFn w) = T fun j => chartAt ℂ (p j) (w j)) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
@@ -159,11 +171,13 @@ private theorem writtenInExtChartAt_ofFn_eventuallyEq {T : (Fin n → ℂ) → F
 variable [IsManifold 𝓘(ℂ) 1 α]
 
 open scoped Classical in
-/-- At any tuple `p`, repeated points allowed, the chosen elementary-symmetric chart at `Sym.ofFn p`
-reads `Sym.ofFn w`, for `w` near `p`, as a complex analytic function of the product coordinates
-`(φⱼ(wⱼ))ⱼ`, where `φⱼ` is the chart of `α` at `p j`. In each coordinate patch `V i` of the chart
-this function takes the elementary symmetric functions of the points `wⱼ` with `pⱼ ∈ V i`, read in
-the coordinate of the patch. -/
+/-- At any tuple {lean}`p`, repeated points allowed, the chosen elementary-symmetric chart at
+{lean}`Sym.ofFn p` reads {forward_lean}`Sym.ofFn w`, for $`w` near {lean}`p`, as a complex analytic
+function of the product coordinates $`(\varphi_j(w_j))_j`, where $`\varphi_j` is the chart of
+{lean}`α` at $`p(j)`. In each coordinate patch $`V(i)` of the chart this function takes the
+elementary symmetric functions of the points $`w_j` with $`p_j \in V i`, read in the coordinate of
+the patch.
+-/
 private theorem exists_analyticAt_symChartAt_ofFn (p : Fin n → α) :
     ∃ T : (Fin n → ℂ) → Fin n → ℂ, AnalyticAt ℂ T (fun j => chartAt ℂ (p j) (p j)) ∧
       ∀ᶠ w in 𝓝 p, symChartAt (K := ℂ) (ofFn p) (ofFn w) = T fun j => chartAt ℂ (p j) (w j) := by
@@ -209,12 +223,12 @@ private theorem exists_analyticAt_symChartAt_ofFn (p : Fin n → α) :
   funext k
   rw [piSigmaConstHomeomorph_apply, coeffEquiv_apply, coe_map, hblock]
 
-/-- **The quotient map onto the symmetric power is holomorphic.** For a Hausdorff complex curve
-`α`, the map `Sym.ofFn : αⁿ → Sym α n` is `C^k`, for every `k` including `ω`, for the product
-charts of `αⁿ` and the elementary-symmetric charts of `Sym α n`, at every tuple: on the diagonal,
-where points collide, as well as off it. For two points of `ℂ` near the collision `z₁ = z₂ = 0`,
-its two coordinates are `z₁ z₂` and `-(z₁ + z₂)`, polynomials in `(z₁, z₂)` through the
-collision. -/
+/-- *The quotient map onto the symmetric power is holomorphic.* For a Hausdorff complex curve
+{lean}`α`, the map {lean}`(Sym.ofFn : (Fin n → α) → Sym α n)` is $`C^k`, for every {lean}`k`
+including $`\omega`, for the product charts of $`\alpha^n` and the elementary-symmetric charts of
+{lean}`Sym α n`, at every tuple: on the diagonal, where points collide, as well as off it. For two
+points of $`\mathbb{C}` near the collision $`z_1 = z_2 = 0`, its two coordinates are $`z_1 z_2` and
+$`-(z_1 + z_2)`, polynomials in $`(z_1, z_2)` through the collision. -/
 theorem contMDiff_ofFn (k : ℕ∞ω) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
     ContMDiff (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℂ)) 𝓘(ℂ, Fin n → ℂ) k
@@ -227,10 +241,11 @@ theorem contMDiff_ofFn (k : ℕ∞ω) :
   exact ⟨continuous_ofFn.continuousAt,
     hTa.contDiffAt.congr_of_eventuallyEq (writtenInExtChartAt_ofFn_eventuallyEq hT)⟩
 
-/-- **Adjoining a moving point to a fixed tuple is holomorphic.** For a Hausdorff complex curve
-`α` and a fixed unordered tuple `s`, the map `a ↦ a ::ₛ s : α → Sym α (n + 1)` is `C^k`, for every
-`k` including `ω`, for the elementary-symmetric charts, also where `a` collides with a point of
-`s`. -/
+/-- *Adjoining a moving point to a fixed tuple is holomorphic.* For a Hausdorff complex curve
+{lean}`α` and a fixed unordered tuple {lean}`s`, the map
+{lean}`(fun a : α => a ::ₛ s : α → Sym α (n + 1))` is $`C^k`, for every {lean}`k` including
+$`\omega`, for the elementary-symmetric charts, also where $`a` collides with a point of {lean}`s`.
+-/
 theorem contMDiff_cons_left (k : ℕ∞ω) (s : Sym α n) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n + 1)
     ContMDiff 𝓘(ℂ) 𝓘(ℂ, Fin (n + 1) → ℂ) k (fun a : α => a ::ₛ s) := by
@@ -244,10 +259,11 @@ theorem contMDiff_cons_left (k : ℕ∞ω) (s : Sym α n) :
   | zero => simp only [Fin.cons_zero]; exact contMDiff_id
   | succ j => simpa using contMDiff_const
 
-/-- **Moving `m` coinciding points together is holomorphic.** For a Hausdorff complex curve `α`, a
-fixed unordered tuple `s` and `m : ℕ`, the map `a ↦ (replicate m a).append s : α → Sym α (m + n)`,
-which adjoins the point `a` with multiplicity `m` to `s`, is `C^k`, for every `k` including `ω`, for
-the elementary-symmetric charts, also where `a` collides with a point of `s`. -/
+/-- *Moving {lean}`m` coinciding points together is holomorphic.* For a Hausdorff complex curve
+{lean}`α`, a fixed unordered tuple {lean}`s` and $`m : \mathbb{N}`, the map
+{lean}`(fun a : α => (replicate m a).append s : α → Sym α (m + n))`, which adjoins the point $`a`
+with multiplicity {lean}`m` to {lean}`s`, is $`C^k`, for every {lean}`k` including $`\omega`, for
+the elementary-symmetric charts, also where $`a` collides with a point of {lean}`s`. -/
 theorem contMDiff_replicate_append (k : ℕ∞ω) (m : ℕ) (s : Sym α n) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := m + n)
     ContMDiff 𝓘(ℂ) 𝓘(ℂ, Fin (m + n) → ℂ) k (fun a : α => (replicate m a).append s) := by
@@ -270,9 +286,10 @@ section Distinct
 
 variable [T2Space α] [IsManifold 𝓘(ℂ) 1 α]
 
-/-- **The differential of the quotient map onto the symmetric power is bijective off the
-diagonal.** At a tuple of pairwise distinct points of a Hausdorff complex curve, the complex
-differential of `Sym.ofFn : αⁿ → Sym α n` is a bijection between the tangent spaces. -/
+/-- *The differential of the quotient map onto the symmetric power is bijective off the
+diagonal.* At a tuple of pairwise distinct points of a Hausdorff complex curve, the complex
+differential of {lean}`(Sym.ofFn : (Fin n → α) → Sym α n)` is a bijection between the tangent
+spaces. -/
 theorem bijective_mfderiv_ofFn (hp : Injective p) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
     Bijective (mfderiv (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℂ)) 𝓘(ℂ, Fin n → ℂ) Sym.ofFn p) := by
@@ -289,10 +306,11 @@ theorem bijective_mfderiv_ofFn (hp : Injective p) :
   -- an injective endomorphism of a finite-dimensional space is bijective
   exact ⟨hT'inj, LinearMap.injective_iff_surjective.1 hT'inj⟩
 
-/-- **The quotient map onto the symmetric power is a local biholomorphism off the diagonal.** At a
-tuple of pairwise distinct points of a Hausdorff complex curve `α`, the map
-`Sym.ofFn : αⁿ → Sym α n` is a local diffeomorphism of class `C^k`, for every `k` including `ω`,
-for the product charts of `αⁿ` and the elementary-symmetric charts of `Sym α n`. -/
+/-- *The quotient map onto the symmetric power is a local biholomorphism off the diagonal.* At a
+tuple of pairwise distinct points of a Hausdorff complex curve {lean}`α`, the map
+{lean}`(Sym.ofFn : (Fin n → α) → Sym α n)` is a local diffeomorphism of class $`C^k`, for every
+{lean}`k` including $`\omega`, for the product charts of $`\alpha^n` and the elementary-symmetric
+charts of {lean}`Sym α n`. -/
 theorem isLocalDiffeomorphAt_ofFn (hp : Injective p) (k : ℕ∞ω) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
     IsLocalDiffeomorphAt (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℂ)) 𝓘(ℂ, Fin n → ℂ) k Sym.ofFn
@@ -306,8 +324,8 @@ theorem isLocalDiffeomorphAt_ofFn (hp : Injective p) (k : ℕ∞ω) :
     (bijective_mfderiv_ofFn hp)
 
 /-- The quotient map onto the symmetric power of a Hausdorff complex curve is a local
-biholomorphism, of class `C^k` for every `k` including `ω`, on the open set of tuples of pairwise
-distinct points. -/
+biholomorphism, of class $`C^k` for every {lean}`k` including $`\omega`, on the open set of tuples
+of pairwise distinct points. -/
 theorem isLocalDiffeomorphOn_ofFn (k : ℕ∞ω) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
     IsLocalDiffeomorphOn (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℂ)) 𝓘(ℂ, Fin n → ℂ) k Sym.ofFn
@@ -315,7 +333,7 @@ theorem isLocalDiffeomorphOn_ofFn (k : ℕ∞ω) :
   let := symChartedSpace (K := ℂ) (α := α) (n := n)
   exact fun p => isLocalDiffeomorphAt_ofFn p.property k
 
-/-- The quotient map `Sym.ofFn` is smooth, for the underlying real manifolds, on the tuples of
+/-- The quotient map {name}`Sym.ofFn` is smooth, for the underlying real manifolds, on the tuples of
 distinct points. -/
 theorem contMDiffOn_ofFn_real :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
@@ -325,8 +343,8 @@ theorem contMDiffOn_ofFn_real :
   simpa only [ModelWithCorners.restrictScalars_pi, modelWithCornersSelf_restrictScalars] using
     ((contMDiff_ofFn (α := α) (n := n) ∞).contMDiffOn (s := {p | Injective p})).restrictScalars ℝ
 
-/-- The real differential of the holomorphic quotient map `Sym.ofFn` at any tuple is its complex
-differential, read over `ℝ`. -/
+/-- The real differential of the holomorphic quotient map {name}`Sym.ofFn` at any tuple is its
+complex differential, read over $`\mathbb{R}`. -/
 theorem mfderiv_ofFn_real_apply (p : Fin n → α) (v : Fin n → ℂ) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
     mfderiv (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℝ, ℂ)) 𝓘(ℝ, Fin n → ℂ)
@@ -343,8 +361,8 @@ theorem mfderiv_ofFn_real_apply (p : Fin n → α) (v : Fin n → ℂ) :
   have hJ : 𝓘(ℝ, Fin n → ℂ) = 𝓘(ℂ, Fin n → ℂ).restrictScalars ℝ := by simp
   rw [hI, hJ, hd.mfderiv_restrictScalars ℝ, ContinuousLinearMap.coe_restrictScalarsTangent]
 
-/-- The real differential of `Sym.ofFn` at a tuple of distinct points is bijective: it is the
-complex differential, which is bijective, read over `ℝ`. -/
+/-- The real differential of {name}`Sym.ofFn` at a tuple of distinct points is bijective: it is the
+complex differential, which is bijective, read over $`\mathbb{R}`. -/
 theorem bijective_mfderiv_ofFn_real (hp : Injective p) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
     Bijective (mfderiv (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℝ, ℂ)) 𝓘(ℝ, Fin n → ℂ)
@@ -361,8 +379,9 @@ section Diagonal
 
 variable [T2Space α]
 
-/-- If the quotient map `Sym.ofFn : αⁿ → Sym α n` is a `C^k` local diffeomorphism (for `k = ω`, a
-local biholomorphism) at a tuple `p`, then the points of `p` are distinct. -/
+/-- If the quotient map {lean}`(Sym.ofFn : (Fin n → α) → Sym α n)` is a $`C^k` local diffeomorphism
+(for $`k = \omega`, a local biholomorphism) at a tuple {lean}`p`, then the points of {lean}`p` are
+distinct. -/
 theorem injective_of_isLocalDiffeomorphAt_ofFn {k : ℕ∞ω}
     (h : letI := symChartedSpace (K := ℂ) (α := α) (n := n)
       IsLocalDiffeomorphAt (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℂ)) 𝓘(ℂ, Fin n → ℂ) k Sym.ofFn
@@ -380,10 +399,10 @@ theorem injective_of_isLocalDiffeomorphAt_ofFn {k : ℕ∞ω}
 
 variable [IsManifold 𝓘(ℂ) 1 α]
 
-/-- **The quotient map onto the symmetric power is a local biholomorphism exactly off the
-diagonal.** For a Hausdorff complex curve `α` and every regularity `k`, including `ω`, the map
-`Sym.ofFn : αⁿ → Sym α n` is a `C^k` local diffeomorphism at a tuple `p` exactly when the points
-of `p` are pairwise distinct. -/
+/-- *The quotient map onto the symmetric power is a local biholomorphism exactly off the diagonal.*
+For a Hausdorff complex curve {lean}`α` and every regularity {lean}`k`, including $`\omega`, the map
+{lean}`(Sym.ofFn : (Fin n → α) → Sym α n)` is a $`C^k` local diffeomorphism at a tuple {lean}`p`
+exactly when the points of {lean}`p` are pairwise distinct. -/
 theorem isLocalDiffeomorphAt_ofFn_iff (k : ℕ∞ω) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := n)
     IsLocalDiffeomorphAt (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℂ)) 𝓘(ℂ, Fin n → ℂ) k Sym.ofFn
@@ -398,7 +417,7 @@ section One
 
 variable [T2Space α] [IsManifold 𝓘(ℂ) 1 α]
 
-/-- Reading off the single point of a one-point tuple, `Sym.oneEquiv.symm : Sym α 1 → α`, is
+/-- Reading off the single point of a one-point tuple, {lean}`Sym.oneEquiv.symm : Sym α 1 → α`, is
 holomorphic: near each one-point tuple it is a coordinate of the local inverse of the quotient map,
 which is a local biholomorphism there. -/
 private theorem contMDiff_oneEquiv_symm (k : ℕ∞ω) :
@@ -420,10 +439,10 @@ private theorem contMDiff_oneEquiv_symm (k : ℕ∞ω) :
   conv_lhs => rw [← hf.localInverse_right_inv hy, ofFn_eq_oneEquiv]
   exact oneEquiv.symm_apply_apply _
 
-/-- **The first symmetric power of a complex curve is the curve.** For a Hausdorff complex curve
-`α`, the singleton map `Sym.oneEquiv : α → Sym α 1` is a biholomorphism, a `C^k` diffeomorphism
-for every `k` including `ω`, onto the first symmetric power with its elementary-symmetric chart
-structure. -/
+/-- *The first symmetric power of a complex curve is the curve.* For a Hausdorff complex curve
+{lean}`α`, the singleton map {lean}`Sym.oneEquiv : α → Sym α 1` is a biholomorphism, a $`C^k`
+diffeomorphism for every {lean}`k` including $`\omega`, onto the first symmetric power with its
+elementary-symmetric chart structure. -/
 noncomputable def oneDiffeomorph (k : ℕ∞ω) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := 1)
     α ≃ₘ^k⟮𝓘(ℂ), 𝓘(ℂ, Fin 1 → ℂ)⟯ Sym α 1 :=
@@ -436,23 +455,23 @@ noncomputable def oneDiffeomorph (k : ℕ∞ω) :
       exact (contMDiff_ofFn k).comp (contMDiff_pi_iff.2 fun _ => contMDiff_id)
     contMDiff_invFun := contMDiff_oneEquiv_symm k }
 
-/-- The biholomorphism `Sym.oneDiffeomorph` is the singleton map `Sym.oneEquiv`. -/
+/-- The biholomorphism {name}`Sym.oneDiffeomorph` is the singleton map {name}`Sym.oneEquiv`. -/
 @[simp]
 theorem coe_oneDiffeomorph (k : ℕ∞ω) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := 1)
     ⇑(oneDiffeomorph (α := α) k) = oneEquiv :=
   (rfl)
 
-/-- The inverse of the biholomorphism `Sym.oneDiffeomorph` is `Sym.oneEquiv.symm`, which reads
-off the single point of a one-point tuple. -/
+/-- The inverse of the biholomorphism {name}`Sym.oneDiffeomorph` is {lean}`Sym.oneEquiv.symm`, which
+reads off the single point of a one-point tuple. -/
 @[simp]
 theorem coe_oneDiffeomorph_symm (k : ℕ∞ω) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := 1)
     ⇑(oneDiffeomorph (α := α) k).symm = oneEquiv.symm :=
   (rfl)
 
-/-- The underlying homeomorphism of the biholomorphism `Sym.oneDiffeomorph` is
-`Sym.oneHomeomorph`. -/
+/-- The underlying homeomorphism of the biholomorphism {name}`Sym.oneDiffeomorph` is
+{name}`Sym.oneHomeomorph`. -/
 @[simp]
 theorem oneDiffeomorph_toHomeomorph (k : ℕ∞ω) :
     letI := symChartedSpace (K := ℂ) (α := α) (n := 1)
@@ -473,17 +492,17 @@ variable {α : Type*} [TopologicalSpace α] [T2Space α] {n : ℕ}
 -- The symmetric power is charted by its elementary-symmetric charts in the rest of this file.
 attribute [local instance] symChartedSpace isManifold_symChartedSpace_real
 
-/-- A complex curve is a smooth real surface (`IsManifold.restrictScalars_of_ne_zero`). -/
+/-- A complex curve is a smooth real surface ({name}`IsManifold.restrictScalars_of_ne_zero`). -/
 local instance : IsManifold 𝓘(ℝ, ℂ) ∞ α := IsManifold.restrictScalars_of_ne_zero ∞ one_ne_zero ‹_›
 
 omit [ChartedSpace ℂ α] [IsManifold 𝓘(ℂ) 1 α] in
-/-- Read in the ambient spaces, `ofFnNodup` is the quotient map `Sym.ofFn`. -/
+/-- Read in the ambient spaces, {name}`ofFnNodup` is the quotient map {name}`Sym.ofFn`. -/
 private theorem val_comp_ofFnNodup :
     Subtype.val ∘ ofFnNodup (α := α) (n := n) = (Sym.ofFn : (Fin n → α) → Sym α n) ∘
       (Subtype.val : injectiveTupleOpens α n → Fin n → α) :=
   funext coe_ofFnNodup
 
-/-- The quotient map `ofFnNodup` is smooth for the underlying real manifolds. -/
+/-- The quotient map {name}`ofFnNodup` is smooth for the underlying real manifolds. -/
 theorem contMDiff_ofFnNodup :
     ContMDiff (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℝ, ℂ)) 𝓘(ℝ, Fin n → ℂ) ∞
       (ofFnNodup (α := α) (n := n)) :=
@@ -493,8 +512,8 @@ theorem contMDiff_ofFnNodup :
       mem_injectiveTupleOpens.1 p.property
 
 omit [IsManifold 𝓘(ℂ) 1 α] in
-/-- The real differential of `ofFnNodup` at a tuple of distinct points is the real differential
-of `Sym.ofFn` there. -/
+/-- The real differential of {name}`ofFnNodup` at a tuple of distinct points is the real
+differential of {name}`Sym.ofFn` there. -/
 private theorem mfderiv_ofFnNodup_apply (p : injectiveTupleOpens α n)
     (v : TangentSpace (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℝ, ℂ)) p) :
     mfderiv (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℝ, ℂ)) 𝓘(ℝ, Fin n → ℂ) ofFnNodup p v =
@@ -505,10 +524,10 @@ private theorem mfderiv_ofFnNodup_apply (p : injectiveTupleOpens α n)
     rw [val_comp_ofFnNodup]
     exact Manifold.mfderiv_comp_subtype_val_apply v
 
-/-- **The quotient map onto the reduced symmetric power is a local diffeomorphism.** The map
-`(z₁, …, zₙ) ↦ {z₁, …, zₙ}` from tuples of pairwise distinct points of a Hausdorff complex curve
-to unordered tuples without repeated points is a smooth local diffeomorphism of the underlying real
-manifolds. -/
+/-- *The quotient map onto the reduced symmetric power is a local diffeomorphism.* The map
+$`(z_1, \ldots, z_n) \mapsto \{z_1, \ldots, z_n\}` from tuples of pairwise distinct points of a
+Hausdorff complex curve to unordered tuples without repeated points is a smooth local diffeomorphism
+of the underlying real manifolds. -/
 theorem isLocalDiffeomorph_ofFnNodup :
     IsLocalDiffeomorph (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℝ, ℂ)) 𝓘(ℝ, Fin n → ℂ) ∞
       (ofFnNodup (α := α) (n := n)) := fun p ↦
@@ -520,8 +539,8 @@ theorem isLocalDiffeomorph_ofFnNodup :
     (BoundarylessManifold.isInteriorPoint) (by simp)
     (e := (LinearEquiv.ofBijective _ hb).toContinuousLinearEquiv) (by ext; simp)
 
-/-- The real differential of `ofFnNodup` is complex linear: it commutes with multiplication by
-every complex scalar, since `Sym.ofFn` is holomorphic. -/
+/-- The real differential of {name}`ofFnNodup` is complex linear: it commutes with multiplication by
+every complex scalar, since {name}`Sym.ofFn` is holomorphic. -/
 theorem mfderiv_ofFnNodup_smul (p : injectiveTupleOpens α n) (c : ℂ) (w : Fin n → ℂ) :
     mfderiv (ModelWithCorners.pi fun _ : Fin n => 𝓘(ℝ, ℂ)) 𝓘(ℝ, Fin n → ℂ) ofFnNodup p (c • w) =
       -- The tangent space of `Sym α n` is `Fin n → ℂ`, where `c` acts.

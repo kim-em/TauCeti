@@ -13,32 +13,36 @@ import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.ContMDiff.ContinuousAlternatingMap
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connection one-forms and Cartan's second structure equation
 
-In a local frame `s`, the scalar one-form `Aˡⱼ` is the coefficient of `∇sⱼ` along
-`sₗ`. These one-forms are differentiable on the frame domain for a C¹ connection
+In a local frame $`s`, the scalar one-form $`A^l_j` is the coefficient of $`\nabla s_j` along
+$`s_l`. These one-forms are differentiable on the frame domain for a C¹ connection
 and a C² frame. Their exterior derivatives give the curvature coefficients:
-`Fˡⱼ = dAˡⱼ + ∑ₘ Aˡₘ ∧ Aᵐⱼ`.
+$`F^l_j = dA^l_j + \sum_m A^l_m \wedge A^m_j`.
 
-Section coefficients are columns, so the matrix convention is `F = dA + A∧A`.
+Section coefficients are columns, so the matrix convention is $`F = dA + A \wedge A`.
 The formula uses the actual exterior derivative and wedge product of differential
 forms. The direction fields need not commute, and no metric is required.
 
-In the same convention a covariant derivative reads `(∇σ)ˡ = dσˡ + ∑ⱼ σʲ Aˡⱼ` in the frame
-(`IsLocalFrameOn.coeff_covariantDerivative_eq_add_sum`). Applied to the members of a second
-frame, this gives the change of frame formula `A(s) = P⁻¹ dP + P⁻¹ A(t) P`, where `P` is the
-matrix of coefficients of the frame `s` in the frame `t`
-(`IsLocalFrameOn.connectionForm_eq_sum_coeff_smul`).
+In the same convention a covariant derivative reads
+$`(\nabla\sigma)^l = d\sigma^l + \sum_j \sigma^j A^l_j` in the frame
+({forward}`IsLocalFrameOn.coeff_covariantDerivative_eq_add_sum`). Applied to the members of a second
+frame, this gives the change of frame formula $`A(s) = P^{-1} dP + P^{-1} A(t) P`, where $`P` is the
+matrix of coefficients of the frame $`s` in the frame $`t`
+({forward}`IsLocalFrameOn.connectionForm_eq_sum_coeff_smul`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §1 (the transformation law of connection forms under a change of frame).
-* The expanded moving-frame calculation is `IsLocalFrameOn.coeff_curvatureOperator`;
-  `TauCeti.mextDeriv_apply_one` identifies its differential terms.
+* The expanded moving-frame calculation is {name}`IsLocalFrameOn.coeff_curvatureOperator`;
+  {name}`TauCeti.mextDeriv_apply_one` identifies its differential terms.
 -/
 
 public section
@@ -61,23 +65,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {ι : Type*} {n : ℕ∞ω} {s : ι → Π x, V x} {u : Set M}
   (hs : IsLocalFrameOn I F n s u) (cov : CovariantDerivative I F V)
 
-/-- The connection coefficient one-form `Aˡⱼ` in a local frame. The input frame
-index `j` precedes the output coefficient `l`, as in the Christoffel-symbol API. -/
+/-- The connection coefficient one-form $`A^l_j` in a local frame. The input frame
+index {lean}`j` precedes the output coefficient {lean}`l`, as in the Christoffel-symbol API. -/
 def connectionForm (j l : ι) : TauCeti.RoughForm I M ℝ 1 := fun x ↦
   ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) ℝ (0 : Fin 1)
     (((hs.coeff l x).comp (cov (s j) x).toLinearMap).toContinuousLinearMap)
 
 omit [VectorBundle ℝ F V] in
-/-- A connection one-form evaluates to the corresponding frame coefficient of `∇sⱼ`. -/
+/-- A connection one-form evaluates to the corresponding frame coefficient of $`\nabla s_j`. -/
 @[simp]
 theorem connectionForm_apply (j l : ι) (x : M) (v : Fin 1 → TangentSpace I x) :
     hs.connectionForm cov j l x v = hs.coeff l x (cov (s j) x (v 0)) := by
   rfl
 
-/-- **A covariant derivative in its connection forms.** The coefficient of `∇_v σ` along `sₗ`
-is the derivative of the coefficient `σˡ` of `σ` along `v`, plus the coefficients `σʲ` paired
-with the connection forms `Aˡⱼ(v)`: `(∇σ)ˡ = dσˡ + ∑ⱼ σʲ Aˡⱼ`. Only differentiability of the
-coefficients of `σ` at the point is required. -/
+/-- *A covariant derivative in its connection forms.* The coefficient of $`\nabla_v \sigma` along
+$`s_l` is the derivative of the coefficient $`\sigma^l` of {lean}`σ` along {lean}`v`, plus the
+coefficients $`\sigma^j` paired with the connection forms $`A^l_j(v)`:
+$`(\nabla\sigma)^l = d\sigma^l + \sum_j \sigma^j A^l_j`. Only differentiability of the coefficients
+of {lean}`σ` at the point is required. -/
 theorem coeff_covariantDerivative_eq_add_sum [Fintype ι] (hn : 1 ≤ n) {x : M} (hu : u ∈ 𝓝 x)
     {σ : Π x, V x} (hσ : ∀ i, MDiffAt (fun y ↦ hs.coeff i y (σ y)) x) (l : ι)
     (v : TangentSpace I x) :
@@ -91,13 +96,13 @@ theorem coeff_covariantDerivative_eq_add_sum [Fintype ι] (hn : 1 ≤ n) {x : M}
     rw [map_smul, hs.coeff_apply_self hx, smul_eq_mul, mul_ite, mul_one, mul_zero]
   simp [map_sum, hδ, Finset.sum_add_distrib, add_comm]
 
-/-- **The change of frame formula for connection forms.** Let `s` and `t` be local frames, and
-write `Pᵐⱼ = tᵐ(sⱼ)` for the coefficients of `sⱼ` in `t`. Then the connection forms of `s` are
-`Aˡⱼ(s) = ∑ₘ sˡ(tₘ) (dPᵐⱼ + ∑ₖ Pᵏⱼ Aᵐₖ(t))`, that is `A(s) = P⁻¹ dP + P⁻¹ A(t) P` in matrix
-notation, since on the domain of `s` the coefficients `sˡ(tₘ)` form the inverse matrix `P⁻¹`.
-The frame `t` must be a `C¹` frame on a neighbourhood of the point, and the coefficients `Pᵐⱼ`
-differentiable there. No hypothesis on the frame `s` is needed: off its domain both sides
-vanish. -/
+/-- *The change of frame formula for connection forms.* Let {lean}`s` and {lean}`t` be local frames,
+and write $`P^m_j = t^m(s_j)` for the coefficients of $`s_j` in {lean}`t`. Then the connection forms
+of {lean}`s` are $`A^l_j(s) = \sum_m s^l(t_m) \left(dP^m_j + \sum_k P^k_j A^m_k(t)\right)`, that is
+$`A(s) = P^{-1} dP + P^{-1} A(t) P` in matrix notation, since on the domain of {lean}`s` the
+coefficients $`s^l(t_m)` form the inverse matrix $`P^{-1}`. The frame {lean}`t` must be a $`C^1`
+frame on a neighbourhood of the point, and the coefficients $`P^m_j` differentiable there. No
+hypothesis on the frame {lean}`s` is needed: off its domain both sides vanish. -/
 theorem connectionForm_eq_sum_coeff_smul {κ : Type*} [Fintype κ] {t : κ → Π x, V x} {u' : Set M}
     {n' : ℕ∞ω} (ht : IsLocalFrameOn I F n' t u') (hn' : 1 ≤ n') {x : M} (hu' : u' ∈ 𝓝 x)
     (j : ι) (hP : ∀ m, MDiffAt (fun y ↦ ht.coeff m y (s j y)) x) (l : ι) :
@@ -155,8 +160,8 @@ theorem contMDiffAt_connectionForm {x : M} (hx : x ∈ u) (j l : ι) :
 variable [Fintype ι]
 
 include hn hu in
-/-- **Cartan's second structure equation**, evaluated on C¹ direction fields in
-a C² local frame: `Fˡⱼ = dAˡⱼ + ∑ₘ Aˡₘ ∧ Aᵐⱼ`.
+/-- *Cartan's second structure equation*, evaluated on C¹ direction fields in
+a C² local frame: $`F^l_j = dA^l_j + \sum_m A^l_m \wedge A^m_j`.
 Section coefficients are columns, and the order of the wedge factors is matrix
 multiplication order. -/
 theorem coeff_curvatureOperator_eq_mextDeriv_add_wedge {x : M} (hx : x ∈ u)

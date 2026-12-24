@@ -11,69 +11,78 @@ import TauCeti.Geometry.Manifold.Complex.Chart
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.SymmetricPower.Incidence
 import TauCeti.Geometry.Manifold.SymmetricPower.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The basepoint multiplicity of a curve with one moving point
 
-Let `α` be a Hausdorff complex curve, `s` an unordered `n`-tuple of points of `α` and
-`g : ℂ → α` a holomorphic curve. The curve `t ↦ g t ::ₛ s` in `Sym α (n + 1)` moves one point
-and keeps the others fixed at `s`. This is the shape of the holomorphic disc of an embedded bigon
-in a Heegaard diagram (`TauCeti.exists_contMDiffOn_bijOn_cons_image_strip`), whose constant
-coordinates are intersection points of the remaining attaching curves. More generally, the curve
-`t ↦ (replicate k (g t)).append s` in `Sym α (k + n)` moves `k` coinciding points together. On the
-symmetric powers of the Riemann sphere these curves, with `g` the inclusion of `ℂ`, are the spheres
-whose classes generate `π₂` (`Sym.pi2MulEquivInt_symm_ofAdd_one`) and, in positive total degree
-`k + n ≠ 0`, represent `k` times the generator
-(`Sym.pi2MulEquivInt_map_riemannSphereSquare_of_append_replicate`).
+Let $`\alpha` be a Hausdorff complex curve, $`s` an unordered $`n`-tuple of points of $`\alpha` and
+$`g : \mathbb{C} \to \alpha` a holomorphic curve. The curve $`t \mapsto g(t) \mathbin{::_{s}} s` in
+$`\operatorname{Sym} \alpha (n + 1)` moves one point and keeps the others fixed at $`s`. This is the
+shape of the holomorphic disc of an embedded bigon in a Heegaard diagram
+({name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.Bigon")}`TauCeti.exists_contMDiffOn_bijOn_cons_image_strip`),
+whose constant coordinates are intersection points of the remaining attaching curves. More
+generally, the curve $`t \mapsto \operatorname{append}(\operatorname{replicate}(k, g(t)), s)` in
+$`\operatorname{Sym} \alpha (k + n)` moves $`k` coinciding points together. On the symmetric powers
+of the Riemann sphere these curves, with $`g` the inclusion of $`\mathbb{C}`, are the spheres whose
+classes generate $`\pi_2`
+({name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.HomotopyGroup")}`Sym.pi2MulEquivInt_symm_ofAdd_one`)
+and, in positive total degree $`k + n \ne 0`, represent $`k` times the generator
+({name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.HomotopyGroup")}`Sym.pi2MulEquivInt_map_riemannSphereSquare_of_append_replicate`).
 
-For a point `z` outside `s`, such as a basepoint off the attaching curves, the curve meets the
-basepoint divisor `V_z` exactly when `g` passes through `z`, and, where `g` is not constant, it
-does so to the local multiplicity of `g` (`TauCeti.basepointIntersectionOrder_cons_left`): the
-order to which `g` meets `z`, read in any holomorphic chart of `α` at `z`. With `k` coinciding
-points the order is `k` times as large (`TauCeti.basepointIntersectionOrder_replicate_append`).
-Summing, the multiplicity `n_z` of `t ↦ g t ::ₛ s` on a parameter domain `U` counts the preimages
-of `z` under `g` in `U` with their multiplicities (`TauCeti.basepointIntersectionNumber_cons_left`).
-For an injective `g` it is `1` if `z ∈ g '' U` and `0` otherwise
-(`TauCeti.basepointIntersectionNumber_cons_left_eq_one`,
-`TauCeti.basepointIntersectionNumber_cons_left_eq_zero`), and `k` and `0` for `k` coinciding
-points. So the domain of such a disc, read through its basepoint multiplicities, is the image of
-`g` with multiplicity one, or `k`.
+For a point $`z` outside $`s`, such as a basepoint off the attaching curves, the curve meets the
+basepoint divisor $`V_z` exactly when $`g` passes through $`z`, and, where $`g` is not constant, it
+does so to the local multiplicity of $`g` ({forward}`TauCeti.basepointIntersectionOrder_cons_left`):
+the order to which $`g` meets $`z`, read in any holomorphic chart of $`\alpha` at $`z`. With $`k`
+coinciding points the order is $`k` times as large
+({forward}`TauCeti.basepointIntersectionOrder_replicate_append`). Summing, the multiplicity $`n_z`
+of $`t \mapsto g(t) \mathbin{::_{s}} s` on a parameter domain $`U` counts the preimages of $`z`
+under $`g` in $`U` with their multiplicities
+({forward}`TauCeti.basepointIntersectionNumber_cons_left`). For an injective $`g` it is $`1` if
+$`z \in g '' U` and $`0` otherwise ({forward}`TauCeti.basepointIntersectionNumber_cons_left_eq_one`,
+{forward}`TauCeti.basepointIntersectionNumber_cons_left_eq_zero`), and $`k` and $`0` for $`k`
+coinciding points. So the domain of such a disc, read through its basepoint multiplicities, is the
+image of $`g` with multiplicity one, or $`k`.
 
 ## Main declarations
 
-* `TauCeti.basepointIntersectionOrder_cons_left`: the intersection order of `t ↦ g t ::ₛ s` with
-  `V_z` at a parameter `w` with `g w = z ∉ s`, for `g` not constant near `w`, is the local
-  multiplicity of `g` at `w`.
-* `TauCeti.basepointIntersectionNumber_cons_left`: the intersection number on `U` is the sum of
-  the local multiplicities of `g` over the preimages of `z` in `U`.
-* `TauCeti.basepointIntersectionNumber_cons_left_eq_one` and
-  `TauCeti.basepointIntersectionNumber_cons_left_eq_zero`: for `g` injective on `U`, it is the
-  indicator of `g '' U` at `z`; the vanishing for `z ∉ g '' U` needs no injectivity.
-* `TauCeti.basepointIntersectionOrder_replicate_append`,
-  `TauCeti.basepointIntersectionNumber_replicate_append`,
-  `TauCeti.basepointIntersectionNumber_replicate_append_eq` and
-  `TauCeti.basepointIntersectionNumber_replicate_append_eq_zero`: the same for the curve
-  `t ↦ (replicate k (g t)).append s`, with every intersection order multiplied by `k`.
+* {forward}`TauCeti.basepointIntersectionOrder_cons_left`: the intersection order of
+  $`t \mapsto g(t) \mathbin{::_{s}} s` with $`V_z` at a parameter $`w` with $`g w = z \notin s`, for
+  $`g` not constant near $`w`, is the local multiplicity of $`g` at $`w`.
+* {forward}`TauCeti.basepointIntersectionNumber_cons_left`: the intersection number on $`U` is the
+  sum of the local multiplicities of $`g` over the preimages of $`z` in $`U`.
+* {forward}`TauCeti.basepointIntersectionNumber_cons_left_eq_one` and
+  {forward}`TauCeti.basepointIntersectionNumber_cons_left_eq_zero`: for $`g` injective on $`U`, it
+  is the indicator of $`g '' U` at $`z`; the vanishing for $`z \notin g '' U` needs no injectivity.
+* {forward}`TauCeti.basepointIntersectionOrder_replicate_append`,
+  {forward}`TauCeti.basepointIntersectionNumber_replicate_append`,
+  {forward}`TauCeti.basepointIntersectionNumber_replicate_append_eq` and
+  {forward}`TauCeti.basepointIntersectionNumber_replicate_append_eq_zero`: the same for the curve
+  {forward_lean (ns := TauCeti)}`fun t => (Sym.replicate k (g t)).append s`, with every intersection
+  order multiplied by $`k`.
 
 ## Implementation notes
 
 The order is computed in the chosen elementary-symmetric chart at the tuple, where it is the order
-of the product, over the points of the tuple in a coordinate patch of `z`, of their differences
-from `z` read in the patch chart
-(`TauCeti.exists_basepointIntersectionOrder_eq_analyticOrderAt_prod`). The fixed points of `s`
-contribute a nonzero constant factor, leaving the `k`-th power of the difference between `g` and
-`z` in that chart. Both curves have the form `t ↦ F (g t)` for a holomorphic map
-`F : α → Sym α N` with `F a = replicate k a + s` as multisets, and the computation is done once in
-that form.
+of the product, over the points of the tuple in a coordinate patch of $`z`, of their differences
+from $`z` read in the patch chart
+({name}`TauCeti.exists_basepointIntersectionOrder_eq_analyticOrderAt_prod`). The fixed points of
+$`s` contribute a nonzero constant factor, leaving the $`k`-th power of the difference between $`g`
+and $`z` in that chart. Both curves have the form
+{forward_lean (ns := TauCeti)}`fun t => F (g t)` for a holomorphic map
+$`F : \alpha \to \operatorname{Sym} \alpha N` with $`F(a) = \operatorname{replicate}(k, a) + s` as
+multisets, and the computation is done once in that form.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
-  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2 (the multiplicity `n_z` and the
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2 (the multiplicity $`n_z` and the
   domain of a Whitney disc).
-* S. Sarkar and J. Wang, *An algorithmic way to compute Heegaard Floer homologies*,
-  Ann. of Math. **171** (2010), 1213–1236, §3 (empty embedded bigons and rectangles).
+* S. Sarkar and J. Wang, _An algorithmic way to compute Heegaard Floer homologies_,
+  Ann. of Math. *171* (2010), 1213–1236, §3 (empty embedded bigons and rectangles).
 -/
 
 public section
@@ -86,15 +95,15 @@ namespace TauCeti
 variable {α : Type*} [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] {n : ℕ}
   {z : α} {s : Sym α n} {g : ℂ → α} {w : ℂ}
 
-/-! ### Curves `t ↦ F (g t)` with `F a = replicate k a + s` -/
+/-! # Curves {forward_lean}`fun t => F (g t)` with $`F(a) = \operatorname{replicate}(k, a) + s` -/
 
 section Moving
 
 variable {N k : ℕ} {F : α → Sym α N}
 
 omit [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] in
-/-- A tuple `F a` consisting of `k` copies of `a` and the points of a tuple `s` not containing `z`
-contains `z` only if `a = z`. -/
+/-- A tuple {lean}`F a` consisting of {lean}`k` copies of {lean}`a` and the points of a tuple
+{lean}`s` not containing {lean}`z` contains {lean}`z` only if $`a = z`. -/
 private theorem eq_of_mem_basepointDivisor_of_coe_eq
     (hF : ∀ a, (F a : Multiset α) = Multiset.replicate k a + s) (hzs : z ∉ s) {a : α}
     (h : F a ∈ Sym.basepointDivisor z) : a = z := by
@@ -103,9 +112,9 @@ private theorem eq_of_mem_basepointDivisor_of_coe_eq
 
 variable [IsManifold 𝓘(ℂ) 1 α]
 
-/-- The composite of a holomorphic map `F : α → Sym α N` with a curve `g` holomorphic near `w`
-is continuous at `w` and has analytic coordinates at `w` in the chosen elementary-symmetric chart
-at `F (g w)`. -/
+/-- The composite of a holomorphic map {lean}`F : α → Sym α N` with a curve {lean}`g` holomorphic
+near {lean}`w` is continuous at {lean}`w` and has analytic coordinates at {lean}`w` in the chosen
+elementary-symmetric chart at {lean}`F (g w)`. -/
 private theorem continuousAt_comp_and_analyticAt_symChartAt
     (hFd : letI := symChartedSpace (K := ℂ) (α := α) (n := N)
       ContMDiff 𝓘(ℂ) 𝓘(ℂ, Fin N → ℂ) 1 F)
@@ -122,9 +131,10 @@ private theorem continuousAt_comp_and_analyticAt_symChartAt
   let := symChartedSpace (K := ℂ) (α := α) (n := N)
   exact hvd.continuousOn.continuousAt (hUo.mem_nhds hwU)
 
-/-- For `k ≠ 0` and `g w ∉ s`, the intersection order of `t ↦ F (g t)` with `V_{g w}` at `w` is `k`
-times the order of vanishing of `φ ∘ g - φ (g w)` for the chart `φ` of a coordinate patch around
-`g w` given by `TauCeti.exists_basepointIntersectionOrder_eq_analyticOrderAt_prod`. -/
+/-- For $`k \ne 0` and {lean}`g w ∉ s`, the intersection order of {lean}`fun t => F (g t)` with
+$`V_{g w}` at {lean}`w` is {lean}`k` times the order of vanishing of
+$`\varphi \circ g - \varphi(g(w))` for the chart $`\varphi` of a coordinate patch around {lean}`g w`
+given by {name}`TauCeti.exists_basepointIntersectionOrder_eq_analyticOrderAt_prod`. -/
 private theorem exists_basepointIntersectionOrder_comp_eq (hk : k ≠ 0)
     (hF : ∀ a, (F a : Multiset α) = Multiset.replicate k a + s)
     (hFd : letI := symChartedSpace (K := ℂ) (α := α) (n := N)
@@ -169,8 +179,9 @@ private theorem exists_basepointIntersectionOrder_comp_eq (hk : k ≠ 0)
     nsmul_eq_mul]
   simp only [hc, ↓reduceIte]
 
-/-- The intersection order of `t ↦ F (g t)` with `V_z` at a parameter `w` with `g w = z ∉ s`, for
-`g` holomorphic and not constant near `w`, is `k` times the local multiplicity of `g` at `w`. -/
+/-- The intersection order of {lean}`fun t => F (g t)` with $`V_z` at a parameter {lean}`w` with
+$`g w = z \notin s`, for {lean}`g` holomorphic and not constant near {lean}`w`, is {lean}`k` times
+the local multiplicity of {lean}`g` at {lean}`w`. -/
 private theorem basepointIntersectionOrder_comp_eq
     (hF : ∀ a, (F a : Multiset α) = Multiset.replicate k a + s)
     (hFd : letI := symChartedSpace (K := ℂ) (α := α) (n := N)
@@ -197,9 +208,10 @@ private theorem basepointIntersectionOrder_comp_eq
     (chart_mem_maximalAtlas w) hφ (mem_chart_source ℂ w) hzφ hg]
   simp [chartAt_self_eq]
 
-/-- The basepoint intersection number of `t ↦ F (g t)` on an open set `U`, for `g` holomorphic on
-`U` and constant near none of the preimages of `z ∉ s` in `U`, is the sum of `k` times the local
-multiplicities of `g` over the preimages of `z` in `U`. -/
+/-- The basepoint intersection number of {lean}`fun t => F (g t)` on an open set {lean}`U`, for
+{lean}`g` holomorphic on {lean}`U` and constant near none of the preimages of $`z \notin s` in
+{lean}`U`, is the sum of {lean}`k` times the local multiplicities of {lean}`g` over the preimages of
+{lean}`z` in {lean}`U`. -/
 private theorem basepointIntersectionNumber_comp_eq
     (hF : ∀ a, (F a : Multiset α) = Multiset.replicate k a + s)
     (hFd : letI := symChartedSpace (K := ℂ) (α := α) (n := N)
@@ -214,8 +226,10 @@ private theorem basepointIntersectionNumber_comp_eq
   exact finsum_mem_congr rfl fun t ht => basepointIntersectionOrder_comp_eq hF hFd hzs ht.2
     (hg.eventually_mdifferentiableAt (hU.mem_nhds ht.1)) (hne t ht.1 ht.2)
 
-/-- If `g` is holomorphic and injective on an open set `U` and passes through `z ∉ s` there, the
-basepoint intersection number of `t ↦ F (g t)` on `U` is `k`. -/
+/-- If {lean}`g` is holomorphic and injective on an open set {lean}`U` and passes through
+$`z \notin s` there, the basepoint intersection number of {lean}`fun t => F (g t)` on {lean}`U` is
+{lean}`k`.
+-/
 private theorem basepointIntersectionNumber_comp_eq_of_injOn
     (hF : ∀ a, (F a : Multiset α) = Multiset.replicate k a + s)
     (hFd : letI := symChartedSpace (K := ℂ) (α := α) (n := N)
@@ -238,33 +252,33 @@ private theorem basepointIntersectionNumber_comp_eq_of_injOn
 
 end Moving
 
-/-! ### One moving point -/
+/-! # One moving point -/
 
 section Cons
 
 omit [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] in
-/-- The tuple `a ::ₛ s` is one copy of `a` together with the points of `s`. -/
+/-- The tuple {lean}`a ::ₛ s` is one copy of {lean}`a` together with the points of {lean}`s`. -/
 private theorem coe_cons_eq_replicate_one_add (a : α) :
     ((a ::ₛ s : Sym α (n + 1)) : Multiset α) = Multiset.replicate 1 a + s := by
   rw [Sym.coe_cons, Multiset.replicate_one, Multiset.singleton_add]
 
 variable [IsManifold 𝓘(ℂ) 1 α]
 
-/-- **The intersection order of a curve with one moving point.** Let `g : ℂ → α` be holomorphic
-near `w` and not constant near `w`, with `g w = z`, and let `s` be an unordered tuple not
-containing `z`. Then the curve `t ↦ g t ::ₛ s` meets the basepoint divisor `V_z` at `w` to the
-local multiplicity of `g` at `w`. -/
+/-- *The intersection order of a curve with one moving point.* Let $`g : \mathbb{C} \to \alpha` be
+holomorphic near {lean}`w` and not constant near {lean}`w`, with {lean}`g w = z`, and let {lean}`s`
+be an unordered tuple not containing {lean}`z`. Then the curve {lean}`fun t => g t ::ₛ s` meets the
+basepoint divisor $`V_z` at {lean}`w` to the local multiplicity of {lean}`g` at {lean}`w`. -/
 theorem basepointIntersectionOrder_cons_left (hzs : z ∉ s) (hgw : g w = z)
     (hg : ∀ᶠ t in 𝓝 w, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) g t) (hne : ¬EventuallyConst g (𝓝 w)) :
     basepointIntersectionOrder z (fun t => g t ::ₛ s) w = RiemannSurface.localMultiplicity g w := by
   simpa using basepointIntersectionOrder_comp_eq coe_cons_eq_replicate_one_add
     (Sym.contMDiff_cons_left 1 s) hzs hgw hg hne
 
-/-- **The basepoint multiplicity of a curve with one moving point.** Let `g` be holomorphic on an
-open set `U ⊆ ℂ` and constant near none of the preimages of `z` in `U`, and let `s` be an
-unordered tuple not containing `z`. Then the basepoint intersection number of
-`t ↦ g t ::ₛ s` on `U` is the sum of the local multiplicities of `g` over the preimages of `z` in
-`U`. -/
+/-- *The basepoint multiplicity of a curve with one moving point.* Let {lean}`g` be holomorphic on
+an open set $`U \subseteq \mathbb{C}` and constant near none of the preimages of {lean}`z` in
+{lean}`U`, and let {lean}`s` be an unordered tuple not containing {lean}`z`. Then the basepoint
+intersection number of {lean}`fun t => g t ::ₛ s` on {lean}`U` is the sum of the local
+multiplicities of {lean}`g` over the preimages of {lean}`z` in {lean}`U`. -/
 theorem basepointIntersectionNumber_cons_left {U : Set ℂ} (hU : IsOpen U) (hzs : z ∉ s)
     (hg : MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) g U)
     (hne : ∀ t ∈ U, g t = z → ¬EventuallyConst g (𝓝 t)) :
@@ -273,9 +287,10 @@ theorem basepointIntersectionNumber_cons_left {U : Set ℂ} (hU : IsOpen U) (hzs
   simpa using basepointIntersectionNumber_comp_eq coe_cons_eq_replicate_one_add
     (Sym.contMDiff_cons_left 1 s) hU hzs hg hne
 
-/-- **An injective curve with one moving point meets `V_z` once.** If `g` is holomorphic and
-injective on an open set `U ⊆ ℂ` and passes through `z` there, and `s` is an unordered tuple not
-containing `z`, then the basepoint intersection number of `t ↦ g t ::ₛ s` on `U` is `1`. -/
+/-- *An injective curve with one moving point meets $`V_z` once.* If {lean}`g` is holomorphic and
+injective on an open set $`U \subseteq \mathbb{C}` and passes through {lean}`z` there, and {lean}`s`
+is an unordered tuple not containing {lean}`z`, then the basepoint intersection number of
+{lean}`fun t => g t ::ₛ s` on {lean}`U` is $`1`. -/
 theorem basepointIntersectionNumber_cons_left_eq_one {U : Set ℂ} (hU : IsOpen U) (hzs : z ∉ s)
     (hg : MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) g U) (hinj : InjOn g U) (hz : z ∈ g '' U) :
     basepointIntersectionNumber z (fun t => g t ::ₛ s) U = 1 := by
@@ -283,9 +298,9 @@ theorem basepointIntersectionNumber_cons_left_eq_one {U : Set ℂ} (hU : IsOpen 
     (Sym.contMDiff_cons_left 1 s) hU hzs hg hinj hz
 
 omit [IsManifold 𝓘(ℂ) 1 α] in
-/-- A curve with one moving point that misses `z`, and a fixed tuple not containing `z`, give a
-curve which misses the basepoint divisor `V_z`: its basepoint intersection number on `U` is `0`
-when `z ∉ g '' U`. -/
+/-- A curve with one moving point that misses {lean}`z`, and a fixed tuple not containing {lean}`z`,
+give a curve which misses the basepoint divisor $`V_z`: its basepoint intersection number on
+{lean}`U` is $`0` when $`z \notin g '' U`. -/
 theorem basepointIntersectionNumber_cons_left_eq_zero {U : Set ℂ} (hzs : z ∉ s)
     (hz : z ∉ g '' U) :
     basepointIntersectionNumber z (fun t => g t ::ₛ s) U = 0 :=
@@ -294,14 +309,15 @@ theorem basepointIntersectionNumber_cons_left_eq_zero {U : Set ℂ} (hzs : z ∉
 
 end Cons
 
-/-! ### Several coinciding moving points -/
+/-! # Several coinciding moving points -/
 
 section ReplicateAppend
 
 variable {k : ℕ}
 
 omit [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] in
-/-- The tuple `(replicate k a).append s` is `k` copies of `a` together with the points of `s`. -/
+/-- The tuple {lean}`(Sym.replicate k a).append s` is {lean}`k` copies of {lean}`a` together with
+the points of {lean}`s`. -/
 private theorem coe_replicate_append (a : α) :
     (((Sym.replicate k a).append s : Sym α (k + n)) : Multiset α) =
       Multiset.replicate k a + s := by
@@ -309,11 +325,12 @@ private theorem coe_replicate_append (a : α) :
 
 variable [IsManifold 𝓘(ℂ) 1 α]
 
-/-- **The intersection order of a curve with `k` coinciding moving points.** Let `g : ℂ → α` be
-holomorphic near `w` and not constant near `w`, with `g w = z`, and let `s` be an unordered tuple
-not containing `z`. Then the curve `t ↦ (replicate k (g t)).append s`, which moves the point `g t`
-with multiplicity `k`, meets the basepoint divisor `V_z` at `w` to `k` times the local multiplicity
-of `g` at `w`. -/
+/-- *The intersection order of a curve with {lean}`k` coinciding moving points.* Let
+$`g : \mathbb{C} \to \alpha` be holomorphic near {lean}`w` and not constant near {lean}`w`, with
+{lean}`g w = z`, and let {lean}`s` be an unordered tuple not containing {lean}`z`. Then the curve
+{lean}`fun t => (Sym.replicate k (g t)).append s`, which moves the point $`g(t)` with multiplicity
+{lean}`k`, meets the basepoint divisor $`V_z` at {lean}`w` to {lean}`k` times the local multiplicity
+of {lean}`g` at {lean}`w`. -/
 theorem basepointIntersectionOrder_replicate_append (hzs : z ∉ s) (hgw : g w = z)
     (hg : ∀ᶠ t in 𝓝 w, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) g t) (hne : ¬EventuallyConst g (𝓝 w)) :
     basepointIntersectionOrder z (fun t => (Sym.replicate k (g t)).append s) w =
@@ -321,11 +338,13 @@ theorem basepointIntersectionOrder_replicate_append (hzs : z ∉ s) (hgw : g w =
   basepointIntersectionOrder_comp_eq coe_replicate_append
     (Sym.contMDiff_replicate_append 1 k s) hzs hgw hg hne
 
-/-- **The basepoint multiplicity of a curve with `k` coinciding moving points.** Let `g` be
-holomorphic on an open set `U ⊆ ℂ` and constant near none of the preimages of `z` in `U`, and let
-`s` be an unordered tuple not containing `z`. Then the basepoint intersection number of
-`t ↦ (replicate k (g t)).append s` on `U` is the sum of `k` times the local multiplicities of `g`
-over the preimages of `z` in `U`. -/
+/-- *The basepoint multiplicity of a curve with {lean}`k` coinciding moving points.* Let {lean}`g`
+be holomorphic on an open set $`U \subseteq \mathbb{C}` and constant near none of the preimages of
+{lean}`z` in {lean}`U`, and let {lean}`s` be an unordered tuple not containing {lean}`z`. Then the
+basepoint intersection number of {lean}`fun t => (Sym.replicate k (g t)).append s` on {lean}`U` is
+the sum of {lean}`k` times the local multiplicities of {lean}`g` over the preimages of {lean}`z` in
+{lean}`U`.
+-/
 theorem basepointIntersectionNumber_replicate_append {U : Set ℂ} (hU : IsOpen U) (hzs : z ∉ s)
     (hg : MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) g U)
     (hne : ∀ t ∈ U, g t = z → ¬EventuallyConst g (𝓝 t)) :
@@ -334,10 +353,12 @@ theorem basepointIntersectionNumber_replicate_append {U : Set ℂ} (hU : IsOpen 
   basepointIntersectionNumber_comp_eq coe_replicate_append
     (Sym.contMDiff_replicate_append 1 k s) hU hzs hg hne
 
-/-- **An injective curve with `k` coinciding moving points meets `V_z` with multiplicity `k`.** If
-`g` is holomorphic and injective on an open set `U ⊆ ℂ` and passes through `z` there, and `s` is an
-unordered tuple not containing `z`, then the basepoint intersection number of
-`t ↦ (replicate k (g t)).append s` on `U` is `k`. -/
+/-- *An injective curve with {lean}`k` coinciding moving points meets $`V_z` with multiplicity
+{lean}`k`.* If {lean}`g` is holomorphic and injective on an open set $`U \subseteq \mathbb{C}` and
+passes through {lean}`z` there, and {lean}`s` is an unordered tuple not containing {lean}`z`, then
+the basepoint intersection number of {lean}`fun t => (Sym.replicate k (g t)).append s` on {lean}`U`
+is {lean}`k`.
+-/
 theorem basepointIntersectionNumber_replicate_append_eq {U : Set ℂ} (hU : IsOpen U) (hzs : z ∉ s)
     (hg : MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) g U) (hinj : InjOn g U) (hz : z ∈ g '' U) :
     basepointIntersectionNumber z (fun t => (Sym.replicate k (g t)).append s) U = k :=
@@ -345,9 +366,9 @@ theorem basepointIntersectionNumber_replicate_append_eq {U : Set ℂ} (hU : IsOp
     (Sym.contMDiff_replicate_append 1 k s) hU hzs hg hinj hz
 
 omit [IsManifold 𝓘(ℂ) 1 α] in
-/-- A curve with `k` coinciding moving points that misses `z`, and a fixed tuple not containing
-`z`, give a curve which misses the basepoint divisor `V_z`: its basepoint intersection number on
-`U` is `0` when `z ∉ g '' U`. -/
+/-- A curve with {lean}`k` coinciding moving points that misses {lean}`z`, and a fixed tuple not
+containing {lean}`z`, give a curve which misses the basepoint divisor $`V_z`: its basepoint
+intersection number on {lean}`U` is $`0` when $`z \notin g '' U`. -/
 theorem basepointIntersectionNumber_replicate_append_eq_zero {U : Set ℂ} (hzs : z ∉ s)
     (hz : z ∉ g '' U) :
     basepointIntersectionNumber z (fun t => (Sym.replicate k (g t)).append s) U = 0 :=

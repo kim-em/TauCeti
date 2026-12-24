@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Ord
 import TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Compact
 import TauCeti.Topology.Connected.Basic
 import TauCeti.Topology.Sym.Cons
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity principle for the basepoint divisor along a connected curve
@@ -22,35 +25,36 @@ parameter outside the divisor therefore rules out local containment everywhere, 
 parameter set then carries only finitely many intersections. The curve may cross any number of
 symmetric charts.
 
-For a holomorphic disk in `Sym^g(Σ)` with boundary on the tori `T_α`, `T_β` and a basepoint `z`
-off the attaching curves, the boundary condition supplies, by continuity, the parameter outside
-the divisor. This is the
-local noncontainment input to the basepoint multiplicity `n_z` of such a disk, the sum of its
-chart-independent local intersection orders `TauCeti.basepointIntersectionOrder`, which is
-`TauCeti.basepointIntersectionNumber`.
+For a holomorphic disk in $`\operatorname{Sym}^g(\Sigma)` with boundary on the tori $`T_{\alpha}`,
+$`T_{\beta}` and a basepoint $`z` off the attaching curves, the boundary condition supplies, by
+continuity, the parameter outside the divisor. This is the local noncontainment input to the
+basepoint multiplicity $`n_z` of such a disk, the sum of its chart-independent local intersection
+orders {name}`TauCeti.basepointIntersectionOrder`, which is
+{name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Number")}`TauCeti.basepointIntersectionNumber`.
 
-The local analytic equation is `TauCeti.basepointDivisor_intersection_order`; the propagation along
-a preconnected set is the general `IsPreconnected.mapsTo_of_eventually_mem`. The compact
+The local analytic equation is {name}`TauCeti.basepointDivisor_intersection_order`; the propagation
+along a preconnected set is the general {name}`IsPreconnected.mapsTo_of_eventually_mem`. The compact
 finiteness statement that these results feed is
-`TauCeti.finite_basepointDivisor_intersections_of_not_eventually_mem`. The geometric interpretation
-follows Ozsváth--Szabó, *Holomorphic disks and topological invariants for closed three-manifolds*,
-Section 2.
+{name}`TauCeti.finite_basepointDivisor_intersections_of_not_eventually_mem`. The geometric
+interpretation follows Ozsváth--Szabó, _Holomorphic disks and topological invariants for closed
+three-manifolds_, Section 2.
 
 ## Main declarations
 
-* `TauCeti.eventually_mem_basepointDivisor_or_eventually_notMem`: near an intersection, the curve
-  either lies in the divisor or meets it only at that parameter.
-* `TauCeti.mapsTo_basepointDivisor_of_isPreconnected_of_eventually_mem`: a curve locally
+* {forward}`TauCeti.eventually_mem_basepointDivisor_or_eventually_notMem`: near an intersection, the
+  curve either lies in the divisor or meets it only at that parameter.
+* {forward}`TauCeti.mapsTo_basepointDivisor_of_isPreconnected_of_eventually_mem`: a curve locally
   contained in the basepoint divisor near one parameter of a preconnected set lies in the divisor
   on all of it.
-* `TauCeti.eventually_notMem_basepointDivisor_of_isPreconnected`: if the curve leaves the
+* {forward}`TauCeti.eventually_notMem_basepointDivisor_of_isPreconnected`: if the curve leaves the
   divisor somewhere on a preconnected set, each intersection in that set is isolated.
-* `TauCeti.finite_basepointDivisor_intersections_of_isPreconnected`: such a curve meets the divisor
-  at only finitely many parameters of each compact subset.
-* `TauCeti.basepointIntersectionOrder_ne_top_of_isPreconnected`: each of its intersection orders
-  is finite.
-* `TauCeti.finite_basepointDivisor_intersections_of_frontier`: a curve on a bounded connected open
-  set, sending the frontier off the divisor, meets the divisor at only finitely many parameters.
+* {forward}`TauCeti.finite_basepointDivisor_intersections_of_isPreconnected`: such a curve meets the
+  divisor at only finitely many parameters of each compact subset.
+* {forward}`TauCeti.basepointIntersectionOrder_ne_top_of_isPreconnected`: each of its intersection
+  orders is finite.
+* {forward}`TauCeti.finite_basepointDivisor_intersections_of_frontier`: a curve on a bounded
+  connected open set, sending the frontier off the divisor, meets the divisor at only finitely many
+  parameters.
 -/
 
 public section
@@ -63,10 +67,11 @@ namespace TauCeti
 variable {α : Type*} [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] {n : ℕ}
 variable {f : ℂ → Sym α n} {U K : Set ℂ}
 
-/-- **A curve meets the basepoint divisor at isolated parameters, or lies in it near them.** If a
-curve `f` in `Sym α n` is continuous at an intersection parameter `w` with the basepoint divisor of
-`z`, with analytic symmetric-chart coordinates at `w`, then either `f` lies in the divisor near `w`,
-or `f` avoids the divisor at all parameters `t ≠ w` near `w`. -/
+/-- *A curve meets the basepoint divisor at isolated parameters, or lies in it near them.* If a
+curve {lean}`f` in {lean}`Sym α n` is continuous at an intersection parameter {lean}`w` with the
+basepoint divisor of {lean}`z`, with analytic symmetric-chart coordinates at {lean}`w`, then either
+{lean}`f` lies in the divisor near {lean}`w`, or {lean}`f` avoids the divisor at all parameters
+$`t \ne w` near {lean}`w`. -/
 theorem eventually_mem_basepointDivisor_or_eventually_notMem (z : α) {w : ℂ}
     (hf : ContinuousAt f w) (ha : AnalyticAt ℂ (fun t => symChartAt (K := ℂ) (f w) (f t)) w)
     (hwD : f w ∈ Sym.basepointDivisor z) :
@@ -77,10 +82,10 @@ theorem eventually_mem_basepointDivisor_or_eventually_notMem (z : α) {w : ℂ}
     basepointDivisor_intersection_order z f w hf ha hwD
   exact (em (analyticOrderAt g w = ⊤)).imp htop.mp hisolated
 
-/-- **Identity principle for the basepoint divisor.** Let `f` be continuous on a preconnected
-parameter set `U`, with analytic symmetric-chart coordinates at each parameter of `U` sent into the
-basepoint divisor of `z`. If `f` lies in the divisor on a neighbourhood of one parameter of `U`,
-then it lies in the divisor at every parameter of `U`. -/
+/-- *Identity principle for the basepoint divisor.* Let {lean}`f` be continuous on a preconnected
+parameter set {lean}`U`, with analytic symmetric-chart coordinates at each parameter of {lean}`U`
+sent into the basepoint divisor of {lean}`z`. If {lean}`f` lies in the divisor on a neighbourhood of
+one parameter of {lean}`U`, then it lies in the divisor at every parameter of {lean}`U`. -/
 theorem mapsTo_basepointDivisor_of_isPreconnected_of_eventually_mem (z : α)
     (hU : IsPreconnected U) (hf : ∀ w ∈ U, ContinuousAt f w)
     (ha : ∀ w ∈ U, f w ∈ Sym.basepointDivisor z →
@@ -92,8 +97,8 @@ theorem mapsTo_basepointDivisor_of_isPreconnected_of_eventually_mem (z : α)
       (ha t ht htD) htD) hw hev
 
 /-- If a curve with analytic symmetric-chart coordinates leaves the basepoint divisor at some
-parameter of a preconnected set `U`, then its intersections with the divisor in `U` are isolated:
-near each parameter `w ∈ U`, the curve avoids the divisor at all other parameters. -/
+parameter of a preconnected set {lean}`U`, then its intersections with the divisor in {lean}`U` are
+isolated: near each parameter $`w \in U`, the curve avoids the divisor at all other parameters. -/
 theorem eventually_notMem_basepointDivisor_of_isPreconnected (z : α)
     (hU : IsPreconnected U)
     (hf : ∀ w ∈ U, ContinuousAt f w)
@@ -122,9 +127,9 @@ theorem finite_basepointDivisor_intersections_of_isPreconnected (z : α) (hU : I
   exact htD (mapsTo_basepointDivisor_of_isPreconnected_of_eventually_mem z hU hf ha (hKU hw) hev
     htU)
 
-/-- At a parameter of a preconnected set `U` on which the curve leaves the basepoint divisor
-somewhere, a curve continuous on `U` with analytic chart coordinates at its intersections meets
-the divisor to finite order. -/
+/-- At a parameter of a preconnected set {lean}`U` on which the curve leaves the basepoint divisor
+somewhere, a curve continuous on {lean}`U` with analytic chart coordinates at its intersections
+meets the divisor to finite order. -/
 theorem basepointIntersectionOrder_ne_top_of_isPreconnected {z : α} {w : ℂ}
     (hU : IsPreconnected U) (hf : ∀ w ∈ U, ContinuousAt f w)
     (ha : ∀ w ∈ U, f w ∈ Sym.basepointDivisor z →
@@ -137,8 +142,8 @@ theorem basepointIntersectionOrder_ne_top_of_isPreconnected {z : α} {w : ℂ}
   exact htD (mapsTo_basepointDivisor_of_isPreconnected_of_eventually_mem z hU hf ha hw hev htU)
 
 omit [T2Space α] [ChartedSpace ℂ α] in
-/-- A curve continuous on the closure of a nonempty bounded set `U ⊆ ℂ`, sending its frontier off
-the basepoint divisor, leaves the divisor at some parameter of `U`. -/
+/-- A curve continuous on the closure of a nonempty bounded set $`U \subseteq \mathbb{C}`, sending
+its frontier off the basepoint divisor, leaves the divisor at some parameter of {lean}`U`. -/
 theorem exists_mem_notMem_basepointDivisor_of_frontier [T1Space α] {z : α} (hU₀ : U.Nonempty)
     (hUc : IsCompact (closure U)) (hf : ContinuousOn f (closure U))
     (hfr : ∀ w ∈ frontier U, f w ∉ Sym.basepointDivisor z) :
@@ -158,10 +163,10 @@ theorem exists_mem_notMem_basepointDivisor_of_frontier [T1Space α] {z : α} (hU
   obtain ⟨t, htD, htU⟩ := (hev.and self_mem_nhdsWithin).exists
   exact ⟨t, htU, htD⟩
 
-/-- **Finitely many intersections on a bounded domain.** Let `U ⊆ ℂ` be a bounded connected open
-set and `f` continuous on its closure, with analytic chart coordinates at each parameter of `U`
-sent into the basepoint divisor. If `f` sends the frontier of `U` off the divisor, then `f` meets
-the divisor at only finitely many parameters of `U`. -/
+/-- *Finitely many intersections on a bounded domain.* Let $`U \subseteq \mathbb{C}` be a bounded
+connected open set and {lean}`f` continuous on its closure, with analytic chart coordinates at each
+parameter of {lean}`U` sent into the basepoint divisor. If {lean}`f` sends the frontier of {lean}`U`
+off the divisor, then {lean}`f` meets the divisor at only finitely many parameters of {lean}`U`. -/
 theorem finite_basepointDivisor_intersections_of_frontier (z : α) (hUo : IsOpen U)
     (hU : IsPreconnected U) (hUc : IsCompact (closure U)) (hf : ContinuousOn f (closure U))
     (ha : ∀ w ∈ U, f w ∈ Sym.basepointDivisor z →

@@ -9,25 +9,29 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import Mathlib.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise curvature tensors
 
 The curvature of a smooth connection on a finite-rank real vector bundle is a trilinear
-map on each fibre. `CovariantDerivative.curvatureTensor` bundles this map, with two
+map on each fibre. {forward}`CovariantDerivative.curvatureTensor` bundles this map, with two
 tangent-vector arguments and one bundle-vector argument. On the tangent bundle it is
-the pointwise `(1,3)` curvature tensor, ready for contraction or pairing with a metric.
+the pointwise $`(1,3)` curvature tensor, ready for contraction or pairing with a metric.
 
-The construction uses globally smooth extensions of fibre vectors and the pointwise
-independence theorem `CovariantDerivative.curvatureOperator_congr`. Its characteristic
-equation `curvatureTensor_apply` computes it on any smooth fields and section, so callers
-do not depend on the chosen extensions; `curvatureTensor_apply_of_contMDiffOn` does so for
-inputs which are only smooth near the point, such as local frames. No metric or torsion
+The construction uses globally smooth extensions of fibre vectors and the pointwise independence
+theorem {name}`CovariantDerivative.curvatureOperator_congr`. Its characteristic equation
+{forward (full := CovariantDerivative.curvatureTensor_apply)}`curvatureTensor_apply` computes it on
+any smooth fields and section, so callers do not depend on the chosen extensions;
+{forward (full := CovariantDerivative.curvatureTensor_apply_of_contMDiffOn)}`curvatureTensor_apply_of_contMDiffOn`
+does so for inputs which are only smooth near the point, such as local frames. No metric or torsion
 assumption is needed.
 
-The sign convention is that of J. M. Lee, *Introduction to Riemannian Manifolds*,
+The sign convention is that of J. M. Lee, _Introduction to Riemannian Manifolds_,
 2nd ed., Springer GTM 176 (2018), Chapter 7, pp. 196–198:
-`R(X,Y)σ = ∇_X ∇_Y σ - ∇_Y ∇_X σ - ∇_[X,Y] σ`.
+$`R(X,Y)\sigma = \nabla_X \nabla_Y \sigma - \nabla_Y \nabla_X \sigma - \nabla_{[X,Y]} \sigma`.
 -/
 
 public section
@@ -148,7 +152,7 @@ private theorem curvatureValue_smul_section (x : M) (c : ℝ) (u v : TangentSpac
   exact h
 
 /-- The pointwise curvature tensor of a smooth connection, linear in two tangent vectors
-and one bundle vector. On the tangent bundle this is the `(1,3)` curvature tensor. -/
+and one bundle vector. On the tangent bundle this is the $`(1,3)` curvature tensor. -/
 def curvatureTensor (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] V x →ₗ[ℝ] V x :=
   LinearMap.mk₂ ℝ

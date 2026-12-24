@@ -16,41 +16,47 @@ import TauCeti.Geometry.Manifold.Instances.OnePoint.Moebius
 import TauCeti.Geometry.Manifold.Instances.OnePoint.Projectivization
 import TauCeti.Geometry.Manifold.Projectivization.Map
 import TauCeti.Geometry.Manifold.SymmetricPower.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric power of the Riemann sphere is biholomorphic to complex projective space
 
-The binary form `Sym.binaryForm` sends an unordered `n`-tuple of points `[vᵢ₀ : vᵢ₁]` of the
-projective line to the point of `ℂPⁿ` whose homogeneous coordinates are the coefficients of
-`∏ᵢ (vᵢ₁ X - vᵢ₀ Y)`, and it is a homeomorphism `Sym ℂP¹ n ≃ₜ ℂPⁿ`
-(`Sym.binaryFormHomeomorph`). This file shows that it is a biholomorphism
-(`Sym.binaryFormDiffeomorph`) when the symmetric power of the Riemann sphere `OnePoint ℂ` carries
-its complex structure as the symmetric power of a complex curve, the elementary-symmetric charted
-structure `TauCeti.symChartedSpace`, and `ℂPⁿ` carries its standard affine charts.
+The binary form {name}`Sym.binaryForm` sends an unordered $`n`-tuple of points $`[v_{i0} : v_{i1}]`
+of the projective line to the point of $`\mathbb{CP}^n` whose homogeneous coordinates are the
+coefficients of $`\prod_i (v_{i1} X - v_{i0} Y)`, and it is a homeomorphism
+$`\operatorname{Sym}^n(\mathbb{CP}^1) \simeq_{t} \mathbb{CP}^n` ({name}`Sym.binaryFormHomeomorph`).
+This file shows that it is a biholomorphism ({forward}`Sym.binaryFormDiffeomorph`) when the
+symmetric power of the Riemann sphere {lean}`OnePoint ℂ` carries its complex structure as the
+symmetric power of a complex curve, the elementary-symmetric charted structure
+{name}`TauCeti.symChartedSpace`, and $`\mathbb{CP}^n` carries its standard affine charts.
 
-The proof uses one chart of `Sym (OnePoint ℂ) n` for every point `a` of the plane. The Möbius
-transformation `z ↦ 1 / (z - a)` is a holomorphic coordinate on the Riemann sphere minus `a`
-(`OnePoint.invSubChart`); on the unordered tuples avoiding `a`, the elementary symmetric functions
-of these coordinates form a chart of the maximal atlas, a single coordinate patch in the sense of
-`symOpenPartialHomeomorph`.
-In this chart the binary form is affine: the Möbius transformation acts on binary forms by the
-linear substitution `F(X, Y) ↦ F(a X + Y, X)` (`TauCeti.binaryFormCoeff_invSub`), and on tuples of
-finite points the binary form is the elementary symmetric chart followed by the inverse of the
-affine chart of `ℂPⁿ` at the top coordinate (`Sym.binaryForm_map_eq_affineChart_symm_coeffEquiv`).
-Every unordered tuple avoids some point of the plane, so these charts cover the symmetric power.
+The proof uses one chart of {forward_lean}`Sym (OnePoint ℂ) n` for every point $`a` of the plane.
+The Möbius transformation $`z \mapsto 1 / (z - a)` is a holomorphic coordinate on the Riemann sphere
+minus $`a` ({name}`OnePoint.invSubChart`); on the unordered tuples avoiding $`a`, the elementary
+symmetric functions of these coordinates form a chart of the maximal atlas, a single coordinate
+patch in the sense of {name}`TauCeti.symOpenPartialHomeomorph`. In this chart the binary form is
+affine: the Möbius transformation acts on binary forms by the linear substitution
+$`F(X, Y) \mapsto F(a X + Y, X)` ({name}`TauCeti.binaryFormCoeff_invSub`), and on tuples of finite
+points the binary form is the elementary symmetric chart followed by the inverse of the affine chart
+of $`\mathbb{CP}^n` at the top coordinate
+({name}`Sym.binaryForm_map_eq_affineChart_symm_coeffEquiv`). Every unordered tuple avoids some point
+of the plane, so these charts cover the symmetric power.
 
-This is the genus-zero case of the complex structure on the symmetric products `Sym^g(Σ)` of
-Heegaard Floer homology: for a sphere with `b` basepoints the relevant symmetric product is
-`Sym^(b-1)(S²) ≅ ℂP^(b-1)`.
+This is the genus-zero case of the complex structure on the symmetric products
+$`\operatorname{Sym}^g(\Sigma)` of Heegaard Floer homology: for a sphere with $`b` basepoints the
+relevant symmetric product is $`\operatorname{Sym}^{b-1}(S^2) \cong \mathbb{CP}^{b-1}`.
 
 ## Main declarations
 
-* `Sym.binaryFormDiffeomorph`: the biholomorphism `Sym (OnePoint ℂ) n ≃ ℂPⁿ` given by the binary
-  form.
+* {forward}`Sym.binaryFormDiffeomorph`: the biholomorphism
+  $`\operatorname{Sym}(\operatorname{OnePoint}(\mathbb{C}), n) \simeq \mathbb{CP}^n` given by the
+  binary form.
 
 ## References
 
-* I. G. Macdonald, *Symmetric products of an algebraic curve*, Topology **1** (1962), 319–343.
+* I. G. Macdonald, _Symmetric products of an algebraic curve_, Topology *1* (1962), 319–343.
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
   three-manifolds*, Ann. of Math. 159 (2004), 1027–1158, §2.2.
 -/
@@ -66,8 +72,8 @@ variable {n : ℕ}
 
 /-! ### The chart of the symmetric power on the tuples avoiding a point -/
 
-/-- The elementary symmetric functions of the coordinates `1 / (z - a)` of the points of an
-unordered tuple avoiding `a`: an elementary-symmetric chart with a single coordinate patch. -/
+/-- The elementary symmetric functions of the coordinates $`1 / (z - a)` of the points of an
+unordered tuple avoiding {lean}`a`: an elementary-symmetric chart with a single coordinate patch. -/
 private noncomputable def symInvSubChart (a : ℂ) :
     OpenPartialHomeomorph (Sym (OnePoint ℂ) n) (Fin n → ℂ) :=
   symOpenPartialHomeomorph (fun _ : Unit => OnePoint.invSubChart a)
@@ -82,8 +88,8 @@ private theorem symInvSubChart_mem_maximalAtlas (a : ℂ) :
   symOpenPartialHomeomorph_mem_maximalAtlas _ _ _ _ _ _ _ _ _
     fun _ => OnePoint.invSubChart_mem_maximalAtlas a
 
-/-- A tuple avoiding `a` is the concatenation of the single tuple of points of the Riemann sphere
-minus `a` that it defines. -/
+/-- A tuple avoiding {lean}`a` is the concatenation of the single tuple of points of the Riemann
+sphere minus {lean}`a` that it defines. -/
 private theorem sumSubtype_attach {a : ℂ} {t : Sym (OnePoint ℂ) n} (ht : (a : OnePoint ℂ) ∉ t) :
     sumSubtype (fun _ : Unit => (OnePoint.invSubChart a).source) (fun _ => n) (by simp)
       (fun _ => t.attach.map fun x =>
@@ -121,8 +127,9 @@ private theorem onePointBinaryForm_apply (t : Sym (OnePoint ℂ) n) :
     onePointBinaryForm t = binaryForm (t.map (OnePoint.equivProjectivization ℂ)) := by
   simp [onePointBinaryForm, equivCongr]
 
-/-- **The binary form is equivariant for `z ↦ 1 / (z - a)`.** Moving every point of a tuple by the
-Möbius transformation moves its binary form by the substitution `F(X, Y) ↦ F(a X + Y, X)`. -/
+/-- *The binary form is equivariant for $`z \mapsto 1 / (z - a)`.* Moving every point of a tuple by
+the Möbius transformation moves its binary form by the substitution
+$`F(X, Y) \mapsto F(a X + Y, X)`. -/
 private theorem binaryForm_map_invSubGL_smul (a : ℂ) (t : Sym (OnePoint ℂ) n) :
     binaryForm ((t.map (OnePoint.invSubGL a • ·)).map (OnePoint.equivProjectivization ℂ)) =
       mapDiffeomorph (binaryFormSubstEquiv a) ω (onePointBinaryForm t) := by
@@ -148,10 +155,10 @@ private theorem binaryForm_map_invSubGL_smul (a : ℂ) (t : Sym (OnePoint ℂ) n
   refine (mk_eq_mk_iff' ℂ _ _ _ _).2 ⟨(-1) ^ n, ?_⟩
   rw [binaryFormCoeff_invSub, LinearEquiv.coe_toLinearMap]
 
-/-- **The binary form in a Möbius chart.** On the unordered tuples avoiding `a`, the binary form
-followed by the substitution `F(X, Y) ↦ F(a X + Y, X)` is the inverse of the affine chart of `ℂPⁿ`
-at the top coordinate, applied to the elementary symmetric functions of the coordinates
-`1 / (z - a)` of the points. -/
+/-- *The binary form in a Möbius chart.* On the unordered tuples avoiding {lean}`a`, the binary form
+followed by the substitution $`F(X, Y) \mapsto F(a X + Y, X)` is the inverse of the affine chart of
+$`\mathbb{CP}^n` at the top coordinate, applied to the elementary symmetric functions of the
+coordinates $`1 / (z - a)` of the points. -/
 private theorem mapDiffeomorph_onePointBinaryForm {a : ℂ} {t : Sym (OnePoint ℂ) n}
     (ht : (a : OnePoint ℂ) ∉ t) :
     mapDiffeomorph (binaryFormSubstEquiv a) ω (onePointBinaryForm t) =
@@ -163,7 +170,8 @@ private theorem mapDiffeomorph_onePointBinaryForm {a : ℂ} {t : Sym (OnePoint �
   simp only [Function.comp_apply]
   rw [OnePoint.coe_invSubChart fun h => ht (h ▸ hx)]
 
-/-- The binary form in a Möbius chart, read at a point `Q` of `ℂPⁿ` whose tuple avoids `a`. -/
+/-- The binary form in a Möbius chart, read at a point {lean}`Q` of $`\mathbb{CP}^n` whose tuple
+avoids {lean}`a`. -/
 private theorem mapDiffeomorph_eq_affineChart_symm {a : ℂ} {Q : ℙ ℂ (Fin (n + 1) → ℂ)}
     (hQ : (a : OnePoint ℂ) ∉ onePointBinaryForm.symm Q) :
     mapDiffeomorph (binaryFormSubstEquiv a) ω Q =
@@ -222,11 +230,12 @@ private theorem contMDiff_onePointBinaryForm_symm :
       ((isOpen_affineOpen _).mem_nhds hDP)).comp P D.contMDiff.contMDiffAt)).congr_of_eventuallyEq
     hev
 
-/-- **The symmetric power of the Riemann sphere is biholomorphic to complex projective space.**
-The binary form, sending an unordered `n`-tuple of points `[vᵢ₀ : vᵢ₁]` of the Riemann sphere to
-the point of `ℂPⁿ` with homogeneous coordinates the coefficients of `∏ᵢ (vᵢ₁ X - vᵢ₀ Y)`, is a
-biholomorphism from `Sym (OnePoint ℂ) n`, with its elementary-symmetric complex structure
-`TauCeti.symChartedSpace`, onto `ℂPⁿ`. Collisions of points, and points at `∞`, are included. -/
+/-- *The symmetric power of the Riemann sphere is biholomorphic to complex projective space.* The
+binary form, sending an unordered {lean}`n`-tuple of points $`[v_{i0} : v_{i1}]` of the Riemann
+sphere to the point of $`\mathbb{CP}^n` with homogeneous coordinates the coefficients of
+$`\prod_i (v_{i1} X - v_{i0} Y)`, is a biholomorphism from {lean}`Sym (OnePoint ℂ) n`, with its
+elementary-symmetric complex structure {name}`TauCeti.symChartedSpace`, onto $`\mathbb{CP}^n`.
+Collisions of points, and points at $`\infty`, are included. -/
 noncomputable def binaryFormDiffeomorph :
     letI := symChartedSpace (K := ℂ) (α := OnePoint ℂ) (n := n)
     Sym (OnePoint ℂ) n ≃ₘ^ω⟮𝓘(ℂ, Fin n → ℂ), 𝓘(ℂ, Fin n → ℂ)⟯ ℙ ℂ (Fin (n + 1) → ℂ) :=
@@ -235,15 +244,15 @@ noncomputable def binaryFormDiffeomorph :
     contMDiff_toFun := contMDiff_onePointBinaryForm
     contMDiff_invFun := contMDiff_onePointBinaryForm_symm }
 
-/-- The biholomorphism `Sym.binaryFormDiffeomorph` sends a tuple to its binary form. -/
+/-- The biholomorphism {name}`Sym.binaryFormDiffeomorph` sends a tuple to its binary form. -/
 @[simp]
 theorem binaryFormDiffeomorph_apply (t : Sym (OnePoint ℂ) n) :
     letI := symChartedSpace (K := ℂ) (α := OnePoint ℂ) (n := n)
     binaryFormDiffeomorph t = binaryForm (t.map (OnePoint.equivProjectivization ℂ)) :=
   onePointBinaryForm_apply t
 
-/-- The inverse of the biholomorphism `Sym.binaryFormDiffeomorph` is the inverse of the binary
-form homeomorphism `Sym.binaryFormHomeomorph`, read on the Riemann sphere. -/
+/-- The inverse of the biholomorphism {name}`Sym.binaryFormDiffeomorph` is the inverse of the binary
+form homeomorphism {name}`Sym.binaryFormHomeomorph`, read on the Riemann sphere. -/
 @[simp]
 theorem binaryFormDiffeomorph_symm_apply (P : ℙ ℂ (Fin (n + 1) → ℂ)) :
     letI := symChartedSpace (K := ℂ) (α := OnePoint ℂ) (n := n)

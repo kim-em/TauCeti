@@ -13,51 +13,56 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.MeasureTheory.Measure.OpenPos
 import TauCeti.Geometry.Manifold.Boundary.Interior
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative transverse perturbations of maps from manifolds
 
-Let `M` and `N` be boundaryless manifolds over finite-dimensional real models, Lindelöf (for
-instance second countable) but not necessarily Hausdorff, and let `f : M → V`, `j : N → V` and
-`β : M → ℝ` be `C^n` maps into a finite-dimensional real normed space, with `β ≥ 0`. If `f` is
-transverse to `j` at every zero of `β`, then for every parameter `p ∈ V` outside a set that is null
-for every additive Haar measure, the relative translate `TauCeti.relativeTranslate f β p`,
-`x ↦ f x + β x • p`, is transverse to `j` at every point of `M`
-(`TauCeti.addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero`). It agrees with `f`
-on the zero set of `β`, so it is a perturbation of `f` relative to that set. The smoothness `n`
-must reach the Morse–Sard threshold `dim M + dim N - dim V + 1`.
+Let $`M` and $`N` be boundaryless manifolds over finite-dimensional real models, Lindelöf (for
+instance second countable) but not necessarily Hausdorff, and let $`f : M \to V`, $`j : N \to V` and
+$`\beta : M \to \mathbb{R}` be $`C^n` maps into a finite-dimensional real normed space, with
+$`\beta \ge 0`. If $`f` is transverse to $`j` at every zero of $`\beta`, then for every parameter
+$`p \in V` outside a set that is null for every additive Haar measure, the relative translate
+$`\operatorname{relativeTranslate}(f, \beta, p)`, $`x \mapsto f x + \beta x \cdot p`, is transverse
+to $`j` at every point of $`M`
+({forward}`TauCeti.addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero`). It agrees
+with $`f` on the zero set of $`\beta`, so it is a perturbation of $`f` relative to that set. The
+smoothness $`n` must reach the Morse–Sard threshold $`\dim M + \dim N - \dim V + 1`.
 
-The family `(x, p) ↦ f x + β x • p` is universally transverse to `j`: where `β x > 0` the
-parameter derivative `β x • id` is onto, and at a zero of `β ≥ 0`, which is a minimum and hence a
-critical point of `β` since `M` is boundaryless, the source derivative is that of `f`. Countably
-many extended charts cover `M` and `N`; on the product of the targets of two of them the
-coordinate expressions are `C^n` on open sets, and transversality of the translate there is
-regularity of `p` for the coordinate family, by
-`TauCeti.surjective_coprod_fderiv_comp_extChartAt_symm_iff`. The flat local form,
-`TauCeti.addHaar_setOf_not_isRegularIncidenceParameterOn_relativeTranslate_eq_zero`, makes the bad
-parameters of each product null, and a countable union of null sets is null.
+The family $`(x, p) \mapsto f x + \beta x \cdot p` is universally transverse to $`j`: where
+$`\beta x > 0` the parameter derivative $`\beta x \cdot id` is onto, and at a zero of
+$`\beta \ge 0`, which is a minimum and hence a critical point of $`\beta` since $`M` is
+boundaryless, the source derivative is that of $`f`. Countably many extended charts cover $`M` and
+$`N`; on the product of the targets of two of them the coordinate expressions are $`C^n` on open
+sets, and transversality of the translate there is regularity of $`p` for the coordinate family, by
+{name}`TauCeti.surjective_coprod_fderiv_comp_extChartAt_symm_iff`. The flat local form,
+{name}`TauCeti.addHaar_setOf_not_isRegularIncidenceParameterOn_relativeTranslate_eq_zero`, makes the
+bad parameters of each product null, and a countable union of null sets is null.
 
 The manifolds need not be Hausdorff, and of countability only the Lindelöf property is used, which
-second countability implies. Some countability is needed: for `N` the discrete line mapped
-identically to `V = ℝ`, `M` a point, `f = 0` and `β = 1`, every parameter is bad.
+second countability implies. Some countability is needed: for $`N` the discrete line mapped
+identically to $`V = \mathbb{R}`, $`M` a point, $`f = 0` and $`\beta = 1`, every parameter is bad.
 
 ## Main declarations
 
-* `TauCeti.addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero`: the parameters
-  whose relative translate fails to be transverse to `j` somewhere form a Haar-null set.
-* `TauCeti.dense_setOf_forall_isTransverseAt_relativeTranslate`,
-  `TauCeti.exists_forall_isTransverseAt_relativeTranslate`: good parameters are dense, and
-  arbitrarily small ones fix `f` on the zero set of `β`.
-* `IsClosed.exists_forall_isTransverseAt_relativeTranslate`: on a Hausdorff σ-compact manifold
-  every closed set is the zero set of a suitable cutoff, so a map transverse to `j` along a closed
-  set has arbitrarily small transverse perturbations fixing it on that set.
-* `TauCeti.exists_forall_mem_interior_isTransverseAt_relativeTranslate`: on a second-countable
-  manifold with boundary or corners, small relative translates are transverse to `j` at every
-  interior point, the interior being a boundaryless manifold modelled on the model vector space.
+* {forward}`TauCeti.addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero`: the
+  parameters whose relative translate fails to be transverse to $`j` somewhere form a Haar-null set.
+* {forward}`TauCeti.dense_setOf_forall_isTransverseAt_relativeTranslate`,
+  {forward}`TauCeti.exists_forall_isTransverseAt_relativeTranslate`: good parameters are dense, and
+  arbitrarily small ones fix $`f` on the zero set of $`\beta`.
+* {forward}`IsClosed.exists_forall_isTransverseAt_relativeTranslate`: on a Hausdorff σ-compact
+  manifold every closed set is the zero set of a suitable cutoff, so a map transverse to $`j` along
+  a closed set has arbitrarily small transverse perturbations fixing it on that set.
+* {forward}`TauCeti.exists_forall_mem_interior_isTransverseAt_relativeTranslate`: on a
+  second-countable manifold with boundary or corners, small relative translates are transverse to
+  $`j` at every interior point, the interior being a boundaryless manifold modelled on the model
+  vector space.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorems 6.35 (parametric transversality) and 6.36 (transversality homotopy).
 -/
 
@@ -76,12 +81,14 @@ variable {E F H G M N V : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Parametric transversality relative to a closed set, on manifolds.** Let `f : M → V`,
-`j : N → V` and `β : M → ℝ` be `C^n` maps from boundaryless Lindelöf manifolds over
-finite-dimensional models, with `β ≥ 0` and `n` at least `dim M + dim N - dim V + 1`. If `f` is
-transverse to `j` at every zero of `β`, then the parameters `p` for which
-`relativeTranslate f β p = f + β • p` fails to be transverse to `j` at some point of `M` form a
-set of (outer) measure zero for every additive Haar measure on `V`. -/
+/-- *Parametric transversality relative to a closed set, on manifolds.* Let $`f : M \to V`,
+$`j : N \to V` and $`\beta : M \to \mathbb{R}` be $`C^n` maps from boundaryless Lindelöf manifolds
+over finite-dimensional models, with $`\beta \ge 0` and {lean}`n` at least
+$`\dim M + \dim N - \dim V + 1`. If {lean}`f` is transverse to {lean}`j` at every zero of {lean}`β`,
+then the parameters $`p` for which
+$`\operatorname{relativeTranslate}(f, \beta, p) = f + \beta \cdot p` fails to be transverse to
+{lean}`j` at some point of {lean}`M` form a set of (outer) measure zero for every additive Haar
+measure on {lean}`V`. -/
 theorem addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero
     [LindelofSpace M] [LindelofSpace N] [MeasurableSpace V] [BorelSpace V]
     (μ : Measure V) [IsAddHaarMeasure μ] {f : M → V} {β : M → ℝ} {j : N → V} {n : ℕ∞ω}
@@ -137,8 +144,9 @@ theorem addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero
   exact (surjective_coprod_fderiv_comp_extChartAt_symm_iff hxa hyb).1 h
 
 /-- Under the hypotheses of
-`TauCeti.addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero`, the parameters `p`
-for which `relativeTranslate f β p` is transverse to `j` at every point are dense in `V`. -/
+{name}`TauCeti.addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero`, the parameters
+$`p` for which $`\operatorname{relativeTranslate}(f, \beta, p)` is transverse to {lean}`j` at every
+point are dense in {lean}`V`. -/
 theorem dense_setOf_forall_isTransverseAt_relativeTranslate [LindelofSpace M] [LindelofSpace N]
     {f : M → V} {β : M → ℝ} {j : N → V} {n : ℕ∞ω} [IsManifold I n M] [IsManifold J n N]
     (hf : ContMDiff I 𝓘(ℝ, V) n f) (hβ : ContMDiff I 𝓘(ℝ) n β) (hj : ContMDiff J 𝓘(ℝ, V) n j)
@@ -150,10 +158,11 @@ theorem dense_setOf_forall_isTransverseAt_relativeTranslate [LindelofSpace M] [L
     addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero addHaar hf hβ hj hnonneg hgood
       hn
 
-/-- **Small relative transverse perturbations on manifolds.** Under the hypotheses of
-`TauCeti.addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero`, for every `r > 0` there
-is `p` with `‖p‖ < r` such that `relativeTranslate f β p` is transverse to `j` at every point of `M`
-and agrees with `f` on the zero set of `β`. -/
+/-- *Small relative transverse perturbations on manifolds.* Under the hypotheses of
+{name}`TauCeti.addHaar_setOf_not_forall_isTransverseAt_relativeTranslate_eq_zero`, for every
+$`r > 0` there is $`p` with $`\|p\| < r` such that $`\operatorname{relativeTranslate}(f, \beta, p)`
+is transverse to {lean}`j` at every point of {lean}`M` and agrees with {lean}`f` on the zero set of
+{lean}`β`. -/
 theorem exists_forall_isTransverseAt_relativeTranslate [LindelofSpace M] [LindelofSpace N]
     {f : M → V} {β : M → ℝ} {j : N → V} {n : ℕ∞ω} [IsManifold I n M] [IsManifold J n N]
     (hf : ContMDiff I 𝓘(ℝ, V) n f) (hβ : ContMDiff I 𝓘(ℝ) n β) (hj : ContMDiff J 𝓘(ℝ, V) n j)
@@ -165,13 +174,14 @@ theorem exists_forall_isTransverseAt_relativeTranslate [LindelofSpace M] [Lindel
     hgood hn).exists_mem_open isOpen_ball ⟨0, mem_ball_self hr⟩
   exact ⟨p, mem_ball_zero_iff.1 hpr, hp, eqOn_relativeTranslate_of_eq_zero p fun _ h ↦ h⟩
 
-/-- **Transverse perturbations fixing a closed set.** Let `M` be a Hausdorff σ-compact boundaryless
-smooth manifold, `C ⊆ M` closed, and `j : N → V` a `C^n` map from a boundaryless Lindelöf manifold
-`N` over a finite-dimensional model. If a `C^n` map `f : M → V` is transverse to `j` at every point
-of `C`, with `n` at least `dim M + dim N - dim V + 1`, then there is a smooth cutoff
-`β : M → [0, 1]` vanishing exactly on `C` such that for every `r > 0` some `p` with `‖p‖ < r`
-makes `relativeTranslate f β p` transverse to `j` at every point, while agreeing with `f` on
-`C`. -/
+/-- *Transverse perturbations fixing a closed set.* Let {lean}`M` be a Hausdorff σ-compact
+boundaryless smooth manifold, $`C \subseteq M` closed, and $`j : N \to V` a $`C^n` map from a
+boundaryless Lindelöf manifold {lean}`N` over a finite-dimensional model. If a $`C^n` map
+$`f : M \to V` is transverse to {lean}`j` at every point of {lean}`C`, with {lean}`n` at least
+$`\dim M + \dim N - \dim V + 1`, then there is a smooth cutoff $`\beta : M \to [0, 1]` vanishing
+exactly on {lean}`C` such that for every $`r > 0` some $`p` with $`\|p\| < r` makes
+$`\operatorname{relativeTranslate}(f, \beta, p)` transverse to {lean}`j` at every point, while
+agreeing with {lean}`f` on {lean}`C`. -/
 theorem _root_.IsClosed.exists_forall_isTransverseAt_relativeTranslate [T2Space M]
     [SigmaCompactSpace M] [IsManifold I ∞ M] [LindelofSpace N] {C : Set M} (hC : IsClosed C)
     {f : M → V} {j : N → V} {n : ℕ∞ω} [IsManifold J n N]
@@ -199,15 +209,16 @@ section Interior
 variable {E' H' D : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace D] [ChartedSpace H' D]
 
-/-- **Small relative transverse perturbations at the interior points of a manifold with
-corners.** Let `D` be a second-countable `C^n` manifold over a finite-dimensional model with
-corners, `j : N → V` a `C^n` map from a boundaryless Lindelöf manifold, and `f : D → V`,
-`β : D → ℝ` `C^n` maps with `β ≥ 0`, where `n` is at least `dim E' + dim F - dim V + 1`. If `f` is
-transverse to `j` at every interior point of `D` where `β` vanishes, then for every `r > 0` some
-`p` with `‖p‖ < r` makes `relativeTranslate f β p` transverse to `j` at every interior point of
-`D`. The interior is a boundaryless manifold modelled on `E'`
-(`ModelWithCorners.instChartedSpaceInterior`), whose inclusion is a local diffeomorphism, so
-`TauCeti.exists_forall_isTransverseAt_relativeTranslate` applies to it. -/
+/-- *Small relative transverse perturbations at the interior points of a manifold with corners.* Let
+{lean}`D` be a second-countable $`C^n` manifold over a finite-dimensional model with corners,
+$`j : N \to V` a $`C^n` map from a boundaryless Lindelöf manifold, and $`f : D \to V`,
+$`\beta : D \to \mathbb{R}` $`C^n` maps with $`\beta \ge 0`, where {lean}`n` is at least
+$`\dim E' + \dim F - \dim V + 1`. If {lean}`f` is transverse to {lean}`j` at every interior point of
+{lean}`D` where {lean}`β` vanishes, then for every $`r > 0` some $`p` with $`\|p\| < r` makes
+$`\operatorname{relativeTranslate}(f, \beta, p)` transverse to {lean}`j` at every interior point of
+{lean}`D`. The interior is a boundaryless manifold modelled on {lean}`E'`
+({name}`ModelWithCorners.instChartedSpaceInterior`), whose inclusion is a local diffeomorphism, so
+{name}`TauCeti.exists_forall_isTransverseAt_relativeTranslate` applies to it. -/
 theorem exists_forall_mem_interior_isTransverseAt_relativeTranslate [SecondCountableTopology D]
     [LindelofSpace N] {f : D → V} {β : D → ℝ} {j : N → V} {n : ℕ∞ω} [IsManifold I' n D]
     [IsManifold J n N] (hf : ContMDiff I' 𝓘(ℝ, V) n f) (hβ : ContMDiff I' 𝓘(ℝ) n β)

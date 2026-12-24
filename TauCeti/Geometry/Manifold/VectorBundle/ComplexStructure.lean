@@ -14,38 +14,48 @@ import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the complex bundle of a complex structure
 
-Let `V` be a real vector bundle over a manifold `B`, with model fibre `F`, and let `J` be a
-continuous complex structure on `V` (`TauCeti.Bundle.ContinuousComplexStructure`). Its fibres
-with `J` as multiplication by `i` form the complex vector bundle `J.Fiber`, whose trivializations
-are those of `V` corrected by the complex linear part `(1 - J' b ∘ J' b₀) / 2` of the identity,
-with `J' b` the structure `J b` read in the trivialization of `V` at `b₀`. The two bundles have the
-same sections, but their charts differ by this correction.
+Let $`V` be a real vector bundle over a manifold $`B`, with model fibre $`F`, and let $`J` be a
+continuous complex structure on $`V` ({name}`TauCeti.Bundle.ContinuousComplexStructure`). Its fibres
+with $`J` as multiplication by $`i` form the complex vector bundle
+{name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber` of $`J`, whose trivializations are those of
+$`V` corrected by the complex linear part $`(1 - J' b \circ J' b_0) / 2` of the identity, with
+$`J'(b)` the structure $`J(b)` read in the trivialization of $`V` at $`b_0`. The two bundles have
+the same sections, but their charts differ by this correction.
 
-When `J` is differentiable at `b₀` as a section of the endomorphism bundle of `V`, so is the
-correction, and a section of `J.Fiber` that is differentiable at `b₀` in the charts of the complex
-bundle is differentiable at `b₀` as a section of `V`
-(`TauCeti.Bundle.ContinuousComplexStructure.mdifferentiableAt_section_fiberEquiv`). This lets
-operators defined on sections of `V`, such as normal Cauchy–Riemann operators read through ambient
-derivatives, be stated on sections of the complex bundle `J.Fiber`.
+When $`J` is differentiable at $`b_0` as a section of the endomorphism bundle of $`V`, so is the
+correction, and a section of {name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber` of $`J` that
+is differentiable at $`b_0` in the charts of the complex bundle is differentiable
+at $`b_0` as a section of $`V`
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.mdifferentiableAt_section_fiberEquiv`). This
+lets operators defined on sections of $`V`, such as normal Cauchy–Riemann operators read through
+ambient derivatives, be stated on sections of the complex bundle
+{name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber` of $`J`.
 
-When `J` is `C^n` within a set `s` at `b₀`, the identity of the fibres is `C^n` within the part of
-either total space over `s`, at any point over `b₀`, in both directions; no regularity of `V` is
-needed for this chart-local statement. When `J` is `C^n` at `b₀`, the identity of the fibres is
-also `C^n` at `b₀` as a section of the bundle of real linear maps from `J.Fiber` to `V`
-(`TauCeti.Bundle.ContinuousComplexStructure.contMDiffAt_hom_fiberEquiv`), so `C^n` bilinear
-fields on `V` pull back to `C^n` bilinear fields on `J.Fiber`. When `J` is a global `C^n` section
-of the endomorphism bundle of `V`, the identity of the fibres is a `C^n` diffeomorphism between the
-total spaces (`TauCeti.Bundle.ContinuousComplexStructure.totalSpaceDiffeomorph`), so it transports
-`C^n` sections both ways and is a `C^n` section of the Hom bundle from `V` to `J.Fiber`
-(`TauCeti.Bundle.ContinuousComplexStructure.contMDiff_hom_fiberEquiv_symm`); again no
-regularity of `V` is needed. When moreover `V` is a `C^n` real
-vector bundle, the induced bundle `J.Fiber`, viewed as a real vector bundle, has `C^n` transition
-operators and so is a `C^n` vector bundle
-(`TauCeti.Bundle.ContinuousComplexStructure.contMDiffVectorBundle_fiber`).
+When $`J` is $`C^n` within a set $`s` at $`b_0`, the identity of the fibres is $`C^n` within the
+part of either total space over $`s`, at any point over $`b_0`, in both directions; no regularity of
+$`V` is needed for this chart-local statement. When $`J` is $`C^n` at $`b_0`, the identity of the
+fibres is also $`C^n` at $`b_0` as a section of the bundle of real linear maps from
+{name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber` of $`J` to $`V`
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.contMDiffAt_hom_fiberEquiv`), so $`C^n`
+bilinear fields on $`V` pull back to $`C^n` bilinear fields on
+{name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber` of $`J`. When $`J` is a global $`C^n`
+section of the endomorphism bundle of $`V`, the identity of the fibres is a $`C^n` diffeomorphism
+between the total spaces
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.totalSpaceDiffeomorph`), so it transports
+$`C^n` sections both ways and is a $`C^n` section of the Hom bundle from $`V` to
+{name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber` of $`J`
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.contMDiff_hom_fiberEquiv_symm`); again no
+regularity of $`V` is needed. When moreover $`V` is a $`C^n` real vector bundle, the induced bundle
+{name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber` of $`J`, viewed as a real vector bundle, has
+$`C^n` transition operators and so is a $`C^n` vector bundle
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.contMDiffVectorBundle_fiber`).
 -/
 
 public section
@@ -66,9 +76,9 @@ variable {EB HB B : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topolog
   (G : Type*) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ F = 2 * finrank ℂ G)]
 
-/-- A section of the complex bundle `J.Fiber` that is differentiable at `b₀` in its complex
-charts is differentiable at `b₀` as a section of `V`, provided `J` is differentiable at `b₀` as a
-section of the endomorphism bundle of `V`. -/
+/-- A section of the complex bundle {lean}`J.Fiber` that is differentiable at {lean}`b₀` in its
+complex charts is differentiable at {lean}`b₀` as a section of {lean}`V`, provided {lean}`J` is
+differentiable at {lean}`b₀` as a section of the endomorphism bundle of {lean}`V`. -/
 theorem mdifferentiableAt_section_fiberEquiv (J : ContinuousComplexStructure F V) {b₀ : B}
     (hJ : MDifferentiableAt IB (IB.prod 𝓘(ℝ, F →L[ℝ] F))
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) b (J b)) b₀)
@@ -98,8 +108,8 @@ section Smooth
 variable {n : ℕ∞ω} (J : ContinuousComplexStructure F V)
 
 omit [FiniteDimensional ℝ F] in
-/-- The correction `J.complexLinearPart b₀` is as regular as the reading `J.coord b₀` of `J` in
-the trivialization of `V` at `b₀`. -/
+/-- The correction {lean}`J.complexLinearPart b₀` is as regular as the reading {lean}`J.coord b₀` of
+{lean}`J` in the trivialization of {lean}`V` at {lean}`b₀`. -/
 private theorem contMDiffWithinAt_complexLinearPart_of_coord {b₀ b : B} {s : Set B}
     (h : ContMDiffWithinAt IB 𝓘(ℝ, F →L[ℝ] F) n (J.coord b₀) s b) :
     ContMDiffWithinAt IB 𝓘(ℝ, F →L[ℝ] F) n (J.complexLinearPart b₀) s b := by
@@ -113,7 +123,8 @@ private theorem contMDiffWithinAt_complexLinearPart_of_coord {b₀ b : B} {s : S
   exact hAffine.contDiffAt.comp_contMDiffWithinAt h
 
 omit [FiniteDimensional ℝ F] in
-/-- If `J` is `C^n` within `s` at `b₀`, then so is the correction `J.complexLinearPart b₀`. -/
+/-- If {lean}`J` is $`C^n` within {lean}`s` at {lean}`b₀`, then so is the correction
+{lean}`J.complexLinearPart b₀`. -/
 private theorem contMDiffWithinAt_complexLinearPart_self {b₀ : B} {s : Set B}
     (hJ : ContMDiffWithinAt IB (IB.prod 𝓘(ℝ, F →L[ℝ] F)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) b (J b)) s b₀) :
@@ -122,7 +133,8 @@ private theorem contMDiffWithinAt_complexLinearPart_self {b₀ : B} {s : Set B}
   rw [funext (J.coord_eq_inCoordinates b₀)]
   exact ((contMDiffWithinAt_hom_bundle _).1 hJ).2
 
-/-- Where `J.complexLinearPart b₀` is invertible and `C^n` within `s`, so is its inverse. -/
+/-- Where {lean}`J.complexLinearPart b₀` is invertible and $`C^n` within {lean}`s`, so is its
+inverse. -/
 private theorem contMDiffWithinAt_inverse_complexLinearPart {b₀ b : B} {s : Set B}
     (hb : b ∈ J.unitSet b₀)
     (h : ContMDiffWithinAt IB 𝓘(ℝ, F →L[ℝ] F) n (J.complexLinearPart b₀) s b) :
@@ -134,8 +146,9 @@ private theorem contMDiffWithinAt_inverse_complexLinearPart {b₀ b : B} {s : Se
   rw [hu] at hi
   exact hi.comp_contMDiffWithinAt h
 
-/-- If `J` is `C^n` within `s` at `p₀.proj`, then the identity of the fibres, from the total space
-of `J.Fiber` to that of `V`, is `C^n` within the part over `s` at `p₀`. -/
+/-- If {lean}`J` is $`C^n` within {lean}`s` at {lean}`p₀.proj`, then the identity of the fibres,
+from the total space of {lean}`J.Fiber` to that of {lean}`V`, is $`C^n` within the part over
+{lean}`s` at {lean}`p₀`. -/
 theorem contMDiffWithinAt_totalSpace_fiberEquiv {s : Set B} {p₀ : TotalSpace G J.Fiber}
     (hJ : ContMDiffWithinAt IB (IB.prod 𝓘(ℝ, F →L[ℝ] F)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) b (J b)) s p₀.proj) :
@@ -162,8 +175,9 @@ theorem contMDiffWithinAt_totalSpace_fiberEquiv {s : Set B} {p₀ : TotalSpace G
     rw [trivializationAt_apply, J.complexLinearPart_modelEquiv_fiberMap G hq]
   exact (hA.clm_apply hcoord).congr_of_eventuallyEq (nhdsWithin_le_nhds heq) heq.eq_of_nhds
 
-/-- If `J` is `C^n` within `s` at `p₀.proj`, then the identity of the fibres, from the total space
-of `V` to that of `J.Fiber`, is `C^n` within the part over `s` at `p₀`. -/
+/-- If {lean}`J` is $`C^n` within {lean}`s` at {lean}`p₀.proj`, then the identity of the fibres,
+from the total space of {lean}`V` to that of {lean}`J.Fiber`, is $`C^n` within the part over
+{lean}`s` at {lean}`p₀`. -/
 theorem contMDiffWithinAt_totalSpace_fiberEquiv_symm {s : Set B} {p₀ : TotalSpace F V}
     (hJ : ContMDiffWithinAt IB (IB.prod 𝓘(ℝ, F →L[ℝ] F)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) b (J b)) s p₀.proj) :
@@ -194,8 +208,9 @@ theorem contMDiffWithinAt_totalSpace_fiberEquiv_symm {s : Set B} {p₀ : TotalSp
   exact ((J.modelEquiv G p₀.proj).symm.contDiff.comp_contMDiffWithinAt (hInv.clm_apply hcoord))
     |>.congr_of_eventuallyEq (nhdsWithin_le_nhds heq) heq.eq_of_nhds
 
-/-- If `J` is `C^n` within `s` at `b`, then a section of `J.Fiber` that is `C^n` within `s` at `b`
-is `C^n` within `s` at `b` as a section of `V`. -/
+/-- If {lean}`J` is $`C^n` within {lean}`s` at {lean}`b`, then a section of {lean}`J.Fiber` that is
+$`C^n` within {lean}`s` at {lean}`b` is $`C^n` within {lean}`s` at {lean}`b` as a section of
+{lean}`V`. -/
 theorem contMDiffWithinAt_section_fiberEquiv {s : Set B} {b : B}
     (hJ : ContMDiffWithinAt IB (IB.prod 𝓘(ℝ, F →L[ℝ] F)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) b (J b)) s b)
@@ -205,8 +220,9 @@ theorem contMDiffWithinAt_section_fiberEquiv {s : Set B} {b : B}
       (fun b ↦ TotalSpace.mk' F b (J.fiberEquiv b (σ b))) s b :=
   (J.contMDiffWithinAt_totalSpace_fiberEquiv G (p₀ := ⟨b, σ b⟩) hJ).comp b hσ fun _ h ↦ h
 
-/-- If `J` is `C^n` within `s` at `b`, then a section of `V` that is `C^n` within `s` at `b` is
-`C^n` within `s` at `b` as a section of `J.Fiber`. -/
+/-- If {lean}`J` is $`C^n` within {lean}`s` at {lean}`b`, then a section of {lean}`V` that is $`C^n`
+within {lean}`s` at {lean}`b` is $`C^n` within {lean}`s` at {lean}`b` as a section of
+{lean}`J.Fiber`. -/
 theorem contMDiffWithinAt_section_fiberEquiv_symm {s : Set B} {b : B}
     (hJ : ContMDiffWithinAt IB (IB.prod 𝓘(ℝ, F →L[ℝ] F)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) b (J b)) s b)
@@ -216,9 +232,10 @@ theorem contMDiffWithinAt_section_fiberEquiv_symm {s : Set B} {b : B}
       (fun b ↦ TotalSpace.mk' G b ((J.fiberEquiv b).symm (σ b))) s b :=
   (J.contMDiffWithinAt_totalSpace_fiberEquiv_symm G (p₀ := ⟨b, σ b⟩) hJ).comp b hσ fun _ h ↦ h
 
-/-- If `J` is `C^n` at `b₀`, then the identification `J.fiberEquiv` of `J.Fiber` with `V` is `C^n`
-at `b₀` as a section of the bundle of real linear maps from `J.Fiber` to `V`. In the
-trivializations at `b₀` it reads `J.complexLinearPart b₀ b ∘ J.modelEquiv G b₀`. -/
+/-- If {lean}`J` is $`C^n` at {lean}`b₀`, then the identification {lean}`J.fiberEquiv` of
+{lean}`J.Fiber` with {lean}`V` is $`C^n` at {lean}`b₀` as a section of the bundle of real linear
+maps from {lean}`J.Fiber` to {lean}`V`. In the trivializations at {lean}`b₀` it reads
+{lean}`fun b ↦ J.complexLinearPart b₀ b ∘ J.modelEquiv G b₀`. -/
 theorem contMDiffAt_hom_fiberEquiv {b₀ : B}
     (hJ : ContMDiffAt IB (IB.prod 𝓘(ℝ, F →L[ℝ] F)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) b (J b)) b₀) :
@@ -249,8 +266,8 @@ variable (hJ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F)) n
     (fun b ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) b (J b)))
 
 include hJ in
-/-- If `J` is a `C^n` section of the endomorphism bundle of `V`, then the identity of the fibres,
-from the total space of `V` to that of `J.Fiber`, is `C^n`. -/
+/-- If {lean}`J` is a $`C^n` section of the endomorphism bundle of {lean}`V`, then the identity of
+the fibres, from the total space of {lean}`V` to that of {lean}`J.Fiber`, is $`C^n`. -/
 theorem contMDiff_totalSpace_fiberEquiv_symm :
     ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, G)) n
       (fun p : TotalSpace F V ↦
@@ -260,9 +277,9 @@ theorem contMDiff_totalSpace_fiberEquiv_symm :
       J.contMDiffWithinAt_totalSpace_fiberEquiv_symm G (s := univ) (hJ p₀.proj).contMDiffWithinAt)
 
 include hJ in
-/-- If `J` is a `C^n` section of the endomorphism bundle of `V`, then the identity of the fibres,
-`b ↦ (J.fiberEquiv b).symm`, is a `C^n` section of the bundle of real linear maps from `V` to
-`J.Fiber`. -/
+/-- If {lean}`J` is a $`C^n` section of the endomorphism bundle of {lean}`V`, then the identity of
+the fibres, {lean}`fun b ↦ (J.fiberEquiv b).symm`, is a $`C^n` section of the bundle of real linear
+maps from {lean}`V` to {lean}`J.Fiber`. -/
 theorem contMDiff_hom_fiberEquiv_symm :
     letI := VectorBundle.restrictScalars ℝ ℂ G J.Fiber
     ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] G)) n
@@ -271,9 +288,9 @@ theorem contMDiff_hom_fiberEquiv_symm :
   letI := VectorBundle.restrictScalars ℝ ℂ G J.Fiber
   (contMDiff_hom_bundle_iff _).2 (J.contMDiff_totalSpace_fiberEquiv_symm G hJ)
 
-/-- If `J` is a `C^n` section of the endomorphism bundle of `V`, then the identity of the fibres is
-a `C^n` diffeomorphism from the total space of `J.Fiber` to that of `V`, whose underlying
-homeomorphism is `J.totalSpaceHomeomorph G`. -/
+/-- If {lean}`J` is a $`C^n` section of the endomorphism bundle of {lean}`V`, then the identity of
+the fibres is a $`C^n` diffeomorphism from the total space of {lean}`J.Fiber` to that of {lean}`V`,
+whose underlying homeomorphism is {lean}`J.totalSpaceHomeomorph G`. -/
 def totalSpaceDiffeomorph :
     TotalSpace G J.Fiber ≃ₘ^n⟮IB.prod 𝓘(ℝ, G), IB.prod 𝓘(ℝ, F)⟯ TotalSpace F V :=
   letI := VectorBundle.restrictScalars ℝ ℂ G J.Fiber
@@ -299,16 +316,16 @@ theorem toHomeomorph_totalSpaceDiffeomorph :
     (J.totalSpaceDiffeomorph_apply G hJ p).trans (J.totalSpaceHomeomorph_apply G p).symm
 
 include hJ in
-/-- If `J` is a `C^n` section of the endomorphism bundle of `V`, then the identity of the fibres,
-from the total space of `J.Fiber` to that of `V`, is `C^n`. -/
+/-- If {lean}`J` is a $`C^n` section of the endomorphism bundle of {lean}`V`, then the identity of
+the fibres, from the total space of {lean}`J.Fiber` to that of {lean}`V`, is $`C^n`. -/
 theorem contMDiff_totalSpace_fiberEquiv :
     ContMDiff (IB.prod 𝓘(ℝ, G)) (IB.prod 𝓘(ℝ, F)) n
       (fun p : TotalSpace G J.Fiber ↦ TotalSpace.mk' F p.proj (J.fiberEquiv p.proj p.snd)) :=
   (J.totalSpaceDiffeomorph G hJ).contMDiff.congr fun p ↦ (J.totalSpaceDiffeomorph_apply G hJ p).symm
 
 include hJ in
-/-- If `J` is a `C^n` section of the endomorphism bundle of `V`, then a `C^n` section of `J.Fiber`
-is a `C^n` section of `V`. -/
+/-- If {lean}`J` is a $`C^n` section of the endomorphism bundle of {lean}`V`, then a $`C^n` section
+of {lean}`J.Fiber` is a $`C^n` section of {lean}`V`. -/
 theorem contMDiff_section_fiberEquiv {σ : ∀ b, J.Fiber b}
     (hσ : ContMDiff IB (IB.prod 𝓘(ℝ, G)) n (fun b ↦ TotalSpace.mk' G b (σ b))) :
     ContMDiff IB (IB.prod 𝓘(ℝ, F)) n
@@ -316,8 +333,8 @@ theorem contMDiff_section_fiberEquiv {σ : ∀ b, J.Fiber b}
   (J.contMDiff_totalSpace_fiberEquiv G hJ).comp hσ
 
 include hJ in
-/-- If `J` is a `C^n` section of the endomorphism bundle of `V`, then a `C^n` section of `V` is a
-`C^n` section of `J.Fiber`. -/
+/-- If {lean}`J` is a $`C^n` section of the endomorphism bundle of {lean}`V`, then a $`C^n` section
+of {lean}`V` is a $`C^n` section of {lean}`J.Fiber`. -/
 theorem contMDiff_section_fiberEquiv_symm {σ : ∀ b, V b}
     (hσ : ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun b ↦ TotalSpace.mk' F b (σ b))) :
     ContMDiff IB (IB.prod 𝓘(ℝ, G)) n
@@ -340,8 +357,9 @@ private theorem contMDiffOn_complexLinearPart (b₀ : B) :
   exact fun b hb ↦ J.contMDiffWithinAt_complexLinearPart_of_coord (hc b hb)
 
 include hJ in
-/-- If `V` is a `C^n` real vector bundle and `J` is a `C^n` section of its endomorphism bundle,
-then the induced bundle `J.Fiber`, viewed as a real vector bundle, is a `C^n` vector bundle. -/
+/-- If {lean}`V` is a $`C^n` real vector bundle and {lean}`J` is a $`C^n` section of its
+endomorphism bundle, then the induced bundle {lean}`J.Fiber`, viewed as a real vector bundle, is a
+$`C^n` vector bundle. -/
 theorem contMDiffVectorBundle_fiber :
     letI := VectorBundle.restrictScalars ℝ ℂ G J.Fiber
     ContMDiffVectorBundle n G J.Fiber IB := by

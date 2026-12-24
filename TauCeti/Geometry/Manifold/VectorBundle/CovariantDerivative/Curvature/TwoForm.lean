@@ -12,14 +12,16 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Smooth
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # The curvature endomorphism on real two-forms
 
-The musical identification `TauCeti.alternatingFormEquiv` carries the curvature endomorphism
+The musical identification {name}`TauCeti.alternatingFormEquiv` carries the curvature endomorphism
 on bivectors to the continuous alternating two-form fibres. Its normalization is
-`Rop(u♭ ∧ v♭)(w,z) = ⟨R(u,v)z,w⟩`; constant curvature κ therefore gives κ times the identity.
-This is the curvature operator on two-forms, rather than the curvature of the induced
-connection on forms or the Weitzenböck potential.
+$`\operatorname{Rop}(u^\flat \wedge v^\flat)(w,z) = \langle R(u,v)z, w\rangle`; constant curvature κ
+therefore gives κ times the identity. This is the curvature operator on two-forms, rather than the
+curvature of the induced connection on forms or the Weitzenböck potential.
 
 We give its evaluation in any basis, prove symmetry for torsion-free metric connections,
 and prove smoothness in the native two-form endomorphism bundle. The basis formula uses
@@ -27,10 +29,11 @@ the metric dual basis, so it also applies to nonorthonormal frames.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 7–8.
-* The construction transports `CovariantDerivative.curvatureEndomorphism` through
-  `TauCeti.alternatingFormEquiv`, with the Gram pairing `TauCeti.alternatingFormInner`.
-  The inverse-metric regularity argument follows `TauCeti.IsSmoothForm.hodgeStar`.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 7–8.
+* The construction transports {name}`CovariantDerivative.curvatureEndomorphism` through
+  {name}`TauCeti.alternatingFormEquiv`, with the Gram pairing {name}`TauCeti.alternatingFormInner`.
+  The inverse-metric regularity argument follows
+  {name (scope := "TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Basic")}`TauCeti.IsSmoothForm.hodgeStar`.
 -/
 
 public section
@@ -111,8 +114,9 @@ theorem alternatingFormInner_curvatureFormEndomorphism (ht : cov.torsion = 0) (x
     alternatingFormInner_alternatingFormEquiv]
   exact cov.isSymmetric_curvatureEndomorphism hcov ht x a b
 
-/-- Constant sectional curvature `κ` at `x` holds iff the two-form curvature operator at `x`
-is `κ • id`. Below dimension two both sides hold for every κ, so this does not identify κ. -/
+/-- Constant sectional curvature {lean}`κ` at {lean}`x` holds iff the two-form curvature operator at
+{lean}`x` is $`\kappa \cdot id`. Below dimension two both sides hold for every κ, so this does not
+identify κ. -/
 theorem hasSectionalCurvatureAt_iff_curvatureFormEndomorphism_eq_smul_id
     (ht : cov.torsion = 0) (x : M) (κ : ℝ) :
     cov.HasSectionalCurvatureAt hcov x κ ↔

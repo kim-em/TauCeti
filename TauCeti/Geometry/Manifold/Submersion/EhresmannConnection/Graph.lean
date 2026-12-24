@@ -9,74 +9,82 @@ public import TauCeti.Geometry.Manifold.Distribution.Graph
 public import TauCeti.Geometry.Manifold.Submersion.EhresmannConnection.Hom
 public import TauCeti.Analysis.ODE.Maximal
 import TauCeti.LinearAlgebra.Prod.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph connections on products of vector spaces
 
-Regard a product `E × F` of normed spaces as the trivial family over `E` with fibre `F`, through
-the first projection. A family `A : E × F → (E →L[𝕜] F)` of linear maps defines the graph
-distribution `p ↦ {(v, A p v) | v : E}` (`TauCeti.graphDistribution`). It is a complement of the
-vertical space `0 × F` at every point, so for a `C^n` family `A` it is a `C^n` Ehresmann
-connection on the first projection (`TauCeti.isEhresmannConnection_graphDistribution`), and its
-horizontal lift of `v` at `p` is `(v, A p v)` (`TauCeti.horizontalLift_graphDistribution`). A
-tangent vector `w` at `p` is horizontal exactly when `w.2 = A p w.1`, so a curve `t ↦ (γ t, y t)`
-is horizontal exactly when `y' = A (γ, y) γ'`: this is the coordinate form `dy = A (x, y) dx` of a
-connection on a fibred manifold.
+Regard a product $`E \times F` of normed spaces as the trivial family over $`E` with fibre $`F`,
+through the first projection. A family $`A \colon E \times F \to (E \to_{L[\Bbbk]} F)` of linear
+maps defines the graph distribution $`p \mapsto \{(v, A(p)(v)) \mid v \in E\}`
+({name}`TauCeti.graphDistribution`). It is a complement of the vertical space $`0 \times F` at
+every point, so for a $`C^n` family $`A` it is a $`C^n` Ehresmann connection on the first projection
+({forward}`TauCeti.isEhresmannConnection_graphDistribution`), and its horizontal lift of $`v` at
+$`p` is $`(v, A(p)(v))` ({forward}`TauCeti.horizontalLift_graphDistribution`). A tangent vector $`w`
+at $`p` is horizontal exactly when $`w_2 = A(p)(w_1)`, so a curve $`t \mapsto (\gamma t, y t)` is
+horizontal exactly when $`y' = A (\gamma, y) \gamma'`: this is the coordinate form
+$`dy = A(x, y)\,dx` of a connection on a fibred manifold.
 
-The family `A = 0` gives the **product connection**, with horizontal spaces `E × 0`: its
-horizontal lifts keep the fibre coordinate fixed. Products `(b, y) ↦ (g b, ψ y)` of differentiable
-maps are morphisms of product connections covering `g`
-(`TauCeti.isEhresmannConnectionHom_prodMap_graphDistribution_zero`).
+The family $`A = 0` gives the *product connection*, with horizontal spaces $`E \times 0`: its
+horizontal lifts keep the fibre coordinate fixed. Products $`(b, y) \mapsto (g b, \psi y)` of
+differentiable maps are morphisms of product connections covering $`g`
+({forward}`TauCeti.isEhresmannConnectionHom_prodMap_graphDistribution_zero`).
 
-Over `ℝ`, horizontal lifts of a path `γ` of the base are the curves `t ↦ (γ t, y t)` whose fibre
-coordinate solves the time-dependent equation `y' t = A (γ t, y t) (γ' t)`
-(`TauCeti.graphLiftField`, `TauCeti.hasDerivAt_graphLiftField_iff`). For `A` locally Lipschitz on
-an open set `U ⊆ E × F` and `γ` of class `C¹` on an open set of times, this equation is continuous
-and Lipschitz in `y`, locally uniformly in time: the velocity `γ'` is merely continuous, and no
-more is needed. For complete `F`, its maximal solution `TauCeti.odeMaximalSolution` through `y₀`
-at time `t₀` is therefore the unique maximal horizontal lift of `γ` through `(γ t₀, y₀)`, and a
-lift whose points stay in one compact subset of `U` up to a finite time extends through that
-time. Running the maximal lift backwards gives the maximal lift of the reversed path
-`s ↦ γ (-s)`. A path made of two `C¹` pieces `γ₁` and `γ₂` meeting at a time `s` has velocity
-jumping at `s`; a curve over it which is horizontal on each side of `s` and continuous at `s` is
-the maximal lift of `γ₁` followed by the maximal lift of `γ₂` through its value at `s`. For the
-product connection the maximal lift is constant.
+Over $`\mathbb{R}`, horizontal lifts of a path $`\gamma` of the base are the curves
+$`t \mapsto (\gamma t, y t)` whose fibre coordinate solves the time-dependent equation
+$`y'(t) = A(\gamma(t), y(t))(\gamma'(t))` ({forward}`TauCeti.graphLiftField`,
+{forward}`TauCeti.hasDerivAt_graphLiftField_iff`). For $`A` locally Lipschitz on an open set
+$`U \subseteq E \times F` and $`\gamma` of class $`C^1` on an open set of times, this equation is
+continuous and Lipschitz in $`y`, locally uniformly in time: the velocity $`\gamma'` is merely
+continuous, and no more is needed. For complete $`F`, its maximal solution
+{name}`TauCeti.odeMaximalSolution` through $`y_0` at time $`t_0` is therefore the unique maximal
+horizontal lift of $`\gamma` through $`(\gamma t_0, y_0)`, and a lift whose points stay in one
+compact subset of $`U` up to a finite time extends through that time. Running the maximal lift
+backwards gives the maximal lift of the reversed path $`s \mapsto \gamma (-s)`. A path made of two
+$`C^1` pieces $`\gamma_1` and $`\gamma_2` meeting at a time $`s` has velocity jumping at $`s`; a
+curve over it which is horizontal on each side of $`s` and continuous at $`s` is the maximal lift of
+$`\gamma_1` followed by the maximal lift of $`\gamma_2` through its value at $`s`. For the product
+connection the maximal lift is constant.
 
 ## Main results
 
-* `TauCeti.isEhresmannConnection_graphDistribution`: a `C^n` graph distribution is a `C^n`
-  Ehresmann connection on the first projection `E × F → E`.
-* `TauCeti.horizontalLift_graphDistribution`: its horizontal lift of `v` at `p` is `(v, A p v)`.
-* `TauCeti.isEhresmannConnectionHom_prodMap_graphDistribution_zero`: product maps are morphisms
-  of product connections.
-* `TauCeti.hasDerivAt_graphLiftField_iff`: a curve over a path is horizontal exactly when its fibre
-  coordinate solves the horizontal-lift equation `TauCeti.graphLiftField`.
-* `TauCeti.isOpen_graphLiftDomain`, `TauCeti.continuousOn_graphLiftField` and
-  `TauCeti.exists_lipschitzOnWith_graphLiftField`: the horizontal-lift equation along a `C¹` path
-  satisfies the hypotheses of the theory of maximal solutions on its domain
-  `TauCeti.graphLiftDomain`.
-* `TauCeti.hasDerivAt_prodMk_odeMaximalSolution_graphLiftField`: the maximal solution of the
-  horizontal-lift equation is a horizontal lift; by `TauCeti.eqOn_odeMaximalSolution` it extends
-  every horizontal lift through the same initial point.
-* `TauCeti.mem_odeMaximalInterval_graphLiftField_of_isCompact_of_mapsTo_Ico` and
-  `TauCeti.mem_odeMaximalInterval_graphLiftField_of_isCompact_of_mapsTo_Ioc`: a horizontal lift
-  confined to a compact subset of `U` extends through a finite endpoint.
-* `TauCeti.neg_odeMaximalInterval_graphLiftField` and
-  `TauCeti.odeMaximalSolution_graphLiftField_neg`: reversing time maps the maximal lift of `γ` to
-  the maximal lift of the reversed path.
-* `TauCeti.eqOn_ite_odeMaximalSolution_graphLiftField`: a curve horizontal over `γ₁` before `s`
-  and over `γ₂` after `s`, continuous at `s`, is the concatenation of their maximal lifts.
-* `TauCeti.odeMaximalSolution_graphLiftField_zero`: horizontal lifts of the product connection
-  are constant in the fibre.
-* `TauCeti.isCompact_graphLiftDomain`: the points over a compact set along a compact set of times
-  form a compact set.
+* {forward}`TauCeti.isEhresmannConnection_graphDistribution`: a $`C^n` graph distribution is a
+  $`C^n` Ehresmann connection on the first projection $`E \times F \to E`.
+* {forward}`TauCeti.horizontalLift_graphDistribution`: its horizontal lift of $`v` at $`p` is
+  $`(v, A(p)(v))`.
+* {forward}`TauCeti.isEhresmannConnectionHom_prodMap_graphDistribution_zero`: product maps are
+  morphisms of product connections.
+* {forward}`TauCeti.hasDerivAt_graphLiftField_iff`: a curve over a path is horizontal exactly when
+  its fibre coordinate solves the horizontal-lift equation {forward}`TauCeti.graphLiftField`.
+* {forward}`TauCeti.isOpen_graphLiftDomain`, {forward}`TauCeti.continuousOn_graphLiftField` and
+  {forward}`TauCeti.exists_lipschitzOnWith_graphLiftField`: the horizontal-lift equation along a
+  $`C^1` path satisfies the hypotheses of the theory of maximal solutions on its domain
+  {forward}`TauCeti.graphLiftDomain`.
+* {forward}`TauCeti.hasDerivAt_prodMk_odeMaximalSolution_graphLiftField`: the maximal solution of
+  the horizontal-lift equation is a horizontal lift; by {name}`TauCeti.eqOn_odeMaximalSolution` it
+  extends every horizontal lift through the same initial point.
+* {forward}`TauCeti.mem_odeMaximalInterval_graphLiftField_of_isCompact_of_mapsTo_Ico` and
+  {forward}`TauCeti.mem_odeMaximalInterval_graphLiftField_of_isCompact_of_mapsTo_Ioc`: a horizontal
+  lift confined to a compact subset of $`U` extends through a finite endpoint.
+* {forward}`TauCeti.neg_odeMaximalInterval_graphLiftField` and
+  {forward}`TauCeti.odeMaximalSolution_graphLiftField_neg`: reversing time maps the maximal lift of
+  $`\gamma` to the maximal lift of the reversed path.
+* {forward}`TauCeti.eqOn_ite_odeMaximalSolution_graphLiftField`: a curve horizontal over $`\gamma_1`
+  before $`s` and over $`\gamma_2` after $`s`, continuous at $`s`, is the concatenation of their
+  maximal lifts.
+* {forward}`TauCeti.odeMaximalSolution_graphLiftField_zero`: horizontal lifts of the product
+  connection are constant in the fibre.
+* {forward}`TauCeti.isCompact_graphLiftDomain`: the points over a compact set along a compact set of
+  times form a compact set.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer
-  (1993), §9.3 (the local form `dy = A (x, y) dx` of a connection on a fibred manifold) and
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer
+  (1993), §9.3 (the local form $`dy = A(x, y)\,dx` of a connection on a fibred manifold) and
   Theorem 9.8 (horizontal lifts of curves on their maximal interval).
-* G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, Graduate Studies in
+* G. Teschl, _Ordinary Differential Equations and Dynamical Systems_, Graduate Studies in
   Mathematics 140, American Mathematical Society (2012), §2.6, Corollary 2.15.
 -/
 
@@ -91,14 +99,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The derivative of the first projection `E × F → E`, read on the model spaces. -/
+/-- The derivative of the first projection $`E \times F \to E`, read on the model spaces. -/
 private theorem mfderiv_fst_eq (p : E × F) :
     mfderiv 𝓘(𝕜, E × F) 𝓘(𝕜, E) Prod.fst p = ContinuousLinearMap.fst 𝕜 E F :=
   (ContinuousLinearMap.fst 𝕜 E F).mfderiv_eq
 
-/-- **Graph connections.** For a `C^n` family `A : E × F → (E →L[𝕜] F)` with `E`
-finite-dimensional, the graph distribution `p ↦ {(v, A p v) | v : E}` is a `C^n` Ehresmann
-connection on the first projection `E × F → E`. -/
+/-- *Graph connections.* For a $`C^n` family {lean}`A : E × F → (E →L[𝕜] F)` with {lean}`E`
+finite-dimensional, the graph distribution $`p \mapsto \{(v, A(p)(v)) \mid v \in E\}` is a $`C^n`
+Ehresmann connection on the first projection $`E \times F \to E`. -/
 theorem isEhresmannConnection_graphDistribution [FiniteDimensional 𝕜 E] {n : ℕ∞ω}
     {A : E × F → E →L[𝕜] F} (hA : ContDiff 𝕜 n A) :
     IsEhresmannConnection 𝓘(𝕜, E × F) 𝓘(𝕜, E) n Prod.fst (graphDistribution A) where
@@ -111,7 +119,8 @@ theorem isEhresmannConnection_graphDistribution [FiniteDimensional 𝕜 E] {n : 
     exact Prod.fst_surjective
   isContMDiffDistribution := isContMDiffDistribution_graphDistribution hA
 
-/-- The horizontal lift of the graph connection of `A` sends `v` at `p` to `(v, A p v)`. -/
+/-- The horizontal lift of the graph connection of {lean}`A` sends {lean}`v` at {lean}`p` to
+{lean}`(v, A p v)`. -/
 @[simp]
 theorem horizontalLift_graphDistribution [FiniteDimensional 𝕜 E] {n : ℕ∞ω}
     {A : E × F → E →L[𝕜] F} (hA : ContDiff 𝕜 n A) (p : E × F) (v : E) :
@@ -125,9 +134,10 @@ theorem horizontalLift_graphDistribution [FiniteDimensional 𝕜 E] {n : ℕ∞�
   -- rewrite. The goal is the first projection of the pair `(v, A p v)`.
   rfl
 
-/-- **Morphisms of product connections.** For differentiable maps `g : E → E'` and
-`ψ : F → F'`, the product map `(b, y) ↦ (g b, ψ y)` covering `g` is a morphism from the product
-connection on `E × F → E` to the product connection on `E' × F' → E'`. -/
+/-- *Morphisms of product connections.* For differentiable maps $`g : E \to E'` and
+$`\psi : F \to F'`, the product map $`(b, y) \mapsto (g b, \psi y)` covering {lean}`g` is a morphism
+from the product connection on $`E \times F \to E` to the product connection on
+$`E' \times F' \to E'`. -/
 theorem isEhresmannConnectionHom_prodMap_graphDistribution_zero
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
@@ -151,25 +161,27 @@ section Lift
 
 /-! ### Horizontal lifts of paths
 
-Over `ℝ`, a curve `t ↦ (γ t, y t)` over a path `γ` of the base is horizontal for the graph
-connection of `A` when its velocity is the horizontal lift `(γ' t, A (γ t, y t) (γ' t))` of the
-velocity of `γ`, that is when its fibre coordinate solves the time-dependent equation
-`y' t = A (γ t, y t) (γ' t)`, the equation of `TauCeti.graphLiftField A γ`. When `A` is locally
-Lipschitz on an open set `U ⊆ E × F` and `γ` is `C¹` on an open set `T` of times, this field is
+Over $`\mathbb{R}`, a curve $`t \mapsto (\gamma t, y t)` over a path $`\gamma` of the base is
+horizontal for the graph connection of $`A` when its velocity is the horizontal lift
+$`(\gamma'(t), A(\gamma(t), y(t))(\gamma'(t)))` of the velocity of $`\gamma`, that is when its fibre
+coordinate solves the time-dependent equation $`y'(t) = A(\gamma(t), y(t))(\gamma'(t))`, the
+equation of {forward_lean}`TauCeti.graphLiftField A γ`. When $`A` is locally Lipschitz on an open
+set $`U \subseteq E \times F` and $`\gamma` is $`C^1` on an open set $`T` of times, this field is
 continuous and Lipschitz in the fibre coordinate, locally uniformly in time, on the open set
-`TauCeti.graphLiftDomain U γ T`, so the theory of maximal solutions of
-`TauCeti.Analysis.ODE.Maximal` applies. Only continuity of the velocity `γ'` enters, never its
-differentiability. -/
+{forward_lean}`TauCeti.graphLiftDomain U γ T`, so the theory of maximal solutions of
+{module}`TauCeti.Analysis.ODE.Maximal` applies. Only continuity of the velocity $`\gamma'` enters,
+never its differentiability. -/
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {A : E × F → E →L[ℝ] F} {U : Set (E × F)} {γ : ℝ → E} {T : Set ℝ} {y : ℝ → F} {t t₀ : ℝ}
   {y₀ : F}
 
-/-- The **horizontal-lift field** of the graph connection of `A` along a path `γ` of the base: the
-time-dependent vector field `(t, y) ↦ A (γ t, y) (γ' t)` on the fibre `F`. A curve
-`t ↦ (γ t, y t)` over `γ` is horizontal exactly when `y` solves `y' t = graphLiftField A γ (t, y t)`
-(`TauCeti.hasDerivAt_graphLiftField_iff`). -/
+/-- The *horizontal-lift field* of the graph connection of {lean}`A` along a path {lean}`γ` of the
+base: the time-dependent vector field $`(t, y) \mapsto A(\gamma(t), y)(\gamma'(t))` on the fibre
+{lean}`F`. A curve $`t \mapsto (\gamma t, y t)` over {lean}`γ` is horizontal exactly when $`y`
+solves $`y'(t) = \operatorname{graphLiftField}(A, \gamma, (t, y(t)))`
+({forward}`TauCeti.hasDerivAt_graphLiftField_iff`). -/
 noncomputable def graphLiftField (A : E × F → E →L[ℝ] F) (γ : ℝ → E) (p : ℝ × F) : F :=
   A (γ p.1, p.2) (deriv γ p.1)
 
@@ -178,9 +190,9 @@ theorem graphLiftField_apply (A : E × F → E →L[ℝ] F) (γ : ℝ → E) (p 
     graphLiftField A γ p = A (γ p.1, p.2) (deriv γ p.1) :=
   (rfl)
 
-/-- The domain of the horizontal-lift equation of a connection given on `U ⊆ E × F` along a path
-`γ` defined on a set `T` of times: the times `t ∈ T` and fibre coordinates `y` with
-`(γ t, y) ∈ U`. -/
+/-- The domain of the horizontal-lift equation of a connection given on $`U \subseteq E \times F`
+along a path {lean}`γ` defined on a set {lean}`T` of times: the times $`t \in T` and fibre
+coordinates $`y` with $`(\gamma t, y) \in U`. -/
 def graphLiftDomain (U : Set (E × F)) (γ : ℝ → E) (T : Set ℝ) : Set (ℝ × F) :=
   {p | p.1 ∈ T ∧ (γ p.1, p.2) ∈ U}
 
@@ -191,8 +203,8 @@ theorem mem_graphLiftDomain {p : ℝ × F} :
   Iff.rfl
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] in
-/-- The domain of the horizontal-lift equation is the preimage of `U` under
-`(t, y) ↦ (γ t, y)` on the times of `T`. -/
+/-- The domain of the horizontal-lift equation is the preimage of {lean}`U` under
+$`(t, y) \mapsto (\gamma t, y)` on the times of {lean}`T`. -/
 theorem graphLiftDomain_eq_inter_preimage :
     graphLiftDomain U γ T = T ×ˢ univ ∩ (fun p : ℝ × F ↦ (γ p.1, p.2)) ⁻¹' U := by
   ext
@@ -206,17 +218,19 @@ theorem isOpen_graphLiftDomain (hU : IsOpen U) (hγ : ContinuousOn γ T) (hT : I
   rw [graphLiftDomain_eq_inter_preimage]
   exact (hγ.prodMap continuousOn_id).isOpen_inter_preimage (hT.prod isOpen_univ) hU
 
-/-- **Horizontal curves over a path.** For a path `γ` differentiable at `t`, the curve
-`s ↦ (γ s, y s)` has at `t` the velocity `(γ' t, A (γ t, y t) (γ' t))`, the horizontal lift of
-`γ' t` at `(γ t, y t)` for the graph connection of `A` (`TauCeti.horizontalLift_graphDistribution`),
-exactly when `y` solves the horizontal-lift equation at `t`. -/
+/-- *Horizontal curves over a path.* For a path {lean}`γ` differentiable at {lean}`t`, the curve
+$`s \mapsto (\gamma s, y s)` has at {lean}`t` the velocity
+$`(\gamma'(t), A(\gamma(t), y(t))(\gamma'(t)))`, the horizontal lift of $`\gamma' t` at
+{lean}`(γ t, y t)` for the graph connection of {lean}`A`
+({name}`TauCeti.horizontalLift_graphDistribution`), exactly when {lean}`y` solves the
+horizontal-lift equation at {lean}`t`. -/
 theorem hasDerivAt_graphLiftField_iff (hγ : DifferentiableAt ℝ γ t) :
     HasDerivAt y (graphLiftField A γ (t, y t)) t ↔
       HasDerivAt (fun s ↦ (γ s, y s)) (deriv γ t, A (γ t, y t) (deriv γ t)) t :=
   ⟨fun hy ↦ hγ.hasDerivAt.prodMk hy, fun h ↦ h.snd⟩
 
-/-- The horizontal-lift field of a continuous family `A` along a `C¹` path is continuous on the
-open set of times and fibre coordinates over `U`. -/
+/-- The horizontal-lift field of a continuous family {lean}`A` along a $`C^1` path is continuous on
+the open set of times and fibre coordinates over {lean}`U`. -/
 theorem continuousOn_graphLiftField (hA : ContinuousOn A U) (hγ : ContDiffOn ℝ 1 γ T)
     (hT : IsOpen T) : ContinuousOn (graphLiftField A γ) (graphLiftDomain U γ T) := by
   have hpt : ContinuousOn (fun p : ℝ × F ↦ (γ p.1, p.2)) (graphLiftDomain U γ T) :=
@@ -224,10 +238,10 @@ theorem continuousOn_graphLiftField (hA : ContinuousOn A U) (hγ : ContDiffOn �
   exact (hA.comp hpt fun _ hp ↦ hp.2).clm_apply
     ((hγ.continuousOn_deriv_of_isOpen hT le_rfl).comp continuousOn_fst fun _ hp ↦ hp.1)
 
-/-- **The horizontal-lift field is Lipschitz in the fibre coordinate, locally uniformly in time.**
-For `A` locally Lipschitz on an open set `U` and a `C¹` path `γ` on an open set `T` of times, near
-every point of `TauCeti.graphLiftDomain U γ T` the maps `y ↦ A (γ r, y) (γ' r)` share one
-Lipschitz constant. -/
+/-- *The horizontal-lift field is Lipschitz in the fibre coordinate, locally uniformly in time.* For
+{lean}`A` locally Lipschitz on an open set {lean}`U` and a $`C^1` path {lean}`γ` on an open set
+{lean}`T` of times, near every point of {lean}`TauCeti.graphLiftDomain U γ T` the maps
+$`y \mapsto A(\gamma(r), y)(\gamma'(r))` share one Lipschitz constant. -/
 theorem exists_lipschitzOnWith_graphLiftField (hU : IsOpen U) (hA : LocallyLipschitzOn U A)
     (hγ : ContDiffOn ℝ 1 γ T) (hT : IsOpen T) {p : ℝ × F}
     (hp : p ∈ graphLiftDomain U γ T) :
@@ -257,11 +271,11 @@ theorem exists_lipschitzOnWith_graphLiftField (hU : IsOpen U) (hA : LocallyLipsc
         exact mul_le_mul hA₁₂ hy₁.2 (norm_nonneg _) (by positivity)
     _ = (K * M : ℝ≥0) * dist y₁ y₂ := by push_cast; ring
 
-/-- **The maximal horizontal lift is horizontal.** For `A` locally Lipschitz on an open set `U` and
-a `C¹` path `γ` on an open set `T` of times, along the maximal solution `y` of the horizontal-lift
-equation through `y₀` at time `t₀` the curve `s ↦ (γ s, y s)` has velocity
-`(γ' t, A (γ t, y t) (γ' t))`, the horizontal lift of `γ' t`, at every time `t` of the maximal
-interval. -/
+/-- *The maximal horizontal lift is horizontal.* For {lean}`A` locally Lipschitz on an open set
+{lean}`U` and a $`C^1` path {lean}`γ` on an open set {lean}`T` of times, along the maximal solution
+$`y` of the horizontal-lift equation through {lean}`y₀` at time {lean}`t₀` the curve
+$`s \mapsto (\gamma s, y s)` has velocity $`(\gamma'(t), A(\gamma(t), y(t))(\gamma'(t)))`, the
+horizontal lift of $`\gamma' t`, at every time {lean}`t` of the maximal interval. -/
 theorem hasDerivAt_prodMk_odeMaximalSolution_graphLiftField (hU : IsOpen U)
     (hA : LocallyLipschitzOn U A) (hγ : ContDiffOn ℝ 1 γ T) (hT : IsOpen T)
     (ht : t ∈ odeMaximalInterval (graphLiftField A γ) (graphLiftDomain U γ T) t₀ y₀) :
@@ -274,9 +288,9 @@ theorem hasDerivAt_prodMk_odeMaximalSolution_graphLiftField (hU : IsOpen U)
     (hasDerivAt_odeMaximalSolution (fun _ hp ↦ exists_lipschitzOnWith_graphLiftField hU hA hγ hT hp)
       ht)
 
-/-- **Horizontal lifts of the product connection keep the fibre coordinate fixed.** For the
-product connection `A = 0`, the maximal horizontal lift of any path through `y₀`, over any set of
-times and points, is constant equal to `y₀` on its maximal interval. -/
+/-- *Horizontal lifts of the product connection keep the fibre coordinate fixed.* For the product
+connection $`A = 0`, the maximal horizontal lift of any path through {lean}`y₀`, over any set of
+times and points, is constant equal to {lean}`y₀` on its maximal interval. -/
 theorem odeMaximalSolution_graphLiftField_zero {S : Set (ℝ × F)}
     (ht : t ∈ odeMaximalInterval (graphLiftField 0 γ) S t₀ y₀) :
     odeMaximalSolution (graphLiftField 0 γ) S t₀ y₀ t = y₀ := by
@@ -291,23 +305,24 @@ theorem odeMaximalSolution_graphLiftField_zero {S : Set (ℝ × F)}
     (fun s hs ↦ (hd s hs).differentiableAt.differentiableWithinAt) (fun s hs ↦ (hd s hs).deriv) ht
     (self_mem_odeMaximalInterval_of_nonempty ⟨t, ht⟩), odeMaximalSolution_self]
 
-/-- The horizontal-lift field along the reversed path `s ↦ γ (-s)` is the time reversal
-`(t, y) ↦ -graphLiftField A γ (-t, y)` of the horizontal-lift field along `γ`. -/
+/-- The horizontal-lift field along the reversed path $`s \mapsto \gamma (-s)` is the time reversal
+{lean}`fun ((t, y) : ℝ × F) ↦ -graphLiftField A γ (-t, y)` of the horizontal-lift field along
+{lean}`γ`. -/
 theorem graphLiftField_comp_neg (A : E × F → E →L[ℝ] F) (γ : ℝ → E) (p : ℝ × F) :
     graphLiftField A (fun s ↦ γ (-s)) p = -graphLiftField A γ (-p.1, p.2) := by
   simp [deriv_comp_neg]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] in
-/-- The domain of the horizontal-lift equation along the reversed path `s ↦ γ (-s)` over the
-reflected set of times is the reflection `{(t, y) | (-t, y) ∈ graphLiftDomain U γ T}`. -/
+/-- The domain of the horizontal-lift equation along the reversed path $`s \mapsto \gamma (-s)` over
+the reflected set of times is the reflection {lean}`{(t, y) | (-t, y) ∈ graphLiftDomain U γ T}`. -/
 theorem graphLiftDomain_comp_neg (U : Set (E × F)) (γ : ℝ → E) (T : Set ℝ) :
     graphLiftDomain U (fun s ↦ γ (-s)) (-T) = {p | (-p.1, p.2) ∈ graphLiftDomain U γ T} := by
   ext
   simp
 
-/-- **Reversal of the maximal interval of horizontal lifts.** The times of the maximal horizontal
-lift of the reversed path `s ↦ γ (-s)` through `y₀` at time `-t₀` are the negatives of those of
-the maximal horizontal lift of `γ` through `y₀` at time `t₀`. -/
+/-- *Reversal of the maximal interval of horizontal lifts.* The times of the maximal horizontal lift
+of the reversed path $`s \mapsto \gamma (-s)` through {lean}`y₀` at time $`-t_0` are the negatives
+of those of the maximal horizontal lift of {lean}`γ` through {lean}`y₀` at time {lean}`t₀`. -/
 theorem neg_odeMaximalInterval_graphLiftField :
     -odeMaximalInterval (graphLiftField A γ) (graphLiftDomain U γ T) t₀ y₀ =
       odeMaximalInterval (graphLiftField A fun s ↦ γ (-s))
@@ -315,10 +330,11 @@ theorem neg_odeMaximalInterval_graphLiftField :
   rw [funext (graphLiftField_comp_neg A γ), graphLiftDomain_comp_neg]
   exact neg_odeMaximalInterval
 
-/-- **Reversal of maximal horizontal lifts.** For `A` locally Lipschitz on an open set `U` and a
-`C¹` path `γ` on an open set `T` of times, running the maximal horizontal lift of `γ` through `y₀`
-at time `t₀` backwards gives the maximal horizontal lift of the reversed path `s ↦ γ (-s)`, over
-the reflected times `-T`, through `y₀` at time `-t₀`. -/
+/-- *Reversal of maximal horizontal lifts.* For {lean}`A` locally Lipschitz on an open set {lean}`U`
+and a $`C^1` path {lean}`γ` on an open set {lean}`T` of times, running the maximal horizontal lift
+of {lean}`γ` through {lean}`y₀` at time {lean}`t₀` backwards gives the maximal horizontal lift of
+the reversed path $`s \mapsto \gamma (-s)`, over the reflected times $`-T`, through {lean}`y₀` at
+time $`-t_0`. -/
 theorem odeMaximalSolution_graphLiftField_neg (hU : IsOpen U) (hA : LocallyLipschitzOn U A)
     (hγ : ContDiffOn ℝ 1 γ T) (hT : IsOpen T) (t : ℝ) :
     odeMaximalSolution (graphLiftField A γ) (graphLiftDomain U γ T) t₀ y₀ (-t) =
@@ -328,8 +344,8 @@ theorem odeMaximalSolution_graphLiftField_neg (hU : IsOpen U) (hA : LocallyLipsc
   exact odeMaximalSolution_neg (fun _ hp ↦ exists_lipschitzOnWith_graphLiftField hU hA hγ hT hp) t
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ F] in
-/-- Along a path continuous on a compact set `T` of times, the domain of the horizontal-lift
-equation over a compact set `K` is compact. -/
+/-- Along a path continuous on a compact set {lean}`T` of times, the domain of the horizontal-lift
+equation over a compact set {lean}`K` is compact. -/
 theorem isCompact_graphLiftDomain (hT : IsCompact T) (hγ : ContinuousOn γ T) {K : Set (E × F)}
     (hK : IsCompact K) : IsCompact (graphLiftDomain K γ T) := by
   refine (hT.prod (hK.image continuous_snd)).of_isClosed_subset ?_
@@ -340,11 +356,11 @@ theorem isCompact_graphLiftDomain (hT : IsCompact T) (hγ : ContinuousOn γ T) {
 
 variable [CompleteSpace F]
 
-/-- **A horizontal lift trapped in a compact set extends through a finite time.** Let `A` be locally
-Lipschitz on an open set `U`, let `γ` be `C¹` on an open set `T` containing `[t₀, b]`, and let
-`(γ t₀, y₀) ∈ U`. If, at the times of `[t₀, b)` where it is defined, the maximal horizontal lift
-`s ↦ (γ s, y s)` through `(γ t₀, y₀)` lies in one compact subset `K` of `U`, then it is defined at
-the finite time `b`. -/
+/-- *A horizontal lift trapped in a compact set extends through a finite time.* Let {lean}`A` be
+locally Lipschitz on an open set {lean}`U`, let {lean}`γ` be $`C^1` on an open set {lean}`T`
+containing $`[t_0, b]`, and let {lean}`(γ t₀, y₀) ∈ U`. If, at the times of $`[t_0, b)` where it is
+defined, the maximal horizontal lift $`s \mapsto (\gamma s, y s)` through {lean}`(γ t₀, y₀)` lies in
+one compact subset {lean}`K` of {lean}`U`, then it is defined at the finite time {lean}`b`. -/
 theorem mem_odeMaximalInterval_graphLiftField_of_isCompact_of_mapsTo_Ico (hU : IsOpen U)
     (hA : LocallyLipschitzOn U A) (hγ : ContDiffOn ℝ 1 γ T) (hT : IsOpen T) {b : ℝ}
     (hb : t₀ ≤ b) (hbT : Icc t₀ b ⊆ T) (h₀ : (γ t₀, y₀) ∈ U) {K : Set (E × F)} (hK : IsCompact K)
@@ -362,11 +378,11 @@ theorem mem_odeMaximalInterval_graphLiftField_of_isCompact_of_mapsTo_Ico (hU : I
     (fun _ hp ↦ ⟨hbT hp.1, hKU hp.2⟩)
     fun _ ht ↦ ⟨Ico_subset_Icc_self ht.2, hmaps ht⟩
 
-/-- **A horizontal lift trapped in a compact set extends through a finite time in the past.** Let
-`A` be locally Lipschitz on an open set `U`, let `γ` be `C¹` on an open set `T` containing
-`[a, t₀]`, and let `(γ t₀, y₀) ∈ U`. If, at the times of `(a, t₀]` where it is defined, the maximal
-horizontal lift through `(γ t₀, y₀)` lies in one compact subset `K` of `U`, then it is defined at
-the finite time `a`. -/
+/-- *A horizontal lift trapped in a compact set extends through a finite time in the past.* Let
+{lean}`A` be locally Lipschitz on an open set {lean}`U`, let {lean}`γ` be $`C^1` on an open set
+{lean}`T` containing $`[a, t_0]`, and let {lean}`(γ t₀, y₀) ∈ U`. If, at the times of $`(a, t_0]`
+where it is defined, the maximal horizontal lift through {lean}`(γ t₀, y₀)` lies in one compact
+subset {lean}`K` of {lean}`U`, then it is defined at the finite time {lean}`a`. -/
 theorem mem_odeMaximalInterval_graphLiftField_of_isCompact_of_mapsTo_Ioc (hU : IsOpen U)
     (hA : LocallyLipschitzOn U A) (hγ : ContDiffOn ℝ 1 γ T) (hT : IsOpen T) {a : ℝ}
     (ha : a ≤ t₀) (haT : Icc a t₀ ⊆ T) (h₀ : (γ t₀, y₀) ∈ U) {K : Set (E × F)} (hK : IsCompact K)
@@ -384,14 +400,15 @@ theorem mem_odeMaximalInterval_graphLiftField_of_isCompact_of_mapsTo_Ioc (hU : I
     (fun _ hp ↦ ⟨haT hp.1, hKU hp.2⟩)
     fun _ ht ↦ ⟨Ioc_subset_Icc_self ht.2, hmaps ht⟩
 
-/-- **Concatenation of maximal horizontal lifts.** Let `A` be locally Lipschitz on an open set
-`U`, and let `γ₁` and `γ₂` be `C¹` paths on open sets `T₁` and `T₂` of times which meet at a time
-`s ∈ T₂`, `γ₂ s = γ₁ s`. Let `a < t₀ < s < b`, and let the maximal horizontal lift `y₁` of `γ₁`
-through `(γ₁ t₀, y₀)` be defined at `s`. A curve `y` with `y t₀ = y₀`, continuous at `s`, whose
-points `(γ₁ t, y t)` lie in `U` and which is horizontal over `γ₁` on `Ioo a s`, and whose points
-`(γ₂ t, y t)` lie in `U` and which is horizontal over `γ₂` on `Ioo s b`, is on `Ioo a b` the
-concatenation of `y₁` up to `s` with the maximal horizontal lift of `γ₂` through `(γ₂ s, y₁ s)`
-at time `s`. -/
+/-- *Concatenation of maximal horizontal lifts.* Let {lean}`A` be locally Lipschitz on an open set
+{lean}`U`, and let {lean}`γ₁` and {lean}`γ₂` be $`C^1` paths on open sets {lean}`T₁` and {lean}`T₂`
+of times which meet at a time $`s \in T_2`, {lean}`γ₂ s = γ₁ s`. Let $`a < t_0 < s < b`, and let the
+maximal horizontal lift $`y_1` of {lean}`γ₁` through {lean}`(γ₁ t₀, y₀)` be defined at {lean}`s`. A
+curve {lean}`y` with {lean}`y t₀ = y₀`, continuous at {lean}`s`, whose points $`(\gamma_1 t, y t)`
+lie in {lean}`U` and which is horizontal over {lean}`γ₁` on {lean}`Ioo a s`, and whose points
+$`(\gamma_2 t, y t)` lie in {lean}`U` and which is horizontal over {lean}`γ₂` on {lean}`Ioo s b`, is
+on {lean}`Ioo a b` the concatenation of $`y_1` up to {lean}`s` with the maximal horizontal lift of
+{lean}`γ₂` through $`(\gamma_2 s, y_1 s)` at time {lean}`s`. -/
 theorem eqOn_ite_odeMaximalSolution_graphLiftField (hU : IsOpen U) (hA : LocallyLipschitzOn U A)
     {γ₁ γ₂ : ℝ → E} {T₁ T₂ : Set ℝ} (hγ₁ : ContDiffOn ℝ 1 γ₁ T₁) (hT₁ : IsOpen T₁)
     (hγ₂ : ContDiffOn ℝ 1 γ₂ T₂) (hT₂ : IsOpen T₂) {s a b : ℝ} (hsT₂ : s ∈ T₂)

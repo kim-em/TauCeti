@@ -9,19 +9,23 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Basic
 public import TauCeti.Analysis.InnerProductSpace.Trace.Inverse
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar curvature as the inverse-metric trace of Ricci curvature
 
-The scalar curvature operation is the existing positive-metric scalar curvature. This file
-compares its canonical Levi-Civita connection with any smooth Levi-Civita connection of the
-same metric and identifies the trace used in metric variation. The comparison rests on
-`IsLeviCivitaConnection.ricciTensor_eq_ricciTensor_leviCivitaConnection`: a smooth Levi-Civita
-connection of the installed metric has the Ricci tensor of Mathlib's Levi-Civita connection.
+The scalar curvature operation is the existing positive-metric scalar curvature. This file compares
+its canonical Levi-Civita connection with any smooth Levi-Civita connection of the same metric and
+identifies the trace used in metric variation. The comparison rests on
+{forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.ricciTensor_eq_ricciTensor_leviCivitaConnection)}`IsLeviCivitaConnection.ricciTensor_eq_ricciTensor_leviCivitaConnection`:
+a smooth Levi-Civita connection of the installed metric has the Ricci tensor of Mathlib's
+Levi-Civita connection.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325, CUP (2006), §2.3.
+* P. Topping, _Lectures on the Ricci Flow_, LMS Lecture Note Series 325, CUP (2006), §2.3.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/

@@ -11,53 +11,58 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.LocalInverse
 import TauCeti.Geometry.Manifold.Immersion.ShapeOperator
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nearest points in a Euclidean tubular neighbourhood
 
-Let `f : M → V` be a `C¹` map from a boundaryless manifold into a real inner product space. If
-`f x` is, locally in `x`, a nearest point of `f` to `q`, then the displacement `q - f x` is normal
-to `f` at `x` (`TauCeti.sub_mem_normalSubspace_of_isLocalMin`): the derivative of the squared
-distance `y ↦ ‖f y - q‖²` at `x` is `u ↦ 2 ⟪f x - q, df_x u⟫`, and it vanishes at a local minimum.
+Let $`f : M \to V` be a $`C^1` map from a boundaryless manifold into a real inner product space. If
+$`f(x)` is, locally in $`x`, a nearest point of $`f` to $`q`, then the displacement $`q - f(x)` is
+normal to $`f` at $`x` ({forward}`TauCeti.sub_mem_normalSubspace_of_isLocalMin`): the derivative of
+the squared distance $`y \mapsto \|f(y) - q\|^2` at $`x` is
+$`u \mapsto 2 \langle f(x) - q, df_x(u) \rangle`, and it vanishes at a local minimum.
 
-This first variation formula compares the length of a normal vector with the distance to the
-image. Suppose that normal addition `(x, v) ↦ f x + v` is injective on the normal vectors of
-length less than `ε`, as it is for a compact embedded submanifold and small `ε` by the tubular
-neighbourhood theorem `TauCeti.exists_isOpenEmbedding_normalTube`. A nearest point `f y` to
-`q = f x + v`, with `v` normal at `x` and `‖v‖ < ε`, satisfies `‖q - f y‖ ≤ ‖v‖ < ε`, so
-`q - f y` is also a normal vector of length less than `ε`, at `y`
-(`TauCeti.mk_sub_mem_normalTube_of_isLocalMin`), and injectivity forces `y = x`. Hence, for a
-compact `M`:
+This first variation formula compares the length of a normal vector with the distance to the image.
+Suppose that normal addition $`(x, v) \mapsto f x + v` is injective on the normal vectors of length
+less than $`\varepsilon`, as it is for a compact embedded submanifold and small $`\varepsilon` by
+the tubular neighbourhood theorem {name}`TauCeti.exists_isOpenEmbedding_normalTube`. A nearest point
+$`f(y)` to $`q = f(x) + v`, with $`v` normal at $`x` and $`\|v\| < \varepsilon`, satisfies
+$`\|q - f y\| \le \|v\| < \varepsilon`, so $`q - f(y)` is also a normal vector of length less than
+$`\varepsilon`, at $`y` ({forward}`TauCeti.mk_sub_mem_normalTube_of_isLocalMin`), and injectivity
+forces $`y = x`. Hence, for a compact $`M`:
 
-* `f x` is the unique nearest point of `f` to `f x + v`
-  (`TauCeti.isMinOn_dist_add_iff_of_mem_normalTube`), and the length of `v` is the distance from
-  `f x + v` to the image, `infDist (f x + v) (range f) = ‖v‖`
-  (`TauCeti.infDist_add_eq_norm_of_mem_normalTube`);
-* the tube is the metric neighbourhood of radius `ε` of the image
-  (`TauCeti.image_normalTube_eq_thickening`); the inclusion of that neighbourhood in the tube
-  holds without any injectivity (`TauCeti.thickening_range_subset_image_normalTube`);
-* sending a point of the neighbourhood to its nearest point of `M` is a retraction, continuous on
+* $`f(x)` is the unique nearest point of $`f` to $`f(x) + v`
+  ({forward}`TauCeti.isMinOn_dist_add_iff_of_mem_normalTube`), and the length of $`v` is the
+  distance from $`f(x) + v` to the image,
+  $`\operatorname{infDist}(f(x) + v, \operatorname{range}(f)) = \|v\|`
+  ({forward}`TauCeti.infDist_add_eq_norm_of_mem_normalTube`);
+* the tube is the metric neighbourhood of radius $`\varepsilon` of the image
+  ({forward}`TauCeti.image_normalTube_eq_thickening`); the inclusion of that neighbourhood in the
+  tube holds without any injectivity ({forward}`TauCeti.thickening_range_subset_image_normalTube`);
+* sending a point of the neighbourhood to its nearest point of $`M` is a retraction, continuous on
   the neighbourhood since its graph is closed
-  (`TauCeti.exists_continuousOn_nearestPoint_retraction`);
-* when `f` is a `C^(n + 1)` immersion, `n ≥ 1`, this retraction is `C^n` on a smaller
+  ({forward}`TauCeti.exists_continuousOn_nearestPoint_retraction`);
+* when $`f` is a $`C^{n + 1}` immersion, $`n \ge 1`, this retraction is $`C^n` on a smaller
   neighbourhood of the image, where it agrees with the local normal retractions
-  `TauCeti.exists_contMDiffOn_normalRetraction`
-  (`TauCeti.exists_contMDiffOn_nearestPoint_retraction`).
+  {name}`TauCeti.exists_contMDiffOn_normalRetraction`
+  ({forward}`TauCeti.exists_contMDiffOn_nearestPoint_retraction`).
 
 For a compact embedded submanifold the tubular neighbourhood theorem supplies the injectivity:
-`TauCeti.exists_isOpenEmbedding_normalTube` gives a radius `ε > 0` for which normal addition is an
-open embedding of the tube, so the results above apply to it, and there is a neighbourhood of the
-image on which the nearest-point retraction is unique and `C^n`
-(`TauCeti.exists_contMDiffOn_nearestPoint_retraction_of_injective`). These comparisons between the
-length of normal vectors and the distance to the submanifold are what places a map whose boundary
-lies near a submanifold into its tube, and the retraction projects such boundary values back onto
-the submanifold.
+{name}`TauCeti.exists_isOpenEmbedding_normalTube` gives a radius $`\varepsilon > 0` for which normal
+addition is an open embedding of the tube, so the results above apply to it, and there is a
+neighbourhood of the image on which the nearest-point retraction is unique and $`C^n`
+({forward}`TauCeti.exists_contMDiffOn_nearestPoint_retraction_of_injective`). These comparisons
+between the length of normal vectors and the distance to the submanifold are what places a map whose
+boundary lies near a submanifold into its tube, and the retraction projects such boundary values
+back onto the submanifold.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer (2013), Theorem 6.24.
-* H. Federer, *Curvature measures*, Trans. Amer. Math. Soc. **93** (1959), §4 (nearest points
+* H. Federer, _Curvature measures_, Trans. Amer. Math. Soc. *93* (1959), §4 (nearest points
   and the normal cone of a set of positive reach).
 -/
 
@@ -74,8 +79,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [I.Boundaryless]
   {f : M → V}
 
-/-- **First variation of the distance.** If `f x` is, locally in `x`, a nearest point of `f` to
-`q`, then the displacement `q - f x` is normal to `f` at `x`. -/
+/-- *First variation of the distance.* If {lean}`f x` is, locally in {lean}`x`, a nearest point of
+{lean}`f` to {lean}`q`, then the displacement {lean}`q - f x` is normal to {lean}`f` at {lean}`x`.
+-/
 theorem sub_mem_normalSubspace_of_isLocalMin {x : M} {q : V}
     (hf : MDifferentiableAt I 𝓘(ℝ, V) f x) (h : IsLocalMin (fun y => dist q (f y)) x) :
     q - f x ∈ normalSubspace I f x := by
@@ -93,16 +99,17 @@ section Tube
 
 variable {ε : ℝ}
 
-/-- If `f y` is, locally in `y`, a nearest point of `f` to `q`, at distance less than `ε`, then the
-displacement `q - f y` is a normal vector at `y` of length less than `ε`. -/
+/-- If {lean}`f y` is, locally in {lean}`y`, a nearest point of {lean}`f` to {lean}`q`, at distance
+less than {lean}`ε`, then the displacement {lean}`q - f y` is a normal vector at {lean}`y` of length
+less than {lean}`ε`. -/
 theorem mk_sub_mem_normalTube_of_isLocalMin {q : V} {y : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, V) f y) (hy : IsLocalMin (fun z => dist q (f z)) y)
     (h : dist q (f y) < ε) : (y, q - f y) ∈ normalTube I f ε :=
   mem_normalTube.mpr ⟨sub_mem_normalSubspace_of_isLocalMin hf hy, by rwa [← dist_eq_norm]⟩
 
-/-- If normal addition is injective on the normal vectors of length less than `ε`, then every
-nearest point of `f` to the endpoint `f x + v` of such a normal vector `v` at `x` is the base
-point `x`. -/
+/-- If normal addition is injective on the normal vectors of length less than {lean}`ε`, then every
+nearest point of {lean}`f` to the endpoint $`f(x) + v` of such a normal vector $`v` at $`x` is the
+base point $`x`. -/
 theorem eq_fst_of_isMinOn_dist_of_mem_normalTube (hf : MDifferentiable I 𝓘(ℝ, V) f)
     (hinj : InjOn (fun p : M × V => f p.1 + p.2) (normalTube I f ε)) {p : M × V}
     (hp : p ∈ normalTube I f ε) {y : M}
@@ -118,8 +125,8 @@ theorem eq_fst_of_isMinOn_dist_of_mem_normalTube (hf : MDifferentiable I 𝓘(�
 
 variable [CompactSpace M]
 
-/-- If normal addition is injective on the normal vectors of length less than `ε`, the length of
-such a normal vector `v` at `x` is at most the distance from `f x + v` to any point of the
+/-- If normal addition is injective on the normal vectors of length less than {lean}`ε`, the length
+of such a normal vector $`v` at $`x` is at most the distance from $`f(x) + v` to any point of the
 image. -/
 theorem norm_le_dist_add_of_mem_normalTube (hf : MDifferentiable I 𝓘(ℝ, V) f)
     (hinj : InjOn (fun p : M × V => f p.1 + p.2) (normalTube I f ε)) {p : M × V}
@@ -129,8 +136,8 @@ theorem norm_le_dist_add_of_mem_normalTube (hf : MDifferentiable I 𝓘(ℝ, V) 
   obtain rfl := eq_fst_of_isMinOn_dist_of_mem_normalTube hf hinj hp hy
   simpa [dist_eq_norm] using hy (mem_univ z)
 
-/-- If normal addition is injective on the normal vectors of length less than `ε`, the length of
-such a normal vector `v` at `x` is the distance from `f x + v` to the image of `f`. -/
+/-- If normal addition is injective on the normal vectors of length less than {lean}`ε`, the length
+of such a normal vector $`v` at $`x` is the distance from $`f(x) + v` to the image of {lean}`f`. -/
 theorem infDist_add_eq_norm_of_mem_normalTube (hf : MDifferentiable I 𝓘(ℝ, V) f)
     (hinj : InjOn (fun p : M × V => f p.1 + p.2) (normalTube I f ε)) {p : M × V}
     (hp : p ∈ normalTube I f ε) : infDist (f p.1 + p.2) (range f) = ‖p.2‖ := by
@@ -140,8 +147,9 @@ theorem infDist_add_eq_norm_of_mem_normalTube (hf : MDifferentiable I 𝓘(ℝ, 
   · rintro _ ⟨z, rfl⟩
     exact norm_le_dist_add_of_mem_normalTube hf hinj hp z
 
-/-- If normal addition is injective on the normal vectors of length less than `ε`, the base point
-`x` of such a normal vector `v` is a nearest point of `f` to `f x + v`, and the only one. -/
+/-- If normal addition is injective on the normal vectors of length less than {lean}`ε`, the base
+point $`x` of such a normal vector $`v` is a nearest point of {lean}`f` to $`f(x) + v`, and the only
+one. -/
 theorem isMinOn_dist_add_iff_of_mem_normalTube (hf : MDifferentiable I 𝓘(ℝ, V) f)
     (hinj : InjOn (fun p : M × V => f p.1 + p.2) (normalTube I f ε)) {p : M × V}
     (hp : p ∈ normalTube I f ε) {z : M} :
@@ -150,9 +158,9 @@ theorem isMinOn_dist_add_iff_of_mem_normalTube (hf : MDifferentiable I 𝓘(ℝ,
   rintro rfl w -
   simpa [dist_eq_norm] using norm_le_dist_add_of_mem_normalTube hf hinj hp w
 
-/-- Every point at distance less than `ε` from the image of `f` is the endpoint `f x + v` of a
-normal vector `v` at `x` of length less than `ε`: take for `f x` a nearest point. No injectivity of
-normal addition is needed. -/
+/-- Every point at distance less than {lean}`ε` from the image of {lean}`f` is the endpoint
+$`f(x) + v` of a normal vector $`v` at $`x` of length less than {lean}`ε`: take for $`f(x)` a
+nearest point. No injectivity of normal addition is needed. -/
 theorem thickening_range_subset_image_normalTube (hf : MDifferentiable I 𝓘(ℝ, V) f) :
     thickening ε (range f) ⊆ (fun p : M × V => f p.1 + p.2) '' normalTube I f ε := by
   intro q hq
@@ -162,8 +170,8 @@ theorem thickening_range_subset_image_normalTube (hf : MDifferentiable I 𝓘(�
   exact ⟨(y, q - f y), mk_sub_mem_normalTube_of_isLocalMin (hf y) (hy.isLocalMin univ_mem)
     ((hy (mem_univ z)).trans_lt hz), by simp⟩
 
-/-- If normal addition is injective on the normal vectors of length less than `ε`, it maps them
-onto the `ε`-neighbourhood of the image of `f`. -/
+/-- If normal addition is injective on the normal vectors of length less than {lean}`ε`, it maps
+them onto the {lean}`ε`-neighbourhood of the image of {lean}`f`. -/
 theorem image_normalTube_eq_thickening (hf : MDifferentiable I 𝓘(ℝ, V) f)
     (hinj : InjOn (fun p : M × V => f p.1 + p.2) (normalTube I f ε)) :
     (fun p : M × V => f p.1 + p.2) '' normalTube I f ε = thickening ε (range f) := by
@@ -173,11 +181,12 @@ theorem image_normalTube_eq_thickening (hf : MDifferentiable I 𝓘(ℝ, V) f)
     infDist_add_eq_norm_of_mem_normalTube hf hinj hp]
   exact (mem_normalTube.mp hp).2
 
-/-- **The nearest-point retraction.** If normal addition is injective on the normal vectors of
-length less than `ε > 0`, there is a retraction `r` of `V` onto `M`, continuous on the
-`ε`-neighbourhood of the image of `f`, which sends each `q ∈ V` to a nearest point of `f`. On
-that neighbourhood the nearest point is unique. By `TauCeti.sub_mem_normalSubspace_of_isLocalMin`,
-the displacement `q - f (r q)` is then normal at `r q`. -/
+/-- *The nearest-point retraction.* If normal addition is injective on the normal vectors of length
+less than $`\varepsilon > 0`, there is a retraction $`r` of {lean}`V` onto {lean}`M`, continuous on
+the {lean}`ε`-neighbourhood of the image of {lean}`f`, which sends each $`q \in V` to a nearest
+point of {lean}`f`. On that neighbourhood the nearest point is unique. By
+{name}`TauCeti.sub_mem_normalSubspace_of_isLocalMin`, the displacement $`q - f(r(q))` is then normal
+at $`r(q)`. -/
 theorem exists_continuousOn_nearestPoint_retraction [Nonempty M]
     (hf : MDifferentiable I 𝓘(ℝ, V) f) (hε : 0 < ε)
     (hinj : InjOn (fun p : M × V => f p.1 + p.2) (normalTube I f ε)) :
@@ -209,11 +218,12 @@ theorem exists_continuousOn_nearestPoint_retraction [Nonempty M]
   · exact ((hmin (f x) (self_subset_thickening hε _ (mem_range_self x)) x).mp
       fun w _ => by simp).symm
 
-/-- **The nearest-point retraction is smooth.** Let `f` be a `C^(n + 1)` immersion of a compact
-manifold, `n ≥ 1`, for which normal addition is injective on the normal vectors of length less
-than `ε > 0`. Then there is a retraction `r` of `V` onto `M` sending each `q ∈ V` to a nearest
-point of `f`, which is `C^n` on the `δ`-neighbourhood of the image for some `0 < δ ≤ ε`. On the
-`ε`-neighbourhood the nearest point is unique. -/
+/-- *The nearest-point retraction is smooth.* Let {lean}`f` be a $`C^{n + 1}` immersion of a compact
+manifold, $`n \ge 1`, for which normal addition is injective on the normal vectors of length less
+than $`\varepsilon > 0`. Then there is a retraction $`r` of {lean}`V` onto {lean}`M` sending each
+$`q \in V` to a nearest point of {lean}`f`, which is $`C^n` on the $`\delta`-neighbourhood of the
+image for some $`0 < \delta \le \varepsilon`. On the {lean}`ε`-neighbourhood the nearest point is
+unique. -/
 theorem exists_contMDiffOn_nearestPoint_retraction [Nonempty M] [FiniteDimensional ℝ V]
     {n : WithTop ℕ∞} [IsManifold I (n + 1) M]
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f) (hn : 1 ≤ n)
@@ -255,12 +265,12 @@ section Embedding
 
 variable [FiniteDimensional ℝ V] [CompactSpace M]
 
-/-- **The smooth nearest-point retraction onto a compact submanifold.** For a compact `C^(n + 1)`
-embedded submanifold of a finite-dimensional inner product space, `n ≥ 1`, there is a retraction
-`r` of `V` onto `M` sending each `q ∈ V` to a nearest point of `f`, which is `C^n` on the
-`δ`-neighbourhood of the image for some `δ > 0`. On that neighbourhood the nearest point is
-unique. By `TauCeti.sub_mem_normalSubspace_of_isLocalMin`, the displacement `q - f (r q)` is then
-normal at `r q`. -/
+/-- *The smooth nearest-point retraction onto a compact submanifold.* For a compact $`C^{n + 1}`
+embedded submanifold of a finite-dimensional inner product space, $`n \ge 1`, there is a retraction
+$`r` of {lean}`V` onto {lean}`M` sending each $`q \in V` to a nearest point of {lean}`f`, which is
+$`C^n` on the $`\delta`-neighbourhood of the image for some $`\delta > 0`. On that neighbourhood the
+nearest point is unique. By {name}`TauCeti.sub_mem_normalSubspace_of_isLocalMin`, the displacement
+$`q - f(r(q))` is then normal at $`r(q)`. -/
 theorem exists_contMDiffOn_nearestPoint_retraction_of_injective [Nonempty M] {n : WithTop ℕ∞}
     [IsManifold I (n + 1) M] (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f) (hn : 1 ≤ n)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x)) (hinj : Injective f) :

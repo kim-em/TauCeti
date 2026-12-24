@@ -12,51 +12,56 @@ import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 import TauCeti.Geometry.Manifold.ContMDiff.Kernel
 import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel distribution of a two-form
 
-Let `σ` be a smooth two-form on a real manifold `M`. Its *kernel* at `x` is the radical
-`ker σ_x = {v | σ_x (v, ·) = 0}` of the alternating bilinear form `σ_x`, that is
-`LinearMap.ker (σ.bilinFormAt x)`. This file studies the field of kernels `x ↦ ker σ_x` as a
-distribution.
+Let $`\sigma` be a smooth two-form on a real manifold $`M`. Its _kernel_ at $`x` is the radical
+$`\ker \sigma_x = \{v \mid \sigma_x(v, \cdot) = 0\}` of the alternating bilinear form $`\sigma_x`,
+that is $`\ker(\operatorname{bilinFormAt}(\sigma, x))`. This file studies the field of kernels
+$`x \mapsto \ker \sigma_x` as a distribution.
 
-* If `M` is modelled on a finite-dimensional space and the kernels all have the same dimension
-  `k`, they form a smooth distribution of rank `k`
-  (`TauCeti.SmoothForm.isContMDiffDistribution_ker_bilinFormAt`). Read in a trivialization of the
-  tangent bundle, `σ` is a smooth family of operators `E → E*` with kernels of constant
-  dimension, and such kernels have smooth local bases (`ContMDiffOn.exists_contMDiffOn_basis_ker`).
-* If `σ` is closed, the kernel field is involutive
-  (`TauCeti.SmoothForm.isInvolutiveDistribution_ker_bilinFormAt`). For vector fields `V` and `W`
-  tangent to the kernels on an open set and any vector field `Z`, every term of the invariant
-  formula for `dσ (V, W, Z)` vanishes except `-σ ([V, W], Z)`, so `dσ = 0` puts `[V, W]` in the
-  kernel. No constant-rank hypothesis is needed here.
+* If $`M` is modelled on a finite-dimensional space and the kernels all have the same dimension
+  $`k`, they form a smooth distribution of rank $`k`
+  ({forward}`TauCeti.SmoothForm.isContMDiffDistribution_ker_bilinFormAt`). Read in a trivialization
+  of the tangent bundle, $`\sigma` is a smooth family of operators $`E \to E^*` with kernels of
+  constant dimension, and such kernels have smooth local bases
+  ({name}`ContMDiffOn.exists_contMDiffOn_basis_ker`).
+* If $`\sigma` is closed, the kernel field is involutive
+  ({forward}`TauCeti.SmoothForm.isInvolutiveDistribution_ker_bilinFormAt`). For vector fields $`V`
+  and $`W` tangent to the kernels on an open set and any vector field $`Z`, every term of the
+  invariant formula for $`d\sigma(V, W, Z)` vanishes except $`-\sigma ([V, W], Z)`, so
+  $`d\sigma = 0` puts $`[V, W]` in the kernel. No constant-rank hypothesis is needed here.
 
-A closed two-form whose kernels have constant dimension is a *presymplectic* form. Its kernel
-field is therefore the tangent distribution of a foliation, the *characteristic foliation* of `σ`
-(`TauCeti.SmoothForm.characteristicFoliation`), and by the Frobenius theorem
-(`TauCeti.IsInvolutiveDistribution.exists_flatChart`) it is straightened by suitable charts near
-every interior point. For instance, the pullback of a symplectic form to a coisotropic
-submanifold is presymplectic, with kernels the symplectic complements of the tangent spaces, and
-its characteristic leaves are the directions collapsed by coisotropic reduction. The rank
-hypothesis cannot be dropped from the smoothness statement: `x dx ∧ dy` on `ℝ²` has kernel `ℝ²`
-along the axis `x = 0` and `0` elsewhere.
+A closed two-form whose kernels have constant dimension is a _presymplectic_ form. Its kernel field
+is therefore the tangent distribution of a foliation, the _characteristic foliation_ of $`\sigma`
+({forward}`TauCeti.SmoothForm.characteristicFoliation`), and by the Frobenius theorem
+({name (scope := "TauCeti.Geometry.Manifold.Distribution.FlatChart")}`TauCeti.IsInvolutiveDistribution.exists_flatChart`)
+it is straightened by suitable charts near every interior point. For instance, the pullback of a
+symplectic form to a coisotropic submanifold is presymplectic, with kernels the symplectic
+complements of the tangent spaces, and its characteristic leaves are the directions collapsed by
+coisotropic reduction. The rank hypothesis cannot be dropped from the smoothness statement:
+$`x dx \land dy` on $`\mathbb{R}^2` has kernel $`\mathbb{R}^2` along the axis $`x = 0` and $`0`
+elsewhere.
 
 ## Main results
 
-* `TauCeti.SmoothForm.isContMDiffDistribution_ker_bilinFormAt`: the kernels of a two-form of
-  constant rank form a smooth distribution.
-* `TauCeti.SmoothForm.isInvolutiveDistribution_ker_bilinFormAt`: the kernels of a closed two-form
-  form an involutive distribution.
-* `TauCeti.SmoothForm.characteristicFoliation`: the characteristic foliation of a presymplectic
-  form.
+* {forward}`TauCeti.SmoothForm.isContMDiffDistribution_ker_bilinFormAt`: the kernels of a two-form
+  of constant rank form a smooth distribution.
+* {forward}`TauCeti.SmoothForm.isInvolutiveDistribution_ker_bilinFormAt`: the kernels of a closed
+  two-form form an involutive distribution.
+* {forward}`TauCeti.SmoothForm.characteristicFoliation`: the characteristic foliation of a
+  presymplectic form.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 10
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 10
   (kernels of constant-rank bundle homomorphisms), Proposition 14.32 (the invariant formula for
   the exterior derivative) and Chapter 19 (involutive distributions and foliations).
-* M. J. Gotay, *On coisotropic imbeddings of presymplectic manifolds*, Proceedings of the
+* M. J. Gotay, _On coisotropic imbeddings of presymplectic manifolds_, Proceedings of the
   American Mathematical Society 84 (1982), 111–114 (the characteristic foliation of a
   presymplectic form).
 -/
@@ -80,8 +85,8 @@ section Coordinates
 
 variable [FiniteDimensional ℝ E]
 
-/-- The two-form `σ` at `y`, read in the tangent trivialization at `x₀` as the operator
-`u ↦ σ_y (u, ·)` from the model space to its dual. -/
+/-- The two-form {lean}`σ` at {lean}`y`, read in the tangent trivialization at {lean}`x₀` as the
+operator $`u \mapsto \sigma_y (u, \cdot)` from the model space to its dual. -/
 private def trivBilin (σ : SmoothForm I M ℝ 2) (x₀ y : M) : E →L[ℝ] E →L[ℝ] ℝ :=
   let s : E →ₗ[ℝ] TangentSpace I y := (trivializationAt E (TangentSpace I) x₀).symmL ℝ y
   ((σ.bilinFormAt y).compl₁₂ s s).toContinuousBilinearMap
@@ -91,7 +96,7 @@ private theorem trivBilin_apply (σ : SmoothForm I M ℝ 2) (x₀ y : M) (u w : 
       ((trivializationAt E (TangentSpace I) x₀).symmL ℝ y w) :=
   rfl
 
-/-- The coordinate operators of a smooth two-form are `C^n` on the base set of the
+/-- The coordinate operators of a smooth two-form are $`C^n` on the base set of the
 trivialization. -/
 private theorem contMDiffOn_trivBilin {n : ℕ∞ω} [ENat.LEInfty n] [IsManifold I (n + 1) M]
     (σ : SmoothForm I M ℝ 2) (x₀ : M) :
@@ -121,8 +126,8 @@ private theorem contMDiffOn_trivBilin {n : ℕ∞ω} [ENat.LEInfty n] [IsManifol
   exact (by simpa using h : ContMDiffWithinAt I 𝓘(ℝ, ℝ) n
     (fun z ↦ σ.val z ![e.symm z u, e.symm z w]) e.baseSet y).congr heq (heq y hy)
 
-/-- Over the base set of the trivialization, the kernel of `σ_y` corresponds to the kernel of its
-coordinate operator. -/
+/-- Over the base set of the trivialization, the kernel of $`\sigma_y` corresponds to the kernel of
+its coordinate operator. -/
 private theorem ker_bilinFormAt_eq_comap (σ : SmoothForm I M ℝ 2) {x₀ y : M}
     (hy : y ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     LinearMap.ker (σ.bilinFormAt y) = (trivBilin σ x₀ y).ker.comap
@@ -144,9 +149,10 @@ private theorem ker_bilinFormAt_eq_comap (σ : SmoothForm I M ℝ 2) {x₀ y : M
 
 end Coordinates
 
-/-- **The kernels of a two-form of constant rank form a smooth distribution.** If the kernels
-`ker σ_x` of a smooth two-form `σ` all have dimension `k`, then `x ↦ ker σ_x` is a `C^n`
-distribution of rank `k`, for every `n ≤ ∞` such that `M` is `C^(n + 1)`. -/
+/-- *The kernels of a two-form of constant rank form a smooth distribution.* If the kernels
+$`\ker \sigma_x` of a smooth two-form {lean}`σ` all have dimension {lean}`k`, then
+$`x \mapsto \ker \sigma_x` is a $`C^n` distribution of rank {lean}`k`, for every $`n \le \infty`
+such that {lean}`M` is $`C^{n + 1}`. -/
 theorem isContMDiffDistribution_ker_bilinFormAt [FiniteDimensional ℝ E] {n : ℕ∞ω}
     [ENat.LEInfty n] [IsManifold I (n + 1) M] (σ : SmoothForm I M ℝ 2) {k : ℕ}
     (hk : ∀ x, finrank ℝ (LinearMap.ker (σ.bilinFormAt x)) = k) :
@@ -180,10 +186,10 @@ theorem isContMDiffDistribution_ker_bilinFormAt [FiniteDimensional ℝ E] {n : �
       ← (hvker y hy).2, Submodule.map_span, ← range_comp]
     simp [e, Function.comp_def]
 
-/-- **The kernels of a closed two-form form an involutive distribution.** If `σ` is closed and
-`V`, `W` are vector fields differentiable and tangent to the kernels of `σ` on an open set, then
-their Lie bracket is tangent to the kernels on that set. No constant-rank hypothesis is
-needed. -/
+/-- *The kernels of a closed two-form form an involutive distribution.* If {lean}`σ` is closed and
+{lean}`V`, {lean}`W` are vector fields differentiable and tangent to the kernels of {lean}`σ` on an
+open set, then their Lie bracket is tangent to the kernels on that set. No constant-rank hypothesis
+is needed. -/
 theorem isInvolutiveDistribution_ker_bilinFormAt [IsManifold I 2 M] (σ : SmoothForm I M ℝ 2)
     (hσ : σ.IsClosed) : IsInvolutiveDistribution I fun x ↦ LinearMap.ker (σ.bilinFormAt x) := by
   have : IsManifold I (1 + 1) M := IsManifold.of_le (n := 2) one_add_one_eq_two.le
@@ -219,9 +225,9 @@ theorem isInvolutiveDistribution_ker_bilinFormAt [IsManifold I 2 M] (σ : Smooth
     hzero fun y hy ↦ hker hVD hy _, hker' hWD hx, hker' hVD hx, hZx] at hd
   simpa [bilinFormAt_apply, SmoothBundleForm.eval₂_apply, sub_eq_zero, eq_comm] using hd
 
-/-- The **characteristic foliation** of a presymplectic form: for a closed two-form `σ` whose
-kernels all have dimension `k`, the `C^n` foliation of rank `k` whose tangent distribution is
-`x ↦ ker σ_x` (requires `1 ≤ n`). -/
+/-- The *characteristic foliation* of a presymplectic form: for a closed two-form {lean}`σ` whose
+kernels all have dimension {lean}`k`, the $`C^n` foliation of rank {lean}`k` whose tangent
+distribution is $`x \mapsto \ker \sigma_x` (requires $`1 \le n`). -/
 def characteristicFoliation [FiniteDimensional ℝ E] {n : ℕ∞ω} [ENat.LEInfty n]
     [IsManifold I (n + 1) M] (σ : SmoothForm I M ℝ 2) (hσ : σ.IsClosed) {k : ℕ}
     (hk : ∀ x, finrank ℝ (LinearMap.ker (σ.bilinFormAt x)) = k) (hn : 1 ≤ n) :

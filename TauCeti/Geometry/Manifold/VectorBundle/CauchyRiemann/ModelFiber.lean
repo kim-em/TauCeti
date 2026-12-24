@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.ModelFiber
 
+set_option doc.verso true
+
 /-!
 # Changing the coefficient model of a real Cauchy–Riemann operator
 

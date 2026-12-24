@@ -8,30 +8,34 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Endomorphism
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trace
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating traces of vector-valued bilinear tensors
 
-Metric compatibility allows both metric contraction and endomorphism trace to commute with
-the induced connection. For a vector-valued bilinear tensor `C`, the metric trace `tr_g C` is a
-vector field whose divergence is the corresponding double contraction of `∇C`, and when the
-endomorphism trace `u ↦ tr (C(u, ·))` is a differential `df`, the double contraction of `∇C` against
-it is the Laplacian of `f`. Together they evaluate the Palatini double contraction of `C`. When `C`
-is the variation of a connection which is torsion-free at the point, this is the metric trace of the
-first variation of the Ricci tensor; torsion of the base connection contributes a further term.
+Metric compatibility allows both metric contraction and endomorphism trace to commute with the
+induced connection. For a vector-valued bilinear tensor $`C`, the metric trace $`tr_g C` is a vector
+field whose divergence is the corresponding double contraction of $`\nabla C`, and when the
+endomorphism trace $`u \mapsto tr (C(u, \cdot))` is a differential $`df`, the double contraction of
+$`\nabla C` against it is the Laplacian of $`f`. Together they evaluate the Palatini double
+contraction of $`C`. When $`C` is the variation of a connection which is torsion-free at the point,
+this is the metric trace of the first variation of the Ricci tensor; torsion of the base connection
+contributes a further term.
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.sum_inner_hom_hom_eq_divergence_metricTrace`: the
-  divergence of `tr_g C` as a double contraction of `∇C`.
-* `CovariantDerivative.trace_hom_eq_hessian`: the differentiated endomorphism trace of `C` is the
-  Hessian of `f` when its endomorphism trace is `df`.
-* `CovariantDerivative.IsMetricCompatible.sum_palatini_eq_divergence_sub_laplaceBeltrami`: the
-  Palatini double contraction of `C` is `div (tr_g C) - Δ f`.
+* {forward}`CovariantDerivative.IsMetricCompatible.sum_inner_hom_hom_eq_divergence_metricTrace`: the
+  divergence of $`tr_g C` as a double contraction of $`\nabla C`.
+* {forward}`CovariantDerivative.trace_hom_eq_hessian`: the differentiated endomorphism trace of $`C`
+  is the Hessian of $`f` when its endomorphism trace is $`df`.
+* {forward}`CovariantDerivative.IsMetricCompatible.sum_palatini_eq_divergence_sub_laplaceBeltrami`:
+  the Palatini double contraction of $`C` is $`\operatorname{div}(tr_g C) - \Delta(f)`.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325, CUP (2006), §2.3.
+* P. Topping, _Lectures on the Ricci Flow_, LMS Lecture Note Series 325, CUP (2006), §2.3.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/
@@ -54,10 +58,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {C : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x}
   {x : M}
 
-/-- The divergence of the metric trace `tr_g C` of a differentiable vector-valued bilinear tensor
-`C` is the double contraction `∑ᵢ ⟪eᵢ, tr_g (∇_{eᵢ} C)⟫`: the metric trace commutes with the metric
-connection. Agreement with the Levi-Civita connection is only required on differentiable fields
-at the point. -/
+/-- The divergence of the metric trace $`tr_g C` of a differentiable vector-valued bilinear tensor
+{lean}`C` is the double contraction
+$`\sum_i \langle e_i, \operatorname{tr}_g(\nabla_{e_i} C)\rangle`: the metric trace commutes with
+the metric connection. Agreement with the Levi-Civita connection is only required on differentiable
+fields at the point. -/
 theorem IsMetricCompatible.sum_inner_hom_hom_eq_divergence_metricTrace
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (hLC : ∀ ⦃U : Π y : M, TangentSpace I y⦄, MDiffAt (T% U) x →
@@ -76,8 +81,8 @@ theorem IsMetricCompatible.sum_inner_hom_hom_eq_divergence_metricTrace
     inner_sum]
   simp only [ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply]
 
-/-- If the endomorphism trace of a bilinear tensor is the differential of `f` near `x`,
-its differentiated endomorphism trace is the Hessian of `f`. Agreement with the
+/-- If the endomorphism trace of a bilinear tensor is the differential of {lean}`f` near {lean}`x`,
+its differentiated endomorphism trace is the Hessian of {lean}`f`. Agreement with the
 Levi-Civita connection is only required on differentiable fields at the point. -/
 theorem trace_hom_eq_hessian
     (hLC : ∀ ⦃U : Π y : M, TangentSpace I y⦄, MDiffAt (T% U) x →
@@ -108,11 +113,11 @@ theorem trace_hom_eq_hessian
   simp only [U, extend_apply_self] at h hh
   linarith
 
-/-- **The contracted Palatini expression.** Let `C` be a differentiable vector-valued bilinear
-tensor whose endomorphism trace `u ↦ tr (C(u, ·))` is the differential of `f` near `x`. Its Palatini
-double contraction is the divergence of its metric trace `tr_g C` minus the Laplace–Beltrami
-operator of `f`. The connection is assumed metric compatible and to agree with the Levi-Civita
-connection on differentiable fields at `x`. -/
+/-- *The contracted Palatini expression.* Let {lean}`C` be a differentiable vector-valued bilinear
+tensor whose endomorphism trace $`u \mapsto tr (C(u, \cdot))` is the differential of {lean}`f` near
+{lean}`x`. Its Palatini double contraction is the divergence of its metric trace $`tr_g C` minus the
+Laplace–Beltrami operator of {lean}`f`. The connection is assumed metric compatible and to agree
+with the Levi-Civita connection on differentiable fields at {lean}`x`. -/
 theorem IsMetricCompatible.sum_palatini_eq_divergence_sub_laplaceBeltrami
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (hLC : ∀ ⦃U : Π y : M, TangentSpace I y⦄, MDiffAt (T% U) x →

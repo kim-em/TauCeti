@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Coordinat
 public import TauCeti.Topology.VectorBundle.SphereBundle.RadialCover
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # The crossing cover of a tubular neighbourhood
 
@@ -18,7 +20,7 @@ the unit normal bundle times the real line. Its sheets choose a unit normal and 
 normal vector as a signed multiple of that unit normal. The two sheets exchange under simultaneous
 reversal of the unit vector and signed coordinate. The tubular identification uses the normal
 exponential construction of the Riemannian tubular neighbourhood theorem (Hirsch,
-*Differential Topology*, Chapter 4, Theorem 6.3).
+_Differential Topology_, Chapter 4, Theorem 6.3).
 -/
 
 public noncomputable section
@@ -42,11 +44,12 @@ variable {E H G N : Type*} {V : Type v} {M : Type u}
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ V (fun y : N ↦ TangentSpace J y)]
 
-/-- A predicate on a homeomorphism `Ψ` from the total space of a real line bundle onto an open set
-`U` and a map `g` from the base. It says that `Ψ ∘ sphereBundleRadialMap` is a two-sheeted
-covering of `U`, that its zero slice maps by `g ∘ proj`, that it is invariant under simultaneous
-negation of the unit vector and the real coordinate, and that a point lies in `range g` exactly
-when its signed coordinate is zero. -/
+/-- A predicate on a homeomorphism {lean}`Ψ` from the total space of a real line bundle onto an open
+set {lean}`U` and a map {lean}`g` from the base. It says that $`\Psi` composed with
+{name}`sphereBundleRadialMap` is a two-sheeted covering of {lean}`U`, that its zero slice maps by
+{lean}`g ∘ (TotalSpace.proj : TotalSpace ℝ W → B)`, that it is invariant under simultaneous negation
+of the unit vector and the real coordinate, and that a point lies in {lean}`range g` exactly when
+its signed coordinate is zero. -/
 structure IsCrossingTube {B : Type u} [TopologicalSpace B]
     (W : B → Type v) [TopologicalSpace (TotalSpace ℝ W)]
     [∀ b, NormedAddCommGroup (W b)] [∀ b, InnerProductSpace ℝ (W b)]
@@ -95,9 +98,10 @@ private theorem crossingTube_properties {B : Type u} [TopologicalSpace B]
       rw [sphereBundleRadialMap_zero, hΨ]
       exact mem_range_self _
 
-/-- For a codimension-one smooth embedding `f` and any open set `O` containing `range f`, there
-is an open set `U ⊆ O` containing `range f` and a smooth diffeomorphism `Φ` from the total space
-of the normal bundle onto `U` that makes `U` a crossing tube for `f` (`IsCrossingTube`). -/
+/-- For a codimension-one smooth embedding {lean}`f` and any open set {lean}`O` containing
+{lean}`range f`, there is an open set $`U \subseteq O` containing {lean}`range f` and a smooth
+diffeomorphism $`\Phi` from the total space of the normal bundle onto $`U` that makes $`U` a
+crossing tube for {lean}`f` ({name}`IsCrossingTube`). -/
 theorem exists_crossingTube
     (f : SmoothEmbedding I J ∞ M N)
     (hdim : Module.finrank ℝ V = Module.finrank ℝ E + 1)

@@ -12,63 +12,69 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature of the covariant derivative induced on an associated bundle
 
-Let `P → B` be a smooth principal `G`-bundle with a connection form `A`, a one-form on the total
-space with values in the Lie algebra `𝔤`, and let `G` act smoothly and linearly on a
-finite-dimensional real normed space `F`. The connection induces a covariant derivative `∇` on the
-associated vector bundle `V = P ×_G F` (`TauCeti.AssociatedBundle.covariantDerivative`). This file
-shows that its curvature operator
+Let $`P \to B` be a smooth principal $`G`-bundle with a connection form $`A`, a one-form on the
+total space with values in the Lie algebra $`\mathfrak{g}`, and let $`G` act smoothly and linearly
+on a finite-dimensional real normed space $`F`. The connection induces a covariant derivative
+$`\nabla` on the associated vector bundle $`V = P \times_G F`
+({name}`TauCeti.AssociatedBundle.covariantDerivative`). This file shows that its curvature operator
 
-`R(X, Y) σ = ∇_X ∇_Y σ - ∇_Y ∇_X σ - ∇_[X, Y] σ`
+$`R(X, Y) \sigma = \nabla_X \nabla_Y \sigma - \nabla_Y \nabla_X \sigma - \nabla_{[X, Y]} \sigma`
 
-(`CovariantDerivative.curvatureOperator`) is the curvature `F_A = dA + ½ [A ∧ A]` of the principal
-connection (`TauCeti.gaugeCurvature`) acting through the infinitesimal action `ξ ↦ ξ_F`
-(`TauCeti.fundamentalLinearMap`): if `σ = [s, u]` near `x` for a local section `s` of `P` and a map
-`u : B → F`, both `C²` at `x`, then
+({name}`CovariantDerivative.curvatureOperator`) is the curvature
+$`F_A = dA + \tfrac{1}{2} [A \wedge A]` of the principal connection ({name}`TauCeti.gaugeCurvature`)
+acting through the infinitesimal action $`\xi \mapsto \xi_F` ({name}`TauCeti.fundamentalLinearMap`):
+if $`\sigma = [s, u]` near $`x` for a local section $`s` of $`P` and a map $`u : B \to F`, both
+$`C^2` at $`x`, then
 
-`R(X, Y) σ x = [s x, (s^* F_A)(X x, Y x)_F (u x)]`
+$`R(X, Y) \sigma(x) = [s(x), (s^* F_A)(X(x), Y(x))_F (u(x))]`
 
-(`TauCeti.AssociatedBundle.curvatureOperator_covariantDerivative_of_eventuallyEq_mk`). This is the
-identity `R^∇ = ρ_*(F_A)`, read along a local section of `P`.
+({forward}`TauCeti.AssociatedBundle.curvatureOperator_covariantDerivative_of_eventuallyEq_mk`). This
+is the identity $`R^\nabla = \rho_*(F_A)`, read along a local section of $`P`.
 
-**The local computation.** Write `a = s^* A` for the local potential along `s` and `ρ(ξ) = ξ_F`.
-Along `s` the induced connection is `d + ρ(a)`
-(`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`), so near `x` the section
-`∇_Y σ` is `[s, du(Y) + ρ(a(Y)) u]`, and differentiating once more,
+*The local computation.* Write $`a = s^* A` for the local potential along $`s` and
+$`\rho(\xi) = \xi_F`. Along $`s` the induced connection is $`d + \rho(a)`
+({name}`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`), so near $`x` the
+section $`\nabla_Y \sigma` is $`[s, du(Y) + \rho(a(Y)) u]`, and differentiating once more,
 
-`∇_X ∇_Y σ = [s, X(du(Y)) + ρ(X(a(Y))) u + ρ(a(Y)) du(X) + ρ(a(X)) (du(Y) + ρ(a(Y)) u)]`.
+$`\nabla_X \nabla_Y \sigma = [s, X(\operatorname{du}(Y)) + \rho(X(a(Y))) u + \rho(a(Y)) \operatorname{du}(X) + \rho(a(X)) (\operatorname{du}(Y) + \rho(a(Y)) u)]`.
 
-In `R(X, Y) σ` the mixed terms `ρ(a(Y)) du(X)` and `ρ(a(X)) du(Y)` cancel, and the rest collects
-into three groups:
+In $`R(X, Y) \sigma` the mixed terms $`\rho(a(Y)) du(X)` and $`\rho(a(X)) du(Y)` cancel, and the
+rest collects into three groups:
 
-* `X(du(Y)) - Y(du(X)) - du([X, Y]) = 0`, the bracket of directional derivatives of a `C²` map
-  (`TauCeti.mvfderiv_mlieBracket`);
-* `X(a(Y)) - Y(a(X)) - a([X, Y]) = da(X, Y)`, the invariant formula for the exterior derivative of a
-  one-form (`TauCeti.mextDeriv_apply_one`);
-* `ρ(a(X)) ρ(a(Y)) - ρ(a(Y)) ρ(a(X)) = ρ(⁅a(X), a(Y)⁆)`, because the infinitesimal action is a Lie
-  algebra homomorphism (`TauCeti.fundamentalLinearMap_lie`).
+* $`X(\operatorname{du}(Y)) - Y(\operatorname{du}(X)) - \operatorname{du}([X, Y]) = 0`, the bracket
+  of directional derivatives of a $`C^2` map
+  ({name (scope := "TauCeti.Geometry.Manifold.VectorField.LieBracket")}`TauCeti.mvfderiv_mlieBracket`);
+* $`X(a(Y)) - Y(a(X)) - a([X, Y]) = \operatorname{da}(X, Y)`, the invariant formula for the exterior
+  derivative of a one-form ({name}`TauCeti.mextDeriv_apply_one`);
+* $`\rho(a(X)) \rho(a(Y)) - \rho(a(Y)) \rho(a(X)) = \rho([a(X), a(Y)])`, because the infinitesimal
+  action is a Lie algebra homomorphism ({name}`TauCeti.fundamentalLinearMap_lie`).
 
-Since pullback commutes with the exterior derivative (`TauCeti.mpullback_mextDeriv_at`), the sum
-`da(X, Y) + ⁅a(X), a(Y)⁆` is `(s^* F_A)(X, Y)` (`TauCeti.gaugeCurvature_val`).
+Since pullback commutes with the exterior derivative ({name}`TauCeti.mpullback_mextDeriv_at`), the
+sum $`\operatorname{da}(X, Y) + [a(X), a(Y)]` is $`(s^* F_A)(X, Y)`
+({name}`TauCeti.gaugeCurvature_val`).
 
-The curvature `F_A` is defined with a continuous bilinear map `β` in place of the bracket of `𝔤`;
-the theorem asks that `β` be the Lie bracket of `GroupLieAlgebra IG G`, and that the action of `G`
-on `F` be `C²`, so that its infinitesimal action preserves brackets.
+The curvature $`F_A` is defined with a continuous bilinear map $`\beta` in place of the bracket of
+$`\mathfrak{g}`; the theorem asks that $`\beta` be the Lie bracket of $`\mathfrak{g}`, and
+that the action of $`G` on $`F` be $`C^2`, so that its infinitesimal action preserves brackets.
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.curvatureOperator_covariantDerivative_of_eventuallyEq_mk`: the curvature
-  of the induced covariant derivative is the curvature of the connection form acting through the
-  infinitesimal action, along every `C²` local section of `P`.
+* {forward}`TauCeti.AssociatedBundle.curvatureOperator_covariantDerivative_of_eventuallyEq_mk`: the
+  curvature of the induced covariant derivative is the curvature of the connection form acting
+  through the infinitesimal action, along every $`C^2` local section of $`P`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §5 (covariant differentiation on associated vector bundles).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §11.13 and Theorem 11.15 (the curvature of induced connections).
 -/
 
@@ -81,11 +87,14 @@ open scoped ContDiff Manifold Topology
 
 namespace TauCeti.AssociatedBundle
 
-/-- The algebra behind the curvature of an induced connection: with `p = a(X)`, `q = a(Y)`,
-`r = a([X, Y])`, `dqX = X(a(Y))`, `dpY = Y(a(X))` and `ρ` a representation of the bracket `β`, the
-terms of `∇_X ∇_Y σ - ∇_Y ∇_X σ - ∇_[X, Y] σ` along a local section collect into
-`ρ(X(a(Y)) - Y(a(X)) - a([X, Y]) + β(a(X), a(Y)))`, once the directional derivatives of the
-coordinate satisfy `du([X, Y]) = X(du(Y)) - Y(du(X))`. -/
+/-- The algebra behind the curvature of an induced connection: with $`p = a(X)`, $`q = a(Y)`,
+$`r = a([X, Y])`, $`dqX = X(a(Y))`, $`dpY = Y(a(X))` and {lean}`ρ` a representation of the bracket
+{lean}`β`, the terms of
+$`\nabla_X \nabla_Y \sigma - \nabla_Y \nabla_X \sigma - \nabla_{[X, Y]} \sigma` along a local
+section collect into $`\rho(X(a(Y)) - Y(a(X)) - a([X, Y]) + \beta(a(X), a(Y)))`, once the
+directional derivatives of the coordinate satisfy
+$`\operatorname{du}([X, Y]) = X(\operatorname{du}(Y)) - Y(\operatorname{du}(X))`.
+-/
 private theorem curvature_algebra {L W : Type*} [AddCommGroup L] [Module ℝ L]
     [AddCommGroup W] [Module ℝ W] (ρ : L →ₗ[ℝ] W →ₗ[ℝ] W) (β : L → L → L)
     (hρβ : ∀ p q v, ρ (β p q) v = ρ p (ρ q v) - ρ q (ρ p v))
@@ -110,8 +119,9 @@ variable {B G F : Type*}
   [DistribMulAction G F] [SMulCommClass G ℝ F] [ContinuousSMul G F]
   [ContMDiffSMul IG 𝓘(ℝ, F) 1 G F]
 
-/-- Along a local section `s` of `P` with `σ = [s, u]` near `x`, both `C²` at `x`, the induced
-covariant derivative is `d + ρ(s^* A)` at every point near `x`. -/
+/-- Along a local section {lean}`s` of {lean}`P` with $`\sigma = [s, u]` near {lean}`x`, both $`C^2`
+at {lean}`x`, the induced covariant derivative is $`d + \rho(s^* A)` at every point near {lean}`x`.
+-/
 private theorem eventually_covariantDerivative_apply_eq_mk
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
     (hA : PrincipalBundle.IsConnectionForm A) {s : ∀ y, P y} {u : B → F}
@@ -131,8 +141,8 @@ private theorem eventually_covariantDerivative_apply_eq_mk
     ((huU'.contMDiffAt hy').mdifferentiableAt (by norm_num)) hσy v
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] in
-/-- The local potential `s^* A` along a section `s` of `P` which is `C²` at `x` is a `C¹` form at
-`x`, as a section of the bundle of one-forms. -/
+/-- The local potential $`s^* A` along a section {lean}`s` of {lean}`P` which is $`C^2` at {lean}`x`
+is a $`C^1` form at {lean}`x`, as a section of the bundle of one-forms. -/
 private theorem mdifferentiableAt_mpullback
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1) {s : ∀ y, P y} {x : B}
     (hs : ContMDiffAt IB (IB.prod IG) 2 (fun y ↦ ManifoldTotalSpace.homeomorph G P ⟨y, s y⟩) x) :
@@ -143,11 +153,11 @@ private theorem mdifferentiableAt_mpullback
   (((A.contMDiff _).of_le (m := 1) (by simp)).mpullback_form hs (by norm_num)).mdifferentiableAt
     (by norm_num)
 
-/-- **The second covariant derivative along a local section.** With `a = s^* A` and
-`ρ(ξ) = ξ_F`, the covariant derivative along `v` of `∇_Z σ = [s, du(Z) + ρ(a(Z)) u]` is the
-class of
+/-- *The second covariant derivative along a local section.* With $`a = s^* A` and
+$`\rho(\xi) = \xi_F`, the covariant derivative along {lean}`v` of
+$`\nabla_Z \sigma = [s, \operatorname{du}(Z) + \rho(a(Z)) u]` is the class of
 
-`v(du(Z)) + ρ(v(a(Z))) u + ρ(a(Z)) du(v) + ρ(a(v)) (du(Z) + ρ(a(Z)) u)`. -/
+$`v(du(Z)) + \rho(v(a(Z))) u + \rho(a(Z)) du(v) + \rho(a(v)) (du(Z) + \rho(a(Z)) u)`. -/
 private theorem covariantDerivative_covariantDerivative_apply_eq_mk
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
     (hA : PrincipalBundle.IsConnectionForm A) {s : ∀ y, P y} {u : B → F}
@@ -187,15 +197,17 @@ private theorem covariantDerivative_covariantDerivative_apply_eq_mk
     mvfderiv_fundamentalLinearMap_apply haZ hux v,
     Pi.add_apply]
 
-/-- **The curvature of an induced connection.** Let `A` be a connection form on `P`, with
-curvature `F_A = dA + ½ [A ∧ A]` computed with the Lie bracket `β` of `𝔤`, and let `G` act on `F`
-by a `C²` linear action. If a section `σ` of `P ×_G F` is `[s, u]` near `x`, for a local section `s`
-of `P` and a map `u : B → F`, both `C²` at `x`, then for vector fields `X` and `Y` differentiable at
-`x` the curvature of the induced covariant derivative is
+/-- *The curvature of an induced connection.* Let {lean}`A` be a connection form on {lean}`P`, with
+curvature $`F_A = dA + \tfrac{1}{2} [A \wedge A]` computed with the Lie bracket {lean}`β` of
+$`\mathfrak{g}`, and let {lean}`G` act on {lean}`F` by a $`C^2` linear action. If a section
+{lean}`σ` of $`P \times_G F` is $`[s, u]` near {lean}`x`, for a local section {lean}`s` of {lean}`P`
+and a map $`u : B \to F`, both $`C^2` at {lean}`x`, then for vector fields {lean}`X` and {lean}`Y`
+differentiable at {lean}`x` the curvature of the induced covariant derivative is
 
-`R(X, Y) σ x = [s x, (s^* F_A)(X x, Y x)_F (u x)]`,
+$`R(X, Y) \sigma(x) = [s(x), (s^* F_A)(X(x), Y(x))_F (u(x))]`,
 
-the infinitesimal action of the curvature of `A`, pulled back along `s`, on the coordinate `u x`. -/
+the infinitesimal action of the curvature of {lean}`A`, pulled back along {lean}`s`, on the
+coordinate {lean}`u x`. -/
 theorem curvatureOperator_covariantDerivative_of_eventuallyEq_mk [CompleteSpace EB]
     [CompleteSpace EG] [ContMDiffSMul IG 𝓘(ℝ, F) (minSmoothness ℝ 2) G F]
     (β : EG →L[ℝ] EG →L[ℝ] EG) (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)

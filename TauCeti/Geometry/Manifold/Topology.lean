@@ -10,16 +10,19 @@ public import TauCeti.Analysis.Convex.SimplyConnected
 public import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.Basic
 import TauCeti.AlgebraicTopology.UniversalCover.Countable
 import TauCeti.Geometry.Manifold.ExtChartAt.PartialHomeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local topology of real manifolds
 
-The convex model range makes charted spaces locally path-connected; nonempty preconnected
-charted spaces are therefore path-connected. Extended charts also provide convex-image open
-neighbourhood bases (`ModelWithCorners.isBasis_convex_image_extChartAt`) and simply connected
-neighbourhoods, so real manifolds are semilocally simply connected. In a second-countable
-charted space this implies countability of the fundamental group
-(`ModelWithCorners.countable_fundamentalGroup`).
+The convex model range makes charted spaces locally path-connected; nonempty preconnected charted
+spaces are therefore path-connected. Extended charts also provide convex-image open neighbourhood
+bases ({forward}`ModelWithCorners.isBasis_convex_image_extChartAt`) and simply connected
+neighbourhoods, so real manifolds are semilocally simply connected. In a second-countable charted
+space this implies countability of the fundamental group
+({forward}`ModelWithCorners.countable_fundamentalGroup`).
 -/
 
 public section
@@ -56,7 +59,7 @@ theorem pathConnectedSpace (I : ModelWithCorners 𝕜 E H) (M : Type*)
   let : ConnectedSpace M := ⟨inferInstance⟩
   exact PathConnectedSpace.of_locallyPathConnectedSpace
 
-/-- A charted space modelled on `H`, where `I : ModelWithCorners 𝕜 E H`, is semilocally
+/-- A charted space modelled on {lean}`H`, where {lean}`I : ModelWithCorners 𝕜 E H`, is semilocally
 simply connected. -/
 theorem semilocallySimplyConnectedSpace (I : ModelWithCorners 𝕜 E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] :
@@ -104,15 +107,15 @@ theorem semilocallySimplyConnectedSpace (I : ModelWithCorners 𝕜 E H) (M : Typ
     exact ⟨ce z, ⟨hzc', ce.left_inv hzsource⟩⟩
   exact ⟨d, hd_nhds, hd_sc⟩
 
-/-- The source `(extChartAt I x).source` of the extended chart at `x`, bundled as an open subset of
-`M`. -/
+/-- The source {lean}`(extChartAt I x).source` of the extended chart at {lean}`x`, bundled as an
+open subset of {lean}`M`. -/
 abbrev extChartAtOpens (I : ModelWithCorners 𝕜 E H) {M : Type*}
     [TopologicalSpace M] [ChartedSpace H M] (x : M) : TopologicalSpace.Opens M :=
   ⟨(extChartAt I x).source, isOpen_extChartAt_source x⟩
 
-/-- For any point `x` of a charted space `M` modelled on a model with corners `I`, the open subsets
-of `(extChartAt I x).source` whose image under `extChartAt I x` is convex over `ℝ` form a basis for
-the topology of `(extChartAt I x).source`. -/
+/-- For any point {lean}`x` of a charted space {lean}`M` modelled on a model with corners {lean}`I`,
+the open subsets of {lean}`(extChartAt I x).source` whose image under {lean}`extChartAt I x` is
+convex over $`\mathbb{R}` form a basis for the topology of {lean}`(extChartAt I x).source`. -/
 theorem isBasis_convex_image_extChartAt (I : ModelWithCorners 𝕜 E H) {M : Type*}
     [TopologicalSpace M] [ChartedSpace H M] (x : M) :
     TopologicalSpace.Opens.IsBasis

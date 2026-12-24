@@ -8,36 +8,42 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Coordinate.Change
 public import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongCurve.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The along-curve covariant derivative read in an arbitrary chart
 
-`CovariantDerivative.alongCurveWithin` differentiates a tangent field `V` along a curve `γ` by the
-moving-chart formula `v' + Γ (v, u')`, read in the chart centred at the current point `γ t`.  This
-file proves that the same formula computed in *any* chart around `γ t`, transported back to
-`TangentSpace I (γ t)`, returns the same tangent vector, for an arbitrary field along the curve.
-`AlongCurve/Pullback.lean` obtains this only for fields pulled back from an ambient vector field,
-where the value is identified with the ambient covariant derivative; the general statement needs
-the Christoffel transformation law instead.
+{name}`CovariantDerivative.alongCurveWithin` differentiates a tangent field $`V` along a curve
+$`\gamma` by the moving-chart formula $`v' + \Gamma (v, u')`, read in the chart centred at the
+current point $`\gamma t`. This file proves that the same formula computed in _any_ chart around
+$`\gamma t`, transported back to $`\operatorname{TangentSpace}(I, \gamma(t))`, returns the same
+tangent vector, for an arbitrary field along the curve.
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Pullback` obtains
+this only for fields pulled back from an ambient vector field, where the value is identified with
+the ambient covariant derivative; the general statement needs the Christoffel transformation law
+instead.
 
-Two chart readings of `V` differ by the tangent coordinate change `A z`
-(`TauCeti.Manifold.sectionCoord_coordChange`), so differentiating the reading in the chart at `x`
-produces the extra term `(d/dt) (A (γ t)) v`, while the Christoffel transformation law
-`TauCeti.Manifold.christoffelMap_coordChange` produces exactly its negative.
-The cancellation of these two inhomogeneous terms is the content of the main theorem, and is what
-allows a fixed chart to be used in place of the moving one.
+Two chart readings of $`V` differ by the tangent coordinate change $`A(z)`
+({name}`TauCeti.Manifold.sectionCoord_coordChange`), so differentiating the reading in the chart at
+$`x` produces the extra term $`\frac{d}{dt}\bigl(A(\gamma(t))\bigr)(v)`, while the Christoffel
+transformation law {name}`TauCeti.Manifold.christoffelMap_coordChange` produces exactly its
+negative. The cancellation of these two inhomogeneous terms is the content of the main theorem, and
+is what allows a fixed chart to be used in place of the moving one.
 
 ## Main results
 
-* `CovariantDerivative.symmL_alongCurveInChartWithin`: **chart independence** -- the coordinate
-  formula read in an arbitrary chart around `γ t` transports back to the moving-chart value.
-* `CovariantDerivative.alongCurveInChartWithin_coordChange`: the resulting transformation
-  law for the coordinate formula between two charts around `γ t`.
+* {forward}`CovariantDerivative.symmL_alongCurveInChartWithin`: *chart independence* -- the
+  coordinate formula read in an arbitrary chart around $`\gamma t` transports back to the
+  moving-chart value.
+* {forward}`CovariantDerivative.alongCurveInChartWithin_coordChange`: the resulting transformation
+  law for the coordinate formula between two charts around $`\gamma t`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhauser, 1992, Ch. 2, Proposition 2.2.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2018, Ch. 4.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhauser, 1992, Ch. 2, Proposition 2.2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2018, Ch. 4.
 -/
 
 public section
@@ -61,11 +67,11 @@ variable
 variable (cov : _root_.CovariantDerivative I E (fun y : M ↦ TangentSpace I y))
   (γ : 𝕜 → M) (V : Π t, TangentSpace I (γ t))
 
-/-- **Chart independence of the along-curve derivative.**  The coordinate formula computed in the
-chart at an arbitrary point `x` whose base set contains `γ t`, transported back to
-`TangentSpace I (γ t)`, is the moving-chart value `CovariantDerivative.alongCurveWithin`.  The
-field along the curve is arbitrary: only differentiability of its moving-chart reading is
-assumed. -/
+/-- *Chart independence of the along-curve derivative.* The coordinate formula computed in the chart
+at an arbitrary point {lean}`x` whose base set contains {lean}`γ t`, transported back to
+{lean}`TangentSpace I (γ t)`, is the moving-chart value
+{name}`CovariantDerivative.alongCurveWithin`. The field along the curve is arbitrary: only
+differentiability of its moving-chart reading is assumed. -/
 theorem symmL_alongCurveInChartWithin {x : M} {s : Set 𝕜} {t : 𝕜}
     (hx : γ t ∈ (trivializationAt E (TangentSpace I) x).baseSet)
     (hγ : MDifferentiableWithinAt 𝓘(𝕜, 𝕜) I γ s t)
@@ -117,8 +123,8 @@ theorem symmL_alongCurveInChartWithin {x : M} {s : Set 𝕜} {t : 𝕜}
   rw [alongCurveWithin_apply, symmL_trivializationAt_self, key, ← hread]
   exact (trivializationAt E (TangentSpace I) x).symmL_continuousLinearMapAt (R := 𝕜) hx _
 
-/-- **The transformation law for the along-curve coordinate formula.**  Between the trivializations
-at two points whose base sets contain `γ t`, the coordinate formula transforms by the tangent
+/-- *The transformation law for the along-curve coordinate formula.*  Between the trivializations
+at two points whose base sets contain {lean}`γ t`, the coordinate formula transforms by the tangent
 coordinate change. -/
 theorem alongCurveInChartWithin_coordChange {x y : M} {s : Set 𝕜} {t : 𝕜}
     (hx : γ t ∈ (trivializationAt E (TangentSpace I) x).baseSet)

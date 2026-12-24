@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Noncompact
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.WholeBundle.Basic
 public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 
+set_option doc.verso true
+
 /-!
 # Whole normal bundles over noncompact Euclidean submanifolds
 
@@ -18,11 +20,11 @@ fibre into that variable-radius tube, extending the bounded result to the whole 
 The construction is topological; a smooth vector-bundle structure and smoothness of the inverse
 remain separate parts of the tubular-neighbourhood theorem.
 
-The radial formulas are the variable-radius analogue of `normalBundleHomeomorphTube`.  They use
-no compactness and preserve the zero section, so the resulting whole-bundle embedding can be used
-by the `IsTubularNeighborhood` interface.
+The radial formulas are the variable-radius analogue of {name}`TauCeti.normalBundleHomeomorphTube`.
+They use no compactness and preserve the zero section, so the resulting whole-bundle embedding can
+be used by the {name}`TauCeti.IsTubularNeighborhood` interface.
 
-The construction follows Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 6.24.
+The construction follows Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 6.24.
 -/
 
 public section

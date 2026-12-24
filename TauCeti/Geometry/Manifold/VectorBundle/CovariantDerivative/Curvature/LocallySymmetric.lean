@@ -12,64 +12,71 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Polarization
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel curvature and local symmetry
 
-In this file a connection `∇` on the tangent bundle *has parallel curvature* when its curvature
-tensor is parallel, `∇R = 0`, where `∇R` is `CovariantDerivative.derivCurvatureTensor` taken with
-`∇` itself. No condition on the torsion is imposed. The classical notion of an affine locally
-symmetric connection is a torsion-free connection with parallel curvature (Kobayashi–Nomizu,
-Vol. II, Chapter XI). For the Levi-Civita connection, `∇R = 0` is equivalent to the Riemannian
-manifold being locally symmetric (Cartan's characterization); it is not the geodesic-symmetry
-definition itself.
+In this file a connection $`\nabla` on the tangent bundle _has parallel curvature_ when its
+curvature tensor is parallel, $`\nabla R = 0`, where $`\nabla R` is
+{name}`CovariantDerivative.derivCurvatureTensor` taken with $`\nabla` itself. No condition on the
+torsion is imposed. The classical notion of an affine locally symmetric connection is a torsion-free
+connection with parallel curvature (Kobayashi–Nomizu, Vol. II, Chapter XI). For the Levi-Civita
+connection, $`\nabla R = 0` is equivalent to the Riemannian manifold being locally symmetric
+(Cartan's characterization); it is not the geodesic-symmetry definition itself.
 
 Flat connections have parallel curvature. For a metric-compatible connection whose curvature has the
-pointwise constant-curvature form `R(w, u)v = κ(y) (⟨u, v⟩ w - ⟨w, v⟩ u)`, the covariant derivative
-of the curvature is `(∇_v R)(u, w)s = dκ(v) (⟨w, s⟩ u - ⟨u, s⟩ w)`. In particular a
+pointwise constant-curvature form
+$`R(w, u)v = \kappa(y) (\langle u, v\rangle w - \langle w, v\rangle u)`, the covariant derivative of
+the curvature is
+$`(\nabla_v R)(u, w)s = d\kappa(v) (\langle w, s\rangle u - \langle u, s\rangle w)`. In particular a
 metric-compatible torsion-free connection of constant sectional curvature, such as the Levi-Civita
 connection of a round sphere or of hyperbolic space, has parallel curvature, so it is locally
 symmetric.
 
-Conversely, when the curvature has the pointwise constant-curvature form above in dimension at
-least two, it is parallel at a point exactly when `dκ` vanishes there. Every metric on a surface
-has curvature of this form, with `κ` the Gaussian curvature `Scal / 2`. So a metric-compatible
-connection on a surface has parallel curvature exactly when its Gaussian curvature is
-locally constant, and on a connected surface exactly when it has constant sectional curvature. In
-dimension at least three Schur's theorem already makes `κ` locally constant, without assuming
+Conversely, when the curvature has the pointwise constant-curvature form above in dimension at least
+two, it is parallel at a point exactly when $`d\kappa` vanishes there. Every metric on a surface has
+curvature of this form, with $`\kappa` the Gaussian curvature $`\operatorname{Scal} / 2`. So a
+metric-compatible connection on a surface has parallel curvature exactly when its Gaussian curvature
+is locally constant, and on a connected surface exactly when it has constant sectional curvature. In
+dimension at least three Schur's theorem already makes $`\kappa` locally constant, without assuming
 parallel curvature.
 
 ## Main definitions and results
 
-* `CovariantDerivative.HasParallelCurvature`: the curvature tensor of a connection on the tangent
-  bundle is parallel.
-* `CovariantDerivative.hasParallelCurvature_iff_curvatureOperator`: parallel curvature as the
-  product rule `∇_X (R(Y, Z) W) = R(∇_X Y, Z) W + R(Y, ∇_X Z) W + R(Y, Z) (∇_X W)` on smooth
+* {forward}`CovariantDerivative.HasParallelCurvature`: the curvature tensor of a connection on the
+  tangent bundle is parallel.
+* {forward}`CovariantDerivative.hasParallelCurvature_iff_curvatureOperator`: parallel curvature as
+  the product rule
+  $`\nabla_X (R(Y, Z) W) = R(\nabla_X Y, Z) W + R(Y, \nabla_X Z) W + R(Y, Z) (\nabla_X W)` on smooth
   fields.
-* `CovariantDerivative.hasParallelCurvature_of_curvatureTensor_eq_zero`: flat connections have
-  parallel curvature.
-* `CovariantDerivative.IsMetricCompatible.derivCurvatureTensor_eq_mvfderiv_smul`: the covariant
-  derivative at `x` of a curvature tensor of pointwise constant-curvature form near `x`.
-* `CovariantDerivative.HasConstantSectionalCurvature.hasParallelCurvature`: constant sectional
-  curvature implies parallel curvature.
-* `CovariantDerivative.IsMetricCompatible.derivCurvatureTensor_eq_zero_iff_mfderiv_eq_zero`: a
-  curvature tensor of pointwise constant-curvature form is parallel at `x` exactly when `dκ`
-  vanishes at `x`.
-* `CovariantDerivative.hasParallelCurvature_iff_isLocallyConstant_scalarCurvature_of_finrank_eq_two`
-  (**locally symmetric surfaces**): a surface has parallel curvature exactly when its Gaussian
+* {forward}`CovariantDerivative.hasParallelCurvature_of_curvatureTensor_eq_zero`: flat connections
+  have parallel curvature.
+* {forward}`CovariantDerivative.IsMetricCompatible.derivCurvatureTensor_eq_mvfderiv_smul`: the
+  covariant derivative at $`x` of a curvature tensor of pointwise constant-curvature form near $`x`.
+* {forward}`CovariantDerivative.HasConstantSectionalCurvature.hasParallelCurvature`: constant
+  sectional curvature implies parallel curvature.
+* {forward}`CovariantDerivative.IsMetricCompatible.derivCurvatureTensor_eq_zero_iff_mfderiv_eq_zero`:
+  a curvature tensor of pointwise constant-curvature form is parallel at $`x` exactly when
+  $`d\kappa` vanishes at $`x`.
+* {forward}`CovariantDerivative.hasParallelCurvature_iff_isLocallyConstant_scalarCurvature_of_finrank_eq_two`
+  (*locally symmetric surfaces*): a surface has parallel curvature exactly when its Gaussian
   curvature is locally constant.
-* `CovariantDerivative.HasParallelCurvature.hasConstantSectionalCurvature_of_finrank_eq_two` and
-  `hasParallelCurvature_iff_exists_hasConstantSectionalCurvature_of_finrank_eq_two`, in the
-  namespace `CovariantDerivative`: a connected surface has parallel curvature exactly when it has
-  constant sectional curvature.
+* {forward}`CovariantDerivative.HasParallelCurvature.hasConstantSectionalCurvature_of_finrank_eq_two`
+  and
+  {forward (full := CovariantDerivative.hasParallelCurvature_iff_exists_hasConstantSectionalCurvature_of_finrank_eq_two)}`hasParallelCurvature_iff_exists_hasConstantSectionalCurvature_of_finrank_eq_two`,
+  in the namespace {name}`CovariantDerivative`: a connected surface has parallel curvature exactly
+  when it has constant sectional curvature.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 7
   (locally symmetric spaces, as manifolds with parallel curvature tensor).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience
   (1963), Chapter V, Section 2 (sectional curvature and spaces of constant curvature).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Interscience
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Interscience
   (1969), Chapter XI (affine locally symmetric spaces, as torsion-free connections with parallel
   curvature tensor).
 -/
@@ -93,8 +100,8 @@ section Affine
 variable (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
   [ContMDiffCovariantDerivative cov ∞]
 
-/-- A smooth connection on the tangent bundle **has parallel curvature** when the covariant
-derivative `∇R` of its curvature tensor, taken with the connection itself, vanishes at every
+/-- A smooth connection on the tangent bundle *has parallel curvature* when the covariant
+derivative $`\nabla R` of its curvature tensor, taken with the connection itself, vanishes at every
 point. The torsion is unrestricted; a torsion-free connection with parallel curvature is an affine
 locally symmetric connection. For the Levi-Civita connection the condition is equivalent to local
 symmetry of the Riemannian manifold. -/
@@ -108,7 +115,8 @@ theorem hasParallelCurvature_iff :
 
 /-- A connection on the tangent bundle has parallel curvature exactly when its curvature operator
 satisfies the product rule
-`∇_X (R(Y, Z) W) = R(∇_X Y, Z) W + R(Y, ∇_X Z) W + R(Y, Z) (∇_X W)` on smooth vector fields. -/
+$`\nabla_X (R(Y, Z) W) = R(\nabla_X Y, Z) W + R(Y, \nabla_X Z) W + R(Y, Z) (\nabla_X W)` on smooth
+vector fields. -/
 theorem hasParallelCurvature_iff_curvatureOperator :
     cov.HasParallelCurvature ↔
       ∀ ⦃X Y Z W : Π x : M, TangentSpace I x⦄, CMDiff ∞ (T% X) → CMDiff ∞ (T% Y) →
@@ -147,10 +155,11 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [ContMDiffCovariantDerivative cov ∞]
 
 omit [T2Space M] [ContMDiffCovariantDerivative cov ∞] in
-/-- For a metric-compatible connection, the tensor `(Y, Z, σ) ↦ ⟨Z, σ⟩ Y - ⟨Y, σ⟩ Z` is parallel:
-at a point `x` where `Y`, `Z`, `σ` are differentiable, the covariant derivative of
-`⟨Z, σ⟩ Y - ⟨Y, σ⟩ Z` along `X` is the sum of the three expressions obtained by differentiating
-one of `Y`, `Z`, `σ` at a time. -/
+/-- For a metric-compatible connection, the tensor
+$`(Y, Z, \sigma) \mapsto \langle Z, \sigma\rangle Y - \langle Y, \sigma\rangle Z` is parallel: at a
+point {lean}`x` where {lean}`Y`, {lean}`Z`, {lean}`σ` are differentiable, the covariant derivative
+of $`\langle Z, \sigma\rangle Y - \langle Y, \sigma\rangle Z` along {lean}`X` is the sum of the
+three expressions obtained by differentiating one of {lean}`Y`, {lean}`Z`, {lean}`σ` at a time. -/
 private theorem IsMetricCompatible.covariantDerivative_inner_smul_sub_inner_smul
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (X : Π x : M, TangentSpace I x) {Y Z σ : Π x : M, TangentSpace I x} {x : M}
@@ -176,10 +185,10 @@ private theorem IsMetricCompatible.covariantDerivative_inner_smul_sub_inner_smul
     hd hZ hσ, hd hY hσ]
   module
 
-/-- Let the curvature tensor of a metric-compatible connection have the pointwise
-constant-curvature form `R(w, u)v = κ(y) (⟨u, v⟩ w - ⟨w, v⟩ u)` near `x`. If `κ` is
-differentiable at `x`, the covariant derivative of the curvature is
-`(∇_v R)(u, w)s = dκ(v) (⟨w, s⟩ u - ⟨u, s⟩ w)`. -/
+/-- Let the curvature tensor of a metric-compatible connection have the pointwise constant-curvature
+form $`R(w, u)v = \kappa(y) (\langle u, v\rangle w - \langle w, v\rangle u)` near {lean}`x`. If
+{lean}`κ` is differentiable at {lean}`x`, the covariant derivative of the curvature is
+$`(\nabla_v R)(u, w)s = d\kappa(v) (\langle w, s\rangle u - \langle u, s\rangle w)`. -/
 theorem IsMetricCompatible.derivCurvatureTensor_eq_mvfderiv_smul
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {κ : M → ℝ} {x : M} (hκ : ∀ᶠ y in 𝓝 x, ∀ (w u v : TangentSpace I y),
@@ -227,9 +236,10 @@ theorem HasConstantSectionalCurvature.hasParallelCurvature
     mdifferentiableAt_const]
   simp [mvfderiv_const]
 
-/-- Let the curvature tensor of a metric-compatible connection have the pointwise
-constant-curvature form `R(w, u)v = κ(y) (⟨u, v⟩ w - ⟨w, v⟩ u)` at every point `y` near `x`, in
-dimension at least two. Then the curvature is parallel at `x` exactly when `dκ` vanishes at `x`. -/
+/-- Let the curvature tensor of a metric-compatible connection have the pointwise constant-curvature
+form $`R(w, u)v = \kappa(y) (\langle u, v\rangle w - \langle w, v\rangle u)` at every point $`y`
+near {lean}`x`, in dimension at least two. Then the curvature is parallel at {lean}`x` exactly when
+$`d\kappa` vanishes at {lean}`x`. -/
 theorem IsMetricCompatible.derivCurvatureTensor_eq_zero_iff_mfderiv_eq_zero
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (hdim : 2 ≤ Module.finrank ℝ E) {κ : M → ℝ} {x : M}
@@ -265,7 +275,7 @@ variable (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ Tang
   (hE : Module.finrank ℝ E = 2)
 include hcov hE
 
-/-- **Locally symmetric surfaces.** A metric-compatible connection on the tangent bundle of a
+/-- *Locally symmetric surfaces.* A metric-compatible connection on the tangent bundle of a
 surface has parallel curvature exactly when its scalar curvature, twice the Gaussian curvature, is
 locally constant. -/
 theorem hasParallelCurvature_iff_isLocallyConstant_scalarCurvature_of_finrank_eq_two :
@@ -292,9 +302,9 @@ theorem hasParallelCurvature_iff_isLocallyConstant_scalarCurvature_of_finrank_eq
   rw [Filter.EventuallyEq.mfderiv_eq ((IsLocallyConstant.iff_eventually_eq _).1 h x)]
   exact mfderiv_const
 
-/-- **Locally symmetric surfaces have constant curvature.** A metric-compatible
-connection with parallel curvature on the tangent bundle of a preconnected surface has constant
-sectional curvature, namely the Gaussian curvature `Scal(x₀) / 2` at any point `x₀`. -/
+/-- *Locally symmetric surfaces have constant curvature.* A metric-compatible connection with
+parallel curvature on the tangent bundle of a preconnected surface has constant sectional curvature,
+namely the Gaussian curvature $`\operatorname{Scal}(x_0) / 2` at any point {lean}`x₀`. -/
 theorem HasParallelCurvature.hasConstantSectionalCurvature_of_finrank_eq_two
     [PreconnectedSpace M] (h : cov.HasParallelCurvature) (x₀ : M) :
     cov.HasConstantSectionalCurvature hcov (cov.scalarCurvature x₀ / 2) := by

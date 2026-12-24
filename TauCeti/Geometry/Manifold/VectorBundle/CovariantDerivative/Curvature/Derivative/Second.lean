@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Deri
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.SecondCovariantDerivative
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative.Hom
 
+set_option doc.verso true
+
 /-!
 # Second covariant derivatives of bundle curvature
 
@@ -23,7 +25,7 @@ curvature derivative persist under further differentiation.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, Cambridge University Press (2006), Section 2.4,
+* P. Topping, _Lectures on the Ricci Flow_, Cambridge University Press (2006), Section 2.4,
   Proposition 2.4.1.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
@@ -61,7 +63,7 @@ def secondCovariantDerivativeCurvatureTensor (x : M) :
     covT cov.curvatureTensorCLM x
 
 /-- The second covariant derivative of curvature unfolds to the second covariant derivative
-of `curvatureTensorCLM` for the connection induced on the iterated Hom bundle. -/
+of {name}`curvatureTensorCLM` for the connection induced on the iterated Hom bundle. -/
 theorem secondCovariantDerivativeCurvatureTensor_def (x : M)
     (a b u v : TangentSpace I x) (w : V x) :
     cov.secondCovariantDerivativeCurvatureTensor covT x a b u v w =
@@ -126,7 +128,7 @@ theorem secondCovariantDerivativeCurvatureTensor_apply
   abel
 
 /-- Differentiating the second Bianchi identity keeps the cyclic sum zero with the
-outer derivative direction fixed, where the tangent connection is torsion-free near `x`. -/
+outer derivative direction fixed, where the tangent connection is torsion-free near {lean}`x`. -/
 theorem secondCovariantDerivativeCurvatureTensor_cyclic_eq_zero
     (x : M) (ht : ∀ᶠ y in 𝓝 x, covT.torsion y = 0) (a b u v : TangentSpace I x) (w : V x) :
     cov.secondCovariantDerivativeCurvatureTensor covT x a b u v w +

@@ -9,43 +9,49 @@ public import TauCeti.Analysis.InnerProductSpace.AlgebraicCurvature.Decompositio
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schouten tensor of a smooth connection
 
-On a Riemannian manifold of dimension `n`, the Schouten tensor is the bilinear form
+On a Riemannian manifold of dimension $`n`, the Schouten tensor is the bilinear form
 
-`P = (Ric - Scal g / (2 (n - 1))) / (n - 2)`.
+$`P = \frac{1}{n - 2}\left(\operatorname{Ric} - \frac{\operatorname{Scal}}{2(n - 1)} g\right)`.
 
-It is the trace-adjusted Ricci tensor for which `Ric = (n - 2) P + (tr_g P) g`, and it is the
-part of the curvature that the Weyl tensor leaves out: `Rm = W + P ⊙ g`. Under a conformal change
-of metric it transforms by the Hessian of the conformal factor, which is why it governs conformal
+It is the trace-adjusted Ricci tensor for which
+$`\operatorname{Ric} = (n - 2) P + (\operatorname{tr}_g P) g`, and it is the part of the curvature
+that the Weyl tensor leaves out: $`\operatorname{Rm} = W + P \odot g`. Under a conformal change of
+metric it transforms by the Hessian of the conformal factor, which is why it governs conformal
 geometry and the Yamabe problem.
 
-As for `CovariantDerivative.ricciTensor` and `CovariantDerivative.scalarCurvature`, the definition
-is made for any smooth connection on a Riemannian tangent bundle; symmetry of `P` needs a
-metric-compatible torsion-free connection. The formulas involving `n - 2` assume `n ≠ 2`, the
-dimensions in which the Schouten tensor is defined; in dimension `2` the definition divides by
-zero and returns `0`.
+As for {name}`CovariantDerivative.ricciTensor` and {name}`CovariantDerivative.scalarCurvature`, the
+definition is made for any smooth connection on a Riemannian tangent bundle; symmetry of $`P` needs
+a metric-compatible torsion-free connection. The formulas involving $`n - 2` assume $`n \ne 2`, the
+dimensions in which the Schouten tensor is defined; in dimension $`2` the definition divides by zero
+and returns $`0`.
 
 ## Main declarations
 
-* `CovariantDerivative.schoutenTensor`: the Schouten tensor.
-* `CovariantDerivative.schouten_curvatureFourTensor`: algebraic Schouten form of
-  `curvatureFourTensor`.
-* `CovariantDerivative.metricTrace_schoutenTensor`: `tr_g P = Scal / (2 (n - 1))`.
-* `CovariantDerivative.ricciTensor_eq_smul_schoutenTensor_add`: `Ric = (n - 2) P + (tr_g P) g`.
-* `CovariantDerivative.schoutenTensor_eq_of_curvatureTensor_eq_smul_inner_sub`: constant
-  curvature `κ` gives `P = (κ / 2) g`.
-* `CovariantDerivative.schoutenTensor_eq_zero_of_curvatureTensor_eq_zero`: zero curvature gives
-  `P = 0`.
-* `CovariantDerivative.mdifferentiableAt_schoutenTensor_apply`: for a smooth metric, `P` pairs
-  differentiable vector fields to differentiable functions.
+* {forward}`CovariantDerivative.schoutenTensor`: the Schouten tensor.
+* {forward}`CovariantDerivative.schouten_curvatureFourTensor`: algebraic Schouten form of
+  {name}`CovariantDerivative.curvatureFourTensor`.
+* {forward}`CovariantDerivative.metricTrace_schoutenTensor`:
+  $`\operatorname{tr}_g P = \frac{\operatorname{Scal}}{2 (n - 1)}`.
+* {forward}`CovariantDerivative.ricciTensor_eq_smul_schoutenTensor_add`:
+  $`\operatorname{Ric} = (n - 2) P + (\operatorname{tr}_g P) g`.
+* {forward}`CovariantDerivative.schoutenTensor_eq_of_curvatureTensor_eq_smul_inner_sub`: constant
+  curvature $`\kappa` gives $`P = (\kappa / 2) g`.
+* {forward}`CovariantDerivative.schoutenTensor_eq_zero_of_curvatureTensor_eq_zero`: zero curvature
+  gives $`P = 0`.
+* {forward}`CovariantDerivative.mdifferentiableAt_schoutenTensor_apply`: for a smooth metric, $`P`
+  pairs differentiable vector fields to differentiable functions.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Section 2.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Section 2.
 -/
 
 public section
@@ -68,12 +74,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "curvature" => cov.curvatureTensor (I := I) (M := M) (F := E)
   (V := TangentSpace I)
 
-/-- The Schouten tensor `P = (Ric - Scal g / (2 (n - 1))) / (n - 2)` of a smooth connection on
-a Riemannian tangent bundle of real dimension `n`. -/
+/-- The Schouten tensor
+$`P = \frac{1}{n - 2}\left(\operatorname{Ric} - \frac{\operatorname{Scal}}{2(n - 1)} g\right)` of a
+smooth connection on a Riemannian tangent bundle of real dimension $`n`. -/
 def schoutenTensor (x : M) : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
   TauCeti.FourTensor.schouten (cov.curvatureFourTensor x)
 
-/-- The algebraic Schouten form of `curvatureFourTensor` is `schoutenTensor`. -/
+/-- The algebraic Schouten form of {name}`curvatureFourTensor` is {name}`schoutenTensor`. -/
 @[simp]
 theorem schouten_curvatureFourTensor (x : M) :
     TauCeti.FourTensor.schouten (cov.curvatureFourTensor x) = cov.schoutenTensor x :=
@@ -89,7 +96,8 @@ theorem schoutenTensor_apply (x : M) (u v : TangentSpace I x) :
   rw [← cov.schouten_curvatureFourTensor x, TauCeti.FourTensor.schouten_apply_apply,
     cov.ricci_curvatureFourTensor, cov.scalar_curvatureFourTensor]
 
-/-- The metric trace of the Schouten tensor is `Scal / (2 (n - 1))`, away from dimension `2`. -/
+/-- The metric trace of the Schouten tensor is $`\frac{\operatorname{Scal}}{2 (n - 1)}`, away from
+dimension $`2`. -/
 theorem metricTrace_schoutenTensor (x : M)
     (hn : Module.finrank ℝ (TangentSpace I x) ≠ 2) :
     LinearMap.BilinMap.metricTrace (cov.schoutenTensor x) =
@@ -98,8 +106,9 @@ theorem metricTrace_schoutenTensor (x : M)
   exact TauCeti.FourTensor.metricTrace_schouten_of_antisymm_first hn
     (cov.curvatureFourTensor_antisymm_first x)
 
-/-- Away from dimension `2`, Ricci curvature decomposes as `Ric = (n - 2) P + (tr_g P) g` in
-terms of the Schouten tensor `P`. -/
+/-- Away from dimension $`2`, Ricci curvature decomposes as
+$`\operatorname{Ric} = (n - 2) P + (\operatorname{tr}_g P) g` in terms of the Schouten tensor $`P`.
+-/
 theorem ricciTensor_eq_smul_schoutenTensor_add (x : M)
     (hn : Module.finrank ℝ (TangentSpace I x) ≠ 2) :
     cov.ricciTensor x =
@@ -132,7 +141,8 @@ theorem schoutenTensor_eq_zero_of_curvatureTensor_eq_zero (x : M) (h : curvature
     cov.scalarCurvature_eq_zero_of_curvatureTensor_eq_zero x h]
 
 /-- The Schouten tensor of the constant-curvature model
-`R(w,u)v = κ (⟨u,v⟩ w - ⟨w,v⟩ u)` is `(κ / 2) g`, in dimension at least `3`. -/
+$`R(w,u)v = \kappa (\langle u,v\rangle w - \langle w,v\rangle u)` is $`(\kappa / 2) g`, in dimension
+at least $`3`. -/
 theorem schoutenTensor_eq_of_curvatureTensor_eq_smul_inner_sub (x : M) (k : ℝ)
     (hn : 3 ≤ Module.finrank ℝ (TangentSpace I x))
     (h : ∀ w u v, curvature x w u v =
@@ -143,7 +153,7 @@ theorem schoutenTensor_eq_of_curvatureTensor_eq_smul_inner_sub (x : M) (k : ℝ)
     mul_one_div]
 
 /-- For a smooth metric, the Schouten tensor of a smooth connection pairs two vector fields
-differentiable at `x` to a function differentiable at `x`. -/
+differentiable at {lean}`x` to a function differentiable at {lean}`x`. -/
 theorem mdifferentiableAt_schoutenTensor_apply
     [IsContMDiffRiemannianBundle I ∞ E (TangentSpace I : M → Type _)]
     {σ τ : Π x : M, TangentSpace I x} {x : M} (hσ : MDiffAt (T% σ) x) (hτ : MDiffAt (T% τ) x) :
@@ -155,7 +165,7 @@ theorem mdifferentiableAt_schoutenTensor_apply
     ((hS.mul mdifferentiableAt_const).mul (TauCeti.Manifold.mdifferentiableAt_inner hσ hτ)))
 
 /-- For a smooth metric, the Schouten tensor of a smooth connection pairs two vector fields that
-are `C^∞` at `x` to a function that is `C^∞` at `x`. -/
+are $`C^{\infty}` at {lean}`x` to a function that is $`C^{\infty}` at {lean}`x`. -/
 theorem contMDiffAt_schoutenTensor_apply
     [IsContMDiffRiemannianBundle I ∞ E (TangentSpace I : M → Type _)]
     {σ τ : Π x : M, TangentSpace I x} {x : M} (hσ : CMDiffAt ∞ (T% σ) x)

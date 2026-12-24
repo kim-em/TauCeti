@@ -13,85 +13,92 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.Riemannian.Invariant
 import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Invariant
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending an embedding with a prescribed ambient differential
 
-Let `i : Q → M` be a smooth embedding and `g : Q → N` a smooth map which induces the topology
-of `Q`. Suppose that along `Q` we are given linear isomorphisms
-`A q : T_{i q} M → T_{g q} N`, depending smoothly on `q` in tangent coordinates, which extend the
-differential of `g` along `i`: `A q ∘ d i_q = d g_q`. Then there is a smooth partial
-diffeomorphism `Ψ` from `M` to `N`, defined on an open neighbourhood of the image of `i`, with
-`Ψ ∘ i = g` and with differential `A q` at every point `i q`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`). Its source and target can be
-kept inside any prescribed open neighbourhoods of the two images. Neither compactness nor
-closedness of the images is needed. Conversely, the restriction of any such `Ψ` to `i(Q)` and its
-differentials there satisfy all these hypotheses, so they characterize the data realized by
-partial diffeomorphisms (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq_iff`).
+Let $`i : Q \to M` be a smooth embedding and $`g : Q \to N` a smooth map which induces the topology
+of $`Q`. Suppose that along $`Q` we are given linear isomorphisms $`A q : T_{i q} M \to T_{g q} N`,
+depending smoothly on $`q` in tangent coordinates, which extend the differential of $`g` along $`i`:
+$`A q \circ d i_q = d g_q`. Then there is a smooth partial diffeomorphism $`\Psi` from $`M` to $`N`,
+defined on an open neighbourhood of the image of $`i`, with $`\Psi \circ i = g` and with
+differential $`A q` at every point $`i q`
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`). Its source and target can
+be kept inside any prescribed open neighbourhoods of the two images. Neither compactness nor
+closedness of the images is needed. Conversely, the restriction of any such $`\Psi` to $`i(Q)` and
+its differentials there satisfy all these hypotheses, so they characterize the data realized by
+partial diffeomorphisms
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq_iff`).
 
 This is the differential-topology half of the neighbourhood theorem with prescribed ambient
-derivative for symplectic germs: once `Ψ` realizes a symplectic bundle isomorphism `A` as its
-differential, the pulled-back form agrees with the source form on the full ambient tangent
-spaces along `Q`, and the relative Moser theorem corrects `Ψ` to a symplectomorphism with the
-same differential. Data given over a diffeomorphism `f : Q → Q'` and an embedding `j : Q' → N`,
-with `A q : T_{i q} M → T_{j (f q)} N`, is the case `g = j ∘ f`.
+derivative for symplectic germs: once $`\Psi` realizes a symplectic bundle isomorphism $`A` as its
+differential, the pulled-back form agrees with the source form on the full ambient tangent spaces
+along $`Q`, and the relative Moser theorem corrects $`\Psi` to a symplectomorphism with the same
+differential. Data given over a diffeomorphism $`f : Q \to Q'` and an embedding $`j : Q' \to N`,
+with $`A q : T_{i q} M \to T_{j (f q)} N`, is the case $`g = j \circ f`.
 
 ## Construction
 
-Choose auxiliary Riemannian metrics on `M` and `N`. The normal exponential of `i` is a partial
-diffeomorphism `Φ_M` from a neighbourhood of the zero section of the normal bundle `ν` of `i`
-onto a neighbourhood of `i(Q)` (`SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset`).
-On `ν` consider
+Choose auxiliary Riemannian metrics on $`M` and $`N`. The normal exponential of $`i` is a partial
+diffeomorphism $`\Phi_M` from a neighbourhood of the zero section of the normal bundle $`\nu` of
+$`i` onto a neighbourhood of $`i(Q)`
+({name (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset)}`SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset`).
+On $`\nu` consider
 
-`Φ_N (q, n) = exp^N_{g q} (A q n)`,
+$`\Phi_N (q, n) = \exp^N_{g q} (A q n)`,
 
-where the normal class `n` is read as its orthogonal representative. Under the splitting of the
-tangent space of `ν` along its zero section, the differentials at `(q, 0)` are
-`d Φ_M (u, n) = d i_q u + n` and `d Φ_N (u, n) = d g_q u + A q n = A q (d i_q u + n)`, so
-`d Φ_N = A q ∘ d Φ_M` there. Hence `Φ_N` is a local diffeomorphism along the zero section, and
-since `Φ_N` restricted to the zero section is the embedding `g`, it is injective on a
-neighbourhood of the zero section
-(`TauCeti.exists_partialDiffeomorph_near_section_of_isLocalDiffeomorphAt`). The composite
-`Ψ = Φ_N ∘ Φ_M⁻¹` has the required properties.
+where the normal class $`n` is read as its orthogonal representative. Under the splitting of the
+tangent space of $`\nu` along its zero section, the differentials at $`(q, 0)` are
+$`d \Phi_M (u, n) = d i_q u + n` and $`d \Phi_N (u, n) = d g_q u + A q n = A q (d i_q u + n)`, so
+$`d \Phi_N = A q \circ d \Phi_M` there. Hence $`\Phi_N` is a local diffeomorphism along the zero
+section, and since $`\Phi_N` restricted to the zero section is the embedding $`g`, it is injective
+on a neighbourhood of the zero section
+({name}`TauCeti.exists_partialDiffeomorph_near_section_of_isLocalDiffeomorphAt`). The composite
+$`\Psi = \Phi_N \circ \Phi_M^{-1}` has the required properties.
 
 ## Equivariance
 
-Let a compact Lie group `Γ` act smoothly on `M` and `N`, and on `Q`, let `i` and `g` be
-equivariant, `a • i q = i (a • q)` and `a • g q = g (a • q)`, so that their images are
-invariant submanifolds such as orbits, and let `A` intertwine the differentials of the action,
-`A (a • q) ∘ d(a •)_{i q} = d(a •)_{g q} ∘ A q`. Then `Ψ` can be chosen `Γ`-equivariant, with
-`Γ`-invariant source (`TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq`).
-Take `Γ`-invariant metrics, obtained by averaging. The action of `a` on the normal bundle of `i` is
-the bundle map of the square `(a •) ∘ i = i ∘ (a •)`. The differentials of the action are
-isometries carrying the tangent spaces of `Q` to tangent spaces of `Q`, so the orthogonal
-representative of the image of a normal class is the image of its orthogonal representative, and
-isometries intertwine Riemannian exponential maps. Hence both `Φ_M` and `Φ_N` intertwine the action
-on the normal bundle with the actions on `M` and `N`, `Φ_M` on the invariant disc bundle of an
-equivariant tubular neighbourhood
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_normalBundleMap_smul`). Their
-composite `Ψ` commutes with the action, and it is restricted to the largest invariant open subset
-of its source. When `Γ` fixes `i(Q)` and `g(Q)` pointwise, this is the case of the trivial action
-on `Q` (`TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq_of_smul_eq_self`).
+Let a compact Lie group $`\Gamma` act smoothly on $`M` and $`N`, and on $`Q`, let $`i` and $`g` be
+equivariant, $`a \cdot i q = i (a \cdot q)` and $`a \cdot g q = g (a \cdot q)`, so that their images
+are invariant submanifolds such as orbits, and let $`A` intertwine the differentials of the action,
+$`A (a \cdot q) \circ d(a \cdot)_{i q} = d(a \cdot)_{g q} \circ A q`. Then $`\Psi` can be chosen
+$`\Gamma`-equivariant, with $`\Gamma`-invariant source
+({forward}`TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq`). Take
+$`\Gamma`-invariant metrics, obtained by averaging. The action of $`a` on the normal bundle of $`i`
+is the bundle map of the square $`(a \cdot) \circ i = i \circ (a \cdot)`. The differentials of the
+action are isometries carrying the tangent spaces of $`Q` to tangent spaces of $`Q`, so the
+orthogonal representative of the image of a normal class is the image of its orthogonal
+representative, and isometries intertwine Riemannian exponential maps. Hence both $`\Phi_M` and
+$`\Phi_N` intertwine the action on the normal bundle with the actions on $`M` and $`N`, $`\Phi_M` on
+the invariant disc bundle of an equivariant tubular neighbourhood
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_normalBundleMap_smul`). Their
+composite $`\Psi` commutes with the action, and it is restricted to the largest invariant open
+subset of its source. When $`\Gamma` fixes $`i(Q)` and $`g(Q)` pointwise, this is the case of the
+trivial action on $`Q`
+({forward}`TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq_of_smul_eq_self`).
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`: a partial diffeomorphism
-  extending `g` along `i` with prescribed differential `A`, inside prescribed neighbourhoods.
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq_iff`: the restriction and
-  differentials of partial diffeomorphisms along `i` are exactly such data `(g, A)`.
-* `TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq`: for a compact Lie
-  group, equivariant maps `i` and `g` and equivariant data `A`, such a partial diffeomorphism
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`: a partial diffeomorphism
+  extending $`g` along $`i` with prescribed differential $`A`, inside prescribed neighbourhoods.
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq_iff`: the restriction and
+  differentials of partial diffeomorphisms along $`i` are exactly such data $`(g, A)`.
+* {forward}`TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq`: for a compact
+  Lie group, equivariant maps $`i` and $`g` and equivariant data $`A`, such a partial diffeomorphism
   which commutes with the action and has invariant source.
-* `TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq_of_smul_eq_self`: the
-  same when the group fixes `i(Q)` and `g(Q)` pointwise.
+* {forward}`TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq_of_smul_eq_self`:
+  the same when the group fixes $`i(Q)` and $`g(Q)` pointwise.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 8.4 (the Lagrangian neighbourhood theorem, whose
   prescribed-derivative refinement this construction serves).
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3 (tubular neighbourhoods).
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press, 1972,
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3 (tubular neighbourhoods).
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press, 1972,
   Chapter VI, §2 (equivariant tubular neighbourhoods by the exponential map of an invariant
   metric).
 -/
@@ -124,12 +131,12 @@ variable [RiemannianBundle (fun y : M ↦ TangentSpace J y)]
   (i : SmoothEmbedding I J ∞ Q M) (hn : (∞ : ℕ∞ω) ≠ 0) {g : Q → N}
   (A : ∀ q, TangentSpace J (i q) →L[ℝ] TangentSpace K (g q))
 
-/-- The exponential in `N` of the image under `A` of the orthogonal representative of a normal
-vector of `i`. -/
+/-- The exponential in {lean}`N` of the image under {lean}`A` of the orthogonal representative of a
+normal vector of {lean}`i`. -/
 private def transportedNormalExp (p : TotalSpace P (fun q ↦ i.isImmersion.NormalSpace q hn)) : N :=
   Manifold.riemannianExp K N (g p.proj) (A p.proj (i.normalRepresentative p.proj hn p.snd))
 
-/-- The tangent vector of `N` whose exponential is `transportedNormalExp`. -/
+/-- The tangent vector of {lean}`N` whose exponential is {name}`transportedNormalExp`. -/
 private def transportedNormalVector (p : TotalSpace P (fun q ↦ i.isImmersion.NormalSpace q hn)) :
     TangentBundle K N :=
   ⟨g p.proj, A p.proj (i.normalRepresentative p.proj hn p.snd)⟩
@@ -166,7 +173,7 @@ private theorem contMDiff_transportedNormalVector
     (b₂ := fun p ↦ g p.proj) (ϕ := fun p ↦ A p.proj) (m₀ := p)
     (v := fun p ↦ i.normalRepresentative p.proj hn p.snd) hϕ hv ((hg.comp hproj) p)
 
-/-- The natural domain of `transportedNormalExp`. -/
+/-- The natural domain of {name}`transportedNormalExp`. -/
 private def transportedNormalExpDomain : Set
     (TotalSpace P (fun q ↦ i.isImmersion.NormalSpace q hn)) :=
   transportedNormalVector i hn A ⁻¹' {z | z.snd ∈ Manifold.expDomain K N z.proj}
@@ -211,7 +218,7 @@ omit [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P] [Finit
   [IsManifold I ∞ Q] [IsManifold J ∞ M]
   [IsContMDiffRiemannianBundle J ∞ V (fun y : M ↦ TangentSpace J y)] [K.Boundaryless]
   [T2Space N] in
-/-- The transported normal exponential is the fibrewise exponential of `A` composed with the
+/-- The transported normal exponential is the fibrewise exponential of {lean}`A` composed with the
 orthogonal representative of a normal vector. -/
 private theorem transportedNormalExp_eq :
     transportedNormalExp i hn A = fun p : TotalSpace P (fun q ↦ i.isImmersion.NormalSpace q hn) ↦
@@ -223,7 +230,7 @@ private theorem transportedNormalExp_eq :
 omit [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [IsManifold I ∞ Q] [IsManifold J ∞ M]
   [IsContMDiffRiemannianBundle J ∞ V (fun y : M ↦ TangentSpace J y)] in
-/-- The transported normal exponential sends the zero section to `g`. -/
+/-- The transported normal exponential sends the zero section to {lean}`g`. -/
 private theorem transportedNormalExp_zeroSection (q : Q) :
     transportedNormalExp i hn A (zeroSection P (fun q ↦ i.isImmersion.NormalSpace q hn) q) =
         g q := by
@@ -232,7 +239,7 @@ private theorem transportedNormalExp_zeroSection (q : Q) :
     (fun q ↦ (A q).comp (i.normalRepresentative q hn)) q
 
 /-- Under the splitting of the tangent space along the zero section, the differential of the
-transported normal exponential sends `(u, n)` to `d g u + A n`, the normal class `n` being read
+transported normal exponential sends $`(u, n)` to $`d g u + A n`, the normal class $`n` being read
 as its orthogonal representative. -/
 private theorem mfderiv_transportedNormalExp_zeroSection_apply
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
@@ -256,8 +263,8 @@ private theorem mfderiv_transportedNormalExp_zeroSection_apply
   exact Bundle.mfderiv_riemannianExp_fiberwise_zeroSection_apply
     (fun q ↦ (A q).comp (i.normalRepresentative q hn)) q he u v
 
-/-- Along the zero section, the differential of the transported normal exponential is `A`
-composed with the differential of the normal exponential of `i`. -/
+/-- Along the zero section, the differential of the transported normal exponential is {lean}`A`
+composed with the differential of the normal exponential of {lean}`i`. -/
 private theorem mfderiv_transportedNormalExp_zeroSection [J.Boundaryless] [T2Space M]
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
     (hg : ContMDiff I K ∞ g)
@@ -303,7 +310,7 @@ private theorem isLocalDiffeomorphAt_transportedNormalExp_zeroSection [I.Boundar
     (by simp) he
 
 /-- The transported normal exponential is a partial diffeomorphism on a neighbourhood of the zero
-section, with image inside a prescribed open neighbourhood of the image of `g`. -/
+section, with image inside a prescribed open neighbourhood of the image of {lean}`g`. -/
 private theorem exists_partialDiffeomorph_transportedNormalExp [I.Boundaryless] [Nonempty Q]
     [SecondCountableTopology N] [J.Boundaryless] [T2Space M]
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
@@ -337,9 +344,9 @@ variable [RiemannianBundle (fun y : M ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ V (fun y : M ↦ TangentSpace J y)]
   [RiemannianBundle (fun y : N ↦ TangentSpace K y)]
   [IsContMDiffRiemannianBundle K ∞ F (fun y : N ↦ TangentSpace K y)] in
-/-- If `Φ_M` is a normal-exponential chart of `i` and `Φ_N` the transported normal exponential,
-both defined along the zero section, then `Ψ = Φ_N ∘ Φ_M⁻¹` is defined along `i(Q)`, extends `g`
-along `i` and has differential `A` there. -/
+/-- If $`\Phi_M` is a normal-exponential chart of {lean}`i` and $`\Phi_N` the transported normal
+exponential, both defined along the zero section, then $`\Psi = \Phi_N \circ \Phi_M^{-1}` is defined
+along $`i(Q)`, extends {lean}`g` along {lean}`i` and has differential {lean}`A` there. -/
 private theorem symm_trans_transportedNormalExp [J.Boundaryless] [T2Space M]
     (i : SmoothEmbedding I J ∞ Q M) (hn : (∞ : ℕ∞ω) ≠ 0) {g : Q → N} (hg : ContMDiff I K ∞ g)
     {A : ∀ q, TangentSpace J (i q) →L[ℝ] TangentSpace K (g q)}
@@ -389,7 +396,8 @@ variable [RiemannianBundle (fun y : M ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ V (fun y : M ↦ TangentSpace J y)]
   [RiemannianBundle (fun y : N ↦ TangentSpace K y)]
   [IsContMDiffRiemannianBundle K ∞ F (fun y : N ↦ TangentSpace K y)] in
-/-- `exists_partialDiffeomorph_mfderiv_eq` for given Riemannian metrics on `M` and `N`. -/
+/-- {forward}`exists_partialDiffeomorph_mfderiv_eq` for given Riemannian metrics on {lean}`M` and
+{lean}`N`. -/
 private theorem exists_partialDiffeomorph_mfderiv_eq_of_riemannian [I.Boundaryless]
     [J.Boundaryless] [T2Space M]
     [Nonempty Q] [SecondCountableTopology M] [SecondCountableTopology N]
@@ -422,14 +430,15 @@ private theorem exists_partialDiffeomorph_mfderiv_eq_of_riemannian [I.Boundaryle
   exact ⟨ΦM.symm.trans ΦN, hsrc, inter_subset_left.trans hΦMO, inter_subset_left.trans hΦNO',
     hval, hd⟩
 
-/-- **Extension with a prescribed ambient differential.** Let `i : Q → M` be a smooth embedding
-and `g : Q → N` a smooth map inducing the topology of `Q`, between finite-dimensional
-boundaryless real manifolds with `Q` nonempty and `M` and `N` Hausdorff and second countable. Let
-`A q : T_{i q} M → T_{g q} N` be linear isomorphisms which are smooth in tangent coordinates and
-satisfy `A q ∘ d i_q = d g_q`. Then there is a smooth partial diffeomorphism `Ψ` from `M` to `N`
-whose source contains the image of `i` and lies in a prescribed open neighbourhood `O` of it,
-whose target lies in a prescribed open neighbourhood `O'` of the image of `g`, with
-`Ψ (i q) = g q` and `d Ψ_{i q} = A q` for every `q`. No compactness is required. -/
+/-- *Extension with a prescribed ambient differential.* Let $`i : Q \to M` be a smooth embedding and
+$`g : Q \to N` a smooth map inducing the topology of {lean}`Q`, between finite-dimensional
+boundaryless real manifolds with {lean}`Q` nonempty and {lean}`M` and {lean}`N` Hausdorff and second
+countable. Let $`A q : T_{i q} M \to T_{g q} N` be linear isomorphisms which are smooth in tangent
+coordinates and satisfy $`A q \circ d i_q = d g_q`. Then there is a smooth partial diffeomorphism
+$`\Psi` from {lean}`M` to {lean}`N` whose source contains the image of {lean}`i` and lies in a
+prescribed open neighbourhood {lean}`O` of it, whose target lies in a prescribed open neighbourhood
+{lean}`O'` of the image of {lean}`g`, with $`\Psi (i q) = g q` and $`d \Psi_{i q} = A q` for every
+$`q`. No compactness is required. -/
 theorem exists_partialDiffeomorph_mfderiv_eq [I.Boundaryless] [J.Boundaryless] [T2Space M]
     [Nonempty Q] [SecondCountableTopology M] [SecondCountableTopology N]
     (i : SmoothEmbedding I J ∞ Q M) {g : Q → N}
@@ -460,12 +469,12 @@ theorem exists_partialDiffeomorph_mfderiv_eq [I.Boundaryless] [J.Boundaryless] [
   exact exists_partialDiffeomorph_mfderiv_eq_of_riemannian i hg hgi hA hAinv hAi hO hiO
     hO' hgO'
 
-/-- **Germs with a prescribed ambient differential.** Along a smooth embedding `i : Q → M` of a
-nonempty manifold, a map
-`g : Q → N` and linear maps `A q : T_{i q} M → T_{g q} N` are the restriction and the differentials
-along `i(Q)` of a smooth partial diffeomorphism `Ψ` from `M` to `N` defined near `i(Q)` exactly
-when `g` is smooth and induces the topology of `Q`, each `A q` is invertible, `A` is smooth in
-tangent coordinates, and `A q ∘ d i_q = d g_q`. -/
+/-- *Germs with a prescribed ambient differential.* Along a smooth embedding $`i : Q \to M` of a
+nonempty manifold, a map $`g : Q \to N` and linear maps $`A q : T_{i q} M \to T_{g q} N` are the
+restriction and the differentials along $`i(Q)` of a smooth partial diffeomorphism $`\Psi` from
+{lean}`M` to {lean}`N` defined near $`i(Q)` exactly when {lean}`g` is smooth and induces the
+topology of {lean}`Q`, each $`A q` is invertible, {lean}`A` is smooth in tangent coordinates, and
+$`A q \circ d i_q = d g_q`. -/
 theorem exists_partialDiffeomorph_mfderiv_eq_iff [I.Boundaryless] [J.Boundaryless] [T2Space M]
     [Nonempty Q] [SecondCountableTopology M] [SecondCountableTopology N]
     (i : SmoothEmbedding I J ∞ Q M) {g : Q → N}
@@ -506,10 +515,10 @@ variable [RiemannianBundle (fun y : N ↦ TangentSpace K y)]
 
 omit [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [IsManifold I ∞ Q] [IsManifold J ∞ M] in
-/-- If `Γ` acts by isometries of `M` and `N`, the maps `i` and `g` are equivariant, and `A`
-intertwines the differentials of the action, then the transported normal exponential intertwines
-the action on the normal bundle of `i`, by the maps of the squares `(a • ·) ∘ i = i ∘ (a • ·)`,
-with the action on `N`. -/
+/-- If {lean}`Γ` acts by isometries of {lean}`M` and {lean}`N`, the maps {lean}`i` and {lean}`g` are
+equivariant, and {lean}`A` intertwines the differentials of the action, then the transported normal
+exponential intertwines the action on the normal bundle of {lean}`i`, by the maps of the squares
+$`(a \cdot \cdot) \circ i = i \circ (a \cdot \cdot)`, with the action on {lean}`N`. -/
 private theorem transportedNormalExp_normalBundleMap_smul
     [RiemannianBundle (fun y : M ↦ TangentSpace J y)] (i : SmoothEmbedding I J ∞ Q M)
     (hn : (∞ : ℕ∞ω) ≠ 0) (hi : ∀ (a : Γ) q, a • i q = i (a • q)) {g : Q → N}
@@ -537,8 +546,8 @@ private theorem transportedNormalExp_normalBundleMap_smul
 
 variable [RiemannianBundle (fun y : M ↦ TangentSpace J y)]
   [IsContMDiffRiemannianBundle J ∞ V (fun y : M ↦ TangentSpace J y)] in
-/-- `exists_equivariant_partialDiffeomorph_mfderiv_eq` for given invariant Riemannian metrics on
-`M` and `N`. -/
+/-- {forward}`exists_equivariant_partialDiffeomorph_mfderiv_eq` for given invariant Riemannian
+metrics on {lean}`M` and {lean}`N`. -/
 private theorem exists_equivariant_partialDiffeomorph_mfderiv_eq_of_riemannian [I.Boundaryless]
     [J.Boundaryless] [T2Space M] [Nonempty Q] [SecondCountableTopology M]
     [SecondCountableTopology N] [TopologicalSpace Γ] [CompactSpace Γ] [ContinuousSMul Γ Q]
@@ -612,18 +621,19 @@ private theorem exists_equivariant_partialDiffeomorph_mfderiv_eq_of_riemannian [
 
 end Equivariant
 
-/-- **Equivariant extension with a prescribed ambient differential.** Let a compact Lie group `Γ`
-act smoothly on finite-dimensional boundaryless real manifolds `M` and `N`, Hausdorff and second
-countable, and on a nonempty manifold `Q`. Let `i : Q → M` be an equivariant smooth embedding,
-`a • i q = i (a • q)`, so that its image is an invariant submanifold such as an orbit,
-and let `g : Q → N` be an equivariant smooth map inducing the topology of `Q`. Let
-`A q : T_{i q} M → T_{g q} N` be linear isomorphisms, smooth in tangent coordinates, with
-`A q ∘ d i_q = d g_q`, which intertwine the differentials of the action:
-`A (a • q) ∘ d(a •)_{i q} = d(a •)_{g q} ∘ A q`. Then there is a smooth partial diffeomorphism `Ψ`
-from `M` to `N` with `Γ`-invariant source, containing the image of `i` and inside a prescribed open
-neighbourhood `O` of it, with target inside a prescribed open neighbourhood `O'` of the image of
-`g`, which commutes with the action, `Ψ (a • x) = a • Ψ x`, and satisfies `Ψ (i q) = g q` and
-`d Ψ_{i q} = A q` for every `q`. -/
+/-- *Equivariant extension with a prescribed ambient differential.* Let a compact Lie group
+{lean}`Γ` act smoothly on finite-dimensional boundaryless real manifolds {lean}`M` and {lean}`N`,
+Hausdorff and second countable, and on a nonempty manifold {lean}`Q`. Let $`i : Q \to M` be an
+equivariant smooth embedding, $`a \cdot i q = i (a \cdot q)`, so that its image is an invariant
+submanifold such as an orbit, and let $`g : Q \to N` be an equivariant smooth map inducing the
+topology of {lean}`Q`. Let $`A q : T_{i q} M \to T_{g q} N` be linear isomorphisms, smooth in
+tangent coordinates, with $`A q \circ d i_q = d g_q`, which intertwine the differentials of the
+action: $`A (a \cdot q) \circ d(a \cdot)_{i q} = d(a \cdot)_{g q} \circ A q`. Then there is a smooth
+partial diffeomorphism $`\Psi` from {lean}`M` to {lean}`N` with {lean}`Γ`-invariant source,
+containing the image of {lean}`i` and inside a prescribed open neighbourhood {lean}`O` of it, with
+target inside a prescribed open neighbourhood {lean}`O'` of the image of {lean}`g`, which commutes
+with the action, $`\Psi (a \cdot x) = a \cdot \Psi x`, and satisfies $`\Psi (i q) = g q` and
+$`d \Psi_{i q} = A q` for every $`q`. -/
 theorem exists_equivariant_partialDiffeomorph_mfderiv_eq [I.Boundaryless] [J.Boundaryless]
     [T2Space M] [Nonempty Q] [SecondCountableTopology M] [SecondCountableTopology N]
     {EΓ HΓ Γ : Type*} [NormedAddCommGroup EΓ] [NormedSpace ℝ EΓ] [TopologicalSpace HΓ]
@@ -660,18 +670,20 @@ theorem exists_equivariant_partialDiffeomorph_mfderiv_eq [I.Boundaryless] [J.Bou
   exact exists_equivariant_partialDiffeomorph_mfderiv_eq_of_riemannian i hi hg hgi hgΓ hA hAinv
     hAi hAΓ hM hN hO hiO hO' hgO'
 
-/-- **Equivariant extension with a prescribed ambient differential along fixed points.** The case
-of `exists_equivariant_partialDiffeomorph_mfderiv_eq` in which `Γ` fixes the images of `i` and `g`
-pointwise. Let a compact Lie group `Γ` act smoothly on finite-dimensional boundaryless real
-manifolds `M` and `N`, Hausdorff and second countable, let `i : Q → M` be a smooth embedding of a
-nonempty manifold whose image is fixed pointwise by `Γ`, and let `g : Q → N` be a smooth map
-inducing the topology of `Q` whose image is fixed pointwise. Let `A q : T_{i q} M → T_{g q} N` be
-linear isomorphisms, smooth in tangent coordinates, with `A q ∘ d i_q = d g_q`, which intertwine
-the differentials of the action: `A q ∘ d(a •)_{i q} = d(a •)_{g q} ∘ A q`. Then there is a smooth
-partial diffeomorphism `Ψ` from `M` to `N` with `Γ`-invariant source, containing the image of `i`
-and inside a prescribed open neighbourhood `O` of it, with target inside a prescribed open
-neighbourhood `O'` of the image of `g`, which commutes with the action, `Ψ (a • x) = a • Ψ x`, and
-satisfies `Ψ (i q) = g q` and `d Ψ_{i q} = A q` for every `q`. -/
+/-- *Equivariant extension with a prescribed ambient differential along fixed points.* The case of
+{name}`exists_equivariant_partialDiffeomorph_mfderiv_eq` in which {lean}`Γ` fixes the images of
+{lean}`i` and {lean}`g` pointwise. Let a compact Lie group {lean}`Γ` act smoothly on
+finite-dimensional boundaryless real manifolds {lean}`M` and {lean}`N`, Hausdorff and second
+countable, let $`i : Q \to M` be a smooth embedding of a nonempty manifold whose image is fixed
+pointwise by {lean}`Γ`, and let $`g : Q \to N` be a smooth map inducing the topology of {lean}`Q`
+whose image is fixed pointwise. Let $`A q : T_{i q} M \to T_{g q} N` be linear isomorphisms, smooth
+in tangent coordinates, with $`A q \circ d i_q = d g_q`, which intertwine the differentials of the
+action: $`A q \circ d(a \cdot)_{i q} = d(a \cdot)_{g q} \circ A q`. Then there is a smooth partial
+diffeomorphism $`\Psi` from {lean}`M` to {lean}`N` with {lean}`Γ`-invariant source, containing the
+image of {lean}`i` and inside a prescribed open neighbourhood {lean}`O` of it, with target inside a
+prescribed open neighbourhood {lean}`O'` of the image of {lean}`g`, which commutes with the action,
+$`\Psi (a \cdot x) = a \cdot \Psi x`, and satisfies $`\Psi (i q) = g q` and $`d \Psi_{i q} = A q`
+for every $`q`. -/
 theorem exists_equivariant_partialDiffeomorph_mfderiv_eq_of_smul_eq_self [I.Boundaryless]
     [J.Boundaryless] [T2Space M] [Nonempty Q] [SecondCountableTopology M]
     [SecondCountableTopology N]

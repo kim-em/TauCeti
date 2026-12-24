@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Prod
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant differentiation along product curves
@@ -17,14 +20,15 @@ The canonical tangent trivialization of a product reads tangent fields factor by
 For the product Riemannian metric the Levi-Civita connection therefore splits along arbitrary
 curves. The same formula splits the covariant acceleration of a product curve.
 
-* `tangentSpaceProdEquiv_alongCurveWithin_leviCivitaConnection`: covariant differentiation
-  commutes with the projections of a curve into a product and of its tangent field.
-* `tangentSpaceProdEquiv_accelerationWithin_leviCivitaConnection`: the projected accelerations
-  are the components of the product acceleration.
+* {forward (full := TauCeti.Manifold.tangentSpaceProdEquiv_alongCurveWithin_leviCivitaConnection)}`tangentSpaceProdEquiv_alongCurveWithin_leviCivitaConnection`:
+  covariant differentiation commutes with the projections of a curve into a product and of its
+  tangent field.
+* {forward (full := TauCeti.Manifold.tangentSpaceProdEquiv_accelerationWithin_leviCivitaConnection)}`tangentSpaceProdEquiv_accelerationWithin_leviCivitaConnection`:
+  the projected accelerations are the components of the product acceleration.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer, 2018, Chapter 5.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer, 2018, Chapter 5.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -163,7 +167,7 @@ theorem tangentSpaceProdEquiv_alongCurve_leviCivitaConnection {η : ℝ → M ×
     tangentSpaceProdEquiv_alongCurveWithin_leviCivitaConnection
       (s := Set.univ) hη.mdifferentiableWithinAt hQ.differentiableWithinAt
 
-/-- The covariant acceleration of a `C²` product curve within a parameter set splits into its two
+/-- The covariant acceleration of a $`C^2` product curve within a parameter set splits into its two
 factor accelerations. -/
 theorem tangentSpaceProdEquiv_accelerationWithin_leviCivitaConnection_prod
     (hs : UniqueDiffOn ℝ s) (ht : t ∈ s)
@@ -187,7 +191,7 @@ theorem tangentSpaceProdEquiv_accelerationWithin_leviCivitaConnection_prod
     (differentiableWithinAt_sectionCoord_curveVelocityWithin δ hs hδ ht
       (FiberBundle.mem_baseSet_trivializationAt' (δ t)))
 
-/-- The unrestricted acceleration of a `C²` product curve is the pair of the two accelerations. -/
+/-- The unrestricted acceleration of a $`C^2` product curve is the pair of the two accelerations. -/
 theorem tangentSpaceProdEquiv_acceleration_leviCivitaConnection_prod
     (hγ : ContMDiff 𝓘(ℝ) I 2 γ) (hδ : ContMDiff 𝓘(ℝ) J 2 δ) :
     tangentSpaceProdEquiv (γ t, δ t)

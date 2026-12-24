@@ -13,70 +13,78 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.HilbertSchmidt
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.WithFiberMetric
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of a connection as an operator on smooth sections
 
-Let `∇` be a smooth connection on a vector bundle `V` over a manifold `M` with a smooth Riemannian
-metric, and `∇ᵀ` a smooth connection on the tangent bundle. The connection is a first-order
-operator `∇ : Γ(V) → Γ(T*M ⊗ V)` on smooth sections
-(`CovariantDerivative.smoothCovariantDerivative`), with values in the sections of the bundle
-`Hom(TM, V)` of `V`-valued one-forms, and the negative metric trace `∇*α = -tr_g ∇α`
-(`CovariantDerivative.formalAdjoint`) is an operator `∇* : Γ(T*M ⊗ V) → Γ(V)`
-(`CovariantDerivative.smoothFormalAdjoint`). The rough Laplacian is their composite,
-`∇*∇ = ∇* ∘ ∇` (`CovariantDerivative.smoothRoughLaplacian_eq_smoothFormalAdjoint_comp`).
+Let $`\nabla` be a smooth connection on a vector bundle $`V` over a manifold $`M` with a smooth
+Riemannian metric, and $`\nabla^T` a smooth connection on the tangent bundle. The connection is a
+first-order operator $`\nabla : \Gamma(V) \to \Gamma(T\cdot M \otimes V)` on smooth sections
+({name}`CovariantDerivative.smoothCovariantDerivative`), with values in the sections of the bundle
+$`\operatorname{Hom}(TM, V)` of $`V`-valued one-forms, and the negative metric trace
+$`\nabla\cdot\alpha = -tr_g \nabla\alpha` ({name}`CovariantDerivative.formalAdjoint`) is an operator
+$`\nabla\cdot : \Gamma(T\cdot M \otimes V) \to \Gamma(V)`
+({forward}`CovariantDerivative.smoothFormalAdjoint`). The rough Laplacian is their composite,
+$`\nabla^*\nabla = \nabla^* \circ \nabla`
+({forward}`CovariantDerivative.smoothRoughLaplacian_eq_smoothFormalAdjoint_comp`).
 
-The operator `∇*` is again of order at most one: its commutator with multiplication by a function
-`f` is `α ↦ -α(grad f)`, so its geometric principal symbol is `σ_geom(∇*)(ξ) α = -α(ξ^♯)`, where
-`ξ^♯` is the tangent vector metric-dual to `ξ`
-(`CovariantDerivative.sectionPrincipalSymbol_smoothFormalAdjoint_apply`). It is minus the
-adjoint of `σ_geom(∇)(ξ) v = ξ ⊗ v` for the Hilbert–Schmidt inner product, as the sign
-`(-1)^m σ_geom(P)*` of the formal adjoint of an operator of order `m` requires.
+The operator $`\nabla^*` is again of order at most one: its commutator with multiplication by a
+function $`f` is $`\alpha \mapsto -\alpha(\operatorname{grad} f)`, so its geometric principal symbol
+is $`\sigma_{\mathrm{geom}}(\nabla^*)(\xi)\,\alpha = -\alpha(\xi^\sharp)`, where $`\xi^\sharp` is
+the tangent vector metric-dual to $`\xi`
+({forward}`CovariantDerivative.sectionPrincipalSymbol_smoothFormalAdjoint_apply`). It is minus the
+adjoint of $`\sigma_{\mathrm{geom}}(\nabla)(\xi)\,v = \xi \otimes v` for the Hilbert–Schmidt inner
+product, as the sign $`(-1)^m \sigma_{\mathrm{geom}}(P)^*` of the formal adjoint of an operator of
+order $`m` requires.
 
-When `V` carries a fibre metric, the bundle `T*M ⊗ V` carries the metric induced by those of `TM`
-and `V`, the Hilbert–Schmidt inner product `⟪A, B⟫ = ∑ᵢ ⟪A eᵢ, B eᵢ⟫`
-(`TauCeti.hilbertSchmidtMetric`), and its copy carrying this metric
-(`TauCeti.WithFiberMetric`) is a Riemannian bundle, for which formal adjoints with respect to
-the Riemannian volume are defined (`LinearMap.IsFormalAdjoint`) and unique
-(`LinearMap.formalAdjoint`). For a metric connection `∇` and the Levi-Civita connection on the
-tangent bundle of a manifold without boundary, the integration by parts
-`∫ ⟪∇σ, α⟫ dV = ∫ ⟪σ, ∇*α⟫ dV`
-(`CovariantDerivative.IsMetricCompatible.integral_inner_formalAdjoint`) says that `∇*` is the
-formal adjoint of `∇` for these metrics and the Riemannian volume
-(`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothCovariantDerivative`,
-`CovariantDerivative.IsMetricCompatible.formalAdjoint_smoothCovariantDerivative`). Hence the
-rough Laplacian is the composite `∇^† ∇` of the connection with its formal adjoint `∇^†`, which
-the general theory of formal adjoints attaches to `∇`
-(`CovariantDerivative.IsMetricCompatible.smoothRoughLaplacian_eq_formalAdjoint_comp`).
+When $`V` carries a fibre metric, the bundle $`T\cdot M \otimes V` carries the metric induced by
+those of $`TM` and $`V`, the Hilbert–Schmidt inner product
+$`\langle A, B \rangle = \sum_i \langle A e_i, B e_i \rangle`
+({name}`TauCeti.hilbertSchmidtMetric`), and its copy carrying this metric
+({name}`TauCeti.WithFiberMetric`) is a Riemannian bundle, for which formal adjoints with respect to
+the Riemannian volume are defined ({name}`LinearMap.IsFormalAdjoint`) and unique
+({name}`LinearMap.formalAdjoint`). For a metric connection $`\nabla` and the Levi-Civita connection
+on the tangent bundle of a manifold without boundary, the integration by parts
+$`\int \langle \nabla\sigma, \alpha \rangle \, dV = \int \langle \sigma, \nabla^*\alpha \rangle \, dV`
+({name}`CovariantDerivative.IsMetricCompatible.integral_inner_formalAdjoint`) says that $`\nabla^*`
+is the formal adjoint of $`\nabla` for these metrics and the Riemannian volume
+({forward}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothCovariantDerivative`,
+{forward}`CovariantDerivative.IsMetricCompatible.formalAdjoint_smoothCovariantDerivative`). Hence
+the rough Laplacian is the composite $`\nabla^\dagger \nabla` of the connection with its formal
+adjoint $`\nabla^\dagger`, which the general theory of formal adjoints attaches to $`\nabla`
+({forward}`CovariantDerivative.IsMetricCompatible.smoothRoughLaplacian_eq_formalAdjoint_comp`).
 
 ## Main definitions
 
-* `CovariantDerivative.smoothFormalAdjoint`: the formal adjoint `∇*` as a linear operator from
-  smooth `V`-valued one-forms to smooth sections of `V`.
+* {forward}`CovariantDerivative.smoothFormalAdjoint`: the formal adjoint $`\nabla^*` as a linear
+  operator from smooth $`V`-valued one-forms to smooth sections of $`V`.
 
 ## Main results
 
-* `CovariantDerivative.smoothRoughLaplacian_eq_smoothFormalAdjoint_comp`: `∇*∇ = ∇* ∘ ∇` on smooth
-  sections.
-* `CovariantDerivative.smoothFormalAdjoint_mem_differentialOperators_one`: `∇*` has order at most
-  one, and `CovariantDerivative.tsupport_smoothFormalAdjoint_apply_subset`: it does not enlarge
-  supports.
-* `CovariantDerivative.sectionPrincipalSymbol_smoothFormalAdjoint_apply`: its principal symbol is
-  `σ_geom(∇*)(ξ) α = -α(ξ^♯)`.
-* `CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothCovariantDerivative`: for a metric
-  connection, `∇*` is a formal adjoint of `∇` for the Hilbert–Schmidt metric on `T*M ⊗ V` and the
-  Riemannian volume.
-* `CovariantDerivative.IsMetricCompatible.formalAdjoint_smoothCovariantDerivative`,
-  `CovariantDerivative.IsMetricCompatible.formalAdjoint_smoothFormalAdjoint`: the formal adjoint of
-  `∇` is `∇*`, and that of `∇*` is `∇`.
-* `CovariantDerivative.IsMetricCompatible.smoothRoughLaplacian_eq_formalAdjoint_comp`: the rough
-  Laplacian is the composite of `∇` with its formal adjoint.
+* {forward}`CovariantDerivative.smoothRoughLaplacian_eq_smoothFormalAdjoint_comp`:
+  $`\nabla^*\nabla = \nabla^* \circ \nabla` on smooth sections.
+* {forward}`CovariantDerivative.smoothFormalAdjoint_mem_differentialOperators_one`: $`\nabla^*` has
+  order at most one, and {forward}`CovariantDerivative.tsupport_smoothFormalAdjoint_apply_subset`:
+  it does not enlarge supports.
+* {forward}`CovariantDerivative.sectionPrincipalSymbol_smoothFormalAdjoint_apply`: its principal
+  symbol is $`\sigma_{\mathrm{geom}}(\nabla^*)(\xi)\,\alpha = -\alpha(\xi^\sharp)`.
+* {forward}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothCovariantDerivative`: for a
+  metric connection, $`\nabla^*` is a formal adjoint of $`\nabla` for the Hilbert–Schmidt metric on
+  $`T\cdot M \otimes V` and the Riemannian volume.
+* {forward}`CovariantDerivative.IsMetricCompatible.formalAdjoint_smoothCovariantDerivative`,
+  {forward}`CovariantDerivative.IsMetricCompatible.formalAdjoint_smoothFormalAdjoint`: the formal
+  adjoint of $`\nabla` is $`\nabla^*`, and that of $`\nabla^*` is $`\nabla`.
+* {forward}`CovariantDerivative.IsMetricCompatible.smoothRoughLaplacian_eq_formalAdjoint_comp`: the
+  rough Laplacian is the composite of $`\nabla` with its formal adjoint.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989),
-  Chapter II, §8 (the connection Laplacian `∇*∇` as the composite of `∇` and its adjoint).
-* P. Gilkey, *The spectral geometry of operators of Dirac and Laplace type*, in Handbook of Global
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989), Chapter II,
+  §8 (the connection Laplacian $`\nabla^*\nabla` as the composite of $`\nabla` and its adjoint).
+* P. Gilkey, _The spectral geometry of operators of Dirac and Laplace type_, in Handbook of Global
   Analysis, Elsevier (2008), §2.
 -/
 
@@ -107,10 +115,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _))
   [ContMDiffCovariantDerivative covT ∞]
 
-/-- The formal adjoint `∇*α = -tr_g ∇α` (`CovariantDerivative.formalAdjoint`) of a smooth
-connection `∇` on `V`, built with a smooth connection `∇ᵀ` on the tangent bundle, as a real-linear
-operator from the smooth sections of the bundle `Hom(TM, V)` of `V`-valued one-forms to the smooth
-sections of `V`. -/
+/-- The formal adjoint $`\nabla\cdot\alpha = -tr_g \nabla\alpha`
+({name}`CovariantDerivative.formalAdjoint`) of a smooth connection $`\nabla` on {lean}`V`, built
+with a smooth connection $`\nabla^T` on the tangent bundle, as a real-linear operator from the
+smooth sections of the bundle $`\operatorname{Hom}(TM, V)` of {lean}`V`-valued one-forms to the
+smooth sections of {lean}`V`. -/
 def smoothFormalAdjoint :
     Cₛ^∞⟮I; E →L[ℝ] F, fun x : M ↦ TangentSpace I x →L[ℝ] V x⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯ where
   toFun α := ⟨cov.formalAdjoint covT α, cov.contMDiff_formalAdjoint covT α.contMDiff⟩
@@ -129,8 +138,9 @@ theorem smoothFormalAdjoint_apply
     cov.smoothFormalAdjoint covT α x = cov.formalAdjoint covT α x :=
   (rfl)
 
-/-- **The Leibniz rule for `∇*`** on smooth one-forms: `∇*(f α) = f ∇*α - α(grad f)` for a smooth
-function `f`. -/
+/-- *The Leibniz rule for $`\nabla^*`* on smooth one-forms:
+$`\nabla\cdot(f(\alpha)) = f \nabla\cdot\alpha - \alpha(\operatorname{grad}(f))` for a smooth
+function {lean}`f`. -/
 theorem smoothFormalAdjoint_smul (f : C^∞⟮I, M; ℝ⟯)
     (α : Cₛ^∞⟮I; E →L[ℝ] F, fun x : M ↦ TangentSpace I x →L[ℝ] V x⟯) (x : M) :
     cov.smoothFormalAdjoint covT (f • α) x =
@@ -138,16 +148,17 @@ theorem smoothFormalAdjoint_smul (f : C^∞⟮I, M; ℝ⟯)
   rw [smoothFormalAdjoint_apply, smoothFormalAdjoint_apply, ContMDiffSection.coe_smul_contMDiffMap,
     cov.formalAdjoint_smul covT (f.contMDiff.mdifferentiableAt (by simp)) α.mdifferentiableAt]
 
-/-- **The rough Laplacian is the composite of the connection and its formal adjoint**:
-`∇*∇ = ∇* ∘ ∇` as operators on the smooth sections of `V`. -/
+/-- *The rough Laplacian is the composite of the connection and its formal adjoint*:
+$`\nabla^*\nabla = \nabla^* \circ \nabla` as operators on the smooth sections of {lean}`V`. -/
 theorem smoothRoughLaplacian_eq_smoothFormalAdjoint_comp :
     cov.smoothRoughLaplacian covT =
       cov.smoothFormalAdjoint covT ∘ₗ cov.smoothCovariantDerivative :=
   LinearMap.ext fun σ ↦ ContMDiffSection.ext fun x ↦ by
     simp [roughLaplacian_eq_formalAdjoint cov covT σ.contMDiff]
 
-/-- The formal adjoint `∇*` is a differential operator of order at most one: by the Leibniz rule
-`∇*(f α) = f ∇*α - α(grad f)`, its commutator with multiplication by `f` is `α ↦ -α(grad f)`. -/
+/-- The formal adjoint $`\nabla^*` is a differential operator of order at most one: by the Leibniz
+rule $`\nabla\cdot(f(\alpha)) = f \nabla\cdot\alpha - \alpha(\operatorname{grad}(f))`, its
+commutator with multiplication by $`f` is $`\alpha \mapsto -\alpha(\operatorname{grad} f)`. -/
 theorem smoothFormalAdjoint_mem_differentialOperators_one :
     cov.smoothFormalAdjoint covT ∈
       differentialOperators ℝ C^∞⟮I, M; ℝ⟯
@@ -158,16 +169,17 @@ theorem smoothFormalAdjoint_mem_differentialOperators_one :
     ContMDiffSection.smul_apply, smoothFormalAdjoint_smul, smul_apply]
   module
 
-/-- The formal adjoint `∇*` does not enlarge supports. -/
+/-- The formal adjoint $`\nabla^*` does not enlarge supports. -/
 theorem tsupport_smoothFormalAdjoint_apply_subset
     (α : Cₛ^∞⟮I; E →L[ℝ] F, fun x : M ↦ TangentSpace I x →L[ℝ] V x⟯) :
     (cov.smoothFormalAdjoint covT α).tsupport ⊆ α.tsupport :=
   tsupport_differentialOperators_section_apply_subset
     (cov.smoothFormalAdjoint_mem_differentialOperators_one covT) α
 
-/-- **The principal symbol of `∇*`.** The geometric principal symbol of the formal adjoint
-`∇* : Γ(Hom(TM, V)) → Γ(V)` is `σ_geom(∇*)(ξ) α = -α(ξ^♯)`, where `ξ^♯` is the tangent vector
-metric-dual to `ξ`. It does not depend on the connections. -/
+/-- *The principal symbol of $`\nabla^*`.* The geometric principal symbol of the formal adjoint
+$`\nabla^* : \Gamma(\operatorname{Hom}(TM, V)) \to \Gamma(V)` is
+$`\sigma_{\mathrm{geom}}(\nabla^*)(\xi)\,\alpha = -\alpha(\xi^\sharp)`, where $`\xi^\sharp` is the
+tangent vector metric-dual to {lean}`ξ`. It does not depend on the connections. -/
 @[simp]
 theorem sectionPrincipalSymbol_smoothFormalAdjoint_apply [FiniteDimensional ℝ F] {x : M}
     (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ) (A : TangentSpace I x →L[ℝ] V x) :
@@ -202,12 +214,13 @@ local instance instIsContinuousRiemannianBundleTangentSpaceFormalAdjointSection 
 
 namespace IsMetricCompatible
 
-/-- **The formal adjoint of a connection.** For a metric connection `∇` on a Riemannian vector
-bundle `V` over a Riemannian manifold without boundary, with the Levi-Civita connection on the
-tangent bundle, `∇*` is a formal adjoint of `∇` for the Riemannian volume:
-`∫ ⟪∇σ, α⟫ dV = ∫ ⟪σ, ∇*α⟫ dV` for smooth sections `σ` of `V` and smooth `V`-valued one-forms `α`,
-one of them compactly supported. Here the one-forms carry the Hilbert–Schmidt inner product
-induced by the metrics of `TM` and `V` (`TauCeti.hilbertSchmidtMetric`). -/
+/-- *The formal adjoint of a connection.* For a metric connection $`\nabla` on a Riemannian vector
+bundle {lean}`V` over a Riemannian manifold without boundary, with the Levi-Civita connection on the
+tangent bundle, $`\nabla^*` is a formal adjoint of $`\nabla` for the Riemannian volume:
+$`\int \langle \nabla\sigma, \alpha \rangle \, dV = \int \langle \sigma, \nabla^*\alpha \rangle \, dV`
+for smooth sections $`\sigma` of {lean}`V` and smooth {lean}`V`-valued one-forms $`\alpha`, one of
+them compactly supported. Here the one-forms carry the Hilbert–Schmidt inner product induced by the
+metrics of $`TM` and {lean}`V` ({name}`TauCeti.hilbertSchmidtMetric`). -/
 theorem isFormalAdjoint_smoothCovariantDerivative (hcov : cov.IsMetricCompatible) :
     ((WithFiberMetric.contMDiffSectionEquiv (IB := I) (n := ∞)
         (hilbertSchmidtMetric I M F V)).toLinearMap ∘ₗ
@@ -232,10 +245,11 @@ theorem isFormalAdjoint_smoothCovariantDerivative (hcov : cov.IsMetricCompatible
   · exact (hcov.integral_inner_formalAdjoint α.contMDiff σ.contMDiff hσc).symm
   · exact (hcov.integral_inner_formalAdjoint_of_isCompact_left α.contMDiff σ.contMDiff hαc).symm
 
-/-- **The formal adjoint of a connection is `∇*`**: for a metric connection on a Riemannian
+/-- *The formal adjoint of a connection is $`\nabla^*`*: for a metric connection on a Riemannian
 vector bundle over a Riemannian manifold without boundary, the formal adjoint of
-`∇ : Γ(V) → Γ(T*M ⊗ V)`, for the Hilbert–Schmidt metric on `T*M ⊗ V` and the Riemannian volume,
-is the negative metric trace `∇*` built with the Levi-Civita connection. -/
+$`\nabla : \Gamma(V) \to \Gamma(T\cdot M \otimes V)`, for the Hilbert–Schmidt metric on
+$`T\cdot M \otimes V` and the Riemannian volume, is the negative metric trace $`\nabla^*` built with
+the Levi-Civita connection. -/
 theorem formalAdjoint_smoothCovariantDerivative (hcov : cov.IsMetricCompatible) :
     ((WithFiberMetric.contMDiffSectionEquiv (IB := I) (n := ∞)
         (hilbertSchmidtMetric I M F V)).toLinearMap ∘ₗ
@@ -245,9 +259,10 @@ theorem formalAdjoint_smoothCovariantDerivative (hcov : cov.IsMetricCompatible) 
           (hilbertSchmidtMetric I M F V)).symm.toLinearMap :=
   hcov.isFormalAdjoint_smoothCovariantDerivative.formalAdjoint_eq
 
-/-- **The formal adjoint of `∇*` is `∇`**: for a metric connection on a Riemannian vector bundle
-over a Riemannian manifold without boundary, the formal adjoint of `∇* : Γ(T*M ⊗ V) → Γ(V)`, for
-the Hilbert–Schmidt metric on `T*M ⊗ V` and the Riemannian volume, is the connection `∇`. -/
+/-- *The formal adjoint of $`\nabla^*` is $`\nabla`*: for a metric connection on a Riemannian vector
+bundle over a Riemannian manifold without boundary, the formal adjoint of
+$`\nabla\cdot : \Gamma(T\cdot M \otimes V) \to \Gamma(V)`, for the Hilbert–Schmidt metric on
+$`T\cdot M \otimes V` and the Riemannian volume, is the connection $`\nabla`. -/
 theorem formalAdjoint_smoothFormalAdjoint (hcov : cov.IsMetricCompatible) :
     (cov.smoothFormalAdjoint (leviCivitaConnection I M) ∘ₗ
         (WithFiberMetric.contMDiffSectionEquiv (IB := I) (n := ∞)
@@ -258,10 +273,12 @@ theorem formalAdjoint_smoothFormalAdjoint (hcov : cov.IsMetricCompatible) :
       cov.smoothCovariantDerivative :=
   hcov.isFormalAdjoint_smoothCovariantDerivative.symm.formalAdjoint_eq
 
-/-- **The rough Laplacian is `∇^† ∇`.** For a metric connection `∇` on a Riemannian vector bundle
-over a Riemannian manifold without boundary, the rough Laplacian `∇*∇ = -tr_g ∇²`, built with the
-Levi-Civita connection, is the composite of `∇ : Γ(V) → Γ(T*M ⊗ V)` with its formal adjoint
-`∇^†` for the Hilbert–Schmidt metric on `T*M ⊗ V` and the Riemannian volume. -/
+/-- *The rough Laplacian is $`\nabla^\dagger \nabla`.* For a metric connection $`\nabla` on a
+Riemannian vector bundle over a Riemannian manifold without boundary, the rough Laplacian
+$`\nabla^*\nabla = -\operatorname{tr}_g \nabla^2`, built with the Levi-Civita connection, is the
+composite of $`\nabla : \Gamma(V) \to \Gamma(T\cdot M \otimes V)` with its formal adjoint
+$`\nabla^\dagger` for the Hilbert–Schmidt metric on $`T\cdot M \otimes V` and the Riemannian volume.
+-/
 theorem smoothRoughLaplacian_eq_formalAdjoint_comp (hcov : cov.IsMetricCompatible) :
     cov.smoothRoughLaplacian (leviCivitaConnection I M) =
       ((WithFiberMetric.contMDiffSectionEquiv (IB := I) (n := ∞)

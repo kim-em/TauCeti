@@ -9,21 +9,25 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Smooth
 public import TauCeti.Analysis.Normed.Module.Alternating.Bilinear
 
 import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth differential two-forms on manifolds
 
 The generic smooth differential-form carrier already records the alternating map in each tangent
-fibre. This module supplies the degree-two view used by the symplectic API: `SmoothTwoForm` is
-the scalar degree-two specialization, and its bilinear, evaluation, and constant-form operations
-are derived from `SmoothForm`.
+fibre. This module supplies the degree-two view used by the symplectic API:
+{forward (full := TauCeti.SmoothTwoForm)}`SmoothTwoForm` is the scalar degree-two specialization,
+and its bilinear, evaluation, and constant-form operations are derived from
+{name (full := TauCeti.SmoothForm)}`SmoothForm`.
 
 The degree-two specialization supplies the bilinear view used by the symplectic modules while
 retaining the generic form's alternating-map and smooth-section structure.
 
 A two-form is nondegenerate at a point exactly when a bilinear form carried to it by a linear
 isomorphism of the tangent space is nondegenerate
-(`TauCeti.SmoothTwoForm.nondegenerate_bilinFormAt_iff_of_eval₂_eq`).
+({forward}`TauCeti.SmoothTwoForm.nondegenerate_bilinFormAt_iff_of_eval₂_eq`).
 -/
 
 public section
@@ -49,7 +53,8 @@ namespace SmoothTwoForm
 variable {form form' : SmoothTwoForm I M}
 
 /-- A continuous bilinear form defines a constant smooth two-form by antisymmetrization:
-`const B` evaluates to `(B v w - B w v) / 2`; when `B` is alternating, this agrees with `B`. -/
+{lean}`const B` evaluates to {lean}`fun v w => (B v w - B w v) / 2`; when {lean}`B` is alternating,
+this agrees with {lean}`B`. -/
 def const {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) :
     SmoothTwoForm (modelWithCornersSelf ℝ V) V :=
@@ -97,7 +102,7 @@ theorem const_model_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 
 /-- The bilinear expansion of a two-form on a pair of combinations of two tangent vectors: the
-coefficient is the determinant `a d - b c` of the coefficient matrix. -/
+coefficient is the determinant {lean}`a * d - b * c` of the coefficient matrix. -/
 theorem eval₂_smul_add_smul (form : SmoothTwoForm I M) (x : M) (v w : TangentSpace I x)
     (a b c d : ℝ) :
     SmoothBundleForm.eval₂ form x (a • v + b • w) (c • v + d • w) =
@@ -105,8 +110,9 @@ theorem eval₂_smul_add_smul (form : SmoothTwoForm I M) (x : M) (v w : TangentS
   simpa only [SmoothForm.bilinFormAt_apply, smul_eq_mul] using
     (SmoothForm.isAlt_bilinFormAt form x).apply_smul_add_smul v w a b c d
 
-/-- `SmoothTwoForm.eval₂_smul_add_smul` with coefficients the images of the coordinate
-directions under an endomorphism `B` of `ℝ × ℝ`: the coefficient is `det B`. -/
+/-- {name}`SmoothTwoForm.eval₂_smul_add_smul` with coefficients the images of the coordinate
+directions under an endomorphism {lean}`B` of $`\mathbb{R} \times \mathbb{R}`: the coefficient is
+$`\det B`. -/
 theorem eval₂_smul_add_smul_det (form : SmoothTwoForm I M) (x : M) (B : (ℝ × ℝ) →ₗ[ℝ] ℝ × ℝ)
     (v w : TangentSpace I x) :
     SmoothBundleForm.eval₂ form x ((B (1, 0)).1 • v + (B (1, 0)).2 • w)
@@ -115,8 +121,9 @@ theorem eval₂_smul_add_smul_det (form : SmoothTwoForm I M) (x : M) (B : (ℝ �
   simpa only [SmoothForm.bilinFormAt_apply, smul_eq_mul] using
     (SmoothForm.isAlt_bilinFormAt form x).apply_smul_add_smul_det B v w
 
-/-- If a linear isomorphism `e : T_x M ≃ V` carries a bilinear form `B` on `V` to `θ` at `x`,
-`B (e v) (e w) = θ v w`, then `θ` is nondegenerate at `x` exactly when `B` is. -/
+/-- If a linear isomorphism $`e : T_x M \simeq V` carries a bilinear form {lean}`B` on {lean}`V` to
+{lean}`θ` at {lean}`x`, $`B(e(v), e(w)) = \theta(v, w)`, then {lean}`θ` is nondegenerate at
+{lean}`x` exactly when {lean}`B` is. -/
 theorem nondegenerate_bilinFormAt_iff_of_eval₂_eq {V : Type*} [AddCommGroup V] [Module ℝ V]
     {θ : SmoothTwoForm I M} {x : M} {B : LinearMap.BilinForm ℝ V}
     (e : TangentSpace I x ≃ₗ[ℝ] V) (h : ∀ v w, B (e v) (e w) = θ.eval₂ x v w) :
@@ -129,8 +136,8 @@ theorem nondegenerate_bilinFormAt_iff_of_eval₂_eq {V : Type*} [AddCommGroup V]
       SmoothForm.bilinFormAt_apply, h]
   rw [← LinearMap.BilinForm.nondegenerate_congr_iff e, hB]
 
-/-- A two-form whose null space at `x` contains a subspace `W` of the tangent space at `x` vanishes
-at `x` as soon as one of its two arguments lies in `W`. -/
+/-- A two-form whose null space at {lean}`x` contains a subspace {lean}`W` of the tangent space at
+{lean}`x` vanishes at {lean}`x` as soon as one of its two arguments lies in {lean}`W`. -/
 theorem apply_eq_zero_of_le_ker_bilinFormAt {σ : SmoothTwoForm I M} {x : M}
     {W : Submodule ℝ (TangentSpace I x)} (hW : W ≤ LinearMap.ker (σ.bilinFormAt x))
     (v : Fin 2 → TangentSpace I x) {j : Fin 2} (hj : v j ∈ W) :

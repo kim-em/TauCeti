@@ -11,16 +11,18 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondC
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
+set_option doc.verso true
+
 /-!
 # Covariant derivatives of symmetric endomorphisms
 
 The second covariant derivative of a symmetric endomorphism is symmetric for any tangent
 connection when the bundle connection is metric-compatible. The proof uses
-`CovariantDerivative.IsMetricCompatible.inner_hom_eq` for the first derivatives.
+{name}`CovariantDerivative.IsMetricCompatible.inner_hom_eq` for the first derivatives.
 
 Adapted from Otis Chodosh's Simons formalization in
-ColdingMinicozziTheory at commit `201b2155b739`.
-https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/201b2155b739
+ColdingMinicozziTheory at commit
+[201b2155b739](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/201b2155b739).
 -/
 
 public noncomputable section

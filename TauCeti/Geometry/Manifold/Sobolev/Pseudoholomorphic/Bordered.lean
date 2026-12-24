@@ -26,24 +26,28 @@ set_option doc.verso true
 
 Let $`X` be a Riemann surface with boundary, a charted space modelled on the closed upper half-plane
 whose chart changes lie in {name}`TauCeti.borderedHolomorphicGroupoid`, with its almost complex
-structure `j = TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic X`. Let $`M` be a manifold
-modelled on a boundaryless model $`I` with model vector space $`E`, $`J` a domain-dependent almost
-complex structure on $`M` of class $`C^{\mathcal{l}}` and $`\nu` an inhomogeneous term for
-$`(j, J)`. A map $`u : X \to M` is _weakly pseudoholomorphic up to the boundary_ on $`s \subseteq X`
-(`TauCeti.IsWeakPseudoholomorphicOnBordered J ν p u s`) when it lies in the local Sobolev class
-`W^{1,p}_loc` up to the boundary on $`s` ({name}`TauCeti.MemWkpLocMapOnBordered`) and, in every
-bordered holomorphic chart $`\varphi` of $`X` and every smooth chart $`\psi` of $`M`, read in the
-model vector space as `ψ̂ = ψ.extendTrans I (Homeomorph.refl E)`, the coordinate expression
-`ψ̂ ∘ u ∘ (φ.extend closedUpperHalfPlaneModel).symm` solves the planar weak equation
-{name}`TauCeti.IsWeakCauchyRiemannOn` on the part of the extended target of $`\varphi` over $`s`.
-For open $`s` that part is relatively open in the closed upper half-plane, a half-disc near the real
-axis, so the planar predicate takes its $`L^p` bounds on compact sets reaching the real axis and its
-weak derivative on the interior. The structure read in the charts is `J.chartField φ ψ̂` composed
-with the model inverse, and the term is {name}`TauCeti.InhomogeneousTerm.chartTermExtend`, which
-reads $`\nu` on the coordinate vector `∂ₛ` given by the derivative of the extended chart inverse
-within the closed upper half-plane. At points of positive imaginary part this is the term
+structure $`j` given by {name}`TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic` applied
+to $`X`. Let $`M` be a manifold modelled on a boundaryless model $`I` with model vector space $`E`,
+$`J` a domain-dependent almost complex structure on $`M` of class $`C^{\mathcal{l}}` and $`\nu` an
+inhomogeneous term for $`(j, J)`. A map $`u : X \to M` is _weakly pseudoholomorphic up to the
+boundary_ on $`s \subseteq X`
+({forward_lean}`TauCeti.IsWeakPseudoholomorphicOnBordered J ν p u s`) when it lies in the local
+Sobolev class $`W^{1,p}_{\mathrm{loc}}` up to the boundary on $`s`
+({name}`TauCeti.MemWkpLocMapOnBordered`) and, in every bordered holomorphic chart $`\varphi` of $`X`
+and every smooth chart $`\psi` of $`M`, read in the model vector space as $`\hat\psi` given by
+{name}`OpenPartialHomeomorph.extendTrans` of $`\psi` with $`I` and {name}`Homeomorph.refl` $`E`, the
+coordinate expression
+$`\hat\psi \circ u \circ \operatorname{extend}(\varphi, \operatorname{closedUpperHalfPlaneModel})^{-1}`
+solves the planar weak equation {name}`TauCeti.IsWeakCauchyRiemannOn` on the part of the extended
+target of $`\varphi` over $`s`. For open $`s` that part is relatively open in the closed upper
+half-plane, a half-disc near the real axis, so the planar predicate takes its $`L^p` bounds on
+compact sets reaching the real axis and its weak derivative on the interior. The structure read in
+the charts is $`\operatorname{chartField}(J, \varphi, \hat\psi)` composed with the model inverse,
+and the term is {name}`TauCeti.InhomogeneousTerm.chartTermExtend`, which reads $`\nu` on the
+coordinate vector $`\partial_s` given by the derivative of the extended chart inverse within the
+closed upper half-plane. At points of positive imaginary part this is the term
 {name}`TauCeti.InhomogeneousTerm.chartTerm` of the restricted chart
-`φ ≫ₕ ClosedUpperHalfPlane.upperHalfPlaneChart`.
+$`\varphi \gg_h \operatorname{upperHalfPlaneChart}`.
 
 The predicates and their basic API follow {name}`TauCeti.IsWeakPseudoholomorphicOn` and
 {name}`TauCeti.IsWeakPseudoholomorphic` for Riemann surfaces without boundary, with the bordered
@@ -66,10 +70,13 @@ $`\iota` belongs to the theorems that use it.
   {forward}`TauCeti.isWeakPseudoholomorphicOnBordered_iSup_iff`: it is a sheaf condition on $`X`.
 * {forward}`TauCeti.IsWeakPseudoholomorphicOnBordered.isWeakCauchyRiemannOn_chart_upperHalfPlaneChart`:
   in the interior, the equation is the one of {name}`TauCeti.IsWeakPseudoholomorphicOn` for surfaces
-  without boundary, read in the restricted chart with `chartField` and `chartTerm`.
+  without boundary, read in the restricted chart with
+  {name}`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField` and
+  {name}`TauCeti.InhomogeneousTerm.chartTerm`.
 * Checks: the inclusion of the closed upper half-plane into $`\mathbb{C}` is weakly
   pseudoholomorphic and maps the boundary into the real line $`\mathbb{R} \subseteq \mathbb{C}`,
-  which is totally real (`TauCeti.isTotallyRealEmbedding_ofRealCLM`)
+  which is totally real
+  ({name (scope := "TauCeti.Geometry.Manifold.Complex.TotallyReal.Examples")}`TauCeti.isTotallyRealEmbedding_ofRealCLM`)
   ({forward}`TauCeti.isWeakPseudoholomorphicBordered_coe`,
   {forward}`TauCeti.mapsBoundaryInto_coe_ofReal`); conjugation is not weakly pseudoholomorphic on
   any nonempty open set ({forward}`TauCeti.not_isWeakPseudoholomorphicOnBordered_conj`); the
@@ -145,17 +152,19 @@ variable (J) in
 /-- *Weak pseudoholomorphic maps up to the boundary.* For a domain-dependent almost complex
 structure {lean}`J` on {lean}`M`, an inhomogeneous term {lean}`ν` for {lean}`J` and the structure
 $`j` of the Riemann surface with boundary {lean}`X`, and an exponent {lean}`p`, a map $`u : X \to M`
-is weakly pseudoholomorphic on {lean}`s` up to the boundary when it is in `W^{1,p}_loc` up to the
-boundary on {lean}`s` and, for every bordered holomorphic chart $`\varphi` of {lean}`X` and every
-smooth chart $`\psi` of {lean}`M`, read in the model vector space as
-`ψ̂ = ψ.extendTrans I (Homeomorph.refl E)`, the coordinate expression
-`ψ̂ ∘ u ∘ (φ.extend closedUpperHalfPlaneModel)⁻¹` is a weak solution of
-`∂ₛw + J_φψ(z, w) ∂ₜw = η_φψ(z, w)` on the part of the extended target of $`\varphi` over {lean}`s`
-where {lean}`u` maps into the source of $`\psi`. When {lean}`s` is open, that part is relatively
-open in the closed upper half-plane: the $`L^p` bounds reach the real axis and the weak derivative
-is taken in the interior. This is {name}`TauCeti.IsWeakPseudoholomorphicOn` with bordered
-holomorphic charts. Here $`J_{\varphi}\psi` is
-{name}`ContMDiffAlmostComplexStructureFamily.chartField` composed with the model inverse and
+is weakly pseudoholomorphic on {lean}`s` up to the boundary when it is in $`W^{1,p}_{\mathrm{loc}}`
+up to the boundary on {lean}`s` and, for every bordered holomorphic chart $`\varphi` of {lean}`X`
+and every smooth chart $`\psi` of {lean}`M`, read in the model vector space as $`\hat\psi` given by
+{name}`OpenPartialHomeomorph.extendTrans` of $`\psi` with $`I` and {name}`Homeomorph.refl` $`E`, the
+coordinate expression
+$`\hat\psi \circ u \circ \operatorname{extend}(\varphi, \operatorname{closedUpperHalfPlaneModel})^{-1}`
+is a weak solution of
+$`\partial_s w + J_{\varphi\psi}(z, w)\, \partial_t w = \eta_{\varphi\psi}(z, w)` on the part of the
+extended target of $`\varphi` over {lean}`s` where {lean}`u` maps into the source of $`\psi`. When
+{lean}`s` is open, that part is relatively open in the closed upper half-plane: the $`L^p` bounds
+reach the real axis and the weak derivative is taken in the interior. This is
+{name}`TauCeti.IsWeakPseudoholomorphicOn` with bordered holomorphic charts. Here $`J_{\varphi}\psi`
+is {name}`ContMDiffAlmostComplexStructureFamily.chartField` composed with the model inverse and
 $`\eta_{\varphi}\psi` is {name}`InhomogeneousTerm.chartTermExtend`. The definition is intended for
 open {lean}`s` and $`p > 2`. -/
 def IsWeakPseudoholomorphicOnBordered
@@ -172,9 +181,9 @@ def IsWeakPseudoholomorphicOnBordered
 variable (J) in
 /-- *Weak pseudoholomorphic maps on a whole Riemann surface with boundary.* A map $`u : X \to M` is
 weakly pseudoholomorphic up to the boundary for {lean}`J`, {lean}`ν` and {lean}`p` when it is in
-`W^{1,p}_loc` up to the boundary and its coordinate expressions in every bordered holomorphic chart
-of {lean}`X` and every smooth chart of {lean}`M` are weak solutions of the coordinate equation, as
-in {name}`IsWeakPseudoholomorphicOnBordered`. -/
+$`W^{1,p}_{\mathrm{loc}}` up to the boundary and its coordinate expressions in every bordered
+holomorphic chart of {lean}`X` and every smooth chart of {lean}`M` are weak solutions of the
+coordinate equation, as in {name}`IsWeakPseudoholomorphicOnBordered`. -/
 def IsWeakPseudoholomorphicBordered
     (ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofBorderedHolomorphic X).toContMDiff ℓ)
       J) (p : ENNReal) (u : X → M) : Prop :=
@@ -334,7 +343,9 @@ theorem mono_exponent (h : IsWeakPseudoholomorphicBordered J ν p u) (hqp : q �
 
 /-- *The interior equation.* In the interior, a weak pseudoholomorphic map up to the boundary solves
 the equation of {name}`TauCeti.IsWeakPseudoholomorphic` for surfaces without boundary, read in the
-chart {lean}`φ ≫ₕ upperHalfPlaneChart` into $`\mathbb{C}` with `chartField` and `chartTerm`. -/
+chart {lean}`φ ≫ₕ upperHalfPlaneChart` into $`\mathbb{C}` with
+{name}`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField` and
+{name}`TauCeti.InhomogeneousTerm.chartTerm`. -/
 theorem isWeakCauchyRiemannOn_chart_upperHalfPlaneChart
     (h : IsWeakPseudoholomorphicBordered J ν p u)
     {φ : OpenPartialHomeomorph X ClosedUpperHalfPlane}
@@ -353,7 +364,8 @@ end IsWeakPseudoholomorphicBordered
 
 /-- *Continuity suffices for the Sobolev class.* A map is weakly pseudoholomorphic up to the
 boundary on {lean}`s` exactly when it is continuous on {lean}`s` and solves the coordinate equation
-in every pair of charts: each coordinate solution is already in `W^{1,p}_loc` up to the boundary. -/
+in every pair of charts: each coordinate solution is already in $`W^{1,p}_{\mathrm{loc}}` up to the
+boundary. -/
 theorem isWeakPseudoholomorphicOnBordered_iff_continuousOn_isWeakCauchyRiemannOn :
     IsWeakPseudoholomorphicOnBordered J ν p u s ↔ ContinuousOn u s ∧
       ∀ φ ∈ borderedHolomorphicGroupoid.maximalAtlas X, ∀ ψ ∈ IsManifold.maximalAtlas I ∞ M,
@@ -521,7 +533,8 @@ open ClosedUpperHalfPlane
 /-- *The boundary of the closed upper half-plane is the real line.* The inclusion of the closed
 upper half-plane into $`\mathbb{C}` maps the boundary into the real line
 $`\mathbb{R} \subseteq \mathbb{C}`, which is totally real
-(`TauCeti.isTotallyRealEmbedding_ofRealCLM`). -/
+({name (scope := "TauCeti.Geometry.Manifold.Complex.TotallyReal.Examples")}`TauCeti.isTotallyRealEmbedding_ofRealCLM`).
+-/
 theorem mapsBoundaryInto_coe_ofReal :
     MapsBoundaryInto closedUpperHalfPlaneModel ((↑) : ClosedUpperHalfPlane → ℂ)
       ((↑) : ℝ → ℂ) := mapsBoundaryInto_iff.2 fun z hz ↦ by
@@ -592,9 +605,9 @@ theorem isWeakPseudoholomorphicBordered_coe :
     ContMDiffAlmostComplexStructureFamily.chartField_const, InhomogeneousTerm.chartTerm_zero] at hP
   exact hP.mono fun z hz ↦ by simpa [D, g] using hint hz
 
-/-- *Conjugation is not a solution.* The map `z ↦ conj z` from the closed upper half-plane to
-$`\mathbb{C}` is not weakly pseudoholomorphic up to the boundary, for the complex structure of
-$`\mathbb{C}` and $`\nu = 0`, on any nonempty open set. -/
+/-- *Conjugation is not a solution.* The map {lean}`fun z : ClosedUpperHalfPlane ↦ conj (z : ℂ)`
+from the closed upper half-plane to $`\mathbb{C}` is not weakly pseudoholomorphic up to the
+boundary, for the complex structure of $`\mathbb{C}` and $`\nu = 0`, on any nonempty open set. -/
 theorem not_isWeakPseudoholomorphicOnBordered_conj {s : Set ClosedUpperHalfPlane} (hs : IsOpen s)
     (hne : s.Nonempty) :
     ¬IsWeakPseudoholomorphicOnBordered (ContMDiffAlmostComplexStructureFamily.const

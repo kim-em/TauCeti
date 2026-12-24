@@ -16,58 +16,68 @@ import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Atlas
 import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Regularity
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness for weak pseudoholomorphic maps from a Riemann surface
 
-Let `X` be a second countable Riemann surface without boundary, with its fixed complex structure
-`j`, and let `V` be a finite-dimensional real normed space. Let `1 ≤ ℓ ≤ ∞`, let `J n` be
-domain-dependent almost complex structures on `V` of class `C^ℓ` and `ν n` inhomogeneous terms for
-`(j, J n)` of class `C^ℓ`, converging in `C^ℓ` on compact subsets of the preferred charts of `X` to
-`J₀` and `ν₀`, and let `p > 2`, possibly `p = ∞`. Let `U n ⊆ X` exhaust `X`, in the sense that every
-compact subset of `X` lies in `U n` for all large `n`, and let `u n : X → V` be weakly
-pseudoholomorphic on `U n` (`TauCeti.IsWeakPseudoholomorphicOn (J n) (ν n) p (u n) (U n)`). Suppose
-that for every compact `Q ⊆ X` the images `u n (Q)` lie in one compact set for all large `n`, and
-that the derivatives of the `u n` are bounded in `Lᵖ` on compact subsets of the preferred charts of
-`X` for all large `n`. Then a subsequence of the `u n` converges in `C^ℓ` on compact subsets of `X`,
-read in the preferred charts of `X`, to a map `v : X → V` of class `C^ℓ` that is weakly
-pseudoholomorphic for `(J₀, ν₀)`
-(`TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakPseudoholomorphicOn`). This is
-the interior case of McDuff–Salamon, Theorem B.4.2 with Remark B.4.3, for maps into a vector space
-with data converging in `C^ℓ` and a fixed complex structure on `X`, and for `ℓ = ∞` in the form of
-McDuff–Salamon, Theorem 4.1.1. Fixed data are the constant sequences, whose convergence is
-`TauCeti.tendstoLocallyUniformly_const`.
+Let $`X` be a second countable Riemann surface without boundary, with its fixed complex structure
+$`j`, and let $`V` be a finite-dimensional real normed space. Let $`1 \le \mathcal{l} \le \infty`,
+let $`J n` be domain-dependent almost complex structures on $`V` of class $`C^{\mathcal{l}}` and
+$`\nu n` inhomogeneous terms for $`(j, J n)` of class $`C^{\mathcal{l}}`, converging in
+$`C^{\mathcal{l}}` on compact subsets of the preferred charts of $`X` to $`J_0` and $`\nu_0`, and
+let $`p > 2`, possibly $`p = \infty`. Let $`U n \subseteq X` exhaust $`X`, in the sense that every
+compact subset of $`X` lies in $`U n` for all large $`n`, and let $`u n : X \to V` be weakly
+pseudoholomorphic on $`U n` for $`(J n, \nu n)` with exponent $`p`, in the sense of
+{name}`TauCeti.IsWeakPseudoholomorphicOn`. Suppose that for every compact $`Q \subseteq X` the
+images $`u n (Q)` lie in one compact set for all large $`n`, and that the derivatives of the
+$`u n` are bounded in $`L^p` on compact subsets of the preferred charts of $`X` for all large
+$`n`. Then a subsequence of the $`u n` converges in
+$`C^{\mathcal{l}}` on compact subsets of $`X`, read in the preferred charts of $`X`, to a map
+$`v : X \to V` of class $`C^{\mathcal{l}}` that is weakly pseudoholomorphic for $`(J_0, \nu_0)`
+({forward}`TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakPseudoholomorphicOn`).
+This is the interior case of McDuff–Salamon, Theorem B.4.2 with Remark B.4.3, for maps into a vector
+space with data converging in $`C^{\mathcal{l}}` and a fixed complex structure on $`X`, and for
+$`\mathcal{l} = \infty` in the form of McDuff–Salamon, Theorem 4.1.1. Fixed data are the constant
+sequences, whose convergence is {name}`TauCeti.tendstoLocallyUniformly_const`.
 
 ## The argument
 
-Near a point `z₀` of the target of a chart of `X`, the chart expressions of the `u n` solve the
-planar equation `∂ₛw + J_φ(z, w) ∂ₜw = η_φ(z, w)` on a small ball, for all large `n`. Composing the
-chart data with a smooth map of `ℂ` into the chart target that is the identity on the ball gives
-data of class `C^ℓ` on all of `ℂ × V`, still converging in `C^ℓ`
-(`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_comp`), and the planar compactness theorem
-`TauCeti.exists_subseq_forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn` applies on the
-ball: every subsequence has a further subsequence converging there in `C^ℓ`. Countably many such
-balls cover `X`, so a diagonal extraction (`TauCeti.extraction_forall_of_antitone`) gives one
-subsequence converging pointwise on `X`, to a map `v`. On every ball of every preferred chart, every
-further subsequence then has a subsequence converging in `C^ℓ` to the chart expression of `v`, so
-the whole subsequence does (`TauCeti.tendstoLocallyUniformlyOn_of_forall_exists_subseq`). The limit
-is of class `C^ℓ` by interior regularity (`TauCeti.IsWeakPseudoholomorphic.contMDiff`).
+Near a point $`z_0` of the target of a chart of $`X`, the chart expressions of the $`u n` solve the
+planar equation $`\partial_s w + J_\varphi(z, w) \partial_t w = \eta_\varphi(z, w)` on a small ball,
+for all large $`n`. Composing the chart data with a smooth map of $`\mathbb{C}` into the chart
+target that is the identity on the ball gives data of class $`C^{\mathcal{l}}` on all of
+$`\mathbb{C} \times V`, still converging in $`C^{\mathcal{l}}`
+({name}`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_comp`), and the planar compactness theorem
+{name}`TauCeti.exists_subseq_forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn` applies
+on the ball: every subsequence has a further subsequence converging there in $`C^{\mathcal{l}}`.
+Countably many such balls cover $`X`, so a diagonal extraction
+({name}`TauCeti.extraction_forall_of_antitone`) gives one subsequence converging pointwise on $`X`,
+to a map $`v`. On every ball of every preferred chart, every further subsequence then has a
+subsequence converging in $`C^{\mathcal{l}}` to the chart expression of $`v`, so the whole
+subsequence does ({name}`TauCeti.tendstoLocallyUniformlyOn_of_forall_exists_subseq`). The limit is
+of class $`C^{\mathcal{l}}` by interior regularity
+({name}`TauCeti.IsWeakPseudoholomorphic.contMDiff`).
 
 ## Implementation notes
 
-The target is a vector space `V` with its identity chart, so no chart of the target has to contain
-the images of the `u n`; a manifold target would also need convergence in `C⁰` before reducing to
-charts of the target. The derivative bounds, the convergence of the data and the `C^ℓ` convergence
-of the maps are all read in the preferred charts `chartAt ℂ x` of `X`, the data through
-`ContMDiffAlmostComplexStructureFamily.chartField` and `InhomogeneousTerm.chartTerm` with the
-identity chart of `V`. Orders of derivatives are natural numbers `k` with `(k : ℕ∞) ≤ ℓ`, as in
-`TauCeti.TendstoContDiffAt`, so that `ℓ = ∞` and finite `ℓ` are one statement. The exhaustion
-hypothesis holds for an increasing sequence of
-open sets with union `X`, by compactness.
+The target is a vector space $`V` with its identity chart, so no chart of the target has to contain
+the images of the $`u n`; a manifold target would also need convergence in $`C^0` before reducing to
+charts of the target. The derivative bounds, the convergence of the data and the $`C^{\mathcal{l}}`
+convergence of the maps are all read in the preferred charts
+$`\operatorname{chartAt}(\mathbb{C}, x)` of $`X`, the data through
+{name (full := TauCeti.ContMDiffAlmostComplexStructureFamily.chartField)}`ContMDiffAlmostComplexStructureFamily.chartField`
+and {name (full := TauCeti.InhomogeneousTerm.chartTerm)}`InhomogeneousTerm.chartTerm` with the
+identity chart of $`V`. Orders of derivatives are natural numbers $`k` with
+{forward_lean}`(k : ℕ∞) ≤ ℓ`, as in {name}`TauCeti.TendstoContDiffAt`, so that
+$`\mathcal{l} = \infty` and finite $`\mathcal{l}` are one statement. The exhaustion hypothesis holds
+for an increasing sequence of open sets with union $`X`, by compactness.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 4.1.1 and Appendix B.4 (Theorem B.4.2 and Remark B.4.3).
 -/
 
@@ -88,8 +98,9 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
   {p : ENNReal} {u : ℕ → X → V} {U : ℕ → Set X}
 
 omit [FiniteDimensional ℝ V] in
-/-- A weak pseudoholomorphic map on `s` solves, on every part of a preferred chart target of `X`
-over `s`, the planar equation with the data read in that chart and the identity chart of `V`. -/
+/-- A weak pseudoholomorphic map on {lean}`s` solves, on every part of a preferred chart target of
+{lean}`X` over {lean}`s`, the planar equation with the data read in that chart and the identity
+chart of {lean}`V`. -/
 private theorem isWeakCauchyRiemannOn_chartAt
     {J' : ContMDiffAlmostComplexStructureFamily 𝓘(ℝ, V) V 𝓘(ℝ, ℂ) X ℓ}
     {ν' : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofComplexManifold ℂ X).toContMDiff ℓ) J'}
@@ -103,9 +114,9 @@ private theorem isWeakCauchyRiemannOn_chartAt
     OpenPartialHomeomorph.refl_apply, Function.id_comp] at h'
   exact h'.mono fun z hz ↦ ⟨hW hz, hWs hz, by simp⟩
 
-/-- **The local step.** Near each point `z₀` of a preferred chart target of `X` there is a ball on
-which, along every subsequence, a further subsequence of the chart expressions of the `u n`
-converges in `C^ℓ` to a solution of the limiting chart equation. -/
+/-- *The local step.* Near each point {lean}`z₀` of a preferred chart target of {lean}`X` there is a
+ball on which, along every subsequence, a further subsequence of the chart expressions of the $`u n`
+converges in $`C^{\mathcal{l}}` to a solution of the limiting chart equation. -/
 private theorem exists_ball_forall_exists_subseq (hp : 2 < p) (hℓ : 1 ≤ ℓ)
     (hU : ∀ Q : Set X, IsCompact Q → ∀ᶠ n in atTop, Q ⊆ U n)
     (hu : ∀ n, IsWeakPseudoholomorphicOn (J n) (ν n) p (u n) (U n))
@@ -195,7 +206,7 @@ private theorem exists_ball_forall_exists_subseq (hp : 2 < p) (hℓ : 1 ≤ ℓ)
   exact ⟨fun n ↦ N + ψ' n, fun m n hmn ↦ by simpa using hψ' hmn, w,
     (isWeakCauchyRiemannOn_comp_eqOn_id_iff (u := w) (d := id) hcid' (fun _ _ ↦ rfl)).1 hw, hconv⟩
 
-/-- **The diagonal step.** A subsequence of the `u n` converges at every point of `X`. -/
+/-- *The diagonal step.* A subsequence of the $`u n` converges at every point of {lean}`X`. -/
 private theorem exists_strictMono_forall_tendsto [SecondCountableTopology X] (hp : 2 < p)
     (hℓ : 1 ≤ ℓ)
     (hU : ∀ Q : Set X, IsCompact Q → ∀ᶠ n in atTop, Q ⊆ U n)
@@ -246,9 +257,9 @@ private theorem exists_strictMono_forall_tendsto [SecondCountableTopology X] (hp
   simpa [Function.comp_def, (chartAt ℂ (a j)).left_inv hy.1] using
     (tendstoLocallyUniformlyOn_map_iff.1 (hg j)).tendsto_at hy.2
 
-/-- **The identification step.** If a subsequence of the `u n` converges pointwise to `v`, then in
-every preferred chart of `X` it converges to `v` in `C^ℓ` on compact subsets of the chart target,
-and the chart expression of `v` solves the chart equation. -/
+/-- *The identification step.* If a subsequence of the $`u n` converges pointwise to {lean}`v`, then
+in every preferred chart of {lean}`X` it converges to {lean}`v` in $`C^{\mathcal{l}}` on compact
+subsets of the chart target, and the chart expression of {lean}`v` solves the chart equation. -/
 private theorem tendstoLocallyUniformlyOn_chartAt_of_tendsto (hp : 2 < p) (hℓ : 1 ≤ ℓ)
     (hU : ∀ Q : Set X, IsCompact Q → ∀ᶠ n in atTop, Q ⊆ U n)
     (hu : ∀ n, IsWeakPseudoholomorphicOn (J n) (ν n) p (u n) (U n))
@@ -306,28 +317,32 @@ private theorem tendstoLocallyUniformlyOn_chartAt_of_tendsto (hp : 2 < p) (hℓ 
   exact ⟨ψ', hψ', (hconv k hk).congr_right fun y hy ↦
     ((hw.eventuallyEq_of_mem (isOpen_ball.mem_nhds hy)).iteratedFDeriv ℝ k).eq_of_nhds⟩
 
-/-- **Compactness for weak pseudoholomorphic maps from a Riemann surface** (McDuff–Salamon,
-Theorem B.4.2 with Remark B.4.3, interior case, for data converging in `C^ℓ`, a fixed complex
-structure on the domain and maps into a vector space; for `ℓ = ∞`, in the form of Theorem 4.1.1).
-Let `X` be a second countable Riemann surface, `V` a finite-dimensional real normed space,
-`1 ≤ ℓ ≤ ∞`, `J n` domain-dependent almost complex structures on `V` of class `C^ℓ`, `ν n`
-inhomogeneous terms of class `C^ℓ` and `p > 2`, possibly `p = ∞`. Suppose that in every preferred
-chart `chartAt ℂ x`, read with the identity chart of `V`, every derivative of order `k ≤ ℓ` of `J n`
-and of `ν n` converges locally uniformly on `(chartAt ℂ x).target ×ˢ univ` to that of `J₀` and of
-`ν₀`. Let every compact subset
-of `X` lie in `U n` for all large `n`, and let `u n` be weakly pseudoholomorphic for `(J n, ν n)` on
-`U n`. Suppose that for every compact `Q ⊆ X` the images `u n (Q)` lie in one compact set for all
-large `n`, and that on every open `W` with compact closure in the target of a preferred chart
-`chartAt ℂ x` the chart expressions `u n ∘ (chartAt ℂ x).symm` have weak derivatives bounded in
-`Lᵖ(W)` for all large `n`.
+/-- *Compactness for weak pseudoholomorphic maps from a Riemann surface* (McDuff–Salamon, Theorem
+B.4.2 with Remark B.4.3, interior case, for data converging in $`C^{\mathcal{l}}`, a fixed complex
+structure on the domain and maps into a vector space; for $`\mathcal{l} = \infty`, in the form of
+Theorem 4.1.1). Let {lean}`X` be a second countable Riemann surface, {lean}`V` a finite-dimensional
+real normed space, $`1 \le \mathcal{l} \le \infty`, $`J n` domain-dependent almost complex
+structures on {lean}`V` of class $`C^{\mathcal{l}}`, $`\nu n` inhomogeneous terms of class
+$`C^{\mathcal{l}}` and $`p > 2`, possibly $`p = \infty`. Suppose that in every preferred chart
+$`\operatorname{chartAt}(\mathbb{C}, x)`, read with the identity chart of {lean}`V`, every
+derivative of order $`k \le \mathcal{l}` of $`J n` and of $`\nu n` converges locally uniformly on
+the product of the target of $`\operatorname{chartAt}(\mathbb{C}, x)` with all of $`V` to that of
+{lean}`J₀` and of {lean}`ν₀`. Let every compact subset of {lean}`X` lie in $`U n` for all large
+$`n`, and let $`u n` be weakly pseudoholomorphic for $`(J n, \nu n)` on $`U n`. Suppose that for
+every compact $`Q \subseteq X` the images $`u n (Q)` lie in one compact set for all large $`n`, and
+that on every open $`W` with compact closure in the target of a preferred chart
+$`\operatorname{chartAt}(\mathbb{C}, x)` the chart expressions
+$`u n \circ \operatorname{chartAt}(\mathbb{C}, x)^{-1}` have weak derivatives bounded in $`L^p(W)`
+for all large $`n`.
 
-Then a subsequence `u (σ n)` converges locally uniformly on `X`, and in every preferred chart in
-`C^ℓ` on compact subsets of the chart target, to a map `v` of class `C^ℓ` that is weakly
-pseudoholomorphic for `(J₀, ν₀)`. For fixed data `J n = J₀` and `ν n = ν₀`, the convergence
-hypotheses hold by `TauCeti.tendstoLocallyUniformly_const`.
+Then a subsequence $`u (\sigma n)` converges locally uniformly on {lean}`X`, and in every preferred
+chart in $`C^{\mathcal{l}}` on compact subsets of the chart target, to a map $`v` of class
+$`C^{\mathcal{l}}` that is weakly pseudoholomorphic for $`(J_0, \nu_0)`. For fixed data $`J n = J_0`
+and $`\nu n = \nu_0`, the convergence hypotheses hold by
+{name}`TauCeti.tendstoLocallyUniformly_const`.
 
-The bound on images is needed: the constant maps `u n = n` on `X = ℂ`, for `J = i`, satisfy every
-other hypothesis and have no convergent subsequence. -/
+The bound on images is needed: the constant maps $`u n = n` on $`X = \mathbb{C}`, for $`J = i`,
+satisfy every other hypothesis and have no convergent subsequence. -/
 theorem exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakPseudoholomorphicOn
     [SecondCountableTopology X] (hp : 2 < p) (hℓ : 1 ≤ ℓ)
     (hU : ∀ Q : Set X, IsCompact Q → ∀ᶠ n in atTop, Q ⊆ U n)

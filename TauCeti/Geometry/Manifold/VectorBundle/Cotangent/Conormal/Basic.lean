@@ -9,37 +9,42 @@ public import Mathlib.Analysis.LocallyConvex.Polar
 public import TauCeti.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Relation
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conormal covectors of a map
 
-For a map `i : Q → M`, the **conormal set** `TauCeti.CotangentBundle.conormal J I i` is the set of
-covectors `p ∈ T*_{i q} M` annihilating the tangent image `di_q (T_q Q)`, for some `q : Q`. For an
-embedded submanifold `Q ⊆ M` this is the conormal bundle `N*Q` as a subset of `T*M`. Its fibre
-over `q` is the annihilator `TauCeti.CotangentBundle.conormalSpace J I i q` of the tangent image;
-when `di_q` is injective and `M` is finite-dimensional it has dimension `dim M - dim Q`
-(`TauCeti.CotangentBundle.finrank_add_finrank_conormalSpace`), so that `N*Q` has the dimension
-of `M`. When `Q` is modelled on a space of smaller finite dimension than `M`, every conormal space
-is nonzero (`TauCeti.CotangentBundle.conormalSpace_ne_bot`).
+For a map $`i : Q \to M`, the *conormal set* {forward}`TauCeti.CotangentBundle.conormal` of $`J`,
+$`I` and $`i` is the set of covectors $`p \in T^*_{i(q)} M` annihilating the tangent image
+$`di_q(T_q Q)`, for some $`q : Q`. For an embedded submanifold $`Q \subseteq M` this is the conormal
+bundle $`N\cdot Q` as a subset of $`T\cdot M`. Its fibre over $`q` is the annihilator
+{forward}`TauCeti.CotangentBundle.conormalSpace` (at $`J`, $`I`, $`i`, $`q`) of the tangent image;
+when $`di_q` is injective and
+$`M` is finite-dimensional it has dimension $`\dim M - \dim Q`
+({forward}`TauCeti.CotangentBundle.finrank_add_finrank_conormalSpace`), so that $`N\cdot Q` has the
+dimension of $`M`. When $`Q` is modelled on a space of smaller finite dimension than $`M`, every
+conormal space is nonzero ({forward}`TauCeti.CotangentBundle.conormalSpace_ne_bot`).
 
-A covector is conormal exactly when the cotangent relation of `i`
-(`TauCeti.CotangentBundle.cotangentRel`) relates it to a zero covector of `T*Q`. By the chain
-rule, conormal sets are independent of the parametrization
-(`TauCeti.CotangentBundle.conormal_comp_diffeomorph`) and are carried to each other by cotangent
-lifts of diffeomorphisms (`TauCeti.CotangentBundle.image_cotangent_conormal`).
+A covector is conormal exactly when the cotangent relation of $`i`
+({name}`TauCeti.CotangentBundle.cotangentRel`) relates it to a zero covector of $`T\cdot Q`. By the
+chain rule, conormal sets are independent of the parametrization
+({forward}`TauCeti.CotangentBundle.conormal_comp_diffeomorph`) and are carried to each other by
+cotangent lifts of diffeomorphisms ({forward}`TauCeti.CotangentBundle.image_cotangent_conormal`).
 
 The two extreme examples are the conormal set of the identity, which is the zero section
-(`TauCeti.CotangentBundle.conormal_id`), and that of a constant map, which is the whole fibre over
-its value (`TauCeti.CotangentBundle.conormal_const`).
+({forward}`TauCeti.CotangentBundle.conormal_id`), and that of a constant map, which is the whole
+fibre over its value ({forward}`TauCeti.CotangentBundle.conormal_const`).
 
-As for `TauCeti.CotangentBundle.cotangentRel`, the differential is Mathlib's `mfderiv`, which is
-`0` where `i` is not differentiable.
+As for {name}`TauCeti.CotangentBundle.cotangentRel`, the differential is Mathlib's {name}`mfderiv`,
+which is $`0` where $`i` is not differentiable.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 3.3.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 11.
 -/
 
@@ -68,23 +73,25 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-! ### The conormal fibre -/
 
-/-- The **conormal space** of `i : Q → M` at `q`: the covectors at `i q` which annihilate the
-tangent image `di_q (T_q Q)`, that is, the annihilator `Submodule.orthogonalBilin` of that image
-for the pairing `(topDualPairing 𝕜 _).flip`. -/
+/-- The *conormal space* of $`i : Q \to M` at {lean}`q`: the covectors at {lean}`i q` which
+annihilate the tangent image $`di_q(T_q Q)`, that is, the annihilator
+{name}`Submodule.orthogonalBilin` of that image for the pairing the {name}`LinearMap.flip` of
+{name}`topDualPairing` over $`\mathbb{k}`. -/
 def conormalSpace (J : ModelWithCorners 𝕜 F H') (I : ModelWithCorners 𝕜 E H) (i : Q → M)
     (q : Q) : Submodule 𝕜 (TangentSpace I (i q) →L[𝕜] 𝕜) :=
   (LinearMap.range (mfderiv J I i q : TangentSpace J q →ₗ[𝕜] TangentSpace I (i q))).orthogonalBilin
     (topDualPairing 𝕜 (TangentSpace I (i q))).flip
 
-/-- A covector at `i q` is conormal at `q` when it vanishes on the image of `di_q`. -/
+/-- A covector at {lean}`i q` is conormal at {lean}`q` when it vanishes on the image of $`di_q`. -/
 @[simp]
 theorem mem_conormalSpace_iff {i : Q → M} {q : Q} {p : TangentSpace I (i q) →L[𝕜] 𝕜} :
     p ∈ conormalSpace J I i q ↔ p ∘L mfderiv J I i q = 0 := by
   rw [conormalSpace, Submodule.mem_orthogonalBilin, ContinuousLinearMap.ext_iff]
   simp
 
-/-- **The dimension of the conormal space.** If `M` is finite-dimensional and the differential
-of `i` at `q` is injective, then `dim Q + dim (conormalSpace J I i q) = dim M`. -/
+/-- *The dimension of the conormal space.* If {lean}`M` is finite-dimensional and the differential
+of {lean}`i` at {lean}`q` is injective, then
+$`\dim Q + \dim(\operatorname{conormalSpace}(J, I, i, q)) = \dim M`. -/
 theorem finrank_add_finrank_conormalSpace [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
     {i : Q → M} {q : Q} (hi : Function.Injective (mfderiv J I i q)) :
     finrank 𝕜 F + finrank 𝕜 (conormalSpace J I i q) = finrank 𝕜 E := by
@@ -95,9 +102,9 @@ theorem finrank_add_finrank_conormalSpace [CompleteSpace 𝕜] [FiniteDimensiona
   -- `TangentSpace I (i q)` is `E` and `TangentSpace J q` is `F` by definition.
   exact StrongDual.finrank_add_finrank_polarSubmodule (𝕜 := 𝕜) (E := E) _
 
-/-- **Conormal spaces in positive codimension are nonzero.** If `Q` is modelled on a space of
-smaller finite dimension than that of `M`, then every conormal space of `i : Q → M` is nonzero,
-whether or not `di_q` is injective. -/
+/-- *Conormal spaces in positive codimension are nonzero.* If {lean}`Q` is modelled on a space of
+smaller finite dimension than that of {lean}`M`, then every conormal space of $`i : Q \to M` is
+nonzero, whether or not $`di_q` is injective. -/
 theorem conormalSpace_ne_bot [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
     (h : finrank 𝕜 F < finrank 𝕜 E) (i : Q → M) (q : Q) : conormalSpace J I i q ≠ ⊥ := by
   intro hbot
@@ -114,21 +121,21 @@ theorem conormalSpace_ne_bot [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [Fi
 
 /-! ### The conormal set -/
 
-/-- The **conormal set** of a map `i : Q → M`: the covectors of `M` at points `i q` which
-annihilate the tangent image `di_q (T_q Q)`. For an embedded submanifold this is its conormal
-bundle `N*Q ⊆ T*M`. -/
+/-- The *conormal set* of a map $`i : Q \to M`: the covectors of {lean}`M` at points $`i(q)` which
+annihilate the tangent image $`di_q(T_q Q)`. For an embedded submanifold this is its conormal
+bundle $`N\cdot Q \subseteq T\cdot M`. -/
 def conormal (J : ModelWithCorners 𝕜 F H') (I : ModelWithCorners 𝕜 E H) (i : Q → M) :
     Set (CotangentBundle I M) :=
   {w | ∃ q, i q = w.proj ∧ w.snd ∘L mfderiv J I i q = 0}
 
-/-- A covector is conormal to `i` when it lies over some `i q` and vanishes on the image of
-`di_q`. -/
+/-- A covector is conormal to {lean}`i` when it lies over some $`i(q)` and vanishes on the image of
+$`di_q`. -/
 theorem mem_conormal_iff {i : Q → M} {w : CotangentBundle I M} :
     w ∈ conormal J I i ↔ ∃ q, i q = w.proj ∧ w.snd ∘L mfderiv J I i q = 0 :=
   Iff.rfl
 
-/-- A covector is conormal to `i` exactly when the cotangent relation of `i` relates a zero
-covector of `T*Q` to it. -/
+/-- A covector is conormal to {lean}`i` exactly when the cotangent relation of {lean}`i` relates a
+zero covector of $`T\cdot Q` to it. -/
 theorem mem_conormal_iff_exists_cotangentRel {i : Q → M} {w : CotangentBundle I M} :
     w ∈ conormal J I i ↔
       ∃ q, cotangentRel J I i (zeroSection (F →L[𝕜] 𝕜) (fun q : Q ↦ TangentSpace J q →L[𝕜] 𝕜) q)
@@ -136,8 +143,8 @@ theorem mem_conormal_iff_exists_cotangentRel {i : Q → M} {w : CotangentBundle 
   simp only [mem_conormal_iff, cotangentRel_iff, zeroSection_proj, zeroSection_snd]
   exact exists_congr fun q ↦ and_congr_right fun _ ↦ eq_comm
 
-/-- For an injective map `i`, a covector at `i q` is conormal to `i` exactly when it lies in the
-conormal space at `q`. -/
+/-- For an injective map {lean}`i`, a covector at {lean}`i q` is conormal to {lean}`i` exactly when
+it lies in the conormal space at {lean}`q`. -/
 theorem mk_mem_conormal_iff {i : Q → M} (hi : Function.Injective i) (q : Q)
     (p : TangentSpace I (i q) →L[𝕜] 𝕜) :
     TotalSpace.mk' (E →L[𝕜] 𝕜) (i q) p ∈ conormal J I i ↔ p ∈ conormalSpace J I i q := by
@@ -146,18 +153,18 @@ theorem mk_mem_conormal_iff {i : Q → M} (hi : Function.Injective i) (q : Q)
   obtain rfl := hi hq'
   exact hp
 
-/-- The covectors of the conormal space at `q` are conormal to `i`. -/
+/-- The covectors of the conormal space at {lean}`q` are conormal to {lean}`i`. -/
 theorem mk_mem_conormal {i : Q → M} {q : Q} {p : TangentSpace I (i q) →L[𝕜] 𝕜}
     (hp : p ∈ conormalSpace J I i q) : TotalSpace.mk' (E →L[𝕜] 𝕜) (i q) p ∈ conormal J I i :=
   ⟨q, rfl, mem_conormalSpace_iff.mp hp⟩
 
-/-- The zero covector at every point `i q` is conormal to `i`. -/
+/-- The zero covector at every point {lean}`i q` is conormal to {lean}`i`. -/
 @[simp]
 theorem zeroSection_mem_conormal (i : Q → M) (q : Q) :
     zeroSection (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) (i q) ∈ conormal J I i :=
   mk_mem_conormal (Submodule.zero_mem _)
 
-/-- The conormal set of `i` lies over the image of `i`, and covers all of it. -/
+/-- The conormal set of {lean}`i` lies over the image of {lean}`i`, and covers all of it. -/
 @[simp]
 theorem proj_image_conormal (i : Q → M) :
     π (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) '' conormal J I i = range i := by
@@ -169,7 +176,7 @@ theorem proj_image_conormal (i : Q → M) :
 
 /-! ### Examples -/
 
-/-- **The conormal set of a submersive surjection is the zero section.** If `i` is surjective
+/-- *The conormal set of a submersive surjection is the zero section.* If {lean}`i` is surjective
 with surjective differentials, then only zero covectors annihilate its tangent images. -/
 theorem conormal_eq_range_zeroSection {i : Q → M} (hi : Function.Surjective i)
     (hdi : ∀ q, Function.Surjective (mfderiv J I i q)) :
@@ -184,7 +191,7 @@ theorem conormal_eq_range_zeroSection {i : Q → M} (hi : Function.Surjective i)
     exact zeroSection_mem_conormal i q
 
 variable (I) in
-/-- **The conormal set of `M` itself is the zero section.** -/
+/-- *The conormal set of {lean}`M` itself is the zero section.* -/
 @[simp]
 theorem conormal_id :
     conormal I I (id : M → M) =
@@ -194,7 +201,7 @@ theorem conormal_id :
     exact Function.surjective_id
 
 variable (J) in
-/-- **The conormal set of a point is its whole cotangent fibre.** A constant map from a nonempty
+/-- *The conormal set of a point is its whole cotangent fibre.* A constant map from a nonempty
 source has zero differential, so every covector over its value is conormal. -/
 @[simp]
 theorem conormal_const [Nonempty Q] (y : M) :
@@ -207,8 +214,8 @@ theorem conormal_const [Nonempty Q] (y : M) :
 
 /-! ### Reparametrization and transport -/
 
-/-- Precomposing `i : Q → M` with a differentiable surjection `g : P → Q` whose differentials are
-surjective does not change its conormal set. -/
+/-- Precomposing $`i : Q \to M` with a differentiable surjection $`g : P \to Q` whose differentials
+are surjective does not change its conormal set. -/
 theorem conormal_comp_of_surjective {g : P → Q} {i : Q → M}
     (hg : MDifferentiable K J g) (hi : MDifferentiable J I i)
     (hsurj : Function.Surjective g)
@@ -230,7 +237,7 @@ theorem conormal_comp_of_surjective {g : P → Q} {i : Q → M}
     rw [ContinuousLinearMap.comp_apply, mfderiv_comp_apply p (hi (g p)) (hg p) v]
     exact DFunLike.congr_fun hann (mfderiv K J g p v)
 
-/-- **The conormal set does not depend on the parametrization.** Precomposing a map with a
+/-- *The conormal set does not depend on the parametrization.* Precomposing a map with a
 diffeomorphism of its source does not change its conormal set. -/
 theorem conormal_comp_diffeomorph (φ : P ≃ₘ⟮K, J⟯ Q) {i : Q → M} :
     conormal K I (i ∘ φ) = conormal J I i := by
@@ -250,9 +257,9 @@ theorem conormal_comp_diffeomorph (φ : P ≃ₘ⟮K, J⟯ Q) {i : Q → M} :
     rw [(φ.isLocalDiffeomorph p).mfderiv_comp (by simp), ← ContinuousLinearMap.comp_assoc, hann,
       ContinuousLinearMap.zero_comp]
 
-/-- **Cotangent lifts carry conormal sets to conormal sets.** For a diffeomorphism `h : M → M₂`,
-the cotangent lift of `h` maps the conormal set of a map `i` onto the conormal
-set of `h ∘ i`. -/
+/-- *Cotangent lifts carry conormal sets to conormal sets.* For a diffeomorphism $`h : M \to M_2`,
+the cotangent lift of {lean}`h` maps the conormal set of a map {lean}`i` onto the conormal
+set of $`h \circ i`. -/
 theorem image_cotangent_conormal [IsManifold I 2 M] [IsManifold I₂ 2 M₂] (h : M ≃ₘ⟮I, I₂⟯ M₂)
     {i : Q → M} : h.cotangent '' conormal J I i = conormal J I₂ (h ∘ i) := by
   ext w

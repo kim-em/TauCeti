@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.LocalInverse
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.WholeBundle.GlobalInverse
 
+set_option doc.verso true
+
 /-!
 # Smooth tubular neighbourhoods of Euclidean embeddings
 
@@ -16,15 +18,15 @@ neighbourhood of its image, with the zero section sent to the original embedding
 neighbourhood may be chosen inside any prescribed open neighbourhood, even for noncompact
 sources.
 
-The construction combines local invertibility of normal addition with smooth
-variable-radius compression. These coordinates supply smooth tubular inverses, rather than
-only regularity of the forward parametrization. For the intrinsic quotient normal bundle in
-general ambient manifolds, see `TauCeti.Geometry.Manifold.TubularNeighborhood.Existence`.
+The construction combines local invertibility of normal addition with smooth variable-radius
+compression. These coordinates supply smooth tubular inverses, rather than only regularity of the
+forward parametrization. For the intrinsic quotient normal bundle in general ambient manifolds, see
+{module -checked}`TauCeti.Geometry.Manifold.TubularNeighborhood.Existence`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
-* M. Hirsch, *Differential Topology*, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
+* M. Hirsch, _Differential Topology_, Theorem 6.3.
 -/
 
 public section
@@ -42,7 +44,7 @@ variable {V E F H M : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Smooth Euclidean tubular neighbourhood theorem.** The whole orthogonal normal bundle
+/-- *Smooth Euclidean tubular neighbourhood theorem.* The whole orthogonal normal bundle
 of a smooth immersion inducing the source topology is diffeomorphic to an open neighbourhood
 of its image, inside any prescribed open neighbourhood. The identification fixes the core.
 Neither compactness nor closedness of the image is required. -/

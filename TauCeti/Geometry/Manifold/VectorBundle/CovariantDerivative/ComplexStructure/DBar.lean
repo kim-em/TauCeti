@@ -8,21 +8,25 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic
 public import TauCeti.LinearAlgebra.Complex.LinearPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antilinear part of a covariant derivative
 
-Let `V` be a real vector bundle with a field `J` of complex structures and a covariant
-derivative `∇`, over a manifold `M` with an almost complex structure `j`. The `j`-antilinear part
-of the covariant derivative of a section `α` is
+Let $`V` be a real vector bundle with a field $`J` of complex structures and a covariant derivative
+$`\nabla`, over a manifold $`M` with an almost complex structure $`j`. The $`j`-antilinear part of
+the covariant derivative of a section $`\alpha` is
 
-`∂bar_∇ α = (∇α + J ∇α ∘ j) / 2`
+$`\bar\partial_\nabla \alpha = (\nabla\alpha + J \nabla\alpha \circ j) / 2`
 
-(`CovariantDerivative.covariantDBar`), pointwise the complex-antilinear part
-`TauCeti.complexAntilinearPart` of `∇α` (`CovariantDerivative.toLinearMap_covariantDBar`).
-Where `J² = -1` it is antilinear, `∂bar_∇ α (j v) = -J ∂bar_∇ α (v)`
-(`CovariantDerivative.covariantDBar_apply_apply`). No integrability of `j`, no compatibility of
-`∇` with `J` and no metric are assumed.
+({forward}`CovariantDerivative.covariantDBar`), pointwise the complex-antilinear part
+{name}`TauCeti.complexAntilinearPart` of $`\nabla\alpha`
+({forward}`CovariantDerivative.toLinearMap_covariantDBar`). Where $`J^2 = -1` it is antilinear,
+$`\bar\partial_\nabla \alpha (j v) = -J \bar\partial_\nabla \alpha (v)`
+({forward}`CovariantDerivative.covariantDBar_apply_apply`). No integrability of $`j`, no
+compatibility of $`\nabla` with $`J` and no metric are assumed.
 -/
 
 public section
@@ -43,27 +47,29 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (cov : CovariantDerivative I F V) (J : Π x : M, V x →L[ℝ] V x)
   (j : TauCeti.SmoothAlmostComplexStructure I M)
 
-/-- The `j`-antilinear part `∂bar_∇ α = (∇α + J ∇α ∘ j) / 2` of the covariant derivative of a
-section `α` of a bundle with a field `J` of complex structures, over a manifold with an almost
-complex structure `j`. -/
+/-- The {lean}`j`-antilinear part
+$`\bar\partial_\nabla \alpha = (\nabla\alpha + J \nabla\alpha \circ j) / 2` of the covariant
+derivative of a section {lean}`α` of a bundle with a field {lean}`J` of complex structures, over a
+manifold with an almost complex structure {lean}`j`. -/
 def covariantDBar (α : Π x : M, V x) (x : M) : TangentSpace I x →L[ℝ] V x :=
   (2⁻¹ : ℝ) • (cov α x + (J x).comp ((cov α x).comp (j.toEndomorphism x)))
 
-/-- `∂bar_∇ α` evaluated on a vector. -/
+/-- $`\bar\partial_\nabla \alpha` evaluated on a vector. -/
 @[simp]
 theorem covariantDBar_apply (α : Π x : M, V x) (x : M) (v : TangentSpace I x) :
     cov.covariantDBar J j α x v = (2⁻¹ : ℝ) • (cov α x v + J x (cov α x (j x v))) := by
   simp [covariantDBar]
 
-/-- Pointwise, `∂bar_∇ α` is the complex-antilinear part `TauCeti.complexAntilinearPart` of
-`∇α` for `j` and `J`. -/
+/-- Pointwise, $`\bar\partial_\nabla \alpha` is the complex-antilinear part
+{name}`TauCeti.complexAntilinearPart` of $`\nabla\alpha` for {lean}`j` and {lean}`J`. -/
 theorem toLinearMap_covariantDBar (α : Π x : M, V x) (x : M) :
     (cov.covariantDBar J j α x).toLinearMap = TauCeti.complexAntilinearPart
       (j.toEndomorphism x).toLinearMap (J x).toLinearMap (cov α x).toLinearMap := by
   ext v
   simp [covariantDBar_apply, TauCeti.complexAntilinearPart_apply]
 
-/-- `∂bar_∇ α` is antilinear: `∂bar_∇ α (j v) = -J ∂bar_∇ α (v)`. -/
+/-- $`\bar\partial_\nabla \alpha` is antilinear:
+$`\bar\partial_\nabla \alpha (j v) = -J \bar\partial_\nabla \alpha (v)`. -/
 theorem covariantDBar_apply_apply (α : Π x : M, V x) {x : M} (hJ : ∀ a, J x (J x a) = -a)
     (v : TangentSpace I x) :
     cov.covariantDBar J j α x (j x v) = -J x (cov.covariantDBar J j α x v) := by

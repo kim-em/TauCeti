@@ -11,64 +11,72 @@ public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Christoffel symbols of a nondegenerate metric in linear coordinates
 
-Let `g : E → E →L[ℝ] E →L[ℝ] ℝ` be a field of symmetric nondegenerate bilinear forms on an open
-subset of a finite-dimensional real normed space `E`, as a metric reads in a chart. No positivity
-is assumed, so pseudo-Riemannian metrics are included. Writing `Dg(u)` for the derivative of the
-metric coefficients in the direction `u`, the *Christoffel symbols of the first kind* are the
-covectors
+Let $`g`, a map from $`E` to continuous bilinear forms $`E \times E \to \mathbb{R}`, be a field of
+symmetric nondegenerate bilinear forms on an open subset of a finite-dimensional real normed space
+$`E`, as a metric reads in a chart. No positivity is assumed, so pseudo-Riemannian metrics are
+included. Writing $`Dg(u)` for the derivative of the metric coefficients in the direction $`u`, the
+_Christoffel symbols of the first kind_ are the covectors
 
-`Γ₁(u, v)(w) = (Dg(u)(v, w) + Dg(v)(u, w) - Dg(w)(u, v)) / 2`,
+$`\Gamma_1(u, v)(w) = (Dg(u)(v, w) + Dg(v)(u, w) - Dg(w)(u, v)) / 2`,
 
-and the *Christoffel symbols of the second kind* `Γ(u, v)` are the vectors obtained by raising
-the index with the metric: `g(Γ(u, v), w) = Γ₁(u, v)(w)` for all `w`. Raising the index is
-the inverse of the musical map `v ↦ g(v, ·)`, which is invertible by nondegeneracy. The map `Γ`
-is bundled as a continuous bilinear map, so that its smoothness in the base point is a statement
-about a single function.
+and the _Christoffel symbols of the second kind_ $`\Gamma(u, v)` are the vectors obtained by raising
+the index with the metric: $`g(\Gamma(u, v), w) = \Gamma_1(u, v)(w)` for all $`w`. Raising the index
+is the inverse of the musical map $`v \mapsto g(v, \cdot)`, which is invertible by nondegeneracy.
+The map $`\Gamma` is bundled as a continuous bilinear map, so that its smoothness in the base point
+is a statement about a single function.
 
 These are the coefficients of the Levi-Civita connection in a chart, and this file proves the
 characteristic local facts behind the Koszul construction of that connection:
 
-* `Γ` is symmetric, which is torsion-freeness in coordinates;
-* `Dg(u)(v, w) = g(Γ(u, v), w) + g(v, Γ(u, w))`, which is metric compatibility in coordinates;
-* `Γ` is the only symmetric bilinear map with this compatibility property, using only
+* $`\Gamma` is symmetric, which is torsion-freeness in coordinates;
+* $`Dg(u)(v, w) = g(\Gamma(u, v), w) + g(v, \Gamma(u, w))`, which is metric compatibility in
+  coordinates;
+* $`\Gamma` is the only symmetric bilinear map with this compatibility property, using only
   nondegeneracy;
-* if `g` is `C^(n+1)` on an open set, or at a point where it is nondegenerate, then `Γ` is `C^n`
-  there, since inversion of the musical map is smooth;
-* in a basis, `Γ^k_ij = (1/2) Σ_l g^(kl) (∂_i g_jl + ∂_j g_il - ∂_l g_ij)` with `g^(kl)` the
-  inverse of the Gram matrix of the metric.
+* if $`g` is $`C^{n+1}` on an open set, or at a point where it is nondegenerate, then $`\Gamma` is
+  $`C^n` there, since inversion of the musical map is smooth;
+* in a basis,
+  $`\Gamma^k_{ij} = \frac{1}{2} \sum_l g^{kl} (\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij})`
+  with $`g^{kl}` the inverse of the Gram matrix of the metric.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.christoffelFirstKind`: the Christoffel symbols of the first kind.
-* `TauCeti.Manifold.christoffelSecondKind`: the Christoffel symbols of the second kind.
-* `TauCeti.Manifold.christoffelSecondKindOfJet`: the Christoffel formula on metric first jets.
-* `TauCeti.Manifold.christoffelSecondKindOfJet_comm`,
-  `TauCeti.Manifold.apply_christoffelSecondKindOfJet` and
-  `TauCeti.Manifold.snd_apply_eq_apply_christoffelSecondKindOfJet_add`: symmetry, lowering the
-  index, and metric compatibility of the Christoffel formula at an invertible metric value, with
+* {forward}`TauCeti.Manifold.christoffelFirstKind`: the Christoffel symbols of the first kind.
+* {forward}`TauCeti.Manifold.christoffelSecondKind`: the Christoffel symbols of the second kind.
+* {forward}`TauCeti.Manifold.christoffelSecondKindOfJet`: the Christoffel formula on metric first
+  jets.
+* {forward}`TauCeti.Manifold.christoffelSecondKindOfJet_comm`,
+  {forward}`TauCeti.Manifold.apply_christoffelSecondKindOfJet` and
+  {forward}`TauCeti.Manifold.snd_apply_eq_apply_christoffelSecondKindOfJet_add`: symmetry, lowering
+  the index, and metric compatibility of the Christoffel formula at an invertible metric value, with
   no finite dimensionality.
-* `ContinuousLinearMap.IsInvertible.contDiffAt_christoffelSecondKindOfJet`:
+* {forward}`ContinuousLinearMap.IsInvertible.contDiffAt_christoffelSecondKindOfJet`:
   smoothness at invertible metric values.
-* `TauCeti.Manifold.apply_christoffelSecondKind`: lowering the index of `Γ` gives `Γ₁`.
-* `TauCeti.Manifold.christoffelSecondKind_comm`: `Γ` is symmetric.
-* `TauCeti.Manifold.fderiv_apply_eq_christoffelSecondKind_add`: metric compatibility of `Γ`.
-* `TauCeti.Manifold.eq_christoffelSecondKind_iff`: `Γ` is the unique symmetric compatible
-  bilinear map.
-* `TauCeti.Manifold.contDiffOn_christoffelSecondKind` and
-  `TauCeti.Manifold.contDiffAt_christoffelSecondKind`: smoothness of `Γ`.
-* `TauCeti.Manifold.hasFDerivAt_repr_christoffelSecondKind`: differentiability of the coordinates
-  of `Γ` in a basis.
-* `TauCeti.Manifold.repr_christoffelSecondKind`: the classical index formula.
+* {forward}`TauCeti.Manifold.apply_christoffelSecondKind`: lowering the index of $`\Gamma` gives
+  $`\Gamma_1`.
+* {forward}`TauCeti.Manifold.christoffelSecondKind_comm`: $`\Gamma` is symmetric.
+* {forward}`TauCeti.Manifold.fderiv_apply_eq_christoffelSecondKind_add`: metric compatibility of
+  $`\Gamma`.
+* {forward}`TauCeti.Manifold.eq_christoffelSecondKind_iff`: $`\Gamma` is the unique symmetric
+  compatible bilinear map.
+* {forward}`TauCeti.Manifold.contDiffOn_christoffelSecondKind` and
+  {forward}`TauCeti.Manifold.contDiffAt_christoffelSecondKind`: smoothness of $`\Gamma`.
+* {forward}`TauCeti.Manifold.hasFDerivAt_repr_christoffelSecondKind`: differentiability of the
+  coordinates of $`\Gamma` in a basis.
+* {forward}`TauCeti.Manifold.repr_christoffelSecondKind`: the classical index formula.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press (1983),
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press (1983),
   Chapter 3: the Levi-Civita connection of a nondegenerate metric and its Christoffel symbols.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 5: the Christoffel symbols of a metric in coordinates.
 -/
 
@@ -86,9 +94,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The Christoffel symbols of the first kind -/
 
-/-- The **Christoffel symbols of the first kind** of a field of bilinear forms `g` at `x`: the
-covector `Γ₁(u, v) = w ↦ (Dg(u)(v, w) + Dg(v)(u, w) - Dg(w)(u, v)) / 2`, where `Dg` is the
-derivative of `g` at `x`. -/
+/-- The *Christoffel symbols of the first kind* of a field of bilinear forms {lean}`g` at {lean}`x`:
+the covector $`\Gamma_1(u, v) = w \mapsto (Dg(u)(v, w) + Dg(v)(u, w) - Dg(w)(u, v)) / 2`, where
+$`Dg` is the derivative of {lean}`g` at {lean}`x`. -/
 def christoffelFirstKind (g : E → E →L[ℝ] E →L[ℝ] ℝ) (x u v : E) : E →L[ℝ] ℝ :=
   (2⁻¹ : ℝ) • (fderiv ℝ g x u v + fderiv ℝ g x v u - ((fderiv ℝ g x).flip u).flip v)
 
@@ -99,8 +107,9 @@ theorem christoffelFirstKind_apply (g : E → E →L[ℝ] E →L[ℝ] ℝ) (x u 
       (fderiv ℝ g x u v w + fderiv ℝ g x v u w - fderiv ℝ g x w u v) / 2 := by
   simp [christoffelFirstKind, div_eq_inv_mul]
 
-/-- At a point where `g` is differentiable, the Christoffel symbols of the first kind of `g`, with
-the last term written as the derivative of the scalar function `y ↦ g y u v`. -/
+/-- At a point where {lean}`g` is differentiable, the Christoffel symbols of the first kind of
+{lean}`g`, with the last term written as the derivative of the scalar function $`y \mapsto g y u v`.
+-/
 theorem christoffelFirstKind_eq_of_differentiableAt (hg : DifferentiableAt ℝ g x) (u v : E) :
     christoffelFirstKind g x u v =
       (2⁻¹ : ℝ) • (fderiv ℝ g x u v + fderiv ℝ g x v u - fderiv ℝ (fun y ↦ g y u v) x) := by
@@ -173,9 +182,10 @@ theorem apply_christoffelSecondKindOfJet
   rw [christoffelSecondKindOfJet_apply, hj.self_apply_inverse]
   simp [div_eq_inv_mul]
 
-/-- **Metric compatibility of the Christoffel formula on jets.** On a metric first jet `(G, D)`
-with `G` symmetric and invertible as a map into the continuous dual, and `D` symmetric in its last
-two arguments, the Christoffel formula `Γ` satisfies `D(u)(v, w) = G(Γ(u, v), w) + G(v, Γ(u, w))`.
+/-- *Metric compatibility of the Christoffel formula on jets.* On a metric first jet $`(G, D)` with
+$`G` symmetric and invertible as a map into the continuous dual, and $`D` symmetric in its last two
+arguments, the Christoffel formula $`\Gamma` satisfies
+$`D(u)(v, w) = G(\Gamma(u, v), w) + G(v, \Gamma(u, w))`.
 -/
 theorem snd_apply_eq_apply_christoffelSecondKindOfJet_add
     {j : (E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)} (hinv : j.1.IsInvertible)
@@ -186,10 +196,11 @@ theorem snd_apply_eq_apply_christoffelSecondKindOfJet_add
     h₂ u w v]
   ring
 
-/-- **The Christoffel symbols of the second kind** of a field of bilinear forms `g` at `x`: the
-bilinear map `Γ` with `g(Γ(u, v), w) = Γ₁(u, v)(w)`, obtained from the Christoffel symbols of the
-first kind `Γ₁` by inverting the musical map `g x : E →L[ℝ] E →L[ℝ] ℝ`. When `g x` is not
-invertible this inverse, and hence `Γ`, is zero. -/
+/-- *The Christoffel symbols of the second kind* of a field of bilinear forms {lean}`g` at
+{lean}`x`: the bilinear map $`\Gamma` with $`g(\Gamma(u, v), w) = \Gamma_1(u, v)(w)`, obtained from
+the Christoffel symbols of the first kind $`\Gamma_1` by inverting the musical map
+{lean}`g x : E →L[ℝ] E →L[ℝ] ℝ`. When {lean}`g x` is not invertible this inverse, and hence
+$`\Gamma`, is zero. -/
 def christoffelSecondKind (g : E → E →L[ℝ] E →L[ℝ] ℝ) (x : E) : E →L[ℝ] E →L[ℝ] E :=
   christoffelSecondKindOfJet (g x, fderiv ℝ g x)
 
@@ -262,7 +273,7 @@ section FiniteDimensional
 variable [FiniteDimensional ℝ E]
 
 /-- Lowering the index of the Christoffel symbols of the second kind of a nondegenerate metric
-gives the Christoffel symbols of the first kind: `g(Γ(u, v), w) = Γ₁(u, v)(w)`. -/
+gives the Christoffel symbols of the first kind: $`g(\Gamma(u, v), w) = \Gamma_1(u, v)(w)`. -/
 @[simp]
 theorem apply_christoffelSecondKind (hnd : (g x).toBilinForm.Nondegenerate) (u v w : E) :
     g x (christoffelSecondKind g x u v) w = christoffelFirstKind g x u v w := by
@@ -270,8 +281,8 @@ theorem apply_christoffelSecondKind (hnd : (g x).toBilinForm.Nondegenerate) (u v
     apply_christoffelSecondKindOfJet (j := (g x, fderiv ℝ g x))
       (isInvertible_of_separatingLeft hnd.1), christoffelFirstKind_apply]
 
-/-- **Metric compatibility in coordinates.** The derivative of a symmetric nondegenerate metric
-is `Dg(u)(v, w) = g(Γ(u, v), w) + g(v, Γ(u, w))`. -/
+/-- *Metric compatibility in coordinates.* The derivative of a symmetric nondegenerate metric
+is $`Dg(u)(v, w) = g(\Gamma(u, v), w) + g(v, \Gamma(u, w))`. -/
 theorem fderiv_apply_eq_christoffelSecondKind_add
     (hsymm : ∀ᶠ y in 𝓝 x, (g y).toBilinForm.IsSymm) (hnd : (g x).toBilinForm.Nondegenerate)
     (u v w : E) :
@@ -282,9 +293,10 @@ theorem fderiv_apply_eq_christoffelSecondKind_add
     (fun a b c ↦ fderiv_apply_apply_comm
       (hsymm.mono fun _ h ↦ isSymm_toBilinForm_iff.1 h b c) a) u v w
 
-/-- **Uniqueness of the Christoffel symbols.** At a point where the metric is symmetric and
-nondegenerate, a symmetric bilinear map `A` with `Dg(u)(v, w) = g(A(u, v), w) + g(v, A(u, w))`
-is the map of Christoffel symbols of the second kind. -/
+/-- *Uniqueness of the Christoffel symbols.* At a point where the metric is symmetric and
+nondegenerate, a symmetric bilinear map {lean}`A` with
+$`Dg(u)(v, w) = g(A(u, v), w) + g(v, A(u, w))` is the map of Christoffel symbols of the second kind.
+-/
 theorem eq_christoffelSecondKind_of_fderiv_apply_eq (hsymm : (g x).toBilinForm.IsSymm)
     (hnd : (g x).toBilinForm.Nondegenerate) {A : E →L[ℝ] E →L[ℝ] E}
     (hA : ∀ u v, A u v = A v u)
@@ -303,9 +315,9 @@ theorem eq_christoffelSecondKind_of_fderiv_apply_eq (hsymm : (g x).toBilinForm.I
   rw [apply_christoffelSecondKind hnd, christoffelFirstKind_apply]
   linarith
 
-/-- **Characterization of the Christoffel symbols.** Near a point where the metric is symmetric,
+/-- *Characterization of the Christoffel symbols.* Near a point where the metric is symmetric,
 and at which it is nondegenerate, the Christoffel symbols of the second kind are the unique
-symmetric bilinear map `A` with `Dg(u)(v, w) = g(A(u, v), w) + g(v, A(u, w))`. -/
+symmetric bilinear map {lean}`A` with $`Dg(u)(v, w) = g(A(u, v), w) + g(v, A(u, w))`. -/
 theorem eq_christoffelSecondKind_iff (hsymm : ∀ᶠ y in 𝓝 x, (g y).toBilinForm.IsSymm)
     (hnd : (g x).toBilinForm.Nondegenerate) {A : E →L[ℝ] E →L[ℝ] E} :
     A = christoffelSecondKind g x ↔
@@ -317,9 +329,9 @@ theorem eq_christoffelSecondKind_iff (hsymm : ∀ᶠ y in 𝓝 x, (g y).toBilinF
 
 /-! ### Smoothness -/
 
-/-- **Pointwise smoothness of the Christoffel symbols of the first kind.** If a field of bilinear
-forms is `C^m` at `x`, then its Christoffel symbols of the first kind are `C^n` at `x`, for
-`n + 1 ≤ m`. -/
+/-- *Pointwise smoothness of the Christoffel symbols of the first kind.* If a field of bilinear
+forms is $`C^m` at {lean}`x`, then its Christoffel symbols of the first kind are $`C^n` at
+{lean}`x`, for $`n + 1 \le m`. -/
 theorem contDiffAt_christoffelFirstKind {m n : WithTop ℕ∞} (hg : ContDiffAt ℝ m g x)
     (hnm : n + 1 ≤ m) (u v : E) :
     ContDiffAt ℝ n (fun y ↦ christoffelFirstKind g y u v) x := by
@@ -332,16 +344,16 @@ theorem contDiffAt_christoffelFirstKind {m n : WithTop ℕ∞} (hg : ContDiffAt 
   simp only [christoffelFirstKind_apply]
   exact ((((hcoeff u v w).add (hcoeff v u w)).sub (hcoeff w u v)).div_const 2).contDiffWithinAt
 
-/-- The Christoffel symbols of the first kind of a `C^m` field of bilinear forms are `C^n` on
-an open set, for `n + 1 ≤ m`. -/
+/-- The Christoffel symbols of the first kind of a $`C^m` field of bilinear forms are $`C^n` on
+an open set, for $`n + 1 \le m`. -/
 theorem contDiffOn_christoffelFirstKind {m n : WithTop ℕ∞} {U : Set E} (hU : IsOpen U)
     (hg : ContDiffOn ℝ m g U) (hnm : n + 1 ≤ m) (u v : E) :
     ContDiffOn ℝ n (fun y ↦ christoffelFirstKind g y u v) U := fun _ hy ↦
   (contDiffAt_christoffelFirstKind (hg.contDiffAt (hU.mem_nhds hy)) hnm u v).contDiffWithinAt
 
-/-- **Pointwise smoothness of the Christoffel symbols.** If a field of bilinear forms is `C^m` at
-`x` and nondegenerate at `x`, then its Christoffel symbols of the second kind are `C^n` at `x`, for
-`n + 1 ≤ m`. -/
+/-- *Pointwise smoothness of the Christoffel symbols.* If a field of bilinear forms is $`C^m` at
+{lean}`x` and nondegenerate at {lean}`x`, then its Christoffel symbols of the second kind are $`C^n`
+at {lean}`x`, for $`n + 1 \le m`. -/
 theorem contDiffAt_christoffelSecondKind {m n : WithTop ℕ∞} (hg : ContDiffAt ℝ m g x)
     (hnm : n + 1 ≤ m) (hnd : (g x).toBilinForm.Nondegenerate) :
     ContDiffAt ℝ n (christoffelSecondKind g) x := by
@@ -353,9 +365,9 @@ theorem contDiffAt_christoffelSecondKind {m n : WithTop ℕ∞} (hg : ContDiffAt
   simp only [christoffelSecondKind_apply]
   exact (hinv.clm_apply (contDiffAt_christoffelFirstKind hg hnm u v)).contDiffWithinAt
 
-/-- **Smoothness of the Christoffel symbols.** If a field of nondegenerate bilinear forms is
-`C^m` on an open set, then its Christoffel symbols of the second kind are `C^n` there, for
-`n + 1 ≤ m`. -/
+/-- *Smoothness of the Christoffel symbols.* If a field of nondegenerate bilinear forms is
+$`C^m` on an open set, then its Christoffel symbols of the second kind are $`C^n` there, for
+$`n + 1 \le m`. -/
 theorem contDiffOn_christoffelSecondKind {m n : WithTop ℕ∞} {U : Set E} (hU : IsOpen U)
     (hg : ContDiffOn ℝ m g U) (hnm : n + 1 ≤ m)
     (hnd : ∀ y ∈ U, (g y).toBilinForm.Nondegenerate) :
@@ -363,9 +375,9 @@ theorem contDiffOn_christoffelSecondKind {m n : WithTop ℕ∞} {U : Set E} (hU 
   (contDiffAt_christoffelSecondKind (hg.contDiffAt (hU.mem_nhds hy)) hnm
     (hnd y hy)).contDiffWithinAt
 
-/-- The coordinates of the Christoffel symbols of the second kind of a `C²` field `g` of bilinear
-forms, nondegenerate at `x`, are differentiable at `x`, with derivative the coordinates of the
-derivative of the Christoffel symbols. -/
+/-- The coordinates of the Christoffel symbols of the second kind of a $`C^2` field {lean}`g` of
+bilinear forms, nondegenerate at {lean}`x`, are differentiable at {lean}`x`, with derivative the
+coordinates of the derivative of the Christoffel symbols. -/
 theorem hasFDerivAt_repr_christoffelSecondKind {ι : Type*} (b : Module.Basis ι ℝ E)
     (hg : ContDiffAt ℝ 2 g x) (hnd : (g x).toBilinForm.Nondegenerate) (i j k : ι) :
     HasFDerivAt (fun y ↦ b.repr (christoffelSecondKind g y (b i) (b j)) k)
@@ -376,9 +388,9 @@ theorem hasFDerivAt_repr_christoffelSecondKind {ι : Type*} (b : Module.Basis ι
   exact (b.coord k).toContinuousLinearMap.hasFDerivAt.comp x
     ((hΓ.clm_apply (differentiableAt_const _)).clm_apply (differentiableAt_const _)).hasFDerivAt
 
-/-- Near a point where a field `g` of bilinear forms is differentiable on a neighbourhood and
+/-- Near a point where a field {lean}`g` of bilinear forms is differentiable on a neighbourhood and
 nondegenerate, lowering the index of the Christoffel symbols of the second kind gives the
-first-kind formula in terms of the derivatives of the scalar functions `y ↦ g y u v`. -/
+first-kind formula in terms of the derivatives of the scalar functions $`y \mapsto g y u v`. -/
 theorem eventuallyEq_apply_christoffelSecondKind (hg : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ g y)
     (hnd : (g x).toBilinForm.Nondegenerate) (u v w : E) :
     (fun y ↦ g y (christoffelSecondKind g y u v) w) =ᶠ[𝓝 x]
@@ -394,10 +406,11 @@ theorem eventuallyEq_apply_christoffelSecondKind (hg : ∀ᶠ y in 𝓝 x, Diffe
 /-! ### The index formula -/
 
 omit [FiniteDimensional ℝ E] in
-/-- **The index formula for the Christoffel symbols.** For a basis `b` of `E`, the `k`-th
-coordinate of `Γ(b i, b j)` is `(1/2) Σ_l g^(kl) (∂_i g_jl + ∂_j g_il - ∂_l g_ij)`, where `g^(kl)`
-is the inverse of the Gram matrix `g_ij = g(b i, b j)` of the symmetric nondegenerate metric at
-`x`, and `∂_i g_jl = Dg(b i)(b j, b l)`. -/
+/-- *The index formula for the Christoffel symbols.* For a basis {lean}`b` of {lean}`E`, the
+{lean}`k`-th coordinate of $`\Gamma(b i, b j)` is
+$`\frac{1}{2} \sum_l g^{kl} (\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij})`, where
+$`g^{kl}` is the inverse of the Gram matrix $`g_{ij} = g(b i, b j)` of the symmetric nondegenerate
+metric at {lean}`x`, and $`\partial_i g_{jl} = Dg(b(i))(b(j), b(l))`. -/
 theorem repr_christoffelSecondKind {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hsymm : (g x).toBilinForm.IsSymm) (hnd : (g x).toBilinForm.Nondegenerate)
     (b : Module.Basis ι ℝ E) (i j k : ι) :

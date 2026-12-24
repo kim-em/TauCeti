@@ -14,70 +14,77 @@ import TauCeti.Analysis.LocallyConvex.Polar
 import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.ContMDiff.QuotientRange
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The annihilator subbundle of a distribution
 
-Let `D` be a distribution on a manifold `M`, assigning to every point `x` a subspace `D x` of the
-tangent space. Its **annihilator** at `x` (`TauCeti.CotangentBundle.annihilatorSpace I D x`) is the
-space `D⁰_x ⊆ T*_x M` of covectors vanishing on `D x`. For a contact structure `ξ` this is the
-line `ξ⁰`, canonically the dual of the contact line `TM ⧸ ξ`; its nonzero elements are the values
-of the local contact forms defining `ξ`, and the complement of its zero section is the
-symplectization of `ξ`, which needs no coorientation.
+Let $`D` be a distribution on a manifold $`M`, assigning to every point $`x` a subspace $`D(x)` of
+the tangent space. Its *annihilator* at $`x` ({forward}`TauCeti.CotangentBundle.annihilatorSpace`
+applied to $`I`, $`D`, $`x`) is the space $`D^0_x \subseteq T^*_x M` of covectors vanishing on
+$`D(x)`. For a contact structure $`\xi` this is the line $`\xi^0`, canonically the dual of the
+contact line $`TM / \xi`; its nonzero elements are the values of the local contact forms defining
+$`\xi`, and the complement of its zero section is the symplectization of $`\xi`, which needs no
+coorientation.
 
-This file shows that the annihilators of a `C^n` distribution of rank `k` on a manifold of
-dimension `k + r` form a `C^n` vector subbundle of rank `r` of the cotangent bundle `T*M`.
+This file shows that the annihilators of a $`C^n` distribution of rank $`k` on a manifold of
+dimension $`k + r` form a $`C^n` vector subbundle of rank $`r` of the cotangent bundle $`T\cdot M`.
 
-* **Local annihilating coframes.** Near every point there are `r` covector fields of class `C^n`,
+* *Local annihilating coframes.* Near every point there are $`r` covector fields of class $`C^n`,
   linearly independent at every point of a neighbourhood, which span the annihilators there
-  (`TauCeti.IsContMDiffDistribution.exists_annihilatorSpace_frame`); so `D` is locally the common
-  kernel of `r` independent `C^n` covector fields
-  (`TauCeti.IsContMDiffDistribution.exists_local_annihilating_coframe`). The coframe is built in one
-  tangent-bundle trivialization: if `A y : 𝕜ᵏ → E` is the coordinate operator of a local frame of
-  `D`, then for a fixed complement `Q ≅ 𝕜ʳ` of the range of `A x` the quotient coordinates
-  `E → Q` along the range of `A y` are, near `x`, `r` independent covectors depending smoothly on
-  `y` and vanishing on the frame
-  (`ContMDiffOn.exists_contMDiffOn_linearIndependent_comp_eq_zero`). This adapts the chart
-  construction of conormal frames (`chartConormalFrame` in
-  `TauCeti/Geometry/Manifold/VectorBundle/Cotangent/Conormal/Subbundle.lean`). The corank-one case
-  is `TauCeti.IsContMDiffDistribution.exists_local_annihilator`.
-* **The annihilator bundle.** By the smooth local frame criterion
-  `TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`, the annihilators, with the
-  subspace topology of `T*M`, are a `C^n` vector bundle with fibre `Fin r → 𝕜`
-  (`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`,
-  `TauCeti.IsContMDiffDistribution.annihilatorVectorBundle`,
-  `TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle`), and their inclusion
-  `TauCeti.CotangentBundle.annihilatorInclusion` into `T*M` is a `C^n` smooth embedding
-  (`TauCeti.IsContMDiffDistribution.isSmoothEmbedding_annihilatorInclusion`). In particular a
-  covector field with values in the annihilators is a continuous section of `D⁰` exactly when it
-  is a continuous section of `T*M`
-  (`TauCeti.CotangentBundle.continuous_totalSpaceMk_annihilatorSpace_iff`).
+  ({forward}`TauCeti.IsContMDiffDistribution.exists_annihilatorSpace_frame`); so $`D` is locally the
+  common kernel of $`r` independent $`C^n` covector fields
+  ({forward}`TauCeti.IsContMDiffDistribution.exists_local_annihilating_coframe`). The coframe is
+  built in one tangent-bundle trivialization: if $`A y : \mathbb{k}^k \to E` is the coordinate
+  operator of a local frame of $`D`, then for a fixed complement $`Q \cong \mathbb{k}^r` of the
+  range of $`A(x)` the quotient coordinates $`E \to Q` along the range of $`A(y)` are, near $`x`,
+  $`r` independent covectors depending smoothly on $`y` and vanishing on the frame
+  ({name}`ContMDiffOn.exists_contMDiffOn_linearIndependent_comp_eq_zero`). This adapts the chart
+  construction of conormal frames
+  ({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Conormal.Subbundle")}`TauCeti.chartConormalFrame`
+  in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Conormal.Subbundle`). The
+  corank-one case is
+  {name (scope := "TauCeti.Geometry.Manifold.Distribution.Annihilator")}`TauCeti.IsContMDiffDistribution.exists_local_annihilator`.
+* *The annihilator bundle.* By the smooth local frame criterion
+  {name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`, the annihilators, with the
+  subspace topology of $`T\cdot M`, are a $`C^n` vector bundle with fibre {forward_lean}`Fin r → 𝕜`
+  ({forward}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`,
+  {forward}`TauCeti.IsContMDiffDistribution.annihilatorVectorBundle`,
+  {forward}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle`), and their inclusion
+  {forward}`TauCeti.CotangentBundle.annihilatorInclusion` into $`T\cdot M` is a $`C^n` smooth
+  embedding ({forward}`TauCeti.IsContMDiffDistribution.isSmoothEmbedding_annihilatorInclusion`). In
+  particular a covector field with values in the annihilators is a continuous section of $`D^0`
+  exactly when it is a continuous section of $`T\cdot M`
+  ({forward}`TauCeti.CotangentBundle.continuous_totalSpaceMk_annihilatorSpace_iff`).
 
 Along the zero section, the differential of the inclusion is the identity in the splitting of
-tangent spaces at zero vectors into base and fibre (`TauCeti.Bundle.zeroSectionTangentEquiv`): a
-tangent vector of `D⁰` with horizontal part `v` and vertical part `a ∈ D⁰_x` goes to the tangent
-vector of `T*M` with coordinates `(v, a)` in the preferred chart at the zero covector
-(`TauCeti.CotangentBundle.mfderiv_annihilatorInclusion_zeroSection`).
+tangent spaces at zero vectors into base and fibre ({name}`TauCeti.Bundle.zeroSectionTangentEquiv`):
+a tangent vector of $`D^0` with horizontal part $`v` and vertical part $`a \in D^0_x` goes to the
+tangent vector of $`T\cdot M` with coordinates $`(v, a)` in the preferred chart at the zero covector
+({forward}`TauCeti.CotangentBundle.mfderiv_annihilatorInclusion_zeroSection`).
 
-Pointwise, `D x` and `D⁰_x` have complementary dimensions
-(`TauCeti.CotangentBundle.finrank_add_finrank_annihilatorSpace`), `D x` is recovered as the common
-kernel of `D⁰_x` (`TauCeti.CotangentBundle.mem_iff_forall_mem_annihilatorSpace`), and for a
-hyperplane `D x = ker α` the annihilator is the line spanned by `α`
-(`TauCeti.CotangentBundle.annihilatorSpace_eq_span_singleton`).
+Pointwise, $`D(x)` and $`D^0_x` have complementary dimensions
+({forward}`TauCeti.CotangentBundle.finrank_add_finrank_annihilatorSpace`), $`D(x)` is recovered as
+the common kernel of $`D^0_x`
+({forward}`TauCeti.CotangentBundle.mem_iff_forall_mem_annihilatorSpace`), and for a hyperplane
+$`D x = \ker \alpha` the annihilator is the line spanned by $`\alpha`
+({forward}`TauCeti.CotangentBundle.annihilatorSpace_eq_span_singleton`).
 
-A vector field `V` on `M` determines the function `F_V(z) = z(V x)` on the annihilators
-(`TauCeti.CotangentBundle.annihilatorPairing`). It is linear on each fibre
-(`TauCeti.CotangentBundle.annihilatorPairing_mk_smul`), smooth for smooth `V` and `D`
-(`TauCeti.CotangentBundle.contMDiff_annihilatorPairing`, pointwise
-`TauCeti.CotangentBundle.contMDiffAt_annihilatorPairing`), and depends exactly on `V` modulo `D`:
-`F_V = F_W` if and only if `V - W` is tangent to `D`
-(`TauCeti.CotangentBundle.annihilatorPairing_eq_annihilatorPairing_iff`).
+A vector field $`V` on $`M` determines the function $`F_V(z) = z(V x)` on the annihilators
+({forward}`TauCeti.CotangentBundle.annihilatorPairing`). It is linear on each fibre
+({forward}`TauCeti.CotangentBundle.annihilatorPairing_mk_smul`), smooth for smooth $`V` and $`D`
+({forward}`TauCeti.CotangentBundle.contMDiff_annihilatorPairing`, pointwise
+{forward}`TauCeti.CotangentBundle.contMDiffAt_annihilatorPairing`), and depends exactly on $`V`
+modulo $`D`: $`F_V = F_W` if and only if $`V - W` is tangent to $`D`
+({forward}`TauCeti.CotangentBundle.annihilatorPairing_eq_annihilatorPairing_iff`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Lemma 19.5
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Lemma 19.5
   (local annihilating coframes of a distribution).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008, Section 1.1
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Section 1.1
   and Appendix B (the annihilator line of a contact structure and its symplectization).
 -/
 
@@ -101,32 +108,33 @@ namespace CotangentBundle
 /-! ### The annihilator spaces -/
 
 variable (I) in
-/-- The **annihilator** `D⁰_x ⊆ T*_x M` of a distribution `D` at `x`: the covectors vanishing on
-`D x`. -/
+/-- The *annihilator* $`D^0_x \subseteq T^*_x M` of a distribution {lean}`D` at {lean}`x`: the
+covectors vanishing on {lean}`D x`. -/
 def annihilatorSpace (D : Π x : M, Submodule 𝕜 (TangentSpace I x)) (x : M) :
     Submodule 𝕜 (TangentSpace I x →L[𝕜] 𝕜) :=
   (D x).orthogonalBilin (topDualPairing 𝕜 (TangentSpace I x)).flip
 
-/-- The annihilator of `D` at `x` is the annihilator `Submodule.orthogonalBilin` of `D x` for the
-pairing `(topDualPairing 𝕜 _).flip`. -/
+/-- The annihilator of {lean}`D` at {lean}`x` is the annihilator {name}`Submodule.orthogonalBilin`
+of {lean}`D x` for the pairing the flip of {name}`topDualPairing` over $`\mathbb{k}`. -/
 theorem annihilatorSpace_def (x : M) :
     annihilatorSpace I D x = (D x).orthogonalBilin (topDualPairing 𝕜 (TangentSpace I x)).flip :=
   (rfl)
 
-/-- A covector lies in the annihilator of `D` at `x` when it vanishes on `D x`. -/
+/-- A covector lies in the annihilator of {lean}`D` at {lean}`x` when it vanishes on {lean}`D x`. -/
 @[simp]
 theorem mem_annihilatorSpace_iff {x : M} {p : TangentSpace I x →L[𝕜] 𝕜} :
     p ∈ annihilatorSpace I D x ↔ ∀ v ∈ D x, p v = 0 :=
   Submodule.mem_orthogonalBilin
 
-/-- A covector lies in the annihilator of `D` at `x` when its kernel contains `D x`. -/
+/-- A covector lies in the annihilator of {lean}`D` at {lean}`x` when its kernel contains
+{lean}`D x`. -/
 theorem mem_annihilatorSpace_iff_le_ker {x : M} {p : TangentSpace I x →L[𝕜] 𝕜} :
     p ∈ annihilatorSpace I D x ↔ D x ≤ LinearMap.ker p.toLinearMap := by
   rw [mem_annihilatorSpace_iff]
   exact ⟨fun h v hv ↦ LinearMap.mem_ker.mpr (h v hv), fun h v hv ↦ LinearMap.mem_ker.mp (h hv)⟩
 
-/-- **The annihilator of a hyperplane.** If a covector `α` at `x` has kernel `D x`, then the
-annihilator of `D` at `x` is the line spanned by `α`. -/
+/-- *The annihilator of a hyperplane.* If a covector {lean}`α` at {lean}`x` has kernel {lean}`D x`,
+then the annihilator of {lean}`D` at {lean}`x` is the line spanned by {lean}`α`. -/
 theorem annihilatorSpace_eq_span_singleton {x : M} {α : TangentSpace I x →L[𝕜] 𝕜}
     (hker : LinearMap.ker α.toLinearMap = D x) :
     annihilatorSpace I D x = 𝕜 ∙ α := by
@@ -137,15 +145,16 @@ section FiniteDimensional
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
 
-/-- **The dimension of the annihilator.** On a finite-dimensional manifold, `D x` and its
-annihilator have complementary dimensions: `dim D x + dim D⁰_x = dim M`. -/
+/-- *The dimension of the annihilator.* On a finite-dimensional manifold, {lean}`D x` and its
+annihilator have complementary dimensions: $`\dim D x + \dim D^0_x = \dim M`. -/
 theorem finrank_add_finrank_annihilatorSpace (x : M) :
     finrank 𝕜 (D x) + finrank 𝕜 (annihilatorSpace I D x) = finrank 𝕜 E := by
   rw [annihilatorSpace_def]
   exact StrongDual.finrank_add_finrank_polarSubmodule (𝕜 := 𝕜) (E := E) (D x)
 
-/-- On a finite-dimensional manifold a tangent vector lies in `D x` exactly when every covector
-of the annihilator `D⁰_x` vanishes on it: `D x` is the common kernel of its annihilator. -/
+/-- On a finite-dimensional manifold a tangent vector lies in {lean}`D x` exactly when every
+covector of the annihilator $`D^0_x` vanishes on it: {lean}`D x` is the common kernel of its
+annihilator. -/
 theorem mem_iff_forall_mem_annihilatorSpace {x : M} {v : TangentSpace I x} :
     v ∈ D x ↔ ∀ p ∈ annihilatorSpace I D x, p v = 0 := by
   rw [annihilatorSpace_def]
@@ -159,9 +168,9 @@ section Inclusion
 
 variable (P : Type*) (I D)
 
-/-- The canonical map from the total space of the annihilators of `D` into `T*M`, sending `(x, p)`
-with `p ∈ D⁰_x` to `(x, p)`. The model-fibre parameter `P` of `Bundle.TotalSpace` plays no
-role. -/
+/-- The canonical map from the total space of the annihilators of {lean}`D` into $`T\cdot M`,
+sending $`(x, p)` with $`p \in D^0_x` to $`(x, p)`. The model-fibre parameter {lean}`P` of
+{name}`Bundle.TotalSpace` plays no role. -/
 def annihilatorInclusion (z : TotalSpace P fun x ↦ annihilatorSpace I D x) :
     CotangentBundle I M :=
   ⟨z.proj, z.snd⟩
@@ -182,14 +191,14 @@ theorem annihilatorInclusion_mk' (x : M) (p : annihilatorSpace I D x) :
     annihilatorInclusion I D P (TotalSpace.mk' P x p) =
       TotalSpace.mk' (E →L[𝕜] 𝕜) x (p : TangentSpace I x →L[𝕜] 𝕜) := (rfl)
 
-/-- `annihilatorInclusion` sends the zero covector in the annihilator over `x` to the zero covector
-in `T*M` over `x`. -/
+/-- {name}`annihilatorInclusion` sends the zero covector in the annihilator over {lean}`x` to the
+zero covector in $`T\cdot M` over {lean}`x`. -/
 @[simp]
 theorem annihilatorInclusion_zeroSection (x : M) :
     annihilatorInclusion I D P (zeroSection P (fun x ↦ annihilatorSpace I D x) x) =
       zeroSection (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) x := (rfl)
 
-/-- The image of the annihilator inclusion consists of the covectors annihilating `D` at their
+/-- The image of the annihilator inclusion consists of the covectors annihilating {lean}`D` at their
 base points. -/
 @[simp]
 theorem range_annihilatorInclusion :
@@ -203,8 +212,8 @@ theorem annihilatorInclusion_injective : Injective (annihilatorInclusion I D P) 
     (annihilatorSpace I D)
 
 variable {I D P} in
-/-- Two covectors annihilating `D` are equal if they have the same base point and take the same
-values. -/
+/-- Two covectors annihilating {lean}`D` are equal if they have the same base point and take the
+same values. -/
 theorem totalSpace_annihilatorSpace_ext {z w : TotalSpace P fun x ↦ annihilatorSpace I D x}
     (hproj : z.proj = w.proj)
     (h : ∀ v : TangentSpace I z.proj, (z.snd : TangentSpace I z.proj →L[𝕜] 𝕜) v =
@@ -213,21 +222,21 @@ theorem totalSpace_annihilatorSpace_ext {z w : TotalSpace P fun x ↦ annihilato
 
 variable [IsManifold I 1 M]
 
-/-- The total space of the annihilators of `D` carries the subspace topology
-(`TauCeti.subbundleTopology`) of the cotangent bundle. The model-fibre parameter `P` of
-`Bundle.TotalSpace` plays no role. -/
+/-- The total space of the annihilators of {lean}`D` carries the subspace topology
+({name}`TauCeti.subbundleTopology`) of the cotangent bundle. The model-fibre parameter {lean}`P` of
+{name}`Bundle.TotalSpace` plays no role. -/
 instance instTopologicalSpaceTotalSpaceAnnihilatorSpace :
     TopologicalSpace (TotalSpace P fun x ↦ annihilatorSpace I D x) :=
   subbundleTopology (E →L[𝕜] 𝕜) (E := fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) (annihilatorSpace I D)
 
-/-- The annihilator inclusion is a topological embedding into `T*M`. -/
+/-- The annihilator inclusion is a topological embedding into $`T\cdot M`. -/
 theorem isEmbedding_annihilatorInclusion : IsEmbedding (annihilatorInclusion I D P) :=
   isEmbedding_totalSpace_subbundle (E →L[𝕜] 𝕜) P
     (E := fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) (annihilatorSpace I D)
 
 variable {I D P} in
-/-- A covector field with values in the annihilators of `D` is a continuous section of the
-annihilator bundle `D⁰` exactly when it is a continuous section of `T*M`. -/
+/-- A covector field with values in the annihilators of {lean}`D` is a continuous section of the
+annihilator bundle $`D^0` exactly when it is a continuous section of $`T\cdot M`. -/
 theorem continuous_totalSpaceMk_annihilatorSpace_iff {σ : Π x : M, annihilatorSpace I D x} :
     Continuous (fun x ↦ TotalSpace.mk' P (E := fun x ↦ annihilatorSpace I D x) x (σ x)) ↔
       Continuous fun x ↦ TotalSpace.mk' (E →L[𝕜] 𝕜)
@@ -251,10 +260,10 @@ section Frame
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I (n + 1) M]
 
-/-- **Local frames of the annihilator.** Let `D` be a `C^n` distribution of rank `k` on a
-manifold of dimension `k + r`. Every point has an open neighbourhood `U` carrying `r` covector
-fields of class `C^n` on `U` which, at every point `y` of `U`, are linearly independent and span
-the annihilator of `D` at `y`. -/
+/-- *Local frames of the annihilator.* Let {lean}`D` be a $`C^n` distribution of rank {lean}`k` on a
+manifold of dimension $`k + r`. Every point has an open neighbourhood $`U` carrying {lean}`r`
+covector fields of class $`C^n` on $`U` which, at every point $`y` of $`U`, are linearly independent
+and span the annihilator of {lean}`D` at $`y`. -/
 theorem exists_annihilatorSpace_frame (hD : IsContMDiffDistribution I n k D)
     (hk : k + r = finrank 𝕜 E) (x : M) :
     ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∃ α : Fin r → Π y : M, TangentSpace I y →L[𝕜] 𝕜,
@@ -295,9 +304,9 @@ theorem exists_annihilatorSpace_frame (hD : IsContMDiffDistribution I n k D)
   rw [finrank_span_eq_card (hαind hy), Fintype.card_fin]
   omega
 
-/-- **Local annihilating coframes.** A `C^n` distribution of rank `k` on a manifold of dimension
-`k + r` is, near every point, the common kernel of `r` covector fields of class `C^n` which are
-linearly independent at every point of the neighbourhood. -/
+/-- *Local annihilating coframes.* A $`C^n` distribution of rank {lean}`k` on a manifold of
+dimension $`k + r` is, near every point, the common kernel of {lean}`r` covector fields of class
+$`C^n` which are linearly independent at every point of the neighbourhood. -/
 theorem exists_local_annihilating_coframe (hD : IsContMDiffDistribution I n k D)
     (hk : k + r = finrank 𝕜 E) (x : M) :
     ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∃ α : Fin r → Π y : M, TangentSpace I y →L[𝕜] 𝕜,
@@ -315,8 +324,9 @@ theorem exists_local_annihilating_coframe (hD : IsContMDiffDistribution I n k D)
   | add _ _ _ _ h₁ h₂ => simp [h₁, h₂]
   | smul _ _ _ h₁ => simp [h₁]
 
-/-- The annihilators of a `C^n` distribution of rank `k` on a manifold of dimension `k + r` have
-`C^n` local frames of size `r` near every point, as a family of subspaces of `T*M`. -/
+/-- The annihilators of a $`C^n` distribution of rank {lean}`k` on a manifold of dimension $`k + r`
+have $`C^n` local frames of size {lean}`r` near every point, as a family of subspaces of
+$`T\cdot M`. -/
 theorem hasLocalContMDiffSubbundleFrames_annihilatorSpace (hD : IsContMDiffDistribution I n k D)
     (hk : k + r = finrank 𝕜 E) :
     HasLocalContMDiffSubbundleFrames I n (E →L[𝕜] 𝕜) (Fin r)
@@ -335,18 +345,18 @@ section VectorBundle
 variable [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M]
   [IsManifold I (n + 1) M]
 
-/-- **The annihilator bundle.** The annihilators of a `C^n` distribution of rank `k` on a manifold
-of dimension `k + r` form a fibre bundle with fibre `Fin r → 𝕜`, with the topology of a subspace
-of `T*M`. Its trivializations are those of the `C^n` local frames of the annihilators
-(`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`). Use this definition as a local instance,
-which chooses a local frame at every point. -/
+/-- *The annihilator bundle.* The annihilators of a $`C^n` distribution of rank {lean}`k` on a
+manifold of dimension $`k + r` form a fibre bundle with fibre {lean}`Fin r → 𝕜`, with the topology
+of a subspace of $`T\cdot M`. Its trivializations are those of the $`C^n` local frames of the
+annihilators ({name}`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`). Use this definition as
+a local instance, which chooses a local frame at every point. -/
 @[instance_reducible]
 def annihilatorFiberBundle (hD : IsContMDiffDistribution I n k D) (hk : k + r = finrank 𝕜 E) :
     FiberBundle (Fin r → 𝕜) fun x ↦ annihilatorSpace I D x :=
   have : CompleteSpace 𝕜 := by let := IsRCLikeNormedField.rclike 𝕜; infer_instance
   (hD.hasLocalContMDiffSubbundleFrames_annihilatorSpace hk).fiberBundle
 
-/-- **The annihilator bundle is a vector bundle**: its local frame trivializations are linear,
+/-- *The annihilator bundle is a vector bundle*: its local frame trivializations are linear,
 with continuous coordinate changes. -/
 theorem annihilatorVectorBundle (hD : IsContMDiffDistribution I n k D)
     (hk : k + r = finrank 𝕜 E) :
@@ -355,7 +365,7 @@ theorem annihilatorVectorBundle (hD : IsContMDiffDistribution I n k D)
   have : CompleteSpace 𝕜 := by let := IsRCLikeNormedField.rclike 𝕜; infer_instance
   (hD.hasLocalContMDiffSubbundleFrames_annihilatorSpace hk).vectorBundle
 
-/-- **The annihilator bundle is a `C^n` vector bundle**, a `C^n` subbundle of rank `r` of the
+/-- *The annihilator bundle is a $`C^n` vector bundle*, a $`C^n` subbundle of rank {lean}`r` of the
 cotangent bundle. -/
 theorem annihilatorContMDiffVectorBundle (hD : IsContMDiffDistribution I n k D)
     (hk : k + r = finrank 𝕜 E) :
@@ -366,7 +376,7 @@ theorem annihilatorContMDiffVectorBundle (hD : IsContMDiffDistribution I n k D)
   have := TangentBundle.contMDiffVectorBundle (n := n) (I := I) (M := M)
   (hD.hasLocalContMDiffSubbundleFrames_annihilatorSpace hk).contMDiffVectorBundle
 
-/-- The inclusion of the annihilator bundle into `T*M` is `C^n`. -/
+/-- The inclusion of the annihilator bundle into $`T\cdot M` is $`C^n`. -/
 theorem contMDiff_annihilatorInclusion (hD : IsContMDiffDistribution I n k D)
     (hk : k + r = finrank 𝕜 E) :
     letI := hD.annihilatorFiberBundle hk
@@ -376,10 +386,10 @@ theorem contMDiff_annihilatorInclusion (hD : IsContMDiffDistribution I n k D)
   have := TangentBundle.contMDiffVectorBundle (n := n) (I := I) (M := M)
   (hD.hasLocalContMDiffSubbundleFrames_annihilatorSpace hk).contMDiff_totalSpace_inclusion
 
-/-- **The annihilator bundle is smoothly embedded in `T*M`.** The inclusion of the annihilators of
-a `C^n` distribution of rank `k` on a manifold of dimension `k + r` into the cotangent bundle is a
-`C^n` smooth embedding of a manifold of dimension `dim M + r`. The manifold `M` need not be
-boundaryless. -/
+/-- *The annihilator bundle is smoothly embedded in $`T\cdot M`.* The inclusion of the annihilators
+of a $`C^n` distribution of rank {lean}`k` on a manifold of dimension $`k + r` into the cotangent
+bundle is a $`C^n` smooth embedding of a manifold of dimension $`\dim M + r`. The manifold {lean}`M`
+need not be boundaryless. -/
 theorem isSmoothEmbedding_annihilatorInclusion (hD : IsContMDiffDistribution I n k D)
     (hk : k + r = finrank 𝕜 E) :
     letI := hD.annihilatorFiberBundle hk
@@ -409,12 +419,12 @@ section ZeroSection
 variable [IsManifold I 1 M] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [FiberBundle F fun x ↦ annihilatorSpace I D x] [VectorBundle 𝕜 F fun x ↦ annihilatorSpace I D x]
 
-/-- **The differential of the annihilator inclusion along the zero section.** At the zero
-covector over `q`, a tangent vector of `T*M` is read in the preferred chart there as a pair of a
-tangent vector of `M` and a covector at `q`. For any vector bundle structure on the annihilators
-of `D` for which the inclusion into `T*M` is differentiable at the zero covector, the inclusion
-sends the tangent vector with horizontal part `v` and vertical part `a ∈ D⁰_q`
-(`TauCeti.Bundle.zeroSectionTangentEquiv`) to `(v, a)`. -/
+/-- *The differential of the annihilator inclusion along the zero section.* At the zero covector
+over {lean}`q`, a tangent vector of $`T\cdot M` is read in the preferred chart there as a pair of a
+tangent vector of {lean}`M` and a covector at {lean}`q`. For any vector bundle structure on the
+annihilators of {lean}`D` for which the inclusion into $`T\cdot M` is differentiable at the zero
+covector, the inclusion sends the tangent vector with horizontal part $`v` and vertical part
+$`a \in D^0_q` ({name}`TauCeti.Bundle.zeroSectionTangentEquiv`) to $`(v, a)`. -/
 theorem mfderiv_annihilatorInclusion_zeroSection (q : M)
     (hι : MDifferentiableAt (I.prod 𝓘(𝕜, F)) (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜))
       (annihilatorInclusion I D F) (zeroSection F (fun x ↦ annihilatorSpace I D x) q))
@@ -486,22 +496,23 @@ section Pairing
 
 variable {P : Type*}
 
-/-- The **fibre-linear function of a vector field** `V` on the annihilator bundle of a distribution
-`D`: a covector `z` annihilating `D` over `x` is sent to `z(V x)`. It is linear on each fibre and
-depends only on `V` modulo `D`
-(`TauCeti.CotangentBundle.annihilatorPairing_eq_annihilatorPairing_iff`). -/
+/-- The *fibre-linear function of a vector field* {lean}`V` on the annihilator bundle of a
+distribution {lean}`D`: a covector {lean}`z` annihilating {lean}`D` over $`x` is sent to $`z(V(x))`.
+It is linear on each fibre and depends only on {lean}`V` modulo {lean}`D`
+({forward}`TauCeti.CotangentBundle.annihilatorPairing_eq_annihilatorPairing_iff`). -/
 def annihilatorPairing (V : Π x : M, TangentSpace I x)
     (z : TotalSpace P fun x ↦ annihilatorSpace I D x) : 𝕜 :=
   (z.snd : TangentSpace I z.proj →L[𝕜] 𝕜) (V z.proj)
 
-/-- The fibre-linear function of `V` evaluates the covector on `V` at its base point. -/
+/-- The fibre-linear function of {lean}`V` evaluates the covector on {lean}`V` at its base point. -/
 @[simp]
 theorem annihilatorPairing_apply (V : Π x : M, TangentSpace I x)
     (z : TotalSpace P fun x ↦ annihilatorSpace I D x) :
     annihilatorPairing V z = (z.snd : TangentSpace I z.proj →L[𝕜] 𝕜) (V z.proj) :=
   (rfl)
 
-/-- The fibre-linear function of `V` is the value on `V` of the covector in `T*M`. -/
+/-- The fibre-linear function of {lean}`V` is the value on {lean}`V` of the covector in $`T\cdot M`.
+-/
 theorem annihilatorPairing_eq_snd_annihilatorInclusion (V : Π x : M, TangentSpace I x)
     (z : TotalSpace P fun x ↦ annihilatorSpace I D x) :
     annihilatorPairing V z =
@@ -509,7 +520,8 @@ theorem annihilatorPairing_eq_snd_annihilatorInclusion (V : Π x : M, TangentSpa
   rw [annihilatorInclusion_apply]
   rfl
 
-/-- **Fibre-linearity.** The function of `V` is linear on each fibre of the annihilator bundle. -/
+/-- *Fibre-linearity.* The function of {lean}`V` is linear on each fibre of the annihilator bundle.
+-/
 theorem annihilatorPairing_mk_smul (V : Π x : M, TangentSpace I x) (x : M) (c : 𝕜)
     (q : annihilatorSpace I D x) :
     annihilatorPairing V (TotalSpace.mk' P x (c • q)) =
@@ -529,9 +541,9 @@ theorem annihilatorPairing_smul (c : 𝕜) (V : Π x : M, TangentSpace I x) :
   ext z
   simp
 
-/-- **The function of `V` depends exactly on `V` modulo `D`.** On a finite-dimensional manifold, two
-vector fields have the same function on the annihilator bundle of `D` exactly when their
-difference is tangent to `D`. -/
+/-- *The function of {lean}`V` depends exactly on {lean}`V` modulo {lean}`D`.* On a
+finite-dimensional manifold, two vector fields have the same function on the annihilator bundle of
+{lean}`D` exactly when their difference is tangent to {lean}`D`. -/
 theorem annihilatorPairing_eq_annihilatorPairing_iff [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
     {V W : Π x : M, TangentSpace I x} :
     annihilatorPairing (P := P) (D := D) V = annihilatorPairing W ↔ ∀ x, V x - W x ∈ D x := by
@@ -550,9 +562,9 @@ section Smooth
 variable [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E] {n : ℕ∞ω} {k r : ℕ}
   [IsManifold I 1 M] [IsManifold I (n + 1) M]
 
-/-- **Pointwise smoothness of fibre-linear functions.** For a `C^n` distribution `D` of rank `k`
-on a manifold of dimension `k + r`, the function on the annihilator bundle of `D` of a vector field
-`V` that is `C^n` at the base point of `z` is `C^n` at `z`. -/
+/-- *Pointwise smoothness of fibre-linear functions.* For a $`C^n` distribution {lean}`D` of rank
+{lean}`k` on a manifold of dimension $`k + r`, the function on the annihilator bundle of {lean}`D`
+of a vector field {lean}`V` that is $`C^n` at the base point of {lean}`z` is $`C^n` at {lean}`z`. -/
 theorem contMDiffAt_annihilatorPairing (hD : IsContMDiffDistribution I n k D)
     (hk : k + r = Module.finrank 𝕜 E) {V : Π x : M, TangentSpace I x}
     {z : TotalSpace (Fin r → 𝕜) fun x ↦ annihilatorSpace I D x}
@@ -570,9 +582,9 @@ theorem contMDiffAt_annihilatorPairing (hD : IsContMDiffDistribution I n k D)
     (b := fun w : TotalSpace (Fin r → 𝕜) (fun x ↦ annihilatorSpace I D x) ↦ w.proj)
     (hj z) (hV.comp z (Bundle.contMDiff_proj fun x ↦ annihilatorSpace I D x).contMDiffAt)
 
-/-- **Smoothness of fibre-linear functions.** For a `C^n` distribution `D` of rank `k` on a
-manifold of dimension `k + r`, the function of a `C^n` vector field `V` on the annihilator bundle
-of `D` is `C^n`. -/
+/-- *Smoothness of fibre-linear functions.* For a $`C^n` distribution {lean}`D` of rank {lean}`k` on
+a manifold of dimension $`k + r`, the function of a $`C^n` vector field {lean}`V` on the annihilator
+bundle of {lean}`D` is $`C^n`. -/
 theorem contMDiff_annihilatorPairing (hD : IsContMDiffDistribution I n k D)
     (hk : k + r = Module.finrank 𝕜 E) {V : Π x : M, TangentSpace I x}
     (hV : ContMDiff I I.tangent n (T% V)) :

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.ExteriorPower.ThreeDimensional
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.Regularity
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Norm.Spectrum
 
+set_option doc.verso true
+
 /-!
 # The curvature spectrum in dimension three
 
@@ -18,7 +20,7 @@ curvature, since every unit bivector is the wedge of an orthonormal pair.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 4.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 4.
 * [LeanEval Poincaré formalization](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture in Lean](https://github.com/frenzymath/PoincareConjecture).
 -/

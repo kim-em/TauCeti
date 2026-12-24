@@ -12,15 +12,17 @@ import Mathlib.Analysis.Calculus.ContDiff.Defs
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Topology.Sym.Cons
 
+set_option doc.verso true
+
 /-!
 # Fixed-root insertion is an analytic embedding in coefficient coordinates
 
-Adjoining a fixed root `a` embeds complex coefficient `n`-space into coefficient `(n + 1)`-space.
-The image consists of the monic polynomials vanishing at `a`, an affine hyperplane by
-`Sym.mem_iff_pow_add_sum_coeffEquiv_mul_pow_eq_zero`. The map is a closed topological
-embedding by `Sym.isClosedEmbedding_cons` and an analytic immersion by the coefficient
-calculation in `TauCeti/Analysis/Polynomial/SymmetricPower/Cons.lean`. In particular, the
-immersion does not fail when the tuple already contains `a`.
+Adjoining a fixed root $`a` embeds complex coefficient $`n`-space into coefficient $`(n + 1)`-space.
+The image consists of the monic polynomials vanishing at $`a`, an affine hyperplane by
+{name}`Sym.mem_iff_pow_add_sum_coeffEquiv_mul_pow_eq_zero`. The map is a closed topological
+embedding by {name}`Sym.isClosedEmbedding_cons` and an analytic immersion by the coefficient
+calculation in {module}`TauCeti.Analysis.Polynomial.SymmetricPower.Cons`. In particular, the
+immersion does not fail when the tuple already contains $`a`.
 
 These coefficient embeddings are the local models for adjoining a basepoint to an unordered
 tuple on a complex curve.

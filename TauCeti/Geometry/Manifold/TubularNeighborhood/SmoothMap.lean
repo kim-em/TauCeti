@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.VectorBundle
 
+set_option doc.verso true
+
 /-!
 # Smooth maps in Euclidean normal-bundle coordinates
 
 The smooth structure on the normal bundle agrees with its ambient coordinates: a map into
-the normal bundle is `C^n` exactly when its base component and its ambient normal vector are
-`C^n`. In particular, the ambient fibre inclusion and the normal addition map are `C^n`.
+the normal bundle is $`C^n` exactly when its base component and its ambient normal vector are
+$`C^n`. In particular, the ambient fibre inclusion and the normal addition map are $`C^n`.
 This lets tubular maps and their inverses be checked without choosing local normal frames.
 
-Install `normalFiberBundle` locally as in `VectorBundle.lean`. The results use the same
-projected normal-coordinate atlas, with an arbitrary fixed model fibre of the codimension.
-No compactness or injectivity of the core immersion is required.
+Install {name}`TauCeti.normalFiberBundle` locally as in
+{module}`TauCeti.Geometry.Manifold.TubularNeighborhood.VectorBundle`. The results use the same
+projected normal-coordinate atlas, with an arbitrary fixed model fibre of the codimension. No
+compactness or injectivity of the core immersion is required.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., the construction of the normal
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., the construction of the normal
   bundle and its addition map preceding Theorem 6.24.
 -/
 
@@ -42,7 +45,7 @@ variable {E V F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : WithTop ℕ∞} [IsManifold I (n + 1) M] {f : M → V}
 
-/-- The ambient normal-vector component is `C^n` on the normal bundle of a `C^(n+1)`
+/-- The ambient normal-vector component is $`C^n` on the normal bundle of a $`C^{n+1}`
 immersion, with the projected normal-coordinate atlas. -/
 theorem contMDiff_normalBundle_snd
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
@@ -126,8 +129,8 @@ theorem contMDiffAt_normalBundle_iff
   simp only [← contMDiffWithinAt_univ]
   exact contMDiffWithinAt_normalBundle_iff hf himm hdim
 
-/-- A map into the normal bundle is `C^n` on a set exactly when both ambient components
-are `C^n` on that set. -/
+/-- A map into the normal bundle is $`C^n` on a set exactly when both ambient components
+are $`C^n` on that set. -/
 theorem contMDiffOn_normalBundle_iff
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))
@@ -140,8 +143,8 @@ theorem contMDiffOn_normalBundle_iff
       ContMDiffOn J 𝓘(ℝ, V) n (fun y => ((g y).snd : V)) s := by
   simp only [ContMDiffOn, contMDiffWithinAt_normalBundle_iff hf himm hdim, forall_and]
 
-/-- A map into the normal bundle is `C^n` exactly when its base component and its ambient
-normal vector are `C^n`. -/
+/-- A map into the normal bundle is $`C^n` exactly when its base component and its ambient
+normal vector are $`C^n`. -/
 theorem contMDiff_normalBundle_iff
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))
@@ -154,7 +157,7 @@ theorem contMDiff_normalBundle_iff
       ContMDiff J 𝓘(ℝ, V) n (fun y => ((g y).snd : V)) := by
   simp only [ContMDiff, contMDiffAt_normalBundle_iff hf himm hdim, forall_and]
 
-/-- Normal addition is `C^n` on the entire normal bundle of a `C^(n+1)` immersion.
+/-- Normal addition is $`C^n` on the entire normal bundle of a $`C^{n+1}` immersion.
 Restricting this map to an injective normal tube gives the forward tubular map. -/
 theorem contMDiff_normalBundle_add
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.VectorBundle.Associated.Bilinear
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth bilinear operations on associated bundles
 
@@ -23,7 +25,7 @@ principal transitions and smooth actions.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, §10.7.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, §10.7.
 -/
 
 public section
@@ -57,7 +59,7 @@ variable [VectorBundle 𝕜 F₁ (AssociatedBundle G P F₁)]
   [VectorBundle 𝕜 F₂ (AssociatedBundle G P F₂)]
   [VectorBundle 𝕜 F₃ (AssociatedBundle G P F₃)]
 
-/-- The descended bilinear operators form a `C^n` section of the iterated Hom bundle. -/
+/-- The descended bilinear operators form a $`C^n` section of the iterated Hom bundle. -/
 theorem contMDiff_bilinearMap :
     ContMDiff IB (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂ →L[𝕜] F₃)) n
       (fun b ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂ →L[𝕜] F₃) b
@@ -68,7 +70,7 @@ theorem contMDiff_bilinearMap :
 
 end TauCeti.AssociatedBundle
 
-/-- A descended bilinear operation preserves families `C^n` within a set at a point. -/
+/-- A descended bilinear operation preserves families $`C^n` within a set at a point. -/
 theorem ContMDiffWithinAt.associatedBundleBilinearMap
     (hv : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁))) s x₀)
@@ -86,7 +88,7 @@ theorem ContMDiffWithinAt.associatedBundleBilinearMap
     ((trivializationAt G P (f x₀)).open_baseSet.mem_nhds h₀)] with x hx
   exact trivializationAt_bilinearMap_snd β hβ hx _ _
 
-/-- A descended bilinear operation preserves families `C^n` at a point. -/
+/-- A descended bilinear operation preserves families $`C^n` at a point. -/
 theorem ContMDiffAt.associatedBundleBilinearMap
     (hv : ContMDiffAt IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁))) x₀)
@@ -97,7 +99,7 @@ theorem ContMDiffAt.associatedBundleBilinearMap
         TotalSpace F₃ (AssociatedBundle G P F₃))) x₀ :=
   ContMDiffWithinAt.associatedBundleBilinearMap β hβ hv hw
 
-/-- A descended bilinear operation preserves families `C^n` on a set. -/
+/-- A descended bilinear operation preserves families $`C^n` on a set. -/
 theorem ContMDiffOn.associatedBundleBilinearMap
     (hv : ContMDiffOn IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁))) s)
@@ -108,7 +110,7 @@ theorem ContMDiffOn.associatedBundleBilinearMap
         TotalSpace F₃ (AssociatedBundle G P F₃))) s :=
   fun x hx ↦ (hv x hx).associatedBundleBilinearMap β hβ (hw x hx)
 
-/-- A descended bilinear operation preserves `C^n` families, including smooth sections. -/
+/-- A descended bilinear operation preserves $`C^n` families, including smooth sections. -/
 theorem ContMDiff.associatedBundleBilinearMap
     (hv : ContMDiff IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁))))
@@ -124,7 +126,7 @@ section Hom
 variable [VectorBundle 𝕜 F₂ (AssociatedBundle G P F₂)]
   [VectorBundle 𝕜 F₃ (AssociatedBundle G P F₃)]
 
-/-- Partial evaluation of the descended operator preserves `C^n` regularity within a set at a
+/-- Partial evaluation of the descended operator preserves $`C^n` regularity within a set at a
 point, with values in the native Hom bundle. -/
 theorem ContMDiffWithinAt.associatedBundleBilinearMapLeft
     (hv : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F₁)) n
@@ -143,7 +145,7 @@ theorem ContMDiffWithinAt.associatedBundleBilinearMapLeft
     ((trivializationAt G P (f x₀)).open_baseSet.mem_nhds h₀)] with x hx
   exact inCoordinates_bilinearMap_apply β hβ hx _
 
-/-- Partial evaluation of the descended operator preserves `C^n` regularity at a point into Hom. -/
+/-- Partial evaluation of the descended operator preserves $`C^n` regularity at a point into Hom. -/
 theorem ContMDiffAt.associatedBundleBilinearMapLeft
     (hv : ContMDiffAt IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁))) x₀) :
@@ -153,7 +155,7 @@ theorem ContMDiffAt.associatedBundleBilinearMapLeft
         (f x) (bilinearMap β hβ (f x) (v x))) x₀ :=
   ContMDiffWithinAt.associatedBundleBilinearMapLeft β hβ hv
 
-/-- Partial evaluation of the descended operator preserves `C^n` families on a set into Hom. -/
+/-- Partial evaluation of the descended operator preserves $`C^n` families on a set into Hom. -/
 theorem ContMDiffOn.associatedBundleBilinearMapLeft
     (hv : ContMDiffOn IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁))) s) :
@@ -163,7 +165,7 @@ theorem ContMDiffOn.associatedBundleBilinearMapLeft
         (f x) (bilinearMap β hβ (f x) (v x))) s :=
   fun x hx ↦ (hv x hx).associatedBundleBilinearMapLeft β hβ
 
-/-- Partial evaluation of the descended operator preserves `C^n` families into Hom. -/
+/-- Partial evaluation of the descended operator preserves $`C^n` families into Hom. -/
 theorem ContMDiff.associatedBundleBilinearMapLeft
     (hv : ContMDiff IM (IB.prod 𝓘(𝕜, F₁)) n
       (fun x ↦ (⟨f x, v x⟩ : TotalSpace F₁ (AssociatedBundle G P F₁)))) :

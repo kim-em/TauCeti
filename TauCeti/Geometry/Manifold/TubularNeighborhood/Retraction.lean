@@ -10,34 +10,39 @@ public import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.RegularValue.Section
 import TauCeti.Topology.MetricSpace.ContinuousRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submersive tubular retractions
 
-Let `e : M → N` be a smooth embedding between manifolds with boundaryless models. The image has an
-open neighbourhood `W` with a smooth retraction `r : W → M` that is a submersion at every point of
-`W` (`TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction_forall_isSubmersionAt`).
+Let $`e : M \to N` be a smooth embedding between manifolds with boundaryless models. The image has
+an open neighbourhood $`W` with a smooth retraction $`r : W \to M` that is a submersion at every
+point of $`W`
+({forward}`TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction_forall_isSubmersionAt`).
 
-When `M` is compact and `N` carries a metric, the retraction also has a uniform radius
-(`TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction_pos_forall_dist_lt`): for every
-neighbourhood `D` of the diagonal of `M` there is `ε > 0` such that every `v` within `ε` of `e x`
-lies in `W`, and `(r v, x) ∈ D`. This is the form used to perturb maps into `M` relative to a
-closed set through an ambient normed space (Lee, *Introduction to Smooth Manifolds*, proof of
-Theorem 6.36): with a smooth cutoff `0 ≤ β ≤ 1` vanishing near the closed set, a perturbation
-`e (f x) + β x • s` with `‖s‖ < ε` is pushed back to `M` by `r`, it stays `D`-close to `f` and
-equals `f` where `β = 0`, and it is a submersion in the perturbation parameter where `β x > 0`.
+When $`M` is compact and $`N` carries a metric, the retraction also has a uniform radius
+({forward}`TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction_pos_forall_dist_lt`): for every
+neighbourhood $`D` of the diagonal of $`M` there is $`\varepsilon > 0` such that every $`v` within
+$`\varepsilon` of $`e(x)` lies in $`W`, and $`(r v, x) \in D`. This is the form used to perturb maps
+into $`M` relative to a closed set through an ambient normed space (Lee, _Introduction to Smooth
+Manifolds_, proof of Theorem 6.36): with a smooth cutoff $`0 \le \beta \le 1` vanishing near the
+closed set, a perturbation $`e(f(x)) + \beta(x) \cdot s` with $`\|s\| < \varepsilon` is pushed back
+to $`M` by $`r`, it stays $`D`-close to $`f` and equals $`f` where $`\beta = 0`, and it is a
+submersion in the perturbation parameter where $`\beta x > 0`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction_forall_isSubmersionAt`: a smooth
+* {forward}`TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction_forall_isSubmersionAt`: a smooth
   retraction onto the image which is a submersion on its whole domain.
-* `TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction_pos_forall_dist_lt`: for a compact source
-  in a metric manifold, such a retraction together with a uniform radius controlled by a
+* {forward}`TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction_pos_forall_dist_lt`: for a compact
+  source in a metric manifold, such a retraction together with a uniform radius controlled by a
   neighbourhood of the diagonal.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013,
   Theorems 6.24 and 6.36.
 -/
 
@@ -62,10 +67,10 @@ section Submersion
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N] [SecondCountableTopology N]
 
-/-- **A submersive tubular retraction.** A smooth embedding `e : M → N` between manifolds with
-boundaryless models, `N` Hausdorff and second countable, has, inside any open neighbourhood `O` of
-its image, an open neighbourhood `W` of the image with a smooth retraction `r : W → M`,
-`r ∘ e = id`, which is a submersion at every point of `W`. -/
+/-- *A submersive tubular retraction.* A smooth embedding $`e : M \to N` between manifolds with
+boundaryless models, {lean}`N` Hausdorff and second countable, has, inside any open neighbourhood
+{lean}`O` of its image, an open neighbourhood $`W` of the image with a smooth retraction
+$`r : W \to M`, $`r \circ e = id`, which is a submersion at every point of $`W`. -/
 theorem exists_contMDiffOn_retraction_forall_isSubmersionAt (e : SmoothEmbedding I J ∞ M N)
     {O : Set N} (hO : IsOpen O) (heO : range e ⊆ O) :
     ∃ W : Set N, IsOpen W ∧ range e ⊆ W ∧ W ⊆ O ∧ ∃ r : N → M,
@@ -94,12 +99,12 @@ section Metric
 variable {N : Type*} [MetricSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [SecondCountableTopology N]
 
-/-- **A submersive tubular retraction with a uniform radius.** For a smooth embedding `e` of a
+/-- *A submersive tubular retraction with a uniform radius.* For a smooth embedding {lean}`e` of a
 compact manifold with a boundaryless model into a second countable metric manifold with a
-boundaryless model, and a neighbourhood `D` of the diagonal of `M`, there are an open
-neighbourhood `W` of the image, a smooth retraction `r : W → M` which is a submersion at every
-point of `W`, and a radius `ε > 0` such that every `v` within `ε` of a point `e x` lies in `W`, with
-`(r v, x) ∈ D`. -/
+boundaryless model, and a neighbourhood {lean}`D` of the diagonal of {lean}`M`, there are an open
+neighbourhood $`W` of the image, a smooth retraction $`r : W \to M` which is a submersion at every
+point of $`W`, and a radius $`\varepsilon > 0` such that every $`v` within $`\varepsilon` of a point
+$`e(x)` lies in $`W`, with $`(r v, x) \in D`. -/
 theorem exists_contMDiffOn_retraction_pos_forall_dist_lt [CompactSpace M]
     (e : SmoothEmbedding I J ∞ M N) {D : Set (M × M)} (hD : D ∈ 𝓝ˢ (diagonal M)) :
     ∃ W : Set N, IsOpen W ∧ range e ⊆ W ∧ ∃ r : N → M,

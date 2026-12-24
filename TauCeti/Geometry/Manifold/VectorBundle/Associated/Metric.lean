@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Geometry.Manifold.VectorBundle.Associated.BilinMap
 
+set_option doc.verso true
+
 /-!
 # Smooth invariant metrics on associated bundles
 
@@ -19,18 +21,18 @@ chart. Consequently its real Riemannian metric and its Hermitian pairings are sm
 the existing associated vector bundle is smooth. No additional choice of metric, partition
 of unity, or smooth structure on the base is made.
 
-The real metric is registered through the native `IsContMDiffRiemannianBundle` class,
+The real metric is registered through the native {name}`IsContMDiffRiemannianBundle` class,
 preserving the associated fibres' inner products. Complex inner products are smooth as maps
 over the real field, over an arbitrary real base manifold.
 
 The local-constant metric argument follows the trivial-bundle construction of
-`IsContMDiffRiemannianBundle` in Mathlib's
-`Geometry/Manifold/VectorBundle/Riemannian`.
+{name}`IsContMDiffRiemannianBundle` in Mathlib's
+{module}`Mathlib.Geometry.Manifold.VectorBundle.Riemannian`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, volume I, Chapter I, §5.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, §10.7.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, volume I, Chapter I, §5.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, §10.7.
 -/
 
 public noncomputable section

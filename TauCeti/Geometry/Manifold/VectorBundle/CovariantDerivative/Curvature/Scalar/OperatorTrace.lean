@@ -8,25 +8,29 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.ExteriorSquare.Basic
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Trace
 
+set_option doc.verso true
+
 /-!
 # Scalar curvature and the trace of the curvature operator
 
 The curvature operator on bivectors uses the convention
-`⟪Rop(u ∧ v), w ∧ z⟫ = ⟪R(u,v)z,w⟫`. Its trace is half the scalar curvature: the
-Ricci/scalar contraction sums over all ordered pairs of tangent basis vectors, whereas the
-orthonormal basis of the exterior square uses increasing pairs. Thus scalar curvature is twice
-the sum of the curvature operator's eigenvalues, counted with multiplicity.
+$`\langle \operatorname{Rop}(u \wedge v), w \wedge z \rangle = \langle R(u,v)z, w \rangle`. Its
+trace is half the scalar curvature: the Ricci/scalar contraction sums over all ordered pairs of
+tangent basis vectors, whereas the orthonormal basis of the exterior square uses increasing pairs.
+Thus scalar curvature is twice the sum of the curvature operator's eigenvalues, counted with
+multiplicity.
 
 The trace identity needs metric compatibility but no torsion condition. The eigenvalue formula
 uses vanishing torsion to obtain self-adjointness. Both identities include dimensions zero and
 one, where the exterior square and scalar curvature vanish.
 
-The construction reuses `CovariantDerivative.curvatureEndomorphism`, the existing Ricci/scalar
-trace, and the ordered-wedge trace formula `OrthonormalBasis.sum_inner_ιMulti_two_eq_two_mul_trace`.
+The construction reuses {name}`CovariantDerivative.curvatureEndomorphism`, the existing Ricci/scalar
+trace, and the ordered-wedge trace formula
+{name}`OrthonormalBasis.sum_inner_ιMulti_two_eq_two_mul_trace`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 8
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 8
   (curvature operators and contractions of the Riemann curvature tensor).
 -/
 

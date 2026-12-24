@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Basic
 import TauCeti.Analysis.Analytic.IsolatedZeros
 
+set_option doc.verso true
+
 /-!
 # Finiteness of basepoint intersections in a symmetric chart
 
@@ -37,9 +39,9 @@ variable {α : Type*} [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] {
 variable {f : ℂ → Sym α n} {U K : Set ℂ} {s : Sym α n}
 
 /-- A fixed symmetric chart gives an analytic scalar equation for the basepoint divisor
-along a curve. If the curve meets and leaves the divisor in `U`, the equation has a
+along a curve. If the curve meets and leaves the divisor in {lean}`U`, the equation has a
 zero and a nonzero value there. This specializes
-`exists_continuousLinearMap_ne_zero_mem_iff_symChartAt`. -/
+{name}`exists_continuousLinearMap_ne_zero_mem_iff_symChartAt`. -/
 theorem exists_analyticOnNhd_basepointDivisor_equation_in_chart (z : α)
     (hchart : ∀ t ∈ U, f t ∈ (symChartAt (K := ℂ) s).source)
     (ha : AnalyticOnNhd ℂ (fun t => symChartAt (K := ℂ) s (f t)) U)
@@ -69,7 +71,7 @@ theorem exists_analyticOnNhd_basepointDivisor_equation_in_chart (z : α)
 /-- On a connected parameter domain, a holomorphic curve whose image lies in one symmetric
 chart either lies in the basepoint divisor everywhere or meets it at only finitely many points
 of each compact subset. This states the latter case, witnessed by one point outside the divisor.
-The chart-coordinate map is required to be analytic on a neighborhood of every point of `U`.
+The chart-coordinate map is required to be analytic on a neighborhood of every point of {lean}`U`.
 -/
 theorem finite_basepointDivisor_intersections_in_chart (z : α)
     (hU : IsPreconnected U) (hK : IsCompact K) (hKU : K ⊆ U)
@@ -103,7 +105,7 @@ theorem finite_basepointDivisor_intersections_in_chart (z : α)
 /-- If an analytic curve stays in one symmetric chart over a connected domain and is not
 contained in the basepoint divisor, each intersection has a finite, positive order of vanishing.
 The equation characterizes divisor membership throughout the domain.
-In particular, the infinite-order case of `basepointDivisor_intersection_order` cannot occur
+In particular, the infinite-order case of {name}`basepointDivisor_intersection_order` cannot occur
 under these hypotheses. -/
 theorem basepointDivisor_intersection_order_ne_top_in_chart (z : α)
     (hU : IsPreconnected U)

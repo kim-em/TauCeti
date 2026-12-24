@@ -9,34 +9,37 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Basic
 import Mathlib.Geometry.Manifold.Notation
 import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.ZeroOne.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real Cauchy–Riemann operator of a connection
 
-Let `V` be a complex vector bundle over a manifold `M` with an almost complex structure `j`, and
-let `∇` be a covariant derivative on `V` (Mathlib's `IsCovariantDerivativeOn`). Its
-`(0,1)`-part `(∇ξ)^{0,1} v = ½ (∇_v ξ + i • ∇_{j v} ξ)` is a real Cauchy–Riemann operator, and it
-is complex linear when `∇` commutes with multiplication by `i`
-(McDuff–Salamon, Appendix C.1, after Definition C.1.5).
+Let $`V` be a complex vector bundle over a manifold $`M` with an almost complex structure $`j`, and
+let $`\nabla` be a covariant derivative on $`V` (Mathlib's {name}`IsCovariantDerivativeOn`). Its
+$`(0,1)`-part $`(\nabla\xi)^{0,1} v = \tfrac{1}{2} (\nabla_v \xi + i \cdot \nabla_{j v} \xi)` is a
+real Cauchy–Riemann operator, and it is complex linear when $`\nabla` commutes with multiplication
+by $`i` (McDuff–Salamon, Appendix C.1, after Definition C.1.5).
 
 ## Main results
 
-* `IsCovariantDerivativeOn.zeroOnePart_add` and `IsCovariantDerivativeOn.zeroOnePart_leibniz`:
-  the Cauchy–Riemann axioms for the `(0,1)`-part at each point of a set over which `cov` is a
-  covariant derivative.
-* `IsCovariantDerivativeOn.isRealCauchyRiemannOperator_zeroOnePart`: the `(0,1)`-part of a
+* {forward}`IsCovariantDerivativeOn.zeroOnePart_add` and
+  {forward}`IsCovariantDerivativeOn.zeroOnePart_leibniz`: the Cauchy–Riemann axioms for the
+  $`(0,1)`-part at each point of a set over which $`\operatorname{cov}` is a covariant derivative.
+* {forward}`IsCovariantDerivativeOn.isRealCauchyRiemannOperator_zeroOnePart`: the $`(0,1)`-part of a
   covariant derivative is a real Cauchy–Riemann operator.
-* `IsCovariantDerivativeOn.isComplexLinearOperator_zeroOnePart`: it is complex linear for a
+* {forward}`IsCovariantDerivativeOn.isComplexLinearOperator_zeroOnePart`: it is complex linear for a
   complex connection.
-* `TauCeti.IsRealCauchyRiemannOperator.tensorialAt_sub_zeroOnePart`: a real Cauchy–Riemann
-  operator differs from the `(0,1)`-part of a covariant derivative over a set by a tensorial term
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.tensorialAt_sub_zeroOnePart`: a real Cauchy–Riemann
+  operator differs from the $`(0,1)`-part of a covariant derivative over a set by a tensorial term
   at each point of that set.
-* `ContMDiffCovariantDerivativeOn.zeroOnePart`: the `(0,1)`-part of a `C^n` covariant derivative
-  is `C^n`.
+* {forward}`ContMDiffCovariantDerivativeOn.zeroOnePart`: the $`(0,1)`-part of a $`C^n` covariant
+  derivative is $`C^n`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1.
 -/
 
@@ -60,8 +63,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 open SmoothAlmostComplexStructure
 
-/-- At a point of a set over which `cov` is a covariant derivative, the `(0,1)`-part of `cov` is
-additive on sections differentiable at that point. -/
+/-- At a point of a set over which {lean}`cov` is a covariant derivative, the $`(0,1)`-part of
+{lean}`cov` is additive on sections differentiable at that point. -/
 theorem _root_.IsCovariantDerivativeOn.zeroOnePart_add
     {cov : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x} {s : Set M}
     (hcov : IsCovariantDerivativeOn F cov s) {σ σ' : Π x : M, V x} {x : M} (hx : x ∈ s)
@@ -69,8 +72,9 @@ theorem _root_.IsCovariantDerivativeOn.zeroOnePart_add
     j.zeroOnePart (cov (σ + σ') x) = j.zeroOnePart (cov σ x) + j.zeroOnePart (cov σ' x) := by
   rw [hcov.add hσ hσ' hx, SmoothAlmostComplexStructure.zeroOnePart_add]
 
-/-- At a point of a set over which `cov` is a covariant derivative, the `(0,1)`-part of `cov`
-satisfies the Leibniz rule `D (g • ξ) = g • D ξ + (∂bar g) ⊗ ξ`. -/
+/-- At a point of a set over which {lean}`cov` is a covariant derivative, the $`(0,1)`-part of
+{lean}`cov` satisfies the Leibniz rule
+$`D(g \cdot \xi) = g \cdot D(\xi) + (\partial\operatorname{bar}(g)) \otimes \xi`. -/
 theorem _root_.IsCovariantDerivativeOn.zeroOnePart_leibniz
     {cov : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x} {s : Set M}
     (hcov : IsCovariantDerivativeOn F cov s) {σ : Π x : M, V x} {g : M → ℝ} {x : M} (hx : x ∈ s)
@@ -79,7 +83,8 @@ theorem _root_.IsCovariantDerivativeOn.zeroOnePart_leibniz
   rw [hcov.leibniz hσ hg hx, SmoothAlmostComplexStructure.zeroOnePart_add, zeroOnePart_smul,
     zeroOnePart_smulRight]
 
-/-- The `(0,1)`-part `(∇ξ)^{0,1}` of a covariant derivative is a real Cauchy–Riemann operator. -/
+/-- The $`(0,1)`-part $`(\nabla\xi)^{0,1}` of a covariant derivative is a real Cauchy–Riemann
+operator. -/
 theorem _root_.IsCovariantDerivativeOn.isRealCauchyRiemannOperator_zeroOnePart
     {cov : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
     (hcov : IsCovariantDerivativeOn F cov) :
@@ -89,8 +94,8 @@ theorem _root_.IsCovariantDerivativeOn.isRealCauchyRiemannOperator_zeroOnePart
   leibniz hσ hg := hcov.zeroOnePart_leibniz j (mem_univ _) hσ hg
 
 variable {j} in
-/-- At a point of a set over which `cov` is a covariant derivative, a real Cauchy–Riemann operator
-differs from the `(0,1)`-part of `cov` by a tensorial term. -/
+/-- At a point of a set over which {lean}`cov` is a covariant derivative, a real Cauchy–Riemann
+operator differs from the $`(0,1)`-part of {lean}`cov` by a tensorial term. -/
 theorem IsRealCauchyRiemannOperator.tensorialAt_sub_zeroOnePart
     {D : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
     (hD : IsRealCauchyRiemannOperator F j D)
@@ -104,8 +109,8 @@ theorem IsRealCauchyRiemannOperator.tensorialAt_sub_zeroOnePart
     simp only [hD.add hσ hσ', hcov.zeroOnePart_add j hx hσ hσ']
     abel
 
-/-- The `(0,1)`-part of a complex covariant derivative, one which commutes with multiplication by
-`i`, is a complex linear real Cauchy–Riemann operator. -/
+/-- The $`(0,1)`-part of a complex covariant derivative, one which commutes with multiplication by
+$`i`, is a complex linear real Cauchy–Riemann operator. -/
 theorem _root_.IsCovariantDerivativeOn.isComplexLinearOperator_zeroOnePart
     {cov : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
     (hcov : IsCovariantDerivativeOn F cov)
@@ -122,8 +127,8 @@ section Smooth
 
 variable [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F] [VectorBundle ℝ F V] [VectorBundle ℂ F V]
 
-/-- The `(0,1)`-part of a `C^n` covariant derivative over a set `u` is `C^n` over `u`, for
-`n ≤ ∞`. -/
+/-- The $`(0,1)`-part of a $`C^n` covariant derivative over a set {lean}`u` is $`C^n` over
+{lean}`u`, for $`n \le \infty`. -/
 theorem _root_.ContMDiffCovariantDerivativeOn.zeroOnePart {n : ℕ∞ω} (hn : n ≤ ∞) {u : Set M}
     {cov : (Π x : M, V x) → Π x : M, TangentSpace I x →L[ℝ] V x}
     (hcov : ContMDiffCovariantDerivativeOn F n cov u) :

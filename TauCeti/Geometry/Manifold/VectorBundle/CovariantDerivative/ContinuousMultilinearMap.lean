@@ -13,63 +13,73 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced connection on a bundle of continuous multilinear maps
 
-Let `V` and `W` be vector bundles over a manifold `M`, with `V` of finite rank, and `ι` a finite
-index type. Connections `∇` on `V` and `W` induce a connection on the bundle
-`Mult^ι(V, W)` with fibres `ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)`
-(`CovariantDerivative.continuousMultilinearMap`), by the evaluation rule
+Let $`V` and $`W` be vector bundles over a manifold $`M`, with $`V` of finite rank, and $`\iota` a
+finite index type. Connections $`\nabla` on $`V` and $`W` induce a connection on the bundle
+$`\operatorname{Mult}^{\iota}(V, W)` with fibres continuous multilinear maps
+$`(V x)^{\iota} \to W x` ({forward}`CovariantDerivative.continuousMultilinearMap`), by the
+evaluation rule
 
-`(∇_v A)(s₁, …, sₖ) = ∇_v (A(s₁, …, sₖ)) - ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`
+$`(\nabla_v A)(s_1, \ldots, s_k) = \nabla_v (A(s_1, \ldots, s_k)) - \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`
 
-(`CovariantDerivative.continuousMultilinearMap_apply`). This rule determines the induced
-connection on differentiable sections (`CovariantDerivative.continuousMultilinearMap_eq_of_apply`).
-Changing the connections on `V` and `W` changes it by their difference tensors
-(`CovariantDerivative.continuousMultilinearMap_apply_sub_continuousMultilinearMap_apply`).
-Smooth connections on `V` and `W` induce a smooth connection
-(`CovariantDerivative.contMDiff_continuousMultilinearMap` and the
-`ContMDiffCovariantDerivative` instance), so the construction can be applied again to the
-covariant derivative of a smooth section.
+({forward}`CovariantDerivative.continuousMultilinearMap_apply`). This rule determines the induced
+connection on differentiable sections
+({forward}`CovariantDerivative.continuousMultilinearMap_eq_of_apply`). Changing the connections on
+$`V` and $`W` changes it by their difference tensors
+({forward}`CovariantDerivative.continuousMultilinearMap_apply_sub_continuousMultilinearMap_apply`).
+Smooth connections on $`V` and $`W` induce a smooth connection
+({forward}`CovariantDerivative.contMDiff_continuousMultilinearMap` and the
+{name (full := CovariantDerivative.ContMDiffCovariantDerivative)}`ContMDiffCovariantDerivative`
+instance), so the construction can be applied again to the covariant derivative of a smooth section.
 
-For `V = TM` the sections of `Mult^ι(TM, W)` with `ι = Fin j` are the `W`-valued covariant
-tensor fields of rank `j`. With a connection on `TM` and one on `W`, the induced connection
-differentiates them, which is how the iterated covariant derivatives `∇ʲσ` of a section `σ` of
-`W` are formed.
+For $`V = TM` the sections of $`\operatorname{Mult}^{\iota}(TM, W)` with {forward_lean}`ι = Fin j`
+are the $`W`-valued covariant tensor fields of rank $`j`. With a connection on $`TM` and one on
+$`W`, the induced connection differentiates them, which is how the iterated covariant derivatives
+$`\nabla^j \sigma` of a section $`\sigma` of $`W` are formed.
 
-The convention follows J. M. Lee, *Introduction to Riemannian Manifolds*, second edition,
-Chapter 4 (induced connections on tensor bundles); the `Hom` case is
-`CovariantDerivative.hom`.
+The convention follows J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4
+(induced connections on tensor bundles); the $`\operatorname{Hom}` case is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom")}`CovariantDerivative.hom`.
 
 ## Main definitions
 
-* `covV.continuousMultilinearMap ι covW`: the connection induced on the bundle of continuous
-  multilinear maps `(V x)^ι → W x` by connections `covV` on `V` and `covW` on `W`.
+* {forward}`CovariantDerivative.continuousMultilinearMap` applied to covV, ι and covW: the
+  connection induced on the bundle of continuous multilinear maps $`(V x)^{\iota} \to W x` by
+  connections $`\operatorname{covV}` on $`V` and $`\operatorname{covW}` on $`W`.
 
 ## Main results
 
-* `CovariantDerivative.continuousMultilinearMap_apply`: the evaluation rule.
-* `CovariantDerivative.covariantDerivative_continuousMultilinearMap_apply`: the Leibniz rule
-  `∇_v (A(s₁, …, sₖ)) = (∇_v A)(s₁, …, sₖ) + ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`.
-* `CovariantDerivative.continuousMultilinearMap_eq_of_apply`: uniqueness.
-* `CovariantDerivative.continuousMultilinearMap_apply_sub_continuousMultilinearMap_apply`:
+* {forward}`CovariantDerivative.continuousMultilinearMap_apply`: the evaluation rule.
+* {forward}`CovariantDerivative.covariantDerivative_continuousMultilinearMap_apply`: the Leibniz
+  rule
+  $`\nabla_v (A(s_1, \ldots, s_k)) = (\nabla_v A)(s_1, \ldots, s_k) + \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`.
+* {forward}`CovariantDerivative.continuousMultilinearMap_eq_of_apply`: uniqueness.
+* {forward}`CovariantDerivative.continuousMultilinearMap_apply_sub_continuousMultilinearMap_apply`:
   dependence on the connections through their difference tensors.
-* `CovariantDerivative.contMDiff_continuousMultilinearMap`: the covariant derivative of a smooth
-  section is a smooth section of `Hom(TM, Mult^ι(V, W))`.
-* `CovariantDerivative.continuousMultilinearMap_apply_update_apply`: if `A` intertwines parallel
-  endomorphisms `J_V` of `V` and `J_W` of `W` in every slot near `x`, so does `∇_v A` at `x`.
+* {forward}`CovariantDerivative.contMDiff_continuousMultilinearMap`: the covariant derivative of a
+  smooth section is a smooth section of
+  $`\operatorname{Hom}(TM, \operatorname{Mult}^{\iota}(V, W))`.
+* {forward}`CovariantDerivative.continuousMultilinearMap_apply_update_apply`: if $`A` intertwines
+  parallel endomorphisms $`J_V` of $`V` and $`J_W` of $`W` in every slot near $`x`, so does
+  $`\nabla_v A` at $`x`.
 
 ## Implementation notes
 
-The right-hand side of the evaluation rule is tensorial in each `sᵢ`: it is additive and linear
-over differentiable functions, since the Leibniz terms `df ⊗ A(…, sᵢ, …)` of the two sides
-cancel. Mathlib's tensoriality criterion (`TensorialAt.pointwise`) then shows that it only depends
-on the values `sᵢ(x)`. The resulting multilinear map on the fibre `V x` is continuous because
-`V x` is finite-dimensional, and its dependence on the tangent vector `v` is continuous because
-it is read on the normed model fibres through `ContinuousMultilinearMap.flipLinear`. At a point
-where `A` is not differentiable the operator is defined to be zero, since the axioms of a native
-covariant derivative concern differentiable inputs.
+The right-hand side of the evaluation rule is tensorial in each $`s_i`: it is additive and linear
+over differentiable functions, since the Leibniz terms $`df \otimes A(\ldots, s_i, \ldots)` of the
+two sides cancel. Mathlib's tensoriality criterion ({name}`TensorialAt.pointwise`) then shows that
+it only depends on the values $`s_i(x)`. The resulting multilinear map on the fibre $`V x` is
+continuous because $`V x` is finite-dimensional, and its dependence on the tangent vector $`v` is
+continuous because it is read on the normed model fibres through
+{name}`ContinuousMultilinearMap.flipLinear`. At a point where $`A` is not differentiable the
+operator is defined to be zero, since the axioms of a native covariant derivative concern
+differentiable inputs.
 -/
 
 public section
@@ -102,8 +112,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   (covV : CovariantDerivative I F V) (covW : CovariantDerivative I G W)
 
 open scoped Classical in
-/-- The right-hand side `∇ (A(s₁, …, sₖ)) - ∑ᵢ A(s₁, …, ∇ sᵢ, …, sₖ)` of the evaluation rule at
-`x`, as a function of the family of sections `s`. -/
+/-- The right-hand side
+$`\nabla (A(s_1, \ldots, s_k)) - \sum_i A(s_1, \ldots, \nabla s_i, \ldots, s_k)` of the evaluation
+rule at {lean}`x`, as a function of the family of sections {lean}`s`. -/
 private def multilinearAux (A : Π x : M, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x))
     (s : ι → Π x : M, V x) (x : M) : TangentSpace I x →L[𝕜] W x :=
   covW (fun y ↦ A y (fun i ↦ s i y)) x -
@@ -132,8 +143,9 @@ private theorem extend_comp_update [DecidableEq ι] {x : M} {X : Type*} (g : X �
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [VectorBundle 𝕜 F V] [ContMDiffVectorBundle 1 F V I]
   [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul 𝕜 (W x)] [Fintype ι] in
-/-- Replacing the `i`-th section by `f • t` in one term `A(s₁, …, ∇_v sⱼ, …, sₖ)` of the evaluation
-rule multiplies it by `f x`, up to the Leibniz term `df(v) A(s₁, …, t, …, sₖ)` when `j = i`. -/
+/-- Replacing the {lean}`i`-th section by $`f \cdot t` in one term
+$`A(s_1, \ldots, \nabla_v s_j, \ldots, s_k)` of the evaluation rule multiplies it by {lean}`f x`, up
+to the Leibniz term $`df(v) A(s_1, \ldots, t, \ldots, s_k)` when $`j = i`. -/
 private theorem apply_update_update_smul [DecidableEq ι] {x : M}
     (Ax : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)) (s : ι → Π x : M, V x)
     {t : Π x : M, V x} {f : M → 𝕜} (hf : MDiffAt f x) (ht : MDiffAt (T% t) x) (i j : ι)
@@ -150,8 +162,9 @@ private theorem apply_update_update_smul [DecidableEq ι] {x : M}
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [VectorBundle 𝕜 F V] [ContMDiffVectorBundle 1 F V I]
   [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul 𝕜 (W x)] [Fintype ι] in
-/-- Replacing the `i`-th section by `t + t'` in one term `A(s₁, …, ∇_v sⱼ, …, sₖ)` of the
-evaluation rule gives the sum of the terms for `t` and `t'`. -/
+/-- Replacing the {lean}`i`-th section by $`t + t'` in one term
+$`A(s_1, \ldots, \nabla_v s_j, \ldots, s_k)` of the evaluation rule gives the sum of the terms for
+{lean}`t` and {lean}`t'`. -/
 private theorem apply_update_update_add [DecidableEq ι] {x : M}
     (Ax : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)) (s : ι → Π x : M, V x)
     {t t' : Π x : M, V x} (ht : MDiffAt (T% t) x) (ht' : MDiffAt (T% t') x) (i j : ι)
@@ -166,9 +179,9 @@ private theorem apply_update_update_add [DecidableEq ι] {x : M}
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
   [ContMDiffVectorBundle 1 F V I] in
-/-- **The evaluation rule is tensorial in each slot.** For a differentiable section `A` and
-differentiable sections `sⱼ`, the right-hand side of the evaluation rule is tensorial in the
-`i`-th section. -/
+/-- *The evaluation rule is tensorial in each slot.* For a differentiable section {lean}`A` and
+differentiable sections $`s_j`, the right-hand side of the evaluation rule is tensorial in the
+{lean}`i`-th section. -/
 private theorem tensorialAt_multilinearAux [DecidableEq ι]
     {A : Π x : M, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G))
@@ -212,7 +225,7 @@ private theorem tensorialAt_multilinearAux [DecidableEq ι]
       add_apply]
     abel
 
-/-- **The evaluation rule only depends on the values of the sections.** -/
+/-- *The evaluation rule only depends on the values of the sections.* -/
 private theorem multilinearAux_congr
     {A : Π x : M, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G))
@@ -277,9 +290,10 @@ private theorem multilinearAux_update_extend_smul
     hT.smul mdifferentiableAt_const (mdifferentiableAt_extend ..)]
 
 open scoped Classical in
-/-- The value at `x` of the induced connection on a section `A`: the continuous linear map
-`v ↦ ((s₁, …, sₖ) ↦ (∇_v A)(s₁, …, sₖ))` given by the evaluation rule, or zero where `A` is not
-differentiable. Continuity in `v` is obtained on the normed model fibres. -/
+/-- The value at {lean}`x` of the induced connection on a section {lean}`A`: the continuous linear
+map $`v \mapsto ((s_1, \ldots, s_k) \mapsto (\nabla_v A)(s_1, \ldots, s_k))` given by the evaluation
+rule, or zero where {lean}`A` is not differentiable. Continuity in $`v` is obtained on the normed
+model fibres. -/
 private def multilinearValue (A : Π x : M, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x))
     (x : M) : TangentSpace I x →L[𝕜] ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x) :=
   if hA : MDifferentiableAt I (I.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G))
@@ -331,10 +345,11 @@ private theorem multilinearValue_apply
   rw [multilinearAux_congr covV covW hA (fun i ↦ mdifferentiableAt_extend ..) hs (by simp)]
 
 variable (ι) in
-/-- **The connection induced on the bundle of continuous multilinear maps** `(V x)^ι → W x` by
-connections on `V` and `W`. It is characterized on differentiable inputs by the evaluation rule
-`(∇_v A)(s₁, …, sₖ) = ∇_v (A(s₁, …, sₖ)) - ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`
-(`CovariantDerivative.continuousMultilinearMap_apply`). -/
+/-- *The connection induced on the bundle of continuous multilinear maps* $`(V x)^{\iota} \to W x`
+by connections on {lean}`V` and {lean}`W`. It is characterized on differentiable inputs by the
+evaluation rule
+$`(\nabla_v A)(s_1, \ldots, s_k) = \nabla_v (A(s_1, \ldots, s_k)) - \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`
+({forward}`CovariantDerivative.continuousMultilinearMap_apply`). -/
 def continuousMultilinearMap :
     CovariantDerivative I (ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G)
       (fun x ↦ ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)) where
@@ -377,9 +392,10 @@ def continuousMultilinearMap :
         ← Finset.smul_sum, smul_sub]
       abel }
 
-/-- **The evaluation rule of the induced connection.** For a differentiable section `A` of the
-bundle of continuous multilinear maps and differentiable sections `sᵢ` of `V`,
-`(∇_v A)(s₁, …, sₖ) = ∇_v (A(s₁, …, sₖ)) - ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`. -/
+/-- *The evaluation rule of the induced connection.* For a differentiable section {lean}`A` of the
+bundle of continuous multilinear maps and differentiable sections $`s_i` of {lean}`V`,
+$`(\nabla_v A)(s_1, \ldots, s_k) = \nabla_v (A(s_1, \ldots, s_k)) - \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`.
+-/
 theorem continuousMultilinearMap_apply [DecidableEq ι]
     {A : Π x : M, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G))
@@ -393,9 +409,10 @@ theorem continuousMultilinearMap_apply [DecidableEq ι]
   rw [← multilinearAux_apply]
   exact multilinearValue_apply covV covW hA hs v
 
-/-- **Leibniz rule for a multilinear map applied to sections.** For a differentiable section `A`
-of the bundle of continuous multilinear maps and differentiable sections `sᵢ` of `V`,
-`∇_v (A(s₁, …, sₖ)) = (∇_v A)(s₁, …, sₖ) + ∑ᵢ A(s₁, …, ∇_v sᵢ, …, sₖ)`. -/
+/-- *Leibniz rule for a multilinear map applied to sections.* For a differentiable section {lean}`A`
+of the bundle of continuous multilinear maps and differentiable sections $`s_i` of {lean}`V`,
+$`\nabla_v (A(s_1, \ldots, s_k)) = (\nabla_v A)(s_1, \ldots, s_k) + \sum_i A(s_1, \ldots, \nabla_v s_i, \ldots, s_k)`.
+-/
 theorem covariantDerivative_continuousMultilinearMap_apply [DecidableEq ι]
     {A : Π x : M, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)} {x : M}
     (hA : MDifferentiableAt I (I.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G))
@@ -451,11 +468,12 @@ section Difference
 
 variable [FiniteDimensional 𝕜 G] [ContMDiffVectorBundle 1 G W I]
 
-/-- **Changing the connections changes the induced connection by the difference tensors.** For a
-differentiable section `A`, replacing `covV` and `covW` by `covV'` and `covW'` changes
-`(∇_v A)(u₁, …, uₖ)` by `Δ_W(A(u₁, …, uₖ), v) - ∑ᵢ A(u₁, …, Δ_V(uᵢ, v), …, uₖ)`, where
-`Δ_V` and `Δ_W`
-are the difference tensors `CovariantDerivative.difference` of the two pairs of connections. -/
+/-- *Changing the connections changes the induced connection by the difference tensors.* For a
+differentiable section {lean}`A`, replacing {lean}`covV` and {lean}`covW` by {lean}`covV'` and
+{lean}`covW'` changes $`(\nabla_v A)(u_1, \ldots, u_k)` by
+$`\Delta_W(A(u_1, \ldots, u_k), v) - \sum_i A(u_1, \ldots, \Delta_V(u_i, v), \ldots, u_k)`, where
+$`\Delta_V` and $`\Delta_W` are the difference tensors {name}`CovariantDerivative.difference` of the
+two pairs of connections. -/
 theorem continuousMultilinearMap_apply_sub_continuousMultilinearMap_apply [DecidableEq ι]
     (covV' : CovariantDerivative I F V) (covW' : CovariantDerivative I G W)
     {A : Π x : M, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)} {x : M}
@@ -479,11 +497,12 @@ theorem continuousMultilinearMap_apply_sub_continuousMultilinearMap_apply [Decid
 
 end Difference
 
-/-- **The induced connection on multilinear maps preserves intertwining sections.** Let `J_V` and
-`J_W` be endomorphisms of `V` and `W` that commute with the connections at `x`, with `J_V`
-differentiable at `x`. If a section `A` of the bundle of continuous multilinear maps, differentiable
-at `x`, satisfies `A(u₁, …, J_V uᵢ, …, uₖ) = J_W A(u₁, …, uₖ)` in every slot near `x`, then so
-does its covariant derivative `∇_v A` at `x`. -/
+/-- *The induced connection on multilinear maps preserves intertwining sections.* Let $`J_V` and
+$`J_W` be endomorphisms of {lean}`V` and {lean}`W` that commute with the connections at {lean}`x`,
+with $`J_V` differentiable at {lean}`x`. If a section {lean}`A` of the bundle of continuous
+multilinear maps, differentiable at {lean}`x`, satisfies
+$`A(u_1, \ldots, J_V u_i, \ldots, u_k) = J_W A(u_1, \ldots, u_k)` in every slot near {lean}`x`, then
+so does its covariant derivative $`\nabla_v A` at {lean}`x`. -/
 theorem continuousMultilinearMap_apply_update_apply [DecidableEq ι]
     {JV : Π x : M, V x →L[𝕜] V x} {JW : Π x : M, W x →L[𝕜] W x}
     {A : Π x : M, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V x) (W x)} {x : M}
@@ -570,9 +589,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (covV : CovariantDerivative I F V) (covW : CovariantDerivative I G W)
   [ContMDiffCovariantDerivative covV ∞] [ContMDiffCovariantDerivative covW ∞]
 
-/-- **The covariant derivative of a smooth section of the bundle of continuous multilinear maps is
-smooth**, as a section of `Hom(TM, Mult^ι(V, W))`. Smoothness of the connections on `V` and `W`
-suffices. -/
+/-- *The covariant derivative of a smooth section of the bundle of continuous multilinear maps is
+smooth*, as a section of $`\operatorname{Hom}(TM, \operatorname{Mult}^{\iota}(V, W))`. Smoothness of
+the connections on {lean}`V` and {lean}`W` suffices. -/
 theorem contMDiff_continuousMultilinearMap
     {A : Π x : M, ContinuousMultilinearMap ℝ (fun _ : ι ↦ V x) (W x)}
     (hA : ContMDiff I (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : ι ↦ F) G)) ∞

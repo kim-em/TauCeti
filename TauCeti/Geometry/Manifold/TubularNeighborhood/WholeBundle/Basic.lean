@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Euclidean
 public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tubular neighbourhoods parametrized by the whole normal bundle
@@ -18,19 +21,21 @@ neighbourhood. The normal vectors need not be globally bounded: each fibre is co
 radially into a ball before applying the normal map. The compression fixes the zero section
 and preserves the base point.
 
-`normalBundleHomeomorphTube` supplies the fibrewise reparametrization, with the subspace
-topology on the normal bundle inherited from `M × V`. The existence theorem
-`exists_isOpenEmbedding_normalBundle_subset` combines it with the bounded-radius tubular
-neighbourhood theorem. This is the topological whole-bundle form; it does not assert a
-smooth vector-bundle structure or smoothness of the resulting embedding.
+{forward (full := TauCeti.normalBundleHomeomorphTube)}`normalBundleHomeomorphTube` supplies the
+fibrewise reparametrization, with the subspace topology on the normal bundle inherited from
+$`M \times V`. The existence theorem
+{forward (full := TauCeti.exists_isOpenEmbedding_normalBundle_subset)}`exists_isOpenEmbedding_normalBundle_subset`
+combines it with the bounded-radius tubular neighbourhood theorem. This is the topological
+whole-bundle form; it does not assert a smooth vector-bundle structure or smoothness of the
+resulting embedding.
 
-The radial compression reuses Mathlib's `Homeomorph.unitBall`, by Yury Kudryashov and
+The radial compression reuses Mathlib's {name}`Homeomorph.unitBall`, by Yury Kudryashov and
 Oliver Nash. No trivialization or framing of the normal bundle is chosen.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 6.24.
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 6.24.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public section
@@ -48,7 +53,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 /-- Radially compressing each normal fibre identifies the whole normal bundle with its
-open tube of radius `ε`. It preserves the base point and fixes the zero section. -/
+open tube of radius {lean}`ε`. It preserves the base point and fixes the zero section. -/
 def normalBundleHomeomorphTube (f : M → V) {ε : ℝ} (hε : 0 < ε) :
     TotalSpace V (fun x : M => normalSubspace I f x) ≃ₜ normalTube I f ε where
   toFun p := ⟨(p.proj, ε • ((Homeomorph.unitBall p.snd : normalSubspace I f p.proj) : V)),
@@ -155,7 +160,7 @@ theorem normalBundleHomeomorphTube_zeroSection (f : M → V) {ε : ℝ} (hε : 0
   apply Subtype.ext
   simp [normalBundleHomeomorphTube, zeroSection]
 
-/-- **The whole normal bundle form of the tubular neighbourhood theorem.** A compact `C²`
+/-- *The whole normal bundle form of the tubular neighbourhood theorem.* A compact $`C^2`
 embedded submanifold of a Euclidean space has an open tubular embedding of its entire normal
 bundle inside any given open neighbourhood of its image. The embedding fixes the core. -/
 theorem exists_isOpenEmbedding_normalBundle_subset [FiniteDimensional ℝ V]
@@ -195,7 +200,7 @@ theorem exists_isOpenEmbedding_normalBundle_subset [FiniteDimensional ℝ V]
       (mem_normalTube.mp (e p).property).2.trans_le (min_le_right ε δ)
 
 /-- The whole-bundle tubular embedding inside a prescribed open neighbourhood, packaged in the
-`IsTubularNeighborhood` interface with domain the entire normal bundle. -/
+{name}`IsTubularNeighborhood` interface with domain the entire normal bundle. -/
 theorem exists_isTubularNeighborhood_wholeNormalBundle_subset [FiniteDimensional ℝ V]
     [I.Boundaryless] [IsManifold I 2 M] [CompactSpace M]
     {f : M → V} (hf : ContMDiff I 𝓘(ℝ, V) 2 f)

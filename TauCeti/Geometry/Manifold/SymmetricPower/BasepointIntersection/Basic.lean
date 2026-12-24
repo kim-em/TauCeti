@@ -9,21 +9,23 @@ public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import TauCeti.Geometry.Manifold.SymmetricPower
 
+set_option doc.verso true
+
 /-!
 # Holomorphic intersections with the basepoint divisor
 
-For a complex curve `α`, the tuples in `Sym α n` containing a fixed point `z` form the
-basepoint divisor. Near a point of this divisor, its elementary-symmetric chart equation is a
-nonzero affine complex-linear functional. Composing that equation with an analytic curve gives
-a holomorphic scalar function. Its order of vanishing is positive at a divisor intersection;
-unless the curve lies locally in the divisor, that intersection is isolated.
+For a complex curve $`\alpha`, the tuples in $`\operatorname{Sym} \alpha n` containing a fixed point
+$`z` form the basepoint divisor. Near a point of this divisor, its elementary-symmetric chart
+equation is a nonzero affine complex-linear functional. Composing that equation with an analytic
+curve gives a holomorphic scalar function. Its order of vanishing is positive at a divisor
+intersection; unless the curve lies locally in the divisor, that intersection is isolated.
 
 This is the local positivity input for basepoint multiplicities of holomorphic disks in the
 symmetric power. It does not identify the order with a global intersection number.
 
 The divisor and its local equation are developed in
-`TauCeti.Geometry.Manifold.SymmetricPower`. For the role of the basepoint divisor in Heegaard
-Floer theory, see Ozsváth--Szabó, *Holomorphic disks and topological invariants for closed
+{module}`TauCeti.Geometry.Manifold.SymmetricPower`. For the role of the basepoint divisor in
+Heegaard Floer theory, see Ozsváth--Szabó, *Holomorphic disks and topological invariants for closed
 three-manifolds*, §2.
 -/
 

@@ -8,19 +8,23 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.NormalCollar.Sides
 public import TauCeti.Geometry.Manifold.LocallyFlat.Separation
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation by a normal collar
 
-An interval collar `c : M × ℝ → N` with source `M × (-ε, ε)` and zero slice `f` is
-reparametrized by the real line to a bicollar of `f` whose points at depths `1` and `-1` lie on
-the positive and negative sides of `c`. This file proves:
+An interval collar $`c : M \times \mathbb{R} \to N` with source
+$`M \times (-\varepsilon, \varepsilon)` and zero slice $`f` is reparametrized by the real line to a
+bicollar of $`f` whose points at depths $`1` and $`-1` lie on the positive and negative sides of
+$`c`. This file proves:
 
-* `TauCeti.NormalCollar.exists_sideBicollar`: the reparametrized bicollar, with its points at
-  depths `1` and `-1` on the positive and negative sides of `c`;
-* `TauCeti.NormalCollar.exists_components_of_not_isPreconnected_compl`: if `f M` separates a
-  preconnected space, its complement has two open connected components, containing the positive
-  and the negative side of `c` respectively, and each closes up by adjoining `f M`.
+* {forward}`TauCeti.NormalCollar.exists_sideBicollar`: the reparametrized bicollar, with its points
+  at depths $`1` and $`-1` on the positive and negative sides of $`c`;
+* {forward}`TauCeti.NormalCollar.exists_components_of_not_isPreconnected_compl`: if $`f(M)`
+  separates a preconnected space, its complement has two open connected components, containing the
+  positive and the negative side of $`c` respectively, and each closes up by adjoining $`f(M)`.
 -/
 
 public section
@@ -32,8 +36,8 @@ namespace TauCeti.NormalCollar
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   {c : OpenPartialHomeomorph (M × ℝ) N} {ε : ℝ} {f : M → N}
 
-/-- Reparametrize an open interval collar by the real line to a bicollar sending depth `1` into
-the positive side and depth `-1` into the negative side of the collar. -/
+/-- Reparametrize an open interval collar by the real line to a bicollar sending depth $`1` into
+the positive side and depth $`-1` into the negative side of the collar. -/
 theorem exists_sideBicollar (hc : c.source = univ ×ˢ Ioo (-ε) ε)
     (hε : 0 < ε) (hc0 : ∀ x, c (x, 0) = f x) :
     ∃ b : M × ℝ → N, IsBicollar f b ∧

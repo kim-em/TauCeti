@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Family
 import TauCeti.Analysis.Calculus.ContDiff.TimeReparametrization
 import TauCeti.Analysis.Calculus.ContDiff.Bilinear.Jet
 
+set_option doc.verso true
+
 /-!
 # Scalar curvature of smooth metric families
 
@@ -20,7 +22,7 @@ It provides the closed-slab continuity needed by scalar Ricci-flow comparison.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, Section 2.3.
+* P. Topping, _Lectures on the Ricci Flow_, Section 2.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.LocalFrame
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The flat Cauchy–Riemann operator of a frame as `∂bar` on functions
+# The flat Cauchy–Riemann operator of a frame as $`\bar\partial` on functions
 
-Let `V` be a complex vector bundle over a manifold `M` with an almost complex structure `j`, and
-let `e` be a trivialization of `V`. The flat real Cauchy–Riemann operator of the frame of `e`
-(`TauCeti.Manifold.frameCauchyRiemannOperator`) is the operator `∂bar` on `F`-valued functions
-applied to the coordinates `z ↦ (e ⟨z, σ z⟩).2` of a section `σ`, read back into the bundle:
+Let $`V` be a complex vector bundle over a manifold $`M` with an almost complex structure $`j`, and
+let $`e` be a trivialization of $`V`. The flat real Cauchy–Riemann operator of the frame of $`e`
+({name}`TauCeti.Manifold.frameCauchyRiemannOperator`) is the operator $`\bar\partial` on $`F`-valued
+functions applied to the coordinates $`z \mapsto \operatorname{pr}_2(e(z, \sigma(z)))` of a section
+$`\sigma`, read back into the bundle:
 
-`∂bar σ = e.symmL ∘ ∂bar (e σ)`.
+$`\bar\partial \sigma = \operatorname{symmL}(e) \circ \bar\partial(e(\sigma))`.
 
 In particular it does not depend on the real basis of the model fibre.
 
 ## Main results
 
-* `TauCeti.Manifold.frameCauchyRiemannOperator_eq_symmL_comp_dbarFunction`: the flat real
-  Cauchy–Riemann operator of the frame of a trivialization `e` is `e.symmL ∘ ∂bar (e σ)`.
+* {forward}`TauCeti.Manifold.frameCauchyRiemannOperator_eq_symmL_comp_dbarFunction`: the flat real
+  Cauchy–Riemann operator of the frame of a trivialization $`e` is
+  $`\operatorname{symmL}(e) \circ \bar\partial(e(\sigma))`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52 (2012), Appendix C.1.
 -/
 
@@ -54,10 +59,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {σ : Π x : M, V x} {x : M}
 
 /-- On a complex vector bundle, the flat real Cauchy–Riemann operator of the frame of a
-trivialization `e` is the operator `∂bar` on `F`-valued functions applied to the coordinates
-`z ↦ (e ⟨z, σ z⟩).2` of the section, read back into the bundle by `e.symmL ℝ x`, at points of the
-base set where the section is differentiable. In particular it does not depend on the real basis
-of the model fibre. -/
+trivialization {lean}`e` is the operator $`\bar\partial` on {lean}`F`-valued functions applied to
+the coordinates $`z \mapsto \operatorname{pr}_2(e(z, \sigma(z)))` of the section, read back into the
+bundle by {lean}`e.symmL ℝ x`, at points of the base set where the section is differentiable. In
+particular it does not depend on the real basis of the model fibre. -/
 theorem frameCauchyRiemannOperator_eq_symmL_comp_dbarFunction {ι : Type*} [Fintype ι]
     (b : Basis ι ℝ F) (e : Trivialization F (π F V)) [MemTrivializationAtlas e]
     (hx : x ∈ e.baseSet) (hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x) :

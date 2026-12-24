@@ -11,43 +11,48 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Basic
 public import TauCeti.Topology.MetricSpace.Lebesgue
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tubular neighbourhoods in a Euclidean space
 
-Let `f : M → V` be a `C²` embedding of a compact boundaryless manifold into a finite-dimensional
-real inner product space. Its normal space at `x` is the orthogonal complement of the range of the
-differential of `f` at `x`, and its normal vectors of length less than `ε` form the set
-`TauCeti.normalTube I f ε ⊆ M × V`. This file proves the tubular neighbourhood theorem in this
-setting: for some `ε > 0` the map `(x, v) ↦ f x + v` is an open embedding of that normal tube into
-`V`. Its image is therefore an open neighbourhood of `f '' M` which the normal tube identifies
-with a neighbourhood of the zero section of the normal bundle. Packaged with the subspace
-topology on the total space of the normal bundle, this is the data
-`TauCeti.IsTubularNeighborhood` asks for. Only compact `M` is treated, with a constant radius;
-for noncompact submanifolds the radius has to be a positive continuous function on `M`.
+Let $`f : M \to V` be a $`C^2` embedding of a compact boundaryless manifold into a
+finite-dimensional real inner product space. Its normal space at $`x` is the orthogonal complement
+of the range of the differential of $`f` at $`x`, and its normal vectors of length less than
+$`\varepsilon` form the set {forward}`TauCeti.normalTube` of $`I`, $`f` and $`\varepsilon`, a subset
+of $`M \times V`. This file proves the tubular neighbourhood theorem in this setting: for some
+$`\varepsilon > 0` the map $`(x, v) \mapsto f x + v` is an open embedding of that normal tube
+into $`V`. Its image is therefore an open neighbourhood of $`f '' M` which the normal tube
+identifies with a neighbourhood of the zero section of the normal bundle. Packaged with the
+subspace topology on the total space of the normal bundle, this is the data
+{name}`TauCeti.IsTubularNeighborhood` asks for. Only compact $`M` is treated, with a constant
+radius; for noncompact submanifolds the radius has to be a positive continuous function on $`M`.
 
 ## Main definitions
 
-* `TauCeti.normalSubspace I f x`: the orthogonal complement in `V` of the range of the
-  differential of `f` at `x`.
-* `TauCeti.normalTube I f ε`: the normal vectors of length less than `ε`, as a subset of `M × V`.
-* `TauCeti.normalTubeOfRadius I f r`: the normal vectors shorter than a radius `r` depending on
-  their base point.
+* {forward}`TauCeti.normalSubspace` of $`I`, $`f` and $`x`: the orthogonal complement in $`V` of the
+  range of the differential of $`f` at $`x`.
+* {forward}`TauCeti.normalTube` of $`I`, $`f` and $`\varepsilon`: the normal vectors of length
+  less than $`\varepsilon`, as a subset of $`M \times V`.
+* {forward}`TauCeti.normalTubeOfRadius` of $`I`, $`f` and $`r`: the normal vectors shorter than a
+  radius $`r` depending on their base point.
 
 ## Main results
 
-* `TauCeti.exists_isOpenEmbedding_normalTube`: the tubular neighbourhood theorem for a compact
-  `C²` embedded submanifold of a Euclidean space.
-* `TauCeti.exists_isTubularNeighborhood_normalBundle`: the same statement as
-  `TauCeti.IsTubularNeighborhood` data on the total space of the normal bundle.
+* {forward}`TauCeti.exists_isOpenEmbedding_normalTube`: the tubular neighbourhood theorem for a
+  compact $`C^2` embedded submanifold of a Euclidean space.
+* {forward}`TauCeti.exists_isTubularNeighborhood_normalBundle`: the same statement as
+  {name}`TauCeti.IsTubularNeighborhood` data on the total space of the normal bundle.
 
 ## References
 
 The proof follows Lee's.
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer (2013), Theorem 6.24.
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer (1976),
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer (1976),
   Chapter 4, Theorem 6.3.
 -/
 
@@ -64,8 +69,9 @@ section Local
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The normal map is injective on the normal vectors of length less than `δ` at points of `s`,
-given a local homeomorphism `h` and a map `ρ` into its source which invert it there. -/
+/-- The normal map is injective on the normal vectors of length less than {lean}`δ` at points of
+{lean}`s`, given a local homeomorphism {lean}`h` and a map {lean}`ρ` into its source which invert it
+there. -/
 private theorem injOn_normal_of_forall_mem_source {g : E → V} {W₀ : Submodule ℝ V}
     {Q : E → V →L[ℝ] V} {h : OpenPartialHomeomorph (E × W₀) V} {ρ : E × V → E × W₀} {s : Set E}
     {δ : ℝ} (hρ₁ : ∀ p, (ρ p).1 = p.1)
@@ -81,9 +87,9 @@ private theorem injOn_normal_of_forall_mem_source {g : E → V} {W₀ : Submodul
   refine Prod.ext h1 ?_
   rw [← hQp, ← hQp', h1, hρ]
 
-/-- The normal map sends relatively open sets of normal vectors of length less than `δ` at points
-of `s` to open sets, given a local homeomorphism `h` and a map `ρ` into its source which invert it
-there. -/
+/-- The normal map sends relatively open sets of normal vectors of length less than {lean}`δ` at
+points of {lean}`s` to open sets, given a local homeomorphism {lean}`h` and a map {lean}`ρ` into its
+source which invert it there. -/
 private theorem isOpen_image_normal_of_forall_mem_source {g : E → V} {W₀ : Submodule ℝ V}
     {Q : E → V →L[ℝ] V} (hQmem : ∀ u w, Q u w ∈ (fderiv ℝ g u).rangeᗮ)
     {h : OpenPartialHomeomorph (E × W₀) V} {ρ : E × V → E × W₀} {s : Set E} {δ : ℝ}
@@ -128,8 +134,8 @@ private theorem isOpen_image_normal_of_forall_mem_source {g : E → V} {W₀ : S
 
 variable [FiniteDimensional ℝ V]
 
-/-- The compression to the normal space `(fderiv ℝ g u₀).rangeᗮ` at `u₀` of the orthogonal
-projection onto the normal space `(fderiv ℝ g u).rangeᗮ` at `u`. -/
+/-- The compression to the normal space {lean}`(fderiv ℝ g u₀).rangeᗮ` at {lean}`u₀` of the
+orthogonal projection onto the normal space {lean}`(fderiv ℝ g u).rangeᗮ` at {lean}`u`. -/
 private noncomputable def localNormalCompression (g : E → V) (u₀ u : E) :
     (fderiv ℝ g u₀).rangeᗮ →L[ℝ] (fderiv ℝ g u₀).rangeᗮ :=
   (fderiv ℝ g u₀).rangeᗮ.orthogonalProjectionOnto ∘L
@@ -137,8 +143,9 @@ private noncomputable def localNormalCompression (g : E → V) (u₀ u : E) :
 
 variable [FiniteDimensional ℝ E]
 
-/-- The compression `localNormalCompression g u₀` is continuous at `u₀`, equals the identity
-there, and so is invertible near `u₀`, where `g` is also `C²` with injective derivative. -/
+/-- The compression {lean}`localNormalCompression g u₀` is continuous at {lean}`u₀`, equals the
+identity there, and so is invertible near {lean}`u₀`, where {lean}`g` is also $`C^2` with injective
+derivative. -/
 private theorem continuousAt_and_eq_one_and_eventually_isUnit_compression {g : E → V} {u₀ : E}
     (hg : ContDiffAt ℝ 2 g u₀) (hinj : Injective (fderiv ℝ g u₀)) :
     ContinuousAt (localNormalCompression g u₀) u₀ ∧ localNormalCompression g u₀ u₀ = 1 ∧
@@ -160,8 +167,8 @@ private theorem continuousAt_and_eq_one_and_eventually_isUnit_compression {g : E
     ((Units.isOpen (R := (fderiv ℝ g u₀).rangeᗮ →L[ℝ] (fderiv ℝ g u₀).rangeᗮ)).mem_nhds hRu₀)
   exact ⟨hRc, hR₀, (hg.eventually (by simp)).and (h2.and h3)⟩
 
-/-- The normal map with fibres parametrized by the normal space at `u₀` is a local
-homeomorphism `h` near `(u₀, 0)`. -/
+/-- The normal map with fibres parametrized by the normal space at {lean}`u₀` is a local
+homeomorphism $`h` near $`(u_0, 0)`. -/
 private theorem exists_openPartialHomeomorph_normalParametrization {g : E → V} {u₀ : E}
     (hg : ContDiffAt ℝ 2 g u₀) (hinj : Injective (fderiv ℝ g u₀)) :
     ∃ h : OpenPartialHomeomorph (E × (fderiv ℝ g u₀).rangeᗮ) V,
@@ -178,10 +185,10 @@ private theorem exists_openPartialHomeomorph_normalParametrization {g : E → V}
   exact ⟨Φ.toOpenPartialHomeomorph, hsrc, fun q =>
     (congrFun hΦ q).trans (normalParametrization_apply g u₀ q)⟩
 
-/-- Near `u₀`, the normal map with fibres parametrized by the normal space at `u₀` is a local
-homeomorphism `h`, and `ρ` inverts `(u, w) ↦ (u, Q u w)`, where `Q u` is the orthogonal
-projection onto the normal space at `u`, on the normal vectors of length less than `δ` at points
-of a neighbourhood `s` of `u₀`, with values in the source of `h`. -/
+/-- Near {lean}`u₀`, the normal map with fibres parametrized by the normal space at {lean}`u₀` is a
+local homeomorphism $`h`, and $`\rho` inverts $`(u, w) \mapsto (u, Q u w)`, where $`Q(u)` is the
+orthogonal projection onto the normal space at $`u`, on the normal vectors of length less than
+$`\delta` at points of a neighbourhood $`s` of {lean}`u₀`, with values in the source of $`h`. -/
 private theorem exists_openPartialHomeomorph_normal_of_isUnit_compression {g : E → V} {u₀ : E}
     (hg : ContDiffAt ℝ 2 g u₀) (hinj : Injective (fderiv ℝ g u₀)) :
     ∃ (h : OpenPartialHomeomorph (E × (fderiv ℝ g u₀).rangeᗮ) V)
@@ -241,10 +248,10 @@ private theorem exists_openPartialHomeomorph_normal_of_isUnit_compression {g : E
   · obtain ⟨hρp, hQp⟩ := hkey p hu hv hvδ
     exact ⟨hρp, hQp, hΨρ p hQp⟩
 
-/-- **Local tubular neighbourhood theorem.** For a map `g : E → V` which is `C²` at `u₀` with
-injective derivative there, the normal map `(u, v) ↦ g u + v`, restricted to the normal vectors
-of length less than `δ` at points of a neighbourhood `s` of `u₀`, is injective and sends relatively
-open sets to open sets. -/
+/-- *Local tubular neighbourhood theorem.* For a map $`g : E \to V` which is $`C^2` at {lean}`u₀`
+with injective derivative there, the normal map $`(u, v) \mapsto g u + v`, restricted to the normal
+vectors of length less than $`\delta` at points of a neighbourhood $`s` of {lean}`u₀`, is injective
+and sends relatively open sets to open sets. -/
 private theorem exists_injOn_isOpen_image_normal {g : E → V} {u₀ : E}
     (hg : ContDiffAt ℝ 2 g u₀) (hinj : Injective (fderiv ℝ g u₀)) :
     ∃ s ∈ 𝓝 u₀, ∃ δ > 0,
@@ -269,14 +276,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The normal space of a map `f : M → V` into a real inner product space at `x`: the orthogonal
-complement in `V` of the range of the differential of `f` at `x`. It realizes the quotient normal
-space `Manifold.IsImmersion.NormalSpace` as a subspace of `V`, using the inner product. -/
+/-- The normal space of a map $`f : M \to V` into a real inner product space at {lean}`x`: the
+orthogonal complement in {lean}`V` of the range of the differential of {lean}`f` at {lean}`x`. It
+realizes the quotient normal space
+{name (scope := "TauCeti.Geometry.Manifold.Immersion.NormalSpace.Basic")}`Manifold.IsImmersion.NormalSpace`
+as a subspace of {lean}`V`, using the inner product. -/
 @[expose] noncomputable def normalSubspace (f : M → V) (x : M) : Submodule ℝ V :=
   (mfderiv I 𝓘(ℝ, V) f x : E →L[ℝ] V).rangeᗮ
 
-/-- The orthogonal complement of `(mvfderiv I f x).range` in a real inner product space `V` is
-`TauCeti.normalSubspace I f x`. -/
+/-- The orthogonal complement of {lean}`(mvfderiv I f x).range` in a real inner product space
+{lean}`V` is {lean}`TauCeti.normalSubspace I f x`. -/
 theorem orthogonal_range_mvfderiv_eq_normalSubspace (f : M → V) (x : M) :
     (mvfderiv I f x).rangeᗮ = normalSubspace I f x := by
   have hr : (mvfderiv I f x).range = (mfderiv I 𝓘(ℝ, V) f x : E →L[ℝ] V).range := by
@@ -295,11 +304,12 @@ theorem orthogonal_range_mvfderiv_eq_normalSubspace (f : M → V) (x : M) :
         rfl⟩
   rw [normalSubspace, hr]
 
-/-- The normal vectors along `f : M → V` of length less than `ε`, as a subset of `M × V`. -/
+/-- The normal vectors along $`f : M \to V` of length less than {lean}`ε`, as a subset of
+$`M \times V`. -/
 def normalTube (f : M → V) (ε : ℝ) : Set (M × V) :=
   {p | p.2 ∈ normalSubspace I f p.1 ∧ ‖p.2‖ < ε}
 
-/-- The normal vectors along `f` shorter than a radius depending on their base point. -/
+/-- The normal vectors along {lean}`f` shorter than a radius depending on their base point. -/
 def normalTubeOfRadius (f : M → V) (r : M → ℝ) : Set (M × V) :=
   {p | p.2 ∈ normalSubspace I f p.1 ∧ ‖p.2‖ < r p.1}
 
@@ -312,23 +322,23 @@ instance instCompleteSpaceNormalSubspace [CompleteSpace V] (f : M → V) (x : M)
   exact (Submodule.isClosed_orthogonal (𝕜 := ℝ) (E := V)
     (mfderiv I 𝓘(ℝ, V) f x : E →L[ℝ] V).range).completeSpace_coe
 
-/-- A vector is normal to `f` at `x` exactly when it is orthogonal to every value of the
-differential of `f` at `x`. -/
+/-- A vector is normal to {lean}`f` at {lean}`x` exactly when it is orthogonal to every value of the
+differential of {lean}`f` at {lean}`x`. -/
 @[simp]
 theorem mem_normalSubspace_iff {f : M → V} {x : M} {v : V} :
     v ∈ normalSubspace I f x ↔ ∀ u : E, ⟪v, (mfderiv I 𝓘(ℝ, V) f x : E →L[ℝ] V) u⟫_ℝ = 0 :=
   ⟨fun h u => Submodule.inner_left_of_mem_orthogonal (LinearMap.mem_range_self _ u) h,
     fun h _ ⟨u, hu⟩ => hu ▸ inner_eq_zero_symm.mp (h u)⟩
 
-/-- Membership in `TauCeti.normalSubspace I f x` in terms of `mvfderiv I f x`. -/
+/-- Membership in {lean}`TauCeti.normalSubspace I f x` in terms of {lean}`mvfderiv I f x`. -/
 theorem mem_normalSubspace_iff_mvfderiv {f : M → V} {x : M} {v : V} :
     v ∈ normalSubspace I f x ↔ ∀ u : TangentSpace I x, ⟪v, mvfderiv I f x u⟫_ℝ = 0 := by
   rw [← orthogonal_range_mvfderiv_eq_normalSubspace]
   refine ⟨fun h u => Submodule.inner_left_of_mem_orthogonal (LinearMap.mem_range_self _ u) h,
     fun h _ ⟨u, hu⟩ => hu ▸ inner_eq_zero_symm.mp (h u)⟩
 
-/-- At a point `y` of the source of a chart, the normal space of `f` is the orthogonal complement
-of the range of the derivative of the coordinate expression of `f`. -/
+/-- At a point {lean}`y` of the source of a chart, the normal space of {lean}`f` is the orthogonal
+complement of the range of the derivative of the coordinate expression of {lean}`f`. -/
 theorem normalSubspace_eq_of_mem_source [IsManifold I 1 M] {f : M → V} {x y : M}
     (hy : y ∈ (extChartAt I x).source)
     (hg : DifferentiableAt ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x y)) :
@@ -375,13 +385,13 @@ theorem isOpenEmbedding_normalTubeOfRadius_of_le {f : M → V} {r R : M → ℝ}
   simp only [mem_preimage, mem_normalTubeOfRadius, mem_ofPred_eq, Function.comp_apply]
   exact and_iff_right (mem_normalTubeOfRadius.mp p.property).1
 
-/-- The total space of the normal bundle of `f` carries the topology of a subspace of `M × V`,
-independently of its model-fibre parameter `F`. -/
+/-- The total space of the normal bundle of {lean}`f` carries the topology of a subspace of
+$`M \times V`, independently of its model-fibre parameter {lean}`F`. -/
 instance instTopologicalSpaceTotalSpaceNormalSubspace {F : Type*} (f : M → V) :
     TopologicalSpace (TotalSpace F fun x : M => normalSubspace I f x) :=
   TopologicalSpace.induced (fun p => (p.proj, (p.snd : V))) inferInstance
 
-/-- The total space of the normal bundle of `f` is embedded in `M × V`. -/
+/-- The total space of the normal bundle of {lean}`f` is embedded in $`M \times V`. -/
 theorem isEmbedding_totalSpace_normalSubspace {F : Type*} (f : M → V) :
     IsEmbedding fun p : TotalSpace F (fun x : M => normalSubspace I f x) =>
       (p.proj, (p.snd : V)) := by
@@ -399,9 +409,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- When the model space `E` is finite-dimensional, `(mvfderiv I f x).range` is finite-dimensional
-and hence complete, so `TauCeti.normalSubspace I f x` has an orthogonal projection even when the
-ambient inner product space `V` is not complete. -/
+/-- When the model space {lean}`E` is finite-dimensional, {lean}`(mvfderiv I f x).range` is
+finite-dimensional and hence complete, so {lean}`TauCeti.normalSubspace I f x` has an orthogonal
+projection even when the ambient inner product space {lean}`V` is not complete. -/
 instance instHasOrthogonalProjectionNormalSubspace (f : M → V) (x : M) :
     (normalSubspace I f x).HasOrthogonalProjection := by
   rw [← orthogonal_range_mvfderiv_eq_normalSubspace]
@@ -430,9 +440,9 @@ theorem finrank_normalSubspace {f : M → V} {x : M}
 
 variable [I.Boundaryless] [IsManifold I 2 M]
 
-/-- The local tubular neighbourhood theorem on `M`: around every point there is an open set `W`
-and a radius `δ` such that the normal map is injective, and sends relatively open sets to open
-sets, on the normal vectors of length less than `δ` at points of `W`. -/
+/-- The local tubular neighbourhood theorem on {lean}`M`: around every point there is an open set
+$`W` and a radius $`\delta` such that the normal map is injective, and sends relatively open sets to
+open sets, on the normal vectors of length less than $`\delta` at points of $`W`. -/
 theorem exists_injOn_isOpen_image_normalTube {f : M → V} (hf : ContMDiff I 𝓘(ℝ, V) 2 f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x)) (x₀ : M) :
     ∃ W : Set M, IsOpen W ∧ x₀ ∈ W ∧ ∃ δ > 0,
@@ -495,9 +505,9 @@ theorem exists_injOn_isOpen_image_normalTube {f : M → V} (hf : ContMDiff I �
 
 variable [CompactSpace M]
 
-/-- **Tubular neighbourhood theorem** for a compact `C²` embedded submanifold of a Euclidean
-space: for some `ε > 0`, the map `(x, v) ↦ f x + v` is an open embedding of the normal vectors of
-length less than `ε` into `V`. -/
+/-- *Tubular neighbourhood theorem* for a compact $`C^2` embedded submanifold of a Euclidean space:
+for some $`\varepsilon > 0`, the map $`(x, v) \mapsto f x + v` is an open embedding of the normal
+vectors of length less than $`\varepsilon` into {lean}`V`. -/
 theorem exists_isOpenEmbedding_normalTube {f : M → V} (hf : ContMDiff I 𝓘(ℝ, V) 2 f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x)) (hinj : Injective f) :
     ∃ ε > 0, IsOpenEmbedding ((normalTube I f ε).domRestrict fun p : M × V => f p.1 + p.2) := by
@@ -555,11 +565,11 @@ theorem exists_isOpenEmbedding_normalTube {f : M → V} (hf : ContMDiff I 𝓘(�
     rw [himage]
     exact isOpen_biUnion fun x _ => hopen x _ (hO₁.inter (isOpen_univ.prod Metric.isOpen_ball))
 
-/-- **Tubular neighbourhood theorem** for a compact `C²` embedded submanifold of a Euclidean
-space, as `IsTubularNeighborhood` data: for some `ε > 0`, the normal vectors of length less than
-`ε`, in the total space of the normal bundle, are mapped by `(x, v) ↦ f x + v` homeomorphically
-onto an open subset of `V`. The model-fibre parameter of `Bundle.TotalSpace` is taken to be `V`,
-which contains every fibre. -/
+/-- *Tubular neighbourhood theorem* for a compact $`C^2` embedded submanifold of a Euclidean space,
+as {name}`IsTubularNeighborhood` data: for some $`\varepsilon > 0`, the normal vectors of length
+less than $`\varepsilon`, in the total space of the normal bundle, are mapped by
+$`(x, v) \mapsto f x + v` homeomorphically onto an open subset of {lean}`V`. The model-fibre
+parameter of {name}`Bundle.TotalSpace` is taken to be {lean}`V`, which contains every fibre. -/
 theorem exists_isTubularNeighborhood_normalBundle {f : M → V} (hf : ContMDiff I 𝓘(ℝ, V) 2 f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x)) (hinj : Injective f) :
     ∃ ε > 0, IsTubularNeighborhood f

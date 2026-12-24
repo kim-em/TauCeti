@@ -9,19 +9,22 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.ZeroOne.Symbo
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Elliptic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth real Cauchy–Riemann operator as a first-order differential operator
 
-The smooth-section action of a smooth real Cauchy–Riemann operator is a differential operator
-of order at most one on the actual bundle of `(0,1)`-forms. In the geometric convention its
-principal symbol is `v ↦ (ξ ⊗ v)^{0,1}`. On a surface the symbol is bijective at every nonzero
+The smooth-section action of a smooth real Cauchy–Riemann operator is a differential operator of
+order at most one on the actual bundle of $`(0,1)`-forms. In the geometric convention its principal
+symbol is $`v \mapsto (\xi \otimes v)^{0,1}`. On a surface the symbol is bijective at every nonzero
 real covector.
 
-The total-space topology, fibre-bundle and vector-bundle structures of the `(0,1)`-range, and the
-real vector-bundle structure of `V`, are scoped instances: open
-`TauCeti.IsRealCauchyRiemannOperator` (with `open scoped`) to state results about
-`TauCeti.IsRealCauchyRiemannOperator.differentialOperator`.
+The total-space topology, fibre-bundle and vector-bundle structures of the $`(0,1)`-range, and the
+real vector-bundle structure of $`V`, are scoped instances: open
+{name}`TauCeti.IsRealCauchyRiemannOperator` (with {lit}`open scoped`) to state results about
+{forward}`TauCeti.IsRealCauchyRiemannOperator.differentialOperator`.
 -/
 
 public noncomputable section
@@ -51,18 +54,18 @@ variable [ContMDiffVectorBundle ∞ F V I]
 local notation "Z" => (Fin (finrank ℝ E / 2 * finrank ℂ F) → ℂ)
 local notation "W" => (fun x ↦ j.zeroOneFormSubmodule (V := V) x)
 
-/-- The native total-space topology of the smooth `(0,1)`-range. -/
+/-- The native total-space topology of the smooth $`(0,1)`-range. -/
 scoped instance instZeroOneTopology : TopologicalSpace (TotalSpace Z W) :=
   subbundleTopology (E →L[ℝ] F) W
 
-/-- The native smooth frame atlas of the `(0,1)`-range. -/
+/-- The native smooth frame atlas of the $`(0,1)`-range. -/
 scoped instance instZeroOneFiberBundle : FiberBundle Z W :=
   j.zeroOneFiberBundle (F := F) (V := V) ∞ le_rfl
 
 scoped instance : VectorBundle ℂ Z W := j.zeroOneVectorBundle (F := F) (V := V) ∞ le_rfl
 scoped instance : VectorBundle ℝ Z W := VectorBundle.restrictScalars ℝ ℂ Z W
 
-/-- The action on smooth sections with values in the native `(0,1)`-subbundle. -/
+/-- The action on smooth sections with values in the native $`(0,1)`-subbundle. -/
 def smoothSectionLinearMap (hD : IsRealCauchyRiemannOperator F j D)
     (hDs : ContMDiffCovariantDerivativeOn F ∞ D Set.univ) :
     Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; Z, W⟯ where
@@ -131,7 +134,7 @@ variable [T2Space M]
 
 scoped instance : FiniteDimensional ℝ F := Module.Finite.trans ℂ F
 
-/-- The geometric principal symbol is the native `(0,1)`-projection of `ξ ⊗ v`. -/
+/-- The geometric principal symbol is the native $`(0,1)`-projection of $`\xi \otimes v`. -/
 @[simp]
 theorem sectionPrincipalSymbol_differentialOperator (hD : IsRealCauchyRiemannOperator F j D)
     (hDs : ContMDiffCovariantDerivativeOn F ∞ D Set.univ) {x : M} (hx : I.IsInteriorPoint x)

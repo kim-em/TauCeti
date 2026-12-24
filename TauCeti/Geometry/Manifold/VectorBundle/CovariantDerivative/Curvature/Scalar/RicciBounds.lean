@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Analysis.InnerProductSpace.Trace.Positive
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Scalar and Ricci curvature bounds
 
@@ -48,7 +50,7 @@ theorem scalarCurvature_sq_le_finrank_mul_sum_ricciTensor_sq {ι : Type*} [Finty
     LinearMap.BilinMap.metricTrace_sq_le_finrank_mul_sum_sq (cov.ricciTensor x) b
 
 /-- Twice the sum of the squared Ricci coefficients bounds the scalar reaction
-`(2 / n) * R²`, with the usual division convention in dimension zero. -/
+$`(2 / n) \cdot R^2`, with the usual division convention in dimension zero. -/
 theorem two_div_finrank_mul_scalarCurvature_sq_le {ι : Type*} [Fintype ι] (x : M)
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     (2 / Module.finrank ℝ E) * cov.scalarCurvature x ^ 2 ≤

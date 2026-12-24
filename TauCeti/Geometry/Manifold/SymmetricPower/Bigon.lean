@@ -17,99 +17,108 @@ import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Count
 import TauCeti.Geometry.Manifold.SymmetricPower.ElementarySymmetric
 import TauCeti.Geometry.Manifold.SymmetricPower.Incidence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic disc of a bigon in a symmetric power
 
-In a Heegaard diagram, a Whitney disc whose domain is an embedded bigon `Ω` with corners `x` and
-`y`, bounded by an arc of the curve `α₀` and an arc of the curve `β₀`, moves only one point of the
-generator: its other `n` points stay at fixed intersection points `s` of the remaining curves. Its
-holomorphic representative in the symmetric power is the strip
+In a Heegaard diagram, a Whitney disc whose domain is an embedded bigon $`\Omega` with corners $`x`
+and $`y`, bounded by an arc of the curve $`\alpha_0` and an arc of the curve $`\beta_0`, moves only
+one point of the generator: its other $`n` points stay at fixed intersection points $`s` of the
+remaining curves. Its holomorphic representative in the symmetric power is the strip
 
-`v z = u z ::ₛ s`,
+$`v(z) = u(z) ::_s s`,
 
-where `u` is a conformal map of the strip `0 ≤ Im z ≤ 1` onto the bigon with the lower line on
-`α₀` and the upper line on `β₀`. This is the bigon local model of the identification, on a nice
-diagram, of the Heegaard Floer differential with the count of empty embedded bigons and rectangles
-(Sarkar–Wang, §3).
+where $`u` is a conformal map of the strip $`0 \le \operatorname{Im} z \le 1` onto the bigon with
+the lower line on $`\alpha_0` and the upper line on $`\beta_0`. This is the bigon local model of the
+identification, on a nice diagram, of the Heegaard Floer differential with the count of empty
+embedded bigons and rectangles (Sarkar–Wang, §3).
 
-The model here lives in `Sym^(n + 1) ℂ`, with `Ω ⊆ ℂ` a Jordan domain whose frontier is covered by
-two closed sets `A` and `B`, such as the curves `α₀` and `β₀`, which meet on it exactly at the
-corners. The strip map comes from
-`TauCeti.exists_continuousOn_bijOn_strip_image_setOf_im_eq_zero_eq_frontier_diff`, which puts the
-lower line on the arc of `A`; it runs from `x` to `y` or from `y` to `x`, and which of the two
-happens depends on `Ω`, `A` and `B` alone (`TauCeti.image_setOf_im_eq_zero_ne_of_tendsto`).
-Adjoining the fixed tuple `s` is holomorphic, also where the moving point meets `s`
-(`Sym.contMDiff_cons_left`), so `v` is holomorphic for the elementary-symmetric complex structure
-of the symmetric power. The strip map `u` with given ends is unique up to a real translation
-(`TauCeti.exists_eqOn_add_of_bijOn_of_notMem_image`).
+The model here lives in $`\operatorname{Sym}^{n + 1} \mathbb{C}`, with
+$`\Omega \subseteq \mathbb{C}` a Jordan domain whose frontier is covered by two closed sets $`A` and
+$`B`, such as the curves $`\alpha_0` and $`\beta_0`, which meet on it exactly at the corners. The
+strip map comes from
+{name}`TauCeti.exists_continuousOn_bijOn_strip_image_setOf_im_eq_zero_eq_frontier_diff`, which puts
+the lower line on the arc of $`A`; it runs from $`x` to $`y` or from $`y` to $`x`, and which of the
+two happens depends on $`\Omega`, $`A` and $`B` alone
+({name}`TauCeti.image_setOf_im_eq_zero_ne_of_tendsto`). Adjoining the fixed tuple $`s` is
+holomorphic, also where the moving point meets $`s` ({name}`Sym.contMDiff_cons_left`), so $`v` is
+holomorphic for the elementary-symmetric complex structure of the symmetric power. The strip map
+$`u` with given ends is unique up to a real translation
+({name}`TauCeti.exists_eqOn_add_of_bijOn_of_notMem_image`).
 
-The domain of `v` is the bigon: for every point `p` outside `s`, such as a basepoint of the
-diagram, the multiplicity `n_p(v)` with which `v` meets the basepoint divisor `V_p` on the open
-strip is `1` if `p ∈ Ω` and `0` otherwise. This is
-`TauCeti.basepointIntersectionNumber_cons_left_eq_one` and
-`TauCeti.basepointIntersectionNumber_cons_left_eq_zero` applied to the injective map `u`.
+The domain of $`v` is the bigon: for every point $`p` outside $`s`, such as a basepoint of the
+diagram, the multiplicity $`n_p(v)` with which $`v` meets the basepoint divisor $`V_p` on the open
+strip is $`1` if $`p \in \Omega` and $`0` otherwise. This is
+{name}`TauCeti.basepointIntersectionNumber_cons_left_eq_one` and
+{name}`TauCeti.basepointIntersectionNumber_cons_left_eq_zero` applied to the injective map $`u`.
 
-Conversely, the domain determines such a disc up to translation. Let `g` be continuous on the
-closed strip and holomorphic on the open strip, with limits at the two ends, and with its lower
-and upper boundary lines in sets `A` and `B`, such as the curves `α₀` and `β₀`, whose union has
-empty interior. Suppose the bigon is empty: no point of `s` lies in `Ω`. If the disc
-`t ↦ g t ::ₛ s` meets `V_p` with multiplicity `1` for `p ∈ Ω` and `0` for `p ∉ Ω`, for every
-`p ∉ s`, then `g` maps the open strip bijectively onto `Ω`. Every point of `Ω` is a value of `g`,
-as its multiplicity is not zero. Away from the finitely many exceptional values, namely the ends
-and the points of `s`, and from `A ∪ B`, a value of `g` is taken only finitely often, as the
-limits at the ends confine its preimages to a compact subset of the open strip. There `n_p`
-counts the preimages of `p` with multiplicity, so by the open mapping theorem the values of `g`
-lie in the closure of `Ω` and are taken at most once. As `Ω` is the interior of its closure, `g`
-maps into `Ω`; this and `Ω` being non-empty are all that is used of the Jordan domain `Ω` here.
-Two such maps with the same ends are therefore both strip parametrizations of `Ω`, and these
-differ by a real translation.
+Conversely, the domain determines such a disc up to translation. Let $`g` be continuous on the
+closed strip and holomorphic on the open strip, with limits at the two ends, and with its lower and
+upper boundary lines in sets $`A` and $`B`, such as the curves $`\alpha_0` and $`\beta_0`, whose
+union has empty interior. Suppose the bigon is empty: no point of $`s` lies in $`\Omega`. If the
+disc $`t \mapsto g(t) ::_s s` meets $`V_p` with multiplicity $`1` for $`p \in \Omega` and $`0` for
+$`p \notin \Omega`, for every $`p \notin s`, then $`g` maps the open strip bijectively onto
+$`\Omega`. Every point of $`\Omega` is a value of $`g`, as its multiplicity is not zero. Away from
+the finitely many exceptional values, namely the ends and the points of $`s`, and from $`A \cup B`,
+a value of $`g` is taken only finitely often, as the limits at the ends confine its preimages to a
+compact subset of the open strip. There $`n_p` counts the preimages of $`p` with multiplicity, so by
+the open mapping theorem the values of $`g` lie in the closure of $`\Omega` and are taken at most
+once. As $`\Omega` is the interior of its closure, $`g` maps into $`\Omega`; this and $`\Omega`
+being non-empty are all that is used of the Jordan domain $`\Omega` here. Two such maps with the
+same ends are therefore both strip parametrizations of $`\Omega`, and these differ by a real
+translation.
 
 A holomorphic disc with the ends and the domain of an empty bigon keeps its other coordinates at
-`s`: every holomorphic strip as below is `t ↦ g t ::ₛ s`. Let `v` be a strip in `Sym^(n + 1) ℂ`,
-holomorphic on the open strip and continuous on the closed strip, with its lower and upper boundary
-lines on `Sym.pi Tα` and `Sym.pi Tβ` for families of sets whose union has empty interior, and with
-limits `x ::ₛ s` and `y ::ₛ s` at its ends. Suppose `n_p(v) = 0` for every point
-`p` outside `s` and outside a closed set `K`, such as the closure of `Ω`, which contains `x` but no
-point of `s`. Then `v t = g t ::ₛ s` on the closed strip
-(`TauCeti.exists_eqOn_cons_of_basepointIntersectionNumber_eq_zero`). Read the points of `v t` as
-the roots of the monic polynomial `P_t = ∏_{w ∈ v t} (X - w)`, whose coefficients are holomorphic
-in `t`. For a point `q ≠ y` outside `K`, `s` and the sets `Tα i`, `Tβ i`, the function `t ↦ P_t(q)`
-does not vanish near the ends or on the boundary lines, so it has finitely many zeros on the open
-strip, each counted in `n_q(v) = 0`: it has none. Every point outside `K` and `s` is a limit of
-such points `q`, so by Hurwitz's theorem `P_t` does not vanish there either. Hence the points of
-`v t` lie in `K` or in `s`. The number of them at a point of `s`, counted with multiplicity, is
-then constant in `t` by the continuity of roots, and is read off from `x ::ₛ s` at the negative
-end.
+$`s`: every holomorphic strip as below is $`t \mapsto g(t) ::_s s`. Let $`v` be a strip in
+$`\operatorname{Sym}^{n + 1} \mathbb{C}`, holomorphic on the open strip and continuous on the closed
+strip, with its lower and upper boundary lines on {name}`Sym.pi` of Tα and {name}`Sym.pi` of Tβ for
+families of sets whose union has empty interior, and with limits {forward_lean}`x ::ₛ s` and
+{forward_lean}`y ::ₛ s` at its ends. Suppose $`n_p(v) = 0` for every point $`p` outside $`s` and
+outside a closed set $`K`, such as the closure of $`\Omega`, which contains $`x` but no point of
+$`s`. Then $`v(t) = g(t) ::_s s` on the closed strip
+({forward}`TauCeti.exists_eqOn_cons_of_basepointIntersectionNumber_eq_zero`). Read the points of
+$`v(t)` as the roots of the monic polynomial $`P_t = \prod_{w \in v t} (X - w)`, whose coefficients
+are holomorphic in $`t`. For a point $`q \ne y` outside $`K`, $`s` and the sets $`T_\alpha(i)`,
+$`T_\beta(i)`, the function $`t \mapsto P_t(q)` does not vanish near the ends or on the boundary
+lines, so it has finitely many zeros on the open strip, each counted in $`n_q(v) = 0`: it has none.
+Every point outside $`K` and $`s` is a limit of such points $`q`, so by Hurwitz's theorem $`P_t`
+does not vanish there either. Hence the points of $`v(t)` lie in $`K` or in $`s`. The number of them
+at a point of $`s`, counted with multiplicity, is then constant in $`t` by the continuity of roots,
+and is read off from {forward_lean}`x ::ₛ s` at the negative end.
 
 Uniqueness up to translation among all discs in the class of the bigon, which would combine this
 with the previous paragraph, is not derived here; nor is the surjectivity of the linearized
-operator at `v`.
+operator at $`v`.
 
 ## Main results
 
-* `TauCeti.exists_contMDiffOn_bijOn_cons_image_strip`: the bigon disc in `Sym^(n + 1) ℂ` with
-  constant coordinates `s`: it is holomorphic on the open strip, maps it bijectively onto the
-  tuples `w ::ₛ s` with `w ∈ Ω`, has its lower and upper boundary lines on the products
-  `Sym.pi Tα` and `Sym.pi Tβ` of curves through the arcs and through `s`, and runs between the
-  generators `x ::ₛ s` and `y ::ₛ s`, and meets the basepoint divisor of each point `p ∉ s` with
-  multiplicity `1` if `p ∈ Ω` and `0` otherwise.
-* `TauCeti.bijOn_of_basepointIntersectionNumber_cons_left_eq_indicator`: a holomorphic strip
-  `t ↦ g t ::ₛ s` with limits at its ends, boundary in `A` and `B`, and domain the empty bigon `Ω`
-  moves its first point bijectively over `Ω`.
-* `TauCeti.exists_eqOn_add_of_basepointIntersectionNumber_cons_left_eq_indicator`: two such
-  strips with the same ends at the corners of `Ω` differ by a real translation.
-* `TauCeti.exists_eqOn_cons_of_basepointIntersectionNumber_eq_zero`: a holomorphic strip in
-  `Sym^(n + 1) ℂ` running between `x ::ₛ s` and `y ::ₛ s`, with domain in a closed set `K`
-  containing `x` but no point of `s`, keeps its last `n` points at `s`.
+* {forward}`TauCeti.exists_contMDiffOn_bijOn_cons_image_strip`: the bigon disc in
+  $`\operatorname{Sym}^{n + 1} \mathbb{C}` with constant coordinates $`s`: it is holomorphic on the
+  open strip, maps it bijectively onto the tuples {forward_lean}`w ::ₛ s` with $`w \in \Omega`, has
+  its lower and upper boundary lines on the products {name}`Sym.pi` of Tα and {name}`Sym.pi` of Tβ
+  of curves through the arcs and through $`s`, and runs between the generators
+  {forward_lean}`x ::ₛ s` and {forward_lean}`y ::ₛ s`, and meets the basepoint divisor of each point
+  $`p \notin s` with multiplicity $`1` if $`p \in \Omega` and $`0` otherwise.
+* {forward}`TauCeti.bijOn_of_basepointIntersectionNumber_cons_left_eq_indicator`: a holomorphic
+  strip $`t \mapsto g(t) ::_s s` with limits at its ends, boundary in $`A` and $`B`, and domain the
+  empty bigon $`\Omega` moves its first point bijectively over $`\Omega`.
+* {forward}`TauCeti.exists_eqOn_add_of_basepointIntersectionNumber_cons_left_eq_indicator`: two such
+  strips with the same ends at the corners of $`\Omega` differ by a real translation.
+* {forward}`TauCeti.exists_eqOn_cons_of_basepointIntersectionNumber_eq_zero`: a holomorphic strip in
+  $`\operatorname{Sym}^{n + 1} \mathbb{C}` running between {forward_lean}`x ::ₛ s` and
+  {forward_lean}`y ::ₛ s`, with domain in a closed set $`K` containing $`x` but no point of $`s`,
+  keeps its last $`n` points at $`s`.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004), 1027–1158, §2.
-* S. Sarkar and J. Wang, *An algorithmic way to compute Heegaard Floer homologies*,
-  Ann. of Math. **171** (2010), 1213–1236, §3.
-* L. Ahlfors, *Complex Analysis*, Ch. 5 (Hurwitz's theorem).
+  three-manifolds*, Ann. of Math. *159* (2004), 1027–1158, §2.
+* S. Sarkar and J. Wang, _An algorithmic way to compute Heegaard Floer homologies_,
+  Ann. of Math. *171* (2010), 1213–1236, §3.
+* L. Ahlfors, _Complex Analysis_, Ch. 5 (Hurwitz's theorem).
 -/
 
 public section
@@ -119,24 +128,25 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- **The holomorphic disc of a bigon with constant coordinates.** Let `Ω` be a bounded domain
-of `ℂ` whose frontier is a Jordan curve, covered by closed sets `A` and `B` which meet on it
-exactly at the two points `x ≠ y` and neither of which contains it, and let `s` be an unordered
-`n`-tuple of points. Let `Tα` and `Tβ` be families of `n + 1` sets, such as the `α`- and
-`β`-curves of a Heegaard diagram, whose first members contain the arcs `frontier Ω \ B` and
-`frontier Ω \ A` and whose other members contain the points of `s`, one each. Then there is a map
-`v` from the closed strip `0 ≤ Im z ≤ 1` to `Sym^(n + 1) ℂ` which
+/-- *The holomorphic disc of a bigon with constant coordinates.* Let {lean}`Ω` be a bounded domain
+of $`\mathbb{C}` whose frontier is a Jordan curve, covered by closed sets {lean}`A` and {lean}`B`
+which meet on it exactly at the two points $`x \ne y` and neither of which contains it, and let
+{lean}`s` be an unordered {lean}`n`-tuple of points. Let {lean}`Tα` and {lean}`Tβ` be families of
+$`n + 1` sets, such as the $`\alpha`- and $`\beta`-curves of a Heegaard diagram, whose first members
+contain the arcs {lean}`frontier Ω \ B` and {lean}`frontier Ω \ A` and whose other members contain
+the points of {lean}`s`, one each. Then there is a map $`v` from the closed strip
+$`0 \le \operatorname{Im} z \le 1` to $`\operatorname{Sym}^{n + 1} \mathbb{C}` which
 
 * is holomorphic on the open strip and continuous on the closed strip;
-* maps the open strip bijectively onto the tuples `w ::ₛ s` with `w ∈ Ω`, and the closed strip
-  bijectively onto those with `w ∈ closure Ω \ {x, y}`;
-* maps the lower line onto the tuples `w ::ₛ s` with `w` in the arc `frontier Ω \ B`, which lie in
-  `Sym.pi Tα`, and the upper line onto those with `w` in the arc `frontier Ω \ A`, which lie in
-  `Sym.pi Tβ`;
-* tends to `x ::ₛ s` at the negative end and to `y ::ₛ s` at the positive end of the strip, or
-  to `y ::ₛ s` and `x ::ₛ s`;
-* has domain `Ω`: for every point `p ∉ s`, its basepoint intersection number with `V_p` on the
-  open strip is `1` if `p ∈ Ω` and `0` otherwise. -/
+* maps the open strip bijectively onto the tuples {forward_lean}`w ::ₛ s` with $`w \in \Omega`, and
+  the closed strip bijectively onto those with $`w \in \overline{\Omega} \setminus \{x, y\}`;
+* maps the lower line onto the tuples {forward_lean}`w ::ₛ s` with $`w` in the arc
+  {lean}`frontier Ω \ B`, which lie in {lean}`Sym.pi Tα`, and the upper line onto those with $`w` in
+  the arc {lean}`frontier Ω \ A`, which lie in {lean}`Sym.pi Tβ`;
+* tends to {lean}`x ::ₛ s` at the negative end and to {lean}`y ::ₛ s` at the positive end of the
+  strip, or to {lean}`y ::ₛ s` and {lean}`x ::ₛ s`;
+* has domain {lean}`Ω`: for every point $`p \notin s`, its basepoint intersection number with $`V_p`
+  on the open strip is $`1` if $`p \in \Omega` and $`0` otherwise. -/
 theorem exists_contMDiffOn_bijOn_cons_image_strip {Ω A B : Set ℂ} (hΩo : IsOpen Ω)
     (hΩc : IsConnected Ω) (hΩb : IsBounded Ω) (hΩJ : IsJordanCurve (frontier Ω)) {x y : ℂ}
     (hne : x ≠ y) (hA : IsClosed A) (hB : IsClosed B) (hAB : frontier Ω ⊆ A ∪ B)
@@ -189,8 +199,9 @@ theorem exists_contMDiffOn_bijOn_cons_image_strip {Ω A B : Set ℂ} (hΩo : IsO
 
 /-! ### Uniqueness -/
 
-/-- A strip `t ↦ g t ::ₛ s` with constant coordinates outside `Ω`, meeting `V_p` for each `p ∈ Ω`
-with multiplicity `1`, takes every point of `Ω` as a value of `g` on the open strip. -/
+/-- A strip $`t \mapsto g(t) ::_s s` with constant coordinates outside {lean}`Ω`, meeting $`V_p` for
+each $`p \in \Omega` with multiplicity $`1`, takes every point of {lean}`Ω` as a value of {lean}`g`
+on the open strip. -/
 private theorem surjOn_of_basepointIntersectionNumber_cons_left_eq_indicator {Ω : Set ℂ} {n : ℕ}
     {s : Sym ℂ n} (hsΩ : ∀ p ∈ s, p ∉ Ω) {g : ℂ → ℂ}
     (hdom : ∀ p ∉ s, basepointIntersectionNumber p (fun t => g t ::ₛ s) {z | z.im ∈ Ioo 0 1} =
@@ -202,9 +213,10 @@ private theorem surjOn_of_basepointIntersectionNumber_cons_left_eq_indicator {Ω
     indicator_of_mem hp, Pi.one_apply] at h
   exact zero_ne_one h
 
-/-- For a holomorphic strip `t ↦ g t ::ₛ s` with limits `x` and `y` at its ends and boundary lines
-in `A` and `B`, a value `q` of `g` outside `A`, `B`, `{x, y}` and `s` is taken on the open strip
-at most `n_q` times, if `g` is not constant there. -/
+/-- For a holomorphic strip $`t \mapsto g(t) ::_s s` with limits {lean}`x` and {lean}`y` at its ends
+and boundary lines in {lean}`A` and {lean}`B`, a value {lean}`q` of {lean}`g` outside {lean}`A`,
+{lean}`B`, {lean}`({x, y} : Set ℂ)` and {lean}`s` is taken on the open strip at most $`n_q` times,
+if {lean}`g` is not constant there. -/
 private theorem encard_strip_inter_preimage_le_basepointIntersectionNumber {A B : Set ℂ} {n : ℕ}
     {s : Sym ℂ n} {g : ℂ → ℂ} (hgc : ContinuousOn g {z | z.im ∈ Icc 0 1})
     (hgd : DifferentiableOn ℂ g {z | z.im ∈ Ioo 0 1}) (hgA : MapsTo g {z | z.im = 0} A)
@@ -233,10 +245,10 @@ private theorem encard_strip_inter_preimage_le_basepointIntersectionNumber {A B 
   exact encard_le_basepointIntersectionNumber (hset ▸ hfin) fun w hw _ =>
     analyticAt_symChartAt_of_mdifferentiableOn hSo hvd hw
 
-/-- For a nonconstant holomorphic strip `t ↦ g t ::ₛ s` with limits at its ends, boundary lines in
-`A` and `B` with `A ∪ B` of empty interior, and domain `Ω`, the values of `g` taken at most
-`Ω.indicator 1 q` times on the open strip are dense: they include every value off `A ∪ B`, the two
-limits and the points of `s`. -/
+/-- For a nonconstant holomorphic strip $`t \mapsto g(t) ::_s s` with limits at its ends, boundary
+lines in {lean}`A` and {lean}`B` with $`A \cup B` of empty interior, and domain {lean}`Ω`, the
+values of {lean}`g` taken at most $`\mathbf{1}_\Omega(q)` times on the open strip are dense: they
+include every value off $`A \cup B`, the two limits and the points of {lean}`s`. -/
 private theorem exists_dense_forall_encard_strip_inter_preimage_le_indicator {Ω A B : Set ℂ}
     (hAB : interior (A ∪ B) = ∅) {n : ℕ} {s : Sym ℂ n} {g : ℂ → ℂ}
     (hgc : ContinuousOn g {z | z.im ∈ Icc 0 1}) (hgd : DifferentiableOn ℂ g {z | z.im ∈ Ioo 0 1})
@@ -263,15 +275,16 @@ private theorem exists_dense_forall_encard_strip_inter_preimage_le_indicator {Ω
   exact encard_strip_inter_preimage_le_basepointIntersectionNumber hgc hgd hgA hgB hgx hgy hqA hqB
     hqx hqy hqs ht₀ hgt₀
 
-/-- **The domain of a holomorphic bigon strip determines its image.** Let `Ω` be a non-empty set
+/-- *The domain of a holomorphic bigon strip determines its image.* Let {lean}`Ω` be a non-empty set
 that is the interior of its closure, such as a bounded open set whose frontier is a Jordan curve,
-`A` and `B` sets whose union has empty interior, such as the curves `α₀` and `β₀` of a Heegaard
-diagram, and `s` an unordered tuple of points outside `Ω`. Let
-`g` be continuous on the closed strip `0 ≤ Im z ≤ 1` and holomorphic on the open strip, mapping its
-lower line into `A` and its upper line into `B`, and with limits at both ends of the strip. If the
-disc `t ↦ g t ::ₛ s` in `Sym^(n + 1) ℂ` meets the basepoint divisor `V_p` of each point `p ∉ s`
-with multiplicity `1` if `p ∈ Ω` and `0` otherwise, then `g` maps the open strip bijectively onto
-`Ω`. -/
+{lean}`A` and {lean}`B` sets whose union has empty interior, such as the curves $`\alpha_0` and
+$`\beta_0` of a Heegaard diagram, and {lean}`s` an unordered tuple of points outside {lean}`Ω`. Let
+{lean}`g` be continuous on the closed strip $`0 \le \operatorname{Im} z \le 1` and holomorphic on
+the open strip, mapping its lower line into {lean}`A` and its upper line into {lean}`B`, and with
+limits at both ends of the strip. If the disc $`t \mapsto g(t) ::_s s` in
+$`\operatorname{Sym}^{n + 1} \mathbb{C}` meets the basepoint divisor $`V_p` of each point
+$`p \notin s` with multiplicity $`1` if $`p \in \Omega` and $`0` otherwise, then {lean}`g` maps the
+open strip bijectively onto {lean}`Ω`. -/
 theorem bijOn_of_basepointIntersectionNumber_cons_left_eq_indicator {Ω A B : Set ℂ}
     (hΩ : interior (closure Ω) = Ω) (hΩne : Ω.Nonempty)
     (hAB : interior (A ∪ B) = ∅) {n : ℕ} {s : Sym ℂ n} (hsΩ : ∀ p ∈ s, p ∉ Ω) {g : ℂ → ℂ}
@@ -330,14 +343,16 @@ theorem bijOn_of_basepointIntersectionNumber_cons_left_eq_indicator {Ω A B : Se
     exact absurd ((h2.trans (hcount _ hq)).trans hle) (by norm_num)
   exact ⟨hmaps, hinj, hsurj⟩
 
-/-- **A holomorphic bigon strip is unique up to translation.** Let `Ω` be a bounded open set whose
-frontier is a Jordan curve through the distinct points `x` and `y`, `A` and `B` sets whose union
-has empty interior, and `s` an unordered tuple of points outside `Ω`. Let `g₁` and `g₂` be
-continuous on the closed strip `0 ≤ Im z ≤ 1` and holomorphic on the open strip, mapping its lower
-line into `A` and its upper line into `B`, and tending to `x` as `Re z → -∞` and to `y` as
-`Re z → ∞`. If both discs `t ↦ gᵢ t ::ₛ s` meet the basepoint divisor `V_p` of each point `p ∉ s`
-with multiplicity `1` if `p ∈ Ω` and `0` otherwise, then `g₁` and `g₂`, and with them the two
-discs, differ by a real translation on the closed strip. -/
+/-- *A holomorphic bigon strip is unique up to translation.* Let {lean}`Ω` be a bounded open set
+whose frontier is a Jordan curve through the distinct points {lean}`x` and {lean}`y`, {lean}`A` and
+{lean}`B` sets whose union has empty interior, and {lean}`s` an unordered tuple of points outside
+{lean}`Ω`. Let {lean}`g₁` and {lean}`g₂` be continuous on the closed strip
+$`0 \le \operatorname{Im} z \le 1` and holomorphic on the open strip, mapping its lower line into
+{lean}`A` and its upper line into {lean}`B`, and tending to {lean}`x` as
+$`\operatorname{Re} z \to -\infty` and to {lean}`y` as $`\operatorname{Re} z \to \infty`. If both
+discs $`t \mapsto g_i(t) ::_s s` meet the basepoint divisor $`V_p` of each point $`p \notin s` with
+multiplicity $`1` if $`p \in \Omega` and $`0` otherwise, then {lean}`g₁` and {lean}`g₂`, and with
+them the two discs, differ by a real translation on the closed strip. -/
 theorem exists_eqOn_add_of_basepointIntersectionNumber_cons_left_eq_indicator {Ω A B : Set ℂ}
     (hΩo : IsOpen Ω) (hΩb : IsBounded Ω) (hΩJ : IsJordanCurve (frontier Ω))
     (hAB : interior (A ∪ B) = ∅) {n : ℕ} {s : Sym ℂ n} (hsΩ : ∀ p ∈ s, p ∉ Ω) {x y : ℂ}
@@ -390,18 +405,19 @@ section Constant
 
 variable {n : ℕ} {v : ℂ → Sym ℂ (n + 1)}
 
-/-- The monic polynomial `∏_{a ∈ w ::ₛ s} (X - a)` does not vanish at a point `q` other than `w`
-and outside `s`. -/
+/-- The monic polynomial $`\prod_{a \in w ::_s s} (X - a)` does not vanish at a point {lean}`q`
+other than {lean}`w` and outside {lean}`s`. -/
 private theorem eval_toMonic_cons_ne_zero {s : Sym ℂ n} {q w : ℂ} (hw : q ≠ w) (hqs : q ∉ s) :
     (Sym.toMonic (w ::ₛ s) : Polynomial ℂ).eval q ≠ 0 := fun h0 =>
   (Sym.mem_cons.1 (Sym.mem_coe.1 (Sym.mem_iff_isRoot.2 h0))).elim hw hqs
 
-/-- A holomorphic strip `v` in `Sym^(n + 1) ℂ`, with boundary lines on `Sym.pi Tα` and on
-`Sym.pi Tβ` and limits `x ::ₛ s` and `y ::ₛ s` at its ends, does not pass, on the open strip,
-through a point `q` outside `{x, y}`, `s` and all the sets `Tα i` and `Tβ i` at which its basepoint
-intersection number vanishes: its intersections with `V_q` are finitely many, as the values of
-`t ↦ ∏_{w ∈ v t} (q - w)` near the ends and on the boundary lines are not zero, so each of them
-counts. -/
+/-- A holomorphic strip {lean}`v` in $`\operatorname{Sym}^{n + 1} \mathbb{C}`, with boundary lines
+on {lean}`Sym.pi Tα` and on {lean}`Sym.pi Tβ` and limits {lean}`x ::ₛ s` and {lean}`y ::ₛ s` at its
+ends, does not pass, on the open strip, through a point {lean}`q` outside {lean}`({x, y} : Set ℂ)`,
+{lean}`s` and all the sets $`T_\alpha(i)` and $`T_\beta(i)` at which its basepoint intersection
+number vanishes: its intersections with $`V_q` are finitely many, as the values of
+$`t \mapsto \prod_{w \in v t} (q - w)` near the ends and on the boundary lines are not zero, so each
+of them counts. -/
 private theorem notMem_of_basepointIntersectionNumber_eq_zero {s : Sym ℂ n}
     {Tα Tβ : Fin (n + 1) → Set ℂ} (hvc : ContinuousOn v {z | z.im ∈ Icc 0 1})
     (hvd : letI := symChartedSpace (K := ℂ) (α := ℂ) (n := n + 1)
@@ -434,11 +450,13 @@ private theorem notMem_of_basepointIntersectionNumber_eq_zero {s : Sym ℂ n}
     analyticAt_symChartAt_of_mdifferentiableOn hSo hvd hw).1 hq z hz
       (Sym.mem_basepointDivisor.2 hqz)
 
-/-- Under the hypotheses of `TauCeti.exists_eqOn_cons_of_basepointIntersectionNumber_eq_zero`,
-each tuple `v z` on the open strip consists of points of `K` and of `s`. This is Hurwitz's
-theorem: a point `p₀` of `v z₀` outside `K` and `s` is a limit of points `q` outside the sets
-`Tα i` and `Tβ i`, which `v` misses, so the functions `z ↦ ∏_{w ∈ v z} (q - w)`, which have no
-zeros, converge to one that vanishes at `z₀` without vanishing identically. -/
+/-- Under the hypotheses of
+{forward}`TauCeti.exists_eqOn_cons_of_basepointIntersectionNumber_eq_zero`, each tuple $`v(z)` on
+the open strip consists of points of {lean}`K` and of {lean}`s`. This is Hurwitz's theorem: a point
+{lean}`p₀` of {lean}`v z₀` outside {lean}`K` and {lean}`s` is a limit of points $`q` outside the
+sets $`T_\alpha(i)` and $`T_\beta(i)`, which {lean}`v` misses, so the functions
+$`z \mapsto \prod_{w \in v z} (q - w)`, which have no zeros, converge to one that vanishes at
+{lean}`z₀` without vanishing identically. -/
 private theorem mem_or_mem_of_basepointIntersectionNumber_eq_zero {K : Set ℂ} (hK : IsClosed K)
     {s : Sym ℂ n} {Tα Tβ : Fin (n + 1) → Set ℂ} (hT : interior ((⋃ i, Tα i) ∪ ⋃ i, Tβ i) = ∅)
     (hvc : ContinuousOn v {z | z.im ∈ Icc 0 1})
@@ -485,11 +503,12 @@ private theorem mem_or_mem_of_basepointIntersectionNumber_eq_zero {K : Set ℂ} 
     (eventually_nhdsWithin_of_forall hD).frequently hnc z₀ hz₀
     (Sym.mem_iff_isRoot.1 (Sym.mem_coe.2 hp₀)).eq_zero
 
-/-- If each tuple `v z` on the open strip consists of points of a closed set `K` and of `s`, with
-`s` outside `K`, and `v` tends to `x ::ₛ s` at the negative end for some `x ∈ K`, then `v z`
-contains each point `q` of `s` exactly as often as `s` does. The number of points of `v z` at `q`,
-counted with multiplicity, is locally constant in `z`, as the other points of `v z` stay in a
-closed set away from `q`, and near the negative end it is that of `x ::ₛ s`. -/
+/-- If each tuple {lean}`v z` on the open strip consists of points of a closed set {lean}`K` and of
+{lean}`s`, with {lean}`s` outside {lean}`K`, and {lean}`v` tends to {lean}`x ::ₛ s` at the negative
+end for some $`x \in K`, then {lean}`v z` contains each point {lean}`q` of {lean}`s` exactly as
+often as {lean}`s` does. The number of points of {lean}`v z` at {lean}`q`, counted with
+multiplicity, is locally constant in {lean}`z`, as the other points of {lean}`v z` stay in a closed
+set away from {lean}`q`, and near the negative end it is that of {lean}`x ::ₛ s`. -/
 private theorem count_eq_of_forall_mem_or_mem {K : Set ℂ} (hK : IsClosed K) {s : Sym ℂ n}
     (hsK : ∀ p ∈ s, p ∉ K) (hvc : ContinuousOn v {z | z.im ∈ Icc 0 1}) {x : ℂ} (hx : x ∈ K)
     (hvx : Tendsto v (comap re atBot ⊓ 𝓟 {z | z.im ∈ Icc 0 1}) (𝓝 (x ::ₛ s)))
@@ -537,9 +556,10 @@ private theorem count_eq_of_forall_mem_or_mem {K : Set ℂ} (hK : IsClosed K) {s
   rw [← hcount, ← hcount, h,
     Multiset.countP_cons_of_neg _ fun h => hsK q hq (by rwa [← mem_singleton_iff.1 h])]
 
-/-- An unordered `(n + 1)`-tuple `m` of points of `ℂ` which contains each point of the `n`-tuple
-`s` exactly as often as `s` does, and otherwise only points of a set `K`, is `w ::ₛ s` for the point
-`w = ∑ m - ∑ s`, which lies in `K`. -/
+/-- An unordered $`(n + 1)`-tuple {lean}`m` of points of $`\mathbb{C}` which contains each point of
+the {lean}`n`-tuple {lean}`s` exactly as often as {lean}`s` does, and otherwise only points of a set
+{lean}`K`, is {forward_lean}`w ::ₛ s` for the point $`w = \sum m - \sum s`, which lies in {lean}`K`.
+-/
 private theorem eq_cons_and_mem_of_count_eq {K : Set ℂ} {s : Sym ℂ n} {m : Sym ℂ (n + 1)}
     (hm : ∀ w ∈ m, w ∈ K ∨ w ∈ s)
     (hcount : ∀ q ∈ s, (m : Multiset ℂ).count q = (s : Multiset ℂ).count q) :
@@ -558,16 +578,17 @@ private theorem eq_cons_and_mem_of_count_eq {K : Set ℂ} {s : Sym ℂ n} {m : S
   rw [Sym.coe_cons, Multiset.count_cons_self] at h
   omega
 
-/-- **A holomorphic strip with domain off its constant coordinates keeps them fixed.** Let `K` be
-a closed subset of `ℂ`, such as the closure of a bigon, `s` an unordered `n`-tuple of points
-outside `K`, and `Tα` and `Tβ` families of `n + 1` sets, such as the `α`- and `β`-curves of a
-Heegaard diagram, whose union has empty interior. Let `v` be a strip in `Sym^(n + 1) ℂ`,
-continuous on the closed strip `0 ≤ Im z ≤ 1` and holomorphic on the open strip, with lower line on
-`Sym.pi Tα`, upper line on `Sym.pi Tβ`, and limits `x ::ₛ s` and `y ::ₛ s` at its ends, where
-`x ∈ K`. If `v` meets the basepoint divisor `V_p` with multiplicity `0` for each point `p`
-outside `K` and `s`, then `v` moves only one point, inside `K`, and keeps the others at `s`:
-`v t = g t ::ₛ s` on the closed strip, with `g` continuous on the closed strip and holomorphic on
-the open strip. -/
+/-- *A holomorphic strip with domain off its constant coordinates keeps them fixed.* Let {lean}`K`
+be a closed subset of $`\mathbb{C}`, such as the closure of a bigon, {lean}`s` an unordered
+{lean}`n`-tuple of points outside {lean}`K`, and {lean}`Tα` and {lean}`Tβ` families of $`n + 1`
+sets, such as the $`\alpha`- and $`\beta`-curves of a Heegaard diagram, whose union has empty
+interior. Let {lean}`v` be a strip in $`\operatorname{Sym}^{n + 1} \mathbb{C}`, continuous on the
+closed strip $`0 \le \operatorname{Im} z \le 1` and holomorphic on the open strip, with lower line
+on {lean}`Sym.pi Tα`, upper line on {lean}`Sym.pi Tβ`, and limits {lean}`x ::ₛ s` and
+{lean}`y ::ₛ s` at its ends, where $`x \in K`. If {lean}`v` meets the basepoint divisor $`V_p` with
+multiplicity $`0` for each point $`p` outside {lean}`K` and {lean}`s`, then {lean}`v` moves only one
+point, inside {lean}`K`, and keeps the others at {lean}`s`: $`v(t) = g(t) ::_s s` on the closed
+strip, with $`g` continuous on the closed strip and holomorphic on the open strip. -/
 theorem exists_eqOn_cons_of_basepointIntersectionNumber_eq_zero {K : Set ℂ} (hK : IsClosed K)
     {s : Sym ℂ n} (hsK : ∀ p ∈ s, p ∉ K) {Tα Tβ : Fin (n + 1) → Set ℂ}
     (hT : interior ((⋃ i, Tα i) ∪ ⋃ i, Tβ i) = ∅) (hvc : ContinuousOn v {z | z.im ∈ Icc 0 1})

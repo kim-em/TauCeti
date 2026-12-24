@@ -9,12 +9,15 @@ public import TauCeti.Topology.VectorBundle.Associated.Basic
 public import TauCeti.Geometry.Manifold.FiberBundle.Associated.Basic
 public import TauCeti.Topology.FiberBundle.Associated.Section
 import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth associated vector bundles
 
 The vector bundle associated to a smooth principal bundle and a smooth linear action is a
-native `ContMDiffVectorBundle`. Its topology and atlas are those of the existing associated
+native {name}`ContMDiffVectorBundle`. Its topology and atlas are those of the existing associated
 fibre bundle; no second total-space construction is used. The transition operators are the
 principal transition functions acting on the model vector space.
 
@@ -23,13 +26,13 @@ use it with the underlying real normed space; the topological associated-vector-
 construction also supplies the compatible complex-linear vector-bundle structure.
 
 The section of a vector fixed by the structure group
-(`TauCeti.AssociatedBundle.fixedPointSection`) is smooth
-(`TauCeti.AssociatedBundle.contMDiff_fixedPointSection`), whatever the regularity of the principal
-bundle: its coordinate in every preferred trivialization is constant.
+({name}`TauCeti.AssociatedBundle.fixedPointSection`) is smooth
+({forward}`TauCeti.AssociatedBundle.contMDiff_fixedPointSection`), whatever the regularity of the
+principal bundle: its coordinate in every preferred trivialization is constant.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, §10.7.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, §10.7.
 -/
 
 public section
@@ -67,9 +70,10 @@ theorem contMDiffVectorBundle [ContMDiffSMul IG 𝓘(𝕜, F) n G F]
     (n := n) e e' v).congr fun x hx ↦ e.coordChangeL_apply' e' hx v) b hb
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [SMulCommClass G 𝕜 F] in
-/-- **The section of a fixed vector is smooth.** For a vector `v` of `F` fixed by `G`, the section
-`b ↦ [p, v]` of `P ×_G F` (`TauCeti.AssociatedBundle.fixedPointSection`) is `C^n` for every `n`: in
-each preferred trivialization its coordinate is the constant `v`. -/
+/-- *The section of a fixed vector is smooth.* For a vector {lean}`v` of {lean}`F` fixed by
+{lean}`G`, the section $`b \mapsto [p, v]` of $`P \times_G F`
+({name}`TauCeti.AssociatedBundle.fixedPointSection`) is $`C^n` for every {lean}`n`: in each
+preferred trivialization its coordinate is the constant {lean}`v`. -/
 theorem contMDiff_fixedPointSection (v : MulAction.fixedPoints G F) :
     ContMDiff IB (IB.prod 𝓘(𝕜, F)) n
       fun b ↦ TotalSpace.mk' F b (fixedPointSection (P := P) v b) := by

@@ -11,38 +11,42 @@ public import Mathlib.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.SpecialFunctions.FlatShift
 import TauCeti.Geometry.Manifold.ContMDiff.Groupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-analytic pseudogroups
 
-A pseudogroup `G` on a topological space `H` (a Mathlib `StructureGroupoid H`) is
-*quasi-analytic* at a point `x` (`StructureGroupoid.IsQuasiAnalyticAt`) when every member `e`
-of `G` whose source contains `x` and that is the identity on an open subset `U` of its source
-with `x` in the closure of `U` is already the identity on a neighbourhood of `x`. Equivalently,
-if the germs of `e` at points accumulating at `x` are identity germs, so is its germ at `x`
-(`StructureGroupoid.isQuasiAnalyticAt_iff_frequently`).
+A pseudogroup $`G` on a topological space $`H` (a Mathlib {name}`StructureGroupoid` on $`H`) is
+_quasi-analytic_ at a point $`x` ({forward}`StructureGroupoid.IsQuasiAnalyticAt`) when every member
+$`e` of $`G` whose source contains $`x` and that is the identity on an open subset $`U` of its
+source with $`x` in the closure of $`U` is already the identity on a neighbourhood of $`x`.
+Equivalently, if the germs of $`e` at points accumulating at $`x` are identity germs, so is its germ
+at $`x` ({forward}`StructureGroupoid.isQuasiAnalyticAt_iff_frequently`).
 
 This is the condition of Winkelnkemper's criterion: the holonomy groupoid of a foliation is
 Hausdorff exactly when the holonomy pseudogroup of a complete transversal is quasi-analytic at
-every point. Indeed, for a member `e` that is the identity on such a `U` but not near `x`, the
-identity germs at the points of `U` converge both to the identity germ at `x` and to the germ of
-`e` at `x`, which cannot be separated.
+every point. Indeed, for a member $`e` that is the identity on such a $`U` but not near $`x`, the
+identity germs at the points of $`U` converge both to the identity germ at $`x` and to the germ of
+$`e` at $`x`, which cannot be separated.
 
 We prove that pseudogroups of analytic maps on a normed space are quasi-analytic
-(`TauCeti.isQuasiAnalyticAt_of_analyticOnNhd`), by the local identity principle
-`AnalyticAt.eventuallyEq_of_frequently_eventuallyEq`; in particular the pseudogroup
-`contDiffGroupoid ω 𝓘(𝕜, E)` of analytic local diffeomorphisms is
-(`TauCeti.isQuasiAnalyticAt_contDiffGroupoid_omega`). The pseudogroups
-`contDiffGroupoid n 𝓘(ℝ, ℝ)` of `C^n` local diffeomorphisms of the line, with `n` finite or `∞`,
-are quasi-analytic at no point (`TauCeti.not_isQuasiAnalyticAt_contDiffGroupoid`): a
-translate of the flat shift `TauCeti.flatShift` is the identity to the left of the point and
-differs from the identity on each of its neighbourhoods.
+({forward}`TauCeti.isQuasiAnalyticAt_of_analyticOnNhd`), by the local identity principle
+{name}`AnalyticAt.eventuallyEq_of_frequently_eventuallyEq`; in particular the pseudogroup
+$`\operatorname{contDiffGroupoid}(\omega, \mathcal{I}(\Bbbk, E))` of analytic local diffeomorphisms
+is ({forward}`TauCeti.isQuasiAnalyticAt_contDiffGroupoid_omega`). The pseudogroups
+$`\operatorname{contDiffGroupoid}(n, \mathcal{I}(\mathbb{R}, \mathbb{R}))` of $`C^n` local
+diffeomorphisms of the line, with $`n` finite or $`\infty`, are quasi-analytic at no point
+({forward}`TauCeti.not_isQuasiAnalyticAt_contDiffGroupoid`): a translate of the flat shift
+{name}`TauCeti.flatShift` is the identity to the left of the point and differs from the identity on
+each of its neighbourhoods.
 
 ## References
 
-* A. Connes, *A survey of foliations and operator algebras*, Proc. Sympos. Pure Math. 38,
+* A. Connes, _A survey of foliations and operator algebras_, Proc. Sympos. Pure Math. 38,
   Part 1, Amer. Math. Soc., 1982, §6.
-* Yu. A. Kordyukov, *Noncommutative geometry of foliations*, J. K-Theory 2 (2008), 219–327.
+* Yu. A. Kordyukov, _Noncommutative geometry of foliations_, J. K-Theory 2 (2008), 219–327.
 -/
 
 public section
@@ -56,9 +60,9 @@ section Topological
 
 variable {H : Type*} [TopologicalSpace H] {G G' : StructureGroupoid H} {x : H}
 
-/-- A pseudogroup `G` is quasi-analytic at `x` if each member of `G` whose source contains `x` and
-that is the identity on an open subset `U` of its source with `x` in the closure of `U` is the
-identity near `x`. -/
+/-- A pseudogroup {lean}`G` is quasi-analytic at {lean}`x` if each member of {lean}`G` whose source
+contains {lean}`x` and that is the identity on an open subset $`U` of its source with {lean}`x` in
+the closure of $`U` is the identity near {lean}`x`. -/
 def IsQuasiAnalyticAt (G : StructureGroupoid H) (x : H) : Prop :=
   ∀ e ∈ G, x ∈ e.source → ∀ U : Set H, IsOpen U → U ⊆ e.source → x ∈ closure U →
     EqOn e id U → ⇑e =ᶠ[𝓝 x] id
@@ -70,9 +74,9 @@ theorem isQuasiAnalyticAt_iff :
         EqOn e id U → ⇑e =ᶠ[𝓝 x] id :=
   Iff.rfl
 
-/-- **Quasi-analyticity in terms of germs.** A pseudogroup is quasi-analytic at `x` exactly when
-each member whose source contains `x` and whose germ is the identity germ at points arbitrarily
-close to `x` has the identity germ at `x`. -/
+/-- *Quasi-analyticity in terms of germs.* A pseudogroup is quasi-analytic at {lean}`x` exactly when
+each member whose source contains {lean}`x` and whose germ is the identity germ at points
+arbitrarily close to {lean}`x` has the identity germ at {lean}`x`. -/
 theorem isQuasiAnalyticAt_iff_frequently :
     G.IsQuasiAnalyticAt x ↔
       ∀ e ∈ G, x ∈ e.source → (∃ᶠ y in 𝓝 x, ⇑e =ᶠ[𝓝 y] id) → ⇑e =ᶠ[𝓝 x] id := by
@@ -86,7 +90,8 @@ theorem isQuasiAnalyticAt_iff_frequently :
   · exact h e he hx <| (mem_closure_iff_frequently.1 hxU).mono fun y hy ↦
       eventually_of_mem (hU.mem_nhds hy) hEq
 
-/-- A sub-pseudogroup of a pseudogroup quasi-analytic at `x` is quasi-analytic at `x`. -/
+/-- A sub-pseudogroup of a pseudogroup quasi-analytic at {lean}`x` is quasi-analytic at {lean}`x`.
+-/
 theorem IsQuasiAnalyticAt.mono (h : G.IsQuasiAnalyticAt x) (hle : G' ≤ G) :
     G'.IsQuasiAnalyticAt x :=
   fun e he ↦ h e (le_iff.1 hle e he)
@@ -102,9 +107,10 @@ section Analytic
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E]
 
-/-- **Analytic pseudogroups are quasi-analytic.** A pseudogroup on a normed space whose members
-are analytic on their sources is quasi-analytic at every point: a member that is the identity near
-points arbitrarily close to `x` is the identity near `x`, by the local identity principle. -/
+/-- *Analytic pseudogroups are quasi-analytic.* A pseudogroup on a normed space whose members are
+analytic on their sources is quasi-analytic at every point: a member that is the identity near
+points arbitrarily close to {lean}`x` is the identity near {lean}`x`, by the local identity
+principle. -/
 theorem isQuasiAnalyticAt_of_analyticOnNhd {G : StructureGroupoid E}
     (hG : ∀ e ∈ G, AnalyticOnNhd 𝕜 e e.source) (x : E) : G.IsQuasiAnalyticAt x :=
   StructureGroupoid.isQuasiAnalyticAt_iff_frequently.2 fun e he hx ↦
@@ -121,7 +127,7 @@ end Analytic
 
 section Smooth
 
-/-- The flat shift conjugated by the translation by `x`: the identity on `(-∞, x]`. -/
+/-- The flat shift conjugated by the translation by {lean}`x`: the identity on $`(-\infty, x]`. -/
 private noncomputable def translatedFlatShift (x : ℝ) : OpenPartialHomeomorph ℝ ℝ :=
   ((Homeomorph.addRight (-x)).trans
     (flatShiftHomeomorph.trans (Homeomorph.addRight x))).toOpenPartialHomeomorph
@@ -139,9 +145,10 @@ private theorem translatedFlatShift_mem {n : ℕ∞} (x : ℝ) :
   refine mem_contDiffGroupoid_iff_contDiffOn.2 ?_
   simpa [translatedFlatShift, Homeomorph.addRight_symm] using ⟨h₁.contDiffOn, h₂.contDiffOn⟩
 
-/-- **The smooth pseudogroup of the line is not quasi-analytic.** For `n` finite or `∞`, the
-pseudogroup of `C^n` local diffeomorphisms of `ℝ` is quasi-analytic at no point: the flat shift
-translated to `x` is the identity on `(-∞, x)` but not on any neighbourhood of `x`. -/
+/-- *The smooth pseudogroup of the line is not quasi-analytic.* For {lean}`n` finite or $`\infty`,
+the pseudogroup of $`C^n` local diffeomorphisms of $`\mathbb{R}` is quasi-analytic at no point: the
+flat shift translated to {lean}`x` is the identity on $`(-\infty, x)` but not on any neighbourhood
+of {lean}`x`. -/
 theorem not_isQuasiAnalyticAt_contDiffGroupoid {n : ℕ∞} (x : ℝ) :
     ¬ (contDiffGroupoid n 𝓘(ℝ, ℝ)).IsQuasiAnalyticAt x := by
   intro h

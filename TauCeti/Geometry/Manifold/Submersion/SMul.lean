@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth actions descended through an equivariant surjective submersion
 
-Let `f : M → N` be a surjective `C^n` submersion from a manifold whose model has no boundary, and
-let a type `Γ` act on `M` and on `N` so that `f` is equivariant. If every `γ : Γ` acts on `M` by a
-`C^m` map, `m ≤ n`, then it also acts on `N` by a `C^m` map
-(`Manifold.IsSubmersion.contMDiffConstSMul`, with the additive version
-`Manifold.IsSubmersion.contMDiffConstVAdd`): `γ • ·` on `N` composed with `f` is `f` composed
-with `γ • ·` on `M`, and smoothness descends along `f`
-(`Manifold.IsSubmersion.contMDiff_comp_iff`). This applies to an action commuting with a group
+Let $`f : M \to N` be a surjective $`C^n` submersion from a manifold whose model has no boundary,
+and let a type $`\Gamma` act on $`M` and on $`N` so that $`f` is equivariant. If every
+$`\gamma : \Gamma` acts on $`M` by a $`C^m` map, $`m \le n`, then it also acts on $`N` by a $`C^m`
+map ({forward}`Manifold.IsSubmersion.contMDiffConstSMul`, with the additive version
+{forward}`Manifold.IsSubmersion.contMDiffConstVAdd`): $`\gamma \cdot \cdot` on $`N` composed with
+$`f` is $`f` composed with $`\gamma \cdot \cdot` on $`M`, and smoothness descends along $`f`
+({name}`Manifold.IsSubmersion.contMDiff_comp_iff`). This applies to an action commuting with a group
 whose orbit space is a quotient manifold, for which the quotient map is such a submersion.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 4.29
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 4.29
   (characteristic property of surjective smooth submersions).
 -/
 
@@ -40,13 +43,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {J : ModelWithCorners 𝕜 E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   {n m : ℕ∞ω} {f : M → N} {Γ : Type*} [SMul Γ M] [SMul Γ N]
 
-/-- **Smooth actions descend along equivariant surjective submersions.** If `f : M → N` is a
-surjective `C^n` submersion with boundaryless source, `m ≤ n`, and `f (γ • x) = γ • f x` for all
-`γ` and `x`, then `Γ` acts on `N` by `C^m` maps as soon as it acts on `M` by `C^m` maps. -/
-@[to_additive /-- **Smooth additive actions descend along equivariant surjective submersions.**
-If `f : M → N` is a surjective `C^n` submersion with boundaryless source, `m ≤ n`, and
-`f (γ +ᵥ x) = γ +ᵥ f x` for all `γ` and `x`, then `Γ` acts additively on `N` by `C^m` maps as soon
-as it acts additively on `M` by `C^m` maps. -/]
+/-- *Smooth actions descend along equivariant surjective submersions.* If $`f : M \to N` is a
+surjective $`C^n` submersion with boundaryless source, $`m \le n`, and
+$`f (\gamma \cdot x) = \gamma \cdot f x` for all $`\gamma` and $`x`, then {lean}`Γ` acts on
+{lean}`N` by $`C^m` maps as soon as it acts on {lean}`M` by $`C^m` maps. -/
+@[to_additive /-- *Smooth additive actions descend along equivariant surjective submersions.* If
+$`f : M \to N` is a surjective $`C^n` submersion with boundaryless source, $`m \le n`, and
+{lean}`∀ (γ : Γ) (x : M), f (γ +ᵥ x) = γ +ᵥ f x` for all $`\gamma` and $`x`, then {lean}`Γ` acts
+additively on {lean}`N` by $`C^m` maps as soon as it acts additively on {lean}`M` by $`C^m` maps.
+-/]
 theorem IsSubmersion.contMDiffConstSMul [I.Boundaryless] [ContMDiffConstSMul I m Γ M]
     (h : IsSubmersion I J n f) (hsurj : Surjective f) (hm : m ≤ n)
     (hf : ∀ (γ : Γ) (x : M), f (γ • x) = γ • f x) : ContMDiffConstSMul J m Γ N := by

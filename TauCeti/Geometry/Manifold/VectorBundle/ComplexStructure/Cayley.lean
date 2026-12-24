@@ -9,51 +9,57 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Endomorphism
 public import TauCeti.Topology.VectorBundle.Complex.Cayley
 import TauCeti.Geometry.Symplectic.Cayley.Bundle.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of Cayley paths of complex structures on symplectic vector bundles
 
-For a field `σ` of symplectic forms on the fibres of a real vector bundle `V → B` of finite rank,
-a complex structure `J₀` compatible with `σ` and a complex structure `J₁` tamed by `σ`, the Cayley
-path `J_t = TauCeti.Bundle.ContinuousComplexStructure.cayleyPath h₀ h₁ t` of
-`TauCeti.Topology.VectorBundle.Complex.Cayley` joins `J₀` to `J₁` through tame structures. This
-file shows that over a manifold `B`, for `C^n` structures `J₀` and `J₁`, the path is jointly `C^n`
-in the time and the base point, and that it is a continuous path in the space of `C^n` sections
-of the endomorphism bundle `End(V)`, jointly in the time and in the two endpoints.
+For a field $`\sigma` of symplectic forms on the fibres of a real vector bundle $`V \to B` of finite
+rank, a complex structure $`J_0` compatible with $`\sigma` and a complex structure $`J_1` tamed by
+$`\sigma`, the Cayley path $`J_t = \operatorname{cayleyPath}(h_0, h_1, t)` (see
+{name}`TauCeti.Bundle.ContinuousComplexStructure.cayleyPath`) of
+{module}`TauCeti.Topology.VectorBundle.Complex.Cayley` joins $`J_0` to $`J_1` through tame
+structures. This file shows that over a manifold $`B`, for $`C^n` structures $`J_0` and $`J_1`, the
+path is jointly $`C^n` in the time and the base point, and that it is a continuous path in the space
+of $`C^n` sections of the endomorphism bundle $`\operatorname{End}(V)`, jointly in the time and in
+the two endpoints.
 
-At `b`, the value of `J_t` is the rational expression `TauCeti.cayleyPathFormula` in `J₀ b` and
-`J₁ b`, whose two denominators are invertible because `J₀ b` is compatible and `J₁ b` is tame.
-This expression is `C^n` as a section of the endomorphism bundle along any `C^n` base map wherever
-its two denominators are invertible (`ContMDiffAt.cayleyPathFormula_hom_bundle`, in
-`TauCeti.Geometry.Symplectic.Cayley.Bundle.Smooth`), which gives the regularity of the path.
+At $`b`, the value of $`J_t` is the rational expression {name}`TauCeti.cayleyPathFormula` in
+$`J_0 b` and $`J_1 b`, whose two denominators are invertible because $`J_0 b` is compatible and
+$`J_1 b` is tame. This expression is $`C^n` as a section of the endomorphism bundle along any $`C^n`
+base map wherever its two denominators are invertible
+({name}`ContMDiffAt.cayleyPathFormula_hom_bundle`, in
+{module}`TauCeti.Geometry.Symplectic.Cayley.Bundle.Smooth`), which gives the regularity of the path.
 
-The space of `C^n` sections of `End(V)` carries the compact derivative topology
-`ContMDiffSection.frameTopology`, the topology of uniform convergence of the derivatives of order
-at most `n` on compact sets, for every `n` including `∞`. The Cayley path expression is smooth in
-the time and the two endpoints where its denominators are invertible, and it commutes with
-conjugation by linear isomorphisms, so it is a Nemytskii operator on sections
-(`ContMDiffSection.continuous_frameTopology_of_apply_eq_hom_param`). Hence for continuous families
-`K₀ p` and `K₁ p` of `C^n` endpoints and a continuous time `τ p`, the `C^n` sections
-`J_(τ p)` from `K₀ p` to `K₁ p` depend continuously on `p` in this topology
-(`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family_frameTopology`). In
-particular `t ↦ J_t` is a continuous path of `C^n` sections, on each compact set uniformly in
-every derivative of order at most `n`
-(`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_frameTopology`). The base `B`
-need not be compact.
+The space of $`C^n` sections of $`\operatorname{End}(V)` carries the compact derivative topology
+{name}`ContMDiffSection.frameTopology`, the topology of uniform convergence of the derivatives of
+order at most $`n` on compact sets, for every $`n` including $`\infty`. The Cayley path expression
+is smooth in the time and the two endpoints where its denominators are invertible, and it commutes
+with conjugation by linear isomorphisms, so it is a Nemytskii operator on sections
+({name}`ContMDiffSection.continuous_frameTopology_of_apply_eq_hom_param`). Hence for continuous
+families $`K_0 p` and $`K_1 p` of $`C^n` endpoints and a continuous time $`\tau p`, the $`C^n`
+sections $`J_{\tau p}` from $`K_0 p` to $`K_1 p` depend continuously on $`p` in this topology
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family_frameTopology`).
+In particular $`t \mapsto J_t` is a continuous path of $`C^n` sections, on each compact set
+uniformly in every derivative of order at most $`n`
+({forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_frameTopology`). The base
+$`B` need not be compact.
 
 ## Main results
 
-* `TauCeti.Bundle.ContinuousComplexStructure.contMDiff_cayleyPath`,
-  `TauCeti.Bundle.ContinuousComplexStructure.contMDiff_cayleyPath_family`: joint `C^n`
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.contMDiff_cayleyPath`,
+  {forward}`TauCeti.Bundle.ContinuousComplexStructure.contMDiff_cayleyPath_family`: joint $`C^n`
   regularity in the time and the base point.
-* `TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_frameTopology`,
-  `TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family_frameTopology`:
-  continuity of the Cayley paths in the compact derivative topology of `C^n` sections, jointly in
+* {forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_frameTopology`,
+  {forward}`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family_frameTopology`:
+  continuity of the Cayley paths in the compact derivative topology of $`C^n` sections, jointly in
   the time and the endpoints.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.6 (contractibility of the spaces of compatible and tame
   complex structures on a symplectic vector bundle).
 -/
@@ -81,11 +87,13 @@ variable {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topologic
   {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
   {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P] {n : ℕ∞}
 
-/-- **Smooth families of Cayley paths.** For families `K₀ p` of complex structures compatible with
-`σ` and `K₁ p` of complex structures tamed by `σ`, depending `C^n` on a parameter `p` in a
-manifold `P` in the sense that `(p, b) ↦ K₀ p b` and `(p, b) ↦ K₁ p b` are `C^n` sections of the
-endomorphism bundle along the projection `P × B → B`, and a `C^n` time `τ p`, the Cayley paths
-`(p, b) ↦ cayleyPath (K₀ p) (K₁ p) (τ p) b` form a `C^n` section along the same projection. -/
+/-- *Smooth families of Cayley paths.* For families $`K_0 p` of complex structures compatible with
+{lean}`σ` and $`K_1 p` of complex structures tamed by {lean}`σ`, depending $`C^n` on a parameter
+$`p` in a manifold {lean}`P` in the sense that $`(p, b) \mapsto K_0 p b` and
+$`(p, b) \mapsto K_1 p b` are $`C^n` sections of the endomorphism bundle along the projection
+$`P \times B \to B`, and a $`C^n` time $`\tau p`, the Cayley paths
+$`(p, b) \mapsto \operatorname{cayleyPath}(K_0(p), K_1(p), \tau(p), b)` form a $`C^n` section along
+the same projection. -/
 theorem contMDiff_cayleyPath_family {K₀ K₁ : P → ContinuousComplexStructure F V}
     (hc₀ : ∀ p b, (σ b).Compatible ((K₀ p).almostComplexStructureAt b))
     (hc₁ : ∀ p b, (σ b).Tames ((K₁ p).almostComplexStructureAt b))
@@ -107,8 +115,9 @@ theorem contMDiff_cayleyPath_family {K₀ K₁ : P → ContinuousComplexStructur
     (isUnit_one_sub_smul_cayleyFormula (hc₀ q₀.1 q₀.2) (hc₁ q₀.1 q₀.2)
       (smoothTransition.abs_le_one (τ q₀.1)))
 
-/-- **The Cayley path is jointly smooth.** For `C^n` structures `J₀` and `J₁`, `(t, b) ↦ J_t b` is
-a `C^n` section of the endomorphism bundle of `V` along the projection `ℝ × B → B`. -/
+/-- *The Cayley path is jointly smooth.* For $`C^n` structures {lean}`J₀` and {lean}`J₁`,
+$`(t, b) \mapsto J_t b` is a $`C^n` section of the endomorphism bundle of {lean}`V` along the
+projection $`\mathbb{R} \times B \to B`. -/
 theorem contMDiff_cayleyPath
     (hJ₀ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) b (J₀ b)))
@@ -121,8 +130,8 @@ theorem contMDiff_cayleyPath
   contMDiff_cayleyPath_family (K₀ := fun _ : ℝ ↦ J₀) (K₁ := fun _ : ℝ ↦ J₁) (fun _ ↦ h₀)
     (fun _ ↦ h₁) (hJ₀.comp contMDiff_snd) (hJ₁.comp contMDiff_snd) contMDiff_id
 
-/-- For `C^n` structures `J₀` and `J₁`, the Cayley path at each time is a `C^n` section of the
-endomorphism bundle of `V`. -/
+/-- For $`C^n` structures {lean}`J₀` and {lean}`J₁`, the Cayley path at each time is a $`C^n`
+section of the endomorphism bundle of {lean}`V`. -/
 theorem contMDiff_cayleyPath_apply
     (hJ₀ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun b ↦ V b →L[ℝ] V b) b (J₀ b)))
@@ -144,12 +153,13 @@ variable [IsManifold IB ∞ B] [LocallyCompactSpace EB] [ContMDiffVectorBundle �
   [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → TopologicalSpace.Opens B) (hU : ∀ i, (U i : Set B) ⊆ (e i).baseSet)
 
-/-- **Cayley paths depend continuously on the time and the endpoints in the `C^n` topology.** For
-families `K₀ p` of complex structures compatible with `σ` and `K₁ p` of complex structures tamed by
-`σ`, whose `C^n` sections `S₀ p` and `S₁ p` of the endomorphism bundle depend continuously on `p`
-for the compact derivative topology of a covering frame system, and a continuous time `τ p`, the
-`C^n` sections `S p` given by the Cayley paths `cayleyPath (K₀ p) (K₁ p) (τ p)` depend
-continuously on `p`, for every order `n` including `∞`. -/
+/-- *Cayley paths depend continuously on the time and the endpoints in the $`C^n` topology.* For
+families $`K_0 p` of complex structures compatible with {lean}`σ` and $`K_1 p` of complex structures
+tamed by {lean}`σ`, whose $`C^n` sections $`S_0 p` and $`S_1 p` of the endomorphism bundle depend
+continuously on $`p` for the compact derivative topology of a covering frame system, and a
+continuous time $`\tau p`, the $`C^n` sections $`S(p)` given by the Cayley paths
+$`\operatorname{cayleyPath}(K_0(p), K_1(p), \tau(p))` depend continuously on $`p`, for every order
+{lean}`n` including $`\infty`. -/
 theorem continuous_cayleyPath_family_frameTopology (hcover : ∀ b, ∃ i, b ∈ U i)
     {X : Type*} [TopologicalSpace X] {K₀ K₁ : X → ContinuousComplexStructure F V}
     (hc₀ : ∀ p b, (σ b).Compatible ((K₀ p).almostComplexStructureAt b))
@@ -186,11 +196,11 @@ theorem continuous_cayleyPath_family_frameTopology (hcover : ∀ b, ∃ i, b ∈
           (smoothTransition.abs_le_one (τ p)))⟩
   · rw [hS p b, hS₀ p b, hS₁ p b, cayleyPath_apply, map_cayleyPathFormula, Function.comp_apply]
 
-/-- **The Cayley path is a continuous path of `C^n` sections.** For a complex structure `J₀`
-compatible with `σ` and a complex structure `J₁` tamed by `σ`, given by `C^n` sections of the
-endomorphism bundle, the `C^n` sections `S t` given by the Cayley path `cayleyPath h₀ h₁ t` depend
-continuously on the time `t` for the compact derivative topology of a covering frame system, for
-every order `n` including `∞`. -/
+/-- *The Cayley path is a continuous path of $`C^n` sections.* For a complex structure {lean}`J₀`
+compatible with {lean}`σ` and a complex structure {lean}`J₁` tamed by {lean}`σ`, given by $`C^n`
+sections of the endomorphism bundle, the $`C^n` sections $`S(t)` given by the Cayley path
+$`\operatorname{cayleyPath}(h_0, h_1, t)` depend continuously on the time $`t` for the compact
+derivative topology of a covering frame system, for every order {lean}`n` including $`\infty`. -/
 theorem continuous_cayleyPath_frameTopology (hcover : ∀ b, ∃ i, b ∈ U i)
     {S₀ S₁ : ContMDiffSection IB (F →L[ℝ] F) n (fun b ↦ V b →L[ℝ] V b)}
     (hS₀ : ∀ b, S₀ b = J₀ b) (hS₁ : ∀ b, S₁ b = J₁ b)

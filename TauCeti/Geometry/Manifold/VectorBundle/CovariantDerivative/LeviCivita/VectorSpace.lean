@@ -17,57 +17,62 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Coordinate.Mod
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi-Civita connection in global linear coordinates
 
-A finite-dimensional real normed space `F` is a manifold with a single chart, and its tangent
-space at every point is `F`. A Riemannian metric on `F` is then a field
-`g : F → F →L[ℝ] F →L[ℝ] ℝ` of inner products, as for the left-invariant metrics of the model
-geometries Nil, Sol and `SL₂ℝ~` on `ℝ³`. This file computes the Levi-Civita connection of such
-a metric from the derivative of `g`, by the Christoffel formula of the first kind:
+A finite-dimensional real normed space $`F` is a manifold with a single chart, and its tangent space
+at every point is $`F`. A Riemannian metric on $`F` is then a field `g : F → F →L[ℝ] F →L[ℝ] ℝ` of
+inner products, as for the left-invariant metrics of the model geometries Nil, Sol and `SL₂ℝ~` on
+$`\mathbb{R}^3`. This file computes the Levi-Civita connection of such a metric from the derivative
+of $`g`, by the Christoffel formula of the first kind:
 
 `2 g(∇_u V, w) = 2 g(DV(u), w) + (Dg(u))(V, w) + (Dg(V))(w, u) - (Dg(w))(u, V)`.
 
-The derivative `Dg(u)` of the metric differentiates its coefficients only, with the two
-arguments held fixed. For a constant field `V` the first term vanishes, so the remaining terms
-are the Christoffel symbols of the first kind of `g`. A candidate vector satisfying the
-right-hand side is then the value of the connection. Together with
-`TauCeti.Manifold.christoffelMap_model_space`, which reads the Christoffel map on the model space
-as the value of the connection on constant fields, these turn an explicit metric on `F` into its
-Christoffel map, which is the input of the coordinate curvature formula of
-`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Coordinates`.
+The derivative `Dg(u)` of the metric differentiates its coefficients only, with the two arguments
+held fixed. For a constant field $`V` the first term vanishes, so the remaining terms are the
+Christoffel symbols of the first kind of $`g`. A candidate vector satisfying the right-hand side is
+then the value of the connection. Together with {name}`TauCeti.Manifold.christoffelMap_model_space`,
+which reads the Christoffel map on the model space as the value of the connection on constant
+fields, these turn an explicit metric on $`F` into its Christoffel map, which is the input of the
+coordinate curvature formula of
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Coordinates`.
 
 ## Main results
 
-* `TauCeti.Manifold.two_mul_leviCivitaConnection_model_space`: the Christoffel formula of the
-  first kind for the Levi-Civita connection of a differentiable metric on `F`.
-* `TauCeti.Manifold.leviCivitaConnection_model_space_eq_fderiv_add`: the Levi-Civita connection
-  is the flat derivative plus any vector solving the Christoffel formula of the first kind.
-* `TauCeti.Manifold.leviCivitaConnection_model_space_eq_fderiv_add_christoffelSecondKind`: the
-  Levi-Civita connection is the flat derivative plus the Christoffel symbols of the second kind
+* {forward}`TauCeti.Manifold.two_mul_leviCivitaConnection_model_space`: the Christoffel formula of
+  the first kind for the Levi-Civita connection of a differentiable metric on $`F`.
+* {forward}`TauCeti.Manifold.leviCivitaConnection_model_space_eq_fderiv_add`: the Levi-Civita
+  connection is the flat derivative plus any vector solving the Christoffel formula of the first
+  kind.
+* {forward}`TauCeti.Manifold.leviCivitaConnection_model_space_eq_fderiv_add_christoffelSecondKind`:
+  the Levi-Civita connection is the flat derivative plus the Christoffel symbols of the second kind
   of the metric, as constructed for any nondegenerate metric in
-  `TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Christoffel.Basic`.
-* `TauCeti.Manifold.leviCivitaConnection_eq_fderiv_model_space`: for the standard metric, the
-  Levi-Civita connection is the ordinary Fréchet derivative.
-* `TauCeti.Manifold.christoffelMap_leviCivita_model_space`: the Christoffel map of the standard
-  Riemannian metric vanishes.
-* `TauCeti.Manifold.alongCurveWithin_leviCivitaConnection_model_space` and
-  `TauCeti.Manifold.alongCurve_leviCivitaConnection_model_space`: the covariant derivative of a
-  field along a curve is its ordinary derivative, within a parameter set or unrestricted.
-* `TauCeti.Manifold.alongCurveWithin_add_smul_model_space` and
-  `TauCeti.Manifold.alongCurve_add_smul_model_space`: the covariant derivative of an affine field.
-* `TauCeti.Manifold.sectionCoord_model_space`: a field along a map into `F` is its own coordinate
-  reading in every tangent trivialization of `F`.
-* `TauCeti.Manifold.alongMap_leviCivitaConnection_model_space`: the covariant derivative of a
-  field along a map into `F` is its ordinary derivative.
+  {module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Christoffel.Basic`.
+* {forward}`TauCeti.Manifold.leviCivitaConnection_eq_fderiv_model_space`: for the standard metric,
+  the Levi-Civita connection is the ordinary Fréchet derivative.
+* {forward}`TauCeti.Manifold.christoffelMap_leviCivita_model_space`: the Christoffel map of the
+  standard Riemannian metric vanishes.
+* {forward}`TauCeti.Manifold.alongCurveWithin_leviCivitaConnection_model_space` and
+  {forward}`TauCeti.Manifold.alongCurve_leviCivitaConnection_model_space`: the covariant derivative
+  of a field along a curve is its ordinary derivative, within a parameter set or unrestricted.
+* {forward}`TauCeti.Manifold.alongCurveWithin_add_smul_model_space` and
+  {forward}`TauCeti.Manifold.alongCurve_add_smul_model_space`: the covariant derivative of an affine
+  field.
+* {forward}`TauCeti.Manifold.sectionCoord_model_space`: a field along a map into $`F` is its own
+  coordinate reading in every tangent trivialization of $`F`.
+* {forward}`TauCeti.Manifold.alongMap_leviCivitaConnection_model_space`: the covariant derivative of
+  a field along a map into $`F` is its ordinary derivative.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 5: Theorem 5.10 (the Koszul formula) and the Christoffel symbols of a metric in
   coordinates.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser (1992), Chapter 2, §3.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser (1992), Chapter 2, §3.
 -/
 
 public section
@@ -90,11 +95,11 @@ variable [FiniteDimensional ℝ F]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, F) 1 F (fun x : F ↦ TangentSpace 𝓘(ℝ, F) x)]
   {g : F → F →L[ℝ] F →L[ℝ] ℝ} {x : F} {V : Π y : F, TangentSpace 𝓘(ℝ, F) y}
 
-/-- **The Christoffel formula of the first kind.** If the Riemannian metric of the model space
-`F` is the field of bilinear forms `g`, then the Levi-Civita derivative of
-a vector field `V` differentiable at `x` satisfies
+/-- *The Christoffel formula of the first kind.* If the Riemannian metric of the model space
+{lean}`F` is the field of bilinear forms {lean}`g`, then the Levi-Civita derivative of
+a vector field {lean}`V` differentiable at {lean}`x` satisfies
 `2 g(∇_u V, w) = 2 g(DV(u), w) + (Dg(u))(V, w) + (Dg(V))(w, u) - (Dg(w))(u, V)`.
-Tangent vectors are read in the model space through `tangentSpaceCastModel`. -/
+Tangent vectors are read in the model space through {name}`tangentSpaceCastModel`. -/
 theorem two_mul_leviCivitaConnection_model_space
     (hg : ∀ y (v w : TangentSpace 𝓘(ℝ, F) y), inner ℝ v w =
       g y (tangentSpaceCastModel 𝓘(ℝ, F) y v) (tangentSpaceCastModel 𝓘(ℝ, F) y w))
@@ -155,10 +160,10 @@ theorem two_mul_leviCivitaConnection_model_space
   rw [h, hcomm u]
   ring
 
-/-- The Levi-Civita derivative `∇_u V` of a vector field `V` on the model space `F`, for a metric
-given by the field of bilinear forms `g`, is the flat derivative `DV(u)` plus any vector `γ`
-solving the Christoffel formula of the first kind
-`2 g(γ, w) = (Dg(u))(V, w) + (Dg(V))(w, u) - (Dg(w))(u, V)` for all `w`. -/
+/-- The Levi-Civita derivative `∇_u V` of a vector field {lean}`V` on the model space {lean}`F`, for
+a metric given by the field of bilinear forms {lean}`g`, is the flat derivative `DV(u)` plus any
+vector {lean}`γ` solving the Christoffel formula of the first kind
+`2 g(γ, w) = (Dg(u))(V, w) + (Dg(V))(w, u) - (Dg(w))(u, V)` for all $`w`. -/
 theorem leviCivitaConnection_model_space_eq_fderiv_add
     (hg : ∀ y (v w : TangentSpace 𝓘(ℝ, F) y), inner ℝ v w =
       g y (tangentSpaceCastModel 𝓘(ℝ, F) y v) (tangentSpaceCastModel 𝓘(ℝ, F) y w))
@@ -182,11 +187,11 @@ theorem leviCivitaConnection_model_space_eq_fderiv_add
   simp only [map_sub, map_add, sub_apply, add_apply]
   linarith
 
-/-- The Levi-Civita derivative `∇_u V` of a vector field `V` on the model space `F`, for a metric
-given by the field of bilinear forms `g`, is the flat derivative `DV(u)` plus the Christoffel
-symbols of the second kind of `g`: `∇_u V = DV(u) + Γ(u, V)`. Thus the Christoffel symbols of a
-general nondegenerate metric specialize, for a positive-definite one, to those of Mathlib's
-Levi-Civita connection. -/
+/-- The Levi-Civita derivative `∇_u V` of a vector field {lean}`V` on the model space {lean}`F`, for
+a metric given by the field of bilinear forms {lean}`g`, is the flat derivative `DV(u)` plus the
+Christoffel symbols of the second kind of {lean}`g`: `∇_u V = DV(u) + Γ(u, V)`. Thus the Christoffel
+symbols of a general nondegenerate metric specialize, for a positive-definite one, to those of
+Mathlib's Levi-Civita connection. -/
 theorem leviCivitaConnection_model_space_eq_fderiv_add_christoffelSecondKind
     (hg : ∀ y (v w : TangentSpace 𝓘(ℝ, F) y), inner ℝ v w =
       g y (tangentSpaceCastModel 𝓘(ℝ, F) y v) (tangentSpaceCastModel 𝓘(ℝ, F) y w))
@@ -235,8 +240,8 @@ end Christoffel
 
 section SectionCoord
 
-/-- For a map into the model space `F`, the coordinate reading of a field along the map in any
-tangent trivialization of `F` is the field itself, as an `F`-valued map. -/
+/-- For a map into the model space {lean}`F`, the coordinate reading of a field along the map in any
+tangent trivialization of {lean}`F` is the field itself, as an {lean}`F`-valued map. -/
 @[simp]
 theorem sectionCoord_model_space {M : Type*} (f : M → F)
     (V : Π y, TangentSpace 𝓘(ℝ, F) (f y)) (a : F) :
@@ -328,8 +333,8 @@ theorem alongCurve_leviCivitaConnection_model_space (γ V : ℝ → F) (t : ℝ)
       ((alongCurveWithin_leviCivitaConnection_model_space γ V univ t).trans
         (congrFun (derivWithin_univ (f := V)) t))
 
-/-- The covariant derivative of the affine field `t ↦ u + t • w` along any curve is `w`
-within a parameter set with a unique derivative. -/
+/-- The covariant derivative of the affine field $`t \mapsto u + t \cdot w` along any curve is
+{lean}`w` within a parameter set with a unique derivative. -/
 theorem alongCurveWithin_add_smul_model_space (γ : ℝ → F) {s : Set ℝ} {t : ℝ}
     (hs : UniqueDiffWithinAt ℝ s t) (u w : F) :
     alongCurveWithin (leviCivitaConnection 𝓘(ℝ, F) F) γ
@@ -339,7 +344,8 @@ theorem alongCurveWithin_add_smul_model_space (γ : ℝ → F) {s : Set ℝ} {t 
   rw [one_smul] at h
   exact h
 
-/-- The covariant derivative of the affine field `t ↦ u + t • w` along any curve is `w`. -/
+/-- The covariant derivative of the affine field $`t \mapsto u + t \cdot w` along any curve is
+{lean}`w`. -/
 theorem alongCurve_add_smul_model_space (γ : ℝ → F) (u w : F) (t : ℝ) :
     alongCurve (leviCivitaConnection 𝓘(ℝ, F) F) γ
       (fun r ↦ (u + r • w : TangentSpace 𝓘(ℝ, F) (γ r))) t = w := by
@@ -350,10 +356,10 @@ theorem alongCurve_add_smul_model_space (γ : ℝ → F) (u w : F) (t : ℝ) :
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Covariant differentiation along a map into a Euclidean space is differentiation.** For the
-flat Levi-Civita connection of a finite-dimensional inner product space `F`, the covariant
-derivative of a field `V` along a map `f : M → F` is the derivative of `V`, read as an `F`-valued
-map. -/
+/-- *Covariant differentiation along a map into a Euclidean space is differentiation.* For the flat
+Levi-Civita connection of a finite-dimensional inner product space {lean}`F`, the covariant
+derivative of a field {lean}`V` along a map $`f : M \to F` is the derivative of {lean}`V`, read as
+an {lean}`F`-valued map. -/
 theorem alongMap_leviCivitaConnection_model_space {f : M → F}
     {V : Π y, TangentSpace 𝓘(ℝ, F) (f y)} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)

@@ -7,13 +7,17 @@ module
 
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local parametrizations of submersion fibers
 
-The projection charts of `IsSubmersionAtOfComplement` give
-`IsSubmersionAtOfComplement.exists_local_fiber_parametrization`, with the kernel of the
-manifold derivative as the parameter space.
+The projection charts of
+{forward_lean (ns := Manifold.IsSubmersionAtOfComplement)}`IsSubmersionAtOfComplement` give
+{forward (full := Manifold.IsSubmersionAtOfComplement.exists_local_fiber_parametrization)}`IsSubmersionAtOfComplement.exists_local_fiber_parametrization`,
+with the kernel of the manifold derivative as the parameter space.
 -/
 
 public section
@@ -33,9 +37,9 @@ variable {𝕜 E G F H H₂ M N : Type*} [NontriviallyNormedField 𝕜] {n : ℕ
 local notation "kerD" => LinearMap.ker (R := 𝕜) (R₂ := 𝕜) (M := E) (M₂ := G)
   (ContinuousLinearMap.toLinearMap (mfderiv I J f x))
 
-/-- For a `C^n` submersion with `n ≠ 0` and boundaryless source, an open part of the fiber
-through `x` is parametrized by an open neighborhood of zero in the kernel of the derivative.
-The inverse extends to a `C^n` map on the ambient neighborhood, and the derivative of the
+/-- For a $`C^n` submersion with $`n \ne 0` and boundaryless source, an open part of the fiber
+through {lean}`x` is parametrized by an open neighborhood of zero in the kernel of the derivative.
+The inverse extends to a $`C^n` map on the ambient neighborhood, and the derivative of the
 parametrization at zero is the kernel inclusion. -/
 theorem exists_local_fiber_parametrization [I.Boundaryless]
     (h : IsSubmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :

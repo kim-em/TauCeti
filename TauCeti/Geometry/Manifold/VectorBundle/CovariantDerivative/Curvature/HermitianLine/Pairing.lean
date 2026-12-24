@@ -7,25 +7,30 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairings of the curvature form of a Hermitian line with closed forms
 
-Let `(V, J)` be a Hermitian line over an oriented manifold `M` without boundary. Two unitary
-connections on `(V, J)` differ by `θ ⊗ J` for a smooth one-form `θ`
-(`CovariantDerivative.lineDifferenceForm`), and their curvature forms differ by the exact form
-`dθ` (`CovariantDerivative.IsHermitianLine.lineCurvatureForm_eq_add_mextDeriv`). The wedge of an
-exact form with a compactly supported closed form integrates to zero on a manifold without
-boundary, so the pairing `∫_M f ∧ ζ` of the curvature form `f` with a compactly supported closed
-form `ζ` does not depend on the unitary connection.
+Let $`(V, J)` be a Hermitian line over an oriented manifold $`M` without boundary. Two unitary
+connections on $`(V, J)` differ by $`\theta \otimes J` for a smooth one-form $`\theta`
+({name}`CovariantDerivative.lineDifferenceForm`), and their curvature forms differ by the exact form
+$`d\theta` ({name}`CovariantDerivative.IsHermitianLine.lineCurvatureForm_eq_add_mextDeriv`). The
+wedge of an exact form with a compactly supported closed form integrates to zero on a manifold
+without boundary, so the pairing $`\int_M f \land \zeta` of the curvature form $`f` with a compactly
+supported closed form $`\zeta` does not depend on the unitary connection.
 
-This is kept apart from `Curvature/HermitianLine.lean` so that the curvature file does not import
-de Rham integration theory.
+This is kept apart from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine` so that
+the curvature file does not import de Rham integration theory.
 
 ## Main results
 
-* `CovariantDerivative.IsHermitianLine.integralTopForm_lineCurvatureForm_wedge_eq`:
-  `∫_M f' ∧ ζ = ∫_M f ∧ ζ` for the curvature forms of any two unitary connections.
+* {forward}`CovariantDerivative.IsHermitianLine.integralTopForm_lineCurvatureForm_wedge_eq`:
+  $`\int_M f' \land \zeta = \int_M f \land \zeta` for the curvature forms of any two unitary
+  connections.
 -/
 
 public section
@@ -49,10 +54,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov cov' : CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
   [ContMDiffCovariantDerivative cov' ∞] {J : Π x : M, V x →L[ℝ] V x} {l : ℕ}
 
-/-- **The pairing of the curvature form with a compactly supported closed form does not depend on
-the unitary connection**: on an oriented manifold without boundary, the curvature forms `f` and
-`f'` of two unitary connections on a Hermitian line satisfy `∫_M f' ∧ ζ = ∫_M f ∧ ζ` for every
-compactly supported closed form `ζ`. -/
+/-- *The pairing of the curvature form with a compactly supported closed form does not depend on the
+unitary connection*: on an oriented manifold without boundary, the curvature forms $`f` and $`f'` of
+two unitary connections on a Hermitian line satisfy $`\int_M f' \land \zeta = \int_M f \land \zeta`
+for every compactly supported closed form {lean}`ζ`. -/
 theorem integralTopForm_lineCurvatureForm_wedge_eq (hL : cov.IsHermitianLine J)
     (hL' : cov'.IsHermitianLine J) (o : Manifold.Orientation I M (Fin (2 + l)))
     {ζ : SmoothForm I M ℝ l} (hζ : ζ ∈ compactlySupportedClosedForms I M l) :

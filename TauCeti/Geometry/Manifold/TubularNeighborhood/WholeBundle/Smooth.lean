@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Radial.Basic
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.WholeBundle.Noncompact
 
+set_option doc.verso true
+
 /-!
 # Smooth embeddings of whole Euclidean normal bundles
 
@@ -16,14 +18,14 @@ normal bundle. A smooth radius gives a smooth map, and a positive continuous rad
 whose normal tube embeds openly gives an open embedding. The radius may vary over a
 noncompact core. The map agrees with the core embedding on the zero section.
 
-The results establish smoothness and the open embedding property of the forward map.
-Smoothness of its inverse requires local normal coordinates, independently of radial
-compression. Install `normalFiberBundle` locally to use the smooth normal-bundle atlas.
+The results establish smoothness and the open embedding property of the forward map. Smoothness of
+its inverse requires local normal coordinates, independently of radial compression. Install
+{name}`TauCeti.normalFiberBundle` locally to use the smooth normal-bundle atlas.
 
-The fibre formula and its smoothness reuse Mathlib's `OpenPartialHomeomorph.univUnitBall`;
-the topological inverse is supplied by `normalBundleHomeomorphTubeOfRadius`.
+The fibre formula and its smoothness reuse Mathlib's {name}`OpenPartialHomeomorph.univUnitBall`;
+the topological inverse is supplied by {name}`TauCeti.normalBundleHomeomorphTubeOfRadius`.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public section
@@ -39,7 +41,7 @@ variable {V E H M F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- Compress each normal fibre to radius `r` and then add it to the core point.
+/-- Compress each normal fibre to radius {lean}`r` and then add it to the core point.
 For a tubular radius this parametrizes the normal tube using the entire normal bundle. -/
 def normalBundleTubularMapOfRadius (f : M → V) (r : M → ℝ)
     (p : TotalSpace F (fun x => normalSubspace I f x)) : V :=
@@ -89,7 +91,7 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [I.Boundaryless] {n : ℕ∞} [IsManifold I (n + 1) M] {f : M → V}
 
-/-- A `C^(n+1)` immersion and a `C^n` radius give a `C^n` tubular map
+/-- A $`C^{n+1}` immersion and a $`C^n` radius give a $`C^n` tubular map
 on the entire normal bundle. Positivity is unnecessary for this regularity statement. -/
 theorem contMDiff_normalBundleTubularMapOfRadius
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)

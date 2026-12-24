@@ -7,51 +7,60 @@ module
 
 public import TauCeti.Analysis.Analytic.AffineHyperplane
 public import TauCeti.Geometry.Manifold.SymmetricPower.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intersection order of a curve with the basepoint divisor
 
-For a complex curve `α` and a point `z` of `α`, the basepoint divisor `V_z ⊆ Sym α n` consists of
-the unordered tuples containing `z`. In every elementary-symmetric chart that it meets, `V_z` is
-an affine hyperplane `ℓ = b` with `ℓ ≠ 0`
-(`TauCeti.exists_continuousLinearMap_ne_zero_mem_iff_symChartAt`). The *intersection order* of a
-curve `f : ℂ → Sym α n` with `V_z` at a parameter `w`
-(`TauCeti.basepointIntersectionOrder`) is the order of vanishing at `w` of `ℓ ∘ C ∘ f - b`, for
-the chosen chart `C` at `f w`. It is `0` whenever `f w ∉ V_z`, and exactly then if `C ∘ f` is
-analytic at `w`. For `f` continuous at `w`, it is `⊤` exactly when `f` stays in `V_z` near `w`.
+For a complex curve $`\alpha` and a point $`z` of $`\alpha`, the basepoint divisor
+$`V_z \subseteq \operatorname{Sym} \alpha n` consists of the unordered tuples containing $`z`. In
+every elementary-symmetric chart that it meets, $`V_z` is an affine hyperplane $`\mathcal{l} = b`
+with $`\mathcal{l} \ne 0` ({name}`TauCeti.exists_continuousLinearMap_ne_zero_mem_iff_symChartAt`).
+The _intersection order_ of a curve $`f : \mathbb{C} \to \operatorname{Sym} \alpha n` with $`V_z` at
+a parameter $`w` ({forward}`TauCeti.basepointIntersectionOrder`) is the order of vanishing at $`w`
+of $`\mathcal{l} \circ C \circ f - b`, for the chosen chart $`C` at $`f(w)`. It is $`0` whenever
+$`f w \notin V_z`, and exactly then if $`C \circ f` is analytic at $`w`. For $`f` continuous at
+$`w`, it is $`\top` exactly when $`f` stays in $`V_z` near $`w`.
 
-For a curve that is holomorphic near `w`, the intersection order is independent of the
-coordinates used to compute it: it is the order of vanishing of `H ∘ C ∘ f` for any chosen chart
-`C` around `f w` and any analytic local equation `H` of `V_z` in `C` with nonzero differential
-(`TauCeti.basepointIntersectionOrder_eq_analyticOrderAt`), in particular for any affine equation
-of `V_z` in `C` (`TauCeti.basepointIntersectionOrder_eq_analyticOrderAt_sub`). The order can
-therefore be read off in whichever chart is convenient. The input is that two local equations of a
-hyperplane meet an analytic curve to the same order
-(`AnalyticAt.analyticOrderAt_comp_eq_analyticOrderAt_sub`), applied after the analytic change of
-elementary-symmetric coordinates (`TauCeti.analyticAt_symChartAt_symm_trans`).
+For a curve that is holomorphic near $`w`, the intersection order is independent of the coordinates
+used to compute it: it is the order of vanishing of $`H \circ C \circ f` for any chosen chart $`C`
+around $`f(w)` and any analytic local equation $`H` of $`V_z` in $`C` with nonzero differential
+({forward}`TauCeti.basepointIntersectionOrder_eq_analyticOrderAt`), in particular for any affine
+equation of $`V_z` in $`C` ({forward}`TauCeti.basepointIntersectionOrder_eq_analyticOrderAt_sub`).
+The order can therefore be read off in whichever chart is convenient. The input is that two local
+equations of a hyperplane meet an analytic curve to the same order
+({name}`AnalyticAt.analyticOrderAt_comp_eq_analyticOrderAt_sub`), applied after the analytic change
+of elementary-symmetric coordinates ({name}`TauCeti.analyticAt_symChartAt_symm_trans`).
 
-For a holomorphic disk `u` in `Sym^g(Σ)` and a basepoint `z` of a Heegaard diagram, the
-multiplicity `n_z(u)` of Ozsváth--Szabó, *Holomorphic disks and topological invariants for closed
-three-manifolds*, Section 2, is the sum of these local orders over the finitely many intersections
-of `u` with `V_z` (`TauCeti.finite_basepointDivisor_intersections_of_isPreconnected`), each of
-which is positive. That sum is `TauCeti.basepointIntersectionNumber`; identifying it with the
-topological intersection number of the homotopy class of `u` with `V_z` is not formalized.
+For a holomorphic disk $`u` in $`\operatorname{Sym}^g(\Sigma)` and a basepoint $`z` of a Heegaard
+diagram, the multiplicity $`n_z(u)` of Ozsváth--Szabó, *Holomorphic disks and topological invariants
+for closed three-manifolds*, Section 2, is the sum of these local orders over the finitely many
+intersections of $`u` with $`V_z`
+({name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Connected")}`TauCeti.finite_basepointDivisor_intersections_of_isPreconnected`),
+each of which is positive. That sum is
+{name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.BasepointIntersection.Number")}`TauCeti.basepointIntersectionNumber`;
+identifying it with the topological intersection number of the homotopy class of $`u` with $`V_z` is
+not formalized.
 
 ## Main declarations
 
-* `TauCeti.basepointIntersectionOrder`: the intersection order of a curve with `V_z` at `w`.
-* `TauCeti.basepointIntersectionOrder_eq_analyticOrderAt`: it may be computed with any analytic
-  local equation of `V_z`, with nonzero differential, in any chosen elementary-symmetric chart.
-* `TauCeti.basepointIntersectionOrder_eq_analyticOrderAt_sub`: the special case of an affine
-  equation of `V_z` in such a chart.
-* `TauCeti.exists_basepointIntersectionOrder_eq_analyticOrderAt_prod`: at a tuple containing `z`,
-  the order is that of the product, over the points `a` of the tuple in a coordinate patch of `z`
-  with chart `φ`, of `φ z - φ a`.
-* `TauCeti.basepointIntersectionOrder_eq_zero_iff` and
-  `TauCeti.basepointIntersectionOrder_eq_top_iff`: for a curve analytic in the chosen chart at
-  `f w`, the order vanishes exactly off `V_z`; for a curve continuous at `w`, it is infinite
-  exactly when the curve lies in `V_z` near `w`.
-* `TauCeti.basepointIntersectionOrder_comp`: the order is unchanged by a holomorphic
+* {forward}`TauCeti.basepointIntersectionOrder`: the intersection order of a curve with $`V_z` at
+  $`w`.
+* {forward}`TauCeti.basepointIntersectionOrder_eq_analyticOrderAt`: it may be computed with any
+  analytic local equation of $`V_z`, with nonzero differential, in any chosen elementary-symmetric
+  chart.
+* {forward}`TauCeti.basepointIntersectionOrder_eq_analyticOrderAt_sub`: the special case of an
+  affine equation of $`V_z` in such a chart.
+* {forward}`TauCeti.exists_basepointIntersectionOrder_eq_analyticOrderAt_prod`: at a tuple
+  containing $`z`, the order is that of the product, over the points $`a` of the tuple in a
+  coordinate patch of $`z` with chart $`\varphi`, of $`\varphi z - \varphi a`.
+* {forward}`TauCeti.basepointIntersectionOrder_eq_zero_iff` and
+  {forward}`TauCeti.basepointIntersectionOrder_eq_top_iff`: for a curve analytic in the chosen chart
+  at $`f(w)`, the order vanishes exactly off $`V_z`; for a curve continuous at $`w`, it is infinite
+  exactly when the curve lies in $`V_z` near $`w`.
+* {forward}`TauCeti.basepointIntersectionOrder_comp`: the order is unchanged by a holomorphic
   reparametrization with nonzero derivative.
 -/
 
@@ -66,11 +75,12 @@ variable {α : Type*} [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α] {
   {z : α} {f : ℂ → Sym α n} {w : ℂ}
 
 open Classical in
-/-- The **intersection order** of a curve `f : ℂ → Sym α n` with the basepoint divisor `V_z` at a
-parameter `w`: the order of vanishing at `w` of `t ↦ ℓ (C (f t)) - b`, where `C` is the chosen
-elementary-symmetric chart at `f w` and `ℓ = b`, with `ℓ ≠ 0`, is an affine equation of `V_z` in
-`C`. It is `0` when `f w ∉ V_z`. For a curve holomorphic near `w` it does not depend on the chart
-or on the local equation (`TauCeti.basepointIntersectionOrder_eq_analyticOrderAt`). -/
+/-- The *intersection order* of a curve {lean}`f : ℂ → Sym α n` with the basepoint divisor $`V_z` at
+a parameter {lean}`w`: the order of vanishing at {lean}`w` of $`t \mapsto \mathcal{l}(C(f(t))) - b`,
+where $`C` is the chosen elementary-symmetric chart at {lean}`f w` and $`\mathcal{l} = b`, with
+$`\mathcal{l} \ne 0`, is an affine equation of $`V_z` in $`C`. It is $`0` when $`f w \notin V_z`.
+For a curve holomorphic near {lean}`w` it does not depend on the chart or on the local equation
+({forward}`TauCeti.basepointIntersectionOrder_eq_analyticOrderAt`). -/
 noncomputable def basepointIntersectionOrder (z : α) (f : ℂ → Sym α n) (w : ℂ) : ℕ∞ :=
   if h : ∃ (ℓ : (Fin n → ℂ) →L[ℂ] ℂ) (b : ℂ), ℓ ≠ 0 ∧
       ∀ s ∈ (symChartAt (K := ℂ) (f w)).source,
@@ -102,9 +112,9 @@ theorem basepointIntersectionOrder_eq_zero_of_notMem (hz : f w ∉ Sym.basepoint
       hz ((h.choose_spec.choose_spec.2 _ (mem_symChartAt_source _)).2 (sub_eq_zero.1 h0))
   · rfl
 
-/-- **Positivity of the intersection order.** For a curve whose coordinates in the chosen chart
-at `f w` are analytic at `w`, the intersection order with the basepoint divisor vanishes exactly
-when `f w` is off the divisor. -/
+/-- *Positivity of the intersection order.* For a curve whose coordinates in the chosen chart at
+{lean}`f w` are analytic at {lean}`w`, the intersection order with the basepoint divisor vanishes
+exactly when {lean}`f w` is off the divisor. -/
 theorem basepointIntersectionOrder_eq_zero_iff
     (ha : AnalyticAt ℂ (fun t => symChartAt (K := ℂ) (f w) (f t)) w) :
     basepointIntersectionOrder z f w = 0 ↔ f w ∉ Sym.basepointDivisor z := by
@@ -115,8 +125,8 @@ theorem basepointIntersectionOrder_eq_zero_iff
   rw [hord, hg.analyticOrderAt_eq_zero] at h
   exact h (sub_eq_zero.2 ((hℓ _ (mem_symChartAt_source _)).1 hz))
 
-/-- The intersection order of a curve continuous at `w` with the basepoint divisor is infinite
-exactly when the curve lies in the divisor near `w`. -/
+/-- The intersection order of a curve continuous at {lean}`w` with the basepoint divisor is infinite
+exactly when the curve lies in the divisor near {lean}`w`. -/
 theorem basepointIntersectionOrder_eq_top_iff (hf : ContinuousAt f w) :
     basepointIntersectionOrder z f w = ⊤ ↔ ∀ᶠ t in 𝓝 w, f t ∈ Sym.basepointDivisor z := by
   by_cases hz : f w ∈ Sym.basepointDivisor z
@@ -129,9 +139,9 @@ theorem basepointIntersectionOrder_eq_top_iff (hf : ContinuousAt f w) :
   · rw [basepointIntersectionOrder_eq_zero_of_notMem hz]
     exact iff_of_false ENat.top_ne_zero.symm fun h => hz h.self_of_nhds
 
-/-- **The intersection order is invariant under holomorphic reparametrization.** If `g` is
-analytic at `w` with nonzero derivative there, then `f ∘ g` meets the basepoint divisor at `w` to
-the same order as `f` does at `g w`. -/
+/-- *The intersection order is invariant under holomorphic reparametrization.* If {lean}`g` is
+analytic at {lean}`w` with nonzero derivative there, then $`f \circ g` meets the basepoint divisor
+at {lean}`w` to the same order as {lean}`f` does at {lean}`g w`. -/
 theorem basepointIntersectionOrder_comp {g : ℂ → ℂ} (hg : AnalyticAt ℂ g w)
     (hg' : deriv g w ≠ 0) :
     basepointIntersectionOrder z (f ∘ g) w = basepointIntersectionOrder z f (g w) := by
@@ -172,12 +182,13 @@ private theorem fderiv_comp_symChartAt_symm_trans_ne_zero {s s' x : Sym α n}
   rw [← ContinuousLinearMap.comp_id (fderiv ℂ H (C' x)), ← hid, ← ContinuousLinearMap.comp_assoc,
     h0, ContinuousLinearMap.zero_comp]
 
-/-- **The intersection order is independent of the chart and of the local equation.** Let `f` be
-continuous at `w` with `f w` in the basepoint divisor, and let `s` be a tuple whose chosen
-elementary-symmetric chart `C` contains `f w` in its source, in which the coordinates of `f` are
-analytic at `w`. If `H` is analytic at `C (f w)` with nonzero differential there, and `H ∘ C`
-vanishes on the divisor near `f w`, then the intersection order of `f` with the divisor at `w` is
-the order of vanishing of `H ∘ C ∘ f` at `w`. -/
+/-- *The intersection order is independent of the chart and of the local equation.* Let {lean}`f` be
+continuous at {lean}`w` with {lean}`f w` in the basepoint divisor, and let {lean}`s` be a tuple
+whose chosen elementary-symmetric chart $`C` contains {lean}`f w` in its source, in which the
+coordinates of {lean}`f` are analytic at {lean}`w`. If {lean}`H` is analytic at $`C(f(w))` with
+nonzero differential there, and $`H \circ C` vanishes on the divisor near {lean}`f w`, then the
+intersection order of {lean}`f` with the divisor at {lean}`w` is the order of vanishing of
+$`H \circ C \circ f` at {lean}`w`. -/
 theorem basepointIntersectionOrder_eq_analyticOrderAt {s : Sym α n} (hf : ContinuousAt f w)
     (hs : f w ∈ (symChartAt (K := ℂ) s).source)
     (ha : AnalyticAt ℂ (fun t => symChartAt (K := ℂ) s (f t)) w)
@@ -207,13 +218,14 @@ theorem basepointIntersectionOrder_eq_analyticOrderAt {s : Sym α n} (hf : Conti
   filter_upwards [hf.preimage_mem_nhds (C₀.open_source.mem_nhds h₀)] with t ht
   rw [C₀.left_inv ht]
 
-/-- **The intersection order may be computed from any affine equation of the divisor.** If `f` is
-continuous at `w` and its coordinates in the chosen chart `C` at a tuple `s` are analytic at `w`,
-with `f w` in the source of `C`, then for any affine equation `ℓ = b` of the basepoint
-divisor in `C`, the intersection order of `f` with the divisor at `w` is the order of vanishing of
-`t ↦ ℓ (C (f t)) - b` at `w`. (When `f w` lies on the divisor, `ℓ` is automatically nonzero, as the
-divisor is then a proper hyperplane in the chart; a chart disjoint from the divisor is also
-allowed, for instance with `ℓ = 0` and `b = 1`, and both orders are then `0`.) -/
+/-- *The intersection order may be computed from any affine equation of the divisor.* If {lean}`f`
+is continuous at {lean}`w` and its coordinates in the chosen chart $`C` at a tuple {lean}`s` are
+analytic at {lean}`w`, with {lean}`f w` in the source of $`C`, then for any affine equation
+$`\mathcal{l} = b` of the basepoint divisor in $`C`, the intersection order of {lean}`f` with the
+divisor at {lean}`w` is the order of vanishing of $`t \mapsto \mathcal{l}(C(f(t))) - b` at
+{lean}`w`. (When {lean}`f w` lies on the divisor, {lean}`ℓ` is automatically nonzero, as the divisor
+is then a proper hyperplane in the chart; a chart disjoint from the divisor is also allowed, for
+instance with $`\mathcal{l} = 0` and $`b = 1`, and both orders are then $`0`.) -/
 theorem basepointIntersectionOrder_eq_analyticOrderAt_sub {s : Sym α n} (hf : ContinuousAt f w)
     (hs : f w ∈ (symChartAt (K := ℂ) s).source)
     (ha : AnalyticAt ℂ (fun t => symChartAt (K := ℂ) s (f t)) w)
@@ -244,12 +256,13 @@ theorem basepointIntersectionOrder_eq_analyticOrderAt_sub {s : Sym α n} (hf : C
     exact Or.inr fun h => hz ((hℓz _ hs).2 (sub_eq_zero.1 h))
 
 open Classical in
-/-- **The intersection order as a product over the tuple.** Let `z` be a point of the tuple `f w`.
-In the chosen elementary-symmetric chart at `f w`, the basepoint divisor `V_z` is the vanishing of
-the monic polynomial of the points of the tuple in an open coordinate patch `V` of `z`, with chart
-`φ` of the atlas, evaluated at `φ z`. So the intersection order of `f` with `V_z` at `w` is the
-order at `w` of the product, over the points `a` of `f t`, of `φ z - φ a` for `a ∈ V` and of `1`
-otherwise. Every point of `f w` lies in an open set equal to `V` or disjoint from it. -/
+/-- *The intersection order as a product over the tuple.* Let {lean}`z` be a point of the tuple
+{lean}`f w`. In the chosen elementary-symmetric chart at {lean}`f w`, the basepoint divisor $`V_z`
+is the vanishing of the monic polynomial of the points of the tuple in an open coordinate patch $`V`
+of {lean}`z`, with chart $`\varphi` of the atlas, evaluated at $`\varphi z`. So the intersection
+order of {lean}`f` with $`V_z` at {lean}`w` is the order at {lean}`w` of the product, over the
+points $`a` of $`f(t)`, of $`\varphi z - \varphi a` for $`a \in V` and of $`1` otherwise. Every
+point of {lean}`f w` lies in an open set equal to $`V` or disjoint from it. -/
 theorem exists_basepointIntersectionOrder_eq_analyticOrderAt_prod (hf : ContinuousAt f w)
     (ha : AnalyticAt ℂ (fun t ↦ symChartAt (K := ℂ) (f w) (f t)) w) (hz : z ∈ f w) :
     ∃ (V : Set α) (φ : OpenPartialHomeomorph α ℂ), IsOpen V ∧ z ∈ V ∧ V ⊆ φ.source ∧

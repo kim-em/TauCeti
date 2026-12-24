@@ -7,53 +7,60 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Chart
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant acceleration of a curve
 
-The *covariant acceleration* of a curve `γ` for a connection `∇` on the tangent bundle is the
-covariant derivative of its velocity field along `γ`, `D_t γ'`.  It is the along-curve derivative
-`CovariantDerivative.alongCurveWithin` of `AlongCurve/Basic.lean` specialised to the velocity
-field `TauCeti.Manifold.curveVelocityWithin`, both taken within a parameter set `s`; the
-unrestricted acceleration is the `s = Set.univ` case.  Geodesics are the curves whose covariant
-acceleration for the Levi-Civita connection vanishes, and the first variation formula for the
-energy integrates the inner product of the acceleration with the variation field.
+The _covariant acceleration_ of a curve $`\gamma` for a connection $`\nabla` on the tangent bundle
+is the covariant derivative of its velocity field along $`\gamma`, $`D_t \gamma'`. It is the
+along-curve derivative {name}`CovariantDerivative.alongCurveWithin` of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Basic` specialised to
+the velocity field {name}`TauCeti.Manifold.curveVelocityWithin`, both taken within a parameter set
+$`s`; the unrestricted acceleration is the {forward_lean}`s = Set.univ` case. Geodesics are the
+curves whose covariant acceleration for the Levi-Civita connection vanishes, and the first variation
+formula for the energy integrates the inner product of the acceleration with the variation field.
 
-In a chart the acceleration is the classical second-order expression `u'' + Γ (u', u')`, where
-`u` is the curve read in the extended chart and `Γ` is the Christoffel map of the connection.  For
-a `C²` curve this holds in *every* chart whose trivialization contains the current point of the
-curve, by the chart independence `CovariantDerivative.symmL_alongCurveInChartWithin` of the
-along-curve derivative.  Under a reparametrization `φ` the acceleration obeys the chain rule
-`D_t (γ ∘ φ)' = φ'' γ'(φ t) + (φ')² D_t γ'(φ t)`.
+In a chart the acceleration is the classical second-order expression $`u'' + \Gamma (u', u')`, where
+$`u` is the curve read in the extended chart and $`\Gamma` is the Christoffel map of the connection.
+For a $`C^2` curve this holds in _every_ chart whose trivialization contains the current point of
+the curve, by the chart independence {name}`CovariantDerivative.symmL_alongCurveInChartWithin` of
+the along-curve derivative. Under a reparametrization $`\varphi` the acceleration obeys the chain
+rule
+$`D_t (\gamma \circ \varphi)' = \varphi'' \gamma'(\varphi t) + (\varphi')^2 D_t \gamma'(\varphi t)`.
 
 ## Main definitions and results
 
-* `CovariantDerivative.accelerationWithin`: the covariant acceleration within a parameter set,
-  unfolded by `CovariantDerivative.accelerationWithin_def`, and
-  `CovariantDerivative.acceleration` its unrestricted case, unfolded by
-  `CovariantDerivative.acceleration_def`.
-* `CovariantDerivative.accelerationWithin_of_mem_nhds`: on a neighbourhood of the parameter the
-  acceleration within the set is the unrestricted one.
-* `CovariantDerivative.accelerationWithin_const`: a constant curve has zero acceleration.
-* `Filter.EventuallyEq.acceleration_eq`, `Filter.EventuallyEq.totalSpaceMk_acceleration_eq`, and
-  `CovariantDerivative.acceleration_eq_zero_of_eventuallyEq_const`: the acceleration at `t` depends
-  only on the germ of the curve at `t`, and vanishes if the curve is eventually constant near `t`.
-* `CovariantDerivative.accelerationWithin_eq_symmL`: **the acceleration in a chart**,
-  `u'' + Γ (u', u')` read in an arbitrary chart around the current point.
-* `CovariantDerivative.accelerationWithin_eq_zero_iff`: the acceleration vanishes exactly when
-  `u'' + Γ (u', u')` does in the chart at the current point.
-* `CovariantDerivative.accelerationWithin_comp` and `CovariantDerivative.acceleration_comp`: the
-  chain rule for the acceleration under reparametrization, and
-  `CovariantDerivative.accelerationWithin_comp_of_contDiffOn` its form for a `C²` curve and a `C²`
-  change of parameter.
-* `CovariantDerivative.accelerationWithin_congr_covariantDerivative` and
-  `CovariantDerivative.acceleration_congr_covariantDerivative`: dependence on the connection only
-  through vector fields differentiable at the point.
+* {forward}`CovariantDerivative.accelerationWithin`: the covariant acceleration within a parameter
+  set, unfolded by {forward}`CovariantDerivative.accelerationWithin_def`, and
+  {forward}`CovariantDerivative.acceleration` its unrestricted case, unfolded by
+  {forward}`CovariantDerivative.acceleration_def`.
+* {forward}`CovariantDerivative.accelerationWithin_of_mem_nhds`: on a neighbourhood of the parameter
+  the acceleration within the set is the unrestricted one.
+* {forward}`CovariantDerivative.accelerationWithin_const`: a constant curve has zero acceleration.
+* {forward}`Filter.EventuallyEq.acceleration_eq`,
+  {forward}`Filter.EventuallyEq.totalSpaceMk_acceleration_eq`, and
+  {forward}`CovariantDerivative.acceleration_eq_zero_of_eventuallyEq_const`: the acceleration at
+  $`t` depends only on the germ of the curve at $`t`, and vanishes if the curve is eventually
+  constant near $`t`.
+* {forward}`CovariantDerivative.accelerationWithin_eq_symmL`: *the acceleration in a chart*,
+  $`u'' + \Gamma (u', u')` read in an arbitrary chart around the current point.
+* {forward}`CovariantDerivative.accelerationWithin_eq_zero_iff`: the acceleration vanishes exactly
+  when $`u'' + \Gamma (u', u')` does in the chart at the current point.
+* {forward}`CovariantDerivative.accelerationWithin_comp` and
+  {forward}`CovariantDerivative.acceleration_comp`: the chain rule for the acceleration under
+  reparametrization, and {forward}`CovariantDerivative.accelerationWithin_comp_of_contDiffOn` its
+  form for a $`C^2` curve and a $`C^2` change of parameter.
+* {forward}`CovariantDerivative.accelerationWithin_congr_covariantDerivative` and
+  {forward}`CovariantDerivative.acceleration_congr_covariantDerivative`: dependence on the
+  connection only through vector fields differentiable at the point.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhauser, 1992, Ch. 2, §2 and Ch. 3, §2.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2018, Ch. 4, the acceleration of a
+* M. P. do Carmo, _Riemannian Geometry_, Birkhauser, 1992, Ch. 2, §2 and Ch. 3, §2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2018, Ch. 4, the acceleration of a
   curve and its coordinate formula.
 -/
 
@@ -79,15 +86,17 @@ section Basic
 variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
   (cov : _root_.CovariantDerivative I E (fun x : M ↦ TangentSpace I x)) (γ : 𝕜 → M)
 
-/-- The **covariant acceleration** `D_t γ'` of the curve `γ` within the parameter set `s`: the
-derivative along `γ`, for the connection `cov`, of the velocity field of `γ` within `s`.  It
-inherits the junk values of `CovariantDerivative.alongCurveWithin` where the curve is not
-differentiable or `s` does not have unique derivatives. -/
+/-- The *covariant acceleration* $`D_t \gamma'` of the curve {lean}`γ` within the parameter set
+{lean}`s`: the derivative along {lean}`γ`, for the connection {lean}`cov`, of the velocity field of
+{lean}`γ` within {lean}`s`. It inherits the junk values of
+{name}`CovariantDerivative.alongCurveWithin` where the curve is not differentiable or {lean}`s` does
+not have unique derivatives. -/
 def accelerationWithin (s : Set 𝕜) (t : 𝕜) : TangentSpace I (γ t) :=
   alongCurveWithin cov γ (curveVelocityWithin I γ s) s t
 
-/-- The **covariant acceleration** `D_t γ'` of the curve `γ`, with unrestricted derivatives.  This
-is the `s = Set.univ` case of `CovariantDerivative.accelerationWithin`. -/
+/-- The *covariant acceleration* $`D_t \gamma'` of the curve {lean}`γ`, with unrestricted
+derivatives. This is the {forward_lean}`s = Set.univ` case of
+{name}`CovariantDerivative.accelerationWithin`. -/
 def acceleration (t : 𝕜) : TangentSpace I (γ t) :=
   accelerationWithin cov γ univ t
 
@@ -111,9 +120,9 @@ theorem acceleration_def (t : 𝕜) :
   rw [← accelerationWithin_univ, accelerationWithin_def, curveVelocityWithin_univ,
     alongCurveWithin_univ]
 
-/-- On a parameter set which is a neighbourhood of `t`, the acceleration within that set is the
-unrestricted acceleration: both the velocity near `t` and its derivative along the curve are then
-the unrestricted ones. -/
+/-- On a parameter set which is a neighbourhood of {lean}`t`, the acceleration within that set is
+the unrestricted acceleration: both the velocity near {lean}`t` and its derivative along the curve
+are then the unrestricted ones. -/
 theorem accelerationWithin_of_mem_nhds {s : Set 𝕜} {t : 𝕜} (hs : s ∈ 𝓝 t) :
     accelerationWithin cov γ s t = acceleration cov γ t := by
   have hcongr : ∀ᶠ r in 𝓝[s] t, curveVelocityWithin I γ s r = curveVelocity I γ r := by
@@ -138,7 +147,7 @@ theorem acceleration_const (x : M) (t : 𝕜) : acceleration cov (fun _ : 𝕜 �
   accelerationWithin_const cov x univ t
 
 /-- The covariant acceleration vanishes exactly when the curve read in the extended chart at the
-current point solves the second-order equation `u'' + Γ (u', u') = 0` there. -/
+current point solves the second-order equation $`u'' + \Gamma (u', u') = 0` there. -/
 theorem accelerationWithin_eq_zero_iff {s : Set 𝕜} {t : 𝕜}
     (hγ : MDifferentiableOn 𝓘(𝕜, 𝕜) I γ s) (ht : t ∈ s) :
     accelerationWithin cov γ s t = 0 ↔
@@ -159,10 +168,12 @@ theorem accelerationWithin_eq_zero_iff {s : Set 𝕜} {t : 𝕜}
   have h' := congrArg (e.continuousLinearMapAt 𝕜 (γ t)) h
   rwa [e.continuousLinearMapAt_symmL (R := 𝕜) hmem, map_zero] at h'
 
-/-- **The chain rule for the covariant acceleration.**  If `φ` maps the parameter set `u` into
-`s` and is differentiable on `u`, with `derivWithin φ u` differentiable at `t`, then
-`D_t (γ ∘ φ)' = φ''(t) γ'(φ t) + φ'(t)² D_t γ'(φ t)`.  The curve must be differentiable on `s`,
-and its velocity field must read differentiably at `φ t` in the chart centred at `γ (φ t)`. -/
+/-- *The chain rule for the covariant acceleration.* If {lean}`φ` maps the parameter set {lean}`u`
+into {lean}`s` and is differentiable on {lean}`u`, with {lean}`derivWithin φ u` differentiable at
+{lean}`t`, then
+$`D_t (\gamma \circ \varphi)' = \varphi''(t) \gamma'(\varphi t) + \varphi'(t)^2 D_t \gamma'(\varphi t)`.
+The curve must be differentiable on {lean}`s`, and its velocity field must read differentiably at
+{lean}`φ t` in the chart centred at {lean}`γ (φ t)`. -/
 theorem accelerationWithin_comp {φ : 𝕜 → 𝕜} {s u : Set 𝕜} {t : 𝕜} (hu : UniqueDiffOn 𝕜 u)
     (ht : t ∈ u) (hφ : DifferentiableOn 𝕜 φ u)
     (hφ' : DifferentiableWithinAt 𝕜 (derivWithin φ u) u t) (hmaps : MapsTo φ u s)
@@ -191,9 +202,10 @@ theorem accelerationWithin_comp {φ : 𝕜 → 𝕜} {s u : Set 𝕜} {t : 𝕜}
     alongCurveWithin_comp cov γ _ φ (hφ t ht) hmaps hchart hV, accelerationWithin_def, smul_smul,
     sq]
 
-/-- **The chain rule for the unrestricted covariant acceleration**:
-`D_t (γ ∘ φ)' = φ''(t) γ'(φ t) + φ'(t)² D_t γ'(φ t)`. Differentiability of the curve and
-reparametrization is needed only in neighbourhoods of the relevant parameters. -/
+/-- *The chain rule for the unrestricted covariant acceleration*:
+$`D_t (\gamma \circ \varphi)' = \varphi''(t) \gamma'(\varphi t) + \varphi'(t)^2 D_t \gamma'(\varphi t)`.
+Differentiability of the curve and reparametrization is needed only in neighbourhoods of the
+relevant parameters. -/
 theorem acceleration_comp {φ : 𝕜 → 𝕜} {t : 𝕜}
     (hφ : ∀ᶠ r in 𝓝 t, DifferentiableAt 𝕜 φ r)
     (hφ' : DifferentiableAt 𝕜 (deriv φ) t)
@@ -261,7 +273,7 @@ theorem _root_.Filter.EventuallyEq.acceleration_eq (h : γ =ᶠ[𝓝 t] η) :
   rw [(hcoord (η t)).deriv_eq, (hcoord (η t)).self_of_nhds, (h.fun_comp _).deriv_eq]
 
 /-- Curves agreeing near a parameter have the same covariant acceleration there, as points of the
-tangent bundle. Unlike `Filter.EventuallyEq.acceleration_eq`, this records that the two
+tangent bundle. Unlike {name}`Filter.EventuallyEq.acceleration_eq`, this records that the two
 accelerations live in the same tangent space. -/
 theorem _root_.Filter.EventuallyEq.totalSpaceMk_acceleration_eq (h : γ =ᶠ[𝓝 t] η) :
     TotalSpace.mk' E (γ t) (acceleration cov γ t) =
@@ -281,11 +293,11 @@ section Chart
 variable [IsManifold I 2 M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
   (cov : _root_.CovariantDerivative I E (fun x : M ↦ TangentSpace I x)) (γ : 𝕜 → M)
 
-/-- **The covariant acceleration in a chart.**  For a `C²` curve on a parameter set with unique
-derivatives, the acceleration at `t` is the classical second-order expression `u'' + Γ (u', u')`,
-for `u` the curve read in the extended chart at `x` and `Γ` the Christoffel map of `cov` there,
-transported back from the trivialization at `x`.  The chart is arbitrary, provided its
-trivialization contains `γ t`. -/
+/-- *The covariant acceleration in a chart.* For a $`C^2` curve on a parameter set with unique
+derivatives, the acceleration at {lean}`t` is the classical second-order expression
+$`u'' + \Gamma (u', u')`, for $`u` the curve read in the extended chart at {lean}`x` and $`\Gamma`
+the Christoffel map of {lean}`cov` there, transported back from the trivialization at {lean}`x`. The
+chart is arbitrary, provided its trivialization contains {lean}`γ t`. -/
 theorem accelerationWithin_eq_symmL {x : M} {s : Set 𝕜} {t : 𝕜} (hs : UniqueDiffOn 𝕜 s)
     (hγ : ContMDiffOn 𝓘(𝕜, 𝕜) I 2 γ s) (ht : t ∈ s)
     (hx : γ t ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
@@ -303,10 +315,11 @@ theorem accelerationWithin_eq_symmL {x : M} {s : Set 𝕜} {t : 𝕜} (hs : Uniq
         (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t))),
     accelerationWithin_def]
 
-/-- **The chain rule for the covariant acceleration of a `C²` curve** under a `C²` change of
-parameter `φ` from `u` into `s`: `D_t (γ ∘ φ)' = φ''(t) γ'(φ t) + φ'(t)² D_t γ'(φ t)`.  This is
-`CovariantDerivative.accelerationWithin_comp` with its differentiability side conditions
-discharged by the `C²` regularity of `γ` and `φ`. -/
+/-- *The chain rule for the covariant acceleration of a $`C^2` curve* under a $`C^2` change of
+parameter {lean}`φ` from {lean}`u` into {lean}`s`:
+$`D_t (\gamma \circ \varphi)' = \varphi''(t) \gamma'(\varphi t) + \varphi'(t)^2 D_t \gamma'(\varphi t)`.
+This is {name}`CovariantDerivative.accelerationWithin_comp` with its differentiability side
+conditions discharged by the $`C^2` regularity of {lean}`γ` and {lean}`φ`. -/
 theorem accelerationWithin_comp_of_contDiffOn {φ : 𝕜 → 𝕜} {s u : Set 𝕜} {t : 𝕜}
     (hs : UniqueDiffOn 𝕜 s) (hγ : ContMDiffOn 𝓘(𝕜, 𝕜) I 2 γ s) (hu : UniqueDiffOn 𝕜 u)
     (hφ : ContDiffOn 𝕜 2 φ u) (hmaps : MapsTo φ u s) (ht : t ∈ u) :
@@ -325,8 +338,8 @@ section ConnectionCongr
 
 variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
 
-/-- Covariant acceleration within `s` at `t` depends on the connection only through its action on
-vector fields differentiable at `γ t`. -/
+/-- Covariant acceleration within {lean}`s` at {lean}`t` depends on the connection only through its
+action on vector fields differentiable at {lean}`γ t`. -/
 theorem accelerationWithin_congr_covariantDerivative
     {cov₁ cov₂ : _root_.CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
     {γ : 𝕜 → M} {s : Set 𝕜} {t : 𝕜}
@@ -334,8 +347,8 @@ theorem accelerationWithin_congr_covariantDerivative
     accelerationWithin cov₁ γ s t = accelerationWithin cov₂ γ s t := by
   simpa only [accelerationWithin_def] using alongCurveWithin_congr_covariantDerivative h
 
-/-- Unrestricted covariant acceleration at `t` depends on the connection only through its action on
-vector fields differentiable at `γ t`. -/
+/-- Unrestricted covariant acceleration at {lean}`t` depends on the connection only through its
+action on vector fields differentiable at {lean}`γ t`. -/
 theorem acceleration_congr_covariantDerivative
     {cov₁ cov₂ : _root_.CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
     {γ : 𝕜 → M} {t : 𝕜}

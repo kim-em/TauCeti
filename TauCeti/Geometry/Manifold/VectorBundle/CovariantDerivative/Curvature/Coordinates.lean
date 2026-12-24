@@ -11,40 +11,43 @@ public import TauCeti.Geometry.Manifold.VectorField.CoordinateFrame
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature in a coordinate frame
 
-The `l`-th coefficient of `R(∂ᵢ, ∂ⱼ)∂ₖ` is
-`∂ᵢΓˡⱼₖ - ∂ⱼΓˡᵢₖ + ∑ₘ (Γᵐⱼₖ Γˡᵢₘ - Γᵐᵢₖ Γˡⱼₘ)`.
-The first two arguments are the curvature directions, the third is the vector being
-differentiated, and the last index is the output coefficient.
+The $`l`-th coefficient of $`R(\partial_i, \partial_j)\partial_k` is
+$`\partial_i \Gamma^l_{jk} - \partial_j \Gamma^l_{ik} + \sum_m (\Gamma^m_{jk} \Gamma^l_{im} - \Gamma^m_{ik} \Gamma^l_{jm})`.
+The first two arguments are the curvature directions, the third is the vector being differentiated,
+and the last index is the output coefficient.
 
 Both the vector-valued expansion and its scalar coefficients are provided. They use the
-existing tangent trivialization and `TauCeti.Manifold.christoffelSymbol`, so an explicit
+existing tangent trivialization and {name}`TauCeti.Manifold.christoffelSymbol`, so an explicit
 metric's Christoffel calculation can be substituted directly to compute its curvature.
-Only `C¹` regularity of the connection on the chosen chart is required. The manifold is
-`C³` over the real or complex numbers, and analytic over other complete normed fields,
-as prescribed by `minSmoothness`. No metric or torsion hypothesis is needed. The formulas
+Only $`C^1` regularity of the connection on the chosen chart is required. The manifold is
+$`C^3` over the real or complex numbers, and analytic over other complete normed fields,
+as prescribed by {name}`minSmoothness`. No metric or torsion hypothesis is needed. The formulas
 hold on chart sources, including boundary points.
 
 For a smooth connection on a smooth real vector bundle (and in particular on the tangent bundle),
 the pointwise curvature tensor has the same expansion in terms of the model-space Christoffel map
-`Γ` (`TauCeti.Manifold.bundleChristoffelMap` / `TauCeti.Manifold.christoffelMap`): on vectors with
-coordinates `a`, `c` and `w`, the curvature `R(a, c)w` has coordinates
+$`\Gamma` ({name}`TauCeti.Manifold.bundleChristoffelMap` / {name}`TauCeti.Manifold.christoffelMap`):
+on vectors with coordinates $`a`, $`c` and $`w`, the curvature $`R(a, c)w` has coordinates
 
-`dΓ(a)(w, c) - dΓ(c)(w, a) + Γ(Γ(w, c), a) - Γ(Γ(w, a), c)`,
+$`d\Gamma(a)(w, c) - d\Gamma(c)(w, a) + \Gamma(\Gamma(w, c), a) - \Gamma(\Gamma(w, a), c)`,
 
-where `Γ(v, u)` is the coordinate vector of `∇_u` applied to the section with constant coordinates
-`v` (`CovariantDerivative.curvatureTensor_symm_trivializationAt_bundle` and
-`CovariantDerivative.curvatureTensor_symm_trivializationAt`). Covariant derivatives along curves,
-parametrized surfaces, and Frobenius total differential systems are computed with `Γ` as a bilinear
-map rather than through its scalar symbols, so this is the form in which their commutators are
-compared with the curvature.
+where $`\Gamma(v, u)` is the coordinate vector of $`\nabla_u` applied to the section with constant
+coordinates $`v` ({forward}`CovariantDerivative.curvatureTensor_symm_trivializationAt_bundle` and
+{forward}`CovariantDerivative.curvatureTensor_symm_trivializationAt`). Covariant derivatives along
+curves, parametrized surfaces, and Frobenius total differential systems are computed with $`\Gamma`
+as a bilinear map rather than through its scalar symbols, so this is the form in which their
+commutators are compared with the curvature.
 
-The sign convention follows J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed.,
+The sign convention follows J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed.,
 Springer GTM 176 (2018), Chapter 7, pp. 196–198:
-`R(X,Y)Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X,Y] Z`.
+$`R(X,Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X,Y]} Z`.
 -/
 
 public section
@@ -75,9 +78,9 @@ variable [ContMDiffCovariantDerivativeOn E 1 cov.toFun
 local notation "Γ" => christoffelSymbol I b e cov
 local notation "X" => Bundle.Trivialization.localFrame (trivializationAt E (TangentSpace I) x₀) b
 
-/-- The coordinate expansion of `R(∂ᵢ, ∂ⱼ)∂ₖ`. Its coefficients are the difference of
-the directional derivatives of the Christoffel symbols plus their quadratic contraction.
-This is valid for any `C¹` connection, without a metric or a torsion hypothesis. -/
+/-- The coordinate expansion of $`R(\partial_i, \partial_j)\partial_k`. Its coefficients are the
+difference of the directional derivatives of the Christoffel symbols plus their quadratic
+contraction. This is valid for any $`C^1` connection, without a metric or a torsion hypothesis. -/
 theorem curvatureOperator_localFrame_eq_sum {x : M}
     (hx : x ∈ (extChartAt I x₀).source) (i j k : ι) :
     cov.curvatureOperator (X i) (X j) (X k) x =
@@ -107,9 +110,9 @@ theorem curvatureOperator_localFrame_eq_sum {x : M}
   simp only [map_zero, zero_mul, Finset.sum_const_zero, sub_zero, hΓ] at h
   exact congrArg (fun c ↦ c • X l x) h
 
-/-- The scalar coordinate formula for `R(∂ᵢ, ∂ⱼ)∂ₖ`, in the output component `l`.
-The order of the indices agrees with `christoffelSymbol`: `Γ i k l` is the `l`-th
-component of `∇_{∂ᵢ} ∂ₖ`. -/
+/-- The scalar coordinate formula for $`R(\partial_i, \partial_j)\partial_k`, in the output
+component {lean}`l`. The order of the indices agrees with {name}`christoffelSymbol`: $`\Gamma i k l`
+is the {lean}`l`-th component of $`\nabla_{\partial_i} \partial_k`. -/
 theorem localFrameCoeff_curvatureOperator {x : M}
     (hx : x ∈ (extChartAt I x₀).source) (i j k l : ι) :
     (e).localFrameCoeff I b l x (cov.curvatureOperator (X i) (X j) (X k) x) =
@@ -136,10 +139,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (cov : CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
   {ι : Type*} [Fintype ι] (b : Basis ι ℝ F) (x₀ : M)
 
-/-- **The curvature tensor of a vector-bundle connection in preferred trivializations**, in terms
-of `Γ = bundleChristoffelMap b (trivializationAt E (TangentSpace I) x₀) ∇`. On tangent vectors with
-coordinates `a` and `c` and a fibre vector with coordinates `w`, the curvature `R(a, c)w` has
-coordinates `dΓ(a)(w, c) - dΓ(c)(w, a) + Γ(Γ(w, c), a) - Γ(Γ(w, a), c)`. -/
+/-- *The curvature tensor of a vector-bundle connection in preferred trivializations*, in terms of
+$`\Gamma = \operatorname{bundleChristoffelMap}(b, \operatorname{trivializationAt}(E, \operatorname{TangentSpace}(I), x_0), \nabla)`.
+On tangent vectors with coordinates {lean}`a` and {lean}`c` and a fibre vector with coordinates
+{lean}`w`, the curvature $`R(a, c)w` has coordinates
+$`d\Gamma(a)(w, c) - d\Gamma(c)(w, a) + \Gamma(\Gamma(w, c), a) - \Gamma(\Gamma(w, a), c)`. -/
 theorem curvatureTensor_symm_trivializationAt_bundle {x : M}
     (hxV : x ∈ (trivializationAt F V x₀).baseSet)
     (hx : x ∈ (extChartAt I x₀).source) (a c : E) (w : F) :
@@ -209,10 +213,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 local notation "e" => trivializationAt E (TangentSpace I) x₀
 
-/-- **The curvature tensor in a chart**, in terms of the model-space Christoffel map
-`Γ = christoffelMap b ∇` of the chart at `x₀`. On tangent vectors with coordinates `a`, `c` and
-`w`, the curvature `R(a, c)w` has coordinates
-`dΓ(a)(w, c) - dΓ(c)(w, a) + Γ(Γ(w, c), a) - Γ(Γ(w, a), c)`. -/
+/-- *The curvature tensor in a chart*, in terms of the model-space Christoffel map
+$`\Gamma = \operatorname{christoffelMap}(b) \nabla` of the chart at {lean}`x₀`. On tangent vectors
+with coordinates {lean}`a`, {lean}`c` and {lean}`w`, the curvature $`R(a, c)w` has coordinates
+$`d\Gamma(a)(w, c) - d\Gamma(c)(w, a) + \Gamma(\Gamma(w, c), a) - \Gamma(\Gamma(w, a), c)`. -/
 theorem curvatureTensor_symm_trivializationAt {x : M} (hx : x ∈ (extChartAt I x₀).source)
     (a c w : E) :
     letI Γ := christoffelMap b (cov.isCovariantDerivativeOn (s := (e).baseSet))

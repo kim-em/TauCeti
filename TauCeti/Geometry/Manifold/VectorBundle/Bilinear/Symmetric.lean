@@ -7,38 +7,42 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 public import TauCeti.Topology.VectorBundle.SymmetricBilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `C^n` bundle of symmetric bilinear maps
+# The $`C^n` bundle of symmetric bilinear maps
 
-For a `C^n` vector bundle `V` with model fibre `F` and a normed space `G`, the topological vector
-bundle `fun x ↦ symmetricBilinearMaps 𝕜 (V x) G` of symmetric bilinear maps is a `C^n` vector
-bundle, provided two is invertible in `𝕜`. For `G = ℝ` and the tangent bundle this is the bundle
-`Sym²(T*M)` of symmetric covariant two-tensors.
+For a $`C^n` vector bundle $`V` with model fibre $`F` and a normed space $`G`, the topological
+vector bundle $`x \mapsto \operatorname{symmetricBilinearMaps}(\mathbb{k}, V(x), G)` of symmetric
+bilinear maps is a $`C^n` vector bundle, provided two is invertible in $`\mathbb{k}`. For
+$`G = \mathbb{R}` and the tangent bundle this is the bundle $`\operatorname{Sym}^2(T\cdot M)` of
+symmetric covariant two-tensors.
 
 Its coordinate changes are pullbacks of symmetric bilinear maps along the coordinate changes of
-`V`. Their regularity is read off through the ambient space of all bilinear maps: the inclusion of
-the symmetric subspace and the symmetrization `b ↦ (b + bᵀ) / 2` are continuous linear maps, and
-the symmetrization is a retraction onto the symmetric subspace.
+$`V`. Their regularity is read off through the ambient space of all bilinear maps: the inclusion of
+the symmetric subspace and the symmetrization $`b \mapsto (b + b^T) / 2` are continuous linear maps,
+and the symmetrization is a retraction onto the symmetric subspace.
 
-The same retraction compares the bundle with the ambient bundle of bilinear maps: a map into
-the symmetric bundle is `C^n` if and only if the corresponding map into the bundle of all bilinear
-maps is `C^n`. Consequently the `C^n` sections of the symmetric
-bundle are identified with the symmetric `C^n` bilinear sections,
-`TauCeti.Manifold.symmetricBilinearSectionEquiv`. Riemannian metrics are among the latter, as the
-positive-definite symmetric sections.
+The same retraction compares the bundle with the ambient bundle of bilinear maps: a map into the
+symmetric bundle is $`C^n` if and only if the corresponding map into the bundle of all bilinear maps
+is $`C^n`. Consequently the $`C^n` sections of the symmetric bundle are identified with the
+symmetric $`C^n` bilinear sections, {forward}`TauCeti.Manifold.symmetricBilinearSectionEquiv`.
+Riemannian metrics are among the latter, as the positive-definite symmetric sections.
 
-The `C^n` structure follows Mathlib's `C^n` bundle of continuous alternating maps,
-`Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap`, by Sébastien Gouëzel.
+The $`C^n` structure follows Mathlib's $`C^n` bundle of continuous alternating maps,
+{module -checked}`Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap`, by Sébastien
+Gouëzel.
 
 ## Main results
 
-* `ContMDiffVectorBundle.symmetricBilinearMaps`: the bundle of symmetric bilinear maps on a `C^n`
-  vector bundle is a `C^n` vector bundle.
-* `TauCeti.Manifold.contMDiffWithinAt_symmetricBilinearMaps_iff`: regularity of a map into
+* {forward}`ContMDiffVectorBundle.symmetricBilinearMaps`: the bundle of symmetric bilinear maps on a
+  $`C^n` vector bundle is a $`C^n` vector bundle.
+* {forward}`TauCeti.Manifold.contMDiffWithinAt_symmetricBilinearMaps_iff`: regularity of a map into
   the symmetric bilinear bundle agrees with regularity into the ambient bilinear bundle.
-* `TauCeti.Manifold.symmetricBilinearSectionEquiv`: `C^n` sections of the symmetric bundle are the
-  symmetric `C^n` bilinear sections.
+* {forward}`TauCeti.Manifold.symmetricBilinearSectionEquiv`: $`C^n` sections of the symmetric bundle
+  are the symmetric $`C^n` bilinear sections.
 -/
 
 public section
@@ -61,7 +65,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NeZero (2 : 𝕜)]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {n : ℕ∞ω}
 
-/-- When two is invertible, symmetric pullback depends in a `C^n` way on the map it pulls back
+/-- When two is invertible, symmetric pullback depends in a $`C^n` way on the map it pulls back
 along. -/
 theorem ContMDiffOn.symmetricBilinearMapsComp {P : M → F' →L[𝕜] F} {s : Set M}
     (hP : ContMDiffOn IM 𝓘(𝕜, F' →L[𝕜] F) n P s) :
@@ -89,7 +93,7 @@ theorem ContMDiffOn.symmetricBilinearMapsComp {P : M → F' →L[𝕜] F} {s : S
 
 end Pullback
 
-/-! ### The `C^n` vector bundle structure -/
+/-! ### The $`C^n` vector bundle structure -/
 
 section Bundle
 
@@ -103,7 +107,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NeZero (2 : 𝕜)]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {n : ℕ∞ω} [ContMDiffVectorBundle n F V IB]
 
-/-- The coordinate changes of the bundle of symmetric bilinear maps are `C^n`. -/
+/-- The coordinate changes of the bundle of symmetric bilinear maps are $`C^n`. -/
 theorem Bundle.Pretrivialization.contMDiffOn_symmetricBilinearMapsCoordChange
     (e e' : Trivialization F (π F V)) [MemTrivializationAtlas e] [MemTrivializationAtlas e'] :
     ContMDiffOn IB
@@ -123,8 +127,8 @@ instance TauCeti.isContMDiff_symmetricBilinearMapsVectorPrebundle :
       Pretrivialization.contMDiffOn_symmetricBilinearMapsCoordChange e e',
       fun _ hb ↦ Pretrivialization.symmetricBilinearMapsCoordChange_apply G hb⟩
 
-/-- When two is invertible, the symmetric bilinear maps on the fibres of a `C^n` vector bundle
-form a `C^n` vector bundle. -/
+/-- When two is invertible, the symmetric bilinear maps on the fibres of a $`C^n` vector bundle
+form a $`C^n` vector bundle. -/
 instance ContMDiffVectorBundle.symmetricBilinearMaps :
     ContMDiffVectorBundle n (symmetricBilinearMaps 𝕜 F G)
       (fun x ↦ symmetricBilinearMaps 𝕜 (V x) G) IB :=
@@ -153,8 +157,8 @@ variable [NeZero (2 : 𝕜)]
   {f : N → TotalSpace (symmetricBilinearMaps 𝕜 F G)
     (fun y ↦ symmetricBilinearMaps 𝕜 (V y) G)}
 
-/-- A map into the symmetric bilinear bundle is `C^n` exactly when the corresponding map into
-its ambient bilinear bundle is `C^n`. The base map need not be assumed regular: its regularity is
+/-- A map into the symmetric bilinear bundle is $`C^n` exactly when the corresponding map into
+its ambient bilinear bundle is $`C^n`. The base map need not be assumed regular: its regularity is
 part of either side of the equivalence. -/
 theorem contMDiffWithinAt_symmetricBilinearMaps_iff
     {s : Set N} {x₀ : N} :
@@ -182,8 +186,8 @@ theorem contMDiffWithinAt_symmetricBilinearMaps_iff
       simp [← coe_trivializationAt_symmetricBilinearMaps_snd hx (f x).snd]
     · simp [← coe_trivializationAt_symmetricBilinearMaps_snd hx₀ (f x₀).snd]
 
-/-- A map into the symmetric bilinear bundle is `C^n` at a point exactly when the corresponding
-map into its ambient bilinear bundle is `C^n` at that point. -/
+/-- A map into the symmetric bilinear bundle is $`C^n` at a point exactly when the corresponding
+map into its ambient bilinear bundle is $`C^n` at that point. -/
 theorem contMDiffAt_symmetricBilinearMaps_iff {x₀ : N} :
     ContMDiffAt IN (IB.prod 𝓘(𝕜, symmetricBilinearMaps 𝕜 F G)) n f x₀ ↔
       ContMDiffAt IN (IB.prod 𝓘(𝕜, F →L[𝕜] F →L[𝕜] G)) n
@@ -192,8 +196,8 @@ theorem contMDiffAt_symmetricBilinearMaps_iff {x₀ : N} :
           ((f x).snd : V (f x).proj →L[𝕜] V (f x).proj →L[𝕜] G)) x₀ :=
   contMDiffWithinAt_symmetricBilinearMaps_iff
 
-/-- A map into the symmetric bilinear bundle is `C^n` on a set exactly when the corresponding
-map into its ambient bilinear bundle is `C^n` on that set. -/
+/-- A map into the symmetric bilinear bundle is $`C^n` on a set exactly when the corresponding
+map into its ambient bilinear bundle is $`C^n` on that set. -/
 theorem contMDiffOn_symmetricBilinearMaps_iff {s : Set N} :
     ContMDiffOn IN (IB.prod 𝓘(𝕜, symmetricBilinearMaps 𝕜 F G)) n f s ↔
       ContMDiffOn IN (IB.prod 𝓘(𝕜, F →L[𝕜] F →L[𝕜] G)) n
@@ -202,8 +206,8 @@ theorem contMDiffOn_symmetricBilinearMaps_iff {s : Set N} :
           ((f x).snd : V (f x).proj →L[𝕜] V (f x).proj →L[𝕜] G)) s :=
   forall₂_congr fun _ _ ↦ contMDiffWithinAt_symmetricBilinearMaps_iff
 
-/-- A map into the symmetric bilinear bundle is `C^n` exactly when the corresponding map into
-its ambient bilinear bundle is `C^n`. -/
+/-- A map into the symmetric bilinear bundle is $`C^n` exactly when the corresponding map into
+its ambient bilinear bundle is $`C^n`. -/
 theorem contMDiff_symmetricBilinearMaps_iff :
     ContMDiff IN (IB.prod 𝓘(𝕜, symmetricBilinearMaps 𝕜 F G)) n f ↔
       ContMDiff IN (IB.prod 𝓘(𝕜, F →L[𝕜] F →L[𝕜] G)) n
@@ -213,7 +217,7 @@ theorem contMDiff_symmetricBilinearMaps_iff :
   forall_congr' fun _ ↦ contMDiffAt_symmetricBilinearMaps_iff
 
 variable (IB n) in
-/-- The `C^n` sections of the bundle of symmetric bilinear maps are the symmetric `C^n` bilinear
+/-- The $`C^n` sections of the bundle of symmetric bilinear maps are the symmetric $`C^n` bilinear
 sections. -/
 def symmetricBilinearSectionEquiv :
     Cₛ^n⟮IB; symmetricBilinearMaps 𝕜 F G, fun x ↦ symmetricBilinearMaps 𝕜 (V x) G⟯ ≃ₗ[𝕜]

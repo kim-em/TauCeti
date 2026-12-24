@@ -10,28 +10,36 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating a bundle endomorphism applied to a field along a curve
 
-For an ambient endomorphism `A` and a field `V` along a curve `γ`, the covariant product rule is
-`D(A V) = (∇ A)(γ') V + A (D V)`. The connection on endomorphisms is the induced Hom
-connection. The rules `alongCurveWithin_clm_apply` and `alongCurve_clm_apply` apply within a
+For an ambient endomorphism $`A` and a field $`V` along a curve $`\gamma`, the covariant product
+rule is $`D(A V) = (\nabla A)(\gamma') V + A (D V)`. The connection on endomorphisms is the induced
+Hom connection. The rules
+{forward (full := CovariantDerivative.alongCurveWithin_clm_apply)}`alongCurveWithin_clm_apply` and
+{forward (full := CovariantDerivative.alongCurve_clm_apply)}`alongCurve_clm_apply` apply within a
 parameter set and on the full parameter line, respectively. They apply to the target-dependent
 almost complex structures appearing in linearized Cauchy–Riemann equations.
 
-At a zero of a tangent field `V` along a curve, the covariant derivative of `A V` is
-`A (D V)` for every differentiable family of endomorphisms `A`. The derivative of `A`
-and both connection correction terms vanish there. This zero-field rule,
-`alongCurveWithin_clm_apply_of_eq_zero` (and `alongCurve_clm_apply_of_eq_zero` on the full
-parameter line), does not require a connection on the endomorphism
-bundle, nor any compatibility of `A` with the tangent connection. It applies within parameter
-sets, including at endpoints, and allows the Jacobi equation to be differentiated at a zero
-of the Jacobi field. Its linear combination form, `alongCurve_smul_sub_smul_apply_of_eq_zero`,
-differentiates `a V - b A V` at a zero of `V` on the full parameter line.
+At a zero of a tangent field $`V` along a curve, the covariant derivative of $`A V` is $`A (D V)`
+for every differentiable family of endomorphisms $`A`. The derivative of $`A` and both connection
+correction terms vanish there. This zero-field rule,
+{forward (full := CovariantDerivative.alongCurveWithin_clm_apply_of_eq_zero)}`alongCurveWithin_clm_apply_of_eq_zero`
+(and
+{forward (full := CovariantDerivative.alongCurve_clm_apply_of_eq_zero)}`alongCurve_clm_apply_of_eq_zero`
+on the full parameter line), does not require a connection on the endomorphism bundle, nor any
+compatibility of $`A` with the tangent connection. It applies within parameter sets, including at
+endpoints, and allows the Jacobi equation to be differentiated at a zero of the Jacobi field. Its
+linear combination form,
+{forward (full := CovariantDerivative.alongCurve_smul_sub_smul_apply_of_eq_zero)}`alongCurve_smul_sub_smul_apply_of_eq_zero`,
+differentiates $`a V - b A V` at a zero of $`V` on the full parameter line.
 
 The proof uses Mathlib's hom-bundle coordinates and the native along-curve derivative.
-See J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4,
+See J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4,
 for covariant differentiation along curves and its product rule.
 -/
 
@@ -54,7 +62,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   (cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
   (γ : 𝕜 → M) (V : ∀ t, TangentSpace I (γ t))
 
-/-- If `V` vanishes at a parameter, differentiating `A V` covariantly there gives `A (D V)`.
+/-- If {lean}`V` vanishes at a parameter, differentiating $`A V` covariantly there gives $`A (D V)`.
 The endomorphism family and the field need only be differentiable within the parameter set. -/
 theorem alongCurveWithin_clm_apply_of_eq_zero
     (A : ∀ r, TangentSpace I (γ r) →L[𝕜] TangentSpace I (γ r))
@@ -95,8 +103,8 @@ theorem alongCurveWithin_clm_apply_of_eq_zero
     continuousLinearMapAt_trivializationAt_self, symmL_trivializationAt_self]
   exact zero_add _
 
-/-- If `V` vanishes at a parameter, differentiating `A V` covariantly along the full parameter
-line there gives `A (D V)`. -/
+/-- If {lean}`V` vanishes at a parameter, differentiating $`A V` covariantly along the full
+parameter line there gives $`A (D V)`. -/
 theorem alongCurve_clm_apply_of_eq_zero
     (A : ∀ r, TangentSpace I (γ r) →L[𝕜] TangentSpace I (γ r)) {t : 𝕜}
     (hA : MDifferentiableAt 𝓘(𝕜, 𝕜) (I.prod 𝓘(𝕜, E →L[𝕜] E))
@@ -109,9 +117,9 @@ theorem alongCurve_clm_apply_of_eq_zero
     alongCurveWithin_clm_apply_of_eq_zero cov γ V A (s := Set.univ) hA.mdifferentiableWithinAt
       hV.mdifferentiableWithinAt hzero
 
-/-- If `V` vanishes at a parameter, the covariant derivative of `a V - b A V` along the full
-parameter line there is `a D V - b A (D V)`, for a differentiable family of endomorphisms `A`:
-the derivative of `A` multiplies the value of `V`. -/
+/-- If {lean}`V` vanishes at a parameter, the covariant derivative of $`a V - b A V` along the full
+parameter line there is $`a D V - b A (D V)`, for a differentiable family of endomorphisms
+{lean}`A`: the derivative of {lean}`A` multiplies the value of {lean}`V`. -/
 theorem alongCurve_smul_sub_smul_apply_of_eq_zero
     (A : ∀ r, TangentSpace I (γ r) →L[𝕜] TangentSpace I (γ r)) {a b t : 𝕜}
     (hA : MDifferentiableAt 𝓘(𝕜, 𝕜) (I.prod 𝓘(𝕜, E →L[𝕜] E))
@@ -133,7 +141,7 @@ theorem alongCurve_smul_sub_smul_apply_of_eq_zero
     alongCurve_const_smul, alongCurve_const_smul,
     alongCurve_clm_apply_of_eq_zero cov γ V A hA hV hzero]
 
-/-- **Covariant product rule within a parameter set.** An ambient endomorphism acts on an
+/-- *Covariant product rule within a parameter set.* An ambient endomorphism acts on an
 arbitrary field along the curve; its derivative uses the induced endomorphism connection.
 Neither the connection nor the endomorphism needs to preserve a metric. -/
 theorem alongCurveWithin_clm_apply
@@ -181,7 +189,7 @@ theorem alongCurveWithin_clm_apply
   rw [hsum, hhom, hsumV, map_add]
   abel
 
-/-- **Covariant product rule along a curve.** An ambient endomorphism acts on an arbitrary
+/-- *Covariant product rule along a curve.* An ambient endomorphism acts on an arbitrary
 field along the curve; its derivative uses the induced endomorphism connection. Neither the
 connection nor the endomorphism needs to preserve a metric. -/
 theorem alongCurve_clm_apply

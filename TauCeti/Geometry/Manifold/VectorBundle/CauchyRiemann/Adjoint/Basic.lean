@@ -15,87 +15,98 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Dual
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Inner
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of a real Cauchy–Riemann operator
 
-Let `M` be a manifold without boundary with an almost complex structure `j` and a Riemannian
-metric for which `j` is orthogonal, and let `V → M` be a complex vector bundle with a Hermitian
-metric, that is a real fibre metric for which multiplication by `i` is orthogonal. Let `D` be a
-smooth real Cauchy–Riemann operator on `V` (`TauCeti.IsRealCauchyRiemannOperator`). The `L²`
-pairing of sections uses the fibre metric and the Riemannian volume `dV`, and the pairing of
-`V`-valued one-forms uses the Hilbert–Schmidt inner product
-`ContinuousLinearMap.hilbertSchmidtInner`.
+Let $`M` be a manifold without boundary with an almost complex structure $`j` and a Riemannian
+metric for which $`j` is orthogonal, and let $`V \to M` be a complex vector bundle with a Hermitian
+metric, that is a real fibre metric for which multiplication by $`i` is orthogonal. Let $`D` be a
+smooth real Cauchy–Riemann operator on $`V` ({name}`TauCeti.IsRealCauchyRiemannOperator`). The
+$`L^2` pairing of sections uses the fibre metric and the Riemannian volume $`dV`, and the pairing of
+$`V`-valued one-forms uses the Hilbert–Schmidt inner product
+{name}`ContinuousLinearMap.hilbertSchmidtInner`.
 
-The **formal adjoint** `D*` of `D` (`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint`) is built
-from a metric connection `∇` on `V`. The operator `D` differs from the real Cauchy–Riemann operator
-`(∇ξ)^{0,1}` by a zeroth-order term `a` (`TauCeti.IsRealCauchyRiemannOperator.difference`), and
+The *formal adjoint* $`D^*` of $`D` ({forward}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint`)
+is built from a metric connection $`\nabla` on $`V`. The operator $`D` differs from the real
+Cauchy–Riemann operator $`(\nabla\xi)^{0,1}` by a zeroth-order term $`a`
+({name}`TauCeti.IsRealCauchyRiemannOperator.difference`), and
 
-`D* η = ∇* η + a* η`,
+$`D^*(\eta) = \nabla\cdot \eta + a^*(\eta)`,
 
-where `∇*` is the formal adjoint of `∇` for the Levi-Civita connection
-(`CovariantDerivative.formalAdjoint`) and `a* η` is the fibrewise adjoint of `a` for the
-Hilbert–Schmidt pairing, `⟪a* η, e⟫ = ⟪η, a e⟫_HS`. **Green's formula** (McDuff–Salamon,
-Lemma C.1.9, for a surface without boundary) is
+where $`\nabla^*` is the formal adjoint of $`\nabla` for the Levi-Civita connection
+({name}`CovariantDerivative.formalAdjoint`) and $`a^* \eta` is the fibrewise adjoint of $`a` for the
+Hilbert–Schmidt pairing, $`\langle a^* \eta, e \rangle = \langle \eta, a e \rangle_{HS}`. *Green's
+formula* (McDuff–Salamon, Lemma C.1.9, for a surface without boundary) is
 
-`∫ ⟪D* η, ξ⟫ dV = ∫ ⟪η, D ξ⟫_HS dV`
+$`\int \langle D^* \eta, \xi \rangle \, dV = \int \langle \eta, D \xi \rangle_{HS} \, dV`
 
-for a smooth compactly supported section `ξ` and a smooth `(0,1)`-form `η`. On a `(0,1)`-form the
-pairings with `(∇ξ)^{0,1}` and with `∇ξ` agree, because the `(0,1)`-projection is self-adjoint for
-compatible metrics
-(`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.hilbertSchmidtInner_zeroOnePart_right`), so
-Green's formula follows from integration by parts for `∇`
-(`CovariantDerivative.IsMetricCompatible.integral_inner_formalAdjoint`).
+for a smooth compactly supported section $`\xi` and a smooth $`(0,1)`-form $`\eta`. On a
+$`(0,1)`-form the pairings with $`(\nabla\xi)^{0,1}` and with $`\nabla\xi` agree, because the
+$`(0,1)`-projection is self-adjoint for compatible metrics
+({name}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.hilbertSchmidtInner_zeroOnePart_right`),
+so Green's formula follows from integration by parts for $`\nabla`
+({name}`CovariantDerivative.IsMetricCompatible.integral_inner_formalAdjoint`).
 
-For compatible metrics, the adjoint `D*` sends smooth `(0,1)`-forms to smooth sections.
-Green's formula characterizes these sections uniquely, so `D*` is independent of the metric
-connection on such forms. It is real linear and satisfies the Leibniz rule
-`D* (f η) = f D* η - η (grad f)`. In real dimension two, for a `(0,1)`-form `η` the term
-`η (grad f)` only involves the complex linear part `∂f` of `df`
-(`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_mgradient`), so `D*` is of `∂`-type.
+For compatible metrics, the adjoint $`D^*` sends smooth $`(0,1)`-forms to smooth sections. Green's
+formula characterizes these sections uniquely, so $`D^*` is independent of the metric connection on
+such forms. It is real linear and satisfies the Leibniz rule
+$`D^*(f(\eta)) = f(D^*, \eta) - \eta(\operatorname{grad}(f))`. In real dimension two, for a
+$`(0,1)`-form $`\eta` the term $`\eta(\operatorname{grad}(f))` only involves the complex linear part
+$`\partial f` of $`df`
+({forward}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_mgradient`), so $`D^*` is of
+$`\partial`-type.
 
-The local regularity results also hold on manifolds with corners. They assume a smooth
-connection and tangent metric, a `C^n` fibre metric and a `C^m` operator with `n ≤ m ≤ ∞`.
+The local regularity results also hold on manifolds with corners. They assume a smooth connection
+and tangent metric, a $`C^n` fibre metric and a $`C^m` operator with $`n \le m \le \infty`.
 
 ## Main definitions
 
-* `TauCeti.IsRealCauchyRiemannOperator.formalAdjoint`: the formal adjoint `D*`.
-* `TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjoint`: the smooth `(0,1)`-forms `η` with
-  `D* η = 0`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint`: the formal adjoint $`D^*`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjoint`: the smooth $`(0,1)`-forms $`\eta`
+  with $`D^* \eta = 0`.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.inner_formalAdjoint`: `⟪D* η, e⟫ = ⟪∇* η, e⟫ + ⟪η, a e⟫_HS`.
-* `TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_add`, `formalAdjoint_const_smul` and
-  their variants: linearity of `D*`.
-* `TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_congr_of_eventuallyEq`: `D*` is local.
-* `TauCeti.IsRealCauchyRiemannOperator.contMDiffOn_formalAdjoint` and its global version
-  `TauCeti.IsRealCauchyRiemannOperator.contMDiff_formalAdjoint`: on an open set where the metrics
-  are compatible and `D` is `C^m`, `D*` sends `C^(n+1)` forms of type `(0,1)` to `C^n` sections
-  for `n ≤ m`.
-* `TauCeti.IsRealCauchyRiemannOperator.contMDiffOn_formalAdjoint_of_complex_vectorBundle`: on a
-  complex vector bundle, the formula sends `C^(n+1)` one-forms to `C^n` sections on any open
-  set where `D` is `C^m` with `n ≤ m`, without compatibility assumptions on the metrics.
-* `TauCeti.IsRealCauchyRiemannOperator.continuousOn_innerSL_formalAdjoint_comp_symmL`: the
-  covector field `⟪D* η, ·⟫` of a `C¹` one-form `η` is continuous in local trivializations,
-  including on manifolds with corners.
-* `TauCeti.IsRealCauchyRiemannOperator.integral_inner_formalAdjoint`: Green's formula
-  `∫ ⟪D* η, ξ⟫ dV = ∫ ⟪η, D ξ⟫_HS dV` for compactly supported `ξ`, and
-  `TauCeti.IsRealCauchyRiemannOperator.integral_inner_formalAdjoint_of_compactSpace` on a closed
-  manifold.
-* `TauCeti.IsRealCauchyRiemannOperator.eq_formalAdjoint_of_forall_integral_inner_eq`: a smooth
-  section satisfying Green's formula is `D* η`, and
-  `TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_eq_of_isMetricCompatible`: `D*` does not
-  depend on the metric connection.
-* `TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_smul`: the Leibniz rule
-  `D* (f η) = f D* η - η (grad f)`.
-* `TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_mgradient`: in real dimension two,
-  `η (grad f) = df v • η v - df (j v) • i • η v` for a `(0,1)`-form `η` and a unit vector `v`, so
-  the symbol of `D*` involves `∂f` and not `∂bar f`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.inner_formalAdjoint`:
+  $`\langle D^* \eta, e \rangle = \langle \nabla^* \eta, e \rangle + \langle \eta, a e \rangle_{HS}`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_add`,
+  {forward (full := TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_const_smul)}`formalAdjoint_const_smul`
+  and their variants: linearity of $`D^*`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_congr_of_eventuallyEq`: $`D^*` is
+  local.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.contMDiffOn_formalAdjoint` and its global version
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.contMDiff_formalAdjoint`: on an open set where the
+  metrics are compatible and $`D` is $`C^m`, $`D^*` sends $`C^{n+1}` forms of type $`(0,1)` to
+  $`C^n` sections for $`n \le m`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.contMDiffOn_formalAdjoint_of_complex_vectorBundle`:
+  on a complex vector bundle, the formula sends $`C^{n+1}` one-forms to $`C^n` sections on any open
+  set where $`D` is $`C^m` with $`n \le m`, without compatibility assumptions on the metrics.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.continuousOn_innerSL_formalAdjoint_comp_symmL`: the
+  covector field $`\langle D^* \eta, \cdot \rangle` of a $`C^1` one-form $`\eta` is continuous in
+  local trivializations, including on manifolds with corners.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.integral_inner_formalAdjoint`: Green's formula
+  $`\int \langle D^* \eta, \xi \rangle \, dV = \int \langle \eta, D \xi \rangle_{HS} \, dV` for
+  compactly supported $`\xi`, and
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.integral_inner_formalAdjoint_of_compactSpace` on a
+  closed manifold.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.eq_formalAdjoint_of_forall_integral_inner_eq`: a
+  smooth section satisfying Green's formula is $`D^* \eta`, and
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_eq_of_isMetricCompatible`: $`D^*` does
+  not depend on the metric connection.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_smul`: the Leibniz rule
+  $`D^*(f(\eta)) = f(D^*, \eta) - \eta(\operatorname{grad}(f))`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_mgradient`: in real dimension
+  two, $`\eta(\operatorname{grad}(f)) = df(v) \cdot \eta(v) - df(j(v)) \cdot i \cdot \eta(v)` for a
+  $`(0,1)`-form $`\eta` and a unit vector $`v`, so the symbol of $`D^*` involves $`\partial f` and
+  not $`\partial\operatorname{bar}(f)`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, Lemma C.1.9.
 -/
 
@@ -127,13 +138,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] [FiniteDimensional ℝ F]
   [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)] [ContMDiffVectorBundle ∞ F V I] in
-/-- **The formal adjoint is of `∂`-type.** In real dimension two, for an orthogonal almost
-complex structure `j`, a `(0,1)`-form `θ` at `x` and a unit tangent vector `v`, the term
-`θ (grad f)` in the Leibniz rule of the formal adjoint
-(`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_smul`) is
-`df v • θ v - df (j v) • i • θ v`. So it only involves the complex linear part
-`∂f = ½ (df - i • df ∘ j)` of `df`, where a real Cauchy–Riemann operator involves the complex
-antilinear part `∂bar f`. -/
+/-- *The formal adjoint is of $`\partial`-type.* In real dimension two, for an orthogonal almost
+complex structure {lean}`j`, a $`(0,1)`-form {lean}`θ` at {lean}`x` and a unit tangent vector
+{lean}`v`, the term $`\theta(\operatorname{grad}(f))` in the Leibniz rule of the formal adjoint
+({forward}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_smul`) is
+$`df(v) \cdot \theta(v) - df(j(v)) \cdot i \cdot \theta(v)`. So it only involves the complex linear
+part $`\partial f = \tfrac{1}{2} (df - i \cdot df \circ j)` of $`df`, where a real Cauchy–Riemann
+operator involves the complex antilinear part $`\partial\operatorname{bar}(f)`. -/
 theorem SmoothAlmostComplexStructure.IsZeroOneForm.apply_mgradient {x : M}
     {θ : TangentSpace I x →L[ℝ] V x} (hθ : j.IsZeroOneForm θ)
     (hJ : ∀ u v : TangentSpace I x, ⟪j x u, j x v⟫ = ⟪u, v⟫)
@@ -170,22 +181,26 @@ theorem SmoothAlmostComplexStructure.IsZeroOneForm.apply_mgradient {x : M}
 
 namespace IsRealCauchyRiemannOperator
 
-/-- The **formal adjoint** `D* η = ∇* η + a* η` of a real Cauchy–Riemann operator `D`, applied to
-a `V`-valued one-form `η` at `x`. Here `∇*` is the formal adjoint of the connection `∇` for the
-Levi-Civita connection, `a = D - (∇ ·)^{0,1}` is the zeroth-order term by which `D` differs from
-the `(0,1)`-part of `∇`, and `a* η` is its fibrewise adjoint for the Hilbert–Schmidt pairing,
-`⟪a* η, e⟫ = ⟪η, a e⟫_HS` (`TauCeti.IsRealCauchyRiemannOperator.inner_formalAdjoint`). For
-compatible metrics and a smooth metric connection, it is the formal adjoint of `D` on smooth
-`(0,1)`-forms (`TauCeti.IsRealCauchyRiemannOperator.integral_inner_formalAdjoint`), and on those
-it does not depend on `∇`
-(`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_eq_of_isMetricCompatible`). -/
+/-- The *formal adjoint* $`D^*(\eta) = \nabla\cdot \eta + a^*(\eta)` of a real Cauchy–Riemann
+operator {lean}`D`, applied to a {lean}`V`-valued one-form {lean}`η` at {lean}`x`. Here $`\nabla^*`
+is the formal adjoint of the connection $`\nabla` for the Levi-Civita connection,
+$`a = D - (\nabla \cdot)^{0,1}` is the zeroth-order term by which {lean}`D` differs from the
+$`(0,1)`-part of $`\nabla`, and $`a^* \eta` is its fibrewise adjoint for the Hilbert–Schmidt
+pairing, $`\langle a^* \eta, e \rangle = \langle \eta, a e \rangle_{HS}`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.inner_formalAdjoint`). For compatible metrics and a
+smooth metric connection, it is the formal adjoint of {lean}`D` on smooth $`(0,1)`-forms
+({forward}`TauCeti.IsRealCauchyRiemannOperator.integral_inner_formalAdjoint`), and on those it does
+not depend on $`\nabla`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_eq_of_isMetricCompatible`). -/
 def formalAdjoint (η : Π x : M, TangentSpace I x →L[ℝ] V x) (x : M) : V x :=
   cov.formalAdjoint (leviCivitaConnection I M) η x +
     (innerSL ℝ (E := V x)).inverse ((η x).hilbertSchmidtInnerL.comp
       (hD.difference (cov.isCovariantDerivativeOnUniv.isRealCauchyRiemannOperator_zeroOnePart j) x))
 
-/-- The defining property of the formal adjoint: `⟪D* η, e⟫ = ⟪∇* η, e⟫ + ⟪η, a e⟫_HS`, where
-`a = D - (∇ ·)^{0,1}` is the zeroth-order term of `D` relative to `∇`. -/
+/-- The defining property of the formal adjoint:
+$`\langle D^* \eta, e \rangle = \langle \nabla^* \eta, e \rangle + \langle \eta, a e \rangle_{HS}`,
+where $`a = D - (\nabla \cdot)^{0,1}` is the zeroth-order term of {lean}`D` relative to $`\nabla`.
+-/
 theorem inner_formalAdjoint (η : Π x : M, TangentSpace I x →L[ℝ] V x) (x : M) (e : V x) :
     ⟪hD.formalAdjoint cov η x, e⟫ = ⟪cov.formalAdjoint (leviCivitaConnection I M) η x, e⟫ +
       (η x).hilbertSchmidtInner (hD.difference
@@ -197,10 +212,11 @@ theorem inner_formalAdjoint (η : Π x : M, TangentSpace I x →L[ℝ] V x) (x :
   rw [← innerSL_apply_apply ℝ, hinv.self_apply_inverse, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.hilbertSchmidtInnerL_apply]
 
-/-- **Leibniz rule for the formal adjoint.** For a function `f` and a one-form `η` differentiable
-at `x`, `D* (f η) = f D* η - η (grad f)`. So `D*` is a first-order operator whose symbol is
-`-η (grad f)`. In real dimension two, on a `(0,1)`-form `η` this only involves the complex linear
-part `∂f` of `df` (`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_mgradient`). -/
+/-- *Leibniz rule for the formal adjoint.* For a function {lean}`f` and a one-form {lean}`η`
+differentiable at {lean}`x`, $`D^*(f(\eta)) = f(D^*, \eta) - \eta(\operatorname{grad}(f))`. So
+$`D^*` is a first-order operator whose symbol is $`-\eta(\operatorname{grad}(f))`. In real dimension
+two, on a $`(0,1)`-form {lean}`η` this only involves the complex linear part $`\partial f` of $`df`
+({name}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.apply_mgradient`). -/
 theorem formalAdjoint_smul {f : M → ℝ} {x : M} (hf : MDiffAt f x)
     (hη : MDiffAt
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] F) (E := fun z ↦ TangentSpace I z →L[ℝ] V z) y (η y)) x) :
@@ -259,9 +275,9 @@ theorem formalAdjoint_sub {η η' : Π x : M, TangentSpace I x →L[ℝ] V x} {x
       Pi.sub_apply, ContinuousLinearMap.hilbertSchmidtInner_sub_left, inner_sub_left]
     ring
 
-/-- **The kernel of the formal adjoint**: the real subspace of smooth `(0,1)`-forms `η` with
-`D* η = 0`. On a closed surface, with compatible metrics and a smooth metric connection, it is the
-cokernel of `D` (McDuff–Salamon, (C.1.3)). -/
+/-- *The kernel of the formal adjoint*: the real subspace of smooth $`(0,1)`-forms $`\eta` with
+$`D^* \eta = 0`. On a closed surface, with compatible metrics and a smooth metric connection, it is
+the cokernel of {lean}`D` (McDuff–Salamon, (C.1.3)). -/
 def kerFormalAdjoint : Submodule ℝ (Π x : M, TangentSpace I x →L[ℝ] V x) where
   carrier := {η | ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] F) (E := fun y ↦ TangentSpace I y →L[ℝ] V y) x (η x)) ∧
@@ -281,16 +297,16 @@ def kerFormalAdjoint : Submodule ℝ (Π x : M, TangentSpace I x →L[ℝ] V x) 
         smul_neg, smul_comm c Complex.I],
       fun x ↦ by rw [formalAdjoint_const_smul, hDη, smul_zero]⟩
 
-/-- Membership in `TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjoint`: `η` is a smooth
-`(0,1)`-form with `D* η = 0`. -/
+/-- Membership in {name}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjoint`: {lean}`η` is a
+smooth $`(0,1)`-form with $`D^* \eta = 0`. -/
 theorem mem_kerFormalAdjoint :
     η ∈ hD.kerFormalAdjoint cov ↔ ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] F) (E := fun y ↦ TangentSpace I y →L[ℝ] V y) x (η x)) ∧
         (∀ x, j.IsZeroOneForm (η x)) ∧ ∀ x, hD.formalAdjoint cov η x = 0 :=
   Iff.rfl
 
-/-- **Locality of the formal adjoint.** The formal adjoint at `x` of a one-form only depends on
-the germ of the one-form at `x`. -/
+/-- *Locality of the formal adjoint.* The formal adjoint at {lean}`x` of a one-form only depends on
+the germ of the one-form at {lean}`x`. -/
 theorem formalAdjoint_congr_of_eventuallyEq {η η' : Π x : M, TangentSpace I x →L[ℝ] V x} {x : M}
     (h : ∀ᶠ y in 𝓝 x, η y = η' y) :
     hD.formalAdjoint cov η x = hD.formalAdjoint cov η' x := by
@@ -331,8 +347,9 @@ theorem formalAdjoint_sum {ι : Type*} (s : Finset ι) {η : ι → Π x : M, Ta
 
 include hD in
 omit [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- At a section differentiable at `x`, the Hilbert–Schmidt pairing of a `(0,1)`-form with the
-zeroth-order term is `⟪η, D ξ⟫_HS - ⟪η, ∇ξ⟫_HS`, for compatible metrics. -/
+/-- At a section differentiable at {lean}`x`, the Hilbert–Schmidt pairing of a $`(0,1)`-form with
+the zeroth-order term is $`\langle \eta, D \xi \rangle_{HS} - \langle \eta, \nabla\xi \rangle_{HS}`,
+for compatible metrics. -/
 private theorem hilbertSchmidtInner_difference {x : M} (hηx : j.IsZeroOneForm (η x))
     (hJ : ∀ u v : TangentSpace I x, ⟪j x u, j x v⟫ = ⟪u, v⟫)
     (hV : ∀ u v : V x, ⟪Complex.I • u, Complex.I • v⟫ = ⟪u, v⟫)
@@ -349,7 +366,7 @@ section Regularity
 
 variable {n : ℕ∞ω} [IsContMDiffRiemannianBundle I n F V] {u : Set M}
 
-/-- To prove `C^n` regularity on an open set, it suffices to test the zeroth-order pairing
+/-- To prove $`C^n` regularity on an open set, it suffices to test the zeroth-order pairing
 there on smooth sections. -/
 private theorem contMDiffOn_formalAdjoint_of_pairing [ENat.LEInfty n] (hu : IsOpen u)
     (hη : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] F)) (n + 1)
@@ -377,9 +394,9 @@ private theorem contMDiffOn_formalAdjoint_of_pairing [ENat.LEInfty n] (hu : IsOp
 
 variable {m : ℕ∞ω} [ENat.LEInfty m]
 
-/-- For a smooth connection and tangent metric and a `C^n` fibre metric, suppose the metrics are
-compatible on an open set `u`. The formal adjoint of a `C^m` operator on `u` sends `C^(n+1)` forms
-of type `(0,1)` to `C^n` sections there whenever `n ≤ m ≤ ∞`. -/
+/-- For a smooth connection and tangent metric and a $`C^n` fibre metric, suppose the metrics are
+compatible on an open set {lean}`u`. The formal adjoint of a $`C^m` operator on {lean}`u` sends
+$`C^{n+1}` forms of type $`(0,1)` to $`C^n` sections there whenever $`n \le m \le \infty`. -/
 theorem contMDiffOn_formalAdjoint (hu : IsOpen u) (hDs : ContMDiffCovariantDerivativeOn F m D u)
     (hn : n ≤ m)
     (hJ : ∀ x ∈ u, ∀ v w : TangentSpace I x, ⟪j x v, j x w⟫ = ⟪v, w⟫)
@@ -399,9 +416,9 @@ theorem contMDiffOn_formalAdjoint (hu : IsOpen u) (hDs : ContMDiffCovariantDeriv
   exact hilbertSchmidtInner_difference hD cov (hη01 y hy) (hJ y hy) (hV y hy)
     ((hs y).mdifferentiableAt (by simp))
 
-/-- For compatible metrics, a `C^n` fibre metric and a smooth connection, the formal adjoint
-of a `C^m` real Cauchy–Riemann operator sends `C^(n+1)` forms of type `(0,1)` to `C^n` sections
-whenever `n ≤ m`. -/
+/-- For compatible metrics, a $`C^n` fibre metric and a smooth connection, the formal adjoint
+of a $`C^m` real Cauchy–Riemann operator sends $`C^{n+1}` forms of type $`(0,1)` to $`C^n` sections
+whenever $`n \le m`. -/
 theorem contMDiff_formalAdjoint (hDs : ContMDiffCovariantDerivativeOn F m D univ)
     (hn : n ≤ m)
     (hJ : ∀ x (u v : TangentSpace I x), ⟪j x u, j x v⟫ = ⟪u, v⟫)
@@ -413,9 +430,9 @@ theorem contMDiff_formalAdjoint (hDs : ContMDiffCovariantDerivativeOn F m D univ
   contMDiffOn_univ.1 (hD.contMDiffOn_formalAdjoint cov isOpen_univ hDs hn
     (fun x _ ↦ hJ x) (fun x _ ↦ hV x) hη.contMDiffOn fun x _ ↦ hη01 x)
 
-/-- On a complex vector bundle with a `C^n` fibre metric, a smooth connection and a smooth
-tangent metric, the adjoint of a `C^m` operator on an open set `u` sends every `C^(n+1)` one-form
-to a `C^n` section there whenever `n ≤ m ≤ ∞`. Neither metric needs to be compatible. -/
+/-- On a complex vector bundle with a $`C^n` fibre metric, a smooth connection and a smooth tangent
+metric, the adjoint of a $`C^m` operator on an open set {lean}`u` sends every $`C^{n+1}` one-form to
+a $`C^n` section there whenever $`n \le m \le \infty`. Neither metric needs to be compatible. -/
 theorem contMDiffOn_formalAdjoint_of_complex_vectorBundle
     [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F] [VectorBundle ℂ F V]
     (hu : IsOpen u) (hDs : ContMDiffCovariantDerivativeOn F m D u) (hn : n ≤ m)
@@ -437,8 +454,9 @@ theorem contMDiffOn_formalAdjoint_of_complex_vectorBundle
   exact ((hη.of_le le_self_add).contMDiffAt (hu.mem_nhds hx)).hilbertSchmidtInner_bundle
     ((has.of_le hn).contMDiffAt (hu.mem_nhds hx))
 
-/-- On an open set where `D` is `C^m` and `η` is `C¹`, the covector field `⟪D* η, ·⟫` is
-continuous in any real-linear trivialization of `V` for a continuous fibre metric. -/
+/-- On an open set where {lean}`D` is $`C^m` and {lean}`η` is $`C^1`, the covector field
+$`\langle D^* \eta, \cdot \rangle` is continuous in any real-linear trivialization of {lean}`V` for
+a continuous fibre metric. -/
 theorem continuousOn_innerSL_formalAdjoint_comp_symmL
     [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F] [VectorBundle ℂ F V]
     [IsContMDiffRiemannianBundle I 0 F V]
@@ -468,16 +486,17 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
 omit [T2Space M] [∀ x, InnerProductSpace ℝ (V x)] [∀ x, Module ℂ (V x)]
   [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)]
   [I.Boundaryless] in
-/-- A continuous function vanishing wherever a section `ξ` with compact closed support vanishes
-nearby is integrable for the Riemannian volume. -/
+/-- A continuous function vanishing wherever a section {lean}`ξ` with compact closed support
+vanishes nearby is integrable for the Riemannian volume. -/
 private theorem integrable_of_eq_zero_off {ξ : Π x : M, V x}
     (hξc : IsCompact (closure {x | ξ x ≠ 0})) {g : M → ℝ} (hg : Continuous g)
     (hg0 : ∀ y ∉ closure {x | ξ x ≠ 0}, g y = 0) : Integrable g (riemannianVolume I M) :=
   hg.integrable_of_hasCompactSupport (.intro' hξc isClosed_closure hg0)
 
-/-- **Green's formula for a real Cauchy–Riemann operator** (McDuff–Salamon, Lemma C.1.9, without
-boundary). For compatible metrics, a smooth metric connection `∇`, a smooth `(0,1)`-form `η` and
-a smooth compactly supported section `ξ`, `∫ ⟪D* η, ξ⟫ dV = ∫ ⟪η, D ξ⟫_HS dV`. -/
+/-- *Green's formula for a real Cauchy–Riemann operator* (McDuff–Salamon, Lemma C.1.9, without
+boundary). For compatible metrics, a smooth metric connection $`\nabla`, a smooth $`(0,1)`-form
+{lean}`η` and a smooth compactly supported section {lean}`ξ`,
+$`\int \langle D^* \eta, \xi \rangle \, dV = \int \langle \eta, D \xi \rangle_{HS} \, dV`. -/
 theorem integral_inner_formalAdjoint (hcov : cov.IsMetricCompatible)
     (hDs : ContMDiffCovariantDerivativeOn F ∞ D univ)
     (hJ : ∀ x (u v : TangentSpace I x), ⟪j x u, j x v⟫ = ⟪u, v⟫)
@@ -513,8 +532,9 @@ theorem integral_inner_formalAdjoint (hcov : cov.IsMetricCompatible)
     hcov.integral_inner_formalAdjoint hη hξ hξc]
   ring
 
-/-- **Green's formula on a closed manifold**: `∫ ⟪D* η, ξ⟫ dV = ∫ ⟪η, D ξ⟫_HS dV` for smooth `ξ`
-and a smooth `(0,1)`-form `η`. -/
+/-- *Green's formula on a closed manifold*:
+$`\int \langle D^* \eta, \xi \rangle \, dV = \int \langle \eta, D \xi \rangle_{HS} \, dV` for smooth
+{lean}`ξ` and a smooth $`(0,1)`-form {lean}`η`. -/
 theorem integral_inner_formalAdjoint_of_compactSpace [CompactSpace M]
     (hcov : cov.IsMetricCompatible) (hDs : ContMDiffCovariantDerivativeOn F ∞ D univ)
     (hJ : ∀ x (u v : TangentSpace I x), ⟪j x u, j x v⟫ = ⟪u, v⟫)
@@ -526,8 +546,10 @@ theorem integral_inner_formalAdjoint_of_compactSpace [CompactSpace M]
       ∫ x, (η x).hilbertSchmidtInner (D ξ x) ∂riemannianVolume I M :=
   hD.integral_inner_formalAdjoint cov hcov hDs hJ hV hη hη01 hξ isClosed_closure.isCompact
 
-/-- **Uniqueness of the formal adjoint.** A smooth section `s` with
-`∫ ⟪s, ξ⟫ dV = ∫ ⟪η, D ξ⟫_HS dV` for every smooth compactly supported section `ξ` is `D* η`. -/
+/-- *Uniqueness of the formal adjoint.* A smooth section {lean}`s` with
+$`\int \langle s, \xi \rangle \, dV = \int \langle \eta, D \xi \rangle_{HS} \, dV` for every smooth
+compactly supported section $`\xi` is $`D^* \eta`.
+-/
 theorem eq_formalAdjoint_of_forall_integral_inner_eq (hcov : cov.IsMetricCompatible)
     (hDs : ContMDiffCovariantDerivativeOn F ∞ D univ)
     (hJ : ∀ x (u v : TangentSpace I x), ⟪j x u, j x v⟫ = ⟪u, v⟫)
@@ -559,7 +581,7 @@ theorem eq_formalAdjoint_of_forall_integral_inner_eq (hcov : cov.IsMetricCompati
   funext x
   simpa [u, sub_eq_zero] using congrArg (fun w : Cₛ^∞⟮I; F, V⟯ ↦ w x) hu
 
-/-- On smooth `(0,1)`-forms, for compatible metrics and a smooth real Cauchy–Riemann operator, the
+/-- On smooth $`(0,1)`-forms, for compatible metrics and a smooth real Cauchy–Riemann operator, the
 formal adjoint does not depend on the smooth metric connection used to build it. -/
 theorem formalAdjoint_eq_of_isMetricCompatible {cov' : _root_.CovariantDerivative I F V}
     [ContMDiffCovariantDerivative cov' ∞] (hcov : cov.IsMetricCompatible)

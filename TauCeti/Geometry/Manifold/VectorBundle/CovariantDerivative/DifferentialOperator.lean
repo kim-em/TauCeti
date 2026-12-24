@@ -9,45 +9,54 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.DiracType
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant derivative is a first-order differential operator
 
-Let `∇` be a smooth connection on a vector bundle `V` over a smooth manifold `M`, and let `X` be a
-smooth vector field. The covariant derivative along `X`, `∇_X σ = ∇σ(X)`
-(`CovariantDerivative.alongVectorField`), is a first-order differential operator on the smooth
-sections of `V` in Grothendieck's sense: by the Leibniz rule `∇_X (a σ) = a ∇_X σ + X(a) σ`
-(`CovariantDerivative.alongVectorField_smul`), its commutator with multiplication by a smooth
-function `a` is multiplication by `X(a)`. In particular `∇_X` does not enlarge supports, and its
-geometric principal symbol is `σ_geom(∇_X)(ξ) = ξ(X) Id`.
+Let $`\nabla` be a smooth connection on a vector bundle $`V` over a smooth manifold $`M`, and let
+$`X` be a smooth vector field. The covariant derivative along $`X`,
+$`\nabla_X \sigma = \nabla\sigma(X)` ({name}`CovariantDerivative.alongVectorField`), is a
+first-order differential operator on the smooth sections of $`V` in Grothendieck's sense: by the
+Leibniz rule $`\nabla_X (a \sigma) = a \nabla_X \sigma + X(a) \sigma`
+({name}`CovariantDerivative.alongVectorField_smul`), its commutator with multiplication by a smooth
+function $`a` is multiplication by $`X(a)`. In particular $`\nabla_X` does not enlarge supports, and
+its geometric principal symbol is
+$`\sigma_{\mathrm{geom}}(\nabla_X)(\xi) = \xi(X) \operatorname{Id}`.
 
-The same holds for the covariant derivative `∇ : Γ(V) → Γ(Hom(TM, V))` itself
-(`CovariantDerivative.smoothCovariantDerivative`): by the Leibniz rule `∇(a σ) = a ∇σ + da ⊗ σ`
-it is a first-order differential operator, it does not enlarge supports, and its geometric
-principal symbol is `σ_geom(∇)(ξ) v = ξ ⊗ v`, the one-form `u ↦ ξ(u) v`.
+The same holds for the covariant derivative
+$`\nabla : \Gamma(V) \to \Gamma(\operatorname{Hom}(TM, V))` itself
+({name}`CovariantDerivative.smoothCovariantDerivative`): by the Leibniz rule
+$`\nabla(a \sigma) = a \nabla\sigma + da \otimes \sigma` it is a first-order differential operator,
+it does not enlarge supports, and its geometric principal symbol is
+$`\sigma_{\mathrm{geom}}(\nabla)(\xi) v = \xi \otimes v`, the one-form $`u \mapsto \xi(u) v`.
 
-If every tangent vector is `v = ⟪X, v⟫ X`, as for a unit vector field on a one-dimensional
-Riemannian manifold such as the rotation field of the circle, then `ξ(X)² = ‖ξ‖²` for every
-covector `ξ`, so `∇_X` is of Dirac type for every fibre metric on `V`.
+If every tangent vector is $`v = \langle X, v \rangle X`, as for a unit vector field on a
+one-dimensional Riemannian manifold such as the rotation field of the circle, then
+$`\xi(X)^2 = \|\xi\|^2` for every covector $`\xi`, so $`\nabla_X` is of Dirac type for every fibre
+metric on $`V`.
 
 ## Main results
 
-* `CovariantDerivative.alongVectorField_mem_differentialOperators_one`: `∇_X` is a differential
-  operator of order at most one.
-* `CovariantDerivative.tsupport_alongVectorField_apply_subset`: `∇_X` does not enlarge supports.
-* `CovariantDerivative.sectionPrincipalSymbol_alongVectorField`: the principal symbol of `∇_X` is
-  `ξ ↦ ξ(X) Id`.
-* `CovariantDerivative.smoothCovariantDerivative_mem_differentialOperators_one`,
-  `CovariantDerivative.tsupport_smoothCovariantDerivative_apply_subset`,
-  `CovariantDerivative.sectionPrincipalSymbol_smoothCovariantDerivative_apply`: the same for the
-  covariant derivative `∇ : Γ(V) → Γ(Hom(TM, V))` itself, whose principal symbol is
-  `σ_geom(∇)(ξ) v = ξ ⊗ v`.
-* `CovariantDerivative.isDiracType_alongVectorField`: if `X` spans every tangent line with unit
-  length, then `∇_X` is of Dirac type.
+* {forward}`CovariantDerivative.alongVectorField_mem_differentialOperators_one`: $`\nabla_X` is a
+  differential operator of order at most one.
+* {forward}`CovariantDerivative.tsupport_alongVectorField_apply_subset`: $`\nabla_X` does not
+  enlarge supports.
+* {forward}`CovariantDerivative.sectionPrincipalSymbol_alongVectorField`: the principal symbol of
+  $`\nabla_X` is $`\xi \mapsto \xi(X) \operatorname{Id}`.
+* {forward}`CovariantDerivative.smoothCovariantDerivative_mem_differentialOperators_one`,
+  {forward}`CovariantDerivative.tsupport_smoothCovariantDerivative_apply_subset`,
+  {forward}`CovariantDerivative.sectionPrincipalSymbol_smoothCovariantDerivative_apply`: the same
+  for the covariant derivative $`\nabla : \Gamma(V) \to \Gamma(\operatorname{Hom}(TM, V))` itself,
+  whose principal symbol is $`\sigma_{\mathrm{geom}}(\nabla)(\xi) v = \xi \otimes v`.
+* {forward}`CovariantDerivative.isDiracType_alongVectorField`: if $`X` spans every tangent line with
+  unit length, then $`\nabla_X` is of Dirac type.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -71,7 +80,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (cov : CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
 
 /-- The covariant derivative along a smooth vector field is a differential operator of order at
-most one: its commutator with multiplication by `a` is multiplication by `X(a)`. -/
+most one: its commutator with multiplication by $`a` is multiplication by $`X(a)`. -/
 theorem alongVectorField_mem_differentialOperators_one :
     cov.alongVectorField X ∈
       differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ 1 := by
@@ -81,8 +90,9 @@ theorem alongVectorField_mem_differentialOperators_one :
     ContMDiffSection.smul_apply, alongVectorField_smul]
   module
 
-/-- The covariant derivative `∇ : Γ(V) → Γ(Hom(TM, V))` is a differential operator of order at most
-one: by the Leibniz rule its commutator with multiplication by `a` is `σ ↦ da ⊗ σ`. -/
+/-- The covariant derivative $`\nabla : \Gamma(V) \to \Gamma(\operatorname{Hom}(TM, V))` is a
+differential operator of order at most one: by the Leibniz rule its commutator with multiplication
+by $`a` is $`\sigma \mapsto da \otimes \sigma`. -/
 theorem smoothCovariantDerivative_mem_differentialOperators_one :
     cov.smoothCovariantDerivative ∈
       differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯
@@ -111,8 +121,9 @@ theorem tsupport_smoothCovariantDerivative_apply_subset (σ : Cₛ^∞⟮I; F, V
 
 variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
 
-/-- **The principal symbol of `∇_X`.** The geometric principal symbol of the covariant derivative
-along a smooth vector field `X` is `σ_geom(∇_X)(ξ) = ξ(X) Id`. -/
+/-- *The principal symbol of $`\nabla_X`.* The geometric principal symbol of the covariant
+derivative along a smooth vector field {lean}`X` is
+$`\sigma_{\mathrm{geom}}(\nabla_X)(\xi) = \xi(X) \operatorname{Id}`. -/
 @[simp]
 theorem sectionPrincipalSymbol_alongVectorField {x : M} (hx : I.IsInteriorPoint x)
     (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -125,9 +136,10 @@ theorem sectionPrincipalSymbol_alongVectorField {x : M} (hx : I.IsInteriorPoint 
   rw [ContMDiffSection.evalLinearMap_apply, sectionPrincipalSymbol_mvfderiv_of_order_one,
     alongVectorField_smul, add_sub_cancel_left, LinearMap.smul_apply, LinearMap.id_apply]
 
-/-- **The principal symbol of `∇`.** The geometric principal symbol of the covariant derivative
-`∇ : Γ(V) → Γ(Hom(TM, V))` is `σ_geom(∇)(ξ) v = ξ ⊗ v`, the one-form `u ↦ ξ(u) v`. It does not
-depend on the connection. -/
+/-- *The principal symbol of $`\nabla`.* The geometric principal symbol of the covariant derivative
+$`\nabla : \Gamma(V) \to \Gamma(\operatorname{Hom}(TM, V))` is
+$`\sigma_{\mathrm{geom}}(\nabla)(\xi) v = \xi \otimes v`, the one-form $`u \mapsto \xi(u) v`. It
+does not depend on the connection. -/
 @[simp]
 theorem sectionPrincipalSymbol_smoothCovariantDerivative_apply {x : M} (hx : I.IsInteriorPoint x)
     (ξ : TangentSpace I x →L[ℝ] ℝ) (v : V x) :
@@ -155,10 +167,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   (cov : CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
 
-/-- **`∇_X` is of Dirac type along a field spanning every tangent line with unit length.** If at
-every interior point each tangent vector is `v = ⟪X, v⟫ X`, then `ξ(X)² = ‖ξ‖²` for every covector
-`ξ`, and the principal symbol `ξ(X) Id` of `∇_X` satisfies the Clifford relation
-`σ(ξ)* σ(ξ) = ‖ξ‖² Id` for every fibre metric on `V`. -/
+/-- *$`\nabla_X` is of Dirac type along a field spanning every tangent line with unit length.* If at
+every interior point each tangent vector is $`v = \langle X, v \rangle X`, then
+$`\xi(X)^2 = \|\xi\|^2` for every covector {lean}`ξ`, and the principal symbol
+$`\xi(X) \operatorname{Id}` of $`\nabla_X` satisfies the Clifford relation
+$`\sigma(\xi)^* \sigma(\xi) = \|\xi\|^2 \operatorname{Id}` for every fibre metric on {lean}`V`. -/
 theorem isDiracType_alongVectorField
     (hX : ∀ x, I.IsInteriorPoint x → ∀ v : TangentSpace I x, v = ⟪X x, v⟫ • X x) :
     IsDiracType ⟨cov.alongVectorField X, cov.alongVectorField_mem_differentialOperators_one X⟩ := by

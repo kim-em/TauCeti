@@ -8,31 +8,34 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent bundle of a product
 
 The cotangent bundle of a product manifold is the product of the cotangent bundles:
 
-`T*(M × N) ≃ T*M × T*N`
+$`T\cdot(M \times N) \simeq T\cdot M \times T\cdot N`
 
-(`TauCeti.CotangentBundle.prodDiffeomorph`). A covector `p` at `(x, y)` goes to its restrictions
-to the two factors, the covectors `p ∘ dι₁` at `x` and `p ∘ dι₂` at `y`, where `ι₁ = (·, y)` and
-`ι₂ = (x, ·)` are the inclusions of the slices through `(x, y)`. Conversely, covectors `a` at `x`
-and `b` at `y` go to `a ∘ d pr₁ + b ∘ d pr₂` at `(x, y)`. Both directions are stated through
-differentials of the product maps, so they do not depend on how the tangent spaces of a product
-are implemented.
+({forward}`TauCeti.CotangentBundle.prodDiffeomorph`). A covector $`p` at $`(x, y)` goes to its
+restrictions to the two factors, the covectors $`p \circ d\iota_1` at $`x` and $`p \circ d\iota_2`
+at $`y`, where $`\iota_1 = (\cdot, y)` and $`\iota_2 = (x, \cdot)` are the inclusions of the slices
+through $`(x, y)`. Conversely, covectors $`a` at $`x` and $`b` at $`y` go to
+$`a \circ d pr_1 + b \circ d pr_2` at $`(x, y)`. Both directions are stated through differentials of
+the product maps, so they do not depend on how the tangent spaces of a product are implemented.
 
 The identification is a smooth diffeomorphism. Smoothness of the restriction map is the smoothness
 of pulling covectors back along a family of maps,
-`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv_uncurry`, since the slice inclusion `ι₁`
-depends on the point `y` of the second factor. The comparison of the Liouville and canonical
-symplectic forms of `T*(M × N)` with those of the factors is in
-`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Prod`.
+{name}`TauCeti.CotangentBundle.contMDiffAt_mk_comp_mfderiv_uncurry`, since the slice inclusion
+$`\iota_1` depends on the point $`y` of the second factor. The comparison of the Liouville and
+canonical symplectic forms of $`T\cdot(M \times N)` with those of the factors is in
+{module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Prod`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 11.
 -/
 
@@ -53,8 +56,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- Restrict a covector on `M × N` at `(x, y)` to the two factors: the covectors `p ∘ dι₁` at `x`
-and `p ∘ dι₂` at `y`, for the slice inclusions `ι₁ = (·, y)` and `ι₂ = (x, ·)`. -/
+/-- Restrict a covector on $`M \times N` at $`(x, y)` to the two factors: the covectors
+$`p \circ d\iota_1` at $`x` and $`p \circ d\iota_2` at $`y`, for the slice inclusions
+$`\iota_1 = (\cdot, y)` and $`\iota_2 = (x, \cdot)`. -/
 private def toProd (z : CotangentBundle (I.prod J) (M × N)) :
     CotangentBundle I M × CotangentBundle J N :=
   (TotalSpace.mk' (E →L[𝕜] 𝕜) z.proj.1
@@ -62,16 +66,16 @@ private def toProd (z : CotangentBundle (I.prod J) (M × N)) :
     TotalSpace.mk' (F →L[𝕜] 𝕜) z.proj.2
       (z.snd ∘L mfderiv J (I.prod J) (fun y : N ↦ (z.proj.1, y)) z.proj.2))
 
-/-- Combine covectors `a` at `x` and `b` at `y` into the covector `a ∘ d pr₁ + b ∘ d pr₂` on
-`M × N` at `(x, y)`. -/
+/-- Combine covectors $`a` at $`x` and $`b` at $`y` into the covector
+$`a \circ d pr_1 + b \circ d pr_2` on $`M \times N` at $`(x, y)`. -/
 private def ofProd (w : CotangentBundle I M × CotangentBundle J N) :
     CotangentBundle (I.prod J) (M × N) :=
   TotalSpace.mk' (E × F →L[𝕜] 𝕜) (w.1.proj, w.2.proj)
     (w.1.snd ∘L mfderiv (I.prod J) I Prod.fst (w.1.proj, w.2.proj) +
       w.2.snd ∘L mfderiv (I.prod J) J Prod.snd (w.1.proj, w.2.proj))
 
-/-- A covector on `M × N` evaluates a tangent vector as the sum of its two restrictions evaluated
-on the components of the vector. -/
+/-- A covector on $`M \times N` evaluates a tangent vector as the sum of its two restrictions
+evaluated on the components of the vector. -/
 private theorem snd_apply_eq_toProd_add (z : CotangentBundle (I.prod J) (M × N))
     (v : TangentSpace (I.prod J) z.proj) :
     z.snd v = (toProd z).1.snd (mfderiv (I.prod J) I Prod.fst z.proj v) +
@@ -148,10 +152,11 @@ private theorem contMDiff_ofProd :
       contMDiff_snd (by simp))
 
 variable (I J M N) in
-/-- **The cotangent bundle of a product is the product of the cotangent bundles.** The smooth
-diffeomorphism `T*(M × N) ≃ T*M × T*N` restricting a covector `p` at `(x, y)` to the covectors
-`p ∘ dι₁` at `x` and `p ∘ dι₂` at `y`, for the slice inclusions `ι₁ = (·, y)` and `ι₂ = (x, ·)`.
-Its inverse sends covectors `a` at `x` and `b` at `y` to `a ∘ d pr₁ + b ∘ d pr₂`. -/
+/-- *The cotangent bundle of a product is the product of the cotangent bundles.* The smooth
+diffeomorphism $`T\cdot(M \times N) \simeq T\cdot M \times T\cdot N` restricting a covector $`p` at
+$`(x, y)` to the covectors $`p \circ d\iota_1` at $`x` and $`p \circ d\iota_2` at $`y`, for the
+slice inclusions $`\iota_1 = (\cdot, y)` and $`\iota_2 = (x, \cdot)`. Its inverse sends covectors
+$`a` at $`x` and $`b` at $`y` to $`a \circ d pr_1 + b \circ d pr_2`. -/
 def prodDiffeomorph :
     CotangentBundle (I.prod J) (M × N) ≃ₘ⟮(I.prod J).prod 𝓘(𝕜, E × F →L[𝕜] 𝕜),
       (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)).prod (J.prod 𝓘(𝕜, F →L[𝕜] 𝕜))⟯
@@ -163,38 +168,39 @@ def prodDiffeomorph :
   contMDiff_toFun := contMDiff_toProd
   contMDiff_invFun := contMDiff_ofProd
 
-/-- The first component of `prodDiffeomorph z` lies over the first component of the base point
-of `z`. -/
+/-- The first component of {lean}`prodDiffeomorph I J M N z` lies over the first component of the
+base point of {lean}`z`. -/
 @[simp]
 theorem proj_prodDiffeomorph_fst (z : CotangentBundle (I.prod J) (M × N)) :
     (prodDiffeomorph I J M N z).1.proj = z.proj.1 :=
   (rfl)
 
-/-- The second component of `prodDiffeomorph z` lies over the second component of the base point
-of `z`. -/
+/-- The second component of {lean}`prodDiffeomorph I J M N z` lies over the second component of the
+base point of {lean}`z`. -/
 @[simp]
 theorem proj_prodDiffeomorph_snd (z : CotangentBundle (I.prod J) (M × N)) :
     (prodDiffeomorph I J M N z).2.proj = z.proj.2 :=
   (rfl)
 
-/-- The first component of `prodDiffeomorph z` is the restriction of `z` along the horizontal slice
-through `z.proj`. -/
+/-- The first component of {lean}`prodDiffeomorph I J M N z` is the restriction of {lean}`z` along
+the horizontal slice through {lean}`z.proj`. -/
 theorem prodDiffeomorph_fst (z : CotangentBundle (I.prod J) (M × N)) :
     (prodDiffeomorph I J M N z).1 =
       TotalSpace.mk' (E →L[𝕜] 𝕜) z.proj.1
         (z.snd ∘L mfderiv I (I.prod J) (fun x : M ↦ (x, z.proj.2)) z.proj.1) :=
   (rfl)
 
-/-- The second component of `prodDiffeomorph z` is the restriction of `z` along the vertical slice
-through `z.proj`. -/
+/-- The second component of {lean}`prodDiffeomorph I J M N z` is the restriction of {lean}`z` along
+the vertical slice through {lean}`z.proj`. -/
 theorem prodDiffeomorph_snd (z : CotangentBundle (I.prod J) (M × N)) :
     (prodDiffeomorph I J M N z).2 =
       TotalSpace.mk' (F →L[𝕜] 𝕜) z.proj.2
         (z.snd ∘L mfderiv J (I.prod J) (fun y : N ↦ (z.proj.1, y)) z.proj.2) :=
   (rfl)
 
-/-- The first component of `prodDiffeomorph z` evaluates a tangent vector `v` of `M` as `z`
-evaluates its image under the differential of the slice inclusion `x ↦ (x, y)`. -/
+/-- The first component of {lean}`prodDiffeomorph I J M N z` evaluates a tangent vector {lean}`v` of
+{lean}`M` as {lean}`z` evaluates its image under the differential of the slice inclusion
+$`x \mapsto (x, y)`. -/
 @[simp]
 theorem prodDiffeomorph_fst_snd_apply (z : CotangentBundle (I.prod J) (M × N))
     (v : TangentSpace I (prodDiffeomorph I J M N z).1.proj) :
@@ -202,8 +208,9 @@ theorem prodDiffeomorph_fst_snd_apply (z : CotangentBundle (I.prod J) (M × N))
       z.snd (mfderiv I (I.prod J) (fun x : M ↦ (x, z.proj.2)) z.proj.1 v) :=
   (rfl)
 
-/-- The second component of `prodDiffeomorph z` evaluates a tangent vector `v` of `N` as `z`
-evaluates its image under the differential of the slice inclusion `y ↦ (x, y)`. -/
+/-- The second component of {lean}`prodDiffeomorph I J M N z` evaluates a tangent vector {lean}`v`
+of {lean}`N` as {lean}`z` evaluates its image under the differential of the slice inclusion
+$`y \mapsto (x, y)`. -/
 @[simp]
 theorem prodDiffeomorph_snd_snd_apply (z : CotangentBundle (I.prod J) (M × N))
     (v : TangentSpace J (prodDiffeomorph I J M N z).2.proj) :
@@ -211,14 +218,14 @@ theorem prodDiffeomorph_snd_snd_apply (z : CotangentBundle (I.prod J) (M × N))
       z.snd (mfderiv J (I.prod J) (fun y : N ↦ (z.proj.1, y)) z.proj.2 v) :=
   (rfl)
 
-/-- The inverse of `prodDiffeomorph` lies over the pair of base points. -/
+/-- The inverse of {name}`prodDiffeomorph` lies over the pair of base points. -/
 @[simp]
 theorem proj_prodDiffeomorph_symm (w : CotangentBundle I M × CotangentBundle J N) :
     ((prodDiffeomorph I J M N).symm w).proj = (w.1.proj, w.2.proj) :=
   (rfl)
 
-/-- The inverse of `prodDiffeomorph` combines covectors `a` at `x` and `b` at `y` into the
-covector `a ∘ d pr₁ + b ∘ d pr₂` at `(x, y)`. -/
+/-- The inverse of {name}`prodDiffeomorph` combines covectors $`a` at $`x` and $`b` at $`y` into the
+covector $`a \circ d pr_1 + b \circ d pr_2` at $`(x, y)`. -/
 @[simp]
 theorem prodDiffeomorph_symm_snd_apply (w : CotangentBundle I M × CotangentBundle J N)
     (v : TangentSpace (I.prod J) ((prodDiffeomorph I J M N).symm w).proj) :
@@ -227,17 +234,17 @@ theorem prodDiffeomorph_symm_snd_apply (w : CotangentBundle I M × CotangentBund
         w.2.snd (mfderiv (I.prod J) J Prod.snd (w.1.proj, w.2.proj) v) :=
   (rfl)
 
-/-- **`prodDiffeomorph` preserves the pairing of covectors with tangent vectors:** a covector `z`
-on `M × N` evaluates a tangent vector `v` as the sum of its two restrictions evaluated on the
-components `d pr₁ v` and `d pr₂ v`. -/
+/-- *{name}`prodDiffeomorph` preserves the pairing of covectors with tangent vectors:* a covector
+{lean}`z` on $`M \times N` evaluates a tangent vector {lean}`v` as the sum of its two restrictions
+evaluated on the components $`d pr_1 v` and $`d pr_2 v`. -/
 theorem snd_apply_eq_prodDiffeomorph_add (z : CotangentBundle (I.prod J) (M × N))
     (v : TangentSpace (I.prod J) z.proj) :
     z.snd v = (prodDiffeomorph I J M N z).1.snd (mfderiv (I.prod J) I Prod.fst z.proj v) +
       (prodDiffeomorph I J M N z).2.snd (mfderiv (I.prod J) J Prod.snd z.proj v) :=
   snd_apply_eq_toProd_add z v
 
-/-- `prodDiffeomorph` sends the zero covector at `p = (x, y)` to the pair of zero covectors at `x`
-and `y`. -/
+/-- {name}`prodDiffeomorph` sends the zero covector at $`p = (x, y)` to the pair of zero covectors
+at $`x` and $`y`. -/
 @[simp]
 theorem prodDiffeomorph_zeroSection (p : M × N) :
     prodDiffeomorph I J M N
@@ -246,8 +253,8 @@ theorem prodDiffeomorph_zeroSection (p : M × N) :
         zeroSection (F →L[𝕜] 𝕜) (fun y : N ↦ TangentSpace J y →L[𝕜] 𝕜) p.2) :=
   Prod.ext (ext rfl fun _ ↦ rfl) (ext rfl fun _ ↦ rfl)
 
-/-- The inverse of `prodDiffeomorph` combines the zero covectors at `x` and `y` into the zero
-covector at `(x, y)`. -/
+/-- The inverse of {name}`prodDiffeomorph` combines the zero covectors at {lean}`x` and {lean}`y`
+into the zero covector at $`(x, y)`. -/
 @[simp]
 theorem prodDiffeomorph_symm_zeroSection (x : M) (y : N) :
     (prodDiffeomorph I J M N).symm

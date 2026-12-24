@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.Regularity
 import TauCeti.LinearAlgebra.BilinearMap.Sum
 
+set_option doc.verso true
+
 /-!
 # Quadratic consequences of nonnegative curvature operator
 

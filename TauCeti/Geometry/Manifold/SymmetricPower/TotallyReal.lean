@@ -14,54 +14,61 @@ import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Geometry.Manifold.SymmetricPower.Manifold
 import TauCeti.LinearAlgebra.TotallyReal.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of curves in the symmetric power: total reality and transversality
 
-Let `α` be a Hausdorff complex curve, so that its `n`-th symmetric power `Sym α n` is a complex
-manifold for its elementary-symmetric charts (`TauCeti.isManifold_symChartedSpace`). Given real
-curves `γ₁, …, γₙ` in `α`, immersed at parameters `t₁, …, tₙ` whose points `γᵢ(tᵢ)` are pairwise
+Let $`\alpha` be a Hausdorff complex curve, so that its $`n`-th symmetric power
+$`\operatorname{Sym} \alpha n` is a complex manifold for its elementary-symmetric charts
+({name}`TauCeti.isManifold_symChartedSpace`). Given real curves $`\gamma_1, \ldots, \gamma_n` in
+$`\alpha`, immersed at parameters $`t_1, \ldots, t_n` whose points $`\gamma_i(t_i)` are pairwise
 distinct, the map
 
-`Γ : ℝⁿ → Sym α n`, `(s₁, …, sₙ) ↦ {γ₁(s₁), …, γₙ(sₙ)}`
+$`\Gamma : \mathbb{R}^n \to \operatorname{Sym} \alpha n`,
+$`(s_1, \ldots, s_n) \mapsto \{\gamma_1(s_1), \ldots, \gamma_n(s_n)\}`
 
-is an immersion at `(t₁, …, tₙ)` in every chart of `Sym α n`, and its tangent space there is a
-*maximal totally real* subspace of the complex coordinate space: it meets its image under
-multiplication by `i` only in `0`, and spans with it. When `γᵢ` locally parametrizes the `i`-th
-attaching curve `αᵢ` of a Heegaard diagram, `Γ` locally parametrizes the torus `T_α = α₁ × ⋯ × αₙ`
-(`Sym.pi`, `Sym.ofFn_mem_pi`), whose points are always such tuples of distinct
-points because attaching curves are pairwise disjoint. Thus, after supplying those local
+is an immersion at $`(t_1, \ldots, t_n)` in every chart of $`\operatorname{Sym} \alpha n`, and its
+tangent space there is a _maximal totally real_ subspace of the complex coordinate space: it meets
+its image under multiplication by $`i` only in $`0`, and spans with it. When $`\gamma_i` locally
+parametrizes the $`i`-th attaching curve $`\alpha_i` of a Heegaard diagram, $`\Gamma` locally
+parametrizes the torus $`T_{\alpha} = \alpha_1 \times \cdots \times \alpha_n`
+({name (scope := "TauCeti.Data.Sym.Pi")}`Sym.pi`,
+{name (scope := "TauCeti.Data.Sym.Pi")}`Sym.ofFn_mem_pi`), whose points are always such tuples of
+distinct points because attaching curves are pairwise disjoint. Thus, after supplying those local
 parametrizations, the result gives the tangent-space criterion needed for the tori in the
 holomorphic-disk boundary conditions of Ozsváth–Szabó. The global statement, that the product of
 pairwise disjoint embedded circles is a totally real embedding of the torus, is
-`Sym.isTotallyRealEmbedding_ofFn_map`.
+{name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.HeegaardTorus")}`Sym.isTotallyRealEmbedding_ofFn_map`.
 
-In every chart at a tuple `p` of distinct points, the derivative of every such product through `p`
-is one complex-linear isomorphism `T`, depending only on `p` and the chart, applied to the diagonal
-map `τ ↦ (τᵢ vᵢ)ᵢ` of the velocities `vᵢ`. Two products `Γ` and `Δ` through the same unordered
-tuple, the second through the same points in another order, therefore have complementary tangent
-spaces exactly when the two diagonal maps do, that is, exactly when at each point the two curves
-through it have real-independent velocities
-(`TauCeti.isCompl_range_fderiv_symChartAt_ofFn_iff`). This is the transversality of the tori
-`T_α` and `T_β` at a generator, read in a chart; its global form is
-`Sym.isCompl_range_mfderiv_ofFn_map_iff`.
+In every chart at a tuple $`p` of distinct points, the derivative of every such product through $`p`
+is one complex-linear isomorphism $`T`, depending only on $`p` and the chart, applied to the
+diagonal map $`\tau \mapsto (\tau_i v_i)_i` of the velocities $`v_i`. Two products $`\Gamma` and
+$`\Delta` through the same unordered tuple, the second through the same points in another order,
+therefore have complementary tangent spaces exactly when the two diagonal maps do, that is, exactly
+when at each point the two curves through it have real-independent velocities
+({forward}`TauCeti.isCompl_range_fderiv_symChartAt_ofFn_iff`). This is the transversality of the
+tori $`T_{\alpha}` and $`T_{\beta}` at a generator, read in a chart; its global form is
+{name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.HeegaardTorus")}`Sym.isCompl_range_mfderiv_ofFn_map_iff`.
 
 ## Main declarations
 
-* `TauCeti.differentiableAt_symChartAt_ofFn`: the product of the curves, read in a chart of the
-  symmetric power, is real-differentiable.
-* `TauCeti.contDiffAt_symChartAt_ofFn`: it is as smooth as the curves.
-* `TauCeti.fderiv_symChartAt_ofFn_injective`: it is an immersion.
-* `TauCeti.isMaximalTotallyReal_range_fderiv_symChartAt_ofFn`: its tangent space is maximal
+* {forward}`TauCeti.differentiableAt_symChartAt_ofFn`: the product of the curves, read in a chart of
+  the symmetric power, is real-differentiable.
+* {forward}`TauCeti.contDiffAt_symChartAt_ofFn`: it is as smooth as the curves.
+* {forward}`TauCeti.fderiv_symChartAt_ofFn_injective`: it is an immersion.
+* {forward}`TauCeti.isMaximalTotallyReal_range_fderiv_symChartAt_ofFn`: its tangent space is maximal
   totally real.
-* `TauCeti.isCompl_range_fderiv_symChartAt_ofFn_iff`: two such products through the same unordered
-  tuple have complementary tangent spaces exactly when the curves meet transversally at each of
-  its points.
+* {forward}`TauCeti.isCompl_range_fderiv_symChartAt_ofFn_iff`: two such products through the same
+  unordered tuple have complementary tangent spaces exactly when the curves meet transversally at
+  each of its points.
 
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004),
+  three-manifolds*, Ann. of Math. *159* (2004),
   [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.
 -/
 
@@ -79,8 +86,8 @@ section Curves
 variable {α : Type*} [TopologicalSpace α] [T2Space α] [ChartedSpace ℂ α]
   [IsManifold 𝓘(ℂ) 1 α] {n : ℕ}
 
-/-- The real-linear map `τ ↦ (τ i • v i)ᵢ`, the derivative of a product of curves with velocities
-`v i` read in product coordinates. -/
+/-- The real-linear map $`\tau \mapsto (\tau i \cdot v i)_i`, the derivative of a product of curves
+with velocities $`v i` read in product coordinates. -/
 private noncomputable def diagonalSmulRight (v : Fin n → ℂ) : (Fin n → ℝ) →L[ℝ] Fin n → ℂ :=
   ContinuousLinearMap.pi fun i => (ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ).smulRight (v i)
 
@@ -93,10 +100,10 @@ private theorem coe_diagonalSmulRight (v : Fin n → ℂ) :
       LinearMap.pi fun i => (LinearMap.proj i : (Fin n → ℝ) →ₗ[ℝ] ℝ).smulRight (v i) :=
   LinearMap.ext fun _ => rfl
 
-/-- The core computation: in every chart of the symmetric power at a tuple `p` of distinct points,
-every product of real curves through `p` is differentiable, and its derivative is one fixed
-complex-linear injection, depending only on `p` and the chart, applied to the diagonal map of the
-velocity vectors. -/
+/-- The core computation: in every chart of the symmetric power at a tuple {lean}`p` of distinct
+points, every product of real curves through {lean}`p` is differentiable, and its derivative is one
+fixed complex-linear injection, depending only on {lean}`p` and the chart, applied to the diagonal
+map of the velocity vectors. -/
 private theorem exists_forall_hasFDerivAt_symChartAt_ofFn {p : Fin n → α}
     (hinj : Function.Injective p) (s : Sym α n)
     (hs : Sym.ofFn p ∈ (symChartAt (K := ℂ) s).source) :
@@ -166,8 +173,8 @@ theorem differentiableAt_symChartAt_ofFn (hinj : Function.Injective fun i => γ 
   let ⟨_, _, hD⟩ := exists_hasFDerivAt_symChartAt_ofFn hinj hγ hv s hs
   hD.differentiableAt
 
-/-- The product of real curves in a complex curve, read in a chart of the symmetric power, is `C^k`
-at a parameter where the curves, read in charts of `α`, are `C^k` and pass through pairwise
+/-- The product of real curves in a complex curve, read in a chart of the symmetric power, is $`C^k`
+at a parameter where the curves, read in charts of {lean}`α`, are $`C^k` and pass through pairwise
 distinct points: near such a tuple the chart is an analytic function of the coordinates of the
 points. -/
 theorem contDiffAt_symChartAt_ofFn {k : ℕ∞ω} (hinj : Function.Injective fun i => γ i (t₀ i))
@@ -185,10 +192,10 @@ theorem contDiffAt_symChartAt_ofFn {k : ℕ∞ω} (hinj : Function.Injective fun
   exact Tendsto.eventually (continuousAt_pi.2 fun i =>
     ContinuousAt.comp (f := fun t : Fin n → ℝ => t i) (hγ i) (continuous_apply i).continuousAt) hT
 
-/-- **The product of immersed curves is an immersion into the symmetric power.** If real curves
-`γ i` in a complex curve have nonzero velocity at `t₀ i` and pass there through pairwise distinct
-points, then `t ↦ {γ₁(t₁), …, γₙ(tₙ)}`, read in any chart of the symmetric power, has injective
-derivative at `t₀`. -/
+/-- *The product of immersed curves is an immersion into the symmetric power.* If real curves
+$`\gamma i` in a complex curve have nonzero velocity at $`t_0 i` and pass there through pairwise
+distinct points, then $`t \mapsto \{\gamma_1(t_1), \ldots, \gamma_n(t_n)\}`, read in any chart of
+the symmetric power, has injective derivative at {lean}`t₀`. -/
 theorem fderiv_symChartAt_ofFn_injective (hinj : Function.Injective fun i => γ i (t₀ i))
     (hγ : ∀ i, ContinuousAt (γ i) (t₀ i))
     (hv : ∀ i, HasDerivAt (fun t => chartAt ℂ (γ i (t₀ i)) (γ i t)) (v i) (t₀ i))
@@ -200,13 +207,13 @@ theorem fderiv_symChartAt_ofFn_injective (hinj : Function.Injective fun i => γ 
   rw [hD.fderiv]
   exact (injective_and_isTotallyReal_comp_pi_smulRight hT' hv0).1
 
-/-- **Products of immersed curves are maximal totally real in the symmetric power.** If real
-curves `γ i` in a complex curve have nonzero velocity at `t₀ i` and pass there through pairwise
+/-- *Products of immersed curves are maximal totally real in the symmetric power.* If real curves
+$`\gamma i` in a complex curve have nonzero velocity at $`t_0 i` and pass there through pairwise
 distinct points, then in every chart of the symmetric power the tangent space of
-`t ↦ {γ₁(t₁), …, γₙ(tₙ)}` at `t₀` is a maximal totally real subspace of `Fin n → ℂ`: it is
-complementary to its image under multiplication by `i`. Applied to local parametrizations of
-pairwise disjoint attaching curves, this supplies the required tangent-space criterion for the
-corresponding torus in `Sym^g(Σ)`. -/
+$`t \mapsto \{\gamma_1(t_1), \ldots, \gamma_n(t_n)\}` at {lean}`t₀` is a maximal totally real
+subspace of {lean}`Fin n → ℂ`: it is complementary to its image under multiplication by $`i`.
+Applied to local parametrizations of pairwise disjoint attaching curves, this supplies the required
+tangent-space criterion for the corresponding torus in $`\operatorname{Sym}^g(\Sigma)`. -/
 theorem isMaximalTotallyReal_range_fderiv_symChartAt_ofFn
     (hinj : Function.Injective fun i => γ i (t₀ i))
     (hγ : ∀ i, ContinuousAt (γ i) (t₀ i))
@@ -227,15 +234,17 @@ theorem isMaximalTotallyReal_range_fderiv_symChartAt_ofFn
 
 /-! ### Transverse products of curves -/
 
-/-- **Products of transverse curves are transverse in the symmetric power.** Let `γ i` and `δ j`
-be real curves in a complex curve, such that the points `γ i (t₀ i)` are pairwise distinct and are
-the points `δ j (u₀ j)` up to the permutation `σ`: `δ (σ i) (u₀ (σ i)) = γ i (t₀ i)`. In every
-chart of the symmetric power, the tangent spaces at their common unordered tuple of
-`t ↦ {γ₁(t₁), …, γₙ(tₙ)}` and of `u ↦ {δ₁(u₁), …, δₙ(uₙ)}` are complementary exactly when, at
-every point `γ i (t₀ i)`, the velocities of `γ i` and `δ (σ i)` are linearly independent over `ℝ`.
-Applied to local parametrizations of the attaching curves of a Heegaard diagram, this says that
-the tori `T_α` and `T_β` meet transversally at a generator exactly when each of its points is a
-transverse intersection of an `α`-curve and a `β`-curve. -/
+/-- *Products of transverse curves are transverse in the symmetric power.* Let $`\gamma i` and
+$`\delta j` be real curves in a complex curve, such that the points $`\gamma(i, t_0(i))` are
+pairwise distinct and are the points $`\delta(j, u_0(j))` up to the permutation {lean}`σ`:
+{lean}`∀ i, δ (σ i) (u₀ (σ i)) = γ i (t₀ i)`. In every chart of the symmetric power, the tangent
+spaces at their common unordered tuple of $`t \mapsto \{\gamma_1(t_1), \ldots, \gamma_n(t_n)\}` and
+of $`u \mapsto \{\delta_1(u_1), \ldots, \delta_n(u_n)\}` are complementary exactly when, at every
+point $`\gamma(i, t_0(i))`, the velocities of $`\gamma i` and $`\delta(\sigma(i))` are linearly
+independent over $`\mathbb{R}`. Applied to local parametrizations of the attaching curves of a
+Heegaard diagram, this says that the tori $`T_{\alpha}` and $`T_{\beta}` meet transversally at a
+generator exactly when each of its points is a transverse intersection of an {lean}`α`-curve and a
+$`\beta`-curve. -/
 theorem isCompl_range_fderiv_symChartAt_ofFn_iff {γ δ : Fin n → ℝ → α} {t₀ u₀ : Fin n → ℝ}
     {v w : Fin n → ℂ} {σ : Equiv.Perm (Fin n)} (hinj : Function.Injective fun i => γ i (t₀ i))
     (hσ : ∀ i, δ (σ i) (u₀ (σ i)) = γ i (t₀ i))

@@ -12,6 +12,9 @@ import TauCeti.Geometry.Manifold.Sobolev.LocalMap.WeakDeriv.Calculus
 import TauCeti.Geometry.Manifold.Measure.Atlas
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family.Chart
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart expressions of the intrinsic weak pseudoholomorphic equation
@@ -23,12 +26,12 @@ interior of a bordered chart, and the Sobolev condition retains the bounds up to
 
 ## Main result
 
-* `TauCeti.isWeakPseudoholomorphicOnGroupoid_iff_memWkpLocMapOnGroupoid_isWeakCauchyRiemannOn`:
+* {forward}`TauCeti.isWeakPseudoholomorphicOnGroupoid_iff_memWkpLocMapOnGroupoid_isWeakCauchyRiemannOn`:
   comparison with planar weak Cauchy–Riemann equations in isothermal charts.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 and Appendix B.
 -/
 
@@ -55,8 +58,10 @@ variable {HX X : Type*} [TopologicalSpace HX] [TopologicalSpace X] [ChartedSpace
   {φ : OpenPartialHomeomorph X HX} {ψ : OpenPartialHomeomorph M H}
 
 omit [IsManifold IX ∞ X] in
-/-- The target structure read in the extended chart of `ψ`: the chart derivative intertwines
-`J.tangentEndomorphism` with `J.chartField`. -/
+/-- The target structure read in the extended chart of {lean}`ψ`: the chart derivative intertwines
+{lean}`J.tangentEndomorphism` with
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family.Chart")}`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField`
+of $`J`. -/
 private theorem chartField_extendTrans_apply (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M) (z : HX)
     {y : M} (hy : y ∈ ψ.source) (w : TangentSpace I y) :
     mvfderiv I (ψ.extend I) y (J.tangentEndomorphism (φ.symm z, y) w) =
@@ -73,8 +78,8 @@ private theorem chartField_extendTrans_apply (hψ : ψ ∈ IsManifold.maximalAtl
   have h := (J.chartField_apply_mvfderiv φ ψE z hy' hψd hψs w).symm
   rwa [hm] at h
 
-/-- The inhomogeneous term read in the extended chart of `ψ` is twice the chart derivative of
-`ν` applied to the source chart's first frame vector. -/
+/-- The inhomogeneous term read in the extended chart of {lean}`ψ` is twice the chart derivative of
+{lean}`ν` applied to the source chart's first frame vector. -/
 private theorem chartTermExtend_extendTrans_apply (z : ℂ) {y : M} (hy : y ∈ ψ.source) :
     ν.chartTermExtend φ (ψ.extendTrans I (Homeomorph.refl E)) z
         (ψ.extendTrans I (Homeomorph.refl E) y) =
@@ -85,8 +90,8 @@ private theorem chartTermExtend_extendTrans_apply (z : ℂ) {y : M} (hy : y ∈ 
     ψ.coe_extendTrans_refl I]
 
 /-- The intrinsic equation at a point is the chart equation there. Both are read through the
-invertible chart derivatives `a` (source) and `b` (target), which turn the tangent map, the
-target structure and the inhomogeneous term into their chart readings (`hD`, `hJ`, `hTerm`); the
+invertible chart derivatives $`a` (source) and $`b` (target), which turn the tangent map, the
+target structure and the inhomogeneous term into their chart readings (hD, hJ, hTerm); the
 two complex-antilinear identities then agree once they agree at the first frame vector. -/
 private theorem equation_iff_chartEquation
     (hφ : φ ∈ IsManifold.maximalAtlas IX 1 X) (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M)
@@ -172,9 +177,9 @@ private theorem weakEquation_chart {G : StructureGroupoid HX} {p : ENNReal}
   simpa only [ψ.coe_extendTrans_refl, Function.comp_apply] using hchart
 
 /-- For a fixed groupoid, if in the interior of each chart target the derivative of the inverse
-chart sends multiplication by `Complex.I` to the source structure `j`, the intrinsic equation is
-equivalent to the planar weak equations in those charts.
-The local Sobolev condition is measured on their full overlaps, including the boundary. -/
+chart sends multiplication by {name}`Complex.I` to the source structure {lean}`j`, the intrinsic
+equation is equivalent to the planar weak equations in those charts. The local Sobolev condition is
+measured on their full overlaps, including the boundary. -/
 theorem isWeakPseudoholomorphicOnGroupoid_iff_memWkpLocMapOnGroupoid_isWeakCauchyRiemannOn
     {G : StructureGroupoid HX}
     [HasGroupoid X G] {p : ENNReal} (hs : IsOpen s)

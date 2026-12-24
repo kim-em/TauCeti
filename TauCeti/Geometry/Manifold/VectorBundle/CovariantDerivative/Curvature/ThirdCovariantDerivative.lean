@@ -11,30 +11,36 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ricci identities for the third covariant derivative
 
-Let `∇` be a smooth connection on a vector bundle `V` and `∇ᵀ` a smooth torsion-free connection
-on the tangent bundle. For a smooth section `σ` of `V`, the third covariant derivative is
-`∇³σ(u, w, z) = (∇_u ∇²σ)(w, z)`, the covariant derivative of the section `∇²σ` of
-`Hom(TM, Hom(TM, V))`. By `CovariantDerivative.secondCovariantDerivative_covariantDerivative` it is
-also the second covariant derivative of the section `∇σ` of `Hom(TM, V)`. This file proves the two
-Ricci identities that permute its slots:
+Let $`\nabla` be a smooth connection on a vector bundle $`V` and $`\nabla^T` a smooth torsion-free
+connection on the tangent bundle. For a smooth section $`\sigma` of $`V`, the third covariant
+derivative is $`\nabla^3\sigma(u, w, z) = (\nabla_u \nabla^2\sigma)(w, z)`, the covariant derivative
+of the section $`\nabla^2\sigma` of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))`. By
+{name}`CovariantDerivative.secondCovariantDerivative_covariantDerivative` it is also the second
+covariant derivative of the section $`\nabla\sigma` of $`\operatorname{Hom}(TM, V)`. This file
+proves the two Ricci identities that permute its slots:
 
-* `covariantDerivative_secondCovariantDerivative_sub_swap_left_of_isTorsionFree`:
-  `∇³σ(u, w, z) - ∇³σ(w, u, z) = R(u, w) ∇_z σ - ∇_{Rᵀ(u, w) z} σ`, the Ricci identity for the
-  section `∇σ` of `Hom(TM, V)`, whose curvature is computed from `R` and `Rᵀ`;
-* `covariantDerivative_secondCovariantDerivative_sub_swap_right_of_isTorsionFree`:
-  `∇³σ(u, w, z) - ∇³σ(u, z, w) = (∇_u R)(w, z) σ + R(w, z) ∇_u σ`, the covariant derivative of the
-  Ricci identity `∇²σ(w, z) - ∇²σ(z, w) = R(w, z) σ`.
+* {forward (full := CovariantDerivative.covariantDerivative_secondCovariantDerivative_sub_swap_left_of_isTorsionFree)}`covariantDerivative_secondCovariantDerivative_sub_swap_left_of_isTorsionFree`:
+  $`\nabla^3\sigma(u, w, z) - \nabla^3\sigma(w, u, z) = R(u, w) \nabla_z \sigma - \nabla_{R^T(u, w) z} \sigma`,
+  the Ricci identity for the section $`\nabla\sigma` of $`\operatorname{Hom}(TM, V)`, whose
+  curvature is computed from $`R` and $`R^T`;
+* {forward (full := CovariantDerivative.covariantDerivative_secondCovariantDerivative_sub_swap_right_of_isTorsionFree)}`covariantDerivative_secondCovariantDerivative_sub_swap_right_of_isTorsionFree`:
+  $`\nabla^3\sigma(u, w, z) - \nabla^3\sigma(u, z, w) = (\nabla_u R)(w, z) \sigma + R(w, z) \nabla_u \sigma`,
+  the covariant derivative of the Ricci identity
+  $`\nabla^2\sigma(w, z) - \nabla^2\sigma(z, w) = R(w, z) \sigma`.
 
-Here `R` and `Rᵀ` are the curvatures of `∇` and `∇ᵀ`, and `∇R` is
-`CovariantDerivative.derivCurvatureTensor`.
+Here $`R` and $`R^T` are the curvatures of $`\nabla` and $`\nabla^T`, and $`\nabla R` is
+{name}`CovariantDerivative.derivCurvatureTensor`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7 (the Ricci identities).
 -/
 
@@ -63,10 +69,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The Ricci identity in the first two slots of the third covariant derivative.** For a
-torsion-free connection `∇ᵀ`,
-`∇³σ(u, w, z) - ∇³σ(w, u, z) = R(u, w) ∇_z σ - ∇_{Rᵀ(u, w) z} σ`, where `R` and `Rᵀ` are the
-curvatures of `∇` and `∇ᵀ`: this is the Ricci identity for the section `∇σ` of `Hom(TM, V)`. -/
+/-- *The Ricci identity in the first two slots of the third covariant derivative.* For a
+torsion-free connection $`\nabla^T`,
+$`\nabla^3\sigma(u, w, z) - \nabla^3\sigma(w, u, z) = R(u, w) \nabla_z \sigma - \nabla_{R^T(u, w) z} \sigma`,
+where $`R` and $`R^T` are the curvatures of $`\nabla` and $`\nabla^T`: this is the Ricci identity
+for the section $`\nabla\sigma` of $`\operatorname{Hom}(TM, V)`. -/
 theorem covariantDerivative_secondCovariantDerivative_sub_swap_left_of_isTorsionFree
     (ht : covT.IsTorsionFree) (hσ : CMDiff ∞ (T% σ)) (x : M) (u w z : TangentSpace I x) :
     covT.hom (covT.hom cov) (covT.hom cov (cov σ)) x u w z -
@@ -80,8 +87,9 @@ theorem covariantDerivative_secondCovariantDerivative_sub_swap_left_of_isTorsion
     congrArg (fun B : TangentSpace I x →L[ℝ] V x ↦ B z) h
 
 omit [ContMDiffCovariantDerivative covT ∞] in
-/-- The Ricci identity for the second covariant derivative, read on the section `∇²σ` of
-`Hom(TM, Hom(TM, V))`: `∇²σ(w, z) - ∇²σ(z, w) = R(w, z) σ`. -/
+/-- The Ricci identity for the second covariant derivative, read on the section $`\nabla^2\sigma` of
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))`:
+$`\nabla^2\sigma(w, z) - \nabla^2\sigma(z, w) = R(w, z) \sigma`. -/
 private theorem hom_covariantDerivative_sub_swap (ht : covT.IsTorsionFree)
     (hσ : CMDiff ∞ (T% σ)) (y : M) (w z : TangentSpace I y) :
     covT.hom cov (cov σ) y w z - covT.hom cov (cov σ) y z w = cov.curvatureTensor y w z (σ y) := by
@@ -89,11 +97,12 @@ private theorem hom_covariantDerivative_sub_swap (ht : covT.IsTorsionFree)
     ← secondCovariantDerivative_eq_hom_apply cov covT hσ,
     cov.secondCovariantDerivative_sub_swap_of_isTorsionFree covT ht hσ]
 
-/-- **The Ricci identity in the last two slots of the third covariant derivative.** For a
-torsion-free connection `∇ᵀ`,
-`∇³σ(u, w, z) - ∇³σ(u, z, w) = (∇_u R)(w, z) σ + R(w, z) ∇_u σ`, where `∇R` is the covariant
-derivative of the curvature `R` of `∇` (`CovariantDerivative.derivCurvatureTensor`): this is the
-covariant derivative of the Ricci identity `∇²σ(w, z) - ∇²σ(z, w) = R(w, z) σ`. -/
+/-- *The Ricci identity in the last two slots of the third covariant derivative.* For a torsion-free
+connection $`\nabla^T`,
+$`\nabla^3\sigma(u, w, z) - \nabla^3\sigma(u, z, w) = (\nabla_u R)(w, z) \sigma + R(w, z) \nabla_u \sigma`,
+where $`\nabla R` is the covariant derivative of the curvature $`R` of $`\nabla`
+({name}`CovariantDerivative.derivCurvatureTensor`): this is the covariant derivative of the Ricci
+identity $`\nabla^2\sigma(w, z) - \nabla^2\sigma(z, w) = R(w, z) \sigma`. -/
 theorem covariantDerivative_secondCovariantDerivative_sub_swap_right_of_isTorsionFree
     (ht : covT.IsTorsionFree) (hσ : CMDiff ∞ (T% σ)) (x : M) (u w z : TangentSpace I x) :
     covT.hom (covT.hom cov) (covT.hom cov (cov σ)) x u w z -

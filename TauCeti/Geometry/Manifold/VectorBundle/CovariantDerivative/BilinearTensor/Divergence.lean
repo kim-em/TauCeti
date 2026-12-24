@@ -8,35 +8,42 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Trace.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence of a field of bilinear forms
 
-Let `∇` be a connection on the tangent bundle of a Riemannian manifold and let `b` be a field of
-bilinear forms on the tangent spaces. The divergence of `b` is the field of covectors
+Let $`\nabla` be a connection on the tangent bundle of a Riemannian manifold and let $`b` be a field
+of bilinear forms on the tangent spaces. The divergence of $`b` is the field of covectors
 
-`(div b)(w) = ∑ᵢ (∇_{eᵢ} b)(eᵢ, w)`,
+$`(\operatorname{div} b)(w) = \sum_i (\nabla_{e_i} b)(e_i, w)`,
 
-the contraction of the differentiation slot of `∇b` (`CovariantDerivative.derivBilinearTensor`)
-against its first argument, for any orthonormal basis `eᵢ` of the tangent space. In index notation
-`(div b)_j = ∇^i b_ij`. For a symmetric field `b` the choice of the contracted argument does not
-matter. Divergences of symmetric two-tensors appear in the contracted second Bianchi identity
-`2 div Ric = d Scal` and, applied twice, in the first variation of scalar curvature.
+the contraction of the differentiation slot of $`\nabla b`
+({name}`CovariantDerivative.derivBilinearTensor`) against its first argument, for any orthonormal
+basis $`e_i` of the tangent space. In index notation $`(\operatorname{div} b)_j = \nabla^i b_{ij}`.
+For a symmetric field $`b` the choice of the contracted argument does not matter. Divergences of
+symmetric two-tensors appear in the contracted second Bianchi identity
+$`2 \operatorname{div} \operatorname{Ric} = d \operatorname{Scal}` and, applied twice, in the first
+variation of scalar curvature.
 
 ## Main definitions and results
 
-* `CovariantDerivative.divergenceBilinearTensor`: the divergence of a field of bilinear forms.
-* `CovariantDerivative.divergenceBilinearTensor_apply_eq_sum`: its values in an orthonormal basis.
-* `CovariantDerivative.divergenceBilinearTensor_congr`: the divergence depends only on the
+* {forward}`CovariantDerivative.divergenceBilinearTensor`: the divergence of a field of bilinear
+  forms.
+* {forward}`CovariantDerivative.divergenceBilinearTensor_apply_eq_sum`: its values in an orthonormal
+  basis.
+* {forward}`CovariantDerivative.divergenceBilinearTensor_congr`: the divergence depends only on the
   connection on differentiable vector fields.
-* `CovariantDerivative.divergenceBilinearTensor_const_smul`: homogeneity.
-* `CovariantDerivative.divergenceBilinearTensor_eq_zero_of_derivBilinearTensor_eq_zero`: the
-  divergence vanishes where the field is parallel.
+* {forward}`CovariantDerivative.divergenceBilinearTensor_const_smul`: homogeneity.
+* {forward}`CovariantDerivative.divergenceBilinearTensor_eq_zero_of_derivBilinearTensor_eq_zero`:
+  the divergence vanishes where the field is parallel.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Ch. 5 and 7.
-* P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325, CUP (2006), Section 2.1.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Ch. 5 and 7.
+* P. Topping, _Lectures on the Ricci Flow_, LMS Lecture Note Series 325, CUP (2006), Section 2.1.
 -/
 
 public section
@@ -55,24 +62,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
   (b : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) {x : M}
 
-/-- The **divergence of a field of bilinear forms** `b` at `x`: the covector
-`w ↦ tr_g ((u, v) ↦ (∇_v b)(u, w))`, contracting the direction of differentiation against the first
-argument of `b`. Its value in an orthonormal basis is
-`CovariantDerivative.divergenceBilinearTensor_apply_eq_sum`. -/
+/-- The *divergence of a field of bilinear forms* {lean}`b` at {lean}`x`: the covector
+$`w \mapsto \operatorname{tr}_g ((u, v) \mapsto (\nabla_v b)(u, w))`, contracting the direction of
+differentiation against the first argument of {lean}`b`. Its value in an orthonormal basis is
+{forward}`CovariantDerivative.divergenceBilinearTensor_apply_eq_sum`. -/
 def divergenceBilinearTensor (x : M) : TangentSpace I x →L[ℝ] ℝ :=
   LinearMap.BilinMap.metricTrace <| ContinuousLinearMap.toLinearMap₁₂ <|
     (ContinuousLinearMap.flipₗᵢ ℝ (TangentSpace I x) (TangentSpace I x)
       ℝ).toContinuousLinearEquiv.toContinuousLinearMap ∘L cov.derivBilinearTensor b x
 
-/-- In an orthonormal basis `eᵢ`, the divergence of `b` is `(div b)(w) = ∑ᵢ (∇_{eᵢ} b)(eᵢ, w)`. -/
+/-- In an orthonormal basis $`e_i`, the divergence of {lean}`b` is
+$`(\operatorname{div} b)(w) = \sum_i (\nabla_{e_i} b)(e_i, w)`. -/
 theorem divergenceBilinearTensor_apply_eq_sum {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ (TangentSpace I x)) (w : TangentSpace I x) :
     cov.divergenceBilinearTensor b x w = ∑ i, cov.derivBilinearTensor b x (e i) w (e i) := by
   rw [divergenceBilinearTensor, LinearMap.BilinMap.metricTrace_eq_sum _ e, sum_apply]
   simp [ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply]
 
-/-- The divergence at `x` depends only on the values at `x` of the connection on vector fields
-differentiable there. In particular all Levi-Civita connections of a metric compute the same
+/-- The divergence at {lean}`x` depends only on the values at {lean}`x` of the connection on vector
+fields differentiable there. In particular all Levi-Civita connections of a metric compute the same
 divergence. -/
 theorem divergenceBilinearTensor_congr
     {cov' : CovariantDerivative I E (TangentSpace I : M → Type _)}
@@ -80,7 +88,7 @@ theorem divergenceBilinearTensor_congr
     cov.divergenceBilinearTensor b x = cov'.divergenceBilinearTensor b x := by
   rw [divergenceBilinearTensor, divergenceBilinearTensor, cov.derivBilinearTensor_congr h]
 
-/-- The divergence of `b` vanishes at a point where `b` is parallel. -/
+/-- The divergence of {lean}`b` vanishes at a point where {lean}`b` is parallel. -/
 theorem divergenceBilinearTensor_eq_zero_of_derivBilinearTensor_eq_zero
     (h : cov.derivBilinearTensor b x = 0) : cov.divergenceBilinearTensor b x = 0 := by
   ext w

@@ -9,48 +9,53 @@ public import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Bordered
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Inhomogeneous.Pullback
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.TargetDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak pseudoholomorphic maps up to the boundary under diffeomorphisms of the target
 
-Let `X` be a Riemann surface with boundary and `g : M → N` a smooth diffeomorphism between
-manifolds modelled on the same boundaryless model `I`. A map `g ∘ u : X → N` is weakly
-pseudoholomorphic up to the boundary for a domain-dependent structure `J` on `N` and an
-inhomogeneous term `ν` exactly when `u : X → M` is weakly pseudoholomorphic up to the boundary for
-the pulled-back structure `g^* J` and term `g^* ν`
-(`TauCeti.isWeakPseudoholomorphicOnBordered_diffeomorph_comp_iff`). The boundary condition is
-transported along `ι ↦ g ∘ ι`: `g ∘ u` maps the boundary into `L` along `g ∘ ι` exactly when `u`
-maps it into `L` along `ι` (`TauCeti.mapsBoundaryInto_comp_iff`), and the two statements combine
-into the invariance of the boundary value problem
-(`TauCeti.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_diffeomorph_comp_iff`).
+Let $`X` be a Riemann surface with boundary and $`g : M \to N` a smooth diffeomorphism between
+manifolds modelled on the same boundaryless model $`I`. A map $`g \circ u : X \to N` is weakly
+pseudoholomorphic up to the boundary for a domain-dependent structure $`J` on $`N` and an
+inhomogeneous term $`\nu` exactly when $`u : X \to M` is weakly pseudoholomorphic up to the boundary
+for the pulled-back structure $`g^* J` and term $`g^* \nu`
+({forward}`TauCeti.isWeakPseudoholomorphicOnBordered_diffeomorph_comp_iff`). The boundary condition
+is transported along $`\iota \mapsto g \circ \iota`: $`g \circ u` maps the boundary into $`L` along
+$`g \circ \iota` exactly when $`u` maps it into $`L` along $`\iota`
+({name}`TauCeti.mapsBoundaryInto_comp_iff`), and the two statements combine into the invariance of
+the boundary value problem
+({forward}`TauCeti.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_diffeomorph_comp_iff`).
 
-The proof is that of `TauCeti.isWeakPseudoholomorphicOn_diffeomorph_comp_iff` for surfaces without
-boundary. The predicate tests every bordered holomorphic chart `φ` of `X`, every chart `ψ` of the
-maximal atlas of `M` and every chart `χ` of that of `N`, and `ψ ↦ g⁻¹ ≫ ψ`, `χ ↦ g ≫ χ` match the
-charts of `M` and `N` so that `ψ = χ ∘ g`. In matched charts the two coordinate equations on the
-extended target of `φ` are the same: the coordinate expressions agree, and `g^* J` and `g^* ν`
-read in `ψ` are `J` and `ν` read in `χ`
-(`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_pullback`,
-`TauCeti.InhomogeneousTerm.chartTermExtend_pullback`). The Sobolev class follows from continuity
-and the coordinate equations
-(`TauCeti.isWeakPseudoholomorphicOnBordered_iff_continuousOn_isWeakCauchyRiemannOn`), so `s` need
-not be open.
+The proof is that of {name}`TauCeti.isWeakPseudoholomorphicOn_diffeomorph_comp_iff` for surfaces
+without boundary. The predicate tests every bordered holomorphic chart $`\varphi` of $`X`, every
+chart $`\psi` of the maximal atlas of $`M` and every chart $`\chi` of that of $`N`, and
+$`\psi \mapsto g^{-1} \gg \psi`, $`\chi \mapsto g \gg \chi` match the charts of $`M` and $`N` so
+that $`\psi = \chi \circ g`. In matched charts the two coordinate equations on the extended target
+of $`\varphi` are the same: the coordinate expressions agree, and $`g^* J` and $`g^* \nu` read in
+$`\psi` are $`J` and $`\nu` read in $`\chi`
+({name}`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_pullback`,
+{name}`TauCeti.InhomogeneousTerm.chartTermExtend_pullback`). The Sobolev class follows from
+continuity and the coordinate equations
+({name}`TauCeti.isWeakPseudoholomorphicOnBordered_iff_continuousOn_isWeakCauchyRiemannOn`), so $`s`
+need not be open.
 
 ## Main results
 
-* `TauCeti.isWeakPseudoholomorphicOnBordered_diffeomorph_comp_iff`,
-  `TauCeti.isWeakPseudoholomorphicBordered_diffeomorph_comp_iff`: **invariance under
-  diffeomorphisms of the target**, transporting `J` and `ν`.
-* `TauCeti.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_diffeomorph_comp_iff`,
-  `TauCeti.isWeakPseudoholomorphicBordered_and_mapsBoundaryInto_diffeomorph_comp_iff`: the same
-  for the boundary value problem, transporting `J`, `ν` and `ι`.
-* Check: the map `z ↦ 2 z` of the closed upper half-plane into `ℂ` is weakly pseudoholomorphic up
-  to the boundary for the structure `i` and maps the boundary into the real line
-  (`TauCeti.isWeakPseudoholomorphicBordered_two_mul_coe_and_mapsBoundaryInto`).
+* {forward}`TauCeti.isWeakPseudoholomorphicOnBordered_diffeomorph_comp_iff`,
+  {forward}`TauCeti.isWeakPseudoholomorphicBordered_diffeomorph_comp_iff`: *invariance under
+  diffeomorphisms of the target*, transporting $`J` and $`\nu`.
+* {forward}`TauCeti.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_diffeomorph_comp_iff`,
+  {forward}`TauCeti.isWeakPseudoholomorphicBordered_and_mapsBoundaryInto_diffeomorph_comp_iff`: the
+  same for the boundary value problem, transporting $`J`, $`\nu` and $`\iota`.
+* Check: the map $`z \mapsto 2 z` of the closed upper half-plane into $`\mathbb{C}` is weakly
+  pseudoholomorphic up to the boundary for the structure $`i` and maps the boundary into the real
+  line ({forward}`TauCeti.isWeakPseudoholomorphicBordered_two_mul_coe_and_mapsBoundaryInto`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Sections 2.2 and 3.1 and Appendix B.4.
 -/
 
@@ -75,8 +80,9 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ClosedUpperHalfPlane X]
   {ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofBorderedHolomorphic X).toContMDiff ℓ) J}
   {p : ENNReal} {u : X → M} {s : Set X}
 
-/-- The coordinate equations of `g ∘ u` for `(J, ν)` in the charts `φ` and `χ` and of `u` for
-`(g^* J, g^* ν)` in the charts `φ` and `ψ` agree when `ψ = χ ∘ g`. -/
+/-- The coordinate equations of $`g \circ u` for $`(J, \nu)` in the charts {lean}`φ` and {lean}`χ`
+and of {lean}`u` for $`(g^* J, g^* \nu)` in the charts {lean}`φ` and {lean}`ψ` agree when
+$`\psi = \chi \circ g`. -/
 private theorem isWeakCauchyRiemannOn_chart_bordered_diffeomorph_comp_iff (g : M ≃ₘ⟮I, I⟯ N)
     {ψ : OpenPartialHomeomorph M H} {χ : OpenPartialHomeomorph N H}
     (hsrc : ψ.source = g ⁻¹' χ.source) (hfun : ∀ x, ψ x = χ (g x))
@@ -103,10 +109,10 @@ private theorem isWeakCauchyRiemannOn_chart_bordered_diffeomorph_comp_iff (g : M
     ν.chartTermExtend_pullback g le_top φ hfun' hsymm', hfun', hsrc, preimage_comp]
   rfl
 
-/-- **Invariance under diffeomorphisms of the target.** For a diffeomorphism `g : M → N`, the
-map `g ∘ u` is weakly pseudoholomorphic up to the boundary on `s` for `J` and `ν` exactly when
-`u` is weakly pseudoholomorphic up to the boundary on `s` for the pulled-back structure `g^* J`
-and term `g^* ν`. -/
+/-- *Invariance under diffeomorphisms of the target.* For a diffeomorphism $`g : M \to N`, the map
+$`g \circ u` is weakly pseudoholomorphic up to the boundary on {lean}`s` for {lean}`J` and {lean}`ν`
+exactly when {lean}`u` is weakly pseudoholomorphic up to the boundary on {lean}`s` for the
+pulled-back structure $`g^* J` and term $`g^* \nu`. -/
 theorem isWeakPseudoholomorphicOnBordered_diffeomorph_comp_iff (g : M ≃ₘ⟮I, I⟯ N) :
     IsWeakPseudoholomorphicOnBordered J ν p (g ∘ u) s ↔
       IsWeakPseudoholomorphicOnBordered (J.pullback g le_top) (ν.pullback g le_top) p u s := by
@@ -128,21 +134,23 @@ theorem isWeakPseudoholomorphicOnBordered_diffeomorph_comp_iff (g : M ≃ₘ⟮I
     · simp
     · simp
 
-/-- **Invariance under diffeomorphisms of the target.** For a diffeomorphism `g : M → N`, the
-map `g ∘ u` is weakly pseudoholomorphic up to the boundary for `J` and `ν` exactly when `u` is
-weakly pseudoholomorphic up to the boundary for the pulled-back structure `g^* J` and term
-`g^* ν`. -/
+/-- *Invariance under diffeomorphisms of the target.* For a diffeomorphism $`g : M \to N`, the map
+$`g \circ u` is weakly pseudoholomorphic up to the boundary for {lean}`J` and {lean}`ν` exactly when
+{lean}`u` is weakly pseudoholomorphic up to the boundary for the pulled-back structure $`g^* J` and
+term $`g^* \nu`. -/
 theorem isWeakPseudoholomorphicBordered_diffeomorph_comp_iff (g : M ≃ₘ⟮I, I⟯ N) :
     IsWeakPseudoholomorphicBordered J ν p (g ∘ u) ↔
       IsWeakPseudoholomorphicBordered (J.pullback g le_top) (ν.pullback g le_top) p u := by
   simp only [← isWeakPseudoholomorphicOnBordered_univ,
     isWeakPseudoholomorphicOnBordered_diffeomorph_comp_iff g]
 
-/-- **Invariance of the boundary value problem under diffeomorphisms of the target.** For a
-diffeomorphism `g : M → N` and a map `ι : L → M`, the map `g ∘ u` is weakly pseudoholomorphic up
-to the boundary on `s` for `J` and `ν` and maps the boundary into `L` along `g ∘ ι` exactly when
-`u` is weakly pseudoholomorphic up to the boundary on `s` for `g^* J` and `g^* ν` and maps the
-boundary into `L` along `ι`. -/
+/-- *Invariance of the boundary value problem under diffeomorphisms of the target.* For a
+diffeomorphism $`g : M \to N` and a map $`\iota : L \to M`, the map $`g \circ u` is weakly
+pseudoholomorphic up to the boundary on {lean}`s` for {lean}`J` and {lean}`ν` and maps the boundary
+into {lean}`L` along $`g \circ \iota` exactly when {lean}`u` is weakly pseudoholomorphic up to the
+boundary on {lean}`s` for $`g^* J` and $`g^* \nu` and maps the boundary into {lean}`L` along
+{lean}`ι`.
+-/
 theorem isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_diffeomorph_comp_iff
     {L : Type*} (ι : L → M) (g : M ≃ₘ⟮I, I⟯ N) :
     IsWeakPseudoholomorphicOnBordered J ν p (g ∘ u) s ∧
@@ -152,11 +160,11 @@ theorem isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_diffeomorph_comp_
   rw [isWeakPseudoholomorphicOnBordered_diffeomorph_comp_iff g,
     mapsBoundaryInto_comp_iff (g := g) g.injective]
 
-/-- **Invariance of the boundary value problem under diffeomorphisms of the target.** For a
-diffeomorphism `g : M → N` and a map `ι : L → M`, the map `g ∘ u` is weakly pseudoholomorphic up
-to the boundary for `J` and `ν` and maps the boundary into `L` along `g ∘ ι` exactly when `u` is
-weakly pseudoholomorphic up to the boundary for `g^* J` and `g^* ν` and maps the boundary into `L`
-along `ι`. -/
+/-- *Invariance of the boundary value problem under diffeomorphisms of the target.* For a
+diffeomorphism $`g : M \to N` and a map $`\iota : L \to M`, the map $`g \circ u` is weakly
+pseudoholomorphic up to the boundary for {lean}`J` and {lean}`ν` and maps the boundary into
+{lean}`L` along $`g \circ \iota` exactly when {lean}`u` is weakly pseudoholomorphic up to the
+boundary for $`g^* J` and $`g^* \nu` and maps the boundary into {lean}`L` along {lean}`ι`. -/
 theorem isWeakPseudoholomorphicBordered_and_mapsBoundaryInto_diffeomorph_comp_iff
     {L : Type*} (ι : L → M) (g : M ≃ₘ⟮I, I⟯ N) :
     IsWeakPseudoholomorphicBordered J ν p (g ∘ u) ∧
@@ -168,13 +176,15 @@ theorem isWeakPseudoholomorphicBordered_and_mapsBoundaryInto_diffeomorph_comp_if
 
 /-! ### Checks -/
 
-/-- **Check.** On the closed upper half-plane, with the structure `i` of `ℂ`, the map `z ↦ 2 z`
-into `ℂ` is weakly pseudoholomorphic up to the boundary and maps the boundary into the real line
-along `x ↦ 2 x`. It is `g ∘ (↑)` for the diffeomorphism `g = (2 ·)` of `ℂ`, along which `i` pulls
-back to itself, and the inclusion `(↑)` solves the problem with the boundary condition along
-`ℝ ⊆ ℂ`, so this is the transport of `TauCeti.isWeakPseudoholomorphicBordered_coe` and
-`TauCeti.mapsBoundaryInto_coe_ofReal` along `g = TauCeti.twoSMulDiffeomorph`, with `ι` transported
-to `g ∘ ι`. -/
+/-- *Check.* On the closed upper half-plane, with the structure $`i` of $`\mathbb{C}`, the map
+$`z \mapsto 2 z` into $`\mathbb{C}` is weakly pseudoholomorphic up to the boundary and maps the
+boundary into the real line along $`x \mapsto 2 x`. It is $`g \circ (\uparrow)` for the
+diffeomorphism $`g = (2 \cdot)` of $`\mathbb{C}`, along which $`i` pulls back to itself, and the
+inclusion {lean}`((↑) : ClosedUpperHalfPlane → ℂ)` solves the problem with the boundary condition
+along $`\mathbb{R} \subseteq \mathbb{C}`, so this is the transport of
+{name}`TauCeti.isWeakPseudoholomorphicBordered_coe` and {name}`TauCeti.mapsBoundaryInto_coe_ofReal`
+along {forward_lean}`g = TauCeti.twoSMulDiffeomorph`, with $`\iota` transported to $`g \circ \iota`.
+-/
 theorem isWeakPseudoholomorphicBordered_two_mul_coe_and_mapsBoundaryInto {ℓ : ℕ∞}
     {p : ENNReal} :
     IsWeakPseudoholomorphicBordered (ContMDiffAlmostComplexStructureFamily.const

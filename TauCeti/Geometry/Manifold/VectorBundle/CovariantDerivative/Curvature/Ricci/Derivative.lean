@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor.Connection
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 
+set_option doc.verso true
+
 /-!
 # The covariant derivative of Ricci curvature
 
@@ -36,7 +38,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ContMDiffCovariantDerivative cov ∞]
 
 /-- The covariant derivative of Ricci curvature, with the direction of differentiation last:
-`derivRicciTensor x u v w = (∇_w Ric)(u, v)`. -/
+$`\operatorname{derivRicciTensor}(x, u, v, w) = (\nabla_w \operatorname{Ric})(u, v)`. -/
 def derivRicciTensor (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   cov.derivBilinearTensor (fun y ↦ (cov.ricciTensor y).toContinuousBilinearMap) x
@@ -55,7 +57,7 @@ whose differentiation direction is last. -/
   rw [derivRicciTensor_def]
   exact cov.bilinear_apply (cov.contMDiff_ricciTensor.mdifferentiableAt (by simp)) w u v
 
-/-- On vector fields differentiable at `x`, the derivative of Ricci curvature is the
+/-- On vector fields differentiable at {lean}`x`, the derivative of Ricci curvature is the
 directional derivative of its evaluation minus the two connection corrections. -/
 theorem derivRicciTensor_apply {σ τ : Π y : M, TangentSpace I y} {x : M}
     (hσ : MDiffAt (T% σ) x) (hτ : MDiffAt (T% τ) x) (v : TangentSpace I x) :
@@ -66,8 +68,8 @@ theorem derivRicciTensor_apply {σ τ : Π y : M, TangentSpace I y} {x : M}
   exact cov.derivBilinearTensor_apply
     (fun _ _ h₁ h₂ ↦ cov.mdifferentiableAt_ricciTensor_apply h₁ h₂) hσ hτ v
 
-/-- Evaluation of the first Ricci derivative on sections differentiable at `x` is
-differentiable at `x`. -/
+/-- Evaluation of the first Ricci derivative on sections differentiable at {lean}`x` is
+differentiable at {lean}`x`. -/
 theorem mdifferentiableAt_derivRicciTensor_apply
     {U V W : ∀ y : M, TangentSpace I y} {x : M}
     (hW : MDiffAt (T% W) x) (hU : MDiffAt (T% U) x) (hV : MDiffAt (T% V) x) :

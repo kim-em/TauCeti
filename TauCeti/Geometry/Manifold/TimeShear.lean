@@ -12,35 +12,41 @@ public import TauCeti.Geometry.Manifold.Immersion.Differential
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time shears of a cylinder
 
-The *time shear* of a cylinder `M × ℝ` by functions `β : ℝ → ℝ` and `h : M → ℝ` is the map
-`(x, t) ↦ (x, t + β t * h x)` (`TauCeti.timeShear`). It preserves the base point and moves each
-time by `β t * h x`. When the time derivative `1 + β' t * h x` is positive, it is injective, and
-when the displacement is bounded it is proper; for smooth `β` and `h` it is then an injective
-proper immersion, so composing a smooth embedding of the cylinder with it gives a smooth embedding
-again.
+The _time shear_ of a cylinder $`M \times \mathbb{R}` by functions
+$`\beta : \mathbb{R} \to \mathbb{R}` and $`h : M \to \mathbb{R}` is the map
+$`(x, t) \mapsto (x, t + \beta(t) \cdot h(x))` ({forward}`TauCeti.timeShear`). It preserves the base
+point and moves each time by $`\beta(t) \cdot h(x)`. When the time derivative
+$`1 + \beta'(t) \cdot h(x)` is positive, it is injective, and when the displacement is bounded it is
+proper; for smooth $`\beta` and $`h` it is then an injective proper immersion, so composing a smooth
+embedding of the cylinder with it gives a smooth embedding again.
 
-Over the circle, a smooth `β` of compact support and any `ε > 0` admit an `h` vanishing at a
-chosen point `exp (θ₀ i)`, with velocity `1` there along `Circle.exp`, for which the time shear
-moves times by less than `ε` and has positive time derivative (`TauCeti.exists_shear_circle`).
-Along the slice through `exp (θ₀ i)` at time `t`, such a shear has time velocity `β t`, so it can
-cancel a prescribed time component of the derivative along a line `{exp (θ₀ i)} × ℝ`.
+Over the circle, a smooth $`\beta` of compact support and any $`\varepsilon > 0` admit an $`h`
+vanishing at a chosen point $`\exp(\theta_0(i))`, with velocity $`1` there along {name}`Circle.exp`,
+for which the time shear moves times by less than $`\varepsilon` and has positive time derivative
+({forward}`TauCeti.exists_shear_circle`). Along the slice through $`\exp(\theta_0(i))` at time $`t`,
+such a shear has time velocity $`\beta t`, so it can cancel a prescribed time component of the
+derivative along a line $`\{\exp(\theta_0(i))\} \times \mathbb{R}`.
 
 ## Main definitions
 
-* `TauCeti.timeShear β h`: the time shear `(x, t) ↦ (x, t + β t * h x)` of a cylinder `M × ℝ`.
+* {forward_lean}`TauCeti.timeShear β h`: the time shear
+  $`(x, t) \mapsto (x, t + \beta(t) \cdot h(x))` of a cylinder $`M \times \mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.injective_timeShear`, `TauCeti.isProperMap_timeShear`, `TauCeti.isImmersion_timeShear`:
-  a time shear with positive time derivative and bounded displacement is an injective proper
-  immersion.
-* `TauCeti.contMDiff_timeShear`: a time shear by smooth functions is smooth.
-* `TauCeti.exists_shear_circle`: small time shears of the cylinder over the circle with prescribed
-  velocity at a point.
+* {forward}`TauCeti.injective_timeShear`, {forward}`TauCeti.isProperMap_timeShear`,
+  {forward}`TauCeti.isImmersion_timeShear`: a time shear with positive time derivative and bounded
+  displacement is an injective proper immersion.
+* {forward}`TauCeti.contMDiff_timeShear`: a time shear by smooth functions is smooth.
+* {forward}`TauCeti.exists_shear_circle`: small time shears of the cylinder over the circle with
+  prescribed velocity at a point.
 -/
 
 public section
@@ -54,18 +60,19 @@ namespace TauCeti
 
 section TimeShear
 
-/-- The **time shear** `(x, t) ↦ (x, t + β t * h x)` of the cylinder `M × ℝ`. -/
+/-- The *time shear* $`(x, t) \mapsto (x, t + \beta(t) \cdot h(x))` of the cylinder
+$`M \times \mathbb{R}`. -/
 def timeShear {M : Type*} (β : ℝ → ℝ) (h : M → ℝ) (p : M × ℝ) : M × ℝ :=
   (p.1, p.2 + β p.2 * h p.1)
 
-/-- A time shear moves `(x, t)` to `(x, t + β t * h x)`. -/
+/-- A time shear moves $`(x, t)` to {lean}`(x, t + β t * h x)`. -/
 @[simp]
 theorem timeShear_apply {M : Type*} (β : ℝ → ℝ) (h : M → ℝ) (x : M) (t : ℝ) :
     timeShear β h (x, t) = (x, t + β t * h x) :=
   (rfl)
 
-/-- For a fixed point `x`, the time coordinate of a time shear is strictly increasing in time when
-its derivative `1 + β' t * h x` is positive. -/
+/-- For a fixed point {lean}`x`, the time coordinate of a time shear is strictly increasing in time
+when its derivative $`1 + \beta'(t) \cdot h(x)` is positive. -/
 theorem strictMono_timeShear_snd {M : Type*} {β : ℝ → ℝ} {h : M → ℝ} (hβ : Differentiable ℝ β)
     (hpos : ∀ x t, 0 < 1 + deriv β t * h x) (x : M) :
     StrictMono fun t => (timeShear β h (x, t)).2 := by
@@ -110,8 +117,8 @@ theorem isProperMap_timeShear [T2Space M] {β : ℝ → ℝ} {h : M → ℝ}
   have hx : Tendsto id (𝒰 : Filter (M × ℝ)) (𝓝 (y.1, s)) := h₁.prodMk_nhds hs
   exact ⟨(y.1, s), tendsto_nhds_unique ((hc.tendsto _).comp hx) hy, hx⟩
 
-/-- The time coordinate `(x, t) ↦ t + β t * h x` of a time shear by smooth `β` and `h` is
-smooth. -/
+/-- The time coordinate {lean}`fun ((x, t) : M × ℝ) => t + β t * h x` of a time shear by smooth
+{lean}`β` and {lean}`h` is smooth. -/
 private theorem contMDiff_timeShear_snd {β : ℝ → ℝ} {h : M → ℝ} (hβ : ContDiff ℝ ∞ β)
     (hh : ContMDiff IM 𝓘(ℝ) ∞ h) :
     ContMDiff (IM.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ fun q : M × ℝ => q.2 + β q.2 * h q.1 := by
@@ -120,14 +127,15 @@ private theorem contMDiff_timeShear_snd {β : ℝ → ℝ} {h : M → ℝ} (hβ 
   simp only [smul_eq_mul] at hm
   exact contMDiff_snd.add hm
 
-/-- A time shear by smooth `β` and `h` is smooth. -/
+/-- A time shear by smooth {lean}`β` and {lean}`h` is smooth. -/
 theorem contMDiff_timeShear {β : ℝ → ℝ} {h : M → ℝ} (hβ : ContDiff ℝ ∞ β)
     (hh : ContMDiff IM 𝓘(ℝ) ∞ h) :
     ContMDiff (IM.prod 𝓘(ℝ)) (IM.prod 𝓘(ℝ)) ∞ (timeShear β h) :=
   contMDiff_fst.prodMk (contMDiff_timeShear_snd hβ hh)
 
 variable [IM.Boundaryless] [IsManifold IM ∞ M] in
-/-- A smooth time shear whose time derivative `1 + β' t * h x` never vanishes is an immersion. -/
+/-- A smooth time shear whose time derivative $`1 + \beta'(t) \cdot h(x)` never vanishes is an
+immersion. -/
 theorem isImmersion_timeShear [FiniteDimensional ℝ EM] {β : ℝ → ℝ} {h : M → ℝ}
     (hβ : ContDiff ℝ ∞ β) (hh : ContMDiff IM 𝓘(ℝ) ∞ h) (hpos : ∀ x t, 1 + deriv β t * h x ≠ 0) :
     IsImmersion (IM.prod 𝓘(ℝ)) (IM.prod 𝓘(ℝ)) ∞ (timeShear β h) := by
@@ -148,10 +156,11 @@ section Circle
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- **Choosing the shear.** For a smooth `β : ℝ → ℝ` with compact support and `ε > 0`, some
-smooth `h` on the circle vanishes at `exp (θ₀ i)`, has velocity `1` there along `Circle.exp`, and
-is so small that the time shear `(x, t) ↦ (x, t + β t * h x)` moves times by less than `ε` and has
-positive time derivative `1 + β' t * h x`. -/
+/-- *Choosing the shear.* For a smooth $`\beta : \mathbb{R} \to \mathbb{R}` with compact support and
+$`\varepsilon > 0`, some smooth $`h` on the circle vanishes at $`\exp(\theta_0(i))`, has velocity
+$`1` there along {name}`Circle.exp`, and is so small that the time shear
+$`(x, t) \mapsto (x, t + \beta(t) \cdot h(x))` moves times by less than {lean}`ε` and has positive
+time derivative $`1 + \beta'(t) \cdot h(x)`. -/
 theorem exists_shear_circle (θ₀ : ℝ) {β : ℝ → ℝ} (hβ : ContDiff ℝ ∞ β)
     (hcs : HasCompactSupport β) {ε : ℝ} (hε : 0 < ε) :
     ∃ h : Circle → ℝ, ContMDiff (𝓡 1) 𝓘(ℝ) ∞ h ∧ h (Circle.exp θ₀) = 0 ∧

@@ -9,26 +9,28 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Euclidean
 import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Local frames of the Euclidean normal bundle
 
-For a `C^(n+1)` immersion into a finite-dimensional real inner product space, orthogonal
-projection onto the normal space is `C^n`. Projecting a basis of one normal fibre onto the
-nearby normal fibres gives a local frame, with the prescribed value at the original point.
-Pulled back along a smooth retraction `r` onto the immersed manifold, the normal projection
-`q ↦ P_N(r q)` is again smooth, and when the displacement `q - f (r q)` is normal, the differential
-of `f ∘ r` at a point of the image is the orthogonal projection onto the tangent space.
-These ambient-vector-valued frames provide coordinates for constructing the smooth normal
-bundle before any vector-bundle structure on that family has been installed.
+For a $`C^{n+1}` immersion into a finite-dimensional real inner product space, orthogonal projection
+onto the normal space is $`C^n`. Projecting a basis of one normal fibre onto the nearby normal
+fibres gives a local frame, with the prescribed value at the original point. Pulled back along a
+smooth retraction $`r` onto the immersed manifold, the normal projection $`q \mapsto P_N(r q)` is
+again smooth, and when the displacement $`q - f(r(q))` is normal, the differential of $`f \circ r`
+at a point of the image is the orthogonal projection onto the tangent space. These
+ambient-vector-valued frames provide coordinates for constructing the smooth normal bundle before
+any vector-bundle structure on that family has been installed.
 
 The normal bundle is the one used in the Euclidean tubular-neighbourhood theorem. As in
-`ContDiffAt.starProjection_orthogonal_range`, the pointwise normal-projection result allows a
+{name}`ContDiffAt.starProjection_orthogonal_range`, the pointwise normal-projection result allows a
 possibly infinite-dimensional ambient space, which need not be complete. Neither compactness nor
 injectivity of the underlying map is required.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer (2013), the normal-bundle construction preceding Theorem 6.24.
 -/
 
@@ -46,7 +48,7 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : WithTop ℕ∞} [IsManifold I (n + 1) M] {f : M → V}
 
-/-- Orthogonal projection onto the normal fibre of a `C^(n+1)` map is `C^n` at every point
+/-- Orthogonal projection onto the normal fibre of a $`C^{n+1}` map is $`C^n` at every point
 where its differential is injective. -/
 theorem contMDiffAt_normalSubspace_starProjection
     {x : M} (hf : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f x)
@@ -75,7 +77,7 @@ theorem contMDiffAt_normalSubspace_starProjection
     (continuousAt_extChartAt x).tendsto hgd] with y hy hdy
   simp only [normalSubspace_eq_of_mem_source hy hdy, Function.comp_apply, g, e]
 
-/-- For a `C^(n+1)` immersion, the family of orthogonal normal projections is `C^n`. -/
+/-- For a $`C^{n+1}` immersion, the family of orthogonal normal projections is $`C^n`. -/
 theorem contMDiff_normalSubspace_starProjection
     (hf : ContMDiff I 𝓘(ℝ, V) (n + 1) f)
     (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x)) :
@@ -86,17 +88,18 @@ section Retraction
 
 variable {r : V → M}
 
-/-- The orthogonal projection onto the normal space of an immersion `f` at `r q` is `C^n` in `q`
-at a point where `r` is `C^n`, when `f` is `C^(n + 1)` at `r q`. -/
+/-- The orthogonal projection onto the normal space of an immersion {lean}`f` at {lean}`r q` is
+$`C^n` in {lean}`q` at a point where {lean}`r` is $`C^n`, when {lean}`f` is $`C^{n + 1}` at
+{lean}`r q`. -/
 theorem contDiffAt_normalSubspace_starProjection_comp {q : V}
     (hf : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f (r q))
     (himm : Injective (mfderiv I 𝓘(ℝ, V) f (r q))) (hr : ContMDiffAt 𝓘(ℝ, V) I n r q) :
     ContDiffAt ℝ n (fun q ↦ (normalSubspace I f (r q)).starProjection) q :=
   contMDiffAt_iff_contDiffAt.mp ((contMDiffAt_normalSubspace_starProjection hf himm).comp q hr)
 
-/-- The orthogonal projection onto the tangent space of an immersion `f` at `r q`, the orthogonal
-complement of its normal space, is `C^n` in `q` at a point where `r` is `C^n`, when `f` is
-`C^(n + 1)` at `r q`. -/
+/-- The orthogonal projection onto the tangent space of an immersion {lean}`f` at {lean}`r q`, the
+orthogonal complement of its normal space, is $`C^n` in {lean}`q` at a point where {lean}`r` is
+$`C^n`, when {lean}`f` is $`C^{n + 1}` at {lean}`r q`. -/
 theorem contDiffAt_normalSubspace_orthogonal_starProjection_comp {q : V}
     (hf : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f (r q))
     (himm : Injective (mfderiv I 𝓘(ℝ, V) f (r q))) (hr : ContMDiffAt 𝓘(ℝ, V) I n r q) :
@@ -105,18 +108,20 @@ theorem contDiffAt_normalSubspace_orthogonal_starProjection_comp {q : V}
     (contDiffAt_normalSubspace_starProjection_comp hf himm hr)).congr_of_eventuallyEq
     (Eventually.of_forall fun _ ↦ Submodule.starProjection_orthogonal' _)
 
-/-- At a point `f x` whose base point `x` is fixed by the retraction `r`, the orthogonal projection
-onto the normal space of an immersion `f` at `r q` is `C^n` in `q` at `f x`, when `f` is `C^(n + 1)`
-at `x` and `r` is `C^n` at `f x`. -/
+/-- At a point {lean}`f x` whose base point {lean}`x` is fixed by the retraction {lean}`r`, the
+orthogonal projection onto the normal space of an immersion {lean}`f` at $`r(q)` is $`C^n` in $`q`
+at {lean}`f x`, when {lean}`f` is $`C^{n + 1}` at {lean}`x` and {lean}`r` is $`C^n` at {lean}`f x`.
+-/
 theorem contDiffAt_normalSubspace_starProjection_comp_of_retract
     {x : M} (hf : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f x) (himm : Injective (mfderiv I 𝓘(ℝ, V) f x))
     (hr : ContMDiffAt 𝓘(ℝ, V) I n r (f x)) (hrx : r (f x) = x) :
     ContDiffAt ℝ n (fun q ↦ (normalSubspace I f (r q)).starProjection) (f x) :=
   contDiffAt_normalSubspace_starProjection_comp (by rwa [hrx]) (by rwa [hrx]) hr
 
-/-- Let `r` be a `C^n` retraction, `n ≥ 1`, onto a map `f` near `f x`, with normal displacement,
-where `f` is `C^(n + 1)` and immersive at `x`. Then the differential of `f ∘ r` at `f x` is the
-orthogonal projection onto the tangent space of the immersed manifold at `f x`. -/
+/-- Let {lean}`r` be a $`C^n` retraction, $`n \ge 1`, onto a map {lean}`f` near {lean}`f x`, with
+normal displacement, where {lean}`f` is $`C^{n + 1}` and immersive at {lean}`x`. Then the
+differential of $`f \circ r` at {lean}`f x` is the orthogonal projection onto the tangent space of
+the immersed manifold at {lean}`f x`. -/
 theorem hasFDerivAt_comp_of_eventually_sub_mem_normalSubspace
     {x : M} (hf : ContMDiffAt I 𝓘(ℝ, V) (n + 1) f x) (hn : 1 ≤ n)
     (himm : Injective (mfderiv I 𝓘(ℝ, V) f x)) (hr : ContMDiffAt 𝓘(ℝ, V) I n r (f x))
@@ -174,7 +179,7 @@ end Retraction
 
 variable [FiniteDimensional ℝ V]
 
-/-- Any basis of one normal fibre of a `C^(n+1)` immersion extends to a `C^n` local normal
+/-- Any basis of one normal fibre of a $`C^{n+1}` immersion extends to a $`C^n` local normal
 frame. The frame vectors are the orthogonal projections of the prescribed basis; their values
 at the original point are unchanged. At every point of the open neighbourhood they form a
 basis of the full normal space, including when the codimension is zero. -/

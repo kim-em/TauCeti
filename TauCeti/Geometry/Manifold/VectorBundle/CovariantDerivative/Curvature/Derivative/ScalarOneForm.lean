@@ -15,77 +15,82 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.LinearAlgebra.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant derivative of the curvature of a twisted connection
 
-Let `∇` be a smooth connection on a vector bundle `V`, let `J` be a smooth field of endomorphisms
-of `V` which is parallel, `∇J = 0`, and let `θ` be a smooth real one-form. The twisted connection
-`∇' = ∇ + θ ⊗ J` (`CovariantDerivative.smulRightOneForm`) has curvature
-`R'(u, v) = R(u, v) + dθ(u, v) J`
-(`CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm_of_hom_eq_zero`). For a complex
-vector bundle with `J` the multiplication by `i`, `∇'` is `∇ + i θ`, and on the spinor bundle of a
-`Spinᶜ` structure this is how a change `i b` of the connection on the determinant line, with
-`θ = b / 2`, changes the spin connection.
+Let $`\nabla` be a smooth connection on a vector bundle $`V`, let $`J` be a smooth field of
+endomorphisms of $`V` which is parallel, $`\nabla J = 0`, and let $`\theta` be a smooth real
+one-form. The twisted connection $`\nabla' = \nabla + \theta \otimes J`
+({name}`CovariantDerivative.smulRightOneForm`) has curvature $`R'(u, v) = R(u, v) + d\theta(u, v) J`
+({name}`CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm_of_hom_eq_zero`). For a
+complex vector bundle with $`J` the multiplication by $`i`, $`\nabla'` is $`\nabla + i \theta`, and
+on the spinor bundle of a $`\operatorname{Spin}^c` structure this is how a change $`i b` of the
+connection on the determinant line, with $`\theta = b / 2`, changes the spin connection.
 
 This file computes the covariant derivative of the twisted curvature, with respect to a connection
-`∇ᵀ` on the tangent bundle:
+$`\nabla^T` on the tangent bundle:
 
-`(∇'_v R')(Y, Z) s = (∇_v R)(Y, Z) s + (∇ᵀ_v dθ)(Y, Z) J s`
+$`(\nabla'_v R')(Y, Z) s = (\nabla_v R)(Y, Z) s + (\nabla^T_v d\theta)(Y, Z) J s`
 
-for smooth vector fields `Y`, `Z` and every fibre vector `s`
-(`CovariantDerivative.derivCurvatureTensor_addOneForm_smulRightOneForm`), where
-`(∇ᵀ_v dθ)(Y, Z) = v (dθ(Y, Z)) - dθ(∇ᵀ_v Y, Z) - dθ(Y, ∇ᵀ_v Z)` is the covariant derivative of
-the two-form `dθ`. Two cancellations give this form. The terms in which `θ(v)` multiplies the
-curvature cancel because a parallel `J` commutes with the curvature of `∇`
-(`CovariantDerivative.curvatureTensor_clm_apply_of_hom_eq_zero`), and the terms in
-`θ(v) dθ(Y, Z) J² s` cancel between the derivative of the curvature and the curvature of the
-derivative. So `∇'R'` depends on the twist only through the derivative of its curvature `dθ`, and
-not through `θ` itself.
+for smooth vector fields $`Y`, $`Z` and every fibre vector $`s`
+({forward}`CovariantDerivative.derivCurvatureTensor_addOneForm_smulRightOneForm`), where
+$`(\nabla^T_v d\theta)(Y, Z) = v(d\theta(Y, Z)) - d\theta(\nabla^T_v Y, Z) - d\theta(Y, \nabla^T_v Z)`
+is the covariant derivative of the two-form $`d\theta`. Two cancellations give this form. The terms
+in which $`\theta(v)` multiplies the curvature cancel because a parallel $`J` commutes with the
+curvature of $`\nabla` ({name}`CovariantDerivative.curvatureTensor_clm_apply_of_hom_eq_zero`), and
+the terms in $`\theta(v)\, d\theta(Y, Z) J^2 s` cancel between the derivative of the curvature and
+the curvature of the derivative. So $`\nabla'R'` depends on the twist only through the derivative of
+its curvature $`d\theta`, and not through $`\theta` itself.
 
-**The divergence in dimension four.** Read `dθ` as a field `B` of bilinear forms,
-`B(u, w) = dθ(u, w)`. The scalar factor above is then its covariant derivative
-(`CovariantDerivative.derivBilinearTensor`), so at every point
-`(∇'_v R')(u, w) s = (∇_v R)(u, w) s + (∇ᵀ_v B)(u, w) J s`
-(`CovariantDerivative.derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`), and the
-divergence `∑ᵢ (∇'_{eᵢ} R')(·, eᵢ)` of the twisted curvature along an orthonormal basis `(eᵢ)` is
-that of `∇` plus `∑ᵢ (∇ᵀ_{eᵢ} B)(·, eᵢ)` times `J`. Over a four-manifold, with `∇ᵀ`
-metric-compatible and torsion free, such as the Levi-Civita connection, only the self-dual part of
-`B` enters: if a field `Q` is `B + ⋆B` near `x` in a local frame with constant inner products, then
+*The divergence in dimension four.* Read $`d\theta` as a field $`B` of bilinear forms,
+$`B(u, w) = d\theta(u, w)`. The scalar factor above is then its covariant derivative
+({name}`CovariantDerivative.derivBilinearTensor`), so at every point
+$`(\nabla'_v R')(u, w) s = (\nabla_v R)(u, w) s + (\nabla^T_v B)(u, w) J s`
+({forward}`CovariantDerivative.derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`), and
+the divergence $`\sum_i (\nabla'_{e_i} R')(\cdot, e_i)` of the twisted curvature along an
+orthonormal basis $`(e_i)` is that of $`\nabla` plus $`\sum_i (\nabla^T_{e_i} B)(\cdot, e_i)` times
+$`J`. Over a four-manifold, with $`\nabla^T` metric-compatible and torsion free, such as the
+Levi-Civita connection, only the self-dual part of $`B` enters: if a field $`Q` is $`B + \star B`
+near $`x` in a local frame with constant inner products, then
 
-`∑ᵢ (∇'_{eᵢ} R')(a, eᵢ) s = ∑ᵢ (∇_{eᵢ} R)(a, eᵢ) s + (∑ᵢ (∇ᵀ_{eᵢ} Q)(a, eᵢ)) J s`
+$`\sum_i (\nabla'_{e_i} R')(a, e_i) s = \sum_i (\nabla_{e_i} R)(a, e_i) s + \left(\sum_i (\nabla^T_{e_i} Q)(a, e_i)\right) J s`
 
-(`CovariantDerivative.IsMetricCompatible.`
-`sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`).
-This is `d^* dθ = d^* (dθ + ⋆dθ)`: `∇ᵀ` commutes with the Hodge star
-(`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_smul_add_smul_sum_sum_volumeForm_smul`),
-and the divergence of `⋆∇B` vanishes because `∇B` satisfies the Bianchi identity, which follows
-here from the second Bianchi identities of `∇'` and `∇`
-(`CovariantDerivative.derivCurvatureTensor_cyclic_eq_zero`). For the large-parameter Seiberg–Witten
-equations on a symplectic four-manifold, the curvature equation prescribes `Q`, so it controls the
-divergence of the curvature of the spin connection, which enters the differentiated Weitzenböck
-inequalities behind Taubes's gradient bound
-(`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`),
-although it does not control `∇dθ` itself.
+({name}`CovariantDerivative.IsMetricCompatible`.
+{forward (full := CovariantDerivative.IsMetricCompatible.sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul)}`sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`).
+This is $`d^* d\theta = d^* (d\theta + \star d\theta)`: $`\nabla^T` commutes with the Hodge star
+({name}`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_smul_add_smul_sum_sum_volumeForm_smul`),
+and the divergence of $`\star \nabla B` vanishes because $`\nabla B` satisfies the Bianchi identity,
+which follows here from the second Bianchi identities of $`\nabla'` and $`\nabla`
+({name}`CovariantDerivative.derivCurvatureTensor_cyclic_eq_zero`). For the large-parameter
+Seiberg–Witten equations on a symplectic four-manifold, the curvature equation prescribes $`Q`, so
+it controls the divergence of the curvature of the spin connection, which enters the differentiated
+Weitzenböck inequalities behind Taubes's gradient bound
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.DifferentiatedWeitzenbock")}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`),
+although it does not control $`\nabla d\theta` itself.
 
 ## Main results
 
-* `CovariantDerivative.derivCurvatureTensor_addOneForm_smulRightOneForm`: the covariant
-  derivative of the curvature of `∇ + θ ⊗ J`, for a parallel `J`.
-* `CovariantDerivative.derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`: the same, at
-  a point, through the covariant derivative of the bilinear field `dθ`.
-* `CovariantDerivative.IsMetricCompatible.`
-  `sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`: in dimension four, the
-  divergence of the twisted curvature through the self-dual part of `dθ`.
+* {forward}`CovariantDerivative.derivCurvatureTensor_addOneForm_smulRightOneForm`: the covariant
+  derivative of the curvature of $`\nabla + \theta \otimes J`, for a parallel $`J`.
+* {forward}`CovariantDerivative.derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`: the
+  same, at a point, through the covariant derivative of the bilinear field $`d\theta`.
+* {name}`CovariantDerivative.IsMetricCompatible`.
+  {forward (full := CovariantDerivative.IsMetricCompatible.sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul)}`sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul`:
+  in dimension four, the divergence of the twisted curvature through the self-dual part of
+  $`d\theta`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience,
   1963, Chapter II, §5 and Chapter III, §5 (the structure equation and the covariant derivative
   of the curvature).
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
-  1990, Section 2.1 (`d_A^* F_A^+ = d_A^* F_A^-` by the Bianchi identity).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
+  1990, Section 2.1 ($`d_A^* F_A^+ = d_A^* F_A^-` by the Bianchi identity).
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
 -/
 
@@ -108,16 +113,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (cov : _root_.CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
   (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _))
 
-/-- **The covariant derivative of the curvature of a twisted connection.** Let `∇` be a smooth
-connection, `θ` a smooth real one-form and `J` a smooth field of endomorphisms which is parallel,
-`∇J = 0`. For smooth vector fields `Y`, `Z`, a tangent vector `v` and a fibre vector `s` at `x`,
-the covariant derivative of the curvature of `∇' = ∇ + θ ⊗ J` along `v`, with respect to a
-connection `∇ᵀ` on the tangent bundle, is
+/-- *The covariant derivative of the curvature of a twisted connection.* Let $`\nabla` be a smooth
+connection, {lean}`θ` a smooth real one-form and {lean}`J` a smooth field of endomorphisms which is
+parallel, $`\nabla J = 0`. For smooth vector fields {lean}`Y`, {lean}`Z`, a tangent vector {lean}`v`
+and a fibre vector {lean}`s` at {lean}`x`, the covariant derivative of the curvature of
+$`\nabla' = \nabla + \theta \otimes J` along {lean}`v`, with respect to a connection $`\nabla^T` on
+the tangent bundle, is
 
-`(∇'_v R')(Y, Z) s = (∇_v R)(Y, Z) s + (v (dθ(Y, Z)) - dθ(∇ᵀ_v Y, Z) - dθ(Y, ∇ᵀ_v Z)) J s`
+$`(\nabla'_v R')(Y, Z) s = (\nabla_v R)(Y, Z) s + \left(v(d\theta(Y, Z)) - d\theta(\nabla^T_v Y, Z) - d\theta(Y, \nabla^T_v Z)\right) J s`
 
-at `x`. The scalar factor is the covariant derivative `(∇ᵀ_v dθ)(Y x, Z x)` of the two-form
-`dθ`. -/
+at {lean}`x`. The scalar factor is the covariant derivative $`(\nabla^T_v d\theta)(Y(x), Z(x))` of
+the two-form $`d\theta`. -/
 theorem derivCurvatureTensor_addOneForm_smulRightOneForm (θ : SmoothForm I M ℝ 1)
     {J : Π x : M, V x →L[ℝ] V x}
     (hJs : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
@@ -175,11 +181,11 @@ theorem derivCurvatureTensor_addOneForm_smulRightOneForm (θ : SmoothForm I M �
     hpar, map_add, map_smul, hcomm, ← curvatureTensor_apply cov x hY hZ hσ, hg_def]
   module
 
-/-- **The covariant derivative of the twisted curvature through the derivative of `dθ`.** In the
-setting of `CovariantDerivative.derivCurvatureTensor_addOneForm_smulRightOneForm`, let `B` be the
-field of bilinear forms `B(u, w) = dθ(u, w)`. Then at every point, for all tangent vectors `v`,
-`u`, `w` and every fibre vector `s`,
-`(∇'_v R')(u, w) s = (∇_v R)(u, w) s + (∇ᵀ_v B)(u, w) J s`. -/
+/-- *The covariant derivative of the twisted curvature through the derivative of $`d\theta`.* In the
+setting of {name}`CovariantDerivative.derivCurvatureTensor_addOneForm_smulRightOneForm`, let
+{lean}`B` be the field of bilinear forms $`B(u, w) = d\theta(u, w)`. Then at every point, for all
+tangent vectors {lean}`v`, {lean}`u`, {lean}`w` and every fibre vector {lean}`s`,
+$`(\nabla'_v R')(u, w) s = (\nabla_v R)(u, w) s + (\nabla^T_v B)(u, w) J s`. -/
 theorem derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul (θ : SmoothForm I M ℝ 1)
     {J : Π x : M, V x →L[ℝ] V x}
     (hJs : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
@@ -210,16 +216,19 @@ section FourDimensional
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The divergence of the twisted curvature in dimension four.** Let `∇ᵀ` be a smooth
-metric-compatible torsion-free connection on the tangent bundle, such as the Levi-Civita
-connection, `θ` a smooth real one-form, `J` a smooth parallel field of endomorphisms, and `B` the
-field of bilinear forms `B(u, w) = dθ(u, w)`. Let `T_x M` be four-dimensional with an orientation
-`o`, and let `(eₖ)` be a local frame near `x` with constant inner products and value an orthonormal
-basis `(bₖ)` at `x`. If, near `x`, the field `Q` is `B + ⋆B` in this frame,
-`Q(eᵢ, eⱼ) = B(eᵢ, eⱼ) + ½ ∑ₖ ∑ₗ vol(bᵢ, bⱼ, bₖ, bₗ) B(eₖ, eₗ)`, and `Q` is differentiable at `x`,
-then the divergence of the curvature of `∇' = ∇ + θ ⊗ J` is
+/-- *The divergence of the twisted curvature in dimension four.* Let $`\nabla^T` be a smooth
+metric-compatible torsion-free connection on the tangent bundle, such as the Levi-Civita connection,
+{lean}`θ` a smooth real one-form, {lean}`J` a smooth parallel field of endomorphisms, and {lean}`B`
+the field of bilinear forms $`B(u, w) = d\theta(u, w)`. Let $`T_x M` be four-dimensional with an
+orientation {lean}`o`, and let $`(e_k)` be a local frame near {lean}`x` with constant inner products
+and value an orthonormal basis $`(b_k)` at {lean}`x`. If, near {lean}`x`, the field {lean}`Q` is
+$`B + \star B` in this frame,
+$`Q(e_i, e_j) = B(e_i, e_j) + \tfrac{1}{2} \sum_k \sum_l \operatorname{vol}(b_i, b_j, b_k, b_l) B(e_k, e_l)`,
+and {lean}`Q` is differentiable at {lean}`x`, then the divergence of the curvature of
+$`\nabla' = \nabla + \theta \otimes J` is
 
-`∑ᵢ (∇'_{bᵢ} R')(a, bᵢ) s = ∑ᵢ (∇_{bᵢ} R)(a, bᵢ) s + (∑ᵢ (∇ᵀ_{bᵢ} Q)(a, bᵢ)) J s`. -/
+$`\sum_i (\nabla'_{b_i} R')(a, b_i) s = \sum_i (\nabla_{b_i} R)(a, b_i) s + \left(\sum_i (\nabla^T_{b_i} Q)(a, b_i)\right) J s`.
+-/
 theorem IsMetricCompatible.sum_derivCurvatureTensor_addOneForm_smulRightOneForm_eq_add_smul
     {covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _)}
     [ContMDiffCovariantDerivative covT ∞]

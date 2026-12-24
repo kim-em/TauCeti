@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import TauCeti.Geometry.Manifold.VectorField.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 
+set_option doc.verso true
+
 /-!
 # The Levi-Civita connection of a warped product
 
@@ -52,9 +54,9 @@ with `1 / f` vanish with the convention `a / 0 = 0`.
 
 ## References
 
-* R. L. Bishop and B. O'Neill, *Manifolds of negative curvature*, Trans. Amer. Math. Soc. 145
+* R. L. Bishop and B. O'Neill, _Manifolds of negative curvature_, Trans. Amer. Math. Soc. 145
   (1969), 1–49, Section 7.
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7, Proposition 35.
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7, Proposition 35.
 -/
 
 public section
@@ -84,7 +86,7 @@ variable
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] [FiniteDimensional ℝ F]
   [IsManifold J 2 N] [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)] in
-/-- In a warped product, the inner product of two product fields is `a(x) + f(x)² b(y)`. -/
+/-- In a warped product, the inner product of two product fields is $`a(x) + f(x)^2 b(y)`. -/
 private theorem IsWarpedProduct.inner_prodVectorField_eq (h : IsWarpedProduct I J N f)
     (Y₁ Z₁ : Π x : M, TangentSpace I x) (Y₂ Z₂ : Π y : N, TangentSpace J y) :
     (fun q : M × N ↦ inner ℝ (prodVectorField Y₁ Y₂ q) (prodVectorField Z₁ Z₂ q)) =
@@ -119,9 +121,9 @@ private theorem IsWarpedProduct.mvfderiv_inner_prodVectorField (h : IsWarpedProd
     mvfderiv_comp_snd_apply, prodVectorField_fst, prodVectorField_snd, Function.comp_apply, hsq]
   ring
 
-/-- On product fields, the Koszul expression of a warped product with warping function `f` is
-`K₁ + f² K₂ + 2 f (df(X₁) ⟪Y₂, Z₂⟫ + df(Y₁) ⟪Z₂, X₂⟫ - df(Z₁) ⟪X₂, Y₂⟫)`, where `K₁` and `K₂` are
-the Koszul expressions of the factors. -/
+/-- On product fields, the Koszul expression of a warped product with warping function {lean}`f` is
+`K₁ + f² K₂ + 2 f (df(X₁) ⟪Y₂, Z₂⟫ + df(Y₁) ⟪Z₂, X₂⟫ - df(Z₁) ⟪X₂, Y₂⟫)`, where $`K_1` and $`K_2`
+are the Koszul expressions of the factors. -/
 theorem IsWarpedProduct.koszul_prodVectorField (h : IsWarpedProduct I J N f)
     (hf : MDiffAt f p.1) (hX₁ : MDiffAt (T% X₁) p.1) (hY₁ : MDiffAt (T% Y₁) p.1)
     (hZ₁ : MDiffAt (T% Z₁) p.1) (hX₂ : MDiffAt (T% X₂) p.2) (hY₂ : MDiffAt (T% Y₂) p.2)
@@ -144,8 +146,8 @@ theorem IsWarpedProduct.koszul_prodVectorField (h : IsWarpedProduct I J N f)
   simp only [h.inner_eq, tangentSpaceProdEquiv_prodVectorField]
   ring
 
-/-- **The Levi-Civita connection of a warped product** with warping function `f`, on a product
-field `(Y₁, Y₂)` in the direction `v = (u₁, u₂)` at `p = (x, y)`:
+/-- *The Levi-Civita connection of a warped product* with warping function {lean}`f`, on a product
+field $`(Y_1, Y_2)` in the direction $`v = (u_1, u_2)` at $`p = (x, y)`:
 
 `∇_v (Y₁, Y₂) = (∇_u₁ Y₁ - f(x) ⟪u₂, Y₂ y⟫ grad f(x),`
 `  ∇_u₂ Y₂ + (df_x(u₁) / f(x)) Y₂ y + (df_x(Y₁ x) / f(x)) u₂)`. -/
@@ -197,7 +199,7 @@ theorem IsWarpedProduct.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorFie
   simp only [mul_add, hdiv]
   linear_combination hkoszul / 2
 
-/-- On a horizontal section `W`, the Levi-Civita connection of the warped product differs from
+/-- On a horizontal section {lean}`W`, the Levi-Civita connection of the warped product differs from
 the base connection only by the factor `W f / f` on the vertical component. -/
 theorem IsWarpedProduct.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField_zero
     [IsContMDiffRiemannianBundle (I.prod J) 1 (E × F) (fun p : M × N ↦ TangentSpace (I.prod J) p)]

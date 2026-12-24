@@ -17,77 +17,87 @@ import TauCeti.Topology.Maps.LocalSections
 -- Access the body of `Manifold.IsSubmersionOfComplement`, which Mathlib does not expose, to supply
 -- its missing pointwise characterization.
 import all Mathlib.Geometry.Manifold.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submersions: pointwise characterization, derivative and local sections
 
-A map is a submersion with a fixed complement `F` exactly when it is a submersion with
-complement `F` at every point (`Manifold.isSubmersionOfComplement_iff`). Mathlib states only the
-forward direction, `Manifold.IsSubmersionOfComplement.isSubmersionAt`, and does not expose the
-definition, so the converse is needed to build global submersions from pointwise local normal
-forms, for instance with `Manifold.IsSubmersionAtOfComplement.mk_of_continuousAt`.
-The first projection of a product of manifolds is a submersion, with the second model space
-as complement (`Manifold.isSubmersionOfComplement_fst`).
+A map is a submersion with a fixed complement $`F` exactly when it is a submersion with complement
+$`F` at every point ({forward}`Manifold.isSubmersionOfComplement_iff`). Mathlib states only the
+forward direction, {name}`Manifold.IsSubmersionOfComplement.isSubmersionAt`, and does not expose the
+definition, so the converse is needed to build global submersions from pointwise local normal forms,
+for instance with {name}`Manifold.IsSubmersionAtOfComplement.mk_of_continuousAt`. The first
+projection of a product of manifolds is a submersion, with the second model space as complement
+({forward}`Manifold.isSubmersionOfComplement_fst`).
 
-This file also differentiates the normal form of a `C^n` submersion `f : M → N`, `n ≠ 0`: around
-every point `x` there are charts `φ` of `M` and `ψ` of `N` and a continuous linear equivalence
-`L : E ≃L[𝕜] E'' × F` in which `f` reads as `u ↦ (L u).1`. On the whole source of `φ`, the
-derivative of `f` read through the derivative of `ψ` is `(L (dφ v)).1`
-(`Manifold.IsSubmersionAtOfComplement.mfderiv_extend_comp_mfderiv`), so `mfderiv f y` is
-surjective, it has a continuous right inverse since the projection `u ↦ (L u).1` has one
-(`Manifold.IsSubmersionAt.hasRightInverse_mfderiv`; Mathlib lists this as a TODO), and its kernel
-is the preimage under `dφ` of the fixed subspace `L⁻¹ (0 × F)` of the model space.
+This file also differentiates the normal form of a $`C^n` submersion $`f : M \to N`, $`n \ne 0`:
+around every point $`x` there are charts $`\varphi` of $`M` and $`\psi` of $`N` and a continuous
+linear equivalence $`L` from $`E` to $`E'' \times F` in which $`f` reads as $`u \mapsto (L(u))_1`.
+On the whole source of $`\varphi`, the derivative of $`f` read through the derivative of $`\psi` is
+$`(L(d\varphi(v)))_1` ({forward}`Manifold.IsSubmersionAtOfComplement.mfderiv_extend_comp_mfderiv`),
+so $`\operatorname{mfderiv}(f, y)` is surjective, it has a continuous right inverse since the
+projection $`u \mapsto (L(u))_1` has one
+({forward}`Manifold.IsSubmersionAt.hasRightInverse_mfderiv`; Mathlib lists this as a TODO), and its
+kernel is the preimage under $`d\varphi` of the fixed subspace $`L^{-1} (0 \times F)` of the model
+space.
 
-When the model of the source has no boundary, a submersion at `x` has a `C^n` local section through
-`x` over an open neighbourhood of `f x`, read off from the normal-form charts
-(`Manifold.IsSubmersionAt.exists_contMDiffOn_section`). These sections can be chosen through every
-point `y` near `x` at once, jointly smooth in `y`
-(`Manifold.IsSubmersionAt.exists_contMDiffOn_uncurry_section`). Consequently smoothness descends
-along a submersion: `g` is `C^m` at `f x` exactly when `g ∘ f` is `C^m` at `x`
-(`Manifold.IsSubmersionAt.contMDiffAt_comp_iff`), and along a surjective submersion a `C^m` map
-constant on the fibres factors through a unique `C^m` map
-(`Manifold.IsSubmersion.existsUnique_contMDiff_comp_eq`).
+When the model of the source has no boundary, a submersion at $`x` has a $`C^n` local section
+through $`x` over an open neighbourhood of $`f(x)`, read off from the normal-form charts
+({forward}`Manifold.IsSubmersionAt.exists_contMDiffOn_section`). These sections can be chosen
+through every point $`y` near $`x` at once, jointly smooth in $`y`
+({forward}`Manifold.IsSubmersionAt.exists_contMDiffOn_uncurry_section`). Consequently smoothness
+descends along a submersion: $`g` is $`C^m` at $`f(x)` exactly when $`g \circ f` is $`C^m` at $`x`
+({forward}`Manifold.IsSubmersionAt.contMDiffAt_comp_iff`), and along a surjective submersion a
+$`C^m` map constant on the fibres factors through a unique $`C^m` map
+({forward}`Manifold.IsSubmersion.existsUnique_contMDiff_comp_eq`).
 
 ## Main results
 
-* `Manifold.isSubmersionOfComplement_iff`: a submersion with complement `F` is one at every point.
-* `Manifold.IsSubmersion.of_le`, together with its `Manifold.IsSubmersionAt`,
-  `Manifold.IsSubmersionOfComplement` and `Manifold.IsSubmersionAtOfComplement` forms: lowering the
-  regularity order preserves submersions.
-* `Manifold.IsSubmersionAtOfComplement.mfderiv_extend_comp_mfderiv`: the derivative of a
+* {forward}`Manifold.isSubmersionOfComplement_iff`: a submersion with complement $`F` is one at
+  every point.
+* {forward}`Manifold.IsSubmersion.of_le`, together with its {name}`Manifold.IsSubmersionAt`,
+  {name}`Manifold.IsSubmersionOfComplement` and {name}`Manifold.IsSubmersionAtOfComplement` forms:
+  lowering the regularity order preserves submersions.
+* {forward}`Manifold.IsSubmersionAtOfComplement.mfderiv_extend_comp_mfderiv`: the derivative of a
   submersion in its normal-form charts.
-* `Manifold.IsSubmersionAtOfComplement.surjective_mfderiv`,
-  `Manifold.IsSubmersionAt.surjective_mfderiv` and `Manifold.IsSubmersion.surjective_mfderiv`: the
-  derivative of a submersion is surjective. Mathlib lists this as a TODO.
-* `Manifold.IsSubmersion.boundarylessManifold_of_surjective`: a surjective submersion of
+* {forward}`Manifold.IsSubmersionAtOfComplement.surjective_mfderiv`,
+  {forward}`Manifold.IsSubmersionAt.surjective_mfderiv` and
+  {forward}`Manifold.IsSubmersion.surjective_mfderiv`: the derivative of a submersion is surjective.
+  Mathlib lists this as a TODO.
+* {forward}`Manifold.IsSubmersion.boundarylessManifold_of_surjective`: a surjective submersion of
   nonzero regularity from a boundaryless manifold has boundaryless target.
-* `Manifold.IsSubmersionAtOfComplement.hasRightInverse_mfderiv`,
-  `Manifold.IsSubmersionAt.hasRightInverse_mfderiv` and
-  `Manifold.IsSubmersion.hasRightInverse_mfderiv`: the derivative of a submersion has a continuous
-  right inverse.
-* `Manifold.IsSubmersionAtOfComplement.mfderiv_eq_zero_iff`: the kernel of the derivative on the
-  source of the normal-form chart.
-* `Manifold.IsSubmersionAtOfComplement.exists_contMDiffOn_section`,
-  `Manifold.IsSubmersionAt.exists_contMDiffOn_section`,
-  `Manifold.IsSubmersion.exists_contMDiffOn_section`, and
-  `Manifold.IsSubmersion.exists_contMDiffOn_section_of_surjective`: local sections of a submersion.
-* `Manifold.IsSubmersionAtOfComplement.exists_contMDiffOn_uncurry_section`,
-  `Manifold.IsSubmersionAt.exists_contMDiffOn_uncurry_section`: local sections through every
-  nearby point of the source, depending smoothly on that point.
-* `Manifold.IsSubmersion.isOpenMap`: a submersion from a boundaryless manifold is an open map.
-* `Manifold.IsSubmersionAt.exists_isOpen_forall_isOpen_image`: a submersion at a point, from a
-  boundaryless manifold, maps open subsets of a neighbourhood of that point to open sets.
-* `Manifold.IsSubmersion.finrank_le`: a submersion out of a nonempty manifold does not raise
-  dimension.
-* `Manifold.IsSubmersionAt.contMDiffAt_comp_iff`, `Manifold.IsSubmersion.contMDiff_comp_iff`,
-  `Manifold.IsSubmersionAt.mdifferentiableAt_comp_iff`: smoothness and differentiability descend
-  along a submersion.
-* `Manifold.IsSubmersion.existsUnique_contMDiff_comp_eq`: smooth maps constant on the fibres of a
-  surjective submersion descend to smooth maps.
+* {forward}`Manifold.IsSubmersionAtOfComplement.hasRightInverse_mfderiv`,
+  {forward}`Manifold.IsSubmersionAt.hasRightInverse_mfderiv` and
+  {forward}`Manifold.IsSubmersion.hasRightInverse_mfderiv`: the derivative of a submersion has a
+  continuous right inverse.
+* {forward}`Manifold.IsSubmersionAtOfComplement.mfderiv_eq_zero_iff`: the kernel of the derivative
+  on the source of the normal-form chart.
+* {forward}`Manifold.IsSubmersionAtOfComplement.exists_contMDiffOn_section`,
+  {forward}`Manifold.IsSubmersionAt.exists_contMDiffOn_section`,
+  {forward}`Manifold.IsSubmersion.exists_contMDiffOn_section`, and
+  {forward}`Manifold.IsSubmersion.exists_contMDiffOn_section_of_surjective`: local sections of a
+  submersion.
+* {forward}`Manifold.IsSubmersionAtOfComplement.exists_contMDiffOn_uncurry_section`,
+  {forward}`Manifold.IsSubmersionAt.exists_contMDiffOn_uncurry_section`: local sections through
+  every nearby point of the source, depending smoothly on that point.
+* {forward}`Manifold.IsSubmersion.isOpenMap`: a submersion from a boundaryless manifold is an open
+  map.
+* {forward}`Manifold.IsSubmersionAt.exists_isOpen_forall_isOpen_image`: a submersion at a point,
+  from a boundaryless manifold, maps open subsets of a neighbourhood of that point to open sets.
+* {forward}`Manifold.IsSubmersion.finrank_le`: a submersion out of a nonempty manifold does not
+  raise dimension.
+* {forward}`Manifold.IsSubmersionAt.contMDiffAt_comp_iff`,
+  {forward}`Manifold.IsSubmersion.contMDiff_comp_iff`,
+  {forward}`Manifold.IsSubmersionAt.mdifferentiableAt_comp_iff`: smoothness and differentiability
+  descend along a submersion.
+* {forward}`Manifold.IsSubmersion.existsUnique_contMDiff_comp_eq`: smooth maps constant on the
+  fibres of a surjective submersion descend to smooth maps.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 4.12 (local form of a submersion), Theorem 4.26 (local sections of submersions) and
   Theorems 4.29 and 4.30 (characteristic property of surjective submersions, passing smoothly to
   the quotient).
@@ -107,8 +117,8 @@ variable {𝕜 E E' F H G M N : Type*} [NontriviallyNormedField 𝕜] {n : WithT
   {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E' G}
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] {f : M → N}
 
-/-- A map is a submersion with complement `F` exactly when it is a submersion with complement `F`
-at every point. -/
+/-- A map is a submersion with complement {lean}`F` exactly when it is a submersion with complement
+{lean}`F` at every point. -/
 theorem isSubmersionOfComplement_iff :
     IsSubmersionOfComplement F I J n f ↔ ∀ x, IsSubmersionAtOfComplement F I J n f x :=
   Iff.rfl
@@ -190,24 +200,25 @@ namespace IsSubmersionAtOfComplement
 
 variable (h : IsSubmersionAtOfComplement F I J n f x)
 
-/-- The linear projection `u ↦ (L u).1` that a submersion reads as in its normal-form charts,
-where `L` is the linear equivalence `h.equiv : E ≃L[𝕜] E'' × F`. -/
+/-- The linear projection $`u \mapsto (L(u))_1` that a submersion reads as in its normal-form
+charts, where $`L` is the linear equivalence {lean}`h.equiv : E ≃L[𝕜] E'' × F`. -/
 noncomputable def projection : E →L[𝕜] E'' :=
   (ContinuousLinearMap.fst 𝕜 E'' F).comp (h.equiv : E →L[𝕜] E'' × F)
 
-/-- The normal-form projection of a submersion is the first component of `h.equiv`. -/
+/-- The normal-form projection of a submersion is the first component of {lean}`h.equiv`. -/
 @[simp]
 theorem projection_apply (u : E) : h.projection u = (h.equiv u).1 := (rfl)
 
-/-- On the source of its domain chart `φ`, a submersion reads as `y ↦ (L (φ y)).1` through its
-codomain chart `ψ`, where `φ` and `ψ` are taken extended. -/
+/-- On the source of its domain chart $`\varphi`, a submersion reads as
+$`y \mapsto (L(\varphi(y)))_1` through its codomain chart $`\psi`, where $`\varphi` and $`\psi` are
+taken extended. -/
 theorem codChart_extend_apply {y : M} (hy : y ∈ h.domChart.source) :
     h.codChart.extend J (f y) = h.projection (h.domChart.extend I y) := by
   have hy' : y ∈ (h.domChart.extend I).source := by rwa [OpenPartialHomeomorph.extend_source]
   have := h.writtenInCharts ((h.domChart.extend I).map_source hy')
   simpa only [comp_apply, (h.domChart.extend I).left_inv hy', projection_apply] using this
 
-/-- Two points in the source chart of a submersion have the same image under `f` exactly
+/-- Two points in the source chart of a submersion have the same image under {lean}`f` exactly
 when their first normal-form coordinates agree. -/
 theorem apply_eq_iff_equiv_fst_eq {y z : M}
     (hy : y ∈ h.domChart.source) (hz : z ∈ h.domChart.source) :
@@ -231,9 +242,9 @@ private theorem isInvertible_mfderiv_domChart_extend (hn : n ≠ 0) {y : M}
   isInvertible_mfderiv_extend (IsManifold.maximalAtlas_subset_of_le
     (ENat.one_le_iff_ne_zero_withTop.2 hn) h.domChart_mem_maximalAtlas) hy
 
-/-- **The derivative of a submersion in its normal-form charts.** On the source of the domain
-chart `φ`, the derivative of `f` followed by the derivative of the codomain chart `ψ` is the
-derivative of `φ` followed by the projection `u ↦ (L u).1`. -/
+/-- *The derivative of a submersion in its normal-form charts.* On the source of the domain chart
+$`\varphi`, the derivative of {lean}`f` followed by the derivative of the codomain chart $`\psi` is
+the derivative of $`\varphi` followed by the projection $`u \mapsto (L(u))_1`. -/
 theorem mfderiv_extend_comp_mfderiv (hn : n ≠ 0) {y : M} (hy : y ∈ h.domChart.source) :
     (mfderiv J 𝓘(𝕜, E'') (h.codChart.extend J) (f y)).comp (mfderiv I J f y) =
       h.projection.comp (mfderiv I 𝓘(𝕜, E) (h.domChart.extend I) y) := by
@@ -261,13 +272,13 @@ theorem surjective_mfderiv_of_mem (hn : n ≠ 0) {y : M} (hy : y ∈ h.domChart.
     (h.equiv.surjective.comp (h.isInvertible_mfderiv_domChart_extend hn hy).surjective)
 
 include h in
-/-- **The derivative of a submersion is surjective.** -/
+/-- *The derivative of a submersion is surjective.* -/
 theorem surjective_mfderiv (hn : n ≠ 0) : Surjective (mfderiv I J f x) :=
   h.surjective_mfderiv_of_mem hn h.mem_domChart_source
 
-/-- At any point of the source of the domain chart `φ`, the derivative of a submersion has a
+/-- At any point of the source of the domain chart $`\varphi`, the derivative of a submersion has a
 continuous right inverse: read through the invertible derivatives of the charts it is the
-projection `u ↦ (L u).1`, which has one. -/
+projection $`u \mapsto (L(u))_1`, which has one. -/
 theorem hasRightInverse_mfderiv_of_mem (hn : n ≠ 0) {y : M} (hy : y ∈ h.domChart.source) :
     (mfderiv I J f y).HasRightInverse := by
   obtain ⟨e, he⟩ := h.isInvertible_mfderiv_codChart_extend hn hy
@@ -281,13 +292,13 @@ theorem hasRightInverse_mfderiv_of_mem (hn : n ≠ 0) {y : M} (hy : y ∈ h.domC
   exact (e.symm_apply_apply _).symm
 
 include h in
-/-- **The derivative of a submersion has a continuous right inverse.** -/
+/-- *The derivative of a submersion has a continuous right inverse.* -/
 theorem hasRightInverse_mfderiv (hn : n ≠ 0) : (mfderiv I J f x).HasRightInverse :=
   h.hasRightInverse_mfderiv_of_mem hn h.mem_domChart_source
 
-/-- On the source of the domain chart `φ` of a submersion, a tangent vector `v` lies in the
-kernel of the derivative of `f` exactly when its image `dφ v` in the model space lies in
-`L⁻¹ (0 × F)`. -/
+/-- On the source of the domain chart $`\varphi` of a submersion, a tangent vector {lean}`v` lies in
+the kernel of the derivative of {lean}`f` exactly when its image $`d\varphi(v)` in the model space
+lies in $`L^{-1} (0 \times F)`. -/
 theorem mfderiv_eq_zero_iff (hn : n ≠ 0) {y : M} (hy : y ∈ h.domChart.source)
     (v : TangentSpace I y) :
     mfderiv I J f y v = 0 ↔ (h.equiv (mfderiv I 𝓘(𝕜, E) (h.domChart.extend I) y v)).1 = 0 := by
@@ -340,8 +351,8 @@ theorem exists_continuousLinearEquiv_ker (hn : n ≠ 0) :
   have hL := congrFun (ContinuousLinearEquiv.coe_ofContinuousLinearMap p i hpi hip) v
   exact (hB v.val).symm.trans (Prod.ext ((hker _).1 v.property) (hL.trans (hp v)).symm)
 
-/-- The retargeted domain chart on `M`, conjugating the lifted codomain chart transition
-`h.codChart → ψ` through `h.domChart` and `I`. -/
+/-- The retargeted domain chart on {lean}`M`, conjugating the lifted codomain chart transition
+from {lean}`h.codChart` to {lean}`ψ` through {lean}`h.domChart` and {lean}`I`. -/
 private noncomputable def retargetDomChart [I.Boundaryless] [J.Boundaryless]
     (h : IsSubmersionAtOfComplement F I J n f x) (ψ : OpenPartialHomeomorph N G) :
     OpenPartialHomeomorph M H :=
@@ -408,9 +419,9 @@ private theorem retargetDomChart_extend_apply [I.Boundaryless] [J.Boundaryless]
         (h.domChart.extend I z) := by
   simp [retargetDomChart, I.right_inv (I.range_eq_univ ▸ Set.mem_univ _)]
 
-/-- For boundaryless source and target models, retarget a submersion normal form at `x` onto any
-prescribed chart `ψ` of the maximal atlas around `f x`, keeping the same complement and linear
-equivalence. -/
+/-- For boundaryless source and target models, retarget a submersion normal form at {lean}`x` onto
+any prescribed chart {lean}`ψ` of the maximal atlas around {lean}`f x`, keeping the same complement
+and linear equivalence. -/
 theorem exists_domChart_of_codChart [I.Boundaryless] [J.Boundaryless] [IsManifold I n M]
     (h : IsSubmersionAtOfComplement F I J n f x)
     {ψ : OpenPartialHomeomorph N G} (hψ : ψ ∈ IsManifold.maximalAtlas J n N)
@@ -432,17 +443,17 @@ theorem exists_domChart_of_codChart [I.Boundaryless] [J.Boundaryless] [IsManifol
 
 end IsSubmersionAtOfComplement
 
-/-- **The derivative of a submersion is surjective.** -/
+/-- *The derivative of a submersion is surjective.* -/
 theorem IsSubmersionAt.surjective_mfderiv (h : IsSubmersionAt I J n f x) (hn : n ≠ 0) :
     Surjective (mfderiv I J f x) :=
   h.isSubmersionAtOfComplement_complement.surjective_mfderiv hn
 
-/-- **The derivative of a submersion is surjective** at every point. -/
+/-- *The derivative of a submersion is surjective* at every point. -/
 theorem IsSubmersion.surjective_mfderiv (h : IsSubmersion I J n f) (hn : n ≠ 0) (x : M) :
     Surjective (mfderiv I J f x) :=
   (h.isSubmersionAt x).surjective_mfderiv hn
 
-/-- The target of a surjective `C^n` submersion with `n ≠ 0` from a boundaryless manifold is
+/-- The target of a surjective $`C^n` submersion with $`n \ne 0` from a boundaryless manifold is
 boundaryless. Every target point is the image of an interior point under a map with surjective
 differential. -/
 theorem IsSubmersion.boundarylessManifold_of_surjective [BoundarylessManifold I M]
@@ -453,17 +464,17 @@ theorem IsSubmersion.boundarylessManifold_of_surjective [BoundarylessManifold I 
   exact (h.contMDiff.mdifferentiableAt hn).isInteriorPoint_of_surjective_mfderiv
     (h.surjective_mfderiv hn x) BoundarylessManifold.isInteriorPoint
 
-/-- **The derivative of a submersion has a continuous right inverse.** -/
+/-- *The derivative of a submersion has a continuous right inverse.* -/
 theorem IsSubmersionAt.hasRightInverse_mfderiv (h : IsSubmersionAt I J n f x) (hn : n ≠ 0) :
     (mfderiv I J f x).HasRightInverse :=
   h.isSubmersionAtOfComplement_complement.hasRightInverse_mfderiv hn
 
-/-- **The derivative of a submersion has a continuous right inverse** at every point. -/
+/-- *The derivative of a submersion has a continuous right inverse* at every point. -/
 theorem IsSubmersion.hasRightInverse_mfderiv (h : IsSubmersion I J n f) (hn : n ≠ 0) (x : M) :
     (mfderiv I J f x).HasRightInverse :=
   (h.isSubmersionAt x).hasRightInverse_mfderiv hn
 
-/-- **A submersion does not raise dimension**: a `C^n` submersion, `n ≠ 0`, out of a nonempty
+/-- *A submersion does not raise dimension*: a $`C^n` submersion, $`n \ne 0`, out of a nonempty
 manifold with finite-dimensional model has target model of dimension at most that of the source
 model. -/
 theorem IsSubmersion.finrank_le [FiniteDimensional 𝕜 E] [Nonempty M] (h : IsSubmersion I J n f)
@@ -491,12 +502,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω} {f : M → N} {x : M}
 
-/-- **Smooth families of local sections of a submersion.** If `f` is a `C^n` submersion at `x` and
-the model of `M` has no boundary, there is a family of maps `s y : N → M`, jointly `C^n` in `(y, w)`
-on an open neighbourhood `W` of `(x, f x)`, such that `f (s y w) = w` on `W` and `s y (f y) = y`
-for `y` near `x`. So each `s y` is a local section of `f` through `y`, depending smoothly on `y`.
-In the normal-form charts `φ` and `ψ` it is `s y w = φ⁻¹ (L⁻¹ (ψ w, c y))`, where `c y` is the
-second component of `L (φ y)`. -/
+/-- *Smooth families of local sections of a submersion.* If {lean}`f` is a $`C^n` submersion at
+{lean}`x` and the model of {lean}`M` has no boundary, there is a family of maps $`s y : N \to M`,
+jointly $`C^n` in $`(y, w)` on an open neighbourhood $`W` of {lean}`(x, f x)`, such that
+$`f(s(y, w)) = w` on $`W` and $`s(y, f(y)) = y` for $`y` near {lean}`x`. So each $`s(y)` is a local
+section of {lean}`f` through $`y`, depending smoothly on $`y`. In the normal-form charts $`\varphi`
+and $`\psi` it is $`s(y, w) = \varphi^{-1}(L^{-1}(\psi(w), c(y)))`, where $`c(y)` is the second
+component of $`L(\varphi(y))`.
+-/
 theorem IsSubmersionAtOfComplement.exists_contMDiffOn_uncurry_section [I.Boundaryless]
     (h : IsSubmersionAtOfComplement F I J n f x) :
     ∃ W : Set (M × N), IsOpen W ∧ (x, f x) ∈ W ∧ ∃ s : M → N → M,
@@ -538,11 +551,11 @@ theorem IsSubmersionAtOfComplement.exists_contMDiffOn_uncurry_section [I.Boundar
     rw [hgy hy]
     exact e.left_inv (by rw [OpenPartialHomeomorph.extend_source]; exact hy)
 
-/-- **Local sections of a submersion.** If `f` is a `C^n` submersion at `x` and the model of `M`
-has no boundary, then over an open neighbourhood `U` of `f x` there is a `C^n` section of `f`
-through `x`: a map `s` with `s (f x) = x`, `f (s y) = y` for `y ∈ U`, and `C^n` on `U`. It is the
-member through `x` of the family of
-`Manifold.IsSubmersionAtOfComplement.exists_contMDiffOn_uncurry_section`. -/
+/-- *Local sections of a submersion.* If {lean}`f` is a $`C^n` submersion at {lean}`x` and the model
+of {lean}`M` has no boundary, then over an open neighbourhood $`U` of {lean}`f x` there is a $`C^n`
+section of {lean}`f` through {lean}`x`: a map $`s` with $`s(f(x)) = x`, $`f(s(y)) = y` for
+$`y \in U`, and $`C^n` on $`U`. It is the member through {lean}`x` of the family of
+{name}`Manifold.IsSubmersionAtOfComplement.exists_contMDiffOn_uncurry_section`. -/
 theorem IsSubmersionAtOfComplement.exists_contMDiffOn_section [I.Boundaryless]
     (h : IsSubmersionAtOfComplement F I J n f x) :
     ∃ U : Set N, IsOpen U ∧ f x ∈ U ∧ ∃ s : N → M, s (f x) = x ∧ ContMDiffOn J I n s U ∧
@@ -552,9 +565,10 @@ theorem IsSubmersionAtOfComplement.exists_contMDiffOn_section [I.Boundaryless]
     hs.comp (contMDiffOn_const.prodMk contMDiffOn_id) fun _ hw ↦ hw,
     fun w hw ↦ hfs (x, w) hw⟩
 
-/-- **Smooth families of local sections of a submersion.** If `f` is a `C^n` submersion at `x`
-and the model of `M` has no boundary, there are local sections `s y` of `f` through every `y` near
-`x`, jointly `C^n` in `(y, w)` on an open neighbourhood `W` of `(x, f x)`. -/
+/-- *Smooth families of local sections of a submersion.* If {lean}`f` is a $`C^n` submersion at
+{lean}`x` and the model of {lean}`M` has no boundary, there are local sections $`s(y)` of {lean}`f`
+through every $`y` near {lean}`x`, jointly $`C^n` in $`(y, w)` on an open neighbourhood $`W` of
+{lean}`(x, f x)`. -/
 theorem IsSubmersionAt.exists_contMDiffOn_uncurry_section [I.Boundaryless]
     (h : IsSubmersionAt I J n f x) :
     ∃ W : Set (M × N), IsOpen W ∧ (x, f x) ∈ W ∧ ∃ s : M → N → M,
@@ -562,27 +576,27 @@ theorem IsSubmersionAt.exists_contMDiffOn_uncurry_section [I.Boundaryless]
       ∀ᶠ y in 𝓝 x, s y (f y) = y :=
   h.isSubmersionAtOfComplement_complement.exists_contMDiffOn_uncurry_section
 
-/-- **Local sections of a submersion.** If `f` is a `C^n` submersion at `x` and the model of `M`
-has no boundary, then over an open neighbourhood `U` of `f x` there is a `C^n` section `s` of `f`
-with `s (f x) = x`. -/
+/-- *Local sections of a submersion.* If {lean}`f` is a $`C^n` submersion at {lean}`x` and the model
+of {lean}`M` has no boundary, then over an open neighbourhood $`U` of {lean}`f x` there is a $`C^n`
+section $`s` of {lean}`f` with $`s(f(x)) = x`. -/
 theorem IsSubmersionAt.exists_contMDiffOn_section [I.Boundaryless] (h : IsSubmersionAt I J n f x) :
     ∃ U : Set N, IsOpen U ∧ f x ∈ U ∧ ∃ s : N → M, s (f x) = x ∧ ContMDiffOn J I n s U ∧
       ∀ y ∈ U, f (s y) = y :=
   h.isSubmersionAtOfComplement_complement.exists_contMDiffOn_section
 
-/-- **Local sections of a submersion.** If `f` is a `C^n` submersion and the model of `M` has no
-boundary, then through every `x : M` there is a `C^n` local section `s` of `f` over an open
-neighbourhood `U` of `f x` with `s (f x) = x`. No separation or countability assumption is
-needed. -/
+/-- *Local sections of a submersion.* If {lean}`f` is a $`C^n` submersion and the model of {lean}`M`
+has no boundary, then through every $`x : M` there is a $`C^n` local section $`s` of {lean}`f` over
+an open neighbourhood $`U` of {lean}`f x` with $`s(f(x)) = x`. No separation or countability
+assumption is needed. -/
 theorem IsSubmersion.exists_contMDiffOn_section [I.Boundaryless] (h : IsSubmersion I J n f)
     (x : M) :
     ∃ U : Set N, IsOpen U ∧ f x ∈ U ∧ ∃ s : N → M, s (f x) = x ∧ ContMDiffOn J I n s U ∧
       ∀ y ∈ U, f (s y) = y :=
   (h.isSubmersionAt x).exists_contMDiffOn_section
 
-/-- **Local sections of a surjective submersion.** If `f` is a surjective `C^n` submersion with
-boundaryless source, then every `y : N` has an open neighbourhood `U` carrying a `C^n` local
-section `s` of `f`. -/
+/-- *Local sections of a surjective submersion.* If {lean}`f` is a surjective $`C^n` submersion with
+boundaryless source, then every $`y : N` has an open neighbourhood $`U` carrying a $`C^n` local
+section $`s` of {lean}`f`. -/
 theorem IsSubmersion.exists_contMDiffOn_section_of_surjective [I.Boundaryless]
     (h : IsSubmersion I J n f) (hsurj : Surjective f) (y : N) :
     ∃ U : Set N, IsOpen U ∧ y ∈ U ∧ ∃ s : N → M, ContMDiffOn J I n s U ∧
@@ -592,8 +606,8 @@ theorem IsSubmersion.exists_contMDiffOn_section_of_surjective [I.Boundaryless]
   exact ⟨U, hU, hxU, s, hs, hfs⟩
 
 omit [NormedAddCommGroup F] [NormedSpace 𝕜 F] in
-/-- **A submersion from a boundaryless manifold is an open map.** Every point has a continuous
-local section through it by `exists_contMDiffOn_section`. -/
+/-- *A submersion from a boundaryless manifold is an open map.* Every point has a continuous
+local section through it by {name}`IsSubmersionAt.exists_contMDiffOn_section`. -/
 theorem IsSubmersion.isOpenMap [I.Boundaryless] (h : IsSubmersion I J n f) : IsOpenMap f := by
   refine .of_local_sections fun y ↦ ?_
   obtain ⟨U, hU, hyU, s, hsy, hs, hfs⟩ := h.exists_contMDiffOn_section y
@@ -601,10 +615,11 @@ theorem IsSubmersion.isOpenMap [I.Boundaryless] (h : IsSubmersion I J n f) : IsO
     eventually_of_mem (hU.mem_nhds hyU) hfs⟩
 
 omit [NormedAddCommGroup F] [NormedSpace 𝕜 F] in
-/-- **A submersion at a point is open near that point.** If `f` is a `C^n` submersion at `x` and
-the model of `M` has no boundary, then `f` maps every open set contained in some open
-neighbourhood of `x` to an open set. The neighbourhood is the open set of points at which `f` is a
-submersion; each of them carries a continuous local section by `exists_contMDiffOn_section`. -/
+/-- *A submersion at a point is open near that point.* If {lean}`f` is a $`C^n` submersion at
+{lean}`x` and the model of {lean}`M` has no boundary, then {lean}`f` maps every open set contained
+in some open neighbourhood of {lean}`x` to an open set. The neighbourhood is the open set of points
+at which {lean}`f` is a submersion; each of them carries a continuous local section by
+{name}`IsSubmersionAt.exists_contMDiffOn_section`. -/
 theorem IsSubmersionAt.exists_isOpen_forall_isOpen_image [I.Boundaryless]
     (h : IsSubmersionAt I J n f x) :
     ∃ V : Set M, IsOpen V ∧ x ∈ V ∧ ∀ s ⊆ V, IsOpen s → IsOpen (f '' s) := by
@@ -626,9 +641,10 @@ variable {E''' : Type*} [NormedAddCommGroup E'''] [NormedSpace 𝕜 E'''] {H''' 
   [TopologicalSpace H'''] {K : ModelWithCorners 𝕜 E''' H'''} {P : Type*} [TopologicalSpace P]
   [ChartedSpace H''' P] {m : ℕ∞ω} {g : N → P}
 
-/-- **Smoothness descends along a submersion.** If `f` is a `C^n` submersion at `x` with
-boundaryless source and `m ≤ n`, a map `g` is `C^m` at `f x` exactly when `g ∘ f` is `C^m` at `x`.
-Near `f x`, `g` is `g ∘ f` composed with a local section of `f`. -/
+/-- *Smoothness descends along a submersion.* If {lean}`f` is a $`C^n` submersion at {lean}`x` with
+boundaryless source and $`m \le n`, a map {lean}`g` is $`C^m` at {lean}`f x` exactly when
+$`g \circ f` is $`C^m` at {lean}`x`. Near {lean}`f x`, {lean}`g` is $`g \circ f` composed with a
+local section of {lean}`f`. -/
 theorem IsSubmersionAt.contMDiffAt_comp_iff [I.Boundaryless] (h : IsSubmersionAt I J n f x)
     (hm : m ≤ n) : ContMDiffAt I K m (g ∘ f) x ↔ ContMDiffAt J K m g (f x) := by
   refine ⟨fun hg ↦ ?_, fun hg ↦ hg.comp x (h.contMDiffAt.of_le hm)⟩
@@ -638,9 +654,10 @@ theorem IsSubmersionAt.contMDiffAt_comp_iff [I.Boundaryless] (h : IsSubmersionAt
   exact hgs.congr_of_eventuallyEq <| eventually_of_mem (hU.mem_nhds hxU) fun y hy ↦ by
     rw [comp_apply, comp_apply, hfs y hy]
 
-/-- **Differentiability descends along a submersion.** If `f` is a `C^n` submersion at `x` with
-boundaryless source and `n ≠ 0`, a map `g` is differentiable at `f x` exactly when `g ∘ f` is
-differentiable at `x`. Near `f x`, `g` is `g ∘ f` composed with a local section of `f`. -/
+/-- *Differentiability descends along a submersion.* If {lean}`f` is a $`C^n` submersion at
+{lean}`x` with boundaryless source and $`n \ne 0`, a map {lean}`g` is differentiable at {lean}`f x`
+exactly when $`g \circ f` is differentiable at {lean}`x`. Near {lean}`f x`, {lean}`g` is
+$`g \circ f` composed with a local section of {lean}`f`. -/
 theorem IsSubmersionAt.mdifferentiableAt_comp_iff [I.Boundaryless] (h : IsSubmersionAt I J n f x)
     (hn : n ≠ 0) : MDifferentiableAt I K (g ∘ f) x ↔ MDifferentiableAt J K g (f x) := by
   refine ⟨fun hg ↦ ?_, fun hg ↦ hg.comp x (h.contMDiffAt.mdifferentiableAt hn)⟩
@@ -650,17 +667,19 @@ theorem IsSubmersionAt.mdifferentiableAt_comp_iff [I.Boundaryless] (h : IsSubmer
   exact hgs.congr_of_eventuallyEq <| eventually_of_mem (hU.mem_nhds hxU) fun y hy ↦ by
     rw [comp_apply, comp_apply, hfs y hy]
 
-/-- **Smoothness descends along a surjective submersion.** If `f` is a surjective `C^n` submersion
-with boundaryless source and `m ≤ n`, a map `g` is `C^m` exactly when `g ∘ f` is. -/
+/-- *Smoothness descends along a surjective submersion.* If {lean}`f` is a surjective $`C^n`
+submersion with boundaryless source and $`m \le n`, a map {lean}`g` is $`C^m` exactly when
+$`g \circ f` is. -/
 theorem IsSubmersion.contMDiff_comp_iff [I.Boundaryless] (h : IsSubmersion I J n f)
     (hsurj : Surjective f) (hm : m ≤ n) : ContMDiff I K m (g ∘ f) ↔ ContMDiff J K m g := by
   refine ⟨fun hg y ↦ ?_, fun hg ↦ hg.comp (h.contMDiff.of_le hm)⟩
   obtain ⟨x, rfl⟩ := hsurj y
   exact ((h.isSubmersionAt x).contMDiffAt_comp_iff hm).1 (hg x)
 
-/-- **Smooth maps constant on fibres descend along a surjective submersion.** If `f` is a
-surjective `C^n` submersion with boundaryless source, `m ≤ n`, and a `C^m` map `g` is constant on
-the fibres of `f`, then `g` factors as `g' ∘ f` for a unique map `g'`, and `g'` is `C^m`. -/
+/-- *Smooth maps constant on fibres descend along a surjective submersion.* If {lean}`f` is a
+surjective $`C^n` submersion with boundaryless source, $`m \le n`, and a $`C^m` map {lean}`g` is
+constant on the fibres of {lean}`f`, then {lean}`g` factors as $`g' \circ f` for a unique map $`g'`,
+and $`g'` is $`C^m`. -/
 theorem IsSubmersion.existsUnique_contMDiff_comp_eq [I.Boundaryless] (h : IsSubmersion I J n f)
     (hsurj : Surjective f) (hm : m ≤ n) {g : M → P} (hg : ContMDiff I K m g)
     (hgf : FactorsThrough g f) : ∃! g' : N → P, ContMDiff J K m g' ∧ g' ∘ f = g := by

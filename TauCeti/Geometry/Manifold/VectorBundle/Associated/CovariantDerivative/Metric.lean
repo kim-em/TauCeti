@@ -11,53 +11,58 @@ public import TauCeti.Topology.VectorBundle.Associated.BilinMap
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import TauCeti.Analysis.InnerProductSpace.IsometricSMul
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced connections are metric for invariant fibre metrics
 
-Let `P → B` be a smooth principal `G`-bundle with a connection form `A`, and let `G` act smoothly
-and linearly on a finite-dimensional real normed space `F`. Then `A` induces the covariant
-derivative `∇ = TauCeti.AssociatedBundle.covariantDerivative A` on the associated bundle
-`V = P ×_G F`. A continuous bilinear map `β` on `F` invariant under `G` induces a fibre map `β_x`
-on `V` (`TauCeti.AssociatedBundle.bilinMap`), and this file proves the Leibniz rule
+Let $`P \to B` be a smooth principal $`G`-bundle with a connection form $`A`, and let $`G` act
+smoothly and linearly on a finite-dimensional real normed space $`F`. Then $`A` induces the
+covariant derivative $`\nabla` = {name}`TauCeti.AssociatedBundle.covariantDerivative` $`A` on the
+associated bundle $`V = P \times_G F`. A continuous bilinear map $`\beta` on $`F` invariant under
+$`G` induces a fibre map $`\beta_x` on $`V` ({name}`TauCeti.AssociatedBundle.bilinMap`), and this
+file proves the Leibniz rule
 
-`d(β(σ, τ)) v = β(∇_v σ, τ) + β(σ, ∇_v τ)`
+$`d(\beta(\sigma, \tau))(v) = \beta(\nabla_v \sigma, \tau) + \beta(\sigma, \nabla_v \tau)`
 
-for sections `σ`, `τ` differentiable at the base point
-(`TauCeti.AssociatedBundle.mvfderiv_bilinMap_eq`). For an isometric action of `G` on a
-finite-dimensional real or complex inner product space `F`, the inner product, viewed as a real
-bilinear map, is such a map (`TauCeti.AssociatedBundle.inner_eq_bilinMap`), so `∇` is compatible
-with the invariant fibre metric of `TauCeti.AssociatedBundle`:
+for sections $`\sigma`, $`\tau` differentiable at the base point
+({forward}`TauCeti.AssociatedBundle.mvfderiv_bilinMap_eq`). For an isometric action of $`G` on a
+finite-dimensional real or complex inner product space $`F`, the inner product, viewed as a real
+bilinear map, is such a map ({name}`TauCeti.AssociatedBundle.inner_eq_bilinMap`), so $`\nabla` is
+compatible with the invariant fibre metric of {name}`TauCeti.AssociatedBundle`:
 
-`d⟪σ, τ⟫ v = ⟪∇_v σ, τ⟫ + ⟪σ, ∇_v τ⟫`
+$`d\langle \sigma, \tau \rangle(v) = \langle \nabla_v \sigma, \tau \rangle + \langle \sigma, \nabla_v \tau \rangle`
 
-with the real or Hermitian inner product (`TauCeti.AssociatedBundle.mvfderiv_inner_eq`). For a real
-inner product space `F` this is Mathlib's `CovariantDerivative.IsMetricCompatible`
-(`TauCeti.AssociatedBundle.isMetricCompatible_covariantDerivative`).
+with the real or Hermitian inner product ({forward}`TauCeti.AssociatedBundle.mvfderiv_inner_eq`).
+For a real inner product space $`F` this is Mathlib's {name}`CovariantDerivative.IsMetricCompatible`
+({forward}`TauCeti.AssociatedBundle.isMetricCompatible_covariantDerivative`).
 
-The proof reads both sections in the preferred section `s₀` of `P` at the base point, as
-`σ = [s₀, u]` and `τ = [s₀, w]`
-(`TauCeti.AssociatedBundle.eventually_eq_mk_symm_one_trivializationAt_snd`).
-Since `β` is invariant, `β(σ, τ) = β(u, w)` near the base point, and the local expression
-`∇[s₀, u] = [s₀, du + (s₀^* A)_F u]`
-(`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`) reduces the claim to the
-product rule for `β(u, w)` together with the skewness `β(ξ_F u, w) = -β(u, ξ_F w)` of the
-infinitesimal action of the Lie algebra (`ContinuousLinearMap.apply_fundamentalLinearMap_left`).
+The proof reads both sections in the preferred section $`s_0` of $`P` at the base point, as
+$`\sigma = [s_0, u]` and $`\tau = [s_0, w]`
+({name}`TauCeti.AssociatedBundle.eventually_eq_mk_symm_one_trivializationAt_snd`). Since $`\beta` is
+invariant, $`\beta(\sigma, \tau) = \beta(u, w)` near the base point, and the local expression
+$`\nabla[s_0, u] = [s_0, du + (s_0^* A)_F u]`
+({name}`TauCeti.AssociatedBundle.covariantDerivative_apply_of_eventuallyEq_mk`) reduces the claim to
+the product rule for $`\beta(u, w)` together with the skewness
+$`\beta(\xi_F u, w) = -\beta(u, \xi_F w)` of the infinitesimal action of the Lie algebra
+({name}`ContinuousLinearMap.apply_fundamentalLinearMap_left`).
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.mvfderiv_bilinMap_eq`: the induced covariant derivative satisfies the
-  Leibniz rule for every invariant continuous bilinear map.
-* `TauCeti.AssociatedBundle.mvfderiv_inner_eq`: the induced covariant derivative is compatible
-  with the real or Hermitian invariant fibre metric.
-* `TauCeti.AssociatedBundle.isMetricCompatible_covariantDerivative`: for a real invariant fibre
-  metric, the induced covariant derivative is metric compatible.
+* {forward}`TauCeti.AssociatedBundle.mvfderiv_bilinMap_eq`: the induced covariant derivative
+  satisfies the Leibniz rule for every invariant continuous bilinear map.
+* {forward}`TauCeti.AssociatedBundle.mvfderiv_inner_eq`: the induced covariant derivative is
+  compatible with the real or Hermitian invariant fibre metric.
+* {forward}`TauCeti.AssociatedBundle.isMetricCompatible_covariantDerivative`: for a real invariant
+  fibre metric, the induced covariant derivative is metric compatible.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §5 (covariant differentiation on associated vector bundles).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §11.10 (induced covariant derivatives).
 -/
 
@@ -88,12 +93,13 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [ContMDiffSMul IG 𝓘(ℝ, F) 1 G F]
   {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- **Induced connections preserve invariant pairings.** For a connection form `A` and a continuous
-bilinear map `β` on `F` invariant under `G`, the covariant derivative induced by `A` on `P ×_G F`
-satisfies the Leibniz rule for the induced fibre map `β_x`
-(`TauCeti.AssociatedBundle.bilinMap`): for sections `σ` and `τ` differentiable at `x`,
+/-- *Induced connections preserve invariant pairings.* For a connection form {lean}`A` and a
+continuous bilinear map {lean}`β` on {lean}`F` invariant under {lean}`G`, the covariant derivative
+induced by {lean}`A` on $`P \times_G F` satisfies the Leibniz rule for the induced fibre map
+$`\beta_x` ({name}`TauCeti.AssociatedBundle.bilinMap`): for sections {lean}`σ` and {lean}`τ`
+differentiable at {lean}`x`,
 
-`d(β(σ, τ)) v = β(∇_v σ, τ) + β(σ, ∇_v τ)`. -/
+$`d(\beta(\sigma, \tau))(v) = \beta(\nabla_v \sigma, \tau) + \beta(\sigma, \nabla_v \tau)`. -/
 theorem mvfderiv_bilinMap_eq {β : F →L[ℝ] F →L[ℝ] W}
     (hβ : ∀ (g : G) (u w : F), β (g • u) (g • w) = β u w)
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
@@ -145,12 +151,13 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [DistribMulAction G F] [SMulCommClass G 𝕜 F] [ContinuousSMul G F] [IsIsometricSMul G F]
   [FiniteDimensional ℝ F] [SMulCommClass G ℝ F] [ContMDiffSMul IG 𝓘(ℝ, F) 1 G F]
 
-/-- **Induced connections are metric.** For a connection form `A` and an isometric linear action
-of `G` on the real or complex inner product space `F`, the covariant derivative induced by `A` on
-`P ×_G F` is compatible with the invariant fibre metric: for sections `σ` and `τ` differentiable
-at `x`,
+/-- *Induced connections are metric.* For a connection form {lean}`A` and an isometric linear action
+of {lean}`G` on the real or complex inner product space {lean}`F`, the covariant derivative induced
+by {lean}`A` on $`P \times_G F` is compatible with the invariant fibre metric: for sections
+{lean}`σ` and {lean}`τ` differentiable at {lean}`x`,
 
-`d⟪σ, τ⟫ v = ⟪∇_v σ, τ⟫ + ⟪σ, ∇_v τ⟫`. -/
+$`d\langle \sigma, \tau \rangle(v) = \langle \nabla_v \sigma, \tau \rangle + \langle \sigma, \nabla_v \tau \rangle`.
+-/
 theorem mvfderiv_inner_eq {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
     (hA : PrincipalBundle.IsConnectionForm A) {σ τ : ∀ y, AssociatedBundle G P F y} {x : B}
     (hσ : MDifferentiableAt IB (IB.prod 𝓘(ℝ, F)) (fun y ↦ TotalSpace.mk' F y (σ y)) x)
@@ -170,10 +177,10 @@ variable [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ
   [IsIsometricSMul G F] [ContMDiffSMul IG 𝓘(ℝ, F) 1 G F]
   [ContMDiffVectorBundle 1 F (AssociatedBundle G P F) IB]
 
-/-- **Induced connections are metric compatible.** For a connection form `A` and an isometric
-linear action of `G` on the real inner product space `F`, the covariant derivative induced by `A`
-on `P ×_G F` is compatible with the invariant fibre metric. The smooth vector bundle structure is
-supplied by `TauCeti.AssociatedBundle.contMDiffVectorBundle`. -/
+/-- *Induced connections are metric compatible.* For a connection form {lean}`A` and an isometric
+linear action of {lean}`G` on the real inner product space {lean}`F`, the covariant derivative
+induced by {lean}`A` on $`P \times_G F` is compatible with the invariant fibre metric. The smooth
+vector bundle structure is supplied by {name}`TauCeti.AssociatedBundle.contMDiffVectorBundle`. -/
 theorem isMetricCompatible_covariantDerivative
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
     (hA : PrincipalBundle.IsConnectionForm A) :

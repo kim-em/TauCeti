@@ -9,26 +9,29 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Composi
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFrame
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.LinearAlgebra.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contraction of the induced endomorphism connection
 
-The connection induced on the endomorphisms of a finite-rank vector bundle commutes with
-trace: `d(tr A)(v) = tr(∇_v A)`. This is contraction of a tensor's input against its output,
-and requires neither a metric nor metric compatibility. In local frames the induced connection
-on `Hom(V, W)` is `∇A = dA + Γ_W A - A Γ_V`; for endomorphisms the two connection terms cancel
-on taking the trace.
+The connection induced on the endomorphisms of a finite-rank vector bundle commutes with trace:
+$`d(\operatorname{tr} A)(v) = \operatorname{tr}(\nabla_v A)`. This is contraction of a tensor's
+input against its output, and requires neither a metric nor metric compatibility. In local frames
+the induced connection on $`\operatorname{Hom}(V, W)` is $`\nabla A = dA + \Gamma_W A - A \Gamma_V`;
+for endomorphisms the two connection terms cancel on taking the trace.
 
-The coordinate formula uses the native Hom connection `CovariantDerivative.hom` and the
-frame coefficient functionals of bundle trivializations. Only differentiability of `A`
+The coordinate formula uses the native Hom connection {name}`CovariantDerivative.hom` and the
+frame coefficient functionals of bundle trivializations. Only differentiability of $`A`
 at the evaluated point is needed; the connection itself need not be differentiable.
 The trace of a composition of two bundle maps obeys the product rule
-(`CovariantDerivative.mvfderiv_trace_comp`); for a trace square this is twice the trace
-pairing with the derivative (`CovariantDerivative.mvfderiv_trace_comp_self`).
+({forward}`CovariantDerivative.mvfderiv_trace_comp`); for a trace square this is twice the trace
+pairing with the derivative ({forward}`CovariantDerivative.mvfderiv_trace_comp_self`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4
   (induced connections and compatibility with contraction).
 -/
 
@@ -60,9 +63,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {x : M}
 
 omit [FiniteDimensional 𝕜 G] in
-/-- In local frames of `V` and `W`, the induced Hom connection is `dA + Γ_W A - A Γ_V`.
-The first index is the row (output, `W`) index, and the second is the column (input, `V`)
-index. -/
+/-- In local frames of {lean}`V` and {lean}`W`, the induced Hom connection is
+$`dA + \Gamma_W A - A \Gamma_V`. The first index is the row (output, {lean}`W`) index, and the
+second is the column (input, {lean}`V`) index. -/
 theorem localFrameCoeff_hom (covV : CovariantDerivative I F V)
     (covW : CovariantDerivative I G W) {A : Π x : M, V x →L[𝕜] W x}
     {ι κ : Type*} [Fintype ι] [Fintype κ] (bV : Basis ι 𝕜 F) (bW : Basis κ 𝕜 G)

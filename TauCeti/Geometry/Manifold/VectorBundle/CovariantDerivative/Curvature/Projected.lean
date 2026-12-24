@@ -8,65 +8,71 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Tensor
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Projected
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature of the projected connection: the Gauss equation
 
-Let `∇` be a smooth connection on a vector bundle `V` and `P` a smooth field of projections,
-`P² = P`, splitting `V` into the image `P V` and the kernel `(1 - P) V`. The projected connection
-`∇ᴾ = ∇ + (∇P)(1 - 2P)` (`CovariantDerivative.projected`) is the direct sum of the connections
-`P ∘ ∇` and `(1 - P) ∘ ∇` induced on the two summands. This file computes its curvature.
+Let $`\nabla` be a smooth connection on a vector bundle $`V` and $`P` a smooth field of projections,
+$`P^2 = P`, splitting $`V` into the image $`P V` and the kernel $`(1 - P) V`. The projected
+connection $`\nabla^P = \nabla + (\nabla P)(1 - 2P)` ({name}`CovariantDerivative.projected`) is the
+direct sum of the connections $`P \circ \nabla` and $`(1 - P) \circ \nabla` induced on the two
+summands. This file computes its curvature.
 
-**The Gauss equation.** For `a` in the image of `P`, with `R` the curvature of `∇`,
+*The Gauss equation.* For $`a` in the image of $`P`, with $`R` the curvature of $`\nabla`,
 
-`Rᴾ(u, v) a = P (R(u, v) a) + [∇_u P, ∇_v P] a`,
+$`R^P(u, v) a = P (R(u, v) a) + [\nabla_u P, \nabla_v P] a`,
 
-and for `a` in the kernel of `P`,
+and for $`a` in the kernel of $`P`,
 
-`Rᴾ(u, v) a = (1 - P)(R(u, v) a) + [∇_u P, ∇_v P] a`
+$`R^P(u, v) a = (1 - P)(R(u, v) a) + [\nabla_u P, \nabla_v P] a`
 
-(`CovariantDerivative.curvatureTensor_projected_of_apply_eq_self`,
-`CovariantDerivative.curvatureTensor_projected_of_apply_eq_zero`). So on every vector,
+({forward}`CovariantDerivative.curvatureTensor_projected_of_apply_eq_self`,
+{forward}`CovariantDerivative.curvatureTensor_projected_of_apply_eq_zero`). So on every vector,
 
-`Rᴾ(u, v) = P R(u, v) P + (1 - P) R(u, v) (1 - P) + [∇_u P, ∇_v P]`
+$`R^P(u, v) = P R(u, v) P + (1 - P) R(u, v) (1 - P) + [\nabla_u P, \nabla_v P]`
 
-(`CovariantDerivative.curvatureTensor_projected`). The derivative `∇_u P` exchanges the two
-summands, since differentiating `P² = P` gives `(∇_u P) P = (1 - P)(∇_u P)`; the commutator
-`[∇_u P, ∇_v P]` therefore preserves them. It is the quadratic term in the second fundamental
-forms `P (∇P) (1 - P)` and `(1 - P) (∇P) P` of the two summands, as in the Gauss equation of a
-submanifold, and the diagonal blocks `P R P` and `(1 - P) R (1 - P)` are the restrictions of the
-ambient curvature. The proof applies the second-order computation
-`∇ᴾ_u (∇ᴾ_Y σ) = P (∇_u (∇_Y σ) + (∇_u P)(∇_{Y x} P) σ)` for sections `σ` of the image
-(`CovariantDerivative.projected_apply_projected_apply_of_apply_eq_self`) to the definition of the
-curvature, and the identity `∇ᴾ = ∇^{1 - P}` (`CovariantDerivative.projected_one_sub`) to the
-kernel.
+({forward}`CovariantDerivative.curvatureTensor_projected`). The derivative $`\nabla_u P` exchanges
+the two summands, since differentiating $`P^2 = P` gives $`(\nabla_u P) P = (1 - P)(\nabla_u P)`;
+the commutator $`[\nabla_u P, \nabla_v P]` therefore preserves them. It is the quadratic term in the
+second fundamental forms $`P (\nabla P) (1 - P)` and $`(1 - P) (\nabla P) P` of the two summands, as
+in the Gauss equation of a submanifold, and the diagonal blocks $`P R P` and $`(1 - P) R (1 - P)`
+are the restrictions of the ambient curvature. The proof applies the second-order computation
+$`\nabla^P_u (\nabla^P_Y \sigma) = P (\nabla_u (\nabla_Y \sigma) + (\nabla_u P)(\nabla_{Y(x)} P) \sigma)`
+for sections $`\sigma` of the image
+({name}`CovariantDerivative.projected_apply_projected_apply_of_apply_eq_self`) to the definition of
+the curvature, and the identity $`\nabla^P = \nabla^{1 - P}`
+({name}`CovariantDerivative.projected_one_sub`) to the kernel.
 
-**The curvature bound.** For a field of orthogonal projections, the two diagonal blocks are
-orthogonal, so if `|R(u, v) s| ≤ K |u| |v| |s|` and the operator norm of `∇P` at the point is at
-most `c₁`, then `|Rᴾ(u, v) s| ≤ (K + 2 c₁²) |u| |v| |s|`
-(`CovariantDerivative.norm_curvatureTensor_projected_le`). On a symplectic four-manifold,
-Taubes splits the positive spinors of the canonical `Spinᶜ` structure into the canonical line and
-its complement. The splitting is not parallel when the almost Kähler metric is not Kähler, and the
-two components of a solution of the large-parameter Seiberg–Witten equations satisfy a coupled
-Ginzburg–Landau system in the projected connection. The bound reduces the curvature bounds on
-`∇ᴾ` in Taubes's gradient estimate
-(`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`)
-to bounds on the curvature of the spinor connection and on `∇P`.
+*The curvature bound.* For a field of orthogonal projections, the two diagonal blocks are
+orthogonal, so if $`|R(u, v) s| \le K |u| |v| |s|` and the operator norm of $`\nabla P` at the point
+is at most $`c_1`, then $`|R^P(u, v) s| \le (K + 2 c_1^2) |u| |v| |s|`
+({forward}`CovariantDerivative.norm_curvatureTensor_projected_le`). On a symplectic four-manifold,
+Taubes splits the positive spinors of the canonical $`\operatorname{Spin}^c` structure into the
+canonical line and its complement. The splitting is not parallel when the almost Kähler metric is
+not Kähler, and the two components of a solution of the large-parameter Seiberg–Witten equations
+satisfy a coupled Ginzburg–Landau system in the projected connection. The bound reduces the
+curvature bounds on $`\nabla^P` in Taubes's gradient estimate
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.DifferentiatedWeitzenbock")}`TauCeti.SeibergWitten.innerCovariantDerivative_self_add_mul_innerCovariantDerivative_self_le`)
+to bounds on the curvature of the spinor connection and on $`\nabla P`.
 
 ## Main results
 
-* `CovariantDerivative.curvatureTensor_projected_of_apply_eq_self`,
-  `CovariantDerivative.curvatureTensor_projected_of_apply_eq_zero`: the Gauss equation on the
-  image and on the kernel of `P`.
-* `CovariantDerivative.curvatureTensor_projected`: the curvature of `∇ᴾ` on every vector.
-* `CovariantDerivative.norm_curvatureTensor_projected_le`: the bound
-  `|Rᴾ(u, v) s| ≤ (K + 2 c₁²) |u| |v| |s|` for a field of orthogonal projections.
+* {forward}`CovariantDerivative.curvatureTensor_projected_of_apply_eq_self`,
+  {forward}`CovariantDerivative.curvatureTensor_projected_of_apply_eq_zero`: the Gauss equation on
+  the image and on the kernel of $`P`.
+* {forward}`CovariantDerivative.curvatureTensor_projected`: the curvature of $`\nabla^P` on every
+  vector.
+* {forward}`CovariantDerivative.norm_curvatureTensor_projected_le`: the bound
+  $`|R^P(u, v) s| \le (K + 2 c_1^2) |u| |v| |s|` for a field of orthogonal projections.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Interscience,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Interscience,
   1969, Chapter VII, §3 (the equations of Gauss and Codazzi for subbundles).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
 -/
 
@@ -96,7 +102,7 @@ include hP hPP
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 /-- The Gauss equation for the curvature operator on smooth fields and a smooth section of the
-image of `P`. -/
+image of {lean}`P`. -/
 private theorem curvatureOperator_projected_of_apply_eq_self {X Y : Π x : M, TangentSpace I x}
     (hX : CMDiff ∞ (T% X)) (hY : CMDiff ∞ (T% Y)) {σ : Π x : M, V x} (hσ : CMDiff ∞ (T% σ))
     (hPσ : ∀ y, P y (σ y) = σ y) (x : M) :
@@ -114,9 +120,9 @@ private theorem curvatureOperator_projected_of_apply_eq_self {X Y : Π x : M, Ta
   simp only [map_sub]
   abel
 
-/-- **The Gauss equation on the image of `P`.** For a smooth field of projections `P` and `a` in
-the image of `P`, the curvature of the projected connection is
-`Rᴾ(u, v) a = P (R(u, v) a) + [∇_u P, ∇_v P] a`. -/
+/-- *The Gauss equation on the image of {lean}`P`.* For a smooth field of projections {lean}`P` and
+{lean}`a` in the image of {lean}`P`, the curvature of the projected connection is
+$`R^P(u, v) a = P (R(u, v) a) + [\nabla_u P, \nabla_v P] a`. -/
 theorem curvatureTensor_projected_of_apply_eq_self (x : M) (u v : TangentSpace I x) {a : V x}
     (ha : P x a = a) :
     haveI := ContMDiffCovariantDerivative.projected cov hP
@@ -134,9 +140,9 @@ theorem curvatureTensor_projected_of_apply_eq_self (x : M) (u v : TangentSpace I
   rw [← curvatureTensor_apply _ x hX hY hσ, ← curvatureTensor_apply _ x hX hY hσ] at h
   simpa only [ha] using h
 
-/-- **The Gauss equation on the kernel of `P`.** For a smooth field of projections `P` and `a` in
-the kernel of `P`, the curvature of the projected connection is
-`Rᴾ(u, v) a = (1 - P)(R(u, v) a) + [∇_u P, ∇_v P] a`. -/
+/-- *The Gauss equation on the kernel of {lean}`P`.* For a smooth field of projections {lean}`P` and
+{lean}`a` in the kernel of {lean}`P`, the curvature of the projected connection is
+$`R^P(u, v) a = (1 - P)(R(u, v) a) + [\nabla_u P, \nabla_v P] a`. -/
 theorem curvatureTensor_projected_of_apply_eq_zero (x : M) (u v : TangentSpace I x) {a : V x}
     (ha : P x a = 0) :
     haveI := ContMDiffCovariantDerivative.projected cov hP
@@ -149,8 +155,8 @@ theorem curvatureTensor_projected_of_apply_eq_zero (x : M) (u v : TangentSpace I
   simpa only [projected_one_sub, hom_one_sub, neg_apply, map_neg, neg_neg, Pi.sub_apply,
     Pi.one_apply, sub_apply, one_apply_eq_self, neg_sub_neg] using h
 
-/-- **The curvature of the projected connection.** For a smooth field of projections `P`,
-`Rᴾ(u, v) = P R(u, v) P + (1 - P) R(u, v) (1 - P) + [∇_u P, ∇_v P]`. -/
+/-- *The curvature of the projected connection.* For a smooth field of projections {lean}`P`,
+$`R^P(u, v) = P R(u, v) P + (1 - P) R(u, v) (1 - P) + [\nabla_u P, \nabla_v P]`. -/
 theorem curvatureTensor_projected (x : M) (u v : TangentSpace I x) (a : V x) :
     haveI := ContMDiffCovariantDerivative.projected cov hP
     (cov.projected P).curvatureTensor x u v a =
@@ -181,11 +187,11 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   (hPP : ∀ y a, P y (P y a) = P y a)
 
 include hP hPP in
-/-- **The curvature bound for the projected connection.** Let `P` be a smooth field of
-projections, self-adjoint at `x`. If the curvature of `∇` satisfies
-`|R(u, v) s| ≤ K |u| |v| |s|` at `x` and the operator norm of `∇P` at `x` is at most `c₁`, then
-the curvature of the projected connection satisfies `|Rᴾ(u, v) s| ≤ (K + 2 c₁²) |u| |v| |s|`
-at `x`. -/
+/-- *The curvature bound for the projected connection.* Let {lean}`P` be a smooth field of
+projections, self-adjoint at {lean}`x`. If the curvature of $`\nabla` satisfies
+$`|R(u, v) s| \le K |u| |v| |s|` at {lean}`x` and the operator norm of $`\nabla P` at {lean}`x` is
+at most {lean}`c₁`, then the curvature of the projected connection satisfies
+$`|R^P(u, v) s| \le (K + 2 c_1^2) |u| |v| |s|` at {lean}`x`. -/
 theorem norm_curvatureTensor_projected_le {x : M}
     (hPadj : ∀ a b, inner ℝ (P x a) b = inner ℝ a (P x b)) {K c₁ : ℝ}
     (hR : ∀ u v s, ‖cov.curvatureTensor x u v s‖ ≤ K * ‖u‖ * ‖v‖ * ‖s‖)

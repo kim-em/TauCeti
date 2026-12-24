@@ -14,22 +14,28 @@ import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 import TauCeti.Geometry.Manifold.FiberBundle.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hermitian duality for bundle-valued `(0,1)`-forms
+# Hermitian duality for bundle-valued $`(0,1)`-forms
 
-On a complex curve, the Hermitian Riesz isomorphism of a coefficient bundle turns an
-antilinear tangent covector into a complex-linear tangent covector valued in the complex
-dual bundle. For the convention in which `h` is conjugate-linear in its first argument, the map
-sends `η` to `v ↦ (e ↦ h(η v, e))`. It is real-linear and conjugate-linear in the coefficient
+On a complex curve, the Hermitian Riesz isomorphism of a coefficient bundle turns an antilinear
+tangent covector into a complex-linear tangent covector valued in the complex dual bundle. For the
+convention in which $`h` is conjugate-linear in its first argument, the map sends $`\eta` to
+$`v \mapsto (e \mapsto h(\eta v, e))`. It is real-linear and conjugate-linear in the coefficient
 scalar.
 
-Assuming finite coefficient rank and a real metric `g` with `g(I v, I w) = g(v, w)`, the fibre
-maps form a real linear equivalence (`zeroOneFormDualValuedEquiv`), whose inverse is
-characterized through `g` (`inner_zeroOneFormDualValuedEquiv_symm_apply`). They are smooth in
-the native `(0,1)` range and dual-Hom bundle charts (`contMDiff_zeroOneFormDualValuedEquiv`)
-and assemble into a base-preserving real `C^n` bundle diffeomorphism
-(`zeroOneFormDualValuedDiffeomorph`).
+Assuming finite coefficient rank and a real metric $`g` with $`g(I v, I w) = g(v, w)`, the fibre
+maps form a real linear equivalence
+({forward (full := TauCeti.zeroOneFormDualValuedEquiv)}`zeroOneFormDualValuedEquiv`), whose inverse
+is characterized through $`g`
+({forward (full := TauCeti.inner_zeroOneFormDualValuedEquiv_symm_apply)}`inner_zeroOneFormDualValuedEquiv_symm_apply`).
+They are smooth in the native $`(0,1)` range and dual-Hom bundle charts
+({forward (full := TauCeti.contMDiff_zeroOneFormDualValuedEquiv)}`contMDiff_zeroOneFormDualValuedEquiv`)
+and assemble into a base-preserving real $`C^n` bundle diffeomorphism
+({forward (full := TauCeti.zeroOneFormDualValuedDiffeomorph)}`zeroOneFormDualValuedDiffeomorph`).
 -/
 
 public noncomputable section
@@ -44,8 +50,8 @@ open TangentSpace (complexToRealEquiv)
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M]
 
-/-- Complex-linear tangent covectors on a complex curve valued in the dual of `V`: the fibres of
-`K ⊗ V*`, for `K` the canonical bundle of `(1,0)`-covectors. -/
+/-- Complex-linear tangent covectors on a complex curve valued in the dual of {lean}`V`: the fibres
+of $`K \otimes V^*`, for $`K` the canonical bundle of $`(1,0)`-covectors. -/
 abbrev DualValuedCanonicalCovectors (V : M → Type*) [∀ x, AddCommGroup (V x)]
     [∀ x, Module ℂ (V x)] [∀ x, TopologicalSpace (V x)] (x : M) :=
   TangentSpace 𝓘(ℂ) x →L[ℂ] StrongDual ℂ (V x)
@@ -167,8 +173,8 @@ private theorem continuousSMul_real_zeroOne (x : M) : ContinuousSMul ℝ (ZeroOn
     continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)
   exact h.congr fun p ↦ (Submodule.coe_smul_of_tower p.1 p.2).symm
 
-/-- The Hermitian identification of the native `(0,1)` fibre with the dual-valued canonical
-covectors, regarded over `ℝ`. -/
+/-- The Hermitian identification of the native $`(0,1)` fibre with the dual-valued canonical
+covectors, regarded over $`\mathbb{R}`. -/
 def zeroOneFormDualValuedEquiv (x : M) : ZeroOne x ≃L[ℝ] DualValuedCanonicalCovectors V x := by
   -- The metric norms supply the Hausdorff topology used to promote the linear equivalence.
   letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
@@ -202,9 +208,9 @@ def zeroOneFormDualValuedEquiv (x : M) : ZeroOne x ≃L[ℝ] DualValuedCanonical
 private theorem zeroOneFormDualValuedEquiv_coe (x : M) :
     ⇑(zeroOneFormDualValuedEquiv g hI x) = zeroOneToDualValued g hI x := rfl
 
-/-- Evaluation of the Hermitian identification on a tangent vector and a coefficient vector:
-it is the Hermitian pairing `h(η v, w) = g(η v, w) + i g(I (η v), w)`, with `v` read as a real
-tangent vector. -/
+/-- Evaluation of the Hermitian identification on a tangent vector and a coefficient vector: it is
+the Hermitian pairing $`h(\eta v, w) = g(\eta v, w) + i\, g(I(\eta v), w)`, with {lean}`v` read as a
+real tangent vector. -/
 @[simp]
 theorem zeroOneFormDualValuedEquiv_apply (x : M) (η : ZeroOne x)
     (v : TangentSpace 𝓘(ℂ) x) (w : V x) :
@@ -217,8 +223,8 @@ private theorem zeroOneFormDualValuedEquiv_symm_coe (x : M) :
     ⇑(zeroOneFormDualValuedEquiv g hI x).symm = dualValuedToZeroOne g hI x := rfl
 
 /-- The inverse of the Hermitian identification is characterized by the real metric: the
-`(0,1)`-form `η'` it produces satisfies `g(η' v, w) = Re (η v w)`, with `v` read as a complex
-tangent vector. -/
+$`(0,1)`-form $`\eta'` it produces satisfies $`g(\eta' v, w) = \operatorname{Re}(\eta(v, w))`, with
+{lean}`v` read as a complex tangent vector. -/
 theorem inner_zeroOneFormDualValuedEquiv_symm_apply (x : M)
     (η : DualValuedCanonicalCovectors V x) (v : TangentSpace 𝓘(ℝ, ℂ) x) (w : V x) :
     g.inner x (((zeroOneFormDualValuedEquiv g hI x).symm η).val v) w =
@@ -260,7 +266,7 @@ private theorem dualValuedCanonicalCovectors_trivializationAt_apply {x₀ x : M}
   simp [Trivial.eq_trivialization, Trivial.linearMapAt_trivialization]
 
 /-- In the native range and dual-Hom bundle structures, the Hermitian identification of
-`(0,1)`-forms with dual-valued canonical covectors is smooth over the real field. -/
+$`(0,1)`-forms with dual-valued canonical covectors is smooth over the real field. -/
 theorem contMDiff_zeroOneFormDualValuedEquiv (hn : n ≤ ∞) [ContMDiffVectorBundle n F V IR] :
     letI := subbundleTopology (ℂ →L[ℝ] F) (F' := P) ((J).zeroOneFormSubmodule (V := V))
     letI := (J).zeroOneFiberBundle (F := F) (V := V) n hn
@@ -354,7 +360,7 @@ private theorem vectorBundle_real_zeroOne (hn : n ≤ ∞) [ContMDiffVectorBundl
   let := (J).zeroOneVectorBundle (F := F) (V := V) n hn
   exact VectorBundle.restrictScalars ℝ ℂ P (fun x ↦ ZeroOne x)
 
-/-- Hermitian duality is a real bundle diffeomorphism between the native `(0,1)`-range and the
+/-- Hermitian duality is a real bundle diffeomorphism between the native $`(0,1)`-range and the
 bundle of dual-valued canonical covectors. -/
 def zeroOneFormDualValuedDiffeomorph (hn : n ≤ ∞) [ContMDiffVectorBundle n F V IR] :
     letI := subbundleTopology (ℂ →L[ℝ] F) (F' := P) ((J).zeroOneFormSubmodule (V := V))

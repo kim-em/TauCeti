@@ -8,24 +8,25 @@ module
 public import TauCeti.Analysis.InnerProductSpace.RangeProjection
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth local normal coordinates
 
-For a map `g : E → V` into a finite-dimensional real inner product space, fix the normal
-space at `u₀`. The map `normalParametrization g u₀` sends `(u, w)` to `g u` plus the
-orthogonal projection of `w` onto the normal space at `u`. For a `C^(n+1)` immersion this
-map is `C^n`, and near `(u₀, 0)` it is a partial diffeomorphism with a `C^n` inverse.
-These are the local coordinates of the addition map on the normal bundle, used to upgrade
-a topological tubular neighbourhood to a smooth one. No compactness or global injectivity
-of the immersion is required.
+For a map $`g : E \to V` into a finite-dimensional real inner product space, fix the normal space at
+$`u_0`. The map $`\operatorname{normalParametrization}(g, u_0)` sends $`(u, w)` to $`g(u)` plus the
+orthogonal projection of $`w` onto the normal space at $`u`. For a $`C^{n+1}` immersion this map is
+$`C^n`, and near $`(u_0, 0)` it is a partial diffeomorphism with a $`C^n` inverse. These are the
+local coordinates of the addition map on the normal bundle, used to upgrade a topological tubular
+neighbourhood to a smooth one. No compactness or global injectivity of the immersion is required.
 
-The derivative at the zero section is `(du, dw) ↦ Dg du + dw`. Mathlib's product
+The derivative at the zero section is $`(du, dw) \mapsto Dg(du) + dw`. Mathlib's product
 decomposition for complementary subspaces identifies it as an isomorphism, and the inverse
 function theorem supplies regularity on the whole inverse chart.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   the normal-bundle addition map and proof of Theorem 6.24.
 -/
 
@@ -41,7 +42,7 @@ namespace TauCeti
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The normal-bundle addition map in projected coordinates from the normal space at `u₀`. -/
+/-- The normal-bundle addition map in projected coordinates from the normal space at {lean}`u₀`. -/
 def normalParametrization (g : E → V) (u₀ : E) : E × (fderiv ℝ g u₀).rangeᗮ → V :=
   fun p => g p.1 + (fderiv ℝ g p.1).rangeᗮ.starProjection p.2
 
@@ -52,7 +53,7 @@ def normalParametrization (g : E → V) (u₀ : E) : E × (fderiv ℝ g u₀).ra
   (rfl)
 
 /-- Normal parametrizations lose one derivative, just as the normal projection does.
-Only injectivity of the differential at the base point of `p` is needed. -/
+Only injectivity of the differential at the base point of {lean}`p` is needed. -/
 theorem contDiffAt_normalParametrization {g : E → V} (u₀ : E) {n : WithTop ℕ∞}
     {p : E × (fderiv ℝ g u₀).rangeᗮ} (hg : ContDiffAt ℝ (n + 1) g p.1)
     (hinj : Injective (fderiv ℝ g p.1)) :
@@ -90,10 +91,10 @@ theorem hasFDerivAt_normalParametrization {g : E → V} {u₀ : E}
 
 variable [FiniteDimensional ℝ V]
 
-/-- A `C^(n+1)` map on an open set with injective differential at `u₀` admits `C^n`
+/-- A $`C^{n+1}` map on an open set with injective differential at {lean}`u₀` admits $`C^n`
 local normal coordinates there. The source lies over the given open set and consists
 of immersion points. Both the parametrization and its inverse are smooth on their
-entire domains; `n = ∞` and `n = ω` are allowed. -/
+entire domains; $`n = \infty` and $`n = \omega` are allowed. -/
 theorem exists_partialDiffeomorph_normalParametrization {g : E → V} {s : Set E} {u₀ : E}
     {n : WithTop ℕ∞} (hg : ContDiffOn ℝ (n + 1) g s) (hs : IsOpen s) (hu₀ : u₀ ∈ s)
     (hinj : Injective (fderiv ℝ g u₀)) (hn : 1 ≤ n) :
@@ -142,8 +143,8 @@ theorem exists_partialDiffeomorph_normalParametrization {g : E → V} {s : Set E
     exact (hsource (hΦsource ▸ hp)).1
 
 /-- The inverse normal coordinates give a smooth local retraction in parameter space.
-Near `g u₀`, every point is a normal displacement from `g (r y)`, and `r` recovers the
-parameter on a neighbourhood of `u₀`. This is a local statement about one immersed patch;
+Near {lean}`g u₀`, every point is a normal displacement from $`g(r(y))`, and $`r` recovers the
+parameter on a neighbourhood of {lean}`u₀`. This is a local statement about one immersed patch;
 it does not assert a global retraction for a self-intersecting immersion. -/
 theorem exists_contDiffOn_normalRetraction {g : E → V} {s : Set E} {u₀ : E}
     {n : WithTop ℕ∞} (hg : ContDiffOn ℝ (n + 1) g s) (hs : IsOpen s) (hu₀ : u₀ ∈ s)

@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.ZeroOne.Basic
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.Geometry.Symplectic.Finrank
 
+set_option doc.verso true
+
 /-!
 # The Cauchy–Riemann symbol on a fibre
 
-For a real cotangent vector `ξ`, project `ξ ⊗ v` to the actual complex range of the
-`(0,1)`-projection. This defines a complex-linear map on the coefficient fibre. On an
-almost complex surface it is bijective for every nonzero `ξ`.
+For a real cotangent vector $`\xi`, project $`\xi \otimes v` to the actual complex range of the
+$`(0,1)`-projection. This defines a complex-linear map on the coefficient fibre. On an
+almost complex surface it is bijective for every nonzero $`\xi`.
 -/
 
 public noncomputable section
@@ -33,12 +35,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, TopologicalSpace (V x)] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousSMul ℝ (V x)] [∀ x, ContinuousSMul ℂ (V x)]
 
-/-- The `(0,1)`-projection of `ξ ⊗ v`, as a complex-linear map of `v`. -/
+/-- The $`(0,1)`-projection of $`\xi \otimes v`, as a complex-linear map of $`v`. -/
 def zeroOnePartSMulRight (x : M) (ξ : TangentSpace I x →L[ℝ] ℝ) :
     V x →ₗ[ℂ] j.zeroOneFormSubmodule (V := V) x :=
   (j.zeroOnePartToRange x).comp ξ.smulRightₗ
 
-/-- The tensor projection is the native `(0,1)`-projection of the scalar multiple of a covector. -/
+/-- The tensor projection is the native $`(0,1)`-projection of the scalar multiple of a covector. -/
 @[simp]
 theorem coe_zeroOnePartSMulRight (x : M) (ξ : TangentSpace I x →L[ℝ] ℝ) (v : V x) :
     (j.zeroOnePartSMulRight x ξ v : TangentSpace I x →L[ℝ] V x) =
@@ -48,7 +50,7 @@ theorem coe_zeroOnePartSMulRight (x : M) (ξ : TangentSpace I x →L[ℝ] ℝ) (
     coe_zeroOnePartToRange]
 
 /-- Evaluating the symbol at a tangent vector gives multiplication by the complex number with
-real part `ξ(w)/2` and imaginary part `ξ(jw)/2`. -/
+real part $`\xi(w)/2` and imaginary part $`\xi(jw)/2`. -/
 theorem zeroOnePartSMulRight_apply_apply (x : M) (ξ : TangentSpace I x →L[ℝ] ℝ)
     (v : V x) (w : TangentSpace I x) :
     (j.zeroOnePartSMulRight x ξ v : TangentSpace I x →L[ℝ] V x) w =
@@ -69,7 +71,7 @@ theorem zeroOnePartSMulRight_injective (x : M) {ξ : TangentSpace I x →L[ℝ] 
     ((smul_right_injective (V x) (inv_ne_zero (two_ne_zero : (2 : ℝ) ≠ 0))) he)
 
 /-- In real dimension two the tensor projection of a nonzero covector maps the coefficient
-fibre bijectively onto the space of `(0,1)`-forms. This uses no dimension bound on the
+fibre bijectively onto the space of $`(0,1)`-forms. This uses no dimension bound on the
 coefficient fibre. -/
 theorem zeroOnePartSMulRight_bijective (hE : finrank ℝ E = 2) (x : M)
     {ξ : TangentSpace I x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :

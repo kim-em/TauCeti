@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Christoffel
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Christoffel.JetBounds
 
+set_option doc.verso true
+
 /-!
 # Derivative bounds for Levi-Civita coefficients in coordinates
 
@@ -16,9 +18,10 @@ Levi-Civita connection in a chart, through the native Christoffel map.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 3–4.
-* The Ricci-flow coordinate estimates in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 3–4.
+* The Ricci-flow coordinate estimates in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -39,8 +42,8 @@ local instance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := inferInstan
 /-- The real normed space of continuous bilinear forms. -/
 local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := inferInstance
 
-/-- A uniform positive lower bound and metric jets through order `q + 1` control
-the derivatives through order `q` of the actual chart Levi-Civita coefficients.
+/-- A uniform positive lower bound and metric jets through order $`q + 1` control
+the derivatives through order {lean}`q` of the actual chart Levi-Civita coefficients.
 The bound is uniform in the manifold metric, chart, and evaluation point. -/
 theorem exists_norm_iteratedFDeriv_leviCivita_christoffelMap_le
     (q : ℕ) {a A : ℝ} (ha : 0 < a) :

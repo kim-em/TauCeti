@@ -10,6 +10,8 @@ public import TauCeti.Topology.VectorBundle.Complex.Structure
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import Mathlib.Topology.Algebra.Module.ModuleTopology
 
+set_option doc.verso true
+
 /-!
 # Almost complex structures on quotient bundles
 

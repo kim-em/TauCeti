@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the connection in a covariant derivative along a curve
 
-Two covariant derivatives `∇` and `∇'` on the tangent bundle differ by a tensor, their difference
-`Δ = CovariantDerivative.difference ∇ ∇'`, with `Δ_x(σ x, v) = ∇_v σ - ∇'_v σ`. This file shows
-that their covariant derivatives along a differentiable curve `γ` differ by the same tensor, applied
-to the field and the velocity of the curve:
+Two covariant derivatives $`\nabla` and $`\nabla'` on the tangent bundle differ by a tensor, their
+difference $`\Delta`, given by {name}`CovariantDerivative.difference` applied to $`\nabla` and
+$`\nabla'`, with $`\Delta_x(\sigma(x), v) = \nabla_v \sigma - \nabla'_v \sigma`. This file shows
+that their covariant derivatives along a differentiable curve $`\gamma` differ by the same tensor,
+applied to the field and the velocity of the curve:
 
-`∇_t V - ∇'_t V = Δ_(γ t)(V t, γ'(t))`.
+$`\nabla_t V - \nabla'_t V = \Delta_{\gamma(t)}(V(t), \gamma'(t))`.
 
-In particular the two agree at every parameter where `V` vanishes. Read in the chart at `γ t`,
-the two moving-chart formulas `v' + Γ(v, u')` differ only in their Christoffel terms, and the
-Christoffel maps of two connections differ by the coordinates of their difference tensor
-(`TauCeti.Manifold.symmL_christoffelMap_sub_christoffelMap`).
+In particular the two agree at every parameter where $`V` vanishes. Read in the chart at
+$`\gamma t`, the two moving-chart formulas $`v' + \Gamma(v, u')` differ only in their Christoffel
+terms, and the Christoffel maps of two connections differ by the coordinates of their difference
+tensor ({name}`TauCeti.Manifold.symmL_christoffelMap_sub_christoffelMap`).
 
 ## Main results
 
-* `CovariantDerivative.alongCurveWithin_sub_alongCurveWithin`: the change of connection within
-  a parameter set, with `CovariantDerivative.alongCurve_sub_alongCurve` its unrestricted case.
+* {forward}`CovariantDerivative.alongCurveWithin_sub_alongCurveWithin`: the change of connection
+  within a parameter set, with {forward}`CovariantDerivative.alongCurve_sub_alongCurve` its
+  unrestricted case.
 -/
 
 public section
@@ -49,9 +54,9 @@ variable
 variable (cov cov' : _root_.CovariantDerivative I E (fun x : M ↦ TangentSpace I x))
   {γ : 𝕜 → M} (V : ∀ t, TangentSpace I (γ t))
 
-/-- **Changing the connection along a curve.** Within a parameter set with unique derivatives,
-along a curve differentiable there, the covariant derivatives of a field `V` for two connections
-differ by their difference tensor applied to `V` and the velocity of the curve. -/
+/-- *Changing the connection along a curve.* Within a parameter set with unique derivatives, along a
+curve differentiable there, the covariant derivatives of a field {lean}`V` for two connections
+differ by their difference tensor applied to {lean}`V` and the velocity of the curve. -/
 theorem alongCurveWithin_sub_alongCurveWithin {s : Set 𝕜} {t : 𝕜}
     (hs : UniqueDiffWithinAt 𝕜 s t) (hγ : MDifferentiableWithinAt 𝓘(𝕜, 𝕜) I γ s t) :
     alongCurveWithin cov γ V s t - alongCurveWithin cov' γ V s t =
@@ -64,9 +69,10 @@ theorem alongCurveWithin_sub_alongCurveWithin {s : Set 𝕜} {t : 𝕜}
     symmL_christoffelMap_sub_christoffelMap _ cov cov' hx, e.symmL_continuousLinearMapAt hx,
     e.symmL_continuousLinearMapAt hx]
 
-/-- **Changing the connection along a curve.** Along a curve differentiable at `t`, the
-covariant derivatives of a field `V` for two connections differ by their difference tensor
-applied to `V` and the velocity of the curve: `∇_t V - ∇'_t V = Δ(V t, γ'(t))`. -/
+/-- *Changing the connection along a curve.* Along a curve differentiable at {lean}`t`, the
+covariant derivatives of a field {lean}`V` for two connections differ by their difference tensor
+applied to {lean}`V` and the velocity of the curve:
+$`\nabla_t V - \nabla'_t V = \Delta(V(t), \gamma'(t))`. -/
 theorem alongCurve_sub_alongCurve {t : 𝕜} (hγ : MDifferentiableAt 𝓘(𝕜, 𝕜) I γ t) :
     alongCurve cov γ V t - alongCurve cov' γ V t =
       cov.difference cov' (γ t) (V t) (curveVelocity I γ t) := by

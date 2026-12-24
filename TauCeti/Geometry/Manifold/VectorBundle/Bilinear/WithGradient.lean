@@ -11,16 +11,20 @@ import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of fields of bilinear forms with a prescribed gradient
 
-For a field of real bilinear forms `g`, a covector field `α` and a vector field `v` on a vector
-bundle, the field `(g y).withGradient (α y) (v y)` (`ContinuousLinearMap.withGradient`), which makes
-`v` the gradient of `α`, is as regular as `g`, `α` and `v` wherever `α v ≠ 0`
-(`ContMDiffAt.clm_bundle_withGradient`): it is a combination of `g` and of products of the
-covectors `α` and `g v` (`ContMDiffAt.clm_bundle_smulRight`), with coefficients which are
-functions of `α v` and `g (v, v)`.
+For a field of real bilinear forms $`g`, a covector field $`\alpha` and a vector field $`v` on a
+vector bundle, the field $`\operatorname{withGradient}_{g(y)}(\alpha(y), v(y))`
+({name}`ContinuousLinearMap.withGradient`), which makes $`v` the gradient of $`\alpha`, is as
+regular as $`g`, $`\alpha` and $`v` wherever $`\alpha v \ne 0`
+({forward}`ContMDiffAt.clm_bundle_withGradient`): it is a combination of $`g` and of products of the
+covectors $`\alpha` and $`g(v)` ({name}`ContMDiffAt.clm_bundle_smulRight`), with coefficients which
+are functions of $`\alpha v` and $`g(v, v)`.
 -/
 
 public section
@@ -36,10 +40,10 @@ variable {B EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {n : WithTop ℕ∞} {g : ∀ b, V b →L[ℝ] V b →L[ℝ] ℝ} {α : ∀ b, V b →L[ℝ] ℝ} {v : ∀ b, V b}
   {x : B}
 
-/-- **Prescribing the gradient of a covector field preserves regularity**: if a field of bilinear
-forms `g`, a covector field `α` and a vector field `v` are `C^n` at `x` and `α x (v x) ≠ 0`, then
-the field `y ↦ (g y).withGradient (α y) (v y)`, which makes `v` the gradient of `α`, is `C^n` at
-`x`. -/
+/-- *Prescribing the gradient of a covector field preserves regularity*: if a field of bilinear
+forms {lean}`g`, a covector field {lean}`α` and a vector field {lean}`v` are $`C^n` at {lean}`x` and
+{lean}`α x (v x) ≠ 0`, then the field {lean}`fun y ↦ (g y).withGradient (α y) (v y)`, which makes
+{lean}`v` the gradient of {lean}`α`, is $`C^n` at {lean}`x`. -/
 theorem ContMDiffAt.clm_bundle_withGradient
     (hg : ContMDiffAt IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ)
